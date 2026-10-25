@@ -967,6 +967,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px !important}
 .cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 16px !important}
 .mi.open .md:not(.pl){padding-bottom:6px !important}
+/* own row: faint neutral wash over the whole row (also over heat cells), plus the left bar */
+:root{--mew:rgba(21,23,29,.055)} :root[data-theme="dark"]{--mew:rgba(255,255,255,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mew:rgba(255,255,255,.06)}}
+.stand tr.me td,.lgt.heat tr.me td{background-image:linear-gradient(var(--mew),var(--mew)) !important}
 </style>
 </head>
 <body>
@@ -1064,7 +1068,9 @@ const fv = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(3).replace(/^0/
 const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFractionDigits:1});
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const nm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const pshort = n => { const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
+// names come from data/nba/players.json (medium form, or the short form when the medium one is too long to fit)
+const pshort = n => { const k = (D.pnames || {})[n]; if (k) return k[0].length <= 14 ? k[0] : k[1];
+  const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
 const KEYS = ['min','pts','reb','ast','stl','blk','tpm','fgm','fga','ftm','fta','tov'];
 const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
 

@@ -54,3 +54,9 @@
 ## Kısa takım adları
 `data/league/settings.json` → `short_names` (ör. `TheHouseNegroCollective → THNC`, `Young Bloods → Y. Bloods`).
 Liste dışındaki 12 harften uzun adlar baş harflerle kısalır (`site/build.py: short_name`).
+
+## Oyuncu adları — `data/nba/players.json`
+
+Oyuncu adlarının tek kaynağı: tam ad, orta ad (`S. Gilgeous-Alexander`), kısa ad (`SGA`), draft anındaki NBA takımı, pozisyon, draft rank'i. 2026 draft tablosunun OYUNCULAR sekmesinden alındı. Site kadrodaki oyuncuları `core.norm` ile eşleyip `pnames` olarak gömer; orta ad 14 harfi geçerse kısa adı gösterir. Havuzda olmayan (sonradan eklenen) oyuncuyu site kendisi kısaltır — gerekirse buraya satır ekle.
+
+Draft board şimdilik adları hâlâ Excel'in FEED sekmesinden okuyor. Board GitHub'dan beslenecek olursa bu dosyayı okumalı (önce adlar burada güncellenir, Excel'e buradan aktarılır).

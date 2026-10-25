@@ -63,6 +63,18 @@ def _box():
     return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 
 
+def player_names(weeks):
+    """Kadrolardaki oyuncular → [orta ad, kısa ad], data/nba/players.json'dan (tek kaynak). Havuzda olmayan atlanır; site kendisi kısaltır."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    from core import norm
+    path = os.path.join(ROOT, "data", "nba", "players.json")
+    if not os.path.exists(path):
+        return {}
+    db = {norm(p["name"]): [p["mid"], p["short"]] for p in json.load(open(path, encoding="utf-8"))["players"]}
+    seen = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    return {n: db[norm(n)] for n in sorted(seen) if norm(n) in db}
+
+
 def player_lines(weeks):
     """Haftaların oyuncu satırları (sadece o haftanın kilitli lineup'ındaki oyuncular; ESPN box score).
     Biten haftalar: oyuncu başına hafta toplamı. Süren hafta: gün gün (tarayıcı bugünü canlı ekler, çift sayım olmasın diye)."""
@@ -171,6 +183,7 @@ def main():
         "schedule": week_schedule(weeks),
         "out": injured_out(weeks),
         "inj": injury_status(weeks),
+        "pnames": player_names(weeks),
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()
