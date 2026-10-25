@@ -961,6 +961,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hero .mr.hvs.two .hv1.mt b{font-size:12.5px !important} .hero .mr.hvs.two .hv1.mt small{font-size:10.5px !important}
 .hero .mr.hvs.two{row-gap:4px !important}
 .cr>span.w.bad{color:var(--m) !important} .cr .tug b.bad{background:var(--ms) !important}
+.hero .hsec2{margin:18px 0 10px !important;padding:14px 16px 0;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -1367,7 +1368,7 @@ function haramMine(w, me){
         <span class="mt hme"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
         <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
       <div class="hsec m-only">Teams beaten per category <span>of ${N}</span></div><div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
-      <div class="hsec m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
+      <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
       <tbody><tr class="mine"><td>${SN(me)}</td><td class="gp">${r.gp}</td>${D.cats.map(c => `<td class="v"><span>${fv(c.key, r.vals[c.key])}</span></td>`).join('')}<td class="scr"></td></tr>
       ${opps.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
