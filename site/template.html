@@ -1009,6 +1009,8 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
 .mini.psm.ico button[aria-pressed="false"] .ld{opacity:.5}
 .stand td.wkc.up{color:var(--g) !important;font-weight:700} .stand td.wkc.dn{color:var(--m) !important;font-weight:700}
+.join .none{color:var(--muted)}
+.join{flex-wrap:nowrap !important;white-space:nowrap;overflow:hidden} .join span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -1328,7 +1330,9 @@ function ptable(w, team){
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
   const head = `<thead><tr><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
-  const join = pd && !today && (pd.alindi.length || pd.birakildi.length) ? `<div class="join"><b>From Monday</b>${pd.birakildi.length ? `<span><i class="mk out">−</i>${nm2(pd.birakildi)}</span>` : ''}${pd.alindi.length ? `<span><i class="mk in">+</i>${nm2(pd.alindi)}</span>` : ''}</div>` : '';
+  // always one line in the current week (also with no moves), so every team's card has the same height
+  const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
+  const join = isCur ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
   return `<table class="ptb${today ? ' td' : ''}">${head}<tbody>${trs}${totr}</tbody></table>${join}`;
 }
 
