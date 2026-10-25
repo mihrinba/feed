@@ -905,6 +905,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* haram board: same 2px gap across and down */
 .hero .opp:not(.oh){padding-top:1px !important;padding-bottom:1px !important}
 .hero .opp .c{height:24px !important;border-radius:4px !important}
+/* calmer standings: you = blue edge only, playoff line neutral */
+.stand tr.me td,.lgt.heat tr.me td.rk,.lgt.heat tr.me td.t,.lgt.heat tr.me td.mu{background:transparent !important}
+.stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--ink) 45%,transparent) !important}
 </style>
 </head>
 <body>
@@ -962,7 +965,7 @@ const HELP = {
  haram: `<h3>Haram</h3>
   <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
  table: `<h3>Standings</h3>
-  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots.</p>`
+  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The darker line under 8th marks the playoff spots. Tap # to sort by rank.</p>`
 };
 
 let heatOn = st.get('heat') !== '0';
@@ -1341,13 +1344,13 @@ function tableView(me){
   const cols = [['pts','Total'], ['base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev'], ['wk', `W${w.week}`], ['pdiff','Haram']];
   if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'pts'; sortD = -1; }
   S.forEach(s => s.base = s.pts - s.wk);
-  const rows = [...S].sort((a,b) => sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (a[sortK] - b[sortK]) || a.rank - b.rank)
+  const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (a[sortK] - b[sortK]) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
-      return `<tr class="${s.team===me?'me':''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}${mv}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}</td>
+      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}${mv}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}</td>
         <td class="pt2">${f1(s.pts)}</td><td class="bsc">${f1(s.base)}</td><td class="wkc">${f1(s.wk)}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}">${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></th>`;
-  return `<div class="card stand"><table><thead><tr><th class="rk">#</th>${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
