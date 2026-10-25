@@ -43,8 +43,8 @@
 
 ## 2026-10-24 gecesi boştakilerden öne çıkanlar
 - Julian Champagnie (SAS) yedek: 28dk 12.0p 5.0r 1.0s 3.0b 3.0 3PM FG %50
-- Kentavious Caldwell-Pope (PHI) yedek: 28dk 12.0p 2.0r 3.0s 4.0 3PM FG %50
 - Trevon Brazile (DEN) yedek: 28dk 17.0p 9.0r 1.0s 2.0b 3.0 3PM FG %55
+- Kentavious Caldwell-Pope (PHI) yedek: 28dk 12.0p 2.0r 3.0s 4.0 3PM FG %50
 - Justin Champagnie (WAS) yedek: 26dk 11.0p 14.0r 1.0s 1.0 3PM FG %50
 - Bobby Portis (MIA) yedek: 27dk 13.0p 8.0r 2.0s 2.0 3PM FG %40
 - Dean Wade (PHI) ilk5: 28dk 7.0p 2.0r 3.0s 1.0b 2.0 3PM
