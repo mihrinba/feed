@@ -901,7 +901,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you)}
 /* calmer standings: you = blue edge only, playoff line neutral */
 .stand tr.me td,.lgt.heat tr.me td.rk,.lgt.heat tr.me td.t,.lgt.heat tr.me td.mu{background:transparent !important}
-.stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--ink) 45%,transparent) !important}
+.stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--g) 70%,transparent) !important}
 /* Standings rank/team columns sit exactly where Team Stats has them */
 .stand table{table-layout:fixed;width:100%}
 .stand th.rk,.stand td.rk{width:22px !important;padding-left:6px !important;padding-right:0 !important;text-align:left !important}
@@ -941,6 +941,14 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.heat thead th.rk{padding-left:6px !important;text-align:left !important}
 .stand th.so i,.lgt.heat th.so i{display:block !important;line-height:8px !important;height:8px;font-style:normal}
 .hero .opp.oh .nm>span>.hs:first-child{display:inline-block;width:18px;white-space:nowrap} .hero .opp.oh .hs.ht{margin-left:0 !important}
+@media (max-width:699px){ .hero .opp .nm>span{font-size:13px !important} }
+.hsec{margin-bottom:10px !important;margin-top:18px !important}
+.hero .bars{margin-top:0 !important}
+.hero .opp.oh{align-items:center !important}
+.hero .opp.oh .k,.hero .opp.oh .hs,.hero .opp.oh .nm small,.hero .opp.oh .hsr{font:700 9px/12px Inter,sans-serif !important;letter-spacing:.03em !important;text-transform:uppercase;color:var(--muted)}
+.hero .opp.oh .hs.on{color:var(--ink) !important}
+.hero .opp.oh .nm{height:12px;display:flex;align-items:center}
+.hero .opp.oh .nm>span{font-size:9px !important;line-height:12px !important;display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -996,9 +1004,9 @@ const HELP = {
  sstat: `<h3>Team Stats</h3><p><b>Totals / Points</b> (top right). <b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
  stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings.</p>`,
  haram: `<h3>Haram</h3>
-  <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank (games played are in Week Stats). Tap # or W–L to sort.</p>`,
+  <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
  table: `<h3>Standings</h3>
-  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The darker line under 8th marks the playoff spots. Tap # to sort by rank.</p>`
+  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>`
 };
 
 let heatOn = st.get('heat') !== '0';
@@ -1336,9 +1344,9 @@ function haramMine(w, me){
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
   const opps = teams.filter(t => t !== me).sort(hSort === 'res' ? byRes : (x,y) => rk[x] - rk[y]);
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
-  const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
+  const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span><small>GP</small></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
-    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span></div>
+    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span><small>${gp[o]}</small></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
