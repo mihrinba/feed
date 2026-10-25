@@ -1006,7 +1006,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.heat tr.me td:not(.rk):not(.t):not(.mu){background-image:none !important}
 /* my row: one rounded navy box around the whole row (drawn by the row, so it has all four sides) */
 .lgt.heat tr.me,.stand tr.me{position:relative}
-.lgt.heat tr.me td:first-child::before,.stand tr.me td:first-child::before{content:"";position:absolute;inset:0 1px;border:2px solid var(--you);border-radius:7px;pointer-events:none;z-index:2}
+.lgt.heat tr.me td:first-child::before,.stand tr.me td:first-child::before{content:"";position:absolute;inset:0;border:2px solid var(--you);border-radius:7px;pointer-events:none;z-index:2}
+.lgt.heat tr.me,.stand tr.me{clip-path:inset(0 round 7px)}
+.lgt.heat th:last-child,.lgt.heat td:last-child{padding-right:9px !important} @media (max-width:379px){.lgt.heat th:last-child,.lgt.heat td:last-child{padding-right:4px !important}}
 .stand tr.me td:first-child,.lgt.heat tr.me td:first-child{box-shadow:none !important}
 .mini.psm.ico button{width:30px;height:24px;padding:0 !important;display:inline-grid;place-items:center;font:700 14px Inter,sans-serif !important;letter-spacing:0 !important}
 .mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
