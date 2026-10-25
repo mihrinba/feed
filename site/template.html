@@ -968,8 +968,8 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 16px !important}
 .mi.open .md:not(.pl){padding-bottom:6px !important}
 /* own row: faint neutral wash over the whole row (also over heat cells), plus the left bar */
-:root{--mew:rgba(21,23,29,.055)} :root[data-theme="dark"]{--mew:rgba(255,255,255,.06)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mew:rgba(255,255,255,.06)}}
+:root{--mew:rgba(21,23,29,.09)} :root[data-theme="dark"]{--mew:rgba(255,255,255,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mew:rgba(255,255,255,.14)}}
 .stand tr.me td,.lgt.heat tr.me td{background-image:linear-gradient(var(--mew),var(--mew)) !important}
 /* open matchup: same chevron as closed rows (pointing up) in the same slot; everything below stays clear of that column */
 .mh .cl{align-self:center !important;padding:0 !important;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -1001,6 +1001,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
 .card.lg .tbar{padding:10px 12px 4px 10px}
 .ptb.td small em.in::before{content:none}
+.stand tr.me td,.lgt.heat tr.me td{border-top:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important;border-bottom:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important}
+/* team stats: keep heat colors clean on my row; mark it with the name cells and a frame instead */
+.lgt.heat tr.me td:not(.rk):not(.t):not(.mu){background-image:none !important}
+.lgt.heat tr.me td,.stand tr.me td{border-top:2px solid var(--you) !important;border-bottom:2px solid var(--you) !important}
 </style>
 </head>
 <body>
