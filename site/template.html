@@ -1029,6 +1029,15 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mi.open .ptb thead th.rp,.mi.open .ptb th.rp,.mi.open .ptb td.rp,.ptb th.rp,.ptb td.rp{width:26px !important;padding:0 0 0 8px !important;text-align:left !important;font:700 10px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.02em}
 .mi.open .ptb th.n,.mi.open .ptb td.n{padding-left:4px !important}
 .mi.open .ptb thead th.rp{overflow:visible !important;white-space:nowrap;position:relative;z-index:1;padding-left:6px !important}
+/* playoff spots: a green rail down the left edge of the top 8 (replaces the line under 8th) */
+.stand tr.po td:first-child{box-shadow:inset 4px 0 0 color-mix(in srgb,var(--g) 75%,transparent) !important}
+/* standings: my box sits just right of the rail, so the rail stays unbroken; the box carries its own wash */
+.stand tr.me{clip-path:none !important}
+.stand tr.me td{background:transparent !important;background-image:none !important}
+.stand tr.me td:first-child::before{inset:0 0 0 4px !important;background:var(--mew);z-index:0 !important}
+.stand tr.me td{position:static}
+.stand td.rk,.lgt.heat td.rk{padding-left:9px !important;padding-right:0 !important}
+.stand th.rk,.lgt.heat th.rk{padding-left:9px !important} .stand th.rk.so i{margin-left:-1px !important}
 </style>
 </head>
 <body>
@@ -1492,7 +1501,7 @@ function tableView(me){
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
-      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
+      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
         <td class="pt2">${s.ptsT}</td><td class="bsc">${s.baseT}</td><td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
