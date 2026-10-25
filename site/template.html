@@ -1050,8 +1050,24 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 .ptb small em.in{margin:0 !important;padding:0 !important}
 .lgt.heat td.tot{font-weight:700 !important;color:var(--ink) !important}
 /* haram header = matchup header: same grid (incl. the empty chevron slot), padding, fonts and height */
-.hero .mr.hvs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px !important;padding:10px 12px 10px 14px !important}
+.hero .mr.hvs{padding:10px 12px 10px 14px !important}
 .hero .mr.hvs .ms b{font-weight:800}
+/* player detail line: the tapped row and its detail read as one block */
+.ptb tr[data-pl]{cursor:pointer}
+.ptb tr.xo td{background:var(--soft) !important;border-bottom-color:transparent !important}
+.ptb tr.xd td{background:var(--soft) !important;padding:0 12px 9px 30px !important;text-align:left !important;border-bottom:1px solid var(--line)}
+.ptb .xg{display:grid;row-gap:4px;font:600 11.5px/1.3 Inter,sans-serif;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.ptb .xg .x1{display:flex;justify-content:space-between;gap:10px} .ptb .xg b,.ptb .xg span,.ptb .xg em{font-family:Inter,sans-serif !important;font-size:11.5px !important;line-height:1.3 !important} .ptb .xg .x1 b{color:var(--ink);font-weight:800}
+.ptb .xg em{font-style:normal;font-weight:700;color:var(--muted)} .ptb .xg em.lvc{color:var(--live);font-weight:800}
+.ptb .xg .x2{display:flex;gap:12px;color:var(--ink);font-variant-numeric:tabular-nums} .ptb .xg .x2 span:first-child{font-weight:800}
+/* matchups: no chevron column; names sit flush left/right like Haram. The open/close hint is a small chevron under the score */
+.mr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important}
+.mh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important}
+.cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) !important}
+.msw{position:relative;display:block;text-align:center;align-self:center;line-height:0} .msw>.ms{display:inline-flex;vertical-align:top;line-height:1 !important} .msw>.ms b,.msw>.ms i{line-height:1 !important}
+.msw>.chev{position:absolute;left:50%;top:100%;margin-left:-7px !important} .msw .cl2{position:absolute;left:50%;top:100%;width:34px;margin-left:-17px;text-align:center} .msw .chev{width:14px !important;height:14px !important;margin-top:-3px;color:var(--muted) !important;opacity:.7;transform:none !important}
+.mi.open .msw .chev{transform:rotate(180deg) !important;margin-top:-3px}
+.msw .cl2{display:block;line-height:0;cursor:pointer;padding:0 0 4px}
 </style>
 </head>
 <body>
@@ -1198,7 +1214,8 @@ async function fetchDay(iso){
     const tm = c.competitors.map(x => ABR[x.team.abbreviation] || x.team.abbreviation);
     const detail = stt.state === 'post' ? 'Final' : stt.state === 'pre' ? hm(new Date(e.date))
       : clockTxt(stt.shortDetail || '');
-    games.push({id: e.id, state: stt.state, detail, teams: tm});
+    games.push({id: e.id, state: stt.state, detail, teams: tm,
+      score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0]))});
     if (stt.state === 'pre') continue;
     const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
     if (stt.state === 'post') sumCache[e.id] = sm;
@@ -1270,7 +1287,7 @@ const when = s => new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short
 const rng = w => w.start.slice(5,7) === w.end.slice(5,7) ? `${fd(w.start)}–${dd(w.end)}` : `${fd(w.start)} – ${fd(w.end)}`;
 
 // ---- Matchups ----
-let openMu = null, dView = 'cat';      // dView: 'cat' | 'A' | 'Z'
+let openMu = null, dView = 'cat', openP = '';   // openP: player whose detail line is open in the player table      // dView: 'cat' | 'A' | 'Z'
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>';
 const pct = (m, a, d = 3) => a ? (m / a).toFixed(d).replace(/^0/, '') : '–';
 const fv2 = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(2).replace(/^0/, '') : '–') : String(Math.round(v));
@@ -1308,15 +1325,14 @@ function muView(w, me){
   const list = ps.map(([a,b]) => { const s = by[a].actual.score.split('-').map(Number), open = openMu === a;
     const sc = `<b class="${s[0]>s[1]?'w':''}">${s[0]}</b><i>–</i><b class="${s[1]>s[0]?'w':''}">${s[1]}</b>`;
     if (!open) return `<div class="mi${a===me?' mine':''}"><button class="mr" data-m="${esc(a)}">
-        <span class="mt"><b>${SN(a)}</b><small>${sub(a)}</small></span><span class="ms">${sc}</span>
-        <span class="mt r"><b>${SN(b)}</b><small>${sub(b)}</small></span>${CHEV}</button></div>`;
+        <span class="mt"><b>${SN(a)}</b><small>${sub(a)}</small></span><span class="msw"><span class="ms">${sc}</span>${CHEV}</span>
+        <span class="mt r"><b>${SN(b)}</b><small>${sub(b)}</small></span></button></div>`;
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
     const tabBtn = (k, inner, cls) => `<button class="ft ${cls}${dView===k?' on':''}" data-v="${k}">${inner}</button>`;
     return `<div class="mi open${a===me?' mine':''}"><div class="mh">
         ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
-        ${tabBtn('cat', `<span class="ms">${sc}</span>`, 'mc')}
-        ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}
-        <button class="cl" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>
+        ${tabBtn('cat', `<span class="msw"><span class="ms">${sc}</span><span class="cl2" data-m="${esc(a)}" role="button" aria-label="Close">${CHEV}</span></span>`, 'mc')}
+        ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}</div>
       ${detail(w, by[a], by[b])}</div>`; }).join('');
   return `<div class="card ml">${list}</div>`;
 }
@@ -1340,6 +1356,23 @@ function clockTxt(t){
   let m = t.match(/^([\d:.]+)\s*-\s*(\S+)/); if (m) return `${q(m[2])} ${m[1]}`;
   m = t.match(/^End of (\S+)/i); if (m) return `End ${q(m[1])}`;
   return /half/i.test(t) ? 'Half' : t;
+}
+// tap a player: one line under him with the game (score, clock) and his minutes / shooting
+function pDetail(s, l, today, g, left){
+  const sh = (m, a) => `${m}/${a}`, mins = l ? Math.round(l.min) : 0;
+  let top, bot;
+  if (today) {
+    if (!g) { top = `<span>No game today</span>`; bot = ''; }
+    else { const t = (D.nbaTeam || {})[s.player] || s.nba, o = g.teams.find(x => x !== t) || '', sc = g.score || {};
+      const st = g.state === 'in' ? `<em class="lvc">${esc(g.detail)}</em>` : `<em>${esc(g.detail || 'Final')}</em>`;
+      top = g.state === 'pre' ? `<span><b>${esc(t)}</b> vs ${esc(o)}</span>${st}`
+        : `<span><b>${esc(t)} ${sc[t] ?? ''}</b> – ${sc[o] ?? ''} ${esc(o)}</span>${st}`;
+      bot = g.state === 'pre' ? '<span>Not started</span>' : l ? `<span>${mins} min</span><span>FG ${sh(l.fgm, l.fga)}</span><span>FT ${sh(l.ftm, l.fta)}</span><span>3PT ${l.tpm}</span><span>TO ${l.tov}</span>`
+        : '<span>Did not play</span>'; } }
+  else { const gp = l ? l.gp : 0;
+    top = `<span><b>This week</b> · ${gp}${left ? '/' + (gp + left) : ''} GP</span>${gp ? `<em>${Math.round(mins / gp)} min avg</em>` : ''}`;
+    bot = l ? `<span>${mins} min</span><span>FG ${sh(l.fgm, l.fga)}</span><span>FT ${sh(l.ftm, l.fta)}</span><span>3PT ${l.tpm}</span><span>TO ${l.tov}</span>` : '<span>No games yet</span>'; }
+  return `<tr class="xd"><td colspan="11"><div class="xg"><div class="x1">${top}</div>${bot ? `<div class="x2">${bot}</div>` : ''}</div></td></tr>`;
 }
 function ptable(w, team){
   const ros = roster(w, team).filter(s => s.starter), isCur = w === CUR && LIVEOK;
@@ -1365,8 +1398,8 @@ function ptable(w, team){
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;   // live game: not counted as played yet, GP shown green
       sub = `${esc(s.nba)} · ${lv ? `<em class="in">${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
-    const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
-    return `<tr class="${l ? '' : 'dnp'}${gs}">${nameCell(s, sub)}${row}</tr>`; }).join('');
+    const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '', op = openP === s.player;
+    return `<tr class="${l ? '' : 'dnp'}${gs}${op ? ' xo' : ''}" data-pl="${esc(s.player)}">${nameCell(s, sub)}${row}</tr>${op ? pDetail(s, l, today, gameOf(s), L) : ''}`; }).join('');
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
@@ -1470,7 +1503,7 @@ function haramMine(w, me){
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
   return `<div class="card hero"><div class="mr hvs" title="Average score if you played all ${N} teams">
         <span class="mt hme"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
-        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span><span class="gh"></span></div>
+        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
       <div class="hsec m-only">Teams beaten per category <span>of ${N}</span></div><div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
@@ -1582,7 +1615,7 @@ function fitNames(){ document.querySelectorAll('.ptb td.n b span[data-s]').forEa
 window.fitNames = fitNames;
 function bind(){ fitNames();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
-  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const a = b.dataset.m, closing = openMu === a;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (closing) { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);   // plain close
       if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); return; }
     openMu = a; dView = 'cat'; paint(); toOpen(); });
@@ -1596,6 +1629,7 @@ function bind(){ fitNames();
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
+  document.querySelectorAll('.ptb tr[data-pl]').forEach(tr => tr.onclick = () => keep(() => { openP = openP === tr.dataset.pl ? '' : tr.dataset.pl; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
