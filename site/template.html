@@ -34,13 +34,13 @@
   --bg:#f2f0eb; --card:#ffffff; --ink:#15171d; --muted:#737885; --line:#ebe7df; --soft:#f7f5f1;
   --brand:#0f1b33; --brand-ink:#f3f1ec; --acc:#ff6a2b;
   --g:#178a4a; --gbg:#ddf2e5; --gs:#2fa865; --m:#c8341f; --mbg:#fbe3de; --ms:#e0533c; --b:#8a8f99; --bbg:#e9e6df;
-  --hi:#e9f0fc; --you:#3a6fd8; --live:#22a95b; --shadow:0 1px 2px rgba(20,22,28,.04),0 6px 20px rgba(20,22,28,.05);
+  --hi:#eef0f4; --you:#1b2740; --live:#22a95b; --shadow:0 1px 2px rgba(20,22,28,.04),0 6px 20px rgba(20,22,28,.05);
 }
 :root[data-theme="dark"]{
   --bg:#0b0f17; --card:#131924; --ink:#eef0f4; --muted:#8f98a7; --line:#212938; --soft:#0f141e;
   --brand:#0d1830; --brand-ink:#eef0f4; --acc:#ff7a3d;
   --g:#62d394; --gbg:#11301f; --gs:#35b56f; --m:#ff8b7b; --mbg:#3a1611; --ms:#df5843; --b:#8f98a7; --bbg:#222a38;
-  --hi:#16213a; --you:#6f9cff; --live:#3ddc84; --shadow:none;
+  --hi:#1a2130; --you:#c3cbd9; --live:#3ddc84; --shadow:none;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -908,6 +908,21 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* calmer standings: you = blue edge only, playoff line neutral */
 .stand tr.me td,.lgt.heat tr.me td.rk,.lgt.heat tr.me td.t,.lgt.heat tr.me td.mu{background:transparent !important}
 .stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--ink) 45%,transparent) !important}
+/* Standings rank/team columns sit exactly where Team Stats has them */
+.stand table{table-layout:fixed;width:100%}
+.stand th.rk,.stand td.rk{width:22px !important;padding-left:6px !important;padding-right:0 !important;text-align:left !important}
+.stand th:nth-child(2),.stand td.t{width:auto;padding-left:4px !important;text-align:left !important}
+.stand th:not(.rk):not(:nth-child(2)),.stand td:not(.rk):not(.t){width:56px}
+.stand td.t i.mv{font-style:normal;font:700 9px Inter,sans-serif;margin-left:6px;vertical-align:1px}
+.lgt.heat col.c-rk{width:22px !important}
+.lgt.heat td.rk,.lgt.heat th.rk{text-align:left !important;padding-left:6px !important;padding-right:0 !important}
+.lgt.heat th.t,.lgt.heat td.t{padding-left:4px !important}
+.stand table thead tr,.lgt.heat thead tr{height:40px} .stand table tbody tr,.lgt.heat tbody tr{height:30px}
+.stand table thead th,.lgt.heat thead th{height:40px !important;max-height:40px;line-height:1 !important}
+.stand table tbody td,.lgt.heat tbody td{height:30px !important;max-height:30px;line-height:1.1 !important;box-sizing:border-box}
+.stand table,.lgt.heat{border-collapse:collapse !important;border-spacing:0 !important}
+.lgt.heat th.rk span,.stand th.rk{letter-spacing:0}
+.stand td.t{font-size:13px !important}
 </style>
 </head>
 <body>
@@ -1347,7 +1362,7 @@ function tableView(me){
   const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (a[sortK] - b[sortK]) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
-      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}${mv}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}</td>
+      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
         <td class="pt2">${f1(s.pts)}</td><td class="bsc">${f1(s.base)}</td><td class="wkc">${f1(s.wk)}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}">${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></th>`;
   return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
