@@ -1028,6 +1028,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* roster slot first, like Yahoo */
 .mi.open .ptb thead th.rp,.mi.open .ptb th.rp,.mi.open .ptb td.rp,.ptb th.rp,.ptb td.rp{width:26px !important;padding:0 0 0 8px !important;text-align:left !important;font:700 10px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.02em}
 .mi.open .ptb th.n,.mi.open .ptb td.n{padding-left:4px !important}
+.mi.open .ptb thead th.rp{overflow:visible !important;white-space:nowrap;position:relative;z-index:1;padding-left:6px !important}
 </style>
 </head>
 <body>
@@ -1345,7 +1346,7 @@ function ptable(w, team){
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
-  const head = `<thead><tr><th class="rp"></th><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
+  const head = `<thead><tr><th class="rp">${sw}</th><th class="n"></th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
@@ -1418,7 +1419,7 @@ function haramLeague(w, me){
   return `<div class="card stand hl"><table><thead><tr><th class="rk">#</th>${th('team','Team')}<th>Score</th>${th('act','Got')}${th('exp','Fair')}${th('har','Haram')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 function haramView(w, me){ return haramMine(w, me); }
-let hSort = st.get('hsort') === 'res' ? 'res' : 'rk';   // haram grid: league order (default) or result vs you
+let hSort = st.get('hsort2') === 'rk' ? 'rk' : 'res';   // haram grid: result vs you, best first (default) or league order
 function haramMine(w, me){
   if (!me) return '<div class="card empty">Pick your team at the top.</div>';
   const rows = rowsOf(w), r = rows.find(x => x.team === me);
@@ -1564,7 +1565,7 @@ function bind(){
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
-  document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
+  document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
