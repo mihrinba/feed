@@ -34,13 +34,13 @@
   --bg:#f2f0eb; --card:#ffffff; --ink:#15171d; --muted:#737885; --line:#ebe7df; --soft:#f7f5f1;
   --brand:#0f1b33; --brand-ink:#f3f1ec; --acc:#ff6a2b;
   --g:#178a4a; --gbg:#ddf2e5; --gs:#2fa865; --m:#c8341f; --mbg:#fbe3de; --ms:#e0533c; --b:#8a8f99; --bbg:#e9e6df;
-  --hi:#fff3ea; --live:#22a95b; --shadow:0 1px 2px rgba(20,22,28,.04),0 6px 20px rgba(20,22,28,.05);
+  --hi:#e9f0fc; --you:#3a6fd8; --live:#22a95b; --shadow:0 1px 2px rgba(20,22,28,.04),0 6px 20px rgba(20,22,28,.05);
 }
 :root[data-theme="dark"]{
   --bg:#0b0f17; --card:#131924; --ink:#eef0f4; --muted:#8f98a7; --line:#212938; --soft:#0f141e;
   --brand:#0d1830; --brand-ink:#eef0f4; --acc:#ff7a3d;
   --g:#62d394; --gbg:#11301f; --gs:#35b56f; --m:#ff8b7b; --mbg:#3a1611; --ms:#df5843; --b:#8f98a7; --bbg:#222a38;
-  --hi:#24190f; --live:#3ddc84; --shadow:none;
+  --hi:#16213a; --you:#6f9cff; --live:#3ddc84; --shadow:none;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -468,7 +468,7 @@ table.dbg{font-size:12px} table.dbg td{text-align:left !important;white-space:no
 .lgt.heat th,.lgt.heat td{padding:6px 2px;border:0;text-align:center}
 .lgt.heat th.t,.lgt.heat td.t{text-align:left;padding-left:10px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:static;background:transparent}
 .lgt.heat td:last-child,.lgt.heat th:last-child{padding-right:6px}
-.lgt.heat tr.me td.t{box-shadow:inset 3px 0 0 var(--acc);font-weight:800} .lgt.heat tr.me td{background:transparent}
+.lgt.heat tr.me td.t{box-shadow:inset 3px 0 0 var(--you);font-weight:800} .lgt.heat tr.me td{background:transparent}
 .lgt.heat td.hg1{background:color-mix(in srgb,var(--gs) 58%,var(--card));font-weight:800}
 .lgt.heat td.hg2{background:color-mix(in srgb,var(--gs) 34%,var(--card));font-weight:700}
 .lgt.heat td.hg3{background:color-mix(in srgb,var(--gs) 16%,var(--card))}
@@ -808,7 +808,7 @@ header{position:static}
 .hmode button[aria-pressed="true"]{box-shadow:none !important;background:#f3f1ec !important;color:#0f1b33 !important;opacity:1}
 /* my matchup: orange edge drawn above the tables so it never breaks */
 .mi.mine,.mi.open.mine{box-shadow:none !important;position:relative}
-.mi.mine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);z-index:3;pointer-events:none}
+.mi.mine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--you);z-index:3;pointer-events:none}
 /* today's stats: no green wash */
 .ptb.td tbody td,.ptb.td tr.tot td,.ptb.td tr.tot td.n{background:transparent !important}
 /* close buttons: same round button top and bottom, bottom one right under the top one */
@@ -823,7 +823,11 @@ header{position:static}
 th.sv .mini{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
 th.sv .mini button{border:0;background:transparent;font:800 9.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:3px 6px;border-radius:5px;cursor:pointer}
 th.sv .mini button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-th.sv{padding-right:2px !important;white-space:nowrap} th.sv .mini button{padding:3px 4px !important;font-size:9px !important;letter-spacing:.02em !important}
+th.sv{padding-right:7px !important;white-space:nowrap} th.sv .mini button{padding:3px 4px !important;font-size:9px !important;letter-spacing:.02em !important}
+.cmp{max-width:none !important;margin:2px 0 4px !important}
+.cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 28px !important;column-gap:10px;padding:0 12px 0 14px}
+.cr::after{content:""}
+.cr .tug{width:56px !important;height:4px !important} .cr .tug b{height:4px !important}
 </style>
 </head>
 <body>
@@ -876,7 +880,7 @@ const HELP = {
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
- sstat: `<h3>Team Stats</h3><p><b>Avg</b>: each team's average week. Counting stats are divided by weeks played; the live week counts by games done (12 of 30 GP = 0.4 week). FG and FT are season percentages. <b>Total</b>: plain season totals. Tap a header to sort.</p>`,
+ sstat: `<h3>Team Stats</h3><p><b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>All</b> = the sum, same as Total in Standings. Tap a header to sort.</p>`,
  stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings.</p>`,
  haram: `<h3>Haram</h3>
   <p><b>Big score</b>: your average result if you'd played all ${N} teams this week. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost).</p>`,
@@ -1093,7 +1097,7 @@ function detail(w, A, B){
   if (dView === 'cat') {
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
       // bar: how big the lead is (percentages: .05 = full; counts: 40% of the bigger value = full)
-      const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'T' ? 0 : Math.round(Math.min(1, m) * 17) + 2;
+      const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
       const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}" style="width:${wd}px"></b>` : ''}</span>`;
       return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?'w':''}">${fv(c.key, b)}</span></div>`; }).join('');
     return `<div class="md"><div class="cmp">${cr}</div></div>`;
@@ -1137,7 +1141,7 @@ function ptable(w, team){
 
 // ---- Stats: every team, sortable by any column ----
 let sK = 'pts', sD = -1;
-let sAvg = st.get('savg') !== 'tot';   // season Team Stats: per-week average (default) or totals
+let sPts = st.get('savg') === 'pts';   // season Team Stats: stat totals (default) or category points won in real matchups
 // season totals through week w: Yahoo's counting stats + GP; FG/FT from summed makes/attempts (ESPN box, matches Yahoo)
 function seasonRows(w){
   const acc = {};
@@ -1153,25 +1157,35 @@ function seasonRows(w){
       // weeks played: a finished week = 1, the live week counts by games done (12 of 30 GP = 0.4)
       const g = c.gp || 0, lft = x.final ? 0 : teamLeft(x, r.team); a.wk = (a.wk || 0) + (g + lft ? g / (g + lft) : 0); }); });
   return Object.entries(acc).map(([team, t]) => { const vals = Object.fromEntries(D.cats.map(c => [c.key, val(t, c.key)]));
-    const k = sAvg && t.wk > 0 ? 1 / t.wk : 1;
+    const k = 1;
     if (k !== 1) D.cats.forEach(c => { if (c.key !== 'fg' && c.key !== 'ft') vals[c.key] *= k; });
     return {team, gp: Math.round(t.gp * k), vals}; });
 }
+// season category points: for every week, the real matchup's result per category (win 1, tie ½)
+function seasonPts(w){
+  const acc = {};
+  W.filter(x => x.week <= w.week).forEach(x => rowsOf(x).forEach(r => { const a = acc[r.team] = acc[r.team] || Object.fromEntries(D.cats.map(c => [c.key, 0]));
+    if (!r.actual) return; const o = (r.vs[r.actual.opp] || [])[3] || [];
+    D.cats.forEach((c,i) => a[c.key] += o[i] === 'G' ? 1 : o[i] === 'B' ? .5 : 0); }));
+  return Object.entries(acc).map(([team, v]) => ({team, gp: D.cats.reduce((n,c) => n + v[c.key], 0), vals: v}));
+}
 function statView(w, me, season){
-  const rows = season ? seasonRows(w) : rowsOf(w);
+  const pts = season && sPts;
+  const rows = pts ? seasonPts(w) : season ? seasonRows(w) : rowsOf(w);
+  const dir = c => pts ? 1 : c.dir;
   const v = (r,k) => k === 'gp' ? r.gp : r.vals[k];
   // rank in each category (ties share): top 3 green, bottom 3 red, darker = more extreme
-  const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => c.dir * r.vals[c.key]);
-    rows.forEach(r => { const x = c.dir * r.vals[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length;
+  const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]);
+    rows.forEach(r => { const x = dir(c) * r.vals[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length;
       const n = rows.length, t = n > 1 ? ((top - 1) + (n - bot)) / 2 / (n - 1) : .5;          // 0 = best … 1 = worst (ties averaged)
       const d = Math.abs(t - .5) * 2, a = Math.round(Math.pow(d, 1.3) * 46);
       shade[r.team + c.key] = a < 4 ? '' : `background:color-mix(in srgb,var(${t < .5 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))`; }); });
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
-  const kf = (k, x) => season && !sAvg && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
+  const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="t">${SN(r.team)}</td><td class="mu">${kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
-  const sw = [['avg','Avg'],['tot','Tot']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='avg')===sAvg}">${l}</button>`).join('');
-  return `<div class="card lg"><table class="lgt heat${season && !sAvg ? ' tot' : ''}"><thead><tr>${season ? `<th class="t sv"><span class="mini">${sw}</span></th>` : th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
+  return `<div class="card lg"><table class="lgt heat${season && !pts ? ' tot' : ''}"><thead><tr>${season ? `<th class="t sv"><span class="mini">${sw}</span></th>` : th('team','Team','t')}${th('gp', pts ? 'All' : 'GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -1308,7 +1322,7 @@ function bind(){
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { dView = b.dataset.v; paint(); toOpen(); });
   document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setTimeout(toOpen, 0)));
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
-  document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sAvg = b.dataset.sa === 'avg'; st.set('savg', sAvg ? 'avg' : 'tot'); paint(); });
+  document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); sK = sPts ? 'gp' : 'pts'; sD = -1; paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
     if (hK === k) hD = -hD; else { hK = k; hD = k === 'team' ? 1 : -1; } paint(); });
