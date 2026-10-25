@@ -1044,11 +1044,14 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* the page is read, not copied: no accidental text selection (inputs still work) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input,select,textarea{-webkit-user-select:text;user-select:text}
 /* week/team stats: a small gutter right of the table; my box reaches into it, so TO is not glued to the box edge */
-.card.lg .lgt.heat{width:calc(100% - 8px) !important}
-.lgt.heat tr.me td:first-child::before{right:-8px !important}
-.lgt.heat tr.me{clip-path:inset(0 -8px 0 0 round 7px) !important}
+.card.lg .lgt.heat{width:calc(100% - 4px) !important}
+.lgt.heat tr.me td:first-child::before{right:-4px !important}
+.lgt.heat tr.me{clip-path:inset(0 -4px 0 0 round 7px) !important}
 .ptb small em.in{margin:0 !important;padding:0 !important}
 .lgt.heat td.tot{font-weight:700 !important;color:var(--ink) !important}
+/* haram header = matchup header: same grid (incl. the empty chevron slot), padding, fonts and height */
+.hero .mr.hvs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px !important;padding:10px 12px 10px 14px !important}
+.hero .mr.hvs .ms b{font-weight:800}
 </style>
 </head>
 <body>
@@ -1467,7 +1470,7 @@ function haramMine(w, me){
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
   return `<div class="card hero"><div class="mr hvs" title="Average score if you played all ${N} teams">
         <span class="mt hme"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
-        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
+        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span><span class="gh"></span></div>
       <div class="hsec m-only">Teams beaten per category <span>of ${N}</span></div><div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
