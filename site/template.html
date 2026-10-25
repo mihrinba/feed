@@ -864,14 +864,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hero .bar .t{height:34px !important;border-radius:8px !important}
 .hero .list.joined{margin-top:4px !important}
 .hero .opp{padding-left:16px !important;padding-right:14px !important}
-.hero .opp .c{border-radius:5px !important}
-.hero .opp .c.G{background:color-mix(in srgb,var(--gs) 62%,var(--card)) !important}
-.hero .opp .c.M{background:color-mix(in srgb,var(--ms) 62%,var(--card)) !important}
 .hero .opp.is-real{background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important;box-shadow:inset 3px 0 0 var(--ink) !important}
 .hero .opp.oh .k,.hero .opp.oh .hs,.hero .opp.oh small{font-size:9px !important}
 .hero .list.joined{margin-left:0 !important;margin-right:0 !important;border-top:0 !important}
 .hero .opp.oh{padding-top:2px !important}
-@media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,17px) 34px !important;column-gap:2px !important} }
+@media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,18px) 30px !important;column-gap:2px !important} }
 @media (max-width:699px){ .hero .opp .nm>span{font-size:13px !important;letter-spacing:-.01em} .hero .opp .hrk{width:14px !important} }
 /* Week Stats and Team Stats: one table look, no jump when switching */
 .lgt.heat thead th{height:40px;vertical-align:middle;box-sizing:border-box}
@@ -902,9 +899,6 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.heat th{position:relative;white-space:nowrap} .lgt.heat th.so i{position:absolute;top:50%;transform:translateY(-50%);margin-left:2px;font-size:8px}
 .lgt.heat tr.me td.rk,.lgt.heat tr.me td.t,.lgt.heat tr.me td.mu{background:var(--hi) !important}
 .stand tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you)}
-/* haram board: same 2px gap across and down */
-.hero .opp:not(.oh){padding-top:1px !important;padding-bottom:1px !important}
-.hero .opp .c{height:24px !important;border-radius:4px !important}
 /* calmer standings: you = blue edge only, playoff line neutral */
 .stand tr.me td,.lgt.heat tr.me td.rk,.lgt.heat tr.me td.t,.lgt.heat tr.me td.mu{background:transparent !important}
 .stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--ink) 45%,transparent) !important}
@@ -923,6 +917,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand table,.lgt.heat{border-collapse:collapse !important;border-spacing:0 !important}
 .lgt.heat th.rk span,.stand th.rk{letter-spacing:0}
 .stand td.t{font-size:13px !important}
+/* haram board: crisp equal squares, like before */
+.hero .opp .c{width:18px !important;height:18px !important;border-radius:3px !important}
+.hero .opp:not(.oh){padding-top:3px !important;padding-bottom:3px !important}
+@media (max-width:699px){ .hero .opp .nm>span{font-size:12.5px !important} .hero .opp .sc{font-size:14px !important} .hero .opp{padding-right:10px !important} }
 </style>
 </head>
 <body>
