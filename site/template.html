@@ -1336,7 +1336,7 @@ function haramMine(w, me){
 }
 
 // ---- Standings through the selected week (the live week counts as if it ended now) ----
-let sortK = 'pts', sortD = -1;
+let sortK = 'rank', sortD = -1;   // standings open in league order
 function standAt(w, weekOnly){
   const upto = weekOnly ? [w] : W.filter(x => x.week <= w.week);
   const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0});
@@ -1355,7 +1355,7 @@ function tableView(me){
   const w = W.at(-1), multi = W.length > 1, S = standAt(w, false);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const cols = [['pts','Total'], ['base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev'], ['wk', `W${w.week}`], ['pdiff','Haram']];
-  if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'pts'; sortD = -1; }
+  if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'rank'; sortD = -1; }
   S.forEach(s => s.base = s.pts - s.wk);
   const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (a[sortK] - b[sortK]) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
@@ -1394,12 +1394,12 @@ function strip(){
   $('#nav').innerHTML = `<div class="nv1 modes c3">${wk ? weekCell : seasonTitle}</div>
     <div class="nv2">${tabs.map(([k,l]) => `<button data-tab="${k}" aria-pressed="${cur_===k}">${l}</button>`).join('')}</div>`;
   document.querySelectorAll('#hmode [data-hm]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hm === mode);
-    b.onclick = () => { mode = b.dataset.hm; st.set('mode', mode); render(); }; });
+    b.onclick = () => { mode = b.dataset.hm; st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }; });
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(W[i + +b.dataset.step].week));
   document.querySelectorAll('#nav [data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; st.set('mode', mode); render(); });
-  document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { if (wk) { tab = b.dataset.tab; st.set('tab', tab); } else { stab = b.dataset.tab; st.set('stab', stab); } render(); });
+  document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { if (wk) { tab = b.dataset.tab; st.set('tab', tab); } else { stab = b.dataset.tab; st.set('stab', stab); } sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
 }
 
 const WIDE = matchMedia('(min-width:1080px)');
