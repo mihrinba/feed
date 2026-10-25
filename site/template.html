@@ -1039,6 +1039,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand tr.me td{position:static}
 .stand td.rk,.lgt.heat td.rk{padding-left:9px !important;padding-right:0 !important}
 .stand th.rk,.lgt.heat th.rk{padding-left:9px !important} .stand th.rk.so i{margin-left:-1px !important}
+/* today: players without a game fade; a game later today shows its tip-off time in green */
+.ptb tr.ng td.n b,.ptb tr.ng td.rp,.ptb tr.ng td.n small{opacity:.45}
+.ptb small em.pre{color:var(--live);font-weight:800;font-style:normal}
 </style>
 </head>
 <body>
@@ -1347,11 +1350,12 @@ function ptable(w, team){
     left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
     if (today) { const g = gameOf(s);
-      sub = `${esc(s.nba)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // today: only the game status, so it always fits
+      sub = `${esc(s.nba)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : g.state === 'pre' ? `<em class="pre">${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // today: only the game status, so it always fits
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0; sub = `${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
-    return `<tr class="${l ? '' : 'dnp'}">${nameCell(s, sub)}${row}</tr>`; }).join('');
+    const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
+    return `<tr class="${l ? '' : 'dnp'}${gs}">${nameCell(s, sub)}${row}</tr>`; }).join('');
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
