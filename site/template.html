@@ -926,6 +926,21 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hero .opp:not(.oh) .nm small{line-height:18px !important}
 .hero .opp:not(.oh){border-bottom:0 !important;border-top:0 !important}
 .hero .opp:not(.oh) .nm{height:18px;display:flex;align-items:center;overflow:hidden}
+/* haram board: names get the room GP used to take; quieter header */
+@media (max-width:699px){ .hero .opp .nm>span{font-size:13.5px !important} }
+.hero .opp.oh .k{font-size:8.5px !important;font-weight:700 !important;letter-spacing:0 !important;opacity:.85}
+.hero .opp.oh .hs,.hero .opp.oh .hsr .hs{font-size:9px !important;font-weight:700 !important;letter-spacing:.04em !important}
+.hero .opp .hrk{width:18px !important}
+/* sort arrows: same place in every table */
+.stand th.so i,.lgt.heat th.so i{position:absolute !important;left:100%;top:50% !important;transform:translateY(-50%);margin-left:3px !important;font-size:8px !important;line-height:1}
+.stand th.so,.lgt.heat th.so{position:relative}
+.stand th.so>span,.lgt.heat th.so>span{position:relative}
+.stand table thead th,.lgt.heat thead th{font-size:9.5px !important;letter-spacing:.03em !important}
+.stand th.so>span,.lgt.heat th.so>span{display:inline-block !important;line-height:9.5px !important}
+.lgt.heat th.rk,.stand th.rk{padding-left:6px !important;padding-right:0 !important}
+.lgt.heat thead th.rk{padding-left:6px !important;text-align:left !important}
+.stand th.so i,.lgt.heat th.so i{display:block !important;line-height:8px !important;height:8px;font-style:normal}
+.hero .opp.oh .nm>span>.hs:first-child{display:inline-block;width:18px;white-space:nowrap} .hero .opp.oh .hs.ht{margin-left:0 !important}
 </style>
 </head>
 <body>
@@ -981,7 +996,7 @@ const HELP = {
  sstat: `<h3>Team Stats</h3><p><b>Totals / Points</b> (top right). <b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
  stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings.</p>`,
  haram: `<h3>Haram</h3>
-  <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
+  <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank (games played are in Week Stats). Tap # or W–L to sort.</p>`,
  table: `<h3>Standings</h3>
   <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The darker line under 8th marks the playoff spots. Tap # to sort by rank.</p>`
 };
@@ -1321,9 +1336,9 @@ function haramMine(w, me){
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
   const opps = teams.filter(t => t !== me).sort(hSort === 'res' ? byRes : (x,y) => rk[x] - rk[y]);
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
-  const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span><small>GP</small></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
+  const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
-    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span><small>${gp[o]}</small></div>
+    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
@@ -1367,7 +1382,7 @@ function tableView(me){
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
         <td class="pt2">${f1(s.pts)}</td><td class="bsc">${f1(s.base)}</td><td class="wkc">${f1(s.wk)}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
-  const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}">${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></th>`;
+  const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
