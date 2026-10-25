@@ -1466,9 +1466,12 @@ function bind(){
       if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); return; }
     openMu = a; dView = 'cat'; paint(); toOpen(); });
   // switching team / categories / today inside an open matchup keeps the page where it is
-  const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
+  // keep the page where it is; only if the open card no longer fits below, scroll up just enough (never past its top)
+  const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y);
+    const el = document.querySelector('.mi.open'); if (!el) return; const r = el.getBoundingClientRect();
+    const need = Math.min(r.top - 8, r.bottom - innerHeight + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => keep(() => { dView = b.dataset.v; paint(); }));
-  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const y = window.scrollY; pScope = b.dataset.p; paint(); window.scrollTo(0, y); });
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
