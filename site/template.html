@@ -781,6 +781,7 @@ header{position:static}
 .clb{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px;gap:10px;padding:4px 12px 12px 14px !important;background:transparent !important;border-top:0 !important}
 .clb .chev{grid-column:2;justify-self:center;box-sizing:content-box;width:16px !important;height:16px !important;padding:7px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted) !important;opacity:1 !important}
 .clb:hover .chev{color:var(--ink) !important;border-color:var(--muted)}
+.psw.sav{margin:10px 12px 6px}
 </style>
 </head>
 <body>
@@ -833,7 +834,7 @@ const HELP = {
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
- sstat: `<h3>Team Stats</h3><p>Season totals for every team, week 1 up to now (the live week included). Tap a header to sort.</p>`,
+ sstat: `<h3>Team Stats</h3><p><b>Per Week</b>: each team's average week. Counting stats are divided by weeks played; the live week counts by games done (12 of 30 GP = 0.4 week). FG and FT are season percentages. <b>Total</b>: plain season totals. Tap a header to sort.</p>`,
  stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. From week 2, the <b>Season</b> button next to the week shows totals from week 1 up to the selected week. Tap a header to sort. Colors: green = better, red = worse (can be turned off in settings).</p>`,
  haram: `<h3>Haram</h3>
   <p>Tap a team to open its "vs everyone" grid under its row.</p>
@@ -1093,6 +1094,7 @@ function ptable(w, team){
 
 // ---- Stats: every team, sortable by any column ----
 let sK = 'pts', sD = -1;
+let sAvg = st.get('savg') !== 'tot';   // season Team Stats: per-week average (default) or totals
 // season totals through week w: Yahoo's counting stats + GP; FG/FT from summed makes/attempts (ESPN box, matches Yahoo)
 function seasonRows(w){
   const acc = {};
@@ -1104,8 +1106,13 @@ function seasonRows(w){
         if (L && L.total) st.forEach(s => { const l = L.total[s.player]; if (l) ['fgm','fga','ftm','fta'].forEach(k => m[k] += l[k]); });
         if (!m.fga) { m.fga = 10 * r.gp; m.fgm = r.vals.fg * m.fga; } if (!m.fta) { m.fta = 4 * r.gp; m.ftm = r.vals.ft * m.fta; }
         Object.assign(c, m); }
-      a.gp += c.gp || 0; KEYS.forEach(k => a[k] += c[k] || 0); }); });
-  return Object.entries(acc).map(([team, t]) => ({team, gp: t.gp, vals: Object.fromEntries(D.cats.map(c => [c.key, val(t, c.key)]))}));
+      a.gp += c.gp || 0; KEYS.forEach(k => a[k] += c[k] || 0);
+      // weeks played: a finished week = 1, the live week counts by games done (12 of 30 GP = 0.4)
+      const g = c.gp || 0, lft = x.final ? 0 : teamLeft(x, r.team); a.wk = (a.wk || 0) + (g + lft ? g / (g + lft) : 0); }); });
+  return Object.entries(acc).map(([team, t]) => { const vals = Object.fromEntries(D.cats.map(c => [c.key, val(t, c.key)]));
+    const k = sAvg && t.wk > 0 ? 1 / t.wk : 1;
+    if (k !== 1) D.cats.forEach(c => { if (c.key !== 'fg' && c.key !== 'ft') vals[c.key] *= k; });
+    return {team, gp: Math.round(t.gp * k), vals}; });
 }
 function statView(w, me, season){
   const rows = season ? seasonRows(w) : rowsOf(w);
@@ -1119,7 +1126,8 @@ function statView(w, me, season){
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="t">${SN(r.team)}</td><td class="mu">${r.gp}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${fv2(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
-  return `<div class="card lg"><table class="lgt heat"><thead><tr>${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const sw = season ? `<div class="psw sav">${[['avg','Per Week'],['tot','Total']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='avg')===sAvg}">${l}</button>`).join('')}</div>` : '';
+  return `<div class="card lg">${sw}<table class="lgt heat"><thead><tr>${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -1254,6 +1262,7 @@ function bind(){
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { dView = b.dataset.v; paint(); toOpen(); });
   document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setTimeout(toOpen, 0)));
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
+  document.querySelectorAll('[data-sa]').forEach(b => b.onclick = () => { sAvg = b.dataset.sa === 'avg'; st.set('savg', sAvg ? 'avg' : 'tot'); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
     if (hK === k) hD = -hD; else { hK = k; hD = k === 'team' ? 1 : -1; } paint(); });
