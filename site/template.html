@@ -987,17 +987,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .ptb td.kp,.ptb th.kp,.ptb td.kt,.ptb th.kt{box-shadow:none !important;background:transparent !important}
 .mi.open .ptb{table-layout:fixed !important}
 .mi.open .ptb th.n,.mi.open .ptb td.n{width:auto !important;max-width:none !important;min-width:0 !important}
-.mi.open .ptb thead th:nth-child(2),.mi.open .ptb thead th:nth-child(3){width:27px !important}
-.mi.open .ptb thead th:nth-child(4){width:31px !important} .mi.open .ptb thead th:nth-child(5){width:32px !important}
-.mi.open .ptb thead th:nth-child(6),.mi.open .ptb thead th:nth-child(7){width:29px !important}
-.mi.open .ptb thead th:nth-child(8){width:24px !important} .mi.open .ptb thead th:nth-child(9){width:28px !important}
-.mi.open .ptb thead th:nth-child(10){width:32px !important}
+.mi.open .ptb thead th:nth-child(3),.mi.open .ptb thead th:nth-child(4){width:25px !important}
+.mi.open .ptb thead th:nth-child(5){width:29px !important} .mi.open .ptb thead th:nth-child(6){width:30px !important}
+.mi.open .ptb thead th:nth-child(7),.mi.open .ptb thead th:nth-child(8){width:27px !important}
+.mi.open .ptb thead th:nth-child(9){width:22px !important} .mi.open .ptb thead th:nth-child(10){width:26px !important}
+.mi.open .ptb thead th:nth-child(11){width:30px !important}
 @media (min-width:700px){.mi.open .ptb thead th:not(.n){width:46px !important}}
-@media (max-width:379px){.mi.open .ptb thead th:nth-child(2),.mi.open .ptb thead th:nth-child(3){width:24px !important}
- .mi.open .ptb thead th:nth-child(4){width:27px !important} .mi.open .ptb thead th:nth-child(5){width:29px !important}
- .mi.open .ptb thead th:nth-child(6),.mi.open .ptb thead th:nth-child(7){width:26px !important}
- .mi.open .ptb thead th:nth-child(8){width:21px !important} .mi.open .ptb thead th:nth-child(9){width:25px !important}
- .mi.open .ptb thead th:nth-child(10){width:28px !important}
+@media (max-width:379px){.mi.open .ptb thead th:nth-child(3),.mi.open .ptb thead th:nth-child(4){width:22px !important}
+ .mi.open .ptb thead th:nth-child(5){width:25px !important} .mi.open .ptb thead th:nth-child(6){width:27px !important}
+ .mi.open .ptb thead th:nth-child(7),.mi.open .ptb thead th:nth-child(8){width:24px !important}
+ .mi.open .ptb thead th:nth-child(9){width:19px !important} .mi.open .ptb thead th:nth-child(10){width:23px !important}
+ .mi.open .ptb thead th:nth-child(11){width:26px !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
 .card.lg .tbar,.card.stand .tbar{padding:10px 12px 4px 10px}
 .ptb.td small em.in::before{content:none}
@@ -1018,6 +1018,16 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .join{flex-wrap:nowrap !important;white-space:nowrap;overflow:hidden} .join span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* playoff line stays visible when my (boxed) row is the 8th: draw it on top of the next row */
 .stand tr.pocut.me + tr td{box-shadow:inset 0 3px 0 var(--card),inset 0 5px 0 color-mix(in srgb,var(--g) 70%,transparent) !important;padding-top:5px !important}
+/* haram: taller category bars; the real opponent's row stands out */
+.hero .bar .t{height:46px !important}
+.hero .opp.is-real{background:color-mix(in srgb,var(--ink) 6%,var(--card)) !important;box-shadow:inset 0 0 0 2px var(--you) !important;border-radius:7px;padding-top:4px !important;padding-bottom:4px !important}
+.hero .opp.is-real .nm>span{font-size:15px !important}
+.hero .opp.is-real .nm>span{font-weight:800 !important}
+.hero .opp.is-real .flag{color:var(--ink) !important;font-weight:800;opacity:.8}
+.hero .opp.is-real .sc{font-size:17px !important;font-weight:700 !important}
+/* roster slot first, like Yahoo */
+.mi.open .ptb thead th.rp,.mi.open .ptb th.rp,.mi.open .ptb td.rp,.ptb th.rp,.ptb td.rp{width:26px !important;padding:0 0 0 8px !important;text-align:left !important;font:700 10px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.02em}
+.mi.open .ptb th.n,.mi.open .ptb td.n{padding-left:4px !important}
 </style>
 </head>
 <body>
@@ -1318,7 +1328,7 @@ function ptable(w, team){
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td><td class="sh kp kp2">${p2(l.ftm, l.fta)}</td><td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
-  const nameCell = (s, sub) => `<td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span>${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
+  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span>${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td><td class="sh kp kp2">–</td>' + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
@@ -1329,13 +1339,13 @@ function ptable(w, team){
       sub = `${esc(s.nba)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // today: only the game status, so it always fits
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
-    else { const g = l ? l.gp : 0; sub = `${esc(s.pos)} · ${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
+    else { const g = l ? l.gp : 0; sub = `${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     return `<tr class="${l ? '' : 'dnp'}">${nameCell(s, sub)}${row}</tr>`; }).join('');
-  const totr = `<tr class="tot"><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
+  const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
-  const head = `<thead><tr><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
+  const head = `<thead><tr><th class="rp"></th><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
