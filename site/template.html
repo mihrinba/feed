@@ -937,7 +937,7 @@ sel.onchange = () => { st.set('me', sel.value); showMe(); openMu = null; render(
 showMe();
 
 const HELP = {
- mu: `<h3>Matchups</h3><p><b>GP / Haram</b> (top right): the line under each team shows games played, or this week's haram: points got minus the average vs all 13 teams.</p>
+ mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
@@ -1135,13 +1135,9 @@ function pairsOf(rows, me){
     ps.push(r.actual.opp === me ? [r.actual.opp, r.team] : [r.team, r.actual.opp]); });
   return ps.sort((x,y) => (y.includes(me)) - (x.includes(me)));
 }
-function haramOf(rows, r){ if (!r.actual) return null; const [p,,t] = r.actual.score.split('-').map(Number);
-  return p + 0.5 * t - (r.ap.cw + 0.5 * r.ap.ct) / (rows.length - 1); }
-const haramTag = v => v == null ? '' : `<span class="hh ${v > 0.05 ? 'up' : v < -0.05 ? 'dn' : ''}">Haram ${Math.abs(v) < 0.05 ? '0.0' : (v > 0 ? '+' : '−') + n1(Math.abs(v))}</span>`;
-let mHaram = st.get('msub') === 'haram';
 function muView(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
-  const sub = t => mHaram ? haramTag(haramOf(rows, by[t])) : gpTxt(w, t, by[t].gp);
+  const sub = t => gpTxt(w, t, by[t].gp);
   const ps = pairsOf(rows, me);
   if (openMu === null) openMu = ps.length ? ps[0][0] : '';
   const list = ps.map(([a,b]) => { const s = by[a].actual.score.split('-').map(Number), open = openMu === a;
@@ -1157,8 +1153,7 @@ function muView(w, me){
         ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}
         <button class="cl" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>
       ${detail(w, by[a], by[b])}<button class="clb" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>`; }).join('');
-  const tg = `<div class="msw"><span class="mini">${[['gp','GP'],['haram','Haram']].map(([k,l]) => `<button data-ms="${k}" aria-pressed="${(k==='haram')===mHaram}">${l}</button>`).join('')}</span></div>`;
-  return `${tg}<div class="card ml">${list}</div>`;
+  return `<div class="card ml">${list}</div>`;
 }
 function detail(w, A, B){
   if (dView === 'cat') {
@@ -1399,7 +1394,6 @@ function bind(){
   document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setTimeout(toOpen, 0)));
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
-  document.querySelectorAll('[data-ms]').forEach(b => b.onclick = e => { e.stopPropagation(); mHaram = b.dataset.ms === 'haram'; st.set('msub', mHaram ? 'haram' : 'gp'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
