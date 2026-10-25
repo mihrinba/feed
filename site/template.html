@@ -838,6 +838,12 @@ th.sv{padding-right:7px !important;white-space:nowrap} th.sv .mini button{paddin
 :root[data-theme="dark"] .psw button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--card)) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 :root[data-theme="dark"] .psw button[aria-pressed="false"]{color:color-mix(in srgb,var(--muted) 85%,transparent) !important}
 .psw button[aria-pressed="false"] .ld{opacity:.45}
+.msw{display:flex;justify-content:flex-end;margin:0 4px 8px}
+.msw .mini,th.sv .mini{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.msw .mini button{border:0;background:transparent;font:800 9.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border-radius:5px;cursor:pointer}
+.msw .mini button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+:root[data-theme="dark"] .msw .mini button[aria-pressed="true"],:root[data-theme="dark"] th.sv .mini button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--card))}
+.mt small .hh{font-weight:700} .hh.up{color:var(--g)} .hh.dn{color:var(--m)}
 </style>
 </head>
 <body>
@@ -886,7 +892,7 @@ sel.onchange = () => { st.set('me', sel.value); showMe(); openMu = null; render(
 showMe();
 
 const HELP = {
- mu: `<h3>Matchups</h3>
+ mu: `<h3>Matchups</h3><p><b>GP / Haram</b> (top right): the line under each team shows games played, or this week's haram: points got minus the average vs all 13 teams.</p>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
@@ -1084,24 +1090,30 @@ function pairsOf(rows, me){
     ps.push(r.actual.opp === me ? [r.actual.opp, r.team] : [r.team, r.actual.opp]); });
   return ps.sort((x,y) => (y.includes(me)) - (x.includes(me)));
 }
+function haramOf(rows, r){ if (!r.actual) return null; const [p,,t] = r.actual.score.split('-').map(Number);
+  return p + 0.5 * t - (r.ap.cw + 0.5 * r.ap.ct) / (rows.length - 1); }
+const haramTag = v => v == null ? '' : `<span class="hh ${v > 0.05 ? 'up' : v < -0.05 ? 'dn' : ''}">Haram ${Math.abs(v) < 0.05 ? '0.0' : (v > 0 ? '+' : '−') + n1(Math.abs(v))}</span>`;
+let mHaram = st.get('msub') === 'haram';
 function muView(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
+  const sub = t => mHaram ? haramTag(haramOf(rows, by[t])) : gpTxt(w, t, by[t].gp);
   const ps = pairsOf(rows, me);
   if (openMu === null) openMu = ps.length ? ps[0][0] : '';
   const list = ps.map(([a,b]) => { const s = by[a].actual.score.split('-').map(Number), open = openMu === a;
     const sc = `<b class="${s[0]>s[1]?'w':''}">${s[0]}</b><i>–</i><b class="${s[1]>s[0]?'w':''}">${s[1]}</b>`;
     if (!open) return `<div class="mi${a===me?' mine':''}"><button class="mr" data-m="${esc(a)}">
-        <span class="mt"><b>${SN(a)}</b><small>${gpTxt(w, a, by[a].gp)}</small></span><span class="ms">${sc}</span>
-        <span class="mt r"><b>${SN(b)}</b><small>${gpTxt(w, b, by[b].gp)}</small></span>${CHEV}</button></div>`;
+        <span class="mt"><b>${SN(a)}</b><small>${sub(a)}</small></span><span class="ms">${sc}</span>
+        <span class="mt r"><b>${SN(b)}</b><small>${sub(b)}</small></span>${CHEV}</button></div>`;
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
     const tabBtn = (k, inner, cls) => `<button class="ft ${cls}${dView===k?' on':''}" data-v="${k}">${inner}</button>`;
     return `<div class="mi open${a===me?' mine':''}"><div class="mh">
-        ${tabBtn('A', `<b>${SN(a)}</b><small>${gpTxt(w, a, by[a].gp)}</small>`, 'mt')}
+        ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
         ${tabBtn('cat', `<span class="ms">${sc}</span>`, 'mc')}
-        ${tabBtn('Z', `<b>${SN(b)}</b><small>${gpTxt(w, b, by[b].gp)}</small>`, 'mt r')}
+        ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}
         <button class="cl" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>
       ${detail(w, by[a], by[b])}<button class="clb" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>`; }).join('');
-  return `<div class="card ml">${list}</div>`;
+  const tg = `<div class="msw"><span class="mini">${[['gp','GP'],['haram','Haram']].map(([k,l]) => `<button data-ms="${k}" aria-pressed="${(k==='haram')===mHaram}">${l}</button>`).join('')}</span></div>`;
+  return `${tg}<div class="card ml">${list}</div>`;
 }
 function detail(w, A, B){
   if (dView === 'cat') {
@@ -1230,16 +1242,7 @@ function haramMine(w, me){
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
     return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}">${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span><small>${gp[o]}</small></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
-  // card 1: this week's real matchup, like the Matchups card, with the haram under the score
-  let real = '';
-  if (a) { const [p,,t] = a.score.split('-').map(Number), q = a.score.split('-').map(Number)[1], hv = p + 0.5 * t - avA;
-    const sc = `<b class="${p>q?'w':''}">${p}</b><i>–</i><b class="${q>p?'w':''}">${q}</b>`;
-    const hs = Math.abs(hv) < 0.05 ? '0.0' : (hv > 0 ? '+' : '−') + n1(Math.abs(hv));
-    real = `<div class="card ml hreal"><div class="mi mine"><div class="mr">
-      <span class="mt"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span>
-      <span class="hsc"><span class="ms">${sc}</span><small class="hh ${hv > 0.05 ? 'up' : hv < -0.05 ? 'dn' : ''}">Haram ${hs}</small></span>
-      <span class="mt r"><b>${SN(ro)}</b><small>${gpTxt(w, ro, gp[ro])}</small></span><span></span></div></div></div>`; }
-  return `${real}<div class="card hero"><div class="hrow"><div><div class="hname">${SN(me)} <span class="vsa">vs All</span></div>${a ? '' : `<div class="gpb">${gpTxt(w, me, r.gp)}</div>`}</div>
+  return `<div class="card hero"><div class="hrow"><div><div class="hname">${SN(me)} <span class="vsa">vs All</span></div><div class="gpb">${gpTxt(w, me, r.gp)}</div></div>
         <div class="avg" title="Average score if you played all ${N} teams"><span class="a">${n1(avA)}</span><span class="x">–</span><span class="b">${n1(avB)}</span></div></div>
       <div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
       <div class="list m-only joined">${head}${list}</div></div>
@@ -1341,6 +1344,7 @@ function bind(){
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { dView = b.dataset.v; paint(); toOpen(); });
   document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setTimeout(toOpen, 0)));
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
+  document.querySelectorAll('[data-ms]').forEach(b => b.onclick = e => { e.stopPropagation(); mHaram = b.dataset.ms === 'haram'; st.set('msub', mHaram ? 'haram' : 'gp'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); sK = sPts ? 'gp' : 'pts'; sD = -1; paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
