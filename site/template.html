@@ -999,12 +999,16 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
  .mi.open .ptb thead th:nth-child(8){width:21px !important} .mi.open .ptb thead th:nth-child(9){width:25px !important}
  .mi.open .ptb thead th:nth-child(10){width:28px !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
-.card.lg .tbar{padding:10px 12px 4px 10px}
+.card.lg .tbar,.card.stand .tbar{padding:10px 12px 4px 10px}
 .ptb.td small em.in::before{content:none}
 .stand tr.me td,.lgt.heat tr.me td{border-top:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important;border-bottom:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important}
 /* team stats: keep heat colors clean on my row; mark it with the name cells and a frame instead */
 .lgt.heat tr.me td:not(.rk):not(.t):not(.mu){background-image:none !important}
 .lgt.heat tr.me td,.stand tr.me td{border-top:2px solid var(--you) !important;border-bottom:2px solid var(--you) !important}
+.mini.psm.ico button{width:30px;height:24px;padding:0 !important;display:inline-grid;place-items:center;font:700 14px Inter,sans-serif !important;letter-spacing:0 !important}
+.mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
+.mini.psm.ico button[aria-pressed="false"] .ld{opacity:.5}
+.stand td.wkc.up{color:var(--g) !important;font-weight:700} .stand td.wkc.dn{color:var(--m) !important;font-weight:700}
 </style>
 </head>
 <body>
@@ -1320,7 +1324,7 @@ function ptable(w, team){
     return `<tr class="${l ? '' : 'dnp'}">${nameCell(s, sub)}${row}</tr>`; }).join('');
   const totr = `<tr class="tot"><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
-  const sw = isCur ? `<span class="mini psm">${[['week','Total'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
+  const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
   const head = `<thead><tr><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
@@ -1432,33 +1436,45 @@ function haramMine(w, me){
 
 // ---- Standings through the selected week (the live week counts as if it ended now) ----
 let sortK = 'rank', sortD = -1;   // standings open in league order
-function standAt(w, weekOnly){
+function standAt(w, weekOnly, rec){
+  // rec: rank by matchup record (win 1, tie ½) instead of category points
   const upto = weekOnly ? [w] : W.filter(x => x.week <= w.week);
-  const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0});
+  const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0, W: 0, L: 0, T: 0, rexp: 0, wkres: ''});
   const add = (x, last) => { const rows = rowsOf(x), NN = rows.length - 1;
-    rows.forEach(r => { const a = acc[r.team]; if (!a) return; const [p,,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0];
-      const v = p + 0.5 * t; a.pts += v; a.pexp += (r.ap.cw + 0.5 * r.ap.ct) / NN; if (last) a.wk = v; }); };
-  const order = () => Object.values(acc).sort((a,b) => b.pts - a.pts || b.pexp - a.pexp).map(x => x.team);
+    rows.forEach(r => { const a = acc[r.team]; if (!a) return; const [p,l,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0];
+      const v = p + 0.5 * t; a.pts += v; a.pexp += (r.ap.cw + 0.5 * r.ap.ct) / NN; if (last) a.wk = v;
+      if (r.actual) { const res = p > l ? 'W' : p < l ? 'L' : 'T'; a[res]++; a.rexp += (r.ap.w + 0.5 * r.ap.t) / NN; if (last) a.wkres = res; } }); };
+  const rv = a => a.W + 0.5 * a.T;
+  const order = () => Object.values(acc).sort(rec ? (a,b) => rv(b) - rv(a) || b.pts - a.pts : (a,b) => b.pts - a.pts || b.pexp - a.pexp).map(x => x.team);
   upto.slice(0, -1).forEach(x => add(x, false));
   const before = upto.length > 1 ? order() : [...teams].sort((a,b) => a.localeCompare(b));   // week 1: start from alphabetical order
   add(upto.at(-1), true);
   const now = order();
-  return now.map((t,i) => ({...acc[t], rank: i + 1, pdiff: acc[t].pts - acc[t].pexp, move: before ? before.indexOf(t) - i : 0}));
+  return now.map((t,i) => ({...acc[t], rank: i + 1, pdiff: rec ? rv(acc[t]) - acc[t].rexp : acc[t].pts - acc[t].pexp, rv: rv(acc[t]), move: before ? before.indexOf(t) - i : 0}));
 }
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
+let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function tableView(me){
-  const w = W.at(-1), multi = W.length > 1, S = standAt(w, false);
+  const w = W.at(-1), multi = W.length > 1, S = standAt(w, false, sRec);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
+  const recTxt = (a, b, c) => `${a}–${b}${c ? '–' + c : ''}`;
   const cols = [['pts','Total'], ['base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev'], ['wk', `W${w.week}`], ['pdiff','Haram']];
   if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'rank'; sortD = -1; }
-  S.forEach(s => s.base = s.pts - s.wk);
-  const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (a[sortK] - b[sortK]) || a.rank - b.rank)
+  S.forEach(s => { s.base = s.pts - s.wk;
+    if (sRec) { const pw = s.W - (s.wkres === 'W'), pl = s.L - (s.wkres === 'L'), pt = s.T - (s.wkres === 'T');
+      s.ptsV = s.rv; s.baseV = pw + 0.5 * pt; s.wkV = {W: 1, T: 0.5, L: 0}[s.wkres] ?? -1;
+      s.ptsT = recTxt(s.W, s.L, s.T); s.baseT = recTxt(pw, pl, pt); s.wkT = s.wkres; }
+    else { s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk; s.ptsT = f1(s.pts); s.baseT = f1(s.base); s.wkT = f1(s.wk); } });
+  const val = (s, k) => k === 'pts' ? s.ptsV : k === 'base' ? s.baseV : k === 'wk' ? s.wkV : s[k];
+  const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
+      const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
       return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank === PLAYOFF ? ' pocut' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
-        <td class="pt2">${f1(s.pts)}</td><td class="bsc">${f1(s.base)}</td><td class="wkc">${f1(s.wk)}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
+        <td class="pt2">${s.ptsT}</td><td class="bsc">${s.baseT}</td><td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
-  return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const sw = [['pts','Points'],['rec','W–L']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
+  return `<div class="card stand"><div class="tbar"><span class="mini psm">${sw}</span></div><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
@@ -1528,6 +1544,7 @@ function bind(){
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
+  document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
