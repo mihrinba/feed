@@ -971,6 +971,16 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 :root{--mew:rgba(21,23,29,.055)} :root[data-theme="dark"]{--mew:rgba(255,255,255,.06)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mew:rgba(255,255,255,.06)}}
 .stand tr.me td,.lgt.heat tr.me td{background-image:linear-gradient(var(--mew),var(--mew)) !important}
+/* open matchup: same chevron as closed rows (pointing up) in the same slot; everything below stays clear of that column */
+.mh .cl{align-self:center !important;padding:0 !important;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.mh .cl .chev{box-sizing:content-box !important;width:16px !important;height:16px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--muted) !important;transform:rotate(180deg) !important}
+.mh .cl:hover .chev{color:var(--ink) !important}
+.mi.open .md{margin-right:38px !important}
+.cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) !important;padding-right:0 !important}
+.mi.open .ptb th.n,.mi.open .ptb td.n{min-width:96px}
+@media (max-width:699px){.mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:2px !important;padding-right:2px !important}
+ .mi.open .ptb th:last-child,.mi.open .ptb td:last-child{padding-right:4px !important}}
+.mi.open .md .psw{margin-right:0 !important}
 </style>
 </head>
 <body>
@@ -1235,7 +1245,7 @@ function muView(w, me){
         ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
         ${tabBtn('cat', `<span class="ms">${sc}</span>`, 'mc')}
         ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}
-        <span></span></div>
+        <button class="cl" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>
       ${detail(w, by[a], by[b])}</div>`; }).join('');
   return `<div class="card ml">${list}</div>`;
 }
