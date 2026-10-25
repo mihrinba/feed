@@ -1044,9 +1044,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* the page is read, not copied: no accidental text selection (inputs still work) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input,select,textarea{-webkit-user-select:text;user-select:text}
 /* week/team stats: a small gutter right of the table; my box reaches into it, so TO is not glued to the box edge */
-.card.lg .lgt.heat{width:calc(100% - 4px) !important}
-.lgt.heat tr.me td:first-child::before{right:-4px !important}
-.lgt.heat tr.me{clip-path:inset(0 -4px 0 0 round 7px) !important}
+.card.lg .lgt.heat{width:calc(100% - 2px) !important}
+.lgt.heat tr.me td:first-child::before{right:-2px !important}
+.lgt.heat tr.me{clip-path:inset(0 -2px 0 0 round 7px) !important}
 .ptb small em.in{margin:0 !important;padding:0 !important}
 .lgt.heat td.tot{font-weight:700 !important;color:var(--ink) !important}
 /* haram header = matchup header: same grid (incl. the empty chevron slot), padding, fonts and height */
@@ -1060,6 +1060,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 .msw>.chev{position:absolute;left:50%;top:100%;margin-left:-7px !important} .msw .cl2{position:absolute;left:50%;top:100%;width:34px;margin-left:-17px;text-align:center} .msw .chev{width:14px !important;height:14px !important;margin-top:-3px;color:var(--muted) !important;opacity:.7;transform:none !important}
 .mi.open .msw .chev{transform:rotate(180deg) !important;margin-top:-3px}
 .msw .cl2{display:block;line-height:0;cursor:pointer;padding:0 0 4px}
+.ptb.td td.n small{font-size:9px !important;padding-right:5px;overflow:hidden;text-overflow:clip}
+.card.lg .tbar .mini.psm button,.card.stand .tbar .mini.psm button{font-size:11px !important;padding:7px 12px !important}
 </style>
 </head>
 <body>
@@ -1206,7 +1208,8 @@ async function fetchDay(iso){
     const tm = c.competitors.map(x => ABR[x.team.abbreviation] || x.team.abbreviation);
     const detail = stt.state === 'post' ? 'Final' : stt.state === 'pre' ? hm(new Date(e.date))
       : clockTxt(stt.shortDetail || '');
-    games.push({id: e.id, state: stt.state, detail, teams: tm,
+    const hm_ = c.competitors.find(x => x.homeAway === 'home');
+    games.push({id: e.id, state: stt.state, detail, teams: tm, home: hm_ ? ABR[hm_.team.abbreviation] || hm_.team.abbreviation : '',
       score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0]))});
     if (stt.state === 'pre') continue;
     const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
@@ -1370,7 +1373,7 @@ function ptable(w, team){
     if (today) { const g = gameOf(s);
       const tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
       const stx = !g ? '' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
-      sub = !g ? `${esc(tm)} · no game` : `@ ${esc(opp)} · ${stx}`;   // today: opponent and game status
+      sub = !g ? `${esc(tm)} · no game` : `<span class="vs">${g.home === tm ? 'vs' : '@'} ${esc(opp)} · </span>${stx}`;   // today: opponent and game status (opponent dropped if it doesn't fit)
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;   // live game: not counted as played yet, GP shown green
@@ -1585,8 +1588,10 @@ function paint(){
   bind();
 }
 // a player name that doesn't fit its cell (e.g. with the on-court dot) switches to the short form from players.json
-function fitNames(){ document.querySelectorAll('.ptb td.n b span[data-s]').forEach(sp => { const b = sp.parentElement;
-  const over = () => b.scrollWidth > b.clientWidth + 1 || sp.scrollWidth > sp.clientWidth + 1;
+function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const sm = [...t.querySelectorAll('td.n small')];   // opponent dropped in every row if one row doesn't fit
+    if (sm.some(x => x.querySelector('.vs') && x.scrollWidth > x.clientWidth)) t.querySelectorAll('.vs').forEach(v => v.remove()); });
+  document.querySelectorAll('.ptb td.n b span[data-s]').forEach(sp => { const b = sp.parentElement;
+  const over = () => b.scrollWidth > b.clientWidth || sp.scrollWidth > sp.clientWidth;
   // too long: first drop the initial ("L. Markkanen" → "Markkanen"), then the short name from players.json
   for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
 window.fitNames = fitNames;

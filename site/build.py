@@ -150,7 +150,7 @@ def demo_live():
         g = [r for r in day if r["gid"] == gid]
         teams = sorted({r["team"] for r in g})
         st = ["in", "post", "in", "pre"][i % 4]
-        games[gid] = {"id": gid, "state": st, "detail": {"post": "Final", "in": "Q3 05:21", "pre": "02:30"}[st],
+        games[gid] = {"id": gid, "state": st, "home": teams[0], "detail": {"post": "Final", "in": "Q3 05:21", "pre": "02:30"}[st],
                       "teams": teams, "score": {t: int(sum(r["pts"] for r in g if r["team"] == t)) for t in teams}}
         for r in g:
             k = 0.7 if st == "in" else 0 if st == "pre" else 1
