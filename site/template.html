@@ -1000,7 +1000,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
  .mi.open .ptb thead th:nth-child(11){width:26px !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
 .card.lg .tbar,.card.stand .tbar{padding:10px 12px 4px 10px}
-.ptb.td small em.in::before{content:none}
+.ptb small em.in::before{content:none !important}
 .stand tr.me td,.lgt.heat tr.me td{border-top:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important;border-bottom:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important}
 /* team stats: keep heat colors clean on my row; mark it with the name cells and a frame instead */
 .lgt.heat tr.me td:not(.rk):not(.t):not(.mu){background-image:none !important}
@@ -1008,7 +1008,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.heat tr.me,.stand tr.me{position:relative}
 .lgt.heat tr.me td:first-child::before,.stand tr.me td:first-child::before{content:"";position:absolute;inset:0;border:2px solid var(--you);border-radius:7px;pointer-events:none;z-index:2}
 .lgt.heat tr.me,.stand tr.me{clip-path:inset(0 round 7px)}
-.lgt.heat th:not(.t):not(.sv):last-child,.lgt.heat td:not(.t):not(.rk):last-child{padding-right:10px !important} @media (max-width:379px){.lgt.heat th:not(.t):not(.sv):last-child,.lgt.heat td:not(.t):not(.rk):last-child{padding-right:3px !important}}
+
 .stand tr.me td:first-child,.lgt.heat tr.me td:first-child{box-shadow:none !important}
 .mini.psm.ico button{width:30px;height:24px;padding:0 !important;display:inline-grid;place-items:center;font:700 14px Inter,sans-serif !important;letter-spacing:0 !important}
 .mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
@@ -1041,7 +1041,13 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand th.rk,.lgt.heat th.rk{padding-left:9px !important} .stand th.rk.so i{margin-left:-1px !important}
 /* today: players without a game fade; a game later today shows its tip-off time in green */
 .ptb tr.ng td.n b,.ptb tr.ng td.rp,.ptb tr.ng td.n small{opacity:.45}
-.lgt.heat col:last-child{width:34px} @media (max-width:379px){.lgt.heat col:last-child{width:24px}}
+/* the page is read, not copied: no accidental text selection (inputs still work) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input,select,textarea{-webkit-user-select:text;user-select:text}
+/* week/team stats: a small gutter right of the table; my box reaches into it, so TO is not glued to the box edge */
+.card.lg .lgt.heat{width:calc(100% - 8px) !important}
+.lgt.heat tr.me td:first-child::before{right:-8px !important}
+.lgt.heat tr.me{clip-path:inset(0 -8px 0 0 round 7px) !important}
+.ptb small em.in{margin:0 !important;padding:0 !important}
 </style>
 </head>
 <body>
@@ -1353,7 +1359,8 @@ function ptable(w, team){
       sub = `${esc(s.nba)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : g.state === 'pre' ? `<em class="pre">${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // today: only the game status, so it always fits
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
-    else { const g = l ? l.gp : 0; sub = `${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
+    else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;   // live game: not counted as played yet, GP shown green
+      sub = `${esc(s.nba)} · ${lv ? `<em class="in">${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
     return `<tr class="${l ? '' : 'dnp'}${gs}">${nameCell(s, sub)}${row}</tr>`; }).join('');
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
