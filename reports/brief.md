@@ -13,8 +13,8 @@ _Son maç günü: 2026-10-24_
 - 🆕 **Naji Marshall** — French Fries (H2H Schedule Plays) (Flagg, Kyrie-Rest yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 3 maç: 28dk 13.7p 3.3r 1.7s 1.0 3PM FG %50
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Keegan Murray** (SAC, TEKGERÇEK) Day-To-Day: Murray is questionable to play Sunday against the Grizzlies due to left ankle capsulitis. → dakika açılabilir: De'Andre Hunter
 - 🆕 **Zach Edey** (MEM, Wonderkid) Out: Edey has been ruled out for Sunday's game against Sacramento due to left ankle injury management.
+- 🆕 **Keegan Murray** (SAC, TEKGERÇEK) Day-To-Day: Murray is questionable to play Sunday against the Grizzlies due to left ankle capsulitis. → dakika açılabilir: De'Andre Hunter
 - Sakatlık listesinden çıkanlar (sahipli): Zaccharie Risacher, Reed Sheppard, LeBron James
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -23,7 +23,7 @@ _Son maç günü: 2026-10-24_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 3 maç
 - **Graham Ike (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~12); ilk 5'te başladı (normalde yedek) — o maçta Draymond Green, Al Horford, Jimmy Butler III oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~12); ilk 5'te başladı (normalde yedek) — o maçta Draymond Green, Al Horford, Stephen Curry oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: blok, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 17dk 10.0p 4.7r 1.0s 1.0 3PM FG %48 · gelecek hafta 4 maç
 - **Kentavious Caldwell-Pope (PHI) → BEKLE** (belirsiz)
@@ -31,7 +31,7 @@ _Son maç günü: 2026-10-24_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 3 maç: 26dk 8.3p 3.0r 1.3s 2.3 3PM FG %47 · gelecek hafta 3 maç
 - **Brandon Williams (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~14); ilk 5'te başladı (normalde yedek) — o maçta Draymond Green, Al Horford, Jimmy Butler III oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~14); ilk 5'te başladı (normalde yedek) — o maçta Draymond Green, Al Horford, Stephen Curry oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: blok, FG%. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 17dk 12.7p 3.0r 2.0s 1.0 3PM FG %33 · gelecek hafta 4 maç
 - **Bilal Coulibaly (WAS) → AL (hamlede)** (uzun vade)
@@ -55,5 +55,5 @@ _Son maç günü: 2026-10-24_
 ## 6. Hafta
 - Bu hafta vs Adi (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, REB, BLK, 3PM, FT% · geride AST, STL, FG%, TO · oynanan maç 29–27
 - Gelecek hafta (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- Gelecek hafta önerilen ilk 10: Austin Reaves 4, Norman Powell 3, Lauri Markkanen 3, Brook Lopez 3, Tyler Herro 3, Grayson Allen 4, Chet Holmgren 3, Kel'el Ware 3, Karl-Anthony Towns 3, Obi Toppin 4 · yedek: Keon Ellis, Andrew Wiggins
+- Gelecek hafta önerilen ilk 10: Tyler Herro 3, Kel'el Ware 3, Grayson Allen 4, Norman Powell 3, Karl-Anthony Towns 3, Chet Holmgren 3, Austin Reaves 4, Obi Toppin 4, Brook Lopez 3, Lauri Markkanen 3 · yedek: Andrew Wiggins, Keon Ellis
 
