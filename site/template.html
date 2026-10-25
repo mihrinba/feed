@@ -1141,7 +1141,7 @@ const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFracti
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const nm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // names come from data/nba/players.json (medium form, or the short form when the medium one is too long to fit)
-const pshort = n => { const k = (D.pnames || {})[n]; if (k) return k[0].length <= 14 ? k[0] : k[1];
+const pshort = (n, max = 14) => { const k = (D.pnames || {})[n]; if (k) return k[0].length <= max ? k[0] : k[1];
   const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
 const KEYS = ['min','pts','reb','ast','stl','blk','tpm','fgm','fga','ftm','fta','tov'];
 const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
@@ -1343,7 +1343,7 @@ function ptable(w, team){
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td><td class="sh kp kp2">${p2(l.ftm, l.fta)}</td><td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
-  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span>${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
+  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td><td class="sh kp kp2">–</td>' + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
@@ -1564,7 +1564,13 @@ function paint(){
   window.scrollTo(0, y);
   bind();
 }
-function bind(){
+// a player name that doesn't fit its cell (e.g. with the on-court dot) switches to the short form from players.json
+function fitNames(){ document.querySelectorAll('.ptb td.n b span[data-s]').forEach(sp => { const b = sp.parentElement;
+  const over = () => b.scrollWidth > b.clientWidth + 1 || sp.scrollWidth > sp.clientWidth + 1;
+  // too long: first drop the initial ("L. Markkanen" → "Markkanen"), then the short name from players.json
+  for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
+window.fitNames = fitNames;
+function bind(){ fitNames();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const a = b.dataset.m, closing = openMu === a;
     if (closing) { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);   // plain close
