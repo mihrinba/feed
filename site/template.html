@@ -1000,6 +1000,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
  .mi.open .ptb thead th:nth-child(10){width:28px !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
 .card.lg .tbar{padding:10px 12px 4px 10px}
+.ptb.td small em.in::before{content:none}
 </style>
 </head>
 <body>
@@ -1145,7 +1146,7 @@ async function fetchDay(iso){
     const c = e.competitions[0], stt = c.status.type;
     const tm = c.competitors.map(x => ABR[x.team.abbreviation] || x.team.abbreviation);
     const detail = stt.state === 'post' ? 'Final' : stt.state === 'pre' ? hm(new Date(e.date))
-      : (stt.shortDetail || '').replace(/^(\d)(st|nd|rd|th)/, 'Q$1').replace(' - ',' ');
+      : clockTxt(stt.shortDetail || '');
     games.push({id: e.id, state: stt.state, detail, teams: tm});
     if (stt.state === 'pre') continue;
     const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
@@ -1282,6 +1283,13 @@ function detail(w, A, B){
 }
 // players: TODAY section (only players with a game today, live) above the WEEK section. No toggles, no sideways scroll.
 let pScope = 'week';
+// ESPN "5:21 - 3rd" → "Q3 5:21", "End of 3rd" → "End Q3", "Halftime" → "Half", "2:10 - OT" → "OT 2:10"
+function clockTxt(t){
+  const q = x => /OT/.test(x) ? x.replace(/^1/, '') : 'Q' + x.replace(/\D/g, '');
+  let m = t.match(/^([\d:.]+)\s*-\s*(\S+)/); if (m) return `${q(m[2])} ${m[1]}`;
+  m = t.match(/^End of (\S+)/i); if (m) return `End ${q(m[1])}`;
+  return /half/i.test(t) ? 'Half' : t;
+}
 function ptable(w, team){
   const ros = roster(w, team).filter(s => s.starter), isCur = w === CUR && LIVEOK;
   if (!ros.length) return `<div class="empty" style="padding:14px">No player data for this week.</div>`;
@@ -1301,7 +1309,7 @@ function ptable(w, team){
     left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
     if (today) { const g = gameOf(s);
-      sub = `${esc(s.pos)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : g.state === 'pre' ? esc(g.detail) : esc(g.detail || 'final')}`;
+      sub = !g ? 'No game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');   // today: only the game status, so it always fits
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0; sub = `${esc(s.pos)} · ${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
