@@ -828,6 +828,16 @@ th.sv{padding-right:7px !important;white-space:nowrap} th.sv .mini button{paddin
 .cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 28px !important;column-gap:10px;padding:0 12px 0 14px}
 .cr::after{content:""}
 .cr .tug{width:56px !important;height:4px !important} .cr .tug b{height:4px !important}
+.hreal{margin-bottom:10px;overflow:hidden} .hreal .mr{cursor:default}
+.hsc{display:flex;flex-direction:column;align-items:center;gap:1px}
+.hsc .hh{font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hsc .hh.up{color:var(--g)} .hsc .hh.dn{color:var(--m)}
+.hrow .hname .vsa{font-size:.72em;font-weight:600 !important;color:var(--muted)}
+.avg{padding-bottom:0 !important}
+/* dark: the selected Matchup Totals / Today pill must read as selected */
+:root[data-theme="dark"] .psw button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--card)) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .psw button[aria-pressed="false"]{color:color-mix(in srgb,var(--muted) 85%,transparent) !important}
+.psw button[aria-pressed="false"] .ld{opacity:.45}
 </style>
 </head>
 <body>
@@ -1220,8 +1230,17 @@ function haramMine(w, me){
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
     return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}">${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span><small>${gp[o]}</small></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
-  return `<div class="card hero"><div class="hrow"><div><div class="hname">${SN(me)}</div><div class="gpb">${gpTxt(w, me, r.gp)}</div></div>
-        <div class="avg" title="Average score if you played all ${N} teams"><span class="a">${n1(avA)}</span><span class="x">–</span><span class="b">${n1(avB)}</span><small>vs all</small></div></div>
+  // card 1: this week's real matchup, like the Matchups card, with the haram under the score
+  let real = '';
+  if (a) { const [p,,t] = a.score.split('-').map(Number), q = a.score.split('-').map(Number)[1], hv = p + 0.5 * t - avA;
+    const sc = `<b class="${p>q?'w':''}">${p}</b><i>–</i><b class="${q>p?'w':''}">${q}</b>`;
+    const hs = Math.abs(hv) < 0.05 ? '0.0' : (hv > 0 ? '+' : '−') + n1(Math.abs(hv));
+    real = `<div class="card ml hreal"><div class="mi mine"><div class="mr">
+      <span class="mt"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span>
+      <span class="hsc"><span class="ms">${sc}</span><small class="hh ${hv > 0.05 ? 'up' : hv < -0.05 ? 'dn' : ''}">Haram ${hs}</small></span>
+      <span class="mt r"><b>${SN(ro)}</b><small>${gpTxt(w, ro, gp[ro])}</small></span><span></span></div></div></div>`; }
+  return `${real}<div class="card hero"><div class="hrow"><div><div class="hname">${SN(me)} <span class="vsa">vs All</span></div>${a ? '' : `<div class="gpb">${gpTxt(w, me, r.gp)}</div>`}</div>
+        <div class="avg" title="Average score if you played all ${N} teams"><span class="a">${n1(avA)}</span><span class="x">–</span><span class="b">${n1(avB)}</span></div></div>
       <div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
       <div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
