@@ -1,0 +1,56 @@
+# Veri
+
+## NBA verisi (ESPN, herkes için ortak)
+`collectors/espn.py`, her hat çalışmasında:
+
+| Dosya | İçerik |
+|---|---|
+| `data/nba/history/box_history.jsonl` | Oyuncu başına maç satırı (dakika, 9-cat, isabet/deneme, PF, DNP sebebi). Her maç bitince bir kez, **ertesi gün bir kez daha** çekilir (ESPN istatistik düzeltmeleri; satırda `rechecked: true`). |
+| `data/nba/raw/espn_schedule_cache.json` | Gün → maçlar (geçmiş günler önbellekten). Site "kalan maç" hesabında kullanır. |
+| `data/nba/raw/espn_injuries.json` | Sakatlık listesi (`Out`, `Day-To-Day`…). Site rozetleri (O, DTD) ve "Out oyuncunun kalan maçı sayılmaz" kuralı buradan. |
+| `data/nba/raw/espn_rosters.json` | Oyuncu → NBA takımı, pozisyon |
+| `data/nba/raw/espn_ownership.json` | ESPN fantasy sahiplik ve değişimi (tavsiye: piyasa sinyali) |
+| `data/nba/raw/dan.json` | Dan'in "Injury Replacement Board"u ve streaming takvimi (`collectors/sources.json`) |
+| `data/nba/projections/` | Sezon öncesi BBM projeksiyonu |
+
+## Lig verisi: üç kaynak, tek seçim
+`data/league/source.json` → `"active"`: `yahoo` | `manual` | `mock`
+(değiştirmek: `python3 lib/league_source.py manual`; tek seferlik: `LEAGUE_SOURCE=mock python3 site/build.py`)
+
+- **yahoo** — Yahoo API (onay bekleniyor, `collectors/yahoo_feed.py`, workflow `feed.yml`) → `data/league/sources/yahoo/weeks/`
+- **manual** — Serhat'ın Yahoo ekran görüntüleri. Şu an aktif.
+- **mock** — `python3 site/mock.py` ile üretilen 5 örnek hafta (test, tasarım)
+
+### Hafta dosyası `sources/<kaynak>/weeks/W<n>.json`
+```json
+{"week": 1, "start": "2026-10-20", "end": "2026-10-25", "final": false, "source": "manual",
+ "snapshot": "2026-10-25T01:13+02:00",
+ "teams":    {"Underwood": {"gp": 20, "fg": 0.489, "ft": 0.798, "tpm": 35, "pts": 330, "reb": 114, "ast": 55, "stl": 15, "blk": 18, "tov": 44}},
+ "matchups": [["Underwood", "Adi"]],
+ "lineups":  {"Underwood": [{"pos": "G", "player": "Austin Reaves", "nba": "LAL", "starter": true}]}}
+```
+- `teams`: yüzdeler hazır (`fg`) ya da isabet/deneme (`fgm`/`fga`) olabilir; `site/haram.py: val()` ikisini de okur.
+- `lineups`: o haftanın **kilitli** kadrosu. Sadece `starter` olan 10 oyuncu sayılır (BN/IL sayılmaz).
+- `final: true` olmayan hafta "süren hafta"dır: site o haftayı ESPN box score'larından ve tarayıcıda canlı veriyle hesaplar.
+
+### Ekran görüntüsünden hafta dosyası (manual)
+1. Yahoo → Matchups (her eşleşme, Week Totals) ekran görüntülerini metne dök: `sources/manual/raw/W<n>_<tarih>.txt`
+   ```
+   [Underwood] .489 .798 35 330 114 55 15 18 44 2 | gp 20
+   G A. Reaves LAL ; G T. Herro MIL ; … ; BN B. Lopez LAC
+   MATCHUPS: Underwood-Adi ; …
+   ```
+2. `python3 collectors/manual.py <raw.txt> --week N [--final] --snapshot "<ISO zaman>"`
+   — kısa isimleri tam ada çevirir (ESPN kadroları + rosters.json; belirsizse o fantezi takımın kadrosu kazanır),
+   her eşleşmenin kategori skorunu ekrandakiyle karşılaştırır, tutmazsa durur.
+3. Commit + push → hat siteyi yeniden üretir.
+
+## Güncel kadrolar `data/league/rosters.json`
+`{"updated": "YYYY-MM-DD", "teams": {"Underwood": ["Austin Reaves", …]}, "il": {…}, "positions": {…}}`
+- **Pazartesi'den geçerli** kadro: hafta içi alınan/bırakılan buradadır. Tavsiye motoru bunu kullanır.
+- Yahoo API gelene kadar elle güncellenir: Yahoo → League → **Transactions** ekran görüntüsü → dosyayı düzelt → `updated`.
+- Site, kilitli lineup ile bu dosyanın farkını oyuncu tablosunun altında "From Monday −… +…" diye gösterir.
+
+## Kısa takım adları
+`data/league/settings.json` → `short_names` (ör. `TheHouseNegroCollective → THNC`, `Young Bloods → Y. Bloods`).
+Liste dışındaki 12 harften uzun adlar baş harflerle kısalır (`site/build.py: short_name`).

@@ -1,0 +1,38 @@
+"""Site üretimi (site/build.py): veri bloğu ve sayfa; şablondaki JavaScript sözdizimi."""
+import json, os, re, shutil, subprocess, sys
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+@pytest.fixture(scope="module")
+def built():
+    env = dict(os.environ, LEAGUE_SOURCE="mock")
+    subprocess.run([sys.executable, "site/build.py"], cwd=ROOT, env=env, check=True, capture_output=True)
+    out = os.path.join(ROOT, "site", "out")
+    return json.load(open(os.path.join(out, "data.json"))), open(os.path.join(out, "index.html"), encoding="utf-8").read()
+
+def test_data_has_everything_the_page_needs(built):
+    d, _ = built
+    for k in ("league", "short", "cats", "weeks", "rosters", "lines", "nbaTeam", "schedule", "inj", "out", "pending"):
+        assert k in d, k
+    assert [c["key"] for c in d["cats"]] == ["fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"]
+    assert d["sample"] is True and d["source"] == "mock"
+
+def test_page_embeds_data_and_manifest(built):
+    _, html = built
+    assert "__DATA__" not in html and "__LEAGUE__" not in html
+    assert os.path.exists(os.path.join(ROOT, "site", "out", "manifest.webmanifest"))
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node yok")
+def test_page_script_is_valid_javascript(built, tmp_path):
+    _, html = built
+    js = html[html.rindex("<script>") + 8: html.rindex("</script>")]
+    f = tmp_path / "page.js"; f.write_text(js)
+    subprocess.run(["node", "--check", str(f)], check=True)
+
+def test_short_names():
+    sys.path.insert(0, os.path.join(ROOT, "site"))
+    from build import short_name
+    assert short_name("TheHouseNegroCollective", {}) == "THNC"
+    assert short_name("Young Bloods", {"Young Bloods": "Y. Bloods"}) == "Y. Bloods"
+    assert short_name("Underwood", {}) == "Underwood"

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""MihriNBA sabah hattı:  toplayıcılar → oyuncu tablosu → sinyaller → karar → çıktı.
+
+Genişletme noktaları:
+  - yeni veri kaynağı  : collectors/<kaynak>.py, burada çağır, Context'e ekle (model.build)
+  - yeni sinyal        : advisor/signals/<sinyal>.py (compute(ctx) -> {key: [Evidence]}), signals/__init__.py REGISTRY
+  - strateji/eşikler   : advisor/strategy.json (sadece Underwood) · lig ayarları: data/league/settings.json
+  - Yahoo (onay gelince): collectors/yahoo_feed.py → kadrolar/FA listesi rosters.json yerine buradan
+"""
+import datetime as dt, os, sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(_HERE)
+for _p in (_HERE, os.path.join(_ROOT, "lib"), _ROOT):      # advisor/, lib/ (core), kök (collectors)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from core import HIST, Calendar, load_json, save_json   # noqa: E402
+import model, decide, render             # noqa: E402
+from collectors import espn, dan         # noqa: E402
+import signals                           # noqa: E402
+
+
+def snapshot_diff(today, inj, dn):
+    """Bugünkü sakatlık listesi ve Dan board'unu kaydet; bir önceki günle karşılaştır → yeni/değişen kayıtlar."""
+    import glob
+    snap_dir = os.path.join(HIST, "snapshots")
+    os.makedirs(snap_dir, exist_ok=True)
+    cur = {"injuries": {i["name"]: i["status"] + " | " + (i["short"] or "")[:80] for i in inj},
+           "dan": {b["name"]: b["category"] for b in (dn or {}).get("board", [])}, "radar": []}
+    prev_files = sorted(f for f in glob.glob(os.path.join(snap_dir, "*.json")) if os.path.basename(f) < f"{today}.json")
+    prev = load_json(prev_files[-1], {}) if prev_files else {}
+    save_json(os.path.join(snap_dir, f"{today}.json"), cur)
+    pi, pd = prev.get("injuries", {}), prev.get("dan", {})
+    today_file = os.path.join(snap_dir, f"{today}.json")
+    return {"since": os.path.basename(prev_files[-1])[:10] if prev_files else None,
+            "prev_radar": prev.get("radar", []), "today_file": today_file,
+            "inj_new": [n for n in cur["injuries"] if n not in pi],
+            "inj_changed": [n for n in cur["injuries"] if n in pi and pi[n].split(" | ")[0] != cur["injuries"][n].split(" | ")[0]],
+            "inj_cleared": [n for n in pi if n not in cur["injuries"]],
+            "dan_new": [n for n in cur["dan"] if n not in pd],
+            "dan_moved": [n for n in cur["dan"] if n in pd and pd[n] != cur["dan"][n]],
+            "dan_removed": [n for n in pd if n not in cur["dan"]]}
+
+
+def main():
+    # lig ayarları (Yahoo'dan gelecek) + kaynaklar + sadece bana özel strateji → tek sözlük
+    cfg = {**load_json("data/league/settings.json"), "sources": load_json("collectors/sources.json"),
+           **load_json("advisor/strategy.json")}
+    ros = load_json("data/league/rosters.json")
+    cal = Calendar(dt.date.fromisoformat(cfg["season_start"]), dt.date.fromisoformat(cfg["week1_end"]))
+    now = dt.datetime.now(dt.timezone.utc)
+    today = (now - dt.timedelta(hours=5)).date()          # ABD doğu tarihi
+    cur_w = max(1, cal.week_of(today))
+    notes = []
+
+    games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1])
+    box, n_new = espn.boxscores(games)
+    inj = espn.injuries()
+    rost = espn.team_rosters()
+    own = espn.ownership(cal.season_start.year + 1)
+    if not own:
+        notes.append("ESPN sahiplik trendi alınamadı")
+    try:
+        dn = dan.fetch(cfg)
+    except Exception as e:
+        dn = {}; notes.append(f"Dan'in tablosu okunamadı: {e}")
+
+    ctx = model.build(cfg, cal, today, ros["teams"], games, box, inj, rost, own, dn, ros.get("positions"))
+    from zoneinfo import ZoneInfo
+    report_day = now.astimezone(ZoneInfo("Europe/Amsterdam")).date()   # rapor günü: dünkü RAPORLA karşılaştır
+    ctx.diff = snapshot_diff(report_day, inj, dn)
+    ctx.notes += notes
+    stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
+    if stale > 4:
+        ctx.notes.append(f"kadro listesi {stale} gün önce güncellendi")
+    sig = signals.run_all(ctx)
+    D = decide.decide(ctx, sig)
+    out = render.write(ctx, D, sig, now)
+    snap = load_json(ctx.diff["today_file"], {})
+    snap["radar"] = {r["p"]["name"]: (r["p"]["rows"][-1]["date"] if r["p"]["rows"] else None) for r in D["radar"]}
+    save_json(ctx.diff["today_file"], snap)
+    print(out)
+    print(f"[{n_new} yeni box satırı, {len(ctx.players)} oyuncu, {len(own)} sahiplik kaydı, "
+          f"Dan board {len(dn.get('board', []))}]")
+
+
+if __name__ == "__main__":
+    main()

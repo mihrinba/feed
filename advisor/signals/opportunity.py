@@ -1,0 +1,70 @@
+"""Fırsat: takım arkadaşı (önemli oyuncu) sakat → bu oyuncuya dakika açılıyor mu? 'Yıldız yokken' ayrımıyla ölçülür."""
+import datetime as dt
+
+from core import Evidence, NameIndex, avg
+
+
+def _is_long(inj, horizon):
+    txt = (inj.get("long", "") + " " + inj.get("short", "")).lower()
+    if inj.get("return"):
+        try:
+            return dt.date.fromisoformat(inj["return"]) > horizon
+        except ValueError:
+            pass
+    return any(w in txt for w in ("weeks", "month", "indefinitely", "season", "surgery", "re-evaluated in"))
+
+
+def _return(inj):
+    try:
+        return dt.date.fromisoformat(inj["return"]) if inj.get("return") else None
+    except ValueError:
+        return None
+
+
+def compute(ctx):
+    out = {}
+    inj_ix = NameIndex({i["name"]: i for i in ctx.injuries})
+    horizon = ctx.cal.week_range(ctx.cur_week + 1)[1]
+    this_week_end = ctx.cal.week_range(ctx.cur_week)[1] + dt.timedelta(days=2)   # gelecek haftanın ilk 2 gününe kadar dönüyorsa
+    season_end = dt.date(ctx.cal.season_start.year + 1, 4, 15)
+    by_team = {}
+    for k, p in ctx.players.items():
+        if p["team"]:
+            by_team.setdefault(p["team"], []).append(p)
+    for team, roster in by_team.items():
+        # önemli oyuncular: projeksiyon ya da sezon dakikası 26+
+        stars = []
+        for s in roster:
+            mins = (s["season"] or {}).get("min") or (s["proj"] or {}).get("min") or 0
+            inj = inj_ix.get(s["name"])
+            if mins >= 26 and inj and inj["status"].lower() in ("out", "doubtful"):
+                stars.append((s, inj))
+        for s, inj in stars:
+            missed = set(s["missed_team_dates"])
+            long_ = _is_long(inj, horizon)
+            ret = _return(inj)
+            ends_now = ret is not None and ret <= this_week_end       # gelecek hafta başlamadan dönüyor
+            if ret and ret >= season_end:
+                dur = "sezonu kapattı"
+            elif ret:
+                dur = f"dönüşü ~{ret.day}.{ret.month} bekleniyor" + (" (gelecek haftadan önce)" if ends_now else "")
+            else:
+                dur = "uzun süre yok" if long_ else "kısa süreli olabilir"
+            for c in roster:
+                if c is s or not c["rows"]:
+                    continue
+                if not (c["pos"] & s["pos"]) and len(c["pos"]) == 1:
+                    continue
+                with_ = avg([r for r in c["rows"] if r["date"] not in missed])
+                without = avg([r for r in c["rows"] if r["date"] in missed])
+                if without and without["gp"] >= 1:
+                    ref = with_["min"] if with_ else (c["proj"] or {}).get("min")
+                    if ref is None:          # normal dakikasını bilmiyoruz → "fırsat" diyemeyiz
+                        continue
+                    up = without["min"] - ref
+                    if up >= 4:
+                        out.setdefault(c["key"], []).append(Evidence(
+                            "opportunity", 1.5 if long_ else 0.7,
+                            f"{s['name']} yokken {without['min']:.0f}dk (normalde {ref:.0f}); {s['name']} {dur}",
+                            ["opportunity"] + (["long"] if long_ else []) + (["ends_before_lineup"] if ends_now else [])))
+    return out

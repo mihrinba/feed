@@ -1,0 +1,252 @@
+"""Karar motoru: sinyalleri toplar → boştakiler için 'alma skoru', kadrom için 'tutma skoru';
+hamleleri, takip listesini, kadro uyarılarını, haftalık lineup önerisini ve eşleşme durumunu üretir."""
+import itertools
+
+from core import STATS, cat_z
+from model import games_in
+
+CATS = ["pts", "reb", "ast", "stl", "blk", "tpm", "fg", "ft", "tov"]
+CAT_TR = {"pts": "PTS", "reb": "REB", "ast": "AST", "stl": "STL", "blk": "BLK", "tpm": "3PM", "fg": "FG%", "ft": "FT%", "tov": "TO"}
+
+
+def total(evs):
+    return round(sum(e.score for e in evs), 2)
+
+
+def reasons(evs, n=2, positive=True):
+    """Skoru en çok etkileyen gerekçeler (form satırı hariç; o ayrı gösterilir)."""
+    pool = [e for e in evs if e.signal not in ("form", "schedule") and ((e.score > 0) == positive)]
+    return [e.text for e in sorted(pool, key=lambda e: -abs(e.score))[:n]]
+
+
+def ev_text(evs, sig):
+    return next((e.text for e in evs if e.signal == sig), "")
+
+
+def has_tag(evs, tag):
+    return any(tag in e.tags for e in evs)
+
+
+def lineup_ok(players):
+    """10 kişi 3G/3F/1C/3UTIL'e yerleşebilir mi (pozisyon uygunluğu yaklaşık)."""
+    for c in [p for p in players if "C" in p["pos"]]:
+        rest = [p for p in players if p is not c]
+        gs = [p for p in rest if "G" in p["pos"]]
+        for g3 in itertools.combinations(gs, min(3, len(gs))):
+            if len(g3) < 3:
+                break
+            fs = [p for p in rest if p not in g3 and "F" in p["pos"]]
+            if len(fs) >= 3:
+                return True
+    return False
+
+
+def decide(ctx, signals):
+    cfg = ctx.cfg
+    me = cfg["my_team"]
+    P = ctx.players
+    score = {k: total(v) for k, v in signals.items()}
+    mine = [P[k] for k in P if P[k]["owner"] == me]
+    for p in mine:
+        p["keep"] = score.get(p["key"], -5)
+
+    # ---- boştaki adaylar ----
+    mn = cfg["decision"]["min_minutes_candidate"]
+    cands = []
+    for k, p in P.items():
+        if p["owner"] != "FA" or not p["team"]:
+            continue
+        evs = signals.get(k, [])
+        if has_tag(evs, "injury_long") or has_tag(evs, "injury"):
+            continue
+        recent_min = (p["l3"] or {}).get("min", 0)
+        if recent_min < mn and not has_tag(evs, "opportunity") and not ((p["proj"] or {}).get("min", 0) >= 26 and not p["rows"]):
+            continue
+        if not p["rows"] and not any(e.signal == "expert" and e.text.startswith("Dan:") for e in evs):
+            continue            # hiç oynamamış ve uzman sinyali yok → aday değil
+        p["pickup"] = score.get(k, -5)
+        cands.append(p)
+    cands.sort(key=lambda p: -p["pickup"])
+
+    # ---- hamleler (karar: explain.verdict) ----
+    import datetime as _dt
+    import explain
+    explain._SIG = signals
+    report_wd = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=2)).weekday()
+    moves, used = [], set()
+    drops = sorted(mine, key=lambda p: p["keep"])
+    verdicts = {}
+    for fa in cands:
+        evs = signals.get(fa["key"], [])
+        why, context = explain.why_radar(ctx, fa, evs)
+        free = [d for d in drops if d["key"] not in used]
+        if not free:
+            break
+        d = free[0]
+        kind, text = explain.verdict(ctx, fa, d, evs, why, context, report_wd)
+        verdicts[fa["key"]] = (kind, text, why, context, d)
+        if kind not in ("AL", "SPEKÜLATİF AL") or len(moves) >= cfg["decision"]["max_moves"]:
+            continue
+        new10 = sorted([p for p in mine if p is not d] + [fa], key=lambda p: -p.get("keep", p.get("pickup", 0)))[:10]
+        if not lineup_ok(new10) and lineup_ok(sorted(mine, key=lambda p: -p["keep"])[:10]):
+            verdicts[fa["key"]] = ("ALMA", "pozisyon dengesini bozuyor (yeterli G/F/C kalmıyor).", why, context, d)
+            continue
+        margin = fa["pickup"] - d["keep"]
+        bid = 1 if margin < 2 else (3 if margin < 4 else 6)
+        if has_tag(evs, "urgent"):
+            bid += 3
+        moves.append({"add": fa, "drop": d, "kind": kind, "text": text, "why": why, "context": context,
+                      "bid": min(bid, 15), "margin": round(margin, 1),
+                      "add_form": ev_text(evs, "form"), "add_sched": ev_text(evs, "schedule"),
+                      "drop_form": ev_text(signals.get(d["key"], []), "form"),
+                      "drop_reasons": reasons(signals.get(d["key"], []), positive=False),
+                      "add_reasons": reasons(evs)})
+        used.add(d["key"])
+
+    # ---- takip listesi ----
+    picked = {m["add"]["key"] for m in moves}
+    watch = []
+    for fa in cands:
+        if fa["key"] in picked or len(watch) >= cfg["decision"]["watchlist_size"]:
+            continue
+        evs = signals.get(fa["key"], [])
+        r = reasons(evs, 1)
+        if not r and fa["pickup"] < (drops[0]["keep"] if drops else 0):
+            continue
+        gp = (fa["season"] or {}).get("gp", 0)
+        why = r[0] if r else ev_text(evs, "form")
+        trigger = "bir maç daha bu dakikayı alırsa" if gp < 3 else "rolü sürerse"
+        watch.append({"p": fa, "why": why, "trigger": trigger, "sched": ev_text(evs, "schedule")})
+
+    # ---- kadro uyarıları (sadece dikkat gerektirenler) ----
+    alerts = []
+    for p in sorted(mine, key=lambda p: p["keep"]):
+        evs = signals.get(p["key"], [])
+        bad = [e for e in evs if e.signal in ("injury", "role") and e.score < 0]
+        mkt = [e for e in evs if e.signal == "market" and e.score < 0]
+        foul = [e for e in evs if "foul" in e.tags]
+        if bad and mkt:
+            bad += mkt                                   # piyasa tek başına alarm değil, sadece eşlik ederse
+        if foul:
+            bad += foul                                  # açıklayıcı not
+        if bad:
+            alerts.append({"p": p, "texts": [e.text for e in sorted(bad, key=lambda e: e.score)[:2]]})
+
+    # ---- gelecek hafta lineup (ilk 10 + 2 yedek) ----
+    nw = ctx.cur_week + 1
+    def lu_score(p):
+        return p["keep"] + 0.8 * (games_in(ctx, p["team"], nw) - 3) if p["team"] else p["keep"]
+    best = None
+    for bench in itertools.combinations(mine, max(0, len(mine) - 10)):
+        ten = [p for p in mine if p not in bench]
+        if not lineup_ok(ten):
+            continue
+        s = sum(lu_score(p) for p in ten)
+        if best is None or s > best[0]:
+            best = (s, ten, list(bench))
+    lineup = {"start": best[1], "bench": best[2]} if best else None
+
+    # ---- eşleşme: bu hafta şimdiye kadar (12'şer kişi, yaklaşık) ----
+    def week_tot(team, week):
+        s, e = ctx.cal.week_range(week)
+        rows = [r for k, p in P.items() if p["owner"] == team for r in p["rows"] if s.isoformat() <= r["date"] <= e.isoformat()]
+        t = {c: sum(r[c] for r in rows) for c in STATS}; t["gp"] = len(rows)
+        return t
+    opp = cfg["opponents"].get(str(ctx.cur_week))
+    matchup = None
+    if opp:
+        a, b = week_tot(me, ctx.cur_week), week_tot(opp, ctx.cur_week)
+        if a["gp"] and b["gp"]:
+            def cv(t, c):
+                return {"fg": t["fgm"] / t["fga"] if t["fga"] else 0, "ft": t["ftm"] / t["fta"] if t["fta"] else 0}.get(c, t.get(c, 0))
+            lead = [c for c in CATS if (cv(a, c) < cv(b, c) if c == "tov" else cv(a, c) > cv(b, c))]
+            trail = [c for c in CATS if c not in lead and cv(a, c) != cv(b, c)]
+            matchup = {"opp": opp, "lead": [CAT_TR[c] for c in lead], "trail": [CAT_TR[c] for c in trail],
+                       "gp": (a["gp"], b["gp"])}
+    nopp = cfg["opponents"].get(str(nw))
+    starters = lineup["start"] if lineup else sorted(mine, key=lambda p: -p["keep"])[:10]
+    my_next = sum(games_in(ctx, p["team"], nw) for p in starters if p["team"])
+    opp_next = None
+    if nopp in ctx.rosters:
+        op = sorted([p for p in P.values() if p["owner"] == nopp], key=lambda p: -score.get(p["key"], -5))[:10]
+        opp_next = sum(games_in(ctx, p["team"], nw) for p in op if p["team"])
+    # ---- radar: ilgi çekici bir şey olan boştakiler + neden alıyoruz/almıyoruz ----
+    INTEREST = ("role", "opportunity", "market", "expert", "night")
+    worst = drops[0] if drops else None
+    thr = cfg["decision"]["move_margin"]
+    diff = getattr(ctx, "diff", {}) or {}
+    newsy = set(diff.get("inj_new", [])) | set(diff.get("inj_changed", []))
+    if not diff.get("since"):                 # ilk gün: karşılaştıracak dün yok → mevcut listenin tamamı
+        newsy = {i["name"] for i in ctx.injuries}
+    radar = []
+    for k, p in P.items():
+        if p["owner"] != "FA" or not p["team"]:
+            continue
+        evs = signals.get(k, [])
+        why, context = explain.why_radar(ctx, p, evs)
+        if not explain.visible(why):
+            continue
+        if {t for w, t in why if w} <= {"market"}:
+            continue                      # sadece sahiplik artışı, kendi verisi yok → radara alma
+        p.setdefault("pickup", score.get(k, -5))
+        if k in verdicts:
+            kind, text, _, _, d = verdicts[k]
+        elif worst:
+            kind, text = explain.verdict(ctx, p, worst, evs, why, context, report_wd)
+        else:
+            kind, text = "?", ""
+        if k in picked:
+            kind = "AL (hamlede)"
+        prev = diff.get("prev_radar", {})
+        if isinstance(prev, list):                     # eski kayıt biçimi
+            prev = {n: ctx.last_game_date for n in prev}
+        last_g = p["rows"][-1]["date"] if p["rows"] else None
+        if p["name"] in prev and (last_g is None or last_g <= (prev[p["name"]] or "")) and k not in picked:
+            continue                      # dün de radardaydı ve o zamandan beri oynamadı → tekrar etme
+        hz = explain.horizon(p, why, context)
+        radar.append({"p": p, "score": p["pickup"], "why": explain.visible(why), "context": context,
+                      "form": ev_text(evs, "form"), "sched": ev_text(evs, "schedule"),
+                      "kind": kind, "verdict": text, "horizon": hz[0]})
+    radar.sort(key=lambda r: -r["score"])
+    keep_kinds = [r for r in radar if not r["kind"].startswith("ALMA")]
+    almas = [r for r in radar if r["kind"].startswith("ALMA")][:2]      # "almıyoruz" diyeceğimiz en fazla 2 kişi
+    radar = keep_kinds + almas
+
+    # ---- sakatlık haberleri: yeni/değişen, ligimizle ilgili olanlar ----
+    from core import NameIndex
+    inj_ix = NameIndex({i["name"]: i for i in ctx.injuries})
+    news = []
+    for name in list(newsy):
+        i = inj_ix.get(name)
+        pl = next((q for q in P.values() if q["name"] == name), None)
+        if not i or not pl:
+            continue
+        mins = (pl["season"] or {}).get("min") or (pl["proj"] or {}).get("min") or 0
+        if pl["owner"] == "FA" and mins < 24:
+            continue                                  # önemsiz yedek
+        benef = [q["name"] for q in P.values() if q["owner"] == "FA" and q["team"] == pl["team"] and q is not pl
+                 and (q["season"] or {}).get("min", 0) >= 12 and (q["pos"] & pl["pos"])][:3]
+        is_mine = pl["owner"] == me
+        changed_only = name in diff.get("inj_changed", []) and name not in diff.get("inj_new", [])
+        if not is_mine and (changed_only or not benef):
+            continue                      # başkasının oyuncusu: sadece boştakilere dakika açıyorsa ve yeniyse
+        news.append({"name": name, "team": pl["team"], "owner": pl["owner"], "status": i["status"],
+                     "text": (i["short"] or i["long"])[:160], "new": name in diff.get("inj_new", []),
+                     "beneficiaries": benef if mins >= 24 else []})
+    news.sort(key=lambda n: (n["owner"] != me, n["owner"] == "FA"))
+
+    # ---- Dan'in board'u: hepsi, sahibiyle ve bizim kararımızla ----
+    dan_rows = []
+    for b in (ctx.dan or {}).get("board", []):
+        from core import norm as _norm
+        pl = next((q for q in P.values() if _norm(q["name"]) == _norm(b["name"])), None)
+        own = pl["owner"] if pl else ctx.owner.get(b["name"], "FA")
+        rr = next((r for r in radar if pl and r["p"] is pl), None)
+        dan_rows.append({"b": b, "owner": own, "new": b["name"] in diff.get("dan_new", []) or b["name"] in diff.get("dan_moved", []),
+                         "verdict": rr["verdict"] if rr else ("ligimizde sahipli" if own != "FA" else "veri yok"),
+                         "form": ev_text(signals.get(pl["key"], []), "form") if pl else ""})
+
+    return {"radar": radar[:8], "news": news[:10], "dan": dan_rows, "diff": diff, "worst": drops[:3],
+            "threshold": thr, "moves": moves, "watch": watch, "alerts": alerts, "lineup": lineup, "matchup": matchup,
+            "next": {"week": nw, "opp": nopp, "mine": my_next, "theirs": opp_next}, "cands": cands[:25],
+            "mine": sorted(mine, key=lambda p: -p["keep"])}
