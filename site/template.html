@@ -975,12 +975,14 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mh .cl{align-self:center !important;padding:0 !important;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
 .mh .cl .chev{box-sizing:content-box !important;width:16px !important;height:16px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--muted) !important;transform:rotate(180deg) !important}
 .mh .cl:hover .chev{color:var(--ink) !important}
-.mi.open .md{margin-right:38px !important}
-.cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) !important;padding-right:0 !important}
 .mi.open .ptb th.n,.mi.open .ptb td.n{min-width:96px}
-@media (max-width:699px){.mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:2px !important;padding-right:2px !important}
- .mi.open .ptb th:last-child,.mi.open .ptb td:last-child{padding-right:4px !important}}
-.mi.open .md .psw{margin-right:0 !important}
+
+.mini.psm{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid var(--line);vertical-align:middle}
+.mini.psm button{border:0;background:transparent;font:800 9.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:5px 7px;border-radius:5px;cursor:pointer}
+.mini.psm button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+:root[data-theme="dark"] .mini.psm button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--card))}
+.mi.open .ptb thead th.n{padding-top:6px !important;padding-bottom:6px !important;overflow:visible}
+.mini.psm button{font-size:9px !important;letter-spacing:.02em !important;padding:4px 5px !important} .mi.open .ptb thead th.n{padding-left:6px !important}
 </style>
 </head>
 <body>
@@ -1288,12 +1290,13 @@ function ptable(w, team){
     return `<tr class="${l ? '' : 'dnp'}">${nameCell(s, sub)}${l ? cells(l) : blank}</tr>`; }).join('')
     || '<tr><td colspan="10" class="na" style="padding:16px">No games today.</td></tr>';
   const totr = `<tr class="tot"><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
-  const sw = isCur ? `<div class="psw">${[['week','Matchup Totals'],['today',"Today's Stats"]].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${k==='today'?'<span class="ld"></span>':''}${l}</button>`).join('')}</div>` : '';
+  // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
+  const sw = isCur ? `<span class="mini psm">${[['week','Total'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
-  const head = `<thead><tr><th class="n"></th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
+  const head = `<thead><tr><th class="n">${sw}</th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const join = pd && !today && (pd.alindi.length || pd.birakildi.length) ? `<div class="join"><b>From Monday</b>${pd.birakildi.length ? `<span><i class="mk out">−</i>${nm2(pd.birakildi)}</span>` : ''}${pd.alindi.length ? `<span><i class="mk in">+</i>${nm2(pd.alindi)}</span>` : ''}</div>` : '';
-  return `${sw}<table class="ptb${today ? ' td' : ''}">${col}${head}<tbody>${trs}${totr}</tbody></table>${join}`;
+  return `<table class="ptb${today ? ' td' : ''}">${col}${head}<tbody>${trs}${totr}</tbody></table>${join}`;
 }
 
 // ---- Stats: every team, sortable by any column ----
