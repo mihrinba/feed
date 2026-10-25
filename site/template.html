@@ -855,6 +855,27 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .opp.oh .hs{font:800 9.5px Inter,sans-serif;letter-spacing:.05em;color:var(--muted);cursor:pointer;text-transform:uppercase} .opp.oh .hs.on{color:var(--ink)}
 .opp.oh .hsr{text-align:right;white-space:nowrap}
 @media (max-width:699px){ .opp{grid-template-columns:minmax(0,1fr) repeat(9,18px) 36px !important;padding-left:10px !important;padding-right:8px !important} .opp .nm>span{font-size:13.5px !important} }
+/* haram card, polished */
+.hero{padding:0 0 8px !important;overflow:hidden}
+.hero .mr.hvs{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;gap:10px;padding:14px 16px 12px !important;background:color-mix(in srgb,var(--you) 7%,var(--card)) !important;border-bottom:1px solid var(--line)}
+.hvc{display:flex;flex-direction:column;align-items:center;gap:2px}
+.hvc .ms{font-size:30px !important;line-height:1}
+.hvc small{font:800 9px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hsec{display:flex;align-items:baseline;gap:6px;margin:14px 16px 0;font:800 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hsec span{font-weight:600;letter-spacing:.04em;opacity:.8}
+.hero .bars{margin:8px 16px 0 !important;gap:5px !important}
+.hero .bar .t{height:34px !important;border-radius:8px !important}
+.hero .list.joined{margin-top:4px !important}
+.hero .opp{padding-left:16px !important;padding-right:14px !important}
+.hero .opp .c{border-radius:5px !important}
+.hero .opp .c.G{background:color-mix(in srgb,var(--gs) 62%,var(--card)) !important}
+.hero .opp .c.M{background:color-mix(in srgb,var(--ms) 62%,var(--card)) !important}
+.hero .opp.is-real{background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important;box-shadow:inset 3px 0 0 var(--ink) !important}
+.hero .opp.oh .k,.hero .opp.oh .hs,.hero .opp.oh small{font-size:9px !important}
+.hero .list.joined{margin-left:0 !important;margin-right:0 !important;border-top:0 !important}
+.hero .opp.oh{padding-top:2px !important}
+@media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,17px) 34px !important;column-gap:2px !important} }
+@media (max-width:699px){ .hero .opp .nm>span{font-size:13px !important;letter-spacing:-.01em} .hero .opp .hrk{width:14px !important} }
 </style>
 </head>
 <body>
@@ -1262,10 +1283,10 @@ function haramMine(w, me){
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
   return `<div class="card hero"><div class="mr hvs" title="Average score if you played all ${N} teams">
-        <span class="mt"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms">${vsc}</span>
-        <span class="mt r"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span><span></span></div>
-      <div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
-      <div class="list m-only joined">${head}${list}</div></div>
+        <span class="mt"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="hvc"><span class="ms">${vsc}</span><small>avg vs all</small></span>
+        <span class="mt r"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
+      <div class="hsec m-only">Teams beaten per category <span>of ${N}</span></div><div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
+      <div class="hsec m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
       <tbody><tr class="mine"><td>${SN(me)}</td><td class="gp">${r.gp}</td>${D.cats.map(c => `<td class="v"><span>${fv(c.key, r.vals[c.key])}</span></td>`).join('')}<td class="scr"></td></tr>
       ${opps.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
