@@ -1008,7 +1008,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.heat tr.me,.stand tr.me{position:relative}
 .lgt.heat tr.me td:first-child::before,.stand tr.me td:first-child::before{content:"";position:absolute;inset:0;border:2px solid var(--you);border-radius:7px;pointer-events:none;z-index:2}
 .lgt.heat tr.me,.stand tr.me{clip-path:inset(0 round 7px)}
-.lgt.heat th:last-child,.lgt.heat td:last-child{padding-right:9px !important} @media (max-width:379px){.lgt.heat th:last-child,.lgt.heat td:last-child{padding-right:4px !important}}
+.lgt.heat th:not(.t):not(.sv):last-child,.lgt.heat td:not(.t):not(.rk):last-child{padding-right:10px !important} @media (max-width:379px){.lgt.heat th:not(.t):not(.sv):last-child,.lgt.heat td:not(.t):not(.rk):last-child{padding-right:3px !important}}
 .stand tr.me td:first-child,.lgt.heat tr.me td:first-child{box-shadow:none !important}
 .mini.psm.ico button{width:30px;height:24px;padding:0 !important;display:inline-grid;place-items:center;font:700 14px Inter,sans-serif !important;letter-spacing:0 !important}
 .mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
@@ -1020,7 +1020,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand tr.pocut.me + tr td{box-shadow:inset 0 3px 0 var(--card),inset 0 5px 0 color-mix(in srgb,var(--g) 70%,transparent) !important;padding-top:5px !important}
 /* haram: taller category bars; the real opponent's row stands out */
 .hero .bar .t{height:46px !important}
-.hero .opp.is-real{background:var(--mew) !important;box-shadow:inset 0 0 0 2px var(--you) !important;border-radius:7px;padding-top:4px !important;padding-bottom:4px !important}
+.hero .opp.is-real{background:transparent !important;box-shadow:inset 0 0 0 2px var(--you) !important;border-radius:7px;padding-top:4px !important;padding-bottom:4px !important}
 .hero .list.joined{padding-bottom:10px !important}
 
 
@@ -1042,6 +1042,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* today: players without a game fade; a game later today shows its tip-off time in green */
 .ptb tr.ng td.n b,.ptb tr.ng td.rp,.ptb tr.ng td.n small{opacity:.45}
 .ptb small em.pre{color:var(--live);font-weight:800;font-style:normal}
+.lgt.heat col:last-child{width:34px} @media (max-width:379px){.lgt.heat col:last-child{width:24px}}
 </style>
 </head>
 <body>
