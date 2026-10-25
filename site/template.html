@@ -1004,7 +1004,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .stand tr.me td,.lgt.heat tr.me td{border-top:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important;border-bottom:1px solid color-mix(in srgb,var(--you) 35%,transparent) !important}
 /* team stats: keep heat colors clean on my row; mark it with the name cells and a frame instead */
 .lgt.heat tr.me td:not(.rk):not(.t):not(.mu){background-image:none !important}
-.lgt.heat tr.me td,.stand tr.me td{border-top:2px solid var(--you) !important;border-bottom:2px solid var(--you) !important}
+/* my row: one rounded navy box around the whole row (drawn by the row, so it has all four sides) */
+.lgt.heat tr.me,.stand tr.me{position:relative}
+.lgt.heat tr.me td:first-child::before,.stand tr.me td:first-child::before{content:"";position:absolute;inset:0 1px;border:2px solid var(--you);border-radius:7px;pointer-events:none;z-index:2}
+.stand tr.me td:first-child,.lgt.heat tr.me td:first-child{box-shadow:none !important}
 .mini.psm.ico button{width:30px;height:24px;padding:0 !important;display:inline-grid;place-items:center;font:700 14px Inter,sans-serif !important;letter-spacing:0 !important}
 .mini.psm.ico .ld{display:block;width:7px;height:7px;border-radius:50%;background:var(--live);margin:0}
 .mini.psm.ico button[aria-pressed="false"] .ld{opacity:.5}
