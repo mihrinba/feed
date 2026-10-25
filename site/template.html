@@ -1313,7 +1313,7 @@ function ptable(w, team){
     left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
     if (today) { const g = gameOf(s);
-      sub = !g ? 'No game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');   // today: only the game status, so it always fits
+      sub = `${esc(s.nba)} · ${!g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // today: only the game status, so it always fits
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0; sub = `${esc(s.pos)} · ${esc(s.nba)} · ${L ? `${g}/${g + L}` : g} GP`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
