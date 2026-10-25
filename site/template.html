@@ -884,6 +884,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .ptb td.kc,.ptb th.kc{box-shadow:inset 0 0 0 999px var(--kcb)}
 .opp.oh .hs.ht{margin-left:8px;cursor:default}
 .lgt.heat td.t{font-size:13px !important;letter-spacing:-.015em;padding-left:4px !important;padding-right:2px !important}
+.sttl{position:relative}
+.mini.stsw{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid var(--line)}
+.mini.stsw button{border:0;background:transparent;font:800 9.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:5px 8px;border-radius:5px;cursor:pointer}
+.mini.stsw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+:root[data-theme="dark"] .mini.stsw button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 16%,var(--card))}
 </style>
 </head>
 <body>
@@ -936,7 +941,7 @@ const HELP = {
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
- sstat: `<h3>Team Stats</h3><p><b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; The first column is the league rank; tap the selected switch again to go back to league order. Tap a header to sort.</p>`,
+ sstat: `<h3>Team Stats</h3><p><b>Totals / Points</b> (top right). <b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
  stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings.</p>`,
  haram: `<h3>Haram</h3>
   <p><b>You vs All</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
@@ -1249,7 +1254,7 @@ function statView(w, me, season){
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="mu">${pts ? r.gpn : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
-  return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${season ? `<th class="t sv" colspan="2"><span class="mini">${sw}</span></th>` : th('rk','#','rk') + th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -1358,7 +1363,7 @@ function strip(){
   const seasonCell = `<button class="mc ms2${wk ? '' : ' on'}" data-mode="season"><b>Season</b></button>`;
   const tabs = TABS[mode];
   const cur_ = wk ? tab : stab;
-  const seasonTitle = `<div class="mc on sttl"><span class="wsel"><b>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</b></span></div>`;
+  const seasonTitle = `<div class="mc on sttl"><span class="wsel"><b>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</b></span>${stab === 'sstat' ? `<span class="mini stsw">${[['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('')}</span>` : ''}</div>`;
   $('#nav').innerHTML = `<div class="nv1 modes c3">${wk ? weekCell : seasonTitle}</div>
     <div class="nv2">${tabs.map(([k,l]) => `<button data-tab="${k}" aria-pressed="${cur_===k}">${l}</button>`).join('')}</div>`;
   document.querySelectorAll('#hmode [data-hm]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hm === mode);
@@ -1395,7 +1400,7 @@ function bind(){
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
   document.querySelectorAll('[data-ms]').forEach(b => b.onclick = e => { e.stopPropagation(); mHaram = b.dataset.ms === 'haram'; st.set('msub', mHaram ? 'haram' : 'gp'); paint(); });
-  document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); const np = b.dataset.sa === 'pts'; if (np === sPts) { sK = 'rk'; sD = -1; } sPts = np; st.set('savg', sPts ? 'pts' : 'tot');  paint(); });
+  document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
     if (hK === k) hD = -hD; else { hK = k; hD = k === 'team' ? 1 : -1; } paint(); });
