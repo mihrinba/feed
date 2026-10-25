@@ -23,7 +23,7 @@ _Son maç günü: 2026-10-24_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 3 maç
 - **Graham Ike (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~12); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Stephen Curry, Brandin Podziemski oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~12); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Brandin Podziemski, Kristaps Porzingis oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: blok, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 17dk 10.0p 4.7r 1.0s 1.0 3PM FG %48 · gelecek hafta 4 maç
 - **Kentavious Caldwell-Pope (PHI) → BEKLE** (belirsiz)
@@ -31,7 +31,7 @@ _Son maç günü: 2026-10-24_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 3 maç: 26dk 8.3p 3.0r 1.3s 2.3 3PM FG %47 · gelecek hafta 3 maç
 - **Brandon Williams (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~14); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Stephen Curry, Brandin Podziemski oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~14); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Brandin Podziemski, Kristaps Porzingis oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: blok, FG%. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 17dk 12.7p 3.0r 2.0s 1.0 3PM FG %33 · gelecek hafta 4 maç
 - **Bilal Coulibaly (WAS) → AL (hamlede)** (uzun vade)
@@ -39,12 +39,12 @@ _Son maç günü: 2026-10-24_
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FG%; kaybettirdiği: üçlük, sayı. Ufuk: uzun vade (sezon başı projeksiyonu da iyi; maç sayısı sadece ince ayar).
   - son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 3 maç
 - **Tari Eason (HOU) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~15) — o maçta Marcus Smart, Fred VanVleet oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları Marcus Smart, Fred VanVleet yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~15) — o maçta Fred VanVleet, Marcus Smart oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Fred VanVleet, Marcus Smart yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 20dk 11.0p 3.3r 1.7s FG %52 · gelecek hafta 4 maç
 - **Ryan Kalkbrenner (CHA) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~16) — o maçta Kon Knueppel, Coby White oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları Kon Knueppel, Coby White yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~16) — o maçta Coby White, Kon Knueppel oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Coby White, Kon Knueppel yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 19dk 5.3p 5.7r 2.0b · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -55,5 +55,5 @@ _Son maç günü: 2026-10-24_
 ## 6. Hafta
 - Bu hafta vs Adi (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, REB, BLK, 3PM, FT% · geride AST, STL, FG%, TO · oynanan maç 29–27
 - Gelecek hafta (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- Gelecek hafta önerilen ilk 10: Kel'el Ware 3, Norman Powell 3, Brook Lopez 3, Grayson Allen 4, Austin Reaves 4, Lauri Markkanen 3, Obi Toppin 4, Tyler Herro 3, Karl-Anthony Towns 3, Chet Holmgren 3 · yedek: Keon Ellis, Andrew Wiggins
+- Gelecek hafta önerilen ilk 10: Brook Lopez 3, Austin Reaves 4, Tyler Herro 3, Obi Toppin 4, Kel'el Ware 3, Norman Powell 3, Grayson Allen 4, Chet Holmgren 3, Lauri Markkanen 3, Karl-Anthony Towns 3 · yedek: Keon Ellis, Andrew Wiggins
 
