@@ -963,6 +963,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .cr>span.w.bad{color:var(--m) !important} .cr .tug b.bad{background:var(--ms) !important}
 .hero .hsec2{margin:18px 0 10px !important;padding:14px 16px 0;border-top:1px solid var(--line)}
 .mi.open .ft.on{box-shadow:inset 0 -3px 0 var(--ink) !important}
+/* open matchup: no close buttons; header column matches the closed rows' chevron slot */
+.mh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px !important}
+.cr{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 16px !important}
+.mi.open .md:not(.pl){padding-bottom:6px !important}
 </style>
 </head>
 <body>
@@ -1225,8 +1229,8 @@ function muView(w, me){
         ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
         ${tabBtn('cat', `<span class="ms">${sc}</span>`, 'mc')}
         ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}
-        <button class="cl" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>
-      ${detail(w, by[a], by[b])}<button class="clb" data-m="${esc(a)}" aria-label="Close">${CHEV}</button></div>`; }).join('');
+        <span></span></div>
+      ${detail(w, by[a], by[b])}</div>`; }).join('');
   return `<div class="card ml">${list}</div>`;
 }
 function detail(w, A, B){
@@ -1470,7 +1474,10 @@ function bind(){
   const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y);
     const el = document.querySelector('.mi.open'); if (!el) return; const r = el.getBoundingClientRect();
     const need = Math.min(r.top - 8, r.bottom - innerHeight + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
-  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => keep(() => { dView = b.dataset.v; paint(); }));
+  // tapping the already-selected part of the header closes the card; another part switches the view
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) return keep(() => { dView = b.dataset.v; paint(); });
+    const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
+    const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
