@@ -1048,6 +1048,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 .lgt.heat tr.me td:first-child::before{right:-8px !important}
 .lgt.heat tr.me{clip-path:inset(0 -8px 0 0 round 7px) !important}
 .ptb small em.in{margin:0 !important;padding:0 !important}
+.lgt.heat td.tot{font-weight:700 !important;color:var(--ink) !important}
 </style>
 </head>
 <body>
@@ -1411,7 +1412,7 @@ function statView(w, me, season){
   const dir = c => pts ? 1 : c.dir;
   { const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank])); rows.forEach(r => r.rk = rk[r.team]); }
   if (pts) { const g = Object.fromEntries(seasonRows(w).map(x => [x.team, x.gp])); rows.forEach(r => r.gpn = g[r.team]); }
-  const v = (r,k) => k === 'gp' ? (r.gpn ?? r.gp) : k === 'rk' ? -r.rk : r.vals[k];
+  const v = (r,k) => k === 'gp' ? r.gp : k === 'rk' ? -r.rk : r.vals[k];   // in Points mode the 'gp' column holds the total category points
   // rank in each category (ties share): top 3 green, bottom 3 red, darker = more extreme
   const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]);
     rows.forEach(r => { const x = dir(c) * r.vals[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length;
@@ -1421,9 +1422,9 @@ function statView(w, me, season){
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="mu">${pts ? r.gpn : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
-  return `<div class="card lg">${season ? `<div class="tbar"><span class="mini psm">${sw}</span></div>` : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg">${season ? `<div class="tbar"><span class="mini psm">${sw}</span></div>` : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
