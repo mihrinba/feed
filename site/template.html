@@ -960,6 +960,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hero .mr.hvs.two .hv1.ms{grid-column:2;grid-row:2 !important;font-size:18px !important;opacity:.8} .hero .mr.hvs.two .hv1.mt{grid-column:3;grid-row:2 !important}
 .hero .mr.hvs.two .hv1.mt b{font-size:12.5px !important} .hero .mr.hvs.two .hv1.mt small{font-size:10.5px !important}
 .hero .mr.hvs.two{row-gap:4px !important}
+.cr>span.w.bad{color:var(--m) !important} .cr .tug b.bad{background:var(--ms) !important}
 </style>
 </head>
 <body>
@@ -1228,11 +1229,12 @@ function muView(w, me){
 }
 function detail(w, A, B){
   if (dView === 'cat') {
+    const mine = A.team === sel.value;   // your matchup: your wins green, theirs red
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
       // bar: how big the lead is (percentages: .05 = full; counts: 40% of the bigger value = full)
       const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
-      const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}" style="width:${wd}px"></b>` : ''}</span>`;
-      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?'w':''}">${fv(c.key, b)}</span></div>`; }).join('');
+      const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}${mine && o==='M' ? ' bad' : ''}" style="width:${wd}px"></b>` : ''}</span>`;
+      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }).join('');
     return `<div class="md"><div class="cmp">${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
@@ -1461,9 +1463,10 @@ function bind(){
     if (closing) { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);   // plain close
       if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); return; }
     openMu = a; dView = 'cat'; paint(); toOpen(); });
-  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { dView = b.dataset.v; paint(); toOpen(); });
-  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => setTimeout(toOpen, 0)));
-  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pScope = b.dataset.p; paint(); });
+  // switching team / categories / today inside an open matchup keeps the page where it is
+  const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y); };
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => keep(() => { dView = b.dataset.v; paint(); }));
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const y = window.scrollY; pScope = b.dataset.p; paint(); window.scrollTo(0, y); });
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort', hSort); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
