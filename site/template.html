@@ -999,6 +999,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
  .mi.open .ptb thead th:nth-child(8){width:21px !important} .mi.open .ptb thead th:nth-child(9){width:25px !important}
  .mi.open .ptb thead th:nth-child(10){width:28px !important}
  .mi.open .ptb th:not(.n),.mi.open .ptb td:not(.n){padding-left:1px !important;padding-right:1px !important}}
+.card.lg .tbar{padding:10px 12px 4px 10px}
 </style>
 </head>
 <body>
@@ -1363,7 +1364,7 @@ function statView(w, me, season){
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="mu">${pts ? r.gpn : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
-  return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg">${season ? `<div class="tbar"><span class="mini psm">${sw}</span></div>` : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -1472,7 +1473,7 @@ function strip(){
   const seasonCell = `<button class="mc ms2${wk ? '' : ' on'}" data-mode="season"><b>Season</b></button>`;
   const tabs = TABS[mode];
   const cur_ = wk ? tab : stab;
-  const seasonTitle = `<div class="mc on sttl"><span class="wsel"><b>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</b></span>${stab === 'sstat' ? `<span class="mini stsw">${[['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('')}</span>` : ''}</div>`;
+  const seasonTitle = `<div class="mc on sttl"><span class="wsel"><b>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</b></span></div>`;
   $('#nav').innerHTML = `<div class="nv1 modes c3">${wk ? weekCell : seasonTitle}</div>
     <div class="nv2">${tabs.map(([k,l]) => `<button data-tab="${k}" aria-pressed="${cur_===k}">${l}</button>`).join('')}</div>`;
   document.querySelectorAll('#hmode [data-hm]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hm === mode);
