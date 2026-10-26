@@ -1315,6 +1315,13 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .wbx{flex:1 1 auto !important;justify-content:space-between} .wbx .wsel{min-width:0 !important}
   .sbx{justify-content:center}
 }
+.hic{display:none}
+@media (min-width:1080px){
+  .hic{display:flex;gap:8px;margin-left:auto} #dbg{display:none !important}
+  .ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} .ib.hi:hover{opacity:1}
+  .ib.hi[aria-pressed="false"]{opacity:.4}
+}
+@media (max-width:1079px){ #dbg{margin-left:auto} }
 </style>
 </head>
 <body>
@@ -1323,6 +1330,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   <div class="ttl"><div class="t1">__LEAGUE__ <span class="badge" id="sample" hidden>SAMPLE</span></div><label class="t2 tp"><span id="mepick"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg><select id="team" aria-label="Your team"></select></label></div>
   
   <div class="hmode" id="hmode"><button data-hm="week">Week</button><button data-hm="season">Season</button></div>
+  <div class="hic" id="hic"></div>
   <button class="ib" id="dbg" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></div></header>
 <div class="wrap"><nav class="card nav" id="nav"></nav><div id="out"></div></div>
@@ -1372,7 +1380,7 @@ const HELP = {
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>Team Stats</h3><p><b>Totals / Points</b> (top right). <b>Totals</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
- stat: `<h3>Week Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings.</p>`,
+ stat: `<h3>Team Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>`,
  haram: `<h3>Haram</h3>
   <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
  table: `<h3>Standings</h3>
@@ -1391,6 +1399,23 @@ function openSettings(){
   $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); paint(); };
   $('#sheet').classList.add('on'); }
 $('#dbg').onclick = openSettings;
+// wide screens: the settings as small icons in the header (the phone keeps them behind the gear)
+const IC = {
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  heat: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/>',
+  info: '<path d="M3 12h4l3-8 4 16 3-8h4"/>'};
+function drawIcons(){
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
+  $('#hic').innerHTML = b('theme', dark ? IC.sun : IC.moon, dark ? 'Light mode' : 'Dark mode') + b('heat', IC.heat, 'Table colors (best green → worst red)', heatOn)
+    + b('help', IC.help, 'How to read this page') + b('data', IC.info, 'Data status');
+  document.querySelectorAll('#hic [data-ic]').forEach(x => x.onclick = () => { const k = x.dataset.ic;
+    if (k === 'theme') { const t = dark ? 'light' : 'dark'; st.set('theme', t); applyTheme(t); drawIcons(); }
+    else if (k === 'heat') { heatOn = !heatOn; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); }
+    else { $('#help').innerHTML = k === 'help' ? `<div class="hlp">${HELP[tab === 'stat' && scopeOf() === 'season' ? 'sstat' : tab] || '<p>No notes for this page.</p>'}</div>` : `<h3>Data status</h3>${debugInfo()}`; $('#sheet').classList.add('on'); } });
+}
 function debugInfo(){
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
   const G = (LV.today && LV.today.games) || [];
@@ -2046,7 +2071,7 @@ function bind(){ fitNames();
   document.querySelectorAll('th.so[data-t]').forEach(h => h.onclick = () => { const k = h.dataset.t;
     if (sortK === k) sortD = -sortD; else { sortK = k; const c = D.cats.find(c => c.key === k); sortD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
 }
-function render(){ strip(); paint(); }
+function render(){ strip(); paint(); drawIcons(); }
 WIDE.addEventListener ? WIDE.addEventListener('change', render) : WIDE.addListener(render);
 render();
 refreshLive();
