@@ -1878,16 +1878,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:1079px){ #nav .wsel .nb{display:inline-block !important;margin-left:8px;font:800 9.5px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--soft);color:var(--muted) !important;vertical-align:4px}
   #nav .wsel .nb.live{background:transparent;padding:0} }
 .mwkh{padding:12px 24px 0 !important;text-align:left !important} .mwk.rec{padding-top:8px !important}
-/* haram (phones): the average score vs all 13 is the headline → dark brand band, big white score */
+/* haram (phones): the average score vs all 13 is the headline → plain card, big dark score (no grey band) */
 @media (max-width:1079px){
-  #out .card.hero .mr.hvs{background:var(--brand) !important;color:var(--brand-ink) !important;border-bottom:0 !important;padding-top:16px !important;padding-bottom:16px !important;position:relative;overflow:hidden}
-  #out .card.hero .mr.hvs{border-top-left-radius:inherit !important;border-top-right-radius:inherit !important;margin:-1px -1px 0 !important}
-  #out .card.hero .mr.hvs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);opacity:.9}
-  #out .card.hero .mr.hvs .mt b{color:var(--brand-ink) !important}
-  #out .card.hero .mr.hvs .mt small{color:color-mix(in srgb,var(--brand-ink) 62%,transparent) !important}
-  #out .card.hero .mr.hvs .ms b{color:color-mix(in srgb,var(--brand-ink) 55%,transparent) !important;font-size:44px !important}
-  #out .card.hero .mr.hvs .ms b.w{color:#fff !important}
-  #out .card.hero .mr.hvs .ms i{color:color-mix(in srgb,var(--brand-ink) 40%,transparent) !important}
+  #out .card.hero .mr.hvs{border-top-left-radius:inherit !important;border-top-right-radius:inherit !important;background:var(--card) !important;border-bottom:1px solid var(--line) !important;padding-top:16px !important;padding-bottom:16px !important}
+  #out .card.hero .mr.hvs .ms b{font-size:46px !important;color:color-mix(in srgb,var(--muted) 75%,transparent) !important}
+  #out .card.hero .mr.hvs .ms b.w{color:var(--ink) !important}
 }
 /* phones: week badge as a small line under the centred title (keeps the bar symmetric) */
 @media (max-width:1079px){
@@ -1898,6 +1893,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* open matchup: same card colours as everything else (no blue tint); yours keeps the left bar */
 #out .mi.open{--card:inherit !important;--soft:inherit !important;--line:inherit !important;background:var(--card) !important;border-color:var(--line) !important}
 #out .mi.open .cmp .cr{border-bottom-color:var(--line) !important}
+/* phones: scope switch = underlined tabs across the top of the table card; Stats week mode gets a slim week stepper below */
+.chd2,.cwk{display:none}
+@media (max-width:1079px){
+  .chd2{display:block;border-bottom:1px solid var(--line)}
+  .chd2 .nseg{display:flex !important;visibility:visible !important;width:100%;background:none !important;border:0 !important;padding:0 !important;border-radius:0 !important;gap:0 !important}
+  .chd2 .nseg button{flex:1 1 0;background:none !important;box-shadow:none !important;border-radius:0 !important;padding:13px 4px 11px !important;font:700 13px Inter,sans-serif !important;color:var(--muted) !important;border-bottom:2.5px solid transparent !important;margin-bottom:-1px}
+  .chd2 .nseg button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--acc) !important}
+  .cwk{display:flex;align-items:center;justify-content:center;gap:14px;padding:3px 0;border-bottom:1px solid var(--line);font:700 17px Oswald,sans-serif;color:var(--ink)}
+  .cwk .cst{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;padding:0}
+  .cwk .cst[disabled]{opacity:.25;cursor:default}
+}
 </style>
 </head>
 <body>
@@ -2337,9 +2343,9 @@ function statView(w, me, season){
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   const NL = NW(), wi = NL.indexOf(w), CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M';
-  const cap = season ? (pts ? 'Category points' : 'Season totals') + ` <i>thru W${LASTP().week}</i>`
-    : `<button class="cst" data-cs="-1" ${wi <= 0 ? 'disabled' : ''} aria-label="Previous week">${CH}15 6l-6 6 6 6"/></svg></button>Week ${w.week}<button class="cst" data-cs="1" ${wi >= NL.length - 1 ? 'disabled' : ''} aria-label="Next week">${CH}9 6l6 6-6 6"/></svg></button>`;
-  return `<div class="card lg"><div class="chd"><span>${cap}</span>${SEGH}</div><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const cap = season ? ''
+    : `<div class="cwk"><button class="cst" data-cs="-1" ${wi <= 0 ? 'disabled' : ''} aria-label="Previous week">${CH}15 6l-6 6 6 6"/></svg></button>Week ${w.week}<button class="cst" data-cs="1" ${wi >= NL.length - 1 ? 'disabled' : ''} aria-label="Next week">${CH}9 6l6 6-6 6"/></svg></button></div>`;
+  return `<div class="card lg"><div class="chd2">${SEGH}</div>${cap}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -2791,7 +2797,7 @@ function tableView(me){
         <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
-  return `<div class="card stand"><div class="chd"><span>Season <i>thru W${w.week}</i></span>${SEGH}</div><table><thead><tr><th class="rk">#</th><th>Team</th>${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="card stand"><div class="chd2">${SEGH}</div><table><thead><tr><th class="rk">#</th><th>Team</th>${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
