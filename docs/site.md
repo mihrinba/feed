@@ -4,19 +4,22 @@ Tek HTML dosyası (`site/template.html`), veri içine gömülü (`site/build.py`
 Sunucu yok; canlı kısım ziyaretçinin tarayıcısında ESPN'den çekilir.
 
 ## Ekranlar
-Üst bar: takım seçimi · **Week | Season** · ayarlar (koyu tema, League Stats renkleri, açıklama, veri durumu).
+Üst bar: logo + takım seçimi · ikonlar (koyu tema, ısı renkleri, açıklama, veri durumu). Sekmeler masaüstünde üstte,
+telefonda altta; telefonda sayfa içeriği sağa/sola kaydırılınca sekme değişir, hafta kutusu kaydırılınca hafta değişir.
+Bir hafta, ilk maçı oynanana kadar Standings/Haram/Team Stats'a girmez (0–0 hafta herkese 4,5 vermesin).
 
-**Week** (‹ Week N › ile hafta seçilir)
-- **Matchups** — 7 eşleşme. Dokununca kategori karşılaştırması; takım adına dokununca oyuncular
-  (*Matchup Totals* = hafta, *Today's Stats* = bugün, canlı). `21/30 GP +2 live`: biten / toplam maç, +şu an süren.
-- **Week Stats** — 14 takımın hafta toplamları; başlığa dokununca sıralanır; sütun başına iyi→kötü renk.
-- **Haram** — seçili takımın o haftaki toplamlarıyla diğer 13 takımın her birine karşı sonucu (grid),
-  kategori başına kaç takımı geçtiği (çubuklar), ortalama skoru (berabere yarım, toplam 9).
-
-**Season**
-- **Standings** — toplam puan (süren hafta "şu an bitseydi" diye dahil), son hafta puanı, sezon haramı,
-  sıra yanında ▲▼ (son haftayla değişim; 1. hafta alfabetik başlangıca göre).
-- **Team Stats** — sezon toplamları (FG/FT isabet ve denemelerin toplamından).
+- **My Team** (takım seçiliyse açılış) — bu haftanın skoru, kategori başına şu an / tahmini final / kazanma şansı
+  (kalan maç × oyuncunun maç başı ortalaması; belirsizlik = biten haftalardaki takım toplamlarının dağılımı),
+  sezon özeti (sıra, puan, W–L–T, haram, hafta sonuçları), gelecek haftanın rakibi ve maç sayısı, kadro
+  (kalan maç, sezon değeri, draft fiyatı).
+- **Matchups** — 7 eşleşme; masaüstünde kategori kutuları + iki kadro tablosu. Week 2'den sonraki haftalar
+  (schedule.json) önizleme: maç sayıları ve şimdiki kadrolar.
+- **Standings** — toplam puan, önceki haftalar, son hafta, sezon haramı; ▲▼ son haftadaki sıra değişimi.
+- **Team Stats** — Week / Season / Points; her kategoride ilk 3 yeşil, son 3 kırmızı.
+- **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı, ligin haram sıralaması.
+- **Players** — sezon toplamı / maç başı, istatistik / z-score (en iyi 168 NBA oyuncusu havuzu), arama, ilk 50.
+- **Draft & Waiver** — en iyi draft kelepirleri, en büyük hayal kırıklıkları, en iyi waiver alımları
+  (waiver değeri sadece alındıktan sonraki performanstan).
 
 ## Hesaplar
 - **Haram** = alınan puan − hak edilen puan. Hak edilen: o haftanın toplamlarıyla rastgele bir rakibe karşı

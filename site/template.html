@@ -1662,6 +1662,47 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .plc.all .pmore,.plc.srch .pmore{display:none}
 .pmore{display:block;margin:10px auto 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 12px Inter,sans-serif;letter-spacing:.04em;padding:9px 18px;border-radius:10px;cursor:pointer}
 @media (max-width:1079px){ .plc .pq{flex:1 1 100%;order:10;height:34px;font-size:14px} }
+/* ---- My Team ---- */
+.myw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.myside{display:flex;flex-direction:column;gap:16px} .myside .card,.myw>.card{margin:0}
+.mycard{padding:0 0 10px}
+.myh{padding:18px 22px 16px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.myh .mywk{font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.myv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;margin-top:8px}
+.myv b{font:700 20px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .myv b.r{text-align:right}
+.myv .sc{font:700 46px/1 Oswald,sans-serif;display:flex;gap:10px;align-items:center} .myv .sc i{font-style:normal;color:var(--muted);font-size:30px}
+.myp{margin-top:10px;text-align:center;font:500 13px Inter,sans-serif;color:var(--muted)} .myp b{color:var(--ink);font-weight:700}
+.mysec{padding:4px 18px 0} .mysec .vh{padding:14px 2px 8px}
+.myc,.myr{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.myc th,.myr th{font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.myc td,.myr td{height:42px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);text-align:center;padding:0 6px;font:500 13.5px Inter,sans-serif}
+.myc .mck{width:52px;text-align:left;font-weight:800;font-size:12px;letter-spacing:.04em} .myc th.mck{text-align:left}
+.myc .mnw{width:24%;color:var(--muted)} .myc .mpj{width:28%} .myc .mpj b{font:600 16px Oswald,sans-serif;color:var(--muted)} .myc .mpj b.w{color:var(--ink)} .myc .mpj i{font-style:normal;color:var(--muted);margin:0 6px}
+.myc .mpb .mbar{display:inline-block;vertical-align:middle;width:calc(100% - 44px);height:8px;border-radius:5px;background:color-mix(in srgb,var(--hr) 45%,var(--card));overflow:hidden}
+.myc .mpb .mbar i{display:block;height:100%;background:var(--g);border-radius:5px 0 0 5px}
+.myc .mpb em{display:inline-block;width:40px;text-align:right;font:600 13px Oswald,sans-serif;font-style:normal;vertical-align:middle}
+.myc .mst{width:112px} .myc .tag{display:inline-block;font:700 10.5px Inter,sans-serif;letter-spacing:.03em;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.myc .tag.t-g{background:color-mix(in srgb,var(--g) 18%,var(--card));color:var(--g)} .myc .tag.t-g2{background:color-mix(in srgb,var(--g) 9%,var(--card));color:var(--g)}
+.myc .tag.t-r{background:color-mix(in srgb,var(--m) 18%,var(--card));color:var(--m)} .myc .tag.t-r2{background:color-mix(in srgb,var(--m) 9%,var(--card));color:var(--m)}
+.myc .tag.t-tu{background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink)}
+.myr .mps{width:36px;font:600 10px Inter,sans-serif;color:var(--muted);text-align:left} .myr .ml{text-align:left;overflow:hidden} .myr th.ml{text-align:left}
+.myr .ml b{display:block;font:600 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .myr .ml small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myr .mg{width:44px;font:600 16px Oswald,sans-serif} .myr .mz{width:62px;font:600 15px Oswald,sans-serif} .myr .mz.up{color:var(--g)} .myr .mz.dn{color:var(--m)} .myr .md{width:52px;color:var(--muted)}
+.myr tr.bn td{opacity:.6}
+.myr th.mg,.myr th.mz,.myr th.md{font:800 10px Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
+@media (max-width:699px){ .myc .mpb .mbar{display:none} .myc .mpb{width:44px} .myc .mpb em{width:auto} }
+.myk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.myk span{background:var(--soft);border-radius:12px;padding:10px 12px} .myk small{display:block;font:700 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.myk b{display:block;font:700 24px Oswald,sans-serif;margin-top:2px} .myk b.up{color:var(--g)} .myk b.dn{color:var(--m)}
+.myhist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.myhist .mhw{display:flex;align-items:baseline;gap:6px;padding:7px 10px;border-radius:10px;background:var(--soft);font:500 12px Inter,sans-serif}
+.myhist .mhw small{font-weight:800;color:var(--muted)} .myhist .mhw b{font:600 15px Oswald,sans-serif} .myhist .mhw.g b{color:var(--g)} .myhist .mhw.r b{color:var(--m)} .myhist .mhw em{font-style:normal;color:var(--muted)}
+.mynx{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;width:calc(100% - 36px);margin:14px 18px 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.mynx small{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)} .mynx b{font:700 15px Inter,sans-serif} .mynx span{margin-left:auto;font:500 13px Inter,sans-serif;color:var(--muted)}
+@media (max-width:1079px){ .myw{grid-template-columns:1fr} }
+@media (max-width:699px){ .myh{padding:14px 14px 12px} .myv b{font-size:16px} .myv .sc{font-size:38px} .mysec{padding:2px 10px 0}
+  .myc .mnw{display:none} .myc .mpj{width:38%} .myc .mst{width:96px} .myc .tag{font-size:9.5px;padding:3px 6px} .myc .mpb em{width:34px;font-size:12px} .myc .mpb .mbar{width:calc(100% - 36px)}
+  .myk{grid-template-columns:repeat(2,1fr)} .myr .md{display:none} }
 </style>
 </head>
 <body>
@@ -1699,11 +1740,11 @@ const W = D.weeks, cur = W.at(-1);
 const CUR = W.find(w => !w.final) || null;                 // süren hafta (varsa)
 let sel_ = cur ? cur.week : null;
 let mode = st.get('mode') === 'season' ? 'season' : 'week';
-const TABK = ['mu','table','stat','haram','pl','val'];
-let tab = TABK.includes(st.get('tab')) ? st.get('tab') : 'mu';
+const TABK = ['my','mu','table','stat','haram','pl','val'];
+let tab = TABK.includes(st.get('tab')) ? st.get('tab') : st.get('me') ? 'my' : 'mu';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'table', sstat: 'stat', spl: 'pl'})[st.get('stab')] || 'table';   // old Week/Season layout
 st.set('v2', '1');
-const scopeOf = () => ['mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
+const scopeOf = () => ['my','mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
 
 const teams = (cur ? cur.rows.map(r => r.team) : []).sort((a,b) => a.localeCompare(b));
 const N = teams.length - 1;
@@ -2176,6 +2217,86 @@ function haramMine(w, me, R){
 }
 
 
+// ---- My Team: this week's matchup with a projection per category, my roster, my season ----
+const PHI = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+function rateOf(name, upto){          // per-game line over the played weeks (live week included)
+  const t = {...zero(), gp: 0};
+  W.filter(x => x.week <= upto.week).forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
+  return t.gp ? Object.fromEntries(KEYS.map(k => [k, t[k] / t.gp])) : null;
+}
+function weekSpread(){                // how much a team's week total typically varies, per category (finished weeks)
+  const fin = W.filter(x => x.final), sd = {}, g = [];
+  fin.forEach(x => x.rows.forEach(r => g.push(r.gp || 0)));
+  D.cats.forEach(c => { const v = []; fin.forEach(x => x.rows.forEach(r => v.push(r.vals[c.key])));
+    const m = v.reduce((a, b) => a + b, 0) / (v.length || 1); sd[c.key] = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, v.length - 1)) || 0; });
+  return {sd, gavg: g.length ? g.reduce((a, b) => a + b, 0) / g.length : 30};
+}
+let LGR;
+function lgRate(){                     // average starter per-game line over the finished weeks
+  if (LGR !== undefined) return LGR; const all = {...zero(), gp: 0};
+  W.filter(x => x.final).forEach(x => Object.values(x.lineups || {}).forEach(sl => sl.filter(s => s.starter).forEach(s => { const l = lineOf(x, s.player, 'week'); if (l) { all.gp += l.gp; KEYS.forEach(k => all[k] += l[k]); } })));
+  return LGR = all.gp ? Object.fromEntries(KEYS.map(k => [k, all[k] / all.gp])) : null;
+}
+function projectWeek(w, team){
+  const rows = rowsOf(w), r = rows.find(x => x.team === team), now = {...zero(), gp: 0};
+  if (r && r.raw) KEYS.concat('gp').forEach(k => now[k] = r.raw[k] || 0);
+  else if (r) { roster(w, team).filter(s => s.starter).forEach(s => { const l = lineOf(w, s.player, 'week'); if (l) { now.gp += l.gp; KEYS.forEach(k => now[k] += l[k]); } }); }
+  const pr = {...now}; let left = 0;
+  // league-average starter line for players without a game yet
+  const avg = lgRate();
+  roster(w, team).filter(s => s.starter).forEach(s => { const L = leftOf(w, s); if (!L) return; left += L;
+    const rt = rateOf(s.player, w) || avg; if (rt) KEYS.forEach(k => pr[k] += L * rt[k]); });
+  return {now, pr, left};
+}
+function myView(w, me){
+  if (!me) return '<div class="card empty">Pick your team at the top (the name under MihriNBA) to see My Team.</div>';
+  const rows = rowsOf(w), r = rows.find(x => x.team === me), opp = r && r.actual ? r.actual.opp : null;
+  const live = w === CUR && LIVEOK, A = projectWeek(w, me), B = opp ? projectWeek(w, opp) : null;
+  const S = weekSpread(), out = [];
+  let exp = 0;
+  const cats = !B ? '' : D.cats.map(c => { const k = c.key, va = val(A.now, k), vb = val(B.now, k), pa = val(A.pr, k), pb = val(B.pr, k);
+    const remain = A.left + B.left, sdw = S.sd[k] || (k === 'fg' || k === 'ft' ? .03 : 10);
+    const sig = remain ? sdw * Math.sqrt(remain / (2 * S.gavg)) : 0, diff = c.dir * (pa - pb);
+    const p = sig > 0 ? PHI(diff / sig) : diff > 0 ? 1 : diff < 0 ? 0 : .5; exp += p;
+    const st = !remain ? (diff > 0 ? ['Won', 'g'] : diff < 0 ? ['Lost', 'r'] : ['Tied', '']) : p >= .85 ? ['Safe', 'g'] : p >= .62 ? ['Leaning you', 'g2'] : p > .38 ? ['Toss-up', 'tu'] : p > .15 ? ['Leaning them', 'r2'] : ['Unlikely', 'r'];
+    const f = x => fv2(k, x), nowTxt = A.now.gp + B.now.gp ? `${f(va)} – ${f(vb)}` : '–';
+    const done = !(A.left + B.left);
+    return `<tr><td class="mck">${c.short}</td>${done ? '' : `<td class="mnw">${nowTxt}</td>`}<td class="mpj"><b class="${diff > 0 ? 'w' : ''}">${f(pa)}</b><i>–</i><b class="${diff < 0 ? 'w' : ''}">${f(pb)}</b></td>
+      ${done ? '' : `<td class="mpb"><span class="mbar"><i style="width:${Math.round(p * 100)}%"></i></span><em>${Math.round(p * 100)}%</em></td>`}<td class="mst"><span class="tag t-${st[1]}">${st[0]}</span></td></tr>`; }).join('');
+  const [p0, l0, t0] = r && r.actual ? r.actual.score.split('-').map(Number) : [0, 0, 0];
+  const hero = !B ? `<div class="myh"><div class="mys"><b>${SN(me)}</b><span>No matchup this week</span></div></div>` :
+    `<div class="myh"><div class="myt"><span class="mywk">Week ${w.week} · ${w.final ? 'completed' : live ? 'this week' : rng(w)}</span>
+       <div class="myv"><b>${SN(me)}</b><span class="sc">${p0}<i>–</i>${l0}</span><b class="r">${SN(opp)}</b></div>
+       <div class="myp">${A.left + B.left ? `Projected <b>${n1(exp)} – ${n1(D.cats.length - exp)}</b> · games left <b>${A.left}</b> vs <b>${B.left}</b>` : w.final ? 'Final' : 'No games left'}</div></div></div>`;
+  const ctab = B ? `<div class="mysec"><div class="vh">Category outlook <span>${A.left + B.left ? 'now, projected final (games left × each player\'s per-game average) and your chance' : 'final values'}</span></div>
+    <table class="myc"><thead><tr><th class="mck">Cat</th>${A.left + B.left ? '<th class="mnw">Now</th><th class="mpj">Projected</th><th class="mpb">Chance</th>' : '<th class="mpj">Final</th>'}<th class="mst"></th></tr></thead><tbody>${cats}</tbody></table></div>` : '';
+  // roster: games left this week + season value
+  const LP = LASTP(), pool = playerPool(LP, true); zScores(pool, LP, true);
+  const PZ = Object.fromEntries(pool.map(x => [x.name, x])), dp = (D.draft || {}).prices || {};
+  const ros = roster(w, me), ZF = x => x == null ? '–' : (Math.abs(x) < 0.005 ? '0.00' : (x > 0 ? '+' : '') + x.toFixed(2));
+  const rr = ros.map(s => { const z = PZ[s.player], L = leftOf(w, s), inj = (D.inj || {})[s.player], rt = rateOf(s.player, LP);
+    return `<tr class="${s.starter ? '' : 'bn'}"><td class="mps">${esc(s.pos)}</td><td class="ml"><b>${esc(pshort(s.player))}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc((D.nbaTeam || {})[s.player] || s.nba || '')}${rt ? ` · ${rt.pts.toFixed(1)} pts · ${rt.reb.toFixed(1)} reb · ${rt.ast.toFixed(1)} ast` : ''}</small></td>
+      <td class="mg">${live ? L : '–'}</td><td class="mz ${z && z.zt > 0.005 ? 'up' : z && z.zt < -0.005 ? 'dn' : ''}">${ZF(z && z.zt)}</td><td class="md">${dp[s.player] == null ? '–' : '$' + dp[s.player]}</td></tr>`; }).join('');
+  const rtab = `<div class="mysec"><div class="vh">My roster <span>games left this week · season value (average z) · draft price</span></div>
+    <table class="myr"><thead><tr><th class="mps"></th><th class="ml">Player</th><th class="mg">Left</th><th class="mz">Value</th><th class="md">Draft</th></tr></thead><tbody>${rr}</tbody></table></div>`;
+  // season
+  const SS = standAt(LP, false), me1 = SS.find(x => x.team === me), H = haramOf(LP, true)[me];
+  const hist = W.filter(x => x.week <= LP.week && played(x)).map(x => { const q = rowsOf(x).find(y => y.team === me); if (!q || !q.actual) return '';
+    const [a, b] = q.actual.score.split('-').map(Number), res = a > b ? 'W' : a < b ? 'L' : 'T';
+    return `<span class="mhw ${res === 'W' ? 'g' : res === 'L' ? 'r' : ''}"><small>W${x.week}</small><b>${a}–${b}</b><em>vs ${SN(q.actual.opp)}</em></span>`; }).join('');
+  const ord = n => n + (['th','st','nd','rd'][n % 10 < 4 && Math.floor(n / 10) % 10 !== 1 ? n % 10 : 0]);
+  const season = me1 ? `<div class="mysec"><div class="vh">Season <span>through Week ${LP.week}</span></div>
+    <div class="myk"><span><small>Rank</small><b>${ord(me1.rank)}</b></span><span><small>Points</small><b>${Number.isInteger(me1.pts) ? me1.pts : n1(me1.pts)}</b></span><span><small>Record</small><b>${me1.W}–${me1.L}–${me1.T}</b></span><span><small>Haram</small><b class="${H && H.har > 0.2 ? 'up' : H && H.har < -0.2 ? 'dn' : ''}">${H ? (Math.abs(H.har) < 0.05 ? '0.0' : (H.har > 0 ? '+' : '') + n1(H.har)) : '–'}</b></span></div>
+    <div class="myhist">${hist}</div></div>` : '';
+  const nx = UP.find(u => u.week > w.week) || (w.upcoming ? null : null);
+  let next = '';
+  if (nx) { const m = nx.matchups.find(p => p.includes(me)); if (m) { const o = m[0] === me ? m[1] : m[0];
+    const gl = t => (nx.lineups[t] || []).filter(s => s.starter).reduce((n, s) => n + (nx.games[(D.nbaTeam || {})[s.player] || s.nba] || 0), 0);
+    next = `<button class="mynx" data-goweek="${nx.week}"><small>Next · Week ${nx.week}</small><b>vs ${SN(o)}</b><span>games ${gl(me)} vs ${gl(o)} ›</span></button>`; } }
+  return `<div class="myw"><div class="card mycard">${hero}${ctab}</div><div class="myside"><div class="card mycard">${season}${next}</div><div class="card mycard">${rtab}</div></div></div>`;
+}
+
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
 const UP = (D.upcoming || []).map(u => ({...u, upcoming: true, final: false}));
 let pvOpen = '';
@@ -2466,8 +2587,9 @@ function myRank(){
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
 const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
-const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players'],['val','Draft & Waiver','Value']];
+const TABL = [['my','My Team','My Team'],['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players'],['val','Draft & Waiver','Value']];
 const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
+  my: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
   table: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   stat: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   haram: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
@@ -2524,7 +2646,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
-  const main = tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'my' ? (w.upcoming ? previewView(w, me) : myView(w, me)) : tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
@@ -2573,6 +2695,7 @@ function bind(){ fitNames();
     const run = () => { const v = pQ.trim().toLowerCase(); card.classList.toggle('srch', !!v);
       card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); };
     if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => e.stopPropagation(); if (pQ) run(); } }
+  document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
