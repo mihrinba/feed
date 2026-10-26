@@ -136,6 +136,16 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
     gp = (fa["season"] or {}).get("gp", 0)
     gains, losses = compare(ctx, fa, worst)
     margin = fa.get("pickup", 0) - worst["keep"]
+    temp = [e for e in opp if "ends_before_lineup" in e.tags]
+    if temp and len(temp) == len(opp):
+        base = _normal_role(ctx, fa)
+        adj = margin - sum(e.score for e in temp) - (base[1] if base else 0)
+        if adj < d["move_margin"]:
+            who = ", ".join(e.text.split(" yokken")[0] for e in temp)
+            nl = f" (o maçlarda {short_line(base[0])})" if base else ""
+            return "ALMA", (f"fazla dakikası {who} yokluğundan ve gelecek hafta başlamadan kapanıyor; normal rolüyle{nl} "
+                            f"{worst['name']}'den belirgin iyi değil.")
+        margin = adj
     hz, hz_txt = horizon(fa, why, context)
     cmp_txt = (f"{worst['name']} yerine alırsak kazandırdığı: {', '.join(gains[:3]) or 'belirgin bir kategori yok'}"
                + (f"; kaybettirdiği: {', '.join(losses[:2])}" if losses else ""))
@@ -163,6 +173,24 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         return "BEKLE", (f"{cmp_txt}; ama tek maç verisi ve hafta sonuna geldik — alırsak pazartesi kilidinden önce "
                          f"yeterince görmeden oynatmak zorunda kalabiliriz. Ufuk: {hz}.")
     return "BEKLE", f"{cmp_txt}; ama tek maç verisi. Bir maç daha benzer dakika alırsa al. Ufuk: {hz} ({hz_txt})."
+
+
+def _normal_role(ctx, fa):
+    """Gelecek hafta dönen eksiklerle birlikte oynadığı maçlar: (ortalama çizgi, değer farkı) — en az 2 maç yoksa None."""
+    from core import avg as _avg
+    absent = set()
+    for q in ctx.players.values():
+        if q["team"] == fa["team"] and q is not fa:
+            r = _ret(ctx, q["name"])
+            if r is not None:
+                absent |= set(q["missed_team_dates"])
+    rows = [r for r in fa["rows"] if r["date"] not in absent]
+    if len(rows) < 2 or len(rows) == len(fa["rows"]):
+        return None
+    w = ctx.cfg["category_weights"]
+    a, allr = _avg(rows), _avg(fa["rows"])
+    n, k = len(fa["rows"]), ctx.cfg["decision"]["prior_games"]
+    return a, (value(allr, w) - value(a, w)) * n / (n + k)     # harmanlanmış skora etkisi
 
 
 _SIG = {}

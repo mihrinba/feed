@@ -48,7 +48,8 @@ def decide(ctx, signals):
     score = {k: total(v) for k, v in signals.items()}
     mine = [P[k] for k in P if P[k]["owner"] == me]
     for p in mine:
-        p["keep"] = score.get(p["key"], -5)
+        p["keep"] = round(sum(e.score for e in signals.get(p["key"], []) if e.signal != "schedule"), 2) \
+            if p["key"] in signals else -5
 
     # ---- boştaki adaylar ----
     mn = cfg["decision"]["min_minutes_candidate"]
@@ -132,10 +133,11 @@ def decide(ctx, signals):
         if bad:
             alerts.append({"p": p, "texts": [e.text for e in sorted(bad, key=lambda e: e.score)[:2]]})
 
-    # ---- gelecek hafta lineup (ilk 10 + 2 yedek) ----
-    nw = ctx.cur_week + 1
-    def lu_score(p):
-        return p["keep"] + 0.8 * (games_in(ctx, p["team"], nw) - 3) if p["team"] else p["keep"]
+    # ---- lineup (ilk 10 + 2 yedek): Pazartesi kilidinden önce kurulacak hafta ----
+    nw = ctx.cur_week + 1                          # bugün alınan oyuncunun oynayacağı hafta
+    lw = ctx.lineup_week or nw
+    def lu_score(p):                               # takvim etkisi tek kez (tutma skorunda yok)
+        return p["keep"] + 0.8 * (games_in(ctx, p["team"], lw) - 3.3) if p["team"] else p["keep"]
     best = None
     for bench in itertools.combinations(mine, max(0, len(mine) - 10)):
         ten = [p for p in mine if p not in bench]
@@ -163,13 +165,13 @@ def decide(ctx, signals):
             trail = [c for c in CATS if c not in lead and cv(a, c) != cv(b, c)]
             matchup = {"opp": opp, "lead": [CAT_TR[c] for c in lead], "trail": [CAT_TR[c] for c in trail],
                        "gp": (a["gp"], b["gp"])}
-    nopp = cfg["opponents"].get(str(nw))
+    nopp = cfg["opponents"].get(str(lw))
     starters = lineup["start"] if lineup else sorted(mine, key=lambda p: -p["keep"])[:10]
-    my_next = sum(games_in(ctx, p["team"], nw) for p in starters if p["team"])
+    my_next = sum(games_in(ctx, p["team"], lw) for p in starters if p["team"])
     opp_next = None
     if nopp in ctx.rosters:
         op = sorted([p for p in P.values() if p["owner"] == nopp], key=lambda p: -score.get(p["key"], -5))[:10]
-        opp_next = sum(games_in(ctx, p["team"], nw) for p in op if p["team"])
+        opp_next = sum(games_in(ctx, p["team"], lw) for p in op if p["team"])
     # ---- radar: ilgi çekici bir şey olan boştakiler + neden alıyoruz/almıyoruz ----
     INTEREST = ("role", "opportunity", "market", "expert", "night")
     worst = drops[0] if drops else None
@@ -237,16 +239,27 @@ def decide(ctx, signals):
 
     # ---- Dan'in board'u: hepsi, sahibiyle ve bizim kararımızla ----
     dan_rows = []
+    import re as _re
+    from core import norm as _norm
     for b in (ctx.dan or {}).get("board", []):
-        from core import norm as _norm
-        pl = next((q for q in P.values() if _norm(q["name"]) == _norm(b["name"])), None)
-        own = pl["owner"] if pl else ctx.owner.get(b["name"], "FA")
-        rr = next((r for r in radar if pl and r["p"] is pl), None)
-        dan_rows.append({"b": b, "owner": own, "new": b["name"] in diff.get("dan_new", []) or b["name"] in diff.get("dan_moved", []),
-                         "verdict": rr["verdict"] if rr else ("ligimizde sahipli" if own != "FA" else "veri yok"),
-                         "form": ev_text(signals.get(pl["key"], []), "form") if pl else ""})
+        names = [n.strip() for n in _re.split(r",|/|&| and ", b["name"]) if n.strip()] or [b["name"]]
+        parts = []
+        for nm in names:
+            pl = next((q for q in P.values() if _norm(q["name"]) == _norm(nm)), None)
+            own = pl["owner"] if pl else ctx.owner.get(nm, "FA")
+            rr = next((r for r in radar if pl and r["p"] is pl), None)
+            parts.append({"name": nm, "owner": own, "pl": pl,
+                          "verdict": rr["verdict"] if rr else ("ligimizde sahipli" if own != "FA" else "veri yok"),
+                          "form": ev_text(signals.get(pl["key"], []), "form") if pl else ""})
+        one = len(parts) == 1
+        dan_rows.append({"b": b, "parts": parts,
+                         "owner": parts[0]["owner"] if one else "; ".join(f"{x['name']}: {x['owner']}" for x in parts),
+                         "any_fa": any(x["owner"] == "FA" for x in parts),
+                         "new": b["name"] in diff.get("dan_new", []) or b["name"] in diff.get("dan_moved", []),
+                         "verdict": parts[0]["verdict"] if one else "; ".join(f"{x['name']}: {x['verdict']}" for x in parts if x["owner"] == "FA") or "ligimizde sahipli",
+                         "form": parts[0]["form"] if one else ""})
 
     return {"radar": radar[:8], "news": news[:10], "dan": dan_rows, "diff": diff, "worst": drops[:3],
             "threshold": thr, "moves": moves, "watch": watch, "alerts": alerts, "lineup": lineup, "matchup": matchup,
-            "next": {"week": nw, "opp": nopp, "mine": my_next, "theirs": opp_next}, "cands": cands[:25],
+            "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
             "mine": sorted(mine, key=lambda p: -p["keep"])}

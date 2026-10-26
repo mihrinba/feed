@@ -41,7 +41,7 @@ def brief_md(ctx, D, now):
     dan = ctx.dan or {}
     L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')}")
     rows = D["dan"]
-    show = [r for r in rows if r["owner"] == "FA" or r["new"]]
+    show = [r for r in rows if r.get("any_fa", r["owner"] == "FA") or r["new"]]
     for r in show:
         b = r["b"]
         cat = b["category"] + (f" ({b['note']})" if b["note"] else "")
@@ -50,7 +50,7 @@ def brief_md(ctx, D, now):
     rest = [r for r in rows if r not in show]
     if not rows:
         L.append("- Board'da oyuncu yok.")
-    elif not [r for r in rows if r["owner"] == "FA"]:
+    elif not [r for r in rows if r.get("any_fa", r["owner"] == "FA")]:
         L.append("- Boşta oyuncu yok" + (f" (sahipli: {', '.join(r['b']['name'] + ' – ' + r['owner'] for r in rest)})" if rest else "."))
     rem = (D["diff"] or {}).get("dan_removed", [])
     if rem:
@@ -110,13 +110,14 @@ def brief_md(ctx, D, now):
     if mu:
         L.append(f"- Bu hafta vs {mu['opp']} (şimdiye kadar, 12'şer kişi, yaklaşık): önde {', '.join(mu['lead']) or '—'} · geride {', '.join(mu['trail']) or '—'} · oynanan maç {mu['gp'][0]}–{mu['gp'][1]}")
     nx = D["next"]
+    lab = "Bu hafta — lineup bugün kilitleniyor" if nx.get("this_week") else "Gelecek hafta"
     if nx["opp"]:
         theirs = f" vs {nx['opp']} {nx['theirs']}" if nx["theirs"] is not None else ""
-        L.append(f"- Gelecek hafta (H{nx['week']}, {nx['opp']}): benim ilk 10 {nx['mine']} maç{theirs}")
+        L.append(f"- {lab} (H{nx['week']}, {nx['opp']}): benim ilk 10 {nx['mine']} maç{theirs}")
     if D["lineup"]:
         st = ", ".join(f"{p['name']} {games_in(ctx, p['team'], nx['week'])}" for p in D["lineup"]["start"])
         bn = ", ".join(p["name"] for p in D["lineup"]["bench"])
-        L.append(f"- Gelecek hafta önerilen ilk 10: {st} · yedek: {bn}")
+        L.append(f"- H{nx['week']} önerilen ilk 10: {st} · yedek: {bn}")
     L.append("")
     if ctx.notes:
         L.append("_Not: " + " · ".join(ctx.notes) + "_")

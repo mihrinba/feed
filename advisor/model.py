@@ -21,6 +21,7 @@ class Context:
     ownership: dict
     dan: dict
     last_game_date: str = None
+    lineup_week: int = None            # Pazartesi kilidinden önce kurulacak lineup'ın haftası
     notes: list = field(default_factory=list)   # veri kaynağı uyarıları
     diff: dict = field(default_factory=dict)    # dünden bu yana yeni sakatlık / Dan değişiklikleri
 
@@ -37,6 +38,17 @@ def load_projections(path):
             g["g"] = float(r["g"]); g["team"] = r["team"]; g["pos"] = r["pos"]
             out[norm(r["name"])] = g
     return out
+
+
+PROJ_COUNT = ("min", "pts", "tpm", "reb", "ast", "stl", "blk", "fga", "fta", "tov", "fgm", "ftm")
+
+
+def scale_proj(pr, season, lo=0.7, hi=1.4):
+    """Projeksiyonu sezon dakikasına ölçekle (oran lo–hi aralığında sınırlı)."""
+    if not pr or not season or not pr.get("min"):
+        return pr
+    r = max(lo, min(hi, season["min"] / pr["min"]))
+    return dict(pr, **{c: pr[c] * r for c in PROJ_COUNT})
 
 
 def blend_line(season, proj, n, prior_n):
@@ -107,8 +119,12 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         # sezon verisi az iken BBM projeksiyonunu ön bilgi olarak karıştır
         vs = value(season, w8) if season else None
         vp = value(pr, w8) if pr else None
+        # ön bilgi: projeksiyonun dakika başı üretimi, oyuncunun BU SEZONKİ dakikasına ölçeklenmiş
+        # (rolü büyüyen/küçülen oyuncu eski dakikasıyla değerlendirilmesin)
+        pr_s = scale_proj(pr, season) if n >= 2 else pr
+        vp_s = value(pr_s, w8) if pr_s else None
         if vs is not None and vp is not None:
-            vb = (n * vs + prior_n * vp) / (n + prior_n)
+            vb = (n * vs + prior_n * vp_s) / (n + prior_n)
         elif vs is not None:      # projeksiyon yok → 'waiver seviyesi' (-1.5) ön bilgisine doğru çek
             vb = (n * vs + prior_n * -1.5) / (n + prior_n)
         else:
@@ -126,7 +142,7 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
             "exp_min": (avg(pl[:-1]) or {}).get("min") if n >= 3 else ((pr or {}).get("min")),
             "exp_val": (value(avg(pl[:-1]), w8) if n >= 3 else vp),
             # maç başı harmanlanmış çizgi (kategori karşılaştırması için)
-            "line": blend_line(season, pr, n, prior_n),
+            "line": blend_line(season, pr_s, n, prior_n),
         }
     return Context(cfg=cfg, cal=cal, today=today, cur_week=cur_w, rosters=rosters, owner=owner, players=players,
                    games=games, week_games=week_games, injuries=inj, ownership=own, dan=dan, last_game_date=last)

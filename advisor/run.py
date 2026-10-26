@@ -43,6 +43,13 @@ def snapshot_diff(today, inj, dn):
             "dan_removed": [n for n in pd if n not in cur["dan"]]}
 
 
+def lineup_week(cal, ams_day):
+    """Lineup Pazartesi (ABD maçları başlayınca) kilitlenir: Pazartesi sabahı kurulacak lineup BU haftanın,
+    Salı–Pazar arası ise gelecek haftanın."""
+    w = max(1, cal.week_of(ams_day))
+    return w if ams_day.weekday() == 0 else w + 1
+
+
 def main():
     # lig ayarları (Yahoo'dan gelecek) + kaynaklar + sadece bana özel strateji → tek sözlük
     cfg = {**load_json("data/league/settings.json"), "sources": load_json("collectors/sources.json"),
@@ -70,6 +77,7 @@ def main():
     from zoneinfo import ZoneInfo
     report_day = now.astimezone(ZoneInfo("Europe/Amsterdam")).date()   # rapor günü: dünkü RAPORLA karşılaştır
     ctx.diff = snapshot_diff(report_day, inj, dn)
+    ctx.lineup_week = lineup_week(cal, report_day)
     ctx.notes += notes
     stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
     if stale > 4:
