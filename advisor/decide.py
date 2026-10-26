@@ -187,8 +187,15 @@ def decide(ctx, signals):
             continue
         base = sum(lu_score(p) for p in ten)
         if O:
-            A = week_proj(ctx, ten, lw)
-            s = sum(mw[c] * win_prob(A, O, c) for c in CATS) + 0.01 * base     # beraberlikte genel değer
+            # lineup hafta boyu kilitli: bir oyuncu haftayı kaçırırsa yerine kimse giremez.
+            # Bu yüzden 'normal hafta' ile 'ilk 10'dan biri tamamen yok' senaryolarının karışımıyla değerlendir
+            # → ince farkla önde olunan kategoriler için yastık ister.
+            def cats_won(players):
+                A = week_proj(ctx, players, lw)
+                return sum(mw[c] * win_prob(A, O, c) for c in CATS)
+            risk = cfg["decision"].get("lineup_risk", 0.4)
+            miss = sum(cats_won([q for q in ten if q is not x]) for x in ten) / len(ten)
+            s = (1 - risk) * cats_won(ten) + risk * miss + 0.01 * base     # beraberlikte genel değer
         else:
             s = base
         if best is None or s > best[0]:
