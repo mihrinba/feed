@@ -17,7 +17,7 @@ Kalan maç: ESPN programında bugünden (live: son box score gününden sonra) h
 ESPN 'Out' + dönüş tarihi → o tarihten önceki maçlar sayılmaz; 'Out' ve dönüş tarihi yok → 0; 'Day-To-Day' → her maç %75.
 Bunları haberle düzeltmek için --set:
   NAME=games:N   kalan maçı N yap (kesin)
-  NAME=p:0.6     kalan her maçta oynama olasılığı
+  NAME=p:0.6     kalan her maçta oynama olasılığı (ESPN dönüş tarihinden önceki maçlar yine sayılmaz)
   NAME=x:1.2     maç başı değerleri çarp (rol/dakika değişimi, form)
   NAME=out       hiç oynamayacak
 
@@ -153,10 +153,10 @@ def main():
         mult = 1.0
         if o == "out":
             g = []
-        elif o.startswith("games:"):
-            k = int(o.split(":")[1]); allg = tg.get(team, []); g = allg[:k] if k <= len(allg) else allg; p = 1.0
-        elif o.startswith("p:"):
-            g = list(tg.get(team, [])); p = float(o.split(":")[1])
+        elif o.startswith("games:"):          # exactly N games: after his return date if ESPN gave one, else the first N
+            k = int(o.split(":")[1]); allg = tg.get(team, []); src = g if len(g) >= k else allg; g = src[:k]; p = 1.0
+        elif o.startswith("p:"):              # chance per game, on the games left after the injury filter above
+            p = float(o.split(":")[1])
         elif o.startswith("x:"):
             mult = float(o.split(":")[1])
         rate = {c: v * mult for c, v in rate.items()}
