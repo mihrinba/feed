@@ -73,6 +73,9 @@ def player_names(weeks):
         return {}
     db = {norm(p["name"]): [p["mid"], p["short"]] for p in json.load(open(path, encoding="utf-8"))["players"]}
     seen = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    seen |= {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    seen |= set(((draft_prices() or {}).get("prices") or {}))      # Players page: every rostered / drafted player
     return {n: db[norm(n)] for n in sorted(seen) if norm(n) in db}
 
 

@@ -1863,6 +1863,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .chd .cst:first-child{margin-left:-8px} .chd .cst[disabled]{opacity:.25;cursor:default}
 }
 .abm{display:none} @media (max-width:1079px){ .lgt.pl2 td.pn .abm{display:inline;color:var(--muted);font-weight:700;letter-spacing:.03em} }
+/* players: no z view; phones: no Value column (# is the Value rank), search field always open and long */
+@media (max-width:1079px){
+  .lgt.pl2 th.zt,.lgt.pl2 td.zt,.lgt.pl2 col.c-z{display:none !important}
+  .lgt.pl2 col.c-rk{width:30px !important} .lgt.pl2 td.rk{font-size:12px !important;letter-spacing:-.02em}
+  .plc .psb{display:none !important}
+  .plc .pq,.plc.sopen .pq{display:block !important;order:3 !important;flex:1 1 auto !important;min-width:0;height:32px !important}
+  .plc .tbar span.mini.psm:nth-of-type(1){flex:0 0 auto !important;order:1} .plc .tbar span.mini.psm:nth-of-type(2){flex:0 0 auto !important;order:2}
+  .plc .tbar .mini.psm button{flex:0 0 auto !important;padding:6px 9px !important}
+}
+@media (max-width:1079px){ #out .lgt.pl2 col:not(.c-rk):not(.c-pn):not(.c-z):not(.c-gp):not(.c-dp){width:27px !important} #out .lgt.pl2 col.c-pn{width:auto !important} .lgt.pl2 tbody td:not(.t):not(.rk){padding-left:0 !important;padding-right:0 !important} }
+@media (max-width:1079px){ #out .plc .tbar{flex-wrap:nowrap !important} #out .plc .tbar .pnote{display:none !important} #out .plc .pq{flex:1 1 0 !important;width:auto !important} }
 </style>
 </head>
 <body>
@@ -1987,7 +1998,8 @@ const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFracti
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const nm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // names come from data/nba/players.json (medium form, or the short form when the medium one is too long to fit)
-const fitAlt = n => esc(pshort(n).replace(/^[A-Z]\. /, '') + '|' + pshort(n, 0));   // shorter forms tried when a name doesn't fit
+const fitAlt = n => { const k = (D.pnames || {})[n], last = pshort(n).replace(/^[A-Z]\. /, '');   // too long → the draft table's short name (Zion, Chet, SGA, KAT), else the last name
+  return esc(k && k[1] ? k[1] + '|' + last : last); };   // shorter forms tried when a name doesn't fit
 const pshort = (n, max = 14) => { const k = (D.pnames || {})[n]; if (k) return k[0].length <= max ? k[0] : k[1];
   const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
 const KEYS = ['min','pts','reb','ast','stl','blk','tpm','fgm','fga','ftm','fta','tov'];
@@ -2665,7 +2677,7 @@ function zScores(pool, w, season){
 function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
   const pool = playerPool(w, season), nAll = zScores(pool, w, season);
-  const pg = pBasis === 'pg', zm = pShow === 'z', wide = WIDE.matches;
+  const pg = pBasis === 'pg', zm = false, wide = WIDE.matches;      // stats only (z-score view removed); Value still ranks
   const stat = (r, k) => { const t = r.t, d = pg ? t.gp : 1;
     const pc = (m, a) => !a ? '–' : m === a ? (wide ? '1.000' : '1.0') : pct(m, a, wide ? 3 : 2);      // phone: two digits so the narrow columns fit
     if (k === 'fg') return pc(t.fgm, t.fga); if (k === 'ft') return pc(t.ftm, t.fta);
@@ -2673,14 +2685,14 @@ function playerView(w, me, season){
   const val = (r, k) => k === 'z' ? r.zt : k === 'gp' ? r.t.gp : k === 'name' ? r.name : k === 'dp' ? dpv(r) : zm ? r.z[k] : k === 'fg' ? (r.t.fga ? r.t.fgm / r.t.fga : 0) : k === 'ft' ? (r.t.fta ? r.t.ftm / r.t.fta : 0) : r.t[k] / (pg ? r.t.gp : 1);
   const dp = D.draft && D.draft.prices || {}, dfb = !!(D.draft && D.draft.fallback), dpv = r => dp[r.name] == null ? -1 : dp[r.name];
   let rows = [...pool].sort((a, b) => pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.zt - a.zt);
-  rows.forEach((r, i) => r.rk = i + 1);
+  [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);      // # = rank by Value, whatever the sort
   if (pMine) rows = rows.filter(r => r.owner === me);
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const a = Math.abs(z) >= 2 ? 44 : Math.abs(z) >= 1 ? 22 : 0;     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
     return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
-  const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
+  const head = `<tr>${th('z', '#', 'rk')}${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
     <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small><span class="gpm">${r.t.gp} GP</span><span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : 'FA'}</span><span class="nbo">${esc(r.nba || '')} · ${SN(r.owner)}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
@@ -2689,7 +2701,7 @@ function playerView(w, me, season){
   const sw1 = [['tot',L2('Totals','Tot')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  return `<div class="card lg plc${pAll ? ' all' : ''}${pQ ? ' sopen' : ''}"><div class="tbar"><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="Search player or team" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
+  return `<div class="card lg plc${pAll ? ' all' : ''}${pQ ? ' sopen' : ''}"><div class="tbar"><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="Search player / team" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${sw1}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>${more}</div>`;
 }
 
