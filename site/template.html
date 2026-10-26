@@ -1782,8 +1782,8 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 }
 #out .hero .opp .oppc{padding:0 4px !important;font-size:7.5px !important;line-height:1.3 !important;vertical-align:1px}
 /* phones/tablets: Players is always the season, so the season box goes and the filters move up */
-@media (max-width:1079px){ body[data-tab="pl"] #nav .nctl{display:none !important}
-  body[data-tab="pl"] #nav{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;min-height:0 !important;height:0 !important;overflow:visible} }
+@media (max-width:1079px){ body[data-tab="pl"] #nav .nctl,body[data-tab="games"] #nav .nctl{display:none !important}
+  body[data-tab="pl"] #nav,body[data-tab="games"] #nav{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;min-height:0 !important;height:0 !important;overflow:visible} }
 /* haram board on phones: square cells with the same 3px gap across and down; one header style */
 @media (max-width:699px){
   #out .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,15px) 32px !important;column-gap:3px !important;align-items:center !important}
@@ -2056,6 +2056,25 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
   #out .mwh .psw button{background:none !important;box-shadow:none !important;border-radius:0 !important;padding:3px 0 !important;font:800 10.5px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;color:var(--muted) !important;border-bottom:2px solid transparent !important}
   #out .mwh .psw button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--acc) !important}
 }
+/* games: day stepper + centred game rows (away | score | home, status under the score) */
+.gday{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 12px}
+.gday span{display:flex;flex-direction:column;align-items:center;line-height:1.1} .gday b{font:700 22px Oswald,sans-serif;color:var(--ink)} .gday small{font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gday .cst{display:grid;place-items:center;width:36px;height:36px;border:0;background:transparent;color:var(--ink);border-radius:9px;cursor:pointer}
+.gh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;grid-template-areas:"a s h" "a st h" "c c c" !important;row-gap:2px !important;text-align:center !important}
+.gh .gt{text-align:left;font-size:19px !important} .gh .gt.r{text-align:right}
+.gh .gst{text-align:center !important}
+.gh .gc{align-items:center;margin-top:6px}
+@media (max-width:699px){ .gday{margin-left:-10px;margin-right:-10px} }
+@media (min-width:1080px){ .gday{max-width:380px} }
+/* games: tighter rows */
+.gh{padding:10px 16px 10px !important;row-gap:0 !important}
+.gh .gs{font-size:26px !important;line-height:1.1}
+.gh .gst{font-size:10.5px !important}
+.gh .gc{margin-top:4px !important;gap:2px !important}
+.gw1,.gw0{font-size:11.5px !important}
+#nav .gwb .gday{border:0;background:none;margin:0;padding:0;width:100%;max-width:none}
+#nav .gwb{flex:1 1 auto} #nav .gwb .gday b{font-size:20px}
+@media (max-width:1079px){ #nav .gwb{display:none} }
 </style>
 </head>
 <body>
@@ -2093,11 +2112,11 @@ const W = D.weeks, cur = W.at(-1);
 const CUR = W.find(w => !w.final) || null;                 // süren hafta (varsa)
 let sel_ = cur ? cur.week : null;
 let mode = st.get('mode') === 'season' ? 'season' : 'week';
-const TABK = ['mu','table','stat','haram','pl'];          // 'val' (Draft & Waiver) is hidden for now; valueView stays in the code
+const TABK = ['mu','games','table','stat','haram','pl'];          // 'val' (Draft & Waiver) is hidden for now; valueView stays in the code
 let tab = TABK.includes(st.get('tab')) ? st.get('tab') : 'mu';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'table', sstat: 'stat', spl: 'pl'})[st.get('stab')] || 'table';   // old Week/Season layout
 st.set('v2', '1');
-const scopeOf = () => ['mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
+const scopeOf = () => tab === 'games' ? 'none' : ['mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
 
 const teams = (cur ? cur.rows.map(r => r.team) : []).sort((a,b) => a.localeCompare(b));
 const N = teams.length - 1;
@@ -2109,6 +2128,8 @@ sel.onchange = () => { st.set('me', sel.value); showMe(); openMu = null; render(
 showMe();
 
 const HELP = {
+ games: `<h3>Games</h3>
+  <p>Every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score. ‹ › changes the day; the game day flips at 16:00 Amsterdam, so last night's games stay on Today through the morning.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
@@ -2689,10 +2710,23 @@ const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) +
 
 // ---- Games: tonight's NBA games, and in each one only the players of our league ----
 let muTab = st.get('mut') === 'games' ? 'games' : 'mu', gOpen = '';
+const GD = {};                                     // day → {games, players} fetched for the Games tab
+let gDay = null;
+function gDayBar(){
+  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
+  const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const CHV = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${d}"/></svg>`;
+  const lab = gDay === today ? 'Today' : gDay === addDay(today, -1) ? 'Yesterday' : gDay === addDay(today, 1) ? 'Tomorrow' : fmtD(gDay);
+  const bar = `<div class="gday"><button class="cst" data-gd="-1" aria-label="Previous day">${CHV('15 6l-6 6 6 6')}</button><span><b>${lab}</b>${lab !== fmtD(gDay) ? `<small>${fmtD(gDay)}</small>` : ''}</span><button class="cst" data-gd="1" aria-label="Next day">${CHV('9 6l6 6-6 6')}</button></div>`;
+  return bar; }
 function gamesView(me){
-  const T = LV.today;
-  if (!T) return `<div class="card empty gmempty">${LV.err ? 'Live scores unavailable right now.' : 'Loading tonight’s games…'}</div>`;
-  if (!T.games.length) return '<div class="card empty gmempty">No NBA games today.</div>';
+  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
+  const bar = WIDE.matches ? '' : gDayBar();
+  const T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
+  if (!T) { if (!GD['_' + gDay]) { GD['_' + gDay] = 1; fetchDay(gDay).then(x => { GD[gDay] = x; if (tab === 'games') paint(); }).catch(e => { GD[gDay] = {err: 1, games: [], players: {}}; if (tab === 'games') paint(); }); }
+    return `${bar}<div class="card empty gmempty">Loading games…</div>`; }
+  if (T.err) return `${bar}<div class="card empty gmempty">Scores unavailable right now.</div>`;
+  if (!T.games.length) return `${bar}<div class="card empty gmempty">No NBA games on this day.</div>`;
   const own = {}, start = {};                       // player → fantasy team; starter this week?
   Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => own[p.name] = {team: tm, nba: (D.nbaTeam || {})[p.name] || p.nba}));
   Object.entries(CUR.lineups || {}).forEach(([tm, sl]) => sl.forEach(s => { start[s.player] = s.starter; if (!own[s.player]) own[s.player] = {team: tm, nba: (D.nbaTeam || {})[s.player] || s.nba}; }));
@@ -2717,9 +2751,9 @@ function gamesView(me){
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}"><td class="gn"><b data-fit="${fitAlt(n)}">${esc(pshort(n))}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? `<td>${l.min}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tpm}</td><td>${p2(l.fgm, l.fga)}</td><td>${l.tov}</td>`
       : `<td colspan="9" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
-  if (!wide) return `<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${on ? box(g, d) : ''}</div>`; }).join('')}</div>`;
+  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${on ? box(g, d) : ''}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel);
-  return `<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
+  return `${bar}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
     <div class="card gpane">${head(sel, ds, false).replace('<button class="gh"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${box(sel, ds) || '<div class="gmempty">No league players in this game.</div>'}</div></div>`;
 }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
@@ -3033,9 +3067,10 @@ function myRank(){
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
 const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
-const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];   // ['val','Draft & Waiver','Value'] hidden for now
+const TABL = [['mu','Matchups','Matchups'],['games','Games','Games'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];   // ['val','Draft & Waiver','Value'] hidden for now
 const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   my: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+  games: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.2"/>',
   table: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   stat: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   haram: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
@@ -3055,7 +3090,7 @@ function strip(){
   const seg = tab === 'table' ? `<div class="nseg">${[['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('')}</div>`
     : `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
-    <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
+    <div class="nctl">${seg}${sc === 'none' ? `<div class="wbx sbx gwb">${gDayBar()}</div>` : sc === 'week' ? weekBox : seasonBox}</div></div>`;
   SEGH = seg;                                       // phones show the same switch in the table card's header (see chd)
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
@@ -3096,8 +3131,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
-  const showG = tab === 'mu' && w === CUR && LIVEOK;
-  const main = tab === 'mu' ? (showG ? muSwitch() : '') + (showG && muTab === 'games' ? gamesView(me) : WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'games' ? gamesView(me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
@@ -3168,6 +3202,7 @@ function bind(){ fitNames(); fitAll();
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
   document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('dis')) return; const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
+  document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gDay = addDay(gDay, +b.dataset.gd); gOpen = ''; render(); });
   document.querySelectorAll('[data-mut]').forEach(b => b.onclick = e => { e.stopPropagation(); muTab = b.dataset.mut; st.set('mut', muTab); paint(); });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); gOpen = !WIDE.matches && gOpen === b.dataset.g ? '-' : b.dataset.g; paint(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
