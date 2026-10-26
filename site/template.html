@@ -1713,7 +1713,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 }
 /* phones: Standings and Team Stats share one row height (fills the screen down to the tab bar) and one team-name style */
 @media (max-width:699px){
-  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 246px) / 14), 46px) !important;max-height:none !important}
+  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 222px) / 14), 48px) !important;max-height:none !important}
   #out > .card.stand tbody tr,#out .lgt.heat:not(.pl2) tbody tr{height:auto !important}
   #out > .card.stand tbody td.t,#out .lgt.heat:not(.pl2) tbody td.t{font:700 14.5px Inter,sans-serif !important}
 }
@@ -1968,6 +1968,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:1079px){ .chd2 .nseg button{height:46px !important;padding-top:0 !important;padding-bottom:0 !important;display:flex !important;align-items:center;justify-content:center} }
 #out .lgt.pl4 td.pn{display:table-cell !important;width:auto !important;max-width:none !important;vertical-align:middle;overflow:hidden} #out .lgt.pl4 col.c-own{width:28%}
 @media (min-width:1080px){ #out .lgt.pl4{max-width:760px;margin:0 auto} #out .lgt.pl4 col.c-own{width:200px} #out .lgt.pl4 col.c-dpv{width:110px} #out .lgt.pl4 col.c-zv{width:100px} }
+/* phones: Stats/Standings tables nearly edge to edge so long team names fit */
+@media (max-width:699px){
+  body[data-tab="stat"] #out > .card,body[data-tab="table"] #out > .card{margin-left:-10px !important;margin-right:-10px !important;border-radius:14px}
+}
+@media (max-width:699px){ #out .lgt.heat:not(.pl2) col.c-t{width:110px !important} #out .lgt.heat:not(.pl2) col.c-rk{width:22px !important} }
 </style>
 </head>
 <body>
