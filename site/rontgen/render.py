@@ -45,7 +45,8 @@ body{margin:0;width:1080px;background:#eceff5;color:#15171d;font-family:Inter,sa
 .ttl{font-family:Oswald;font-size:92px;font-weight:700;line-height:1.02;letter-spacing:.01em}
 .samp{position:absolute;top:56px;right:60px;font-size:17px;font-weight:800;letter-spacing:.12em;background:#ff6a2b;color:#fff;padding:6px 14px;border-radius:6px}
 .wrap{padding:44px 60px 52px}
-h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#7a7f8a;margin:0 0 14px 4px}
+h3{font-family:Oswald;font-weight:700;font-size:34px;letter-spacing:.08em;color:#1b2740;margin:0 0 14px 4px;display:flex;align-items:center;gap:14px}
+h3::after{content:"";flex:1;height:3px;border-radius:2px;background:#1b2740;opacity:.12}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;align-items:stretch}
 .mus{background:#ffffff;border-radius:24px;padding:6px 24px;display:flex;flex-direction:column;justify-content:space-between}
 .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;flex:1;padding:8px 0}
@@ -64,7 +65,8 @@ h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#
 .r2 b{font-family:Oswald;font-size:26px;font-weight:600}
 .hl{border-radius:22px;padding:24px 26px 20px;background:#ffffff;min-width:0}
 .hl.best{}
-.hk{font-size:18px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} 
+.hk{display:inline-block;font-size:19px;font-weight:800;letter-spacing:.1em;color:#fff;background:#1b2740;border-radius:999px;padding:7px 16px 7px}
+.hl.g .hk{background:#1f8a4c} .hl.r .hk{background:#c8432f} 
 .hn{font-family:Oswald;font-size:44px;font-weight:700;margin-top:10px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
 .hb{font-family:Oswald;font-size:84px;font-weight:700;margin-top:4px;line-height:1.05} .hb small{font-family:Inter;font-size:21px;font-weight:700;color:#7a7f8a;margin-left:8px}
 .hs{font-size:21px;font-weight:500;color:#4d5360;margin-top:10px;white-space:normal;line-height:1.3}
@@ -72,8 +74,9 @@ h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#
 .ct{background:#ffffff;border-radius:24px;padding:10px 22px 8px}
 .cr{display:grid;grid-template-columns:1fr 58px 1fr;align-items:center;height:56px;gap:14px}
 .cr+.cr{border-top:1px solid #e6eaf2}
-.cr.h{height:44px} .cr.h span:first-child{color:#1f8a4c} .cr.h span:last-child{color:#c8432f;text-align:right}
-.cr.h span{font-size:14px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
+.cr.h{height:60px} .cr.h span{font-size:19px;font-weight:800;letter-spacing:.1em;color:#fff;border-radius:999px;padding:8px 0;text-align:center}
+.cr.h span:first-child{background:#1f8a4c} .cr.h span:last-child{background:#c8432f}
+.cr.h span:nth-child(2){background:none}
 .cr .c{font-family:Oswald;font-size:22px;font-weight:600;letter-spacing:.04em;color:#15171d;text-align:center}
 .cr .x{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
 .cr .x em{font-style:normal;font-size:19px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
@@ -94,7 +97,7 @@ def build(c):
         f'<i>–</i><b class="{"w" if y > x else ""}">{y}</b></span><span class="t r {"w" if y > x else ""}">{E(b)}{sm(b)}</span></div>'
         for a, x, y, b in c["results"])
     tiles = "".join(
-        f'<div class="hl {"best" if i == 0 else ""}"><div class="hk">{E(t["k"])}</div><div class="hn">{E(t["team"])}</div>'
+        f'<div class="hl {"best" if i == 0 else ("g" if t.get("tone") == "g" else "r" if t.get("tone") == "r" else "")}"><div class="hk">{E(t["k"])}</div><div class="hn">{E(t["team"])}</div>'
         f'<div class="hb"><span class="tone-{t.get("tone", "")}">{E(t["big"])}</span><small>{E(t.get("unit", ""))}</small></div>'
         f'<div class="hs">{E(t.get("sub", ""))}</div><div class="sp"></div>'
         + (f'<div class="r2"><span>2. <em>{E(t["second"]["team"])}</em></span><b class="tone-{t["second"].get("tone", "")}">{E(t["second"]["big"])}</b></div>' if t.get("second") else "")
