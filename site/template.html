@@ -1751,6 +1751,27 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mh .mc .mpj{display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-top:2px;white-space:nowrap;text-align:center}
 #out .cmp.pjx .cr.hp>i{flex-direction:row !important;gap:6px !important;justify-content:center !important;align-items:baseline !important;height:auto !important}
 #out .cmp.pjx .cr.hp{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 84px minmax(0,1fr) minmax(0,1fr) !important}
+/* ===== one marking system (wins over all earlier variants) =====
+   you: tinted row + 3px bar on the left edge + bold name · opponent: small OPP tag · selected/open: soft background only */
+:root{--meT:color-mix(in srgb,var(--you) 9%,var(--card))}
+.oppc{display:inline-block;margin-left:6px;padding:1px 5px 0;border:1px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:4px;font:800 8.5px/1.35 Inter,sans-serif !important;letter-spacing:.06em;color:var(--muted) !important;vertical-align:2px;text-transform:uppercase}
+/* tables: Standings, Team Stats, Players */
+#out .stand tr.me,#out .lgt tr.me{clip-path:none !important;outline:0 !important}
+#out .stand tr.me td::before,#out .lgt tr.me td::before{content:none !important}
+#out .stand tr.me td,#out .lgt tr.me td{border-top:0 !important;border-bottom:1px solid var(--line) !important;box-shadow:none !important}
+#out .stand tr.me td,#out .lgt tr.me td.rk,#out .lgt tr.me td.t,#out .lgt tr.me td.mu,#out .lgt tr.me td.pn,#out .lgt tr.me td.zt,#out .lgt tr.me td:not([style*="background"]){background:var(--meT) !important;background-image:none !important}
+#out .stand tr.me td:first-child,#out .lgt tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you) !important}
+#out .stand tr.me td.t,#out .lgt tr.me td.t,#out .lgt tr.me td.pn b{font-weight:800 !important}
+/* haram: grid row of the opponent and league list */
+#out .hero .opp.is-real,#out .opp.is-real{background:transparent !important;box-shadow:none !important;border-radius:0 !important}
+#out .hgr.me,#out .hg .hgr.me{background:var(--meT) !important;box-shadow:inset 3px 0 0 var(--you) !important}
+#out .hgr.me .t{font-weight:800}
+/* matchups: your matchup = bar; the open/selected one = soft background */
+#out .mwi.on{box-shadow:none !important;background:var(--soft) !important}
+#out .mwi.mine{box-shadow:inset 3px 0 0 var(--you) !important}
+#out .mi.mine::before{background:var(--you) !important;width:3px !important}
+.mx tr.real td:first-child .oppc{vertical-align:1px}
+#out .mx tr.real td,#out .mx tr.real td:first-child,#out .mx tr.real td:last-child{box-shadow:none !important;border-radius:0 !important;background:transparent !important}
 </style>
 </head>
 <body>
@@ -2164,7 +2185,8 @@ function statView(w, me, season){
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const OPW = oppIn(season ? CUR : w, me);
+  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}${r.team === OPW ? OPPC : ''}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -2220,7 +2242,8 @@ function haramRank(w, me, season){
   L.sort((a, b) => rK === 'team' ? rD * SN(a.team).localeCompare(SN(b.team)) : rD * (a.har - b.har) || a.team.localeCompare(b.team));
   const f = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x);
   const band = x => x > HBAND ? 0 : x < -HBAND ? 2 : 1, BN = [['Haram', 'got more than they earned'], ['Fair', 'got about what they earned'], ['Robbed', 'got less than they earned']];
-  const row = x => `<div class="hgr${x.team === me ? ' me' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
+  const OPW = season ? oppIn(CUR, me) : oppIn(w, me);
+  const row = x => `<div class="hgr${x.team === me ? ' me' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}${x.team === OPW ? OPPC : ''}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
   let body;
   if (rK === 'har') { const G = [[], [], []]; L.forEach(x => G[band(x.har)].push(x)); const ord = rD < 0 ? [0, 1, 2] : [2, 1, 0];
     body = ord.filter(k => G[k].length).map(k => `<div class="hg b${k}"><div class="hgh"><b>${BN[k][0]}</b><span>${BN[k][1]}</span></div>${G[k].map(row).join('')}</div>`).join(''); }
@@ -2253,7 +2276,7 @@ function haramMine(w, me, R){
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
   const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span><small>GP</small></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
-    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="flag">OPP</span>':''}</span><small>${gp[o]}</small></div>
+    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro ? OPPC : ''}</span><small>${gp[o]}</small></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
@@ -2265,7 +2288,7 @@ function haramMine(w, me, R){
     <div class="card w-only" style="overflow:hidden"><div class="mxh">Vs each team <span>${SEA ? 'every week combined: green = you won that category against them more often' : 'if you had played everyone this week: green = you win the category, red = you lose'}</span></div><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
-        return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="oppf">OPP</span>':''}</td><td class="gp">${gp[o]}</td>
+        return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro ? OPPC : ''}</td><td class="gp">${gp[o]}</td>
           ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
@@ -2332,6 +2355,9 @@ function pjCell(k, q, mine, meIsA){
   const fa = q.p >= .5;
   return `<span class="cpj"><em>${f(q.pa)}</em><b>${fa ? '◂ ' + pctTxt(q.p) : pctTxt(1 - q.p) + ' ▸'}</b><em>${f(q.pb)}</em></span>`;
 }
+// marking: YOU = tinted row + bar on the left; your OPPONENT of that week = a small "OPP" tag after the name; nothing else
+const oppIn = (w, me) => { const r = me && w ? rowsOf(w).find(x => x.team === me) : null; return r && r.actual ? r.actual.opp : ''; };
+const OPPC = '<span class="oppc" title="Your opponent this week">OPP</span>';
 const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
@@ -2590,7 +2616,7 @@ function standAt(w, weekOnly, rec){
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function tableView(me){
-  const w = LASTP(), multi = W.length > 1, S = standAt(w, false, false);
+  const w = LASTP(), multi = W.length > 1, S = standAt(w, false, false), OPW = oppIn(CUR, me);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const recTxt = (a, b, c) => `${a}–${b}–${c}`;
   const cols = [['pts','Total'], ...(w !== W[0] ? [['base', w.week > 2 ? `W1–${w.week - 1}` : 'W1']] : []), ['wk', `W${w.week}`], ['pdiff','Haram']];
@@ -2605,7 +2631,7 @@ function tableView(me){
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
-      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
+      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${s.team === OPW ? OPPC : ''}${mv}</td>
         <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
