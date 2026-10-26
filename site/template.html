@@ -1923,6 +1923,24 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero{padding-bottom:14px !important}
 }
 .cpj em.g{color:var(--g);font-weight:700} .cpj em.r{color:var(--m);font-weight:700}
+/* wide: the week box never moves between weeks — title, dates and tag sit in fixed slots */
+@media (min-width:1080px){
+  #nav .wbx:not(.sbx) .wsel{justify-content:center !important;gap:0 !important}
+  #nav .wbx:not(.sbx) .wsel b{min-width:60px;display:inline-block}
+  #nav .wbx:not(.sbx) .wsel > span:not(.nb){min-width:86px;display:inline-block;margin-left:6px;font-size:11.5px !important;white-space:nowrap}
+  #nav .wbx:not(.sbx) .wsel .nb{min-width:78px;display:inline-block;margin-left:4px;font-size:10px !important;white-space:nowrap}
+  #nav .nctl .nseg.off{display:none !important}       /* the box keeps its fixed width; the week box just gets the room */
+}
+.nb.nb0{visibility:hidden}
+/* haram (phones): names on one row, the big score centred under them (no truncated team name) */
+@media (max-width:699px){
+  #out .card.hero .mr.hvs{display:grid !important;width:100% !important;box-sizing:border-box;grid-template-columns:1fr 1fr !important;grid-template-areas:"a b" "s s";align-items:end;row-gap:2px;padding:12px 18px 12px !important}
+  #out .card.hero .mr.hvs > .mt:first-child{grid-area:a;text-align:left;min-width:0}
+  #out .card.hero .mr.hvs > .mt.r{grid-area:b;text-align:right;min-width:0}
+  #out .card.hero .mr.hvs > .ms{grid-area:s;justify-self:center;display:flex;align-items:center}
+  #out .card.hero .mr.hvs > .mt b{white-space:nowrap;overflow:visible}
+  #out .card.hero .mr.hvs .ms b{font-size:52px !important;line-height:1 !important}
+}
 </style>
 </head>
 <body>
@@ -2237,7 +2255,7 @@ function catRec(team){ const R = D.cats.map(() => [0, 0]);
 function catAvg(team){ const ws = W.filter(x => x.week <= LASTP().week && played(x)).map(x => rowsOf(x).find(y => y.team === team)).filter(Boolean);
   return D.cats.map(c => ws.length ? ws.reduce((n, r) => n + r.vals[c.key], 0) / ws.length : 0); }
 function detail(w, A, B){
-  if (dView === 'cat' && !(A.gp + B.gp) && LASTP() && played(LASTP())) {       // nothing played yet: show each team's season all-play record per category
+  if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
     const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], d = c.dir * (a - b), ga = d > 1e-9, gb = d < -1e-9;
       const mineB = B.team === sel.value, mineA = A.team === sel.value;      // your matchup: your edge green, theirs red
@@ -2705,7 +2723,7 @@ function muWide(w, me){
   const pair = ps.find(p => p[0] === openMu);
   let pane = '<div class="wtE">No matchups.</div>';
   if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A, PJ = projPair(w, A.team, B.team);
-    const REC = !(A.gp + B.gp) && LASTP() && played(LASTP()) ? [catAvg(A.team), catAvg(B.team)] : null;      // nothing played yet: season category records
+    const REC = null;      // nothing played yet: season category records
     const cat = D.cats.map((c, i) => { const o = A.vs[B.team][3][i], win = o === 'G' ? A : o === 'M' ? B : null;
       const cl = x => !win ? 'tie' : x !== win ? '' : !mine ? 'w' : win === meA ? 'g' : 'r';
       const q = PJ && PJ.cats[i];
@@ -2851,8 +2869,8 @@ const scClick = v => { mode = v === 'week' ? 'week' : 'season'; if (v !== 'week'
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'stat';
   const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
-  const badge = w.upcoming ? '<span class="nb">Preview</span>' : g0 ? `<span class="nb">Starts ${hm(g0)}</span>` : notYet ? '<span class="nb">Not started</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
-  const opts = NWL.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}${x.upcoming ? ' · upcoming' : ''}</option>`).join('');
+  const badge = w.upcoming ? '<span class="nb nb0"></span>' : g0 ? `<span class="nb">Starts ${hm(g0)}</span>` : notYet ? '<span class="nb">Not started</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '<span class="nb nb0"></span>';
+  const opts = NWL.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}</option>`).join('');
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
