@@ -1686,7 +1686,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:1079px){ th.so i{display:none !important} th.so.on,.lgt th.so.on,.stand th.so.on{color:var(--acc) !important;box-shadow:inset 0 -2px 0 var(--acc)} }
 @media (max-width:1079px){ table th.so i,.stand th.so i,.lgt.heat th.so i,.lgt th.so i{display:none !important} }
 /* haram board on phones: slightly narrower squares so long team names and W–L fit */
-@media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,16px) 30px !important;column-gap:2px !important} .hero .opp .c{width:16px !important;height:16px !important} .hero .opp.oh .k{font-size:7.5px !important} }
+@media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,14px) 30px !important;column-gap:2px !important} .hero .opp .c{width:14px !important;height:16px !important} .hero .opp.oh .k{font-size:7px !important;letter-spacing:-.02em !important} }
 /* standings on phones: a touch shorter so all 14 fit without scrolling */
 @media (max-width:699px){ #out > .card.stand tbody td{height:clamp(25px, calc((100dvh - 352px) / 14), 30px) !important;max-height:none;line-height:1 !important} #out > .card.stand td.pt2{font-size:18px !important} #out > .card.stand tbody tr{height:auto !important} .stand .tbar{padding-top:6px !important;padding-bottom:0 !important} .stand table thead th{height:34px !important} }
 /* players: one compact toolbar row (switches + search), bigger rows on phones */
@@ -1703,7 +1703,14 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .lgt.pl2 td.zt{font-size:15px !important}
   .lgt.pl2 tbody tr{height:auto !important}
 }
-@media (max-width:1079px){ .plc .pq::placeholder{color:transparent} .plc .tbar:focus-within .mini.psm,.plc.srch .tbar .mini.psm{display:none !important} .plc .tbar:focus-within .pq,.plc.srch .pq{flex:1 1 100% !important} .plc .tbar:focus-within .pq::placeholder{color:var(--muted)} }
+/* players search on phones: a search icon in the toolbar opens a full-width field on its own row (switches always stay usable) */
+.psb{display:none}
+@media (max-width:1079px){
+  .plc .tbar{flex-wrap:wrap !important}
+  .psb{display:grid;place-items:center;flex:0 0 32px;height:30px;order:9;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--muted);padding:0;cursor:pointer}
+  .psb svg{width:15px;height:15px} .plc.sopen .psb{color:var(--acc);border-color:var(--acc)}
+  .plc .pq{display:none} .plc.sopen .pq{display:block;order:10 !important;flex:1 1 100% !important;height:34px !important}
+}
 </style>
 </head>
 <body>
@@ -2511,7 +2518,7 @@ function playerView(w, me, season){
   const sw1 = [['tot',L2('Totals','Tot')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  return `<div class="card lg plc${pAll ? ' all' : ''}"><div class="tbar"><input class="pq" type="search" placeholder="Search player or team" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
+  return `<div class="card lg plc${pAll ? ' all' : ''}${pQ ? ' sopen' : ''}"><div class="tbar"><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="Search player or team" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>${more}</div>`;
 }
 
@@ -2682,6 +2689,8 @@ function bind(){ fitNames();
       card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); };
     if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => e.stopPropagation(); if (pQ) run(); } }
   document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
+  document.querySelectorAll('[data-psb]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.closest('.plc'), q = c.querySelector('.pq');
+    const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
