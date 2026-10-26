@@ -1904,6 +1904,25 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .cwk .cst{display:grid;place-items:center;width:30px;height:30px;border:0;background:transparent;color:var(--ink);border-radius:8px;cursor:pointer;padding:0}
   .cwk .cst[disabled]{opacity:.25;cursor:default}
 }
+#out .cmp.pjx .cr.hp .pv.aw.g{color:var(--g) !important;font-weight:700 !important} #out .cmp.pjx .cr.hp .pv.aw.r{color:var(--m) !important;font-weight:700 !important}
+/* phones: week title centred in its box, the small tag pinned to the bottom edge */
+@media (max-width:1079px){
+  #nav .wbx:not(.sbx){position:relative}
+  #nav .wbx:not(.sbx) .wsel{position:static !important}
+  #nav .wbx:not(.sbx) .wsel select{left:56px !important;right:56px !important;top:0 !important;bottom:0 !important;width:auto !important}
+  #nav .wbx:not(.sbx) .wsel .nb{position:absolute !important;left:0;right:0;bottom:6px;text-align:center}
+}
+/* haram (phones): a bit tighter again so the whole list fits */
+@media (max-width:699px){
+  #out .card.hero .mr.hvs{padding-top:10px !important;padding-bottom:10px !important}
+  #out .card.hero .mr.hvs .ms b{font-size:40px !important}
+  #out .card.hero .hsec{margin-top:14px !important;margin-bottom:10px !important}
+  #out .card.hero .hsec.hsec2{padding-top:8px !important}
+  #out .card.hero .bars .t{height:44px !important}
+  #out .card.hero .bars .k{margin-top:4px !important}
+  #out .card.hero{padding-bottom:14px !important}
+}
+.cpj em.g{color:var(--g);font-weight:700} .cpj em.r{color:var(--m);font-weight:700}
 </style>
 </head>
 <body>
@@ -2222,8 +2241,11 @@ function detail(w, A, B){
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
     const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], d = c.dir * (a - b), ga = d > 1e-9, gb = d < -1e-9;
       const mineB = B.team === sel.value, mineA = A.team === sel.value;      // your matchup: your edge green, theirs red
-      return `<div class="cr"><span class="${ga ? (mineB ? 'w bad' : 'w') : ''}">${fv(c.key, a)}</span><i>${c.short}</i><span class="${gb ? (mineA ? 'w bad' : 'w') : ''}">${fv(c.key, b)}</span></div>`; }).join('');
-    return `<div class="md"><div class="cmp"><div class="crh">${nW > 1 ? `Average week so far (W1–${LASTP().week})` : 'Week 1 totals'}</div>${cr}</div></div>`;
+      const ca = ga ? (mineB ? 'r' : 'g') : '', cb = gb ? (mineA ? 'r' : 'g') : '';
+      // now (0 until games start) | small: their average week so far | CAT | small average | now
+      return `<div class="cr hp"><span>${fv(c.key, A.vals[c.key])}</span><em class="pv aw ${ca}">${fv2(c.key, a)}</em><i>${c.short}</i><em class="pv aw ${cb}">${fv2(c.key, b)}</em><span>${fv(c.key, B.vals[c.key])}</span></div>`; }).join('');
+    const hd = `<div class="cr hp hh"><span>Now</span><em class="pv">Avg wk</em><i></i><em class="pv">Avg wk</em><span>Now</span></div>`;
+    return `<div class="md"><div class="cmp pjx">${hd}${cr}</div><div class="crh">Avg wk = average week so far (${nW > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div></div>`;
   }
   if (dView === 'cat') {
     const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
@@ -2689,10 +2711,11 @@ function muWide(w, me){
       const q = PJ && PJ.cats[i];
       if (REC) { const a = REC[0][i], b = REC[1][i], d = c.dir * (a - b), w2 = d > 1e-9 ? A : d < -1e-9 ? B : null;
         const c2 = x => !w2 ? 'tie' : x !== w2 ? '' : !mine ? 'w' : w2 === meA ? 'g' : 'r';
-        return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${c2(A)}">${fv(c.key, a)}</span><span class="cv ${c2(B)}">${fv(c.key, b)}</span></span></div>`; }
+        const tn = x => { const k = c2(x); return k === 'g' || k === 'w' ? 'g' : k === 'r' ? 'r' : ''; };
+        return `<div class="ct hp"><span class="cl">${c.short}</span><span class="cp"><span class="cv tie">${fv(c.key, A.vals[c.key])}</span><span class="cv tie">${fv(c.key, B.vals[c.key])}</span></span><span class="cpj"><em class="${tn(A)}">${fv2(c.key, a)}</em><b>avg</b><em class="${tn(B)}">${fv2(c.key, b)}</em></span></div>`; }
       return `<div class="ct${q ? ' hp' : ''}"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span>${q ? pjCell(c.key, q, mine, meA === A) : ''}</div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
-    pane = `${REC ? `<div class="crh mwkh">${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Average week so far (W1–${LASTP().week})` : 'Week 1 totals'}</div>` : ''}<div class="mwk${REC ? ' rec' : ''}">${cat}</div>
+    pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk${REC ? ' rec' : ''}">${cat}</div>
       <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
