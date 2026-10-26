@@ -16,13 +16,14 @@
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +3.6 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç · dün gece ilk 5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50 (maç değeri +2.5)
+- +3.2 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%7, %22 sahipli) · Dan: 1 burger, Nurkic yerine
 - +2.0 Julian Champagnie (SAS) · son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 4 maç
 - +1.7 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · Kawhi Leonard yokken 31dk (normalde 24); Kawhi Leonard dönüşü ~28.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç · dün gece ilk 5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58 (maç değeri +8.5)
 - +1.3 Jaylen Wells (MEM) · son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%6, %13 sahipli) · dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)
 - +1.0 Adem Bona (PHI) · son 4 maç: 15dk 2.0p 4.8r 1.2b · dakikası arttı: son 3 maç 16dk (önceki maçlar 10) · Joel Embiid yokken 25dk (normalde 11); Joel Embiid dönüşü ~28.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece yedekten: 25dk 6.0p 13.0r 1.0s 3.0b FG %60 (maç değeri +4.0)
+- +0.9 Jalen Williams (OKC) · son 3 maç: 32dk 13.7p 4.7r 1.0s 1.0 3PM FG %38 · gün gün: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle · gelecek hafta 4 maç · dün gece ilk 5: 32dk 8.0p 2.0r 2.0s 1.0b FG %38 (maç değeri -2.5)
 - +0.4 Bilal Coulibaly (WAS) · son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - +0.4 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- +0.3 Alex Caruso (OKC) · son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56 · gelecek hafta 4 maç · dün gece yedekten: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57 (maç değeri +5.0)
 - +0.1 Bobby Portis (MIA) · son 3 maç: 24dk 10.3p 6.7r 1.3s 2.0 3PM FG %44 · gelecek hafta 4 maç
 - +0.0 Kentavious Caldwell-Pope (PHI) · son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · VJ Edgecombe yokken 31dk (normalde 26); VJ Edgecombe dönüşü ~28.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
@@ -39,19 +40,18 @@
 - -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
-- -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
 
 ## 2026-10-25 gecesi boştakilerden öne çıkanlar
 - Ja'Kobe Walter (TOR) ilk5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58
 - Jay Huff (IND) yedek: 21dk 14.0p 2.0r 3.0b 2.0 3PM FG %83
 - Jaylen Wells (MEM) ilk5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86
-- Alex Caruso (OKC) yedek: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57
 - Isaiah Stewart (MEM) ilk5: 22dk 13.0p 5.0r 1.0s 2.0b 2.0 3PM FG %50
 - Adem Bona (PHI) yedek: 25dk 6.0p 13.0r 1.0s 3.0b FG %60
 - Nolan Traore (BKN) yedek: 25dk 17.0p 2.0r 1.0s 2.0b 2.0 3PM FG %55
 - Josh Minott (BKN) yedek: 21dk 15.0p 8.0r 2.0s 3.0 3PM FG %33
 - Dean Wade (PHI) ilk5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50
 - Daniss Jenkins (DET) ilk5: 38dk 18.0p 8.0r 1.0b 3.0 3PM FG %55
+- Allen Graves (TOR) yedek: 20dk 11.0p 6.0r 1.0s 1.0b 1.0 3PM FG %71
 
 ## Gelecek hafta (H3) takım maç sayıları
 - 4 maç: ATL, BKN, BOS, CLE, DAL, LAL, MIA, MIL, MIN, NOP, OKC, PHI, PHX, POR, SAC, SAS, UTA, WAS
@@ -63,7 +63,7 @@
 - Dennis Schroder — 1 Burger 🍔 — sahibi: Emekli
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Grayson Allen — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
-- Jaxon Hayes — 1 Burger 🍔 — sahibi: Young Bloods
+- Jaxon Hayes — 1 Burger 🍔 — sahibi: FA
 - Paul Reed — 2 Burgers 🍔🍔 — sahibi: Wonderkid
 - Daniss Jenkins — 1 Burger 🍔 — sahibi: FA
 - Derik Queen — 2 Burgers 🍔🍔 — sahibi: SRTKLR
