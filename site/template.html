@@ -1653,8 +1653,15 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 #out > .card.pvw{max-width:1000px;margin-left:auto;margin-right:auto}
 @media (max-width:699px){ .pvd{gap:8px;padding:0 6px 12px} .pvr{padding:12px 12px} .pvt th.ps,.pvt td.ps{width:22px} .pvt td.ps{font-size:9px} .pvt th,.pvt td{padding-left:2px;padding-right:2px} .pvt th.g,.pvt td.g{width:28px} .pvt td.g{font-size:15px} .pvt td.l b{font-size:12px;letter-spacing:-.01em} .pvt th:last-child{font-size:0} .pvt th:last-child::after{content:'G';font-size:9.5px} }
 /* players toolbar: switches share the full width on phones/tablets */
-@media (max-width:1079px){ .plc .tbar{flex-wrap:wrap !important} .plc .tbar .mini.psm{flex:1 1 0;display:flex !important;min-width:0} .plc .tbar .mini.psm:nth-child(1){flex-grow:1.1} .plc .tbar .mini.psm:nth-child(2){flex-grow:1.35} .plc .tbar .mini.psm:nth-child(3){flex-grow:.6} .plc .tbar .mini.psm:nth-child(2) button[data-pz=z]{flex-grow:1.45}
+@media (max-width:1079px){ .plc .tbar{flex-wrap:wrap !important} .plc .tbar .mini.psm{flex:1 1 0;display:flex !important;min-width:0} .plc .tbar span.mini.psm:nth-of-type(1){flex-grow:1.1} .plc .tbar span.mini.psm:nth-of-type(2){flex-grow:1.35} .plc .tbar span.mini.psm:nth-of-type(3){flex-grow:.6} .plc .tbar span.mini.psm:nth-of-type(2) button[data-pz=z]{flex-grow:1.45}
   .plc .tbar .mini.psm button{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center} .plc .tbar .pnote{flex-basis:100%;order:9} }
+/* players: search + first 50 */
+.plc .pq{order:-1;flex:0 0 220px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--ink);font:500 13px Inter,sans-serif;padding:0 10px;outline:none}
+.plc .pq:focus{border-color:var(--you)}
+.plc:not(.all):not(.srch) tr.xtra{display:none}
+.plc.all .pmore,.plc.srch .pmore{display:none}
+.pmore{display:block;margin:10px auto 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:700 12px Inter,sans-serif;letter-spacing:.04em;padding:9px 18px;border-radius:10px;cursor:pointer}
+@media (max-width:1079px){ .plc .pq{flex:1 1 100%;order:10;height:34px;font-size:14px} }
 </style>
 </head>
 <body>
@@ -2057,9 +2064,8 @@ function statView(w, me, season){
   // rank in each category (ties share): top 3 green, bottom 3 red, darker = more extreme
   const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]);
     rows.forEach(r => { const x = dir(c) * r.vals[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length;
-      const n = rows.length, t = n > 1 ? ((top - 1) + (n - bot)) / 2 / (n - 1) : .5;          // 0 = best … 1 = worst (ties averaged)
-      const d = Math.abs(t - .5) * 2, a = Math.round(Math.pow(d, 1.3) * 46);
-      shade[r.team + c.key] = a < 4 ? '' : `background:color-mix(in srgb,var(${t < .5 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))`; }); });
+      const A = [46, 30, 18], g = top <= 3 && rows.length > 6, b = bot <= 3 && rows.length > 6 && !g;
+      shade[r.team + c.key] = g || b ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card))` : ''; }); });
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
@@ -2196,9 +2202,10 @@ function valuePool(w, season){
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
   Object.keys(dr.prices || {}).forEach(n => { if (!info.has(n)) info.set(n, {owner: '', nba: (D.nbaTeam || {})[n] || ''}); });   // drafted, dropped since
   const weeks = season ? W.filter(x => x.week <= w.week) : [w], out = [];
-  info.forEach((i, name) => { const t = {...zero(), gp: 0};
-    weeks.forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
-    const drafted = (dr.prices || {})[name] != null;
+  info.forEach((i, name) => { const t = {...zero(), gp: 0}, drafted = (dr.prices || {})[name] != null;
+    // a waiver pickup only earns what he produced after joining the team (first week in its lineup)
+    const fw = drafted || !i.owner ? 0 : (W.find(x => ((x.lineups || {})[i.owner] || []).some(s => s.player === name)) || {week: Infinity}).week;
+    weeks.filter(x => x.week >= fw).forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
     if (t.gp > 0 || drafted) out.push({name, owner: i.owner, nba: i.nba, t}); });
   return out;
 }
@@ -2345,6 +2352,7 @@ function muWide(w, me){
 }
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
+let pQ = '', pAll = false;           // players: search text, show past the first 50
 let pBasis = st.get('pbasis') === 'pg' ? 'pg' : 'tot', pShow = st.get('pshow') === 'z' ? 'z' : 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
@@ -2389,15 +2397,16 @@ function playerView(w, me, season){
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
   const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
-  const body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.rk}</td>
+  const PLIM = 50, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase())}"><td class="rk mu">${r.rk}</td>
     <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
   const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z-score')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
-    <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
+  return `<div class="card lg plc${pAll ? ' all' : ''}"><div class="tbar"><input class="pq" type="search" placeholder="Search player or team" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
+    <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>${more}</div>`;
 }
 
 // ---- Standings through the selected week (the live week counts as if it ended now) ----
@@ -2413,7 +2422,7 @@ function standAt(w, weekOnly, rec){
   const rv = a => a.W + 0.5 * a.T;
   const order = () => Object.values(acc).sort((a,b) => b.pts - a.pts || b.pexp - a.pexp).map(x => x.team);   // rank is always by points (W–L–T only changes what's shown)
   upto.slice(0, -1).forEach(x => add(x, false));
-  const before = upto.length > 1 ? order() : [...teams].sort((a,b) => a.localeCompare(b));   // week 1: start from alphabetical order
+  const before = upto.length > 1 ? order() : null;   // first week: nothing to move from
   add(upto.at(-1), true);
   const now = order();
   return now.map((t,i) => ({...acc[t], rank: i + 1, pdiff: rec ? rv(acc[t]) - acc[t].rexp : acc[t].pts - acc[t].pexp, rv: rv(acc[t]), move: before ? before.indexOf(t) - i : 0}));
@@ -2424,7 +2433,7 @@ function tableView(me){
   const w = LASTP(), multi = W.length > 1, S = standAt(w, false, sRec);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const recTxt = (a, b, c) => `${a}–${b}–${c}`;
-  const cols = [['pts','Total'], ['base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev'], ['wk', `W${w.week}`], ['pdiff','Haram']];
+  const cols = [['pts','Total'], ...(w !== W[0] ? [['base', w.week > 2 ? `W1–${w.week - 1}` : 'W1']] : []), ['wk', `W${w.week}`], ['pdiff','Haram']];
   if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'rank'; sortD = -1; }
   S.forEach(s => { s.base = s.pts - s.wk;
     if (sRec) { const pw = s.W - (s.wkres === 'W'), pl = s.L - (s.wkres === 'L'), pt = s.T - (s.wkres === 'T');
@@ -2437,7 +2446,7 @@ function tableView(me){
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
       return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
-        <td class="pt2">${s.ptsT}</td><td class="bsc">${s.baseT}</td><td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
+        <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
   return `<div class="card stand"><div class="tbar"><span class="mini psm">${sw}</span></div><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -2560,6 +2569,11 @@ function bind(){ fitNames();
     if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-df]').forEach(b => b.onclick = e => { e.stopPropagation(); dF = dF === b.dataset.df ? 'all' : b.dataset.df; st.set('dfil', dF); paint(); });
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; st.set('pmine', pMine ? '1' : '0'); paint(); });
+  { const q = $('.plc .pq'), card = $('.plc');
+    const run = () => { const v = pQ.trim().toLowerCase(); card.classList.toggle('srch', !!v);
+      card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); };
+    if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => e.stopPropagation(); if (pQ) run(); } }
+  document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' ? 1 : -1; } paint(); });
