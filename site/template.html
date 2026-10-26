@@ -1510,8 +1510,8 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .mwc .cv{height:auto !important;align-self:stretch}
   .mwrh{padding:clamp(6px,1vh,16px) 0 0 !important}
   .wt th{padding:clamp(4px,.8vh,8px) 4px !important}
-  .wt tbody td{height:clamp(26px, calc((100vh - 556px) / 11), 40px) !important}
-  .wt tfoot td{height:clamp(30px, calc((100vh - 556px) / 11), 44px) !important}
+  .wt tbody td{height:clamp(26px, calc((100vh - 478px) / 11), 44px) !important}
+  .wt tfoot td{height:clamp(30px, calc((100vh - 478px) / 11), 48px) !important}
   .wt td.pn small{line-height:1.15 !important}
   .mwp{padding-bottom:10px !important}
   .wtM{padding-top:4px !important}
@@ -1544,6 +1544,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .tb2{padding-top:2px !important} .tb2 .pnote{margin-left:0 !important}
 .mini.psm.dis button{opacity:.45;cursor:default}
 @media (max-width:699px){ .ucs{grid-template-columns:1fr 1fr;gap:8px;padding:6px 8px 2px} .uc{padding:10px} .uc .ub{font-size:22px} .uc b{font-size:14px} .tb2{display:none !important} }
+@media (min-width:1080px){
+  .mw{align-items:stretch !important}
+  .mwl{display:flex;flex-direction:column;position:static !important} .mwi{flex:1;min-height:64px}
+  .mwh{background:var(--soft);border-radius:16px 16px 0 0}
+  .mwc{border-top:0 !important}
+  .tn2{display:flex;align-items:center;gap:6px;height:44px;margin-top:6px}
+  .tn2 b{font:700 14px Inter,sans-serif} .tn2 span{font:500 12px Inter,sans-serif;color:var(--muted)}
+  .tn2 .psw{margin-left:auto}
+  .mwrh{display:none !important}
+}
+@media (min-width:1080px){ .tn2>.psw{margin-left:auto !important} .tn2{width:100%} .mwi .sc .n{font-size:26px !important} .mwi b{font-size:15px !important} }
 </style>
 </head>
 <body>
@@ -2170,7 +2181,7 @@ function muWide(w, me){
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
     pane = `<div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="sc">${sc(s[0], s[1])}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwc"><div class="cn"><span></span><span>${SN(A.team)}</span><span>${SN(B.team)}</span></div>${cat}</div>
-      <div class="mwr"><div class="mwrh"><span>Players</span>${sw}</div><div class="mwt"><div><div class="tn">${SN(A.team)}</div>${wtable(w, A.team)}</div><div><div class="tn">${SN(B.team)}</div>${wtable(w, B.team)}</div></div></div>`; }
+      <div class="mwr"><div class="mwt"><div><div class="tn2"><b>${SN(A.team)}</b><span>players</span></div>${wtable(w, A.team)}</div><div><div class="tn2"><b>${SN(B.team)}</b><span>players</span>${sw}</div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
 }
 
