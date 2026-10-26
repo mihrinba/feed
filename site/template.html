@@ -1781,6 +1781,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .mr.hvs{padding-top:8px !important;padding-bottom:8px !important}
 }
 #out .hero .opp .oppc{padding:0 4px !important;font-size:7.5px !important;line-height:1.3 !important;vertical-align:1px}
+/* phones/tablets: Players is always the season, so the season box goes and the filters move up */
+@media (max-width:1079px){ body[data-tab="pl"] #nav .nctl{display:none !important}
+  body[data-tab="pl"] #nav{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;min-height:0 !important;height:0 !important;overflow:visible} }
 </style>
 </head>
 <body>
@@ -2744,8 +2747,12 @@ function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const s
   for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
 // same for every name marked data-fit="Lastname|short": "C. Holmgren" → "Holmgren" when the cell is too narrow
 function fitAll(){ document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
-  const over = () => box.scrollWidth > box.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1;
-  for (const alt of el.dataset.fit.split('|')) { if (!over()) break; if (alt && alt !== el.textContent) el.textContent = alt; } }); }
+  const tw = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };   // real text width (scrollWidth can hide an ellipsis)
+  const over = () => box.scrollWidth > box.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1 || (box.clientWidth && tw() > box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) + .01);
+  const alts = el.dataset.fit.split('|');
+  for (const alt of alts) { if (!over()) break; if (alt && alt !== el.textContent) el.textContent = alt; }
+  if (over() && alts[0]) { el.textContent = alts[0]; let fs = parseFloat(getComputedStyle(el).fontSize);   // still too long: last name, a little smaller
+    while (over() && fs > 11) { fs -= .5; el.style.setProperty('font-size', fs + 'px', 'important'); } } }); }
 window.fitNames = fitNames;
 function bind(){ fitNames(); fitAll();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
@@ -2797,7 +2804,7 @@ function bind(){ fitNames(); fitAll();
   document.querySelectorAll('th.so[data-t]').forEach(h => h.onclick = () => { const k = h.dataset.t;
     if (sortK === k) sortD = -sortD; else { sortK = k; const c = D.cats.find(c => c.key === k); sortD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
 }
-function render(){ strip(); paint(); drawIcons(); tabSlide(); }
+function render(){ document.body.dataset.tab = tab; strip(); paint(); drawIcons(); tabSlide(); }
 // phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
 document.addEventListener('click', e => {
   if (WIDE.matches || !openMu || tab !== 'mu' || $('#sheet').classList.contains('on')) return;
