@@ -113,7 +113,8 @@ def draft_prices():
         return None
     r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     names = {n for pl in r["teams"].values() for n in pl} | {n for pl in (r.get("il") or {}).values() for n in pl}
-    return {"season": d["season"], "fallback": d["fallback"], "prices": {n: d["prices"][norm(n)] for n in sorted(names) if norm(n) in d["prices"]}}
+    return {"season": d["season"], "fallback": d["fallback"], "prices": {n: d["prices"][norm(n)] for n in sorted(names) if norm(n) in d["prices"]},
+            "curve": sorted(d["prices"].values(), reverse=True), "spent": sum(d["prices"].values())}   # every sale, priciest first
 
 
 def league_norms(weeks, top_n=None):
@@ -171,7 +172,13 @@ def league_norms(weeks, top_n=None):
                     break
                 ent = norms(pool, False)
                 pool = sorted(allp, key=lambda t: -value(t, ent, False))[:top_n]
-            out[w["week"]][scope] = {"tot": norms(pool, False), "pg": norms(pool, True)} if pool else {}
+            if pool:
+                tot_n = norms(pool, False)
+                tot_n["zs"] = [round(value(t, tot_n, False), 2) for t in pool]      # z sums of the pool, best first ($ curves: rank, replacement)
+                tot_n["zs"].sort(reverse=True)
+                out[w["week"]][scope] = {"tot": tot_n, "pg": norms(pool, True)}
+            else:
+                out[w["week"]][scope] = {}
     return out
 
 
