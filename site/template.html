@@ -1428,6 +1428,62 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .hrank tbody tr.hsep + tr td{padding-top:0}
 }
 @media (min-width:1080px){ .hrank tr.hsep td{text-align:left !important} .hrank tr.hsep td::before{left:14px} .hrank tr.hsep .lb{padding-left:0} }
+@media (min-width:1080px){
+  .hrank2{padding:0 0 10px;overflow:hidden}
+  .hrank2 .hrh{padding:16px 16px 10px;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .hrank2 .hrh span{display:block;margin-top:3px;font:500 11.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .hgr{display:grid;grid-template-columns:30px minmax(0,1fr) 64px;align-items:center;height:34px;padding:0 16px 0 10px}
+  .hgr .rk{font:600 11px Inter,sans-serif;color:var(--muted);text-align:center}
+  .hgr .t{font:600 13.5px Inter,sans-serif;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hgr .v{font:600 15px Oswald,sans-serif;text-align:right;font-variant-numeric:tabular-nums} .hgr .v.up{color:var(--g)} .hgr .v.dn{color:var(--m)}
+  .hgr.me{background:var(--mew);box-shadow:inset 3px 0 0 var(--you)}
+  .hhd{height:30px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+  .hhd button{border:0;background:transparent;font:800 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:0}
+  .hhd button.t{text-align:left;padding-left:8px} .hhd button.v{text-align:right} .hhd button.on{color:var(--ink)} .hhd button i{font-style:normal;color:var(--acc);margin-left:3px;font-size:8px}
+  .hhd .rk{font:800 10px Inter,sans-serif}
+  .hg{margin:8px 8px 0;border-radius:10px;overflow:hidden}
+  .hg.b0{background:color-mix(in srgb,var(--gs) 9%,var(--card))} .hg.b1{background:var(--soft)} .hg.b2{background:color-mix(in srgb,var(--ms) 9%,var(--card))}
+  .hg .hgr{padding:0 8px 0 2px}
+  .hgh{display:flex;align-items:baseline;gap:6px;padding:9px 10px 5px}
+  .hgh b{font:800 10.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase} .hgh span{font:500 11px Inter,sans-serif;color:var(--muted)}
+  .hgh i{margin-left:auto;font:600 11px Inter,sans-serif;font-style:normal;color:var(--muted)}
+  .hg.b0 .hgh b{color:var(--g)} .hg.b2 .hgh b{color:var(--m)}
+  .hg .hgr.me{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+}
+@media (min-width:1080px){ .hhd button,.hhd button.v,.hhd button.t{font:800 10px Inter,sans-serif !important;letter-spacing:.07em !important;color:var(--muted)} .hhd button.on{color:var(--ink) !important} }
+@media (max-width:699px){
+  .lgt.pl2 td.zt,.lgt.pl2 th.zt{padding-right:8px !important;font-size:10.5px !important;letter-spacing:-.02em}
+  .lgt.pl2 tbody td:not(.t):not(.pn):not(.rk):not(.zt){padding-left:1px !important;padding-right:1px !important}
+  .ntabs button{font-size:12px !important;padding-left:1px !important;padding-right:1px !important}
+}
+@media (max-width:699px){
+  .lgt.pl2 col.c-rk{width:20px !important} .lgt.pl2 col.c-pn{width:86px !important} .lgt.pl2 col.c-z{width:38px !important}
+  .lgt.pl2 col:not(.c-rk):not(.c-pn):not(.c-z):not(.c-gp){width:auto !important}
+  .card.plc .lgt.pl2 tbody td.zt,.card.plc .lgt.pl2 thead th.zt{padding-right:6px !important;padding-left:0 !important}
+}
+  .hrank2{padding:0 0 10px;overflow:hidden}
+  .hrank2 .hrh{padding:16px 16px 10px;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .hrank2 .hrh span{display:block;margin-top:3px;font:500 11.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .hgr{display:grid;grid-template-columns:30px minmax(0,1fr) 64px;align-items:center;height:34px;padding:0 16px 0 10px}
+  .hgr .rk{font:600 11px Inter,sans-serif;color:var(--muted);text-align:center}
+  .hgr .t{font:600 13.5px Inter,sans-serif;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hgr .v{font:600 15px Oswald,sans-serif;text-align:right;font-variant-numeric:tabular-nums} .hgr .v.up{color:var(--g)} .hgr .v.dn{color:var(--m)}
+  .hgr.me{background:var(--mew);box-shadow:inset 3px 0 0 var(--you)}
+  .hhd{height:30px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+  .hhd button{border:0;background:transparent;font:800 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;padding:0}
+  .hhd button.t{text-align:left;padding-left:8px} .hhd button.v{text-align:right} .hhd button.on{color:var(--ink)} .hhd button i{font-style:normal;color:var(--acc);margin-left:3px;font-size:8px}
+  .hhd .rk{font:800 10px Inter,sans-serif}
+  .hg{margin:8px 8px 0;border-radius:10px;overflow:hidden}
+  .hg.b0{background:color-mix(in srgb,var(--gs) 9%,var(--card))} .hg.b1{background:var(--soft)} .hg.b2{background:color-mix(in srgb,var(--ms) 9%,var(--card))}
+  .hg .hgr{padding:0 8px 0 2px}
+  .hgh{display:flex;align-items:baseline;gap:6px;padding:9px 10px 5px}
+  .hgh b{font:800 10.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase} .hgh span{font:500 11px Inter,sans-serif;color:var(--muted)}
+  .hgh i{margin-left:auto;font:600 11px Inter,sans-serif;font-style:normal;color:var(--muted)}
+  .hg.b0 .hgh b{color:var(--g)} .hg.b2 .hgh b{color:var(--m)}
+  .hg .hgr.me{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hhd button,.hhd button.v,.hhd button.t{font:800 10px Inter,sans-serif !important;letter-spacing:.07em !important;color:var(--muted)} .hhd button.on{color:var(--ink) !important}
+.hw>.hrank2{margin-top:12px}
+@media (min-width:1080px){ .hw>.hrank2{margin-top:0} }
 </style>
 </head>
 <body>
@@ -1888,15 +1944,15 @@ function haramRank(w, me, season){
   let L = Object.entries(H).map(([team, x]) => ({team, har: x.har}));
   L.sort((a, b) => rK === 'team' ? rD * SN(a.team).localeCompare(SN(b.team)) : rD * (a.har - b.har) || a.team.localeCompare(b.team));
   const f = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x);
-  const band = x => x > HBAND ? 0 : x < -HBAND ? 2 : 1, BN = [['Haram', 'got more than they earned'], ['Fair', 'got what they deserved'], ['Robbed', 'got less than they earned']];
-  const split = rK === 'har';
-  let prev = -1;
-  const body = L.map(x => { const bd = band(x.har); let sep = '';
-    if (split && bd !== prev) { const k = rD < 0 ? bd : bd; sep = `<tr class="hsep b${k}"><td colspan="3"><span class="lb"><b>${BN[k][0]}</b> ${BN[k][1]}</span></td></tr>`; prev = bd; }
-    return sep + `<tr class="${x.team === me ? 'me' : ''}"><td class="rk">${H[x.team].rk}</td><td class="t">${SN(x.team)}</td><td class="hv ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</td></tr>`; }).join('');
-  const th = (k, l, cl = '') => `<th class="so${rK === k ? ' on' : ''} ${cl}" data-rk="${k}"><span>${l}<i>${rK === k ? (rD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
-  return `<div class="card w-only hrank"><div class="hrh">Haram <span>${season ? 'season' : 'week ' + w.week} · actual minus fair</span></div>
-    <table><thead><tr><th class="rk">#</th>${th('team', 'Team', 't')}${th('har', 'Haram', 'hv')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const band = x => x > HBAND ? 0 : x < -HBAND ? 2 : 1, BN = [['Haram', 'got more than they earned'], ['Fair', 'got about what they earned'], ['Robbed', 'got less than they earned']];
+  const row = x => `<div class="hgr${x.team === me ? ' me' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
+  let body;
+  if (rK === 'har') { const G = [[], [], []]; L.forEach(x => G[band(x.har)].push(x)); const ord = rD < 0 ? [0, 1, 2] : [2, 1, 0];
+    body = ord.filter(k => G[k].length).map(k => `<div class="hg b${k}"><div class="hgh"><b>${BN[k][0]}</b><span>${BN[k][1]}</span><i>${G[k].length}</i></div>${G[k].map(row).join('')}</div>`).join(''); }
+  else body = `<div class="hg">${L.map(row).join('')}</div>`;
+  const th = (k, l, cl) => `<button class="so${rK === k ? ' on' : ''} ${cl}" data-rk="${k}">${l}<i>${rK === k ? (rD < 0 ? '▼' : '▲') : ''}</i></button>`;
+  return `<div class="card hrank2"><div class="hrh">League haram <span>${season ? 'season' : 'week ' + w.week} · actual minus fair score</span></div>
+    <div class="hgr hhd"><span class="rk">#</span>${th('team', 'Team', 't')}${th('har', 'Haram', 'v')}</div>${body}</div>`;
 }
 let hSort = st.get('hsort2') === 'rk' ? 'rk' : 'res';   // haram grid: result vs you, best first (default) or league order
 let xK = 'rk', xD = -1;     // Haram grid (wide): sort column / direction, league order by default
@@ -2066,7 +2122,7 @@ function playerView(w, me, season){
   const body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.rk}</td>
     <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
-    <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
+    <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const sw1 = [['tot','Totals'],['pg','Per game']].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z','Z-scores']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
   return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
@@ -2198,7 +2254,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
-  document.querySelectorAll('th.so[data-rk]').forEach(h => h.onclick = () => { const k = h.dataset.rk;
+  document.querySelectorAll('.so[data-rk]').forEach(h => h.onclick = () => { const k = h.dataset.rk;
     if (rK === k) rD = -rD; else { rK = k; rD = k === 'team' ? 1 : -1; } paint(); });
   document.querySelectorAll('th.so[data-hx]').forEach(h => h.onclick = () => { const k = h.dataset.hx;
     if (xK === k) xD = -xD; else { xK = k; const c = D.cats.find(c => c.key === k); xD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
