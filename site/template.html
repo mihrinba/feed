@@ -1129,7 +1129,12 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 @media (min-width:1080px){
   .lgt.heat col.c-pn{width:210px} .lgt.heat col.c-z{width:76px}
   .lgt.pl2 td{padding-top:6px !important;padding-bottom:6px !important} .lgt.pl2 td.pn small{font-size:10.5px} .lgt.pl2 td.pn b{font-size:14px}
-  .wm{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px;align-items:start}
+  body.xw .hin,body.xw .wrap,body.xw footer{max-width:1680px}
+  .wm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+  .wp{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 !important}
+  .wp .md.pl{min-width:0} .wp .md.pl+.md.pl{border-left:1px solid var(--line);margin-top:0 !important}
+  .wp .ptb th,.wp .ptb td{padding-left:0 !important;padding-right:0 !important}
+  .wp .ptb th.rp,.wp .ptb td.rp{width:6% !important} .wp .ptb th.n{width:25% !important}
   .wl{position:sticky;top:76px;margin:0 !important;overflow:hidden}
   .wl .mi{border-bottom:1px solid var(--line)} .wl .mi:last-child{border-bottom:0}
   .wl .mi.sel{background:var(--mew);box-shadow:inset 3px 0 0 var(--you)}
@@ -1144,6 +1149,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .wcat td{padding:3px 2px;text-align:center;font-size:13px;font-weight:600}
   .wcat td span{display:block;padding:7px 2px;border-radius:6px}
   .wcat td.tn{text-align:left;padding-left:22px;font-size:13.5px;font-weight:700;width:110px} .wcat th:first-child{width:110px}
+  .wcat td:last-child,.wcat th:last-child{padding-right:14px}
   .wcat td.G span{background:color-mix(in srgb,var(--gs) 80%,var(--card));color:#fff;font-weight:700}
   .wcat td.M span{background:color-mix(in srgb,var(--ms) 80%,var(--card));color:#fff;font-weight:700}
   .wcat td.B span{background:var(--bbg);color:var(--muted)} .wcat td.W span{background:var(--soft);font-weight:800}
@@ -1451,7 +1457,7 @@ function clockTxt(t){
   m = t.match(/^End of (\S+)/i); if (m) return `End ${q(m[1])}`;
   return /half/i.test(t) ? 'Half' : t;
 }
-function ptable(w, team){
+function ptable(w, team, compact){
   const ros = roster(w, team).filter(s => s.starter), isCur = w === CUR && LIVEOK;
   if (!ros.length) return `<div class="empty" style="padding:14px">No player data for this week.</div>`;
   if (!isCur) pScope = 'week';
@@ -1461,7 +1467,7 @@ function ptable(w, team){
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
-  const wide = WIDE.matches;       // made / attempted columns exist only on wide screens (the phone layout counts columns)
+  const wide = WIDE.matches && !compact;       // made / attempted columns exist only on wide screens (the phone layout counts columns); not in the side-by-side matchup pane
   const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${p2(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
   const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
   const tot = {...zero(), gp: 0}; let left = 0;
@@ -1614,11 +1620,11 @@ function muWide(w, me){
       const cl = (win, x) => { const wa = x === A ? o === 'G' : o === 'M'; if (o === 'B') return 'B';
         return mine ? ((x === meA ? wa : !wa) ? 'G' : 'M') : (wa ? 'W' : ''); };
       return {c, a: fv(c.key, a), b: fv(c.key, b), ca: cl(0, A), cb: cl(0, B)}; });
-    const cats = `<table class="wcat"><thead><tr><th></th>${strip.map(x => `<th>${x.c.short}</th>`).join('')}<th class="sc">Score</th></tr></thead><tbody>
-      <tr><td class="tn">${SN(A.team)}</td>${strip.map(x => `<td class="${x.ca}"><span>${x.a}</span></td>`).join('')}<td class="sc ${s[0]>s[1]?'w':''}">${s[0]}</td></tr>
-      <tr><td class="tn">${SN(B.team)}</td>${strip.map(x => `<td class="${x.cb}"><span>${x.b}</span></td>`).join('')}<td class="sc ${s[1]>s[0]?'w':''}">${s[1]}</td></tr></tbody></table>`;
+    const cats = `<table class="wcat"><thead><tr><th></th>${strip.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>
+      <tr><td class="tn">${SN(A.team)}</td>${strip.map(x => `<td class="${x.ca}"><span>${x.a}</span></td>`).join('')}</tr>
+      <tr><td class="tn">${SN(B.team)}</td>${strip.map(x => `<td class="${x.cb}"><span>${x.b}</span></td>`).join('')}</tr></tbody></table>`;
     pane = `<div class="wph"><span class="mt"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></span><span class="ms"><b class="${s[0]>s[1]?'w':''}">${s[0]}</b><i>–</i><b class="${s[1]>s[0]?'w':''}">${s[1]}</b></span><span class="mt r"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></span></div>
-      ${cats}<div class="mi open wp"><div class="md pl">${ptable(w, A.team)}</div><div class="md pl">${ptable(w, B.team)}</div></div>`; }
+      ${cats}<div class="mi open wp"><div class="md pl">${ptable(w, A.team, true)}</div><div class="md pl">${ptable(w, B.team, true)}</div></div>`; }
   return `<div class="wm"><div class="card ml wl">${list}</div><div class="card wpane">${pane}</div></div>`;
 }
 
@@ -1756,6 +1762,7 @@ function paint(){
   const main = mode === 'season' ? (stab === 'table' ? tableView(me) : stab === 'spl' ? playerView(W.at(-1), me, true) : statView(W.at(-1), me, true))
     : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me)) : tab === 'stat' ? statView(w, me, false) : tab === 'pl' ? playerView(w, me, false) : haramView(w, me);
   const y = window.scrollY;
+  document.body.classList.toggle('xw', WIDE.matches && mode === 'week' && tab === 'mu');      // matchups use the full screen width
   out.innerHTML = main;
   window.scrollTo(0, y);
   bind();
