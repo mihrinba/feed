@@ -2045,11 +2045,17 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .gwide .gms .gm.on{background:var(--soft)}
 .gpane{padding:0;overflow:hidden} .gph{cursor:default;border-bottom:1px solid var(--line)}
 .gpane .gbx th{border-top:0}
-@media (min-width:1080px){ .mus2{max-width:380px} .gpane .gbx .gn{width:24%} .gpane .gbx .go{width:9%} .gpane .gbx td{font-size:15px;height:42px} .gpane .gbx td.gn b{font-size:14px} .gpane .gbx th{font-size:10px;padding:10px 1px} }
+@media (min-width:1080px){ .mus2{max-width:320px} body:has(.gwide) .mus2{max-width:380px} .gpane .gbx .gn{width:24%} .gpane .gbx .go{width:9%} .gpane .gbx td{font-size:15px;height:42px} .gpane .gbx td.gn b{font-size:14px} .gpane .gbx th{font-size:10px;padding:10px 1px} }
 @media (min-width:1080px){ .gpane .gbx th.gn,.gpane .gbx td.gn{padding-left:16px !important} .gpane .gbx td.go{font:700 11px Inter,sans-serif !important;color:var(--muted)} }
 /* on-court dot: sits on the edge of the name cell, so names stay left-aligned */
 .ptb td.n b .oc{display:none}      /* the green game clock under the name already says he is on court */
 .wt td.pn{position:relative} .wt td.pn b .oc{position:absolute;left:-8px;top:50%;margin-top:-8px}
+/* wide matchup pane: Week total | Today as underlined text tabs (same as everywhere else) */
+@media (min-width:1080px){
+  #out .mwh .psw{background:none !important;border:0 !important;padding:0 !important;gap:14px !important;box-shadow:none !important}
+  #out .mwh .psw button{background:none !important;box-shadow:none !important;border-radius:0 !important;padding:3px 0 !important;font:800 10.5px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;color:var(--muted) !important;border-bottom:2px solid transparent !important}
+  #out .mwh .psw button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--acc) !important}
+}
 </style>
 </head>
 <body>
