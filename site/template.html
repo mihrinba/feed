@@ -1740,6 +1740,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .mwh .mid .pjs{font:500 12.5px Inter,sans-serif !important;color:var(--muted)}
 .cpj em,.cpj em:first-child,.cpj em:last-child{text-align:center !important}
 @media (max-width:699px){ #out .card.hero{padding-bottom:16px !important;overflow:visible} #out .card.hero .list.joined{overflow:visible;padding-bottom:6px !important} }
+/* matchup detail with projection (phones): one compact line per category */
+#out .cmp.pjx .cr.hp{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px minmax(0,1fr) minmax(0,1fr) !important;height:40px !important;min-height:0 !important;padding:0 10px !important;column-gap:4px}
+#out .cmp.pjx .cr.hp>span{font-size:17px !important}
+#out .cmp.pjx .cr.hp .pv{font:500 13px Inter,sans-serif !important;font-style:normal !important;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+#out .cmp.pjx .cr.hp>i{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1 !important;height:100%;margin:0 !important;padding:0 !important} #out .cmp.pjx .cr.hp{height:38px !important;align-items:center !important}
+#out .cmp.pjx .cr.hp .pp{display:block;font:700 13px Oswald,sans-serif !important;color:var(--muted);letter-spacing:0 !important;text-transform:none !important}
+#out .cmp.pjx .cr.hp .pp.g{color:var(--g) !important} #out .cmp.pjx .cr.hp .pp.r{color:var(--m) !important} #out .cmp.pjx .cr.hp .pp.tu{color:var(--ink) !important}
+#out .cmp.pjx .cr.hh{height:26px !important} #out .cmp.pjx .cr.hh>span,#out .cmp.pjx .cr.hh .pv,#out .cmp.pjx .cr.hh>i{font:800 9px Inter,sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;color:var(--muted) !important}
+.mh .mc .mpj{display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-top:2px;white-space:nowrap;text-align:center}
+#out .cmp.pjx .cr.hp>i{flex-direction:row !important;gap:6px !important;justify-content:center !important;align-items:baseline !important;height:auto !important}
+#out .cmp.pjx .cr.hp{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 84px minmax(0,1fr) minmax(0,1fr) !important}
 </style>
 </head>
 <body>
@@ -2034,7 +2045,7 @@ function muView(w, me){
     const tabBtn = (k, inner, cls) => `<button class="ft ${cls}${dView===k?' on':''}" data-v="${k}">${inner}</button>`;
     return `<div class="mi open${a===me?' mine':''}"><div class="mh">
         ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
-        ${tabBtn('cat', `<span class="ms">${sc}</span>`, 'mc')}
+        ${tabBtn('cat', `<span class="ms">${sc}</span>${(PJo => PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : '')(projPair(w, a, b))}`, 'mc')}
         ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}</div>
       ${detail(w, by[a], by[b])}</div>`; }).join('');
   return `<div class="card ml">${list}</div>`;
@@ -2047,13 +2058,13 @@ function detail(w, A, B){
       const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
       const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}${mine && o==='M' ? ' bad' : ''}" style="width:${wd}px"></b>` : ''}</span>`;
       const q = PJ && PJ.cats[i];
-      let pp = '';
       if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
-        pp = mine ? `<em class="pp ${tn}">${pctTxt(p)}</em>` : `<em class="pp">${q.p >= .5 ? '◂ ' + pctTxt(q.p) : pctTxt(1 - q.p) + ' ▸'}</em>`; }
-      const pv = x => q ? `<small class="pv">${fv2(c.key, x)}</small>` : '';
-      return `<div class="cr${q ? ' hp' : ''}"><span class="${o==='G'?'w':''}">${fv(c.key, a)}${pv(q && q.pa)}</span><i>${c.short}${bar}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}${pv(q && q.pb)}</span></div>`; }).join('');
-    const pjh = PJ ? `<div class="pjh">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : '';
-    return `<div class="md">${pjh}<div class="cmp">${cr}</div></div>`;
+        const pp = mine ? `<b class="pp ${tn}">${pctTxt(p)}</b>` : `<b class="pp">${q.p >= .5 ? '◂' + pctTxt(q.p) : pctTxt(1 - q.p) + '▸'}</b>`;
+        // one line: now | projected | CAT + chance | projected | now
+        return `<div class="cr hp"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><em class="pv">${fv2(c.key, q.pa)}</em><i>${c.short}${pp}</i><em class="pv">${fv2(c.key, q.pb)}</em><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }
+      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }).join('');
+    const hd = PJ ? `<div class="cr hp hh"><span>Now</span><em class="pv">Proj.</em><i>Win %</i><em class="pv">Proj.</em><span>Now</span></div>` : '';
+    return `<div class="md"><div class="cmp${PJ ? ' pjx' : ''}">${hd}${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
 }
