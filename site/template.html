@@ -1946,6 +1946,12 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .chd2 .nseg button[data-sc="week"] b{font:700 13px Inter,sans-serif}
   .chd2 .tst{display:grid;place-items:center;width:30px;height:24px;color:var(--ink);cursor:pointer} .chd2 .tst.dis{opacity:.22;cursor:default}
 }
+#nav .wbx.swl .wsel,#nav .wbx.swr .wsel{transform:none !important}
+@media (max-width:699px){
+  #out .card.hero .mr.hvs .ms b{font-size:40px !important}
+  #out .card.hero .mr.hvs{padding:10px 18px 8px !important;row-gap:0 !important}
+  #out .card.hero .mr.hvs > .mt b{font-size:16px !important} #out .card.hero .mr.hvs > .mt small{font-size:12px !important}
+}
 </style>
 </head>
 <body>
@@ -2898,8 +2904,8 @@ function strip(){
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < NWL.length) { e.preventDefault(); swDir = dx < 0 ? 1 : -1; wb.classList.add(dx < 0 ? 'swl' : 'swr'); setTimeout(() => go(NWL[j].week), 110); } }); }
   if (wb && swDir) { const ws = wb.querySelector('.wsel'), d = swDir; swDir = 0;      // the new week slides in from the side it came from
-    ws.style.transition = 'none'; ws.style.transform = `translateX(${d * 28}px)`; ws.style.opacity = '0';
-    requestAnimationFrame(() => requestAnimationFrame(() => { ws.style.transition = 'transform .16s ease-out, opacity .16s ease-out'; ws.style.transform = ''; ws.style.opacity = ''; })); }
+    ws.style.transition = 'none'; ws.style.opacity = '0';        // a quick fade only: nothing slides, so title and tag never shift
+    requestAnimationFrame(() => requestAnimationFrame(() => { ws.style.transition = 'opacity .14s ease-out'; ws.style.opacity = ''; })); }
   document.querySelectorAll('#nav [data-sc]').forEach(b => b.onclick = () => { const v = b.dataset.sc; mode = v === 'week' ? 'week' : 'season'; if (v !== 'week') { sPts = v === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); } st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
   document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; st.set('tab', tab); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
 }
