@@ -1941,6 +1941,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .mr.hvs > .mt b{white-space:nowrap;overflow:visible}
   #out .card.hero .mr.hvs .ms b{font-size:52px !important;line-height:1 !important}
 }
+@media (max-width:1079px){
+  .chd2 .nseg button[data-sc="week"]{display:flex;align-items:center;justify-content:center;gap:2px}
+  .chd2 .nseg button[data-sc="week"] b{font:700 13px Inter,sans-serif}
+  .chd2 .tst{display:grid;place-items:center;width:30px;height:24px;color:var(--ink);cursor:pointer} .chd2 .tst.dis{opacity:.22;cursor:default}
+}
 </style>
 </head>
 <body>
@@ -2383,9 +2388,11 @@ function statView(w, me, season){
   const body = sorted.map(r => `<tr class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   const NL = NW(), wi = NL.indexOf(w), CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M';
-  const cap = season ? ''
-    : `<div class="cwk"><button class="cst" data-cs="-1" ${wi <= 0 ? 'disabled' : ''} aria-label="Previous week">${CH}15 6l-6 6 6 6"/></svg></button>Week ${w.week}<button class="cst" data-cs="1" ${wi >= NL.length - 1 ? 'disabled' : ''} aria-label="Next week">${CH}9 6l6 6-6 6"/></svg></button></div>`;
-  return `<div class="card lg"><div class="chd2">${SEGH}</div>${cap}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  // phones: Week / Season / Points tabs; the active Week tab carries its own ‹ › to change the week
+  const arr = (d, dis, path) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH}${path}"/></svg></span>`;
+  const wkTab = season ? 'Week' : `${arr(-1, wi <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, wi >= NL.length - 1, '9 6l6 6-6 6')}`;
+  const tabs = `<div class="nseg"><button data-sc="week" aria-pressed="${!season}">${wkTab}</button><button data-sc="season" aria-pressed="${season && !pts}">Season</button><button data-sc="pts" aria-pressed="${pts}">Points</button></div>`;
+  return `<div class="card lg"><div class="chd2">${tabs}</div><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -2986,7 +2993,7 @@ function bind(){ fitNames(); fitAll();
   document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
   document.querySelectorAll('[data-psb]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.closest('.plc'), q = c.querySelector('.pq');
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
-  document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
+  document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('dis')) return; const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
