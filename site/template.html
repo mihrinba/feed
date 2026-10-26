@@ -2004,6 +2004,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .mr.hvs > .mt b{font-size:16px !important}
 }
 @media (max-width:380px){ #out .card.hero .mr.hvs > .mt b{font-size:14.5px !important} #out .card.hero .mr.hvs .ms b{font-size:32px !important} #out .card.hero .mr.hvs{column-gap:6px;padding-left:12px !important;padding-right:12px !important} }
+/* players table in a matchup: plain-text Week | Today switch, underline on the active one */
+.pws{display:inline-flex;gap:14px;align-items:flex-end;padding-left:4px}
+.pws button{border:0;background:none;padding:2px 0 3px;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+.pws button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+th.pwh{text-align:left !important;position:relative;overflow:visible !important} th.pwh .pws{position:absolute;left:6px;bottom:6px;z-index:1;white-space:nowrap} .ptb thead th{padding-top:16px !important}
 </style>
 </head>
 <body>
@@ -2397,9 +2402,9 @@ function ptable(w, team, compact){
     return `<tr class="${l ? '' : 'dnp'}${gs}">${nameCell(s, sub)}${row}</tr>`; }).join('');
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
-  const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
+  const sw = isCur ? `<span class="pws">${[['week','Week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%">' + (wide ? '<col><col><col><col>' : '') + '</colgroup>';
-  const head = `<thead><tr><th class="rp">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '<th class="wx">FGM</th><th class="wx">FGA</th>' : ''}<th class="kp kp2">FT</th>${wide ? '<th class="wx">FTM</th><th class="wx">FTA</th>' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
+  const head = `<thead><tr><th class="rp pwh">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '<th class="wx">FGM</th><th class="wx">FGA</th>' : ''}<th class="kp kp2">FT</th>${wide ? '<th class="wx">FTM</th><th class="wx">FTA</th>' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
