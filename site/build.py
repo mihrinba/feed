@@ -223,7 +223,8 @@ def injured_out(weeks):
     p = os.path.join(ROOT, "data", "nba", "raw", "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
     names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
-    return sorted({i["name"] for i in inj if i.get("status") == "Out" and i["name"] in names})
+    extra = {n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}     # Yahoo NA (manual week file)
+    return sorted({i["name"] for i in inj if i.get("status") == "Out" and i["name"] in names} | extra)
 
 
 def injury_status(weeks):

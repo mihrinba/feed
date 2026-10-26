@@ -62,12 +62,19 @@ for _p in _glob.glob(os.path.join(ROOT, "data", "league", "sources", "manual", "
         ROS[_t] = ROS[_t] + [s["player"] for s in _sl if s["player"] not in ROS[_t]]
 
 
+inactive = []
+
+
 def parse(txt, cands):
     teams, lineups, matchups, errs = {}, {}, [], []
+    inactive.clear()
     cur = None
     for line in txt.splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
+            continue
+        if line.startswith("INACTIVE:"):          # Yahoo NA / suspended: their games are not counted as remaining
+            inactive.extend(x.strip() for x in line[9:].split(";") if x.strip())
             continue
         if line.startswith("MATCHUPS:"):
             matchups = [[x.strip() for x in m.split("-", 1)] for m in line[9:].split(";") if m.strip()]
@@ -118,7 +125,7 @@ def main():
     end = a.end or (settings["week1_end"] if a.week == 1 else "")
     os.makedirs(OUT, exist_ok=True)
     out = {"week": a.week, "start": start, "end": end, "final": a.final, "source": "manual",
-           "snapshot": a.snapshot, "teams": teams, "matchups": matchups, "lineups": lineups}
+           "snapshot": a.snapshot, "teams": teams, "matchups": matchups, "lineups": lineups, "inactive": list(inactive)}
     p = os.path.join(OUT, f"W{a.week}.json")
     json.dump(out, open(p, "w"), ensure_ascii=False, indent=1)
     print(f"{p}: {len(teams)} takım, {len(matchups)} eşleşme, skorlar ekranla aynı")
