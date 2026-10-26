@@ -1062,6 +1062,41 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 .msw .cl2{display:block;line-height:0;cursor:pointer;padding:0 0 4px}
 .ptb.td td.n small{font-size:9px !important;padding-right:5px;overflow:hidden;text-overflow:clip}
 .card.lg .tbar .mini.psm button,.card.stand .tbar .mini.psm button{font-size:11px !important;padding:7px 12px !important}
+/* ---- masaüstü / geniş ekran ---- */
+@media (min-width:700px){
+  /* open matchup: plain card instead of the bluish wash */
+  .mi.open{--card:inherit !important;--soft:inherit !important;--line:inherit !important;background:var(--card) !important;box-shadow:inset 3px 0 0 var(--you) !important}
+  /* Haram: the bars are the main thing, my numbers sit under them */
+  .hero .bars{gap:10px !important;margin:10px 22px 0 !important}
+  .hero .bar .t{height:112px !important;border-radius:10px !important}
+  .hero .bar .n{font-size:38px !important}
+  .hero .bar .k{font-size:13px !important;margin-top:8px !important;opacity:1 !important;color:var(--ink) !important}
+  .hero .bar .sv{font-family:Oswald,sans-serif;font-size:20px;font-weight:600;text-align:center;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+  .hero .hsec{margin:16px 22px 0 !important;font-size:12px !important}
+  .hero{padding-bottom:16px !important}
+  /* vs each team: the same filled green / red squares as on the phone, with the numbers inside */
+  .mx td{border-bottom:0 !important;padding:2px 3px !important}
+  .mx td.v span{padding:7px 2px !important;border-radius:6px;color:#fff !important;font-weight:700 !important}
+  .mx td.v .G{background:color-mix(in srgb,var(--gs) 80%,var(--card)) !important}
+  .mx td.v .M{background:color-mix(in srgb,var(--ms) 80%,var(--card)) !important}
+  .mx td.v .B{background:var(--bbg) !important;color:var(--muted) !important}
+  .mx tr.mine td.v span{background:transparent !important;color:var(--ink) !important;font-weight:800 !important}
+  .mx tr.mine td{background:var(--soft)}
+  .mx tr.real td:first-child{box-shadow:inset 3px 0 0 var(--you)} .mx tr.real td{background:transparent !important}
+  .mx tr.real td:first-child small{color:var(--ink)}
+  .mx td:first-child{font-size:15px}
+}
+@media (min-width:1080px){
+  .wx{display:table-cell !important} col.wx{display:table-column !important}
+  .lgt td.wx,.lgt th.wx{color:var(--muted);font-weight:600}
+  /* open matchup: stat columns share the whole width, with the made / attempted columns */
+  .mi.open .ptb{table-layout:fixed !important;width:100% !important}
+  .mi.open .ptb col{width:auto !important} .mi.open .ptb col:first-child{width:7% !important} .mi.open .ptb col:nth-child(2){width:15% !important}
+  .mi.open .ptb thead th{width:auto !important}
+  .mi.open .ptb th.rp{width:7% !important} .mi.open .ptb th.n{width:15% !important}
+  .ptb td.wx,.ptb th.wx{color:var(--muted);font-weight:600}
+}
+.wx{display:none} col.wx{display:none}
 </style>
 </head>
 <body>
@@ -1277,6 +1312,13 @@ function rowsOf(w){
   w.rows.forEach(r => { if (r.actual && !seen.has(r.team)) { seen.add(r.team); seen.add(r.actual.opp); pairs.push([r.team, r.actual.opp]); } });
   return cache.rows = weekTable(T, pairs);
 }
+// makes / attempts per team for a week (wide-screen columns): live from the box scores, finished weeks from the saved lines
+function madeOf(w, team){
+  const m = {fgm: 0, fga: 0, ftm: 0, fta: 0}, sts = roster(w, team).filter(s => s.starter);
+  if (w === CUR && LIVEOK) sts.forEach(s => { const l = curLine(s.player, 'week'); if (l) for (const k in m) m[k] += l[k]; });
+  else { const L = (D.lines || {})[w.week]; if (L && L.total) sts.forEach(s => { const l = L.total[s.player]; if (l) for (const k in m) m[k] += l[k]; }); }
+  return m;
+}
 const SRC = {manual: 'Yahoo screenshots', mock: 'sample data', yahoo: 'Yahoo API'};
 const when = s => new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const rng = w => w.start.slice(5,7) === w.end.slice(5,7) ? `${fd(w.start)}–${dd(w.end)}` : `${fd(w.start)} – ${fd(w.end)}`;
@@ -1362,11 +1404,12 @@ function ptable(w, team){
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
-  const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td><td class="sh kp kp2">${p2(l.ftm, l.fta)}</td><td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
+  const wide = WIDE.matches;       // made / attempted columns exist only on wide screens (the phone layout counts columns)
+  const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${p2(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
   const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
-  const dash = '<td class="sh kp">–</td><td class="sh kp kp2">–</td>' + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
+  const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
   const trs = ros.map(s => { const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s);
     left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
@@ -1383,8 +1426,8 @@ function ptable(w, team){
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = isCur ? `<span class="mini psm ico">${[['week','Σ','Week total'],['today','<i class="ld"></i>','Today']].map(([k,l,t]) => `<button data-p="${k}" aria-pressed="${pScope===k}" title="${t}" aria-label="${t}">${l}</button>`).join('')}</span>` : '';
-  const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"></colgroup>';
-  const head = `<thead><tr><th class="rp">${sw}</th><th class="n"></th><th class="kp">FG</th><th class="kp kp2">FT</th><th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
+  const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%">' + (wide ? '<col><col><col><col>' : '') + '</colgroup>';
+  const head = `<thead><tr><th class="rp">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '<th class="wx">FGM</th><th class="wx">FGA</th>' : ''}<th class="kp kp2">FT</th>${wide ? '<th class="wx">FTM</th><th class="wx">FTA</th>' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
@@ -1412,7 +1455,7 @@ function seasonRows(w){
   return Object.entries(acc).map(([team, t]) => { const vals = Object.fromEntries(D.cats.map(c => [c.key, val(t, c.key)]));
     const k = 1;
     if (k !== 1) D.cats.forEach(c => { if (c.key !== 'fg' && c.key !== 'ft') vals[c.key] *= k; });
-    return {team, gp: Math.round(t.gp * k), vals}; });
+    return {team, gp: Math.round(t.gp * k), vals, mk: {fgm: t.fgm, fga: t.fga, ftm: t.ftm, fta: t.fta}}; });
 }
 // season category points: for every week, the real matchup's result per category (win 1, tie ½)
 function seasonPts(w){
@@ -1422,13 +1465,15 @@ function seasonPts(w){
     D.cats.forEach((c,i) => a[c.key] += o[i] === 'G' ? 1 : o[i] === 'B' ? .5 : 0); }));
   return Object.entries(acc).map(([team, v]) => ({team, gp: D.cats.reduce((n,c) => n + v[c.key], 0), vals: v}));
 }
+const kn = x => Math.round(x).toLocaleString('en-US');
 function statView(w, me, season){
   const pts = season && sPts;
-  const rows = pts ? seasonPts(w) : season ? seasonRows(w) : rowsOf(w);
+  const rows = pts ? seasonPts(w) : season ? seasonRows(w) : rowsOf(w).map(r => ({...r, mk: madeOf(w, r.team)}));
   const dir = c => pts ? 1 : c.dir;
   { const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank])); rows.forEach(r => r.rk = rk[r.team]); }
   if (pts) { const g = Object.fromEntries(seasonRows(w).map(x => [x.team, x.gp])); rows.forEach(r => r.gpn = g[r.team]); }
-  const v = (r,k) => k === 'gp' ? r.gp : k === 'rk' ? -r.rk : r.vals[k];   // in Points mode the 'gp' column holds the total category points
+  const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']};       // wide screens: makes / attempts next to FG% and FT%
+  const v = (r,k) => k === 'gp' ? r.gp : k === 'rk' ? -r.rk : k in (r.mk || {}) ? r.mk[k] : r.vals[k];   // in Points mode the 'gp' column holds the total category points
   // rank in each category (ties share): top 3 green, bottom 3 red, darker = more extreme
   const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]);
     rows.forEach(r => { const x = dir(c) * r.vals[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length;
@@ -1438,9 +1483,9 @@ function statView(w, me, season){
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
-  return `<div class="card lg">${season ? `<div class="tbar"><span class="mini psm">${sw}</span></div>` : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short)).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg">${season ? `<div class="tbar"><span class="mini psm">${sw}</span></div>` : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
@@ -1467,9 +1512,7 @@ function haramMine(w, me){
   const colr = p => p > .55 ? 'color-mix(in srgb,var(--gs) 80%,var(--card))' : p < .45 ? 'color-mix(in srgb,var(--ms) 80%,var(--card))' : 'var(--b)';   // same colors as the grid: beat most = green, lost to most = red
   const avA = (ap.cw + 0.5 * ap.ct) / N, avB = (ap.cl + 0.5 * ap.ct) / N;       // ties count half each: always sums to 9
   const bars = D.cats.map(c => { const n = ap.catwins[c.key], p = n / N;
-    return `<div class="bar" title="${esc(c.name)}: ${n}/${N}"><div class="t"><div class="f" style="height:${Math.max(6,p*100)}%;background:${colr(p)}"></div><div class="n">${n}</div></div><div class="k">${c.short}</div></div>`; }).join('');
-  const tiles = D.cats.map(c => { const n = ap.catwins[c.key], p = n / N;
-    return `<div class="tile"><div class="k">${c.short}</div><div class="v">${fv(c.key, r.vals[c.key])}</div><div class="pb"><i style="width:${Math.max(4,p*100)}%;background:${colr(p)}"></i></div><div class="s">${n}/${N}</div></div>`; }).join('');
+    return `<div class="bar" title="${esc(c.name)}: ${n}/${N}"><div class="t"><div class="f" style="height:${Math.max(6,p*100)}%;background:${colr(p)}"></div><div class="n">${n}</div></div><div class="k">${c.short}</div><div class="sv w-only">${fv(c.key, r.vals[c.key])}</div></div>`; }).join('');
   const ro = a ? a.opp : null;
   const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank]));
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
@@ -1484,7 +1527,7 @@ function haramMine(w, me){
   return `<div class="card hero"><div class="mr hvs" title="Average score if you played all ${N} teams">
         <span class="mt hme"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
         <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
-      <div class="hsec m-only">Teams beaten per category <span>of ${N}</span></div><div class="bars m-only">${bars}</div><div class="tiles w-only">${tiles}</div>
+      <div class="hsec">Teams beaten per category <span>of ${N}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr><th>Opponent</th><th>GP</th>${D.cats.map(c => `<th>${c.short}</th>`).join('')}<th style="text-align:right;padding-right:16px">Score</th></tr></thead>
       <tbody><tr class="mine"><td>${SN(me)}</td><td class="gp">${r.gp}</td>${D.cats.map(c => `<td class="v"><span>${fv(c.key, r.vals[c.key])}</span></td>`).join('')}<td class="scr"></td></tr>
@@ -1581,7 +1624,8 @@ function paint(){
   const main = mode === 'season' ? (stab === 'table' ? tableView(me) : statView(W.at(-1), me, true))
     : tab === 'mu' ? muView(w, me) : tab === 'stat' ? statView(w, me, false) : haramView(w, me);
   const y = window.scrollY;
-  out.innerHTML = WIDE.matches && mode === 'week'
+  // standings beside the matchup list (closed, or showing categories); the dense tables (player table, Week Stats, Haram) get the full width
+  out.innerHTML = WIDE.matches && mode === 'week' && tab === 'mu' && (!openMu || dView === 'cat')
     ? `<div class="cols"><div>${main}</div><aside class="side">${tableView(me).replace('<div class="card stand">', `<div class="card stand"><div class="sh">${CUP}Standings</div>`)}</aside></div>`
     : main;
   window.scrollTo(0, y);
