@@ -1808,11 +1808,12 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .bars .k{margin-top:6px !important}
   #out .card.hero{padding-bottom:18px !important}
 }
-/* phones: next to the Week/Season/Points (or Points/W–L–T) switch the season box only repeats it → hidden, switch fills the bar */
+/* phones, season pages with a switch: compact switch on the left, a quiet "Through Week N" on the right (no big season title) */
 @media (max-width:1079px){
-  #nav .nctl:has(.nseg:not(.off)) .sbx{display:none !important}
-  #nav .nctl:has(.nseg:not(.off)):not(:has(.wbx:not(.sbx))) .nseg{flex:1 1 auto !important;display:flex !important;justify-content:stretch}
-  #nav .nctl:has(.nseg:not(.off)):not(:has(.wbx:not(.sbx))) .nseg button{flex:1 1 0;padding-top:9px !important;padding-bottom:9px !important;font-size:13px !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx{flex:1 1 auto !important;order:-1 !important;justify-content:flex-start !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 0 0 14px !important;margin:0 !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel{justify-content:flex-start !important;text-align:left !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel b{display:none !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel span{display:inline !important;font:600 12.5px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:0 !important}
   /* OPP tag in narrow team cells: tag stays, name gives way */
   #out .stand td.t,#out .lgt.heat td.t{white-space:nowrap}
   #out .stand td.t .oppc,#out .lgt.heat td.t .oppc{font-size:7px !important;padding:0 2px !important;margin-left:3px;vertical-align:2px;letter-spacing:.02em}
@@ -2724,7 +2725,7 @@ function strip(){
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
-  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${LASTP().week > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'}</span></span></div>`;
+  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>Through Week ${LASTP().week}</span></span></div>`;
   const seg = tab === 'table' ? `<div class="nseg">${[['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('')}</div>`
     : `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
@@ -2794,12 +2795,14 @@ function fitBoard(){ const ns = [...document.querySelectorAll('.hero .tn')]; if 
   while (ov() && fs > 11.5) { fs -= .5; ns.forEach(x => x.style.setProperty('font-size', fs + 'px', 'important')); } }
 function fitAll(){ fitBoard(); document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
   if (el.classList.contains('tn')) return;
-  const tw = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };   // real text width (scrollWidth can hide an ellipsis)
-  const over = () => box.scrollWidth > box.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1 || (box.clientWidth && tw() > box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) + .01);
-  const alts = el.dataset.fit.split('|');
-  for (const alt of alts) { if (!over()) break; if (alt && alt !== el.textContent) el.textContent = alt; }
-  if (over() && alts[0]) { el.textContent = alts[0]; let fs = parseFloat(getComputedStyle(el).fontSize);   // still too long: last name, a little smaller
-    while (over() && fs > 11) { fs -= .5; el.style.setProperty('font-size', fs + 'px', 'important'); } } }); }
+  if (el.dataset.orig == null) el.dataset.orig = el.textContent; else el.textContent = el.dataset.orig;   // always start from the normal form, one font size for everyone
+  el.style.removeProperty('font-size');
+  const avail = () => box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+  const tw = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  if (!box.clientWidth || tw() <= avail() + .5) return;
+  const last = el.dataset.fit.split('|')[0];       // too long: last name only ("Markkanen"); still too long → the usual ellipsis
+  if (last) el.textContent = last; }); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitAll(); } catch (e) {} });   // re-measure once the web fonts are in
 window.fitNames = fitNames;
 function bind(){ fitNames(); fitAll();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
