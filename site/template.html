@@ -1818,6 +1818,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .stand td.t .oppc,#out .lgt.heat td.t .oppc{font-size:7px !important;padding:0 2px !important;margin-left:3px;vertical-align:2px;letter-spacing:.02em}
 }
 #out .lgt.heat td.t:has(.tnm){text-overflow:clip !important} #out .lgt.heat td.t .tnm{display:inline-block;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+/* opponent of the week: a dashed bar on the left (you = solid bar + tint) */
+:root{--oppbar:repeating-linear-gradient(to bottom,var(--you) 0 4px,transparent 4px 7px)}
+#out .stand tr.opw td:first-child,#out .lgt tr.opw td:first-child,#out .hgr.opw,#out .hero .opp.is-real,#out .mx tr.real td:first-child{background-image:var(--oppbar) !important;background-repeat:no-repeat !important;background-size:3px 100% !important;background-position:left top !important;box-shadow:none !important}
+#out .hero .opp.is-real{padding-left:16px !important}
 </style>
 </head>
 <body>
@@ -1875,12 +1879,16 @@ const HELP = {
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
- sstat: `<h3>Team Stats</h3><p><b>Season / Points</b> (top). <b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
- stat: `<h3>Team Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>`,
+ sstat: `<h3>Team Stats</h3><p><b>Season / Points</b> (top). <b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
+  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
+ stat: `<h3>Team Stats</h3><p>All teams' totals for the selected week. Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>
+  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  haram: `<h3>Haram</h3>
-  <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>`,
+  <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>
+  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  table: `<h3>Standings</h3>
-  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>`
+  <p><b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>
+  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`
 };
 
 let heatOn = st.get('heat') !== '0';
@@ -2233,7 +2241,7 @@ function statView(w, me, season){
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${r.team === OPW ? `<span class="tnm">${SN(r.team)}</span>${OPPC}` : SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -2290,7 +2298,7 @@ function haramRank(w, me, season){
   const f = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x);
   const band = x => x > HBAND ? 0 : x < -HBAND ? 2 : 1, BN = [['Haram', 'got more than they earned'], ['Fair', 'got about what they earned'], ['Robbed', 'got less than they earned']];
   const OPW = season ? oppIn(CUR, me) : oppIn(w, me);
-  const row = x => `<div class="hgr${x.team === me ? ' me' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}${x.team === OPW ? OPPC : ''}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
+  const row = x => `<div class="hgr${x.team === me ? ' me' : ''}${x.team === OPW ? ' opw' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}${x.team === OPW ? OPPC : ''}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
   let body;
   if (rK === 'har') { const G = [[], [], []]; L.forEach(x => G[band(x.har)].push(x)); const ord = rD < 0 ? [0, 1, 2] : [2, 1, 0];
     body = ord.filter(k => G[k].length).map(k => `<div class="hg b${k}"><div class="hgh"><b>${BN[k][0]}</b><span>${BN[k][1]}</span></div>${G[k].map(row).join('')}</div>`).join(''); }
@@ -2404,7 +2412,7 @@ function pjCell(k, q, mine, meIsA){
 }
 // marking: YOU = tinted row + bar on the left; your OPPONENT of that week = a small "OPP" tag after the name; nothing else
 const oppIn = (w, me) => { const r = me && w ? rowsOf(w).find(x => x.team === me) : null; return r && r.actual ? r.actual.opp : ''; };
-const OPPC = '<span class="oppc" title="Your opponent this week">VS</span>';
+const OPPC = '';      // opponent = dashed bar on the left of its row (class opw / is-real / real), no text tag
 const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
@@ -2678,7 +2686,7 @@ function tableView(me){
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
-      return `<tr class="${s.team===me?'me':''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${s.team === OPW ? OPPC : ''}${mv}</td>
+      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${s.team === OPW ? OPPC : ''}${mv}</td>
         <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
