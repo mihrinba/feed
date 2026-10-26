@@ -1600,6 +1600,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .wt thead th{padding-top:12px !important}
   .wt tbody td{height:clamp(26px, calc((100vh - 470px) / 11), 44px) !important}
 }
+.vtabs{display:flex;gap:4px;margin:10px 14px 4px;padding:3px;border-radius:10px;background:var(--soft);border:1px solid var(--line);width:max-content}
+.vtabs button{border:0;background:transparent;font:700 12.5px Inter,sans-serif;color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer}
+.vtabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+@media (max-width:699px){ .vtabs{margin:8px 8px 2px;width:auto} .vtabs button{flex:1;padding:8px 4px;font-size:12px} }
 </style>
 </head>
 <body>
@@ -2113,7 +2117,7 @@ function haramMine(w, me, R){
 
 
 // ---- Draft & Waiver: what each player's production would cost in our auction vs what was paid ----
-let vK = 'av', vD = -1;
+let vK = 'av', vD = -1, vT = ['over','report','all'].includes(st.get('vtab')) ? st.get('vtab') : 'over';
 function valuePool(w, season){
   const info = new Map(), dr = D.draft || {};
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
@@ -2173,7 +2177,8 @@ function valueView(w, me, season){
   const all = `<div class="vsec"><div class="vh">All players <span>Mihri $ = what our 2026 draft paid for this value rank · Fair $ = value over replacement, share of the $${spent.toLocaleString('en-US')} spent · Worth = average · Profit = Worth − Paid · # = rank by Worth</span>${me ? `<span class="mini psm vm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}</div>
     <table class="lgt pl3"><colgroup><col class="c-rk"><col class="c-pn"><col class="xh c-gp"><col><col class="xh"><col class="xh"><col><col></colgroup>
       <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Mihri $', 'xh')}${th('vo', 'Fair $', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
-  return `<div class="card lg vpage">${cards}${lists}${report}${all}</div>`;
+  const vt = `<div class="vtabs">${[['over','Highlights'],['report','Draft report'],['all','All players']].map(([k, l]) => `<button data-vt="${k}" aria-pressed="${vT === k}">${l}</button>`).join('')}</div>`;
+  return `<div class="card lg vpage">${vt}${vT === 'over' ? cards + lists : vT === 'report' ? report : all}</div>`;
 }
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
@@ -2437,6 +2442,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pb]').forEach(b => b.onclick = e => { e.stopPropagation(); pBasis = b.dataset.pb; st.set('pbasis', pBasis); paint(); });
+  document.querySelectorAll('[data-vt]').forEach(b => b.onclick = e => { e.stopPropagation(); vT = b.dataset.vt; st.set('vtab', vT); paint(); });
   document.querySelectorAll('th.so[data-vk]').forEach(h => h.onclick = () => { const k = h.dataset.vk;
     if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-df]').forEach(b => b.onclick = e => { e.stopPropagation(); dF = dF === b.dataset.df ? 'all' : b.dataset.df; st.set('dfil', dF); paint(); });
