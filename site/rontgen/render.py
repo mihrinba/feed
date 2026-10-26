@@ -42,32 +42,36 @@ body{margin:0;width:1080px;background:#f2f0eb;color:#15171d;font-family:Inter,sa
 .logo{width:88px;height:88px;border-radius:50%;background:#ff6a2b;display:grid;place-items:center;flex:0 0 auto}
 .logo svg{width:52px;height:52px}
 .lg{font-family:Oswald;font-size:26px;font-weight:600;letter-spacing:.14em;color:#aab4c8}
-.ttl{font-family:Oswald;font-size:84px;font-weight:700;line-height:1.02;letter-spacing:.01em}
+.ttl{font-family:Oswald;font-size:92px;font-weight:700;line-height:1.02;letter-spacing:.01em}
 .samp{position:absolute;top:56px;right:60px;font-size:17px;font-weight:800;letter-spacing:.12em;background:#ff6a2b;color:#fff;padding:6px 14px;border-radius:6px}
 .wrap{padding:44px 60px 52px}
 h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#7a7f8a;margin:0 0 14px 4px}
-.mus{background:#e9eff9;border-radius:24px;padding:6px 28px}
-.mu{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;height:78px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;align-items:stretch}
+.mus{background:#e9eff9;border-radius:24px;padding:6px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;flex:1;padding:8px 0}
 .mu+.mu{border-top:1px solid #d3dcec}
-.mu .t{font-size:30px;font-weight:600;color:#7a7f8a;overflow:hidden;text-overflow:ellipsis} .mu .t.w{color:#15171d;font-weight:800} .mu .r{text-align:right}
-.mu .s{font-family:Oswald;font-size:50px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px;line-height:1}
-.mu .s b{font-weight:600;color:#a9afbb} .mu .s b.w{color:#15171d} .mu .s i{font-style:normal;color:#b9c1d0;font-size:34px}
-.sec{margin-top:44px}
-.hls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.hl{border-radius:24px;padding:26px 26px 24px;background:#e9eff9;min-width:0}
+.mu .t{font-size:25px;font-weight:600;color:#7a7f8a;overflow:hidden;text-overflow:ellipsis;line-height:1.1} .mu .t.w{color:#15171d;font-weight:800} .mu .r{text-align:right}
+.mu .t small{display:block;font-size:15px;font-weight:600;color:#9aa0ab;margin-top:3px}
+.mu .s{font-family:Oswald;font-size:42px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1}
+.mu .s b{font-weight:600;color:#a9afbb} .mu .s b.w{color:#15171d} .mu .s i{font-style:normal;color:#b9c1d0;font-size:28px}
+.sec{margin-top:40px}
+.hls{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+.hl{border-radius:22px;padding:18px 22px 16px;background:#e9eff9;min-width:0}
 .hl.best{background:#1b2740;color:#fff}
-.hk{font-size:18px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} .hl.best .hk{color:#aab4c8}
-.hn{font-family:Oswald;font-size:48px;font-weight:700;margin-top:12px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
-.hb{font-family:Oswald;font-size:78px;font-weight:700;margin-top:6px;line-height:1.05} .hb small{font-family:Inter;font-size:22px;font-weight:700;color:#7a7f8a;margin-left:8px} .hl.best .hb small{color:#aab4c8}
-.hs{font-size:22px;font-weight:500;color:#4d5360;margin-top:10px;white-space:normal;line-height:1.35} .hl.best .hs{color:#d3dae8}
+.hk{font-size:16px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} .hl.best .hk{color:#aab4c8}
+.hn{font-family:Oswald;font-size:36px;font-weight:700;margin-top:6px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.hb{font-family:Oswald;font-size:54px;font-weight:700;margin-top:2px;line-height:1.05} .hb small{font-family:Inter;font-size:18px;font-weight:700;color:#7a7f8a;margin-left:8px} .hl.best .hb small{color:#aab4c8}
+.hs{font-size:18px;font-weight:500;color:#4d5360;margin-top:6px;white-space:normal;line-height:1.3} .hl.best .hs{color:#d3dae8}
 .tone-g{color:#1f8a4c} .tone-r{color:#c8432f}
-.box{border-radius:24px;padding:26px 30px;background:#e9eff9;display:grid;grid-template-columns:auto 1fr;gap:6px 30px;align-items:center}
-.box h4{grid-column:1/-1;margin:0;font-weight:800;font-size:18px;letter-spacing:.1em;color:#7a7f8a}
-.box .n2{font-family:Oswald;font-size:50px;font-weight:700;line-height:1.1}
-.box .b2{font-family:Oswald;font-size:50px;font-weight:700;line-height:1.1;text-align:right} .box .b2 small{font-family:Inter;font-size:22px;font-weight:700;color:#7a7f8a;margin-left:8px}
-.box .s2{grid-column:1/-1;font-size:22px;font-weight:500;color:#4d5360;white-space:normal;line-height:1.35}
-.notes{margin-top:16px;display:grid;gap:10px}
-.note{background:#e9eff9;border-radius:16px;padding:16px 22px;font-size:23px;font-weight:600;white-space:normal;line-height:1.35}
+.ct{background:#e9eff9;border-radius:24px;padding:10px 28px 8px}
+.cr{display:grid;grid-template-columns:110px 1fr 1fr;align-items:center;height:58px;gap:20px}
+.cr+.cr{border-top:1px solid #d3dcec}
+.cr.h{height:44px} .cr.h span{font-size:16px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
+.cr .c{font-family:Oswald;font-size:26px;font-weight:600;letter-spacing:.04em;color:#15171d}
+.cr .x{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.cr .x em{font-style:normal;font-size:24px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.cr .x b{font-family:Oswald;font-size:30px;font-weight:600}
+.cr .g b{color:#1f8a4c} .cr .m b{color:#c8432f} .cr .m em{color:#4d5360;font-weight:600}
 .foot{margin:30px 4px 0;font-size:20px;font-weight:500;color:#7a7f8a;white-space:normal;line-height:1.45}
 .foot b{color:#4d5360;font-weight:700}
 """
@@ -76,30 +80,32 @@ LOGO = ('<svg viewBox="0 0 24 24" fill="none" stroke="#1b2740" stroke-width="1.8
 
 
 def build(c):
+    gp = c.get("gp", {})
+    sm = lambda t: f"<small>{gp[t]} maç</small>" if t in gp else ""
     mus = "".join(
-        f'<div class="mu"><span class="t {"w" if x > y else ""}">{E(a)}</span><span class="s"><b class="{"w" if x > y else ""}">{x}</b>'
-        f'<i>–</i><b class="{"w" if y > x else ""}">{y}</b></span><span class="t r {"w" if y > x else ""}">{E(b)}</span></div>'
+        f'<div class="mu"><span class="t {"w" if x > y else ""}">{E(a)}{sm(a)}</span><span class="s"><b class="{"w" if x > y else ""}">{x}</b>'
+        f'<i>–</i><b class="{"w" if y > x else ""}">{y}</b></span><span class="t r {"w" if y > x else ""}">{E(b)}{sm(b)}</span></div>'
         for a, x, y, b in c["results"])
     tiles = "".join(
         f'<div class="hl {"best" if i == 0 else ""}"><div class="hk">{E(t["k"])}</div><div class="hn">{E(t["team"])}</div>'
         f'<div class="hb"><span class="tone-{t.get("tone", "")}">{E(t["big"])}</span><small>{E(t.get("unit", ""))}</small></div>'
         f'<div class="hs">{E(t.get("sub", ""))}</div></div>' for i, t in enumerate(c["tiles"]))
-    sd = c.get("side")
-    sds = ""
-    if sd:
-        sds = (f'<div class="sec"><div class="box"><h4>{E(sd["title"])}</h4><div class="n2">{E(sd["team"])}</div>'
-               f'<div class="b2"><span class="tone-{sd.get("tone", "")}">{E(sd["big"])}</span><small>{E(sd.get("unit", ""))}</small></div>'
-               f'<div class="s2">{E(sd.get("sub", ""))}</div></div></div>')
-    notes = "".join(f'<div class="note">{E(n)}</div>' for n in c.get("notes", [])[:3])
-    notes = f'<div class="notes">{notes}</div>' if notes else ""
+    cats = ""
+    if c.get("cats"):
+        rows = "".join(
+            f'<div class="cr"><span class="c">{E(k["kategori"])}</span>'
+            f'<span class="x g"><em>{E(k["en_iyi"][0])}</em><b>{E(k["en_iyi"][1])}</b></span>'
+            f'<span class="x m"><em>{E(k["en_kotu"][0])}</em><b>{E(k["en_kotu"][1])}</b></span></div>' for k in c["cats"])
+        cats = (f'<div class="sec"><h3>KATEGORİ LİDERLERİ</h3><div class="ct"><div class="cr h"><span></span>'
+                f'<span>EN İYİ</span><span>EN KÖTÜ</span></div>{rows}</div></div>')
     foot = f'<div class="foot">{c["foot"]}</div>' if c.get("foot") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{faces()}{CSS}</style></head><body>'
             f'<div class="hd">{"<div class=samp>ÖRNEK VERİ</div>" if c.get("sample") else ""}'
             f'<div class="top"><div class="logo">{LOGO}</div><div><div class="lg">{E(c.get("league", "MihriNBA"))} · {E(c["range"].replace("i", "İ").upper())}</div>'
-            f'<div class="ttl">HAFTA {c["week"]} RÖNTGENİ</div></div></div></div>'
-            f'<div class="wrap"><h3>SONUÇLAR</h3><div class="mus">{mus}</div>'
-            f'<div class="sec"><h3>HAFTANIN ÖNE ÇIKANLARI</h3><div class="hls">{tiles}</div></div>'
-            f'{sds}{notes}{foot}</div></body></html>')
+            f'<div class="ttl">HAFTA {c["week"]}</div></div></div></div>'
+            f'<div class="wrap"><div class="cols"><div style="display:flex;flex-direction:column"><h3>SONUÇLAR</h3><div class="mus" style="flex:1">{mus}</div></div>'
+            f'<div style="display:flex;flex-direction:column"><h3>ÖNE ÇIKANLAR</h3><div class="hls" style="flex:1">{tiles}</div></div></div>'
+            f'{cats}{foot}</div></body></html>')
 
 
 def main():

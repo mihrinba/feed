@@ -87,6 +87,17 @@ def main():
         x = haram.val(top[1], c)
         if best_before is not None and sign * x > sign * best_before:      # sadece haftanın en iyisi, rekoru kırdıysa
             records.append({"kategori": short, "takim": top[0], "deger": x, "onceki_rekor": best_before})
+    # kategori en iyi / en kötü (kısa adlarla) + oynanan maç sayısı
+    kn = {t: short_name(t, settings.get("short_names", {})) for t in wk["teams"]}
+    def fmt(c, x): return f"{x:.3f}".lstrip("0") if c in ("fg", "ft") else str(int(round(x)))
+    uclar = []
+    for c, name, short, sign in haram.CATS:
+        srt = sorted(wk["teams"].items(), key=lambda kv: -sign * haram.val(kv[1], c))
+        b, w = srt[0], srt[-1]
+        uclar.append({"kategori": short, "en_iyi": [kn[b[0]], fmt(c, haram.val(b[1], c))],
+                      "en_kotu": [kn[w[0]], fmt(c, haram.val(w[1], c))]})
+    gps = sorted(((kn[p["team"]], p["gp"]) for p in per), key=lambda x: -x[1])
+    uclar.append({"kategori": "MAÇ", "en_iyi": [gps[0][0], str(gps[0][1])], "en_kotu": [gps[-1][0], str(gps[-1][1])]})
     # gelecek hafta eşleşmeleri (varsa)
     nxt = next((w for w in weeks if w["week"] == n + 1), None)
     out = {
@@ -94,7 +105,7 @@ def main():
         "sample": sample, "results": results,
         "kisa_adlar": {t: short_name(t, settings.get("short_names", {})) for t in wk["teams"]},
         "takimlar": sorted(per, key=lambda p: -(p["hak"])),
-        "puan_tablosu": standings, "seriler": streak, "rekorlar": records,
+        "puan_tablosu": standings, "kategori_uclari": uclar, "mac_sayilari": {kn[p["team"]]: p["gp"] for p in per}, "seriler": streak, "rekorlar": records,
         "gelecek_hafta_eslesmeleri": (nxt or {}).get("matchups", []),
     }
     json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
