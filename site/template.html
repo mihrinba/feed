@@ -2078,8 +2078,11 @@ function haramLeague(w, me){
     <td class="pt2">${f1(x.act)}</td><td>${n1(x.exp)}</td><td class="hv ${x.har>0.2?'up':x.har<-0.2?'dn':''}">${Math.abs(x.har) < 0.05 ? '0.0' : (x.har>0?'+':'') + n1(x.har)}</td></tr>${hOpen===x.team ? `<tr class="hdet"><td colspan="6">${haramMine(w, x.team)}</td></tr>` : ''}`).join('');
   return `<div class="card stand hl"><table><thead><tr><th class="rk">#</th>${th('team','Team')}<th>Score</th>${th('act','Got')}${th('exp','Fair')}${th('har','Haram')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
+// a week counts for standings/haram only once its first game has been played (an unplayed 0–0 week would hand everyone 4.5)
+const played = w => rowsOf(w).some(r => r.gp > 0);
+const LASTP = () => [...W].reverse().find(played) || W[0];
 function haramSeason(me){
-  const last = W.at(-1), ws = W.filter(x => x.week <= last.week);
+  const last = LASTP(), ws = W.filter(x => x.week <= last.week);
   if (!me) return haramMine(last, me);
   const SR = Object.fromEntries(seasonRows(last).map(r => [r.team, r]));
   const acc = {};
@@ -2099,7 +2102,7 @@ function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}${haramRan
 // each team's own haram (actual minus fair result) for the scope: {team: {har, rk}}
 function haramOf(w, season){
   let L;
-  if (season) L = standAt(W.at(-1), false).map(s => ({team: s.team, har: s.pdiff}));
+  if (season) L = standAt(LASTP(), false).map(s => ({team: s.team, har: s.pdiff}));
   else { const rows = rowsOf(w), NN = rows.length - 1;
     L = rows.map(r => { const [p,,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0]; return {team: r.team, har: p + 0.5 * t - (r.ap.cw + 0.5 * r.ap.ct) / NN}; }); }
   L.sort((a, b) => b.har - a.har || a.team.localeCompare(b.team));
@@ -2261,7 +2264,7 @@ function valueView(w, me, season){
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
 function seasonWide(me){
-  const w = W.at(-1), S = standAt(w, false, sRec), SR = Object.fromEntries(seasonRows(w).map(r => [r.team, r]));
+  const w = LASTP(), S = standAt(w, false, sRec), SR = Object.fromEntries(seasonRows(w).map(r => [r.team, r]));
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v), recTxt = (a, b, c) => `${a}–${b}–${c}`;
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']};
   S.forEach(s => { const r = SR[s.team] || {vals: {}, mk: {}, gp: 0}; s.v = r.vals; s.mk = r.mk || {}; s.gp = r.gp; s.base = s.pts - s.wk;
@@ -2398,7 +2401,7 @@ function playerView(w, me, season){
 let sortK = 'rank', sortD = -1;   // standings open in league order
 function standAt(w, weekOnly, rec){
   // rec: show matchup record (and record-based haram); the ranking itself stays by points
-  const upto = weekOnly ? [w] : W.filter(x => x.week <= w.week);
+  const upto = weekOnly ? [w] : W.filter(x => x.week <= w.week && (x === w || played(x)));
   const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0, W: 0, L: 0, T: 0, rexp: 0, wkres: ''});
   const add = (x, last) => { const rows = rowsOf(x), NN = rows.length - 1;
     rows.forEach(r => { const a = acc[r.team]; if (!a) return; const [p,l,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0];
@@ -2415,7 +2418,7 @@ function standAt(w, weekOnly, rec){
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function tableView(me){
-  const w = W.at(-1), multi = W.length > 1, S = standAt(w, false, sRec);
+  const w = LASTP(), multi = W.length > 1, S = standAt(w, false, sRec);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const recTxt = (a, b, c) => `${a}–${b}–${c}`;
   const cols = [['pts','Total'], ['base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev'], ['wk', `W${w.week}`], ['pdiff','Haram']];
@@ -2445,7 +2448,7 @@ const curW = () => NW().find(x => x.week === sel_) || cur;
 // in the Season title: your team's live rank and its move this week
 function myRank(){
   const me = sel.value; if (!me) return '';
-  const r = standAt(W.at(-1), false).find(x => x.team === me); if (!r) return '';
+  const r = standAt(LASTP(), false).find(x => x.team === me); if (!r) return '';
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
   const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="dn">▼${-r.move}</i>` : '';
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
@@ -2466,7 +2469,7 @@ function strip(){
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
-  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
+  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${LASTP().week > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'}</span></span></div>`;
   const seg = `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
     <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
@@ -2507,13 +2510,14 @@ function paint(){
   const me = sel.value, out = $('#out');
   if (!cur) { out.innerHTML = '<div class="card empty">No data yet.</div>'; return; }
   const w = curW();
-  const sc = scopeOf(), last = W.at(-1);
+  const sc = scopeOf(), last = LASTP();
+  const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
   const main = tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
-    : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : statView(w, me, false))
+    : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
-    : sc === 'season' ? haramSeason(me) : haramView(w, me);
+    : sc === 'season' ? haramSeason(me) : played(w) ? haramView(w, me) : notYet;
   const y = window.scrollY;
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   out.innerHTML = main;
