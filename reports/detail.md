@@ -33,8 +33,8 @@
 - -0.9 Jordan Goodwin (PHX) · son 2 maç: 21dk 6.0p 3.0r 2.5s 1.0 3PM FG %42 · gelecek hafta 4 maç
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~6.11 bekleniyor · gelecek hafta 4 maç
-- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
+- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
 - -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
