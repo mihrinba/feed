@@ -1280,6 +1280,15 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .hrank tr.me td{background:var(--mew)} .hrank tr.me td.rk{box-shadow:inset 3px 0 0 var(--you)}
   .lgt.pl2 tbody td{height:46px !important;font-size:14.5px !important} .lgt.pl2 tbody td.pn b{font-size:14px} .lgt.pl2 tbody td.pn small{font-size:11px}
 }
+@media (min-width:1080px){
+  #out > .card.stand{max-width:820px !important}
+  #out > .card.stand tbody td{height:48px !important;padding-top:0 !important;padding-bottom:0 !important;font-size:16px !important}
+  #out > .card.stand th:not(.t):not(.rk),#out > .card.stand td:not(.t):not(.rk){width:110px !important;text-align:center !important}
+  #out > .card.stand td.rk,#out > .card.stand th.rk{width:48px !important;text-align:center !important}
+  #out > .card.stand td.t,#out > .card.stand th.t{font-size:16px !important;padding-left:18px !important;text-align:left !important} #out > .card.stand th.t{font-size:11px !important}
+  #out > .card.stand td.pt2{font-size:22px !important}
+  #out > .card.stand thead th{font-size:11px !important;padding-top:14px !important;padding-bottom:12px !important}
+}
 </style>
 </head>
 <body>
@@ -1949,7 +1958,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = W.at(-1);
   const main = tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
-    : tab === 'table' ? (WIDE.matches ? seasonWide(me) : tableView(me))
+    : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : statView(w, me, false))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : sc === 'season' ? haramSeason(me) : haramView(w, me);
