@@ -1322,6 +1322,18 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .ib.hi[aria-pressed="false"]{opacity:.4}
 }
 @media (max-width:1079px){ #dbg{margin-left:auto} }
+@media (min-width:1080px){
+  .hw{grid-template-columns:400px minmax(0,1fr) 300px !important}
+  .hrank thead th{font:800 10px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:10px 10px 8px;text-align:left;border-bottom:1px solid var(--line);cursor:pointer}
+  .hrank thead th.rk{text-align:center;cursor:default} .hrank thead th.hv{text-align:right;padding-right:18px} .hrank thead th.so.on{color:var(--ink)}
+  .hrank thead th i{font-style:normal;color:var(--acc);margin-left:3px;font-size:8px}
+  .hrank tr.hsep td{height:auto !important;padding:12px 14px 5px !important;border-bottom:0 !important;background:transparent !important}
+  .hrank tr.hsep b{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+  .hrank tr.hsep span{font:500 11px Inter,sans-serif;color:var(--muted)}
+  .hrank tr.hsep.b0 b{color:var(--g)} .hrank tr.hsep.b1 b{color:var(--ink)} .hrank tr.hsep.b2 b{color:var(--m)}
+  .hrank tr.hsep:not(:first-child) td{border-top:2px solid var(--line) !important}
+  .hrank td{height:36px}
+}
 </style>
 </head>
 <body>
@@ -1763,9 +1775,9 @@ function haramSeason(me){
   const rows = Object.values(acc).filter(a => a.nw).map(a => ({team: a.team, gp: a.gp, vals: a.vals, actual: null,
     ap: {cw: a.cwx / a.nw * N, cl: a.clx / a.nw * N, ct: a.ctx / a.nw * N, catwins: Object.fromEntries(D.cats.map(c => [c.key, a.cat[c.key] / a.nw * N]))},
     vs: Object.fromEntries(Object.entries(a.vs).map(([o, t]) => [o, [t[0], t[1], t[2], t[3].map(n => n > 0 ? 'G' : n < 0 ? 'M' : 'B')]]))}));
-  return `<div class="hw">${haramMine(last, me, rows)}</div>`;
+  return `<div class="hw">${haramMine(last, me, rows)}${haramRank(last, me, true)}</div>`;
 }
-function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}</div>`; }
+function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}${haramRank(w, me, false)}</div>`; }
 // each team's own haram (actual minus fair result) for the scope: {team: {har, rk}}
 function haramOf(w, season){
   let L;
@@ -1775,14 +1787,22 @@ function haramOf(w, season){
   L.sort((a, b) => b.har - a.har || a.team.localeCompare(b.team));
   return Object.fromEntries(L.map((x, i) => [x.team, {har: x.har, rk: i + 1}]));
 }
+let rK = 'har', rD = -1;      // haram table (wide): sorted by haram, most first
+const HBAND = 0.5;            // within ±0.5 category points of the fair result = got what they deserved
 function haramRank(w, me, season){
-  let L;
-  if (season) L = standAt(W.at(-1), false).map(s => ({team: s.team, har: s.pdiff}));
-  else { const rows = rowsOf(w), NN = rows.length - 1;
-    L = rows.map(r => { const [p,,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0]; return {team: r.team, har: p + 0.5 * t - (r.ap.cw + 0.5 * r.ap.ct) / NN}; }); }
-  L.sort((a, b) => b.har - a.har || a.team.localeCompare(b.team));
+  const H = haramOf(w, season);
+  let L = Object.entries(H).map(([team, x]) => ({team, har: x.har}));
+  L.sort((a, b) => rK === 'team' ? rD * SN(a.team).localeCompare(SN(b.team)) : rD * (a.har - b.har) || a.team.localeCompare(b.team));
   const f = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x);
-  return `<div class="card w-only hrank"><div class="hrh">Haram <span>${season ? 'season' : 'week ' + w.week}</span></div><table><tbody>${L.map((x, i) => `<tr class="${x.team === me ? 'me' : ''}"><td class="rk">${i + 1}</td><td class="t">${SN(x.team)}</td><td class="hv ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</td></tr>`).join('')}</tbody></table></div>`;
+  const band = x => x > HBAND ? 0 : x < -HBAND ? 2 : 1, BN = [['Haram', 'got more than they earned'], ['Fair', 'got what they deserved'], ['Robbed', 'got less than they earned']];
+  const split = rK === 'har';
+  let prev = -1;
+  const body = L.map(x => { const bd = band(x.har); let sep = '';
+    if (split && bd !== prev) { const k = rD < 0 ? bd : bd; sep = `<tr class="hsep b${k}"><td colspan="2"><b>${BN[k][0]}</b><span>${BN[k][1]}</span></td><td></td></tr>`; prev = bd; }
+    return sep + `<tr class="${x.team === me ? 'me' : ''}"><td class="rk">${H[x.team].rk}</td><td class="t">${SN(x.team)}</td><td class="hv ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</td></tr>`; }).join('');
+  const th = (k, l, cl = '') => `<th class="so${rK === k ? ' on' : ''} ${cl}" data-rk="${k}"><span>${l}<i>${rK === k ? (rD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
+  return `<div class="card w-only hrank"><div class="hrh">Haram <span>${season ? 'season' : 'week ' + w.week} · actual minus fair</span></div>
+    <table><thead><tr><th class="rk">#</th>${th('team', 'Team', 't')}${th('har', 'Haram', 'hv')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 let hSort = st.get('hsort2') === 'rk' ? 'rk' : 'res';   // haram grid: result vs you, best first (default) or league order
 let xK = 'rk', xD = -1;     // Haram grid (wide): sort column / direction, league order by default
@@ -1817,11 +1837,11 @@ function haramMine(w, me, R){
         <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span>${HO[me] ? `<span class="hmy w-only">Your haram <b class="${hc(HO[me].har)}">${hf(HO[me].har)}</b> · ${HO[me].rk}${['th','st','nd','rd'][HO[me].rk % 10 < 4 && Math.floor(HO[me].rk / 10) !== 1 ? HO[me].rk % 10 : 0]} of ${N + 1}</span>` : ''}</div>
       <div class="hsec">Teams beaten per category <span>of ${N}${SEA ? ' · weekly avg' : ''}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined${SEA ? ' sea' : ''}">${head}${list}</div></div>
-    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}${hx('har', 'Their haram', 'thar')}</tr></thead>
+    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
         return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="oppf">OPP</span>':''}</td><td class="gp">${gp[o]}</td>
-          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td><td class="thar ${HO[o] ? hc(HO[o].har) : ''}">${HO[o] ? hf(HO[o].har) : '–'}</td></tr>`; }).join('')}
+          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
 
@@ -2062,6 +2082,8 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
+  document.querySelectorAll('th.so[data-rk]').forEach(h => h.onclick = () => { const k = h.dataset.rk;
+    if (rK === k) rD = -rD; else { rK = k; rD = k === 'team' ? 1 : -1; } paint(); });
   document.querySelectorAll('th.so[data-hx]').forEach(h => h.onclick = () => { const k = h.dataset.hx;
     if (xK === k) xD = -xD; else { xK = k; const c = D.cats.find(c => c.key === k); xD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
   document.querySelectorAll('th.so[data-h]').forEach(h => h.onclick = () => { const k = h.dataset.h;
