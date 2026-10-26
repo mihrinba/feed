@@ -1772,6 +1772,15 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 #out .mi.mine::before{background:var(--you) !important;width:3px !important}
 .mx tr.real td:first-child .oppc{vertical-align:1px}
 #out .mx tr.real td,#out .mx tr.real td:first-child,#out .mx tr.real td:last-child{box-shadow:none !important;border-radius:0 !important;background:transparent !important}
+/* haram (phones): tighter section spacing so the whole board fits above the tab bar */
+@media (max-width:699px){
+  #out .card.hero .hsec{margin-top:12px !important;margin-bottom:8px !important}
+  #out .card.hero .hsec.hsec2{padding-top:6px !important}
+  #out .card.hero .opp.is-real{padding-top:1px !important;padding-bottom:1px !important;min-height:0 !important}
+  #out .card.hero .bars .k{margin-top:3px !important}
+  #out .card.hero .mr.hvs{padding-top:8px !important;padding-bottom:8px !important}
+}
+#out .hero .opp .oppc{padding:0 4px !important;font-size:7.5px !important;line-height:1.3 !important;vertical-align:1px}
 </style>
 </head>
 <body>
