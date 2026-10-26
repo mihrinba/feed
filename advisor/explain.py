@@ -153,6 +153,8 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
     if margin < d["move_margin"]:
         why_not = "fark küçük" if margin > 0 else f"{worst['name']} hâlâ daha değerli"
         return "ALMA", f"{cmp_txt}; ama genel olarak {why_not} — bırakacağımız en zayıf oyuncu {worst_txt}. Ufuk: {hz} ({hz_txt})."
+    if not gains:                       # genel skor yüksek ama bizim kategorilerde somut kazanç yok
+        return "BEKLE", f"{cmp_txt}; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: {hz}."
     if gp >= 2:
         return "AL", f"{cmp_txt}. Ufuk: {hz} ({hz_txt})."
     # tek maç: kural esnetilebilir mi?
