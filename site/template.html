@@ -1794,9 +1794,9 @@ function playerPool(w, season){
 // z-scores over the pool. FG% / FT% are volume-weighted: z of (makes − league% × attempts), so a 9/10 shooter outranks a 2/2 one.
 function zScores(pool, w, season){
   // Mean / sd come from every NBA player with >= 15 min per game in the period (build.py: norms); without them, from the rostered pool.
-  const N = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], nb = N && N[pBasis];
+  const N = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], nb = N && N.tot;      // like Basketball Monster: z always from the period's totals (games played count); Per game only changes the shown stats
   const sum = k => pool.reduce((n, r) => n + r.t[k], 0), lg = nb ? nb.lg : {fg: sum('fgm') / (sum('fga') || 1), ft: sum('ftm') / (sum('fta') || 1)};
-  const raw = (r, c) => { const t = r.t, k = pBasis === 'pg' ? 1 / t.gp : 1;
+  const raw = (r, c) => { const t = r.t, k = 1;
     return c === 'fg' ? (t.fgm - lg.fg * t.fga) * k : c === 'ft' ? (t.ftm - lg.ft * t.fta) * k : (c === 'tov' ? -t.tov : t[c]) * k; };
   D.cats.forEach(c => { const v = pool.map(r => raw(r, c.key));
     let m, sd;
