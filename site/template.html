@@ -1618,6 +1618,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:699px){ .vr2 col.c2{width:30%} .vr2 col.cb{width:46%} .vr2 col.cr{width:18%} }
 @media (max-width:699px){ .vt.vr2 td.xh,.vt.vr2 th.xh,.vt.vr2 col.xh{display:none !important} .vr2 th small{display:none} .vr2 col.c2{width:32%} .vr2 col.cb{width:44%} .vr2 col.cr{width:16%} }
 @media (max-width:699px){ .vr2 col.c2{width:30% !important} .vr2 col.cb{width:44% !important} .vr2 col.cr{width:20% !important} .vr2 td.rt{font-size:16px} }
+/* header icons on every screen (the gear is gone) */
+.hic{display:flex !important;gap:6px;margin-left:auto} #dbg{display:none !important}
+.ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} .ib.hi[aria-pressed="false"]{opacity:.4}
+@media (max-width:699px){ .hic .ib{width:32px;height:32px} .hic{gap:5px} }
 </style>
 </head>
 <body>
@@ -2082,7 +2086,7 @@ function haramRank(w, me, season){
   const row = x => `<div class="hgr${x.team === me ? ' me' : ''}"><span class="rk">${H[x.team].rk}</span><span class="t">${SN(x.team)}</span><span class="v ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</span></div>`;
   let body;
   if (rK === 'har') { const G = [[], [], []]; L.forEach(x => G[band(x.har)].push(x)); const ord = rD < 0 ? [0, 1, 2] : [2, 1, 0];
-    body = ord.filter(k => G[k].length).map(k => `<div class="hg b${k}"><div class="hgh"><b>${BN[k][0]}</b><span>${BN[k][1]}</span><i>${G[k].length}</i></div>${G[k].map(row).join('')}</div>`).join(''); }
+    body = ord.filter(k => G[k].length).map(k => `<div class="hg b${k}"><div class="hgh"><b>${BN[k][0]}</b><span>${BN[k][1]}</span></div>${G[k].map(row).join('')}</div>`).join(''); }
   else body = `<div class="hg">${L.map(row).join('')}</div>`;
   const th = (k, l, cl) => `<button class="so${rK === k ? ' on' : ''} ${cl}" data-rk="${k}">${l}<i>${rK === k ? (rD < 0 ? '▼' : '▲') : ''}</i></button>`;
   return `<div class="card hrank2"><div class="hrh">League haram <span>${season ? 'season' : 'week ' + w.week} · actual minus fair score</span></div>
@@ -2487,6 +2491,12 @@ function bind(){ fitNames();
     if (sortK === k) sortD = -sortD; else { sortK = k; const c = D.cats.find(c => c.key === k); sortD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
 }
 function render(){ strip(); paint(); drawIcons(); }
+// phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
+document.addEventListener('click', e => {
+  if (WIDE.matches || !openMu || tab !== 'mu' || $('#sheet').classList.contains('on')) return;
+  if (e.target.closest('button,select,a,label,input,[data-m],[data-v],[data-p],.ntabs,#nav,header,#sheet')) return;
+  const a = openMu; openMu = ''; paint();
+  const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
 WIDE.addEventListener ? WIDE.addEventListener('change', render) : WIDE.addListener(render);
 render();
 refreshLive();
