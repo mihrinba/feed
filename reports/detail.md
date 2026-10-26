@@ -16,24 +16,24 @@
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +3.6 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç · dün gece ilk 5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50 (maç değeri +2.5)
-- +2.7 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %23 sahipli) · Dan: 1 burger, Nurkic yerine
+- +2.6 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %23 sahipli) · Dan: 1 burger, Nurkic yerine
 - +2.0 Julian Champagnie (SAS) · son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 4 maç
-- +1.8 Jaylen Wells (MEM) · son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%8, %17 sahipli) · dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)
-- +1.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%3, %5 sahipli) · Dan'in takviminde gelecek hafta yeşil takım
+- +1.8 Jaylen Wells (MEM) · son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%9, %18 sahipli) · dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)
+- +1.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%3, %6 sahipli) · Dan'in takviminde gelecek hafta yeşil takım
 - +1.0 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç · dün gece ilk 5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58 (maç değeri +8.5)
 - +0.4 Bilal Coulibaly (WAS) · son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - +0.1 Bobby Portis (MIA) · son 3 maç: 24dk 10.3p 6.7r 1.3s 2.0 3PM FG %44 · gelecek hafta 4 maç
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
 - -0.4 Tre Johnson (WAS) · son 3 maç: 23dk 13.7p 1.7r 2.0 3PM FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
+- -0.6 Trevon Brazile (DEN) · son 2 maç: 23dk 10.5p 10.5r 1.0b 1.5 3PM FG %41 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %6 sahipli)
 - -0.7 Kasparas Jakucionis (MIL) · son 3 maç: 25dk 11.3p 2.7r 1.3s FG %53 · gelecek hafta 4 maç
-- -0.7 Trevon Brazile (DEN) · son 2 maç: 23dk 10.5p 10.5r 1.0b 1.5 3PM FG %41 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %6 sahipli)
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
 - -0.7 Kentavious Caldwell-Pope (PHI) · son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç
 - -0.7 Marcus Sasser (DAL) · son 3 maç: 26dk 11.7p 2.0r 2.7 3PM FG %59 · gelecek hafta 4 maç
 - -0.9 Jordan Goodwin (PHX) · son 2 maç: 21dk 6.0p 3.0r 2.5s 1.0 3PM FG %42 · gelecek hafta 4 maç
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
-- -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
+- -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
 - -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
