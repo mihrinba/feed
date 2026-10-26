@@ -2306,7 +2306,7 @@ const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   pl: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
 function strip(){
   const w = curW(), i = W.indexOf(w), sc = scopeOf(), scoped = !['mu','table'].includes(tab);
-  const badge = isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Final</span>' : '';
+  const badge = isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
   const opts = W.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}</option>`).join('');
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
