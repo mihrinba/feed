@@ -6,20 +6,20 @@ Sunucu yok; canlı kısım ziyaretçinin tarayıcısında ESPN'den çekilir.
 ## Ekranlar
 Üst bar: logo + takım seçimi · ikonlar (koyu tema, ısı renkleri, açıklama, veri durumu). Sekmeler masaüstünde üstte,
 telefonda altta; telefonda sayfa içeriği sağa/sola kaydırılınca sekme değişir, hafta kutusu kaydırılınca hafta değişir.
-Bir hafta, ilk maçı oynanana kadar Standings/Haram/Team Stats'a girmez (0–0 hafta herkese 4,5 vermesin).
+Bir hafta, ilk maçı oynanana kadar League/Haram'a girmez (0–0 hafta herkese 4,5 vermesin).
 
-- **My Team** (takım seçiliyse açılış) — bu haftanın skoru, kategori başına şu an / tahmini final / kazanma şansı
-  (kalan maç × oyuncunun maç başı ortalaması; belirsizlik = biten haftalardaki takım toplamlarının dağılımı),
-  sezon özeti (sıra, puan, W–L–T, haram, hafta sonuçları), gelecek haftanın rakibi ve maç sayısı, kadro
-  (kalan maç, sezon değeri, draft fiyatı).
-- **Matchups** — 7 eşleşme; masaüstünde kategori kutuları + iki kadro tablosu. Week 2'den sonraki haftalar
-  (schedule.json) önizleme: maç sayıları ve şimdiki kadrolar.
-- **Standings** — toplam puan, önceki haftalar, son hafta, sezon haramı; ▲▼ son haftadaki sıra değişimi.
-- **Team Stats** — Week / Season / Points; her kategoride ilk 3 yeşil, son 3 kırmızı.
-- **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı, ligin haram sıralaması.
-- **Players** — sezon toplamı / maç başı, istatistik / z-score (en iyi 168 NBA oyuncusu havuzu), arama, ilk 50.
-- **Draft & Waiver** — en iyi draft kelepirleri, en büyük hayal kırıklıkları, en iyi waiver alımları
-  (waiver değeri sadece alındıktan sonraki performanstan).
+Alt menü 5 sekme. Her sekmenin tepesinde aynı boyda (54px) bir kutu var: Matchups/League/Haram'da hafta kutusu,
+Games'te gün kutusu, Players'ta araç çubuğu; sekme değiştirince sayfa zıplamaz.
+
+- **Matchups** — 7 eşleşme; kadroda boş yer (N EMPTY) / sakat (N OUT) uyarısı; masaüstünde kategori kutuları + iki kadro tablosu.
+  Gelecek haftalar (schedule.json) normal eşleşme ekranı olarak açılır (sıfırlar + maç sayıları).
+- **Games** — seçili günün NBA maçları (‹ › ya da kaydırarak gün değişir, ESPN'den tarayıcıda çekilir); maça basınca
+  sadece lig oyuncularının box skoru. Oyun günü 16:00 Amsterdam'da döner.
+- **League** — Standings / Week N / Season / Points; hepsi tepedeki seçili haftaya göre (o haftadan sonraki puan durumu,
+  o haftanın istatistikleri, o haftaya kadar sezon). Standings'te takım başlığında Points | W–L–T (kazanılan kategori).
+- **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı.
+- **Players** — maç başı; Stats ve Value (takım, draft fiyatı, değer) görünümü, Mine, arama.
+- Draft & Waiver ve My Team kodda duruyor ama gizli.
 
 ## Hesaplar
 - **Haram** = alınan puan − hak edilen puan. Hak edilen: o haftanın toplamlarıyla rastgele bir rakibe karşı
