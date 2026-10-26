@@ -2090,9 +2090,9 @@ function dollarView(w, me, season){
   const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button aria-pressed="${k==='tot'}" disabled title="$ is always from totals: games played count">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')],['usd','$']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${k==='usd'}">${l}</button>`).join('');
   return `<div class="card lg plc"><div class="tbar"><span class="mini psm dis">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}
-      </div>${cards}<div class="tbar tb2"><span class="pnote" title="Curve: the price paid in the 2026 draft for the same value rank. VORP: value above the ${zs.length}th player, as a share of the $${spent.toLocaleString('en-US')} spent. Earned = average of the two.">Worth = what this production would cost in our auction (avg of Curve and VORP) · Profit = worth − paid · # = rank by worth</span></div>
+      </div>${cards}<div class="tbar tb2"><span class="pnote" title="Mihri $: what our 2026 draft paid for the player at the same value rank (rank 1 = the priciest sale). Fair $: standard value over replacement: z above the ${zs.length}th player, as a share of the $${spent.toLocaleString('en-US')} spent. Worth: the average of the two.">Mihri $ = what our league paid for this value rank in the 2026 draft · Fair $ = standard value over replacement · Worth = average of the two · Profit = Worth − Paid · # = rank by Worth</span></div>
     <table class="lgt pl3"><colgroup><col class="c-rk"><col class="c-pn"><col class="xh c-gp"><col><col class="xh"><col class="xh"><col><col></colgroup>
-      <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Curve', 'xh')}${th('vo', 'VORP', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
+      <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Mihri $', 'xh')}${th('vo', 'Fair $', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
