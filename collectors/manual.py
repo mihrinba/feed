@@ -54,6 +54,12 @@ def resolve(short, team, cands, mine=()):
 
 
 ROS = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))["teams"]
+# players a team already had in a saved week lineup also count as "its own" (a later drop must not break re-parsing that week)
+import glob as _glob
+for _p in _glob.glob(os.path.join(ROOT, "data", "league", "sources", "manual", "weeks", "W*.json")):
+    for _t, _sl in (json.load(open(_p, encoding="utf-8")).get("lineups") or {}).items():
+        ROS.setdefault(_t, [])
+        ROS[_t] = ROS[_t] + [s["player"] for s in _sl if s["player"] not in ROS[_t]]
 
 
 def parse(txt, cands):
