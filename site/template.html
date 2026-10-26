@@ -1711,6 +1711,12 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .psb svg{width:15px;height:15px} .plc.sopen .psb{color:var(--acc);border-color:var(--acc)}
   .plc .pq{display:none} .plc.sopen .pq{display:block;order:10 !important;flex:1 1 100% !important;height:34px !important}
 }
+/* phones: Standings and Team Stats share one row height (fills the screen down to the tab bar) and one team-name style */
+@media (max-width:699px){
+  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 282px) / 14), 44px) !important;max-height:none !important}
+  #out > .card.stand tbody tr,#out .lgt.heat:not(.pl2) tbody tr{height:auto !important}
+  #out > .card.stand tbody td.t,#out .lgt.heat:not(.pl2) tbody td.t{font:700 14.5px Inter,sans-serif !important}
+}
 </style>
 </head>
 <body>
