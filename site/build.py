@@ -52,7 +52,8 @@ def rosters():
     ros = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))["teams"]
     p = os.path.join(ROOT, "data", "nba", "raw", "espn_rosters.json")
     nba = json.load(open(p)) if os.path.exists(p) else {}
-    return {t: [{"name": n, "nba": (nba.get(n) or {}).get("team", "")} for n in pl] for t, pl in ros.items()}
+    il = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json"))).get("il") or {}
+    return {t: [{"name": n, "nba": (nba.get(n) or {}).get("team", "")} for n in pl + list(il.get(t, []))] for t, pl in ros.items()}
 
 
 STATS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")
@@ -80,10 +81,12 @@ def player_lines(weeks):
     Biten haftalar: oyuncu başına hafta toplamı. Süren hafta: gün gün (tarayıcı bugünü canlı ekler, çift sayım olmasın diye)."""
     box = _box()
     out = {}
+    _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    rostered = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
     for w in weeks:
         if not w.get("lineups"):
             continue
-        names = {s["player"] for sl in w["lineups"].values() for s in sl}
+        names = {s["player"] for sl in w["lineups"].values() for s in sl} | rostered   # + everyone on a league roster (Player Stats)
         rows = [r for r in box if w["start"] <= r["date"] <= w["end"] and r["name"] in names and r.get("played")]
         if w.get("final"):
             tot = {}
