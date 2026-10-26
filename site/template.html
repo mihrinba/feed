@@ -1806,7 +1806,6 @@ showMe();
 const HELP = {
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
-  <p><b>Projected</b>: each starter's games left × his per-game average so far (blended with a league-average starter while he has few games); % = chance to win the category, kept between 5% and 95% while games remain.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>Team Stats</h3><p><b>Season / Points</b> (top). <b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
@@ -2312,8 +2311,9 @@ function projectWeek(w, team){
   return {now, pr, left};
 }
 // projected final for a matchup still in progress: per category projected values and team A's chance (capped 5–95%)
+const PROJ_ON = false;                 // matchup projections are off in the site (the weekly forecast is a separate skill now)
 function projPair(w, a, b){
-  if (!(w === CUR && LIVEOK)) return null;
+  if (!PROJ_ON || !(w === CUR && LIVEOK)) return null;
   const key = 'pj' + w.week + a + '|' + b; if (cache[key] !== undefined) return cache[key];
   const A = projectWeek(w, a), B = projectWeek(w, b), remain = A.left + B.left;
   if (!remain) return cache[key] = null;
@@ -2594,7 +2594,7 @@ function tableView(me){
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const recTxt = (a, b, c) => `${a}–${b}–${c}`;
   const cols = [['pts','Total'], ...(w !== W[0] ? [['base', w.week > 2 ? `W1–${w.week - 1}` : 'W1']] : []), ['wk', `W${w.week}`], ['pdiff','Haram']];
-  if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'rank'; sortD = -1; }
+  if (!cols.map(c => c[0]).includes(sortK)) { sortK = 'pts'; sortD = -1; }      // opens sorted by Total; # and Team are not sortable
   S.forEach(s => { s.base = s.pts - s.wk;
     if (sRec) {         // W–L–T = categories won–lost–tied (ranking and haram stay by points)
       s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk;
@@ -2609,7 +2609,7 @@ function tableView(me){
         <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
-  return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="card stand"><table><thead><tr><th class="rk">#</th><th>Team</th>${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
