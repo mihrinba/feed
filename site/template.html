@@ -1622,6 +1622,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hic{display:flex !important;gap:6px;margin-left:auto} #dbg{display:none !important}
 .ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} .ib.hi[aria-pressed="false"]{opacity:.4}
 @media (max-width:699px){ .hic .ib{width:32px;height:32px} .hic{gap:5px} }
+.vpage .vls{padding-top:12px} .vnote{padding:12px 16px 2px;font:500 11.5px Inter,sans-serif;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2185,7 +2186,7 @@ function valueView(w, me, season){
       <td class="rt ${rc}">${Math.round(ret * 100)}%</td><td class="l xh pkc">${pk(x.b)}</td><td class="l xh pkc">${pk(x.x)}</td>
       <td class="l xh">${x.wb ? `<span class="pk"><b>${$(x.ww)}</b><small>best ${esc(pshort(x.wb.name))} ${$(x.wb.av)}</small></span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
   const li = (r, v, sub) => `<div class="vr${r.owner === me ? ' me' : ''}"><span class="n"><b>${esc(pshort(r.name))}</b><small>${sub}</small></span><span class="v">${v}</span></div>`;
-  const steals = [...drafted].sort((a, b) => b.df - a.df).slice(0, 8), busts = [...drafted].sort((a, b) => a.df - b.df).slice(0, 8), gems = [...waiver].sort((a, b) => b.av - a.av).slice(0, 8);
+  const steals = [...drafted].sort((a, b) => b.df - a.df).slice(0, 10), busts = [...drafted].sort((a, b) => a.df - b.df).slice(0, 10), gems = [...waiver].sort((a, b) => b.av - a.av).slice(0, 10);
   const lists = `<div class="vls"><div class="vl"><div class="vh">Steals <span>worth − paid</span></div>${steals.map(r => li(r, `<em class="up">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}`)).join('')}</div>
     <div class="vl"><div class="vh">Busts <span>worth − paid</span></div>${busts.map(r => li(r, `<em class="dn">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}${r.owner && r.owner !== r.by ? ' · now ' + SN(r.owner) : !r.owner ? ' · dropped' : ''}`)).join('')}</div>
     <div class="vl"><div class="vh">Waiver gems <span>worth</span></div>${gems.map(r => li(r, `<em class="up">${$(r.av)}</em>`, wt(r))).join('')}</div></div>`;
@@ -2204,7 +2205,8 @@ function valueView(w, me, season){
     <table class="lgt pl3"><colgroup><col class="c-rk"><col class="c-pn"><col class="xh c-gp"><col><col class="xh"><col class="xh"><col><col></colgroup>
       <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Mihri $', 'xh')}${th('vo', 'Fair $', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
   const vt = `<div class="vtabs">${[['over','Highlights'],['report','Draft report'],['all','All players']].map(([k, l]) => `<button data-vt="${k}" aria-pressed="${vT === k}">${l}</button>`).join('')}</div>`;
-  return `<div class="card lg vpage">${vt}${vT === 'over' ? cards + lists : vT === 'report' ? report : all}</div>`;
+  const note = `<div class="vnote">Worth = what the player's ${season ? 'season' : 'week'} so far would cost in our auction (average of our 2026 draft prices for that value rank and a standard value-over-replacement price)</div>`;
+  return `<div class="card lg vpage">${lists}${note}</div>`;
 }
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
