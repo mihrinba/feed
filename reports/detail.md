@@ -16,9 +16,9 @@
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +3.6 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç · dün gece ilk 5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50 (maç değeri +2.5)
-- +2.6 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %23 sahipli) · Dan: 1 burger, Nurkic yerine
 - +2.0 Julian Champagnie (SAS) · son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 4 maç
 - +1.8 Jaylen Wells (MEM) · son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%9, %18 sahipli) · dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)
+- +1.3 Alex Caruso (OKC) · son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%5, %23 sahipli) · dün gece yedekten: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57 (maç değeri +5.0)
 - +1.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%3, %6 sahipli) · Dan'in takviminde gelecek hafta yeşil takım
 - +1.0 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç · dün gece ilk 5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58 (maç değeri +8.5)
 - +0.4 Bilal Coulibaly (WAS) · son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
@@ -37,36 +37,34 @@
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
 - -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
+- -1.4 Luguentz Dort (ATL) · son 3 maç: 23dk 8.0p 3.7r 1.0s 1.3 3PM FG %39 · gelecek hafta 4 maç
 - -1.4 Sam Hauser (BOS) · son 2 maç: 20dk 8.5p 3.0r 2.5 3PM FG %50 · gelecek hafta 4 maç
-- -1.5 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · Dan: 1 burger, Ausar yerine · dün gece ilk 5: 38dk 18.0p 8.0r 1.0b 3.0 3PM FG %55 (maç değeri +2.4)
-- -1.7 Jared McCain (OKC) · son 3 maç: 20dk 9.0p 1.0r 2.3 3PM FG %39 · gelecek hafta 4 maç
+- -1.5 Pelle Larsson (MIA) · son 3 maç: 30dk 8.0p 4.0r 1.0s FG %33 · gelecek hafta 4 maç
 
 ## 2026-10-25 gecesi boştakilerden öne çıkanlar
 - Ja'Kobe Walter (TOR) ilk5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58
 - Jay Huff (IND) yedek: 21dk 14.0p 2.0r 3.0b 2.0 3PM FG %83
 - Jaylen Wells (MEM) ilk5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86
+- Alex Caruso (OKC) yedek: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57
 - Isaiah Stewart (MEM) ilk5: 22dk 13.0p 5.0r 1.0s 2.0b 2.0 3PM FG %50
 - Adem Bona (PHI) yedek: 25dk 6.0p 13.0r 1.0s 3.0b FG %60
 - Nolan Traore (BKN) yedek: 25dk 17.0p 2.0r 1.0s 2.0b 2.0 3PM FG %55
 - Josh Minott (BKN) yedek: 21dk 15.0p 8.0r 2.0s 3.0 3PM FG %33
 - Dean Wade (PHI) ilk5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50
 - Daniss Jenkins (DET) ilk5: 38dk 18.0p 8.0r 1.0b 3.0 3PM FG %55
-- Allen Graves (TOR) yedek: 20dk 11.0p 6.0r 1.0s 1.0b 1.0 3PM FG %71
 
 ## Gelecek hafta (H3) takım maç sayıları
 - 4 maç: ATL, BKN, BOS, CLE, DAL, LAL, MIA, MIL, MIN, NOP, OKC, PHI, PHX, POR, SAC, SAS, UTA, WAS
 - 3 maç: CHA, CHI, DEN, DET, GSW, HOU, IND, LAC, MEM, NYK, ORL, TOR
 
 ## Dan'in burger board'u (Updated 08/17/26 @ 11am PT)
-- PJ Washington, Zaccharie Risacher — Assessing Value — sahibi: FA
-- Naji Marshall — French Fries (H2H Schedule Plays) — sahibi: Nevermind
+- Anthony Black — Assessing Value — sahibi: Roosters
 - Dennis Schroder — 1 Burger 🍔 — sahibi: Emekli
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Grayson Allen — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
-- Anthony Black — Assessing Value — sahibi: Roosters
-- Jaxon Hayes — 1 Burger 🍔 — sahibi: FA
+- Alex Caruso — Assessing Value — sahibi: FA
+- Jaxon Hayes — 1 Burger 🍔 — sahibi: Young Bloods
 - Paul Reed — 2 Burgers 🍔🍔 — sahibi: Wonderkid
-- Alex Caruso — Assessing Value — sahibi: TEKGERÇEK
 - Daniss Jenkins — 1 Burger 🍔 — sahibi: FA
 - Derik Queen — 2 Burgers 🍔🍔 — sahibi: SRTKLR
 - Tristan da Silva — 1 Burger 🍔 — sahibi: TEKGERÇEK
