@@ -41,6 +41,42 @@ def lineup_ok(players):
     return False
 
 
+MU_SD = {"fg": 0.022, "ft": 0.035}           # haftalık yüzde kategorilerinde tipik oynaklık
+
+
+def week_proj(ctx, players, week):
+    """Oyuncuların harmanlanmış maç başı çizgisi × o haftaki maç sayısı → kategori toplamları."""
+    T = {c: 0.0 for c in STATS}; gp = 0
+    for p in players:
+        g = games_in(ctx, p["team"], week) if p["team"] else 0
+        if not p.get("line") or not g:
+            continue
+        for c in STATS:
+            T[c] += p["line"][c] * g
+        gp += g
+    T["fg"] = T["fgm"] / T["fga"] if T["fga"] else 0
+    T["ft"] = T["ftm"] / T["fta"] if T["fta"] else 0
+    T["gp"] = gp
+    return T
+
+
+def win_prob(a, b, c):
+    """Kategoriyi kazanma olasılığı (normal yaklaşım)."""
+    import math
+    if c in MU_SD:
+        z = (a[c] - b[c]) / MU_SD[c]
+    else:
+        z = (a[c] - b[c]) / (1.6 * math.sqrt(max(a[c] + b[c], 1)))
+        if c == "tov":
+            z = -z
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def mu_weights(cfg):
+    """Eşleşmede her kategori 1 sayılır; sadece punt edilen (ağırlığı 0) kategori hesaba katılmaz."""
+    return {c: (0.0 if cfg["category_weights"].get(c, 1) == 0 else 1.0) for c in CATS}
+
+
 def decide(ctx, signals):
     cfg = ctx.cfg
     me = cfg["my_team"]
@@ -138,15 +174,45 @@ def decide(ctx, signals):
     lw = ctx.lineup_week or nw
     def lu_score(p):                               # takvim etkisi tek kez (tutma skorunda yok)
         return p["keep"] + 0.8 * (games_in(ctx, p["team"], lw) - 3.3) if p["team"] else p["keep"]
+    # rakibin muhtemel ilk 10'u (skora göre) → kategori bazında kazanma olasılığını en çok artıran lineup
+    lopp = cfg["opponents"].get(str(lw))
+    opp_ten = sorted([p for p in P.values() if p["owner"] == lopp and p["team"]],
+                     key=lambda p: -score.get(p["key"], -5))[:10] if lopp in ctx.rosters else []
+    O = week_proj(ctx, opp_ten, lw) if opp_ten else None
+    mw = mu_weights(cfg)
     best = None
     for bench in itertools.combinations(mine, max(0, len(mine) - 10)):
         ten = [p for p in mine if p not in bench]
         if not lineup_ok(ten):
             continue
-        s = sum(lu_score(p) for p in ten)
+        base = sum(lu_score(p) for p in ten)
+        if O:
+            A = week_proj(ctx, ten, lw)
+            s = sum(mw[c] * win_prob(A, O, c) for c in CATS) + 0.01 * base     # beraberlikte genel değer
+        else:
+            s = base
         if best is None or s > best[0]:
             best = (s, ten, list(bench))
     lineup = {"start": best[1], "bench": best[2]} if best else None
+    mu_proj = None
+    if lineup and O:
+        A = week_proj(ctx, lineup["start"], lw)
+        mu_proj = {"opp": lopp, "week": lw,
+                   "cats": {CAT_TR[c]: round(win_prob(A, O, c), 2) for c in CATS},
+                   "punt": [CAT_TR[c] for c in CATS if mw[c] == 0]}
+        # her yedek için: ilk 10'daki en uygun kişiyle değişse ne olurdu
+        alts = []
+        for bp in lineup["bench"]:
+            for sp in lineup["start"]:
+                ten = [p for p in lineup["start"] if p is not sp] + [bp]
+                if not lineup_ok(ten):
+                    continue
+                B = week_proj(ctx, ten, lw)
+                d = {CAT_TR[c]: round(win_prob(B, O, c) - win_prob(A, O, c), 2) for c in CATS if mw[c]}
+                tot_ = sum(d.values())
+                alts.append((tot_, bp["name"], sp["name"], d))
+        alts.sort(key=lambda t: -t[0])
+        mu_proj["closest_swap"] = alts[0] if alts else None
 
     # ---- eşleşme: bu hafta şimdiye kadar (12'şer kişi, yaklaşık) ----
     def week_tot(team, week):
@@ -261,5 +327,5 @@ def decide(ctx, signals):
 
     return {"radar": radar[:8], "news": news[:10], "dan": dan_rows, "diff": diff, "worst": drops[:3],
             "threshold": thr, "moves": moves, "watch": watch, "alerts": alerts, "lineup": lineup, "matchup": matchup,
-            "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
+            "mu_proj": mu_proj, "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
             "mine": sorted(mine, key=lambda p: -p["keep"])}

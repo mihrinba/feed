@@ -116,8 +116,19 @@ def brief_md(ctx, D, now):
         L.append(f"- {lab} (H{nx['week']}, {nx['opp']}): benim ilk 10 {nx['mine']} maç{theirs}")
     if D["lineup"]:
         st = ", ".join(f"{p['name']} {games_in(ctx, p['team'], nx['week'])}" for p in D["lineup"]["start"])
-        bn = ", ".join(p["name"] for p in D["lineup"]["bench"])
+        bn = ", ".join(f"{p['name']} {games_in(ctx, p['team'], nx['week'])}" for p in D["lineup"]["bench"])
         L.append(f"- H{nx['week']} önerilen ilk 10: {st} · yedek: {bn}")
+    mp = D.get("mu_proj")
+    if mp:
+        def grp(lo, hi):
+            return [c for c, v in mp["cats"].items() if c not in mp["punt"] and lo <= v < hi]
+        L.append(f"- {mp['opp']}'a karşı tahmin (bu lineup'la): rahat önde {', '.join(grp(0.8, 1.01)) or '—'} · "
+                 f"çekişmeli {', '.join(grp(0.2, 0.8)) or '—'} · geride {', '.join(grp(0, 0.2)) or '—'}"
+                 + (f" · punt: {', '.join(mp['punt'])} ({int(mp['cats'][mp['punt'][0]] * 100)}%)" if mp["punt"] else ""))
+        sw = mp.get("closest_swap")
+        if sw:
+            ch = ", ".join(f"{c} {v:+.0%}" for c, v in sw[3].items() if abs(v) >= 0.03) or "fark yok"
+            L.append(f"- En yakın alternatif: {sw[1]} ↔ {sw[2]} ({ch})")
     L.append("")
     if ctx.notes:
         L.append("_Not: " + " · ".join(ctx.notes) + "_")
