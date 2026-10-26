@@ -1633,6 +1633,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .vlt tr.me td.l b{color:var(--you)}
 .vlt td.mu{color:var(--muted)}
 .vlt td.l b{color:var(--ink) !important} .vlt tr.me td.l b{color:var(--you) !important} .vlt td{color:var(--ink)}
+.wbx.swl .wsel{transform:translateX(-24px);opacity:.3;transition:all .12s} .wbx.swr .wsel{transform:translateX(24px);opacity:.3;transition:all .12s}
 </style>
 </head>
 <body>
@@ -2431,6 +2432,13 @@ function strip(){
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(W[i + +b.dataset.step].week));
+  // swipe the week bar: left = next week, right = previous week
+  const wb = $('#nav .wbx:not(.sbx)');
+  if (wb) { let x0 = null, y0 = 0;
+    wb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+    wb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < W.length) { e.preventDefault(); wb.classList.add(dx < 0 ? 'swl' : 'swr'); setTimeout(() => go(W[j].week), 120); } }); }
   document.querySelectorAll('#nav [data-sc]').forEach(b => b.onclick = () => { const v = b.dataset.sc; mode = v === 'week' ? 'week' : 'season'; if (v !== 'week') { sPts = v === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); } st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
   document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; st.set('tab', tab); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
 }
