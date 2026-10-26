@@ -22,16 +22,16 @@ _Son maç günü: 2026-10-25_
 - Board'dan çıkanlar: PJ Washington, Zaccharie Risacher, Naji Marshall, Jaxon Hayes
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Alex Caruso, Aday Mara, Jaylin Williams
-- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace (shoulder) is out for Monday's game versus the Suns.
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamison Battle, Allen Graves, Ja'Kobe Walter
-- 🆕 **Aaron Nesmith** (IND, skynet) Day-To-Day: Nesmith (hamstring) is probable for Monday's game against the Bucks.
-- 🆕 **Anthony Edwards** (MIN, TEKGERÇEK) Day-To-Day: Edwards (knee) is questionable for Monday's game against Cleveland. → dakika açılabilir: Terrence Shannon Jr.
-- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Out: Zubac (ankle) is out for Monday's game against the Bucks.
-- 🆕 **Andrew Nembhard** (IND, Young Bloods) Day-To-Day: Nembhard (neck) is questionable for Monday's game against the Bucks. → dakika açılabilir: Quenton Jackson, Ben Sheppard
-- 🆕 **Jalen Suggs** (ORL, Young Bloods) Out: Suggs has been diagnosed with a mild bone bruise in his right knee and will be re-evaluated in two weeks, Shams Charania of ESPN reports. → dakika açılabilir: Jase Richardson, Jevon Carter
+- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Jaylin Williams, Aday Mara, Jalen Williams
 - 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Hannes Steinbach, Ryan Kalkbrenner, Tidjane Salaun
-- 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Alex Caruso, Jaylin Williams
+- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Out: Zubac (ankle) is out for Monday's game against the Bucks.
+- 🆕 **Andrew Nembhard** (IND, Young Bloods) Day-To-Day: Nembhard (neck) is questionable for Monday's game against the Bucks. → dakika açılabilir: Ben Sheppard, Quenton Jackson
+- 🆕 **Anthony Edwards** (MIN, TEKGERÇEK) Day-To-Day: Edwards (knee) is questionable for Monday's game against Cleveland. → dakika açılabilir: Terrence Shannon Jr.
+- 🆕 **Aaron Nesmith** (IND, skynet) Day-To-Day: Nesmith (hamstring) is probable for Monday's game against the Bucks.
+- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace (shoulder) is out for Monday's game versus the Suns.
+- 🆕 **Jalen Suggs** (ORL, Young Bloods) Out: Suggs has been diagnosed with a mild bone bruise in his right knee and will be re-evaluated in two weeks, Shams Charania of ESPN reports. → dakika açılabilir: Jase Richardson, Jevon Carter
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
+- 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Jaylin Williams, Alex Caruso
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward, Zach Edey
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -75,7 +75,7 @@ _Son maç günü: 2026-10-25_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- H2 önerilen ilk 10: Norman Powell 3, Keon Ellis 3, Brook Lopez 3, Austin Reaves 4, Obi Toppin 4, Karl-Anthony Towns 3, Grayson Allen 4, Lauri Markkanen 3, Kel'el Ware 3, Chet Holmgren 3 · yedek: Andrew Wiggins 3, Tyler Herro 3
+- H2 önerilen ilk 10: Obi Toppin 4, Austin Reaves 4, Grayson Allen 4, Karl-Anthony Towns 3, Lauri Markkanen 3, Keon Ellis 3, Norman Powell 3, Brook Lopez 3, Kel'el Ware 3, Chet Holmgren 3 · yedek: Tyler Herro 3, Andrew Wiggins 3
 - Roosters'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli BLK, TO · geride REB, STL, FG% · punt: AST (17%)
 - En yakın alternatif: Tyler Herro ↔ Grayson Allen (TO +3%)
 
