@@ -12,23 +12,25 @@ _Son maç günü: 2026-10-25_
 - 🆕 **Anthony Black** — Assessing Value (Paolo, Suggs yerine) · sahibi: Roosters · karar: ligimizde sahipli · son 1 maç: 26dk 18.0p 3.0r 2.0s 5.0 3PM FG %55
 - 🆕 **Grayson Allen** — 3 Burgers 🍔🍔🍔 (Kon OR Coby yerine) · sahibi: Underwood · karar: ligimizde sahipli · son 3 maç: 28dk 17.3p 2.7r 4.0 3PM FG %52
 - 🆕 **Alex Caruso** — Assessing Value (JDub, Cason yerine) · sahibi: FA · karar: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al. · son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56
+- 🆕 **Jaxson Hayes** — 1 Burger 🍔 (Nurkic yerine) · sahibi: Young Bloods · karar: ligimizde sahipli · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81
 - 🆕 **Daniss Jenkins** — 1 Burger 🍔 (Ausar yerine) · sahibi: FA · karar: veri yok · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55
 - 🆕 **Derik Queen** — 2 Burgers 🍔🍔 (Missi yerine) · sahibi: SRTKLR · karar: ligimizde sahipli · son 3 maç: 24dk 13.0p 8.3r 1.3s FG %52
 - 🆕 **Tristan da Silva** — 1 Burger 🍔 (Paolo, Suggs yerine) · sahibi: TEKGERÇEK · karar: ligimizde sahipli · son 3 maç: 28dk 12.7p 2.3r 3.3 3PM FG %42
 - 🆕 **Ajay Mitchell** — 1 Burger 🍔 (J-Dub, Cason yerine) · sahibi: TheHouseNegroCollective · karar: ligimizde sahipli · son 3 maç: 25dk 11.3p 3.7r 2.7s FG %45
 - 🆕 **Jay Huff** — 1 Burger 🍔 (Zubac yerine) · sahibi: FA · karar: Andrew Wiggins yerine alırsak kazandırdığı: FG%, blok, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: belirsiz (tek sinyal; kalıcılığı belli değil). · son 2 maç: 13dk 7.0p 2.0r 1.5b 1.0 3PM
 - 🆕 **Precious Achiuwa** — 1 Burger 🍔 (Keegan yerine) · sahibi: skynet · karar: ligimizde sahipli · son 3 maç: 31dk 13.7p 7.0r 2.0s 1.0b FG %56
-- Board'dan çıkanlar: PJ Washington, Zaccharie Risacher, Naji Marshall
+- Board'dan çıkanlar: PJ Washington, Zaccharie Risacher, Naji Marshall, Jaxon Hayes
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Alex Caruso, Aday Mara, Jaylin Williams
-- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace (shoulder) is out for Monday's game versus the Suns.
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Allen Graves, Jamison Battle
-- 🆕 **Aaron Nesmith** (IND, skynet) Day-To-Day: Nesmith (hamstring) is probable for Monday's game against the Bucks.
-- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Out: Zubac (ankle) is out for Monday's game against the Bucks.
+- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Alex Caruso, Jaylin Williams, Jalen Williams
 - 🆕 **Anthony Edwards** (MIN, TEKGERÇEK) Day-To-Day: Edwards (knee) is questionable for Monday's game against Cleveland. → dakika açılabilir: Terrence Shannon Jr.
-- 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Hannes Steinbach, Ryan Kalkbrenner, Tidjane Salaun
-- 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jase Richardson, Jevon Carter
+- 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Hannes Steinbach, Tidjane Salaun, Ryan Kalkbrenner
+- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Out: Zubac (ankle) is out for Monday's game against the Bucks.
+- 🆕 **Andrew Nembhard** (IND, Young Bloods) Day-To-Day: Nembhard (neck) is questionable for Monday's game against the Bucks. → dakika açılabilir: Quenton Jackson, Ben Sheppard
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Ja'Kobe Walter
+- 🆕 **Aaron Nesmith** (IND, skynet) Day-To-Day: Nesmith (hamstring) is probable for Monday's game against the Bucks.
+- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace (shoulder) is out for Monday's game versus the Suns.
+- 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jevon Carter, Jase Richardson
 - 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Alex Caruso, Jaylin Williams
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
 
@@ -62,8 +64,8 @@ _Son maç günü: 2026-10-25_
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, blok, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: belirsiz (tek sinyal; kalıcılığı belli değil).
   - son 2 maç: 13dk 7.0p 2.0r 1.5b 1.0 3PM · gelecek hafta 3 maç
 - **Dean Wade (PHI) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta VJ Edgecombe, Joel Embiid, Dominick Barlow oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları VJ Edgecombe, Joel Embiid, Dominick Barlow yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta Dominick Barlow, Joel Embiid, VJ Edgecombe oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Dominick Barlow, Joel Embiid, VJ Edgecombe yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -73,7 +75,7 @@ _Son maç günü: 2026-10-25_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- H2 önerilen ilk 10: Norman Powell 3, Austin Reaves 4, Brook Lopez 3, Keon Ellis 3, Chet Holmgren 3, Obi Toppin 4, Kel'el Ware 3, Lauri Markkanen 3, Karl-Anthony Towns 3, Grayson Allen 4 · yedek: Andrew Wiggins 3, Tyler Herro 3
+- H2 önerilen ilk 10: Lauri Markkanen 3, Kel'el Ware 3, Grayson Allen 4, Brook Lopez 3, Keon Ellis 3, Norman Powell 3, Austin Reaves 4, Karl-Anthony Towns 3, Obi Toppin 4, Chet Holmgren 3 · yedek: Andrew Wiggins 3, Tyler Herro 3
 - Roosters'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli BLK, TO · geride REB, STL, FG% · punt: AST (17%)
 - En yakın alternatif: Tyler Herro ↔ Grayson Allen (TO +3%)
 

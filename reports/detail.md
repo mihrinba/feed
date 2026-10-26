@@ -63,7 +63,7 @@
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Grayson Allen — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
 - Alex Caruso — Assessing Value — sahibi: FA
-- Jaxon Hayes — 1 Burger 🍔 — sahibi: Young Bloods
+- Jaxson Hayes — 1 Burger 🍔 — sahibi: Young Bloods
 - Paul Reed — 2 Burgers 🍔🍔 — sahibi: Wonderkid
 - Daniss Jenkins — 1 Burger 🍔 — sahibi: FA
 - Derik Queen — 2 Burgers 🍔🍔 — sahibi: SRTKLR
