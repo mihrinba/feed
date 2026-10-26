@@ -1604,6 +1604,20 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .vtabs button{border:0;background:transparent;font:700 12.5px Inter,sans-serif;color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer}
 .vtabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 @media (max-width:699px){ .vtabs{margin:8px 8px 2px;width:auto} .vtabs button{flex:1;padding:8px 4px;font-size:12px} }
+.vr2 col.c2{width:13%} .vr2 col.cb{width:26%} .vr2 col.cr{width:9%} .vr2 col.cp{width:17%} .vr2 col.cw{width:15%}
+.vr2 td{height:52px} .vr2 th small{font-weight:600;letter-spacing:0;text-transform:none;margin-left:4px}
+.vbar{position:relative;height:10px;border-radius:5px;background:transparent;margin:2px 0 5px}
+.vbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.vbar i.sp{background:var(--soft);border:1px dashed var(--line)}
+.vbar i.wo{background:color-mix(in srgb,var(--ink) 35%,var(--card))} .vbar i.wo.up{background:var(--gs)} .vbar i.wo.dn{background:var(--ms)}
+.vbt{font:500 12px Inter,sans-serif;color:var(--muted)} .vbt b{font:600 14px Oswald,sans-serif;color:var(--ink);margin-right:2px}
+.vr2 td.rt{font:600 18px Oswald,sans-serif} .vr2 td.rt.up{color:var(--g)} .vr2 td.rt.dn{color:var(--m)}
+.vr2 td.pkc{display:table-cell} .vr2 .pk{display:inline-block;vertical-align:middle;max-width:70%} .vr2 .pk b{display:block;font:600 13px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis}
+.vr2 .pk small{display:block;font:500 11px Inter,sans-serif;color:var(--muted)} .vr2 td.pkc em{float:right;font:600 15px Oswald,sans-serif;font-style:normal;margin-top:6px}
+.vr2 td.pkc em.up{color:var(--g)} .vr2 td.pkc em.dn{color:var(--m)}
+@media (max-width:699px){ .vr2 col.c2{width:30%} .vr2 col.cb{width:46%} .vr2 col.cr{width:18%} }
+@media (max-width:699px){ .vt.vr2 td.xh,.vt.vr2 th.xh,.vt.vr2 col.xh{display:none !important} .vr2 th small{display:none} .vr2 col.c2{width:32%} .vr2 col.cb{width:44%} .vr2 col.cr{width:16%} }
+@media (max-width:699px){ .vr2 col.c2{width:30% !important} .vr2 col.cb{width:44% !important} .vr2 col.cr{width:20% !important} .vr2 td.rt{font-size:16px} }
 </style>
 </head>
 <body>
@@ -2152,12 +2166,20 @@ function valueView(w, me, season){
   // team report: each team's draft (whoever holds the players now) + its waiver pickups
   const TR = teams.map(t => { const d = drafted.filter(r => r.by === t), wa = waiver.filter(r => r.owner === t);
     const sp = d.reduce((n, r) => n + r.paid, 0), wo = d.reduce((n, r) => n + r.av, 0), ww = wa.reduce((n, r) => n + r.av, 0);
-    return {t, n: d.length, sp, wo, pr: wo - sp, b: best(d, r => r.df), x: best(d, r => -r.df), ww, wb: best(wa, r => r.av)}; }).sort((a, b) => b.pr - a.pr);
-  const pk = r => r ? `<span class="pk"><b>${esc(pshort(r.name))}</b> <em class="${cl(r.df)}">${pm(r.df)}</em></span>` : '–';
-  const report = `<div class="vsec"><div class="vh">Draft report <span>each team's 2026 draft: what its picks are worth now vs what it paid · sorted by profit</span></div>
-    <table class="vt"><colgroup><col class="c1"><col class="c2"><col><col class="xh"><col><col class="xh"><col class="xh"><col class="xh"></colgroup>
-    <thead><tr><th>#</th><th class="l">Team</th><th>Spent</th><th class="xh">Worth</th><th>Profit</th><th class="l xh">Best pick</th><th class="l xh">Worst pick</th><th class="l xh">Best waiver add</th></tr></thead><tbody>
-    ${TR.map((x, i) => `<tr class="${x.t === me ? 'me' : ''}"><td class="mu">${i + 1}</td><td class="l t">${SN(x.t)}<small>${x.n} picks</small></td><td>${$(x.sp)}</td><td class="xh">${$(x.wo)}</td><td class="pf ${cl(x.pr)}">${pm(x.pr)}</td><td class="l xh">${pk(x.b)}</td><td class="l xh">${pk(x.x)}</td><td class="l xh">${x.wb ? `<span class="pk"><b>${esc(pshort(x.wb.name))}</b> <em>${$(x.wb.av)}</em></span>` : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+    return {t, n: d.length, sp, wo, pr: wo - sp, b: best(d, r => r.df), x: best(d, r => -r.df), ww, wb: best(wa, r => r.av)}; }).sort((a, b) => b.wo / (b.sp || 1) - a.wo / (a.sp || 1));
+  const pk = r => r ? `<span class="pk"><b>${esc(pshort(r.name))}</b><small>${$(r.paid)} → ${$(r.av)}</small></span><em class="${cl(r.df)}">${pm(r.df)}</em>` : '–';
+  // worth is scaled so the league's drafted players add up to the money spent: 100% = an average draft (part of the value went to waiver players, so raw sums are always below what was spent)
+  const avgR = TR.reduce((n, x) => n + x.wo, 0) / Math.max(1, TR.reduce((n, x) => n + x.sp, 0)) || 1;
+  TR.forEach(x => { x.wn = x.wo / avgR; });
+  const mx = Math.max(200, ...TR.map(x => x.wn));
+  const report = `<div class="vsec"><div class="vh">Draft report <span>what each team's 2026 picks are worth today (whoever has them now) against the money it spent · scaled so that 100% = an average draft in our league</span></div>
+    <table class="vt vr2"><colgroup><col class="c1"><col class="c2"><col class="cb"><col class="cr"><col class="xh cp"><col class="xh cp"><col class="xh cw"></colgroup>
+    <thead><tr><th>#</th><th class="l">Team</th><th class="l">Worth of its picks <small>vs $ spent</small></th><th>Return</th><th class="l xh">Best pick</th><th class="l xh">Worst pick</th><th class="l xh">Waiver adds</th></tr></thead><tbody>
+    ${TR.map((x, i) => { const ret = x.sp ? x.wn / x.sp : 0, rc = ret >= 1.1 ? 'up' : ret <= 0.9 ? 'dn' : '';
+      return `<tr class="${x.t === me ? 'me' : ''}"><td class="mu">${i + 1}</td><td class="l t">${SN(x.t)}<small>${x.n} picks</small></td>
+      <td class="l"><div class="vbar"><i class="sp" style="width:${x.sp / mx * 100}%"></i><i class="wo ${rc}" style="width:${x.wn / mx * 100}%"></i></div><span class="vbt"><b>${$(x.wn)}</b> of ${$(x.sp)}</span></td>
+      <td class="rt ${rc}">${Math.round(ret * 100)}%</td><td class="l xh pkc">${pk(x.b)}</td><td class="l xh pkc">${pk(x.x)}</td>
+      <td class="l xh">${x.wb ? `<span class="pk"><b>${$(x.ww)}</b><small>best ${esc(pshort(x.wb.name))} ${$(x.wb.av)}</small></span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div>`;
   const li = (r, v, sub) => `<div class="vr${r.owner === me ? ' me' : ''}"><span class="n"><b>${esc(pshort(r.name))}</b><small>${sub}</small></span><span class="v">${v}</span></div>`;
   const steals = [...drafted].sort((a, b) => b.df - a.df).slice(0, 8), busts = [...drafted].sort((a, b) => a.df - b.df).slice(0, 8), gems = [...waiver].sort((a, b) => b.av - a.av).slice(0, 8);
   const lists = `<div class="vls"><div class="vl"><div class="vh">Steals <span>worth − paid</span></div>${steals.map(r => li(r, `<em class="up">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}`)).join('')}</div>
