@@ -1717,6 +1717,23 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out > .card.stand tbody tr,#out .lgt.heat:not(.pl2) tbody tr{height:auto !important}
   #out > .card.stand tbody td.t,#out .lgt.heat:not(.pl2) tbody td.t{font:700 14.5px Inter,sans-serif !important}
 }
+/* info sheet above the phone tab bar */
+.sheet{z-index:100 !important} .sheet .box{max-height:85vh;overflow:auto;padding-bottom:calc(26px + env(safe-area-inset-bottom)) !important}
+/* projections inside matchups */
+.ct.hp{padding-bottom:6px}
+.cpj{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);font:500 11px Inter,sans-serif;color:var(--muted)}
+.cpj em{font-style:normal;font-variant-numeric:tabular-nums} .cpj em:first-child{text-align:left} .cpj em:last-child{text-align:right}
+.cpj b{font:700 11px Oswald,sans-serif;color:var(--muted);white-space:nowrap} .cpj b.g{color:var(--g)} .cpj b.r{color:var(--m)} .cpj b.tu{color:var(--ink)}
+.pjs{font:500 11.5px Inter,sans-serif;color:var(--muted);margin-top:2px;text-align:center} .pjs b{color:var(--ink)}
+.pjh{padding:8px 12px 4px;font:500 12.5px Inter,sans-serif;color:var(--muted);text-align:center} .pjh b{color:var(--ink)} .pjh span{display:block;font-size:10.5px;margin-top:1px}
+.crp{padding:0 12px 6px} .crp .cpj{margin-top:0;padding-top:3px;font-size:11px}
+.cr.hp .pv{display:block;font:500 11px Inter,sans-serif;color:var(--muted);margin-top:1px}
+.cr.hp .pp{display:block;font:700 11.5px Oswald,sans-serif;font-style:normal;color:var(--muted);margin-top:3px;letter-spacing:0} .cr.hp .pp.g{color:var(--g)} .cr.hp .pp.r{color:var(--m)} .cr.hp .pp.tu{color:var(--ink)}
+#out .cr.hp{height:auto !important;min-height:52px;padding-top:6px !important;padding-bottom:6px !important}
+#out .cr.hp>span{line-height:1.1 !important}
+#out .cr.hp .pv{font-family:Inter,sans-serif !important;font-weight:500 !important;font-size:11px !important;letter-spacing:0 !important}
+#out .cr.hp .pp{font-family:Oswald,sans-serif !important;font-size:12px !important;font-weight:700 !important;letter-spacing:0 !important;text-transform:none}
+#out .cr.hp .pp.g{color:var(--g) !important} #out .cr.hp .pp.r{color:var(--m) !important} #out .cr.hp .pp.tu{color:var(--ink) !important}
 </style>
 </head>
 <body>
@@ -1754,11 +1771,11 @@ const W = D.weeks, cur = W.at(-1);
 const CUR = W.find(w => !w.final) || null;                 // süren hafta (varsa)
 let sel_ = cur ? cur.week : null;
 let mode = st.get('mode') === 'season' ? 'season' : 'week';
-const TABK = ['my','mu','table','stat','haram','pl','val'];
-let tab = TABK.includes(st.get('tab')) ? st.get('tab') : st.get('me') ? 'my' : 'mu';
+const TABK = ['mu','table','stat','haram','pl'];          // 'val' (Draft & Waiver) is hidden for now; valueView stays in the code
+let tab = TABK.includes(st.get('tab')) ? st.get('tab') : 'mu';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'table', sstat: 'stat', spl: 'pl'})[st.get('stab')] || 'table';   // old Week/Season layout
 st.set('v2', '1');
-const scopeOf = () => ['my','mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
+const scopeOf = () => ['mu','haram'].includes(tab) ? 'week' : tab === 'stat' ? mode : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
 
 const teams = (cur ? cur.rows.map(r => r.team) : []).sort((a,b) => a.localeCompare(b));
 const N = teams.length - 1;
@@ -2017,13 +2034,19 @@ function muView(w, me){
 }
 function detail(w, A, B){
   if (dView === 'cat') {
-    const mine = A.team === sel.value;   // your matchup: your wins green, theirs red
+    const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
       // bar: how big the lead is (percentages: .05 = full; counts: 40% of the bigger value = full)
       const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
       const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}${mine && o==='M' ? ' bad' : ''}" style="width:${wd}px"></b>` : ''}</span>`;
-      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }).join('');
-    return `<div class="md"><div class="cmp">${cr}</div></div>`;
+      const q = PJ && PJ.cats[i];
+      let pp = '';
+      if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
+        pp = mine ? `<em class="pp ${tn}">${pctTxt(p)}</em>` : `<em class="pp">${q.p >= .5 ? '◂ ' + pctTxt(q.p) : pctTxt(1 - q.p) + ' ▸'}</em>`; }
+      const pv = x => q ? `<small class="pv">→ ${fv2(c.key, x)}</small>` : '';
+      return `<div class="cr${q ? ' hp' : ''}"><span class="${o==='G'?'w':''}">${fv(c.key, a)}${pv(q && q.pa)}</span><i>${c.short}${bar}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}${pv(q && q.pb)}</span></div>`; }).join('');
+    const pjh = PJ ? `<div class="pjh">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b><span>games left × each player's per-game average · % = chance</span></div>` : '';
+    return `<div class="md">${pjh}<div class="cmp">${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
 }
@@ -2234,6 +2257,13 @@ function haramMine(w, me, R){
 // ---- My Team: this week's matchup with a projection per category, my roster, my season ----
 const PHI = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+const SHRINK = 6;                      // a player's few games so far are blended with 6 games of a league-average starter
+function shrunk(name, upto, avg){
+  const t = {...zero(), gp: 0};
+  W.filter(x => x.week <= upto.week).forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
+  if (!avg) return t.gp ? Object.fromEntries(KEYS.map(k => [k, t[k] / t.gp])) : null;
+  return Object.fromEntries(KEYS.map(k => [k, (t[k] + SHRINK * avg[k]) / (t.gp + SHRINK)]));
+}
 function rateOf(name, upto){          // per-game line over the played weeks (live week included)
   const t = {...zero(), gp: 0};
   W.filter(x => x.week <= upto.week).forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
@@ -2260,40 +2290,31 @@ function projectWeek(w, team){
   // league-average starter line for players without a game yet
   const avg = lgRate();
   roster(w, team).filter(s => s.starter).forEach(s => { const L = leftOf(w, s); if (!L) return; left += L;
-    const rt = rateOf(s.player, w) || avg; if (rt) KEYS.forEach(k => pr[k] += L * rt[k]); });
+    const rt = shrunk(s.player, w, avg); if (rt) KEYS.forEach(k => pr[k] += L * rt[k]); });
   return {now, pr, left};
 }
-function myView(w, me){
-  if (!me) return '<div class="card empty">Pick your team at the top (the name under MihriNBA) to see My Team.</div>';
-  const rows = rowsOf(w), r = rows.find(x => x.team === me), opp = r && r.actual ? r.actual.opp : null;
-  const live = w === CUR && LIVEOK, A = projectWeek(w, me), B = opp ? projectWeek(w, opp) : null, S = weekSpread();
-  const remain = B ? A.left + B.left : 0, started = A.now.gp + (B ? B.now.gp : 0) > 0;
-  let exp = 0;
-  const tiles = !B ? '' : D.cats.map(c => { const k = c.key, pa = val(A.pr, k), pb = val(B.pr, k), sdw = S.sd[k] || (k === 'fg' || k === 'ft' ? .03 : 10);
-    const sig = remain ? sdw * Math.sqrt(remain / (2 * S.gavg)) : 0, diff = c.dir * (pa - pb);
-    const p = sig > 0 ? PHI(diff / sig) : diff > 0 ? 1 : diff < 0 ? 0 : .5; exp += p;
-    const tone = p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu', f = x => fv2(k, x);
-    const lab = !remain ? (diff > 0 ? 'Won' : diff < 0 ? 'Lost' : 'Tied') : Math.round(p * 100) + '%';
-    return `<div class="mct ${tone}"><span class="k">${c.short}</span><b class="${diff >= 0 ? 'w' : ''}">${f(pa)}</b><b class="${diff <= 0 ? 'w' : ''}">${f(pb)}</b><em>${lab}</em></div>`; }).join('');
-  const [p0, l0] = r && r.actual ? r.actual.score.split('-').map(Number) : [0, 0];
-  const sub = !B ? '' : remain ? `${started ? 'Now ' + p0 + '–' + l0 + ' · ' : ''}games left <b>${A.left}</b> vs <b>${B.left}</b>` : w.final ? 'Final' : 'No games left';
-  const big = !B ? '' : remain ? `${n1(exp)}<i>–</i>${n1(D.cats.length - exp)}` : `${p0}<i>–</i>${l0}`;
-  const hero = !B ? `<div class="myh"><b>${SN(me)}</b> · no matchup in Week ${w.week}</div>` :
-    `<div class="myh"><span class="mywk">Week ${w.week}${remain ? ' · projected' : ''}</span>
-      <div class="myv"><b>${SN(me)}</b><span class="sc">${big}</span><b class="r">${SN(opp)}</b></div><div class="myp">${sub}</div></div>`;
-  const grid = B ? `<div class="mcg">${tiles}</div>${remain ? '<div class="mnote">Top = you · projection: games left × each player\'s per-game average · % = your chance to win the category</div>' : ''}` : '';
-  // one line of season context + next week
-  const LP = LASTP(), me1 = standAt(LP, false).find(x => x.team === me), H = haramOf(LP, true)[me];
-  const ord = n => n + (['th','st','nd','rd'][n % 10 < 4 && Math.floor(n / 10) % 10 !== 1 ? n % 10 : 0]);
-  const hf = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x);
-  const season = me1 ? `<div class="mln"><span>Season</span><b>${ord(me1.rank)}</b> · ${Number.isInteger(me1.pts) ? me1.pts : n1(me1.pts)} pts · ${me1.W}–${me1.L}–${me1.T}${H ? ` · haram <b class="${H.har > 0.2 ? 'up' : H.har < -0.2 ? 'dn' : ''}">${hf(H.har)}</b>` : ''}</div>` : '';
-  const nx = UP.find(u => u.week > w.week);
-  let next = '';
-  if (nx) { const m = nx.matchups.find(q => q.includes(me)); if (m) { const o = m[0] === me ? m[1] : m[0];
-    const gl = t => (nx.lineups[t] || []).filter(s => s.starter).reduce((n, s) => n + (nx.games[(D.nbaTeam || {})[s.player] || s.nba] || 0), 0);
-    next = `<button class="mln mnx" data-goweek="${nx.week}"><span>Week ${nx.week}</span>vs <b>${SN(o)}</b> · games ${gl(me)} vs ${gl(o)}<i>›</i></button>`; } }
-  return `<div class="card mycard">${hero}${grid}<div class="mfoot">${season}${next}</div></div>`;
+// projected final for a matchup still in progress: per category projected values and team A's chance (capped 5–95%)
+function projPair(w, a, b){
+  if (!(w === CUR && LIVEOK)) return null;
+  const key = 'pj' + w.week + a + '|' + b; if (cache[key] !== undefined) return cache[key];
+  const A = projectWeek(w, a), B = projectWeek(w, b), remain = A.left + B.left;
+  if (!remain) return cache[key] = null;
+  const S = weekSpread(); let exp = 0;
+  const cats = D.cats.map(c => { const k = c.key, pa = val(A.pr, k), pb = val(B.pr, k), sdw = S.sd[k] || (k === 'fg' || k === 'ft' ? .03 : 10);
+    const sig = sdw * Math.sqrt(remain / (2 * S.gavg)), diff = c.dir * (pa - pb);
+    const p = Math.min(.95, Math.max(.05, sig > 0 ? PHI(diff / sig) : diff > 0 ? 1 : diff < 0 ? 0 : .5)); exp += p;
+    return {k, pa, pb, p}; });
+  return cache[key] = {cats, exp, la: A.left, lb: B.left};
 }
+// projected values + chance; your matchup: your chance coloured, others: the favourite's chance with an arrow
+function pjCell(k, q, mine, meIsA){
+  const f = x => fv2(k, x);
+  if (mine) { const p = meIsA ? q.p : 1 - q.p, tn = p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu';
+    return `<span class="cpj"><em>${f(q.pa)}</em><b class="${tn}">${pctTxt(p)}</b><em>${f(q.pb)}</em></span>`; }
+  const fa = q.p >= .5;
+  return `<span class="cpj"><em>${f(q.pa)}</em><b>${fa ? '◂ ' + pctTxt(q.p) : pctTxt(1 - q.p) + ' ▸'}</b><em>${f(q.pb)}</em></span>`;
+}
+const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
 const UP = (D.upcoming || []).map(u => ({...u, upcoming: true, final: false}));
@@ -2459,13 +2480,14 @@ function muWide(w, me){
     return `<button class="mwi${on ? ' on' : ''}${mine ? ' mine' : ''}" data-m="${esc(a)}"><span class="tA"><b>${SN(a)}</b><small>${sub(a)}</small></span><span class="sc">${sc(s[0], s[1])}</span><span class="tB"><b>${SN(b)}</b><small>${sub(b)}</small></span></button>`; }).join('');
   const pair = ps.find(p => p[0] === openMu);
   let pane = '<div class="wtE">No matchups.</div>';
-  if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A;
+  if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A, PJ = projPair(w, A.team, B.team);
     const cat = D.cats.map((c, i) => { const o = A.vs[B.team][3][i], win = o === 'G' ? A : o === 'M' ? B : null;
       const cl = x => !win ? 'tie' : x !== win ? '' : !mine ? 'w' : win === meA ? 'g' : 'r';
-      return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span></div>`; }).join('');
+      const q = PJ && PJ.cats[i];
+      return `<div class="ct${q ? ' hp' : ''}"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span>${q ? pjCell(c.key, q, mine, meA === A) : ''}</div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
     pane = `<div class="mwk">${cat}</div>
-      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
+      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
 }
@@ -2586,7 +2608,7 @@ function myRank(){
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
 const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
-const TABL = [['my','My Team','My Team'],['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players'],['val','Draft & Waiver','Value']];
+const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];   // ['val','Draft & Waiver','Value'] hidden for now
 const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   my: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
   table: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
@@ -2645,7 +2667,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
-  const main = tab === 'my' ? (w.upcoming ? previewView(w, me) : myView(w, me)) : tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
