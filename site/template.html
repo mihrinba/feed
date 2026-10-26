@@ -2142,13 +2142,13 @@ function valueView(w, me, season){
   const $ = x => '$' + Math.round(Math.abs(x)), pm = x => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + $(x);
   const cl = x => x >= 0.5 ? 'up' : x <= -0.5 ? 'dn' : '';
   const TX = D.tx || {}, md = d => { const [, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd; };
-  const txTxt = r => { const t = TX[r.name]; return t ? `${t.faab ? '$' + t.faab + ' FAAB' : 'free agent'}${t.date ? ' · ' + md(t.date) : ''}` : 'waiver pickup'; };
+  const txTxt = r => { const t = TX[r.name]; return t ? `${t.faab ? '$' + t.faab + ' FAAB' : 'free agent'}${t.date ? ' · ' + md(t.date) : ''}` : ''; }, wt = r => `${SN(r.owner)}${txTxt(r) ? ' · ' + txTxt(r) : ''}`;
   const drafted = pool.filter(r => r.paid != null), waiver = pool.filter(r => r.paid == null && r.owner);
   const best = (a, f) => a.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
   const top = best(pool.filter(r => r.owner || r.paid != null), r => r.av), steal = best(drafted, r => r.df), wv = best(waiver, r => r.av), bust = best(drafted, r => -r.df);
   const card = (t, r, big, sub, c = '') => r ? `<div class="uc ${c}"><span class="ut">${t}</span><b>${esc(pshort(r.name))}</b><span class="ub">${big}</span><small>${sub}</small></div>` : '';
   const own = r => r.owner ? SN(r.owner) : 'free agent';
-  const cards = `<div class="ucs">${card('Most valuable', top, top ? $(top.av) : '', top ? `${own(top)} · ${top.paid == null ? 'waiver' : 'paid ' + $(top.paid)}` : '')}${card('Best draft pick', steal, steal ? pm(steal.df) : '', steal ? `${SN(steal.by)} · paid ${$(steal.paid)}, worth ${$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $(wv.av) : '', wv ? `${SN(wv.owner)} · ${txTxt(wv)}` : '', 'pos')}${card('Biggest bust', bust, bust ? pm(bust.df) : '', bust ? `${SN(bust.by)} · paid ${$(bust.paid)}, worth ${$(bust.av)}` : '', 'neg')}</div>`;
+  const cards = `<div class="ucs">${card('Most valuable', top, top ? $(top.av) : '', top ? `${own(top)} · ${top.paid == null ? 'waiver' : 'paid ' + $(top.paid)}` : '')}${card('Best draft pick', steal, steal ? pm(steal.df) : '', steal ? `${SN(steal.by)} · paid ${$(steal.paid)}, worth ${$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $(wv.av) : '', wv ? wt(wv) : '', 'pos')}${card('Biggest bust', bust, bust ? pm(bust.df) : '', bust ? `${SN(bust.by)} · paid ${$(bust.paid)}, worth ${$(bust.av)}` : '', 'neg')}</div>`;
   // team report: each team's draft (whoever holds the players now) + its waiver pickups
   const TR = teams.map(t => { const d = drafted.filter(r => r.by === t), wa = waiver.filter(r => r.owner === t);
     const sp = d.reduce((n, r) => n + r.paid, 0), wo = d.reduce((n, r) => n + r.av, 0), ww = wa.reduce((n, r) => n + r.av, 0);
@@ -2162,7 +2162,7 @@ function valueView(w, me, season){
   const steals = [...drafted].sort((a, b) => b.df - a.df).slice(0, 8), busts = [...drafted].sort((a, b) => a.df - b.df).slice(0, 8), gems = [...waiver].sort((a, b) => b.av - a.av).slice(0, 8);
   const lists = `<div class="vls"><div class="vl"><div class="vh">Steals <span>worth − paid</span></div>${steals.map(r => li(r, `<em class="up">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}`)).join('')}</div>
     <div class="vl"><div class="vh">Busts <span>worth − paid</span></div>${busts.map(r => li(r, `<em class="dn">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}${r.owner && r.owner !== r.by ? ' · now ' + SN(r.owner) : !r.owner ? ' · dropped' : ''}`)).join('')}</div>
-    <div class="vl"><div class="vh">Waiver gems <span>worth</span></div>${gems.map(r => li(r, `<em class="up">${$(r.av)}</em>`, `${SN(r.owner)} · ${txTxt(r)}`)).join('')}</div></div>`;
+    <div class="vl"><div class="vh">Waiver gems <span>worth</span></div>${gems.map(r => li(r, `<em class="up">${$(r.av)}</em>`, wt(r))).join('')}</div></div>`;
   // full table
   const KK = ['name', 'gp', 'paid', 'cv', 'vo', 'av', 'df'];
   if (!KK.includes(vK)) { vK = 'av'; vD = -1; }
