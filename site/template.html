@@ -1308,6 +1308,13 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .hw .hero .hmy{grid-row:3}
 }
 @media (min-width:1080px){ .hw .hero .mr.hvs .ms{gap:14px !important} .hw .hero .mr.hvs .ms i{font-size:30px !important;color:var(--line)} }
+.nseg.off{display:none}
+@media (min-width:1080px){
+  .nctl{flex:0 0 520px !important;width:520px;min-width:0 !important;justify-content:flex-start !important}
+  .nseg.off{display:inline-flex;visibility:hidden}
+  .wbx{flex:1 1 auto !important;justify-content:space-between} .wbx .wsel{min-width:0 !important}
+  .sbx{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -1969,7 +1976,7 @@ function strip(){
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= W.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
   const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
-  const seg = scoped ? `<div class="nseg"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season'}">Season</button></div>` : '';
+  const seg = `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season'}">Season</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
     <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
   const go = v => { sel_ = v; openMu = null; render(); };
