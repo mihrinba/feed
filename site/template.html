@@ -1734,6 +1734,11 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 #out .cr.hp .pv{font-family:Inter,sans-serif !important;font-weight:500 !important;font-size:11px !important;letter-spacing:0 !important}
 #out .cr.hp .pp{font-family:Oswald,sans-serif !important;font-size:12px !important;font-weight:700 !important;letter-spacing:0 !important;text-transform:none}
 #out .cr.hp .pp.g{color:var(--g) !important} #out .cr.hp .pp.r{color:var(--m) !important} #out .cr.hp .pp.tu{color:var(--ink) !important}
+.mwh .mid{display:flex;flex-direction:column;align-items:center;text-align:center} .pjs{width:100%;text-align:center !important;white-space:nowrap;margin:4px 0 6px}
+.pjh{text-align:center !important;padding:10px 12px 6px !important}
+.mwh .mid .pjs b{display:inline !important;font:700 12.5px Inter,sans-serif !important;color:var(--ink)}
+.mwh .mid .pjs{font:500 12.5px Inter,sans-serif !important;color:var(--muted)}
+.cpj em,.cpj em:first-child,.cpj em:last-child{text-align:center !important}
 </style>
 </head>
 <body>
@@ -1789,6 +1794,7 @@ showMe();
 const HELP = {
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
+  <p><b>Projected</b>: each starter's games left × his per-game average so far (blended with a league-average starter while he has few games); % = chance to win the category, kept between 5% and 95% while games remain.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>Team Stats</h3><p><b>Season / Points</b> (top). <b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>`,
@@ -2043,9 +2049,9 @@ function detail(w, A, B){
       let pp = '';
       if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
         pp = mine ? `<em class="pp ${tn}">${pctTxt(p)}</em>` : `<em class="pp">${q.p >= .5 ? '◂ ' + pctTxt(q.p) : pctTxt(1 - q.p) + ' ▸'}</em>`; }
-      const pv = x => q ? `<small class="pv">→ ${fv2(c.key, x)}</small>` : '';
+      const pv = x => q ? `<small class="pv">${fv2(c.key, x)}</small>` : '';
       return `<div class="cr${q ? ' hp' : ''}"><span class="${o==='G'?'w':''}">${fv(c.key, a)}${pv(q && q.pa)}</span><i>${c.short}${bar}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}${pv(q && q.pb)}</span></div>`; }).join('');
-    const pjh = PJ ? `<div class="pjh">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b><span>games left × each player's per-game average · % = chance</span></div>` : '';
+    const pjh = PJ ? `<div class="pjh">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : '';
     return `<div class="md">${pjh}<div class="cmp">${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
@@ -2332,7 +2338,7 @@ function previewView(u, me){
     return `<div class="pvm${on ? ' on' : ''}${mine ? ' mine' : ''}"><button class="pvr" data-pv="${esc(a)}"><span class="tA"><b>${SN(a)}</b></span>
       <span class="pg"><b class="${ga > gb ? 'w' : ''}">${ga}</b><i>games</i><b class="${gb > ga ? 'w' : ''}">${gb}</b></span><span class="tB"><b>${SN(b)}</b></span></button>
       ${on ? `<div class="pvd"><div>${side(a)}</div><div>${side(b)}</div></div>` : ''}</div>`; }).join('');
-  return `<div class="card lg pvw"><div class="pvh">Week ${u.week} preview <span>schedule and NBA games per player · current rosters in the Week ${W.at(-1).week} lineup slots (managers can still change them)</span></div>${rows}</div>`;
+  return `<div class="card lg pvw"><div class="pvh">Week ${u.week} preview <span>Games per player · current rosters, lineups can still change</span></div>${rows}</div>`;
 }
 
 // ---- Draft & Waiver: what each player's production would cost in our auction vs what was paid ----
@@ -2487,7 +2493,7 @@ function muWide(w, me){
       return `<div class="ct${q ? ' hp' : ''}"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span>${q ? pjCell(c.key, q, mine, meA === A) : ''}</div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
     pane = `<div class="mwk">${cat}</div>
-      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
+      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
 }
