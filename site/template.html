@@ -1993,7 +1993,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* lineup alerts in the matchup list */
 .al{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;font:800 9px/1.35 Inter,sans-serif !important;letter-spacing:.04em;vertical-align:1px;white-space:nowrap}
 .al-e{background:var(--m);color:#fff !important}
-.al-o{background:color-mix(in srgb,#e0a21b 22%,var(--card));color:color-mix(in srgb,#b57a00 85%,var(--ink)) !important}
+.al-o{background:color-mix(in srgb,var(--m) 14%,var(--card));color:var(--m) !important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m) 45%,transparent)}
 .al-d{background:var(--soft);color:var(--muted) !important}
 @media (min-width:1080px){ .mwi .tA small,.mwi .tB small{white-space:normal !important;line-height:1.5} .mwi .tB small{text-align:right} .mwi .al{margin-left:3px} }
 #nav .wbx.wbsw .wsel{opacity:0;transition:opacity .1s ease-in}
@@ -2294,7 +2294,7 @@ function alerts(w, team){
   const names = f => st.filter(f).map(s => pshort(s.player)).join(', ');
   return (empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''}">${empty} EMPTY</span>` : '')
     + (out ? `<span class="al al-o" title="Out: ${esc(names(isOut))}">${out} OUT</span>` : '')
-    + (dtd ? `<span class="al al-d" title="Day-to-day: ${esc(names(s => !isOut(s) && ['DTD','Q','D'].includes((D.inj || {})[s.player])))}">${dtd} DTD</span>` : '');
+    ;      // day-to-day players are not flagged
 }
 function pairsOf(rows, me){
   const ps = [], seen = new Set();
