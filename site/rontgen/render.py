@@ -54,23 +54,29 @@ h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#
 .mu .t small{display:block;font-size:15px;font-weight:600;color:#9aa0ab;margin-top:3px}
 .mu .s{font-family:Oswald;font-size:42px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1}
 .mu .s b{font-weight:600;color:#a9afbb} .mu .s b.w{color:#15171d} .mu .s i{font-style:normal;color:#b9c1d0;font-size:28px}
-.sec{margin-top:40px}
+.sec{margin-top:36px}
 .hls{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
-.hl{border-radius:22px;padding:18px 22px 16px;background:#e9eff9;min-width:0}
+.hl{display:flex;flex-direction:column}
+.hl .sp{flex:1}
+.r2{margin-top:14px;padding-top:12px;border-top:1px solid rgba(21,23,29,.12);display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:19px;font-weight:600;color:#7a7f8a}
+.hl.best .r2{border-top-color:rgba(255,255,255,.2);color:#aab4c8}
+.r2 em{font-style:normal;color:#4d5360;font-weight:700;overflow:hidden;text-overflow:ellipsis} .hl.best .r2 em{color:#d3dae8}
+.r2 b{font-family:Oswald;font-size:26px;font-weight:600}
+.hl{border-radius:22px;padding:24px 26px 20px;background:#e9eff9;min-width:0}
 .hl.best{background:#1b2740;color:#fff}
-.hk{font-size:16px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} .hl.best .hk{color:#aab4c8}
-.hn{font-family:Oswald;font-size:36px;font-weight:700;margin-top:6px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
-.hb{font-family:Oswald;font-size:54px;font-weight:700;margin-top:2px;line-height:1.05} .hb small{font-family:Inter;font-size:18px;font-weight:700;color:#7a7f8a;margin-left:8px} .hl.best .hb small{color:#aab4c8}
-.hs{font-size:18px;font-weight:500;color:#4d5360;margin-top:6px;white-space:normal;line-height:1.3} .hl.best .hs{color:#d3dae8}
+.hk{font-size:18px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} .hl.best .hk{color:#aab4c8}
+.hn{font-family:Oswald;font-size:44px;font-weight:700;margin-top:10px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.hb{font-family:Oswald;font-size:84px;font-weight:700;margin-top:4px;line-height:1.05} .hb small{font-family:Inter;font-size:21px;font-weight:700;color:#7a7f8a;margin-left:8px} .hl.best .hb small{color:#aab4c8}
+.hs{font-size:21px;font-weight:500;color:#4d5360;margin-top:10px;white-space:normal;line-height:1.3} .hl.best .hs{color:#d3dae8}
 .tone-g{color:#1f8a4c} .tone-r{color:#c8432f}
-.ct{background:#e9eff9;border-radius:24px;padding:10px 28px 8px}
-.cr{display:grid;grid-template-columns:110px 1fr 1fr;align-items:center;height:58px;gap:20px}
+.ct{background:#e9eff9;border-radius:24px;padding:10px 22px 8px}
+.cr{display:grid;grid-template-columns:62px 1fr 1fr;align-items:center;height:56px;gap:14px}
 .cr+.cr{border-top:1px solid #d3dcec}
-.cr.h{height:44px} .cr.h span{font-size:16px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
-.cr .c{font-family:Oswald;font-size:26px;font-weight:600;letter-spacing:.04em;color:#15171d}
+.cr.h{height:44px} .cr.h span{font-size:14px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
+.cr .c{font-family:Oswald;font-size:22px;font-weight:600;letter-spacing:.04em;color:#15171d}
 .cr .x{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
-.cr .x em{font-style:normal;font-size:24px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.cr .x b{font-family:Oswald;font-size:30px;font-weight:600}
+.cr .x em{font-style:normal;font-size:19px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.cr .x b{font-family:Oswald;font-size:26px;font-weight:600}
 .cr .g b{color:#1f8a4c} .cr .m b{color:#c8432f} .cr .m em{color:#4d5360;font-weight:600}
 .foot{margin:30px 4px 0;font-size:20px;font-weight:500;color:#7a7f8a;white-space:normal;line-height:1.45}
 .foot b{color:#4d5360;font-weight:700}
@@ -89,7 +95,9 @@ def build(c):
     tiles = "".join(
         f'<div class="hl {"best" if i == 0 else ""}"><div class="hk">{E(t["k"])}</div><div class="hn">{E(t["team"])}</div>'
         f'<div class="hb"><span class="tone-{t.get("tone", "")}">{E(t["big"])}</span><small>{E(t.get("unit", ""))}</small></div>'
-        f'<div class="hs">{E(t.get("sub", ""))}</div></div>' for i, t in enumerate(c["tiles"]))
+        f'<div class="hs">{E(t.get("sub", ""))}</div><div class="sp"></div>'
+        + (f'<div class="r2"><span>2. <em>{E(t["second"]["team"])}</em></span><b class="tone-{t["second"].get("tone", "")}">{E(t["second"]["big"])}</b></div>' if t.get("second") else "")
+        + '</div>' for i, t in enumerate(c["tiles"]))
     cats = ""
     if c.get("cats"):
         rows = "".join(
@@ -103,9 +111,9 @@ def build(c):
             f'<div class="hd">{"<div class=samp>ÖRNEK VERİ</div>" if c.get("sample") else ""}'
             f'<div class="top"><div class="logo">{LOGO}</div><div><div class="lg">{E(c.get("league", "MihriNBA"))} · {E(c["range"].replace("i", "İ").upper())}</div>'
             f'<div class="ttl">HAFTA {c["week"]}</div></div></div></div>'
-            f'<div class="wrap"><div class="cols"><div style="display:flex;flex-direction:column"><h3>SONUÇLAR</h3><div class="mus" style="flex:1">{mus}</div></div>'
+            f'<div class="wrap"><div class="cols"><div><h3>SONUÇLAR</h3><div class="mus">{mus}</div>{cats}</div>'
             f'<div style="display:flex;flex-direction:column"><h3>ÖNE ÇIKANLAR</h3><div class="hls" style="flex:1">{tiles}</div></div></div>'
-            f'{cats}{foot}</div></body></html>')
+            f'{foot}</div></body></html>')
 
 
 def main():
