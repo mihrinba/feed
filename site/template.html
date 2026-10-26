@@ -1093,7 +1093,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .lgt.heat th.t,.lgt.heat td.t{padding-left:16px !important}
   .lgt.heat th.rk,.lgt.heat td.rk{padding-left:14px !important}
   .lgt.heat td.mu:nth-child(3),.lgt.heat td.tot:nth-child(3),.lgt.heat th:nth-child(3){text-align:center !important}
-  .lgt.heat:not(.pl2) tbody td{height:calc((100vh - 330px) / 14) !important;min-height:40px;max-height:56px}      /* team tables use the screen height */
+  .lgt.heat:not(.pl2) tbody td{height:calc((100vh - 290px) / 14) !important;min-height:46px;max-height:76px;font-size:16.5px !important}      /* team tables use the screen height */
+  .lgt.heat:not(.pl2) tbody td.t{font-size:16px !important} .lgt.heat:not(.pl2) thead th{font-size:11px !important;padding-top:14px !important;padding-bottom:12px !important}
   .mx{table-layout:fixed}
   .mx th:first-child,.mx td:first-child{width:210px;padding-left:26px !important}
   .mx th:nth-child(2),.mx td.gp{width:76px;text-align:center !important}
@@ -1138,6 +1139,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .hw .hero .bar .sv{order:3;margin:0 !important;text-align:right !important;font-size:18px !important}
   .hw .hero .bar .f{top:0 !important;bottom:0 !important;left:0 !important;right:auto !important;height:100% !important;width:var(--p) !important}
   .hw .hero .bar .n{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;font-size:22px !important;z-index:1}
+  .lgt.pl2 col.c-dp{width:76px} .lgt.pl2 td.dpc,.lgt.pl2 th.dpc{text-align:center}
   body.xw .hin,body.xw .wrap,body.xw footer{max-width:1680px}
   .wm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
   .wp{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 !important}
@@ -1638,7 +1640,7 @@ function muWide(w, me){
 }
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
-let pBasis = st.get('pbasis') === 'pg' ? 'pg' : 'tot', pShow = st.get('pshow') === 'z' ? 'z' : 'stat', pK = 'z', pD = -1;
+let pBasis = st.get('pbasis') === 'pg' ? 'pg' : 'tot', pShow = st.get('pshow') === 'z' ? 'z' : 'stat', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
@@ -1649,39 +1651,46 @@ function playerPool(w, season){
   return out;
 }
 // z-scores over the pool. FG% / FT% are volume-weighted: z of (makes − league% × attempts), so a 9/10 shooter outranks a 2/2 one.
-function zScores(pool){
-  const sum = k => pool.reduce((n, r) => n + r.t[k], 0), lg = {fg: sum('fgm') / (sum('fga') || 1), ft: sum('ftm') / (sum('fta') || 1)};
+function zScores(pool, w, season){
+  // Mean / sd come from every NBA player with >= 15 min per game in the period (build.py: norms); without them, from the rostered pool.
+  const N = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], nb = N && N[pBasis];
+  const sum = k => pool.reduce((n, r) => n + r.t[k], 0), lg = nb ? nb.lg : {fg: sum('fgm') / (sum('fga') || 1), ft: sum('ftm') / (sum('fta') || 1)};
   const raw = (r, c) => { const t = r.t, k = pBasis === 'pg' ? 1 / t.gp : 1;
     return c === 'fg' ? (t.fgm - lg.fg * t.fga) * k : c === 'ft' ? (t.ftm - lg.ft * t.fta) * k : (c === 'tov' ? -t.tov : t[c]) * k; };
-  const z = {};
-  D.cats.forEach(c => { const v = pool.map(r => raw(r, c.key)), m = v.reduce((a, b) => a + b, 0) / (v.length || 1),
-      sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1;
+  D.cats.forEach(c => { const v = pool.map(r => raw(r, c.key));
+    let m, sd;
+    if (nb) { [m, sd] = nb[c.key]; }
+    else { m = v.reduce((a, b) => a + b, 0) / (v.length || 1); sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1; }
     pool.forEach((r, i) => { (r.z = r.z || {})[c.key] = (v[i] - m) / sd; }); });
   pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + r.z[c.key], 0));
+  return nb ? nb.n : 0;
 }
 function playerView(w, me, season){
-  const pool = playerPool(w, season); zScores(pool);
+  const pool = playerPool(w, season), nAll = zScores(pool, w, season);
   const pg = pBasis === 'pg', zm = pShow === 'z', wide = WIDE.matches;
   const stat = (r, k) => { const t = r.t, d = pg ? t.gp : 1;
     const pc = (m, a) => !a ? '–' : m === a ? (wide ? '1.000' : '1.0') : pct(m, a, wide ? 3 : 2);      // phone: two digits so the narrow columns fit
     if (k === 'fg') return pc(t.fgm, t.fga); if (k === 'ft') return pc(t.ftm, t.fta);
     return pg ? (t[k] / d).toFixed(1) : String(Math.round(t[k])); };
-  const val = (r, k) => k === 'z' ? r.zt : k === 'gp' ? r.t.gp : k === 'name' ? r.name : zm ? r.z[k] : k === 'fg' ? (r.t.fga ? r.t.fgm / r.t.fga : 0) : k === 'ft' ? (r.t.fta ? r.t.ftm / r.t.fta : 0) : r.t[k] / (pg ? r.t.gp : 1);
-  const rows = [...pool].sort((a, b) => pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.zt - a.zt);
+  const val = (r, k) => k === 'z' ? r.zt : k === 'gp' ? r.t.gp : k === 'name' ? r.name : k === 'dp' ? dpv(r) : zm ? r.z[k] : k === 'fg' ? (r.t.fga ? r.t.fgm / r.t.fga : 0) : k === 'ft' ? (r.t.fta ? r.t.ftm / r.t.fta : 0) : r.t[k] / (pg ? r.t.gp : 1);
+  const dp = D.draft && D.draft.prices || {}, dfb = !!(D.draft && D.draft.fallback), dpv = r => dp[r.name] == null ? -1 : dp[r.name];
+  let rows = [...pool].sort((a, b) => pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.zt - a.zt);
+  rows.forEach((r, i) => r.rk = i + 1);
+  if (pMine) rows = rows.filter(r => r.owner === me);
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const a = Math.round(Math.pow(Math.min(1, Math.abs(z) / 2.6), 1.2) * 46);
     return a < 4 ? '' : `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))`; };
-  const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm;
+  const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
-  const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Z','zt')}</tr>`;
-  const body = rows.map((r, i) => `<tr class="${r.owner === me ? 'me' : ''}"><td class="rk mu">${i + 1}</td>
-    <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>
+  const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Z','zt')}</tr>`;
+  const body = rows.map((r, i) => `<tr class="${r.owner === me ? 'me' : ''}"><td class="rk mu">${r.rk}</td>
+    <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.05 ? 'up' : r.zt < -0.05 ? 'dn' : ''}">${ZF(r.zt)}</td></tr>`).join('');
   const sw1 = [['tot','Totals'],['pg','Per game']].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z','Z-scores']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span><span class="pnote">${pool.length} players · FG% / FT% weighted by attempts</span></div>
-    <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs ${nAll ? nAll + ' NBA players (15+ min)' : 'rostered players'} · FG% / FT% weighted by attempts</span></div>
+    <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Standings through the selected week (the live week counts as if it ended now) ----
@@ -1803,6 +1812,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pb]').forEach(b => b.onclick = e => { e.stopPropagation(); pBasis = b.dataset.pb; st.set('pbasis', pBasis); paint(); });
+  document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; st.set('pmine', pMine ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' ? 1 : -1; } paint(); });

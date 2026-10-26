@@ -103,6 +103,56 @@ def player_lines(weeks):
             out[w["week"]] = {"days": days, "through": max(days) if days else ""}
     return out
 
+def draft_prices():
+    """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği). Sadece kadrodaki oyuncular."""
+    sys.path.insert(0, os.path.join(ROOT, "collectors")); sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import draft
+    from core import norm
+    d = draft.load()
+    if not d:
+        return None
+    r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    names = {n for pl in r["teams"].values() for n in pl} | {n for pl in (r.get("il") or {}).values() for n in pl}
+    return {"season": d["season"], "fallback": d["fallback"], "prices": {n: d["prices"][norm(n)] for n in sorted(names) if norm(n) in d["prices"]}}
+
+
+def league_norms(weeks, min_mpg=15):
+    """Z-score için lig geneli (tüm NBA) ortalama ve std: oyuncu havuzu = periyotta maç başına >= min_mpg dakika oynayanlar.
+    norms[hafta][kapsam: week|season][taban: tot|pg] = {kategori: [ort, std], 'lg': {fg, ft}, 'n': oyuncu sayısı}
+    FG%/FT% etki = yapılan - lig% x denenen. Canlı hafta için build anındaki veriyle hesaplanır (saatlik)."""
+    import math
+    box = [r for r in _box() if r.get("played")]
+    cats = ["pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+    out = {}
+    for w in weeks:
+        out[w["week"]] = {}
+        for scope, lo in (("week", w["start"]), ("season", weeks[0]["start"])):
+            tot = {}
+            for r in box:
+                if lo <= r["date"] <= w["end"]:
+                    o = tot.setdefault(r["name"], {"gp": 0, "min": 0.0, **{c: 0 for c in cats}})
+                    o["gp"] += 1; o["min"] += r.get("min") or 0
+                    for c in cats:
+                        o[c] += r[c]
+            pool = [t for t in tot.values() if t["min"] / t["gp"] >= min_mpg]
+            res = {}
+            for basis in ("tot", "pg"):
+                k = (lambda t: 1 / t["gp"]) if basis == "pg" else (lambda t: 1)
+                lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
+                      "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
+                def raw(t, c):
+                    return ((t["fgm"] - lg["fg"] * t["fga"]) if c == "fg" else (t["ftm"] - lg["ft"] * t["fta"]) if c == "ft"
+                            else -t["tov"] if c == "tov" else t["tpm"] if c == "tpm" else t[c]) * k(t)
+                ent = {"lg": lg, "n": len(pool)}
+                for c in ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
+                    v = [raw(t, c) for t in pool]
+                    m = sum(v) / max(1, len(v))
+                    sd = math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1
+                    ent[c] = [round(m, 4), round(sd, 4)]
+                res[basis] = ent
+            out[w["week"]][scope] = res
+    return out
+
 
 def week_schedule(weeks):
     """Süren haftanın NBA programı: tarih → o gün oynayan takımlar (kalan maç sayısı için)."""
@@ -187,6 +237,8 @@ def main():
         "out": injured_out(weeks),
         "inj": injury_status(weeks),
         "pnames": player_names(weeks),
+        "draft": draft_prices(),
+        "norms": league_norms(weeks),
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()

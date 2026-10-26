@@ -36,3 +36,16 @@ def test_short_names():
     assert short_name("TheHouseNegroCollective", {}) == "THNC"
     assert short_name("Young Bloods", {"Young Bloods": "Y. Bloods"}) == "Y. Bloods"
     assert short_name("Underwood", {}) == "Underwood"
+
+
+def test_draft_fallback_and_norms():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "site"))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "collectors"))
+    import build, draft
+    d = draft.load()
+    assert d and len(d["prices"]) == 134 and sum(d["prices"].values()) == 2796
+    dp = build.draft_prices()
+    assert dp["prices"].get("Austin Reaves") == 36
+    n = build.league_norms([{"week": 1, "start": "2026-10-20", "end": "2026-10-25"}])[1]["week"]["pg"]
+    assert n["n"] > 50 and n["pts"][1] > 0
