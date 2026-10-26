@@ -1808,6 +1808,16 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .bars .k{margin-top:6px !important}
   #out .card.hero{padding-bottom:18px !important}
 }
+/* phones: next to the Week/Season/Points (or Points/W–L–T) switch the season box only repeats it → hidden, switch fills the bar */
+@media (max-width:1079px){
+  #nav .nctl:has(.nseg:not(.off)) .sbx{display:none !important}
+  #nav .nctl:has(.nseg:not(.off)):not(:has(.wbx:not(.sbx))) .nseg{flex:1 1 auto !important;display:flex !important;justify-content:stretch}
+  #nav .nctl:has(.nseg:not(.off)):not(:has(.wbx:not(.sbx))) .nseg button{flex:1 1 0;padding-top:9px !important;padding-bottom:9px !important;font-size:13px !important}
+  /* OPP tag in narrow team cells: tag stays, name gives way */
+  #out .stand td.t,#out .lgt.heat td.t{white-space:nowrap}
+  #out .stand td.t .oppc,#out .lgt.heat td.t .oppc{font-size:7px !important;padding:0 2px !important;margin-left:3px;vertical-align:2px;letter-spacing:.02em}
+}
+#out .lgt.heat td.t:has(.tnm){text-overflow:clip !important} #out .lgt.heat td.t .tnm{display:inline-block;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 </style>
 </head>
 <body>
@@ -2223,7 +2233,7 @@ function statView(w, me, season){
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}${r.team === OPW ? OPPC : ''}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}"><td class="rk mu">${r.rk}</td><td class="t">${r.team === OPW ? `<span class="tnm">${SN(r.team)}</span>${OPPC}` : SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   return `<div class="card lg"><table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -2394,7 +2404,7 @@ function pjCell(k, q, mine, meIsA){
 }
 // marking: YOU = tinted row + bar on the left; your OPPONENT of that week = a small "OPP" tag after the name; nothing else
 const oppIn = (w, me) => { const r = me && w ? rowsOf(w).find(x => x.team === me) : null; return r && r.actual ? r.actual.opp : ''; };
-const OPPC = '<span class="oppc" title="Your opponent this week">OPP</span>';
+const OPPC = '<span class="oppc" title="Your opponent this week">VS</span>';
 const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
