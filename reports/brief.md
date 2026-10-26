@@ -1,65 +1,60 @@
 # Sabah raporu — 26 Eki Pazartesi
-_Son maç günü: 2026-10-24_
+_Son maç günü: 2026-10-25_
 
 ## 1. Karar
-- **AL: Tari Eason (HOU) al, Andrew Wiggins bırak** — teklif $3
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 31dk (beklenen ~15) (o maçta Marcus Smart, Fred VanVleet oynamadı → büyük ihtimalle onların dakikası)
-  - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FG%; kaybettirdiği: üçlük, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - Tari Eason: son 3 maç: 20dk 11.0p 3.3r 1.7s FG %52 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 24dk 7.7p 3.7r FG %36
-- Bırakma sırası (en zayıftan): Andrew Wiggins, Keon Ellis, Tyler Herro
+- **AL: Kentavious Caldwell-Pope (PHI) al, Andrew Wiggins bırak** — teklif $3
+  - Neden dikkat çekti: düzenli ilk 5 oyuncusu (~26dk rol); VJ Edgecombe yokken 31dk (normalde 26); VJ Edgecombe dönüşü ~28.10 bekleniyor (gelecek haftadan önce) (rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli)
+  - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, daha az top kaybı, üçlük; kaybettirdiği: blok, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - Kentavious Caldwell-Pope: son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 24dk 7.7p 3.7r FG %36
+- Bırakma sırası (en zayıftan): Andrew Wiggins, Obi Toppin, Brook Lopez
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 08/17/26 @ 11am PT)
 - **PJ Washington, Zaccharie Risacher** — Assessing Value (Flagg yerine) · sahibi: FA · karar: veri yok
-- 🆕 **Naji Marshall** — French Fries (H2H Schedule Plays) (Flagg, Kyrie-Rest yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 3 maç: 28dk 13.7p 3.3r 1.7s 1.0 3PM FG %50
+- 🆕 **Grayson Allen** — 3 Burgers 🍔🍔🍔 (Kon OR Coby yerine) · sahibi: Underwood · karar: ligimizde sahipli · son 3 maç: 28dk 17.3p 2.7r 4.0 3PM FG %52
+- 🆕 **Daniss Jenkins** — 1 Burger 🍔 (Ausar yerine) · sahibi: FA · karar: veri yok · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55
+- 🆕 **Derik Queen** — 2 Burgers 🍔🍔 (Missi yerine) · sahibi: SRTKLR · karar: ligimizde sahipli · son 3 maç: 24dk 13.0p 8.3r 1.3s FG %52
+- 🆕 **Tristan da Silva** — 1 Burger 🍔 (Paolo, Suggs yerine) · sahibi: TEKGERÇEK · karar: ligimizde sahipli · son 3 maç: 28dk 12.7p 2.3r 3.3 3PM FG %42
+- 🆕 **Ajay Mitchell** — 1 Burger 🍔 (J-Dub, Cason yerine) · sahibi: TheHouseNegroCollective · karar: ligimizde sahipli · son 3 maç: 25dk 11.3p 3.7r 2.7s FG %45
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Naji Marshall** (DAL, Nevermind) Out: Marshall (illness) has been ruled out for Monday's game against the Heat. → dakika açılabilir: Morez Johnson Jr., Max Christie, Marcus Sasser
-- 🆕 **Zach Edey** (MEM, Wonderkid) Out: Edey has been ruled out for Sunday's game against Sacramento due to left ankle injury management.
-- 🆕 **Keegan Murray** (SAC, TEKGERÇEK) Day-To-Day: Murray (ankle) has been downgraded to doubtful for Sunday's game against Memphis. → dakika açılabilir: De'Andre Hunter
-- 🆕 **VJ Edgecombe** (PHI, Wonderkid) Day-To-Day: Edgecombe has been downgraded to questionable ahead of Sunday's game against the Pistons due to an abdominal contusion. → dakika açılabilir: Kentavious Caldwell-Pope, Anfernee Simons
-- Sakatlık listesinden çıkanlar (sahipli): Zaccharie Risacher, Kyrie Irving, Stephen Curry, Brandin Podziemski, Reed Sheppard, Fred VanVleet, Aaron Nesmith, Anthony Black
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Out: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Ja'Kobe Walter, Jamal Shead, Allen Graves
+- 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jase Richardson, Jevon Carter
+- 🆕 **Jalen Williams** (OKC, Young Bloods) Day-To-Day: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Alex Caruso, Jaylin Williams
+- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Day-To-Day: Head coach Rick Carlisle said that X-rays on Zubac's sprained left ankle came back negative, but he's got some swelling and is unlikely to play Monday in Milwau
+- 🆕 **Cason Wallace** (OKC, Adi) Day-To-Day: Wallace (shoulder) will not return to Sunday's game against the Clippers, Rylan Stiles of SI.com  reports.
+- Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
-- **Julian Champagnie (SAS) → BEKLE** (belirsiz)
-  - Neden radarda: normalinin çok üstünde üretti (blok, üçlük) — dakikası normal; isabet/şans kaynaklı olabilir
+- **Kentavious Caldwell-Pope (PHI) → AL (hamlede)** (kısa vade)
+  - Neden radarda: düzenli ilk 5 oyuncusu (~26dk rol); VJ Edgecombe yokken 31dk (normalde 26); VJ Edgecombe dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
+  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, daha az top kaybı, üçlük; kaybettirdiği: blok, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç
+- **Alex Caruso (OKC) → BEKLE** (belirsiz)
+  - Neden radarda: normalinin çok üstünde üretti (top çalma) — dakikası normal; isabet/şans kaynaklı olabilir
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
-  - son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 3 maç
-- **Tari Eason (HOU) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~15) — o maçta Marcus Smart, Fred VanVleet oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FG%; kaybettirdiği: üçlük, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 20dk 11.0p 3.3r 1.7s FG %52 · gelecek hafta 4 maç
-- **Ryan Kalkbrenner (CHA) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~16) — o maçta Kon Knueppel, Coby White oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: blok, FG%, ribaund; kaybettirdiği: top çalma, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 19dk 5.3p 5.7r 2.0b · gelecek hafta 4 maç
-- **Graham Ike (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~12); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Draymond Green, Stephen Curry oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: blok, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 17dk 10.0p 4.7r 1.0s 1.0 3PM FG %48 · gelecek hafta 4 maç
-- **Kentavious Caldwell-Pope (PHI) → BEKLE** (belirsiz)
-  - Neden radarda: normalinin çok üstünde üretti (top çalma, üçlük) — dakikası normal; isabet/şans kaynaklı olabilir
+  - son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56 · gelecek hafta 4 maç
+- **Josh Minott (BKN) → BEKLE** (belirsiz)
+  - Neden radarda: normalinin çok üstünde üretti (top çalma, üçlük, FT%) — dakikası normal; isabet/şans kaynaklı olabilir
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
-  - son 3 maç: 26dk 8.3p 3.0r 1.3s 2.3 3PM FG %47 · gelecek hafta 3 maç
-- **Brandon Williams (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~14); ilk 5'te başladı (normalde yedek) — o maçta Jimmy Butler III, Draymond Green, Stephen Curry oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: blok, FG%. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 17dk 12.7p 3.0r 2.0s 1.0 3PM FG %33 · gelecek hafta 4 maç
-- **Trevon Brazile (DEN) → ALMA** (kısa vade)
-  - Neden radarda: rotasyondaki yeri belirsizdi (projeksiyonu yok), 28dk oynadı; normalinin çok üstünde üretti (blok, üçlük, ribaund) — o maçta Cameron Johnson, Spencer Jones oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları Cameron Johnson, Spencer Jones yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
-  - son 2 maç: 23dk 10.5p 10.5r 1.0b 1.5 3PM FG %41 · gelecek hafta 3 maç
-- **Bilal Coulibaly (WAS) → ALMA** (uzun vade)
-  - Neden radarda: düzenli ilk 5 oyuncusu (~28dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
-  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: ribaund; kaybettirdiği: üçlük; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Keon Ellis (28dk 6.5p 2.0r 1.5s 1.5 3PM FG %36). Ufuk: uzun vade (sezon başı projeksiyonu da iyi; maç sayısı sadece ince ayar).
-  - son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 3 maç
+  - son 2 maç: 15dk 9.5p 5.0r 1.0s 1.5 3PM FG %38 · gelecek hafta 4 maç
+- **Jay Huff (IND) → BEKLE** (belirsiz)
+  - Neden radarda: normalinin çok üstünde üretti (blok, FG%) — dakikası normal; isabet/şans kaynaklı olabilir
+  - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
+  - son 2 maç: 13dk 7.0p 2.0r 1.5b 1.0 3PM · gelecek hafta 3 maç
+- **Dean Wade (PHI) → ALMA** (kısa vade)
+  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta VJ Edgecombe, Dominick Barlow, Joel Embiid oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları VJ Edgecombe, Dominick Barlow, Joel Embiid yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · gelecek hafta 4 maç
+- **Ja'Kobe Walter (TOR) → ALMA** (kısa vade)
+  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~24); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, top çalma, FG%); Kawhi Leonard yokken 31dk (normalde 24); Kawhi Leonard dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: açılan dakikalar sakat oyuncunun dönüşüyle gelecek hafta başlamadan kapanıyor; haftalık lineup'ta bu oyuncuyu ancak gelecek hafta oynatabiliriz.
+  - son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç
 
 ## 5. Kadrom
 - ⚠️ Andrew Wiggins: dakikası düştü: son 3 maç 24dk (beklenen 31)
-- Dün gece iyi: Kel'el Ware 29dk 19.0p 13.0r 1.0s 2.0b 2.0 3PM FG %55 · Norman Powell 33dk 18.0p 2.0r 4.0s 3.0 3PM FG %33
-- Dün gece kötü: Tyler Herro 31dk 13.0p 6.0r 1.0 3PM FG %43 · Keon Ellis 22dk 6.0p 2.0r 2.0s 2.0 3PM FG %29
+- Dün gece iyi: Austin Reaves 36dk 29.0p 1.0r 1.0s 2.0b 4.0 3PM FG %58 · Karl-Anthony Towns 33dk 22.0p 14.0r 1.0s 1.0b FG %53 · Lauri Markkanen 38dk 28.0p 7.0r 5.0 3PM FG %45 · Keon Ellis 23dk 9.0p 1.0r 4.0s 1.0b 1.0 3PM FG %100
 
 ## 6. Hafta
-- Bu hafta vs Adi (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, REB, BLK, 3PM, FT% · geride AST, STL, FG%, TO · oynanan maç 29–27
-- Gelecek hafta (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- Gelecek hafta önerilen ilk 10: Grayson Allen 4, Lauri Markkanen 3, Chet Holmgren 3, Karl-Anthony Towns 3, Obi Toppin 4, Tyler Herro 3, Brook Lopez 3, Norman Powell 3, Kel'el Ware 3, Austin Reaves 4 · yedek: Keon Ellis, Andrew Wiggins
+- Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 36 maç vs TEKGERÇEK 36
+- Gelecek hafta önerilen ilk 10: Grayson Allen 3, Chet Holmgren 4, Keon Ellis 4, Tyler Herro 4, Lauri Markkanen 4, Brook Lopez 3, Kel'el Ware 4, Austin Reaves 4, Norman Powell 3, Karl-Anthony Towns 3 · yedek: Obi Toppin, Andrew Wiggins
 
