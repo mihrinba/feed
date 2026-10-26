@@ -1088,6 +1088,19 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
 }
 @media (min-width:1080px){
   .wx{display:table-cell !important} col.wx{display:table-column !important}
+  /* tables: room around the team name and GP, narrower first/last columns of the Haram grid */
+  .lgt.heat col.c-rk{width:48px !important} .lgt.heat col.c-t{width:200px !important} .lgt.heat col.c-gp{width:84px !important}
+  .lgt.heat th.t,.lgt.heat td.t{padding-left:16px !important}
+  .lgt.heat th.rk,.lgt.heat td.rk{padding-left:14px !important}
+  .lgt.heat td.mu:nth-child(3),.lgt.heat td.tot:nth-child(3),.lgt.heat th:nth-child(3){padding-right:22px !important;text-align:center !important}
+  .mx{table-layout:fixed}
+  .mx th:first-child,.mx td:first-child{width:210px;padding-left:26px !important}
+  .mx th:nth-child(2),.mx td.gp{width:76px;text-align:center !important}
+  .mx th:last-child,.mx td.scr{width:120px;padding-right:26px !important;text-align:center !important}
+  /* season standings alone on the page: don't stretch six columns over 1200px */
+  #out > .card.stand{max-width:580px;margin-left:auto;margin-right:auto}
+  #out > .card.stand table th,#out > .card.stand table td{padding-left:14px;padding-right:14px}
+  #out > .card.stand td.t,#out > .card.stand th.t{width:34%}
   .lgt td.wx,.lgt th.wx{color:var(--muted);font-weight:600}
   /* open matchup: stat columns share the whole width, with the made / attempted columns */
   .mi.open .ptb{table-layout:fixed !important;width:100% !important}
