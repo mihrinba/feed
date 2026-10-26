@@ -1798,6 +1798,16 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .hero .opp.oh .k{text-align:center;width:15px;overflow:visible;white-space:nowrap;display:flex;justify-content:center}
   #out .hero .opp.oh .hsr{text-align:right} #out .hero .opp.oh .hs.on{color:var(--ink) !important}
 }
+/* haram (phones): no league list underneath; the top of the board gets a bit more room so the card ends near the tab bar */
+@media (max-width:699px){
+  #out .hw > .hrank2{display:none !important}
+  #out .card.hero .mr.hvs{padding-top:14px !important;padding-bottom:14px !important}
+  #out .card.hero .hsec{margin-top:18px !important;margin-bottom:12px !important}
+  #out .card.hero .hsec.hsec2{padding-top:12px !important}
+  #out .card.hero .bars .t{height:52px !important}
+  #out .card.hero .bars .k{margin-top:6px !important}
+  #out .card.hero{padding-bottom:18px !important}
+}
 </style>
 </head>
 <body>
@@ -2303,7 +2313,7 @@ function haramMine(w, me, R){
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
   const head = `<div class="opp oh"><div class="nm"><span>${hb('rk','#')}<b class="hs ht">Team</b></span><small>GP</small></div>${D.cats.map(c => `<span class="k">${({fg:'FG',ft:'FT',tpm:'3P',pts:'PT',reb:'RB',ast:'AS',stl:'ST',blk:'BK',tov:'TO'})[c.key]}</span>`).join('')}<span class="hsr">${hb('res','W–L')}</span></div>`;
   const list = opps.map(o => { const v = r.vs[o], k = res(v);
-    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro ? OPPC : ''}</span><small>${gp[o]}</small></div>
+    return `<div class="opp${o===ro?' is-real':''}"><div class="nm"><span title="${esc(o)}"><i class="hrk">${rk[o]}</i><span class="tn" data-fit="${SN(o)}">${SN(o)}</span>${o===ro ? OPPC : ''}</span><small>${gp[o]}</small></div>
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
@@ -2760,7 +2770,12 @@ function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const s
   // too long: first drop the initial ("L. Markkanen" → "Markkanen"), then the short name from players.json
   for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
 // same for every name marked data-fit="Lastname|short": "C. Holmgren" → "Holmgren" when the cell is too narrow
-function fitAll(){ document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
+function fitBoard(){ const ns = [...document.querySelectorAll('.hero .tn')]; if (!ns.length) return;   // haram board: all team names one size, the largest that fits every row
+  const ov = () => ns.some(x => x.parentElement.scrollWidth > x.parentElement.clientWidth + .5);
+  let fs = parseFloat(getComputedStyle(ns[0]).fontSize);
+  while (ov() && fs > 11.5) { fs -= .5; ns.forEach(x => x.style.setProperty('font-size', fs + 'px', 'important')); } }
+function fitAll(){ fitBoard(); document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
+  if (el.classList.contains('tn')) return;
   const tw = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };   // real text width (scrollWidth can hide an ellipsis)
   const over = () => box.scrollWidth > box.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1 || (box.clientWidth && tw() > box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) + .01);
   const alts = el.dataset.fit.split('|');
