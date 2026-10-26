@@ -1626,9 +1626,9 @@ function muWide(w, me){
     const meA = B.team === me ? B : A, other = meA === A ? B : A;
     // category strip: your cell green when you win it, red when you lose it (other matchups: the winner is just darker)
     const strip = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key];
-      const cl = (win, x) => { const wa = x === A ? o === 'G' : o === 'M'; if (o === 'B') return 'B';
-        return mine ? ((x === meA ? wa : !wa) ? 'G' : 'M') : (wa ? 'W' : ''); };
-      return {c, a: fv(c.key, a), b: fv(c.key, b), ca: cl(0, A), cb: cl(0, B)}; });
+      const win = o === 'G' ? A : o === 'M' ? B : null;          // only the winner of a category is colored: green if it's you, red if it's your opponent
+      const cl = x => o === 'B' ? 'B' : x !== win ? '' : mine ? (win === meA ? 'G' : 'M') : 'W';
+      return {c, a: fv(c.key, a), b: fv(c.key, b), ca: cl(A), cb: cl(B)}; });
     const cats = `<table class="wcat"><thead><tr><th></th>${strip.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>
       <tr><td class="tn">${SN(A.team)}</td>${strip.map(x => `<td class="${x.ca}"><span>${x.a}</span></td>`).join('')}</tr>
       <tr><td class="tn">${SN(B.team)}</td>${strip.map(x => `<td class="${x.cb}"><span>${x.b}</span></td>`).join('')}</tr></tbody></table>`;
