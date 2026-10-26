@@ -2009,6 +2009,47 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .pws button{border:0;background:none;padding:2px 0 3px;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
 .pws button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
 th.pwh{text-align:left !important;position:relative;overflow:visible !important} th.pwh .pws{position:absolute;left:6px;bottom:6px;z-index:1;white-space:nowrap} .ptb thead th{padding-top:16px !important}
+/* ---- Matchups | Tonight's games ---- */
+.mus2{display:flex;border-bottom:1px solid var(--line);margin:0 0 10px}
+.mus2 button{flex:1 1 0;border:0;background:none;padding:10px 4px 9px;font:700 13px Inter,sans-serif;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;cursor:pointer}
+.mus2 button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+@media (min-width:1080px){ .mus2{max-width:520px} }
+.gms{padding:0;overflow:hidden}
+.gm{border-top:1px solid var(--line)} .gm:first-child{border-top:0}
+.gh{display:grid;grid-template-columns:48px auto 48px 1fr;grid-template-areas:"a s h st" "c c c c";align-items:center;column-gap:10px;row-gap:3px;width:100%;border:0;background:none;padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.gh .gt{grid-area:a;font:700 17px Oswald,sans-serif;letter-spacing:.02em} .gh .gt.r{grid-area:h;text-align:right}
+.gh .gs{grid-area:s;font:700 22px Oswald,sans-serif;text-align:center;min-width:86px;color:var(--ink)} .gh .gs i{font-style:normal;color:var(--muted);margin:0 6px}
+.gh .gst{grid-area:st;text-align:right;font:700 11px Inter,sans-serif;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.gh .gst em{font-style:normal} .gh .gst .lv{color:var(--live);display:inline-flex;align-items:center;gap:5px}
+.gh .gc{grid-area:c;font:600 11.5px Inter,sans-serif;color:var(--muted)}
+.gtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;font:800 9px/1.4 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
+.gtag.me{background:var(--you);color:var(--card)} .gtag.op{box-shadow:inset 0 0 0 1px var(--you);color:var(--you)}
+.gm.on{background:var(--soft)}
+.gbx{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.gbx th{font:800 9px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 1px;border-top:1px solid var(--line)}
+.gbx td{text-align:center;font:500 13px Oswald,sans-serif;height:40px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:0 1px;color:var(--ink)}
+.gbx .gn{text-align:left;padding-left:16px;width:30%;overflow:hidden} .gbx th.gn{text-align:left}
+.gbx td.gn b{display:block;font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gbx td.gn small{display:block;font:600 10px Inter,sans-serif;color:var(--muted)}
+.gbx .go{width:13%;font:700 10.5px Inter,sans-serif;color:var(--muted);letter-spacing:.03em} .gbx td.gb{font-weight:700}
+.gbx td.gd{font:500 11px Inter,sans-serif;color:var(--muted);text-align:left;padding-left:6px}
+.gbx tr.me td{background:var(--meT)} .gbx tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you)}
+.gbx tr.opw td:first-child{background-image:var(--oppbar);background-repeat:no-repeat;background-size:3px 100%}
+.gbx tr.bn td{opacity:.55}
+.gmempty{padding:28px 16px;text-align:center;color:var(--muted)}
+@media (min-width:1080px){ .gms{max-width:900px} .gbx td{font-size:14px} }
+.gh .gtip{font:700 18px Oswald,sans-serif;color:var(--muted)}
+.gh .gc{display:flex;flex-direction:column;gap:3px}
+.gw1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 11.5px Inter,sans-serif;color:var(--ink)} .gw1 .gtag{margin:0 6px 0 0}
+.gw0{color:var(--muted)}
+.gwide{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}
+.gwide .gms .gm.on{background:var(--soft)}
+.gpane{padding:0;overflow:hidden} .gph{cursor:default;border-bottom:1px solid var(--line)}
+.gpane .gbx th{border-top:0}
+@media (min-width:1080px){ .mus2{max-width:380px} .gpane .gbx .gn{width:24%} .gpane .gbx .go{width:9%} .gpane .gbx td{font-size:15px;height:42px} .gpane .gbx td.gn b{font-size:14px} .gpane .gbx th{font-size:10px;padding:10px 1px} }
+@media (min-width:1080px){ .gpane .gbx th.gn,.gpane .gbx td.gn{padding-left:16px !important} .gpane .gbx td.go{font:700 11px Inter,sans-serif !important;color:var(--muted)} }
+/* on-court dot: sits on the edge of the name cell, so names stay left-aligned */
+.ptb td.n b .oc{display:none}      /* the green game clock under the name already says he is on court */
+.wt td.pn{position:relative} .wt td.pn b .oc{position:absolute;left:-8px;top:50%;margin-top:-8px}
 </style>
 </head>
 <body>
@@ -2639,6 +2680,44 @@ const oppIn = (w, me) => { const r = me && w ? rowsOf(w).find(x => x.team === me
 const OPPC = '';      // opponent = dashed bar on the left of its row (class opw / is-real / real), no text tag
 const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
+
+// ---- Games: tonight's NBA games, and in each one only the players of our league ----
+let muTab = st.get('mut') === 'games' ? 'games' : 'mu', gOpen = '';
+function gamesView(me){
+  const T = LV.today;
+  if (!T) return `<div class="card empty gmempty">${LV.err ? 'Live scores unavailable right now.' : 'Loading tonight’s games…'}</div>`;
+  if (!T.games.length) return '<div class="card empty gmempty">No NBA games today.</div>';
+  const own = {}, start = {};                       // player → fantasy team; starter this week?
+  Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => own[p.name] = {team: tm, nba: (D.nbaTeam || {})[p.name] || p.nba}));
+  Object.entries(CUR.lineups || {}).forEach(([tm, sl]) => sl.forEach(s => { start[s.player] = s.starter; if (!own[s.player]) own[s.player] = {team: tm, nba: (D.nbaTeam || {})[s.player] || s.nba}; }));
+  const opp = oppIn(CUR, me), ab = t => esc((D.abbr || {})[t] || SN(t)), wide = WIDE.matches;
+  const rank = {in: 0, pre: 1, post: 2};
+  const gs = [...T.games].sort((a, b) => rank[a.state] - rank[b.state] || String(a.start).localeCompare(String(b.start)));
+  const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
+  const W_ = o => o.team === me ? 0 : o.team === opp ? 1 : 2;
+  const info = g => { const [aw, hm] = g.home && g.teams[0] === g.home ? [g.teams[1], g.teams[0]] : g.teams;
+    const ps = Object.entries(own).filter(([, o]) => g.teams.includes(o.nba)).map(([n, o]) => ({n, o, l: T.players[nm(n)], st: start[n]}));
+    ps.sort((a, b) => W_(a.o) - W_(b.o) || (b.l ? b.l.pts : -1) - (a.l ? a.l.pts : -1) || a.n.localeCompare(b.n));
+    return {aw, hm, ps}; };
+  const head = (g, d, on) => { const {aw, hm, ps} = d;
+    const sc = g.state === 'pre' ? `<span class="gtip">${esc(g.detail)}</span>` : `${g.score[aw]}<i>–</i>${g.score[hm]}`;
+    const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
+    const who = f => ps.filter(x => f(x.o.team)).map(x => esc(pshort(x.n).replace(/^[A-Z]\. /, ''))).join(', ');
+    const mine = ps.some(x => x.o.team === me), oq = ps.some(x => x.o.team === opp);
+    const tag = (mine ? `<span class="gw1"><span class="gtag me">You</span>${who(t => t === me)}</span>` : '') + (oq ? `<span class="gw1"><span class="gtag op">Opp</span>${who(t => t === opp)}</span>` : '');
+    return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}"><span class="gt">${aw}</span><span class="gs">${sc}</span><span class="gt r">${hm}</span><span class="gst">${stt}</span>
+      <span class="gc">${tag || `<span class="gw0">${ps.length} league player${ps.length === 1 ? '' : 's'}</span>`}</span></button>`; };
+  const box = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>3PT</th><th>FG</th><th>TO</th></tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
+    `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}"><td class="gn"><b data-fit="${fitAlt(n)}">${esc(pshort(n))}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
+      ? `<td>${l.min}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tpm}</td><td>${p2(l.fgm, l.fga)}</td><td>${l.tov}</td>`
+      : `<td colspan="9" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
+  if (!wide) return `<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${on ? box(g, d) : ''}</div>`; }).join('')}</div>`;
+  const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel);
+  return `<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
+    <div class="card gpane">${head(sel, ds, false).replace('<button class="gh"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${box(sel, ds) || '<div class="gmempty">No league players in this game.</div>'}</div></div>`;
+}
+function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
+
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
 const UP = (D.upcoming || []).map(u => { const ts = Object.keys(u.lineups || {});        // next weeks: same matchup screens, 0–0, games from the schedule
   return {...u, upcoming: true, final: false, teams: ts, rows: weekTable(Object.fromEntries(ts.map(t => [t, {...zero(), gp: 0}])), u.matchups)}; });
@@ -3011,7 +3090,8 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
-  const main = tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const showG = tab === 'mu' && w === CUR && LIVEOK;
+  const main = tab === 'mu' ? (showG ? muSwitch() : '') + (showG && muTab === 'games' ? gamesView(me) : WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
@@ -3082,6 +3162,8 @@ function bind(){ fitNames(); fitAll();
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
   document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('dis')) return; const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
+  document.querySelectorAll('[data-mut]').forEach(b => b.onclick = e => { e.stopPropagation(); muTab = b.dataset.mut; st.set('mut', muTab); paint(); });
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); gOpen = !WIDE.matches && gOpen === b.dataset.g ? '-' : b.dataset.g; paint(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
