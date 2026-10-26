@@ -2075,14 +2075,16 @@ function dollarView(w, me, season){
   const best = (arr, f) => arr.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
   const P = pMine ? pool.filter(r => r.owner === me) : pool;
   const top = best(P, r => r.av), steal = best(P.filter(r => r.paid != null), r => r.df), wv = best(P.filter(r => r.paid == null), r => r.av), bust = best(P.filter(r => r.paid != null), r => -r.df);
+  const TX = D.tx || {}, md = d => { const [y, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd; };
+  const txTxt = r => { const t = TX[r.name]; return `${SN(r.owner)}${t ? ` · ${t.faab ? '$' + t.faab + ' FAAB' : 'free agent'}${t.date ? ' · ' + md(t.date) : ''}` : ''}`; };
   const card = (t, r, big, sub, cl = '') => r ? `<div class="uc ${cl}"><span class="ut">${t}</span><b>${esc(pshort(r.name))}</b><span class="ub">${big}</span><small>${sub}</small></div>` : '';
   const $$ = x => '$' + Math.round(x);
-  const cards = `<div class="ucs">${card('Most valuable', top, top ? $$(top.av) : '', top ? `${SN(top.owner)} · paid ${top.paid == null ? 'nothing (waiver)' : $$(top.paid)}` : '')}${card('Best value', steal, steal ? '+' + $$(steal.df) : '', steal ? `${SN(steal.owner)} · paid ${$$(steal.paid)}, worth ${$$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $$(wv.av) : '', wv ? `${SN(wv.owner)} · not drafted` : '', 'pos')}${card('Biggest bust', bust, bust ? '−' + $$(-bust.df) : '', bust ? `${SN(bust.owner)} · paid ${$$(bust.paid)}, worth ${$$(bust.av)}` : '', 'neg')}</div>`;
+  const cards = `<div class="ucs">${card('Most valuable', top, top ? $$(top.av) : '', top ? `${SN(top.owner)} · paid ${top.paid == null ? 'nothing (waiver)' : $$(top.paid)}` : '')}${card('Best value', steal, steal ? '+' + $$(steal.df) : '', steal ? `${SN(steal.owner)} · paid ${$$(steal.paid)}, worth ${$$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $$(wv.av) : '', wv ? txTxt(wv) : '', 'pos')}${card('Biggest bust', bust, bust ? '−' + $$(-bust.df) : '', bust ? `${SN(bust.owner)} · paid ${$$(bust.paid)}, worth ${$$(bust.av)}` : '', 'neg')}</div>`;
   const $f = x => '$' + Math.round(x), sg = x => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + '$' + Math.abs(Math.round(x));
   const th = (k, l, cl = '') => `<th class="so${pK === k ? ' on' : ''} ${cl}" data-pk="${k}"><span>${l}<i>${pK === k ? (pD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
   const body = rows.map(r => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.wrk}</td>
     <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu xh">${r.t.gp}</td>
-    <td class="pd">${r.paid == null ? '<span class="wv">waiver</span>' : $f(r.paid)}</td><td class="xh mu">${$f(r.cv)}</td><td class="xh mu">${$f(r.vo)}</td>
+    <td class="pd">${r.paid == null ? `<span class="wv">${(D.tx || {})[r.name] && D.tx[r.name].faab ? 'FAAB $' + D.tx[r.name].faab : 'waiver'}</span>` : $f(r.paid)}</td><td class="xh mu">${$f(r.cv)}</td><td class="xh mu">${$f(r.vo)}</td>
     <td class="ea">${$f(r.av)}</td><td class="dd ${r.df >= 0.5 ? 'up' : r.df <= -0.5 ? 'dn' : ''}">${sg(r.df)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;
   const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button aria-pressed="${k==='tot'}" disabled title="$ is always from totals: games played count">${l}</button>`).join('');

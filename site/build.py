@@ -117,6 +117,14 @@ def draft_prices():
             "curve": sorted(d["prices"].values(), reverse=True), "spent": sum(d["prices"].values())}   # every sale, priciest first
 
 
+def transactions():
+    """Waiver / FA alımları: oyuncu → son alımı {team, date, faab}. data/league/transactions.json (şimdilik elle)."""
+    p = os.path.join(ROOT, "data", "league", "transactions.json")
+    out = {}
+    for a in sorted((json.load(open(p, encoding="utf-8")).get("adds") or []) if os.path.exists(p) else [], key=lambda a: a.get("date", "")):
+        out[a["player"]] = {"team": a.get("team", ""), "date": a.get("date", ""), "faab": a.get("faab")}
+    return out
+
 def league_norms(weeks, top_n=None):
     """Z-score için lig geneli ortalama ve std (Basketball Monster usulü, dinamik havuz).
     Havuz = periyotta değeri en yüksek top_n NBA oyuncusu (varsayılan 14 takım x 12 kadro = 168).
@@ -266,6 +274,7 @@ def main():
         "inj": injury_status(weeks),
         "pnames": player_names(weeks),
         "draft": draft_prices(),
+        "tx": transactions(),
         "norms": league_norms(weeks),
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
