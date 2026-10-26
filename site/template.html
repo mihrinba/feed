@@ -1414,6 +1414,20 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .lgt.heat:not(.pl2):not(.ssn) tbody td{height:clamp(34px, calc((100vh - 252px) / 14), 64px) !important}
   .card.lg .tbar ~ .lgt.heat:not(.pl2) tbody td{height:clamp(34px, calc((100vh - 302px) / 14), 64px) !important}
 }
+@media (min-width:1080px){
+  .mxh{padding:16px 22px 4px;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .mxh span{font:500 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+  .hrank tr.hsep td{height:30px !important;padding:0 14px !important;border:0 !important;position:relative;background:transparent !important}
+  .hrank tr.hsep td::before{content:"";position:absolute;left:14px;right:14px;top:50%;border-top:1.5px solid currentColor;opacity:.35}
+  .hrank tr.hsep .lb{position:relative;background:var(--card);padding-right:8px;font:500 10.5px Inter,sans-serif;color:var(--muted)}
+  .hrank tr.hsep .lb b{font:800 10px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;margin-right:3px}
+  .hrank tr.hsep.b0 td{color:var(--g)} .hrank tr.hsep.b1 td{color:var(--muted)} .hrank tr.hsep.b2 td{color:var(--m)}
+  .hrank tr.hsep.b0 .lb b{color:var(--g)} .hrank tr.hsep.b1 .lb b{color:var(--ink)} .hrank tr.hsep.b2 .lb b{color:var(--m)}
+  .hrank tr.hsep:not(:first-child) td{border-top:0 !important}
+  .hrank tbody tr:not(.hsep) td{border-bottom:0 !important}
+  .hrank tbody tr.hsep + tr td{padding-top:0}
+}
+@media (min-width:1080px){ .hrank tr.hsep td{text-align:left !important} .hrank tr.hsep td::before{left:14px} .hrank tr.hsep .lb{padding-left:0} }
 </style>
 </head>
 <body>
@@ -1878,7 +1892,7 @@ function haramRank(w, me, season){
   const split = rK === 'har';
   let prev = -1;
   const body = L.map(x => { const bd = band(x.har); let sep = '';
-    if (split && bd !== prev) { const k = rD < 0 ? bd : bd; sep = `<tr class="hsep b${k}"><td colspan="2"><b>${BN[k][0]}</b><span>${BN[k][1]}</span></td><td></td></tr>`; prev = bd; }
+    if (split && bd !== prev) { const k = rD < 0 ? bd : bd; sep = `<tr class="hsep b${k}"><td colspan="3"><span class="lb"><b>${BN[k][0]}</b> ${BN[k][1]}</span></td></tr>`; prev = bd; }
     return sep + `<tr class="${x.team === me ? 'me' : ''}"><td class="rk">${H[x.team].rk}</td><td class="t">${SN(x.team)}</td><td class="hv ${x.har > 0.2 ? 'up' : x.har < -0.2 ? 'dn' : ''}">${f(x.har)}</td></tr>`; }).join('');
   const th = (k, l, cl = '') => `<th class="so${rK === k ? ' on' : ''} ${cl}" data-rk="${k}"><span>${l}<i>${rK === k ? (rD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
   return `<div class="card w-only hrank"><div class="hrh">Haram <span>${season ? 'season' : 'week ' + w.week} · actual minus fair</span></div>
@@ -1917,7 +1931,7 @@ function haramMine(w, me, R){
         <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span>${HO[me] ? `<span class="hmy w-only">Your haram <b class="${hc(HO[me].har)}">${hf(HO[me].har)}</b> · ${HO[me].rk}${['th','st','nd','rd'][HO[me].rk % 10 < 4 && Math.floor(HO[me].rk / 10) !== 1 ? HO[me].rk % 10 : 0]} of ${N + 1}</span>` : ''}</div>
       <div class="hsec">Teams beaten per category <span>of ${N}${SEA ? ' · weekly avg' : ''}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined${SEA ? ' sea' : ''}">${head}${list}</div></div>
-    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
+    <div class="card w-only" style="overflow:hidden"><div class="mxh">Vs each team <span>${SEA ? 'every week combined: green = you won that category against them more often' : 'if you had played everyone this week: green = you win the category, red = you lose'}</span></div><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
         return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="oppf">OPP</span>':''}</td><td class="gp">${gp[o]}</td>
