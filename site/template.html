@@ -1970,9 +1970,26 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (min-width:1080px){ #out .lgt.pl4{max-width:760px;margin:0 auto} #out .lgt.pl4 col.c-own{width:200px} #out .lgt.pl4 col.c-dpv{width:110px} #out .lgt.pl4 col.c-zv{width:100px} }
 /* phones: Stats/Standings tables nearly edge to edge so long team names fit */
 @media (max-width:699px){
-  body[data-tab="stat"] #out > .card,body[data-tab="table"] #out > .card{margin-left:-10px !important;margin-right:-10px !important;border-radius:14px}
+  #out > .card,#out > .hw > .card,#out > .ml,#out > .card.ml{margin-left:-10px !important;margin-right:-10px !important;border-radius:14px}
+  #nav.card{margin-left:-10px !important;margin-right:-10px !important}
 }
 @media (max-width:699px){ #out .lgt.heat:not(.pl2) col.c-t{width:110px !important} #out .lgt.heat:not(.pl2) col.c-rk{width:22px !important} }
+/* haram (phones): smaller score, bigger grid squares */
+@media (max-width:699px){
+  #out .card.hero .mr.hvs .ms b{font-size:34px !important}
+  #out .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,17px) 34px !important;column-gap:3px !important}
+  #out .hero .opp .c{width:17px !important;height:17px !important}
+  #out .hero .opp:not(.oh){height:20px !important}
+  #out .hero .opp.oh .k{width:17px}
+}
+@media (max-width:699px) and (min-width:405px){
+  #out .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,19px) 34px !important;column-gap:3px !important}
+  #out .hero .opp .c{width:19px !important;height:19px !important;border-radius:4px !important}
+  #out .hero .opp:not(.oh){height:24px !important}
+  #out .hero .opp.oh .k{width:19px}
+  #out .card.hero .bars .t{height:50px !important}
+}
+@media (max-width:699px){ #out .hero .opp:not(.oh){height:clamp(20px, calc((100dvh - 486px) / 13), 26px) !important} #out .card.hero .bars .t{height:clamp(40px, calc(100dvh - 700px), 50px) !important} }
 </style>
 </head>
 <body>
@@ -2984,9 +3001,10 @@ function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const s
   for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
 // same for every name marked data-fit="Lastname|short": "C. Holmgren" → "Holmgren" when the cell is too narrow
 function fitBoard(){ const ns = [...document.querySelectorAll('.hero .tn')]; if (!ns.length) return;   // haram board: all team names one size, the largest that fits every row
-  const ov = () => ns.some(x => x.parentElement.scrollWidth > x.parentElement.clientWidth + .5);
+  const tw = x => { const r = document.createRange(); r.selectNodeContents(x.parentElement); return r.getBoundingClientRect().width; };
+  const ov = () => ns.some(x => x.parentElement.scrollWidth > x.parentElement.clientWidth + .5 || tw(x) > x.parentElement.clientWidth + .5);
   let fs = parseFloat(getComputedStyle(ns[0]).fontSize);
-  while (ov() && fs > 11.5) { fs -= .5; ns.forEach(x => x.style.setProperty('font-size', fs + 'px', 'important')); } }
+  while (ov() && fs > 11) { fs -= .5; ns.forEach(x => x.style.setProperty('font-size', fs + 'px', 'important')); } }
 function fitAll(){ fitBoard(); document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
   if (el.classList.contains('tn')) return;
   if (el.dataset.orig == null) el.dataset.orig = el.textContent; else el.textContent = el.dataset.orig;   // always start from the normal form, one font size for everyone
