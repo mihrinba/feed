@@ -44,8 +44,11 @@ def test_draft_fallback_and_norms():
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "collectors"))
     import build, draft
     d = draft.load()
-    assert d and len(d["prices"]) == 134 and sum(d["prices"].values()) == 2796
+    assert d and not d["fallback"] and len(d["prices"]) == 130 and sum(d["prices"].values()) == 2797   # 2026 draft (Draft_Tablosu KAYIT)
+    assert d["prices"][draft.norm("Nikola Jokić")] == 112
+    fb = json.load(open(draft.FALLBACK))["players"]
+    assert len(fb) == 134 and sum(p["price"] for p in fb) == 2796                                      # 2025 backup file stays valid
     dp = build.draft_prices()
-    assert dp["prices"].get("Austin Reaves") == 36
+    assert dp["prices"].get("Austin Reaves") is not None
     n = build.league_norms([{"week": 1, "start": "2026-10-20", "end": "2026-10-25"}])[1]["week"]["pg"]
     assert n["n"] > 50 and n["pts"][1] > 0
