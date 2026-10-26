@@ -98,6 +98,20 @@ def main():
                       "en_kotu": [kn[w[0]], fmt(c, haram.val(w[1], c))]})
     gps = sorted(((kn[p["team"]], p["gp"]) for p in per), key=lambda x: -x[1])
     uclar.append({"kategori": "MAÇ", "en_iyi": [gps[0][0], str(gps[0][1])], "en_kotu": [gps[-1][0], str(gps[-1][1])]})
+    # oyuncu liderleri: sadece o haftanın kilitli lineup'ındaki ilk-10 oyuncular (Yahoo gibi yedekler sayılmaz)
+    from build import player_lines, player_names
+    pl = player_lines([wk]).get(n, {}).get("total", {})
+    owner, pnm = {}, player_names([wk])
+    for t, sl in (wk.get("lineups") or {}).items():
+        for x in sl:
+            if x.get("starter"): owner[x["player"]] = t
+    pl = {k: v for k, v in pl.items() if k in owner}
+    oy = {}
+    for key, short, rev in (("pts", "PTS", True), ("reb", "REB", True), ("ast", "AST", True), ("stl", "ST", True),
+                            ("blk", "BLK", True), ("tpm", "3PT", True), ("tov", "TO", True)):
+        top = sorted(pl.items(), key=lambda kv: (-kv[1][key], -kv[1]["gp"], kv[0]))[:5]
+        oy[short] = [{"oyuncu": k, "kisa": (pnm.get(k) or [None, None])[1], "orta": (pnm.get(k) or [None, None])[0],
+                      "takim": kn[owner[k]], "deger": int(v[key]), "mac": v["gp"]} for k, v in top]
     # gelecek hafta eşleşmeleri (varsa)
     nxt = next((w for w in weeks if w["week"] == n + 1), None)
     out = {
@@ -105,7 +119,7 @@ def main():
         "sample": sample, "results": results,
         "kisa_adlar": {t: short_name(t, settings.get("short_names", {})) for t in wk["teams"]},
         "takimlar": sorted(per, key=lambda p: -(p["hak"])),
-        "puan_tablosu": standings, "kategori_uclari": uclar, "mac_sayilari": {kn[p["team"]]: p["gp"] for p in per}, "seriler": streak, "rekorlar": records,
+        "puan_tablosu": standings, "kategori_uclari": uclar, "oyuncu_liderleri": oy, "mac_sayilari": {kn[p["team"]]: p["gp"] for p in per}, "seriler": streak, "rekorlar": records,
         "gelecek_hafta_eslesmeleri": (nxt or {}).get("matchups", []),
     }
     json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
