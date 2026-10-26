@@ -1878,6 +1878,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:1079px){ #nav .wsel .nb{display:inline-block !important;margin-left:8px;font:800 9.5px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--soft);color:var(--muted) !important;vertical-align:4px}
   #nav .wsel .nb.live{background:transparent;padding:0} }
 .mwkh{padding:12px 24px 0 !important;text-align:left !important} .mwk.rec{padding-top:8px !important}
+/* haram (phones): the average score vs all 13 is the headline → dark brand band, big white score */
+@media (max-width:1079px){
+  #out .card.hero .mr.hvs{background:var(--brand) !important;color:var(--brand-ink) !important;border-bottom:0 !important;padding-top:16px !important;padding-bottom:16px !important;position:relative;overflow:hidden}
+  #out .card.hero .mr.hvs{border-top-left-radius:inherit !important;border-top-right-radius:inherit !important;margin:-1px -1px 0 !important}
+  #out .card.hero .mr.hvs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);opacity:.9}
+  #out .card.hero .mr.hvs .mt b{color:var(--brand-ink) !important}
+  #out .card.hero .mr.hvs .mt small{color:color-mix(in srgb,var(--brand-ink) 62%,transparent) !important}
+  #out .card.hero .mr.hvs .ms b{color:color-mix(in srgb,var(--brand-ink) 55%,transparent) !important;font-size:44px !important}
+  #out .card.hero .mr.hvs .ms b.w{color:#fff !important}
+  #out .card.hero .mr.hvs .ms i{color:color-mix(in srgb,var(--brand-ink) 40%,transparent) !important}
+}
 </style>
 </head>
 <body>
