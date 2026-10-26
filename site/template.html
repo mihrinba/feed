@@ -1713,7 +1713,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 }
 /* phones: Standings and Team Stats share one row height (fills the screen down to the tab bar) and one team-name style */
 @media (max-width:699px){
-  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 282px) / 14), 44px) !important;max-height:none !important}
+  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 246px) / 14), 46px) !important;max-height:none !important}
   #out > .card.stand tbody tr,#out .lgt.heat:not(.pl2) tbody tr{height:auto !important}
   #out > .card.stand tbody td.t,#out .lgt.heat:not(.pl2) tbody td.t{font:700 14.5px Inter,sans-serif !important}
 }
@@ -2597,7 +2597,7 @@ function tableView(me){
         <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
   const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
-  return `<div class="card stand"><div class="tbar"><span class="mini psm">${sw}</span></div><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="card stand"><table><thead><tr>${th('rank','#').replace('class="so','class="rk so')}${th('team','Team')}${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
@@ -2632,7 +2632,8 @@ function strip(){
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
   const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${LASTP().week > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'}</span></span></div>`;
-  const seg = `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
+  const seg = tab === 'table' ? `<div class="nseg">${[['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('')}</div>`
+    : `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
     <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
   const go = v => { sel_ = v; openMu = null; render(); };
@@ -2730,7 +2731,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' ? 1 : -1; } paint(); });
-  document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); render(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
   document.querySelectorAll('.so[data-rk]').forEach(h => h.onclick = () => { const k = h.dataset.rk;
