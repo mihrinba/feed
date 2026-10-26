@@ -1635,6 +1635,23 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .vlt td.l b{color:var(--ink) !important} .vlt tr.me td.l b{color:var(--you) !important} .vlt td{color:var(--ink)}
 .wbx.swl .wsel{transform:translateX(-28px);opacity:0;transition:transform .11s ease-in,opacity .11s ease-in} .wbx.swr .wsel{transform:translateX(28px);opacity:0;transition:transform .11s ease-in,opacity .11s ease-in}
 .vlt th.pu,.vlt td.pu{width:34%} .vlt td.pu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+/* ---- upcoming week preview ---- */
+.pvw{padding:4px 0 10px}
+.pvh{padding:16px 18px 10px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.pvh span{display:block;margin-top:4px;font:500 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.pvm{border-top:1px solid var(--line)} .pvm.mine{box-shadow:inset 3px 0 0 var(--you)} .pvm.on{background:var(--soft)}
+.pvr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:100%;border:0;background:transparent;font:inherit;color:var(--ink);padding:14px 18px;cursor:pointer;text-align:left}
+.pvr b{font:700 15px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pvr .tB{text-align:right}
+.pvr .pg{display:flex;align-items:baseline;gap:8px} .pvr .pg b{font:600 22px Oswald,sans-serif;color:var(--muted)} .pvr .pg b.w{color:var(--g)} .pvr .pg i{font:600 10px Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pvd{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 18px 14px}
+.pvt{width:100%;border-collapse:collapse;table-layout:fixed}
+.pvt th{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:4px 4px 6px} .pvt th.l{text-align:left} .pvt th.ps,.pvt td.ps{width:34px}
+.pvt td{height:36px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);text-align:right;padding:0 4px;font:500 13px Inter,sans-serif;color:var(--ink)}
+.pvt td.ps{text-align:left;font:600 10px Inter,sans-serif;color:var(--muted)} .pvt td.l{text-align:left;overflow:hidden}
+.pvt td.l b{display:block;font:600 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pvt td.l small{display:block;font:500 10.5px Inter,sans-serif;color:var(--muted)}
+.pvt td.g{font:600 16px Oswald,sans-serif;width:56px} .pvt tr.bn td{opacity:.55} .pvt tr.tt td{border-top:1.5px solid var(--ink);font-weight:700}
+#out > .card.pvw{max-width:1000px;margin-left:auto;margin-right:auto}
+@media (max-width:699px){ .pvd{gap:8px;padding:0 6px 12px} .pvr{padding:12px 12px} .pvt th.ps,.pvt td.ps{width:22px} .pvt td.ps{font-size:9px} .pvt th,.pvt td{padding-left:2px;padding-right:2px} .pvt th.g,.pvt td.g{width:28px} .pvt td.g{font-size:15px} .pvt td.l b{font-size:12px;letter-spacing:-.01em} .pvt th:last-child{font-size:0} .pvt th:last-child::after{content:'G';font-size:9.5px} }
 </style>
 </head>
 <body>
@@ -2147,6 +2164,25 @@ function haramMine(w, me, R){
 }
 
 
+// ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
+const UP = (D.upcoming || []).map(u => ({...u, upcoming: true, final: false}));
+let pvOpen = '';
+function previewView(u, me){
+  const nt = s => (D.nbaTeam || {})[s.player] || s.nba;
+  const gOf = s => u.games[nt(s)] || 0;
+  const tg = t => (u.lineups[t] || []).filter(s => s.starter).reduce((n, s) => n + gOf(s), 0);
+  const ps = [...u.matchups].map(([a, b]) => b === me ? [b, a] : [a, b]).sort((x, y) => (y[0] === me) - (x[0] === me));
+  if (!pvOpen || !ps.some(p => p[0] === pvOpen)) pvOpen = ps.length ? ps[0][0] : '';
+  const side = t => { const sl = u.lineups[t] || [];
+    return `<table class="pvt"><thead><tr><th class="ps"></th><th class="l">Player</th><th class="g">Games</th></tr></thead><tbody>${sl.map(s => `<tr class="${s.starter ? '' : 'bn'}"><td class="ps">${esc(s.pos)}</td><td class="l"><b>${esc(pshort(s.player))}</b><small>${esc(nt(s) || '')}</small></td><td class="g">${s.pos === 'IL' ? '–' : gOf(s)}</td></tr>`).join('')}
+      <tr class="tt"><td></td><td class="l"><b>Starters</b></td><td class="g">${tg(t)}</td></tr></tbody></table>`; };
+  const rows = ps.map(([a, b]) => { const ga = tg(a), gb = tg(b), on = pvOpen === a, mine = a === me || b === me;
+    return `<div class="pvm${on ? ' on' : ''}${mine ? ' mine' : ''}"><button class="pvr" data-pv="${esc(a)}"><span class="tA"><b>${SN(a)}</b></span>
+      <span class="pg"><b class="${ga > gb ? 'w' : ''}">${ga}</b><i>games</i><b class="${gb > ga ? 'w' : ''}">${gb}</b></span><span class="tB"><b>${SN(b)}</b></span></button>
+      ${on ? `<div class="pvd"><div>${side(a)}</div><div>${side(b)}</div></div>` : ''}</div>`; }).join('');
+  return `<div class="card lg pvw"><div class="pvh">Week ${u.week} preview <span>schedule and NBA games per player · current rosters in the Week ${W.at(-1).week} lineup slots (managers can still change them)</span></div>${rows}</div>`;
+}
+
 // ---- Draft & Waiver: what each player's production would cost in our auction vs what was paid ----
 let vK = 'av', vD = -1, vT = ['over','report','all'].includes(st.get('vtab')) ? st.get('vtab') : 'over';
 function valuePool(w, season){
@@ -2404,7 +2440,8 @@ function tableView(me){
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
 const ARR = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="${d}"/></svg>`;
-const curW = () => W.find(x => x.week === sel_) || cur;
+const NW = () => tab === 'mu' ? W.concat(UP) : W;                   // Matchups can step into the upcoming weeks
+const curW = () => NW().find(x => x.week === sel_) || cur;
 // in the Season title: your team's live rank and its move this week
 function myRank(){
   const me = sel.value; if (!me) return '';
@@ -2423,26 +2460,26 @@ const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   val: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.7M12 16.5v1.7"/>'};
 let swDir = 0;
 function strip(){
-  const w = curW(), i = W.indexOf(w), sc = scopeOf(), scoped = tab === 'stat';
-  const badge = isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
-  const opts = W.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}</option>`).join('');
+  const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'stat';
+  const badge = w.upcoming ? '<span class="nb">Upcoming</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
+  const opts = NWL.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}${x.upcoming ? ' · upcoming' : ''}</option>`).join('');
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
-      <button class="st" data-step="1" ${i >= W.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
+      <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
   const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
   const seg = `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
     <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
-  document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(W[i + +b.dataset.step].week));
+  document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(NWL[i + +b.dataset.step].week));
   // swipe the week bar: left = next week, right = previous week
   const wb = $('#nav .wbx:not(.sbx)');
   if (wb) { let x0 = null, y0 = 0;
     wb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     wb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < W.length) { e.preventDefault(); swDir = dx < 0 ? 1 : -1; wb.classList.add(dx < 0 ? 'swl' : 'swr'); setTimeout(() => go(W[j].week), 110); } }); }
+      const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < NWL.length) { e.preventDefault(); swDir = dx < 0 ? 1 : -1; wb.classList.add(dx < 0 ? 'swl' : 'swr'); setTimeout(() => go(NWL[j].week), 110); } }); }
   if (wb && swDir) { const ws = wb.querySelector('.wsel'), d = swDir; swDir = 0;      // the new week slides in from the side it came from
     ws.style.transition = 'none'; ws.style.transform = `translateX(${d * 28}px)`; ws.style.opacity = '0';
     requestAnimationFrame(() => requestAnimationFrame(() => { ws.style.transition = 'transform .16s ease-out, opacity .16s ease-out'; ws.style.transform = ''; ws.style.opacity = ''; })); }
@@ -2451,12 +2488,27 @@ function strip(){
 }
 
 const WIDE = matchMedia('(min-width:1080px)');
+// phones: swipe the page content left/right to move between tabs (not inside sideways-scrolling tables)
+let tabDir = 0;
+(() => { let x0 = null, y0 = 0, t0 = 0;
+  const hScroll = el => { for (; el && el.id !== 'out'; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+  document.addEventListener('touchstart', e => { x0 = null; if (WIDE.matches || e.touches.length > 1) return; const o = $('#out');
+    if (!o || !o.contains(e.target) || hScroll(e.target) || e.target.closest('select,input,#sheet')) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive: true});
+  document.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - t0 > 700) return;
+    const ks = TABL.map(t => t[0]), j = ks.indexOf(tab) + (dx < 0 ? 1 : -1); if (j < 0 || j >= ks.length) return;
+    tabDir = dx < 0 ? 1 : -1; tab = ks[j]; st.set('tab', tab); openMu = null; sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }, {passive: true});
+})();
+function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir; tabDir = 0; if (!o) return;
+  o.style.transition = 'none'; o.style.transform = `translateX(${d * 36}px)`; o.style.opacity = '0';
+  requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; o.style.transform = ''; o.style.opacity = ''; })); }
 function paint(){
   const me = sel.value, out = $('#out');
   if (!cur) { out.innerHTML = '<div class="card empty">No data yet.</div>'; return; }
   const w = curW();
   const sc = scopeOf(), last = W.at(-1);
-  const main = tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : statView(w, me, false))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
@@ -2495,6 +2547,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pb]').forEach(b => b.onclick = e => { e.stopPropagation(); pBasis = b.dataset.pb; st.set('pbasis', pBasis); paint(); });
+  document.querySelectorAll('[data-pv]').forEach(b => b.onclick = e => { e.stopPropagation(); pvOpen = pvOpen === b.dataset.pv ? '' : b.dataset.pv; paint(); });
   document.querySelectorAll('[data-vt]').forEach(b => b.onclick = e => { e.stopPropagation(); vT = b.dataset.vt; st.set('vtab', vT); paint(); });
   document.querySelectorAll('th.so[data-vk]').forEach(h => h.onclick = () => { const k = h.dataset.vk;
     if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
@@ -2517,7 +2570,7 @@ function bind(){ fitNames();
   document.querySelectorAll('th.so[data-t]').forEach(h => h.onclick = () => { const k = h.dataset.t;
     if (sortK === k) sortD = -sortD; else { sortK = k; const c = D.cats.find(c => c.key === k); sortD = k === 'team' ? 1 : c && c.dir < 0 ? 1 : -1; } paint(); });
 }
-function render(){ strip(); paint(); drawIcons(); }
+function render(){ strip(); paint(); drawIcons(); tabSlide(); }
 // phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
 document.addEventListener('click', e => {
   if (WIDE.matches || !openMu || tab !== 'mu' || $('#sheet').classList.contains('on')) return;

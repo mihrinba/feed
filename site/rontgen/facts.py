@@ -29,6 +29,16 @@ def pts(score):
     w, l, t = map(int, score.split("-")); return w + 0.5 * t
 
 
+def sched_next(n):
+    """Gelecek haftanın eşleşmeleri week dosyası yoksa data/league/schedule.json'dan."""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "league", "schedule.json")
+    try:
+        sc = json.load(open(p))
+    except (OSError, ValueError):
+        return []
+    return ((sc.get("weeks") or {}).get(str(n + 1)) or {}).get("matchups", [])
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int); a = ap.parse_args()
     weeks, sample = load()
@@ -120,7 +130,7 @@ def main():
         "kisa_adlar": {t: short_name(t, settings.get("short_names", {})) for t in wk["teams"]},
         "takimlar": sorted(per, key=lambda p: -(p["hak"])),
         "puan_tablosu": standings, "kategori_uclari": uclar, "oyuncu_liderleri": oy, "mac_sayilari": {kn[p["team"]]: p["gp"] for p in per}, "seriler": streak, "rekorlar": records,
-        "gelecek_hafta_eslesmeleri": (nxt or {}).get("matchups", []),
+        "gelecek_hafta_eslesmeleri": [[kn.get(a, a), kn.get(b, b)] for a, b in ((nxt or {}).get("matchups") or sched_next(n))],
     }
     json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
 

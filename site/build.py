@@ -138,6 +138,44 @@ def transactions():
         out[a["player"]] = {"team": a.get("team", ""), "date": a.get("date", ""), "faab": a.get("faab")}
     return out
 
+def upcoming_weeks(weeks):
+    """Weeks after the last week file, from data/league/schedule.json: matchups, games per NBA team, and the current
+    rosters in the latest lineup's slots (a preview: managers can still change lineups)."""
+    import datetime as _dt
+    p = os.path.join(ROOT, "data", "league", "schedule.json")
+    if not os.path.exists(p) or not weeks:
+        return []
+    sch = json.load(open(p, encoding="utf-8")).get("weeks", {})
+    scp = os.path.join(ROOT, "data", "nba", "raw", "espn_schedule_cache.json")
+    cache = json.load(open(scp)) if os.path.exists(scp) else {}
+    last = weeks[-1]
+    r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    ros, il = r["teams"], r.get("il") or {}
+    lu = last.get("lineups") or {}
+    out = []
+    for k in sorted((int(x) for x in sch), key=int):
+        if k <= last["week"]:
+            continue
+        e = sch[str(k)]
+        end0 = _dt.date.fromisoformat(last["end"])
+        start = e.get("start") or (end0 + _dt.timedelta(days=1 + 7 * (k - last["week"] - 1))).isoformat()
+        end = e.get("end") or (_dt.date.fromisoformat(start) + _dt.timedelta(days=6)).isoformat()
+        games = {}
+        for d, gl in cache.items():
+            iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+            if start <= iso <= end:
+                for g in gl:
+                    for t in (g["home"], g["away"]):
+                        games[t] = games.get(t, 0) + 1
+        lineups = {}
+        for t, pl in ros.items():
+            slots = [dict(sl) for sl in lu.get(t, []) if sl["player"] in pl or sl["player"] in il.get(t, [])]
+            have = {sl["player"] for sl in slots}
+            slots += [{"pos": "BN", "player": n, "nba": "", "starter": False} for n in pl if n not in have]
+            lineups[t] = slots
+        out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups})
+    return out
+
 def league_norms(weeks, top_n=None):
     """Z-score için lig geneli ortalama ve std (Basketball Monster usulü, dinamik havuz).
     Havuz = periyotta değeri en yüksek top_n NBA oyuncusu (varsayılan 14 takım x 12 kadro = 168).
@@ -289,6 +327,7 @@ def main():
         "pnames": player_names(weeks),
         "draft": draft_prices(),
         "tx": transactions(),
+        "upcoming": upcoming_weeks(weeks),
         "norms": league_norms(weeks),
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
