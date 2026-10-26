@@ -2286,6 +2286,7 @@ function myRank(){
   const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="dn">▼${-r.move}</i>` : '';
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
+const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
 const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];
 const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   table: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
@@ -2299,7 +2300,7 @@ function strip(){
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= W.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
-  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
+  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
   const seg = `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season'}">Season</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
     <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
