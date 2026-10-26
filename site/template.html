@@ -1901,6 +1901,7 @@ const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFracti
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const nm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 // names come from data/nba/players.json (medium form, or the short form when the medium one is too long to fit)
+const fitAlt = n => esc(pshort(n).replace(/^[A-Z]\. /, '') + '|' + pshort(n, 0));   // shorter forms tried when a name doesn't fit
 const pshort = (n, max = 14) => { const k = (D.pnames || {})[n]; if (k) return k[0].length <= max ? k[0] : k[1];
   const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
 const KEYS = ['min','pts','reb','ast','stl','blk','tpm','fgm','fga','ftm','fta','tov'];
@@ -2516,7 +2517,7 @@ function wtable(w, team){
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
       sub = `${esc(s.nba)} · ${lv ? `<em>${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const inj = (D.inj || {})[s.player];
-    return `<tr class="${l ? '' : 'dnp'}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${esc(pshort(s.player))}${inj ? `<i class="ij">${esc(inj)}</i>` : ''}</b><small>${sub}</small></td>${row}</tr>`; }).join('');
+    return `<tr class="${l ? '' : 'dnp'}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}<span data-fit="${fitAlt(s.player)}">${esc(pshort(s.player))}</span>${inj ? `<i class="ij">${esc(inj)}</i>` : ''}</b><small>${sub}</small></td>${row}</tr>`; }).join('');
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
@@ -2592,7 +2593,7 @@ function playerView(w, me, season){
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
   const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
-    <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
+    <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
@@ -2741,8 +2742,12 @@ function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const s
   const over = () => b.scrollWidth > b.clientWidth || sp.scrollWidth > sp.clientWidth;
   // too long: first drop the initial ("L. Markkanen" → "Markkanen"), then the short name from players.json
   for (const alt of sp.dataset.s.split('|')) { if (!over()) break; if (alt && alt !== sp.textContent) sp.textContent = alt; } }); }
+// same for every name marked data-fit="Lastname|short": "C. Holmgren" → "Holmgren" when the cell is too narrow
+function fitAll(){ document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
+  const over = () => box.scrollWidth > box.clientWidth + 1 || el.scrollWidth > el.clientWidth + 1;
+  for (const alt of el.dataset.fit.split('|')) { if (!over()) break; if (alt && alt !== el.textContent) el.textContent = alt; } }); }
 window.fitNames = fitNames;
-function bind(){ fitNames();
+function bind(){ fitNames(); fitAll();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (WIDE.matches) { if (!closing) { openMu = a; paint(); } return; }      // wide: list on the left, detail pane on the right: just switch
@@ -2769,7 +2774,7 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; st.set('pmine', pMine ? '1' : '0'); paint(); });
   { const q = $('.plc .pq'), card = $('.plc');
     const run = () => { const v = pQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); card.classList.toggle('srch', !!v);
-      card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); };
+      card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); fitAll(); };
     if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => e.stopPropagation(); if (pQ) run(); } }
   document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
   document.querySelectorAll('[data-psb]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.closest('.plc'), q = c.querySelector('.pq');
