@@ -1290,6 +1290,24 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out > .card.stand thead th{font-size:11px !important;padding-top:14px !important;padding-bottom:12px !important}
 }
 @media (min-width:1080px){ #out > .card.stand th[data-t="team"]{text-align:left !important;padding-left:18px !important;width:auto !important} }
+@media (min-width:1080px){
+  .hw{grid-template-columns:400px minmax(0,1fr) !important}
+  .hw .hero .mr.hvs{padding:30px 22px 26px !important;row-gap:14px !important}
+  .hw .hero .mr.hvs .ms{font-size:58px !important}
+  .hw .hero .mr.hvs .mt b{font-size:17px !important}
+  .hw .hero .hmy{grid-column:1 / -1;text-align:center;font:600 12.5px Inter,sans-serif;color:var(--muted)}
+  .hw .hero .hmy b{font:600 16px Oswald,sans-serif;margin:0 2px;color:var(--ink)} .hw .hero .hmy b.up{color:var(--g)} .hw .hero .hmy b.dn{color:var(--m)}
+  .mx th.thar,.mx td.thar{width:110px !important;text-align:center !important;padding-right:18px !important}
+  .mx td.thar{font:600 16px Oswald,sans-serif;color:var(--ink)} .mx td.thar.up{color:var(--g)} .mx td.thar.dn{color:var(--m)}
+  .mx th:last-child,.mx td.scr{padding-right:6px !important}
+}
+@media (min-width:1080px){
+  .hw .hero .mr.hvs{grid-template-columns:1fr 1fr !important;padding:22px 24px 22px !important;row-gap:6px !important}
+  .hw .hero .mr.hvs .hme{grid-column:1;grid-row:1;text-align:left} .hw .hero .mr.hvs .mt.r{grid-column:2;grid-row:1;text-align:right}
+  .hw .hero .mr.hvs .ms{grid-column:1 / -1;grid-row:2;justify-content:center;font-size:64px !important;line-height:1;margin:6px 0 4px}
+  .hw .hero .hmy{grid-row:3}
+}
+@media (min-width:1080px){ .hw .hero .mr.hvs .ms{gap:14px !important} .hw .hero .mr.hvs .ms i{font-size:30px !important;color:var(--line)} }
 </style>
 </head>
 <body>
@@ -1713,10 +1731,18 @@ function haramSeason(me){
   const rows = Object.values(acc).filter(a => a.nw).map(a => ({team: a.team, gp: a.gp, vals: a.vals, actual: null,
     ap: {cw: a.cwx / a.nw * N, cl: a.clx / a.nw * N, ct: a.ctx / a.nw * N, catwins: Object.fromEntries(D.cats.map(c => [c.key, a.cat[c.key] / a.nw * N]))},
     vs: Object.fromEntries(Object.entries(a.vs).map(([o, t]) => [o, [t[0], t[1], t[2], t[3].map(n => n > 0 ? 'G' : n < 0 ? 'M' : 'B')]]))}));
-  return `<div class="hw">${haramMine(last, me, rows)}${haramRank(last, me, true)}</div>`;
+  return `<div class="hw">${haramMine(last, me, rows)}</div>`;
 }
-function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}${haramRank(w, me, false)}</div>`; }
-// wide screens: a narrow haram table on the right, same scope as the page (week or season)
+function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}</div>`; }
+// each team's own haram (actual minus fair result) for the scope: {team: {har, rk}}
+function haramOf(w, season){
+  let L;
+  if (season) L = standAt(W.at(-1), false).map(s => ({team: s.team, har: s.pdiff}));
+  else { const rows = rowsOf(w), NN = rows.length - 1;
+    L = rows.map(r => { const [p,,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0]; return {team: r.team, har: p + 0.5 * t - (r.ap.cw + 0.5 * r.ap.ct) / NN}; }); }
+  L.sort((a, b) => b.har - a.har || a.team.localeCompare(b.team));
+  return Object.fromEntries(L.map((x, i) => [x.team, {har: x.har, rk: i + 1}]));
+}
 function haramRank(w, me, season){
   let L;
   if (season) L = standAt(W.at(-1), false).map(s => ({team: s.team, har: s.pdiff}));
@@ -1742,8 +1768,9 @@ function haramMine(w, me, R){
   const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank]));
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
   const opps = teams.filter(t => t !== me).sort(hSort === 'res' ? byRes : (x,y) => rk[x] - rk[y]);
+  const HO = haramOf(w, SEA), hf = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + n1(x), hc = x => x > 0.2 ? 'up' : x < -0.2 ? 'dn' : '';
   const sc2 = o => r.vs[o][0] - r.vs[o][1], ci = Object.fromEntries(D.cats.map((c, i) => [c.key, i])), RV = {G: 2, B: 1, M: 0};
-  const valX = (o, k) => k === 'gp' ? gp[o] : k === 'sc' ? sc2(o) : RV[r.vs[o][3][ci[k]]] * 1e6 + D.cats[ci[k]].dir * -byT[o].vals[k];   // category: won first, then by how far
+  const valX = (o, k) => k === 'gp' ? gp[o] : k === 'sc' ? sc2(o) : k === 'har' ? (HO[o] ? HO[o].har : 0) : RV[r.vs[o][3][ci[k]]] * 1e6 + D.cats[ci[k]].dir * -byT[o].vals[k];   // category: won first, then by how far
   const oppsW = [...opps].sort((x, y) => xK === 'rk' ? -xD * (rk[x] - rk[y]) : xK === 'team' ? xD * SN(x).localeCompare(SN(y)) : xD * (valX(x, xK) - valX(y, xK)) || rk[x] - rk[y]);
   const hx = (k, l, cl = '') => `<th class="so${xK===k?' on':''} ${cl}" data-hx="${k}"><span>${l}<i>${xK===k ? (xD<0?'▼':'▲') : ''}</i></span></th>`;
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
@@ -1755,14 +1782,14 @@ function haramMine(w, me, R){
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
   return `<div class="card hero"><div class="hbig w-only"><div class="hl">${SEA ? 'Average weekly score' : 'Average score'} vs all ${N} teams</div><div class="hn">${vsc}</div><div class="hsub">${SN(me)} ${r.gp} GP · others avg ${n1(oGp)} GP</div></div><div class="mr hvs" title="Average score if you played all ${N} teams">
         <span class="mt hme"><b>${SN(me)}</b><small>${SEA ? r.gp + ' GP' : gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
-        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
+        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span>${HO[me] ? `<span class="hmy w-only">Your haram <b class="${hc(HO[me].har)}">${hf(HO[me].har)}</b> · ${HO[me].rk}${['th','st','nd','rd'][HO[me].rk % 10 < 4 && Math.floor(HO[me].rk / 10) !== 1 ? HO[me].rk % 10 : 0]} of ${N + 1}</span>` : ''}</div>
       <div class="hsec">Teams beaten per category <span>of ${N}${SEA ? ' · weekly avg' : ''}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined${SEA ? ' sea' : ''}">${head}${list}</div></div>
-    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
+    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}${hx('har', 'Their haram', 'thar')}</tr></thead>
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
         return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="oppf">OPP</span>':''}</td><td class="gp">${gp[o]}</td>
-          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
+          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td><td class="thar ${HO[o] ? hc(HO[o].har) : ''}">${HO[o] ? hf(HO[o].har) : '–'}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
 
