@@ -22,15 +22,14 @@ _Son maç günü: 2026-10-25_
 - Board'dan çıkanlar: PJ Washington, Zaccharie Risacher, Naji Marshall, Jaxon Hayes
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Jaylin Williams, Alex Caruso, Jalen Williams
-- 🆕 **Jalen Suggs** (ORL, Young Bloods) Out: Suggs has been diagnosed with a mild bone bruise in his right knee and will be re-evaluated in two weeks, Shams Charania of ESPN reports. → dakika açılabilir: Jase Richardson, Jevon Carter
-- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace (shoulder) is out for Monday's game versus the Suns.
-- 🆕 **Andrew Nembhard** (IND, Young Bloods) Day-To-Day: Nembhard (neck) is questionable for Monday's game against the Bucks. → dakika açılabilir: Ben Sheppard, Quenton Jackson
+- 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren (knee) is out for Monday's game versus the Suns. → dakika açılabilir: Jaylin Williams, Aday Mara, Jalen Williams
 - 🆕 **Aaron Nesmith** (IND, skynet) Day-To-Day: Nesmith (hamstring) is probable for Monday's game against the Bucks.
+- 🆕 **Andrew Nembhard** (IND, Young Bloods) Day-To-Day: Nembhard (neck) is questionable for Monday's game against the Bucks. → dakika açılabilir: Quenton Jackson, Ben Sheppard
+- 🆕 **Jalen Suggs** (ORL, Young Bloods) Out: Suggs has been diagnosed with a mild bone bruise in his right knee and will be re-evaluated in two weeks, Shams Charania of ESPN reports. → dakika açılabilir: Jevon Carter, Jase Richardson
+- 🆕 **Cason Wallace** (OKC, Adi) Out: Wallace has been diagnosed with a torn labrum in his left shoulder and will require surgery, Shams Charania of ESPN reports.
 - 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Out: Zubac (ankle) is out for Monday's game against the Bucks.
-- 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Hannes Steinbach, Ryan Kalkbrenner, Tidjane Salaun
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
-- 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Jaylin Williams, Alex Caruso
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Ja'Kobe Walter, Jamison Battle, Allen Graves
+- 🆕 **Jalen Williams** (OKC, FA) Out: Williams has been diagnosed with a dislocated left ankle and fractured fibula, which will require surgery, Shams Charania of ESPN reports. → dakika açılabilir: Jaylin Williams, Alex Caruso
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward, Zach Edey
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -74,7 +73,7 @@ _Son maç günü: 2026-10-25_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- H2 önerilen ilk 10: Chet Holmgren 3, Kel'el Ware 3, Keon Ellis 3, Lauri Markkanen 3, Grayson Allen 4, Brook Lopez 3, Norman Powell 3, Obi Toppin 4, Austin Reaves 4, Karl-Anthony Towns 3 · yedek: Tyler Herro 3, Andrew Wiggins 3
+- H2 önerilen ilk 10: Lauri Markkanen 3, Obi Toppin 4, Kel'el Ware 3, Brook Lopez 3, Chet Holmgren 3, Grayson Allen 4, Austin Reaves 4, Keon Ellis 3, Karl-Anthony Towns 3, Norman Powell 3 · yedek: Tyler Herro 3, Andrew Wiggins 3
 - Roosters'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli BLK, TO · geride REB, STL, FG% · punt: AST (17%)
 - En yakın alternatif: Tyler Herro ↔ Grayson Allen (TO +3%)
 
