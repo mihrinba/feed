@@ -3,7 +3,7 @@ _Son maç günü: 2026-10-25_
 
 ## 1. Karar
 - **AL: Jaxson Hayes (UTA) al, Andrew Wiggins bırak** — teklif $6
-  - Neden dikkat çekti: diğer liglerde hızla ekleniyor (+%6, %22 sahipli) — nedeni veride yok, habere bak; Dan: 1 burger, Nurkic yerine
+  - Neden dikkat çekti: diğer liglerde hızla ekleniyor (+%5, %23 sahipli) — nedeni veride yok, habere bak; Dan: 1 burger, Nurkic yerine
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: FG%, blok, ribaund; kaybettirdiği: üçlük, FT%. Ufuk: belirsiz (tek sinyal; kalıcılığı belli değil).
   - Jaxson Hayes: son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 24dk 7.7p 3.7r FG %36
 - Bırakma sırası (en zayıftan): Andrew Wiggins, Kel'el Ware, Keon Ellis
@@ -19,16 +19,16 @@ _Son maç günü: 2026-10-25_
 - 🆕 **Ajay Mitchell** — 1 Burger 🍔 (J-Dub, Cason yerine) · sahibi: TheHouseNegroCollective · karar: ligimizde sahipli · son 3 maç: 25dk 11.3p 3.7r 2.7s FG %45
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Day-To-Day: Head coach Rick Carlisle said that X-rays on Zubac's sprained left ankle came back negative, but he's got some swelling and is unlikely to play Monday in Milwau
 - 🆕 **Cason Wallace** (OKC, Adi) Day-To-Day: Wallace (shoulder) will not return to Sunday's game against the Clippers, Rylan Stiles of SI.com  reports.
 - 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jase Richardson, Jevon Carter
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Allen Graves, Jamal Shead, Jamison Battle
+- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Day-To-Day: Head coach Rick Carlisle said that X-rays on Zubac's sprained left ankle came back negative, but he's got some swelling and is unlikely to play Monday in Milwau
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Jamison Battle, Jamal Shead, Ja'Kobe Walter
 - 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Jaylin Williams
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Jaxson Hayes (UTA) → AL (hamlede)** (belirsiz)
-  - Neden radarda: diğer liglerde hızla ekleniyor (+%6, %22 sahipli) — nedeni veride yok, habere bak; Dan: 1 burger, Nurkic yerine
+  - Neden radarda: diğer liglerde hızla ekleniyor (+%5, %23 sahipli) — nedeni veride yok, habere bak; Dan: 1 burger, Nurkic yerine
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, blok, ribaund; kaybettirdiği: üçlük, FT%. Ufuk: belirsiz (tek sinyal; kalıcılığı belli değil).
   - son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gelecek hafta 4 maç
 - **Josh Minott (BKN) → BEKLE** (belirsiz)
@@ -52,11 +52,11 @@ _Son maç günü: 2026-10-25_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 2 maç: 13dk 7.0p 2.0r 1.5b 1.0 3PM · gelecek hafta 3 maç
 - **Dean Wade (PHI) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta Dominick Barlow, Joel Embiid, VJ Edgecombe oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları Dominick Barlow, Joel Embiid, VJ Edgecombe yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta Joel Embiid, Dominick Barlow, VJ Edgecombe oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Joel Embiid, Dominick Barlow, VJ Edgecombe yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · gelecek hafta 4 maç
 - **Jaylen Wells (MEM) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 33dk (beklenen ~26); normalinin çok üstünde üretti (FG%, top çalma); diğer liglerde hızla ekleniyor (+%7, %16 sahipli) — nedeni veride yok, habere bak — o maçta Zach Edey oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 33dk (beklenen ~26); normalinin çok üstünde üretti (FG%, top çalma); diğer liglerde hızla ekleniyor (+%8, %16 sahipli) — nedeni veride yok, habere bak — o maçta Zach Edey oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: dakikaları Zach Edey yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç
 
@@ -66,7 +66,7 @@ _Son maç günü: 2026-10-25_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- H2 önerilen ilk 10: Karl-Anthony Towns 3, Lauri Markkanen 3, Obi Toppin 4, Norman Powell 3, Austin Reaves 4, Kel'el Ware 3, Grayson Allen 4, Keon Ellis 3, Chet Holmgren 3, Brook Lopez 3 · yedek: Andrew Wiggins 3, Tyler Herro 3
+- H2 önerilen ilk 10: Brook Lopez 3, Grayson Allen 4, Karl-Anthony Towns 3, Austin Reaves 4, Kel'el Ware 3, Keon Ellis 3, Obi Toppin 4, Norman Powell 3, Chet Holmgren 3, Lauri Markkanen 3 · yedek: Tyler Herro 3, Andrew Wiggins 3
 - Roosters'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli BLK, TO · geride REB, STL, FG% · punt: AST (17%)
 - En yakın alternatif: Tyler Herro ↔ Grayson Allen (TO +3%)
 
