@@ -1154,7 +1154,32 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .mx th{padding-top:14px !important;padding-bottom:10px !important;font-size:10.5px !important} .mx th.so.on{color:var(--ink)}
   .mx td.scr{font-size:19px !important}
   .mx thead th:last-child{text-align:center !important}
-  body.xw .hin,body.xw .wrap,body.xw footer{max-width:1680px}
+  /* Haram (wide): colour-only grid like the phone; calmer left panel */
+  .mx td.v span{height:30px;padding:0 !important;border-radius:6px} .mx td.v{padding:3px 3px !important}
+  .mx tr.rG td,.mx tr.rM td{background:transparent !important} .mx tbody tr:hover td{background:var(--soft) !important}
+  .mx tbody td:first-child{font-weight:600 !important} .mx td.scr{font-weight:600 !important;font-size:18px !important}
+  .hw .hero .bar .n{font-size:15px !important;font-weight:600 !important;color:var(--ink) !important;left:10px !important}
+  .hw .hero .bar .k{font:600 11px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.04em}
+  .hw .hero .bar .sv{font:500 13px Inter,sans-serif !important;color:var(--muted) !important}
+  .hw .hero .bar .t{height:26px !important;border-radius:6px !important;background:var(--soft) !important}
+  .hw .hero .bar .f{opacity:.55 !important}
+  .hw .hero .bars{gap:9px !important}
+  .hw .hero .hsec{font-weight:700 !important;color:var(--muted) !important}
+  /* Matchups (wide): quieter type, soft winner tint, symmetric header */
+  .wph{padding:18px 24px 12px !important} .wph .mt b{font-size:17px !important;font-weight:700} .wph .mt small{font-size:11.5px}
+  .wph .ms{font-size:40px !important;font-weight:500 !important} .wph .ms b{font-weight:500 !important}
+  .wcat{margin:0 0 4px !important} .wcat th{font:700 10px Inter,sans-serif !important;letter-spacing:.06em;color:var(--muted)}
+  .wcat td.tn{font-size:12px !important;font-weight:600 !important;color:var(--muted);padding-left:24px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wcat td{font-size:13px !important;font-weight:500 !important;color:var(--ink)}
+  .wcat td span{padding:6px 2px !important;border-radius:6px}
+  .wcat td.G span{background:color-mix(in srgb,var(--gs) 22%,var(--card)) !important;color:var(--g) !important;font-weight:700 !important}
+  .wcat td.M span{background:color-mix(in srgb,var(--ms) 20%,var(--card)) !important;color:var(--m) !important;font-weight:700 !important}
+  .wcat td.W span{background:var(--soft) !important;font-weight:700 !important}
+  .wcat td.B span{background:transparent !important;color:var(--muted) !important}
+  .wpane .ptb td{font-weight:500 !important} .wpane .ptb td.n b{font-weight:600 !important;font-size:12.5px !important}
+  .wpane .ptb thead th{font:700 9.5px Inter,sans-serif !important;letter-spacing:.05em;color:var(--muted)}
+  .wl .mt b{font-size:14.5px !important;font-weight:600 !important} .wl .ms{font-weight:500 !important}
+  .hin,.wrap,footer{max-width:1600px !important}
   .wm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
   .wp{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 !important}
   .wp .md.pl{min-width:0} .wp .md.pl+.md.pl{border-left:1px solid var(--line);margin-top:0 !important}
@@ -1606,7 +1631,8 @@ function haramMine(w, me){
   const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank]));
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
   const opps = teams.filter(t => t !== me).sort(hSort === 'res' ? byRes : (x,y) => rk[x] - rk[y]);
-  const sc2 = o => r.vs[o][0] - r.vs[o][1], valX = (o, k) => k === 'gp' ? gp[o] : k === 'sc' ? sc2(o) : byT[o].vals[k];
+  const sc2 = o => r.vs[o][0] - r.vs[o][1], ci = Object.fromEntries(D.cats.map((c, i) => [c.key, i])), RV = {G: 2, B: 1, M: 0};
+  const valX = (o, k) => k === 'gp' ? gp[o] : k === 'sc' ? sc2(o) : RV[r.vs[o][3][ci[k]]] * 1e6 + D.cats[ci[k]].dir * -byT[o].vals[k];   // category: won first, then by how far
   const oppsW = [...opps].sort((x, y) => xK === 'rk' ? -xD * (rk[x] - rk[y]) : xK === 'team' ? xD * SN(x).localeCompare(SN(y)) : xD * (valX(x, xK) - valX(y, xK)) || rk[x] - rk[y]);
   const hx = (k, l, cl = '') => `<th class="so${xK===k?' on':''} ${cl}" data-hx="${k}"><span>${l}<i>${xK===k ? (xD<0?'▼':'▲') : ''}</i></span></th>`;
   const hb = (k,l) => `<b class="hs${hSort===k?' on':''}" data-hs="${k}">${l}${hSort===k?' ▾':''}</b>`;
@@ -1622,10 +1648,10 @@ function haramMine(w, me){
       <div class="hsec">Teams beaten per category <span>of ${N}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Opponent')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
-      <tbody><tr class="mine"><td>${SN(me)}</td><td class="gp">${r.gp}</td>${D.cats.map(c => `<td class="v"><span>${fv(c.key, r.vals[c.key])}</span></td>`).join('')}<td class="scr"></td></tr>
+      <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
         return `<tr class="r${k}${o===ro?' real':''}"><td>${o===ro?'<small>OPPONENT</small>':''}<i class="hrk">${rk[o]}</i>${SN(o)}</td><td class="gp">${gp[o]}</td>
-          ${D.cats.map((c,i) => `<td class="v"><span class="${v[3][i]}">${fv(c.key, ov[c.key])}</span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
+          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
 
@@ -1710,7 +1736,7 @@ function zScores(pool, w, season){
     if (nb) { [m, sd] = nb[c.key]; }
     else { m = v.reduce((a, b) => a + b, 0) / (v.length || 1); sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1; }
     pool.forEach((r, i) => { (r.z = r.z || {})[c.key] = (v[i] - m) / sd; }); });
-  pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + r.z[c.key], 0));
+  pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + r.z[c.key], 0) / D.cats.length);      // average z over the 9 categories (like Basketball Monster's Value)
   return nb ? nb.n : 0;
 }
 function playerView(w, me, season){
@@ -1730,14 +1756,14 @@ function playerView(w, me, season){
     return a < 4 ? '' : `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))`; };
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
-  const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Z','zt')}</tr>`;
+  const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.rk}</td>
     <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
-    <td class="zt ${r.zt > 0.05 ? 'up' : r.zt < -0.05 ? 'dn' : ''}">${ZF(r.zt)}</td></tr>`).join('');
+    <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const sw1 = [['tot','Totals'],['pg','Per game']].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z','Z-scores']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs ${nAll ? nAll + ' NBA players (15+ min)' : 'rostered players'} · FG% / FT% weighted by attempts</span></div>
+  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs ${nAll ? nAll + ' NBA players (15+ min)' : 'rostered players'} · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 
