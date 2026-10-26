@@ -36,7 +36,7 @@ def faces():
 
 CSS = """
 *{box-sizing:border-box;white-space:nowrap} html{width:1080px;overflow:hidden}
-body{margin:0;width:1080px;background:#f2f0eb;color:#15171d;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+body{margin:0;width:1080px;background:#eceff5;color:#15171d;font-family:Inter,sans-serif;position:relative;overflow:hidden}
 .hd{background:#1b2740;color:#fff;padding:52px 60px 46px;position:relative}
 .top{display:flex;align-items:center;gap:24px}
 .logo{width:88px;height:88px;border-radius:50%;background:#ff6a2b;display:grid;place-items:center;flex:0 0 auto}
@@ -47,9 +47,9 @@ body{margin:0;width:1080px;background:#f2f0eb;color:#15171d;font-family:Inter,sa
 .wrap{padding:44px 60px 52px}
 h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#7a7f8a;margin:0 0 14px 4px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;align-items:stretch}
-.mus{background:#e9eff9;border-radius:24px;padding:6px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.mus{background:#ffffff;border-radius:24px;padding:6px 24px;display:flex;flex-direction:column;justify-content:space-between}
 .mu{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;flex:1;padding:8px 0}
-.mu+.mu{border-top:1px solid #d3dcec}
+.mu+.mu{border-top:1px solid #e6eaf2}
 .mu .t{font-size:25px;font-weight:600;color:#7a7f8a;overflow:hidden;text-overflow:ellipsis;line-height:1.1} .mu .t.w{color:#15171d;font-weight:800} .mu .r{text-align:right}
 .mu .t small{display:block;font-size:15px;font-weight:600;color:#9aa0ab;margin-top:3px}
 .mu .s{font-family:Oswald;font-size:42px;font-weight:600;display:flex;align-items:center;gap:8px;line-height:1}
@@ -59,25 +59,26 @@ h3{font-family:Inter;font-weight:800;font-size:20px;letter-spacing:.16em;color:#
 .hl{display:flex;flex-direction:column}
 .hl .sp{flex:1}
 .r2{margin-top:14px;padding-top:12px;border-top:1px solid rgba(21,23,29,.12);display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:19px;font-weight:600;color:#7a7f8a}
-.hl.best .r2{border-top-color:rgba(255,255,255,.2);color:#aab4c8}
-.r2 em{font-style:normal;color:#4d5360;font-weight:700;overflow:hidden;text-overflow:ellipsis} .hl.best .r2 em{color:#d3dae8}
+
+.r2 em{font-style:normal;color:#4d5360;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .r2 b{font-family:Oswald;font-size:26px;font-weight:600}
-.hl{border-radius:22px;padding:24px 26px 20px;background:#e9eff9;min-width:0}
-.hl.best{background:#1b2740;color:#fff}
-.hk{font-size:18px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} .hl.best .hk{color:#aab4c8}
+.hl{border-radius:22px;padding:24px 26px 20px;background:#ffffff;min-width:0}
+.hl.best{}
+.hk{font-size:18px;font-weight:800;letter-spacing:.1em;color:#7a7f8a} 
 .hn{font-family:Oswald;font-size:44px;font-weight:700;margin-top:10px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
-.hb{font-family:Oswald;font-size:84px;font-weight:700;margin-top:4px;line-height:1.05} .hb small{font-family:Inter;font-size:21px;font-weight:700;color:#7a7f8a;margin-left:8px} .hl.best .hb small{color:#aab4c8}
-.hs{font-size:21px;font-weight:500;color:#4d5360;margin-top:10px;white-space:normal;line-height:1.3} .hl.best .hs{color:#d3dae8}
+.hb{font-family:Oswald;font-size:84px;font-weight:700;margin-top:4px;line-height:1.05} .hb small{font-family:Inter;font-size:21px;font-weight:700;color:#7a7f8a;margin-left:8px}
+.hs{font-size:21px;font-weight:500;color:#4d5360;margin-top:10px;white-space:normal;line-height:1.3}
 .tone-g{color:#1f8a4c} .tone-r{color:#c8432f}
-.ct{background:#e9eff9;border-radius:24px;padding:10px 22px 8px}
-.cr{display:grid;grid-template-columns:62px 1fr 1fr;align-items:center;height:56px;gap:14px}
-.cr+.cr{border-top:1px solid #d3dcec}
-.cr.h{height:44px} .cr.h span{font-size:14px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
-.cr .c{font-family:Oswald;font-size:22px;font-weight:600;letter-spacing:.04em;color:#15171d}
+.ct{background:#ffffff;border-radius:24px;padding:10px 22px 8px}
+.cr{display:grid;grid-template-columns:1fr 58px 1fr;align-items:center;height:56px;gap:14px}
+.cr+.cr{border-top:1px solid #e6eaf2}
+.cr.h{height:44px} .cr.h span:first-child{color:#1f8a4c} .cr.h span:last-child{color:#c8432f;text-align:right}
+.cr.h span{font-size:14px;font-weight:800;letter-spacing:.1em;color:#7a7f8a}
+.cr .c{font-family:Oswald;font-size:22px;font-weight:600;letter-spacing:.04em;color:#15171d;text-align:center}
 .cr .x{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
 .cr .x em{font-style:normal;font-size:19px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .cr .x b{font-family:Oswald;font-size:26px;font-weight:600}
-.cr .g b{color:#1f8a4c} .cr .m b{color:#c8432f} .cr .m em{color:#4d5360;font-weight:600}
+.cr .g b{color:#1f8a4c} .cr .m b{color:#c8432f} .cr .m em{color:#15171d}
 .foot{margin:30px 4px 0;font-size:20px;font-weight:500;color:#7a7f8a;white-space:normal;line-height:1.45}
 .foot b{color:#4d5360;font-weight:700}
 """
@@ -101,11 +102,11 @@ def build(c):
     cats = ""
     if c.get("cats"):
         rows = "".join(
-            f'<div class="cr"><span class="c">{E(k["kategori"])}</span>'
-            f'<span class="x g"><em>{E(k["en_iyi"][0])}</em><b>{E(k["en_iyi"][1])}</b></span>'
-            f'<span class="x m"><em>{E(k["en_kotu"][0])}</em><b>{E(k["en_kotu"][1])}</b></span></div>' for k in c["cats"])
-        cats = (f'<div class="sec"><h3>KATEGORİ LİDERLERİ</h3><div class="ct"><div class="cr h"><span></span>'
-                f'<span>EN İYİ</span><span>EN KÖTÜ</span></div>{rows}</div></div>')
+            f'<div class="cr"><span class="x g"><em>{E(k["en_iyi"][0])}</em><b>{E(k["en_iyi"][1])}</b></span>'
+            f'<span class="c">{E(k["kategori"])}</span>'
+            f'<span class="x m"><b>{E(k["en_kotu"][1])}</b><em>{E(k["en_kotu"][0])}</em></span></div>' for k in c["cats"])
+        cats = (f'<div class="sec"><h3>KATEGORİ LİDERLERİ</h3><div class="ct"><div class="cr h"><span>EN İYİ</span><span></span>'
+                f'<span>EN KÖTÜ</span></div>{rows}</div></div>')
     foot = f'<div class="foot">{c["foot"]}</div>' if c.get("foot") else ""
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{faces()}{CSS}</style></head><body>'
             f'<div class="hd">{"<div class=samp>ÖRNEK VERİ</div>" if c.get("sample") else ""}'
