@@ -27,8 +27,9 @@ def load():
     for path, fb in ((CUR, False), (FALLBACK, True)):
         if os.path.exists(path):
             d = json.load(open(path, encoding="utf-8"))
-            return {"season": d.get("season", ""), "fallback": fb,
-                    "prices": {norm(p["name"]): p["price"] for p in d.get("players", []) if p.get("price") is not None}}
+            pl = [p for p in d.get("players", []) if p.get("price") is not None]
+            return {"season": d.get("season", ""), "fallback": fb, "raw": pl,
+                    "prices": {norm(p["name"]): p["price"] for p in pl}}
     return None
 
 

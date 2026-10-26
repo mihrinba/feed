@@ -83,6 +83,8 @@ def player_lines(weeks):
     out = {}
     _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     rostered = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    dp = draft_prices()
+    rostered |= set((dp or {}).get("prices", {}))          # + every drafted player (draft $ view: busts who were dropped)
     for w in weeks:
         if not w.get("lineups"):
             continue
@@ -104,7 +106,8 @@ def player_lines(weeks):
     return out
 
 def draft_prices():
-    """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği). Sadece kadrodaki oyuncular."""
+    """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği).
+    prices: oyuncu → ödenen $ (kadroda olan kadro yazımıyla, bırakılan box score yazımıyla); by: oyuncu → draft eden takım (lig adıyla)."""
     sys.path.insert(0, os.path.join(ROOT, "collectors")); sys.path.insert(0, os.path.join(ROOT, "lib"))
     import draft
     from core import norm
@@ -113,7 +116,17 @@ def draft_prices():
         return None
     r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     names = {n for pl in r["teams"].values() for n in pl} | {n for pl in (r.get("il") or {}).values() for n in pl}
-    return {"season": d["season"], "fallback": d["fallback"], "prices": {n: d["prices"][norm(n)] for n in sorted(names) if norm(n) in d["prices"]},
+    spell = {norm(n): n for n in {b["name"] for b in _box()}}          # box score spelling for players not on a roster now
+    spell.update({norm(n): n for n in names})                          # roster spelling wins
+    alias = {"game time": "Game Time Decision", "thnc": "TheHouseNegroCollective", "wonderkid": "Wonderkid"}
+    teams = {norm(t): t for t in r["teams"]}
+    src = d.get("raw") or []
+    by = {}
+    for p in src:
+        t = p.get("team") or ""
+        by[spell.get(norm(p["name"]), p["name"])] = alias.get(t.lower(), teams.get(norm(t), t))
+    prices = {spell.get(k, k): v for k, v in d["prices"].items()}
+    return {"season": d["season"], "fallback": d["fallback"], "prices": prices, "by": by,
             "curve": sorted(d["prices"].values(), reverse=True), "spent": sum(d["prices"].values())}   # every sale, priciest first
 
 

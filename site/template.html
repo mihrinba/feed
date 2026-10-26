@@ -1555,6 +1555,51 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .mwrh{display:none !important}
 }
 @media (min-width:1080px){ .tn2>.psw{margin-left:auto !important} .tn2{width:100%} .mwi .sc .n{font-size:26px !important} .mwi b{font-size:15px !important} }
+/* ---- Draft & Waiver page ---- */
+.vpage{padding:6px 0 14px}
+.vpage .ucs{padding:10px 14px 4px}
+.vsec{padding:10px 14px 0}
+.vh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:14px 2px 8px;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.vh span{font:500 11.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)}
+.vh .vm{margin-left:auto}
+.vls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 14px 0}
+.vl{background:var(--soft);border-radius:12px;padding:0 12px 8px}
+.vl .vh{padding:12px 0 6px}
+.vr{display:flex;align-items:center;gap:8px;height:42px;border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.vr .n{flex:1;min-width:0} .vr .n b{display:block;font:600 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr .n small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr .v em{font:600 16px Oswald,sans-serif;font-style:normal} .vr em.up,.vt em.up{color:var(--g)} .vr em.dn,.vt em.dn{color:var(--m)}
+.vr.me .n b{text-decoration:underline;text-decoration-color:var(--you);text-underline-offset:3px}
+.vt{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.vt col.c1{width:32px} .vt col.c2{width:18%}
+.vt th{font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.vt td{font:500 13.5px Inter,sans-serif;text-align:center;padding:0 6px;height:44px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt .l{text-align:left} .vt td.t{font-weight:700} .vt td.t small{display:block;font:500 10.5px Inter,sans-serif;color:var(--muted)}
+.vt td.pf{font:600 17px Oswald,sans-serif} .vt td.pf.up{color:var(--g)} .vt td.pf.dn{color:var(--m)}
+.vt .pk b{font-weight:600} .vt .pk em{font:600 14px Oswald,sans-serif;font-style:normal}
+.vt tr.me td{background:var(--mew)} .vt tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you)}
+.vpage .lgt.pl3{margin-top:2px}
+@media (max-width:699px){ .vls{grid-template-columns:1fr;gap:10px;padding:4px 8px 0} .vsec{padding:8px 8px 0} .vt .xh{display:none} .vt col.c2{width:40%} .vpage .ucs{padding:8px 8px 2px} .vh span{display:block;width:100%} .ntabs button{font-size:9.5px !important} .ntabs .tic{width:20px;height:20px} }
+/* ---- Matchups (wide) v4: categories on top (left value | right value), then the score as the divider, then both rosters ---- */
+@media (min-width:1080px){
+  .mwk{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:18px 24px 14px}
+  .mwk .ct{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .mwk .cl{font:800 10px Inter,sans-serif;letter-spacing:.08em;color:var(--muted);text-align:center}
+  .mwk .cp{display:grid;grid-template-columns:1fr 1fr;border-radius:9px;overflow:hidden;background:var(--soft);height:clamp(30px,4.2vh,38px)}
+  .mwk .cv{display:grid;place-items:center;font:500 13.5px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);min-width:0}
+  .mwk .cv+.cv{border-left:1px solid var(--card)}
+  .mwk .cv.g{background:color-mix(in srgb,var(--gs) 26%,var(--card));color:var(--g);font-weight:700}
+  .mwk .cv.r{background:color-mix(in srgb,var(--ms) 24%,var(--card));color:var(--m);font-weight:700}
+  .mwk .cv.w{background:color-mix(in srgb,var(--ink) 10%,var(--card));font-weight:700}
+  .mwk .cv.tie{color:var(--muted)}
+  .mwh{border-radius:0 !important;background:var(--soft) !important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 28px !important}
+  .mwh .mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .mwh .psw{transform:scale(.92)}
+  .mwt{gap:40px !important} .mwt>div{position:relative}
+  .mwt>div+div::before{content:"";position:absolute;left:-20px;top:8px;bottom:0;border-left:1px solid var(--line)}
+  .wt thead th{padding-top:12px !important}
+  .wt tbody td{height:clamp(26px, calc((100vh - 470px) / 11), 44px) !important}
+}
 </style>
 </head>
 <body>
@@ -1592,7 +1637,7 @@ const W = D.weeks, cur = W.at(-1);
 const CUR = W.find(w => !w.final) || null;                 // süren hafta (varsa)
 let sel_ = cur ? cur.week : null;
 let mode = st.get('mode') === 'season' ? 'season' : 'week';
-const TABK = ['mu','table','stat','haram','pl'];
+const TABK = ['mu','table','stat','haram','pl','val'];
 let tab = TABK.includes(st.get('tab')) ? st.get('tab') : 'mu';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'table', sstat: 'stat', spl: 'pl'})[st.get('stab')] || 'table';   // old Week/Season layout
 st.set('v2', '1');
@@ -2067,43 +2112,68 @@ function haramMine(w, me, R){
 }
 
 
-// ---- Players · $: what each player's production would have cost in our auction vs what was paid ----
-function dollarView(w, me, season){
-  const pool = playerPool(w, season); zScores(pool, w, season);
+// ---- Draft & Waiver: what each player's production would cost in our auction vs what was paid ----
+let vK = 'av', vD = -1;
+function valuePool(w, season){
+  const info = new Map(), dr = D.draft || {};
+  Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
+  Object.keys(dr.prices || {}).forEach(n => { if (!info.has(n)) info.set(n, {owner: '', nba: (D.nbaTeam || {})[n] || ''}); });   // drafted, dropped since
+  const weeks = season ? W.filter(x => x.week <= w.week) : [w], out = [];
+  info.forEach((i, name) => { const t = {...zero(), gp: 0};
+    weeks.forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
+    const drafted = (dr.prices || {})[name] != null;
+    if (t.gp > 0 || drafted) out.push({name, owner: i.owner, nba: i.nba, t}); });
+  return out;
+}
+function valueView(w, me, season){
+  const pool = valuePool(w, season); zScores(pool, w, season);
   const N = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], nb = N && N.tot, zs = (nb && nb.zs) || [];
-  const dr = D.draft || {}, dp = dr.prices || {}, curve = dr.curve || [], spent = dr.spent || 0;
+  const dr = D.draft || {}, dp = dr.prices || {}, by = dr.by || {}, curve = dr.curve || [], spent = dr.spent || 0;
+  if (!curve.length) return '<div class="card empty">No draft results loaded.</div>';
   const zr = zs.length ? zs[zs.length - 1] : 0, above = zs.reduce((n, z) => n + Math.max(0, z - zr), 0) || 1;
   pool.forEach(r => { const z = r.zt * D.cats.length, rk = 1 + zs.filter(x => x > z).length;
-    r.zrk = rk; r.cv = rk <= curve.length ? curve[rk - 1] : 0; r.vo = z > zr ? spent * (z - zr) / above : 0; r.av = (r.cv + r.vo) / 2;
-    r.paid = dp[r.name] == null ? null : dp[r.name]; r.df = r.av - (r.paid || 0); });
-  const KK = ['name', 'gp', 'paid', 'cv', 'vo', 'av', 'df'];
-  if (!KK.includes(pK)) { pK = 'av'; pD = -1; }
-  const val = (r, k) => k === 'paid' ? (r.paid == null ? -1 : r.paid) : k === 'gp' ? r.t.gp : r[k];
-  let rows = [...pool].sort((a, b) => pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.av - a.av);
-  rows.forEach((r, i) => r.rk = i + 1);
+    r.cv = rk <= curve.length ? curve[rk - 1] : 0; r.vo = z > zr ? spent * (z - zr) / above : 0; r.av = (r.cv + r.vo) / 2;
+    r.paid = dp[r.name] == null ? null : dp[r.name]; r.by = by[r.name] || ''; r.df = r.av - (r.paid || 0); });
   [...pool].sort((a, b) => b.av - a.av).forEach((r, i) => r.wrk = i + 1);
+  const $ = x => '$' + Math.round(Math.abs(x)), pm = x => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + $(x);
+  const cl = x => x >= 0.5 ? 'up' : x <= -0.5 ? 'dn' : '';
+  const TX = D.tx || {}, md = d => { const [, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd; };
+  const txTxt = r => { const t = TX[r.name]; return t ? `${t.faab ? '$' + t.faab + ' FAAB' : 'free agent'}${t.date ? ' · ' + md(t.date) : ''}` : 'waiver pickup'; };
+  const drafted = pool.filter(r => r.paid != null), waiver = pool.filter(r => r.paid == null && r.owner);
+  const best = (a, f) => a.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
+  const top = best(pool.filter(r => r.owner || r.paid != null), r => r.av), steal = best(drafted, r => r.df), wv = best(waiver, r => r.av), bust = best(drafted, r => -r.df);
+  const card = (t, r, big, sub, c = '') => r ? `<div class="uc ${c}"><span class="ut">${t}</span><b>${esc(pshort(r.name))}</b><span class="ub">${big}</span><small>${sub}</small></div>` : '';
+  const own = r => r.owner ? SN(r.owner) : 'free agent';
+  const cards = `<div class="ucs">${card('Most valuable', top, top ? $(top.av) : '', top ? `${own(top)} · ${top.paid == null ? 'waiver' : 'paid ' + $(top.paid)}` : '')}${card('Best draft pick', steal, steal ? pm(steal.df) : '', steal ? `${SN(steal.by)} · paid ${$(steal.paid)}, worth ${$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $(wv.av) : '', wv ? `${SN(wv.owner)} · ${txTxt(wv)}` : '', 'pos')}${card('Biggest bust', bust, bust ? pm(bust.df) : '', bust ? `${SN(bust.by)} · paid ${$(bust.paid)}, worth ${$(bust.av)}` : '', 'neg')}</div>`;
+  // team report: each team's draft (whoever holds the players now) + its waiver pickups
+  const TR = teams.map(t => { const d = drafted.filter(r => r.by === t), wa = waiver.filter(r => r.owner === t);
+    const sp = d.reduce((n, r) => n + r.paid, 0), wo = d.reduce((n, r) => n + r.av, 0), ww = wa.reduce((n, r) => n + r.av, 0);
+    return {t, n: d.length, sp, wo, pr: wo - sp, b: best(d, r => r.df), x: best(d, r => -r.df), ww, wb: best(wa, r => r.av)}; }).sort((a, b) => b.pr - a.pr);
+  const pk = r => r ? `<span class="pk"><b>${esc(pshort(r.name))}</b> <em class="${cl(r.df)}">${pm(r.df)}</em></span>` : '–';
+  const report = `<div class="vsec"><div class="vh">Draft report <span>each team's 2026 draft: what its picks are worth now vs what it paid · sorted by profit</span></div>
+    <table class="vt"><colgroup><col class="c1"><col class="c2"><col><col class="xh"><col><col class="xh"><col class="xh"><col class="xh"></colgroup>
+    <thead><tr><th>#</th><th class="l">Team</th><th>Spent</th><th class="xh">Worth</th><th>Profit</th><th class="l xh">Best pick</th><th class="l xh">Worst pick</th><th class="l xh">Best waiver add</th></tr></thead><tbody>
+    ${TR.map((x, i) => `<tr class="${x.t === me ? 'me' : ''}"><td class="mu">${i + 1}</td><td class="l t">${SN(x.t)}<small>${x.n} picks</small></td><td>${$(x.sp)}</td><td class="xh">${$(x.wo)}</td><td class="pf ${cl(x.pr)}">${pm(x.pr)}</td><td class="l xh">${pk(x.b)}</td><td class="l xh">${pk(x.x)}</td><td class="l xh">${x.wb ? `<span class="pk"><b>${esc(pshort(x.wb.name))}</b> <em>${$(x.wb.av)}</em></span>` : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+  const li = (r, v, sub) => `<div class="vr${r.owner === me ? ' me' : ''}"><span class="n"><b>${esc(pshort(r.name))}</b><small>${sub}</small></span><span class="v">${v}</span></div>`;
+  const steals = [...drafted].sort((a, b) => b.df - a.df).slice(0, 8), busts = [...drafted].sort((a, b) => a.df - b.df).slice(0, 8), gems = [...waiver].sort((a, b) => b.av - a.av).slice(0, 8);
+  const lists = `<div class="vls"><div class="vl"><div class="vh">Steals <span>worth − paid</span></div>${steals.map(r => li(r, `<em class="up">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}`)).join('')}</div>
+    <div class="vl"><div class="vh">Busts <span>worth − paid</span></div>${busts.map(r => li(r, `<em class="dn">${pm(r.df)}</em>`, `${SN(r.by)} · ${$(r.paid)} → ${$(r.av)}${r.owner && r.owner !== r.by ? ' · now ' + SN(r.owner) : !r.owner ? ' · dropped' : ''}`)).join('')}</div>
+    <div class="vl"><div class="vh">Waiver gems <span>worth</span></div>${gems.map(r => li(r, `<em class="up">${$(r.av)}</em>`, `${SN(r.owner)} · ${txTxt(r)}`)).join('')}</div></div>`;
+  // full table
+  const KK = ['name', 'gp', 'paid', 'cv', 'vo', 'av', 'df'];
+  if (!KK.includes(vK)) { vK = 'av'; vD = -1; }
+  const val = (r, k) => k === 'paid' ? (r.paid == null ? -1 : r.paid) : k === 'gp' ? r.t.gp : r[k];
+  let rows = pool.filter(r => r.owner || r.paid != null).sort((a, b) => vK === 'name' ? vD * a.name.localeCompare(b.name) : vD * (val(a, vK) - val(b, vK)) || b.av - a.av);
   if (pMine) rows = rows.filter(r => r.owner === me);
-  const best = (arr, f) => arr.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
-  const P = pMine ? pool.filter(r => r.owner === me) : pool;
-  const top = best(P, r => r.av), steal = best(P.filter(r => r.paid != null), r => r.df), wv = best(P.filter(r => r.paid == null), r => r.av), bust = best(P.filter(r => r.paid != null), r => -r.df);
-  const TX = D.tx || {}, md = d => { const [y, m, dd] = d.split('-').map(Number); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + dd; };
-  const txTxt = r => { const t = TX[r.name]; return `${SN(r.owner)}${t ? ` · ${t.faab ? '$' + t.faab + ' FAAB' : 'free agent'}${t.date ? ' · ' + md(t.date) : ''}` : ''}`; };
-  const card = (t, r, big, sub, cl = '') => r ? `<div class="uc ${cl}"><span class="ut">${t}</span><b>${esc(pshort(r.name))}</b><span class="ub">${big}</span><small>${sub}</small></div>` : '';
-  const $$ = x => '$' + Math.round(x);
-  const cards = `<div class="ucs">${card('Most valuable', top, top ? $$(top.av) : '', top ? `${SN(top.owner)} · paid ${top.paid == null ? 'nothing (waiver)' : $$(top.paid)}` : '')}${card('Best value', steal, steal ? '+' + $$(steal.df) : '', steal ? `${SN(steal.owner)} · paid ${$$(steal.paid)}, worth ${$$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $$(wv.av) : '', wv ? txTxt(wv) : '', 'pos')}${card('Biggest bust', bust, bust ? '−' + $$(-bust.df) : '', bust ? `${SN(bust.owner)} · paid ${$$(bust.paid)}, worth ${$$(bust.av)}` : '', 'neg')}</div>`;
-  const $f = x => '$' + Math.round(x), sg = x => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + '$' + Math.abs(Math.round(x));
-  const th = (k, l, cl = '') => `<th class="so${pK === k ? ' on' : ''} ${cl}" data-pk="${k}"><span>${l}<i>${pK === k ? (pD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
+  const th = (k, l, c = '') => `<th class="so${vK === k ? ' on' : ''} ${c}" data-vk="${k}"><span>${l}<i>${vK === k ? (vD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
   const body = rows.map(r => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.wrk}</td>
-    <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu xh">${r.t.gp}</td>
-    <td class="pd">${r.paid == null ? `<span class="wv">${(D.tx || {})[r.name] && D.tx[r.name].faab ? 'FAAB $' + D.tx[r.name].faab : 'waiver'}</span>` : $f(r.paid)}</td><td class="xh mu">${$f(r.cv)}</td><td class="xh mu">${$f(r.vo)}</td>
-    <td class="ea">${$f(r.av)}</td><td class="dd ${r.df >= 0.5 ? 'up' : r.df <= -0.5 ? 'dn' : ''}">${sg(r.df)}</td></tr>`).join('');
-  const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;
-  const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button aria-pressed="${k==='tot'}" disabled title="$ is always from totals: games played count">${l}</button>`).join('');
-  const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')],['usd','$']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${k==='usd'}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm dis">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}
-      </div>${cards}<div class="tbar tb2"><span class="pnote" title="Mihri $: what our 2026 draft paid for the player at the same value rank (rank 1 = the priciest sale). Fair $: standard value over replacement: z above the ${zs.length}th player, as a share of the $${spent.toLocaleString('en-US')} spent. Worth: the average of the two.">Mihri $ = what our league paid for this value rank in the 2026 draft · Fair $ = standard value over replacement · Worth = average of the two · Profit = Worth − Paid · # = rank by Worth</span></div>
+    <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${own(r)}</small></td><td class="mu xh">${r.t.gp}</td>
+    <td class="pd">${r.paid == null ? `<span class="wv">waiver</span>` : $(r.paid)}</td><td class="xh mu">${$(r.cv)}</td><td class="xh mu">${$(r.vo)}</td>
+    <td class="ea">${$(r.av)}</td><td class="dd ${cl(r.df)}">${pm(r.df)}</td></tr>`).join('');
+  const all = `<div class="vsec"><div class="vh">All players <span>Mihri $ = what our 2026 draft paid for this value rank · Fair $ = value over replacement, share of the $${spent.toLocaleString('en-US')} spent · Worth = average · Profit = Worth − Paid · # = rank by Worth</span>${me ? `<span class="mini psm vm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}</div>
     <table class="lgt pl3"><colgroup><col class="c-rk"><col class="c-pn"><col class="xh c-gp"><col><col class="xh"><col class="xh"><col><col></colgroup>
       <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Mihri $', 'xh')}${th('vo', 'Fair $', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg vpage">${cards}${lists}${report}${all}</div>`;
 }
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
@@ -2177,16 +2247,16 @@ function muWide(w, me){
   if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A;
     const cat = D.cats.map((c, i) => { const o = A.vs[B.team][3][i], win = o === 'G' ? A : o === 'M' ? B : null;
       const cl = x => !win ? 'tie' : x !== win ? '' : !mine ? 'w' : win === meA ? 'g' : 'r';
-      return `<div class="cc"><span class="cl">${c.short}</span><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></div>`; }).join('');
+      return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span></div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
-    pane = `<div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="sc">${sc(s[0], s[1])}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
-      <div class="mwc"><div class="cn"><span></span><span>${SN(A.team)}</span><span>${SN(B.team)}</span></div>${cat}</div>
-      <div class="mwr"><div class="mwt"><div><div class="tn2"><b>${SN(A.team)}</b><span>players</span></div>${wtable(w, A.team)}</div><div><div class="tn2"><b>${SN(B.team)}</b><span>players</span>${sw}</div>${wtable(w, B.team)}</div></div></div>`; }
+    pane = `<div class="mwk">${cat}</div>
+      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
+      <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
 }
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
-let pBasis = st.get('pbasis') === 'pg' ? 'pg' : 'tot', pShow = ['z','usd'].includes(st.get('pshow')) ? st.get('pshow') : 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
+let pBasis = st.get('pbasis') === 'pg' ? 'pg' : 'tot', pShow = st.get('pshow') === 'z' ? 'z' : 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
@@ -2212,7 +2282,6 @@ function zScores(pool, w, season){
   return nb ? nb.n : 0;
 }
 function playerView(w, me, season){
-  if (pShow === 'usd') return dollarView(w, me, season);
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
   const pool = playerPool(w, season), nAll = zScores(pool, w, season);
   const pg = pBasis === 'pg', zm = pShow === 'z', wide = WIDE.matches;
@@ -2237,7 +2306,7 @@ function playerView(w, me, season){
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
   const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
-  const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')],['usd','$']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
+  const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
   return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
@@ -2298,12 +2367,13 @@ function myRank(){
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
 const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
-const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];
+const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players'],['val','Draft & Waiver','Value']];
 const TIC = {mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   table: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   stat: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   haram: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
-  pl: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+  pl: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  val: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.4 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v1.7M12 16.5v1.7"/>'};
 function strip(){
   const w = curW(), i = W.indexOf(w), sc = scopeOf(), scoped = !['mu','table'].includes(tab);
   const badge = isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
@@ -2332,6 +2402,7 @@ function paint(){
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : statView(w, me, false))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
+    : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
     : sc === 'season' ? haramSeason(me) : haramView(w, me);
   const y = window.scrollY;
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
@@ -2366,6 +2437,8 @@ function bind(){ fitNames();
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pb]').forEach(b => b.onclick = e => { e.stopPropagation(); pBasis = b.dataset.pb; st.set('pbasis', pBasis); paint(); });
+  document.querySelectorAll('th.so[data-vk]').forEach(h => h.onclick = () => { const k = h.dataset.vk;
+    if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-df]').forEach(b => b.onclick = e => { e.stopPropagation(); dF = dF === b.dataset.df ? 'all' : b.dataset.df; st.set('dfil', dF); paint(); });
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; st.set('pmine', pMine ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
