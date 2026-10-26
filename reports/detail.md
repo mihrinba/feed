@@ -32,14 +32,14 @@
 - -0.7 Marcus Sasser (DAL) · son 3 maç: 26dk 11.7p 2.0r 2.7 3PM FG %59 · gelecek hafta 4 maç
 - -0.9 Jordan Goodwin (PHX) · son 2 maç: 21dk 6.0p 3.0r 2.5s 1.0 3PM FG %42 · gelecek hafta 4 maç
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
-- -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~27.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
-- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
+- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
 - -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
 - -1.4 Sam Hauser (BOS) · son 2 maç: 20dk 8.5p 3.0r 2.5 3PM FG %50 · gelecek hafta 4 maç
 - -1.5 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · Dan: 1 burger, Ausar yerine · dün gece ilk 5: 38dk 18.0p 8.0r 1.0b 3.0 3PM FG %55 (maç değeri +2.4)
+- -1.7 Jared McCain (OKC) · son 3 maç: 20dk 9.0p 1.0r 2.3 3PM FG %39 · gelecek hafta 4 maç
 
 ## 2026-10-25 gecesi boştakilerden öne çıkanlar
 - Ja'Kobe Walter (TOR) ilk5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58
