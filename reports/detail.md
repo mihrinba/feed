@@ -37,8 +37,8 @@
 - -1.0 Javonte Green (DET) · son 3 maç: 18dk 8.7p 3.3r 2.0 3PM FG %44 · Ausar Thompson yokken 22dk (normalde 16); Ausar Thompson dönüşü ~27.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~27.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
-- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
+- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 
 ## 2026-10-25 gecesi boştakilerden öne çıkanlar
