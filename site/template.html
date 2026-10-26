@@ -1784,6 +1784,20 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* phones/tablets: Players is always the season, so the season box goes and the filters move up */
 @media (max-width:1079px){ body[data-tab="pl"] #nav .nctl{display:none !important}
   body[data-tab="pl"] #nav{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;min-height:0 !important;height:0 !important;overflow:visible} }
+/* haram board on phones: square cells with the same 3px gap across and down; one header style */
+@media (max-width:699px){
+  #out .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,15px) 32px !important;column-gap:3px !important;align-items:center !important}
+  #out .hero .opp:not(.oh){padding-top:1.5px !important;padding-bottom:1.5px !important;height:18px !important;min-height:0 !important;box-sizing:border-box}
+  #out .hero .opp .c{width:15px !important;height:15px !important;border-radius:3px !important}
+  #out .hero .opp .nm{display:flex !important;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+  #out .hero .opp .nm>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:15px !important}
+  #out .hero .opp .nm small{flex:0 0 22px;text-align:right;font:500 12.5px/15px Oswald,sans-serif !important;color:var(--muted)}
+  #out .hero .opp .sc{text-align:right;font-size:14px !important;line-height:15px !important}
+  #out .hero .opp.oh{padding-top:2px !important;padding-bottom:4px !important}
+  #out .hero .opp.oh .k,#out .hero .opp.oh .nm small,#out .hero .opp.oh .hs,#out .hero .opp.oh .hsr{font:800 8px/12px Inter,sans-serif !important;letter-spacing:.02em !important;text-transform:uppercase;color:var(--muted)}
+  #out .hero .opp.oh .k{text-align:center;width:15px;overflow:visible;white-space:nowrap;display:flex;justify-content:center}
+  #out .hero .opp.oh .hsr{text-align:right} #out .hero .opp.oh .hs.on{color:var(--ink) !important}
+}
 </style>
 </head>
 <body>
