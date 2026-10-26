@@ -2573,10 +2573,11 @@ let sortK = 'rank', sortD = -1;   // standings open in league order
 function standAt(w, weekOnly, rec){
   // rec: show matchup record (and record-based haram); the ranking itself stays by points
   const upto = weekOnly ? [w] : W.filter(x => x.week <= w.week && (x === w || played(x)));
-  const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0, W: 0, L: 0, T: 0, rexp: 0, wkres: ''});
+  const acc = {}; teams.forEach(t => acc[t] = {team: t, pts: 0, pexp: 0, wk: 0, W: 0, L: 0, T: 0, rexp: 0, wkres: '', cW: 0, cL: 0, cT: 0, wcW: 0, wcL: 0, wcT: 0});
   const add = (x, last) => { const rows = rowsOf(x), NN = rows.length - 1;
     rows.forEach(r => { const a = acc[r.team]; if (!a) return; const [p,l,t] = r.actual ? r.actual.score.split('-').map(Number) : [0,0,0];
       const v = p + 0.5 * t; a.pts += v; a.pexp += (r.ap.cw + 0.5 * r.ap.ct) / NN; if (last) a.wk = v;
+      a.cW += p; a.cL += l; a.cT += t; if (last) { a.wcW = p; a.wcL = l; a.wcT = t; }      // category record
       if (r.actual) { const res = p > l ? 'W' : p < l ? 'L' : 'T'; a[res]++; a.rexp += (r.ap.w + 0.5 * r.ap.t) / NN; if (last) { a.wkres = res; a.wksc = `${p}–${l}`; } } }); };
   const rv = a => a.W + 0.5 * a.T;
   const order = () => Object.values(acc).sort((a,b) => b.pts - a.pts || b.pexp - a.pexp).map(x => x.team);   // rank is always by points (W–L–T only changes what's shown)
@@ -2589,15 +2590,15 @@ function standAt(w, weekOnly, rec){
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function tableView(me){
-  const w = LASTP(), multi = W.length > 1, S = standAt(w, false, sRec);
+  const w = LASTP(), multi = W.length > 1, S = standAt(w, false, false);
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const recTxt = (a, b, c) => `${a}–${b}–${c}`;
   const cols = [['pts','Total'], ...(w !== W[0] ? [['base', w.week > 2 ? `W1–${w.week - 1}` : 'W1']] : []), ['wk', `W${w.week}`], ['pdiff','Haram']];
   if (![...cols.map(c => c[0]), 'team', 'rank'].includes(sortK)) { sortK = 'rank'; sortD = -1; }
   S.forEach(s => { s.base = s.pts - s.wk;
-    if (sRec) { const pw = s.W - (s.wkres === 'W'), pl = s.L - (s.wkres === 'L'), pt = s.T - (s.wkres === 'T');
-      s.ptsV = s.rv; s.baseV = pw + 0.5 * pt; s.wkV = s.wk;
-      s.ptsT = recTxt(s.W, s.L, s.T); s.baseT = recTxt(pw, pl, pt); s.wkT = s.wksc || '–'; }
+    if (sRec) {         // W–L–T = categories won–lost–tied (ranking and haram stay by points)
+      s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk;
+      s.ptsT = recTxt(s.cW, s.cL, s.cT); s.baseT = recTxt(s.cW - s.wcW, s.cL - s.wcL, s.cT - s.wcT); s.wkT = recTxt(s.wcW, s.wcL, s.wcT); }
     else { s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk; s.ptsT = f1(s.pts); s.baseT = f1(s.base); s.wkT = f1(s.wk); } });
   const val = (s, k) => k === 'pts' ? s.ptsV : k === 'base' ? s.baseV : k === 'wk' ? s.wkV : s[k];
   const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
