@@ -1652,6 +1652,9 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .pvt td.g{font:600 16px Oswald,sans-serif;width:56px} .pvt tr.bn td{opacity:.55} .pvt tr.tt td{border-top:1.5px solid var(--ink);font-weight:700}
 #out > .card.pvw{max-width:1000px;margin-left:auto;margin-right:auto}
 @media (max-width:699px){ .pvd{gap:8px;padding:0 6px 12px} .pvr{padding:12px 12px} .pvt th.ps,.pvt td.ps{width:22px} .pvt td.ps{font-size:9px} .pvt th,.pvt td{padding-left:2px;padding-right:2px} .pvt th.g,.pvt td.g{width:28px} .pvt td.g{font-size:15px} .pvt td.l b{font-size:12px;letter-spacing:-.01em} .pvt th:last-child{font-size:0} .pvt th:last-child::after{content:'G';font-size:9.5px} }
+/* players toolbar: switches share the full width on phones/tablets */
+@media (max-width:1079px){ .plc .tbar{flex-wrap:wrap !important} .plc .tbar .mini.psm{flex:1 1 0;display:flex !important;min-width:0} .plc .tbar .mini.psm:nth-child(1){flex-grow:1.1} .plc .tbar .mini.psm:nth-child(2){flex-grow:1.35} .plc .tbar .mini.psm:nth-child(3){flex-grow:.6} .plc .tbar .mini.psm:nth-child(2) button[data-pz=z]{flex-grow:1.45}
+  .plc .tbar .mini.psm button{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center} .plc .tbar .pnote{flex-basis:100%;order:9} }
 </style>
 </head>
 <body>
@@ -2392,7 +2395,7 @@ function playerView(w, me, season){
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
   const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
-  const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
+  const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z-score')]].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
   return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
