@@ -1533,6 +1533,17 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .lgt.pl3 td.pn{display:table-cell !important;vertical-align:middle;overflow:hidden}
 @media (max-width:699px){ .lgt.pl3 td.pn b{display:block !important} .lgt.pl3 td.pn small{display:block !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .plc .tbar .mini.psm button{padding:6px 5px !important;font-size:10px !important;letter-spacing:.02em !important} .plc .tbar{gap:4px !important;padding-left:6px !important;padding-right:6px !important} }
+/* $ summary cards */
+.ucs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:6px 12px 4px}
+.uc{background:var(--soft);border-radius:12px;padding:12px 14px;min-width:0}
+.uc .ut{display:block;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.uc b{display:block;font:700 16px Inter,sans-serif;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc .ub{display:block;font:600 26px Oswald,sans-serif;margin-top:2px;line-height:1.1}
+.uc.pos .ub{color:var(--g)} .uc.neg .ub{color:var(--m)} .uc{text-align:left !important}
+.uc small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb2{padding-top:2px !important} .tb2 .pnote{margin-left:0 !important}
+.mini.psm.dis button{opacity:.45;cursor:default}
+@media (max-width:699px){ .ucs{grid-template-columns:1fr 1fr;gap:8px;padding:6px 8px 2px} .uc{padding:10px} .uc .ub{font-size:22px} .uc b{font-size:14px} .tb2{display:none !important} }
 </style>
 </head>
 <body>
@@ -2055,26 +2066,31 @@ function dollarView(w, me, season){
     r.zrk = rk; r.cv = rk <= curve.length ? curve[rk - 1] : 0; r.vo = z > zr ? spent * (z - zr) / above : 0; r.av = (r.cv + r.vo) / 2;
     r.paid = dp[r.name] == null ? null : dp[r.name]; r.df = r.av - (r.paid || 0); });
   const KK = ['name', 'gp', 'paid', 'cv', 'vo', 'av', 'df'];
-  if (!KK.includes(pK)) { pK = 'df'; pD = -1; }
+  if (!KK.includes(pK)) { pK = 'av'; pD = -1; }
   const val = (r, k) => k === 'paid' ? (r.paid == null ? -1 : r.paid) : k === 'gp' ? r.t.gp : r[k];
   let rows = [...pool].sort((a, b) => pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.av - a.av);
   rows.forEach((r, i) => r.rk = i + 1);
-  if (dF === 'draft') rows = rows.filter(r => r.paid != null); else if (dF === 'waiver') rows = rows.filter(r => r.paid == null);
+  [...pool].sort((a, b) => b.av - a.av).forEach((r, i) => r.wrk = i + 1);
   if (pMine) rows = rows.filter(r => r.owner === me);
+  const best = (arr, f) => arr.reduce((m, r) => !m || f(r) > f(m) ? r : m, null);
+  const P = pMine ? pool.filter(r => r.owner === me) : pool;
+  const top = best(P, r => r.av), steal = best(P.filter(r => r.paid != null), r => r.df), wv = best(P.filter(r => r.paid == null), r => r.av), bust = best(P.filter(r => r.paid != null), r => -r.df);
+  const card = (t, r, big, sub, cl = '') => r ? `<div class="uc ${cl}"><span class="ut">${t}</span><b>${esc(pshort(r.name))}</b><span class="ub">${big}</span><small>${sub}</small></div>` : '';
+  const $$ = x => '$' + Math.round(x);
+  const cards = `<div class="ucs">${card('Most valuable', top, top ? $$(top.av) : '', top ? `${SN(top.owner)} · paid ${top.paid == null ? 'nothing (waiver)' : $$(top.paid)}` : '')}${card('Best value', steal, steal ? '+' + $$(steal.df) : '', steal ? `${SN(steal.owner)} · paid ${$$(steal.paid)}, worth ${$$(steal.av)}` : '', 'pos')}${card('Best waiver pickup', wv, wv ? $$(wv.av) : '', wv ? `${SN(wv.owner)} · not drafted` : '', 'pos')}${card('Biggest bust', bust, bust ? '−' + $$(-bust.df) : '', bust ? `${SN(bust.owner)} · paid ${$$(bust.paid)}, worth ${$$(bust.av)}` : '', 'neg')}</div>`;
   const $f = x => '$' + Math.round(x), sg = x => (x >= 0.5 ? '+' : x <= -0.5 ? '−' : '') + '$' + Math.abs(Math.round(x));
   const th = (k, l, cl = '') => `<th class="so${pK === k ? ' on' : ''} ${cl}" data-pk="${k}"><span>${l}<i>${pK === k ? (pD < 0 ? '▼' : '▲') : ''}</i></span></th>`;
-  const body = rows.map(r => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.rk}</td>
+  const body = rows.map(r => `<tr class="${r.owner === me && !pMine ? 'me' : ''}"><td class="rk mu">${r.wrk}</td>
     <td class="t pn"><b>${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu xh">${r.t.gp}</td>
     <td class="pd">${r.paid == null ? '<span class="wv">waiver</span>' : $f(r.paid)}</td><td class="xh mu">${$f(r.cv)}</td><td class="xh mu">${$f(r.vo)}</td>
     <td class="ea">${$f(r.av)}</td><td class="dd ${r.df >= 0.5 ? 'up' : r.df <= -0.5 ? 'dn' : ''}">${sg(r.df)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;
-  const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===(pBasis==='pg')}" disabled>${l}</button>`).join('');
+  const sw1 = [['tot',L2('Totals','Total')],['pg',L2('Per game','Per G')]].map(([k,l]) => `<button aria-pressed="${k==='tot'}" disabled title="$ is always from totals: games played count">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z',L2('Z-scores','Z')],['usd','$']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${k==='usd'}">${l}</button>`).join('');
-  const sw3 = [['draft',L2('Drafted','Draft')],['waiver',L2('Waiver','FA')]].map(([k,l]) => `<button data-df="${k}" aria-pressed="${dF===k}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw2}</span><span class="mini psm">${sw3}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}
-      <span class="pnote" title="Curve: the price paid in the 2026 draft for the same value rank. VORP: value above the ${zs.length}th player, as a share of the $${spent.toLocaleString('en-US')} spent. Earned = average of the two.">Earned = what this production would cost in our auction (avg of Curve and VORP)</span></div>
+  return `<div class="card lg plc"><div class="tbar"><span class="mini psm dis">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}
+      </div>${cards}<div class="tbar tb2"><span class="pnote" title="Curve: the price paid in the 2026 draft for the same value rank. VORP: value above the ${zs.length}th player, as a share of the $${spent.toLocaleString('en-US')} spent. Earned = average of the two.">Worth = what this production would cost in our auction (avg of Curve and VORP) · Profit = worth − paid · # = rank by worth</span></div>
     <table class="lgt pl3"><colgroup><col class="c-rk"><col class="c-pn"><col class="xh c-gp"><col><col class="xh"><col class="xh"><col><col></colgroup>
-      <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Curve', 'xh')}${th('vo', 'VORP', 'xh')}${th('av', 'Earned')}${th('df', '+/−')}</tr></thead><tbody>${body}</tbody></table></div>`;
+      <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('gp', 'GP', 'xh')}${th('paid', 'Paid')}${th('cv', 'Curve', 'xh')}${th('vo', 'VORP', 'xh')}${th('av', 'Worth')}${th('df', 'Profit')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Wide screens: Standings + Team Stats in one season table ----
