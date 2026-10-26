@@ -1889,6 +1889,12 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .mr.hvs .ms b.w{color:#fff !important}
   #out .card.hero .mr.hvs .ms i{color:color-mix(in srgb,var(--brand-ink) 40%,transparent) !important}
 }
+/* phones: week badge as a small line under the centred title (keeps the bar symmetric) */
+@media (max-width:1079px){
+  #nav .wbx:not(.sbx) .wsel{display:flex !important;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1}
+  #nav .wbx:not(.sbx) .wsel .nb{margin:0 !important;padding:0 !important;background:none !important;font:800 9px/1 Inter,sans-serif !important;letter-spacing:.1em;vertical-align:0}
+  #nav .wbx:not(.sbx) .wsel .nb.live{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -2199,13 +2205,16 @@ function catRec(team){ const R = D.cats.map(() => [0, 0]);
   W.filter(x => x.week <= LASTP().week && played(x)).forEach(x => { const r = rowsOf(x).find(y => y.team === team); if (!r) return;
     Object.values(r.vs).forEach(v => [...v[3]].forEach((o, i) => { if (o === 'G') R[i][0]++; else if (o === 'M') R[i][1]++; })); });
   return R; }
+// season average per week in each category (what a normal week of this team looks like)
+function catAvg(team){ const ws = W.filter(x => x.week <= LASTP().week && played(x)).map(x => rowsOf(x).find(y => y.team === team)).filter(Boolean);
+  return D.cats.map(c => ws.length ? ws.reduce((n, r) => n + r.vals[c.key], 0) / ws.length : 0); }
 function detail(w, A, B){
   if (dView === 'cat' && !(A.gp + B.gp) && LASTP() && played(LASTP())) {       // nothing played yet: show each team's season all-play record per category
-    const ra = catRec(A.team), rb = catRec(B.team), pc = x => x[0] + x[1] ? x[0] / (x[0] + x[1]) : 0;
-    const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], ga = pc(a) > pc(b), gb = pc(b) > pc(a);
+    const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
+    const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], d = c.dir * (a - b), ga = d > 1e-9, gb = d < -1e-9;
       const mineB = B.team === sel.value, mineA = A.team === sel.value;      // your matchup: your edge green, theirs red
-      return `<div class="cr"><span class="${ga ? (mineB ? 'w bad' : 'w') : ''}">${a[0]}–${a[1]}</span><i>${c.short}</i><span class="${gb ? (mineA ? 'w bad' : 'w') : ''}">${b[0]}–${b[1]}</span></div>`; }).join('');
-    return `<div class="md"><div class="cmp"><div class="crh">Category record so far · vs every team, every week</div>${cr}</div></div>`;
+      return `<div class="cr"><span class="${ga ? (mineB ? 'w bad' : 'w') : ''}">${fv(c.key, a)}</span><i>${c.short}</i><span class="${gb ? (mineA ? 'w bad' : 'w') : ''}">${fv(c.key, b)}</span></div>`; }).join('');
+    return `<div class="md"><div class="cmp"><div class="crh">${nW > 1 ? `Average week so far (W1–${LASTP().week})` : 'Week 1 totals'}</div>${cr}</div></div>`;
   }
   if (dView === 'cat') {
     const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
@@ -2665,16 +2674,16 @@ function muWide(w, me){
   const pair = ps.find(p => p[0] === openMu);
   let pane = '<div class="wtE">No matchups.</div>';
   if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A, PJ = projPair(w, A.team, B.team);
-    const REC = !(A.gp + B.gp) && LASTP() && played(LASTP()) ? [catRec(A.team), catRec(B.team)] : null;      // nothing played yet: season category records
+    const REC = !(A.gp + B.gp) && LASTP() && played(LASTP()) ? [catAvg(A.team), catAvg(B.team)] : null;      // nothing played yet: season category records
     const cat = D.cats.map((c, i) => { const o = A.vs[B.team][3][i], win = o === 'G' ? A : o === 'M' ? B : null;
       const cl = x => !win ? 'tie' : x !== win ? '' : !mine ? 'w' : win === meA ? 'g' : 'r';
       const q = PJ && PJ.cats[i];
-      if (REC) { const a = REC[0][i], b = REC[1][i], p = x => x[0] + x[1] ? x[0] / (x[0] + x[1]) : 0, w2 = p(a) > p(b) ? A : p(b) > p(a) ? B : null;
+      if (REC) { const a = REC[0][i], b = REC[1][i], d = c.dir * (a - b), w2 = d > 1e-9 ? A : d < -1e-9 ? B : null;
         const c2 = x => !w2 ? 'tie' : x !== w2 ? '' : !mine ? 'w' : w2 === meA ? 'g' : 'r';
-        return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${c2(A)}">${a[0]}–${a[1]}</span><span class="cv ${c2(B)}">${b[0]}–${b[1]}</span></span></div>`; }
+        return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${c2(A)}">${fv(c.key, a)}</span><span class="cv ${c2(B)}">${fv(c.key, b)}</span></span></div>`; }
       return `<div class="ct${q ? ' hp' : ''}"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span>${q ? pjCell(c.key, q, mine, meA === A) : ''}</div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
-    pane = `${REC ? '<div class="crh mwkh">Category record so far · vs every team, every week</div>' : ''}<div class="mwk${REC ? ' rec' : ''}">${cat}</div>
+    pane = `${REC ? `<div class="crh mwkh">${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Average week so far (W1–${LASTP().week})` : 'Week 1 totals'}</div>` : ''}<div class="mwk${REC ? ' rec' : ''}">${cat}</div>
       <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
