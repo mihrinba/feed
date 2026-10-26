@@ -116,13 +116,43 @@ def draft_prices():
     return {"season": d["season"], "fallback": d["fallback"], "prices": {n: d["prices"][norm(n)] for n in sorted(names) if norm(n) in d["prices"]}}
 
 
-def league_norms(weeks, min_mpg=15):
-    """Z-score için lig geneli (tüm NBA) ortalama ve std: oyuncu havuzu = periyotta maç başına >= min_mpg dakika oynayanlar.
-    norms[hafta][kapsam: week|season][taban: tot|pg] = {kategori: [ort, std], 'lg': {fg, ft}, 'n': oyuncu sayısı}
-    FG%/FT% etki = yapılan - lig% x denenen. Canlı hafta için build anındaki veriyle hesaplanır (saatlik)."""
+def league_norms(weeks, top_n=None):
+    """Z-score için lig geneli ortalama ve std (Basketball Monster usulü, dinamik havuz).
+    Havuz = periyotta değeri en yüksek top_n NBA oyuncusu (varsayılan 14 takım x 12 kadro = 168).
+    İki geçiş: önce tüm oyuncularla değer hesaplanır, ilk N seçilir, normlar o N ile yeniden hesaplanır, N yeniden seçilir.
+    Her periyotta (hafta / sezon-o-haftaya-kadar) baştan seçildiği için sezonda yükselen oyuncu havuza kendiliğinden girer.
+    Seçim totals değerine göre (maç sayısı önemli); 'pg' normları aynı havuzun maç başı değerleriyle hesaplanır.
+    norms[hafta][week|season][tot|pg] = {kategori: [ort, std], 'lg': {fg, ft}, 'n': havuz}. FG%/FT% etki = yapılan - lig% x denenen."""
     import math
+    if top_n is None:
+        st = json.load(open(os.path.join(ROOT, "data", "league", "settings.json"))) if os.path.exists(os.path.join(ROOT, "data", "league", "settings.json")) else {}
+        top_n = int(st.get("zpool", 168))
     box = [r for r in _box() if r.get("played")]
-    cats = ["pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+    stats = ["pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+    K = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+
+    def raw(t, lg, pg):
+        k = 1 / t["gp"] if pg else 1
+        d = {"fg": t["fgm"] - lg["fg"] * t["fga"], "ft": t["ftm"] - lg["ft"] * t["fta"], "tov": -t["tov"]}
+        for c in ("tpm", "pts", "reb", "ast", "stl", "blk"):
+            d[c] = t[c]
+        return {c: v * k for c, v in d.items()}
+
+    def norms(pool, pg):
+        lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
+              "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
+        R = [raw(t, lg, pg) for t in pool]
+        ent = {"lg": lg, "n": len(pool)}
+        for c in K:
+            v = [r[c] for r in R]
+            m = sum(v) / max(1, len(v))
+            ent[c] = [round(m, 4), round(math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1, 4)]
+        return ent
+
+    def value(t, ent, pg):
+        r = raw(t, ent["lg"], pg)
+        return sum((r[c] - ent[c][0]) / ent[c][1] for c in K)
+
     out = {}
     for w in weeks:
         out[w["week"]] = {}
@@ -130,27 +160,18 @@ def league_norms(weeks, min_mpg=15):
             tot = {}
             for r in box:
                 if lo <= r["date"] <= w["end"]:
-                    o = tot.setdefault(r["name"], {"gp": 0, "min": 0.0, **{c: 0 for c in cats}})
-                    o["gp"] += 1; o["min"] += r.get("min") or 0
-                    for c in cats:
-                        o[c] += r[c]
-            pool = [t for t in tot.values() if t["min"] / t["gp"] >= min_mpg]
-            res = {}
-            for basis in ("tot", "pg"):
-                k = (lambda t: 1 / t["gp"]) if basis == "pg" else (lambda t: 1)
-                lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
-                      "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
-                def raw(t, c):
-                    return ((t["fgm"] - lg["fg"] * t["fga"]) if c == "fg" else (t["ftm"] - lg["ft"] * t["fta"]) if c == "ft"
-                            else -t["tov"] if c == "tov" else t["tpm"] if c == "tpm" else t[c]) * k(t)
-                ent = {"lg": lg, "n": len(pool)}
-                for c in ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
-                    v = [raw(t, c) for t in pool]
-                    m = sum(v) / max(1, len(v))
-                    sd = math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1
-                    ent[c] = [round(m, 4), round(sd, 4)]
-                res[basis] = ent
-            out[w["week"]][scope] = res
+                    o = tot.setdefault(r["name"], {"gp": 0, **{c: 0 for c in stats}})
+                    o["gp"] += 1
+                    for c in stats:
+                        o[c] += r[c] or 0
+            allp = list(tot.values())
+            pool = allp
+            for _ in range(2):
+                if not pool:
+                    break
+                ent = norms(pool, False)
+                pool = sorted(allp, key=lambda t: -value(t, ent, False))[:top_n]
+            out[w["week"]][scope] = {"tot": norms(pool, False), "pg": norms(pool, True)} if pool else {}
     return out
 
 

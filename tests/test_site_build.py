@@ -51,4 +51,4 @@ def test_draft_fallback_and_norms():
     dp = build.draft_prices()
     assert dp["prices"].get("Austin Reaves") is not None
     n = build.league_norms([{"week": 1, "start": "2026-10-20", "end": "2026-10-25"}])[1]["week"]["pg"]
-    assert n["n"] > 50 and n["pts"][1] > 0
+    assert n["n"] == 168 and n["pts"][1] > 0

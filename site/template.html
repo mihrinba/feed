@@ -1179,6 +1179,24 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .wpane .ptb td{font-weight:500 !important} .wpane .ptb td.n b{font-weight:600 !important;font-size:12.5px !important}
   .wpane .ptb thead th{font:700 9.5px Inter,sans-serif !important;letter-spacing:.05em;color:var(--muted)}
   .wl .mt b{font-size:14.5px !important;font-weight:600 !important} .wl .ms{font-weight:500 !important}
+  /* Haram (wide) v3: one clear headline, square cells with equal gaps, opponent as an outlined row */
+  .hw .hero .mr.hvs{display:none !important}
+  .hbig{padding:22px 24px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  .hbig .hl{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .hbig .hn{font-family:Oswald,sans-serif;font-size:64px;line-height:1.05;font-weight:500;margin:6px 0 4px;display:flex;justify-content:center;align-items:center;gap:10px}
+  .hbig .hn b{font-weight:500;color:var(--muted)} .hbig .hn b.w{color:var(--ink)} .hbig .hn i{font-style:normal;color:var(--line);font-size:40px}
+  .hbig .hsub{font:500 12px Inter,sans-serif;color:var(--muted)}
+  .mx{width:auto !important;margin:6px auto 10px !important;table-layout:auto !important;border-spacing:0 !important}
+  .mx th:first-child,.mx td:first-child{width:200px !important;padding-left:18px !important}
+  .mx th:nth-child(2),.mx td.gp{width:56px !important}
+  .mx th:last-child,.mx td.scr{width:96px !important;padding-right:18px !important}
+  .mx td.v,.mx thead th.so:not(:first-child):not(:nth-child(2)):not(:last-child){width:40px !important;min-width:40px;padding:3px !important;text-align:center}
+  .mx td.v span{width:34px !important;height:34px !important;margin:0 auto;border-radius:7px !important}
+  .mx tbody td{height:40px;padding-top:3px !important;padding-bottom:3px !important}
+  .mx tr.real td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important;background:transparent !important}
+  .mx tr.real td:first-child{box-shadow:inset 2px 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important;border-radius:9px 0 0 9px}
+  .mx tr.real td:last-child{box-shadow:inset -2px 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important;border-radius:0 9px 9px 0}
+  .mx .oppf{font:800 9px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);margin-left:6px;vertical-align:2px}
   .hin,.wrap,footer{max-width:1600px !important}
   .wm{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
   .wp{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 !important}
@@ -1210,6 +1228,34 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input
   .wpane .md.pl+.md.pl{margin-top:6px}
 }
 .wx{display:none} col.wx{display:none}
+
+/* ---- nav v2: one tab list; week picker / season label + Week|Season switch where it applies ---- */
+.hmode{display:none !important}
+#nav{padding:0 !important}
+.nrow{display:flex;flex-direction:column-reverse}
+.ntabs{display:flex;border-top:1px solid var(--line)}
+.ntabs button{flex:1;border:0;background:transparent;padding:11px 2px 10px;font:700 12.5px Inter,sans-serif;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+.ntabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.ntabs .tl{display:none} .ntabs .tm{display:inline}
+.nctl{display:flex;align-items:center;gap:8px;height:52px;padding:0 6px}
+.wbx{flex:1;display:flex;align-items:center;min-width:0;height:100%}
+.wbx .wsel{flex:1;justify-content:center}
+.wbx .wsel b{font-family:Oswald,sans-serif;font-size:20px;font-weight:600;color:var(--ink)}
+.sbx .wsel{cursor:default}
+.wbx .st{flex:0 0 auto}
+.nseg{order:2;display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--soft);border:1px solid var(--line);flex:0 0 auto}
+.nseg button{border:0;background:transparent;font:700 11.5px Inter,sans-serif;color:var(--muted);padding:6px 10px;border-radius:7px;cursor:pointer}
+.nseg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+@media (min-width:700px){ .ntabs .tl{display:inline} .ntabs .tm{display:none} .ntabs button{font-size:13.5px} }
+@media (min-width:1080px){
+  .nrow{flex-direction:row;align-items:stretch;height:58px}
+  .ntabs{border-top:0;flex:1;padding-left:8px}
+  .ntabs button{flex:0 0 auto;padding:0 20px;font-size:14px;border-bottom-width:3px}
+  .nctl{height:auto;padding:0 10px 0 16px;border-left:1px solid var(--line);gap:12px;flex:0 0 auto;min-width:360px;justify-content:flex-end}
+  .wbx{flex:0 0 auto} .wbx .wsel{min-width:200px}
+  .nseg{order:0}
+}
+@media (max-width:699px){ .nseg + .wbx .wsel > span{display:none} .nseg + .wbx .wsel b{font-size:19px} .list.sea .opp .sc{white-space:nowrap;font-size:12px !important;letter-spacing:-.02em} }
 </style>
 </head>
 <body>
@@ -1246,8 +1292,12 @@ const W = D.weeks, cur = W.at(-1);
 const CUR = W.find(w => !w.final) || null;                 // süren hafta (varsa)
 let sel_ = cur ? cur.week : null;
 let mode = st.get('mode') === 'season' ? 'season' : 'week';
-let tab = ['mu','stat','haram','pl'].includes(st.get('tab')) ? st.get('tab') : 'mu';
-let stab = ['table','sstat','spl'].includes(st.get('stab')) ? st.get('stab') : 'table';
+const TABK = ['mu','table','stat','haram','pl'];
+let tab = TABK.includes(st.get('tab')) ? st.get('tab') : 'mu';
+if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'table', sstat: 'stat', spl: 'pl'})[st.get('stab')] || 'table';   // old Week/Season layout
+st.set('v2', '1');
+const scopeOf = () => tab === 'mu' ? 'week' : tab === 'table' ? 'season' : mode;           // Matchups: a week; Standings: the season; the rest: your choice
+
 const teams = (cur ? cur.rows.map(r => r.team) : []).sort((a,b) => a.localeCompare(b));
 const N = teams.length - 1;
 const sel = $('#team');
@@ -1276,7 +1326,7 @@ function openSettings(){
   $('#help').innerHTML = `<h3>Settings</h3>
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
     <label class="set"><span>Colors in League Stats<small>shade each column from best (green) to worst (red)</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
-    <details class="dbgd"><summary>How to read this page</summary><div class="hlp">${HELP[mode === 'season' ? stab : tab]}</div></details>
+    <details class="dbgd"><summary>How to read this page</summary><div class="hlp">${HELP[tab === 'stat' && scopeOf() === 'season' ? 'sstat' : tab] || ''}</div></details>
     <details class="dbgd"><summary>Data status</summary>${debugInfo()}</details>`;
   $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); };
   $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); paint(); };
@@ -1614,19 +1664,36 @@ function haramLeague(w, me){
     <td class="pt2">${f1(x.act)}</td><td>${n1(x.exp)}</td><td class="hv ${x.har>0.2?'up':x.har<-0.2?'dn':''}">${Math.abs(x.har) < 0.05 ? '0.0' : (x.har>0?'+':'') + n1(x.har)}</td></tr>${hOpen===x.team ? `<tr class="hdet"><td colspan="6">${haramMine(w, x.team)}</td></tr>` : ''}`).join('');
   return `<div class="card stand hl"><table><thead><tr><th class="rk">#</th>${th('team','Team')}<th>Score</th>${th('act','Got')}${th('exp','Fair')}${th('har','Haram')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
+function haramSeason(me){
+  const last = W.at(-1), ws = W.filter(x => x.week <= last.week);
+  if (!me) return haramMine(last, me);
+  const SR = Object.fromEntries(seasonRows(last).map(r => [r.team, r]));
+  const acc = {};
+  teams.forEach(t => acc[t] = {team: t, gp: (SR[t] || {}).gp || 0, vals: (SR[t] || {}).vals || {}, cwx: 0, clx: 0, ctx: 0, cat: Object.fromEntries(D.cats.map(c => [c.key, 0])), vs: {}, nw: 0});
+  ws.forEach(x => { const rs = rowsOf(x), Nx = rs.length - 1; if (Nx < 1) return;
+    rs.forEach(r => { const a = acc[r.team]; if (!a) return; a.nw++;
+      a.cwx += r.ap.cw / Nx; a.clx += r.ap.cl / Nx; a.ctx += r.ap.ct / Nx;
+      D.cats.forEach(c => a.cat[c.key] += r.ap.catwins[c.key] / Nx);
+      Object.entries(r.vs).forEach(([o, v]) => { const t = a.vs[o] = a.vs[o] || [0, 0, 0, D.cats.map(() => 0)];
+        t[0] += v[0]; t[1] += v[1]; t[2] += v[2] || 0; [...v[3]].forEach((k, j) => t[3][j] += k === 'G' ? 1 : k === 'M' ? -1 : 0); }); }); });
+  const rows = Object.values(acc).filter(a => a.nw).map(a => ({team: a.team, gp: a.gp, vals: a.vals, actual: null,
+    ap: {cw: a.cwx / a.nw * N, cl: a.clx / a.nw * N, ct: a.ctx / a.nw * N, catwins: Object.fromEntries(D.cats.map(c => [c.key, a.cat[c.key] / a.nw * N]))},
+    vs: Object.fromEntries(Object.entries(a.vs).map(([o, t]) => [o, [t[0], t[1], t[2], t[3].map(n => n > 0 ? 'G' : n < 0 ? 'M' : 'B')]]))}));
+  return `<div class="hw">${haramMine(last, me, rows)}</div>`;
+}
 function haramView(w, me){ return `<div class="hw">${haramMine(w, me)}</div>`; }
 let hSort = st.get('hsort2') === 'rk' ? 'rk' : 'res';   // haram grid: result vs you, best first (default) or league order
 let xK = 'rk', xD = -1;     // Haram grid (wide): sort column / direction, league order by default
-function haramMine(w, me){
+function haramMine(w, me, R){
   if (!me) return '<div class="card empty">Pick your team at the top.</div>';
-  const rows = rowsOf(w), r = rows.find(x => x.team === me);
+  const rows = R || rowsOf(w), r = rows.find(x => x.team === me), SEA = !!R;
   if (!r) return '<div class="card empty">Team not in this week.</div>';
   const gp = Object.fromEntries(rows.map(x => [x.team, x.gp])), byT = Object.fromEntries(rows.map(x => [x.team, x]));
   const a = r.actual, ap = r.ap;
   const colr = p => p > .55 ? 'color-mix(in srgb,var(--gs) 80%,var(--card))' : p < .45 ? 'color-mix(in srgb,var(--ms) 80%,var(--card))' : 'var(--b)';   // same colors as the grid: beat most = green, lost to most = red
   const avA = (ap.cw + 0.5 * ap.ct) / N, avB = (ap.cl + 0.5 * ap.ct) / N;       // ties count half each: always sums to 9
   const bars = D.cats.map(c => { const n = ap.catwins[c.key], p = n / N;
-    return `<div class="bar" title="${esc(c.name)}: ${n}/${N}"><div class="t"><div class="f" style="height:${Math.max(6,p*100)}%;--p:${Math.max(4,p*100)}%;background:${colr(p)}"></div><div class="n">${n}</div></div><div class="k">${c.short}</div><div class="sv w-only">${fv(c.key, r.vals[c.key])}</div></div>`; }).join('');
+    return `<div class="bar" title="${esc(c.name)}: ${SEA ? n1(n) : n}/${N}"><div class="t"><div class="f" style="height:${Math.max(6,p*100)}%;--p:${Math.max(4,p*100)}%;background:${colr(p)}"></div><div class="n">${SEA ? n1(n) : n}</div></div><div class="k">${c.short}</div><div class="sv w-only">${fv(c.key, r.vals[c.key])}</div></div>`; }).join('');
   const ro = a ? a.opp : null;
   const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank]));
   const byRes = (x,y) => (r.vs[y][0]-r.vs[y][1]) - (r.vs[x][0]-r.vs[x][1]) || r.vs[y][0]-r.vs[x][0] || SN(x).localeCompare(SN(y));
@@ -1642,15 +1709,15 @@ function haramMine(w, me){
       ${D.cats.map((c,i) => `<span class="c ${v[3][i]}" title="${esc(c.name)}"></span>`).join('')}<span class="sc ${k}">${v[0]}–${v[1]}</span></div>`; }).join('');
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
-  return `<div class="card hero"><div class="hcap w-only">Average score <span>if you played all ${N} teams</span></div><div class="mr hvs" title="Average score if you played all ${N} teams">
-        <span class="mt hme"><b>${SN(me)}</b><small>${gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
+  return `<div class="card hero"><div class="hbig w-only"><div class="hl">${SEA ? 'Average weekly score' : 'Average score'} vs all ${N} teams</div><div class="hn">${vsc}</div><div class="hsub">${SN(me)} ${r.gp} GP · others avg ${n1(oGp)} GP</div></div><div class="mr hvs" title="Average score if you played all ${N} teams">
+        <span class="mt hme"><b>${SN(me)}</b><small>${SEA ? r.gp + ' GP' : gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
         <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span></div>
-      <div class="hsec">Teams beaten per category <span>of ${N}</span></div><div class="bars">${bars}</div>
-      <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined">${head}${list}</div></div>
-    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Opponent')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
+      <div class="hsec">Teams beaten per category <span>of ${N}${SEA ? ' · weekly avg' : ''}</span></div><div class="bars">${bars}</div>
+      <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined${SEA ? ' sea' : ''}">${head}${list}</div></div>
+    <div class="card w-only" style="overflow:hidden"><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
-        return `<tr class="r${k}${o===ro?' real':''}"><td>${o===ro?'<small>OPPONENT</small>':''}<i class="hrk">${rk[o]}</i>${SN(o)}</td><td class="gp">${gp[o]}</td>
+        return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro?' <span class="oppf">OPP</span>':''}</td><td class="gp">${gp[o]}</td>
           ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
@@ -1763,7 +1830,7 @@ function playerView(w, me, season){
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const sw1 = [['tot','Totals'],['pg','Per game']].map(([k,l]) => `<button data-pb="${k}" aria-pressed="${(k==='pg')===pg}">${l}</button>`).join('');
   const sw2 = [['stat','Stats'],['z','Z-scores']].map(([k,l]) => `<button data-pz="${k}" aria-pressed="${(k==='z')===zm}">${l}</button>`).join('');
-  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs ${nAll ? nAll + ' NBA players (15+ min)' : 'rostered players'} · Value = average z of 9 categories</span></div>
+  return `<div class="card lg plc"><div class="tbar"><span class="mini psm">${sw1}</span><span class="mini psm">${sw2}</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">My players</button></span>` : ''}<span class="pnote">${pMine ? rows.length + ' of ' + pool.length : pool.length} players · Z vs top ${nAll || pool.length} NBA players · Value = average z of 9 categories</span></div>
     <table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 
@@ -1822,28 +1889,23 @@ function myRank(){
   const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="dn">▼${-r.move}</i>` : '';
   return `<span class="srk">${esc(D.short[me] || me)} ${ord(r.rank)}${mv}</span>`;
 }
+const TABL = [['mu','Matchups','Matchups'],['table','Standings','Standings'],['stat','Team Stats','Stats'],['haram','Haram','Haram'],['pl','Players','Players']];
 function strip(){
-  const w = curW(), i = W.indexOf(w), wk = mode === 'week';
+  const w = curW(), i = W.indexOf(w), sc = scopeOf(), scoped = !['mu','table'].includes(tab);
   const badge = isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Final</span>' : '';
   const opts = W.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}</option>`).join('');
-  // same layout in both modes (arrows only hidden), so the bar never changes height
-  const weekCell = `<div class="mc${wk ? ' on' : ''}"${wk ? '' : ' data-mode="week" role="button"'}>
-        <button class="st${wk ? '' : ' hid'}" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
-        <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}${wk ? `<select aria-label="Week">${opts}</select>` : ''}</label>
-        <button class="st${wk ? '' : ' hid'}" data-step="1" ${i >= W.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
-  const seasonCell = `<button class="mc ms2${wk ? '' : ' on'}" data-mode="season"><b>Season</b></button>`;
-  const tabs = !wk && WIDE.matches ? [['table','Standings'],['spl','Player Stats']] : TABS[mode];      // wide: standings and team stats are one table
-  const cur_ = wk ? tab : stab === 'sstat' && WIDE.matches ? 'table' : stab;
-  const seasonTitle = `<div class="mc on sttl"><span class="wsel"><b>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</b></span></div>`;
-  $('#nav').innerHTML = `<div class="nv1 modes c3">${wk ? weekCell : seasonTitle}</div>
-    <div class="nv2">${tabs.map(([k,l]) => `<button data-tab="${k}" aria-pressed="${cur_===k}">${l}</button>`).join('')}</div>`;
-  document.querySelectorAll('#hmode [data-hm]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hm === mode);
-    b.onclick = () => { mode = b.dataset.hm; st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }; });
+  const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
+      <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
+      <button class="st" data-step="1" ${i >= W.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
+  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>Season</b><span>${W.length > 1 ? `Weeks 1–${W.length}` : 'Week 1'}</span></span></div>`;
+  const seg = scoped ? `<div class="nseg"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season'}">Season</button></div>` : '';
+  $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
+    <div class="nctl">${seg}${sc === 'week' ? weekBox : seasonBox}</div></div>`;
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(W[i + +b.dataset.step].week));
-  document.querySelectorAll('#nav [data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; st.set('mode', mode); render(); });
-  document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { if (wk) { tab = b.dataset.tab; st.set('tab', tab); } else { stab = b.dataset.tab; st.set('stab', stab); } sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
+  document.querySelectorAll('#nav [data-sc]').forEach(b => b.onclick = () => { mode = b.dataset.sc; st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
+  document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; st.set('tab', tab); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
 }
 
 const WIDE = matchMedia('(min-width:1080px)');
@@ -1851,10 +1913,14 @@ function paint(){
   const me = sel.value, out = $('#out');
   if (!cur) { out.innerHTML = '<div class="card empty">No data yet.</div>'; return; }
   const w = curW();
-  const main = mode === 'season' ? (WIDE.matches && stab !== 'spl' ? seasonWide(me) : stab === 'table' ? tableView(me) : stab === 'spl' ? playerView(W.at(-1), me, true) : statView(W.at(-1), me, true))
-    : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me)) : tab === 'stat' ? statView(w, me, false) : tab === 'pl' ? playerView(w, me, false) : haramView(w, me);
+  const sc = scopeOf(), last = W.at(-1);
+  const main = tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+    : tab === 'table' ? (WIDE.matches ? seasonWide(me) : tableView(me))
+    : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : statView(w, me, false))
+    : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
+    : sc === 'season' ? haramSeason(me) : haramView(w, me);
   const y = window.scrollY;
-  document.body.classList.toggle('xw', WIDE.matches && mode === 'week' && tab === 'mu');      // matchups use the full screen width
+  document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   out.innerHTML = main;
   window.scrollTo(0, y);
   bind();
