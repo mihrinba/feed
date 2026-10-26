@@ -21,11 +21,11 @@ _Son maç günü: 2026-10-25_
 - 🆕 **Precious Achiuwa** — 1 Burger 🍔 (Keegan yerine) · sahibi: skynet · karar: ligimizde sahipli · son 3 maç: 31dk 13.7p 7.0r 2.0s 1.0b FG %56
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Allen Graves, Jamal Shead, Ja'Kobe Walter
-- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Day-To-Day: Head coach Rick Carlisle said that X-rays on Zubac's sprained left ankle came back negative, but he's got some swelling and is unlikely to play Monday in Milwau
-- 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Hannes Steinbach, Tidjane Salaun, Ryan Kalkbrenner
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Day-To-Day: Leonard is out for Sunday's game against the Timberwolves due to left knee swelling, Blake Murphy of Sportsnet.ca reports. → dakika açılabilir: Allen Graves, Jamison Battle, Ja'Kobe Walter
+- 🆕 **Naz Reid** (CHA, Emekli) Day-To-Day: Reid is listed as probable for Monday's game against Washington, according to the NBA's official injury report. → dakika açılabilir: Tidjane Salaun, Ryan Kalkbrenner, Hannes Steinbach
+- 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jase Richardson, Jevon Carter
 - 🆕 **Cason Wallace** (OKC, Adi) Day-To-Day: Wallace (shoulder) will not return to Sunday's game against the Clippers, Rylan Stiles of SI.com  reports.
-- 🆕 **Jalen Suggs** (ORL, Young Bloods) Day-To-Day: Suggs (knee) did not return to Sunday's game against the Knicks. → dakika açılabilir: Jevon Carter, Jase Richardson
+- 🆕 **Ivica Zubac** (IND, TheHouseNegroCollective) Day-To-Day: Head coach Rick Carlisle said that X-rays on Zubac's sprained left ankle came back negative, but he's got some swelling and is unlikely to play Monday in Milwau
 - 🆕 **Jalen Williams** (OKC, FA) Out: Williams was stretchered off the floor during Sunday's game against the Clippers due to an apparent left ankle injury, NBA writer Justin Russo reports. → dakika açılabilir: Jaylin Williams
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
 
@@ -39,7 +39,7 @@ _Son maç günü: 2026-10-25_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 2 maç: 15dk 9.5p 5.0r 1.0s 1.5 3PM FG %38 · gelecek hafta 4 maç
 - **Javonte Green (DET) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 22dk (beklenen ~16) — o maçta Jalen Duren, Ausar Thompson oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 22dk (beklenen ~16) — o maçta Ausar Thompson, Jalen Duren oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: üçlük, daha az top kaybı, FT%; kaybettirdiği: top çalma. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 18dk 8.7p 3.3r 2.0 3PM FG %44 · gelecek hafta 3 maç
 - **Nolan Traore (BKN) → BEKLE** (uzun vade (rol kalıcıysa))
@@ -47,7 +47,7 @@ _Son maç günü: 2026-10-25_
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: top çalma, üçlük; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: uzun vade (rol kalıcıysa).
   - son 3 maç: 15dk 7.7p 2.0r FG %41 · gelecek hafta 4 maç
 - **Ronald Holland II (DET) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~12) — o maçta Jalen Duren, Ausar Thompson oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~12) — o maçta Ausar Thompson, Jalen Duren oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: blok, ribaund, daha az top kaybı; kaybettirdiği: üçlük, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 16dk 3.3p 5.0r 1.0b FG %27 · gelecek hafta 3 maç
 - **Jay Huff (IND) → AL** (belirsiz)
@@ -55,8 +55,8 @@ _Son maç günü: 2026-10-25_
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, blok, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: belirsiz (tek sinyal; kalıcılığı belli değil).
   - son 2 maç: 13dk 7.0p 2.0r 1.5b 1.0 3PM · gelecek hafta 3 maç
 - **Dean Wade (PHI) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta VJ Edgecombe, Dominick Barlow, Joel Embiid oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları VJ Edgecombe, Dominick Barlow, Joel Embiid yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~23); ilk 5'te başladı (normalde yedek); dakikası arttı: son 2 maç 32dk (beklenen 23) — o maçta VJ Edgecombe, Joel Embiid, Dominick Barlow oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları VJ Edgecombe, Joel Embiid, Dominick Barlow yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · gelecek hafta 4 maç
 - **Jaylen Wells (MEM) → ALMA** (kısa vade)
   - Neden radarda: beklenenden çok dakika aldı: 33dk (beklenen ~26); normalinin çok üstünde üretti (FG%, top çalma); diğer liglerde hızla ekleniyor (+%9, %18 sahipli) — nedeni veride yok, habere bak — o maçta Zach Edey oynamadı → büyük ihtimalle onların dakikası
@@ -69,7 +69,7 @@ _Son maç günü: 2026-10-25_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H2, Roosters): benim ilk 10 33 maç vs Roosters 33
-- H2 önerilen ilk 10: Grayson Allen 4, Lauri Markkanen 3, Norman Powell 3, Brook Lopez 3, Chet Holmgren 3, Keon Ellis 3, Kel'el Ware 3, Austin Reaves 4, Obi Toppin 4, Karl-Anthony Towns 3 · yedek: Andrew Wiggins 3, Tyler Herro 3
+- H2 önerilen ilk 10: Karl-Anthony Towns 3, Austin Reaves 4, Chet Holmgren 3, Brook Lopez 3, Obi Toppin 4, Grayson Allen 4, Norman Powell 3, Lauri Markkanen 3, Keon Ellis 3, Kel'el Ware 3 · yedek: Andrew Wiggins 3, Tyler Herro 3
 - Roosters'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli BLK, TO · geride REB, STL, FG% · punt: AST (17%)
 - En yakın alternatif: Tyler Herro ↔ Grayson Allen (TO +3%)
 
