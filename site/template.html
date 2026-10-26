@@ -1808,12 +1808,13 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .bars .k{margin-top:6px !important}
   #out .card.hero{padding-bottom:18px !important}
 }
-/* phones, season pages with a switch: compact switch on the left, a quiet "Through Week N" on the right (no big season title) */
+/* phones, season pages with a switch: "Season" in the same type as "Week 1" (+ a small "thru W1"), switch on the right */
 @media (max-width:1079px){
-  #nav .nctl:has(.nseg:not(.off)) .sbx{flex:1 1 auto !important;order:-1 !important;justify-content:flex-start !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 0 0 14px !important;margin:0 !important}
-  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel{justify-content:flex-start !important;text-align:left !important}
-  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel b{display:none !important}
-  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel span{display:inline !important;font:600 12.5px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:0 !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx{flex:1 1 auto !important;order:-1 !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;justify-content:center !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel{display:flex !important;align-items:baseline;justify-content:center !important;gap:7px}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel b{display:inline !important;font-size:0 !important}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel b::after{content:"Season";font:700 28px Oswald,sans-serif;color:var(--ink);letter-spacing:.005em}
+  #nav .nctl:has(.nseg:not(.off)) .sbx .wsel span{display:inline !important;font:700 11px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.04em !important;text-transform:uppercase}
   /* OPP tag in narrow team cells: tag stays, name gives way */
   #out .stand td.t,#out .lgt.heat td.t{white-space:nowrap}
   #out .stand td.t .oppc,#out .lgt.heat td.t .oppc{font-size:7px !important;padding:0 2px !important;margin-left:3px;vertical-align:2px;letter-spacing:.02em}
@@ -1823,6 +1824,22 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 :root{--oppbar:repeating-linear-gradient(to bottom,var(--you) 0 4px,transparent 4px 7px)}
 #out .stand tr.opw td:first-child,#out .lgt tr.opw td:first-child,#out .hgr.opw,#out .hero .opp.is-real,#out .mx tr.real td:first-child{background-image:var(--oppbar) !important;background-repeat:no-repeat !important;background-size:3px 100% !important;background-position:left top !important;box-shadow:none !important}
 #out .hero .opp.is-real{padding-left:16px !important}
+/* players (phones): games played under the name; toolbar fills the row */
+.gpm{display:none}
+@media (max-width:1079px){
+  .lgt.pl2 td.pn small{display:block !important;font:600 10.5px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .lgt.pl2 td.pn .gpm{display:inline;color:var(--ink);font-weight:700}
+  .lgt.pl2 td.pn{display:table-cell !important;vertical-align:middle;overflow:hidden;width:auto !important;max-width:none !important}
+  .lgt.pl2 td.pn b{display:block !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .plc .tbar .mini.psm button{white-space:nowrap !important}
+  .lgt.pl2 tbody td{height:44px !important}
+  .plc .tbar .mini.psm{flex:1 1 0 !important;display:flex !important}
+  .plc .tbar span.mini.psm:nth-of-type(1),.plc .tbar span.mini.psm:nth-of-type(2){flex-grow:1.25 !important}
+  .plc .tbar span.mini.psm:nth-of-type(3){flex-grow:.8 !important}
+  .plc .tbar .mini.psm button{flex:1 1 0 !important;text-align:center}
+  .psb{flex:0 0 34px !important;height:32px !important}
+}
+@media (max-width:699px){ .lgt.pl2 td.pn .own{display:none} }
 </style>
 </head>
 <body>
@@ -2639,7 +2656,7 @@ function playerView(w, me, season){
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
   const head = `<tr><th class="rk">#</th>${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
-    <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small>${esc(r.nba || '')} · ${SN(r.owner)}</small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
+    <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small><span class="gpm">${r.t.gp} GP · </span>${esc(r.nba || '')}<span class="own"> · ${SN(r.owner)}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
@@ -2725,7 +2742,7 @@ function strip(){
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
-  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>Through Week ${LASTP().week}</span></span></div>`;
+  const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>thru W${LASTP().week}</span></span></div>`;
   const seg = tab === 'table' ? `<div class="nseg">${[['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('')}</div>`
     : `<div class="nseg${scoped ? '' : ' off'}"><button data-sc="week" aria-pressed="${sc === 'week'}">Week</button><button data-sc="season" aria-pressed="${sc === 'season' && !sPts}">Season</button><button data-sc="pts" aria-pressed="${sc === 'season' && sPts}" title="Season category points per team">Points</button></div>`;      // always there (hidden when it doesn't apply) so the bar never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
