@@ -1874,6 +1874,10 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 }
 @media (max-width:1079px){ #out .lgt.pl2 col:not(.c-rk):not(.c-pn):not(.c-z):not(.c-gp):not(.c-dp){width:27px !important} #out .lgt.pl2 col.c-pn{width:auto !important} .lgt.pl2 tbody td:not(.t):not(.rk){padding-left:0 !important;padding-right:0 !important} }
 @media (max-width:1079px){ #out .plc .tbar{flex-wrap:nowrap !important} #out .plc .tbar .pnote{display:none !important} #out .plc .pq{flex:1 1 0 !important;width:auto !important} }
+.crh{padding:10px 12px 4px;text-align:center;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:1079px){ #nav .wsel .nb{display:inline-block !important;margin-left:8px;font:800 9.5px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--soft);color:var(--muted) !important;vertical-align:4px}
+  #nav .wsel .nb.live{background:transparent;padding:0} }
+.mwkh{padding:12px 24px 0 !important;text-align:left !important} .mwk.rec{padding-top:8px !important}
 </style>
 </head>
 <body>
@@ -2049,7 +2053,7 @@ async function fetchDay(iso){
     const detail = stt.state === 'post' ? 'Final' : stt.state === 'pre' ? hm(new Date(e.date))
       : clockTxt(stt.shortDetail || '');
     const hm_ = c.competitors.find(x => x.homeAway === 'home');
-    games.push({id: e.id, state: stt.state, detail, teams: tm, home: hm_ ? ABR[hm_.team.abbreviation] || hm_.team.abbreviation : '',
+    games.push({id: e.id, state: stt.state, detail, start: e.date, teams: tm, home: hm_ ? ABR[hm_.team.abbreviation] || hm_.team.abbreviation : '',
       score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0]))});
     if (stt.state === 'pre') continue;
     const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
@@ -2135,6 +2139,7 @@ const pct = (m, a, d = 3) => a ? (m / a).toFixed(d).replace(/^0/, '') : '–';
 const fv2 = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(2).replace(/^0/, '') : '–') : String(Math.round(v));
 // games left: the player's NBA team games after today this week (+ today's if not finished)
 function leftOf(w, s){
+  if (w.upcoming) return (w.games || {})[(D.nbaTeam || {})[s.player] || s.nba] || 0;
   if (!(w === CUR && LIVEOK)) return 0;
   const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay();
   if ((D.out || []).includes(s.player)) return 0;            // injured (Out): Yahoo doesn't count his remaining games
@@ -2178,7 +2183,19 @@ function muView(w, me){
       ${detail(w, by[a], by[b])}</div>`; }).join('');
   return `<div class="card ml">${list}</div>`;
 }
+// season all-play record per category: in every played week, how many teams this team beat / lost to in that category
+function catRec(team){ const R = D.cats.map(() => [0, 0]);
+  W.filter(x => x.week <= LASTP().week && played(x)).forEach(x => { const r = rowsOf(x).find(y => y.team === team); if (!r) return;
+    Object.values(r.vs).forEach(v => [...v[3]].forEach((o, i) => { if (o === 'G') R[i][0]++; else if (o === 'M') R[i][1]++; })); });
+  return R; }
 function detail(w, A, B){
+  if (dView === 'cat' && !(A.gp + B.gp) && LASTP() && played(LASTP())) {       // nothing played yet: show each team's season all-play record per category
+    const ra = catRec(A.team), rb = catRec(B.team), pc = x => x[0] + x[1] ? x[0] / (x[0] + x[1]) : 0;
+    const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], ga = pc(a) > pc(b), gb = pc(b) > pc(a);
+      const mineB = B.team === sel.value, mineA = A.team === sel.value;      // your matchup: your edge green, theirs red
+      return `<div class="cr"><span class="${ga ? (mineB ? 'w bad' : 'w') : ''}">${a[0]}–${a[1]}</span><i>${c.short}</i><span class="${gb ? (mineA ? 'w bad' : 'w') : ''}">${b[0]}–${b[1]}</span></div>`; }).join('');
+    return `<div class="md"><div class="cmp"><div class="crh">Category record so far · vs every team, every week</div>${cr}</div></div>`;
+  }
   if (dView === 'cat') {
     const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
@@ -2472,7 +2489,8 @@ const OPPC = '';      // opponent = dashed bar on the left of its row (class opw
 const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) + '%';
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
-const UP = (D.upcoming || []).map(u => ({...u, upcoming: true, final: false}));
+const UP = (D.upcoming || []).map(u => { const ts = Object.keys(u.lineups || {});        // next weeks: same matchup screens, 0–0, games from the schedule
+  return {...u, upcoming: true, final: false, teams: ts, rows: weekTable(Object.fromEntries(ts.map(t => [t, {...zero(), gp: 0}])), u.matchups)}; });
 let pvOpen = '';
 function previewView(u, me){
   const nt = s => (D.nbaTeam || {})[s.player] || s.nba;
@@ -2636,12 +2654,16 @@ function muWide(w, me){
   const pair = ps.find(p => p[0] === openMu);
   let pane = '<div class="wtE">No matchups.</div>';
   if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A, PJ = projPair(w, A.team, B.team);
+    const REC = !(A.gp + B.gp) && LASTP() && played(LASTP()) ? [catRec(A.team), catRec(B.team)] : null;      // nothing played yet: season category records
     const cat = D.cats.map((c, i) => { const o = A.vs[B.team][3][i], win = o === 'G' ? A : o === 'M' ? B : null;
       const cl = x => !win ? 'tie' : x !== win ? '' : !mine ? 'w' : win === meA ? 'g' : 'r';
       const q = PJ && PJ.cats[i];
+      if (REC) { const a = REC[0][i], b = REC[1][i], p = x => x[0] + x[1] ? x[0] / (x[0] + x[1]) : 0, w2 = p(a) > p(b) ? A : p(b) > p(a) ? B : null;
+        const c2 = x => !w2 ? 'tie' : x !== w2 ? '' : !mine ? 'w' : w2 === meA ? 'g' : 'r';
+        return `<div class="ct"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${c2(A)}">${a[0]}–${a[1]}</span><span class="cv ${c2(B)}">${b[0]}–${b[1]}</span></span></div>`; }
       return `<div class="ct${q ? ' hp' : ''}"><span class="cl">${c.short}</span><span class="cp"><span class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</span><span class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</span></span>${q ? pjCell(c.key, q, mine, meA === A) : ''}</div>`; }).join('');
     const sw = w === CUR && LIVEOK ? `<div class="psw">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>` : '';
-    pane = `<div class="mwk">${cat}</div>
+    pane = `${REC ? '<div class="crh mwkh">Category record so far · vs every team, every week</div>' : ''}<div class="mwk${REC ? ' rec' : ''}">${cat}</div>
       <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
@@ -2776,7 +2798,8 @@ let swDir = 0, SEGH = '';
 const scClick = v => { mode = v === 'week' ? 'week' : 'season'; if (v !== 'week') { sPts = v === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); } st.set('mode', mode); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); };
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'stat';
-  const badge = w.upcoming ? '<span class="nb">Upcoming</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
+  const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
+  const badge = w.upcoming ? '<span class="nb">Preview</span>' : g0 ? `<span class="nb">Starts ${hm(g0)}</span>` : notYet ? '<span class="nb">Not started</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '';
   const opts = NWL.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}${x.upcoming ? ' · upcoming' : ''}</option>`).join('');
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
@@ -2826,7 +2849,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'stat' ? 'Team stats' : 'The haram table'} will appear once the first game is played.</div>`;
-  const main = tab === 'mu' && w.upcoming ? previewView(w, me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'table' ? tableView(me)
     : tab === 'stat' ? (sc === 'season' ? statView(last, me, true) : played(w) ? statView(w, me, false) : notYet)
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
