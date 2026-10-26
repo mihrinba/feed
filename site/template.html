@@ -1990,6 +1990,13 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .card.hero .bars .t{height:50px !important}
 }
 @media (max-width:699px){ #out .hero .opp:not(.oh){height:clamp(20px, calc((100dvh - 486px) / 13), 26px) !important} #out .card.hero .bars .t{height:clamp(40px, calc(100dvh - 700px), 50px) !important} }
+/* lineup alerts in the matchup list */
+.al{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;font:800 9px/1.35 Inter,sans-serif !important;letter-spacing:.04em;vertical-align:1px;white-space:nowrap}
+.al-e{background:var(--m);color:#fff !important}
+.al-o{background:color-mix(in srgb,#e0a21b 22%,var(--card));color:color-mix(in srgb,#b57a00 85%,var(--ink)) !important}
+.al-d{background:var(--soft);color:var(--muted) !important}
+@media (min-width:1080px){ .mwi .tA small,.mwi .tB small{white-space:normal !important;line-height:1.5} .mwi .tB small{text-align:right} .mwi .al{margin-left:3px} }
+#nav .wbx.wbsw .wsel{opacity:0;transition:opacity .1s ease-in}
 </style>
 </head>
 <body>
@@ -2270,6 +2277,18 @@ const liveCount = (w, t) => { if (!(w === CUR && LIVEOK && LV.today)) return 0;
   return roster(w, t).filter(s => s.starter && LV.today.players[nm(s.player)] && (gOf[(D.nbaTeam || {})[s.player] || s.nba] || {}).state === 'in').length; };
 const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t);     // finished games / total, + games going on now
   return (L || n ? `${gp - n}/${gp + L} GP` : `${gp} GP`) + (n ? ` <span class="lvn" title="${n} playing now">+${n} live</span>` : ''); };
+// lineup alerts for a week still to play: empty starter slot (serious) · starter out · starter day-to-day (minor)
+function alerts(w, team){
+  if (w.final) return '';
+  const st = roster(w, team).filter(s => s.starter && s.pos !== 'IL'), need = (D.settings && D.settings.starters) || 10;
+  const empty = Math.max(0, need - st.filter(s => s.player).length);
+  const isOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O' || (D.inj || {})[s.player] === 'SUSP';
+  const out = st.filter(isOut).length, dtd = st.filter(s => !isOut(s) && ['DTD', 'Q', 'D'].includes((D.inj || {})[s.player])).length;
+  const names = f => st.filter(f).map(s => pshort(s.player)).join(', ');
+  return (empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''}">${empty} EMPTY</span>` : '')
+    + (out ? `<span class="al al-o" title="Out: ${esc(names(isOut))}">${out} OUT</span>` : '')
+    + (dtd ? `<span class="al al-d" title="Day-to-day: ${esc(names(s => !isOut(s) && ['DTD','Q','D'].includes((D.inj || {})[s.player])))}">${dtd} DTD</span>` : '');
+}
 function pairsOf(rows, me){
   const ps = [], seen = new Set();
   rows.forEach(r => { if (!r.actual || seen.has(r.team)) return; seen.add(r.team); seen.add(r.actual.opp);
@@ -2278,7 +2297,7 @@ function pairsOf(rows, me){
 }
 function muView(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
-  const sub = t => gpTxt(w, t, by[t].gp);
+  const sub = t => gpTxt(w, t, by[t].gp) + alerts(w, t);
   const ps = pairsOf(rows, me);
   if (openMu === null) openMu = ps.length ? ps[0][0] : '';
   const list = ps.map(([a,b]) => { const s = by[a].actual.score.split('-').map(Number), open = openMu === a;
@@ -2765,7 +2784,7 @@ function wtable(w, team){
 }
 function muWide(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
-  const sub = t => gpTxt(w, t, by[t].gp);
+  const sub = t => gpTxt(w, t, by[t].gp) + alerts(w, t);
   const ps = pairsOf(rows, me);
   if (!openMu || !ps.some(p => p[0] === openMu)) openMu = ps.length ? ps[0][0] : '';
   const sc = (a, b) => `<span class="n${a > b ? ' w' : ''}">${a}</span><span class="d">–</span><span class="n${b > a ? ' w' : ''}">${b}</span>`;
@@ -2950,7 +2969,7 @@ function strip(){
     wb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     wb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < NWL.length) { e.preventDefault(); swDir = dx < 0 ? 1 : -1; wb.classList.add(dx < 0 ? 'swl' : 'swr'); setTimeout(() => go(NWL[j].week), 110); } }); }
+      const j = i + (dx < 0 ? 1 : -1); if (j >= 0 && j < NWL.length) { e.preventDefault(); swDir = dx < 0 ? 1 : -1; wb.classList.add('wbsw'); setTimeout(() => go(NWL[j].week), 110); } }); }
   if (wb && swDir) { const ws = wb.querySelector('.wsel'), d = swDir; swDir = 0;      // the new week slides in from the side it came from
     ws.style.transition = 'none'; ws.style.opacity = '0';        // a quick fade only: nothing slides, so title and tag never shift
     requestAnimationFrame(() => requestAnimationFrame(() => { ws.style.transition = 'opacity .14s ease-out'; ws.style.opacity = ''; })); }
