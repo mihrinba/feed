@@ -108,6 +108,33 @@ def player_lines(weeks):
             out[w["week"]] = {"days": days, "through": max(days) if days else ""}
     return out
 
+GLOG = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")
+
+
+def game_logs(weeks):
+    """Oyuncu kartı için maç maç satırlar (ESPN box score): kadrodaki / draft edilen / lineup'a giren herkes.
+    oyuncu → [[tarih, rakip, min, pts, reb, ast, stl, blk, tpm, fgm, fga, ftm, fta, tov], ...] (eskiden yeniye; oynamadığı maç yok)."""
+    _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    names = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    names |= set(((draft_prices() or {}).get("prices") or {}))
+    names |= {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    out = {}
+    for r in sorted(_box(), key=lambda r: r["date"]):
+        if r["name"] in names and r.get("played"):
+            out.setdefault(r["name"], []).append([r["date"], r.get("opp", "")] + [round(r[c], 1) if c == "min" else int(r[c]) for c in GLOG])
+    return out
+
+
+def player_pos(names):
+    """Oyuncu kartı: oyuncu → pozisyon (data/nba/players.json; isim eşleşmesi core.norm ile)."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    from core import norm
+    path = os.path.join(ROOT, "data", "nba", "players.json")
+    if not os.path.exists(path):
+        return {}
+    db = {norm(p["name"]): p.get("pos", "") for p in json.load(open(path, encoding="utf-8"))["players"]}
+    return {n: db[norm(n)] for n in names if db.get(norm(n))}
+
 def draft_prices():
     """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği).
     prices: oyuncu → ödenen $ (kadroda olan kadro yazımıyla, bırakılan box score yazımıyla); by: oyuncu → draft eden takım (lig adıyla)."""
@@ -324,6 +351,8 @@ def main():
         "records": haram.records(weeks),
         "rosters": rosters(),
         "lines": player_lines(weeks),
+        "glog": (_gl := game_logs(weeks)),
+        "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
         "out": injured_out(weeks),
