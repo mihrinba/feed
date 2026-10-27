@@ -2701,6 +2701,18 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .tpbud b{font:600 24px/1.1 Oswald,sans-serif;color:var(--ink)} .tpbud b i{font-style:normal;font-size:15px;color:var(--muted)}
 .tpbud span{font:500 11px Inter,sans-serif;color:var(--muted)}
 @media (min-width:700px){ .tpbud{padding:16px 20px 4px} }
+/* Moves v6: symmetric columns — team | + added | $ | − dropped */
+.mv4 .mvi.mvg5{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) 34px minmax(0,1.15fr);align-items:center;column-gap:8px;padding:9px 0 9px 16px;border-left:2px solid var(--line)}
+.mv4 .mvg5 .mvt{font:700 12.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv4 .mvg5 .mp{display:flex;align-items:baseline;gap:4px;min-width:0;font:600 12.5px Inter,sans-serif;white-space:nowrap}
+.mv4 .mvg5 .mp i{font-style:normal;font-weight:800;width:9px;flex:none} .mv4 .mvg5 .mp.ad i{color:var(--g)} .mv4 .mvg5 .mp.dr i{color:var(--m)}
+.mv4 .mvg5 .mp b{overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:600;cursor:pointer} .mv4 .mvg5 .mp.dr b{color:var(--muted);font-weight:500}
+.mv4 .mvg5 .mf{font:600 14px Oswald,sans-serif;color:var(--g);text-align:right} .mv4 .mvg5 .mf.z{color:var(--muted)}
+.mv4 .mvg5 .mvob{grid-column:2 / -1}
+.mv4 .mvg5::before{top:50% !important;margin-top:-4px}
+.mv4 .mvi.mvg5{grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1.05fr) 30px !important;column-gap:10px !important;padding-right:4px !important}
+.mv4 .mvg5 .mvob{grid-column:2 / -1}
+.mv4 .mvi.mvg5{grid-template-columns:minmax(84px,.95fr) minmax(0,1.1fr) minmax(0,1fr) 28px !important;column-gap:8px !important}
 </style>
 </head>
 <body>
@@ -3888,10 +3900,11 @@ function movesView(me){
   // timeline: team, then one sentence; names go short (J. McCain) only when the sentence would not fit on one line
   const nmS = n => `<b data-pc="${esc(n)}" data-f="${esc(n)}" data-s="${esc(ini(n))}">${esc(n)}</b>`;
   const body = groups.map(g => { const a = g.ms.find(m => m.type === 'add'), d = g.ms.find(m => m.type === 'drop');
-    const txt = [a ? `Added ${nmS(a.player)}${a.faab != null ? ` for <em>$${a.faab}</em>` : ''}` : '', d ? `${a ? 'dropped' : 'Dropped'} <span class="mdr" data-f="${esc(d.player)}" data-s="${esc(ini(d.player))}">${esc(d.player)}</span>` : ''].filter(Boolean).join(' · ');
+    const cellP = (m, sign) => m ? `<span class="mp ${sign === '+' ? 'ad' : 'dr'}"><i>${sign}</i><b data-pc="${esc(m.player)}">${esc(ini(m.player))}</b></span>` : '<span class="mp"></span>';
+    const txt = `${cellP(a, '+')}${cellP(d, '−')}<span class="mf${a && a.faab ? '' : ' z'}">${a ? (a.faab != null ? '$' + a.faab : '–') : ''}</span>`;
     const h = dl(g), head = h !== last ? `<div class="mvh">${h}</div>` : ''; last = h;
     // one action only: a player's name opens his card; other bids (when logged) show as a third line, no tapping
-    return `${head}<div class="mvi${a ? ' ad' : ' dr'}"><div class="mvt">${esc(SN(g.team))}</div><div class="mvs1">${txt}</div>${a && (a.bids || []).length ? `<div class="mvob">Outbid ${a.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}</div>` : ''}</div>`; }).join('');
+    return `${head}<div class="mvi mvg5${a ? ' ad' : ' dr'}"><div class="mvt">${esc(SN(g.team))}</div>${txt}${a && (a.bids || []).length ? `<div class="mvob">Outbid ${a.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}</div>` : ''}</div>`; }).join('');
   return `<div class="card lg mvs mv4"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
 }
 function catRanks(){
@@ -4139,7 +4152,7 @@ function bind(){ fitNames(); fitAll(); hTip();
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
-  document.querySelectorAll('#out .mvs1').forEach(x => { if (x.scrollWidth > x.clientWidth + 1) x.querySelectorAll('[data-s]').forEach(n => n.textContent = n.dataset.s); });   // Moves: short names only when needed
+
   // matchup tables: zeros and dashes go quiet so the real numbers stand out (less spreadsheet)
   document.querySelectorAll('#out .ptb tbody td:not(.n), #out .wt tbody td:not(.ps):not(.pn), #out .gbx tbody td:not(.gn):not(.gp):not(.go):not(.mn)').forEach(td => { if (/^(0|–|-|\.00|0\.0)$/.test(td.textContent.trim())) td.classList.add('z'); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
