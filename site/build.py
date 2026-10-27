@@ -393,6 +393,20 @@ def league_norms(weeks, top_n=None):
     return out
 
 
+def nba_sched(weeks):
+    """Player card: NBA games from the current week on (date → [[home, away]]), for this / next week counts and the next game."""
+    p = os.path.join(RAW, "espn_schedule_cache.json")
+    sc = json.load(open(p)) if os.path.exists(p) else {}
+    cur = next((w for w in weeks if not w.get("final")), weeks[-1] if weeks else None)
+    st = cur["start"] if cur else "0000"
+    out = {}
+    for d, games in sorted(sc.items()):
+        iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        if iso >= st:
+            out[iso] = [[g["home"], g["away"]] for g in games]
+    return out
+
+
 def week_schedule(weeks):
     """Süren haftanın NBA programı: tarih → o gün oynayan takımlar (kalan maç sayısı için)."""
     p = os.path.join(RAW, "espn_schedule_cache.json")
@@ -490,6 +504,7 @@ def main():
         "espnId": espn_ids(),
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
+        "nsched": nba_sched(weeks),
         "out": injured_out(weeks),
         "inj": injury_status(weeks),
         "pnames": player_names(weeks),
