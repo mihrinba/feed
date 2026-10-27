@@ -2351,6 +2351,13 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
   .pct2 th.wx{font-size:9px !important} .pct2 td.wx{font-size:14px !important;color:var(--muted)}
   .pct2 col.c1{width:9%} .pct2 col.c2{width:5.6%} .pct2 col.c3{width:5%} .pct2 col.cf{width:6.6%} .pct2 col.cwx{width:4.8%} .pct2 col.cn{width:5.2%} .pct2 col.c13{width:5.6%}
 }
+/* player card: owner / draft / waiver as one quiet line (no big bar) */
+.pcd .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:2px 16px 14px;font:500 12.5px Inter,sans-serif;color:var(--muted)}
+.pcd .pmeta b{color:var(--ink);font-weight:700}
+.pcd .pmt{font:700 12.5px Inter,sans-serif;color:var(--ink);padding:3px 9px;border-radius:999px;background:var(--soft)}
+.pcd .pmt{display:inline-flex;align-items:center;gap:6px} .pcd .pmt.me::before,.pcd .pmt.op::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--you)} .pcd .pmt.op::before{background:none;box-shadow:inset 0 0 0 1.5px var(--you)}
+.pcd .pmt.fa{font-weight:600;color:var(--muted)}
+@media (min-width:700px){ .pcd .pmeta{padding:2px 20px 14px} }
 </style>
 </head>
 <body>
@@ -3117,9 +3124,10 @@ function pcard(name){
   const zf = z => Math.abs(z) < 0.05 ? '0.0' : (z > 0 ? '+' : '') + z.toFixed(1);
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = (D.tx || {})[name];
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const own = owner ? `<span class="pcw${owner === me ? ' me' : owner === opp ? ' op' : ''}"><b>${esc(SN(owner))}</b></span>` : '<span class="pcw fa"><b>Free agent</b></span>';
-  const how = [dp != null ? `<span><small>Draft</small><b>$${dp}</b>${dby && dby !== owner ? `<em>by ${esc(SN(dby))}</em>` : ''}</span>` : `<span><small>Draft</small><b class="mu">–</b></span>`,
-    tx ? `<span><small>Waiver</small><b>${dfmt(tx.date)}</b><em>${tx.faab != null ? `$${tx.faab} FAAB` : ''}${tx.from ? ` · plays from W${tx.from}` : ''}${tx.team && tx.team !== owner ? ' · ' + esc(SN(tx.team)) : ''}</em></span>` : ''].join('');
+  // one quiet line under the name: fantasy team · draft price · waiver pick-up
+  const own = owner ? `<span class="pmt${owner === me ? ' me' : owner === opp ? ' op' : ''}">${esc(SN(owner))}</span>` : '<span class="pmt fa">Free agent</span>';
+  const how = [dp != null ? `Draft <b>$${dp}</b>${dby && dby !== owner ? ` by ${esc(SN(dby))}` : ''}` : '',
+    tx ? `Waiver <b>${dfmt(tx.date)}</b>${tx.faab != null ? ` · $${tx.faab}` : ''}` : ''].filter(Boolean).map(x => `<span class="pmi">${x}</span>`).join('');
   const kpi = `<div class="pck"><span><small>Rank · per game</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
     <span><small>Games</small><b>${t.gp}</b><em>this season</em></span><span><small>Minutes</small><b>${mins ? mins.toFixed(1) : '–'}</b><em>per game</em></span></div>`;
   // categories as tiles: per-game value + a plain-word grade from the z-score (vs the top 168 NBA players)
@@ -3132,7 +3140,7 @@ function pcard(name){
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th></th></tr></thead><tbody>${[...G].reverse().map(g =>
     `<tr><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td><td></td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pco">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+    <div class="pmeta">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
