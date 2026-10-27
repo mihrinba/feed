@@ -20,7 +20,7 @@ _Son maç günü: 2026-10-26_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) won't return to Monday's game against Memphis. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Brice Sensabaugh, Mo Bamba
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Mo Bamba, Brice Sensabaugh
 - Sakatlık listesinden çıkanlar (sahipli): Aaron Nesmith
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -61,7 +61,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Keon Ellis 4, Brook Lopez 3, Grayson Allen 3, Austin Reaves 4, Lauri Markkanen 4, Tyler Herro 4, Karl-Anthony Towns 3, Norman Powell 3, Obi Toppin 3, Kel'el Ware 4 · yedek: Andrew Wiggins 4, Jared McCain 4
+- H3 önerilen ilk 10: Austin Reaves 4, Obi Toppin 3, Kel'el Ware 4, Lauri Markkanen 4, Norman Powell 3, Grayson Allen 3, Brook Lopez 3, Karl-Anthony Towns 3, Tyler Herro 4, Keon Ellis 4 · yedek: Andrew Wiggins 4, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (18%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
