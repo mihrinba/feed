@@ -2788,6 +2788,21 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 #out .ml .mi.open:last-child{border-bottom:0 !important}
 #out .ml .mi.open .mh{border-bottom:0 !important}
 #out .mi.open .cmp .cr:nth-child(odd){background:color-mix(in srgb,var(--ink) 5%,transparent)}
+/* Week / Today: a real segmented control above the player table */
+.pseg{display:flex;gap:0;margin:10px 12px 6px;padding:3px;border-radius:11px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pseg button{flex:1 1 0;border:0;background:transparent;border-radius:8px;height:32px;font:700 13px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.pseg button[aria-pressed="true"]{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(20,22,28,.14)}
+:root[data-theme="dark"] .pseg button[aria-pressed="true"]{background:#2a3650}
+.ptb thead th{padding-top:6px !important}
+@media (min-width:700px){ .pseg{max-width:320px;margin:12px auto 6px} }
+/* phone: pos · name · stats share one line; club · GP sits under the name only */
+@media (max-width:699px){
+  #out .ptb tbody td,#out .mi.open .ptb tbody td,#out .mi.open .ptb tbody td.n{vertical-align:top !important;padding-top:9px !important;padding-bottom:8px !important}
+  .ptb tbody td:not(.n){line-height:20px !important}
+  .ptb tbody td.n b{line-height:20px !important}
+  #out .mi.open .ptb tbody td.rp,#out .ptb tbody td.rp{padding-top:9px !important;line-height:20px !important}
+  .ptb tbody td.n small{line-height:15px;margin-top:0 !important}
+}
 </style>
 </head>
 <body>
@@ -3188,7 +3203,7 @@ function ptable(w, team, compact){
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const wide = WIDE.matches && !compact;       // made / attempted columns exist only on wide screens (the phone layout counts columns); not in the side-by-side matchup pane
   const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${p2(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
-  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span></b><small>${sub}${(D.inj || {})[s.player] ? ` · <i class="ijs">${esc(D.inj[s.player])}</i>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
+  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(CWX() ? pshort(s.player) : pshort(s.player).replace(/^[A-Z]\. /, ''))}</span></b><small>${sub}${(D.inj || {})[s.player] ? ` · <i class="ijs">${esc(D.inj[s.player])}</i>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
@@ -3207,14 +3222,15 @@ function ptable(w, team, compact){
     return `<tr class="${l ? '' : 'dnp'}${gs}" data-pc="${esc(s.player)}">${nameCell(s, sub)}${row}</tr>`; }).join('');
   const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
-  const sw = isCur ? `<span class="pws">${[['week','Week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
+  const sw = '';   // Week / Today now lives in a clear segmented control above the table
+  const segP = isCur ? `<div class="pseg" role="group">${[['week','This week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</div>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%">' + (wide ? '<col><col><col><col>' : '') + '</colgroup>';
   const head = `<thead><tr><th class="rp pwh">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '${WXH("FGM", "FGA")}' : ''}<th class="kp kp2">FT</th>${wide ? '${WXH("FTM", "FTA")}' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
   const join = false ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
-  return `<table class="ptb${today ? ' td' : ''}">${head}<tbody>${trs}${totr}</tbody></table>${join}`;
+  return `${segP}<table class="ptb${today ? ' td' : ''}">${head}<tbody>${trs}${totr}</tbody></table>${join}`;
 }
 
 // ---- Stats: every team, sortable by any column ----
