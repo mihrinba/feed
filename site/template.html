@@ -2820,6 +2820,20 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   .tpg .tpr .nm b{font-size:13px} .tpg .tpr .nm small{font-size:10.5px}
   .tpg>.tpr:not(.tpcc):not(.tps) .tpk{padding-top:10px !important;padding-bottom:4px !important}
 }
+/* phone: compact two-line rows so the whole lineup + Total fits on screen */
+@media (max-width:699px){
+  #out .ptb tbody td,#out .mi.open .ptb tbody td,#out .mi.open .ptb tbody td.n,#out .mi.open .ptb tbody td.rp,#out .ptb tbody td.rp{padding-top:5px !important;padding-bottom:4px !important}
+  #out .ptb tbody td:not(.n),#out .ptb tbody td.n b,#out .mi.open .ptb tbody td.rp{line-height:18px !important}
+  #out .ptb tbody td.n small{line-height:13px !important;font-size:10px !important}
+  #out .ptb tbody td.n b{font-size:14px !important}
+  .pseg{margin:6px 10px 2px} .pseg button{height:30px;font-size:12.5px}
+  .ptb thead th{padding-top:4px !important;padding-bottom:4px !important}
+}
+/* open matchup in its own card */
+#out .card.ml+.card.ml{margin-top:10px}
+#out .card.ml.mlo{background:var(--card) !important;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent) !important;box-shadow:0 4px 16px rgba(20,22,28,.08) !important}
+#out .card.mlo .mi.open{background:transparent !important;border:0 !important}
+#out .card.mlo .mi.open.mine{box-shadow:inset 3px 0 0 var(--you,var(--acc)) !important}
 </style>
 </head>
 <body>
@@ -3160,8 +3174,10 @@ function muView(w, me){
         ${tabBtn('A', `<b>${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
         ${tabBtn('cat', `<span class="ms">${sc}</span>${(PJo => PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : '')(projPair(w, a, b))}`, 'mc')}
         ${tabBtn('Z', `<b>${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}</div>
-      ${detail(w, by[a], by[b])}</div>`; }).join('');
-  return `<div class="card ml">${list}</div>`;
+      ${detail(w, by[a], by[b])}</div>`; });
+  // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
+  const parts = []; list.forEach(h => { const o = h.startsWith('<div class="mi open'); if (o || !parts.length || parts[parts.length - 1].o) parts.push({o, h: [h]}); else parts[parts.length - 1].h.push(h); });
+  return parts.map(x => `<div class="card ml${x.o ? ' mlo' : ''}">${x.h.join('')}</div>`).join('');
 }
 // season all-play record per category: in every played week, how many teams this team beat / lost to in that category
 function catRec(team){ const R = D.cats.map(() => [0, 0]);
