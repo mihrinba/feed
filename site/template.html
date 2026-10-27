@@ -2751,6 +2751,11 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .gprel .gpren{padding:6px 0 8px;text-align:left}
 :root[data-theme="dark"] .gprel .gpl:not(.op){color:#9db4ff}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .gprel .gpl:not(.op){color:#9db4ff} }
+/* tablets (700–1079): the tab bar lives in #nav, so tabs without a week box (My team, League, Players) keep #nav visible */
+@media (min-width:700px) and (max-width:1079px){
+  body[data-tab="pl"] #nav#nav,body[data-tab="lg"] #nav#nav,body[data-tab="stat"] #nav#nav,body[data-tab="team"] #nav#nav{height:auto !important;min-height:0 !important;overflow:hidden !important;margin:0 0 12px !important;background:var(--card) !important;border:1px solid var(--line) !important;border-radius:18px !important;box-shadow:0 1px 3px rgba(0,0,0,.06) !important;padding:0 !important}
+  body[data-tab="team"] #nav .nctl{display:none !important}
+}
 </style>
 </head>
 <body>
