@@ -2622,6 +2622,8 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tpcc{margin-bottom:12px;padding-bottom:8px}
 .tpm.tpm3>div:nth-child(n+4){display:none}
 .tpmore{display:block;margin:6px 0 4px;border:0;background:var(--soft);color:var(--ink);font:700 11.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.plc .pttl .pt2{display:none}
+@media (max-width:699px){ .plc .pttl .pt1{display:none} .plc .pttl .pt2{display:inline} .plc .pttl{font-size:17px !important} #out .plc.ptop .tbar .pq{min-width:0;max-width:none !important} }
 </style>
 </head>
 <body>
@@ -3759,7 +3761,7 @@ function playerView(w, me, season){
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><h2 class="pttl">Per game stats<small>${SEASON}</small></h2><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm"><button data-pall2="1" aria-pressed="${!pMine && !pFA}">${L2('All players','All')}</button>${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span></div></div>
+  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><h2 class="pttl"><span class="pt1">Per game stats</span><span class="pt2">Per game</span><small>${SEASON}</small></h2><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm"><button data-pall2="1" aria-pressed="${!pMine && !pFA}">${L2('All players','All')}</button>${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span></div></div>
     <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>`;
 }
 
