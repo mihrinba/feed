@@ -14,8 +14,8 @@ Draft (açık artırma) araçları bu repoda değil: board `ssolak/mihrinba-boar
 collectors/   veri toplama: espn.py (takvim, box score, sakatlık, kadro, sahiplik), dan.py (Dan'in G-Sheet'i),
               manual.py (Yahoo ekran görüntüsü metni → hafta dosyası), yahoo_feed.py (Yahoo API, onay bekleniyor)
 lib/          core.py (isim eşleştirme, takvim, 9-cat değer, dosya yolları), league_source.py (lig verisi kaynağı)
-data/nba/     ESPN/Dan/projeksiyon verisi (ortak; hat yazar)
-data/league/  settings.json (lig kuralları), rosters.json (güncel kadrolar), source.json + sources/ (haftalık lig verisi)
+data/nba/<sezon>/     ESPN/Dan/projeksiyon verisi (hat yazar); data/nba/players.json ortak
+data/league/<sezon>/  settings.json (lig kuralları), rosters.json (güncel kadrolar), source.json + sources/ (haftalık lig verisi) — sezon: data/season.json
 advisor/      SADECE Underwood: strategy.json + model → signals → decide/explain → render → reports/
 site/         haram.py (hesaplar), template.html (tek sayfa uygulama), build.py → site/out/, rontgen/ (resim), mock.py
 tests/        pytest

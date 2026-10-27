@@ -1,3 +1,15 @@
+## Sezon klasörleri
+Her sezon kendi klasöründe; biten sezona bir daha dokunulmaz. Hangi sezonun güncel olduğu `data/season.json → current` (şu an `2026-27`). Tüm betikler yolları `lib/seasons.py`'den alır.
+
+```
+data/season.json                {"current": "2026-27"}
+data/league/<sezon>/            settings, rosters, transactions, schedule, draft, source + sources/<kaynak>/weeks/W<n>.json (+ raw/)
+data/nba/<sezon>/               box.jsonl (maç maç oyuncu satırları), snapshots/, raw/, projections/
+data/nba/<sezon>/season.json    biten sezonun oyuncu ortalamaları + bizim yöntemle z / sıra (2025-26: BBM dışa aktarımı, collectors/bbm_season.py)
+data/nba/players.json           sezonlar arası ortak
+```
+Yeni sezon: `data/league/<yeni>/` ve `data/nba/<yeni>/` klasörlerini aç, `current`'ı değiştir. Geçen sezonun draft'ı (`data/league/<geçen>/draft.json`) yeni sezon draft'ı girilene kadar yedek olarak kullanılır; geçen sezonun `season.json`'ı oyuncu kartlarında "Last season" satırı olur.
+
 # Veri
 
 ## NBA verisi (ESPN, herkes için ortak)
@@ -5,19 +17,19 @@
 
 | Dosya | İçerik |
 |---|---|
-| `data/nba/history/box_history.jsonl` | Oyuncu başına maç satırı (dakika, 9-cat, isabet/deneme, PF, DNP sebebi). Her maç bitince bir kez, **ertesi gün bir kez daha** çekilir (ESPN istatistik düzeltmeleri; satırda `rechecked: true`). |
-| `data/nba/raw/espn_schedule_cache.json` | Gün → maçlar (geçmiş günler önbellekten). Site "kalan maç" hesabında kullanır. |
-| `data/nba/raw/espn_injuries.json` | Sakatlık listesi (`Out`, `Day-To-Day`…). Site rozetleri (O, DTD) ve "Out oyuncunun kalan maçı sayılmaz" kuralı buradan. |
-| `data/nba/raw/espn_rosters.json` | Oyuncu → NBA takımı, pozisyon |
-| `data/nba/raw/espn_ownership.json` | ESPN fantasy sahiplik ve değişimi (tavsiye: piyasa sinyali) |
-| `data/nba/raw/dan.json` | Dan'in "Injury Replacement Board"u ve streaming takvimi (`collectors/sources.json`) |
-| `data/nba/projections/` | Sezon öncesi BBM projeksiyonu |
+| `data/nba/<sezon>/box.jsonl` | Oyuncu başına maç satırı (dakika, 9-cat, isabet/deneme, PF, DNP sebebi). Her maç bitince bir kez, **ertesi gün bir kez daha** çekilir (ESPN istatistik düzeltmeleri; satırda `rechecked: true`). |
+| `data/nba/<sezon>/raw/espn_schedule_cache.json` | Gün → maçlar (geçmiş günler önbellekten). Site "kalan maç" hesabında kullanır. |
+| `data/nba/<sezon>/raw/espn_injuries.json` | Sakatlık listesi (`Out`, `Day-To-Day`…). Site rozetleri (O, DTD) ve "Out oyuncunun kalan maçı sayılmaz" kuralı buradan. |
+| `data/nba/<sezon>/raw/espn_rosters.json` | Oyuncu → NBA takımı, pozisyon |
+| `data/nba/<sezon>/raw/espn_ownership.json` | ESPN fantasy sahiplik ve değişimi (tavsiye: piyasa sinyali) |
+| `data/nba/<sezon>/raw/dan.json` | Dan'in "Injury Replacement Board"u ve streaming takvimi (`collectors/sources.json`) |
+| `data/nba/<sezon>/projections/` | Sezon öncesi BBM projeksiyonu |
 
 ## Lig verisi: üç kaynak, tek seçim
-`data/league/source.json` → `"active"`: `yahoo` | `manual` | `mock`
+`data/league/<sezon>/source.json` → `"active"`: `yahoo` | `manual` | `mock`
 (değiştirmek: `python3 lib/league_source.py manual`; tek seferlik: `LEAGUE_SOURCE=mock python3 site/build.py`)
 
-- **yahoo** — Yahoo API (onay bekleniyor, `collectors/yahoo_feed.py`, workflow `feed.yml`) → `data/league/sources/yahoo/weeks/`
+- **yahoo** — Yahoo API (onay bekleniyor, `collectors/yahoo_feed.py`, workflow `feed.yml`) → `data/league/<sezon>/sources/yahoo/weeks/`
 - **manual** — Serhat'ın Yahoo ekran görüntüleri. Şu an aktif.
 - **mock** — `python3 site/mock.py` ile üretilen 5 örnek hafta (test, tasarım)
 
@@ -45,14 +57,14 @@
    her eşleşmenin kategori skorunu ekrandakiyle karşılaştırır, tutmazsa durur.
 3. Commit + push → hat siteyi yeniden üretir.
 
-## Güncel kadrolar `data/league/rosters.json`
+## Güncel kadrolar `data/league/<sezon>/rosters.json`
 `{"updated": "YYYY-MM-DD", "teams": {"Underwood": ["Austin Reaves", …]}, "il": {…}, "positions": {…}}`
 - **Pazartesi'den geçerli** kadro: hafta içi alınan/bırakılan buradadır. Tavsiye motoru bunu kullanır.
 - Yahoo API gelene kadar elle güncellenir: Yahoo → League → **Transactions** ekran görüntüsü → dosyayı düzelt → `updated`.
 - Site, kilitli lineup ile bu dosyanın farkını oyuncu tablosunun altında "From Monday −… +…" diye gösterir.
 
 ## Kısa takım adları
-`data/league/settings.json` → `short_names` (ör. `TheHouseNegroCollective → THNC`, `Young Bloods → Y. Bloods`).
+`data/league/<sezon>/settings.json` → `short_names` (ör. `TheHouseNegroCollective → THNC`, `Young Bloods → Y. Bloods`).
 Liste dışındaki 12 harften uzun adlar baş harflerle kısalır (`site/build.py: short_name`).
 
 ## Oyuncu adları — `data/nba/players.json`
@@ -62,8 +74,8 @@ Oyuncu adlarının tek kaynağı: tam ad, orta ad (`S. Gilgeous-Alexander`), kı
 Draft board şimdilik adları hâlâ Excel'in FEED sekmesinden okuyor. Board GitHub'dan beslenecek olursa bu dosyayı okumalı (önce adlar burada güncellenir, Excel'e buradan aktarılır).
 
 ## Kadro: üç ayrı bilgi (karıştırma)
-1. **Haftanın kilitli lineup'ı** — `data/league/sources/<kaynak>/weeks/WN.json → lineups`. Pazartesi ilk maçta kilitlenir; o haftanın skoru sadece bundan (ilk 10) hesaplanır. Kilitten sonra IL'e atılan oyuncu bu hafta sayılmaya devam eder.
-2. **Şu anki kadro** — `data/league/rosters.json`: `teams` (aktif + yedek) ve `il`. Bir oyuncu ikisinde birden olamaz (build kontrol eder). Hafta içi alınan oyuncu buraya hemen girer ama ancak gelecek Pazartesi lineup'a girebilir.
-3. **Hareket günlüğü** — `data/league/transactions.json → moves`: `{date, team, type: add|drop|il|il_off, player, faab, from_week}`. Site: oyuncu kartında "Waiver 27 Oct · $5 · plays from W3", Matchups'taki Waiver satırında "+ McCain from W3".
+1. **Haftanın kilitli lineup'ı** — `data/league/<sezon>/sources/<kaynak>/weeks/WN.json → lineups`. Pazartesi ilk maçta kilitlenir; o haftanın skoru sadece bundan (ilk 10) hesaplanır. Kilitten sonra IL'e atılan oyuncu bu hafta sayılmaya devam eder.
+2. **Şu anki kadro** — `data/league/<sezon>/rosters.json`: `teams` (aktif + yedek) ve `il`. Bir oyuncu ikisinde birden olamaz (build kontrol eder). Hafta içi alınan oyuncu buraya hemen girer ama ancak gelecek Pazartesi lineup'a girebilir.
+3. **Hareket günlüğü** — `data/league/<sezon>/transactions.json → moves`: `{date, team, type: add|drop|il|il_off, player, faab, from_week}`. Site: oyuncu kartında "Waiver 27 Oct · $5 · plays from W3", Matchups'taki Waiver satırında "+ McCain from W3".
 
 Transfer ekranı gelince: rosters.json'ı güncelle (+ `updated`), transactions.json'a hareketi ekle, kilitli hafta dosyasına dokunma.

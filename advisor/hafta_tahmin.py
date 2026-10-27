@@ -29,6 +29,9 @@ import argparse, datetime as dt, itertools, json, os, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from core import norm  # noqa: E402
 import league_source  # noqa: E402
@@ -47,7 +50,7 @@ def load(p, default=None):
 
 def bbm():
     import csv
-    p = os.path.join(ROOT, "data", "nba", "projections", "bbm_preseason_2026.csv")
+    p = os.path.join(NBA_SEASON, "projections", "bbm_preseason_2026.csv")
     out = {}
     if not os.path.exists(p):
         return out
@@ -71,7 +74,7 @@ def main():
     ap.add_argument("--json")
     a = ap.parse_args()
 
-    ros = load("data/league/rosters.json", {})
+    ros = load(os.path.join(LEAGUE, "rosters.json"), {})
     me = a.team or ros.get("my_team") or "Underwood"
     weeks, _ = league_source.weeks()
     w = next((x for x in weeks if x["week"] == a.week), None) if a.week else next((x for x in weeks if not x.get("final")), weeks[-1])
@@ -79,11 +82,11 @@ def main():
     if not opp:
         sys.exit(f"{me} için Week {w['week']} eşleşmesi yok")
 
-    box = [json.loads(l) for l in open(os.path.join(ROOT, "data", "nba", "history", "box_history.jsonl"))]
+    box = [json.loads(l) for l in open(BOX)]
     played = [r for r in box if r.get("played")]
     inwk = [r for r in played if w["start"] <= r["date"] <= w["end"]]
     through = max((r["date"] for r in inwk), default="")
-    sched = load("data/nba/raw/espn_schedule_cache.json", {})
+    sched = load(os.path.join(RAW, "espn_schedule_cache.json"), {})
     try:
         from zoneinfo import ZoneInfo
         ny = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
@@ -103,8 +106,8 @@ def main():
                 for t in (g["home"], g["away"]):
                     tg.setdefault(t, []).append(d)
 
-    espn = load("data/nba/raw/espn_rosters.json", {})
-    inj = {i["name"]: i for i in load("data/nba/raw/espn_injuries.json", [])}
+    espn = load(os.path.join(RAW, "espn_rosters.json"), {})
+    inj = {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), [])}
     proj = bbm()
     pos_y = ros.get("positions", {})
 

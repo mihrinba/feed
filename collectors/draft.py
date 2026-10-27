@@ -1,12 +1,12 @@
-"""Draft fiyatları (oyuncu başına) → data/league/draft.json.
+"""Draft fiyatları (oyuncu başına) → data/league/<sezon>/draft.json.
 
 GÜNLÜK ÇEKİLMEZ. Draft sonuçları sezon boyunca değişmez; bu yüzden hat.yml bu dosyayı hiç çalıştırmaz.
 Sıra (ilk bulunan kazanır, site/build.py `load()` ile okur):
-  1. data/league/draft.json          — el ile ya da `fetch` ile yazılmış, güncel sezonun gerçek sonuçları
-  2. data/league/draft_2025.json     — YEDEK: geçen yılın (2025) fiyatları; siteye "'25 $" diye işaretli gider
+  1. data/league/<sezon>/draft.json          — el ile ya da `fetch` ile yazılmış, güncel sezonun gerçek sonuçları
+  2. data/league/<geçen sezon>/draft.json — YEDEK: geçen yılın fiyatları; siteye "'25 $" diye işaretli gider
 
 Komutlar (elle, gerektiğinde):
-  python collectors/draft.py fetch   — Yahoo draftresults → data/league/draft.json (Yahoo bağlantısı gerekir; sezonda en çok 1 kez)
+  python collectors/draft.py fetch   — Yahoo draftresults → data/league/<sezon>/draft.json (Yahoo bağlantısı gerekir; sezonda en çok 1 kez)
   python collectors/draft.py csv F   — "oyuncu,fiyat[,takım]" CSV'den yaz (Sheets SATILANLAR sekmesi)
   python collectors/draft.py status
 Yahoo tarafına (yahoo_feed.py) dokunmaz; sadece onun Y / access_token yardımcılarını okur.
@@ -15,8 +15,11 @@ import csv, datetime as dt, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CUR = os.path.join(ROOT, "data", "league", "draft.json")
-FALLBACK = os.path.join(ROOT, "data", "league", "draft_2025.json")
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
+CUR = os.path.join(LEAGUE, "draft.json")
+FALLBACK = os.path.join(PREV_LEAGUE, "draft.json")
 SEASON = "2026-27"
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from core import norm  # noqa: E402

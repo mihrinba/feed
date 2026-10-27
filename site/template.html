@@ -3014,7 +3014,16 @@ function pcard(name){
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
     `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="gop">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game this season <span>grade vs the top ${(((D.norms || {})[LP.week] || {}).season || {}).tot ? D.norms[LP.week].season.tot.n : 168} NBA players</span></div>${avg}<div class="pcl">Game log</div>${log}</div>`;
+    <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game this season <span>grade vs the top ${(((D.norms || {})[LP.week] || {}).season || {}).tot ? D.norms[LP.week].season.tot.n : 168} NBA players</span></div>${avg}${prevBlock(name, grade)}<div class="pcl">Game log</div>${log}</div>`;
+}
+// last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
+function prevBlock(name, grade){
+  const P = D.prev || {}; if (!P.players) return '';
+  const q = P.players[nm(name)], yr = 'Last season · ' + String(P.season || '').replace('-', '–');
+  if (!q) return `<div class="pcl">${esc(yr)}</div><div class="pce">No ${esc(yr)} line (rookie, or outside the top ${P.n || 250} that season).</div>`;
+  const v = k => k === 'fg' ? (q.fga ? (q.fgm / q.fga).toFixed(2).replace(/^0/, '') : '–') : k === 'ft' ? (q.fta ? (q.ftm / q.fta).toFixed(2).replace(/^0/, '') : '–') : (+q[k]).toFixed(1);
+  return `<div class="pcl">${esc(yr)} <span>#${q.rank} per game · ${q.g} games · ${(+q.min).toFixed(1)} min${q.team ? ' · ' + esc(q.team) : ''}</span></div>
+    <div class="pctl prv">${D.cats.map(c => { const gr = grade(q.z[c.key]); return `<div class="pct ${gr[1]}"><small>${c.short}</small><b>${v(c.key)}</b><em>${gr[0]}</em></div>`; }).join('')}</div>`;
 }
 function openCard(name){ $('#help').innerHTML = pcard(name); $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }

@@ -4,7 +4,7 @@
 Genişletme noktaları:
   - yeni veri kaynağı  : collectors/<kaynak>.py, burada çağır, Context'e ekle (model.build)
   - yeni sinyal        : advisor/signals/<sinyal>.py (compute(ctx) -> {key: [Evidence]}), signals/__init__.py REGISTRY
-  - strateji/eşikler   : advisor/strategy.json (sadece Underwood) · lig ayarları: data/league/settings.json
+  - strateji/eşikler   : advisor/strategy.json (sadece Underwood) · lig ayarları: data/league/<sezon>/settings.json
   - Yahoo (onay gelince): collectors/yahoo_feed.py → kadrolar/FA listesi rosters.json yerine buradan
 """
 import datetime as dt, os, sys
@@ -15,7 +15,7 @@ for _p in (_HERE, os.path.join(_ROOT, "lib"), _ROOT):      # advisor/, lib/ (cor
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from core import HIST, Calendar, load_json, save_json   # noqa: E402
+from core import HIST, LEAGUE, Calendar, load_json, save_json   # noqa: E402
 import model, decide, render             # noqa: E402
 from collectors import espn, dan         # noqa: E402
 import signals                           # noqa: E402
@@ -52,9 +52,9 @@ def lineup_week(cal, ams_day):
 
 def main():
     # lig ayarları (Yahoo'dan gelecek) + kaynaklar + sadece bana özel strateji → tek sözlük
-    cfg = {**load_json("data/league/settings.json"), "sources": load_json("collectors/sources.json"),
+    cfg = {**load_json(os.path.join(LEAGUE, "settings.json")), "sources": load_json("collectors/sources.json"),
            **load_json("advisor/strategy.json")}
-    ros = load_json("data/league/rosters.json")
+    ros = load_json(os.path.join(LEAGUE, "rosters.json"))
     cal = Calendar(dt.date.fromisoformat(cfg["season_start"]), dt.date.fromisoformat(cfg["week1_end"]))
     now = dt.datetime.now(dt.timezone.utc)
     today = (now - dt.timedelta(hours=5)).date()          # ABD doğu tarihi
@@ -79,7 +79,7 @@ def main():
     ctx.diff = snapshot_diff(report_day, inj, dn)
     ctx.lineup_week = lineup_week(cal, report_day)
     ctx.il = ros.get("il", {})
-    ctx.league = load_json("data/league/settings.json")
+    ctx.league = load_json(os.path.join(LEAGUE, "settings.json"))
     ctx.notes += notes
     stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
     if stale > 4:

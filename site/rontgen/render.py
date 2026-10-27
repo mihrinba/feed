@@ -15,7 +15,7 @@ content.json:
   "side":  {"title": "SEZONUN EN HARAMI", "team": "Roosters", "big": "+6,4", "unit": "puan", "sub": "..."},  # isteğe bağlı
   "notes": ["THNC 3 haftadır kaybetmiyor", "..."]               # isteğe bağlı, en fazla 3 kısa satır
 }
-Takım adları kısa adlarıyla yazılmalı (data/league/settings.json → short_names).
+Takım adları kısa adlarıyla yazılmalı (data/league/<sezon>/settings.json → short_names).
 """
 import html, json, os, sys
 

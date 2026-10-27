@@ -1,13 +1,16 @@
 """NBA.com box score'larından ilk beşin gerçek pozisyonları (PG / SG / SF / PF / C).
 ESPN box score'u ve kadroları sadece G / F / C verir; Games sekmesindeki Pos kolonu bunu kullanır.
-Çıktı: data/nba/raw/nba_starter_pos.json = {"games": {gameId: {"date": "YYYY-MM-DD", "teams": [..], "pos": {oyuncu: "PG"}}}}
+Çıktı: data/nba/<sezon>/raw/nba_starter_pos.json = {"games": {gameId: {"date": "YYYY-MM-DD", "teams": [..], "pos": {oyuncu: "PG"}}}}
 Biten maçlar bir kez çekilir (önbellek). Hata olursa sessizce eski dosya kalır; hat'ı durdurmaz."""
 import datetime as dt, json, os, sys, time
 
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "nba", "raw", "nba_starter_pos.json")
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
+OUT = os.path.join(RAW, "nba_starter_pos.json")
 SCHED = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
 BOX = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{}.json"
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
@@ -44,7 +47,7 @@ def depth_charts():
 
 
 def main(limit=150):
-    settings = json.load(open(os.path.join(ROOT, "data", "league", "settings.json")))
+    settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
     start = settings.get("season_start", "2026-10-20")
     cache = json.load(open(OUT)) if os.path.exists(OUT) else {"games": {}}
     try:

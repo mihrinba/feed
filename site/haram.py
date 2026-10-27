@@ -1,6 +1,6 @@
 """Lig istatistikleri: haram kontrol (herkesle eşleşseydin), şans endeksi, kategori sıraları, güç sıralaması, rekorlar.
 
-Girdi: haftalık takım toplamları (data/league/weeks/W<n>.json; Yahoo gelene kadar site/mock/weeks/):
+Girdi: haftalık takım toplamları (data/league/<sezon>/sources/<kaynak>/weeks/W<n>.json; Yahoo gelene kadar site/mock/weeks/):
   {"week": 1, "start": "2026-10-20", "end": "2026-10-25", "final": true,
    "teams": {"Takım": {"gp": 34, "pts": .., "reb": .., "ast": .., "stl": .., "blk": .., "tpm": ..,
                        "fgm": .., "fga": .., "ftm": .., "fta": .., "tov": ..}},

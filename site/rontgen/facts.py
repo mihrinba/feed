@@ -3,7 +3,7 @@
     python3 site/rontgen/facts.py --week 4        → JSON (stdout)
     (hafta verilmezse son tamamlanan hafta)
 
-Veri: lib/league_source.py'nin seçtiği kaynak (data/league/source.json: yahoo / manual / mock).
+Veri: lib/league_source.py'nin seçtiği kaynak (data/league/<sezon>/source.json: yahoo / manual / mock).
 mock seçiliyse "sample": true döner (ÖRNEK VERİ).
 """
 import argparse, glob, json, os, sys
@@ -11,6 +11,9 @@ import argparse, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 ROOT = os.path.dirname(SITE)
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
 sys.path.insert(0, SITE)
 import haram  # noqa: E402
 from build import short_name  # noqa: E402
@@ -30,8 +33,8 @@ def pts(score):
 
 
 def sched_next(n):
-    """Gelecek haftanın eşleşmeleri week dosyası yoksa data/league/schedule.json'dan."""
-    p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "league", "schedule.json")
+    """Gelecek haftanın eşleşmeleri week dosyası yoksa data/league/<sezon>/schedule.json'dan."""
+    p = os.path.join(LEAGUE, "schedule.json")
     try:
         sc = json.load(open(p))
     except (OSError, ValueError):
@@ -42,7 +45,7 @@ def sched_next(n):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int); a = ap.parse_args()
     weeks, sample = load()
-    settings = json.load(open(os.path.join(ROOT, "data", "league", "settings.json")))
+    settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
     fin = [w for w in weeks if w.get("final")]
     wk = next((w for w in fin if w["week"] == a.week), None) if a.week else (fin[-1] if fin else None)
     if not wk:

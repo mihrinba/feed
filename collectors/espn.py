@@ -1,12 +1,12 @@
 """ESPN toplayıcıları: takvim, box score'lar, sakatlıklar, takım kadroları (pozisyon), fantasy sahiplik trendi.
-Her fonksiyon data/nba/raw/ veya data/nba/history/ altına normalize JSON yazar ve sonucu döndürür."""
+Her fonksiyon data/nba/<sezon>/raw/ veya data/nba/<sezon>/ (box.jsonl, snapshots) altına normalize JSON yazar ve sonucu döndürür."""
 import datetime as dt, json, os, time
 
-from core import DATA, HIST, RAW, http_json, load_json, save_json
+from core import BOX, DATA, HIST, RAW, http_json, load_json, save_json
 
 SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ABBR = {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX"}
-BOX_FILE = os.path.join(HIST, "box_history.jsonl")
+BOX_FILE = BOX
 
 
 def tri(a):

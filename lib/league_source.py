@@ -1,15 +1,17 @@
-"""Lig verisinin kaynağı. Üç kaynak, tek seçim (data/league/source.json → "active"):
-  yahoo  : Yahoo API (onay gelince)            data/league/sources/yahoo/weeks/W<n>.json
-  manual : Serhat'ın Yahoo ekran görüntüleri    data/league/sources/manual/weeks/W<n>.json
-  mock   : test için örnek veri                 data/league/sources/mock/weeks/W<n>.json
+"""Lig verisinin kaynağı. Üç kaynak, tek seçim (data/league/<sezon>/source.json → "active"):
+  yahoo  : Yahoo API (onay gelince)            data/league/<sezon>/sources/yahoo/weeks/W<n>.json
+  manual : Serhat'ın Yahoo ekran görüntüleri    data/league/<sezon>/sources/manual/weeks/W<n>.json
+  mock   : test için örnek veri                 data/league/<sezon>/sources/mock/weeks/W<n>.json
 Hafta dosyası: {week,start,end,final,snapshot?,teams{takım:{gp,..kategoriler}},matchups[[a,b]],lineups?{takım:[{pos,player,nba,starter}]}}
 "lineups" o haftanın KİLİTLİ kadrosudur (Pazartesi kilitlenir; hafta içi alınan oyuncu ancak sonraki hafta girer).
-Güncel kadro (Pazartesi'den geçerli) data/league/rosters.json'da durur.
+Güncel kadro (Pazartesi'den geçerli) data/league/<sezon>/rosters.json'da durur.
 """
 import glob, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEAGUE = os.path.join(ROOT, "data", "league")
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seasons import LEAGUE  # noqa: E402  data/league/<sezon>
 SOURCES = ("yahoo", "manual", "mock")
 
 

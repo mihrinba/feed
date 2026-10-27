@@ -7,10 +7,10 @@ import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-NBA = os.path.join(DATA, "nba")                 # ortak NBA verisi (ESPN, Dan, projeksiyonlar)
-RAW = os.path.join(NBA, "raw")
-HIST = os.path.join(NBA, "history")
-LEAGUE = os.path.join(DATA, "league")           # lig verisi (Yahoo onayına kadar rosters.json elle)
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seasons import SEASON, NBA, NBA_SEASON, RAW, LEAGUE, BOX   # noqa: E402  sezon klasörleri (lib/seasons.py)
+HIST = NBA_SEASON                               # bu sezonun NBA geçmişi: box.jsonl, snapshots/
 REPORTS = os.path.join(ROOT, "reports")          # sadece Underwood'a özel tavsiye çıktıları
 UA = {"User-Agent": "Mozilla/5.0 (mihrinba-feed)", "Accept": "application/json"}
 

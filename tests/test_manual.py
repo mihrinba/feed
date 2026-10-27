@@ -23,6 +23,6 @@ MATCHUPS: A-B"""
 
 def test_real_week1_raw_parses_without_errors():
     import glob, os
-    raw = sorted(glob.glob(os.path.join(manual.ROOT, "data/league/sources/manual/raw/*.txt")))[0]
+    raw = sorted(glob.glob(os.path.join(manual.LEAGUE, "sources/manual/raw/*.txt")))[0]
     teams, lineups, matchups, errs = manual.parse(open(raw, encoding="utf-8").read(), manual.candidates())
     assert not errs and len(teams) == 14 and len(matchups) == 7

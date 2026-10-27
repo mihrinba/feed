@@ -1,18 +1,21 @@
 """Ekran görüntüsü kaynağı: Serhat'ın Yahoo ekran görüntülerinden elle yazılan metni haftalık JSON'a çevirir.
 
-    python3 collectors/manual.py data/league/sources/manual/raw/W1_....txt --week 1 [--final] [--snapshot "2026-10-25T01:13+02:00"]
+    python3 collectors/manual.py data/league/<sezon>/sources/manual/raw/W1_....txt --week 1 [--final] [--snapshot "2026-10-25T01:13+02:00"]
 
 Ham metin biçimi (raw/*.txt): her takım için
     [Takım] FG% FT% 3PTM PTS REB AST ST BLK TO SKOR | gp N
     G A. Reaves LAL ; G T. Herro MIL ; ... ; BN ... ; IL ...
 ve en sonda   MATCHUPS: A-B ; C-D ; ...
 Kısaltılmış isimler (A. Reaves) ESPN kadrolarından ve rosters.json'dan tam ada çevrilir; çevrilemeyen olursa hata verir.
-Çıktı: data/league/sources/manual/weeks/W<n>.json  (site ve araçlar bunu okur)
+Çıktı: data/league/<sezon>/sources/manual/weeks/W<n>.json  (site ve araçlar bunu okur)
 """
 import argparse, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "league", "sources", "manual", "weeks")
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
+OUT = os.path.join(LEAGUE, "sources", "manual", "weeks")
 KEYS = ["fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"]
 
 
@@ -23,10 +26,10 @@ def norm(s):
 
 def candidates():
     names = {}
-    p = os.path.join(ROOT, "data", "nba", "raw", "espn_rosters.json")
+    p = os.path.join(RAW, "espn_rosters.json")
     for n, v in (json.load(open(p)) if os.path.exists(p) else {}).items():
         names[n] = v.get("team", "")
-    for pl in json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))["teams"].values():
+    for pl in json.load(open(os.path.join(LEAGUE, "rosters.json")))["teams"].values():
         for n in pl:
             names.setdefault(n, "")
     return names
@@ -53,10 +56,10 @@ def resolve(short, team, cands, mine=()):
     return hits[0] if len(hits) == 1 else None
 
 
-ROS = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))["teams"]
+ROS = json.load(open(os.path.join(LEAGUE, "rosters.json")))["teams"]
 # players a team already had in a saved week lineup also count as "its own" (a later drop must not break re-parsing that week)
 import glob as _glob
-for _p in _glob.glob(os.path.join(ROOT, "data", "league", "sources", "manual", "weeks", "W*.json")):
+for _p in _glob.glob(os.path.join(LEAGUE, "sources", "manual", "weeks", "W*.json")):
     for _t, _sl in (json.load(open(_p, encoding="utf-8")).get("lineups") or {}).items():
         ROS.setdefault(_t, [])
         ROS[_t] = ROS[_t] + [s["player"] for s in _sl if s["player"] not in ROS[_t]]
@@ -108,7 +111,7 @@ def main():
     ap.add_argument("--final", action="store_true"); ap.add_argument("--snapshot", default="")
     ap.add_argument("--start", default=""); ap.add_argument("--end", default="")
     a = ap.parse_args()
-    settings = json.load(open(os.path.join(ROOT, "data", "league", "settings.json")))
+    settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
     teams, lineups, matchups, errs = parse(open(a.raw, encoding="utf-8").read(), candidates())
     # skor kontrolü: ekrandaki kategori skoru ile bizim hesabımız aynı mı
     sys.path.insert(0, os.path.join(ROOT, "site"))
