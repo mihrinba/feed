@@ -2172,6 +2172,7 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 .gm.on .gh .gt[data-gt],.gph .gt[data-gt]{padding:2px 4px 4px;border-bottom:3px solid transparent;transition:color .12s}
 .gm.on .gh .gt.uns,.gph .gt.uns{color:color-mix(in srgb,var(--muted) 70%,transparent)}
 .gm.on .gh .gt.sel,.gph .gt.sel{color:var(--ink);border-bottom-color:var(--acc)}
+@media (min-width:1080px){ .gph .gt.full{white-space:nowrap} }
 @media (min-width:1080px){ .gwide .gms .gt.sel,.gwide .gms .gt.uns{color:inherit !important;border-bottom-color:transparent !important} }
 /* Players: a title on the left of the top bar */
 .plc .pttl{order:-2;flex:0 0 auto;margin:0 auto 0 4px;display:flex;flex-direction:column;line-height:1;font:700 19px Oswald,sans-serif;color:var(--ink);letter-spacing:.005em;white-space:nowrap}
@@ -2354,6 +2355,7 @@ const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'Ame
 const nbaDay = () => etISO(new Date(Date.now() - 10 * 3600e3));
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'};
+const NBAN = {ATL:'Atlanta Hawks',BOS:'Boston Celtics',BKN:'Brooklyn Nets',CHA:'Charlotte Hornets',CHI:'Chicago Bulls',CLE:'Cleveland Cavaliers',DAL:'Dallas Mavericks',DEN:'Denver Nuggets',DET:'Detroit Pistons',GSW:'Golden State Warriors',HOU:'Houston Rockets',IND:'Indiana Pacers',LAC:'LA Clippers',LAL:'Los Angeles Lakers',MEM:'Memphis Grizzlies',MIA:'Miami Heat',MIL:'Milwaukee Bucks',MIN:'Minnesota Timberwolves',NOP:'New Orleans Pelicans',NYK:'New York Knicks',OKC:'Oklahoma City Thunder',ORL:'Orlando Magic',PHI:'Philadelphia 76ers',PHX:'Phoenix Suns',POR:'Portland Trail Blazers',SAC:'Sacramento Kings',SAS:'San Antonio Spurs',TOR:'Toronto Raptors',UTA:'Utah Jazz',WAS:'Washington Wizards'};
 const CL = CUR && (D.lines || {})[CUR.week];                // {days:{tarih:{oyuncu:satır}}, through}
 const LIVEOK = !!(CUR && CL && Object.keys(CUR.lineups || {}).length);
 const LV = {today: null, extra: {}, at: null, err: '', timer: null};
@@ -2869,12 +2871,12 @@ function gamesView(me){
     const ps = Object.entries(own).filter(([, o]) => g.teams.includes(o.nba)).map(([n, o]) => ({n, o, l: T.players[nm(n)], st: start[n]}));
     ps.sort((a, b) => W_(a.o) - W_(b.o) || (b.l ? b.l.pts : -1) - (a.l ? a.l.pts : -1) || a.n.localeCompare(b.n));
     return {aw, hm, ps}; };
-  const head = (g, d, on) => { const {aw, hm, ps} = d;
+  const head = (g, d, on, pane) => { const {aw, hm, ps} = d;
     const sc = g.state === 'pre' ? `<span class="gtip">${esc(g.detail)}</span>` : `${g.score[aw]}<i>–</i>${g.score[hm]}`;
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
-    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${t}</span>`;
+    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${pane && gTm === t && NBAN[t] ? NBAN[t] : t}</span>`;   // wide pane: the team shown, in full
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
@@ -2902,7 +2904,7 @@ function gamesView(me){
   if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
-    <div class="card gpane">${head(sel, ds, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
+    <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
 function pcard(name){
