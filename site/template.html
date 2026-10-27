@@ -2862,6 +2862,33 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .ptop .psm{align-self:center}
   #out .ptop .pq{height:40px !important;box-sizing:border-box}
 }
+/* Standings controls: segmented weeks switch + Haram on/off switch */
+.stc3{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stc3 .pseg{flex:1 1 auto;margin:0;max-width:340px}
+.tgl{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px 2px;cursor:pointer;font:700 13px Inter,sans-serif;color:var(--muted)}
+.tgl i{position:relative;width:38px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--ink) 18%,transparent);transition:background .18s}
+.tgl i::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.tgl[aria-checked="true"]{color:var(--ink)} .tgl[aria-checked="true"] i{background:var(--acc)} .tgl[aria-checked="true"] i::after{transform:translateX(16px)}
+@media (min-width:700px){ .stc3{justify-content:space-between;padding:10px 16px} }
+/* this week's score column */
+.stand td.lwc{font-family:Oswald,sans-serif;font-weight:500;color:var(--muted);white-space:nowrap} .stand td.lwc.up{color:var(--g)} .stand td.lwc.dn{color:var(--m)}
+.stand th.lwh{white-space:nowrap} .stand th.lwh .ld{display:inline-block;width:6px;height:6px;margin-left:4px;vertical-align:middle}
+@media (max-width:699px){
+  #out > .card.stand td.lwc{font-size:16px !important}
+  #out > .card.stand td.t span{font-size:16px}
+  #out > .card.stand tbody td{height:clamp(34px,calc((100svh - 330px)/14),46px) !important}
+}
+@media (min-width:700px) and (max-width:1079px){
+  #out > .card.stand tbody td{height:clamp(40px,calc((100svh - 340px)/14),56px) !important;font-size:17px !important}
+  #out > .card.stand td.t span{font-size:17px !important} #out > .card.stand td.rk{font-size:15px !important}
+  #out > .card.stand td.lwc,#out > .card.stand td.wlt,#out > .card.stand td.gb{font-size:18px !important}
+}
+@media (min-width:700px) and (max-width:1079px){
+  #out > .card.stand table{table-layout:auto !important}
+  #out > .card.stand td.rk,#out > .card.stand th.rk{width:44px !important;text-align:center !important}
+  #out > .card.stand td.wlt{width:96px !important} #out > .card.stand td.gb{width:64px !important} #out > .card.stand td.lwc{width:96px !important} #out > .card.stand td.hrm{width:84px !important}
+  #out > .card.stand tr>*:last-child{padding-right:18px !important}
+}
 </style>
 </head>
 <body>
@@ -4111,12 +4138,13 @@ function tableView(w, me){
   const shade = {}; ck.forEach(k => { const vs = S.map(s => (CP[s.team] || {})[k.slice(2)] || 0);
     S.forEach(s => { const x = (CP[s.team] || {})[k.slice(2)] || 0, top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
       const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });
-  const lwCol = wide && live, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
-  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rk}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${!wide && live && s.lw ? `<small class="slw">W${CUR.week} ${s.lw}${incl ? '' : ' · live'}</small>` : ''}</td>
-      <td class="wlt">${s.W}-${s.L}-${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc">${s.lw || ''}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
+  const lwCol = live, lwC = x => { const n = String(x || '').split(/[–-]/).map(Number); return n.length < 2 ? '' : n[0] > n[1] ? 'up' : n[0] < n[1] ? 'dn' : ''; }, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
+  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rk}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span></td>
+      <td class="wlt">${s.W}-${s.L}-${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}">${s.lw || ''}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
   const nL = 4 + (lwCol ? 1 : 0) + (showH ? 1 : 0);
-  const ctl = `<div class="lsub stc">${live ? `<span class="mini psm"><button data-stl="done" aria-pressed="${!incl}">Completed weeks</button><button data-stl="live" aria-pressed="${incl}">Incl. this week</button></span>` : ''}<span class="mini psm hpill"><button data-sth aria-pressed="${showH}"><i></i>Haram</button></span></div>`;
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${nL}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W-L-T</th><th>GB</th>${lwCol ? `<th>W${CUR.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  // controls: a plain segmented switch (which weeks count) and an on/off switch for the Haram column
+  const ctl = `<div class="stc3">${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}<button class="tgl" data-sth role="switch" aria-checked="${showH}" aria-pressed="${showH}"><span>Haram</span><i></i></button></div>`;
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${nL}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W-L-T</th><th>GB</th>${lwCol ? `<th class="lwh">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
