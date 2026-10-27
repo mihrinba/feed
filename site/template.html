@@ -2912,6 +2912,20 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out > .card.stand td.hrm{font-size:12.5px !important;font-weight:500 !important}
   #out > .card.stand thead th{font-size:9.5px !important}
 }
+/* Haram on tablets portrait: the wide layout is only styled ≥1080px, so use the phone layout here */
+@media (min-width:700px) and (max-width:1079px){
+  #out .hw .w-only{display:none !important}
+  #out .hw .hsec.m-only{display:flex !important} #out .hw .list.m-only{display:block !important}
+}
+/* wide matchups: list rows keep their own height (no stretching to the pane), subtle selected row in both themes */
+#out .mw{align-items:start !important}
+#out .mw>.mwl{align-self:start !important;height:auto !important;justify-content:flex-start !important}
+#out .mw>.mwl>.mwi{flex:0 0 auto !important;height:auto !important;min-height:76px !important}
+#out .mw>.mwl>.mwi.on{background:color-mix(in srgb,var(--ink) 7%,transparent) !important}
+/* iPad portrait: the layout is phone-like, so scale it up a notch instead of tiny type on a big screen */
+@media (min-width:700px) and (max-width:1079px){
+  #out,#tpage .tpg{zoom:1.14}
+}
 </style>
 </head>
 <body>
@@ -4341,7 +4355,7 @@ function bind(){ fitNames(); fitAll(); hTip();
     const O = ['A', 'cat', 'Z'], dir = O.indexOf(to) > O.indexOf(dView0) ? 1 : -1, el = document.querySelector('.mi.open'), on = el && el.querySelector('.ft.on'); if (!on) return;
     const r = on.getBoundingClientRect(), mh = on.parentElement, mr = mh.getBoundingClientRect();
     const bar = document.createElement('i'); bar.className = 'ftbar'; mh.appendChild(bar); on.classList.add('ftq');
-    const a = {left: (from.left - mr.left) + 'px', width: from.width + 'px'}, z = {left: (r.left - mr.left) + 'px', width: r.width + 'px'};
+    const k = mh.offsetWidth / (mr.width || 1), a = {left: (from.left - mr.left) * k + 'px', width: from.width * k + 'px'}, z = {left: (r.left - mr.left) * k + 'px', width: r.width * k + 'px'};
     bar.animate([a, z], {duration: 220, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards'}).onfinish = () => { on.classList.remove('ftq'); bar.remove(); };
     const md = el.querySelector('.md') || on.parentElement.nextElementSibling; if (md) md.animate([{opacity: 0, transform: `translateX(${dir * 14}px)`}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); };
   let dView0 = dView;
