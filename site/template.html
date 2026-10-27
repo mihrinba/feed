@@ -2674,6 +2674,8 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .ptb td.n small .ijs{font-style:normal;font-weight:800;color:var(--m)}
 /* no blue tap flash anywhere on Android */
 html,body,*{-webkit-tap-highlight-color:transparent}
+.mv4 .mvi{cursor:default !important} .mv4 .mvs1 b{cursor:pointer}
+.mv4 .mvob{margin-top:1px;font:500 11.5px Inter,sans-serif;color:var(--muted)} .mv4 .mvob b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -3857,7 +3859,8 @@ function movesView(me){
   const body = groups.map(g => { const a = g.ms.find(m => m.type === 'add'), d = g.ms.find(m => m.type === 'drop');
     const txt = [a ? `Added ${nmS(a.player)}${a.faab != null ? ` for <em>$${a.faab}</em>` : ''}` : '', d ? `${a ? 'dropped' : 'Dropped'} <span class="mdr" data-f="${esc(d.player)}" data-s="${esc(ini(d.player))}">${esc(d.player)}</span>` : ''].filter(Boolean).join(' · ');
     const h = dl(g), head = h !== last ? `<div class="mvh">${h}</div>` : ''; last = h;
-    return `${head}<div class="mvi${a ? ' ad' : ' dr'}"${a ? ' data-mvx' : ''}><div class="mvt">${esc(SN(g.team))}</div><div class="mvs1">${txt}</div>${a ? `<div class="mvb">${(a.bids || []).length ? 'Other bids — ' + a.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ') : 'No other bids recorded'}</div>` : ''}</div>`; }).join('');
+    // one action only: a player's name opens his card; other bids (when logged) show as a third line, no tapping
+    return `${head}<div class="mvi${a ? ' ad' : ' dr'}"><div class="mvt">${esc(SN(g.team))}</div><div class="mvs1">${txt}</div>${a && (a.bids || []).length ? `<div class="mvob">Outbid ${a.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}</div>` : ''}</div>`; }).join('');
   return `<div class="card lg mvs mv4"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
 }
 function catRanks(){
