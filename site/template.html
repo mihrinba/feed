@@ -2803,6 +2803,16 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .mi.open .ptb tbody td.rp,#out .ptb tbody td.rp{padding-top:9px !important;line-height:20px !important}
   .ptb tbody td.n small{line-height:15px;margin-top:0 !important}
 }
+/* wide (iPad landscape / desktop): left column = header, category rank, waiver; right column = roster, full height */
+@media (min-width:1080px){
+  #out .tpg,#tpage .tpg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;grid-template-areas:"bk bk" "hd ro" "ca ro" "wv ro" ". ro";grid-template-rows:auto auto auto auto 1fr;gap:12px 14px !important;align-items:start}
+  .tpg>.tpback{grid-area:bk}
+  .tpg>.tph1{grid-area:hd;margin:0 !important}
+  .tpg>.tpcc{grid-area:ca;margin:0 !important}
+  .tpg>.tpr:not(.tpcc):not(.tps){grid-area:ro;margin:0 !important}
+  .tpg>.tps{grid-area:wv;margin:0 !important}
+  .tpg .tpc{grid-template-columns:repeat(9,minmax(0,1fr)) !important}
+}
 </style>
 </head>
 <body>
