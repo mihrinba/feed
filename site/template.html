@@ -3473,7 +3473,12 @@ function bind(){ fitNames(); fitAll();
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' || k === 'own' ? 1 : -1; } paint(); });
-  document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc); });
+  // phones, Games: a tap in the open box score closes the game, except on a player's name (that opens his card)
+  const gClose = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
+  document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
+    if (!WIDE.matches && tab === 'games' && el.closest('.gm.on') && !e.target.closest('td.gn')) return gClose();
+    openCard(el.dataset.pc); });
+  if (!WIDE.matches && tab === 'games') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { e.stopPropagation(); gClose(); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
     if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = t; paint(); });
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); lgV = b.dataset.lv; st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
