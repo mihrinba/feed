@@ -20,16 +20,16 @@ _Son maç günü: 2026-10-26_
 - Board'dan çıkanlar: Alex Caruso
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Obi Toppin** (IND, BENİM) Day-To-Day: Toppin is probable to play Wednesday against the 76ers due to a left hand sprain.
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN. → dakika açılabilir: Mo Bamba, Brice Sensabaugh, Jaxson Hayes
-- 🆕 **Tyrese Haliburton** (IND, Adi) Day-To-Day: Haliburton is listed as questionable for Wednesday's game against the 76ers due to left hamstring tightness. → dakika açılabilir: Quenton Jackson, Ben Sheppard
-- 🆕 **Alex Caruso** (OKC, TEKGERÇEK) Out: Caruso (ankle) won't play Wednesday in Dallas.
-- 🆕 **Yaxel Lendeborg** (GSW, Game Time Decision) Day-To-Day: Lendeborg (foot) is questionable for Wednesday's game against Minnesota. → dakika açılabilir: Gui Santos, Gary Payton II, Al Horford
-- 🆕 **Ajay Mitchell** (OKC, TheHouseNegroCollective) Day-To-Day: Mitchell (ankle) is questionable for Wednesday's game against Dallas. → dakika açılabilir: Josh Dix
+- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. → dakika açılabilir: Brice Sensabaugh
+- 🆕 **Pelle Larsson** (MIA, TEKGERÇEK) Day-To-Day: Larsson is listed as probable for Wednesday's game at Atlanta due to a right ankle sprain. → dakika açılabilir: Nikola Jovic, Tim Hardaway Jr., Bobby Portis
+- 🆕 **Derrick White** (BOS, Young Bloods) Day-To-Day: White (right hip) is probable for Tuesday's game against the Nets. → dakika açılabilir: Baylor Scheierman, Hugo Gonzalez
+- 🆕 **Yaxel Lendeborg** (GSW, Game Time Decision) Day-To-Day: Lendeborg (foot) is questionable for Wednesday's game against Minnesota. → dakika açılabilir: Gary Payton II, Draymond Green, Georges Niang
 - 🆕 **Kyrie Irving** (DAL, Emekli) Day-To-Day: Irving (knee) is questionable for Wednesday's game against the Thunder. → dakika açılabilir: Max Christie, Marcus Sasser
-- 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (quadriceps) has been ruled out for Wednesday's game against the Lakers, Joey Linn of SI.com reports. → dakika açılabilir: Kobe Sanders
-- 🆕 **Aaron Wiggins** (ATL, UC) Day-To-Day: Wiggins is questionable for Wednesday's game against the Heat due to a left knee contusion. → dakika açılabilir: Kingston Flemings
+- 🆕 **Alperen Sengun** (HOU, Adi) Out: Sengun (back) has been ruled out for Wednesday's game against the Bucks. → dakika açılabilir: Tari Eason
+- 🆕 **Alex Caruso** (OKC, TEKGERÇEK) Out: Caruso (ankle) won't play Wednesday in Dallas.
+- 🆕 **Ajay Mitchell** (OKC, TheHouseNegroCollective) Day-To-Day: Mitchell (ankle) is questionable for Wednesday's game against Dallas. → dakika açılabilir: Josh Dix
+- 🆕 **Tyrese Haliburton** (IND, Adi) Day-To-Day: Haliburton is listed as questionable for Wednesday's game against the 76ers due to left hamstring tightness. → dakika açılabilir: Quenton Jackson, Ben Sheppard
 - Sakatlık listesinden çıkanlar (sahipli): VJ Edgecombe, Joel Embiid
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -72,7 +72,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 37
-- H3 önerilen ilk 10: Tyler Herro 4, Austin Reaves 4, Brook Lopez 3, Lauri Markkanen 4, Karl-Anthony Towns 3, Obi Toppin 3, Keon Ellis 4, Norman Powell 3, Grayson Allen 3, Kel'el Ware 4 · yedek: Jared McCain 4, Andrew Wiggins 4
+- H3 önerilen ilk 10: Grayson Allen 3, Brook Lopez 3, Tyler Herro 4, Keon Ellis 4, Obi Toppin 3, Lauri Markkanen 4, Norman Powell 3, Kel'el Ware 4, Austin Reaves 4, Karl-Anthony Towns 3 · yedek: Jared McCain 4, Andrew Wiggins 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (11%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
