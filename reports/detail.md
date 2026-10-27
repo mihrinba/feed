@@ -4,7 +4,7 @@
 - +3.6 Karl-Anthony Towns (NYK) · son 3 maç: 31dk 21.0p 12.0r 1.0b 1.7 3PM FG %62 · gelecek hafta 3 maç
 - +3.4 Norman Powell (CHI) · son 4 maç: 28dk 19.5p 3.0r 2.5s 2.8 3PM FG %37 · dakikası arttı: son 3 maç 30dk (önceki maçlar 22) · gelecek hafta 3 maç · dün gece ilk 5: 24dk 20.0p 1.0r 4.0s 4.0 3PM FG %45 (maç değeri +6.4)
 - +3.2 Austin Reaves (LAL) · son 3 maç: 35dk 26.7p 2.3r 1.7s 1.0b 2.7 3PM FG %64 · gelecek hafta 4 maç
-- +2.7 Lauri Markkanen (UTA) · son 3 maç: 36dk 20.7p 7.3r 3.3 3PM FG %41 · gün gün: Markkanen (wrist) won't return to Monday's game against Memphis. · gelecek hafta 4 maç
+- +2.7 Lauri Markkanen (UTA) · son 3 maç: 36dk 20.7p 7.3r 3.3 3PM FG %41 · gün gün: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. · gelecek hafta 4 maç
 - +2.5 Kel'el Ware (MIL) · son 4 maç: 19dk 13.2p 8.5r FG %57 · dakikası arttı: son 3 maç 21dk (önceki maçlar 14) · gelecek hafta 4 maç · dün gece yedekten: 19dk 16.0p 14.0r 1.0s FG %54 (maç değeri +3.3)
 - +1.7 Grayson Allen (CHA) · son 4 maç: 28dk 16.8p 2.5r 3.5 3PM FG %49 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
 - +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
