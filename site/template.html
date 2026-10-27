@@ -2721,6 +2721,17 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .tpr .nm b{font-size:13.5px !important} .tpr .nm small{font-size:10.5px !important;margin-top:0 !important}
 .tpr td.gm{font-size:15px !important} .tpr td.rk{font-size:13.5px !important}
 .tpr td,.tpr td.pl{height:42px !important;padding-top:0 !important;padding-bottom:0 !important}
+/* Matchups tables v3: calmer — Inter numbers, quiet rules, total as a soft band (no heavy line) */
+.wt td:not(.ps):not(.pn){font-family:Inter,sans-serif !important;font-weight:500 !important;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ptb td.kc,.ptb td.kp{font-weight:500 !important}
+.ptb tr.tot td,.wt tfoot tr.tt td{border-top:0 !important;background:color-mix(in srgb,var(--soft) 80%,transparent) !important;font-weight:700 !important}
+.ptb tr.tot td.kc,.ptb tr.tot td.kp,.wt tfoot td:not(.ps):not(.pn){font-weight:700 !important}
+.wt td small .ijs,.ptb td small .ijs{font-style:normal;font-weight:800;color:var(--m)}
+/* tablets (700–1079): taller player rows */
+@media (min-width:700px) and (max-width:1079px){ .mi.open .ptb tbody tr:not(.sec) td{height:50px !important} .mi.open .ptb tbody tr.tot td{height:52px !important} .mi.open .ptb td.n b{font-size:14px !important} .mi.open .ptb td.kc,.mi.open .ptb td.kp{font-size:15px !important} }
+/* wide but not huge (iPad landscape, laptops): the two team tables stack, each gets the full pane width */
+@media (min-width:1080px) and (max-width:1439px){ .mwt{grid-template-columns:1fr !important;gap:20px !important} .wt tbody td,.wt tfoot td{height:38px !important} .wt td,.wt tfoot td{font-size:13.5px !important} .wt td:not(.ps):not(.pn),.wt th:not(.ps):not(.pn){padding:0 4px !important} }
+.ptb tr.tot td.n,.ptb tr.tot td.rp{background:color-mix(in srgb,var(--soft) 80%,transparent) !important}
 </style>
 </head>
 <body>
@@ -3754,7 +3765,7 @@ function wtable(w, team){
   const gOf = {}; if (isCur && LV.today) LV.today.games.forEach(g => g.teams.forEach(t => gOf[t] = g));
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
-  const p3 = (m, a) => !a ? '–' : m === a ? '1.00' : pct(m, a, 2);
+  const p3 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${p3(l.fgm, l.fga)}</td><td>${p3(l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
   const dash = '<td class="mn">–</td>' + '<td>–</td>'.repeat(9);
   const tot = {...zero(), gp: 0};
@@ -3767,7 +3778,7 @@ function wtable(w, team){
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
       sub = `${esc(s.nba)} · ${lv ? `<em>${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const inj = (D.inj || {})[s.player];
-    return `<tr class="${l ? '' : 'dnp'}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}<span data-fit="${fitAlt(s.player)}">${esc(pshort(s.player))}</span>${inj ? `<i class="ij">${esc(inj)}</i>` : ''}</b><small>${sub}</small></td>${row}</tr>`; }).join('');
+    return `<tr class="${l ? '' : 'dnp'}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}<span data-fit="${fitAlt(s.player)}">${esc(pshort(s.player))}</span></b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; }).join('');
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
