@@ -2736,6 +2736,13 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .stA .hpill button i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
 .stA .hpill button[aria-pressed="true"] i{background:var(--acc);border-color:var(--acc)}
 .stA.stw table{table-layout:fixed}
+/* Haram, 1080–1439px (iPad landscape, small laptops): narrower side columns so the grid in the middle has room */
+@media (min-width:1080px) and (max-width:1439px){
+  .hw{grid-template-columns:300px minmax(0,1fr) 240px !important;gap:12px !important}
+  .hw .hero .bar{grid-template-columns:34px minmax(0,1fr) 46px !important;gap:8px !important}
+  #out .mx td.t,#out .mx th.t{width:110px !important;max-width:110px}
+  #out .mx td.t b,#out .mx td.t{font-size:13px !important}
+}
 </style>
 </head>
 <body>
