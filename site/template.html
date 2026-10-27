@@ -2528,6 +2528,28 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 @media (max-width:699px){ .tms .thd{display:none} .tms .tpt{width:38px} }
 .logo{overflow:hidden} .logo svg{width:100% !important;height:100% !important}
 @media (hover:hover){ .stand tr[data-tm]:hover>td{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--ink) 5%,transparent)} .stand tr[data-tm]:hover{text-decoration:none} .stand tr[data-tm]:hover td.t span{text-decoration:underline;text-underline-offset:3px} }
+/* Moves v3: Yahoo-style cards */
+.mv3 .mvw{padding:6px 12px 14px}
+.mv3 .mvg{margin-top:12px}
+.mv3 .mvh{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 6px !important;border:0 !important;font:800 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mv3 .mvh span+span{font:600 11.5px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.mv3 .mvc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.mv3 .mvc[data-mvx]{cursor:pointer}
+.mv3 .mvc.me{background:color-mix(in srgb,var(--you) 9%,var(--card));border-color:color-mix(in srgb,var(--you) 30%,transparent)}
+.mv3 .mvt{font:700 14px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv3 .mvc.op .mvt::after{content:'opponent';display:block;font:600 10px Inter,sans-serif;color:var(--muted)}
+.mv3 .mvls{display:flex;flex-direction:column;gap:4px;align-items:stretch;min-width:0}
+.mv3 .mvl{display:grid;grid-template-columns:14px auto auto 38px;align-items:baseline;justify-content:end;gap:0 6px;font:500 13.5px Inter,sans-serif;white-space:nowrap}
+.mv3 .mvl i{font-style:normal;font-weight:800;font-size:15px;text-align:center} .mv3 .mvl.ad i{color:var(--g)} .mv3 .mvl.dr i{color:var(--m)}
+.mv3 .mvl b{font-weight:600;color:var(--ink);cursor:pointer} .mv3 .mvl.dr b{color:var(--muted);font-weight:500}
+.mv3 .mvl small{font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.mv3 .mvl em{font:600 15px Oswald,sans-serif;font-style:normal;color:var(--g);text-align:right} .mv3 .mvl em.z{color:var(--muted)}
+.mv3 .mvb{grid-column:1 / -1;display:none;margin-top:4px;font:500 12px Inter,sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.mv3 .mvb b{color:var(--ink)} .mv3 .mvc.on .mvb{display:block}
+@media (min-width:700px){ .mv3 .mvw{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 16px;padding:4px 20px 18px} }
+.mv3 .mvls{display:grid !important;grid-template-columns:14px auto auto 40px;column-gap:6px;row-gap:4px;align-items:baseline;justify-content:end}
+.mv3 .mvl{display:contents !important}
+.mv3 .mvl small{justify-self:start}
 </style>
 </head>
 <body>
@@ -3651,24 +3673,22 @@ function standAt(w, weekOnly, rec){
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function movesView(me){
-  // League → Moves: who added whom, for how much, and whom they dropped. Tap an add for the other bids.
+  // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids
   const M = (D.moves || []).filter(m => m.type === 'add' || m.type === 'drop');
   if (!M.length) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No moves logged yet.</div></div>`;
-  const dl = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const days = [...new Set(M.map(m => m.date))].sort().reverse();
-  const body = days.map(d => { const ms = M.filter(m => m.date === d), rows = [];
-    [...new Set(ms.map(m => m.team))].forEach(t => { const ad = ms.filter(m => m.team === t && m.type === 'add'), dr = ms.filter(m => m.team === t && m.type === 'drop');
-      ad.forEach((a, i) => rows.push({t, a, d: dr[i]})); dr.slice(ad.length).forEach(x => rows.push({t, d: x})); });
-    return `<div class="mvh">${dl(d)}</div>${rows.map(r => { const b = r.a && r.a.bids;
-      return `<div class="mvr${r.t === me ? ' me' : ''}"${r.a ? ' data-mvx' : ''}><span class="mvt">${esc(SN(r.t))}</span><span class="mvp">${r.a ? `<b>${esc(r.a.player)}</b>` : ''}${r.d ? `<small>${r.a ? 'for ' : 'dropped '}${esc(r.d.player)}</small>` : ''}</span><span class="mvf">${r.a ? (r.a.faab != null ? '$' + r.a.faab : '<i class="mu">–</i>') : ''}</span>
-        ${r.a ? `<div class="mvb">${(b || []).length ? 'Other bids: ' + b.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ') : r.a.faab == null ? 'Bid not recorded' : 'No other bids recorded'}</div>` : ''}</div>`; }).join('')}`; }).join('');
-  return `<div class="card lg mvs"><div class="chd2">${SEGH}</div>${body}</div>`;
-}
-function catRanks(){
-  // season-so-far category rank per team (1 = best; TO: fewest), from the same totals as Team stats → Season
-  const LP = LASTP(), rows = played(LP) ? seasonRows(LP) : [], out = {};
-  rows.forEach(r => { out[r.team] = {}; D.cats.forEach(c => { const x = c.dir * r.vals[c.key]; out[r.team][c.key] = 1 + rows.filter(y => c.dir * y.vals[c.key] > x).length; }); });
-  return out;
+  const key = m => m.date + '|' + (m.time || '') + '|' + m.team, groups = [];
+  M.forEach(m => { let g = groups.find(x => x.k === key(m)); if (!g) groups.push(g = {k: key(m), date: m.date, time: m.time, team: m.team, ms: []}); g.ms.push(m); });
+  groups.sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  const dl = g => new Date(g.date + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}) + (g.time ? ', ' + g.time : '');
+  const pos = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
+  const opp = oppIn(CUR, me);
+  const ini = n => { const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
+  const body = groups.map(g => { const ad = g.ms.filter(m => m.type === 'add'), dr = g.ms.filter(m => m.type === 'drop');
+    const typ = ad.length && dr.length ? 'Add / Drop' : ad.length ? 'Add' : 'Drop';
+    const line = m => `<div class="mvl ${m.type === 'add' ? 'ad' : 'dr'}"><i>${m.type === 'add' ? '+' : '−'}</i><b data-pc="${esc(m.player)}">${esc(ini(m.player))}</b><small>${esc(pos(m.player))}</small>${m.type === 'add' ? `<em class="${m.faab ? '' : 'z'}">${m.faab != null ? '$' + m.faab : '–'}</em>` : '<em></em>'}</div>`;
+    const bids = ad.filter(m => (m.bids || []).length).map(m => `${esc(ini(m.player))}: ${m.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}`);
+    return `<div class="mvg"><div class="mvh"><span>${typ}</span><span>${dl(g)}</span></div><div class="mvc${g.team === me ? ' me' : g.team === opp ? ' op' : ''}"${ad.length ? ' data-mvx' : ''}><div class="mvt">${esc(SN(g.team))}</div><div class="mvls">${[...ad, ...dr].map(line).join('')}</div>${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div></div>`; }).join('');
+  return `<div class="card lg mvs mv3"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
 }
 function teamsView(me){
   // League → Teams: one row per team in standings order; tap for the team sheet
