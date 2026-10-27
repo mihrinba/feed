@@ -2276,6 +2276,19 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 .pct2 .ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-left:4px;vertical-align:1px}
 @media (min-width:700px){ .pct2 td{font-size:14px;height:38px} .pct2 th{font-size:9px} .pct2 th.l,.pct2 td.l{padding-left:20px} }
 @media (max-width:699px){ .pct2 td{font-size:12.5px} .pct2 th.l,.pct2 td.l{padding-left:10px} .pct2 td.l{font-size:11px} .pct2 col.c1{width:12%} .pct2 col.c2{width:7.5%} .pct2 col.c3{width:7%} .pct2 col.cn{width:7.1%} .pct2 col.c13{width:9.6%} .pct2 td.rk{font-size:10px;text-align:right;padding-right:8px} .pct2 th:last-child{text-align:right;padding-right:8px} }
+/* haram grid tooltip */
+#htip{position:fixed;z-index:60;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .1s,transform .1s;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);padding:9px 12px 8px;min-width:150px;font:500 12.5px Inter,sans-serif}
+#htip.on{opacity:1;transform:none}
+#htip .ttc{font:800 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+#htip .ttr{display:flex;justify-content:space-between;gap:14px;line-height:1.55;color:var(--muted)}
+#htip .ttr b{font:600 14px Oswald,sans-serif;color:var(--muted)}
+#htip .ttr.w{color:var(--ink);font-weight:700} #htip .ttr.w b{color:var(--ink);font-weight:700}
+#htip .ttr.w.g b{color:var(--g)} #htip .ttr.w.r b{color:var(--m)}
+#htip .tts{margin-top:2px;font:700 10px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+/* haram grid (wide): header labels on one baseline, arrow out of the flow */
+table.mx thead th{vertical-align:middle !important;height:36px !important;padding-top:0 !important;padding-bottom:0 !important;line-height:1 !important;font-size:10.5px !important;position:relative}
+table.mx thead th > span{display:inline-block;position:relative;line-height:1}
+table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px;font-size:8px;font-style:normal}
 </style>
 </head>
 <body>
@@ -2844,7 +2857,7 @@ function haramMine(w, me, R){
       <tbody>
       ${oppsW.map(o => { const v = r.vs[o], k = res(v), ov = byT[o].vals;
         return `<tr class="r${k}${o===ro?' real':''}"><td><i class="hrk">${rk[o]}</i>${SN(o)}${o===ro ? OPPC : ''}</td><td class="gp">${gp[o]}</td>
-          ${D.cats.map((c,i) => `<td class="v" title="${esc(c.name)}: ${fv(c.key, r.vals[c.key])} vs ${fv(c.key, ov[c.key])}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
+          ${D.cats.map((c,i) => `<td class="v" data-tc="${esc(c.short)}" data-ta="${esc(SN(me))}" data-tb="${esc(SN(o))}" data-va="${fv(c.key, r.vals[c.key])}" data-vb="${fv(c.key, ov[c.key])}" data-tr="${v[3][i]}"><span class="${v[3][i]}"></span></td>`).join('')}<td class="scr ${k}">${v[0]}–${v[1]}</td></tr>`; }).join('')}
       </tbody></table></div>`;
 }
 
@@ -3468,7 +3481,16 @@ function fitAll(){ fitBoard(); document.querySelectorAll('[data-fit]').forEach(e
   if (last) el.textContent = last; }); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitAll(); } catch (e) {} });   // re-measure once the web fonts are in
 window.fitNames = fitNames;
-function bind(){ fitNames(); fitAll();
+// Haram grid (wide): a small styled tooltip per cell — category, both teams and values, the winner in bold
+function hTip(){ let t = $('#htip'); if (!t) { t = document.createElement('div'); t.id = 'htip'; document.body.appendChild(t); }
+  document.querySelectorAll('td.v[data-tc]').forEach(td => {
+    td.onmouseenter = () => { const d = td.dataset, wA = d.tr === 'G', wB = d.tr === 'M';
+      t.innerHTML = `<div class="ttc">${d.tc}</div><div class="ttr${wA ? ' w' : ''}${wA ? ' g' : ''}"><span>${d.ta}</span><b>${d.va}</b></div><div class="ttr${wB ? ' w r' : ''}"><span>${d.tb}</span><b>${d.vb}</b></div>${d.tr === 'B' ? '<div class="tts">tie</div>' : ''}`;
+      const r = td.getBoundingClientRect(); t.classList.add('on');
+      const x = Math.min(innerWidth - t.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - t.offsetWidth / 2)), y = r.top - t.offsetHeight - 8;
+      t.style.left = x + 'px'; t.style.top = (y < 8 ? r.bottom + 8 : y) + 'px'; };
+    td.onmouseleave = () => t.classList.remove('on'); }); }
+function bind(){ fitNames(); fitAll(); hTip();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (WIDE.matches) { if (!closing) { openMu = a; paint(); } return; }      // wide: list on the left, detail pane on the right: just switch
