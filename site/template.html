@@ -2732,6 +2732,10 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* wide but not huge (iPad landscape, laptops): the two team tables stack, each gets the full pane width */
 @media (min-width:1080px) and (max-width:1439px){ .mwt{grid-template-columns:1fr !important;gap:20px !important} .wt tbody td,.wt tfoot td{height:38px !important} .wt td,.wt tfoot td{font-size:13.5px !important} .wt td:not(.ps):not(.pn),.wt th:not(.ps):not(.pn){padding:0 4px !important} }
 .ptb tr.tot td.n,.ptb tr.tot td.rp{background:color-mix(in srgb,var(--soft) 80%,transparent) !important}
+.stA .hpill button{display:inline-flex;align-items:center;gap:6px}
+.stA .hpill button i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.stA .hpill button[aria-pressed="true"] i{background:var(--acc);border-color:var(--acc)}
+.stA.stw table{table-layout:fixed}
 </style>
 </head>
 <body>
@@ -3980,8 +3984,8 @@ function tableView(w, me){
   const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rk}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${!wide && live && s.lw ? `<small class="slw">W${CUR.week} ${s.lw}${incl ? '' : ' · live'}</small>` : ''}</td>
       <td class="wlt">${s.W}-${s.L}-${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc">${s.lw || ''}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
   const nL = 4 + (lwCol ? 1 : 0) + (showH ? 1 : 0);
-  const ctl = `<div class="lsub stc">${live ? `<span class="mini psm"><button data-stl="done" aria-pressed="${!incl}">Completed weeks</button><button data-stl="live" aria-pressed="${incl}">Incl. this week</button></span>` : ''}<label class="hchk"><input type="checkbox" data-sth${showH ? ' checked' : ''}><span>Haram</span></label></div>`;
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide ? `<colgroup><col style="width:3.5%"><col style="width:16%"><col style="width:7%"><col style="width:5%">${lwCol ? '<col style="width:6%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col>`).join('')}</colgroup>` : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${nL}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W-L-T</th><th>GB</th>${lwCol ? `<th>W${CUR.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const ctl = `<div class="lsub stc">${live ? `<span class="mini psm"><button data-stl="done" aria-pressed="${!incl}">Completed weeks</button><button data-stl="live" aria-pressed="${incl}">Incl. this week</button></span>` : ''}<span class="mini psm hpill"><button data-sth aria-pressed="${showH}"><i></i>Haram</button></span></div>`;
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${nL}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W-L-T</th><th>GB</th>${lwCol ? `<th>W${CUR.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
@@ -4161,7 +4165,7 @@ function bind(){ fitNames(); fitAll(); hTip();
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
   document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('dis')) return; const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
   document.querySelectorAll('#out [data-stl]').forEach(b => b.onclick = e => { e.stopPropagation(); st.set('stl', b.dataset.stl); render(); });
-  document.querySelectorAll('#out [data-sth]').forEach(b => b.onchange = () => { st.set('sth', b.checked ? '1' : '0'); render(); });
+  document.querySelectorAll('#out [data-sth]').forEach(b => b.onclick = e => { e.stopPropagation(); st.set('sth', st.get('sth') === '1' ? '0' : '1'); render(); });
   document.querySelectorAll('#out .lsel').forEach(x => { x.onclick = e => e.stopPropagation(); x.onchange = e => { sel_ = +e.target.value; openMu = null; render(); }; });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
   document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gSet(addDay(gDay, +b.dataset.gd)); gOpen = ''; gTm = ''; render(); });
