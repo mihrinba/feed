@@ -23,6 +23,7 @@ docs/         ayrıntılı belgeler (aşağıda)
 ```
 
 ## Belgeler
+- [docs/tavsiye.md](docs/tavsiye.md) — tavsiye motorunun gereksinimleri ve karar kuralları (her kural + onu doğuran vaka). **Algoritmayı değiştirmeden önce oku, değiştirince güncelle.**
 - [docs/veri.md](docs/veri.md) — veri kaynakları, dosya biçimleri, üç lig kaynağı (yahoo / manual / mock), haftalık iş akışı
 - [docs/site.md](docs/site.md) — sitenin ekranları, hesaplar (haram, GP, canlı veri), tasarım kuralları
 - [docs/hat.md](docs/hat.md) — GitHub Actions, zamanlama, secret'lar, yayın, maliyet

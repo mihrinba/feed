@@ -28,6 +28,7 @@ Ekran görüntüsü için Playwright (Chromium hazırsa `playwright install` ger
 - **Kaynak değiştirme**: `python3 lib/league_source.py yahoo|manual|mock`.
 
 ## Kurallar
+- Tavsiye algoritmasında bir kural değişince `docs/tavsiye.md`'ye tarih + vaka + neden ekle; eski bir kuralla çelişiyorsa önce oradaki gerekçeyi oku.
 - `site/` 14 takıma eşittir: `advisor/` ve `strategy.json`'u okumaz, Underwood'a özel bilgi göstermez.
 - Yahoo entegrasyonuna (`yahoo_feed.py`, `feed.yml`, `auth.yml`) Serhat istemeden dokunulmaz.
 - Şablondaki süren hafta hesabı (`weekTable`, `cmp`, `val`) `site/haram.py` ile aynı kalmalı.

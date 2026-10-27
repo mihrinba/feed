@@ -1,0 +1,70 @@
+# Tavsiye motoru — gereksinimler ve karar kuralları
+
+Bu belge `advisor/` kodunun **neden** böyle davrandığını kaydeder. Bir kuralı değiştirmeden önce buraya bak:
+her kuralın yanında onu doğuran gerçek vaka var. Yeni kural eklerken ya da birini değiştirirken bu belgeyi
+de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/hat.md`, veri için `docs/veri.md`.
+
+## Genel gereksinimler (Serhat'ın istekleri)
+
+- **Rapor Serhat'ın kararını kolaylaştırır, onun yerine karar vermez.** Her önerinin gerekçesi sade cümleyle
+  yazılır; algoritmanın AL dediğini Claude raporda önermiyorsa nedenini tek satırla söyler.
+- **Strateji:** AST punt. Güçlü kategoriler PTS, REB, 3PM, FT%, ayrıca BLK ve FG%. Ağırlıklar `strategy.json`.
+- **Haftalık kilitli lineup:** 10 kişi hafta boyu sabit, Pazartesi kilitlenir. Bu hafta alınan oyuncu ancak
+  gelecek hafta oynar. Bu yüzden kısa süreli sakatlık dolguları neredeyse hiç işe yaramaz.
+- **Kısa ve tekrarsız rapor:** gereksiz cümle yok, aynı sakatlık her gün tekrar sayılmaz, sadece boştakiler ayrıntılı.
+- **Kadro kaynağı elle güncelleniyor** (Yahoo API onayı bekleniyor): `rosters.json` sadece Transactions ekranı
+  işlenince `updated` alır. Yahoo'da add/drop gelecek haftadan geçerli; takım ekranları bu haftayı gösterir.
+
+## Karar kuralları
+
+### Değer (model.py)
+| Kural | Neden / vaka |
+|---|---|
+| Sezon verisi az iken BBM projeksiyonu ön bilgi olarak karışır (`prior_games`). | Sezon başında 2–3 maçlık şans gecesi aşırı ağırlık almasın. |
+| Projeksiyon, oyuncunun **bu sezonki dakikasına ölçeklenir** (oran 0.7–1.4). | 26 Eki: Toppin 23–25 dk oynarken 20 dk'lık eski projeksiyonla değerlendirilip bırakma sırasına girdi. |
+| Maç içinde sakatlanıp yarıda bıraktığı son maç (dakika < önceki ortalamanın yarısı + sakatlık listesinde) ortalamalardan ve dakika trendinden çıkar. | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. |
+| Faulle kısalan maç (5+ PF) dakika trendine girmez. | Ware 6 faulle 14 dk oynadı; rol düşüşü sanıldı. |
+
+### Bırakma sırası ve tutma skoru (decide.py)
+| Kural | Neden / vaka |
+|---|---|
+| Tutma skoruna **gelecek haftanın maç sayısı girmez**; maç sayısı sadece lineup seçiminde, bir kez sayılır. | 26 Eki: maç sayısı hem tutma skorunda hem lineup'ta sayılıyordu; 4 maçlı Ellis 3 maçlı Toppin'in önüne geçti. |
+| Day-To-Day küçük eksi (−0.3); bırakma sebebi değildir. | Kısa süreli sakatlık yıldız oyuncuyu bıraktırmamalı. |
+
+### Boştaki oyuncu kararı (explain.verdict)
+| Kural | Neden / vaka |
+|---|---|
+| Açılan dakikalar, gelecek hafta başlamadan dönen bir eksikten geliyorsa → **ALMA**. | Haftalık lineup: dolguyu ancak eksik döndükten sonra oynatabiliriz. |
+| Bu kontrol **düzenli ilk 5 oyuncusuna da** uygulanır: fazla dakikası geçici eksikten geliyorsa normal rolüyle değerlendirilir. | 26 Eki: KCP, Edgecombe yokken 31 dk; "zaten ilk 5" diye kontrol atlanıp AL çıktı. |
+| Dakika artışı son 2–3 maça yayılmışsa da o maçlarda kimin eksik olduğuna bakılır (sadece sakatlık listesindekiler; takas vb. sayılmaz). | 27 Eki: Dean Wade'in artışı Embiid/Edgecombe/Barlow yokluğundandı ama son maçta oynamadığı için kontrol atlanmıştı. |
+| Sadece son maçtaki isabet (dakika normal) → **BEKLE**, 2–3 maç daha gör. | Tek gecelik şans; rol değişmedi. |
+| Sadece diğer liglerdeki sahiplik artışı → radara girmez / BEKLE. | Piyasa tek başına sebep değil; maçı olmayan oyuncu (Tyson) radara girmişti. |
+| Güçlü kategorilerimizden (PTS, REB, 3PM, FT%, BLK, FG%) **hiçbirinde kazanç yoksa AL değil BEKLE**; sadece TO/STL kazancı yetmez. | 26–27 Eki: Traore, Stirtz, Kenrich Williams genel skorla AL çıktı ama bize somut katkıları yoktu. |
+| "En az 2 maç gör" kuralı Pzt–Per esneyebilir (SPEKÜLATİF AL); Cuma–Pazar esnemez. | Hafta sonu alınan oyuncu kilitten önce yeterince görülemez. |
+
+### Fırsat (signals/opportunity.py)
+| Kural | Neden / vaka |
+|---|---|
+| Önemli oyuncu (26+ dk) Out/Doubtful iken takım arkadaşının dakikası ölçülür ("X yokken Y dk, normalde Z"). | Dakika artışının nedenini (geçici mi kalıcı mı) ayırmak için. |
+| Pozisyon yakınlığı: G↔F ve F↔C dakikaları birbirine geçer; sadece G ile C ayrı. | 27 Eki: Jalen Williams "F", McCain "G" kayıtlı olduğu için J-Dub'ın sezonluk açığı McCain'e hiç bağlanmadı. |
+| Uzun açıkta (dönüş gelecek haftadan sonra) oyuncu **yeni dakikasıyla** değerlendirilir; sadece normal dakikası 15+ olan rotasyon oyuncusu için (az dakikalı yedeği 3 katına ölçeklemek yanıltır). | McCain 20 → 30 dk; eski dakikasıyla değeri olduğundan düşük görünüyordu. |
+| Uzun açığı olan (ve kendisi sakat olmayan) oyuncu radarda **her zaman öncelikli**; 8 kişilik sınırda elenmez. | 27 Eki: gecenin en önemli hareketi (McCain ilk 5'e girdi) radara giremedi. |
+
+### Lineup (decide.py)
+| Kural | Neden / vaka |
+|---|---|
+| **Pazartesi sabahı** önerilen lineup BU haftanındır (o gün kilitlenir); Salı–Pazar gelecek haftanın. | 26 Eki: Pazartesi raporu gelecek haftanın lineup'ını verdi. |
+| Lineup, rakibin muhtemel ilk 10'una karşı **kategori kazanma olasılığını** en çok artıran 10 kişiyle seçilir (punt kategorisi sayılmaz). | Serhat: rakibin güçlü/zayıf yanını hesaba kat. Rahat önde olunan kategoriye ek oyuncu koymak boşa; çekişmeli kategoriler belirleyici. |
+| Sakatlık yastığı: %60 normal hafta + %40 "ilk 10'dan biri haftayı tamamen kaçırırsa" senaryoları (`lineup_risk`). | Kilitli haftada yedek giremez; ince farkla önde olunan kategorilere yastık gerekir. |
+| Raporda yedeklerin de maç sayısı yazılır; en yakın alternatif (değiş-tokuş ve kategori etkisi) gösterilir. | Serhat kararı kendisi verebilsin. |
+
+### Dan'in board'u
+| Kural | Neden / vaka |
+|---|---|
+| "A, B" gibi çok isimli satırlar isimlere bölünüp ayrı eşleşir. | "PJ Washington, Zaccharie Risacher" satırı ikisi de sahipliyken "FA" görünüyordu. |
+| Board başlığındaki tarih ("Updated 08/17") güvenilmez; Dan içeriği güncelliyor ama başlığa dokunmuyor. | 25 Eki: içerik güncelken "eski" sanıldı. |
+
+## Bilinen sınırlar / açık konular
+- Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
+- Rakibin sakatlıkları lineup tahmininde maç sayısından düşülmüyor.
+- Kalan ekleme hakkı ve FAAB algoritmada yok; Claude raporda elle kısar.
