@@ -45,6 +45,7 @@ def main(limit=150):
         n += 1
         time.sleep(0.2)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    cache.pop("error", None)
     json.dump(cache, open(OUT, "w"), ensure_ascii=False, indent=0)
     print(f"NBA.com pozisyonları: {n} yeni maç, toplam {len(cache['games'])}")
 
@@ -52,6 +53,9 @@ def main(limit=150):
 if __name__ == "__main__":
     try:
         main()
-    except Exception as e:      # never break the pipeline
+    except Exception as e:      # never break the pipeline; the reason is kept in the file for debugging
         print("NBA.com pozisyonları alınamadı:", e)
+        c = json.load(open(OUT)) if os.path.exists(OUT) else {"games": {}}
+        c["error"] = f"{dt.datetime.utcnow():%Y-%m-%d %H:%M} {type(e).__name__}: {str(e)[:300]}"
+        os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(c, open(OUT, "w"), ensure_ascii=False, indent=0)
         sys.exit(0)
