@@ -2617,6 +2617,7 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .lsub .psm button{height:26px;box-sizing:border-box}
 .lsub .psm button:not([aria-pressed="true"]) .tst{visibility:hidden}
 .mv3 .mvc{grid-auto-rows:minmax(24px,auto)} .mv3 .mvc .mvph{visibility:hidden;cursor:default}
+.mv3 .mvc{min-height:75px;box-sizing:border-box;align-content:center}
 </style>
 </head>
 <body>
@@ -3797,7 +3798,7 @@ function movesView(me){
     const line = m => `<i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type === 'add' ? 'ad' : 'dr'}" data-pc="${esc(m.player)}">${esc(ini(m.player))}<small>${esc(pos(m.player))}</small></b>${m.type === 'add' ? `<em class="${m.faab ? '' : 'z'}">${m.faab != null ? '$' + m.faab : '–'}</em>` : '<em></em>'}`;
     const bids = ad.filter(m => (m.bids || []).length).map(m => `${esc(ini(m.player))}: ${m.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}`);
     const h = dl(g), head = h !== last ? `<div class="mvh">${h}</div>` : ''; last = h;
-    return `${head}<div class="mvc"${ad.length ? ' data-mvx' : ''}><div class="mvt" style="grid-row:span ${Math.max(n, 2)}">${esc(SN(g.team))}</div>${[...ad, ...dr].map(line).join('')}${n < 2 ? '<i></i><b class="mvph"></b><em></em>' : ''}${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div>`; }).join('');
+    return `${head}<div class="mvc"${ad.length ? ' data-mvx' : ''}><div class="mvt" style="grid-row:span ${n}">${esc(SN(g.team))}</div>${[...ad, ...dr].map(line).join('')}${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div>`; }).join('');
   return `<div class="card lg mvs mv3"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
 }
 function catRanks(){
