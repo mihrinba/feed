@@ -2550,6 +2550,17 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .mv3 .mvls{display:grid !important;grid-template-columns:14px auto auto 40px;column-gap:6px;row-gap:4px;align-items:baseline;justify-content:end}
 .mv3 .mvl{display:contents !important}
 .mv3 .mvl small{justify-self:start}
+/* Moves v4: one fixed grid in every card so + / − line up down the page; a header per update time */
+.mv3 .mvh{display:block !important;padding:14px 4px 6px !important;font:700 11.5px Inter,sans-serif !important;letter-spacing:.02em !important;text-transform:none !important;color:var(--muted)}
+.mv3 .mvc{display:grid !important;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.25fr) 34px 40px !important;align-items:center;column-gap:6px !important;row-gap:3px !important;margin-bottom:8px;padding:11px 14px !important}
+.mv3 .mvc>i{font-style:normal;font-weight:800;font-size:15px;text-align:center} .mv3 .mvc>i.ad{color:var(--g)} .mv3 .mvc>i.dr{color:var(--m)}
+.mv3 .mvc>b{font:600 13.5px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer} .mv3 .mvc>b.dr{color:var(--muted);font-weight:500}
+.mv3 .mvc>small{font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.mv3 .mvc>em{font:600 15px Oswald,sans-serif;font-style:normal;color:var(--g);text-align:right} .mv3 .mvc>em.z{color:var(--muted)}
+.mv3 .mvg{margin:0}
+@media (min-width:700px){ .mv3 .mvw{display:block !important;max-width:640px;margin:0 auto} }
+.mv3 .mvc{grid-template-columns:minmax(0,1fr) 16px minmax(0,1.5fr) 40px !important}
+.mv3 .mvc>b small{font:600 10.5px Inter,sans-serif;color:var(--muted);margin-left:6px}
 </style>
 </head>
 <body>
@@ -3686,12 +3697,19 @@ function movesView(me){
   const pos = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
   const opp = oppIn(CUR, me);
   const ini = n => { const p = n.split(' '); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : n; };
-  const body = groups.map(g => { const ad = g.ms.filter(m => m.type === 'add'), dr = g.ms.filter(m => m.type === 'drop');
-    const typ = ad.length && dr.length ? 'Add / Drop' : ad.length ? 'Add' : 'Drop';
-    const line = m => `<div class="mvl ${m.type === 'add' ? 'ad' : 'dr'}"><i>${m.type === 'add' ? '+' : '−'}</i><b data-pc="${esc(m.player)}">${esc(ini(m.player))}</b><small>${esc(pos(m.player))}</small>${m.type === 'add' ? `<em class="${m.faab ? '' : 'z'}">${m.faab != null ? '$' + m.faab : '–'}</em>` : '<em></em>'}</div>`;
+  let last = '';
+  const body = groups.map(g => { const ad = g.ms.filter(m => m.type === 'add'), dr = g.ms.filter(m => m.type === 'drop'), n = ad.length + dr.length;
+    const line = m => `<i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type === 'add' ? 'ad' : 'dr'}" data-pc="${esc(m.player)}">${esc(ini(m.player))}<small>${esc(pos(m.player))}</small></b>${m.type === 'add' ? `<em class="${m.faab ? '' : 'z'}">${m.faab != null ? '$' + m.faab : '–'}</em>` : '<em></em>'}`;
     const bids = ad.filter(m => (m.bids || []).length).map(m => `${esc(ini(m.player))}: ${m.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}`);
-    return `<div class="mvg"><div class="mvh"><span>${typ}</span><span>${dl(g)}</span></div><div class="mvc"${ad.length ? ' data-mvx' : ''}><div class="mvt">${esc(SN(g.team))}</div><div class="mvls">${[...ad, ...dr].map(line).join('')}</div>${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div></div>`; }).join('');
+    const h = dl(g), head = h !== last ? `<div class="mvh">${h}</div>` : ''; last = h;
+    return `${head}<div class="mvc"${ad.length ? ' data-mvx' : ''}><div class="mvt" style="grid-row:span ${n}">${esc(SN(g.team))}</div>${[...ad, ...dr].map(line).join('')}${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div>`; }).join('');
   return `<div class="card lg mvs mv3"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
+}
+function catRanks(){
+  // season-so-far category rank per team (1 = best; TO: fewest), from the same totals as Team stats → Season
+  const LP = LASTP(), rows = played(LP) ? seasonRows(LP) : [], out = {};
+  rows.forEach(r => { out[r.team] = {}; D.cats.forEach(c => { const x = c.dir * r.vals[c.key]; out[r.team][c.key] = 1 + rows.filter(y => c.dir * y.vals[c.key] > x).length; }); });
+  return out;
 }
 function teamsView(me){
   // League → Teams: one row per team in standings order; tap for the team sheet
