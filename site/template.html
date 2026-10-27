@@ -2889,6 +2889,11 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out > .card.stand td.wlt{width:96px !important} #out > .card.stand td.gb{width:64px !important} #out > .card.stand td.lwc{width:96px !important} #out > .card.stand td.hrm{width:84px !important}
   #out > .card.stand tr>*:last-child{padding-right:18px !important}
 }
+/* player card tables: date / season text sits on the same baseline as the numbers */
+.pct2 tbody td{vertical-align:middle !important;line-height:22px !important;padding-top:0 !important;padding-bottom:0 !important}
+/* grab handle on the phone bottom sheet */
+@media (max-width:699px){ .sheet .box{position:relative} .sheet .box::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent);z-index:3}
+  .sheet.pcs .box::before{background:rgba(255,255,255,.55)} }
 </style>
 </head>
 <body>
@@ -3018,6 +3023,17 @@ function debugInfo(){
 }
 $('#close').onclick = () => $('#sheet').classList.remove('on', 'pcs');
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.remove('on', 'pcs'); };
+// phones: drag the sheet down from its top to close it (like any bottom sheet); a grab handle shows it can be done
+(() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let y0 = null, dy = 0, t0 = 0, drag = false;
+  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
+  bx.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0;
+    if (!drag && (dy < 6 || bx.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
+    drag = true; e.preventDefault(); bx.style.transition = 'none'; bx.style.transform = `translateY(${Math.max(0, dy)}px)`; sh.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
+  bx.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
+    const fast = dy / Math.max(1, Date.now() - t0) > 0.6; bx.style.transition = 'transform .2s ease-out';
+    if (dy > 110 || (fast && dy > 40)) { bx.style.transform = 'translateY(100%)'; setTimeout(() => { sh.classList.remove('on', 'pcs'); bx.style.transform = bx.style.transition = sh.style.background = ''; }, 200); }
+    else { bx.style.transform = ''; sh.style.background = ''; setTimeout(() => bx.style.transition = '', 220); } });
+})();
 
 const fd = s => new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const dd = s => new Date(s+'T12:00:00').getDate();
