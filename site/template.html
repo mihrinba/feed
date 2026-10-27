@@ -2334,6 +2334,12 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .mwct td.cv.g span,.mwct td.cv.r span,.mwct td.cv.w span{font-weight:600 !important}
 /* Games: points not bold (no category is) */
 .gbx td.gb{font-weight:inherit !important;color:inherit}
+/* Haram grid: your opponent's row lights up too, with a small note */
+@media (min-width:1080px){
+  #out .mx tbody tr.real:hover td{background:var(--soft) !important}
+  #out .mx tbody tr.real td:first-child{position:relative}
+  #out .mx tbody tr.real:hover td:first-child::after{content:"this week's opponent";display:block;margin:1px 0 0 22px;font:700 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+}
 </style>
 </head>
 <body>
