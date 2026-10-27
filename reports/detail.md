@@ -29,7 +29,7 @@
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.3 Aday Mara (OKC) · son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
-- -0.4 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%7, %8 sahipli) · Dan: 1 burger, Ausar yerine
+- -0.4 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%7, %9 sahipli) · Dan: 1 burger, Ausar yerine
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
 - -0.7 Kentavious Caldwell-Pope (PHI) · son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç
 - -1.0 Dillon Brooks (PHX) · son 3 maç: 31dk 14.7p 3.7r 1.0s 1.7 3PM FG %38 · gelecek hafta 4 maç · dün gece ilk 5: 33dk 19.0p 5.0r 3.0s 1.0b 3.0 3PM FG %29 (maç değeri +2.6)
