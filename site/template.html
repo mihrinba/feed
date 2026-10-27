@@ -3232,7 +3232,7 @@ function tableView(w, me){
   // category points: top 3 green, bottom 3 red (same shading as Team Stats)
   const shade = {}; ck.forEach(k => { const vs = S.map(s => val(s, k));
     S.forEach(s => { const x = val(s, k), top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
-      const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card))` : ''; }); });
+      const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });   // !important: the colour shows on your own (tinted) row too
   const rows = [...S].sort((a,b) => sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
