@@ -427,7 +427,7 @@ def main():
         "short": {n: short_name(n, settings.get("short_names", {})) for n in names},
         "abbr": {n: (settings.get("abbr") or {}).get(n) or "".join(w[0] for w in n.split())[:4].upper() if len(n) > 4 else n.upper() for n in names},
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-        "sample": sample, "source": source,
+        "sample": sample, "source": source, "seasonId": SEASON,
         "snapshot": (weeks[-1].get("snapshot") if weeks else "") or "",
         "pending": pending(weeks[-1] if weeks else None),
         "cats": [{"key": c, "name": n, "short": s, "dir": d} for c, n, s, d in haram.CATS],
