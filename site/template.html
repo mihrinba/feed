@@ -2527,6 +2527,7 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tms .thd{margin-right:18px}
 @media (max-width:699px){ .tms .thd{display:none} .tms .tpt{width:38px} }
 .logo{overflow:hidden} .logo svg{width:100% !important;height:100% !important}
+@media (hover:hover){ .stand tr[data-tm]:hover>td{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--ink) 5%,transparent)} .stand tr[data-tm]:hover{text-decoration:none} .stand tr[data-tm]:hover td.t span{text-decoration:underline;text-underline-offset:3px} }
 </style>
 </head>
 <body>
@@ -2567,7 +2568,7 @@ let mode = st.get('mode') === 'season' ? 'season' : 'week';
 const TABK = ['mu','games','lg','haram','pl'];          // 'val' (Draft & Waiver) is hidden for now; valueView stays in the code
 let tab = TABK.includes(st.get('tab')) ? st.get('tab') : ['table','stat'].includes(st.get('tab')) ? 'lg' : 'mu';
 // League = Standings + Team Stats in one tab: Standings | Week | Season | Points, all for the week chosen at the top
-let lgV = ['stand','week','season','pts','moves','teams'].includes(st.get('lgv')) ? st.get('lgv') : st.get('tab') === 'stat' ? (st.get('mode') !== 'season' ? 'week' : st.get('savg') === 'pts' ? 'pts' : 'season') : 'stand';
+let lgV = ['stand','week','season','pts','moves'].includes(st.get('lgv')) ? st.get('lgv') : st.get('tab') === 'stat' ? (st.get('mode') !== 'season' ? 'week' : st.get('savg') === 'pts' ? 'pts' : 'season') : 'stand';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'lg', sstat: 'lg', spl: 'pl'})[st.get('stab')] || 'lg';   // old Week/Season layout
 st.set('v2', '1');
 const scopeOf = () => tab === 'games' ? 'none' : ['mu','haram'].includes(tab) ? 'week' : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
@@ -3698,7 +3699,7 @@ function tableView(w, me){
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkT = `${s.wcW}–${s.wcL}`, wkc = s.wkres === 'W' ? ' up' : s.wkres === 'L' ? ' dn' : '';
-      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}"><span data-tm="${esc(s.team)}">${SN(s.team)}</span>${mv}</td>
+      return `<tr data-tm="${esc(s.team)}" class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${mv}</td>
         <td class="pt2">${f1(s.pts)}</td>${w !== W[0] ? `<td class="bsc">${f1(s.base)}</td>` : ''}<td class="wkc${wkc}">${wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td>${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1(val(s, k))}</td>`).join('')}</tr>`; }).join('');
   const th = (k, l, cl = '') => `<th class="so${sortK===k?' on':''} ${cl}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   return `<div class="card stand${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div><table>${wide ? `<colgroup><col style="width:3.5%"><col style="width:14%">${cols.map(() => `<col style="width:${26 / cols.length}%">`).join('')}${ck.map(() => `<col style="width:${56.5 / ck.length}%">`).join('')}</colgroup>` : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${2 + cols.length}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th>${cols.map(([k,l]) => th(k,l)).join('')}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => th('c_' + c.key, c.short, 'cpt' + (i ? '' : ' cp0'))).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -3736,7 +3737,7 @@ const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg vi
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
   const wk = lgV === 'week' && !off ? `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}` : 'Week';   // the active Week tab has its own ‹ ›
   const isS = ['week','season'].includes(lgV) || (lgV === 'pts' && !WIDE.matches);
-  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],['teams','Teams'],[st.get('lgs') || 'week','Team stats','stats'],['moves',WIDE.matches ? 'Transactions' : 'Moves']].map(([k, l, g]) => `<button data-lv="${k}" aria-pressed="${g ? isS : lgV === k || (k === 'stand' && lgV === 'pts' && WIDE.matches)}">${l}</button>`).join('')}</div>`; };
+  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],[st.get('lgs') || 'week','Team stats','stats'],['moves',WIDE.matches ? 'Transactions' : 'Moves']].map(([k, l, g]) => `<button data-lv="${k}" aria-pressed="${g ? isS : lgV === k || (k === 'stand' && lgV === 'pts' && WIDE.matches)}">${l}</button>`).join('')}</div>`; };
 // Team stats' own switch: ‹ Week N › · Season · Points (phones; wide screens show points in Standings)
 const lgSub = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${p}"/></svg>`;
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
@@ -3800,7 +3801,6 @@ function paint(){
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'lg' ? 'The tables' : 'The haram table'} will appear once the first game is played.</div>`;
   const main = tab === 'games' ? gamesView(me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'lg' && lgV === 'moves' ? movesView(me)
-    : tab === 'lg' && lgV === 'teams' ? teamsView(me)
     : tab === 'lg' ? (!played(w) ? notYet : lgV === 'stand' || (lgV === 'pts' && WIDE.matches) ? tableView(last, me) : (sPts = lgV === 'pts', statView(lgV === 'week' ? w : last, me, lgV !== 'week')))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
