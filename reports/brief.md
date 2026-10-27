@@ -61,7 +61,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Tyler Herro 4, Austin Reaves 4, Obi Toppin 3, Keon Ellis 4, Norman Powell 3, Karl-Anthony Towns 3, Lauri Markkanen 4, Grayson Allen 3, Kel'el Ware 4, Brook Lopez 3 · yedek: Jared McCain 4, Andrew Wiggins 4
+- H3 önerilen ilk 10: Obi Toppin 3, Norman Powell 3, Brook Lopez 3, Karl-Anthony Towns 3, Austin Reaves 4, Lauri Markkanen 4, Kel'el Ware 4, Grayson Allen 3, Tyler Herro 4, Keon Ellis 4 · yedek: Andrew Wiggins 4, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (18%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
