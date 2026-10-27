@@ -9,7 +9,7 @@
 - +1.7 Grayson Allen (CHA) · son 4 maç: 28dk 16.8p 2.5r 3.5 3PM FG %49 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
 - +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
 - +0.3 Brook Lopez (LAC) · son 3 maç: 23dk 18.0p 5.3r 1.7b 2.0 3PM FG %65 · gelecek hafta 3 maç
-- +0.3 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · Chet Holmgren yokken 30dk (normalde 20); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
+- +0.3 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 30dk (normalde 20); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.0 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gün gün: Toppin is probable to play Wednesday against the 76ers due to a left hand sprain. · gelecek hafta 3 maç
 - -0.1 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç
 - -2.4 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gün gün: Wiggins is questionable for Wednesday's game against the Heat due to a left knee contusion. · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
@@ -19,12 +19,12 @@
 - +3.2 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · Kawhi Leonard yokken 31dk (normalde 24); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %9 sahipli)
 - +2.2 Tari Eason (HOU) · son 4 maç: 24dk 11.5p 4.5r 1.2s 1.0b FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 3) · gelecek hafta 3 maç · dün gece yedekten: 33dk 13.0p 8.0r 3.0b 1.0 3PM FG %50 (maç değeri +3.5)
 - +1.6 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gün gün: Hayes (shoulder) is out for Monday's game against the Grizzlies. · gelecek hafta 4 maç · Dan: 1 burger, Nurkic yerine
-- +1.5 Bennett Stirtz (OKC) · son 4 maç: 10dk 2.2p 0.5r · dakikası arttı: son 3 maç 13dk (önceki maçlar 1) · Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
-- +1.4 Kenrich Williams (OKC) · son 4 maç: 11dk 3.0p 2.8r · dakikası arttı: son 3 maç 12dk (önceki maçlar 7) · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
+- +1.5 Bennett Stirtz (OKC) · son 4 maç: 10dk 2.2p 0.5r · dakikası arttı: son 3 maç 13dk (önceki maçlar 1) · Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
+- +1.4 Kenrich Williams (OKC) · son 4 maç: 11dk 3.0p 2.8r · dakikası arttı: son 3 maç 12dk (önceki maçlar 7) · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.6 Mo Bamba (UTA) · son 1 maç: 29dk 14.0p 7.0r 4.0b FG %88 · gelecek hafta 4 maç · dün gece yedekten: 29dk 14.0p 7.0r 4.0b FG %88 (maç değeri +7.3)
 - +0.6 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%3, %7 sahipli)
 - +0.5 Tre Johnson (WAS) · son 4 maç: 23dk 12.0p 2.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- +0.4 Aday Mara (OKC) · son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
+- +0.4 Aday Mara (OKC) · son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.1 Bobby Portis (MIA) · son 4 maç: 24dk 10.2p 8.0r 1.0s 2.2 3PM FG %39 · gelecek hafta 4 maç
 - +0.1 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%9, %12 sahipli) · Dan: 1 burger, Ausar yerine
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
