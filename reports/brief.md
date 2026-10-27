@@ -2,14 +2,14 @@
 _Son maç günü: 2026-10-26_
 
 ## 1. Karar
-- **AL: Jaylen Wells (MEM) al, Andrew Wiggins bırak** — teklif $6
+- **AL: Jaylen Wells (MEM) al, kimseyi bırakma (boş yer)** — teklif $6
   - Neden dikkat çekti: düzenli ilk 5 oyuncusu (~29dk rol); diğer liglerde hızla ekleniyor (+%9, %22 sahipli) — nedeni veride yok, habere bak (rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli)
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: üçlük, FG%, top çalma; kaybettirdiği: blok. Ufuk: uzun vade (sezon başı projeksiyonu da iyi; maç sayısı sadece ince ayar).
-  - Jaylen Wells: son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60 · gelecek hafta 3 maç | Andrew Wiggins: son 4 maç: 26dk 8.8p 3.5r FG %40
-- **AL: Pelle Larsson (MIA) al, Keon Ellis bırak** — teklif $1
+  - Jaylen Wells: son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60 · gelecek hafta 3 maç
+- **AL: Pelle Larsson (MIA) al, Andrew Wiggins bırak** — teklif $3
   - Neden dikkat çekti: dakikası arttı: son 3 maç 33dk (önceki maçlar 24)
-  - Gerekçe: Keon Ellis yerine alırsak kazandırdığı: sayı, FT%; kaybettirdiği: top çalma, blok. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
-  - Pelle Larsson: son 4 maç: 31dk 9.0p 3.0r 1.5s FG %38 · gelecek hafta 4 maç | Keon Ellis: son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50
+  - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FG%, FT%; kaybettirdiği: blok. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
+  - Pelle Larsson: son 4 maç: 31dk 9.0p 3.0r 1.5s FG %38 · gelecek hafta 4 maç | Andrew Wiggins: son 4 maç: 26dk 8.8p 3.5r FG %40
 - Bırakma sırası (en zayıftan): Andrew Wiggins, Keon Ellis, Obi Toppin
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 08/17/26 @ 11am PT)
@@ -25,40 +25,43 @@ _Son maç günü: 2026-10-26_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Bennett Stirtz (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Cason Wallace, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: üçlük, sayı; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
+  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: top çalma, blok; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 10dk 2.2p 0.5r · gelecek hafta 4 maç
+- **Kenrich Williams (OKC) → BEKLE** (kısa vade)
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: top çalma, blok; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
+  - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Jaylen Wells (MEM) → AL (hamlede)** (uzun vade)
   - Neden radarda: düzenli ilk 5 oyuncusu (~29dk rol); diğer liglerde hızla ekleniyor (+%9, %22 sahipli) — nedeni veride yok, habere bak — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: üçlük, FG%, top çalma; kaybettirdiği: blok. Ufuk: uzun vade (sezon başı projeksiyonu da iyi; maç sayısı sadece ince ayar).
   - son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60 · gelecek hafta 3 maç
 - **Pelle Larsson (MIA) → AL (hamlede)** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 33dk (önceki maçlar 24)
-  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: sayı, FT%; kaybettirdiği: top çalma, blok. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
+  - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, FG%, FT%; kaybettirdiği: blok. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - son 4 maç: 31dk 9.0p 3.0r 1.5s FG %38 · gelecek hafta 4 maç
 - **Joan Beringer (MIN) → BEKLE** (uzun vade)
   - Neden radarda: normalinin çok üstünde üretti (FG%, blok) — dakikası normal; isabet/şans kaynaklı olabilir
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 4 maç: 15dk 6.8p 7.0r FG %63 · gelecek hafta 4 maç
-- **Kenrich Williams (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Cason Wallace, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: sayı, üçlük; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Obi Toppin (23dk 15.8p 5.0r 2.5 3PM FG %55). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Jared McCain (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 30dk (beklenen ~20); ilk 5'te başladı (normalde yedek); Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 30dk (normalde 20); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Cason Wallace, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: üçlük; kaybettirdiği: FG%, ribaund; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Obi Toppin (23dk 15.8p 5.0r 2.5 3PM FG %55). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - Neden radarda: beklenenden çok dakika aldı: 30dk (beklenen ~20); ilk 5'te başladı (normalde yedek); Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 30dk (normalde 20); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: üçlük, sayı; kaybettirdiği: top çalma, blok; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Keon Ellis (26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · gelecek hafta 4 maç
+- **Aday Mara (OKC) → ALMA** (kısa vade)
+  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: blok, ribaund, FG%; kaybettirdiği: top çalma, üçlük; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Keon Ellis (26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Lauri Markkanen: gün gün: Markkanen (wrist) won't return to Monday's game against Memphis.
-- ⚠️ Chet Holmgren: Out: Holmgren (knee) is out for Monday's game versus the Suns.
 - Dün gece iyi: Norman Powell 24dk 20.0p 1.0r 4.0s 4.0 3PM FG %45 · Kel'el Ware 19dk 16.0p 14.0r 1.0s FG %54
 - Dün gece kötü: Andrew Wiggins 34dk 12.0p 3.0r FG %50
 
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 6–8
-- Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 36 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Brook Lopez 3, Austin Reaves 4, Norman Powell 3, Lauri Markkanen 4, Obi Toppin 3, Kel'el Ware 4, Karl-Anthony Towns 3, Chet Holmgren 4, Keon Ellis 4, Tyler Herro 4 · yedek: Grayson Allen 3, Andrew Wiggins 4
-- TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, TO · geride — · punt: AST (13%)
-- En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -12%, REB +7%, STL -5%, BLK +6%, 3PM -7%)
+- Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 36
+- H3 önerilen ilk 10: Austin Reaves 4, Brook Lopez 3, Obi Toppin 3, Kel'el Ware 4, Lauri Markkanen 4, Keon Ellis 4, Tyler Herro 4, Karl-Anthony Towns 3, Grayson Allen 3, Norman Powell 3 · yedek: Andrew Wiggins 4
+- TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (18%)
+- En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
