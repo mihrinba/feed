@@ -66,6 +66,36 @@ def _box():
     return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 
 
+_FA = None
+def fa_names(top=200):
+    """Players sayfası için boştaki iyi oyuncular: sezonda (tüm box score'lar) 9 kategori değeri en yüksek `top` NBA oyuncusu
+    (kadrodakiler dahil sayılır; kadroda olmayanlar Players'a '–' ile girer). Değer = kategori z toplamı (havuzun kendi ort./std'si)."""
+    global _FA
+    if _FA is not None:
+        return _FA
+    import math
+    tot = {}
+    for r in _box():
+        if r.get("played"):
+            o = tot.setdefault(r["name"], {"gp": 0, **{c: 0 for c in STATS}})
+            o["gp"] += 1
+            for c in STATS:
+                o[c] += r[c] or 0
+    P = [(n, t) for n, t in tot.items() if t["gp"] and t["min"] / t["gp"] >= 12]
+    if not P:
+        _FA = set(); return _FA
+    lg = {"fg": sum(t["fgm"] for _, t in P) / max(1, sum(t["fga"] for _, t in P)), "ft": sum(t["ftm"] for _, t in P) / max(1, sum(t["fta"] for _, t in P))}
+    raw = lambda t: {"fg": t["fgm"] - lg["fg"] * t["fga"], "ft": t["ftm"] - lg["ft"] * t["fta"], "tov": -t["tov"], **{c: t[c] for c in ("tpm", "pts", "reb", "ast", "stl", "blk")}}
+    R = [(n, raw(t)) for n, t in P]
+    val = {n: 0 for n, _ in R}
+    for c in ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
+        v = [r[c] for _, r in R]; m = sum(v) / len(v); sd = math.sqrt(sum((x - m) ** 2 for x in v) / len(v)) or 1
+        for n, r in R:
+            val[n] += (r[c] - m) / sd
+    _FA = set(sorted(val, key=lambda n: -val[n])[:top])
+    return _FA
+
+
 def player_names(weeks):
     """Kadrolardaki oyuncular → [orta ad, kısa ad], data/nba/players.json'dan (tek kaynak). Havuzda olmayan atlanır; site kendisi kısaltır."""
     sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -77,7 +107,7 @@ def player_names(weeks):
     seen = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
     _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     seen |= {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
-    seen |= set(((draft_prices() or {}).get("prices") or {}))      # Players page: every rostered / drafted player
+    seen |= set(((draft_prices() or {}).get("prices") or {})) | fa_names()      # Players page: every rostered / drafted player + the best free agents
     return {n: db[norm(n)] for n in sorted(seen) if norm(n) in db}
 
 
@@ -89,7 +119,7 @@ def player_lines(weeks):
     _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     rostered = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
     dp = draft_prices()
-    rostered |= set((dp or {}).get("prices", {}))          # + every drafted player (draft $ view: busts who were dropped)
+    rostered |= set((dp or {}).get("prices", {})) | fa_names()          # + every drafted player + the best free agents (Players page)
     for w in weeks:
         if not w.get("lineups"):
             continue
@@ -119,7 +149,7 @@ def game_logs(weeks):
     _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
     names = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
     names |= set(((draft_prices() or {}).get("prices") or {}))
-    names |= {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    names |= {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl} | fa_names()
     out = {}
     for r in sorted(_box(), key=lambda r: r["date"]):
         if r["name"] in names and r.get("played"):
@@ -367,6 +397,7 @@ def main():
         "rosters": rosters(),
         "lines": player_lines(weeks),
         "glog": (_gl := game_logs(weeks)),
+        "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),

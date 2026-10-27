@@ -2192,6 +2192,24 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
   .stand.stw td.t{white-space:nowrap} #out .card.stand.stw thead th.tl{text-align:left !important;padding-left:12px !important}
   #out .card.stand.stw td,#out .card.stand.stw th{width:auto !important}
 }
+/* ---- player card v2 ---- */
+.pcd .pcl span{font:500 10.5px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.pctl{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding:2px 16px 4px}
+.pct{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:12px;background:var(--soft);min-width:0}
+.pct small{font:800 9px Inter,sans-serif;letter-spacing:.08em;color:var(--muted)}
+.pct b{font:700 19px Oswald,sans-serif;color:var(--ink);line-height:1.1}
+.pct em{font:700 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--muted)}
+.pct.g2{background:color-mix(in srgb,var(--gs) 30%,var(--card))} .pct.g2 em{color:var(--g)}
+.pct.g1{background:color-mix(in srgb,var(--gs) 14%,var(--card))} .pct.g1 em{color:var(--g)}
+.pct.r1{background:color-mix(in srgb,var(--ms) 12%,var(--card))} .pct.r1 em{color:var(--m)}
+.pct.r2{background:color-mix(in srgb,var(--ms) 26%,var(--card))} .pct.r2 em{color:var(--m)}
+@media (max-width:699px){ .pctl{grid-template-columns:repeat(3,minmax(0,1fr))} .pct{flex-direction:row;justify-content:space-between;padding:9px 10px} .pct b{font-size:17px} .pct small{min-width:28px} }
+@media (min-width:700px){
+  .sheet.pcs{align-items:center !important;padding:4vh 16px}
+  .sheet.pcs .box{border-radius:18px !important;max-height:92vh !important;max-width:760px !important;padding:20px 0 18px !important;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+}
+.sheet.pcs .box{overscroll-behavior:contain}
+@media (max-width:699px){ .sheet.pcs .box{max-height:90dvh !important} }
 </style>
 </head>
 <body>
@@ -2934,14 +2952,15 @@ function pcard(name){
   const kpi = `<div class="pck"><span><small>Rank</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
     <span><small>Value</small><b class="${R && R.zt > 0.005 ? 'up' : R && R.zt < -0.005 ? 'dn' : ''}">${R ? (R.zt > 0 ? '+' : '') + R.zt.toFixed(2) : '–'}</b><em>avg z</em></span>
     <span><small>Games</small><b>${t.gp}</b><em>${mins ? mins.toFixed(1) + ' min' : ''}</em></span></div>`;
-  const avg = `<table class="pcz"><colgroup>${D.cats.map(() => '<col>').join('')}</colgroup><thead><tr>${D.cats.map(c => `<th>${c.short}</th>`).join('')}</tr></thead><tbody>
-    <tr>${D.cats.map(c => `<td style="${R && heatOn ? heat(R.z[c.key]) : ''}">${pg(c.key === 'fg' || c.key === 'ft' ? c.key : c.key === 'tpm' ? 'tpm' : c.key)}</td>`).join('')}</tr>
-    ${R ? `<tr class="zr">${D.cats.map(c => `<td>${zf(R.z[c.key])}</td>`).join('')}</tr>` : ''}</tbody></table>`;
+  // categories as tiles: per-game value + a plain-word grade from the z-score (vs the top 168 NBA players)
+  const grade = z => z >= 1.5 ? ['Elite', 'g2'] : z >= 0.5 ? ['Good', 'g1'] : z > -0.5 ? ['Average', 'n'] : z > -1.5 ? ['Weak', 'r1'] : ['Poor', 'r2'];
+  const avg = `<div class="pctl">${D.cats.map(c => { const gr = R ? grade(R.z[c.key]) : null;
+    return `<div class="pct ${gr ? gr[1] : 'n'}"><small>${c.short}</small><b>${pg(c.key)}</b>${gr ? `<em>${gr[0]}</em>` : ''}</div>`; }).join('')}</div>`;
   const sh = (m, a) => `${m}/${a}`;
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
     `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="go">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game · season</div>${avg}<div class="pcl">Game log</div>${log}</div>`;
+    <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game this season <span>grade vs the top ${(((D.norms || {})[LP.week] || {}).season || {}).tot ? D.norms[LP.week].season.tot.n : 168} NBA players</span></div>${avg}<div class="pcl">Game log</div>${log}</div>`;
 }
 function openCard(name){ $('#help').innerHTML = pcard(name); $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
@@ -3132,10 +3151,11 @@ function muWide(w, me){
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pQ = '', pAll = false;           // players: search text, show past the first 50
-let pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
+let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
+  Object.entries(D.fa || {}).forEach(([n, tm]) => { if (!info.has(n)) info.set(n, {owner: '', nba: tm}); });     // the best free agents too ('–')
   const weeks = season ? W.filter(x => x.week <= w.week) : [w], out = [];
   info.forEach((i, name) => { const t = {...zero(), gp: 0};
     weeks.forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
@@ -3171,7 +3191,7 @@ function playerView(w, me, season){
   if (!VV && ['dp','own'].includes(pK) && !wide) { pK = 'z'; pD = -1; }
   let rows = [...pool].sort((a, b) => pK === 'own' ? pD * SN(a.owner || 'zzz').localeCompare(SN(b.owner || 'zzz')) || b.zt - a.zt : pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.zt - a.zt);
   [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);      // # = rank by Value, whatever the sort
-  if (pMine) rows = rows.filter(r => r.owner === me);
+  if (pMine) rows = rows.filter(r => r.owner === me); else if (pFA) rows = rows.filter(r => !r.owner);
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const a = Math.abs(z) >= 2 ? 44 : Math.abs(z) >= 1 ? 22 : 0;     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
     return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
@@ -3179,7 +3199,7 @@ function playerView(w, me, season){
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
   const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
-    <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small><span class="gpm">${r.t.gp} GP</span><span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : 'FA'}</span><span class="nbo">${esc(r.nba || '')} · ${SN(r.owner)}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
+    <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small><span class="gpm">${r.t.gp} GP</span><span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span><span class="nbo">${esc(r.nba || '')} · ${r.owner ? SN(r.owner) : 'free agent'}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
@@ -3194,7 +3214,7 @@ function playerView(w, me, season){
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><h2 class="pttl">Per game stats<small>${SEASON}</small></h2><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}">${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}</div></div>
+  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><h2 class="pttl">Per game stats<small>${SEASON}</small></h2><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}"><span class="mini psm">${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span></div></div>
     <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>`;
 }
 
@@ -3390,7 +3410,8 @@ function bind(){ fitNames(); fitAll();
   document.querySelectorAll('th.so[data-vk]').forEach(h => h.onclick = () => { const k = h.dataset.vk;
     if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-df]').forEach(b => b.onclick = e => { e.stopPropagation(); dF = dF === b.dataset.df ? 'all' : b.dataset.df; st.set('dfil', dF); paint(); });
-  document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; st.set('pmine', pMine ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pMine = !pMine; if (pMine) pFA = false; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pfa]').forEach(b => b.onclick = e => { e.stopPropagation(); pFA = !pFA; if (pFA) pMine = false; st.set('pfa', pFA ? '1' : '0'); st.set('pmine', pMine ? '1' : '0'); paint(); });
   { const q = $('.plc .pq'), card = $('.plt');
     const run = () => { const v = pQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); card.classList.toggle('srch', !!v);
       card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); fitAll(); };
