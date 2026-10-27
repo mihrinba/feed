@@ -2768,6 +2768,18 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 #out .mi.open .cmp .cr{border-bottom:0 !important;height:30px;border-radius:8px;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) !important;padding:0 6px}
 #out .mi.open .cmp .cr:nth-child(odd){background:color-mix(in srgb,var(--ink) 4%,transparent)}
 #out .ml .mi.open+.mi{border-top:0 !important}
+/* category h2h: same visual weight as the team tables */
+#out .mi.open .cmp{max-width:620px !important;margin:8px auto 10px !important}
+#out .mi.open .cmp .cr{height:40px;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr) !important}
+#out .mi.open .cmp .cr>span{font-size:21px !important}
+#out .mi.open .cmp .cr>i{font-size:12px !important;gap:5px}
+#out .mi.open .cmp .cr .tug{width:64px !important;height:5px !important} #out .mi.open .cmp .cr .tug b{height:5px !important}
+@media (min-width:700px){
+#out .mi.open .cmp .cr{height:48px}
+#out .mi.open .cmp .cr>span{font-size:25px !important}
+#out .mi.open .cmp .cr>i{font-size:13px !important}
+#out .mi.open .cmp .cr .tug{width:72px !important}
+}
 </style>
 </head>
 <body>
