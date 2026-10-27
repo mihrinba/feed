@@ -2743,6 +2743,14 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .mx td.t,#out .mx th.t{width:110px !important;max-width:110px}
   #out .mx td.t b,#out .mx td.t{font-size:13px !important}
 }
+.gprel{padding:10px 14px 4px}
+.gprel .gpg{display:flex;align-items:baseline;gap:10px;padding:5px 0}
+.gprel .gpl{flex:none;width:36px;font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--you)} .gprel .gpl.op{color:var(--muted)}
+.gprel .gpn{font:500 13px/1.6 Inter,sans-serif;color:var(--muted)} .gprel .gpn b{font-weight:700;color:var(--ink);cursor:pointer} .gprel .gpn small{margin-left:4px;font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.gprel .gpn em{font-style:normal;margin:0 8px;color:var(--line)} .gprel .itag{margin-left:5px}
+.gprel .gpren{padding:6px 0 8px;text-align:left}
+:root[data-theme="dark"] .gprel .gpl:not(.op){color:#9db4ff}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .gprel .gpl:not(.op){color:#9db4ff} }
 </style>
 </head>
 <body>
@@ -3473,7 +3481,8 @@ function gamesView(me){
       const pre = Object.entries(own).filter(([, o]) => g.teams.includes(o.nba) && (o.team === me || o.team === opp)).map(([n, o]) => ({n, o, k: o.team === me ? 0 : o.team === opp ? 1 : 2})).sort((a, b) => a.k - b.k || a.o.team.localeCompare(b.o.team));
       if (!pre.length) return '<div class="gmempty">None of your or your opponent’s players in this game · box score at tip-off</div>';
       const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
-      return `<table class="gbx gpre"><thead><tr><th class="gp"></th><th class="gn">Player</th><th class="go">NBA</th>${HD}</tr></thead><tbody>${pre.map(({n, o}) => `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}" data-pc="${esc(n)}"><td class="gp"></td><td class="gn"><b><span>${esc(pshort(n))}</span>${injT(n)}</b><small class="gsm">${esc(o.nba)} · <span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span></small></td><td class="go">${tdot(o.nba)}${esc(o.nba)}</td>${'<td class="z">–</td>'.repeat(10)}</tr>`).join('')}</tbody></table><div class="gpren">Yours and your opponent’s · full box score at tip-off</div>`; }
+      const grp = (k, lab) => { const xs = pre.filter(x => x.k === k); return xs.length ? `<div class="gpg"><span class="gpl${k ? ' op' : ''}">${lab}</span><span class="gpn">${xs.map(({n, o}) => `<b data-pc="${esc(n)}">${esc(pshort(n))}</b><small>${esc(o.nba)}${elig(n) ? ' ' + esc(elig(n)) : ''}</small>${(D.inj || {})[n] ? `<i class="itag">${esc(D.inj[n])}</i>` : ''}`).join('<em>·</em>')}</span></div>` : ''; };
+      return `<div class="gprel">${grp(0, 'You')}${grp(1, 'Opp')}<div class="gpren">Box score at tip-off</div></div>`; }
     if (!ps.length) return '<div class="gmempty">No box score yet.</div>';
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
