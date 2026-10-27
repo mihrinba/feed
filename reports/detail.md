@@ -25,6 +25,7 @@
 - +0.6 Mo Bamba (UTA) · son 1 maç: 29dk 14.0p 7.0r 4.0b FG %88 · gelecek hafta 4 maç · dün gece yedekten: 29dk 14.0p 7.0r 4.0b FG %88 (maç değeri +7.3)
 - +0.5 Tre Johnson (WAS) · son 4 maç: 23dk 12.0p 2.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - +0.1 Bobby Portis (MIA) · son 4 maç: 24dk 10.2p 8.0r 1.0s 2.2 3PM FG %39 · gelecek hafta 4 maç
+- +0.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gün gün: Champagnie has been ruled out for the remainder of Monday's game against Charlotte due to a right foot injury, · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.1 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%8, %11 sahipli) · Dan: 1 burger, Ausar yerine
@@ -39,7 +40,6 @@
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
 - -1.1 Klay Thompson (MIA) · son 4 maç: 20dk 9.0p 1.8r 2.8 3PM FG %32 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · gelecek hafta 4 maç
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~6.11 bekleniyor · gelecek hafta 4 maç
-- -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 
 ## 2026-10-26 gecesi boştakilerden öne çıkanlar
 - Mo Bamba (UTA) yedek: 29dk 14.0p 7.0r 4.0b FG %88
