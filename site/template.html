@@ -2838,7 +2838,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 @media (max-width:699px){
   #out > .card.ptop{height:auto !important;display:block !important}
   #out .ptop .tbar{width:100%;box-sizing:border-box;display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t f" "q q";align-items:center;gap:10px 12px;padding:12px 14px 12px !important;height:auto !important}
-  #out .ptop .pttl{grid-area:t;display:flex !important;align-items:baseline;gap:7px;margin:0 !important;white-space:nowrap}
+  #out .ptop .pttl{grid-area:t;display:flex !important;flex-direction:row !important;align-items:baseline;gap:8px;margin:0 !important;white-space:nowrap}
   #out .ptop .pttl small{display:inline !important;margin:0 !important}
   #out .ptop .psm{grid-area:f;justify-self:end;margin:0 !important}
   #out .ptop .pq{grid-area:q;display:block !important;width:100% !important;max-width:none !important;margin:0 !important;height:38px;opacity:1 !important;position:static !important}
@@ -2851,6 +2851,17 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* Today table: no stray tint (the Total row's slot cell kept a grey block) */
 #out .ptb.td tbody tr:not(.tot) td{background:transparent !important}
 #out .ptb tr.tot td,#out .ptb.td tr.tot td{background:color-mix(in srgb,var(--ink) 5%,transparent) !important}
+/* gliding tab bar for the open matchup's A / score / Z switch */
+.mi.open .mh{position:relative}
+.mi.open .mh .ftbar{position:absolute;bottom:0;height:3px;background:var(--acc);border-radius:2px;pointer-events:none}
+#out .ml .mi.open .ft.on.ftq{box-shadow:none !important}
+@media (max-width:699px){
+  #out > .card.ptop .tbar{padding:14px 14px 14px 16px !important;gap:12px 12px !important;height:auto !important;min-height:0 !important}
+  #out .ptop .pttl{font-size:20px !important}
+  #out .ptop .pttl small{font-size:10px !important;transform:translateY(-1px)}
+  #out .ptop .psm{align-self:center}
+  #out .ptop .pq{height:40px !important;box-sizing:border-box}
+}
 </style>
 </head>
 <body>
@@ -4263,7 +4274,16 @@ function bind(){ fitNames(); fitAll(); hTip();
     const nav = document.querySelector('.ntabs'), nb = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;   // phones: the bottom tab bar covers the last 60px
     const need = Math.min(r.top - 8, r.bottom - nb + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
   // tapping the already-selected part of the header closes the card; another part switches the view
-  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) return keep(() => { dView = b.dataset.v; paint(); });
+  // switching Team A / categories / Team Z: the orange bar glides to the new tab and the table slides in from that side (short; off with reduced motion)
+  const swAnim = (from, to) => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !from) return;
+    const O = ['A', 'cat', 'Z'], dir = O.indexOf(to) > O.indexOf(dView0) ? 1 : -1, el = document.querySelector('.mi.open'), on = el && el.querySelector('.ft.on'); if (!on) return;
+    const r = on.getBoundingClientRect(), mh = on.parentElement, mr = mh.getBoundingClientRect();
+    const bar = document.createElement('i'); bar.className = 'ftbar'; mh.appendChild(bar); on.classList.add('ftq');
+    const a = {left: (from.left - mr.left) + 'px', width: from.width + 'px'}, z = {left: (r.left - mr.left) + 'px', width: r.width + 'px'};
+    bar.animate([a, z], {duration: 220, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards'}).onfinish = () => { on.classList.remove('ftq'); bar.remove(); };
+    const md = el.querySelector('.md') || on.parentElement.nextElementSibling; if (md) md.animate([{opacity: 0, transform: `translateX(${dir * 14}px)`}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); };
+  let dView0 = dView;
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) { const o = document.querySelector('.mi.open .ft.on'), fr = o && o.getBoundingClientRect(); dView0 = dView; const to = b.dataset.v; keep(() => { dView = to; paint(); }); return swAnim(fr, to); }
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; paint(); }));
