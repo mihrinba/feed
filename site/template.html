@@ -3532,7 +3532,8 @@ function gamesView(me){
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
-    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && gTm === t && NBAN[t] ? NBAN[t] : t}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
+    const bxOK = g.state !== 'pre' || Object.values(T.players || {}).some(l => g.teams.includes(l.team));   // before tip-off there is no team to pick, so neither side looks selected
+    const tt = (t, r) => `<span class="gt${r}${on && bxOK ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && gTm === t && NBAN[t] ? NBAN[t] : t}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
