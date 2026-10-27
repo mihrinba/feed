@@ -2602,6 +2602,18 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tps{margin-top:12px}
 @media (min-width:1080px){ #out .tpg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} #out .tps{margin-top:0} .tpc{grid-template-columns:repeat(9,1fr)} }
 @media (min-width:1080px){ #tpage .tpg{max-width:1180px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} #tpage .tps{margin-top:0} }
+/* card lower half v2: clear section headings, one type scale for numbers, no extra text */
+.pcd .pcl{display:flex;align-items:baseline;justify-content:space-between;padding:20px 16px 8px !important;font:800 12px Inter,sans-serif !important;letter-spacing:.06em;text-transform:uppercase;color:var(--ink) !important}
+.pcd .pcl .pnx{font:500 12px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted)} .pcd .pcl .pnx b{color:var(--ink);font-weight:600}
+.pct2 th{font:700 9.5px Inter,sans-serif !important;letter-spacing:.04em;color:var(--muted);padding:0 0 7px !important;border-bottom:1px solid var(--line) !important}
+.pct2 td{font:500 14px Oswald,sans-serif !important;height:40px !important;color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent) !important}
+.pct2 td.l{font:600 12.5px Inter,sans-serif !important;color:var(--ink)}
+.pct2 td.m{font:500 11.5px Inter,sans-serif !important;color:var(--muted)}
+.pct2 td .pq2{font-size:13px !important;letter-spacing:0 !important}
+.pct2 td.wx{color:var(--muted) !important;font-size:13px !important}
+.pcd .pfx{padding-bottom:0 !important}
+@media (min-width:700px){ .pcd .pcl{padding:22px 20px 8px !important} .pct2 td{font-size:15px !important} }
+@media (max-width:699px){ .pct2 th:last-child,.pct2 td:last-child{text-align:center !important;padding-right:4px !important} .pct2 td{font-size:13.5px !important} .pct2 col.c1{width:13.5%} .pct2 col.cn{width:7.07%} }
 </style>
 </head>
 <body>
@@ -3399,12 +3411,12 @@ function pcard(name){
   const P3 = (m, a) => !a ? '–' : m >= a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '');
   const sh = (m, a) => `<span class="pq2">${m}/${a}</span><span class="pq3">${P3(m, a)}</span>`;        // phones: 7/12 · wide: .583 (makes / attempts in their own columns)
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
-  const log = !G.length && !nextG ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${nextG ? `<tr class="gnx"><td class="l">${dsh(nextG.d)}</td><td class="m">${esc(nextG.opp)}</td><td colspan="${CWX() ? 14 : 10}">${nextG.d === today ? 'Tonight' : 'Next game'}</td></tr>` : ''}${[...G].reverse().map((g, i) =>
+  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map((g, i) =>
     `<tr${i >= GL5 ? ' class="glx"' : ''}><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>${G.length > GL5 ? `<button class="glm" data-glm>All ${G.length} games</button>` : ''}`;
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log${nextG ? `<span class="pnx">${nextG.d === today ? 'Tonight' : 'Next'} <b>${new Date(nextG.d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} vs ${esc(nextG.opp)}</b></span>` : ''}</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
@@ -3417,10 +3429,10 @@ function prevBlock(name, grade, cur){
     return `<span class="pq2">${d(2)}</span><span class="pq3">${d(3)}</span>`; }, f1 = x => (+x).toFixed(1);
   const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
   const cell = (z, v) => `<td class="${z == null ? '' : 'h-' + grade(z)[1]}">${v}</td>`;
-  const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr><td class="l">${lab}<small>${rk ? '#' + rk : 'not ranked'}</small></td><td>${g}</td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${WXD(f1(t.fgm), f1(t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${WXD(f1(t.ftm), f1(t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}</tr>`; };
+  const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr><td class="l">${lab}</td><td>${g}</td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${WXD(f1(t.fgm), f1(t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${WXD(f1(t.ftm), f1(t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}</tr>`; };
   const rows = (cur ? row(yy(SEASON_ID), cur.t, cur.g, cur.rk, cur.z) : '') + (q ? row(yy(P.season), q, q.g, q.rank, q.z) : '');
   if (!rows) return '';
-  return `<div class="pcl">Per game <span>colour = grade vs the top ${P.pool || 168} NBA players</span></div><table class="pct2">${PCOLS_()}<thead><tr><th class="l">Season</th><th>GP</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<div class="pcl">Season averages</div><table class="pct2">${PCOLS_()}<thead><tr><th class="l">Season</th><th>GP</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function teamCard(team){
   // team sheet: record, category profile (rank 1–14 per category), current roster by per-game rank, recent moves
