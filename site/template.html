@@ -2917,7 +2917,8 @@ function gamesView(me){
   const pickT = (g, d) => { const side = f => d.ps.filter(x => f(x.o.team)).map(x => x.o.nba)[0]; return side(t => t === me) || side(t => t === opp) || d.aw; };
   // same column order as Matchups / Players: MIN, then the 9 categories
   const HD = '<th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th>';
-  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${p2(l.fgm, l.fga)}</td><td>${p2(l.ftm, l.fta)}</td><td>${l.tpm}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
+  const ma = (m, a) => wide ? (a ? `${m}/${a}` : '–') : p2(m, a);       // wide: made/attempted (4/9); phones: the percentage
+  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${ma(l.fgm, l.fga)}</td><td>${ma(l.ftm, l.fta)}</td><td>${l.tpm}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
   const injT = (n, k) => { const x = (T.inj || {})[k || nm(n)] || (D.inj || {})[n]; return x ? `<i class="itag">${esc(x)}</i>` : ''; };   // ESPN's game-day injury report, else the pipeline's status
   const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5};
   const tbox = (g, tm) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
@@ -2959,7 +2960,7 @@ function pcard(name){
   const t = R ? R.t : G.reduce((a, g) => { a.gp++; KEYS.forEach(k => a[k] += g[k] || 0); return a; }, {...zero(), gp: 0});
   const mins = G.length ? G.reduce((n, g) => n + (g.min || 0), 0) / G.length : 0;
   const pg = k => !t.gp ? '–' : k === 'fg' ? pct(t.fgm, t.fga, 2) : k === 'ft' ? pct(t.ftm, t.fta, 2) : (t[k] / t.gp).toFixed(1);
-  const heat = z => { const a = Math.abs(z) >= 2 ? 44 : Math.abs(z) >= 1 ? 22 : 0; return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
+  const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */ return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
   const zf = z => Math.abs(z) < 0.05 ? '0.0' : (z > 0 ? '+' : '') + z.toFixed(1);
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = (D.tx || {})[name];
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -3210,7 +3211,7 @@ function playerView(w, me, season){
   [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);      // # = rank by Value, whatever the sort
   if (pMine) rows = rows.filter(r => r.owner === me); else if (pFA) rows = rows.filter(r => !r.owner);
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
-  const heat = z => { const a = Math.abs(z) >= 2 ? 44 : Math.abs(z) >= 1 ? 22 : 0;     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
+  const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
     return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
