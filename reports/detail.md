@@ -17,10 +17,10 @@
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +5.1 Chet Holmgren (OKC) · son 3 maç: 30dk 12.0p 9.3r 3.0b FG %41 · gün gün: Holmgren (knee) is out for Monday's game versus the Suns. · gelecek hafta 4 maç
 - +3.4 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç
+- +2.3 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · Kawhi Leonard yokken 31dk (normalde 24); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - +2.2 Tari Eason (HOU) · son 4 maç: 24dk 11.5p 4.5r 1.2s 1.0b FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 3) · gelecek hafta 3 maç · dün gece yedekten: 33dk 13.0p 8.0r 3.0b 1.0 3PM FG %50 (maç değeri +3.5)
 - +1.6 Jaxson Hayes (UTA) · son 3 maç: 24dk 10.3p 5.0r 1.0s 2.3b FG %81 · gün gün: Hayes (shoulder) is out for Monday's game against the Grizzlies. · gelecek hafta 4 maç · Dan: 1 burger, Nurkic yerine
 - +0.8 Bennett Stirtz (OKC) · son 4 maç: 10dk 2.2p 0.5r · dakikası arttı: son 3 maç 13dk (önceki maçlar 1) · Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
-- +0.7 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç
 - +0.7 Kenrich Williams (OKC) · son 4 maç: 11dk 3.0p 2.8r · dakikası arttı: son 3 maç 12dk (önceki maçlar 7) · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 - +0.6 Mo Bamba (UTA) · son 1 maç: 29dk 14.0p 7.0r 4.0b FG %88 · gelecek hafta 4 maç · dün gece yedekten: 29dk 14.0p 7.0r 4.0b FG %88 (maç değeri +7.3)
 - +0.5 Tre Johnson (WAS) · son 4 maç: 23dk 12.0p 2.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
@@ -32,6 +32,7 @@
 - -0.4 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%7, %9 sahipli) · Dan: 1 burger, Ausar yerine
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
 - -0.7 Kentavious Caldwell-Pope (PHI) · son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç
+- -0.9 Allen Graves (TOR) · son 3 maç: 15dk 6.0p 4.3r 1.7b FG %62 · Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - -1.0 Dillon Brooks (PHX) · son 3 maç: 31dk 14.7p 3.7r 1.0s 1.7 3PM FG %38 · gelecek hafta 4 maç · dün gece ilk 5: 33dk 19.0p 5.0r 3.0s 1.0b 3.0 3PM FG %29 (maç değeri +2.6)
 - -1.0 Kasparas Jakucionis (MIL) · son 4 maç: 24dk 10.2p 3.0r 1.0s FG %52 · gelecek hafta 4 maç
 - -1.0 Terrence Shannon Jr. (MIN) · son 4 maç: 22dk 13.0p 3.2r 2.5 3PM FG %50 · gelecek hafta 4 maç
@@ -39,7 +40,6 @@
 - -1.1 Klay Thompson (MIA) · son 4 maç: 20dk 9.0p 1.8r 2.8 3PM FG %32 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · gelecek hafta 4 maç
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~6.11 bekleniyor · gelecek hafta 4 maç
 - -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
-- -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
 
 ## 2026-10-26 gecesi boştakilerden öne çıkanlar
 - Mo Bamba (UTA) yedek: 29dk 14.0p 7.0r 4.0b FG %88
