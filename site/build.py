@@ -426,6 +426,13 @@ def injury_status(weeks):
     return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i["name"] in names}
 
 
+def espn_ids():
+    """Oyuncu → ESPN athlete id (oyuncu kartındaki fotoğraf ESPN'den doğrudan gösterilir; kopyası tutulmaz)."""
+    p = os.path.join(RAW, "espn_rosters.json")
+    nba = json.load(open(p)) if os.path.exists(p) else {}
+    return {n: str(v["id"]) for n, v in nba.items() if v.get("id")}
+
+
 def nba_team_of(weeks):
     """Lineup oyuncularının NBA takımı (ESPN kısaltması) — canlı maç eşleştirmesi için."""
     p = os.path.join(RAW, "espn_rosters.json")
@@ -480,6 +487,7 @@ def main():
         "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
+        "espnId": espn_ids(),
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
         "out": injured_out(weeks),

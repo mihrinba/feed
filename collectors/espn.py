@@ -133,7 +133,8 @@ def team_rosters():
         rj = http_json(f"{SITE}/teams/{t['id']}/roster")
         for a in (rj or {}).get("athletes", []):
             out[a.get("displayName")] = {"team": tri(t["abbreviation"]),
-                                         "pos": (a.get("position") or {}).get("abbreviation", "")}
+                                         "pos": (a.get("position") or {}).get("abbreviation", ""),
+                                         "id": a.get("id", "")}   # ESPN athlete id → headshot on the player card
         time.sleep(0.1)
     save_json(os.path.join(RAW, "espn_rosters.json"), out)
     return out

@@ -2361,6 +2361,15 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 /* past / next week: the switch slot keeps its height and says Final / Upcoming, so the score sits where it does on the live week */
 .mwh .psw.ph{position:relative}
 .mwh .psw.ph::after{content:attr(data-st);visibility:visible;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* player card: ESPN headshot (hotlinked, not stored) or a placeholder head, left of name / team / owner line */
+.pcd .phd{display:flex;align-items:center;gap:14px;padding:0 16px 14px}
+.pcd .phx{min-width:0;flex:1}
+.pcd .phd .pch{padding:0 0 6px} .pcd .phd .pmeta{padding:0}
+.pcd .pph{position:relative;flex:none;width:88px;height:64px;border-radius:12px;background:var(--soft);overflow:hidden}
+.pcd .pph svg{position:absolute;inset:0;width:100%;height:100%;fill:color-mix(in srgb,var(--muted) 35%,transparent)}
+.pcd .pph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pcd .pph.ok svg{display:none}
+@media (min-width:700px){ .pcd .phd{padding:0 20px 14px;gap:16px} .pcd .pph{width:104px;height:76px} .pcd .phd .pmeta{padding:0} }
 </style>
 </head>
 <body>
@@ -3106,6 +3115,7 @@ function gamesView(me){
     <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
+const HEAD = '<svg viewBox="0 0 96 70" aria-hidden="true"><circle cx="48" cy="27" r="14"/><path d="M18 70c2-15 15-24 30-24s28 9 30 24z"/></svg>';   // placeholder head when there is no photo
 function pcard(name){
   const me = sel.value, LP = LASTP(), opp = oppIn(CUR, me);
   let owner = '', il = false;
@@ -3142,8 +3152,10 @@ function pcard(name){
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th></th></tr></thead><tbody>${[...G].reverse().map(g =>
     `<tr><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td><td></td></tr>`).join('')}</tbody></table>`;
-  return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pmeta">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  const eid = (D.espnId || {})[name];
+  const ph = `<div class="pph">${HEAD}${eid ? `<img alt="" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${eid}.png&w=192&h=140&scale=crop&cquality=60" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
+  return `<div class="pcd"><div class="phd">${ph}<div class="phx"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
+    <div class="pmeta">${own}${how}</div></div></div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
