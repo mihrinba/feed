@@ -24,13 +24,26 @@ def brief_md(ctx, D, now):
     # 1) Karar
     mv, worst = D["moves"], D["worst"]
     L.append("## 1. Karar")
+    def _ret(name):
+        i = next((i for i in ctx.injuries if i["name"] == name), None)
+        try:
+            return dt.date.fromisoformat(i["return"]) if i and i.get("return") else None
+        except ValueError:
+            return None
     for p in D.get("il_tips", []):
+        r = _ret(p["name"])
         L.append(f"- **IL: {p['name']}'i IL'e koy** (Out, IL yeri boş) → kimseyi bırakmadan bir ekleme yapabilirsin; "
-                 "bırakma kararı o dönene kadar ertelenir.")
-    for p in D.get("il_back", []):
-        cand = worst[0]["name"] if worst else "?"
-        L.append(f"- ⚠️ **IL'deki {p['name']} artık Out değil**: Yahoo onu aktif edene kadar başka işlem yaptırmaz; "
-                 f"aktif etmek için birini bırakmak gerekecek (şu anki aday: {cand}).")
+                 "bırakma kararı o dönene kadar ertelenir" + (f" (dönüşü ~{r.day}.{r.month})." if r else "."))
+    cand = worst[0]["name"] if worst else "?"
+    for p in D.get("on_il", []):
+        if p in D.get("il_back", []):
+            L.append(f"- ⚠️ **IL'deki {p['name']} artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; "
+                     f"aktif etmek için birini bırak (aday: {cand}). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.")
+        else:
+            r = _ret(p["name"])
+            if r:
+                L.append(f"- IL'de {p['name']} (dönüşü ~{r.day}.{r.month}): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, "
+                         f"aktif etmek için birini bırakmak gerekir (aday: {cand}).")
     if mv:
         for m in mv:
             drop_txt = f"{m['drop']['name']} bırak" if m["drop"] else "kimseyi bırakma (boş yer)"

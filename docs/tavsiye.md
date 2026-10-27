@@ -30,8 +30,9 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 |---|---|
 | IL yeri boşsa ve kadromda Out (Yahoo O/INJ) bir oyuncu varsa → **önce "IL'e koy" öner**; açılan yerle yapılan ekleme kimseyi bırakmaz. | 27 Eki: Holmgren Out iken algoritma ve Claude, McCain için Ellis/Wiggins'i bıraktırmaya çalıştı; Serhat Holmgren'i IL'e koyup yer açtı. Bırakma kararı ertelenir: başka sakatlık çıkabilir, bırakılacak adam netleşir. |
 | Boş kadro yeri (IL'dekiler hariç aktif kadro < 12) varsa hamleler "kimseyi bırakma" olarak önerilir; IL'deki oyuncu bırakma sırasına ve lineup'a girmez. | Aynı vaka. |
-| IL'deki oyuncu artık Out değilse uyarı: Yahoo onu aktif edene kadar başka işlem yaptırmaz; aktif etmek için birini bırakmak gerekir (aday: bırakma sırasının başı). | Erteleme bitince kararı zamanında hatırlamak için. |
-| IL hamlesinden önce kontrol: kilitli haftanın lineup'ındaki oyuncu IL'e konunca o haftanın kalan maçları sayılıyor mu (Yahoo'da bak). | Holmgren bu hafta lineup'taydı ve 3 maçı kalmıştı. |
+| Weekly ligde IL hamlesi de gelecek haftadan geçerli: bu haftanın kilitli kadrosu aynen oynar (IL'e konan oyuncu bu hafta sayılmaya devam eder). Bu yüzden IL'e koymanın bu haftaya maliyeti yok. | Serhat, 27 Eki. |
+| **Kadro donması:** IL'deki oyuncu IL-uygun olmaktan çıktığı an (Out → oynuyor/DTD) Yahoo başka hiçbir işleme (waiver, add/drop) izin vermez; önce onu aktif etmek, yani birini bırakmak gerekir. Rapor bunu ESPN dönüş tarihiyle birlikte söyler: "ek hamleleri X tarihinden önce yap". Ayrıca Pazar'a kadar aktif edilmezse gelecek hafta IL'de kalır, oynamaz. | Holmgren'in dönüşü 28 Eki: o günden sonra Bamba/Portis gibi bir hamle için önce Holmgren'i aktif edip birini bırakmak gerekecek. |
+| IL'deki oyuncu artık Out değilse uyarı: kadro donuk; aktif etmek için birini bırak (aday: bırakma sırasının başı). | Erteleme bitince kararı zamanında vermek için. |
 
 ### Bırakma sırası ve tutma skoru (decide.py)
 | Kural | Neden / vaka |
