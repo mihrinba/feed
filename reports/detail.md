@@ -5,6 +5,7 @@
 - +3.4 Norman Powell (CHI) · son 4 maç: 28dk 19.5p 3.0r 2.5s 2.8 3PM FG %37 · dakikası arttı: son 3 maç 30dk (önceki maçlar 22) · gelecek hafta 3 maç · dün gece ilk 5: 24dk 20.0p 1.0r 4.0s 4.0 3PM FG %45 (maç değeri +6.4)
 - +3.4 Chet Holmgren (OKC) · son 3 maç: 30dk 12.0p 9.3r 3.0b FG %41 · Out: Holmgren (knee) is out for Monday's game versus the Suns. · gelecek hafta 4 maç
 - +3.2 Austin Reaves (LAL) · son 3 maç: 35dk 26.7p 2.3r 1.7s 1.0b 2.7 3PM FG %64 · gelecek hafta 4 maç
+- +2.7 Lauri Markkanen (UTA) · son 3 maç: 36dk 20.7p 7.3r 3.3 3PM FG %41 · gün gün: Markkanen (wrist) won't return to Monday's game against Memphis. · gelecek hafta 4 maç
 - +2.5 Kel'el Ware (MIL) · son 4 maç: 19dk 13.2p 8.5r FG %57 · dakikası arttı: son 3 maç 21dk (önceki maçlar 14) · gelecek hafta 4 maç · dün gece yedekten: 19dk 16.0p 14.0r 1.0s FG %54 (maç değeri +3.3)
 - +1.7 Grayson Allen (CHA) · son 4 maç: 28dk 16.8p 2.5r 3.5 3PM FG %49 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
 - +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
@@ -12,7 +13,6 @@
 - +0.3 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gelecek hafta 3 maç
 - -0.1 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç
 - -2.1 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
-- -2.5 Lauri Markkanen (UTA) · son 4 maç: 28dk 16.0p 5.5r 2.5 3PM FG %40 · dakikası düştü: son 3 maç 26dk (önceki maçlar 36) · gün gün: Markkanen (wrist) won't return to Monday's game against Memphis. · gelecek hafta 4 maç · dün gece kötü: 6dk 2.0p 0.0r
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +3.4 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç
@@ -21,9 +21,11 @@
 - +1.6 Jaylen Wells (MEM) · son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%9, %22 sahipli)
 - +1.6 Pelle Larsson (MIA) · son 4 maç: 31dk 9.0p 3.0r 1.5s FG %38 · dakikası arttı: son 3 maç 33dk (önceki maçlar 24) · gelecek hafta 4 maç · dün gece yedekten: 34dk 12.0p 0.0r 3.0s 1.0 3PM FG %50 (maç değeri +1.3)
 - +1.3 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%3, %6 sahipli)
+- +0.8 Alex Caruso (OKC) · son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56 · gün gün: Caruso won't return to Monday's game against the Suns due to a right ankle sprain, Marc J. Spears of ESPN.com  · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%6, %26 sahipli)
 - +0.6 Mo Bamba (UTA) · son 1 maç: 29dk 14.0p 7.0r 4.0b FG %88 · gelecek hafta 4 maç · dün gece yedekten: 29dk 14.0p 7.0r 4.0b FG %88 (maç değeri +7.3)
 - +0.5 Tre Johnson (WAS) · son 4 maç: 23dk 12.0p 2.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - +0.1 Bobby Portis (MIA) · son 4 maç: 24dk 10.2p 8.0r 1.0s 2.2 3PM FG %39 · gelecek hafta 4 maç
+- +0.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gün gün: Champagnie has been ruled out for the remainder of Monday's game against Charlotte due to a right foot injury, · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
@@ -38,8 +40,6 @@
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~6.11 bekleniyor · gelecek hafta 4 maç
 - -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
-- -1.3 Sam Hauser (BOS) · son 3 maç: 20dk 9.3p 3.3r 2.7 3PM FG %53 · gelecek hafta 4 maç
-- -1.3 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · gelecek hafta 4 maç
 
 ## 2026-10-26 gecesi boştakilerden öne çıkanlar
 - Mo Bamba (UTA) yedek: 29dk 14.0p 7.0r 4.0b FG %88
