@@ -2346,6 +2346,12 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .chh{margin-top:16px !important} .chn{color:var(--muted);font-size:12.5px}
 .dbg.chk th{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px 4px 0}
 .dbg.chk td{padding:5px 8px 5px 0} .dbg.chk a{color:var(--acc);font-weight:700;text-decoration:none}
+/* player card: shooting in more detail on wide screens (3-digit %, makes/attempts) */
+.pct2 col.cf{width:7.2%} .pct2 small.wd,.pct2 .pq3{display:none}
+@media (min-width:700px){
+  .pct2 col.cf{width:12.5%} .pct2 col.cn{width:5.6%} .pct2 col.c1{width:11%} .pct2 col.c2{width:7%} .pct2 col.c3{width:6.4%} .pct2 col.c13{width:6%}
+  .pct2 small.wd{display:inline !important;white-space:nowrap;margin-left:5px;font:500 11px Inter,sans-serif;color:var(--muted)} .pct2 .pq3{display:inline} .pct2 .pq2{display:none}
+}
 </style>
 </head>
 <body>
@@ -3109,19 +3115,20 @@ function pcard(name){
   const grade = z => z >= 1.5 ? ['Elite', 'g2'] : z >= 0.5 ? ['Good', 'g1'] : z > -0.5 ? ['Average', 'n'] : z > -1.5 ? ['Weak', 'r1'] : ['Poor', 'r2'];
   const avg = `<div class="pctl">${D.cats.map(c => { const gr = R ? grade(R.z[c.key]) : null;
     return `<div class="pct ${gr ? gr[1] : 'n'}"><small>${c.short}</small><b>${pg(c.key)}</b>${gr ? `<em>${gr[0]}</em>` : ''}</div>`; }).join('')}</div>`;
-  const sh = (m, a) => `${m}/${a}`;
+  const sh = (m, a) => `${m}/${a}${a ? `<small class="wd">${m === a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '')}</small>` : ''}`;
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th></th></tr></thead><tbody>${[...G].reverse().map(g =>
     `<tr><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td><td></td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pco">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.fgm, fga: t.fga, ftm: t.ftm, fta: t.fta, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+    <div class="pco">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
-const PCOLS = '<colgroup><col class="c1"><col class="c2"><col class="c3">' + '<col class="cn">'.repeat(9) + '<col class="c13"></colgroup>';
+const PCOLS = '<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="cf"><col class="cf">' + '<col class="cn">'.repeat(7) + '<col class="c13"></colgroup>';
 function prevBlock(name, grade, cur){
   // per-season averages, one row per season, on the game log's column grid; cells tinted by the grade vs the top 168
   const P = D.prev || {}, q = P.players ? P.players[nm(name)] : null;
-  const pc = (m, a) => a ? (m / a).toFixed(2).replace(/^0/, '') : '–', f1 = x => (+x).toFixed(1);
+  const pc = (m, a) => { if (!a) return '–'; const p = m / a, d = k => p >= 1 ? '1.' + '0'.repeat(k) : p.toFixed(k).replace(/^0/, '');
+    return `<span class="pq2">${d(2)}</span><span class="pq3">${d(3)}</span><small class="wd">${(+m).toFixed(1)}/${(+a).toFixed(1)}</small>`; }, f1 = x => (+x).toFixed(1);
   const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
   const cell = (z, v) => `<td class="${z == null ? '' : 'h-' + grade(z)[1]}">${v}</td>`;
   const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr><td class="l">${lab}</td><td>${g}</td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}<td class="rk">${rk ? '#' + rk : '–'}</td></tr>`; };
