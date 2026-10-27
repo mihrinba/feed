@@ -17,13 +17,13 @@ _Son maç günü: 2026-10-26_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) won't return to Monday's game against Memphis. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Jaxson Hayes, Brice Sensabaugh, Mo Bamba
 - 🆕 **Alex Caruso** (OKC, TEKGERÇEK) Day-To-Day: Caruso won't return to Monday's game against the Suns due to a right ankle sprain, Marc J. Spears of ESPN.com reports. He'll finish with nine points (3-5 FG, 3-
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Mo Bamba, Jaxson Hayes, Brice Sensabaugh
 - Sakatlık listesinden çıkanlar (sahipli): Aaron Nesmith
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Bennett Stirtz (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: üçlük, sayı; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 10dk 2.2p 0.5r · gelecek hafta 4 maç
 - **Jaxson Hayes (UTA) → AL (hamlede)** (belirsiz)
@@ -35,11 +35,11 @@ _Son maç günü: 2026-10-26_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 4 maç: 15dk 6.8p 7.0r FG %63 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: daha az top kaybı, FG%, ribaund; kaybettirdiği: üçlük, sayı; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Jared McCain (23dk 11.2p 1.5r 2.8 3PM FG %41). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Aday Mara (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: blok, FG%, ribaund; kaybettirdiği: üçlük, top çalma; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Jared McCain (23dk 11.2p 1.5r 2.8 3PM FG %41). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · gelecek hafta 4 maç
 
@@ -51,7 +51,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 37
-- H3 önerilen ilk 10: Kel'el Ware 4, Norman Powell 3, Brook Lopez 3, Austin Reaves 4, Keon Ellis 4, Obi Toppin 3, Karl-Anthony Towns 3, Tyler Herro 4, Lauri Markkanen 4, Grayson Allen 3 · yedek: Jared McCain 4, Andrew Wiggins 4
+- H3 önerilen ilk 10: Obi Toppin 3, Brook Lopez 3, Karl-Anthony Towns 3, Austin Reaves 4, Lauri Markkanen 4, Tyler Herro 4, Kel'el Ware 4, Grayson Allen 3, Norman Powell 3, Keon Ellis 4 · yedek: Andrew Wiggins 4, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (11%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
