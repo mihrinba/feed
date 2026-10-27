@@ -2168,6 +2168,11 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .mwct td.cv.w span{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-weight:700}
 .mwct td.cv.tie span{color:var(--muted)}
 th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:none;color:var(--muted);margin-left:5px}
+/* ---- Games: the header's team names switch the box score ---- */
+.gm.on .gh .gt[data-gt],.gph .gt[data-gt]{padding:2px 4px 4px;border-bottom:3px solid transparent;transition:color .12s}
+.gm.on .gh .gt.uns,.gph .gt.uns{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+.gm.on .gh .gt.sel,.gph .gt.sel{color:var(--ink);border-bottom-color:var(--acc)}
+@media (min-width:1080px){ .gwide .gms .gt.sel,.gwide .gms .gt.uns{color:inherit !important;border-bottom-color:transparent !important} }
 </style>
 </head>
 <body>
@@ -2851,7 +2856,7 @@ function gamesView(me){
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
-    const tt = (t, r) => `<span class="gt${r}" data-gt="${esc(g.id)}|${t}">${t}</span>`;
+    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${t}</span>`;
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
@@ -2866,12 +2871,13 @@ function gamesView(me){
       .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[a.l.pos] ?? 9) - (PR[b.l.pos] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
     if (!ps.length) return `<div class="gmempty">${g.state === 'pre' ? 'Not started yet.' : 'No box score yet.'}</div>`;
     const nS = ps.filter(x => x.l.st).length;
+    const tn = (g.names || {})[tm];
     return `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
       `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small>${esc(l.pos || '')}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
   const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
-    return tabs + tbox(g, gTm); };
+    return tbox(g, gTm); };
   const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc(pshort(n))}</span>${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
