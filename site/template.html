@@ -2614,6 +2614,8 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .pcd .pfx{padding-bottom:0 !important}
 @media (min-width:700px){ .pcd .pcl{padding:22px 20px 8px !important} .pct2 td{font-size:15px !important} }
 @media (max-width:699px){ .pct2 th:last-child,.pct2 td:last-child{text-align:center !important;padding-right:4px !important} .pct2 td{font-size:13.5px !important} .pct2 col.c1{width:13.5%} .pct2 col.cn{width:7.07%} }
+.lsub .psm button{height:26px;box-sizing:border-box}
+.lsub .psm button:not([aria-pressed="true"]) .tst{visibility:hidden}
 </style>
 </head>
 <body>
@@ -3874,7 +3876,7 @@ const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg vi
 // Team stats' own switch: ‹ Week N › · Season · Points (phones; wide screens show points in Standings)
 const lgSub = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${p}"/></svg>`;
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
-  const wk = lgV === 'week' ? `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}` : 'Week';
+  const wW = CUR || w, wk = `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${(lgV === 'week' ? w : wW).week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}`;   // same width in every mode, so nothing jumps
   return `<div class="lsub"><span class="mini psm">${[['week', wk], ['season', 'Season'], ...(WIDE.matches ? [] : [['pts', 'Points']])].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k}">${l}</button>`).join('')}</span></div>`; };
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'lg';
