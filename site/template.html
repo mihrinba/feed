@@ -2179,6 +2179,18 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 #out .plc.ptop .tbar .mini.psm{order:1 !important;flex:0 0 auto !important}
 #out .plc.ptop .tbar .pq{order:2 !important;flex:0 1 240px !important;min-width:0}
 @media (max-width:1079px){ #out .plc.ptop .tbar .pq{flex:1 1 0 !important;max-width:190px} .plc .pttl{font-size:18px} }
+/* ---- Standings + season category points (wide) ---- */
+@media (min-width:1080px){
+  #out > .card.stand.stw{max-width:none !important;width:auto !important}
+  #out .card.stand.stw table{table-layout:fixed !important}
+  .stand.stw tr.sgh th{height:22px !important;padding:8px 0 0 !important;font:800 9.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;border:0}
+  .stand.stw tr.sgh th.cp0{padding-left:14px !important}
+  .stand.stw .cp0{border-left:1px solid var(--line)}
+  .stand.stw td.cpt{font:500 14.5px Oswald,sans-serif;color:var(--ink);text-align:center}
+  .stand.stw th.cpt{text-align:center}
+  .stand.stw td.t{white-space:nowrap} #out .card.stand.stw thead th.tl{text-align:left !important;padding-left:12px !important}
+  #out .card.stand.stw td,#out .card.stand.stw th{width:auto !important}
+}
 </style>
 </head>
 <body>
@@ -2249,7 +2261,7 @@ const HELP = {
   <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  table: `<h3>League · Standings</h3>
-  <p>Latest standings. <b>Points | W–L–T</b> above the team names switches the numbers. <b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>
+  <p>Latest standings. <b>W#</b> (this week) is the matchup score, categories won–lost. On wide screens the table goes on with each team's season points per category. <b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`
 };
 
@@ -3206,26 +3218,27 @@ function standAt(w, weekOnly, rec){
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
 function tableView(w, me){
-  const multi = W.length > 1, S = standAt(w, false, false), OPW = oppIn(CUR, me);
+  // Standings: Total, points before this week, this week's matchup as W–L, haram; wide screens go on with the season category points
+  const S = standAt(w, false, false), OPW = oppIn(CUR, me), wide = WIDE.matches;
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
-  const recTxt = (a, b, c) => `${a}–${b}–${c}`;
+  const CP = wide ? Object.fromEntries(seasonPts(w).map(r => [r.team, r.vals])) : {};
   const cols = [['pts','Total'], ...(w !== W[0] ? [['base', w.week > 2 ? `W1–${w.week - 1}` : 'W1']] : []), ['wk', `W${w.week}`], ['pdiff','Haram']];
-  if (!cols.map(c => c[0]).includes(sortK)) { sortK = 'pts'; sortD = -1; }      // opens sorted by Total; # and Team are not sortable
-  S.forEach(s => { s.base = s.pts - s.wk;
-    if (sRec) {         // W–L–T = categories won–lost–tied (ranking and haram stay by points)
-      s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk;
-      s.ptsT = recTxt(s.cW, s.cL, s.cT); s.baseT = recTxt(s.cW - s.wcW, s.cL - s.wcL, s.cT - s.wcT); s.wkT = recTxt(s.wcW, s.wcL, s.wcT); }
-    else { s.ptsV = s.pts; s.baseV = s.base; s.wkV = s.wk; s.ptsT = f1(s.pts); s.baseT = f1(s.base); s.wkT = f1(s.wk); } });
-  const val = (s, k) => k === 'pts' ? s.ptsV : k === 'base' ? s.baseV : k === 'wk' ? s.wkV : s[k];
-  const rows = [...S].sort((a,b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
+  const ck = wide ? D.cats.map(c => 'c_' + c.key) : [];        // c_pts ≠ the Total column's 'pts'
+  if (!cols.map(c => c[0]).concat(ck).includes(sortK)) { sortK = 'pts'; sortD = -1; }      // opens sorted by Total; # and Team are not sortable
+  S.forEach(s => { s.base = s.pts - s.wk; });
+  const val = (s, k) => k === 'pts' ? s.pts : k === 'base' ? s.base : k === 'wk' ? s.wk : ck.includes(k) ? (CP[s.team] || {})[k.slice(2)] || 0 : s[k];
+  // category points: top 3 green, bottom 3 red (same shading as Team Stats)
+  const shade = {}; ck.forEach(k => { const vs = S.map(s => val(s, k));
+    S.forEach(s => { const x = val(s, k), top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
+      const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card))` : ''; }); });
+  const rows = [...S].sort((a,b) => sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
-      const wkc = sRec ? ` ${s.wkres === 'W' ? 'up' : s.wkres === 'L' ? 'dn' : ''}` : '';
-      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && ((sortK === 'pts' && sortD < 0) || (sortK === 'rank' && sortD < 0)) && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${s.team === OPW ? OPPC : ''}${mv}</td>
-        <td class="pt2">${s.ptsT}</td>${w !== W[0] ? `<td class="bsc">${s.baseT}</td>` : ''}<td class="wkc${wkc}">${s.wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td></tr>`; }).join('');
-  const th = (k,l) => `<th class="so${sortK===k?' on':''}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
-  const sw = [['pts','Points'],['rec','W–L–T']].map(([k,l]) => `<button data-sr="${k}" aria-pressed="${(k==='rec')===sRec}">${l}</button>`).join('');
-  return `<div class="card stand"><div class="chd2">${SEGH}</div><table><thead><tr><th class="rk">#</th><th class="pwh"><span class="pws">${sw}</span></th>${cols.map(([k,l]) => th(k,l)).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      const wkT = `${s.wcW}–${s.wcL}${s.wcT ? '–' + s.wcT : ''}`, wkc = s.wkres === 'W' ? ' up' : s.wkres === 'L' ? ' dn' : '';
+      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
+        <td class="pt2">${f1(s.pts)}</td>${w !== W[0] ? `<td class="bsc">${f1(s.base)}</td>` : ''}<td class="wkc${wkc}">${wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td>${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1(val(s, k))}</td>`).join('')}</tr>`; }).join('');
+  const th = (k, l, cl = '') => `<th class="so${sortK===k?' on':''} ${cl}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
+  return `<div class="card stand${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div><table>${wide ? `<colgroup><col style="width:3.5%"><col style="width:14%">${cols.map(() => `<col style="width:${26 / cols.length}%">`).join('')}${ck.map(() => `<col style="width:${56.5 / ck.length}%">`).join('')}</colgroup>` : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${2 + cols.length}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th>${cols.map(([k,l]) => th(k,l)).join('')}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => th('c_' + c.key, c.short, 'cpt' + (i ? '' : ' cp0'))).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
@@ -3258,7 +3271,7 @@ const scClick = v => { mode = v === 'week' ? 'week' : 'season'; if (v !== 'week'
 const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${p}"/></svg>`;
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
   const wk = lgV === 'week' && !off ? `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}` : 'Week';   // the active Week tab has its own ‹ ›
-  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],['week',wk],['season','Season'],['pts','Points']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k}">${l}</button>`).join('')}</div>`; };
+  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],['week',wk],['season','Season'],...(WIDE.matches ? [] : [['pts','Points']])].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k || (k === 'stand' && lgV === 'pts' && WIDE.matches)}">${l}</button>`).join('')}</div>`; };
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'lg';
   const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
@@ -3316,7 +3329,7 @@ function paint(){
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'lg' ? 'The tables' : 'The haram table'} will appear once the first game is played.</div>`;
   const main = tab === 'games' ? gamesView(me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
-    : tab === 'lg' ? (!played(w) ? notYet : lgV === 'stand' ? tableView(last, me) : (sPts = lgV === 'pts', statView(lgV === 'week' ? w : last, me, lgV !== 'week')))
+    : tab === 'lg' ? (!played(w) ? notYet : lgV === 'stand' || (lgV === 'pts' && WIDE.matches) ? tableView(last, me) : (sPts = lgV === 'pts', statView(lgV === 'week' ? w : last, me, lgV !== 'week')))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
     : sc === 'season' ? haramSeason(me) : played(w) ? haramView(w, me) : notYet;
