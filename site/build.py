@@ -397,6 +397,7 @@ def main():
         "rosters": rosters(),
         "lines": player_lines(weeks),
         "glog": (_gl := game_logs(weeks)),
+        "yelig": json.load(open(os.path.join(ROOT, "data", "league", "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "nbaTeam": nba_team_of(weeks),
