@@ -12,7 +12,7 @@
 - +0.3 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gelecek hafta 3 maç
 - -0.1 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç
 - -0.4 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
-- -2.4 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gün gün: Wiggins posted 16 points (6-13 FG, 4-9 3Pt), five rebounds, two assists, one block and one steal across 28 min · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
+- -2.4 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gün gün: Wiggins is questionable for Wednesday's game against the Heat due to a left knee contusion. · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +5.1 Chet Holmgren (OKC) · son 3 maç: 30dk 12.0p 9.3r 3.0b FG %41 · gün gün: Holmgren (knee) is out for Monday's game versus the Suns. · gelecek hafta 4 maç
