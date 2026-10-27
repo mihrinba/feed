@@ -2713,6 +2713,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .mv4 .mvi.mvg5{grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr) minmax(0,1.05fr) 30px !important;column-gap:10px !important;padding-right:4px !important}
 .mv4 .mvg5 .mvob{grid-column:2 / -1}
 .mv4 .mvi.mvg5{grid-template-columns:minmax(84px,.95fr) minmax(0,1.1fr) minmax(0,1fr) 28px !important;column-gap:8px !important}
+.gpren{padding:8px 12px 12px;font:500 11px Inter,sans-serif;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -3439,7 +3440,12 @@ function gamesView(me){
   const tbox = (g, tm) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
       return {n, k, o, l, st: start[n]}; })
       .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[sPos(a.k, a.l)] ?? 9) - (PR[sPos(b.k, b.l)] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
-    if (!ps.length) return `<div class="gmempty">${g.state === 'pre' ? 'Not started yet.' : 'No box score yet.'}</div>`;
+    if (!ps.length && g.state === 'pre') {   // before tip-off: who plays in this game for you, your opponent and the rest of the league
+      const pre = Object.entries(own).filter(([, o]) => g.teams.includes(o.nba)).map(([n, o]) => ({n, o, k: o.team === me ? 0 : o.team === opp ? 1 : 2})).sort((a, b) => a.k - b.k || a.o.team.localeCompare(b.o.team));
+      if (!pre.length) return '<div class="gmempty">No rostered players in this game.</div>';
+      const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
+      return `<table class="gbx gpre"><thead><tr><th class="gp"></th><th class="gn">Player</th><th class="go">NBA</th>${HD}</tr></thead><tbody>${pre.map(({n, o}) => `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}" data-pc="${esc(n)}"><td class="gp"></td><td class="gn"><b><span>${esc(pshort(n))}</span>${injT(n)}</b><small class="gsm">${esc(o.nba)} · <span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span></small></td><td class="go">${tdot(o.nba)}${esc(o.nba)}</td>${'<td class="z">–</td>'.repeat(10)}</tr>`).join('')}</tbody></table><div class="gpren">Both teams · box score appears at tip-off</div>`; }
+    if (!ps.length) return '<div class="gmempty">No box score yet.</div>';
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
