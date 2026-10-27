@@ -25,11 +25,11 @@ _Son maç günü: 2026-10-26_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Bennett Stirtz (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: top çalma, blok; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 10dk 2.2p 0.5r · gelecek hafta 4 maç
 - **Kenrich Williams (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Keon Ellis yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: top çalma, blok; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Pelle Larsson (MIA) → AL (hamlede)** (uzun vade (rol kalıcıysa))
@@ -45,7 +45,7 @@ _Son maç günü: 2026-10-26_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 4 maç: 15dk 6.8p 7.0r FG %63 · gelecek hafta 4 maç
 - **Aday Mara (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: blok; kaybettirdiği: üçlük, sayı; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Obi Toppin (23dk 15.8p 5.0r 2.5 3PM FG %55). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · gelecek hafta 4 maç
 - **Nikola Vucevic (ORL) → ALMA** (kısa vade)
@@ -61,7 +61,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Austin Reaves 4, Obi Toppin 3, Kel'el Ware 4, Lauri Markkanen 4, Norman Powell 3, Grayson Allen 3, Brook Lopez 3, Karl-Anthony Towns 3, Tyler Herro 4, Keon Ellis 4 · yedek: Andrew Wiggins 4, Jared McCain 4
+- H3 önerilen ilk 10: Tyler Herro 4, Karl-Anthony Towns 3, Obi Toppin 3, Kel'el Ware 4, Norman Powell 3, Austin Reaves 4, Grayson Allen 3, Brook Lopez 3, Keon Ellis 4, Lauri Markkanen 4 · yedek: Andrew Wiggins 4, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (18%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
