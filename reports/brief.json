@@ -2,6 +2,36 @@
  "moves": [
   {
    "add": {
+    "name": "Dean Wade",
+    "team": "PHI",
+    "owner": "FA",
+    "pos": [
+     "F"
+    ]
+   },
+   "drop": {
+    "name": "Lauri Markkanen",
+    "team": "UTA",
+    "owner": "Underwood",
+    "pos": [
+     "F"
+    ]
+   },
+   "bid": 6,
+   "margin": 5.8,
+   "add_reasons": [
+    "dakikası arttı: son 2 maç 32dk (beklenen 23)"
+   ],
+   "add_form": "son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM",
+   "add_schedule": "gelecek hafta 4 maç",
+   "drop_reasons": [
+    "dakikası düştü: son 3 maç 26dk (önceki maçlar 36)",
+    "gün gün: Markkanen (wrist) won't return to Monday's game against Memphis."
+   ],
+   "drop_form": "son 4 maç: 28dk 16.0p 5.5r 2.5 3PM FG %40"
+  },
+  {
+   "add": {
     "name": "Jaylen Wells",
     "team": "MEM",
     "owner": "FA",
@@ -19,33 +49,32 @@
      "G"
     ]
    },
-   "bid": 9,
-   "margin": 6.0,
+   "bid": 6,
+   "margin": 3.8,
    "add_reasons": [
-    "diğer liglerde hızla ekleniyor (+%11, %22 sahipli)",
-    "dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)"
+    "diğer liglerde hızla ekleniyor (+%9, %22 sahipli)"
    ],
-   "add_form": "son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62",
+   "add_form": "son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60",
    "add_schedule": "gelecek hafta 3 maç",
    "drop_reasons": [
-    "dakikası düştü: son 3 maç 24dk (beklenen 31)"
+    "dün gece kötü: 34dk 12.0p 3.0r FG %50"
    ],
-   "drop_form": "son 3 maç: 24dk 7.7p 3.7r FG %36"
+   "drop_form": "son 4 maç: 26dk 8.8p 3.5r FG %40"
   }
  ],
  "alerts": [
   {
    "player": {
-    "name": "Andrew Wiggins",
-    "team": "MIA",
+    "name": "Lauri Markkanen",
+    "team": "UTA",
     "owner": "Underwood",
     "pos": [
-     "F",
-     "G"
+     "F"
     ]
    },
    "texts": [
-    "dakikası düştü: son 3 maç 24dk (beklenen 31)"
+    "dakikası düştü: son 3 maç 26dk (önceki maçlar 36)",
+    "gün gün: Markkanen (wrist) won't return to Monday's game against Memphis."
    ]
   },
   {
@@ -66,16 +95,17 @@
  "watch": [
   {
    "player": {
-    "name": "Dean Wade",
-    "team": "PHI",
+    "name": "Tari Eason",
+    "team": "HOU",
     "owner": "FA",
     "pos": [
-     "F"
+     "F",
+     "G"
     ]
    },
-   "why": "dakikası arttı: son 2 maç 32dk (beklenen 23)",
-   "trigger": "bir maç daha bu dakikayı alırsa",
-   "schedule": "gelecek hafta 4 maç"
+   "why": "dakikası arttı: son 3 maç 30dk (önceki maçlar 3)",
+   "trigger": "rolü sürerse",
+   "schedule": "gelecek hafta 3 maç"
   },
   {
    "player": {
@@ -92,73 +122,92 @@
   },
   {
    "player": {
-    "name": "Alex Caruso",
-    "team": "OKC",
+    "name": "Pelle Larsson",
+    "team": "MIA",
     "owner": "FA",
     "pos": [
      "F",
      "G"
     ]
    },
-   "why": "diğer liglerde hızla ekleniyor (+%8, %26 sahipli)",
+   "why": "dakikası arttı: son 3 maç 33dk (önceki maçlar 24)",
    "trigger": "rolü sürerse",
    "schedule": "gelecek hafta 4 maç"
   }
  ],
- "matchup": null,
- "next": {
-  "week": 2,
+ "matchup": {
   "opp": "Roosters",
-  "mine": 33,
-  "theirs": 33,
-  "this_week": true
+  "lead": [
+   "PTS",
+   "3PM",
+   "FG%",
+   "FT%",
+   "TO"
+  ],
+  "trail": [
+   "REB",
+   "AST",
+   "STL",
+   "BLK"
+  ],
+  "gp": [
+   7,
+   8
+  ]
+ },
+ "next": {
+  "week": 3,
+  "opp": "TEKGERÇEK",
+  "mine": 36,
+  "theirs": 36,
+  "this_week": false
  },
  "lineup": {
   "start": [
-   "Obi Toppin",
-   "Austin Reaves",
-   "Kel'el Ware",
-   "Brook Lopez",
    "Lauri Markkanen",
-   "Keon Ellis",
+   "Austin Reaves",
+   "Tyler Herro",
+   "Brook Lopez",
+   "Obi Toppin",
+   "Chet Holmgren",
+   "Kel'el Ware",
    "Norman Powell",
    "Karl-Anthony Towns",
-   "Grayson Allen",
-   "Chet Holmgren"
+   "Keon Ellis"
   ],
   "bench": [
-   "Tyler Herro",
-   "Andrew Wiggins"
+   "Andrew Wiggins",
+   "Grayson Allen"
   ]
  },
  "my_roster": [
   {
    "name": "Karl-Anthony Towns",
-   "keep": 3.93
+   "keep": 3.63
   },
   {
-   "name": "Austin Reaves",
-   "keep": 3.53
+   "name": "Norman Powell",
+   "keep": 3.44
   },
   {
    "name": "Chet Holmgren",
    "keep": 3.36
   },
   {
-   "name": "Lauri Markkanen",
-   "keep": 3.31
+   "name": "Austin Reaves",
+   "keep": 3.23
+  },
+  {
+   "name": "Kel'el Ware",
+   "keep": 2.47
   },
   {
    "name": "Grayson Allen",
-   "keep": 1.92
-  },
-  {
-   "name": "Norman Powell",
-   "keep": 0.81
+   "keep": 1.71
   },
   {
    "name": "Tyler Herro",
-   "keep": 0.6
+   "keep": 0.83
   },
   {
    "name": "Brook Lopez",
@@ -170,70 +219,70 @@
   },
   {
    "name": "Keon Ellis",
-   "keep": 0.21
-  },
-  {
-   "name": "Kel'el Ware",
-   "keep": 0.13
+   "keep": -0.09
   },
   {
    "name": "Andrew Wiggins",
-   "keep": -3.88
+   "keep": -2.12
+  },
+  {
+   "name": "Lauri Markkanen",
+   "keep": -2.46
   }
  ],
  "top_candidates": [
   {
    "name": "Dean Wade",
    "team": "PHI",
-   "pickup": 3.65
+   "pickup": 3.35
   },
   {
-   "name": "Jaylen Wells",
-   "team": "MEM",
-   "pickup": 2.09
+   "name": "Tari Eason",
+   "team": "HOU",
+   "pickup": 2.17
   },
   {
    "name": "Julian Champagnie",
    "team": "SAS",
-   "pickup": 1.98
+   "pickup": 1.68
   },
   {
-   "name": "Alex Caruso",
-   "team": "OKC",
-   "pickup": 1.9
+   "name": "Jaylen Wells",
+   "team": "MEM",
+   "pickup": 1.63
   },
   {
-   "name": "Justin Champagnie",
-   "team": "WAS",
-   "pickup": 1.27
+   "name": "Pelle Larsson",
+   "team": "MIA",
+   "pickup": 1.55
   },
   {
    "name": "Ja'Kobe Walter",
    "team": "TOR",
-   "pickup": 1.0
+   "pickup": 1.32
   },
   {
-   "name": "Bilal Coulibaly",
+   "name": "Mo Bamba",
+   "team": "UTA",
+   "pickup": 0.62
+  },
+  {
+   "name": "Tre Johnson",
    "team": "WAS",
-   "pickup": 0.44
+   "pickup": 0.48
   },
   {
    "name": "Bobby Portis",
    "team": "MIA",
-   "pickup": 0.14
+   "pickup": 0.15
   },
   {
    "name": "Ziaire Williams",
    "team": "LAL",
    "pickup": -0.03
-  },
-  {
-   "name": "Tre Johnson",
-   "team": "WAS",
-   "pickup": -0.43
   }
  ],
- "generated_utc": "2026-10-26T22:56:45+00:00",
- "last_game_date": "2026-10-25",
+ "generated_utc": "2026-10-27T06:18:57+00:00",
+ "last_game_date": "2026-10-26",
  "notes": []
 }

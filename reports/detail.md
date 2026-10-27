@@ -1,57 +1,57 @@
-# Detay — son maç günü 2026-10-25
+# Detay — son maç günü 2026-10-26
 
 ## Kadrom (tutma skoruna göre)
-- +3.9 Karl-Anthony Towns (NYK) · son 3 maç: 31dk 21.0p 12.0r 1.0b 1.7 3PM FG %62 · gelecek hafta 3 maç · dün gece ilk 5: 33dk 22.0p 14.0r 1.0s 1.0b FG %53 (maç değeri +3.5)
-- +3.5 Austin Reaves (LAL) · son 3 maç: 35dk 26.7p 2.3r 1.7s 1.0b 2.7 3PM FG %64 · gelecek hafta 4 maç · dün gece ilk 5: 36dk 29.0p 1.0r 1.0s 2.0b 4.0 3PM FG %58 (maç değeri +7.6)
+- +3.6 Karl-Anthony Towns (NYK) · son 3 maç: 31dk 21.0p 12.0r 1.0b 1.7 3PM FG %62 · gelecek hafta 3 maç
+- +3.4 Norman Powell (CHI) · son 4 maç: 28dk 19.5p 3.0r 2.5s 2.8 3PM FG %37 · dakikası arttı: son 3 maç 30dk (önceki maçlar 22) · gelecek hafta 3 maç · dün gece ilk 5: 24dk 20.0p 1.0r 4.0s 4.0 3PM FG %45 (maç değeri +6.4)
 - +3.4 Chet Holmgren (OKC) · son 3 maç: 30dk 12.0p 9.3r 3.0b FG %41 · Out: Holmgren (knee) is out for Monday's game versus the Suns. · gelecek hafta 4 maç
-- +3.3 Lauri Markkanen (UTA) · son 3 maç: 36dk 20.7p 7.3r 3.3 3PM FG %41 · gelecek hafta 4 maç · dün gece ilk 5: 38dk 28.0p 7.0r 5.0 3PM FG %45 (maç değeri +3.8)
-- +1.9 Grayson Allen (CHA) · son 3 maç: 28dk 17.3p 2.7r 4.0 3PM FG %52 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
-- +0.8 Norman Powell (CHI) · son 3 maç: 29dk 19.3p 3.7r 2.0s 2.3 3PM FG %34 · gelecek hafta 3 maç
-- +0.6 Tyler Herro (MIL) · son 3 maç: 32dk 23.7p 4.3r 3.3 3PM FG %46 · gelecek hafta 4 maç
+- +3.2 Austin Reaves (LAL) · son 3 maç: 35dk 26.7p 2.3r 1.7s 1.0b 2.7 3PM FG %64 · gelecek hafta 4 maç
+- +2.5 Kel'el Ware (MIL) · son 4 maç: 19dk 13.2p 8.5r FG %57 · dakikası arttı: son 3 maç 21dk (önceki maçlar 14) · gelecek hafta 4 maç · dün gece yedekten: 19dk 16.0p 14.0r 1.0s FG %54 (maç değeri +3.3)
+- +1.7 Grayson Allen (CHA) · son 4 maç: 28dk 16.8p 2.5r 3.5 3PM FG %49 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
+- +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
 - +0.3 Brook Lopez (LAC) · son 3 maç: 23dk 18.0p 5.3r 1.7b 2.0 3PM FG %65 · gelecek hafta 3 maç
-- +0.3 Obi Toppin (IND) · son 3 maç: 23dk 16.3p 4.7r 2.7 3PM FG %58 · gelecek hafta 3 maç
-- +0.2 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç · dün gece ilk 5: 23dk 9.0p 1.0r 4.0s 1.0b 1.0 3PM FG %100 (maç değeri +6.5)
-- +0.1 Kel'el Ware (MIL) · son 3 maç: 19dk 12.3p 6.7r 1.0 3PM FG %58 · gelecek hafta 4 maç
-- -3.9 Andrew Wiggins (MIA) · son 3 maç: 24dk 7.7p 3.7r FG %36 · dakikası düştü: son 3 maç 24dk (beklenen 31) · gelecek hafta 4 maç
+- +0.3 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gelecek hafta 3 maç
+- -0.1 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç
+- -2.1 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
+- -2.5 Lauri Markkanen (UTA) · son 4 maç: 28dk 16.0p 5.5r 2.5 3PM FG %40 · dakikası düştü: son 3 maç 26dk (önceki maçlar 36) · gün gün: Markkanen (wrist) won't return to Monday's game against Memphis. · gelecek hafta 4 maç · dün gece kötü: 6dk 2.0p 0.0r
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
-- +3.6 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç · dün gece ilk 5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50 (maç değeri +2.5)
-- +2.1 Jaylen Wells (MEM) · son 3 maç: 29dk 15.0p 4.7r 2.0s 2.3 3PM FG %62 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%11, %22 sahipli) · dün gece ilk 5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86 (maç değeri +5.3)
-- +2.0 Julian Champagnie (SAS) · son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gelecek hafta 4 maç
-- +1.9 Alex Caruso (OKC) · son 3 maç: 22dk 9.3p 5.7r 1.3s 1.7 3PM FG %56 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%8, %26 sahipli) · dün gece yedekten: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57 (maç değeri +5.0)
-- +1.3 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %7 sahipli) · Dan'in takviminde gelecek hafta yeşil takım
-- +1.0 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç · dün gece ilk 5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58 (maç değeri +8.5)
-- +0.4 Bilal Coulibaly (WAS) · son 3 maç: 27dk 9.7p 4.0r 2.0s 1.0b FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- +0.1 Bobby Portis (MIA) · son 3 maç: 24dk 10.3p 6.7r 1.3s 2.0 3PM FG %44 · gelecek hafta 4 maç
+- +3.4 Dean Wade (PHI) · son 2 maç: 32dk 7.0p 3.5r 2.5s 1.0b 1.5 3PM · dakikası arttı: son 2 maç 32dk (beklenen 23) · gelecek hafta 4 maç
+- +2.2 Tari Eason (HOU) · son 4 maç: 24dk 11.5p 4.5r 1.2s 1.0b FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 3) · gelecek hafta 3 maç · dün gece yedekten: 33dk 13.0p 8.0r 3.0b 1.0 3PM FG %50 (maç değeri +3.5)
+- +1.7 Julian Champagnie (SAS) · son 3 maç: 28dk 8.7p 2.7r 2.0s 2.0b 2.3 3PM FG %43 · gün gün: Champagnie has been ruled out for the remainder of Monday's game against Charlotte due to a right foot injury, · gelecek hafta 4 maç
+- +1.6 Jaylen Wells (MEM) · son 4 maç: 29dk 14.8p 4.2r 1.5s 2.2 3PM FG %60 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%9, %22 sahipli)
+- +1.6 Pelle Larsson (MIA) · son 4 maç: 31dk 9.0p 3.0r 1.5s FG %38 · dakikası arttı: son 3 maç 33dk (önceki maçlar 24) · gelecek hafta 4 maç · dün gece yedekten: 34dk 12.0p 0.0r 3.0s 1.0 3PM FG %50 (maç değeri +1.3)
+- +1.3 Ja'Kobe Walter (TOR) · son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%3, %6 sahipli)
+- +0.6 Mo Bamba (UTA) · son 1 maç: 29dk 14.0p 7.0r 4.0b FG %88 · gelecek hafta 4 maç · dün gece yedekten: 29dk 14.0p 7.0r 4.0b FG %88 (maç değeri +7.3)
+- +0.5 Tre Johnson (WAS) · son 4 maç: 23dk 12.0p 2.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
+- +0.1 Bobby Portis (MIA) · son 4 maç: 24dk 10.2p 8.0r 1.0s 2.2 3PM FG %39 · gelecek hafta 4 maç
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
-- -0.4 Tre Johnson (WAS) · son 3 maç: 23dk 13.7p 1.7r 2.0 3PM FG %50 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- -0.5 Trevon Brazile (DEN) · son 2 maç: 23dk 10.5p 10.5r 1.0b 1.5 3PM FG %41 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %7 sahipli)
-- -0.7 Kasparas Jakucionis (MIL) · son 3 maç: 25dk 11.3p 2.7r 1.3s FG %53 · gelecek hafta 4 maç
+- -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
 - -0.7 Kentavious Caldwell-Pope (PHI) · son 4 maç: 28dk 8.0p 3.0r 1.2s 2.0 3PM FG %44 · gelecek hafta 4 maç
-- -0.7 Marcus Sasser (DAL) · son 3 maç: 26dk 11.7p 2.0r 2.7 3PM FG %59 · gelecek hafta 4 maç
-- -0.9 Jordan Goodwin (PHX) · son 2 maç: 21dk 6.0p 3.0r 2.5s 1.0 3PM FG %42 · gelecek hafta 4 maç
+- -0.8 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%5, %6 sahipli) · Dan: 1 burger, Ausar yerine
+- -1.0 Dillon Brooks (PHX) · son 3 maç: 31dk 14.7p 3.7r 1.0s 1.7 3PM FG %38 · gelecek hafta 4 maç · dün gece ilk 5: 33dk 19.0p 5.0r 3.0s 1.0b 3.0 3PM FG %29 (maç değeri +2.6)
+- -1.0 Kasparas Jakucionis (MIL) · son 4 maç: 24dk 10.2p 3.0r 1.0s FG %52 · gelecek hafta 4 maç
+- -1.0 Terrence Shannon Jr. (MIN) · son 4 maç: 22dk 13.0p 3.2r 2.5 3PM FG %50 · gelecek hafta 4 maç
 - -1.0 Sidy Cissoko (POR) · son 2 maç: 26dk 9.0p 5.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
+- -1.1 Klay Thompson (MIA) · son 4 maç: 20dk 9.0p 1.8r 2.8 3PM FG %32 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · gelecek hafta 4 maç
+- -1.1 Aday Mara (OKC) · son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~28.10 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -1.1 Jonathan Mogbo (SAC) · son 2 maç: 13dk 3.5p 1.5r · Keegan Murray yokken 18dk (normalde 8); Keegan Murray dönüşü ~6.11 bekleniyor · gelecek hafta 4 maç
-- -1.2 Terrence Shannon Jr. (MIN) · son 3 maç: 22dk 12.7p 3.0r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
-- -1.2 Max Christie (DAL) · son 3 maç: 31dk 8.7p 4.0r 1.3 3PM FG %35 · gelecek hafta 4 maç
 - -1.3 Keldon Johnson (SAS) · son 3 maç: 22dk 8.3p 5.3r 1.0s FG %55 · gelecek hafta 4 maç
-- -1.3 Leonard Miller (CHI) · son 3 maç: 24dk 10.0p 4.3r 1.0 3PM FG %43 · gelecek hafta 3 maç
-- -1.4 Luguentz Dort (ATL) · son 3 maç: 23dk 8.0p 3.7r 1.0s 1.3 3PM FG %39 · gelecek hafta 4 maç
-- -1.4 Sam Hauser (BOS) · son 2 maç: 20dk 8.5p 3.0r 2.5 3PM FG %50 · gelecek hafta 4 maç
+- -1.3 Sam Hauser (BOS) · son 3 maç: 20dk 9.3p 3.3r 2.7 3PM FG %53 · gelecek hafta 4 maç
+- -1.3 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · gelecek hafta 4 maç
 
-## 2026-10-25 gecesi boştakilerden öne çıkanlar
-- Ja'Kobe Walter (TOR) ilk5: 31dk 22.0p 4.0r 2.0s 1.0b 5.0 3PM FG %58
-- Jay Huff (IND) yedek: 21dk 14.0p 2.0r 3.0b 2.0 3PM FG %83
-- Jaylen Wells (MEM) ilk5: 33dk 16.0p 5.0r 2.0s 2.0 3PM FG %86
-- Alex Caruso (OKC) yedek: 22dk 12.0p 7.0r 2.0s 1.0b 2.0 3PM FG %57
-- Isaiah Stewart (MEM) ilk5: 22dk 13.0p 5.0r 1.0s 2.0b 2.0 3PM FG %50
-- Adem Bona (PHI) yedek: 25dk 6.0p 13.0r 1.0s 3.0b FG %60
-- Nolan Traore (BKN) yedek: 25dk 17.0p 2.0r 1.0s 2.0b 2.0 3PM FG %55
-- Josh Minott (BKN) yedek: 21dk 15.0p 8.0r 2.0s 3.0 3PM FG %33
-- Dean Wade (PHI) ilk5: 37dk 7.0p 5.0r 2.0s 1.0b 1.0 3PM FG %50
-- Daniss Jenkins (DET) ilk5: 38dk 18.0p 8.0r 1.0b 3.0 3PM FG %55
+## 2026-10-26 gecesi boştakilerden öne çıkanlar
+- Mo Bamba (UTA) yedek: 29dk 14.0p 7.0r 4.0b FG %88
+- Joan Beringer (MIN) yedek: 17dk 12.0p 7.0r 2.0b FG %100
+- Tari Eason (HOU) yedek: 33dk 13.0p 8.0r 3.0b 1.0 3PM FG %50
+- Dillon Brooks (PHX) ilk5: 33dk 19.0p 5.0r 3.0s 1.0b 3.0 3PM FG %29
+- Walter Clayton Jr. (DAL) yedek: 17dk 15.0p 4.0r 1.0b 2.0 3PM FG %86
+- Meleek Thomas (CLE) yedek: 19dk 16.0p 2.0r 1.0s 4.0 3PM FG %60
+- Jared McCain (OKC) ilk5: 30dk 18.0p 3.0r 1.0s 1.0b 4.0 3PM FG %43
+- Gui Santos (GSW) ilk5: 28dk 13.0p 3.0r 1.0s 1.0 3PM FG %83
+- Pelle Larsson (MIA) yedek: 34dk 12.0p 0.0r 3.0s 1.0 3PM FG %50
+- Jarace Walker (IND) yedek: 29dk 10.0p 8.0r 2.0s 2.0b 2.0 3PM FG %25
 
 ## Gelecek hafta (H3) takım maç sayıları
 - 4 maç: ATL, BKN, BOS, CLE, DAL, LAL, MIA, MIL, MIN, NOP, OKC, PHI, PHX, POR, SAC, SAS, UTA, WAS
@@ -62,12 +62,11 @@
 - Dennis Schroder — 1 Burger 🍔 — sahibi: Emekli
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Grayson Allen — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
-- Alex Caruso — Assessing Value — sahibi: FA
 - Jaxson Hayes — 1 Burger 🍔 — sahibi: Young Bloods
 - Paul Reed — 2 Burgers 🍔🍔 — sahibi: Wonderkid
 - Daniss Jenkins — 1 Burger 🍔 — sahibi: FA
 - Derik Queen — 2 Burgers 🍔🍔 — sahibi: SRTKLR
 - Tristan da Silva — 1 Burger 🍔 — sahibi: TEKGERÇEK
-- Ajay Mitchell — 1 Burger 🍔 — sahibi: TheHouseNegroCollective
+- Ajay Mitchell — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
 - Jay Huff — 1 Burger 🍔 — sahibi: FA
 - Precious Achiuwa — 1 Burger 🍔 — sahibi: skynet
