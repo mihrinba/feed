@@ -2340,6 +2340,7 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
   #out .mx tbody tr.real td:first-child{position:relative}
   #out .mx tbody tr.real:hover td:first-child::after{content:"this week's opponent";display:block;margin:1px 0 0 22px;font:700 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 }
+#nav .wsel .nb.nlv{color:var(--g) !important}
 </style>
 </head>
 <body>
@@ -3408,7 +3409,7 @@ function tableView(w, me){
   const rows = [...S].sort((a,b) => sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank)
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
-      const wkT = `${s.wcW}–${s.wcL}${s.wcT ? '–' + s.wcT : ''}`, wkc = s.wkres === 'W' ? ' up' : s.wkres === 'L' ? ' dn' : '';
+      const wkT = `${s.wcW}–${s.wcL}`, wkc = s.wkres === 'W' ? ' up' : s.wkres === 'L' ? ' dn' : '';
       return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
         <td class="pt2">${f1(s.pts)}</td>${w !== W[0] ? `<td class="bsc">${f1(s.base)}</td>` : ''}<td class="wkc${wkc}">${wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td>${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1(val(s, k))}</td>`).join('')}</tr>`; }).join('');
   const th = (k, l, cl = '') => `<th class="so${sortK===k?' on':''} ${cl}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
@@ -3450,7 +3451,7 @@ const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg vi
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'lg';
   const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
-  const badge = w.upcoming ? '<span class="nb nb0"></span>' : g0 ? `<span class="nb">Starts ${hm(g0)}</span>` : notYet ? '<span class="nb">Not started</span>' : isLive(w) ? `<span class="nb live" title="Live"><span class="ld"></span></span>` : w.final ? '<span class="nb">Completed</span>' : '<span class="nb nb0"></span>';
+  const badge = w.upcoming ? '<span class="nb nb0"></span>' : g0 ? `<span class="nb">Starts ${hm(g0)}</span>` : notYet ? '<span class="nb">Not started</span>' : isLive(w) ? '<span class="nb nlv">Live</span>' : w.final ? '<span class="nb">Completed</span>' : w === CUR ? '<span class="nb">In progress</span>' : '<span class="nb nb0"></span>';
   const opts = NWL.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week} · ${rng(x)}</option>`).join('');
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
