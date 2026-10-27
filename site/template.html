@@ -2254,6 +2254,14 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 }
 /* matchups: no chevron under the scores (tap the row to open / close) */
 .mi .msw .chev,.mi .msw .cl2,.mh .cl .chev{display:none !important}
+/* selected matchup / game in the wide lists: clearly visible in both themes */
+:root{--sel:color-mix(in srgb,var(--ink) 7%,var(--card))}
+:root[data-theme="dark"]{--sel:color-mix(in srgb,var(--ink) 16%,var(--card))}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--sel:color-mix(in srgb,var(--ink) 16%,var(--card))} }
+#out .mwi.on,.gwide .gms .gm.on{background:var(--sel) !important}
+#out .mwi.on{box-shadow:inset 3px 0 0 var(--muted) !important} #out .mwi.on.mine{box-shadow:inset 3px 0 0 var(--you) !important}
+.gwide .gms .gm.on{box-shadow:inset 3px 0 0 var(--muted)}
+:root[data-theme="dark"] #out .mwi.on.mine{box-shadow:inset 3px 0 0 var(--ink) !important}
 </style>
 </head>
 <body>
