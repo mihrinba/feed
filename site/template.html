@@ -2618,6 +2618,10 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .lsub .psm button:not([aria-pressed="true"]) .tst{visibility:hidden}
 .mv3 .mvc{grid-auto-rows:minmax(24px,auto)} .mv3 .mvc .mvph{visibility:hidden;cursor:default}
 .mv3 .mvc{min-height:75px;box-sizing:border-box;align-content:center}
+.tpr tr[data-g="Bench"] td,.tpr tr[data-g="Injured list"] td{border-top:2px solid var(--line)}
+.tpcc{margin-bottom:12px;padding-bottom:8px}
+.tpm.tpm3>div:nth-child(n+4){display:none}
+.tpmore{display:block;margin:6px 0 4px;border:0;background:var(--soft);color:var(--ink);font:700 11.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3477,18 +3481,19 @@ function teamPage(team, inline){
   const row = s => { const nba = s.nba, inj = (D.inj || {})[s.player], g = gms(s), r = rk(s.player);
     return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' ? 'bn' : s.pos === 'IL' ? 'il' : ''}"><td class="sl">${esc(s.pos === 'BN' ? 'BN' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${esc(pshort(s.player))}${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}</small></span></div></td><td class="gm">${g == null ? '–' : g}</td><td class="rk">${r ? '#' + r : '–'}</td></tr>`; };
   const starters = slots.filter(s => s.pos !== 'BN' && s.pos !== 'IL'), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL');
-  const sec = (t, a) => a.length ? `<tr class="sec"><td colspan="4">${t}</td></tr>${a.map(row).join('')}` : '';
+  const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => r <= 3 ? 'g' : r > N - 3 ? 'r' : '';
   const cats = Object.keys(CR).length ? `<div class="tpc">${D.cats.map(c => `<div><small>${c.short}</small><b class="${rc(CR[c.key])}">${CR[c.key]}</b></div>`).join('')}</div>` : '';
   const dl = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const mv = (D.moves || []).filter(m => m.team === team && (m.type === 'add' || m.type === 'drop')).slice().sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''))).slice(0, 10);
-  const moves = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}</div>` : '';
+  const mv = (D.moves || []).filter(m => m.team === team && (m.type === 'add' || m.type === 'drop')).slice().sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  const moves = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > 3 ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > 3 ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
   return `<div class="tpg">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>'}
-    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2><span>${ST ? `#${ST.rank} of ${N} · ${f1(ST.pts)} pts · haram ${hd(ST.pdiff)}` : ''}</span></div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
+    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2><span>${ST ? `#${ST.rank} of ${N} · ${f1(ST.pts)} pts` : ''}</span></div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
+    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>season so far · 1 = best</span></div>${cats}</div>` : ''}
     <div class="card tpr"><div class="tpk">${lu ? `Week ${U.week} roster` : 'Roster'}<span>${lu ? 'games next week' : ''}</span></div>
       <table><colgroup><col style="width:44px"><col><col style="width:46px"><col style="width:54px"></colgroup><thead><tr><th></th><th class="l">Player</th><th>${lu ? 'Gms' : ''}</th><th>Rank</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
-      ${cats || moves ? `<div class="card tpr tps">${cats ? `<div class="tpk">Category rank<span>season so far · 1 = best</span></div>${cats}` : ''}${moves}</div>` : ''}</div>`;
+      ${moves ? `<div class="card tpr tps">${moves}</div>` : ''}</div>`;
 }
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 function openTeam(t){
