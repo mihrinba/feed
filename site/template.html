@@ -2663,6 +2663,15 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .gbx td.z{color:color-mix(in srgb,var(--muted) 55%,transparent) !important;font-weight:400 !important}
 :root[data-theme="dark"] .gbx .gow.me{color:#9db4ff}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .gbx .gow.me{color:#9db4ff} }
+/* phones, Matchups player table: taller rows, more air */
+@media (max-width:699px){
+  .mi.open .ptb tbody tr:not(.sec) td{height:48px;padding-top:0 !important;padding-bottom:0 !important}
+  .mi.open .ptb tbody tr.tot td{height:52px}
+  .mi.open .ptb td.n b{font-size:13.5px !important}
+  .mi.open .ptb td.n small{font-size:10px !important;margin-top:2px}
+  .mi.open .ptb td.kc,.mi.open .ptb td.kp{font-size:15px !important}
+}
+.ptb td.n small .ijs{font-style:normal;font-weight:800;color:var(--m)}
 </style>
 </head>
 <body>
@@ -3063,7 +3072,7 @@ function ptable(w, team, compact){
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const wide = WIDE.matches && !compact;       // made / attempted columns exist only on wide screens (the phone layout counts columns); not in the side-by-side matchup pane
   const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${p2(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
-  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${(D.inj || {})[s.player] ? `<i class="itag">${esc(D.inj[s.player])}</i>` : ''}</b><small>${sub}</small></td>`;
+  const nameCell = (s, sub) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span></b><small>${sub}${(D.inj || {})[s.player] ? ` · <i class="ijs">${esc(D.inj[s.player])}</i>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
