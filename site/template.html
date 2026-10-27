@@ -2121,7 +2121,7 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .pcz th{font:800 9px Inter,sans-serif;letter-spacing:.05em;color:var(--muted);padding:4px 0;border-top:1px solid var(--line)}
 .pcz td{text-align:center;height:38px;font:600 15px Oswald,sans-serif;color:var(--ink);border-top:1px solid var(--line)}
 .pcz tr.zr td{height:24px;font:600 11px Inter,sans-serif;color:var(--muted)}
-.pcd .pcg td{height:36px;font-size:12.5px} .pcd .pcg .gn{width:15%;padding-left:16px;font:600 12px Inter,sans-serif;white-space:nowrap} .pcd .pcg td.go{width:10%}
+.pcd .pcg td{height:36px;font-size:12.5px} .pcd .pcg .gn{width:15%;padding-left:16px;font:600 12px Inter,sans-serif;white-space:nowrap} .pcd .pcg td.gop{width:10%}
 .pcd .pcg th:nth-child(4),.pcd .pcg th:nth-child(5),.pcd .pcg td:nth-child(4),.pcd .pcg td:nth-child(5){width:11%}
 .pcd .pcg .ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-left:4px;vertical-align:1px}
 .pcd .pce{padding:12px 16px;color:var(--muted)}
@@ -2239,6 +2239,18 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
   .gbx td{font-size:12.5px !important;height:42px !important}
   .gbx th:not(.gn){font-size:8.5px !important;letter-spacing:.02em !important}
   .gbx td.mn{color:var(--muted)}
+}
+/* card: tidy alignment */
+.pcd .pcg th:nth-child(2),.pcd .pcg td.gop{width:11%;text-align:center;font:600 11px Inter,sans-serif;color:var(--muted)}
+.pcd .pcg th.gn,.pcd .pcg td.gn{width:17% !important;text-align:left !important;padding-left:16px !important}
+.pcd .pcg th,.pcd .pcg td{text-align:center}
+@media (max-width:699px){
+  .pctl{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px;padding:2px 12px 4px}
+  .pct{flex-direction:column !important;justify-content:center !important;align-items:center !important;padding:8px 2px !important;gap:1px}
+  .pct small{min-width:0 !important} .pct b{font-size:19px !important}
+  .pcd .pcg td{font-size:12.5px !important;height:36px !important;padding:0 1px !important} .pcd .pcg th{font-size:8.5px !important;padding:6px 0 !important}
+  .pcd .pcg th.gn,.pcd .pcg td.gn{width:16% !important;padding-left:12px !important} .pcd .pcg td.gn{font-size:11.5px !important} .pcd .pcg th.gn{font:800 8.5px Inter,sans-serif !important;letter-spacing:.07em}
+  .pcd .pcg th:nth-child(4),.pcd .pcg td:nth-child(4),.pcd .pcg th:nth-child(5),.pcd .pcg td:nth-child(5){width:11% !important}
 }
 </style>
 </head>
@@ -2983,15 +2995,14 @@ function pcard(name){
   const how = [dp != null ? `<span><small>Draft</small><b>$${dp}</b>${dby && dby !== owner ? `<em>by ${esc(SN(dby))}</em>` : ''}</span>` : `<span><small>Draft</small><b class="mu">–</b></span>`,
     tx ? `<span><small>Waiver</small><b>${dfmt(tx.date)}</b><em>${tx.faab != null ? `$${tx.faab} FAAB` : ''}${tx.from ? ` · plays from W${tx.from}` : ''}${tx.team && tx.team !== owner ? ' · ' + esc(SN(tx.team)) : ''}</em></span>` : ''].join('');
   const kpi = `<div class="pck"><span><small>Rank · per game</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
-    <span><small>Value</small><b class="${R && R.zt > 0.005 ? 'up' : R && R.zt < -0.005 ? 'dn' : ''}">${R ? (R.zt > 0 ? '+' : '') + R.zt.toFixed(2) : '–'}</b><em>per game, avg of 9 cats</em></span>
-    <span><small>Games</small><b>${t.gp}</b><em>${mins ? mins.toFixed(1) + ' min' : ''}</em></span></div>`;
+    <span><small>Games</small><b>${t.gp}</b><em>this season</em></span><span><small>Minutes</small><b>${mins ? mins.toFixed(1) : '–'}</b><em>per game</em></span></div>`;
   // categories as tiles: per-game value + a plain-word grade from the z-score (vs the top 168 NBA players)
   const grade = z => z >= 1.5 ? ['Elite', 'g2'] : z >= 0.5 ? ['Good', 'g1'] : z > -0.5 ? ['Average', 'n'] : z > -1.5 ? ['Weak', 'r1'] : ['Poor', 'r2'];
   const avg = `<div class="pctl">${D.cats.map(c => { const gr = R ? grade(R.z[c.key]) : null;
     return `<div class="pct ${gr ? gr[1] : 'n'}"><small>${c.short}</small><b>${pg(c.key)}</b>${gr ? `<em>${gr[0]}</em>` : ''}</div>`; }).join('')}</div>`;
   const sh = (m, a) => `${m}/${a}`;
   const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
-    `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="go">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
+    `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="gop">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
     <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game this season <span>grade vs the top ${(((D.norms || {})[LP.week] || {}).season || {}).tot ? D.norms[LP.week].season.tot.n : 168} NBA players</span></div>${avg}<div class="pcl">Game log</div>${log}</div>`;
 }
