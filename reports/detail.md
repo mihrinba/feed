@@ -28,7 +28,7 @@
 - +0.1 Justin Champagnie (WAS) · son 3 maç: 23dk 9.0p 9.3r FG %58 · gün gün: Champagnie has been ruled out for the remainder of Monday's game against Charlotte due to a right foot injury, · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.0 Ziaire Williams (LAL) · son 3 maç: 28dk 11.3p 3.3r 1.3s 1.7 3PM FG %52 · gelecek hafta 4 maç
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- -0.2 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%8, %10 sahipli) · Dan: 1 burger, Ausar yerine
+- -0.1 Daniss Jenkins (DET) · son 3 maç: 25dk 12.0p 5.0r 1.7 3PM FG %55 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%8, %11 sahipli) · Dan: 1 burger, Ausar yerine
 - -0.3 Aday Mara (OKC) · son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 - -0.4 Josh Green (UTA) · son 2 maç: 14dk 3.0p 2.0r · Jaren Jackson Jr. yokken 25dk (normalde 3); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor · gelecek hafta 4 maç
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
