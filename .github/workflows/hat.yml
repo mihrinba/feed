@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests openpyxl
+      - name: NBA.com ilk beş pozisyonları (PG/SG/SF/PF/C)
+        continue-on-error: true
+        run: python collectors/nba_pos.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
       - name: Lig sitesi
