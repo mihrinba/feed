@@ -10,7 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "nba", "raw", "nba_starter_pos.json")
 SCHED = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
 BOX = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{}.json"
-H = {"User-Agent": "Mozilla/5.0 (mihrinba-feed)", "Accept": "application/json", "Referer": "https://www.nba.com/"}
+H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
+     "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9", "Origin": "https://www.nba.com", "Referer": "https://www.nba.com/"}
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 
 
 def get(url):
@@ -19,11 +21,43 @@ def get(url):
     return r.json()
 
 
+def depth_charts():
+    """ESPN takım derinlik şemaları: oyuncu → PG/SG/SF/PF/C (listelendiği en üst sıradaki pozisyon). NBA.com açılmazsa yedek."""
+    out = {}
+    tl = get(f"{ESPN}/teams")
+    for t in tl["sports"][0]["leagues"][0]["teams"]:
+        try:
+            j = get(f"{ESPN}/teams/{t['team']['id']}/depthcharts")
+        except Exception as e:
+            print("depth yok", t["team"]["abbreviation"], e); continue
+        best = {}
+        for ch in j.get("depthchart") or []:
+            for key, slot in (ch.get("positions") or {}).items():
+                ab = ((slot.get("position") or {}).get("abbreviation") or key).upper()
+                for i, a in enumerate(slot.get("athletes") or []):
+                    n = a.get("displayName") or (a.get("athlete") or {}).get("displayName")
+                    if n and (n not in best or i < best[n][1]):
+                        best[n] = (ab, i)
+        out.update({n: v[0] for n, v in best.items()})
+        time.sleep(0.1)
+    return out
+
+
 def main(limit=150):
     settings = json.load(open(os.path.join(ROOT, "data", "league", "settings.json")))
     start = settings.get("season_start", "2026-10-20")
     cache = json.load(open(OUT)) if os.path.exists(OUT) else {"games": {}}
-    sch = get(SCHED)
+    try:
+        dc = depth_charts()
+        if dc:
+            cache["depth"] = dc
+    except Exception as e:
+        cache["depth_error"] = f"{type(e).__name__}: {str(e)[:200]}"
+    try:
+        sch = get(SCHED)
+    except Exception as e:      # NBA.com may refuse cloud IPs: keep the depth charts
+        cache["error"] = f"{dt.datetime.utcnow():%Y-%m-%d %H:%M} {type(e).__name__}: {str(e)[:300]}"
+        json.dump(cache, open(OUT, "w"), ensure_ascii=False, indent=0); print("NBA.com yok:", e); return
     todo = []
     for gd in sch["leagueSchedule"]["gameDates"]:
         for g in gd.get("games", []):

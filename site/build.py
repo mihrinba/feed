@@ -205,6 +205,33 @@ def transactions():
     return out
 
 
+def _jsn(s):
+    """Same key as the site's nm(): accents off, lower case, letters and digits only."""
+    import re, unicodedata
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).lower())
+
+
+def starter_pos():
+    """Games tab Pos column: real starting positions from NBA.com (collectors/nba_pos.py).
+    by: day → {player key: PG/SG/SF/PF/C} (last 21 days); last: player key → his most recent starting position."""
+    p = os.path.join(ROOT, "data", "nba", "raw", "nba_starter_pos.json")
+    if not os.path.exists(p):
+        return {}
+    J = json.load(open(p, encoding="utf-8"))
+    gs = sorted(J.get("games", {}).values(), key=lambda g: g["date"])
+    depth = {_jsn(n): v for n, v in (J.get("depth") or {}).items()}
+    if not gs:
+        return {"by": {}, "last": {}, "depth": depth}
+    lo = (dt.date.fromisoformat(gs[-1]["date"]) - dt.timedelta(days=21)).isoformat()
+    by, last = {}, {}
+    for g in gs:
+        for n, pos in g["pos"].items():
+            k = _jsn(n); last[k] = pos
+            if g["date"] >= lo:
+                by.setdefault(g["date"], {})[k] = pos
+    return {"by": by, "last": last, "depth": depth}
+
+
 def roster_check():
     """rosters.json: bir oyuncu hem aktif kadroda hem IL'de olamaz (iki ayrı bilgi: şu anki kadro / IL)."""
     r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
@@ -397,6 +424,7 @@ def main():
         "rosters": rosters(),
         "lines": player_lines(weeks),
         "glog": (_gl := game_logs(weeks)),
+        "spos": starter_pos(),
         "yelig": json.load(open(os.path.join(ROOT, "data", "league", "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
