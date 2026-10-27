@@ -9,7 +9,7 @@
 - +1.7 Grayson Allen (CHA) · son 4 maç: 28dk 16.8p 2.5r 3.5 3PM FG %49 · gelecek hafta 3 maç · Dan: 3 burger, Kon OR Coby yerine
 - +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
 - +0.3 Brook Lopez (LAC) · son 3 maç: 23dk 18.0p 5.3r 1.7b 2.0 3PM FG %65 · gelecek hafta 3 maç
-- +0.0 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gün gün: Toppin posted 16 points (6-9 FG, 4-7 3Pt), six rebounds and two assists in 20 minutes during Sunday's 136-109  · gelecek hafta 3 maç
+- +0.3 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gelecek hafta 3 maç
 - -0.1 Keon Ellis (BKN) · son 3 maç: 26dk 7.3p 1.7r 2.3s 1.3 3PM FG %50 · gelecek hafta 4 maç
 - -0.4 Jared McCain (OKC) · son 4 maç: 23dk 11.2p 1.5r 2.8 3PM FG %41 · Jalen Williams yokken 30dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 - -2.4 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gün gün: Wiggins is questionable for Wednesday's game against the Heat due to a left knee contusion. · gelecek hafta 4 maç · dün gece kötü: 34dk 12.0p 3.0r FG %50
