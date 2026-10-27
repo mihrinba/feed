@@ -133,6 +133,20 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         if ab and all(r is not None and r <= end for r in rets):
             return "ALMA", (f"dakikaları {', '.join(ab[:3])} yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; "
                             "haftalık lineup'ta ancak gelecek hafta oynatabiliriz.")
+    if "role" in kinds0 and not kinds0 & {"rolechange", "expert", "established", "fill"}:
+        # dakika artışı son birkaç maça yayılmış: o maçlarda kim eksikti, gelecek haftadan önce dönüyorlar mı?
+        recent = fa["rows"][-3:]
+        cnt = {}
+        for r in recent:
+            for n in _absent_teammates(ctx, fa, r["date"]):
+                cnt[n] = cnt.get(n, 0) + 1
+        ab = [n for n, c in cnt.items() if c >= max(1, (len(recent) + 1) // 2)]
+        import datetime as _dt
+        end = ctx.cal.week_range(ctx.cur_week)[1] + _dt.timedelta(days=2)
+        rets = [_ret(ctx, n) for n in ab]
+        if ab and all(r is not None and r <= end for r in rets):
+            return "ALMA", (f"son maçlardaki dakika artışı {', '.join(ab[:3])} yokluğuna denk geliyor ve hepsinin gelecek hafta "
+                            "başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.")
     gp = (fa["season"] or {}).get("gp", 0)
     gains, losses = compare(ctx, fa, worst)
     margin = fa.get("pickup", 0) - worst["keep"]

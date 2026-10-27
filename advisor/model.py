@@ -76,6 +76,7 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
     played_dates = [r["date"] for r in box if r["played"]]
     last = max(played_dates) if played_dates else None
 
+    inj_keys = {norm(i["name"]) for i in inj}
     team_dates_map = defaultdict(set)
     for r in box:
         team_dates_map[r["team"]].add(r["date"])
@@ -103,6 +104,13 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
     for k in keys:
         rows = sorted(by.get(k, []), key=lambda r: r["date"])
         pl = [r for r in rows if r["played"]]
+        # maç içinde sakatlanıp çıktığı son maç: ortalamalardan ve dakika trendinden çıkar (rolü değişmedi)
+        inj_exit = None
+        if len(pl) >= 2 and k in inj_keys:
+            prev = avg(pl[:-1])["min"]
+            if pl[-1]["min"] < 0.5 * prev and pl[-1]["date"] == last:
+                inj_exit = pl[-1]
+                pl = pl[:-1]
         name = (rows[-1]["name"] if rows else None) or next((n for n in rost_espn if norm(n) == k), None) \
             or next((p for ps in rosters.values() for p in ps if norm(p) == k), k)
         er = espn_ix.get(k, {})
@@ -133,7 +141,7 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
             "key": k, "name": name, "team": team,
             "pos": pos_set(pos_over.get(k) or (pr or {}).get("pos") or er.get("pos")),
             "owner": owner_of.get(k, "FA"),
-            "rows": pl, "all_rows": rows, "missed_team_dates": missed,
+            "rows": pl, "all_rows": rows, "inj_exit": inj_exit, "missed_team_dates": missed,
             "season": season, "l7": avg(l7), "l14": avg(l14), "l3": avg(pl[-3:]),
             "prior": avg(pl[:-3]) if n > 3 else None, "proj": pr,
             "val_season": vs, "val_proj": vp, "val": round(vb, 2),
