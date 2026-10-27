@@ -2289,6 +2289,8 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 table.mx thead th{vertical-align:middle !important;height:36px !important;padding-top:0 !important;padding-bottom:0 !important;line-height:1 !important;font-size:10.5px !important;position:relative}
 table.mx thead th > span{display:inline-block;position:relative;line-height:1}
 table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:3px;font-size:8px;font-style:normal}
+/* Players: rows light up under the mouse (like the Haram grid); an overlay so the colour cells keep their tint */
+@media (hover:hover){ .plt tbody tr{cursor:pointer} .plt tbody tr:hover td{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--ink) 6%,transparent)} }
 </style>
 </head>
 <body>
