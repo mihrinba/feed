@@ -2391,7 +2391,7 @@ showMe();
 const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'sstat', pts: 'sstat'})[lgV] : tab;
 const HELP = {
  games: `<h3>Games</h3>
-  <p>Every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score; tap a team (left / right) for that team's full box score, free agents (FA) too; tap it again for our league's players. Tap a player for his card. ‹ › changes the day; the game day flips at 16:00 Amsterdam, so last night's games stay on Today through the morning.</p>`,
+  <p>Every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score; tap a team (left / right) for that team's full box score, free agents (FA) too; tap it again for our league's players. Tap a player for his card. ‹ › changes the day; the game day is the US one and flips at 06:00 New York (12:00 Amsterdam). Finished days are read from the site itself; tonight's games come live from ESPN.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
   <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
@@ -2494,7 +2494,7 @@ function weekTable(T, pairs){
 // ---- Süren hafta: ESPN box score'ları (hat) + tarayıcıda bugünkü maçlar (canlı) ----
 const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 // "Today" = the NBA game day, which flips at 10:00 New York (16:00 Amsterdam): last night's games stay "today" through the European morning
-const nbaDay = () => etISO(new Date(Date.now() - 10 * 3600e3));
+const nbaDay = () => etISO(new Date(Date.now() - 6 * 3600e3));      // the NBA day flips at 06:00 New York (12:00 Amsterdam): last night's games are 'yesterday' by then
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'};
 const NBAC = {ATL:['#E03A3E','#C1D32F'],BOS:['#007A33','#BA9653'],BKN:['#000000','#FFFFFF'],CHA:['#1D1160','#00788C'],CHI:['#CE1141','#000000'],CLE:['#860038','#FDBB30'],DAL:['#00538C','#B8C4CA'],DEN:['#0E2240','#FEC524'],DET:['#C8102E','#1D42BA'],GSW:['#1D428A','#FFC72C'],HOU:['#CE1141','#C4CED4'],IND:['#002D62','#FDBB30'],LAC:['#C8102E','#1D428A'],LAL:['#552583','#FDB927'],MEM:['#5D76A9','#12173F'],MIA:['#98002E','#F9A01B'],MIL:['#00471B','#EEE1C6'],MIN:['#0C2340','#78BE20'],NOP:['#0C2340','#C8102E'],NYK:['#006BB6','#F58426'],OKC:['#007AC1','#EF3B24'],ORL:['#0077C0','#C4CED4'],PHI:['#006BB6','#ED174C'],PHX:['#1D1160','#E56020'],POR:['#E03A3E','#000000'],SAC:['#5A2D81','#63727A'],SAS:['#C4CED4','#000000'],TOR:['#CE1141','#000000'],UTA:['#002B5C','#F9A01B'],WAS:['#002B5C','#E31837']};
@@ -2508,8 +2508,12 @@ async function fetchDay(iso){
   if (D.demoLive) { const x = D.demoLive, ps = {};                     // ekran testi için sahte canlı veri
     Object.entries(x.players).forEach(([n,p]) => { if (p.played) ps[nm(n)] = {name: n, st: p.st, team: p.team, ...p.line}; });
     return {date: x.date, games: x.games, players: ps}; }
+  // finished days: our own copy on the site (written by the pipeline); only today / not yet saved days come from ESPN
+  if ((D.days || []).includes(iso) && iso < nbaDay()) { try { const r = await fetch(`days/${iso}.json`, {cache: 'force-cache'}); if (r.ok) return await r.json(); } catch (e) {} }
   const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
-  const sb = await (await fetch(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`)).json();
+  const J = async url => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);      // never hang on one slow request
+    try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+  const sb = await J(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`);
   const games = [], players = {}, inj = {};
   for (const e of sb.events || []) {
     const c = e.competitions[0], stt = c.status.type;
@@ -2521,7 +2525,7 @@ async function fetchDay(iso){
       score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0])),
       names: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, x.team.shortDisplayName || x.team.name || '']))});
     if (stt.state === 'pre') continue;
-    const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
+    let sm; try { sm = sumCache[e.id] || await J(`${base}/summary?event=${e.id}`); } catch (err) { continue; }   // one game failing doesn't block the day
     if (stt.state === 'post') sumCache[e.id] = sm;
     const IT = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P'};
     for (const ti of sm.injuries || []) for (const x of ti.injuries || []) { const n = x.athlete && x.athlete.displayName; if (n) inj[nm(n)] = IT[x.status] || x.status || ''; }
@@ -2985,10 +2989,9 @@ function dayBox(){
   const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
   const n = Math.round((Date.parse(gDay) - Date.parse(today)) / 864e5);
-  const lab = !n ? 'Today' : n === -1 ? 'Yesterday' : n === 1 ? 'Tomorrow' : fmtD(gDay);
-  const sub = Math.abs(n) <= 1 ? fmtD(gDay) : n < 0 ? `${-n} days ago` : `in ${n} days`;
+  const sub = !n ? 'Tonight' : n === -1 ? 'Last night' : n === 1 ? 'Tomorrow night' : n < 0 ? `${-n} days ago` : `in ${n} days`;   // US game nights, the same everywhere
   return `<div class="wbx gwb"><button class="st" data-gd="-1" aria-label="Previous day">${ARR('M15 6l-6 6 6 6')}</button>
-    <label class="wsel"><b>${lab}</b><span class="nb">${sub}</span></label><button class="st" data-gd="1" aria-label="Next day">${ARR('M9 6l6 6-6 6')}</button></div>`; }
+    <label class="wsel"><b>${fmtD(gDay)}</b><span class="nb">${sub}</span></label><button class="st" data-gd="1" aria-label="Next day">${ARR('M9 6l6 6-6 6')}</button></div>`; }
 function gDayBar(){
   const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});

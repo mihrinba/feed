@@ -247,6 +247,41 @@ def prev_season():
             "players": {_jsn(n): {k: v[k] for k in keep if k in v} for n, v in d["players"].items()}}
 
 
+def day_files(out):
+    """Games tab, past days: one small file per NBA day (site/out/days/<date>.json) from our own box scores, so the browser
+    reads finished days from the site instead of asking ESPN again. Today stays live from ESPN."""
+    d = os.path.join(out, "days")
+    os.makedirs(d, exist_ok=True)
+    by = {}
+    for r in _box():
+        by.setdefault(r["date"], []).append(r)
+    sp = os.path.join(RAW, "espn_schedule_cache.json")
+    sched = json.load(open(sp)) if os.path.exists(sp) else {}
+    idx = []
+    for day, rows in sorted(by.items()):
+        games, players = {}, {}
+        for r in rows:
+            g = games.setdefault(r["gid"], {"id": r["gid"], "state": "post", "detail": "Final", "start": "", "teams": [], "home": "", "score": {}})
+            for t in (r["team"], r.get("opp", "")):
+                if t and t not in g["teams"]:
+                    g["teams"].append(t)
+            if not r.get("played"):
+                continue
+            g["score"][r["team"]] = g["score"].get(r["team"], 0) + int(r["pts"])
+            players[_jsn(r["name"])] = {"name": r["name"], "st": bool(r.get("starter")), "team": r["team"], "ej": bool(r.get("ejected")),
+                                        **{c: (round(r[c]) if c == "min" else int(r[c])) for c in STATS}}
+        ha = {e["id"]: e for e in sched.get(day.replace("-", ""), [])}
+        for g in games.values():
+            e = ha.get(g["id"])
+            g["teams"] = [e["away"], e["home"]] if e else g["teams"][:2]     # away first, like ESPN
+            g["home"] = e["home"] if e else ""
+        json.dump({"date": day, "games": list(games.values()), "players": players, "inj": {}}, open(os.path.join(d, f"{day}.json"), "w"), ensure_ascii=False)
+        want = {e["id"] for e in sched.get(day.replace("-", ""), [])}
+        if want and want <= set(games):                       # only a complete day (every scheduled game saved) is served from the site
+            idx.append(day)
+    return idx
+
+
 def roster_check():
     """rosters.json: bir oyuncu hem aktif kadroda hem IL'de olamaz (iki ayrı bilgi: şu anki kadro / IL)."""
     r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
@@ -456,6 +491,7 @@ def main():
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()
+    data["days"] = day_files(os.path.join(HERE, "out"))        # finished NBA days served by the site itself (Games tab)
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = tpl.replace("__DATA__", blob).replace("__LEAGUE__", data["league"])
