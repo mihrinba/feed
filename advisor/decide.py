@@ -285,7 +285,8 @@ def decide(ctx, signals):
     def _priority(r):
         # sezonluk/uzun bir açığın sahibi olan oyuncu (ör. yıldız takım arkadaşı aylarca yok) her zaman radara girsin
         evs = signals.get(r["p"]["key"], [])
-        return any(e.signal == "opportunity" and "long" in e.tags and "ends_before_lineup" not in e.tags for e in evs)
+        return not any("injury" in e.tags for e in evs) and \
+            any(e.signal == "opportunity" and "long" in e.tags and "ends_before_lineup" not in e.tags for e in evs)
     for r in radar:
         r["priority"] = _priority(r)
     radar.sort(key=lambda r: (not r["priority"], -r["score"]))

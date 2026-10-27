@@ -1,7 +1,7 @@
 """Fırsat: takım arkadaşı (önemli oyuncu) sakat → bu oyuncuya dakika açılıyor mu? 'Yıldız yokken' ayrımıyla ölçülür."""
 import datetime as dt
 
-from core import Evidence, NameIndex, avg
+from core import Evidence, NameIndex, avg, value
 
 
 def _is_long(inj, horizon):
@@ -53,7 +53,9 @@ def compute(ctx):
             for c in roster:
                 if c is s or not c["rows"]:
                     continue
-                if not (c["pos"] & s["pos"]) and len(c["pos"]) == 1:
+                # G↔F ve F↔C dakikaları birbirine geçer; sadece G ile C ayrı kabul edilir
+                near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
+                if not any(near[a] & s["pos"] for a in c["pos"]):
                     continue
                 with_ = avg([r for r in c["rows"] if r["date"] not in missed])
                 without = avg([r for r in c["rows"] if r["date"] in missed])
@@ -63,8 +65,19 @@ def compute(ctx):
                         continue
                     up = without["min"] - ref
                     if up >= 4:
+                        sc = 0.7
+                        if long_:
+                            # uzun açık: oyuncuyu YENİ dakikasıyla değerlendir (maç başı çizgisi dakika başına ölçeklenir)
+                            sc = 1.5
+                            ln = c.get("line")
+                            if ln and ln.get("min") and ref >= 15:      # sadece rotasyonun oturmuş oyuncusu için ölçekle
+                                r = without["min"] / ln["min"]
+                                new = {k2: v * r for k2, v in ln.items() if k2 != "gp"}
+                                for k2 in ("fgm", "fga", "ftm", "fta"):
+                                    new[k2] = ln[k2] * r
+                                sc = max(1.5, min(4.0, value(new, ctx.cfg["category_weights"]) - c["val"]))
                         out.setdefault(c["key"], []).append(Evidence(
-                            "opportunity", 1.5 if long_ else 0.7,
+                            "opportunity", round(sc, 2),
                             f"{s['name']} yokken {without['min']:.0f}dk (normalde {ref:.0f}); {s['name']} {dur}",
                             ["opportunity"] + (["long"] if long_ else []) + (["ends_before_lineup"] if ends_now else [])))
     return out

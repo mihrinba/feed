@@ -143,8 +143,10 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         ab = [n for n, c in cnt.items() if c >= max(1, (len(recent) + 1) // 2)]
         import datetime as _dt
         end = ctx.cal.week_range(ctx.cur_week)[1] + _dt.timedelta(days=2)
-        rets = [_ret(ctx, n) for n in ab]
-        if ab and all(r is not None and r <= end for r in rets):
+        known = [(n, _ret(ctx, n)) for n in ab]
+        known = [(n, r) for n, r in known if r is not None]          # sakatlık listesinde olmayan eksikler (takas vb.) sayılmaz
+        ab = [n for n, _ in known]
+        if known and all(r <= end for _, r in known):
             return "ALMA", (f"son maçlardaki dakika artışı {', '.join(ab[:3])} yokluğuna denk geliyor ve hepsinin gelecek hafta "
                             "başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.")
     gp = (fa["season"] or {}).get("gp", 0)
@@ -167,7 +169,8 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
     if margin < d["move_margin"]:
         why_not = "fark küçük" if margin > 0 else f"{worst['name']} hâlâ daha değerli"
         return "ALMA", f"{cmp_txt}; ama genel olarak {why_not} — bırakacağımız en zayıf oyuncu {worst_txt}. Ufuk: {hz} ({hz_txt})."
-    if not gains:                       # genel skor yüksek ama bizim kategorilerde somut kazanç yok
+    strong = {CAT_TR[c] for c in ("pts", "reb", "tpm", "ft", "blk", "fg")}
+    if not set(gains) & strong:         # sadece TO/STL kazancı: bizim güçlü kategorilerimize somut katkı yok
         return "BEKLE", f"{cmp_txt}; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: {hz}."
     if gp >= 2:
         return "AL", f"{cmp_txt}. Ufuk: {hz} ({hz_txt})."
