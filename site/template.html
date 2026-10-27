@@ -2358,6 +2358,9 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .pcd .pmt{display:inline-flex;align-items:center;gap:6px} .pcd .pmt.me::before,.pcd .pmt.op::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--you)} .pcd .pmt.op::before{background:none;box-shadow:inset 0 0 0 1.5px var(--you)}
 .pcd .pmt.fa{font-weight:600;color:var(--muted)}
 @media (min-width:700px){ .pcd .pmeta{padding:2px 20px 14px} }
+/* past / next week: the switch slot keeps its height and says Final / Upcoming, so the score sits where it does on the live week */
+.mwh .psw.ph{position:relative}
+.mwh .psw.ph::after{content:attr(data-st);visibility:visible;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3338,7 +3341,7 @@ function muWide(w, me){
       return {c, a: `<td class="cv ${cl(A)}"><span>${fv(c.key, A.vals[c.key])}</span></td>`, b: `<td class="cv ${cl(B)}"><span>${fv(c.key, B.vals[c.key])}</span></td>`}; });
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>
       <tr${A.team === me ? ' class="me"' : ''}><td class="t">${SN(A.team)}</td>${cat.map(x => x.a).join('')}</tr><tr${B.team === me ? ' class="me"' : ''}><td class="t">${SN(B.team)}</td>${cat.map(x => x.b).join('')}</tr></tbody></table>`;
-    const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>`;   // always there (hidden when not the live week) so the pane never changes height
+    const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
       <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
