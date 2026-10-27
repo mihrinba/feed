@@ -2848,6 +2848,9 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .lgt.pl2 tbody td.pn b{line-height:20px !important;display:block}
   #out .lgt.pl2 tbody td.pn small{line-height:14px !important;margin-top:0 !important}
 }
+/* Today table: no stray tint (the Total row's slot cell kept a grey block) */
+#out .ptb.td tbody tr:not(.tot) td{background:transparent !important}
+#out .ptb tr.tot td,#out .ptb.td tr.tot td{background:color-mix(in srgb,var(--ink) 5%,transparent) !important}
 </style>
 </head>
 <body>
