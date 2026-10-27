@@ -2264,6 +2264,18 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 :root[data-theme="dark"] #out .mwi.on.mine{box-shadow:inset 3px 0 0 var(--ink) !important}
 .pcs2 th,.pcs2 td{width:auto !important} .pcs2 th.gn,.pcs2 td.gn{width:15% !important} .pcs2 td.srk{font:700 12px Inter,sans-serif !important;color:var(--muted)} .pcs2 td.gn{white-space:nowrap}
 @media (max-width:699px){ .pcs2 th:nth-child(2),.pcs2 td:nth-child(2){display:none} }
+/* player card: compact tables on one 13-column grid */
+.pct2{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.pct2 col.c1{width:13%} .pct2 col.c2{width:8.5%} .pct2 col.c3{width:7.5%} .pct2 col.cn{width:7.2%} .pct2 col.c13{width:6.2%}
+.pct2 th{font:800 8.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pct2 td{font:500 13px Oswald,sans-serif;color:var(--ink);text-align:center;height:34px;padding:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);white-space:nowrap;overflow:hidden}
+.pct2 th.l,.pct2 td.l{text-align:left;padding-left:14px} .pct2 td.l{font:700 12px Inter,sans-serif}
+.pct2 td.m{font:600 10.5px Inter,sans-serif;color:var(--muted)} .pct2 td.rk{font:700 11px Inter,sans-serif;color:var(--muted)}
+.pct2 td.h-g2{background:color-mix(in srgb,var(--gs) 30%,var(--card))} .pct2 td.h-g1{background:color-mix(in srgb,var(--gs) 13%,var(--card))}
+.pct2 td.h-r1{background:color-mix(in srgb,var(--ms) 11%,var(--card))} .pct2 td.h-r2{background:color-mix(in srgb,var(--ms) 24%,var(--card))}
+.pct2 .ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-left:4px;vertical-align:1px}
+@media (min-width:700px){ .pct2 td{font-size:14px;height:38px} .pct2 th{font-size:9px} .pct2 th.l,.pct2 td.l{padding-left:20px} }
+@media (max-width:699px){ .pct2 td{font-size:12.5px} .pct2 th.l,.pct2 td.l{padding-left:10px} .pct2 td.l{font-size:11px} .pct2 col.c1{width:12%} .pct2 col.c2{width:7.5%} .pct2 col.c3{width:7%} .pct2 col.cn{width:7.1%} .pct2 col.c13{width:9.6%} .pct2 td.rk{font-size:10px;text-align:right;padding-right:8px} .pct2 th:last-child{text-align:right;padding-right:8px} }
 </style>
 </head>
 <body>
@@ -3003,7 +3015,7 @@ function pcard(name){
   const zf = z => Math.abs(z) < 0.05 ? '0.0' : (z > 0 ? '+' : '') + z.toFixed(1);
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = (D.tx || {})[name];
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const own = owner ? `<span class="pcw${owner === me ? ' me' : owner === opp ? ' op' : ''}"><b>${esc(SN(owner))}</b><small>${CUR ? `W${CUR.week}: ` : ''}${slot ? (slot.pos === 'IL' ? 'IL' : slot.starter ? 'starter · ' + esc(slot.pos) : 'bench') : tx && tx.from ? 'joins W' + tx.from : 'not in lineup'}${il && (!slot || slot.pos !== 'IL') ? ' · now on IL' : ''}</small></span>` : '<span class="pcw fa"><b>Free agent</b></span>';
+  const own = owner ? `<span class="pcw${owner === me ? ' me' : owner === opp ? ' op' : ''}"><b>${esc(SN(owner))}</b></span>` : '<span class="pcw fa"><b>Free agent</b></span>';
   const how = [dp != null ? `<span><small>Draft</small><b>$${dp}</b>${dby && dby !== owner ? `<em>by ${esc(SN(dby))}</em>` : ''}</span>` : `<span><small>Draft</small><b class="mu">–</b></span>`,
     tx ? `<span><small>Waiver</small><b>${dfmt(tx.date)}</b><em>${tx.faab != null ? `$${tx.faab} FAAB` : ''}${tx.from ? ` · plays from W${tx.from}` : ''}${tx.team && tx.team !== owner ? ' · ' + esc(SN(tx.team)) : ''}</em></span>` : ''].join('');
   const kpi = `<div class="pck"><span><small>Rank · per game</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
@@ -3013,21 +3025,24 @@ function pcard(name){
   const avg = `<div class="pctl">${D.cats.map(c => { const gr = R ? grade(R.z[c.key]) : null;
     return `<div class="pct ${gr ? gr[1] : 'n'}"><small>${c.short}</small><b>${pg(c.key)}</b>${gr ? `<em>${gr[0]}</em>` : ''}</div>`; }).join('')}</div>`;
   const sh = (m, a) => `${m}/${a}`;
-  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
-    `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="gop">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
+  const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
+  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th></th></tr></thead><tbody>${[...G].reverse().map(g =>
+    `<tr><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td><td></td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(NBAN[nba] || nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
-    <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game this season <span>grade vs the top ${(((D.norms || {})[LP.week] || {}).season || {}).tot ? D.norms[LP.week].season.tot.n : 168} NBA players</span></div>${avg}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.fgm, fga: t.fga, ftm: t.ftm, fta: t.fta, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba})}<div class="pcl">Game log</div>${log}</div>`;
+    <div class="pco">${own}${how}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.fgm, fga: t.fga, ftm: t.ftm, fta: t.fta, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
+const PCOLS = '<colgroup><col class="c1"><col class="c2"><col class="c3">' + '<col class="cn">'.repeat(9) + '<col class="c13"></colgroup>';
 function prevBlock(name, grade, cur){
-  // per-season averages, one compact row per season (same look as the game log)
+  // per-season averages, one row per season, on the game log's column grid; cells tinted by the grade vs the top 168
   const P = D.prev || {}, q = P.players ? P.players[nm(name)] : null;
   const pc = (m, a) => a ? (m / a).toFixed(2).replace(/^0/, '') : '–', f1 = x => (+x).toFixed(1);
-  const row = (lab, t, g, rk, team) => `<tr><td class="gn">${lab}</td><td class="gop">${esc(team || '')}</td><td>${g}</td><td>${t.min != null ? Math.round(t.min) : '–'}</td><td>${pc(t.fgm, t.fga)}</td><td>${pc(t.ftm, t.fta)}</td><td>${f1(t.tpm)}</td><td class="gb">${f1(t.pts)}</td><td>${f1(t.reb)}</td><td>${f1(t.ast)}</td><td>${f1(t.stl)}</td><td>${f1(t.blk)}</td><td>${f1(t.tov)}</td><td class="srk">${rk ? '#' + rk : '–'}</td></tr>`;
-  const yr = s => String(s || '').replace('-', '–');
-  const rows = (cur ? row(yr(SEASON_ID), cur.t, cur.g, cur.rk, cur.team) : '') + (q ? row(yr(P.season), q, q.g, q.rank, q.team) : '');
+  const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
+  const cell = (z, v) => `<td class="${z == null ? '' : 'h-' + grade(z)[1]}">${v}</td>`;
+  const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr><td class="l">${lab}</td><td>${g}</td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}<td class="rk">${rk ? '#' + rk : '–'}</td></tr>`; };
+  const rows = (cur ? row(yy(SEASON_ID), cur.t, cur.g, cur.rk, cur.z) : '') + (q ? row(yy(P.season), q, q.g, q.rank, q.z) : '');
   if (!rows) return '';
-  return `<div class="pcl">Seasons <span>per game · rank per game</span></div><table class="gbx pcg pcs2"><thead><tr><th class="gn">Season</th><th>Team</th><th>GP</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th>Rank</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<div class="pcl">Per game <span>colour = grade vs the top ${P.pool || 168} NBA players</span></div><table class="pct2">${PCOLS}<thead><tr><th class="l">Season</th><th>GP</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th><th>Rank</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function openCard(name){ $('#help').innerHTML = pcard(name); $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
