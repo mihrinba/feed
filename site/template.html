@@ -1689,7 +1689,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* haram board on phones: slightly narrower squares so long team names and W–L fit */
 @media (max-width:699px){ .hero .opp{grid-template-columns:minmax(0,1fr) repeat(9,14px) 30px !important;column-gap:2px !important} .hero .opp .c{width:14px !important;height:16px !important} .hero .opp.oh .k{font-size:7px !important;letter-spacing:-.02em !important} }
 /* standings on phones: a touch shorter so all 14 fit without scrolling */
-@media (max-width:699px){ #out > .card.stand tbody td{height:clamp(25px, calc((100dvh - 352px) / 14), 30px) !important;max-height:none;line-height:1 !important} #out > .card.stand td.pt2{font-size:18px !important} #out > .card.stand tbody tr{height:auto !important} .stand .tbar{padding-top:6px !important;padding-bottom:0 !important} .stand table thead th{height:34px !important} }
+@media (max-width:699px){ #out > .card.stand tbody td{height:clamp(25px, calc((100svh - 352px) / 14), 30px) !important;max-height:none;line-height:1 !important} #out > .card.stand td.pt2{font-size:18px !important} #out > .card.stand tbody tr{height:auto !important} .stand .tbar{padding-top:6px !important;padding-bottom:0 !important} .stand table thead th{height:34px !important} }
 /* players: one compact toolbar row (switches + search), bigger rows on phones */
 .plc .pq{order:4 !important;flex:0 1 200px !important;padding-left:28px !important;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 9px 50%/13px !important;} .plc .tbar .pnote{order:5}
 .plc .pq{height:30px !important;font-size:13px !important}
@@ -1714,7 +1714,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 }
 /* phones: Standings and Team Stats share one row height (fills the screen down to the tab bar) and one team-name style */
 @media (max-width:699px){
-  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100dvh - 222px) / 14), 48px) !important;max-height:none !important}
+  #out > .card.stand tbody td,#out .lgt.heat:not(.pl2) tbody td{height:clamp(28px, calc((100svh - 222px) / 14), 48px) !important;max-height:none !important}
   #out > .card.stand tbody tr,#out .lgt.heat:not(.pl2) tbody tr{height:auto !important}
   #out > .card.stand tbody td.t,#out .lgt.heat:not(.pl2) tbody td.t{font:700 14.5px Inter,sans-serif !important}
 }
@@ -1990,7 +1990,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   #out .hero .opp.oh .k{width:19px}
   #out .card.hero .bars .t{height:50px !important}
 }
-@media (max-width:699px){ #out .hero .opp:not(.oh){height:clamp(20px, calc((100dvh - 462px) / 13), 27px) !important} #out .card.hero .bars .t{height:clamp(40px, calc(100dvh - 700px), 50px) !important} }
+@media (max-width:699px){ #out .hero .opp:not(.oh){height:clamp(20px, calc((100svh - 462px) / 13), 27px) !important} #out .card.hero .bars .t{height:clamp(40px, calc(100svh - 700px), 50px) !important} }
 /* lineup alerts in the matchup list */
 .al{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;font:800 9px/1.35 Inter,sans-serif !important;letter-spacing:.04em;vertical-align:1px;white-space:nowrap}
 .al-e{background:var(--m);color:#fff !important}
