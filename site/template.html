@@ -2457,6 +2457,21 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 @media (hover:hover){ .mvs [data-pc]:hover{text-decoration:underline;text-underline-offset:2px} }
 @media (min-width:700px){ .mvs .mvr{grid-template-columns:200px 1fr;padding:10px 20px} .mvs .mvh,.mvs .mvx,.mvs .mvn{padding-left:20px} }
 @media (min-width:1080px){ .mvs .mvb{columns:2;column-gap:0} .mvs .mvd{break-inside:avoid} .mvs .mvb .mvd:nth-child(n){border-right:1px solid color-mix(in srgb,var(--line) 60%,transparent)} }
+/* team sheet */
+[data-tm]{cursor:pointer} @media (hover:hover){ [data-tm]:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px} }
+.tcd .pband{min-height:0} .tcd .pband .pch{padding-bottom:16px}
+.tcd .tcp{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;padding:2px 16px 6px}
+.tcd .tcp>div{display:flex;flex-direction:column;align-items:center;padding:6px 0 7px;border-radius:8px;background:var(--soft)}
+.tcd .tcp small{font:800 8.5px Inter,sans-serif;letter-spacing:.05em;color:var(--muted)} .tcd .tcp b{font:600 18px/1.1 Oswald,sans-serif;color:var(--ink);margin-top:2px}
+.tcd .tcp .g2{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 40%),var(--card))} .tcd .tcp .g1{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 18%),var(--card))}
+.tcd .tcp .r2{background:color-mix(in srgb,var(--hr) calc(var(--hk) * 36%),var(--card))} .tcd .tcp .r1{background:color-mix(in srgb,var(--hr) calc(var(--hk) * 16%),var(--card))}
+.tcd .trs td.l b{font:600 13px Inter,sans-serif;color:var(--ink)} .tcd .trs td.l small{display:inline;margin-left:6px;font:600 10px Inter,sans-serif;color:var(--muted)}
+.tcd .trs td.m{font:600 11px Inter,sans-serif} .tcd .trs td.rkc{font:600 13px Oswald,sans-serif;color:var(--muted)}
+.tcd .trs tr.til td{opacity:.6} .tcd .tilt{font:800 9px Inter,sans-serif;font-style:normal;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.tcd .tmv{padding:0 16px 8px} .tcd .tmv>div{display:flex;align-items:baseline;gap:8px;font:500 13px/1.9 Inter,sans-serif}
+.tcd .tmv span{width:48px;font:600 11px Inter,sans-serif;color:var(--muted)} .tcd .tmv i{font-style:normal;font-weight:800;width:10px} .tcd .tmv i.ad{color:var(--g)} .tcd .tmv i.dr{color:var(--m)}
+.tcd .tmv b{font-weight:600;cursor:pointer} .tcd .tmv em{font:700 11.5px Inter,sans-serif;font-style:normal;background:var(--soft);border-radius:5px;padding:0 6px}
+@media (min-width:700px){ .tcd .tcp{padding:2px 20px 6px;gap:6px} .tcd .tmv{padding:0 20px 8px} }
 </style>
 </head>
 <body>
@@ -3276,6 +3291,28 @@ function prevBlock(name, grade, cur){
   if (!rows) return '';
   return `<div class="pcl">Per game <span>colour = grade vs the top ${P.pool || 168} NBA players</span></div><table class="pct2">${PCOLS_()}<thead><tr><th class="l">Season</th><th>GP</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
+function teamCard(team){
+  // team sheet: record, category profile (rank 1–14 per category), current roster by per-game rank, recent moves
+  const me = sel.value, opp = oppIn(CUR, me), LP = LASTP(), SR = ((D.season || {}).rows || []).find(r => r.team === team);
+  const pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt);
+  const rk = n => { const i = pool.findIndex(r => r.name === n); return i >= 0 ? i + 1 : 999; };
+  const NS = D.nsched || {}, today = nbaDay(), left = nba => !CUR || !nba ? 0 : Object.keys(NS).filter(d => d >= today && d <= CUR.end && (NS[d] || []).some(g => g.includes(nba))).length;
+  const ros = (D.rosters[team] || []).map(p => ({...p, nba: (D.nbaTeam || {})[p.name] || p.nba || (D.fa || {})[p.name] || '', rk: rk(p.name)})).sort((a, b) => (a.il ? 1 : 0) - (b.il ? 1 : 0) || a.rk - b.rk);
+  const N = ((D.season || {}).rows || []).length || 14, rc = r => r <= 3 ? 'g2' : r <= 5 ? 'g1' : r > N - 3 ? 'r2' : r > N - 5 ? 'r1' : 'n';
+  const prof = SR && SR.ranks ? `<div class="pcl">Category rank <span>completed weeks, 1 = best of ${N}</span></div><div class="tcp">${D.cats.map(c => `<div class="${rc(SR.ranks[c.key])}"><small>${c.short}</small><b>${SR.ranks[c.key]}</b></div>`).join('')}</div>` : '';
+  const yel = D.yelig || {};
+  const rows = ros.map(p => `<tr data-pc="${esc(p.name)}"${p.il ? ' class="til"' : ''}><td class="l"><b>${esc(p.name)}</b>${(D.inj || {})[p.name] ? `<i class="itag">${esc(D.inj[p.name])}</i>` : ''}<small>${esc(yel[p.name] || (D.ppos || {})[p.name] || '')}</small></td><td class="m">${tdot(p.nba)}${esc(p.nba)}</td><td>${p.il ? '<i class="tilt">IL</i>' : CUR ? left(p.nba) : '–'}</td><td class="rkc">${p.rk < 999 ? '#' + p.rk : '–'}</td></tr>`).join('');
+  const mv = (D.moves || []).filter(m => m.team === team && (m.type === 'add' || m.type === 'drop')).slice(-8).reverse();
+  const dl = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const mvs = mv.length ? `<div class="pcl">Recent moves</div><div class="tmv">${mv.map(m => `<div><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b data-pc="${esc(m.player)}">${esc(m.player)}</b>${m.faab != null && m.type === 'add' ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}</div>` : '';
+  const tag = team === me ? 'Your team' : team === opp ? 'This week’s opponent' : 'Team';
+  const ST = played(LP) ? (standAt(LP, false, false) || []).find(x => x.team === team) : null, pos = ST ? ST.rank : 0;     // same numbers as Standings
+  const hd = ST ? (Math.abs(ST.pdiff) < 0.05 ? '0.0' : (ST.pdiff > 0 ? '+' : '') + n1(ST.pdiff)) : '';
+  return `<div class="pcd tcd"><div class="pband" style="--tc:#22324f"><div class="pch"><span class="pmt">${tag}</span><b>${esc(SN(team))}</b><span>${ST ? `${Number.isInteger(ST.pts) ? ST.pts : n1(ST.pts)} pts · haram ${hd}` : ''}</span>${pos ? `<div class="prk"><b>#${pos}</b><span>In the<br>standings</span></div>` : ''}</div></div>
+    ${prof}<div class="pcl">Roster <span>per-game rank · games left this week</span></div><table class="pct2 trs"><colgroup><col style="width:52%"><col style="width:18%"><col style="width:14%"><col style="width:16%"></colgroup><thead><tr><th class="l">Player</th><th>NBA</th><th>Left</th><th>Rank</th></tr></thead><tbody>${rows}</tbody></table>${mvs}</div>`;
+}
+function openTeam(t){ $('#help').innerHTML = teamCard(t); $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0;
+  document.querySelectorAll('#help [data-pc]').forEach(el => el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc); }); }
 function openCard(name){ $('#help').innerHTML = pcard(name);
   const gb = $('#help [data-glm]'); if (gb) gb.onclick = () => { gb.closest('.pcd').classList.add('glall'); gb.remove(); }; $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
@@ -3459,7 +3496,7 @@ function muWide(w, me){
       <tr${A.team === me ? ' class="me"' : ''}><td class="t">${SN(A.team)}</td>${cat.map(x => x.a).join('')}</tr><tr${B.team === me ? ' class="me"' : ''}><td class="t">${SN(B.team)}</td>${cat.map(x => x.b).join('')}</tr></tbody></table>`;
     const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
-      <div class="mwh"><div class="tA"><b>${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b>${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
+      <div class="mwh"><div class="tA"><b data-tm="${esc(A.team)}">${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b data-tm="${esc(B.team)}">${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
       <div class="mwr"><div class="mwt"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div></div>`; }
   return `<div class="mw"><div class="card mwl">${list}</div><div class="card mwp">${pane}</div></div>`;
 }
@@ -3568,7 +3605,7 @@ function movesView(me){
     : `<div class="mv il"><i>${m.type === 'il' ? 'IL' : 'IL↩'}</i>${pl(m.player)}</div>`;
   const body = days.map(d => { const ms = M.filter(m => m.date === d), ts = [...new Set(ms.map(m => m.team))];
     return `<div class="mvd"><div class="mvh">${dl(d)}</div>${ts.map(t => { const x = ms.filter(m => m.team === t).sort((a, b) => (a.type !== 'add') - (b.type !== 'add'));
-      return `<div class="mvr${t === me ? ' me' : t === opp ? ' op' : ''}"><div class="mvt">${esc(SN(t))}${x[0].time ? `<small>${esc(x[0].time)}</small>` : ''}</div><div class="mvl">${x.map(one).join('')}</div></div>`; }).join('')}</div>`; }).join('');
+      return `<div class="mvr${t === me ? ' me' : t === opp ? ' op' : ''}"><div class="mvt"><span data-tm="${esc(t)}">${esc(SN(t))}</span>${x[0].time ? `<small>${esc(x[0].time)}</small>` : ''}</div><div class="mvl">${x.map(one).join('')}</div></div>`; }).join('')}</div>`; }).join('');
   const spent = {}; M.forEach(m => { if (m.type === 'add' && m.faab) spent[m.team] = (spent[m.team] || 0) + m.faab; });
   const top = M.filter(m => m.type === 'add' && m.faab).sort((a, b) => b.faab - a.faab).slice(0, 3);
   return `<div class="card lg mvs"><div class="chd2">${SEGH}</div><div class="mvx">${top.length ? `<span>Top bids</span>${top.map(m => `<b data-pc="${esc(m.player)}">${esc(pshort(m.player))} <em>$${m.faab}</em></b>`).join('')}` : ''}</div><div class="mvb">${body}</div>
@@ -3592,7 +3629,7 @@ function tableView(w, me){
     .map(s => { const d = s.pdiff;
       const mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
       const wkT = `${s.wcW}–${s.wcL}`, wkc = s.wkres === 'W' ? ' up' : s.wkres === 'L' ? ' dn' : '';
-      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td>
+      return `<tr class="${s.team===me?'me':''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && sortK === 'pts' && sortD < 0 && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rank}</td><td class="t" title="${esc(s.team)}"><span data-tm="${esc(s.team)}">${SN(s.team)}</span>${mv}</td>
         <td class="pt2">${f1(s.pts)}</td>${w !== W[0] ? `<td class="bsc">${f1(s.base)}</td>` : ''}<td class="wkc${wkc}">${wkT}</td><td class="${d>0.2?'up':d<-0.2?'dn':''}">${Math.abs(d) < 0.05 ? '0.0' : (d>0?'+':'') + n1(d)}</td>${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1(val(s, k))}</td>`).join('')}</tr>`; }).join('');
   const th = (k, l, cl = '') => `<th class="so${sortK===k?' on':''} ${cl}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
   return `<div class="card stand${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div><table>${wide ? `<colgroup><col style="width:3.5%"><col style="width:14%">${cols.map(() => `<col style="width:${26 / cols.length}%">`).join('')}${ck.map(() => `<col style="width:${56.5 / ck.length}%">`).join('')}</colgroup>` : ''}<thead>${wide ? `<tr class="sgh"><th colspan="${2 + cols.length}"></th><th colspan="${ck.length}" class="cp0">Season points per category</th></tr>` : ''}<tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th>${cols.map(([k,l]) => th(k,l)).join('')}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => th('c_' + c.key, c.short, 'cpt' + (i ? '' : ' cp0'))).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -3778,6 +3815,7 @@ function bind(){ fitNames(); fitAll(); hTip();
   // phones, Games: a tap in the open box score closes the game, except on a player's name (that opens his card)
   const gClose = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
+  document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
     if (!WIDE.matches && tab === 'games' && el.closest('.gm.on') && !e.target.closest('td.gn')) return gClose();
     openCard(el.dataset.pc); });
