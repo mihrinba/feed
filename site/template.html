@@ -3676,8 +3676,11 @@ function movesView(me){
   // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids
   const M = (D.moves || []).filter(m => m.type === 'add' || m.type === 'drop');
   if (!M.length) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No moves logged yet.</div></div>`;
-  const key = m => m.date + '|' + (m.time || '') + '|' + m.team, groups = [];
-  M.forEach(m => { let g = groups.find(x => x.k === key(m)); if (!g) groups.push(g = {k: key(m), date: m.date, time: m.time, team: m.team, ms: []}); g.ms.push(m); });
+  // like Yahoo: one transaction = one add and/or one drop (adds paired with drops in logged order)
+  const key = m => m.date + '|' + (m.time || '') + '|' + m.team, bucket = {}, groups = [];
+  M.forEach(m => (bucket[key(m)] = bucket[key(m)] || []).push(m));
+  Object.values(bucket).forEach(ms => { const ad = ms.filter(m => m.type === 'add'), dr = ms.filter(m => m.type === 'drop'), n = Math.max(ad.length, dr.length);
+    for (let i = 0; i < n; i++) groups.push({date: ms[0].date, time: ms[0].time, team: ms[0].team, ms: [ad[i], dr[i]].filter(Boolean)}); });
   groups.sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
   const dl = g => new Date(g.date + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}) + (g.time ? ', ' + g.time : '');
   const pos = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
@@ -3687,7 +3690,7 @@ function movesView(me){
     const typ = ad.length && dr.length ? 'Add / Drop' : ad.length ? 'Add' : 'Drop';
     const line = m => `<div class="mvl ${m.type === 'add' ? 'ad' : 'dr'}"><i>${m.type === 'add' ? '+' : '−'}</i><b data-pc="${esc(m.player)}">${esc(ini(m.player))}</b><small>${esc(pos(m.player))}</small>${m.type === 'add' ? `<em class="${m.faab ? '' : 'z'}">${m.faab != null ? '$' + m.faab : '–'}</em>` : '<em></em>'}</div>`;
     const bids = ad.filter(m => (m.bids || []).length).map(m => `${esc(ini(m.player))}: ${m.bids.map(x => `${esc(SN(x.team))} <b>$${x.faab}</b>`).join(' · ')}`);
-    return `<div class="mvg"><div class="mvh"><span>${typ}</span><span>${dl(g)}</span></div><div class="mvc${g.team === me ? ' me' : g.team === opp ? ' op' : ''}"${ad.length ? ' data-mvx' : ''}><div class="mvt">${esc(SN(g.team))}</div><div class="mvls">${[...ad, ...dr].map(line).join('')}</div>${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div></div>`; }).join('');
+    return `<div class="mvg"><div class="mvh"><span>${typ}</span><span>${dl(g)}</span></div><div class="mvc"${ad.length ? ' data-mvx' : ''}><div class="mvt">${esc(SN(g.team))}</div><div class="mvls">${[...ad, ...dr].map(line).join('')}</div>${ad.length ? `<div class="mvb">${bids.length ? 'Other bids — ' + bids.join('<br>') : 'No other bids recorded'}</div>` : ''}</div></div>`; }).join('');
   return `<div class="card lg mvs mv3"><div class="chd2">${SEGH}</div><div class="mvw">${body}</div></div>`;
 }
 function teamsView(me){
