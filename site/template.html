@@ -2409,6 +2409,9 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .pcd .pband .pch .pmt small{color:#666}
 .pcd .pband .pch .pmeta span{display:inline;font:500 12px Inter,sans-serif;color:rgba(255,255,255,.78);letter-spacing:0}
 .pcd .pband .pch .pmeta b{display:inline;font:700 12px Inter,sans-serif;color:#fff;text-transform:none;letter-spacing:0;padding:0}
+.pcd .glx{display:none} .pcd.glall .glx{display:table-row}
+.pcd .glm{display:block;margin:8px auto 0;border:0;background:var(--soft);color:var(--ink);font:700 11.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+.pcd .pband .pch>b .pinj{display:inline-block;vertical-align:middle;margin-left:8px;transform:translateY(-2px);font:800 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#c8102e;background:#fff;border-radius:4px;padding:3px 6px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3159,6 +3162,8 @@ const HSOK = window.HSOK = new Set(), HSPRE = new Set();
 const preHS = n => { const u = HSU(n); if (!u || HSPRE.has(u)) return; HSPRE.add(u); const i = new Image(); i.onload = () => HSOK.add(i.src); i.src = u; };   // warm the browser cache before the card opens
 const LUM = h => { const v = parseInt(h.slice(1), 16); return (.299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255)) / 255; };
 const HEAD = '<svg viewBox="0 0 96 70" aria-hidden="true"><circle cx="48" cy="27" r="14"/><path d="M18 70c2-15 15-24 30-24s28 9 30 24z"/></svg>';   // placeholder head when there is no photo
+const GL5 = 5;   // game log: last five games, the rest behind a button
+const INJW = {O: 'Out', DTD: 'Day-to-day', Q: 'Questionable', D: 'Doubtful', SUSP: 'Suspended'};   // ESPN status, spelled out on the card
 function pcard(name){
   const me = sel.value, LP = LASTP(), opp = oppIn(CUR, me);
   let owner = '', il = false;
@@ -3194,12 +3199,12 @@ function pcard(name){
   const P3 = (m, a) => !a ? '–' : m >= a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '');
   const sh = (m, a) => `<span class="pq2">${m}/${a}</span><span class="pq3">${P3(m, a)}</span>`;        // phones: 7/12 · wide: .583 (makes / attempts in their own columns)
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
-  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
-    `<tr><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
+  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map((g, i) =>
+    `<tr${i >= GL5 ? ' class="glx"' : ''}><td class="l">${dsh(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>${G.length > GL5 ? `<button class="glm" data-glm>All ${G.length} games</button>` : ''}`;
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch">${own}<b>${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span><div class="pmeta">${how}</div></div>${ph}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch">${own}<b>${esc(name)}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="pmeta">${how}</div></div>${ph}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
@@ -3217,7 +3222,8 @@ function prevBlock(name, grade, cur){
   if (!rows) return '';
   return `<div class="pcl">Per game <span>colour = grade vs the top ${P.pool || 168} NBA players</span></div><table class="pct2">${PCOLS_()}<thead><tr><th class="l">Season</th><th>GP</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
-function openCard(name){ $('#help').innerHTML = pcard(name); $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
+function openCard(name){ $('#help').innerHTML = pcard(name);
+  const gb = $('#help [data-glm]'); if (gb) gb.onclick = () => { gb.closest('.pcd').classList.add('glall'); gb.remove(); }; $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
 
 // ---- Upcoming weeks (schedule.json): matchups and games per player, current rosters in the latest lineup slots ----
