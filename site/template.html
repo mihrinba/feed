@@ -2780,6 +2780,14 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 #out .mi.open .cmp .cr>i{font-size:13px !important}
 #out .mi.open .cmp .cr .tug{width:72px !important}
 }
+/* open matchup: full-width tinted band, same level as siblings (no inset card) */
+#out .ml .mi.open{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:var(--soft) !important}
+#out .ml .mi.open.mine{box-shadow:inset 3px 0 0 var(--you,var(--acc)) !important}
+#out .ml .mi:has(+ .mi.open){border-bottom:1px solid var(--line) !important}
+#out .ml .mi.open{border-bottom:1px solid var(--line) !important}
+#out .ml .mi.open:last-child{border-bottom:0 !important}
+#out .ml .mi.open .mh{border-bottom:0 !important}
+#out .mi.open .cmp .cr:nth-child(odd){background:color-mix(in srgb,var(--ink) 5%,transparent)}
 </style>
 </head>
 <body>
