@@ -2894,6 +2894,14 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* grab handle on the phone bottom sheet */
 @media (max-width:699px){ .sheet .box{position:relative} .sheet .box::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent);z-index:3}
   .sheet.pcs .box::before{background:rgba(255,255,255,.55)} }
+/* team page side card: budget stacked on the left, waiver moves on the right */
+.tps{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:0;align-items:start}
+.tps>.tpbud{grid-column:1;grid-row:1 / span 2;display:flex !important;flex-direction:column;gap:14px;padding:14px 16px 14px !important;border-right:1px solid var(--line);align-self:stretch;min-width:96px}
+.tps>.tpbud>div+div{border-left:0 !important;padding-left:0 !important}
+.tps>.tpk{grid-column:2;grid-row:1;padding-left:16px !important}
+.tps>.tpm{grid-column:2;grid-row:2;padding-left:16px !important;padding-right:14px !important}
+.tps .tpm>div{min-width:0} .tps .tpm b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tps .tpm span{width:42px;flex:none}
 </style>
 </head>
 <body>
