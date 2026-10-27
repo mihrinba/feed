@@ -4037,7 +4037,7 @@ function bind(){ fitNames(); fitAll(); hTip();
   if (!WIDE.matches && tab === 'games') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { e.stopPropagation(); gClose(); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
     if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = t; paint(); });
-  document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.closest('.lsub') && b.querySelector('.tst')) return; lgV = b.dataset.lv; if (['week','season','pts'].includes(lgV)) st.set('lgs', lgV); st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
+  document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.closest('.lsub') && b.getAttribute('aria-pressed') === 'true') return; lgV = b.dataset.lv; if (['week','season','pts'].includes(lgV)) st.set('lgs', lgV); st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); render(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });
   document.querySelectorAll('tr[data-ho]').forEach(r => r.onclick = () => { const t = r.dataset.ho; hOpen = hOpen === t ? '' : t; paint(); });
