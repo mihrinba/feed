@@ -2921,14 +2921,14 @@ function gamesView(me){
   const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${ma(l.fgm, l.fga)}</td><td>${ma(l.ftm, l.fta)}</td><td>${l.tpm}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
   const injT = (n, k) => { const x = (T.inj || {})[k || nm(n)] || (D.inj || {})[n]; return x ? `<i class="itag">${esc(x)}</i>` : ''; };   // ESPN's game-day injury report, else the pipeline's status
   const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5};
+  const SP = D.spos || {}, sPos = (k, l) => ((SP.by || {})[gDay] || {})[k] || (SP.last || {})[k] || (SP.depth || {})[k] || l.pos || 'ST';   // NBA.com's position that day if we have it, else ESPN's depth chart (PG/SG/SF/PF/C), else ESPN's G/F/C
   const tbox = (g, tm) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
       return {n, k, o, l, st: start[n]}; })
-      .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[a.l.pos] ?? 9) - (PR[b.l.pos] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
+      .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[sPos(a.k, a.l)] ?? 9) - (PR[sPos(b.k, b.l)] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
     if (!ps.length) return `<div class="gmempty">${g.state === 'pre' ? 'Not started yet.' : 'No box score yet.'}</div>`;
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
-    const SP = D.spos || {}, sPos = (k, l) => ((SP.by || {})[gDay] || {})[k] || (SP.last || {})[k] || (SP.depth || {})[k] || l.pos || 'ST';   // NBA.com's real position that day, else his last start, else ESPN's G/F/C
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
       `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
   const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
