@@ -2834,6 +2834,20 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 #out .card.ml.mlo{background:var(--card) !important;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent) !important;box-shadow:0 4px 16px rgba(20,22,28,.08) !important}
 #out .card.mlo .mi.open{background:transparent !important;border:0 !important}
 #out .card.mlo .mi.open.mine{box-shadow:inset 3px 0 0 var(--you,var(--acc)) !important}
+/* Players, phone: roomier two-row top bar — title + filter, then a full-width search */
+@media (max-width:699px){
+  #out > .card.ptop{height:auto !important;display:block !important}
+  #out .ptop .tbar{width:100%;box-sizing:border-box;display:grid !important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t f" "q q";align-items:center;gap:10px 12px;padding:12px 14px 12px !important;height:auto !important}
+  #out .ptop .pttl{grid-area:t;display:flex !important;align-items:baseline;gap:7px;margin:0 !important;white-space:nowrap}
+  #out .ptop .pttl small{display:inline !important;margin:0 !important}
+  #out .ptop .psm{grid-area:f;justify-self:end;margin:0 !important}
+  #out .ptop .pq{grid-area:q;display:block !important;width:100% !important;max-width:none !important;margin:0 !important;height:38px;opacity:1 !important;position:static !important}
+  #out .ptop .psb{display:none !important}
+  /* rank · name · stats on one line; GP · team under the name */
+  #out .lgt.pl2 tbody td{vertical-align:top !important;padding-top:8px !important;padding-bottom:7px !important;line-height:20px !important}
+  #out .lgt.pl2 tbody td.pn b{line-height:20px !important;display:block}
+  #out .lgt.pl2 tbody td.pn small{line-height:14px !important;margin-top:0 !important}
+}
 </style>
 </head>
 <body>
