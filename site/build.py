@@ -54,7 +54,8 @@ def rosters():
     p = os.path.join(ROOT, "data", "nba", "raw", "espn_rosters.json")
     nba = json.load(open(p)) if os.path.exists(p) else {}
     il = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json"))).get("il") or {}
-    return {t: [{"name": n, "nba": (nba.get(n) or {}).get("team", "")} for n in pl + list(il.get(t, []))] for t, pl in ros.items()}
+    return {t: [{"name": n, "nba": (nba.get(n) or {}).get("team", "")} for n in pl]
+               + [{"name": n, "nba": (nba.get(n) or {}).get("team", ""), "il": True} for n in il.get(t, [])] for t, pl in ros.items()}
 
 
 STATS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")
@@ -162,12 +163,25 @@ def draft_prices():
 
 
 def transactions():
-    """Waiver / FA alımları: oyuncu → son alımı {team, date, faab}. data/league/transactions.json (şimdilik elle)."""
+    """Kadro hareketleri (data/league/transactions.json → moves; eski 'adds' da okunur): oyuncu → son alımı
+    {team, date, faab, from_week}. Site: oyuncu kartı ve 'Waiver' satırı (gelecek haftadan geçerli)."""
     p = os.path.join(ROOT, "data", "league", "transactions.json")
+    d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    mv = list(d.get("moves") or []) + [{**a, "type": "add"} for a in (d.get("adds") or [])]
     out = {}
-    for a in sorted((json.load(open(p, encoding="utf-8")).get("adds") or []) if os.path.exists(p) else [], key=lambda a: a.get("date", "")):
-        out[a["player"]] = {"team": a.get("team", ""), "date": a.get("date", ""), "faab": a.get("faab")}
+    for a in sorted(mv, key=lambda a: a.get("date", "")):
+        if a.get("type") == "add":
+            out[a["player"]] = {"team": a.get("team", ""), "date": a.get("date", ""), "faab": a.get("faab"), "from": a.get("from_week")}
     return out
+
+
+def roster_check():
+    """rosters.json: bir oyuncu hem aktif kadroda hem IL'de olamaz (iki ayrı bilgi: şu anki kadro / IL)."""
+    r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    bad = [(t, n) for t, pl in (r.get("il") or {}).items() for n in pl if n in r["teams"].get(t, [])]
+    if bad:
+        raise SystemExit(f"rosters.json: hem kadroda hem IL'de: {bad}")
+
 
 def upcoming_weeks(weeks):
     """Weeks after the last week file, from data/league/schedule.json: matchups, games per NBA team, and the current
@@ -326,7 +340,7 @@ def demo_live():
                       "teams": teams, "score": {t: int(sum(r["pts"] for r in g if r["team"] == t)) for t in teams}}
         for r in g:
             k = 0.7 if st == "in" else 0 if st == "pre" else 1
-            players[r["name"]] = {"team": r["team"], "gid": gid, "played": r["played"] and st != "pre",
+            players[r["name"]] = {"team": r["team"], "gid": gid, "st": bool(r.get("starter")), "played": r["played"] and st != "pre",
                                   "line": {c: round(r[c] * k) for c in ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")}}
     return {"date": last, "games": list(games.values()), "players": players}
 
@@ -360,7 +374,7 @@ def main():
         "inj": injury_status(weeks),
         "pnames": player_names(weeks),
         "draft": draft_prices(),
-        "tx": transactions(),
+        "tx": (roster_check(), transactions())[1],
         "upcoming": upcoming_weeks(weeks),
         "norms": league_norms(weeks),
     }

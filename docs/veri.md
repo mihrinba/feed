@@ -60,3 +60,10 @@ Liste dışındaki 12 harften uzun adlar baş harflerle kısalır (`site/build.p
 Oyuncu adlarının tek kaynağı: tam ad, orta ad (`S. Gilgeous-Alexander`), kısa ad (`SGA`), draft anındaki NBA takımı, pozisyon, draft rank'i. 2026 draft tablosunun OYUNCULAR sekmesinden alındı. Site kadrodaki oyuncuları `core.norm` ile eşleyip `pnames` olarak gömer; orta ad 14 harfi geçerse kısa adı gösterir. Havuzda olmayan (sonradan eklenen) oyuncuyu site kendisi kısaltır — gerekirse buraya satır ekle.
 
 Draft board şimdilik adları hâlâ Excel'in FEED sekmesinden okuyor. Board GitHub'dan beslenecek olursa bu dosyayı okumalı (önce adlar burada güncellenir, Excel'e buradan aktarılır).
+
+## Kadro: üç ayrı bilgi (karıştırma)
+1. **Haftanın kilitli lineup'ı** — `data/league/sources/<kaynak>/weeks/WN.json → lineups`. Pazartesi ilk maçta kilitlenir; o haftanın skoru sadece bundan (ilk 10) hesaplanır. Kilitten sonra IL'e atılan oyuncu bu hafta sayılmaya devam eder.
+2. **Şu anki kadro** — `data/league/rosters.json`: `teams` (aktif + yedek) ve `il`. Bir oyuncu ikisinde birden olamaz (build kontrol eder). Hafta içi alınan oyuncu buraya hemen girer ama ancak gelecek Pazartesi lineup'a girebilir.
+3. **Hareket günlüğü** — `data/league/transactions.json → moves`: `{date, team, type: add|drop|il|il_off, player, faab, from_week}`. Site: oyuncu kartında "Waiver 27 Oct · $5 · plays from W3", Matchups'taki Waiver satırında "+ McCain from W3".
+
+Transfer ekranı gelince: rosters.json'ı güncelle (+ `updated`), transactions.json'a hareketi ekle, kilitli hafta dosyasına dokunma.

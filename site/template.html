@@ -2122,7 +2122,7 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .pcz td{text-align:center;height:38px;font:600 15px Oswald,sans-serif;color:var(--ink);border-top:1px solid var(--line)}
 .pcz tr.zr td{height:24px;font:600 11px Inter,sans-serif;color:var(--muted)}
 .pcd .pcg td{height:36px;font-size:12.5px} .pcd .pcg .gn{width:15%;padding-left:16px;font:600 12px Inter,sans-serif;white-space:nowrap} .pcd .pcg td.go{width:10%}
-.pcd .pcg th:nth-child(10),.pcd .pcg th:nth-child(11),.pcd .pcg td:nth-child(10),.pcd .pcg td:nth-child(11){width:11%}
+.pcd .pcg th:nth-child(4),.pcd .pcg th:nth-child(5),.pcd .pcg td:nth-child(4),.pcd .pcg td:nth-child(5){width:11%}
 .pcd .pcg .ld{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-left:4px;vertical-align:1px}
 .pcd .pce{padding:12px 16px;color:var(--muted)}
 /* ---- round 9 ---- */
@@ -2142,7 +2142,17 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .gw1{display:flex !important;gap:6px;justify-content:center} .gw1 .gtag{margin:0 !important}
 .plc .pgl{flex:0 0 auto;order:0;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 2px;white-space:nowrap}
 .plc.ptop .tbar{justify-content:flex-start}
+.fw{font:600 10px Inter,sans-serif;color:var(--muted)}
 @media (min-width:1080px){ .gwide .gms .gt.sel{border-bottom-color:transparent} }
+/* ---- Games: team tabs over the box score ---- */
+.gtabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gtabs button{flex:1 1 0;height:46px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-bottom:2.5px solid transparent;margin-bottom:-1px;color:var(--muted);font:inherit}
+.gtabs button b{font:700 15px Oswald,sans-serif;letter-spacing:.03em} .gtabs button span{font:600 10px Inter,sans-serif;letter-spacing:.02em}
+.gtabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+.gtabs + .gbx th{border-top:0}
+.gbx td.gn b{display:flex !important;align-items:center;gap:4px} .gbx td.gn b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0} .gbx td.gn b .itag{flex:0 0 auto}
+.gbx td.mn{color:var(--muted)}
+.gbx tr.bstart td{border-top:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 </style>
 </head>
 <body>
@@ -2312,11 +2322,11 @@ const LV = {today: null, extra: {}, at: null, err: '', timer: null};
 const sumCache = {};                                       // bitmiş maçın box score'u bir kez çekilir
 async function fetchDay(iso){
   if (D.demoLive) { const x = D.demoLive, ps = {};                     // ekran testi için sahte canlı veri
-    Object.entries(x.players).forEach(([n,p]) => { if (p.played) ps[nm(n)] = {team: p.team, ...p.line}; });
+    Object.entries(x.players).forEach(([n,p]) => { if (p.played) ps[nm(n)] = {name: n, st: p.st, team: p.team, ...p.line}; });
     return {date: x.date, games: x.games, players: ps}; }
   const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
   const sb = await (await fetch(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`)).json();
-  const games = [], players = {};
+  const games = [], players = {}, inj = {};
   for (const e of sb.events || []) {
     const c = e.competitions[0], stt = c.status.type;
     const tm = c.competitors.map(x => ABR[x.team.abbreviation] || x.team.abbreviation);
@@ -2324,10 +2334,13 @@ async function fetchDay(iso){
       : clockTxt(stt.shortDetail || '');
     const hm_ = c.competitors.find(x => x.homeAway === 'home');
     games.push({id: e.id, state: stt.state, detail, start: e.date, teams: tm, home: hm_ ? ABR[hm_.team.abbreviation] || hm_.team.abbreviation : '',
-      score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0]))});
+      score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0])),
+      names: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, x.team.shortDisplayName || x.team.name || '']))});
     if (stt.state === 'pre') continue;
     const sm = sumCache[e.id] || await (await fetch(`${base}/summary?event=${e.id}`)).json();
     if (stt.state === 'post') sumCache[e.id] = sm;
+    const IT = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P'};
+    for (const ti of sm.injuries || []) for (const x of ti.injuries || []) { const n = x.athlete && x.athlete.displayName; if (n) inj[nm(n)] = IT[x.status] || x.status || ''; }
     for (const tb of (sm.boxscore && sm.boxscore.players) || []) {
       const team = ABR[tb.team.abbreviation] || tb.team.abbreviation, s0 = (tb.statistics || [{}])[0], lab = (s0.labels || []).map(x => x.toUpperCase());
       const col = (s,n) => { const i = lab.indexOf(n); return i >= 0 && i < s.length ? s[i] : '0'; };
@@ -2336,11 +2349,11 @@ async function fetchDay(iso){
         const [fgm,fga] = pr(col(s,'FG')), [tpm] = pr(col(s,'3PT')), [ftm,fta] = pr(col(s,'FT'));
         const mins = +col(s,'MIN') || 0, any = fga + fta + (+col(s,'REB')||0) + (+col(s,'AST')||0) + (+col(s,'STL')||0) + (+col(s,'BLK')||0) + (+col(s,'TO')||0) + (+col(s,'PF')||0);
         if (!mins && !any) continue;                       // on the bench so far: not a game played (Yahoo counts GP only once he plays)
-        players[nm(a.athlete.displayName)] = {name: a.athlete.displayName, st: !!a.starter, team, min:mins, pts:+col(s,'PTS')||0, reb:+col(s,'REB')||0, ast:+col(s,'AST')||0,
+        players[nm(a.athlete.displayName)] = {name: a.athlete.displayName, st: !!a.starter, pos: (a.athlete.position || {}).abbreviation || '', ix: (s0.athletes || []).indexOf(a), ej: !!a.ejected, team, min:mins, pts:+col(s,'PTS')||0, reb:+col(s,'REB')||0, ast:+col(s,'AST')||0,
           stl:+col(s,'STL')||0, blk:+col(s,'BLK')||0, tpm, fgm, fga, ftm, fta, tov:+col(s,'TO')||0}; }
     }
   }
-  return {date: iso, games, players};
+  return {date: iso, games, players, inj};
 }
 async function refreshLive(){
   if (!LIVEOK) return;
@@ -2544,7 +2557,7 @@ function ptable(w, team, compact){
   const sw = isCur ? `<span class="pws">${[['week','Week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%">' + (wide ? '<col><col><col><col>' : '') + '</colgroup>';
   const head = `<thead><tr><th class="rp pwh">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '<th class="wx">FGM</th><th class="wx">FGA</th>' : ''}<th class="kp kp2">FT</th>${wide ? '<th class="wx">FTM</th><th class="wx">FTA</th>' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
-  const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
+  const nm2 = a => a.map(n => esc(pshort(n)) + ((D.tx || {})[n] && D.tx[n].from ? ` <small class="fw">from W${D.tx[n].from}</small>` : '')).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
   const join = isCur ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
@@ -2823,31 +2836,40 @@ function gamesView(me){
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
-    const tt = (t, r) => `<span class="gt${r}${on && gTm === t ? ' sel' : ''}" data-gt="${esc(g.id)}|${t}">${t}</span>`;
+    const tt = (t, r) => `<span class="gt${r}" data-gt="${esc(g.id)}|${t}">${t}</span>`;
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
   const pickT = (g, d) => { const side = f => d.ps.filter(x => f(x.o.team)).map(x => x.o.nba)[0]; return side(t => t === me) || side(t => t === opp) || d.aw; };
+  // same column order as Matchups / Players: MIN, then the 9 categories
+  const HD = '<th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th>';
+  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${p2(l.fgm, l.fga)}</td><td>${p2(l.ftm, l.fta)}</td><td>${l.tpm}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
+  const injT = (n, k) => { const x = (T.inj || {})[k || nm(n)] || (D.inj || {})[n]; return x ? `<i class="itag">${esc(x)}</i>` : ''; };   // ESPN's game-day injury report, else the pipeline's status
+  const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5};
   const tbox = (g, tm) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
-      return {n, o, l, st: start[n]}; }).sort((a, b) => (!!b.l.st - !!a.l.st) || (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts);   // NBA starters first, then by minutes
+      return {n, k, o, l, st: start[n]}; })
+      .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[a.l.pos] ?? 9) - (PR[b.l.pos] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
     if (!ps.length) return `<div class="gmempty">${g.state === 'pre' ? 'Not started yet.' : 'No box score yet.'}</div>`;
-    return `<table class="gbx"><thead><tr><th class="gn">${esc(tm)}</th><th class="go">Team</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>3PT</th><th>FG</th><th>FT</th><th>TO</th></tr></thead><tbody>${ps.map(({n, o, l, st}) =>
-      `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}" data-pc="${esc(n)}"><td class="gn"><b data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</b></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td><td>${Math.round(l.min || 0)}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tpm}</td><td>${p2(l.fgm, l.fga)}</td><td>${p2(l.ftm, l.fta)}</td><td>${l.tov}</td></tr>`).join('')}</tbody></table>`; };
-  const box = (g, d) => { if (!gTm || !g.teams.includes(gTm) && gTm !== '*') gTm = pickT(g, d); return gTm !== '*' ? tbox(g, gTm) : lbox(g, d); };
-  const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>3PT</th><th>FG</th><th>FT</th><th>TO</th></tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
-    `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b data-fit="${fitAlt(n)}">${esc(pshort(n))}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
-      ? `<td>${l.min}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tpm}</td><td>${p2(l.fgm, l.fga)}</td><td>${p2(l.ftm, l.fta)}</td><td>${l.tov}</td>`
-      : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
+    const nS = ps.filter(x => x.l.st).length;
+    return `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
+      `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small>${esc(l.pos || '')}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
+  const box = (g, d) => { if (!gTm || !g.teams.includes(gTm) && gTm !== '*') gTm = pickT(g, d);
+    const nmT = t => (g.names || {})[t] || '';
+    const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}<button data-gt="${esc(g.id)}|*" aria-pressed="${gTm === '*'}"><b>League</b><span>both teams</span></button></div>`;
+    return tabs + (gTm !== '*' ? tbox(g, gTm) : lbox(g, d) || '<div class="gmempty">No league players in this game.</div>'); };
+  const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
+    `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc(pshort(n))}</span>${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
+      ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
   if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
-    <div class="card gpane">${head(sel, ds, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx || '<div class="gmempty">No league players in this game.</div>'}</div></div>`;
+    <div class="card gpane">${head(sel, ds, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
 function pcard(name){
   const me = sel.value, LP = LASTP(), opp = oppIn(CUR, me);
   let owner = '', il = false;
-  Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => { if (p.name === name) owner = t; }));
+  Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => { if (p.name === name) { owner = t; il = !!p.il; } }));
   const slot = owner ? roster(CUR || LP, owner).find(s => s.player === name) : null;
   const nba = (D.nbaTeam || {})[name] || (slot && slot.nba) || ((D.rosters[owner] || []).find(p => p.name === name) || {}).nba || '';
   const pos = (D.ppos || {})[name] || '', inj = (D.inj || {})[name];
@@ -2865,9 +2887,9 @@ function pcard(name){
   const zf = z => Math.abs(z) < 0.05 ? '0.0' : (z > 0 ? '+' : '') + z.toFixed(1);
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = (D.tx || {})[name];
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-  const own = owner ? `<span class="pcw${owner === me ? ' me' : owner === opp ? ' op' : ''}"><b>${esc(SN(owner))}</b>${slot ? `<small>${slot.pos === 'IL' ? 'IL' : slot.starter ? 'Starter · ' + esc(slot.pos) : 'Bench'}</small>` : ''}</span>` : '<span class="pcw fa"><b>Free agent</b></span>';
+  const own = owner ? `<span class="pcw${owner === me ? ' me' : owner === opp ? ' op' : ''}"><b>${esc(SN(owner))}</b><small>${CUR ? `W${CUR.week}: ` : ''}${slot ? (slot.pos === 'IL' ? 'IL' : slot.starter ? 'starter · ' + esc(slot.pos) : 'bench') : tx && tx.from ? 'joins W' + tx.from : 'not in lineup'}${il && (!slot || slot.pos !== 'IL') ? ' · now on IL' : ''}</small></span>` : '<span class="pcw fa"><b>Free agent</b></span>';
   const how = [dp != null ? `<span><small>Draft</small><b>$${dp}</b>${dby && dby !== owner ? `<em>by ${esc(SN(dby))}</em>` : ''}</span>` : `<span><small>Draft</small><b class="mu">–</b></span>`,
-    tx ? `<span><small>Waiver</small><b>${dfmt(tx.date)}</b>${tx.faab != null ? `<em>$${tx.faab} FAAB${tx.team && tx.team !== owner ? ' · ' + esc(SN(tx.team)) : ''}</em>` : ''}</span>` : ''].join('');
+    tx ? `<span><small>Waiver</small><b>${dfmt(tx.date)}</b><em>${tx.faab != null ? `$${tx.faab} FAAB` : ''}${tx.from ? ` · plays from W${tx.from}` : ''}${tx.team && tx.team !== owner ? ' · ' + esc(SN(tx.team)) : ''}</em></span>` : ''].join('');
   const kpi = `<div class="pck"><span><small>Rank</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
     <span><small>Value</small><b class="${R && R.zt > 0.005 ? 'up' : R && R.zt < -0.005 ? 'dn' : ''}">${R ? (R.zt > 0 ? '+' : '') + R.zt.toFixed(2) : '–'}</b><em>avg z</em></span>
     <span><small>Games</small><b>${t.gp}</b><em>${mins ? mins.toFixed(1) + ' min' : ''}</em></span></div>`;
@@ -2875,8 +2897,8 @@ function pcard(name){
     <tr>${D.cats.map(c => `<td style="${R && heatOn ? heat(R.z[c.key]) : ''}">${pg(c.key === 'fg' || c.key === 'ft' ? c.key : c.key === 'tpm' ? 'tpm' : c.key)}</td>`).join('')}</tr>
     ${R ? `<tr class="zr">${D.cats.map(c => `<td>${zf(R.z[c.key])}</td>`).join('')}</tr>` : ''}</tbody></table>`;
   const sh = (m, a) => `${m}/${a}`;
-  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>3PT</th><th>FG</th><th>FT</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
-    `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="go">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tpm}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
+  const log = !G.length ? '<div class="pce">No games yet.</div>' : `<table class="gbx pcg"><thead><tr><th class="gn">Date</th><th>Opp</th><th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${[...G].reverse().map(g =>
+    `<tr${g.live ? ' class="lvr"' : ''}><td class="gn">${dfmt(g.date)}${g.live ? '<i class="ld"></i>' : ''}</td><td class="go">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td><td>${sh(g.ftm, g.fta)}</td><td>${g.tpm}</td><td class="gb">${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>`;
   return `<div class="pcd"><div class="pch"><b>${esc(name)}</b><span>${esc(nba)}${pos ? ' · ' + esc(pos) : ''}${inj ? ` <i class="itag">${esc(inj)}</i>` : ''}</span></div>
     <div class="pco">${own}${how}</div>${kpi}<div class="pcl">Per game · season</div>${avg}<div class="pcl">Game log</div>${log}</div>`;
 }
@@ -3034,7 +3056,7 @@ function wtable(w, team){
     return `<tr class="${l ? '' : 'dnp'}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}<span data-fit="${fitAlt(s.player)}">${esc(pshort(s.player))}</span>${inj ? `<i class="ij">${esc(inj)}</i>` : ''}</b><small>${sub}</small></td>${row}</tr>`; }).join('');
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
-  const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
+  const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n)) + ((D.tx || {})[n] && D.tx[n].from ? ` <small class="fw">from W${D.tx[n].from}</small>` : '')).join(', ');
   const moves = !isCur ? '<div class="wtM ph"><b>Waiver</b><span>–</span></div>' : `<div class="wtM"><b>Waiver</b>${mv.alindi.length || mv.birakildi.length ? `${mv.birakildi.length ? `<span class="o">− ${nm2(mv.birakildi)}</span>` : ''}${mv.alindi.length ? `<span class="i">+ ${nm2(mv.alindi)}</span>` : ''}` : '<span>none this week</span>'}</div>`;
   return `<table class="wt"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot></table>${moves}`;
 }
@@ -3345,7 +3367,7 @@ function bind(){ fitNames(); fitAll();
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' || k === 'own' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
-    if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = gTm === t ? '*' : t; paint(); });     // tap the shown team again: our league's players of both teams
+    if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = t; paint(); });
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); lgV = b.dataset.lv; st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); render(); });
   document.querySelectorAll('[data-sa]').forEach(b => b.onclick = e => { e.stopPropagation(); sPts = b.dataset.sa === 'pts'; st.set('savg', sPts ? 'pts' : 'tot'); strip(); paint(); });

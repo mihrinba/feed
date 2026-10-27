@@ -1,4 +1,21 @@
 {
- "note": "Waiver / free agent alımları. Yahoo API gelene kadar Transactions ekran görüntülerinden elle yazılır (Yahoo gelince otomatik). faab: ödenen FAAB $ (FA'dan bedava alındıysa 0). date: işlemin günü (YYYY-MM-DD).",
- "adds": []
+ "note": "Kadro hareketleri günlüğü (Yahoo API gelene kadar Transactions ekranlarından elle). type: add (waiver/FA alımı), drop (bırakma), il (IL'e), il_off (IL'den). date: işlemin günü. faab: ödenen $ (FA bedava = 0). from_week: oyuncunun lineup'a girebileceği / çıkacağı ilk hafta (add/drop: işlemden sonraki Pazartesi'nin haftası; il/il_off kadro durumunu hemen değiştirir ama kilitli lineup o hafta aynı kalır). rosters.json her zaman bu hareketlerden sonraki ŞU ANKİ kadro.",
+ "moves": [
+  {
+   "date": "2026-10-27",
+   "team": "Underwood",
+   "type": "il",
+   "player": "Chet Holmgren",
+   "from_week": 3,
+   "note": "Week 2 lineup'ında ilk 10'da (kilit sonrası IL'e atıldı, bu hafta sayılmaya devam ediyor)"
+  },
+  {
+   "date": "2026-10-27",
+   "team": "Underwood",
+   "type": "add",
+   "player": "Jared McCain",
+   "faab": 5,
+   "from_week": 3
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
- "updated": "2026-10-26",
- "note": "Manuel güncellenir (Yahoo API onayı gelene kadar). Claude transfer ekran görüntülerinden günceller. positions: Yahoo pozisyon uygunluğu. 'updated' sadece Transactions ekranı işlenince değişir (son işlenen: 25 Eki 09:07 waiver). Yahoo'da add/drop gelecek haftadan geçerli: takım ekranları bu haftayı, bu dosya gelecek haftanın kadrosunu gösterir. 13 kişilik takım = biri IL'e gidecek (Nevermind: Banchero O, SRTKLR: Coby White O).",
+ "updated": "2026-10-27",
+ "note": "Takımların ŞU ANKİ Yahoo kadrosu (Yahoo API onayına kadar elle). teams = aktif + yedek, il = IL'deki oyuncular; bir oyuncu ikisinde birden olamaz. Bu dosya haftanın kilitli lineup'ı DEĞİLDİR: haftanın sayılan 10'u + 2 yedeği hafta dosyasında (sources/<kaynak>/weeks/WN.json → lineups), Pazartesi ilk maçta kilitlenir. Hafta içinde alınan oyuncu buraya hemen girer ama ancak gelecek Pazartesi lineup'a girebilir; kilitten sonra IL'e atılan oyuncu bu haftanın lineup'ında sayılmaya devam eder. Her kadro hareketi ayrıca transactions.json → moves'a tarihiyle yazılır. positions: Yahoo pozisyon uygunluğu.",
  "my_team": "Underwood",
  "schedule_opponents": {
   "1": "Adi",
@@ -15,13 +15,13 @@
    "Norman Powell",
    "Lauri Markkanen",
    "Karl-Anthony Towns",
-   "Chet Holmgren",
    "Kel'el Ware",
    "Brook Lopez",
    "Grayson Allen",
    "Obi Toppin",
    "Andrew Wiggins",
-   "Keon Ellis"
+   "Keon Ellis",
+   "Jared McCain"
   ],
   "Roosters": [
    "Stephon Castle",
@@ -248,7 +248,8 @@
   "Bradley Beal": "G/F",
   "Jaxson Hayes": "C",
   "Duncan Robinson": "G/F",
-  "Jonathan Kuminga": "F"
+  "Jonathan Kuminga": "F",
+  "Jared McCain": "G"
  },
  "il": {
   "Nevermind": [
