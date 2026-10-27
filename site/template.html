@@ -4130,6 +4130,7 @@ function hTip(){ let t = $('#htip'); if (!t) { t = document.createElement('div')
     td.onmouseleave = () => t.classList.remove('on'); }); }
 function bind(){ fitNames(); fitAll(); hTip();
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
+  // (opening starts the card at the top; switching to the player table later uses keep(), which now stops above the bottom tab bar)
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (WIDE.matches) { if (!closing) { openMu = a; paint(); } return; }      // wide: list on the left, detail pane on the right: just switch
     if (closing) { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);   // plain close
@@ -4139,7 +4140,8 @@ function bind(){ fitNames(); fitAll(); hTip();
   // keep the page where it is; only if the open card no longer fits below, scroll up just enough (never past its top)
   const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y);
     const el = document.querySelector('.mi.open'); if (!el) return; const r = el.getBoundingClientRect();
-    const need = Math.min(r.top - 8, r.bottom - innerHeight + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
+    const nav = document.querySelector('.ntabs'), nb = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;   // phones: the bottom tab bar covers the last 60px
+    const need = Math.min(r.top - 8, r.bottom - nb + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
   // tapping the already-selected part of the header closes the card; another part switches the view
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) return keep(() => { dView = b.dataset.v; paint(); });
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
