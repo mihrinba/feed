@@ -2412,6 +2412,17 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .pcd .glx{display:none} .pcd.glall .glx{display:table-row}
 .pcd .glm{display:block;margin:8px auto 0;border:0;background:var(--soft);color:var(--ink);font:700 11.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
 .pcd .pband .pch>b .pinj{display:inline-block;vertical-align:middle;margin-left:8px;transform:translateY(-2px);font:800 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#c8102e;background:#fff;border-radius:4px;padding:3px 6px;white-space:nowrap}
+/* band v4: wraps so the stat strip runs full width under name + photo */
+.pcd .pband{flex-wrap:wrap;padding:0}
+.pcd .pband .pch{flex:1;min-width:0;padding-left:16px}
+.pcd .pband .pmt::before{display:none !important}
+.pcd .pstr{flex:0 0 100%;display:flex;background:rgba(0,0,0,.24);border-top:1px solid rgba(255,255,255,.12)}
+.pcd .pstr>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 10px;min-width:0}
+.pcd .pstr>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.pcd .pstr b{font:600 22px/1.05 Oswald,sans-serif;color:#fff;letter-spacing:.01em}
+.pcd .pstr small{margin-top:3px;font:600 10px Inter,sans-serif;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pcd .pstr>div:first-child b{font-size:26px}
+@media (min-width:700px){ .pcd .pband .pch{padding-left:20px} .pcd .pstr b{font-size:24px} .pcd .pstr>div:first-child b{font-size:30px} .pcd .pstr small{font-size:10.5px} }
 </style>
 </head>
 <body>
@@ -3186,10 +3197,11 @@ function pcard(name){
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = ((D.tx || {})[name] || {}).team === owner && owner ? D.tx[name] : null;   // only while he is still on the team that picked him up
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   // one quiet line under the name: fantasy team · draft price · waiver pick-up
-  const own = owner ? `<span class="pmt${owner === me ? ' me' : owner === opp ? ' op' : ''}">${esc(SN(owner))}${owner === me ? '' : owner === opp ? ' <small>this week’s opponent</small>' : ''}</span>` : '<span class="pmt fa">Free agent</span>';
-  const how = [dp != null ? `Draft <b>$${dp}</b>${dby && dby !== owner ? ` by ${esc(SN(dby))}` : ''}` : '',
-    tx ? `Waiver <b>${dfmt(tx.date)}</b>${tx.faab != null ? ` · <b>$${tx.faab}</b>` : ''}` : owner && dp == null ? 'Waiver · <b>date and $ not logged</b>' : '',
-    R ? `Rank <b>#${ri + 1}</b> per game` : ''].filter(Boolean).map(x => `<span class="pmi">${x}</span>`).join('');
+  const own = owner ? `<span class="pmt">${esc(SN(owner))}${owner === me ? '' : owner === opp ? ' <small>this week’s opponent</small>' : ''}</span>` : '<span class="pmt fa">Free agent</span>';
+  // stat strip at the bottom of the band (Yahoo-like): rank now · rank last season · how he got to his team
+  const pr = ((D.prev || {}).players || {})[nm(name)], cell = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+  const how = [cell(R ? '#' + (ri + 1) : '–', 'Rank · per game'), pr && pr.rank ? cell('#' + pr.rank, 'Rank ' + String((D.prev || {}).season || 'last season').replace(/^20(\d\d)-(\d\d)$/, '$1-$2')) : '',
+    tx ? cell(tx.faab != null ? '$' + tx.faab : dfmt(tx.date), tx.faab != null ? 'Waiver · ' + dfmt(tx.date) : 'Waiver') : dp != null ? cell('$' + dp, dby && dby !== owner ? 'Draft · by ' + esc(SN(dby)) : 'Draft') : owner ? cell('FA', 'Added after the draft') : ''].join('');
   const kpi = `<div class="pck"><span><small>Rank · per game</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
     <span><small>Games</small><b>${t.gp}</b><em>this season</em></span><span><small>Minutes</small><b>${mins ? mins.toFixed(1) : '–'}</b><em>per game</em></span></div>`;
   // categories as tiles: per-game value + a plain-word grade from the z-score (vs the top 168 NBA players)
@@ -3204,7 +3216,7 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch">${own}<b>${esc(name)}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="pmeta">${how}</div></div>${ph}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch">${own}<b>${esc(name)}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span></div>${ph}<div class="pstr">${how}</div></div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
