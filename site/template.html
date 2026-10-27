@@ -2472,6 +2472,20 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tcd .tmv span{width:48px;font:600 11px Inter,sans-serif;color:var(--muted)} .tcd .tmv i{font-style:normal;font-weight:800;width:10px} .tcd .tmv i.ad{color:var(--g)} .tcd .tmv i.dr{color:var(--m)}
 .tcd .tmv b{font-weight:600;cursor:pointer} .tcd .tmv em{font:700 11.5px Inter,sans-serif;font-style:normal;background:var(--soft);border-radius:5px;padding:0 6px}
 @media (min-width:700px){ .tcd .tcp{padding:2px 20px 6px;gap:6px} .tcd .tmv{padding:0 20px 8px} }
+/* card v6: tags on one row, name always one line, facts as three small columns */
+.pcd .ptg{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.pcd .ptg .pmt{margin:0 !important}
+.pcd .ptg .pinj{margin:0 !important;transform:none !important;padding:4px 7px !important;font-size:10px !important}
+.pcd .pband .pch>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pcd .pband .pch>b.nl2{font-size:21px} .pcd .pband .pch>b.nl3{font-size:18px}
+.pcd .pfx{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:12px 16px 4px}
+.pcd .pfx>div{display:flex;flex-direction:column;gap:2px;padding:0 12px;border-left:1px solid var(--line);min-width:0}
+.pcd .pfx>div:first-child{padding-left:0;border-left:0}
+.pcd .pfx small{font:800 9px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcd .pfx b{font:600 16px/1.15 Oswald,sans-serif;color:var(--ink);white-space:nowrap}
+.pcd .pfx b em{font:600 11px Inter,sans-serif;font-style:normal;color:var(--muted);margin-left:5px}
+@media (min-width:700px){ .pcd .pband .pch>b.nl2{font-size:26px} .pcd .pband .pch>b.nl3{font-size:23px} .pcd .pfx{padding:14px 20px 4px;grid-auto-columns:minmax(0,180px)} .pcd .pfx b{font-size:18px} }
+.pcd .ptg .pinj{display:inline-block;font:800 10px Inter,sans-serif !important;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#c8102e;background:#fff;border-radius:5px;padding:4px 7px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -3252,10 +3266,11 @@ function pcard(name){
   const gIn = (a, b) => Object.keys(NS).filter(d => d >= a && d <= b && plays(d));
   const U1 = (UP || [])[0], wk = CUR ? gIn(CUR.start, CUR.end) : [], left = wk.filter(d => d >= today && !G.some(g => g.date === d && !g.live)).length;
   const nx = U1 && U1.start ? gIn(U1.start, U1.end || U1.start) : [];
-  const fact = (l, v) => `<span>${l} <b>${v}</b></span>`;
-  const how = [tx ? fact('Waiver', dfmt(tx.date) + (tx.faab != null ? ' · $' + tx.faab : '')) : dp != null ? fact('Draft', '$' + dp + (dby && dby !== owner ? ' by ' + esc(SN(dby)) : '')) : owner ? '<span>Added after the draft</span>' : '',
-    nba && CUR ? fact('This week', `${wk.length} game${wk.length === 1 ? '' : 's'}${wk.length ? ` · ${left} left` : ''}`) : '',
-    nba && nx.length ? fact(`Week ${U1.week}`, `${nx.length} game${nx.length === 1 ? '' : 's'}`) : ''].filter(Boolean).join('');
+  const fact = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<em>${x}</em>` : ''}</b></div>`;
+  const gw = n => `${n} game${n === 1 ? '' : 's'}`;
+  const how = [nba && CUR ? fact('This week', gw(wk.length), wk.length ? `${left} left` : '') : '',
+    nba && nx.length ? fact(`Week ${U1.week}`, gw(nx.length)) : '',
+    tx ? fact('Waiver', tx.faab != null ? '$' + tx.faab : dfmt(tx.date), tx.faab != null ? dfmt(tx.date) : '') : dp != null ? fact(dby && dby !== owner ? 'Draft · ' + esc(SN(dby)) : 'Draft', '$' + dp) : owner ? fact('Added', 'After draft') : ''].filter(Boolean).join('');
   const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
   const nextG = nextD ? (() => { const g = plays(nextD), home = g[0] === nba; return {d: nextD, opp: g[home ? 1 : 0]}; })() : null;
   const rank = `<div class="prk"><b>${R ? '#' + (ri + 1) : '–'}</b><span>Rank<br>per game</span></div>`;
@@ -3273,7 +3288,7 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch">${own}<b>${esc(name)}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
