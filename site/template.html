@@ -2030,7 +2030,7 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .gbx td{text-align:center;font:500 13px Oswald,sans-serif;height:40px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:0 1px;color:var(--ink)}
 .gbx .gn{text-align:left;padding-left:16px;width:30%;overflow:hidden} .gbx th.gn{text-align:left}
 .gbx td.gn b{display:block;font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gbx td.gn small{display:block;font:600 10px Inter,sans-serif;color:var(--muted)}
-.gbx .go{width:13%;font:700 10.5px Inter,sans-serif;color:var(--muted);letter-spacing:.03em} .gbx td.gb{font-weight:700}
+.gbx .go{width:13%;font:700 10.5px Inter,sans-serif;color:var(--muted);letter-spacing:.03em}
 .gbx td.gd{font:500 11px Inter,sans-serif;color:var(--muted);text-align:left;padding-left:6px}
 .gbx tr.me td{background:var(--meT)} .gbx tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you)}
 .gbx tr.opw td:first-child{background-image:var(--oppbar);background-repeat:no-repeat;background-size:3px 100%}
@@ -2097,7 +2097,7 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 /* ---- Games: team box score ---- */
 .gh .gt[data-gt]{cursor:pointer;justify-self:start;padding:0 2px 2px;border-bottom:2.5px solid transparent} .gh .gt.r[data-gt]{justify-self:end}
 .gh .gt.sel{border-bottom-color:var(--acc)}
-.gbx tr.fa td{color:var(--muted)} .gbx tr.fa td.gb{color:var(--ink)} .gbx .fat{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
+.gbx tr.fa td{color:var(--muted)} .gbx .fat{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
 [data-pc]{cursor:pointer}
 /* ---- player card ---- */
 .sheet.pcs .box{padding:16px 0 24px !important;max-width:640px}
@@ -2332,8 +2332,6 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 /* matchup categories (wide): same number font as on phones */
 .mwct td.cv,.mwct td.cv.g,.mwct td.cv.r,.mwct td.cv.w,.mwct td.cv.tie{font-family:Oswald,sans-serif !important;font-size:16.5px !important}
 .mwct td.cv.g span,.mwct td.cv.r span,.mwct td.cv.w span{font-weight:600 !important}
-/* Games: points not bold (no category is) */
-.gbx td.gb{font-weight:inherit !important;color:inherit}
 /* Haram grid: your opponent's row lights up too, with a small note */
 @media (min-width:1080px){
   #out .mx tbody tr.real:hover td{background:var(--soft) !important}
@@ -3013,22 +3011,28 @@ const pctTxt = p => p >= .95 ? '95%+' : p <= .05 ? '<5%' : Math.round(p * 100) +
 let muTab = st.get('mut') === 'games' ? 'games' : 'mu', gOpen = '', gTm = '';
 const GD = {};                                     // day → {games, players} fetched for the Games tab
 let gDay = null;
+// opening day: last night's results until 12:00 New York (18:00 Amsterdam), then tonight's games;
+// a day you stepped to is kept (across reloads too) until that default moves on
+const etHour = () => +new Date().toLocaleString('en-US', {timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23'});
+const gAuto = () => { const t = D.demoLive ? D.demoLive.date : nbaDay(); if (D.demoLive) return t; const h = etHour(); return h >= 6 && h < 12 ? addDay(t, -1) : t; };
+const gStart = () => { const a = gAuto(); try { const s = JSON.parse(st.get('gday') || 'null'); if (s && s.a === a && s.d) return s.d; } catch (e) {} return a; };
+const gSet = d => { gDay = d; st.set('gday', JSON.stringify({d, a: gAuto()})); };
 function dayBox(){
-  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
+  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = gStart();
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
   const n = Math.round((Date.parse(gDay) - Date.parse(today)) / 864e5);
   const sub = !n ? 'Tonight' : n === -1 ? 'Last night' : n === 1 ? 'Tomorrow night' : n < 0 ? `${-n} days ago` : `in ${n} days`;   // US game nights, the same everywhere
   return `<div class="wbx gwb"><button class="st" data-gd="-1" aria-label="Previous day">${ARR('M15 6l-6 6 6 6')}</button>
     <label class="wsel"><b>${fmtD(gDay)}</b><span class="nb">${sub}</span></label><button class="st" data-gd="1" aria-label="Next day">${ARR('M9 6l6 6-6 6')}</button></div>`; }
 function gDayBar(){
-  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
+  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = gStart();
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const CHV = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${d}"/></svg>`;
   const lab = gDay === today ? 'Today' : gDay === addDay(today, -1) ? 'Yesterday' : gDay === addDay(today, 1) ? 'Tomorrow' : fmtD(gDay);
   const bar = `<div class="gday"><button class="cst" data-gd="-1" aria-label="Previous day">${CHV('15 6l-6 6 6 6')}</button><span><b>${lab}</b>${lab !== fmtD(gDay) ? `<small>${fmtD(gDay)}</small>` : ''}</span><button class="cst" data-gd="1" aria-label="Next day">${CHV('9 6l6 6-6 6')}</button></div>`;
   return bar; }
 function gamesView(me){
-  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = today;
+  const today = D.demoLive ? D.demoLive.date : nbaDay(); if (!gDay) gDay = gStart();
   const bar = '';                                  // the day box sits in the top bar, where the week box is on the other tabs
   const T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
   if (!T) { if (!GD['_' + gDay]) { GD['_' + gDay] = 1; fetchDay(gDay).then(x => { GD[gDay] = x; if (tab === 'games') paint(); }).catch(e => { GD[gDay] = {err: 1, games: [], players: {}}; if (tab === 'games') paint(); }); }
@@ -3060,7 +3064,7 @@ function gamesView(me){
   // same column order as Matchups / Players: MIN, then the 9 categories
   const HD = '<th>Min</th><th>FG</th><th>FT</th><th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th>';
   const ma = (m, a) => wide ? (a ? `${m}/${a}` : '–') : p2(m, a);       // wide: made/attempted (4/9); phones: the percentage
-  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${ma(l.fgm, l.fga)}</td><td>${ma(l.ftm, l.fta)}</td><td>${l.tpm}</td><td class="gb">${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
+  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${ma(l.fgm, l.fga)}</td><td>${ma(l.ftm, l.fta)}</td><td>${l.tpm}</td><td>${l.pts}</td><td>${l.reb}</td><td>${l.ast}</td><td>${l.stl}</td><td>${l.blk}</td><td>${l.tov}</td>`;
   const injT = (n, k) => { const x = (T.inj || {})[k || nm(n)] || (D.inj || {})[n]; return x ? `<i class="itag">${esc(x)}</i>` : ''; };   // ESPN's game-day injury report, else the pipeline's status
   const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5};
   const SP = D.spos || {}, sPos = (k, l) => ((SP.by || {})[gDay] || {})[k] || (SP.last || {})[k] || (SP.depth || {})[k] || l.pos || 'ST';   // NBA.com's position that day if we have it, else ESPN's depth chart (PG/SG/SF/PF/C), else ESPN's G/F/C
@@ -3503,7 +3507,7 @@ function strip(){
   if (db) { let x0 = null, y0 = 0;
     db.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     db.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; e.preventDefault(); gDay = addDay(gDay, dx < 0 ? 1 : -1); gOpen = ''; render(); }); }
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return; e.preventDefault(); gSet(addDay(gDay, dx < 0 ? 1 : -1)); gOpen = ''; render(); }); }
   document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; st.set('tab', tab); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });   // every table opens in league order
 }
 
@@ -3610,7 +3614,7 @@ function bind(){ fitNames(); fitAll(); hTip();
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
   document.querySelectorAll('#out [data-cs]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.classList.contains('dis')) return; const L = NW(), j = L.indexOf(curW()) + +b.dataset.cs; if (L[j]) { sel_ = L[j].week; openMu = null; render(); } });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
-  document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gDay = addDay(gDay, +b.dataset.gd); gOpen = ''; gTm = ''; render(); });
+  document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gSet(addDay(gDay, +b.dataset.gd)); gOpen = ''; gTm = ''; render(); });
   document.querySelectorAll('[data-mut]').forEach(b => b.onclick = e => { e.stopPropagation(); muTab = b.dataset.mut; st.set('mut', muTab); paint(); });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); gOpen = !WIDE.matches && gOpen === b.dataset.g ? '-' : b.dataset.g; gTm = ''; paint(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
