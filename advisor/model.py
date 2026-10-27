@@ -21,6 +21,8 @@ class Context:
     ownership: dict
     dan: dict
     last_game_date: str = None
+    il: dict = field(default_factory=dict)      # takım -> IL'deki oyuncular
+    league: dict = field(default_factory=dict)  # data/league/settings.json
     lineup_week: int = None            # Pazartesi kilidinden önce kurulacak lineup'ın haftası
     notes: list = field(default_factory=list)   # veri kaynağı uyarıları
     diff: dict = field(default_factory=dict)    # dünden bu yana yeni sakatlık / Dan değişiklikleri

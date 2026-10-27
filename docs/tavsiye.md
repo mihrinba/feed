@@ -25,6 +25,14 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Maç içinde sakatlanıp yarıda bıraktığı son maç (dakika < önceki ortalamanın yarısı + sakatlık listesinde) ortalamalardan ve dakika trendinden çıkar. | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. |
 | Faulle kısalan maç (5+ PF) dakika trendine girmez. | Ware 6 faulle 14 dk oynadı; rol düşüşü sanıldı. |
 
+### IL yeri (decide.py)
+| Kural | Neden / vaka |
+|---|---|
+| IL yeri boşsa ve kadromda Out (Yahoo O/INJ) bir oyuncu varsa → **önce "IL'e koy" öner**; açılan yerle yapılan ekleme kimseyi bırakmaz. | 27 Eki: Holmgren Out iken algoritma ve Claude, McCain için Ellis/Wiggins'i bıraktırmaya çalıştı; Serhat Holmgren'i IL'e koyup yer açtı. Bırakma kararı ertelenir: başka sakatlık çıkabilir, bırakılacak adam netleşir. |
+| Boş kadro yeri (IL'dekiler hariç aktif kadro < 12) varsa hamleler "kimseyi bırakma" olarak önerilir; IL'deki oyuncu bırakma sırasına ve lineup'a girmez. | Aynı vaka. |
+| IL'deki oyuncu artık Out değilse uyarı: Yahoo onu aktif edene kadar başka işlem yaptırmaz; aktif etmek için birini bırakmak gerekir (aday: bırakma sırasının başı). | Erteleme bitince kararı zamanında hatırlamak için. |
+| IL hamlesinden önce kontrol: kilitli haftanın lineup'ındaki oyuncu IL'e konunca o haftanın kalan maçları sayılıyor mu (Yahoo'da bak). | Holmgren bu hafta lineup'taydı ve 3 maçı kalmıştı. |
+
 ### Bırakma sırası ve tutma skoru (decide.py)
 | Kural | Neden / vaka |
 |---|---|

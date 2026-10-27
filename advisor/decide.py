@@ -82,7 +82,11 @@ def decide(ctx, signals):
     me = cfg["my_team"]
     P = ctx.players
     score = {k: total(v) for k, v in signals.items()}
-    mine = [P[k] for k in P if P[k]["owner"] == me]
+    mine_all = [P[k] for k in P if P[k]["owner"] == me]
+    from core import norm as _n
+    il_names = {_n(n) for n in (getattr(ctx, "il", {}) or {}).get(me, [])}
+    on_il = [p for p in mine_all if _n(p["name"]) in il_names]
+    mine = [p for p in mine_all if p not in on_il]          # aktif kadro (IL'dekiler hariç)
     for p in mine:
         p["keep"] = round(sum(e.score for e in signals.get(p["key"], []) if e.signal != "schedule"), 2) \
             if p["key"] in signals else -5
@@ -111,7 +115,15 @@ def decide(ctx, signals):
     explain._SIG = signals
     report_wd = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=2)).weekday()
     moves, used = [], set()
-    drops = sorted(mine, key=lambda p: p["keep"])
+    # ---- IL: boş IL yeri + Out oyuncu → IL'e koy, kimseyi bırakmadan ekleme yap (bırakma kararı ertelenir) ----
+    lg = getattr(ctx, "league", {}) or {}
+    il_free = lg.get("il_slots", 1) - len(on_il)
+    def _out(p):
+        return any(e.signal == "injury" and ("injury" in e.tags) for e in signals.get(p["key"], []))
+    il_tips = sorted([p for p in mine if _out(p)], key=lambda p: -p["keep"])[:max(0, il_free)]
+    il_back = [p for p in on_il if not _out(p)]               # IL'deki oyuncu artık Out değil → aktif etmek için yer lazım
+    open_spots = lg.get("roster", {}).get("size", 12) - (len(mine) - len(il_tips))
+    drops = sorted([p for p in mine if p not in il_tips], key=lambda p: p["keep"])
     verdicts = {}
     for fa in cands:
         evs = signals.get(fa["key"], [])
@@ -130,15 +142,20 @@ def decide(ctx, signals):
             continue
         margin = fa["pickup"] - d["keep"]
         bid = 1 if margin < 2 else (3 if margin < 4 else 6)
+        drop_for = d
+        if open_spots > 0:                       # boş kadro yeri (IL hamlesiyle açılan dahil): kimseyi bırakma
+            open_spots -= 1
+            drop_for = None
         if has_tag(evs, "urgent"):
             bid += 3
-        moves.append({"add": fa, "drop": d, "kind": kind, "text": text, "why": why, "context": context,
+        moves.append({"add": fa, "drop": drop_for, "kind": kind, "text": text, "why": why, "context": context,
                       "bid": min(bid, 15), "margin": round(margin, 1),
                       "add_form": ev_text(evs, "form"), "add_sched": ev_text(evs, "schedule"),
-                      "drop_form": ev_text(signals.get(d["key"], []), "form"),
-                      "drop_reasons": reasons(signals.get(d["key"], []), positive=False),
+                      "drop_form": ev_text(signals.get(d["key"], []), "form") if drop_for else "",
+                      "drop_reasons": reasons(signals.get(d["key"], []), positive=False) if drop_for else [],
                       "add_reasons": reasons(evs)})
-        used.add(d["key"])
+        if drop_for:
+            used.add(d["key"])
 
     # ---- takip listesi ----
     picked = {m["add"]["key"] for m in moves}
@@ -341,5 +358,5 @@ def decide(ctx, signals):
 
     return {"radar": radar[:8], "news": news[:10], "dan": dan_rows, "diff": diff, "worst": drops[:3],
             "threshold": thr, "moves": moves, "watch": watch, "alerts": alerts, "lineup": lineup, "matchup": matchup,
-            "mu_proj": mu_proj, "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
+            "il_tips": il_tips, "il_back": il_back, "on_il": on_il, "mu_proj": mu_proj, "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
             "mine": sorted(mine, key=lambda p: -p["keep"])}

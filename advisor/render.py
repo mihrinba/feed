@@ -24,13 +24,21 @@ def brief_md(ctx, D, now):
     # 1) Karar
     mv, worst = D["moves"], D["worst"]
     L.append("## 1. Karar")
+    for p in D.get("il_tips", []):
+        L.append(f"- **IL: {p['name']}'i IL'e koy** (Out, IL yeri boş) → kimseyi bırakmadan bir ekleme yapabilirsin; "
+                 "bırakma kararı o dönene kadar ertelenir.")
+    for p in D.get("il_back", []):
+        cand = worst[0]["name"] if worst else "?"
+        L.append(f"- ⚠️ **IL'deki {p['name']} artık Out değil**: Yahoo onu aktif edene kadar başka işlem yaptırmaz; "
+                 f"aktif etmek için birini bırakmak gerekecek (şu anki aday: {cand}).")
     if mv:
         for m in mv:
-            L.append(f"- **{m['kind']}: {m['add']['name']} ({m['add']['team']}) al, {m['drop']['name']} bırak** — teklif ${m['bid']}")
+            drop_txt = f"{m['drop']['name']} bırak" if m["drop"] else "kimseyi bırakma (boş yer)"
+            L.append(f"- **{m['kind']}: {m['add']['name']} ({m['add']['team']}) al, {drop_txt}** — teklif ${m['bid']}")
             if m["why"]:
                 L.append(f"  - Neden dikkat çekti: {'; '.join(w for w, _ in m['why'] if w)}" + (f" ({m['context']})" if m["context"] else ""))
             L.append(f"  - Gerekçe: {m['text']}")
-            L.append(f"  - {m['add']['name']}: {m['add_form']} · {m['add_sched']} | {m['drop']['name']}: {m['drop_form']}")
+            L.append(f"  - {m['add']['name']}: {m['add_form']} · {m['add_sched']}" + (f" | {m['drop']['name']}: {m['drop_form']}" if m["drop"] else ""))
     else:
         L.append("- **Bugün hamle yok.** Radardaki oyuncuların hiçbiri şu an kadrodaki en zayıf oyuncudan açıkça daha iyi değil (gerekçeler aşağıda).")
     if worst:
@@ -169,7 +177,7 @@ def to_json(D):
     def pj(p):
         return {"name": p["name"], "team": p["team"], "owner": p["owner"], "pos": sorted(p["pos"])}
     return {
-        "moves": [{"add": pj(m["add"]), "drop": pj(m["drop"]), "bid": m["bid"], "margin": m["margin"],
+        "moves": [{"add": pj(m["add"]), "drop": pj(m["drop"]) if m["drop"] else None, "bid": m["bid"], "margin": m["margin"],
                    "add_reasons": m["add_reasons"], "add_form": m["add_form"], "add_schedule": m["add_sched"],
                    "drop_reasons": m["drop_reasons"], "drop_form": m["drop_form"]} for m in D["moves"]],
         "alerts": [{"player": pj(a["p"]), "texts": a["texts"]} for a in D["alerts"]],

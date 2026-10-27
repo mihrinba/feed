@@ -78,6 +78,8 @@ def main():
     report_day = now.astimezone(ZoneInfo("Europe/Amsterdam")).date()   # rapor günü: dünkü RAPORLA karşılaştır
     ctx.diff = snapshot_diff(report_day, inj, dn)
     ctx.lineup_week = lineup_week(cal, report_day)
+    ctx.il = ros.get("il", {})
+    ctx.league = load_json("data/league/settings.json")
     ctx.notes += notes
     stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
     if stale > 4:
