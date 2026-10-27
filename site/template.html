@@ -2651,6 +2651,18 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .mv4 .mvs1 b{color:var(--ink);font-weight:600} .mv4 .mvs1 em{font-style:normal;font-weight:700;color:var(--g)}
 .mv4 .mvb{display:none;margin-top:6px;font:500 12px Inter,sans-serif;color:var(--muted);background:var(--soft);border-radius:8px;padding:6px 10px} .mv4 .mvb b{color:var(--ink)} .mv4 .mvi.on .mvb{display:block}
 @media (hover:hover){ .mv4 .mvs1 b:hover{text-decoration:underline;text-underline-offset:2px} }
+/* Games box score: Starters / Bench labels, your players marked like everywhere else (navy), free agents quiet */
+.gbx tr.gsec td{height:auto !important;padding:10px 10px 4px !important;text-align:left !important;font:800 9.5px Inter,sans-serif !important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted) !important;background:transparent !important;border-top:0 !important;border-bottom:1px solid var(--line) !important}
+.gbx tr.bstart td{border-top:0 !important}
+.gbx td.gn b{font-weight:600 !important}
+.gbx tr.fa td.gn b{color:var(--muted) !important;font-weight:500 !important}
+.gbx .gow{font-weight:600;color:var(--ink)} .gbx .gow.me{color:var(--you);font-weight:800} .gbx .gow.op{color:var(--ink);font-weight:700}
+.gbx tr.me td{background:color-mix(in srgb,var(--you) 8%,transparent) !important}
+.gbx tr.me td:first-child{box-shadow:inset 3px 0 0 var(--you) !important}
+.gbx tr.opw td:first-child{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--you) 35%,transparent) !important}
+.gbx td.z{color:color-mix(in srgb,var(--muted) 55%,transparent) !important;font-weight:400 !important}
+:root[data-theme="dark"] .gbx .gow.me{color:#9db4ff}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .gbx .gow.me{color:#9db4ff} }
 </style>
 </head>
 <body>
@@ -3076,7 +3088,7 @@ function ptable(w, team, compact){
   const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
-  const join = isCur ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
+  const join = false ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
   return `<table class="ptb${today ? ' td' : ''}">${head}<tbody>${trs}${totr}</tbody></table>${join}`;
 }
 
@@ -3381,8 +3393,9 @@ function gamesView(me){
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
+    const SEC = t => `<tr class="gsec"><td colspan="13">${t}</td></tr>`;
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
-      `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) : 'Bench'} · ${o ? ab(o.team) : 'free agent'}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
+      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span>` : 'Free agent'}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
   const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
@@ -3689,7 +3702,7 @@ function wtable(w, team){
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
-  const moves = !isCur ? '<div class="wtM ph"><b>Waiver</b><span>–</span></div>' : `<div class="wtM"><b>Waiver</b>${mv.alindi.length || mv.birakildi.length ? `${mv.birakildi.length ? `<span class="o">− ${nm2(mv.birakildi)}</span>` : ''}${mv.alindi.length ? `<span class="i">+ ${nm2(mv.alindi)}</span>` : ''}` : '<span>none this week</span>'}</div>`;
+  const moves = '';   // waiver moves: League → Moves and the team page
   return `<table class="wt"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot></table>${moves}`;
 }
 function muWide(w, me){
@@ -4070,7 +4083,7 @@ function bind(){ fitNames(); fitAll(); hTip();
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
   document.querySelectorAll('#out .mvs1').forEach(x => { if (x.scrollWidth > x.clientWidth + 1) x.querySelectorAll('[data-s]').forEach(n => n.textContent = n.dataset.s); });   // Moves: short names only when needed
   // matchup tables: zeros and dashes go quiet so the real numbers stand out (less spreadsheet)
-  document.querySelectorAll('#out .ptb tbody td:not(.n), #out .wt tbody td:not(.ps):not(.pn)').forEach(td => { if (/^(0|–|-|\.00|0\.0)$/.test(td.textContent.trim())) td.classList.add('z'); });
+  document.querySelectorAll('#out .ptb tbody td:not(.n), #out .wt tbody td:not(.ps):not(.pn), #out .gbx tbody td:not(.gn):not(.gp):not(.go):not(.mn)').forEach(td => { if (/^(0|–|-|\.00|0\.0)$/.test(td.textContent.trim())) td.classList.add('z'); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
     if (!WIDE.matches && tab === 'games' && el.closest('.gm.on') && !e.target.closest('td.gn')) return gClose();
     openCard(el.dataset.pc); });
