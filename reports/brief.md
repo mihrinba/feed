@@ -20,7 +20,7 @@ _Son maç günü: 2026-10-26_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) won't return to Monday's game against Memphis. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Brice Sensabaugh, Mo Bamba
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Day-To-Day: Jackson has been ruled out for the rest of Monday's game against the Grizzlies due to a right knee injury. → dakika açılabilir: Mo Bamba, Brice Sensabaugh
 - Sakatlık listesinden çıkanlar (sahipli): Aaron Nesmith
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -41,11 +41,11 @@ _Son maç günü: 2026-10-26_
   - Karar gerekçesi: Lauri Markkanen yerine alırsak kazandırdığı: blok, FG%; kaybettirdiği: sayı, üçlük. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - son 4 maç: 15dk 2.0p 4.8r 1.2b · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1) — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1) — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Lauri Markkanen yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: sayı, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 10dk 2.2p 0.5r · gelecek hafta 4 maç
 - **Kenrich Williams (OKC) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7) — o maçta Cason Wallace, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7) — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Lauri Markkanen yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: sayı, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Joan Beringer (MIN) → BEKLE** (uzun vade)
@@ -66,7 +66,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 36 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Lauri Markkanen 4, Austin Reaves 4, Tyler Herro 4, Brook Lopez 3, Obi Toppin 3, Chet Holmgren 4, Kel'el Ware 4, Norman Powell 3, Karl-Anthony Towns 3, Keon Ellis 4 · yedek: Andrew Wiggins 4, Grayson Allen 3
+- H3 önerilen ilk 10: Brook Lopez 3, Karl-Anthony Towns 3, Lauri Markkanen 4, Kel'el Ware 4, Chet Holmgren 4, Norman Powell 3, Obi Toppin 3, Tyler Herro 4, Keon Ellis 4, Austin Reaves 4 · yedek: Grayson Allen 3, Andrew Wiggins 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, TO · geride — · punt: AST (11%)
 - En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -12%, REB +7%, STL -5%, BLK +6%, 3PM -7%)
 
