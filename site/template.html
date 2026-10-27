@@ -2341,6 +2341,11 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
   #out .mx tbody tr.real:hover td:first-child::after{content:"this week's opponent";display:block;margin:1px 0 0 22px;font:700 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 }
 #nav .wsel .nb.nlv{color:var(--g) !important}
+.cbadge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--m);color:#fff;font:800 10px/16px Inter,sans-serif;font-style:normal;text-align:center}
+#hic [data-ic="data"]{position:relative}
+.chh{margin-top:16px !important} .chn{color:var(--muted);font-size:12.5px}
+.dbg.chk th{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px 4px 0}
+.dbg.chk td{padding:5px 8px 5px 0} .dbg.chk a{color:var(--acc);font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -2438,11 +2443,20 @@ function drawIcons(){
   const dark = document.documentElement.dataset.theme === 'dark';
   const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
   $('#hic').innerHTML = b('theme', dark ? IC.sun : IC.moon, dark ? 'Light mode' : 'Dark mode') + b('heat', IC.heat, 'Table colors (best green → worst red)', heatOn)
-    + b('help', IC.help, 'How to read this page') + b('data', IC.info, 'Data status');
+    + b('help', IC.help, 'How to read this page') + b('data', IC.info, (D.checks || []).length ? `Data status · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Data status');
+  { const d = document.querySelector('#hic [data-ic="data"]'); if (d && (D.checks || []).length) d.insertAdjacentHTML('beforeend', `<i class="cbadge">${D.checks.length}</i>`); }
   document.querySelectorAll('#hic [data-ic]').forEach(x => x.onclick = () => { const k = x.dataset.ic;
     if (k === 'theme') { const t = dark ? 'light' : 'dark'; st.set('theme', t); applyTheme(t); drawIcons(); }
     else if (k === 'heat') { heatOn = !heatOn; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); }
     else { $('#help').innerHTML = k === 'help' ? `<div class="hlp">${HELP[helpKey()] || '<p>No notes for this page.</p>'}</div>` : `<h3>Data status</h3>${debugInfo()}`; $('#sheet').classList.add('on'); } });
+}
+// Yahoo vs ESPN: every open difference stays listed until it's corrected (it then drops off by itself) or you ignore it
+function checksInfo(){
+  const C = D.checks || [], gh = id => `https://github.com/ssolak/mihrinba-feed/issues/new?title=${encodeURIComponent('ignore check ' + id)}&body=${encodeURIComponent('Ignore this Yahoo/ESPN difference. The next pipeline run marks it ignored and closes this issue.')}`;
+  const head = `<h3 class="chh">Yahoo vs ESPN</h3>`;
+  if (!C.length) return head + '<p class="chn">No open differences: every finished week\'s team totals match our ESPN box scores.</p>';
+  return head + `<p class="chn">Team totals where Yahoo and our ESPN box scores disagree. A row disappears once the numbers match again (one side corrected) or after you ignore it.</p>
+    <table class="dbg chk"><thead><tr><th>Week</th><th>Team</th><th>Cat</th><th>Yahoo</th><th>ESPN</th><th>Since</th><th></th></tr></thead><tbody>${C.map(x => `<tr><td>W${x.week}</td><td>${esc(SN(x.team))}</td><td>${esc(x.cat)}</td><td><b>${esc(x.yahoo)}</b></td><td>${esc(x.espn)}</td><td>${esc((x.first_seen || '').slice(5, 10))}</td><td><a href="${gh(x.id)}" target="_blank" rel="noopener">Ignore</a></td></tr>`).join('')}</tbody></table>`;
 }
 function debugInfo(){
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
@@ -2456,8 +2470,8 @@ function debugInfo(){
     (LIVEOK ? row('Last update', LV.at ? hm(LV.at) : '–') : '') + (LIVEOK ? row('Live (ESPN, browser)', LV.err ? `error: ${esc(LV.err)}` : LV.at ? `updated ${hm(LV.at)} · today ${G.length} games: ${cnt('in')} live, ${cnt('pre')} not started, ${cnt('post')} final` : 'loading…') : row('Live', 'off (no current week with lineups)')) +
     (LIVEOK && Object.keys(LV.extra).length ? row('Fetched in browser', Object.keys(LV.extra).map(fd).join(', ')) : '') +
     (LIVEOK ? row('Next refresh', LV.next ? hm(LV.next) : 'none (all games final)') : '') +
-    row('Game day', nbaDay() + ' (switches 16:00 your time-ish)')
-  }</table>`;
+    row('Game day', nbaDay() + ' (US day, switches 06:00 New York)')
+  }</table>${checksInfo()}`;
 }
 $('#close').onclick = () => $('#sheet').classList.remove('on', 'pcs');
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.remove('on', 'pcs'); };

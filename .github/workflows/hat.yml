@@ -11,6 +11,7 @@ on:
     paths: ["advisor/**", "collectors/**", "lib/**", "site/**", "data/league/**", "data/run_request.txt", ".github/workflows/hat.yml"]
 permissions:
   contents: write
+  issues: write          # Yahoo/ESPN check: closes 'ignore check …' issues
 concurrency: hat
 jobs:
   hat:
@@ -25,6 +26,11 @@ jobs:
         run: python collectors/nba_pos.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
+      - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python collectors/checks.py
       - name: Lig sitesi
         run: python site/build.py
       - name: Kaydet

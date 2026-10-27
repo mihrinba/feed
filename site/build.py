@@ -474,6 +474,7 @@ def main():
         "rosters": rosters(),
         "lines": player_lines(weeks),
         "glog": (_gl := game_logs(weeks)),
+        "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "prev": prev_season(),
         "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
