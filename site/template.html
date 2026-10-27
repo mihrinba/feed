@@ -2153,6 +2153,21 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .gbx td.gn b{display:flex !important;align-items:center;gap:4px} .gbx td.gn b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0} .gbx td.gn b .itag{flex:0 0 auto}
 .gbx td.mn{color:var(--muted)}
 .gbx tr.bstart td{border-top:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+/* ---- matchup categories: clean table ---- */
+.mwk2{padding:10px 24px 8px !important}
+.mwct{border-collapse:collapse !important;border-spacing:0 !important}
+.mwct th{padding:6px 0 8px !important;font:700 10px Inter,sans-serif !important;letter-spacing:.1em !important;color:var(--muted)}
+.mwct td{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.mwct tbody tr:first-child td{border-top:1px solid var(--line)}
+.mwct td.t{font:700 14px Inter,sans-serif !important;padding-left:12px !important;height:42px}
+.mwct tr.me td{background:none !important} .mwct tr.me td.t{box-shadow:inset 3px 0 0 var(--you) !important}
+.mwct td.cv,.mwct td.cv.g,.mwct td.cv.r,.mwct td.cv.w,.mwct td.cv.tie{background:none !important;border-radius:0 !important;height:42px !important;font:500 15px Inter,sans-serif !important;color:color-mix(in srgb,var(--muted) 90%,transparent) !important;font-variant-numeric:tabular-nums}
+.mwct td.cv span{display:inline-block;min-width:46px;padding:4px 9px;border-radius:999px;line-height:1.2}
+.mwct td.cv.g span{background:color-mix(in srgb,var(--gs) 20%,transparent);color:var(--g);font-weight:700}
+.mwct td.cv.r span{background:color-mix(in srgb,var(--ms) 18%,transparent);color:var(--m);font-weight:700}
+.mwct td.cv.w span{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font-weight:700}
+.mwct td.cv.tie span{color:var(--muted)}
+th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:none;color:var(--muted);margin-left:5px}
 </style>
 </head>
 <body>
@@ -2853,10 +2868,10 @@ function gamesView(me){
     const nS = ps.filter(x => x.l.st).length;
     return `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
       `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small>${esc(l.pos || '')}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
-  const box = (g, d) => { if (!gTm || !g.teams.includes(gTm) && gTm !== '*') gTm = pickT(g, d);
+  const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
-    const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}<button data-gt="${esc(g.id)}|*" aria-pressed="${gTm === '*'}"><b>League</b><span>both teams</span></button></div>`;
-    return tabs + (gTm !== '*' ? tbox(g, gTm) : lbox(g, d) || '<div class="gmempty">No league players in this game.</div>'); };
+    const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
+    return tabs + tbox(g, gTm); };
   const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc(pshort(n))}</span>${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
@@ -3079,7 +3094,7 @@ function muWide(w, me){
         const c2 = x => !w2 ? 'tie' : x !== w2 ? '' : !mine ? 'w' : w2 === meA ? 'g' : 'r';
         const tn = x => { const k = c2(x); return k === 'g' || k === 'w' ? 'g' : k === 'r' ? 'r' : ''; };
         return `<div class="ct hp"><span class="cl">${c.short}</span><span class="cp"><span class="cv tie">${fv(c.key, A.vals[c.key])}</span><span class="cv tie">${fv(c.key, B.vals[c.key])}</span></span><span class="cpj"><em class="${tn(A)}">${fv2(c.key, a)}</em><b>avg</b><em class="${tn(B)}">${fv2(c.key, b)}</em></span></div>`; }
-      return {c, a: `<td class="cv ${cl(A)}">${fv(c.key, A.vals[c.key])}</td>`, b: `<td class="cv ${cl(B)}">${fv(c.key, B.vals[c.key])}</td>`}; });
+      return {c, a: `<td class="cv ${cl(A)}"><span>${fv(c.key, A.vals[c.key])}</span></td>`, b: `<td class="cv ${cl(B)}"><span>${fv(c.key, B.vals[c.key])}</span></td>`}; });
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>
       <tr${A.team === me ? ' class="me"' : ''}><td class="t">${SN(A.team)}</td>${cat.map(x => x.a).join('')}</tr><tr${B.team === me ? ' class="me"' : ''}><td class="t">${SN(B.team)}</td>${cat.map(x => x.b).join('')}</tr></tbody></table>`;
     const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>`;   // always there (hidden when not the live week) so the pane never changes height
@@ -3136,7 +3151,7 @@ function playerView(w, me, season){
     return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
-  const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
+  const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name', 'Player <em class="pgh">per game</em>', 't')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
     <td class="t pn"><b data-fit="${fitAlt(r.name)}">${esc(pshort(r.name))}</b><small><span class="gpm">${r.t.gp} GP</span><span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : 'FA'}</span><span class="nbo">${esc(r.nba || '')} · ${SN(r.owner)}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dp[r.name] == null ? '–' : '$' + dp[r.name]}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
@@ -3153,7 +3168,7 @@ function playerView(w, me, season){
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="Search player / team" aria-label="Search players" value="${esc(pQ)}"><span class="pgl">Per game</span>${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}</div></div>
+  return `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="tbar"><button class="psb" data-psb="1" aria-label="Search players"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input class="pq" type="search" placeholder="Search player / team" aria-label="Search players" value="${esc(pQ)}">${me ? `<span class="mini psm"><button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button></span>` : ''}</div></div>
     <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>`;
 }
 
