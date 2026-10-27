@@ -2813,6 +2813,13 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   .tpg>.tps{grid-area:wv;margin:0 !important}
   .tpg .tpc{grid-template-columns:repeat(9,minmax(0,1fr)) !important}
 }
+/* wide: the whole roster fits the screen height (13–14 rows) */
+@media (min-width:1080px){
+  .tpg .tpr td,.tpg .tpr td.pl{height:clamp(30px,calc((100svh - 300px)/13),42px) !important}
+  .tpg .tpr .tph{width:26px !important;height:26px !important}
+  .tpg .tpr .nm b{font-size:13px} .tpg .tpr .nm small{font-size:10.5px}
+  .tpg>.tpr:not(.tpcc):not(.tps) .tpk{padding-top:10px !important;padding-bottom:4px !important}
+}
 </style>
 </head>
 <body>
