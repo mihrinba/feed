@@ -20,16 +20,16 @@ _Son maç günü: 2026-10-26_
 - Board'dan çıkanlar: Alex Caruso
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Obi Toppin** (IND, BENİM) Day-To-Day: Toppin is probable to play Wednesday against the 76ers due to a left hand sprain.
-- 🆕 **Anthony Edwards** (MIN, TEKGERÇEK) Day-To-Day: Edwards (knee) is questionable for Wednesday's game against the Warriors. → dakika açılabilir: Terrence Shannon Jr.
-- 🆕 **Tyrese Haliburton** (IND, Adi) Day-To-Day: Haliburton is listed as questionable for Wednesday's game against the 76ers due to left hamstring tightness. → dakika açılabilir: Quenton Jackson, Ben Sheppard
-- 🆕 **Alex Caruso** (OKC, TEKGERÇEK) Out: Caruso (ankle) won't play Wednesday in Dallas.
-- 🆕 **Yaxel Lendeborg** (GSW, Game Time Decision) Day-To-Day: Lendeborg (foot) is questionable for Wednesday's game against Minnesota. → dakika açılabilir: Georges Niang, Gary Payton II, Gui Santos
+- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. → dakika açılabilir: Brice Sensabaugh
+- 🆕 **Kyrie Irving** (DAL, Emekli) Day-To-Day: Irving (knee) is questionable for Wednesday's game against the Thunder. → dakika açılabilir: Max Christie, Marcus Sasser
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN. → dakika açılabilir: Jaxson Hayes, Brice Sensabaugh, Mo Bamba
+- 🆕 **Yaxel Lendeborg** (GSW, Game Time Decision) Day-To-Day: Lendeborg (foot) is questionable for Wednesday's game against Minnesota. → dakika açılabilir: Gary Payton II, Gui Santos, Will Richard
+- 🆕 **Derrick White** (BOS, Young Bloods) Day-To-Day: White (right hip) is probable for Tuesday's game against the Nets. → dakika açılabilir: Hugo Gonzalez, Baylor Scheierman
+- 🆕 **Alperen Sengun** (HOU, Adi) Out: Sengun (back) has been ruled out for Wednesday's game against the Bucks. → dakika açılabilir: Tari Eason
 - 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (quadriceps) has been ruled out for Wednesday's game against the Lakers, Joey Linn of SI.com reports. → dakika açılabilir: Kobe Sanders
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN. → dakika açılabilir: Mo Bamba, Jaxson Hayes, Brice Sensabaugh
-- 🆕 **Kyrie Irving** (DAL, Emekli) Day-To-Day: Irving (knee) is questionable for Wednesday's game against the Thunder. → dakika açılabilir: Marcus Sasser, Max Christie
-- 🆕 **Pelle Larsson** (MIA, TEKGERÇEK) Day-To-Day: Larsson is listed as probable for Wednesday's game at Atlanta due to a right ankle sprain. → dakika açılabilir: Tim Hardaway Jr., Bobby Portis, Nikola Jovic
+- 🆕 **Aaron Wiggins** (ATL, UC) Day-To-Day: Wiggins is questionable for Wednesday's game against the Heat due to a left knee contusion. → dakika açılabilir: Kingston Flemings
+- 🆕 **Tyrese Haliburton** (IND, Adi) Day-To-Day: Haliburton is listed as questionable for Wednesday's game against the 76ers due to left hamstring tightness. → dakika açılabilir: Ben Sheppard, Quenton Jackson
 - Sakatlık listesinden çıkanlar (sahipli): VJ Edgecombe, Joel Embiid
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -38,11 +38,11 @@ _Son maç günü: 2026-10-26_
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: top çalma, üçlük; kaybettirdiği: blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 26dk 13.0p 3.7r 2.3s 2.7 3PM FG %46 · gelecek hafta 3 maç
 - **Bennett Stirtz (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 25dk (beklenen ~5); dakikası arttı: son 3 maç 13dk (önceki maçlar 1); Chet Holmgren yokken 25dk (normalde 5); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 25dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: üçlük, sayı; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 10dk 2.2p 0.5r · gelecek hafta 4 maç
 - **Kenrich Williams (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 24dk (beklenen ~7); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 7); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: sayı, üçlük; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 11dk 3.0p 2.8r · gelecek hafta 4 maç
 - **Jaxson Hayes (UTA) → AL (hamlede)** (belirsiz)
@@ -54,7 +54,7 @@ _Son maç günü: 2026-10-26_
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 4 maç: 15dk 6.8p 7.0r FG %63 · gelecek hafta 4 maç
 - **Aday Mara (OKC) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce) — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 20dk (beklenen ~13); Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~31.10 bekleniyor (gelecek haftadan önce); Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: blok; kaybettirdiği: üçlük, sayı; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Obi Toppin (23dk 15.8p 5.0r 2.5 3PM FG %55). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 15dk 5.5p 4.5r 1.2b FG %56 · gelecek hafta 4 maç
 - **Josh Green (UTA) → ALMA** (kısa vade)
@@ -72,7 +72,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 37
-- H3 önerilen ilk 10: Karl-Anthony Towns 3, Keon Ellis 4, Obi Toppin 3, Brook Lopez 3, Norman Powell 3, Lauri Markkanen 4, Kel'el Ware 4, Austin Reaves 4, Tyler Herro 4, Grayson Allen 3 · yedek: Jared McCain 4, Andrew Wiggins 4
+- H3 önerilen ilk 10: Austin Reaves 4, Kel'el Ware 4, Obi Toppin 3, Lauri Markkanen 4, Karl-Anthony Towns 3, Tyler Herro 4, Norman Powell 3, Grayson Allen 3, Keon Ellis 4, Brook Lopez 3 · yedek: Jared McCain 4, Andrew Wiggins 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (11%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
