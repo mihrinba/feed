@@ -21,12 +21,11 @@ _Son maç günü: 2026-10-26_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is day-to-day with a right wrist sprain, per NBA reporter Marc Stein. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN. → dakika açılabilir: Jaxson Hayes, Brice Sensabaugh, Mo Bamba
-- 🆕 **Pelle Larsson** (MIA, TEKGERÇEK) Day-To-Day: Larsson is listed as probable for Wednesday's game at Atlanta due to a right ankle sprain. → dakika açılabilir: Klay Thompson, Bobby Portis, Tim Hardaway Jr.
-- 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (quadriceps) has been ruled out for Wednesday's game against the Lakers, Joey Linn of SI.com reports. → dakika açılabilir: Kobe Sanders
-- 🆕 **Alperen Sengun** (HOU, Adi) Out: Sengun (back) has been ruled out for Wednesday's game against the Bucks. → dakika açılabilir: Tari Eason
+- 🆕 **Pelle Larsson** (MIA, TEKGERÇEK) Day-To-Day: Larsson is listed as probable for Wednesday's game at Atlanta due to a right ankle sprain. → dakika açılabilir: Nikola Jovic, Tim Hardaway Jr., Bobby Portis
 - 🆕 **Alex Caruso** (OKC, TEKGERÇEK) Day-To-Day: Caruso won't return to Monday's game against the Suns due to a right ankle sprain, Marc J. Spears of ESPN.com reports. He'll finish with nine points (3-5 FG, 3-
-- 🆕 **Derrick White** (BOS, Young Bloods) Day-To-Day: White (right hip) is probable for Tuesday's game against the Nets. → dakika açılabilir: Baylor Scheierman, Hugo Gonzalez
+- 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (quadriceps) has been ruled out for Wednesday's game against the Lakers, Joey Linn of SI.com reports. → dakika açılabilir: Kobe Sanders
+- 🆕 **Derrick White** (BOS, Young Bloods) Day-To-Day: White (right hip) is probable for Tuesday's game against the Nets. → dakika açılabilir: Hugo Gonzalez, Baylor Scheierman
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson has been diagnosed with a torn MCL in his right knee and will be sidelined for 6-to-8 weeks, per Shams Charania of ESPN. → dakika açılabilir: Mo Bamba, Jaxson Hayes, Brice Sensabaugh
 - Sakatlık listesinden çıkanlar (sahipli): Aaron Nesmith
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
@@ -59,7 +58,7 @@ _Son maç günü: 2026-10-26_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, 12'şer kişi, yaklaşık): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 7–8
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 35 maç vs TEKGERÇEK 37
-- H3 önerilen ilk 10: Tyler Herro 4, Karl-Anthony Towns 3, Obi Toppin 3, Grayson Allen 3, Austin Reaves 4, Kel'el Ware 4, Lauri Markkanen 4, Norman Powell 3, Keon Ellis 4, Brook Lopez 3 · yedek: Jared McCain 4, Andrew Wiggins 4
+- H3 önerilen ilk 10: Norman Powell 3, Karl-Anthony Towns 3, Austin Reaves 4, Lauri Markkanen 4, Keon Ellis 4, Obi Toppin 3, Kel'el Ware 4, Brook Lopez 3, Grayson Allen 3, Tyler Herro 4 · yedek: Jared McCain 4, Andrew Wiggins 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (11%)
 - En yakın alternatif: Andrew Wiggins ↔ Grayson Allen (REB +4%, STL +3%, BLK +4%, 3PM -8%, FG% -6%, TO +4%)
 
