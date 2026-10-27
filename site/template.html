@@ -2302,6 +2302,17 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
   #out .mx tbody td{height:auto !important}
   #out .mx td.v span{width:100% !important;height:39px !important}   /* cells fill their column; the rows spread over the card's height */
 }
+/* Games (wide): the box score pane is as tall as the game list, with taller rows and bigger type */
+@media (min-width:1080px){
+  .gwide{align-items:stretch}
+  .gwide .gpane{display:flex;flex-direction:column}
+  .gwide .gpane .gbx{flex:0 0 auto}
+  .gwide .gpane .gbx td{height:48px !important;font-size:15.5px !important}
+  .gwide .gpane .gbx td.gn b{font-size:15px !important} .gwide .gpane .gbx .gel{font-size:10.5px}
+  .gwide .gpane .gbx th{font-size:10px !important;padding:10px 1px 8px !important}
+  .gwide .gpane .gbx td.go{font-size:12px !important} .gwide .gpane .gbx td.gp{font-size:11px !important}
+  .gwide .gpane .gbx .gn{width:24% !important} .gwide .gpane .gbx .go{width:8% !important} .gwide .gpane .gbx .gp{width:46px !important}
+}
 </style>
 </head>
 <body>
