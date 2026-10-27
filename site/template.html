@@ -2695,6 +2695,12 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .tph1 .tprk span{font:600 11.5px/1.4 Inter,sans-serif;color:var(--muted)} .tph1 .tprk em{font-style:normal;font-weight:700;color:var(--m)} .tph1 .tprk em.ld{color:var(--g)}
 .pct2 tr.gnx td{color:color-mix(in srgb,var(--muted) 60%,transparent) !important;background:transparent !important}
 .pct2 tr.gnx td.l,.pct2 tr.gnx td.m{color:var(--muted) !important}
+.tpbud{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 16px 4px}
+.tpbud>div{display:flex;flex-direction:column;gap:2px} .tpbud>div+div{border-left:1px solid var(--line);padding-left:14px}
+.tpbud small{font:800 9.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tpbud b{font:600 24px/1.1 Oswald,sans-serif;color:var(--ink)} .tpbud b i{font-style:normal;font-size:15px;color:var(--muted)}
+.tpbud span{font:500 11px Inter,sans-serif;color:var(--muted)}
+@media (min-width:700px){ .tpbud{padding:16px 20px 4px} }
 </style>
 </head>
 <body>
@@ -3561,6 +3567,11 @@ function teamPage(team, inline){
   const cats = Object.keys(CR).length ? `<div class="tpc">${D.cats.map(c => `<div><small>${c.short}</small><b class="${rc(CR[c.key])}">${CR[c.key]}</b></div>`).join('')}</div>` : '';
   const dl = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const mv = (D.moves || []).filter(m => m.team === team && (m.type === 'add' || m.type === 'drop')).slice().sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  // FAAB left (budget minus logged bids; a pick-up with no $ recorded is flagged) and adds used this week (Yahoo: adds count in the week they are made)
+  const RU = D.rules || {}, adds = (D.moves || []).filter(m => m.team === team && m.type === 'add');
+  const spent = adds.reduce((n, m) => n + (m.faab || 0), 0), unk = adds.filter(m => m.faab == null).length;
+  const wkAdds = CUR ? adds.filter(m => m.date >= CUR.start && m.date <= CUR.end).length : 0;
+  const budget = RU.faab != null ? `<div class="tpbud"><div><small>FAAB left</small><b>$${RU.faab - spent}</b><span>of $${RU.faab}${unk ? ` · ${unk} bid${unk > 1 ? 's' : ''} not recorded` : ''}</span></div>${RU.adds && CUR ? `<div><small>Adds this week</small><b>${wkAdds}<i>/${RU.adds}</i></b><span>${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</span></div>` : ''}</div>` : '';
   const moves = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > 3 ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > 3 ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
   return `<div class="tpg">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>'}
@@ -3568,7 +3579,7 @@ function teamPage(team, inline){
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>season so far · 1 = best</span></div>${cats}</div>` : ''}
     <div class="card tpr"><div class="tpk">${lu ? `Week ${U.week} roster` : 'Roster'}<span>${lu ? 'games next week' : ''}</span></div>
       <table><colgroup><col style="width:44px"><col><col style="width:46px"><col style="width:54px"></colgroup><thead><tr><th></th><th class="l">Player</th><th>${lu ? 'Gms' : ''}</th><th>Rank</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
-      ${moves ? `<div class="card tpr tps">${moves}</div>` : ''}</div>`;
+      ${moves || budget ? `<div class="card tpr tps">${budget}${moves}</div>` : ''}</div>`;
 }
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 function openTeam(t){
