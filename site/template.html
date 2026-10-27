@@ -2624,6 +2624,10 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tpmore{display:block;margin:6px 0 4px;border:0;background:var(--soft);color:var(--ink);font:700 11.5px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
 .plc .pttl .pt2{display:none}
 @media (max-width:699px){ .plc .pttl .pt1{display:none} .plc .pttl .pt2{display:inline} .plc .pttl{font-size:17px !important} #out .plc.ptop .tbar .pq{min-width:0;max-width:none !important} }
+/* League tabs: equal widths whatever the Team stats tab currently points at (it carries week/season/pts) */
+#out .chd2 .lgs button,#nav .lgs button{flex:1 1 0 !important}
+/* phones: Team stats has the extra Week/Season/Points row, so its rows are a bit shorter to fit all 14 teams */
+@media (max-width:699px){ #out .card.lg .lsub ~ .lgt.heat:not(.pl2) tbody td{height:clamp(26px, calc((100svh - 274px) / 14), 46px) !important} }
 </style>
 </head>
 <body>
