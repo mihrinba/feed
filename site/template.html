@@ -2657,7 +2657,7 @@ function ptable(w, team, compact){
   const sw = isCur ? `<span class="pws">${[['week','Week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</span>` : '';
   const col = '<colgroup><col style="width:28%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%">' + (wide ? '<col><col><col><col>' : '') + '</colgroup>';
   const head = `<thead><tr><th class="rp pwh">${sw}</th><th class="n"></th><th class="kp">FG</th>${wide ? '<th class="wx">FGM</th><th class="wx">FGA</th>' : ''}<th class="kp kp2">FT</th>${wide ? '<th class="wx">FTM</th><th class="wx">FTA</th>' : ''}<th class="kc kc1">3PT</th><th class="kc">PTS</th><th class="kc">REB</th><th class="kc">AST</th><th class="kc">ST</th><th class="kc">BLK</th><th class="kt">TO</th></tr></thead>`;
-  const nm2 = a => a.map(n => esc(pshort(n)) + ((D.tx || {})[n] && D.tx[n].from ? ` <small class="fw">from W${D.tx[n].from}</small>` : '')).join(', ');
+  const nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   // always one line in the current week (also with no moves), so every team's card has the same height
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
   const join = isCur ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
@@ -3160,7 +3160,7 @@ function wtable(w, team){
     return `<tr class="${l ? '' : 'dnp'}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}<span data-fit="${fitAlt(s.player)}">${esc(pshort(s.player))}</span>${inj ? `<i class="ij">${esc(inj)}</i>` : ''}</b><small>${sub}</small></td>${row}</tr>`; }).join('');
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
-  const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n)) + ((D.tx || {})[n] && D.tx[n].from ? ` <small class="fw">from W${D.tx[n].from}</small>` : '')).join(', ');
+  const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const moves = !isCur ? '<div class="wtM ph"><b>Waiver</b><span>–</span></div>' : `<div class="wtM"><b>Waiver</b>${mv.alindi.length || mv.birakildi.length ? `${mv.birakildi.length ? `<span class="o">− ${nm2(mv.birakildi)}</span>` : ''}${mv.alindi.length ? `<span class="i">+ ${nm2(mv.alindi)}</span>` : ''}` : '<span>none this week</span>'}</div>`;
   return `<table class="wt"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot></table>${moves}`;
 }
