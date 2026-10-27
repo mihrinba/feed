@@ -2692,7 +2692,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out > .card.stA tbody td{height:clamp(30px, calc((100svh - 300px) / 14), 46px) !important} }
 .tph1 .tprk{display:flex;align-items:center;gap:10px;margin-top:6px}
 .tph1 .tprk b{font:600 38px/1 Oswald,sans-serif;color:var(--ink)}
-.tph1 .tprk span{font:600 11.5px/1.4 Inter,sans-serif;color:var(--muted)} .tph1 .tprk em{font-style:normal;font-weight:700;color:var(--m)} .tph1 .tprk em.ld{color:var(--g)}
+.tph1 .tprk span{font:600 11.5px/1.4 Inter,sans-serif;color:var(--muted)} .tph1 .tprk em{font-style:normal;font-weight:700;color:var(--m)} .tph1 .tprk em.tld{color:var(--g)}
 .pct2 tr.gnx td{color:color-mix(in srgb,var(--muted) 60%,transparent) !important;background:transparent !important}
 .pct2 tr.gnx td.l,.pct2 tr.gnx td.m{color:var(--muted) !important}
 .tpbud{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:14px 16px 4px}
@@ -3771,7 +3771,7 @@ function teamPage(team, inline){
   const pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt);
   const rk = n => { const i = pool.findIndex(r => r.name === n); return i >= 0 ? i + 1 : 0; };
   const SA = standA(), ST = SA.S.find(x => x.team === team), N = SA.S.length || 14, LD = SA.S[0];
-  const gapT = !ST || !LD ? '' : ST.gb < 0.05 ? (SA.S[1] ? `Leader · ${f1x(ST.p - SA.S.filter(x => x.team !== team)[0].p)} pts ahead` : 'Leader') : `${f1x(ST.gb)} pts behind ${esc(SN(LD.team))}`;
+  const gapT = !ST || !LD ? '' : ST.gb < 0.05 ? (SA.S[1] ? (d => `Leader · ${f1x(d)} ${d === 1 ? 'pt' : 'pts'} ahead`)(ST.p - SA.S.filter(x => x.team !== team)[0].p) : 'Leader') : `${f1x(ST.gb)} ${ST.gb === 1 ? 'pt' : 'pts'} behind ${esc(SN(LD.team))}`;
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v), hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
   const live = CUR ? rowsOf(CUR).find(r => r.team === team) : null, act = live && live.actual, sc = act && act.score ? act.score.split('-').map(Number) : null;
   const U = (UP || [])[0], lu = U ? (U.lineups || {})[team] : null, wkL = lu ? U : CUR;
@@ -3797,7 +3797,7 @@ function teamPage(team, inline){
   const moves = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > 3 ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > 3 ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
   return `<div class="tpg">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>'}
-    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2>${ST ? `<div class="tprk"><b>#${ST.rk}</b><span>of ${N} · ${ST.W}-${ST.L}-${ST.T}<br><em class="${ST.gb < 0.05 ? 'ld' : ''}">${gapT}</em></span></div>` : ''}</div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
+    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2>${ST ? `<div class="tprk"><b>#${ST.rk}</b><span>of ${N} · ${ST.W}-${ST.L}-${ST.T}<br><em class="${ST.gb < 0.05 ? 'tld' : ''}">${gapT}</em></span></div>` : ''}</div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>season so far · 1 = best</span></div>${cats}</div>` : ''}
     <div class="card tpr"><div class="tpk">${lu ? `Week ${U.week} roster` : 'Roster'}<span>${lu ? 'games next week' : ''}</span></div>
       <table><colgroup><col style="width:44px"><col><col style="width:46px"><col style="width:54px"></colgroup><thead><tr><th></th><th class="l">Player</th><th>${lu ? 'Gms' : ''}</th><th>Rank</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
