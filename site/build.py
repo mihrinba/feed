@@ -36,11 +36,12 @@ def pending(wk):
     """Kilitli haftalık lineup ile güncel kadro (rosters.json) farkı: hafta içi bırakılan / alınan (Pazartesi geçerli)."""
     if not wk or not wk.get("lineups"):
         return {}
-    ros = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))["teams"]
+    _r = json.load(open(os.path.join(ROOT, "data", "league", "rosters.json")))
+    ros, il = _r["teams"], _r.get("il") or {}
     out = {}
     for t, slots in wk["lineups"].items():
         locked = {s["player"] for s in slots}
-        cur = set(ros.get(t, []))
+        cur = set(ros.get(t, [])) | set(il.get(t, []))          # IL players are still on the roster (not a drop)
         add, drop = sorted(cur - locked), sorted(locked - cur)
         if add or drop:
             out[t] = {"alindi": add, "birakildi": drop}

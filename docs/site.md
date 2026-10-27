@@ -18,7 +18,7 @@ Games'te gün kutusu, Players'ta araç çubuğu; sekme değiştirince sayfa zıp
 - **League** — Standings / Week N / Season / Points; hepsi tepedeki seçili haftaya göre (o haftadan sonraki puan durumu,
   o haftanın istatistikleri, o haftaya kadar sezon). Standings'te takım başlığında Points | W–L–T (kazanılan kategori).
 - **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı.
-- **Players** — maç başı; Stats ve Value (takım, draft fiyatı, değer) görünümü, Mine, arama.
+- **Players** — maç başı istatistik, Mine, arama; oyuncuya basınca oyuncu kartı (kimde, draft $, waiver, sıra, değer, game log).
 - Draft & Waiver ve My Team kodda duruyor ama gizli.
 
 ## Hesaplar
