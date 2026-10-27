@@ -2316,6 +2316,10 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .tdot{display:inline-block;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 0 55%,var(--c2) 55% 100%);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:2px;margin:0 7px 0 0;flex:0 0 auto}
 .gt.r .tdot{margin:0 0 0 7px}
 .gt.uns .tdot{opacity:.45}
+.al-eo{display:inline-flex;padding:0 !important;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m) 45%,transparent)}
+.al-eo b{background:var(--m);color:#fff;padding:1px 5px;font:inherit}
+.al-eo i{font-style:normal;background:color-mix(in srgb,var(--m) 14%,var(--card));color:var(--m);padding:1px 5px}
+@media (max-width:399px){ .al-eo{display:flex;width:max-content;margin:3px 0 0 auto} .tA .al-eo{margin:3px auto 0 0} }
 </style>
 </head>
 <body>
@@ -2615,6 +2619,7 @@ function alerts(w, team){
   const isOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O' || (D.inj || {})[s.player] === 'SUSP';
   const out = st.filter(isOut).length, dtd = st.filter(s => !isOut(s) && ['DTD', 'Q', 'D'].includes((D.inj || {})[s.player])).length;
   const names = f => st.filter(f).map(s => pshort(s.player)).join(', ');
+  if (empty && out) return `<span class="al al-eo" title="${empty} empty starter slot${empty > 1 ? 's' : ''} · out: ${esc(names(isOut))}"><b>${empty} EMPTY</b><i>${out} OUT</i></span>`;   // both: one joined pill
   return (empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''}">${empty} EMPTY</span>` : '')
     + (out ? `<span class="al al-o" title="Out: ${esc(names(isOut))}">${out} OUT</span>` : '')
     ;      // day-to-day players are not flagged
