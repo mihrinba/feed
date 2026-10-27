@@ -510,6 +510,7 @@ def main():
         "pnames": player_names(weeks),
         "draft": draft_prices(),
         "tx": (roster_check(), transactions())[1],
+        "moves": (json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") if os.path.exists(os.path.join(LEAGUE, "transactions.json")) else []),   # League → Moves
         "upcoming": upcoming_weeks(weeks),
         "norms": league_norms(weeks),
     }

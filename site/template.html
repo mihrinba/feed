@@ -2437,6 +2437,26 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .pct2 tr.gnx td.l{font:700 12px Inter,sans-serif;color:var(--muted)}
 .pct2 tr.gnx td[colspan]{text-align:left;padding-left:8px;letter-spacing:.04em;text-transform:uppercase;font-size:10px}
 @media (min-width:700px){ .pcd .pband .pch{padding:18px 0 18px 20px} .pcd .pfx{padding:12px 20px 2px} .pcd .prk b{font-size:34px !important} }
+/* League → Moves */
+.mvs{padding:4px 0 10px}
+.mvs .mvx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 16px 6px;font:600 12px Inter,sans-serif;color:var(--muted)}
+.mvs .mvx>span{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.mvs .mvx b{color:var(--ink);font-weight:700;cursor:pointer} .mvs .mvx em{font-style:normal;color:var(--g);font-weight:800;margin-left:2px}
+.mvs .mvh{padding:14px 16px 6px;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.mvs .mvr{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:9px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.mvs .mvr.me{box-shadow:inset 3px 0 0 var(--you)}
+.mvs .mvt{font:700 13px Inter,sans-serif;color:var(--ink);padding-top:1px} .mvs .mvt small{display:block;font:500 10.5px Inter,sans-serif;color:var(--muted);margin-top:1px}
+.mvs .mvr.op .mvt::after{content:'opponent';display:block;font:600 10px Inter,sans-serif;color:var(--muted)}
+.mvs .mv{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;font:500 13px Inter,sans-serif;line-height:1.55}
+.mvs .mv i{font-style:normal;font-weight:800;width:14px;flex:none;text-align:center}
+.mvs .mv.ad i{color:var(--g)} .mvs .mv.dr i{color:var(--m)} .mvs .mv.il i{color:var(--muted);font-size:9.5px;width:auto}
+.mvs .mv b{font-weight:600;color:var(--ink);cursor:pointer} .mvs .mv.dr b{color:var(--muted);font-weight:500}
+.mvs .mv em{font-style:normal;font:700 12px Inter,sans-serif;color:var(--ink);background:var(--soft);border-radius:5px;padding:0 6px}
+.mvs .mv small{flex:0 0 100%;padding-left:20px;font:500 11px Inter,sans-serif;color:var(--muted)}
+.mvs .mvn{padding:12px 16px 2px;font:500 11px Inter,sans-serif;color:var(--muted)}
+@media (hover:hover){ .mvs [data-pc]:hover{text-decoration:underline;text-underline-offset:2px} }
+@media (min-width:700px){ .mvs .mvr{grid-template-columns:200px 1fr;padding:10px 20px} .mvs .mvh,.mvs .mvx,.mvs .mvn{padding-left:20px} }
+@media (min-width:1080px){ .mvs .mvb{columns:2;column-gap:0} .mvs .mvd{break-inside:avoid} .mvs .mvb .mvd:nth-child(n){border-right:1px solid color-mix(in srgb,var(--line) 60%,transparent)} }
 </style>
 </head>
 <body>
@@ -2477,7 +2497,7 @@ let mode = st.get('mode') === 'season' ? 'season' : 'week';
 const TABK = ['mu','games','lg','haram','pl'];          // 'val' (Draft & Waiver) is hidden for now; valueView stays in the code
 let tab = TABK.includes(st.get('tab')) ? st.get('tab') : ['table','stat'].includes(st.get('tab')) ? 'lg' : 'mu';
 // League = Standings + Team Stats in one tab: Standings | Week | Season | Points, all for the week chosen at the top
-let lgV = ['stand','week','season','pts'].includes(st.get('lgv')) ? st.get('lgv') : st.get('tab') === 'stat' ? (st.get('mode') !== 'season' ? 'week' : st.get('savg') === 'pts' ? 'pts' : 'season') : 'stand';
+let lgV = ['stand','week','season','pts','moves'].includes(st.get('lgv')) ? st.get('lgv') : st.get('tab') === 'stat' ? (st.get('mode') !== 'season' ? 'week' : st.get('savg') === 'pts' ? 'pts' : 'season') : 'stand';
 if (st.get('mode') === 'season' && !st.get('v2')) tab = ({table: 'lg', sstat: 'lg', spl: 'pl'})[st.get('stab')] || 'lg';   // old Week/Season layout
 st.set('v2', '1');
 const scopeOf = () => tab === 'games' ? 'none' : ['mu','haram'].includes(tab) ? 'week' : 'season';           // Matchups, Haram: a week; Team Stats: your choice; Standings, Players, Value: the season
@@ -3536,6 +3556,24 @@ function standAt(w, weekOnly, rec){
 }
 const PLAYOFF = (D.playoff || 8);          // ilk 8 playoff
 let sRec = st.get('srec') === '1';      // Standings: category points (default) or matchup record
+function movesView(me){
+  // League → Moves: every logged Yahoo transaction, newest first, grouped by day and by team; other bids when we have them
+  const M = (D.moves || []).filter(m => ['add','drop','il','il_off'].includes(m.type));
+  if (!M.length) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No moves logged yet.</div></div>`;
+  const days = [...new Set(M.map(m => m.date))].sort().reverse(), opp = oppIn(CUR, me);
+  const dl = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
+  const pl = n => `<b data-pc="${esc(n)}">${esc(n)}</b>`;
+  const one = m => m.type === 'add' ? `<div class="mv ad"><i>+</i>${pl(m.player)}${m.faab != null ? `<em>$${m.faab}</em>` : ''}${(m.bids || []).length ? `<small>outbid ${m.bids.map(b => `${esc(SN(b.team))} $${b.faab}`).join(' · ')}</small>` : ''}</div>`
+    : m.type === 'drop' ? `<div class="mv dr"><i>−</i>${pl(m.player)}</div>`
+    : `<div class="mv il"><i>${m.type === 'il' ? 'IL' : 'IL↩'}</i>${pl(m.player)}</div>`;
+  const body = days.map(d => { const ms = M.filter(m => m.date === d), ts = [...new Set(ms.map(m => m.team))];
+    return `<div class="mvd"><div class="mvh">${dl(d)}</div>${ts.map(t => { const x = ms.filter(m => m.team === t).sort((a, b) => (a.type !== 'add') - (b.type !== 'add'));
+      return `<div class="mvr${t === me ? ' me' : t === opp ? ' op' : ''}"><div class="mvt">${esc(SN(t))}${x[0].time ? `<small>${esc(x[0].time)}</small>` : ''}</div><div class="mvl">${x.map(one).join('')}</div></div>`; }).join('')}</div>`; }).join('');
+  const spent = {}; M.forEach(m => { if (m.type === 'add' && m.faab) spent[m.team] = (spent[m.team] || 0) + m.faab; });
+  const top = M.filter(m => m.type === 'add' && m.faab).sort((a, b) => b.faab - a.faab).slice(0, 3);
+  return `<div class="card lg mvs"><div class="chd2">${SEGH}</div><div class="mvx">${top.length ? `<span>Top bids</span>${top.map(m => `<b data-pc="${esc(m.player)}">${esc(pshort(m.player))} <em>$${m.faab}</em></b>`).join('')}` : ''}</div><div class="mvb">${body}</div>
+    <div class="mvn">From Yahoo’s Transactions screen. $ = FAAB paid; blank when it was not recorded. Moves count from the next week.</div></div>`;
+}
 function tableView(w, me){
   // Standings: Total, points before this week, this week's matchup as W–L, haram; wide screens go on with the season category points
   const S = standAt(w, false, false), OPW = oppIn(CUR, me), wide = WIDE.matches;
@@ -3591,7 +3629,7 @@ const scClick = v => { mode = v === 'week' ? 'week' : 'season'; if (v !== 'week'
 const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${p}"/></svg>`;
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
   const wk = lgV === 'week' && !off ? `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}` : 'Week';   // the active Week tab has its own ‹ ›
-  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],['week',wk],['season','Season'],...(WIDE.matches ? [] : [['pts','Points']])].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k || (k === 'stand' && lgV === 'pts' && WIDE.matches)}">${l}</button>`).join('')}</div>`; };
+  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],['week',wk],['season','Season'],...(WIDE.matches ? [] : [['pts','Points']]), ['moves','Moves']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k || (k === 'stand' && lgV === 'pts' && WIDE.matches)}">${l}</button>`).join('')}</div>`; };
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'lg';
   const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
@@ -3649,6 +3687,7 @@ function paint(){
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'lg' ? 'The tables' : 'The haram table'} will appear once the first game is played.</div>`;
   const main = tab === 'games' ? gamesView(me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+    : tab === 'lg' && lgV === 'moves' ? movesView(me)
     : tab === 'lg' ? (!played(w) ? notYet : lgV === 'stand' || (lgV === 'pts' && WIDE.matches) ? tableView(last, me) : (sPts = lgV === 'pts', statView(lgV === 'week' ? w : last, me, lgV !== 'week')))
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
