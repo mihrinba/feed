@@ -2313,6 +2313,10 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
   .gwide .gpane .gbx td.go{font-size:12px !important} .gwide .gpane .gbx td.gp{font-size:11px !important}
   .gwide .gpane .gbx .gn{width:24% !important} .gwide .gpane .gbx .go{width:8% !important} .gwide .gpane .gbx .gp{width:46px !important}
 }
+/* team colour dot (Games) */
+.tdot{display:inline-block;width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 0 55%,var(--c2) 55% 100%);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:2px;margin:0 7px 0 0;flex:0 0 auto}
+.gt.r .tdot{margin:0 0 0 7px}
+.gt.uns .tdot{opacity:.45}
 </style>
 </head>
 <body>
@@ -2476,6 +2480,8 @@ const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'Ame
 const nbaDay = () => etISO(new Date(Date.now() - 10 * 3600e3));
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'};
+const NBAC = {ATL:['#E03A3E','#C1D32F'],BOS:['#007A33','#BA9653'],BKN:['#000000','#FFFFFF'],CHA:['#1D1160','#00788C'],CHI:['#CE1141','#000000'],CLE:['#860038','#FDBB30'],DAL:['#00538C','#B8C4CA'],DEN:['#0E2240','#FEC524'],DET:['#C8102E','#1D42BA'],GSW:['#1D428A','#FFC72C'],HOU:['#CE1141','#C4CED4'],IND:['#002D62','#FDBB30'],LAC:['#C8102E','#1D428A'],LAL:['#552583','#FDB927'],MEM:['#5D76A9','#12173F'],MIA:['#98002E','#F9A01B'],MIL:['#00471B','#EEE1C6'],MIN:['#0C2340','#78BE20'],NOP:['#0C2340','#C8102E'],NYK:['#006BB6','#F58426'],OKC:['#007AC1','#EF3B24'],ORL:['#0077C0','#C4CED4'],PHI:['#006BB6','#ED174C'],PHX:['#1D1160','#E56020'],POR:['#E03A3E','#000000'],SAC:['#5A2D81','#63727A'],SAS:['#C4CED4','#000000'],TOR:['#CE1141','#000000'],UTA:['#002B5C','#F9A01B'],WAS:['#002B5C','#E31837']};
+const tdot = t => NBAC[t] ? `<i class="tdot" style="--c1:${NBAC[t][0]};--c2:${NBAC[t][1]}"></i>` : '';      // team colours: a small two-tone dot next to the abbreviation
 const NBAN = {ATL:'Atlanta Hawks',BOS:'Boston Celtics',BKN:'Brooklyn Nets',CHA:'Charlotte Hornets',CHI:'Chicago Bulls',CLE:'Cleveland Cavaliers',DAL:'Dallas Mavericks',DEN:'Denver Nuggets',DET:'Detroit Pistons',GSW:'Golden State Warriors',HOU:'Houston Rockets',IND:'Indiana Pacers',LAC:'LA Clippers',LAL:'Los Angeles Lakers',MEM:'Memphis Grizzlies',MIA:'Miami Heat',MIL:'Milwaukee Bucks',MIN:'Minnesota Timberwolves',NOP:'New Orleans Pelicans',NYK:'New York Knicks',OKC:'Oklahoma City Thunder',ORL:'Orlando Magic',PHI:'Philadelphia 76ers',PHX:'Phoenix Suns',POR:'Portland Trail Blazers',SAC:'Sacramento Kings',SAS:'San Antonio Spurs',TOR:'Toronto Raptors',UTA:'Utah Jazz',WAS:'Washington Wizards'};
 const CL = CUR && (D.lines || {})[CUR.week];                // {days:{tarih:{oyuncu:satır}}, through}
 const LIVEOK = !!(CUR && CL && Object.keys(CUR.lineups || {}).length);
@@ -2997,7 +3003,7 @@ function gamesView(me){
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
-    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${pane && gTm === t && NBAN[t] ? NBAN[t] : t}</span>`;   // wide pane: the team shown, in full
+    const tt = (t, r) => `<span class="gt${r}${on ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && gTm === t && NBAN[t] ? NBAN[t] : t}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
