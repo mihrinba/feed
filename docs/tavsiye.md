@@ -22,7 +22,8 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 |---|---|
 | Sezon verisi az iken BBM projeksiyonu ön bilgi olarak karışır (`prior_games`). | Sezon başında 2–3 maçlık şans gecesi aşırı ağırlık almasın. |
 | Projeksiyon, oyuncunun **bu sezonki dakikasına ölçeklenir** (oran 0.7–1.4). | 26 Eki: Toppin 23–25 dk oynarken 20 dk'lık eski projeksiyonla değerlendirilip bırakma sırasına girdi. |
-| Maç içinde sakatlanıp yarıda bıraktığı son maç (dakika < önceki ortalamanın yarısı + sakatlık listesinde) ortalamalardan ve dakika trendinden çıkar. | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. |
+| Maç içinde sakatlanıp yarıda bıraktığı son maç (dakika < önceki ortalamanın yarısı + sakatlık listesinde) ortalamalardan ve dakika trendinden çıkar. "Son maç" = oyuncunun **kendi takımının** son maçı, ligin son maç günü değil. | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. 28 Eki: ertesi gün Jazz oynamayınca kural devre dışı kaldı, Markkanen yine bırakma sırasına girdi. |
+| İsim eşleştirme: tam isim; yoksa "baş harf + soyad" yedeği **sadece bir taraf kısaltmaysa ya da biri ötekinin önekiyse** (A. Wiggins ↔ Andrew, Nic ↔ Nicolas). | 28 Eki: Aaron Wiggins'in diz sakatlığı Andrew Wiggins'e yazıldı. |
 | Faulle kısalan maç (5+ PF) dakika trendine girmez. | Ware 6 faulle 14 dk oynadı; rol düşüşü sanıldı. |
 
 ### IL yeri (decide.py)
@@ -57,6 +58,8 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Önemli oyuncu (26+ dk) Out/Doubtful iken takım arkadaşının dakikası ölçülür ("X yokken Y dk, normalde Z"). | Dakika artışının nedenini (geçici mi kalıcı mı) ayırmak için. |
 | Pozisyon yakınlığı: G↔F ve F↔C dakikaları birbirine geçer; sadece G ile C ayrı. | 27 Eki: Jalen Williams "F", McCain "G" kayıtlı olduğu için J-Dub'ın sezonluk açığı McCain'e hiç bağlanmadı. |
 | Uzun açıkta (dönüş gelecek haftadan sonra) oyuncu **yeni dakikasıyla** değerlendirilir; sadece normal dakikası 15+ olan rotasyon oyuncusu için (az dakikalı yedeği 3 katına ölçeklemek yanıltır). | McCain 20 → 30 dk; eski dakikasıyla değeri olduğundan düşük görünüyordu. |
+| "Yokken" maçlarında yakın pozisyonda, gelecek haftadan önce dönecek başka bir rotasyon oyuncusu (18+ dk) da yoksa, dakika artışı ona da ait olabilir → fırsat **geçici** sayılır (`confounded`). | 28 Eki: Bamba'nın 29 dk'sı Jackson Jr.'ın sakatlığından değil, Hayes'in omuz sakatlığından geliyordu; Hayes dönünce Bamba yine oynamaz. |
+| Yayılmış dakika artışı kontrolünde, eksik oyuncu sakatlık listesinden çıkmışsa **zaten dönmüş** sayılır. | 28 Eki: Ausar döndükten sonra Jenkins hâlâ "dakikası arttı" diye öne çıkıyordu. |
 | Uzun açığı olan (ve kendisi sakat olmayan) oyuncu radarda **her zaman öncelikli**; 8 kişilik sınırda elenmez. | 27 Eki: gecenin en önemli hareketi (McCain ilk 5'e girdi) radara giremedi. |
 
 ### Lineup (decide.py)

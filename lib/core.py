@@ -66,7 +66,7 @@ class NameIndex:
         for k, v in self.full.items():
             p = k.split()
             if len(p) >= 2:
-                short[p[0][0] + " " + p[-1]].append(v)
+                short[p[0][0] + " " + p[-1]].append((p[0], v))
         self.short = {k: v[0] for k, v in short.items() if len(v) == 1}
 
     def get(self, name, default=None):
@@ -74,7 +74,15 @@ class NameIndex:
         if k in self.full:
             return self.full[k]
         p = k.split()
-        return self.short.get(p[0][0] + " " + p[-1], default) if len(p) >= 2 else default
+        if len(p) < 2:
+            return default
+        hit = self.short.get(p[0][0] + " " + p[-1])
+        if not hit:
+            return default
+        a, b = p[0], hit[0]
+        # 'A. Wiggins' ↔ 'Andrew Wiggins' ya da 'Nic' ↔ 'Nicolas' olur; 'Andrew' ↔ 'Aaron' olmaz (27 Eki: Aaron'un sakatlığı Andrew'a yazıldı)
+        ok = len(a) <= 2 or len(b) <= 2 or a.startswith(b) or b.startswith(a)
+        return hit[1] if ok else default
 
 
 # ---------- haftalar ----------

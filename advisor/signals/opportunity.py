@@ -64,6 +64,22 @@ def compute(ctx):
                     if ref is None:          # normal dakikasını bilmiyoruz → "fırsat" diyemeyiz
                         continue
                     up = without["min"] - ref
+                    # o maçlarda yakın pozisyonda, gelecek haftadan önce dönen başka bir rotasyon oyuncusu da yok muydu?
+                    # (27–28 Eki: Bamba'nın 29 dk'sı Jackson Jr.'dan değil, Hayes'in omuz sakatlığından geliyordu)
+                    wo_dates = [r["date"] for r in c["rows"] if r["date"] in missed]
+                    conf = set()
+                    for q in roster:
+                        if q is c or q is s or (q.get("exp_min") or 0) < 18 or not any(near[a] & q["pos"] for a in c["pos"]):
+                            continue
+                        qi = inj_ix.get(q["name"]); qr = _return(qi) if qi else None
+                        if qr and qr <= this_week_end and all(d in set(q["missed_team_dates"]) for d in wo_dates):
+                            conf.add(q["name"])
+                    if up >= 4 and conf:
+                        out.setdefault(c["key"], []).append(Evidence(
+                            "opportunity", 0.3,
+                            f"{s['name']} yokken {without['min']:.0f}dk (normalde {ref:.0f}) ama o maçlarda {', '.join(sorted(conf))} da yoktu ve yakında dönüyor",
+                            ["opportunity", "ends_before_lineup", "confounded"]))
+                        continue
                     if up >= 4:
                         sc = 0.7
                         if long_:

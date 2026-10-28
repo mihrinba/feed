@@ -110,7 +110,8 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         inj_exit = None
         if len(pl) >= 2 and k in inj_keys:
             prev = avg(pl[:-1])["min"]
-            if pl[-1]["min"] < 0.5 * prev and pl[-1]["date"] == last:
+            tl = max(team_dates_map.get(pl[-1]["team"], {pl[-1]["date"]}))     # kendi takımının son maçı (ligin son günü değil)
+            if pl[-1]["min"] < 0.5 * prev and pl[-1]["date"] == tl:
                 inj_exit = pl[-1]
                 pl = pl[:-1]
         name = (rows[-1]["name"] if rows else None) or next((n for n in rost_espn if norm(n) == k), None) \

@@ -143,8 +143,11 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         ab = [n for n, c in cnt.items() if c >= max(1, (len(recent) + 1) // 2)]
         import datetime as _dt
         end = ctx.cal.week_range(ctx.cur_week)[1] + _dt.timedelta(days=2)
-        known = [(n, _ret(ctx, n)) for n in ab]
-        known = [(n, r) for n, r in known if r is not None]          # sakatlık listesinde olmayan eksikler (takas vb.) sayılmaz
+        inj_names = {i["name"] for i in ctx.injuries}
+        # sakatlık listesinden çıkmış eksik = zaten döndü (28 Eki: Ausar döndü ama Jenkins hâlâ 'dakikası arttı' diye AL çıkıyordu);
+        # listede olup dönüş tarihi olmayan belirsizdir, sayılmaz (takas edilen zaten aynı takımda görünmez)
+        known = [(n, ctx.today if n not in inj_names else _ret(ctx, n)) for n in ab]
+        known = [(n, r) for n, r in known if r is not None]
         ab = [n for n, _ in known]
         if known and all(r <= end for _, r in known):
             return "ALMA", (f"son maçlardaki dakika artışı {', '.join(ab[:3])} yokluğuna denk geliyor ve hepsinin gelecek hafta "
