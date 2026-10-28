@@ -344,6 +344,8 @@ def decide(ctx, signals):
         changed_only = name not in diff.get("inj_new", []) and (name in diff.get("inj_changed", []) or name in upd)
         if name in upd and name not in diff.get("inj_changed", []) and not important and not is_mine:
             continue                      # sadece metin güncellemesi, önemsiz
+        if not is_mine and not important and i["status"].lower() not in ("out", "doubtful"):
+            continue                      # başkasının oyuncusu gün gün / probable: dakika açmaz, gürültü
         if not is_mine and not important and (changed_only or not benef):
             continue                      # başkasının oyuncusu: sadece boştakilere dakika açıyorsa ve yeniyse
         news.append({"name": name, "team": pl["team"], "owner": pl["owner"], "status": i["status"],
