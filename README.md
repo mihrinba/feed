@@ -38,3 +38,7 @@ python3 site/build.py                      # site → site/out/index.html  (LEAG
 python3 advisor/run.py                     # tavsiye → reports/  (ağ gerekir)
 python3 lib/league_source.py manual        # lig verisi kaynağını değiştir
 ```
+
+## Sürümler
+Kararlı haller git etiketiyle işaretlenir (`vX.Y`): bu repoda (hat + tavsiye + site kaynağı) ve açık site reposunda (`ssolak/mihrinba`, yayınlanan site) aynı numara.
+İlk sürüm: **1.0** (28 Ekim 2026). Hattın otomatik `hat:` commit'leri sürüm sayılmaz.

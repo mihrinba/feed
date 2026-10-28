@@ -90,7 +90,7 @@ Genişletme: yeni sinyal = `signals/<ad>.py` + `REGISTRY`; yeni kural = kod + `d
 
 ### 3.4 Lig sitesi — `site/`
 `haram.py` (haram kontrol, şans endeksi, sıralar, rekorlar) + `build.py` (veriyi tek HTML'e gömer) + `template.html`
-(tek sayfa uygulama: Matchups, Games, League, Haram, Players, oyuncu kartı). Canlı maç verisini ziyaretçinin tarayıcısı
+(tek sayfa uygulama: My team, Matchups, Games, League, Haram, Players; takım sayfası, oyuncu kartı). Canlı maç verisini ziyaretçinin tarayıcısı
 ESPN'den çeker (Actions harcamaz). `rontgen/` haftalık paylaşım resmini üretir. Yayın: `site/out/` → açık repo `ssolak/mihrinba`.
 
 ### 3.5 Hat — `.github/workflows/`
@@ -133,5 +133,5 @@ Claude repoya bulut oturumunda `add_repo` ile erişir; zamanlanmış görevlerde
 ## 7. Bilinen sınırlar
 - Kadrolar elle güncellenir; `updated` sonrası hamleler dosyada yoktur (Yahoo API onayı bekleniyor).
 - Rakibin gerçek lineup'ı bilinmiyor; tahminlerde skora göre en iyi 10 varsayılır.
-- Kalan ekleme hakkı ve FAAB algoritmada yok; Claude raporda elle uygular.
+- Kalan ekleme hakkı ve FAAB tavsiye algoritmasında yok (Claude raporda elle uygular); site bunları `transactions.json`'dan gösterir.
 - ESPN pozisyonları kaba (G/F/C); Yahoo uygunluğu `rosters.json → positions`'ta elle tutulur.

@@ -4,22 +4,34 @@ Tek HTML dosyası (`site/template.html`), veri içine gömülü (`site/build.py`
 Sunucu yok; canlı kısım ziyaretçinin tarayıcısında ESPN'den çekilir.
 
 ## Ekranlar
-Üst bar: logo + takım seçimi · ikonlar (koyu tema, ısı renkleri, açıklama, veri durumu). Sekmeler masaüstünde üstte,
-telefonda altta; telefonda sayfa içeriği sağa/sola kaydırılınca sekme değişir, hafta kutusu kaydırılınca hafta değişir.
-Bir hafta, ilk maçı oynanana kadar League/Haram'a girmez (0–0 hafta herkese 4,5 vermesin).
+Üst bar: logo + takım seçimi · ikonlar (koyu tema, ısı renkleri, açıklama, veri durumu). 6 sekme: telefonda (≤699 px) altta
+sabit menü, tablette (700–1079 px) üst kartın içinde, geniş ekranda (≥1080 px) üstte sezon / hafta kutusuyla yan yana.
+iPad dikeyde içerik %14 büyütülür (`zoom`). Bir hafta, ilk maçı oynanana kadar League/Haram'a girmez.
 
-Alt menü 5 sekme. Her sekmenin tepesinde aynı boyda (54px) bir kutu var: Matchups/League/Haram'da hafta kutusu,
-Games'te gün kutusu, Players'ta araç çubuğu; sekme değiştirince sayfa zıplamaz.
+- **My team** — takım sayfası (aşağıda), seçili takım için.
+- **Matchups** — 7 eşleşme; açılan eşleşme kendi kartında. Ortadaki skor = kategori karşılaştırması (çubuk: farkın
+  normal bir haftaya göre büyüklüğü), takım adına basınca o takımın oyuncu tablosu (This week | Today). Görünüm değişince
+  turuncu çizgi kayar. Gelecek haftalar (schedule.json) sıfırlar + maç sayılarıyla açılır.
+- **Games** — seçili günün NBA maçları (ESPN, tarayıcıda). You / Opp etiketleri oyuncunun oynadığı takımın altında.
+  Maça basınca box score: starter'lar normal, bench soluk; senin oyuncun lacivert şerit + zemin, rakibininki gri şerit + zemin.
+  Maç başlamadan sadece senin ve rakibinin oyuncuları listelenir.
+- **League** — Standings | Team stats | Moves (geniş ekranda "Transactions").
+  - *Standings:* Yahoo gibi W-L-T (kazanılan kategori), GB, bu haftanın W–L sütunu; Completed | Incl. W2 anahtarı,
+    Haram aç/kapa. Geniş ekranda sezon kategori puanları da.
+  - *Team stats:* ‹ Week N › (ortaya basınca hafta listesi) | Season | Points.
+  - *Moves:* tarih-saat başlıklı zaman akışı; takım · + alınan · − bırakılan · $.
+  Satıra basınca takım sayfası açılır.
+- **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı, lig haram sırası.
+  Tablet dikeyde telefon düzeni kullanılır.
+- **Players** — maç başı istatistik, All / Mine / FA, arama; oyuncuya basınca oyuncu kartı.
 
-- **Matchups** — 7 eşleşme; kadroda boş yer (N EMPTY) / sakat (N OUT) uyarısı; masaüstünde kategori kutuları + iki kadro tablosu.
-  Gelecek haftalar (schedule.json) normal eşleşme ekranı olarak açılır (sıfırlar + maç sayıları).
-- **Games** — seçili günün NBA maçları (‹ › ya da kaydırarak gün değişir, ESPN'den tarayıcıda çekilir); maça basınca
-  sadece lig oyuncularının box skoru. Oyun günü 16:00 Amsterdam'da döner.
-- **League** — Standings / Week N / Season / Points; hepsi tepedeki seçili haftaya göre (o haftadan sonraki puan durumu,
-  o haftanın istatistikleri, o haftaya kadar sezon). Standings'te takım başlığında Points | W–L–T (kazanılan kategori).
-- **Haram** — seçili takımın herkese karşı sonucu (grid), kategori başına geçtiği takım sayısı.
-- **Players** — maç başı istatistik, Mine, arama; oyuncuya basınca oyuncu kartı (kimde, draft $, waiver, sıra, değer, game log).
-- Draft & Waiver ve My Team kodda duruyor ama gizli.
+**Takım sayfası** (Standings / Team stats / Moves satırından tam ekran, Back ve Android geri tuşu kapatır):
+sıra + W-L-T + hangi haftaların sayıldığı + lidere fark, bu haftanın skoru; kategori sırası (sezon toplamları, 1 = en iyi);
+gelecek haftanın kadrosu (slot, foto, gelecek hafta maç sayısı, maç başı sıra); FAAB kalan + bu haftaki ekleme hakkı, son
+waiver hareketleri. Geniş ekranda iki sütun (solda özet, sağda kadro).
+
+**Oyuncu kartı** (alttan açılır; aşağı çekince kapanır): kulüp rengi bant (sahibi, sakatlık, sıra, ESPN fotoğrafı),
+bu hafta / gelecek hafta maç sayısı, draft ya da waiver $, sezon ortalamaları, son 5 maç (ilk satır sıradaki maç).
 
 ## Hesaplar
 - **Haram** = alınan puan − hak edilen puan. Hak edilen: o haftanın toplamlarıyla rastgele bir rakibe karşı
@@ -36,8 +48,10 @@ Games'te gün kutusu, Players'ta araç çubuğu; sekme değiştirince sayfa zıp
 
 ## Tasarım kuralları (tutarlılık)
 - İsimler Inter 700; sayılar Oswald (önemli sayı 600); sütun başlıkları küçük büyük harf, gri.
-- Yeşil = iyi/kazandı, kırmızı = kötü/kaybetti. Turuncu = seçili (sekme alt çizgisi, kendi satırın).
-- Telefonda (390×~750) her ekran kaydırmasız sığmalı; açık eşleşmenin oyuncu tablosu kapatma düğmesiyle birlikte.
+- Yeşil = iyi/kazandı, kırmızı = kötü/kaybetti. Lacivert = senin (satır şeridi, etiket). Turuncu = seçili (sekme alt çizgisi) ve vurgu.
+- Anahtarlar tek tip: tam genişlikte iki/üç parçalı düğme (`.pseg` görünümü); aç/kapa için anahtar (`.tgl`).
+- Satırlarda isim, sayılar ve konum aynı satırda; ikinci satır (takım · GP) ismin altında.
+- Telefonda (390×~750) ana listeler kaydırmasız sığmalı; açık eşleşmenin oyuncu tablosu Total satırıyla birlikte.
 - Koyu tema renkleri `:root[data-theme="dark"]` altında.
 
 ## Hafta Röntgeni
