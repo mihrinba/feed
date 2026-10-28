@@ -2942,8 +2942,9 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:699px){ .gbx th.gn,.gbx td.gn,.gbx .gp + .gn{padding-left:14px !important} .gbx th:last-child,.gbx td:last-child{padding-right:10px !important} }
 /* Games box score: colour by whose player it is, not by value — your / your opponent's rows in ink, everyone else one quiet grey (zeros too) */
-.gbx tbody tr:not(.gsec):not(.me):not(.opw) td,.gbx tbody tr:not(.gsec):not(.me):not(.opw) td.z,.gbx tbody tr:not(.gsec):not(.me):not(.opw) td.mn{color:color-mix(in srgb,var(--muted) 85%,transparent) !important;font-weight:400 !important}
-.gbx tbody tr:not(.gsec):not(.me):not(.opw) td.gn b{color:color-mix(in srgb,var(--ink) 62%,transparent) !important;font-weight:500 !important}
+.gbx tbody tr:not(.gsec) td{color:var(--ink) !important;font-weight:400 !important}
+.gbx tbody tr:not(.gsec) td.z,.gbx tbody tr:not(.gsec) td.mn{color:color-mix(in srgb,var(--muted) 75%,transparent) !important;font-weight:400 !important}
+.gbx tbody tr:not(.gsec):not(.me):not(.opw) td.gn b{color:var(--ink) !important;font-weight:500 !important}
 .gbx tbody tr.me td:not(.gn),.gbx tbody tr.opw td:not(.gn){color:var(--ink) !important;font-weight:600 !important}
 .gbx tbody tr.me td.z,.gbx tbody tr.opw td.z{color:color-mix(in srgb,var(--muted) 70%,transparent) !important;font-weight:400 !important}
 .gbx tbody tr.me td.gn b,.gbx tbody tr.opw td.gn b{font-weight:700 !important;color:var(--ink) !important}
@@ -2960,6 +2961,9 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .gh{grid-template-areas:"a s h" "ta st tb" !important}
 .gh .gtt{display:flex;gap:5px;align-items:center;min-height:16px} .gh .gtt.l{grid-area:ta;justify-content:flex-start} .gh .gtt.r{grid-area:tb;justify-content:flex-end}
 .gh .gtt .gtag{margin:0 !important}
+/* open game: room between the selected team's underline and its You / Opp tag */
+.gm.on .gh .gtt,.gph .gtt{margin-top:8px}
+.gbx tbody tr.opw td{background:color-mix(in srgb,var(--ink) 4%,transparent) !important}
 </style>
 </head>
 <body>
