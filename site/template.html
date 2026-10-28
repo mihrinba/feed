@@ -3869,7 +3869,7 @@ function teamPage(team, inline){
   const oppT = act && act.opp;
   return `<div class="tpg">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>'}
     <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2>${ST ? `<div class="tprk"><b>#${ST.rk}</b><span>of ${N} · ${ST.W}-${ST.L}-${ST.T} · <i class="tpsc">${SA.incl ? `incl. W${CUR.week} (live)` : SA.live ? `thru W${CUR.week - 1}` : `thru W${LP.week}`}</i><br><em class="${ST.gb < 0.05 ? 'tld' : ''}">${gapT}</em></span></div>` : ''}</div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
-    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>${LP.week > 1 ? `W1–W${LP.week}` : 'W1'}${CUR && LP === CUR && !CUR.final ? ' (live)' : ''} · 1 = best</span></div>${cats}</div>` : ''}
+    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>season totals${CUR && LP === CUR && !CUR.final ? `, incl. W${LP.week} (live)` : ''} · 1 = best</span></div>${cats}</div>` : ''}
     <div class="card tpr"><div class="tpk">${lu ? `Week ${U.week} roster` : 'Roster'}<span>${lu ? 'games next week' : ''}</span></div>
       <table><colgroup><col style="width:44px"><col><col style="width:46px"><col style="width:54px"></colgroup><thead><tr><th></th><th class="l">Player</th><th>${lu ? 'Gms' : ''}</th><th>Rank</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps">${budget}${moves}</div>` : ''}</div>`;
