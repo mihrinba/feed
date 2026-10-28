@@ -321,7 +321,9 @@ def decide(ctx, signals):
             r = _d2.date.fromisoformat(i["return"]) if i.get("return") else None
         except ValueError:
             r = None
-        txt = ((i.get("short") or "") + " " + (i.get("long") or "")).lower()
+        if i["status"].lower() not in ("out", "doubtful"):
+            return False                  # gün gün olan önemli haber değildir
+        txt = (i.get("short") or "").lower()   # uzun metin genel geçmiş anlatır ("weeks" vb.), sadece son haber
         return (r is not None and r >= ctx.today + _d2.timedelta(days=14)) or any(
             w in txt for w in ("torn", "surgery", "fracture", "weeks", "months", "season", "indefinitely"))
     near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
