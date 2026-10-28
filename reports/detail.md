@@ -10,7 +10,7 @@
 - +0.8 Tyler Herro (MIL) · son 4 maç: 32dk 23.5p 5.8r 3.2 3PM FG %47 · gelecek hafta 4 maç
 - +0.3 Brook Lopez (LAC) · son 3 maç: 23dk 18.0p 5.3r 1.7b 2.0 3PM FG %65 · gelecek hafta 3 maç
 - +0.0 Obi Toppin (IND) · son 4 maç: 23dk 15.8p 5.0r 2.5 3PM FG %55 · gün gün: Toppin is probable to play Wednesday against the 76ers due to a left hand sprain. · gelecek hafta 3 maç
-- -1.3 Jared McCain (OKC) · son 3 maç: 23dk 8.3p 1.3r 1.7 3PM FG %29 · Chet Holmgren yokken 30dk (normalde 20) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · Jalen Williams yokken 30dk (normalde 20) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- -1.3 Jared McCain (OKC) · son 3 maç: 23dk 8.3p 1.3r 1.7 3PM FG %29 · Jalen Williams yokken 30dk (normalde 20) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · Chet Holmgren yokken 30dk (normalde 20) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - -1.9 Andrew Wiggins (MIA) · son 4 maç: 26dk 8.8p 3.5r FG %40 · gelecek hafta 4 maç
 - -3.3 Keon Ellis (BKN) · son 4 maç: 26dk 6.0p 2.0r 1.8s 1.0b 1.0 3PM FG %42 · dakikası düştü: son 3 maç 23dk (önceki maçlar 34) · gelecek hafta 4 maç · dün gece kötü: 25dk 2.0p 3.0r 2.0b FG %17
 
@@ -28,16 +28,16 @@
 - +0.4 Jordan Walsh (BOS) · son 3 maç: 21dk 8.0p 4.0r 1.3s 1.3 3PM FG %50 · dakikası arttı: son 3 maç 21dk (önceki maçlar 13) · gelecek hafta 4 maç · dün gece ilk 5: 24dk 15.0p 6.0r 1.0s 3.0 3PM FG %62 (maç değeri +3.8)
 - +0.2 Terrence Shannon Jr. (MIN) · son 4 maç: 22dk 13.0p 3.2r 2.5 3PM FG %50 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%6, %8 sahipli)
 - +0.1 Bobby Portis (MIA) · son 4 maç: 24dk 10.2p 8.0r 1.0s 2.2 3PM FG %39 · gelecek hafta 4 maç
-- -0.1 Bennett Stirtz (OKC) · son 3 maç: 13dk 3.0p 0.7r · dakikası arttı: son 3 maç 13dk (önceki maçlar 1) · Chet Holmgren yokken 25dk (normalde 5) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · Jalen Williams yokken 25dk (normalde 5) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- -0.1 Bennett Stirtz (OKC) · son 3 maç: 13dk 3.0p 0.7r · dakikası arttı: son 3 maç 13dk (önceki maçlar 1) · Jalen Williams yokken 25dk (normalde 5) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · Chet Holmgren yokken 25dk (normalde 5) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - -0.1 Bilal Coulibaly (WAS) · son 4 maç: 27dk 8.0p 4.2r 1.8s FG %44 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
-- -0.2 Kenrich Williams (OKC) · son 3 maç: 12dk 3.0p 3.0r · dakikası arttı: son 3 maç 12dk (önceki maçlar 7) · Chet Holmgren yokken 24dk (normalde 7) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · Jalen Williams yokken 24dk (normalde 7) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- -0.2 Kenrich Williams (OKC) · son 3 maç: 12dk 3.0p 3.0r · dakikası arttı: son 3 maç 12dk (önceki maçlar 7) · Jalen Williams yokken 24dk (normalde 7) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · Chet Holmgren yokken 24dk (normalde 7) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - -0.7 DeAndre Jordan (NOP) · son 1 maç: 20dk 9.0p 9.0r 1.0b · gelecek hafta 4 maç
 - -0.7 Kentavious Caldwell-Pope (PHI) · son 3 maç: 28dk 7.3p 2.7r 1.7s 2.0 3PM FG %47 · gelecek hafta 4 maç
 - -0.9 Allen Graves (TOR) · son 3 maç: 15dk 6.0p 4.3r 1.7b FG %62 · Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - -1.0 Kasparas Jakucionis (MIL) · son 4 maç: 24dk 10.2p 3.0r 1.0s FG %52 · gelecek hafta 4 maç
 - -1.1 Klay Thompson (MIA) · son 4 maç: 20dk 9.0p 1.8r 2.8 3PM FG %32 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · gelecek hafta 4 maç
 - -1.1 Sam Hauser (BOS) · son 3 maç: 23dk 9.3p 3.3r 2.7 3PM FG %48 · gelecek hafta 4 maç
-- -1.2 Aday Mara (OKC) · son 3 maç: 16dk 5.0p 5.3r 1.3b FG %50 · Chet Holmgren yokken 20dk (normalde 13) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · Jalen Williams yokken 20dk (normalde 13) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- -1.2 Aday Mara (OKC) · son 3 maç: 16dk 5.0p 5.3r 1.3b FG %50 · Jalen Williams yokken 20dk (normalde 13) ama o maçlarda Alex Caruso, Chet Holmgren da yoktu ve yakında dönüyor · Chet Holmgren yokken 20dk (normalde 13) ama o maçlarda Alex Caruso da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - -1.2 Saddiq Bey (NOP) · son 3 maç: 24dk 15.7p 4.0r 2.3 3PM FG %50 · gelecek hafta 4 maç
 - -1.3 Dillon Brooks (PHX) · son 3 maç: 31dk 14.7p 3.7r 1.0s 1.7 3PM FG %38 · gelecek hafta 4 maç
 
