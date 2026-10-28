@@ -94,6 +94,14 @@ def main():
         ctx.notes.append(f"kadro listesi {stale} gün önce güncellendi")
     sig = signals.run_all(ctx)
     D = decide.decide(ctx, sig)
+    import checks
+    try:
+        D["checks"] = checks.run(ctx, D, sig)
+    except Exception as e:
+        D["checks"] = [{"code": "hata", "text": f"kontrol çalışmadı: {e}", "bad": [str(e)]}]
+    for c in D["checks"]:
+        if c["bad"]:
+            print(f"::warning title=Rapor kontrolü ({c['code']})::{c['text']}: {', '.join(c['bad'])}")
     out = render.write(ctx, D, sig, now)
     snap = load_json(ctx.diff["today_file"], {})
     snap["radar"] = {r["p"]["name"]: (r["p"]["rows"][-1]["date"] if r["p"]["rows"] else None) for r in D["radar"]}

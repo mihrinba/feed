@@ -60,7 +60,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Uzun açıkta (dönüş gelecek haftadan sonra) oyuncu **yeni dakikasıyla** değerlendirilir; sadece normal dakikası 15+ olan rotasyon oyuncusu için (az dakikalı yedeği 3 katına ölçeklemek yanıltır). | McCain 20 → 30 dk; eski dakikasıyla değeri olduğundan düşük görünüyordu. |
 | "Yokken" maçlarında yakın pozisyonda, gelecek haftadan önce dönecek başka bir rotasyon oyuncusu (18+ dk) da yoksa, dakika artışı ona da ait olabilir → fırsat **geçici** sayılır (`confounded`). | 28 Eki: Bamba'nın 29 dk'sı Jackson Jr.'ın sakatlığından değil, Hayes'in omuz sakatlığından geliyordu; Hayes dönünce Bamba yine oynamaz. |
 | Yayılmış dakika artışı kontrolünde, eksik oyuncu sakatlık listesinden çıkmışsa **zaten dönmüş** sayılır. | 28 Eki: Ausar döndükten sonra Jenkins hâlâ "dakikası arttı" diye öne çıkıyordu. |
-| Uzun açığı olan (ve kendisi sakat olmayan) oyuncu radarda **her zaman öncelikli**; 8 kişilik sınırda elenmez. | 27 Eki: gecenin en önemli hareketi (McCain ilk 5'e girdi) radara giremedi. |
+| Uzun açığı olan (ve kendisi sakat olmayan), o maçlarda **20+ dk** alan oyuncu radarda **her zaman öncelikli**; 8 kişilik sınırda elenmez. | 27 Eki: gecenin en önemli hareketi (McCain ilk 5'e girdi) radara giremedi. |
 
 ### Lineup (decide.py)
 | Kural | Neden / vaka |
@@ -82,6 +82,35 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Günlük karşılaştırma kaydı (snapshots/<gün>.json) günün **ilk** çalışmasında yazılır; aynı gün sonraki çalışmalar ezmez. | 28 Eki: Jackson Jr. MCL ve Edwards ameliyat haberleri 27 Eki öğlen çıktı, öğlen çalışması kaydı ezdi; ertesi sabah "değişiklik yok" göründü. |
 | Durum aynı kalıp haber metni değişirse (teşhis, süre) de "güncellenen" sayılır. | Kawhi Out'tu, "birkaç hafta yok" haberi durum değişmeden geldi. |
 | **Önemli haber** (26+ dk oynayan oyuncu, dönüşü 2+ hafta sonra ya da torn/surgery/weeks…) kimin oyuncusu olursa olsun gösterilir; rakip takımsa yanına yazılır; dakika açılan boştakiler (yakın pozisyon) listelenir. | 28 Eki: haftanın rakibi TEKGERÇEK'in Edwards'ı 2 ay yok ve rapor bunu göstermedi. |
+
+## Rapor kontrol listesi
+
+Her rapor üretildiğinde iki kontrol yapılır:
+
+**1. Otomatik (`advisor/checks.py`, her hat çalışmasında):** sonuç `reports/brief.md` sonunda "Kontrol" bölümü,
+`brief.json → checks` ve GitHub Actions uyarısı olarak çıkar. Yeni bir kural eklenince kontrol edilebiliyorsa buraya da eklenir.
+
+| Kod | Kural |
+|---|---|
+| `alim_bosta` | Önerilen her alım boşta (hiçbir takımda / IL'de değil). |
+| `birakma_kadroda` | Bırakılan oyuncu aktif kadromda; IL'deki bırakılmaz. |
+| `il_once` | IL yeri boşken ve Out oyuncu varken önce IL önerilir. |
+| `al_kazanc` | AL kararı güçlü kategorilerimizden (PTS, REB, 3PM, FT%, BLK, FG%) en az birinde kazanç getiriyor. |
+| `birakma_sakatlik` | Bırakma sırasının başı kısa süreli sakatlık (gün gün / maç içi) yüzünden orada değil. |
+| `lineup_haftasi` | Pazartesi sabahı önerilen lineup o haftanın. |
+| `onemli_sakatlik` | Önemli sakatlık haberleri (26+ dk, uzun süre yok) yeni/değiştiyse raporda. |
+| `uzun_firsat_radarda` | Uzun süreli açıkta 20+ dk alan boştaki oyuncu radarda değerlendirildi. |
+| `lineup_il` | Lineup'ta IL'deki oyuncu yok. |
+
+**2. Claude (rapor göndermeden önce):** otomatik kontrolde ❌ varsa nedenini raporda söyle. Ayrıca elle bak:
+- Kadro tazeliği: `updated`/`processed` son waiver'dan sonra mı? Önerdiğin herkes boşta mı?
+- Ekleme önermeden önce: boş yer var mı, IL ile yer açılabilir mi; IL'deki oyuncunun dönüşüyle kadro donacak mı?
+- Kalan ekleme hakkı ve FAAB'a göre hamle sayısı kısaltıldı mı?
+- Kadromdaki oyuncu hakkında olumsuz bir şey söylüyorsan o maçın haberine baktın mı (faul, maç içi sakatlık, fark)?
+- Algoritmanın AL dediğini önermiyorsan nedenini yazdın mı?
+- Önemli sakatlık haberleri (rakiplerin dahil) ve kime dakika açtığı raporda mı?
+- Pazartesi: bu haftanın lineup'ı; Cuma–Pazar: gelecek haftanınki; yedeklerin maç sayısı ve rakibe göre yorum var mı?
+- Rapordaki her cümle yeni bilgi ya da karar veriyor mu (lüzumsuz cümle yok)?
 
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.

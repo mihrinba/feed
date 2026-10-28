@@ -302,11 +302,17 @@ def decide(ctx, signals):
     def _priority(r):
         # sezonluk/uzun bir açığın sahibi olan oyuncu (ör. yıldız takım arkadaşı aylarca yok) her zaman radara girsin
         evs = signals.get(r["p"]["key"], [])
+        import re as _r
+        def _mins(e):
+            m = _r.search(r"yokken (\d+)dk", e.text)
+            return int(m.group(1)) if m else 0
+        # 20+ dk alan (28 Eki: 4–8 dk'lık yedekler "uzun açık" diye radarın başına geçiyordu)
         return not any("injury" in e.tags for e in evs) and \
-            any(e.signal == "opportunity" and "long" in e.tags and "ends_before_lineup" not in e.tags for e in evs)
+            any(e.signal == "opportunity" and "long" in e.tags and "ends_before_lineup" not in e.tags and _mins(e) >= 20 for e in evs)
     for r in radar:
         r["priority"] = _priority(r)
     radar.sort(key=lambda r: (not r["priority"], -r["score"]))
+    radar_all = list(radar)                    # kısaltmadan önce (kontrol için: değerlendirildi ama 'ALMA en fazla 2' ile elendi)
     keep_kinds = [r for r in radar if not r["kind"].startswith("ALMA")]
     almas = [r for r in radar if r["kind"].startswith("ALMA")][:2]      # "almıyoruz" diyeceğimiz en fazla 2 kişi
     radar = keep_kinds + almas
@@ -380,5 +386,5 @@ def decide(ctx, signals):
 
     return {"radar": radar[:8], "news": news[:10], "dan": dan_rows, "diff": diff, "worst": drops[:3],
             "threshold": thr, "moves": moves, "watch": watch, "alerts": alerts, "lineup": lineup, "matchup": matchup,
-            "il_tips": il_tips, "il_back": il_back, "on_il": on_il, "mu_proj": mu_proj, "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
+            "radar_all": radar_all, "il_tips": il_tips, "il_back": il_back, "on_il": on_il, "mu_proj": mu_proj, "next": {"week": lw, "opp": nopp, "mine": my_next, "theirs": opp_next, "this_week": lw == ctx.cur_week}, "cands": cands[:25],
             "mine": sorted(mine, key=lambda p: -p["keep"])}

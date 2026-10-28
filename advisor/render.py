@@ -152,6 +152,16 @@ def brief_md(ctx, D, now):
             ch = ", ".join(f"{c} {v:+.0%}" for c, v in sw[3].items() if abs(v) >= 0.03) or "fark yok"
             L.append(f"- En yakın alternatif: {sw[1]} ↔ {sw[2]} ({ch})")
     L.append("")
+    ck = D.get("checks") or []
+    fails = [c for c in ck if c["bad"]]
+    L.append("## Kontrol (docs/tavsiye.md)")
+    if fails:
+        for c in fails:
+            L.append(f"- ❌ {c['text']}: {', '.join(c['bad'])}")
+        L.append(f"- Geçen: {len(ck) - len(fails)}/{len(ck)}")
+    elif ck:
+        L.append(f"- ✅ {len(ck)}/{len(ck)} kural geçti")
+    L.append("")
     if ctx.notes:
         L.append("_Not: " + " · ".join(ctx.notes) + "_")
     return "\n".join(L) + "\n"
@@ -196,7 +206,7 @@ def to_json(D):
                    "drop_reasons": m["drop_reasons"], "drop_form": m["drop_form"]} for m in D["moves"]],
         "alerts": [{"player": pj(a["p"]), "texts": a["texts"]} for a in D["alerts"]],
         "watch": [{"player": pj(w["p"]), "why": w["why"], "trigger": w["trigger"], "schedule": w["sched"]} for w in D["watch"]],
-        "matchup": D["matchup"], "next": D["next"],
+        "matchup": D["matchup"], "next": D["next"], "checks": D.get("checks", []),
         "lineup": {"start": [p["name"] for p in D["lineup"]["start"]], "bench": [p["name"] for p in D["lineup"]["bench"]]} if D["lineup"] else None,
         "my_roster": [{"name": p["name"], "keep": p["keep"]} for p in D["mine"]],
         "top_candidates": [{"name": p["name"], "team": p["team"], "pickup": p["pickup"]} for p in D["cands"][:10]],
