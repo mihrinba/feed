@@ -2965,6 +2965,10 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .gm.on .gh .gtt,.gph .gtt{margin-top:8px}
 .gbx tbody tr.opw td{background:color-mix(in srgb,var(--ink) 4%,transparent) !important}
 @media (hover:hover){ .lgt tr[data-tm]:hover{text-decoration:none} .lgt tr[data-tm]:hover td.t{text-decoration:underline;text-underline-offset:3px} }
+/* Games box score — one rule: starters in ink, bench muted; your and your opponent's players always marked (bar, tint, bold) */
+.gbx tbody tr.fa:not(.gbn) td.gn b{color:var(--ink) !important;font-weight:500 !important}
+.gbx tbody tr.gbn:not(.me):not(.opw) td,.gbx tbody tr.gbn:not(.me):not(.opw) td.gn b{color:color-mix(in srgb,var(--muted) 80%,transparent) !important;font-weight:400 !important}
+.gbx tbody tr.gbn:not(.me):not(.opw) td.gn small,.gbx tbody tr.gbn:not(.me):not(.opw) .gow{color:color-mix(in srgb,var(--muted) 70%,transparent) !important}
 </style>
 </head>
 <body>
@@ -3726,7 +3730,7 @@ function gamesView(me){
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
     const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
-      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span>` : 'Free agent'}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
+      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span>` : 'Free agent'}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
   const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
