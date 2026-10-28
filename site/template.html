@@ -2926,6 +2926,21 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 @media (min-width:700px) and (max-width:1079px){
   #out,#tpage .tpg{zoom:1.14}
 }
+.tph1 .tprk i.tpsc{font-style:normal;font-weight:600;color:var(--muted);white-space:nowrap}
+/* Games box score, phone: full width, one line per player (name + numbers), owner under the name; only your and your opponent's players stand out */
+@media (max-width:699px){
+  .gbx .go,.gbx .gp{width:0 !important}
+  .gbx tbody tr:not(.gsec) td{vertical-align:top !important;padding-top:8px !important;padding-bottom:7px !important;height:auto !important;line-height:20px !important;font-size:14px !important}
+  .gbx tbody td.gn b{line-height:20px !important;font-size:14px !important}
+  .gbx tbody td.gn small.gsm{line-height:14px !important;margin-top:0 !important;font-weight:500 !important}
+  .gbx tr:not(.me):not(.opw) td.gn b{font-weight:500 !important;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+  .gbx tr:not(.me):not(.opw) .gow{font-weight:500 !important;color:var(--muted) !important}
+  .gbx tr.me td.gn{box-shadow:inset 3px 0 0 var(--you) !important}
+  .gbx tr.opw td.gn{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--you) 35%,transparent) !important}
+  .gbx tr.me td{background:color-mix(in srgb,var(--you) 7%,transparent) !important}
+  .gbx thead th{padding-top:8px !important;padding-bottom:6px !important}
+}
+@media (max-width:699px){ .gbx th.gn,.gbx td.gn,.gbx .gp + .gn{padding-left:14px !important} .gbx th:last-child,.gbx td:last-child{padding-right:10px !important} }
 </style>
 </head>
 <body>
@@ -3305,7 +3320,8 @@ function detail(w, A, B){
     const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
       // bar: how big the lead is (percentages: .05 = full; counts: 40% of the bigger value = full)
-      const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, Math.max(a, b) * .4), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
+      // counts are measured against a normal full week (league average of finished weeks), so an early 4–2 in blocks stays a small bar
+      const m = pc ? Math.abs(a - b) / .05 : Math.abs(a - b) / Math.max(1, (WKAVG()[c.key] || Math.max(a, b)) * .3), wd = o === 'B' ? 0 : Math.round(Math.min(1, m) * 25) + 3;
       const bar = `<span class="tug">${wd ? `<b class="${o==='G'?'l':'r'}${mine && o==='M' ? ' bad' : ''}" style="width:${wd}px"></b>` : ''}</span>`;
       const q = PJ && PJ.cats[i];
       if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
@@ -3442,6 +3458,10 @@ function haramLeague(w, me){
 }
 // a week counts for standings/haram only once its first game has been played (an unplayed 0–0 week would hand everyone 4.5)
 const played = w => rowsOf(w).some(r => r.gp > 0);
+let WKAVG_;
+const WKAVG = () => { if (WKAVG_) return WKAVG_; const out = {}, F = W.filter(x => x.final); if (!F.length) return {};
+  D.cats.forEach(c => { const xs = F.flatMap(x => rowsOf(x).map(r => (r.vals || {})[c.key]).filter(v => typeof v === 'number')); out[c.key] = xs.length ? xs.reduce((p, q) => p + q, 0) / xs.length : 0; });
+  return WKAVG_ = out; };   // average full-week total per category (finished weeks)
 const LASTP = () => [...W].reverse().find(played) || W[0];
 function haramSeason(me){
   const last = LASTP(), ws = W.filter(x => x.week <= last.week);
@@ -3677,7 +3697,7 @@ function gamesView(me){
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
-    const SEC = t => `<tr class="gsec"><td colspan="13">${t}</td></tr>`;
+    const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn">Player</th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
       (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b><span data-fit="${fitAlt(n)}">${esc((D.pnames || {})[n] ? pshort(n) : n.replace(/^(\S)\S*\s+/, '$1. '))}</span>${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}${o.team === opp ? ' · opp' : ''}</span>` : 'Free agent'}</small></td><td class="go">${o ? ab(o.team) : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>`; };
   const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
@@ -3821,8 +3841,8 @@ function teamPage(team, inline){
   const moves = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > 3 ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > 3 ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
   return `<div class="tpg">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button>'}
-    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2>${ST ? `<div class="tprk"><b>#${ST.rk}</b><span>of ${N} · ${ST.W}-${ST.L}-${ST.T}<br><em class="${ST.gb < 0.05 ? 'tld' : ''}">${gapT}</em></span></div>` : ''}</div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
-    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>season so far · 1 = best</span></div>${cats}</div>` : ''}
+    <div class="card tph1 tpfull"><div class="tpn"><h2>${esc(team)}</h2>${ST ? `<div class="tprk"><b>#${ST.rk}</b><span>of ${N} · ${ST.W}-${ST.L}-${ST.T} · <i class="tpsc">${SA.incl ? `incl. W${CUR.week} (live)` : SA.live ? `thru W${CUR.week - 1}` : `thru W${LP.week}`}</i><br><em class="${ST.gb < 0.05 ? 'tld' : ''}">${gapT}</em></span></div>` : ''}</div>${sc && oppT ? `<div class="tpx"><b>${sc[0]}–${sc[1]}</b><small>vs ${esc(SN(oppT))}</small></div>` : ''}</div>
+    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk">Category rank<span>${LP.week > 1 ? `W1–W${LP.week}` : 'W1'}${CUR && LP === CUR && !CUR.final ? ' (live)' : ''} · 1 = best</span></div>${cats}</div>` : ''}
     <div class="card tpr"><div class="tpk">${lu ? `Week ${U.week} roster` : 'Roster'}<span>${lu ? 'games next week' : ''}</span></div>
       <table><colgroup><col style="width:44px"><col><col style="width:46px"><col style="width:54px"></colgroup><thead><tr><th></th><th class="l">Player</th><th>${lu ? 'Gms' : ''}</th><th>Rank</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps">${budget}${moves}</div>` : ''}</div>`;
