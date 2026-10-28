@@ -2956,6 +2956,10 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 :root[data-theme="dark"] #out .lsub .mini.psm button[aria-pressed="true"]{background:#2a3650 !important}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) #out .lsub .mini.psm button[aria-pressed="true"]{background:#2a3650 !important} :root:not([data-theme="light"]) .pseg button[aria-pressed="true"]{background:#2a3650} }
 #out .lsub .lwk{font:inherit !important}
+/* Games rows: You / Opp tags sit under the team they play for (two rows: teams + score, then tags + status) */
+.gh{grid-template-areas:"a s h" "ta st tb" !important}
+.gh .gtt{display:flex;gap:5px;align-items:center;min-height:16px} .gh .gtt.l{grid-area:ta;justify-content:flex-start} .gh .gtt.r{grid-area:tb;justify-content:flex-end}
+.gh .gtt .gtag{margin:0 !important}
 </style>
 </head>
 <body>
@@ -3685,11 +3689,14 @@ function gamesView(me){
     const sc = g.state === 'pre' ? `<span class="gtip">${esc(g.detail)}</span>` : `${g.score[aw]}<i>–</i>${g.score[hm]}`;
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : g.state === 'pre' ? '' : `<em>${esc(g.detail)}</em>`;
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
+    // per NBA team, under that team: how many of yours / your opponent's play for it
+    const tagT = (t, side) => { const m = ps.filter(x => x.o.nba === t && x.o.team === me).length, o = ps.filter(x => x.o.nba === t && x.o.team === opp).length;
+      return `<span class="gtt ${side}">${m ? `<span class="gtag me">You ${m}</span>` : ''}${o ? `<span class="gtag op">Opp ${o}</span>` : ''}</span>`; };
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
     const bxOK = g.state !== 'pre' || Object.values(T.players || {}).some(l => g.teams.includes(l.team));   // before tip-off there is no team to pick, so neither side looks selected
     const tt = (t, r) => `<span class="gt${r}${on && bxOK ? (gTm === t ? ' sel' : ' uns') : ''}${pane && gTm === t && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && gTm === t && NBAN[t] ? NBAN[t] : t}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
-      ${tag ? `<span class="gc">${tag}</span>` : ''}</button>`; };
+      ${tagT(aw, 'l')}${tagT(hm, 'r')}</button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
   const pickT = (g, d) => { const side = f => d.ps.filter(x => f(x.o.team)).map(x => x.o.nba)[0]; return side(t => t === me) || side(t => t === opp) || d.aw; };
   // same column order as Matchups / Players: MIN, then the 9 categories
