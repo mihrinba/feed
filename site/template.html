@@ -2964,6 +2964,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* open game: room between the selected team's underline and its You / Opp tag */
 .gm.on .gh .gtt,.gph .gtt{margin-top:8px}
 .gbx tbody tr.opw td{background:color-mix(in srgb,var(--ink) 4%,transparent) !important}
+@media (hover:hover){ .lgt tr[data-tm]:hover{text-decoration:none} .lgt tr[data-tm]:hover td.t{text-decoration:underline;text-underline-offset:3px} }
 </style>
 </head>
 <body>
@@ -3456,7 +3457,7 @@ function statView(w, me, season){
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
-  const body = sorted.map(r => `<tr class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   const NL = NW(), wi = NL.indexOf(w), CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M';
   // phones: Week / Season / Points tabs; the active Week tab carries its own ‹ › to change the week
@@ -4005,7 +4006,7 @@ function seasonWide(me){
   const head = th('rank', '#', 'rk') + th('team', 'Team', 't') + th('gp', 'GP') + th('pts', 'Total', 'sepa') + th('base', w.week > 1 ? `W1–${w.week - 1}` : 'Prev') + th('wk', `W${w.week}`) + th('pdiff', 'Haram', 'sepb')
     + D.cats.map((c, i) => th(c.key, c.short, i === 0 ? 'sepa' : '') + (MK[c.key] ? MK[c.key].map(k => th(k, k.toUpperCase())).join('') : '')).join('');
   const body = sorted.map(s => { const d = s.pdiff, mv = s.move > 0 ? `<i class="mv up">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn">▼${-s.move}</i>` : '';
-    return `<tr class="${s.team === me ? 'me' : ''}${PLAYOFF && sortD < 0 && (sortK === 'pts' || sortK === 'rank') && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk mu">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td><td class="mu">${s.gp}</td>
+    return `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && sortD < 0 && (sortK === 'pts' || sortK === 'rank') && s.rank <= PLAYOFF ? ' po' : ''}"><td class="rk mu">${s.rank}</td><td class="t" title="${esc(s.team)}">${SN(s.team)}${mv}</td><td class="mu">${s.gp}</td>
       <td class="pt2 sepa">${s.ptsT}</td><td class="bsc">${s.baseT}</td><td class="wkc">${s.wkT}</td><td class="sepb ${d > 0.2 ? 'up' : d < -0.2 ? 'dn' : ''}">${Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d)}</td>
       ${D.cats.map((c, i) => `<td class="${i === 0 ? 'sepa' : ''}" style="${heatOn ? shade[s.team + c.key] : ''}">${kf(c.key, s.v[c.key])}</td>${MK[c.key] ? MK[c.key].map(k => `<td class="mu">${s.mk.fga ? kn(s.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`; }).join('');
   const sw = [['pts','Points'],['rec','W–L–T']].map(([k, l]) => `<button data-sr="${k}" aria-pressed="${(k === 'rec') === sRec}">${l}</button>`).join('');
