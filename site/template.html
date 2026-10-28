@@ -2947,6 +2947,15 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .gbx tbody tr.me td:not(.gn),.gbx tbody tr.opw td:not(.gn){color:var(--ink) !important;font-weight:600 !important}
 .gbx tbody tr.me td.z,.gbx tbody tr.opw td.z{color:color-mix(in srgb,var(--muted) 70%,transparent) !important;font-weight:400 !important}
 .gbx tbody tr.me td.gn b,.gbx tbody tr.opw td.gn b{font-weight:700 !important;color:var(--ink) !important}
+/* Team stats switch: same full-width segmented look as Standings / Matchups */
+#out .lsub{padding:10px 12px !important}
+#out .lsub .mini.psm{display:flex !important;width:100%;max-width:440px;margin:0 auto;padding:3px !important;gap:0 !important;border:0 !important;border-radius:11px !important;background:color-mix(in srgb,var(--ink) 7%,transparent) !important;box-shadow:none !important}
+#out .lsub .mini.psm button{flex:1 1 0 !important;height:32px !important;justify-content:center;border:0 !important;border-radius:8px !important;background:transparent !important;font:700 13px Inter,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:var(--muted) !important;box-shadow:none !important}
+#out .lsub .mini.psm button:first-child{flex:1.5 1 0 !important}
+#out .lsub .mini.psm button[aria-pressed="true"]{background:var(--card) !important;color:var(--ink) !important;box-shadow:0 1px 3px rgba(20,22,28,.14) !important}
+:root[data-theme="dark"] #out .lsub .mini.psm button[aria-pressed="true"]{background:#2a3650 !important}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) #out .lsub .mini.psm button[aria-pressed="true"]{background:#2a3650 !important} :root:not([data-theme="light"]) .pseg button[aria-pressed="true"]{background:#2a3650} }
+#out .lsub .lwk{font:inherit !important}
 </style>
 </head>
 <body>
