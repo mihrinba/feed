@@ -315,7 +315,18 @@ def decide(ctx, signals):
     from core import NameIndex
     inj_ix = NameIndex({i["name"]: i for i in ctx.injuries})
     news = []
-    for name in list(newsy):
+    import datetime as _d2
+    def _long_news(i):
+        try:
+            r = _d2.date.fromisoformat(i["return"]) if i.get("return") else None
+        except ValueError:
+            r = None
+        txt = ((i.get("short") or "") + " " + (i.get("long") or "")).lower()
+        return (r is not None and r >= ctx.today + _d2.timedelta(days=14)) or any(
+            w in txt for w in ("torn", "surgery", "fracture", "weeks", "months", "season", "indefinitely"))
+    near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
+    upd = set(diff.get("inj_updated", []))
+    for name in list(newsy | upd):
         i = inj_ix.get(name)
         pl = next((q for q in P.values() if q["name"] == name), None)
         if not i or not pl:
@@ -323,16 +334,23 @@ def decide(ctx, signals):
         mins = (pl["season"] or {}).get("min") or (pl["proj"] or {}).get("min") or 0
         if pl["owner"] == "FA" and mins < 24:
             continue                                  # önemsiz yedek
-        benef = [q["name"] for q in P.values() if q["owner"] == "FA" and q["team"] == pl["team"] and q is not pl
-                 and (q["season"] or {}).get("min", 0) >= 12 and (q["pos"] & pl["pos"])][:3]
+        benef = sorted([q for q in P.values() if q["owner"] == "FA" and q["team"] == pl["team"] and q is not pl
+                        and (q["season"] or {}).get("min", 0) >= 12 and any(near[a] & pl["pos"] for a in q["pos"])],
+                       key=lambda q: -(q["season"] or {}).get("min", 0))
+        benef = [q["name"] for q in benef][:3]
         is_mine = pl["owner"] == me
-        changed_only = name in diff.get("inj_changed", []) and name not in diff.get("inj_new", [])
-        if not is_mine and (changed_only or not benef):
+        # önemli haber: rotasyonun önemli oyuncusu (26+ dk) uzun süre yok — kimin olursa olsun (rakip, dakika açılan takım)
+        important = mins >= 26 and _long_news(i)
+        changed_only = name not in diff.get("inj_new", []) and (name in diff.get("inj_changed", []) or name in upd)
+        if name in upd and name not in diff.get("inj_changed", []) and not important and not is_mine:
+            continue                      # sadece metin güncellemesi, önemsiz
+        if not is_mine and not important and (changed_only or not benef):
             continue                      # başkasının oyuncusu: sadece boştakilere dakika açıyorsa ve yeniyse
         news.append({"name": name, "team": pl["team"], "owner": pl["owner"], "status": i["status"],
-                     "text": (i["short"] or i["long"])[:160], "new": name in diff.get("inj_new", []),
+                     "text": (i["short"] or i["long"])[:160], "new": name in diff.get("inj_new", []) or name in upd,
+                     "important": important,
                      "beneficiaries": benef if mins >= 24 else []})
-    news.sort(key=lambda n: (n["owner"] != me, n["owner"] == "FA"))
+    news.sort(key=lambda n: (n["owner"] != me, not n.get("important"), n["owner"] == "FA"))
 
     # ---- Dan'in board'u: hepsi, sahibiyle ve bizim kararımızla ----
     dan_rows = []

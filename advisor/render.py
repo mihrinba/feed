@@ -83,7 +83,8 @@ def brief_md(ctx, D, now):
     L.append("## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)")
     if D["news"]:
         for n in D["news"]:
-            who_ = "BENİM" if n["owner"] == me else n["owner"]
+            opps = {ctx.cfg["opponents"].get(str(ctx.cur_week)): "bu haftaki rakip", D["next"].get("opp"): "lineup haftasının rakibi"}
+            who_ = "BENİM" if n["owner"] == me else n["owner"] + (f" — {opps[n['owner']]}" if n["owner"] in opps else "")
             ben = f" → dakika açılabilir: {', '.join(n['beneficiaries'])}" if n["beneficiaries"] else ""
             L.append(f"- {'🆕 ' if n['new'] and since else ''}**{n['name']}** ({n['team']}, {who_}) {n['status']}: {n['text']}{ben}")
     else:

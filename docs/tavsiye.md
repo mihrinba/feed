@@ -76,6 +76,13 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | "A, B" gibi çok isimli satırlar isimlere bölünüp ayrı eşleşir. | "PJ Washington, Zaccharie Risacher" satırı ikisi de sahipliyken "FA" görünüyordu. |
 | Board başlığındaki tarih ("Updated 08/17") güvenilmez; Dan içeriği güncelliyor ama başlığa dokunmuyor. | 25 Eki: içerik güncelken "eski" sanıldı. |
 
+### Sakatlık haberleri (decide.py, run.py)
+| Kural | Neden / vaka |
+|---|---|
+| Günlük karşılaştırma kaydı (snapshots/<gün>.json) günün **ilk** çalışmasında yazılır; aynı gün sonraki çalışmalar ezmez. | 28 Eki: Jackson Jr. MCL ve Edwards ameliyat haberleri 27 Eki öğlen çıktı, öğlen çalışması kaydı ezdi; ertesi sabah "değişiklik yok" göründü. |
+| Durum aynı kalıp haber metni değişirse (teşhis, süre) de "güncellenen" sayılır. | Kawhi Out'tu, "birkaç hafta yok" haberi durum değişmeden geldi. |
+| **Önemli haber** (26+ dk oynayan oyuncu, dönüşü 2+ hafta sonra ya da torn/surgery/weeks…) kimin oyuncusu olursa olsun gösterilir; rakip takımsa yanına yazılır; dakika açılan boştakiler (yakın pozisyon) listelenir. | 28 Eki: haftanın rakibi TEKGERÇEK'in Edwards'ı 2 ay yok ve rapor bunu göstermedi. |
+
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
 - Rakibin sakatlıkları lineup tahmininde maç sayısından düşülmüyor.

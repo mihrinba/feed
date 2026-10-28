@@ -30,14 +30,22 @@ def snapshot_diff(today, inj, dn):
            "dan": {b["name"]: b["category"] for b in (dn or {}).get("board", [])}, "radar": []}
     prev_files = sorted(f for f in glob.glob(os.path.join(snap_dir, "*.json")) if os.path.basename(f) < f"{today}.json")
     prev = load_json(prev_files[-1], {}) if prev_files else {}
-    save_json(os.path.join(snap_dir, f"{today}.json"), cur)
+    # Günün İLK çalışmasının kaydı korunur: aynı gün sonraki çalışmalar (öğlen, elle tetikleme) onu ezerse gün içinde
+    # çıkan haber ertesi sabah "değişiklik yok" görünür (28 Eki: Jackson Jr. MCL ve Edwards ameliyat haberleri kayboldu).
+    tf = os.path.join(snap_dir, f"{today}.json")
+    old = load_json(tf, {}) if os.path.exists(tf) else {}
+    if old.get("injuries") is not None:
+        cur = {**cur, "injuries": old["injuries"], "dan": old.get("dan", cur["dan"]), "radar": old.get("radar", [])}
+    save_json(tf, cur)
+    live = {i["name"]: i["status"] + " | " + (i["short"] or "")[:80] for i in inj}
     pi, pd = prev.get("injuries", {}), prev.get("dan", {})
     today_file = os.path.join(snap_dir, f"{today}.json")
     return {"since": os.path.basename(prev_files[-1])[:10] if prev_files else None,
             "prev_radar": prev.get("radar", []), "today_file": today_file,
-            "inj_new": [n for n in cur["injuries"] if n not in pi],
-            "inj_changed": [n for n in cur["injuries"] if n in pi and pi[n].split(" | ")[0] != cur["injuries"][n].split(" | ")[0]],
-            "inj_cleared": [n for n in pi if n not in cur["injuries"]],
+            "inj_new": [n for n in live if n not in pi],
+            "inj_changed": [n for n in live if n in pi and pi[n].split(" | ")[0] != live[n].split(" | ")[0]],
+            "inj_updated": [n for n in live if n in pi and pi[n] != live[n]],        # durum aynı, haber metni değişti (teşhis, süre)
+            "inj_cleared": [n for n in pi if n not in live],
             "dan_new": [n for n in cur["dan"] if n not in pd],
             "dan_moved": [n for n in cur["dan"] if n in pd and pd[n] != cur["dan"][n]],
             "dan_removed": [n for n in pd if n not in cur["dan"]]}
