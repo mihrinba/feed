@@ -25,7 +25,7 @@
 - +0.6 Jake LaRavia (LAL) · son 3 maç: 23dk 2.3p 5.0r 2.7s 1.0b · dakikası arttı: son 3 maç 23dk (önceki maçlar 18) · gelecek hafta 4 maç
 - +0.5 Trevon Brazile (DEN) · son 3 maç: 26dk 11.3p 6.0r 1.0b 1.7 3PM FG %59 · dakikası arttı: son 3 maç 26dk (önceki maçlar 18) · gelecek hafta 3 maç
 - +0.5 Joan Beringer (MIN) · son 4 maç: 16dk 8.5p 7.8r FG %75 · Anthony Edwards yokken 20dk (normalde 15); Anthony Edwards dönüşü ~21.12 bekleniyor · gelecek hafta 4 maç
-- +0.3 Jevon Carter (ORL) · son 2 maç: 18dk 3.0p 0.5r 1.0s 1.0 3PM FG %25 · Jalen Suggs yokken 22dk (normalde 13); Jalen Suggs dönüşü ~10.11 bekleniyor · Paolo Banchero yokken 22dk (normalde 13); Paolo Banchero dönüşü ~22.11 bekleniyor · gelecek hafta 3 maç
+- +0.3 Jevon Carter (ORL) · son 2 maç: 18dk 3.0p 0.5r 1.0s 1.0 3PM FG %25 · Paolo Banchero yokken 22dk (normalde 13); Paolo Banchero dönüşü ~22.11 bekleniyor · Jalen Suggs yokken 22dk (normalde 13); Jalen Suggs dönüşü ~10.11 bekleniyor · gelecek hafta 3 maç
 - +0.3 Kenrich Williams (OKC) · son 3 maç: 16dk 4.3p 3.7r FG %36 · dakikası arttı: son 3 maç 16dk (önceki maçlar 6) · Jalen Williams yokken 20dk (normalde 7) ama o maçlarda Chet Holmgren da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.2 Josh Okogie (UTA) · son 3 maç: 20dk 2.3p 4.3r · dakikası arttı: son 3 maç 19dk (önceki maçlar 8) · Jaren Jackson Jr. yokken 24dk (normalde 9) ama o maçlarda Lauri Markkanen da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.2 Tre Johnson (WAS) · son 3 maç: 24dk 13.3p 2.3r 2.3 3PM FG %47 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · gün gün: Johnson (Achilles) is listed as questionable for Friday's game against Charlotte. · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım

@@ -3,7 +3,7 @@ _Son maç günü: 2026-10-29_
 
 ## 1. Karar
 - **AL: De'Andre Hunter (SAC) al, Andrew Wiggins bırak** — teklif $6
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 37dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor (o maçta Maxime Raynaud, Keegan Murray, Ben Simmons oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 37dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor (o maçta Dylan Cardwell, Keegan Murray, Ben Simmons oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: üçlük, sayı, ribaund; kaybettirdiği: blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - De'Andre Hunter: son 4 maç: 31dk 14.8p 6.0r 2.8 3PM FG %51 · gelecek hafta 4 maç | Andrew Wiggins: son 4 maç: 27dk 10.5p 3.5r 1.0b 1.2 3PM FG %45
 - **AL: Dean Wade (PHI) al, Jared McCain bırak** — teklif $3
@@ -27,7 +27,7 @@ _Son maç günü: 2026-10-29_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **De'Andre Hunter (SAC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor — o maçta Maxime Raynaud, Keegan Murray, Ben Simmons oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 37dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor — o maçta Dylan Cardwell, Keegan Murray, Ben Simmons oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: üçlük, sayı, ribaund; kaybettirdiği: blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 31dk 14.8p 6.0r 2.8 3PM FG %51 · gelecek hafta 4 maç
 - **Dean Wade (PHI) → AL (hamlede)** (uzun vade (rol kalıcıysa))
@@ -39,8 +39,8 @@ _Son maç günü: 2026-10-29_
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: sayı, üçlük; ama genel olarak Obi Toppin hâlâ daha değerli — bırakacağımız en zayıf oyuncu Obi Toppin (22dk 14.0p 5.8r 1.8 3PM FG %52). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 16dk 5.5p 4.0r 1.2 3PM · gelecek hafta 4 maç
 - **Karlo Matkovic (NOP) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 28dk (beklenen ~12); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 18dk (önceki maçlar 9) — o maçta Yves Missi, Dejounte Murray oynamadı → büyük ihtimalle onların dakikası
-  - Karar gerekçesi: dakikaları Yves Missi, Dejounte Murray yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Neden radarda: beklenenden çok dakika aldı: 28dk (beklenen ~12); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 18dk (önceki maçlar 9) — o maçta Dejounte Murray, Yves Missi oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Dejounte Murray, Yves Missi yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 4 maç: 16dk 6.8p 2.8r 1.2s FG %59 · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -50,7 +50,7 @@ _Son maç günü: 2026-10-29_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, kilitli ilk 10'larla): önde 3PM, FG%, FT% · geride PTS, REB, AST, STL, BLK, TO · oynanan maç 16–20 · kalan maç 14–13
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 37 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Jaxson Hayes 4, Chet Holmgren 4, Austin Reaves 4, Tyler Herro 4, Obi Toppin 3, Andrew Wiggins 4, Norman Powell 3, Karl-Anthony Towns 3, Kel'el Ware 4, Lauri Markkanen 4 · yedek: Grayson Allen 3, Jared McCain 4
+- H3 önerilen ilk 10: Tyler Herro 4, Chet Holmgren 4, Norman Powell 3, Austin Reaves 4, Kel'el Ware 4, Obi Toppin 3, Jaxson Hayes 4, Lauri Markkanen 4, Andrew Wiggins 4, Karl-Anthony Towns 3 · yedek: Jared McCain 4, Grayson Allen 3
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, TO · geride — · punt: AST (15%)
 - En yakın alternatif: Grayson Allen ↔ Obi Toppin (REB -6%, STL +3%, 3PM +7%, FG% -11%, TO -10%)
 
