@@ -35,6 +35,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K7 | P3 | Veri: GTD kadrosu 13 oyuncu görünüyor; Hayes'in kaybeden teklifleri (outbids) veride yok. | açık | Yahoo ekran görüntüsü | — |
 | K8 | P3 | Koyu temada Adi'nin takım rengi siyah: takım penceresi çerçevesi neredeyse görünmüyor (öneri: koyu temada açık kenar). | açık | — | — |
 | K9 | P2 | **Telefonda canlı takip (Matchups / Games box score): FG ve FT'de deneme sayısı yok** (sadece yüzde) → oyuncunun gecesi tam anlaşılmıyor (.500 = 1/2 mi 6/12 mi). Eklersek sığmıyor; tasarım çözümü gerekiyor (ör. yüzdenin altında küçük 6/12, ya da sadece canlı maçta made/att). | açık | — | — |
+| K10 | P1 | **Canlı değişim parlaması (S21) çirkin.** Canlı izlerken değişen sayıların yeşil / kırmızı kutuyla yanıp sönmesi göze kötü geliyor. Yeniden tasarlanacak: önce 2–3 sakin seçenek maketle (ör. sadece sayının rengi kısa süre değişir, küçük ▲/▼ işareti, ya da satırın yanında ince çizgi); Serhat seçene kadar istenirse parlama kapatılabilir. | açık | — | — |
 
 ## 3. Hatırlatmalar
 
