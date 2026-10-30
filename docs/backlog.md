@@ -1,0 +1,42 @@
+# Backlog — özellikler ve bilinen sorunlar
+
+Serhat "known issues'a ekle" dediğinde iş hemen yapılmaz, buraya yazılır; sonra toplu halledilir.
+Her satır: kimlik, öncelik (P1 en acil), durum, bağımlılık, dal (varsa). Bitince satır "Bitti" bölümüne taşınır (tarih + commit).
+Henüz dev'e alınmamış bir özelliğin dalındaki hata, o özelliğin altına yazılır (ya da `bağlı: F1` ile işaretlenir).
+
+Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `dev'de` (Serhat bakacak) · `bitti`
+
+## 1. Özellikler
+
+| # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| F1 | P1 | **Compare ekranı** (S22): 2–4 oyuncu. Oyuncu kartında küçük "⇄ Compare" → "Compare … with" seçici (arama, Same position / FA / My team / Everyone); Players'ta seçim modu + alttaki "Compare ›" çubuğu; telefonda 2 oyuncu = head to head, 3–4 ve geniş ekranda tablo + çizgi profili (Shape); Season \| Last 14 days. Takas etkisi ve kalan maçlar yok (Serhat istemedi). Test kuralları R31–R32. | dalda | B1 (test takılıyor) | `wip-compare` |
+
+### F1'e bağlı hatalar / dalda hazır düzeltmeler
+
+| # | Öncelik | Sorun | Durum | Dal |
+|---|---|---|---|---|
+| B1 | P1 | **Yerel ekran testi iPad dikeyde `cmp4` (Players → 4 oyuncu seç → Compare ›) adımından sonra takılıyor**; tarayıcı kilitleniyor, sonraki bütün ekranlar "açılamadı" (R0). Tek başına denenince olmuyor. F1 dev'e alınmadan önce çözülmeli. | açık | `wip-compare` |
+| B2 | P2 | Tam ekran testi çok yavaş: 5 cihaz × 2 tema × 20 ekran, önce + sonra ≈ 35 dk. Hedef: her değişiklikte sadece `--scope`'taki ekranlar (CLAUDE.md), tam koşu gün sonunda. `qa/run.py`'ye "sadece kapsam" modu. | açık | — |
+
+## 2. Bilinen sorunlar
+
+| # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K1 | P1 | **Matchups, Week görünümü, maç başlayınca:** oyuncunun alt satırındaki "1/3 GP" yeşile dönüyor; yeni maçı saymış gibi okunuyor. İstenen: alt satır normal "1/3 GP" kalsın (renk yok), oyuncunun adının yanına küçük yeşil nokta (sahada). Today görünümü iyi. | açık | — | — |
+| K2 | P2 | iPad dikey oyuncu kartı: sezon ortalaması ve maç günlüğü tabloları kartın %70'inde bitiyor, sağ boş (FGM/FGA sütunları gizli kalıyordu). Kural R33 eklendi. | dalda | F1 ile birlikte gelir | `wip-compare` |
+| K3 | P2 | iPad dikey Players: alt satır iki kez yazılıyor ("SAS · Wonderkid C · SAS · Wonderkid"). Kural R34 eklendi. | dalda | F1 ile birlikte gelir | `wip-compare` |
+| K4 | P3 | Moves: kendi hamlelerim belli değil → takım yuvarlağının etrafında ince turuncu halka (abartısız). | dalda | F1 ile birlikte gelir | `wip-compare` |
+| K5 | P3 | Takım sayfası, koyu tema: kategori kaydırıcısının rayının ortası arka planla aynı renk. | dalda | F1 ile birlikte gelir | `wip-compare` |
+| K6 | P3 | Players, iPad dikey: "⇄ Compare" düğmesi arama kutusunu sıkıştırıyordu → sadece "⇄". | dalda | F1'in parçası | `wip-compare` |
+| K7 | P3 | Veri: GTD kadrosu 13 oyuncu görünüyor; Hayes'in kaybeden teklifleri (outbids) veride yok. | açık | Yahoo ekran görüntüsü | — |
+| K8 | P3 | Koyu temada Adi'nin takım rengi siyah: takım penceresi çerçevesi neredeyse görünmüyor (öneri: koyu temada açık kenar). | açık | — | — |
+
+## 3. Hatırlatmalar
+
+- `SITE_TOKEN` (mihrinba org, 60 gün) ~28 Aralık 2026'da bitiyor; 21 Aralık'ta hatırlatma kurulu. Bitince canlı ve dev yayını durur.
+
+## Bitti
+
+| # | Ne | Tarih | Commit |
+|---|---|---|---|
