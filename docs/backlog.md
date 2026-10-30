@@ -36,6 +36,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K8 | P3 | Koyu temada Adi'nin takım rengi siyah: takım penceresi çerçevesi neredeyse görünmüyor (öneri: koyu temada açık kenar). | açık | — | — |
 | K9 | P2 | **Telefonda canlı takip (Matchups / Games box score): FG ve FT'de deneme sayısı yok** (sadece yüzde) → oyuncunun gecesi tam anlaşılmıyor (.500 = 1/2 mi 6/12 mi). Eklersek sığmıyor; tasarım çözümü gerekiyor (ör. yüzdenin altında küçük 6/12, ya da sadece canlı maçta made/att). | açık | — | — |
 | K10 | P1 | **Canlı değişim parlaması (S21) çirkin.** Kutuyla yanıp sönme yerine **sadece sayının rengi kısa süre yeşil / kırmızı olsun, sonra normale dönsün** (Serhat seçti). | dalda | — | `fix-live-color` (ekran testi temiz) |
+| K11 | P3 | **Matchups kategori çubukları tutarsız ölçekleniyor.** Değerler doğru (kontrol: SRTKLR FG .474 = 99/209, TEKGERÇEK .511 = 134/262; PTS 276–348 de doğru). Ama çubuk FG% / FT%'de sabit ölçekle (.05 fark = dolu), sayılarda ise tam bir haftanın lig ortalamasına göre çiziliyor; hafta ortasında sayı farkları küçük, yüzde farkları büyük görünüyor (.037 FG farkı neredeyse dolu çubuk, 72 sayı farkı yarım). Öneri: hepsi aynı ölçüyle — farkın lig içindeki haftalık yayılıma (projeksiyonda kullanılan `weekSpread`) oranı, hafta ilerleyişine göre. | açık | — | — |
 
 ## 3. Hatırlatmalar
 
