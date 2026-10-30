@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_card", "tpage"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_card": "pl", "tpage": "lg"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -41,7 +41,7 @@ PROBE = r"""
   document.querySelectorAll('button, th, .ntabs a, .ntabs button').forEach(e => { if (!vis(e)) return; const s = getComputedStyle(e);
     if (e.scrollWidth > e.clientWidth + 4 && s.textOverflow !== 'ellipsis' && s.overflowX !== 'visible') add('R2', name(e)); });
   // R15 kaybeden teklif listesi kesilmez (Moves; telefonda açılınca)
-  document.querySelectorAll('.mvbd').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect();
+  document.querySelectorAll('.mvbd, .mv5 .mlo').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect();
     if (e.scrollWidth > e.clientWidth + 2 || [...e.children].some(c => c.getBoundingClientRect().right > r.right + 1)) add('R15', 'Outbid listesi kesik'); });
   // R16 Haram "vs each team": bütün satırlar aynı boyda (rakibin satırı dahil)
   { const hs = [...document.querySelectorAll('.hero .opp:not(.oh)')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
@@ -63,13 +63,65 @@ PROBE = r"""
   // R5 ekrana sığması gereken listeler
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
   const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb'};
-  if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { const r = t.getBoundingClientRect(), room = navTop - 64;
-    if (r.height > room + 2) add('R5', `${FIT[view]} ${Math.round(r.height)}px > ${Math.round(room)}px`); } }
+  if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
+    if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
+  // R17 iPad dikey: Standings / Team stats ekranı doldurur (tablonun altı ile alt menü arasında en çok 90 px boşluk)
+  if (W >= 700 && W < 1080 && (view === 'lg' || view === 'lg_stats')) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { const g = navTop - t.getBoundingClientRect().bottom; if (g > 90) add('R17', `altta ${Math.round(g)}px boşluk`); } }
   // R6 dokunma hedefleri (telefon): sekmeler ve anahtarlar en az 30 px
   if (phone) document.querySelectorAll('.ntabs button, .ntabs a, .pseg button, .lsub .psm button, .lgs button').forEach(e => { if (vis(e) && e.getBoundingClientRect().height < 30) add('R6', name(e) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px'); });
   // R11 geniş eşleşme ekranı: soldaki liste ile sağdaki panel aynı hizada biter
   if (view === 'mu' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), r = document.querySelector('#out .mw > .mwp');
-    if (l && r && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R11', `liste alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ panel alt ${Math.round(r.getBoundingClientRect().bottom)}`); }
+    if (l && r && r.getBoundingClientRect().bottom <= H && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R11', `liste alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ panel alt ${Math.round(r.getBoundingClientRect().bottom)}`); }
+  // R18 geniş Matchups: bütün eşleşmeler (7) kaydırmadan ekranda
+  if (view === 'mu' && W >= 1080) { const it = [...document.querySelectorAll('#out .mw > .mwl > .mwi')]; const last = it[it.length - 1];
+    if (last && last.getBoundingClientRect().bottom > H + 1) add('R18', `son eşleşme ${Math.round(last.getBoundingClientRect().bottom)}px > ${H}px`); }
+  // R19 geniş Haram: üç kart kaydırmadan ekranda; ızgara kareleri sütun başlıklarıyla hizalı (sütundan taşmaz)
+  if (view === 'haram' && W >= 1080) { document.querySelectorAll('#out > .hw > .card').forEach(c => { if (vis(c) && c.getBoundingClientRect().bottom > H + 1) add('R19', `kart alt ${Math.round(c.getBoundingClientRect().bottom)}px > ${H}px`); });
+    const t = document.querySelector('#out table.mx'); if (t && vis(t)) { const hs = [...t.querySelectorAll('thead th')], r = t.querySelector('tbody tr'); if (r) [...r.children].forEach((td, i) => { const sp = td.querySelector('span'); if (!td.classList.contains('v') || !sp || !hs[i]) return;
+      const a = sp.getBoundingClientRect(), b = hs[i].getBoundingClientRect(); if (a.left < b.left - 1 || a.right > b.right + 1) add('R19', `kare ${i} sütun dışına taşıyor`); }); } }
+  // R20 Haram ızgarası: her hücre kare
+  document.querySelectorAll('.mx td.v span, .hero .opp .c').forEach((e, i) => { if (i > 30 || !vis(e)) return; const r = e.getBoundingClientRect(); if (Math.abs(r.width - r.height) > 2) { add('R20', `hücre ${Math.round(r.width)}×${Math.round(r.height)}`); } });
+  // R21 League → Team stats sekmesi her zaman açılır (son açılan Points olsa da)
+  if (view === 'lg_stats' && !document.querySelector('#out .card.lg table.lgt')) add('R21', 'Team stats açılmadı');
+  // R22 Haram ızgarası gerçek ızgara: yan yana iki kare arası boşluk = alt alta iki kare arası boşluk (±1.5 px)
+  { const rows = [...document.querySelectorAll('.mx tbody tr, .hero .m-only .opp:not(.oh)')].filter(vis).slice(0, 2);
+    if (rows.length === 2) { const cs = r => [...r.querySelectorAll('td.v span, .c')].filter(vis).map(e => e.getBoundingClientRect());
+      const a = cs(rows[0]), b = cs(rows[1]); if (a.length > 2 && b.length) { const gx = a[1].left - a[0].right, gy = b[0].top - a[0].bottom;
+        if (Math.abs(gx - gy) > 1.5) add('R22', `yatay boşluk ${gx.toFixed(1)} ≠ dikey ${gy.toFixed(1)}`); } } }
+  // R23 geniş takım sayfası: sol sütunun son kartı (waiver) ile sağdaki kadro aynı hizada biter
+  if ((view === 'tpage' || view === 'team') && W >= 1080) { const g = document.querySelector(view === 'tpage' ? '#tpage .tpg' : '#out .tpg'); if (g && vis(g)) { const l = g.querySelector(':scope > .tps'), r = g.querySelector(':scope > .tprs');
+    if (l && r && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R23', `sol alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ kadro alt ${Math.round(r.getBoundingClientRect().bottom)}`); } }
+  // R24 kontroller çakışmaz: görünen iki düğme / anahtar / arama kutusu üst üste binmez
+  { const nb = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : innerHeight; })();
+    const cs = [...document.querySelectorAll('#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs')).map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.top >= 0 && r.bottom <= nb);   // the fixed bottom tab bar covers scrolled content by design
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const [a, ra] = cs[i], [b, rb] = cs[j]; if (a.contains(b) || b.contains(a)) continue;
+      const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (ox > 3 && oy > 3) { add('R24', `${name(a)} ↔ ${name(b)} üst üste`); i = cs.length; break; } } }
+  // R27 kapatma / geri düğmesi hiçbir yazının, başlığın ya da tablo başlığının üstüne binmez (pencerelerde de)
+  { const xs = [...document.querySelectorAll('#tpage .tpcl, #tpage .tpback, #sheet .x, #sheet [aria-label="Close"]')].filter(vis).map(e => [e, e.getBoundingClientRect()]);
+    const ts = [...document.querySelectorAll('#tpage th, #tpage .tpkh *, #tpage .tpbr, #tpage h2, #tpage .tpag span, #sheet th, #sheet h2, #sheet b')].filter(e => vis(e) && e.textContent.trim());
+    for (const [x, rx] of xs) { const hit = ts.find(t => { if (x.contains(t)) return false; const r = t.getBoundingClientRect(); return Math.min(rx.right, r.right) - Math.max(rx.left, r.left) > 1 && Math.min(rx.bottom, r.bottom) - Math.max(rx.top, r.top) > 1; });
+      if (hit) add('R27', `${name(x)} ↔ ${name(hit)} üst üste`); } }
+  // R28 hafta / gün kutusu ve League menüsü taşmaz: başlık kesilmez, oklarla çakışmaz (her yerde: üst bar, liste üstü, menü)
+  document.querySelectorAll('.wbx, .lgvm .lgvi').forEach(bx => { if (!vis(bx)) return; const b = bx.getBoundingClientRect();
+    const ws = bx.querySelector('.wsel') || bx; if (ws.scrollWidth > ws.clientWidth + 1) { add('R28', `${name(bx)} sığmıyor (${ws.scrollWidth} > ${ws.clientWidth})`); return; }
+    const arrows = [...bx.querySelectorAll('.st, .tst')].filter(vis).map(e => e.getBoundingClientRect());
+    const txt = [...bx.querySelectorAll('.wsel b, .wsel span, :scope > span')].filter(e => vis(e) && e.textContent.trim()).map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); });   // the text itself, not its (maybe full-width) box
+    for (const r of txt) { if (r.right > b.right + 1 || r.left < b.left - 1) { add('R28', `${name(bx)} yazısı kutudan taşıyor`); return; }
+      if (arrows.some(a => Math.min(a.right, r.right) - Math.max(a.left, r.left) > 1 && Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 1)) { add('R28', `${name(bx)} yazısı okla çakışıyor`); return; } } });
+  // R29 geniş ekranda League tabloları ekranın altına kadar iner (satırlar boşluk bırakmadan büyür)
+  if (W >= 1080 && document.body.dataset.tab === 'lg') { const t = document.querySelector('#out > .card.stand, #out .lgt.heat:not(.pl2)'); if (t && vis(t)) { const b = (t.closest('.card') || t).getBoundingClientRect().bottom;
+    if (innerHeight - b > 70) add('R29', `League tablosu ${Math.round(innerHeight - b)} px boşluk bırakıyor`); } }
+  // R30 aynı tür etiket (EMPTY / OUT / DTD …) her yerde aynı boyda
+  { const hs = [...document.querySelectorAll('#out .al, #out .al-eo b, #out .al-eo i')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
+    if (hs.length && Math.max(...hs) - Math.min(...hs) > 2) add('R30', `etiket yükseklikleri farklı: ${[...new Set(hs)].join(', ')}`); }
+  // R25 geniş ekranda oyuncu adı yer varken kısaltılmaz (tam ad sığıyorsa tam ad yazar)
+  if (W >= 1080) { const cv = document.createElement('canvas').getContext('2d'); let n = 0;
+    document.querySelectorAll('[data-full]').forEach(e => { if (n > 2 || !vis(e) || e.textContent === e.dataset.full) return; const box = e.tagName === 'B' ? e : e.parentElement, cs = getComputedStyle(e);
+      cv.font = cs.font; const need = cv.measureText(e.dataset.full).width, have = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) - (box === e ? 0 : [...box.children].filter(c => c !== e).reduce((a, c) => a + c.getBoundingClientRect().width, 0));
+      if (need <= have - 2) { add('R25', `"${e.textContent}" yerine "${e.dataset.full}" sığıyor`); n++; } }); }
+  // R26 üst menüdeki her şey ekranın / barın içinde (sağdan taşmaz)
+  { const nv = document.querySelector('#nav'); if (nv && vis(nv)) { const nr = nv.getBoundingClientRect(); nv.querySelectorAll('button, input, .mini').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), fx = e.closest('.ntabs') && getComputedStyle(e.closest('.ntabs')).position === 'fixed'; if (r.right > (fx ? W : Math.min(W, nr.right)) + 1) add('R26', `${name(e)} menünün dışına taşıyor`); }); } }
   // R12 Standings (≥700): anahtar tablonun sol kenarında, Haram tablonun sağ kenarında
   if (view === 'lg' && W >= 700) { const t = document.querySelector('#out .card.stand table'), sg = document.querySelector('#out .card.stand .stc3 .pseg'), tg = document.querySelector('#out .card.stand .stc3 .tgl');
     const C = t && t.closest('.card').getBoundingClientRect();
@@ -86,7 +138,7 @@ PROBE = r"""
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
-  return {bad, segH, nav: navEl && vis(navEl) ? Math.round(navEl.getBoundingClientRect().top) : null,
+  return {bad, segH, nav: navEl && vis(navEl) ? Math.round(navEl.getBoundingClientRect().top + scrollY) : null,
           cards: [...document.querySelectorAll('#out > *')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height))};
 }
 """
@@ -120,18 +172,22 @@ def applies(dev, v):
 def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
-    p.reload(); p.wait_for_timeout(700)
+    if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
+    p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
     if view == "mu_team": tap('#out .mi.open [data-v="Z"]')
     if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); tap('#out .pseg [data-p="today"]')
     if view == "games" and phone: tap('#out .gm .gh')
-    lgs = "#nav .lgs" if p.viewport_size["width"] >= 1080 else "#out .lgs"   # wide: League's sub tabs are in the top bar
-    if view == "lg_stats": tap(f'{lgs} button:nth-child(2)')
-    if view == "lg_moves": tap(f'{lgs} button:nth-child(3)')
-    if view == "lg_moves" and p.viewport_size["width"] < 1080:   # phone / iPad: open the row with the most outbids (must not cut off)
-        p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mvbc')].sort((x, y) => (+y.textContent) - (+x.textContent))[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
+    wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
+    if view == "lg_stats": tap('#out .lgvm > .lgvi:nth-of-type(2)' if wide else '#out .lgs button:nth-child(2)')
+    if view == "lg_moves": tap('#out .lgvm > .lgvi:nth-of-type(3)' if wide else '#out .lgs button:nth-child(3)')
+    if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
+        p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
+    if view == "pl_day": tap('[data-ptd="1"]')   # a night open (Season | ‹ date ›)
     if view == "pl_card": tap('#out tr[data-pc]')
-    if view == "tpage": tap('#out tr[data-tm]')
+    if view == "tpage":   # the team with the longest waiver list, list opened (Show all): the window must not grow (R23, R27)
+        p.wait_for_timeout(300); p.evaluate("() => { const r = [...document.querySelectorAll('#out tr[data-tm]')].find(x => /House|THNC/.test(x.dataset.tm)) || document.querySelector('#out tr[data-tm]'); r.click(); }")
+        p.wait_for_timeout(400); p.evaluate("() => { const b = document.querySelector('#tpage .tpmore'); if (b) b.click(); }")
     p.wait_for_timeout(450)
 
 
@@ -143,8 +199,8 @@ def shoot(url, tag, devices, views, themes):
         for dev in devices:
             W, H, phone = DEVICES[dev]
             for theme in themes:
-                ctx = br.new_context(viewport={"width": W, "height": H}, is_mobile=phone, has_touch=phone, color_scheme=theme)
-                ctx.route("**/*espn*", lambda r: r.abort())
+                ctx = br.new_context(viewport={"width": W, "height": H}, is_mobile=phone, has_touch=phone, color_scheme=theme, reduced_motion="reduce")   # no animation: screenshots stay stable (R0)
+                ctx.route(lambda u: "espn" in u, lambda r: r.abort())   # any ESPN host (scores, headshots): offline and fast
                 p = ctx.new_page(); errs = []
                 p.on("pageerror", lambda e: errs.append(str(e)))
                 p.set_default_timeout(6000)
@@ -207,7 +263,8 @@ def diffs(devices, themes, views):
                 if not applies(dev, v): continue
                 k = f"{dev}_{th}_{v}.png"
                 a, b = Image.open(os.path.join(OUT, "before", k)).convert("RGB"), Image.open(os.path.join(OUT, "after", k)).convert("RGB")
-                box = ImageChops.difference(a, b).point(lambda x: 255 if x > 24 else 0).getbbox()
+                m = ImageChops.difference(a, b).convert("L").point(lambda x: 255 if x > 24 else 0)
+                box = m.getbbox() if sum(m.histogram()[255:]) > 120 else None   # a few anti-aliased pixels (zoom, rounding) are not a change
                 if box: pairs.append((f"{th} {v}", a, b, box)); changed.append(f"{dev} {th} {v}")
         if not pairs: continue
         sc = 0.5 if DEVICES[dev][0] < 700 else 0.33
@@ -228,6 +285,7 @@ def main():
     ap.add_argument("--only", help="cihazlar, virgülle: " + ",".join(DEVICES))
     ap.add_argument("--views", help="ekranlar, virgülle: " + ",".join(VIEWS))
     ap.add_argument("--light", action="store_true", help="sadece açık tema")
+    ap.add_argument("--scope", help="bu değişikliğin dokunması beklenen ekranlar, virgülle (cihaz_tema_ekran parçası da olur: 'desk_' , 'haram'). --before ile: kapsam dışında değişen her ekran R0 ihlali sayılır (bir ekranı düzeltirken başkası bozulmasın)")
     a = ap.parse_args()
     devices = a.only.split(",") if a.only else list(DEVICES)
     views = a.views.split(",") if a.views else VIEWS
@@ -256,6 +314,11 @@ def main():
     known = json.load(open(os.path.join(ROOT, "qa", "known.json"))) if os.path.exists(os.path.join(ROOT, "qa", "known.json")) else []
     bad = cross_checks(res, devices, themes)
     is_known = lambda k, rid, msg: any(x["rule"] == rid and x["where"] in k and x.get("match", "") in msg for x in known)
+    if changed and a.scope:   # R0: the change touched screens it shouldn't have
+        sc = [x.strip() for x in a.scope.split(",") if x.strip()]
+        for c in changed:
+            key = c.replace(" ", "_")
+            if not any(x in key or x == c.split(" ")[-1] for x in sc): bad.append((key, "R0", "kapsam dışı ekran değişti (diff_<cihaz>.png'ye bak; istenmişse --scope'a ekle)"))
     new = [b for b in bad if not is_known(*b)]
     old = [b for b in bad if is_known(*b)]
     rep = ["# Ekran testi", "", f"{len(devices)} cihaz × {len(themes)} tema × {len(views)} ekran = {len(res)} görüntü. Kurallar: docs/tasarim.md", ""]

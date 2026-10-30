@@ -23,7 +23,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 1. **Önce** `docs/tasarim.md`'yi oku. İstek bir kuralla çakışıyorsa değişiklikten önce söyle: "bu, G4'ü bozar; kuralı şöyle değiştirelim mi?"
    Kural değişirse `docs/tasarim.md`'yi de güncelle (ve ölçülebiliyorsa `qa/run.py`'ye ekle).
 2. Değişikliği yap. Yeni CSS `site/template.html`'de son `</style>`'dan önce.
-3. `python3 -m pytest -q` ve **ekran testi**: `python3 qa/run.py --before HEAD` (tümü ~4 dk; hızlı deneme için
+3. `python3 -m pytest -q` ve **ekran testi, her zaman tüm cihaz × tema × ekranlarda ve kapsamla**: `python3 qa/run.py --before HEAD --scope <dokunulan ekranlar>` (ör. `--scope haram` ya da `--scope desk_tpage,desk_team`). Kapsam dışında değişen her ekran R0 ihlalidir: bir ekranı düzeltirken başkası bozulmasın. Hızlı deneme serbest, ama commit öncesi tam koşu şart (tümü ~4 dk; hızlı deneme için
    `--only android,desk --light --views mu,lg`). Rapor `qa/out/report.md`.
 4. `qa/out/diff_<cihaz>.png` (önce | sonra) ve gerekirse `qa/out/sheet_<cihaz>.png` görüntülerine **kendin bak**; G kurallarını
    da kontrol et. Kural ihlali varsa düzelt, gerçekten istisnaysa nedeniyle `qa/known.json`'a yaz.

@@ -170,6 +170,18 @@ def player_pos(names):
     db = {norm(p["name"]): p.get("pos", "") for p in json.load(open(path, encoding="utf-8"))["players"]}
     return {n: db[norm(n)] for n in names if db.get(norm(n))}
 
+def ppos_all(names):
+    """Pozisyon (Games, Players, kartlar): kadro ve maç oyuncuları + ESPN kadrolarındaki herkes (serbest oyuncular da).
+    Önce players.json (G/F, F/C gibi), yoksa ESPN kadrosundaki pozisyon (G / F / C)."""
+    p = os.path.join(RAW, "espn_rosters.json")
+    espn = json.load(open(p)) if os.path.exists(p) else {}
+    out = player_pos(set(names) | set(espn))
+    for n, v in espn.items():
+        if n not in out and v.get("pos"):
+            out[n] = v["pos"]
+    return out
+
+
 def draft_prices():
     """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği).
     prices: oyuncu → ödenen $ (kadroda olan kadro yazımıyla, bırakılan box score yazımıyla); by: oyuncu → draft eden takım (lig adıyla)."""
@@ -445,6 +457,15 @@ def injury_status(weeks):
     return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i["name"] in names}
 
 
+def news():
+    """Son haber başlıkları (collectors/news.py): sadece başlık + tarih + kaynak; metin yok."""
+    p = os.path.join(RAW, "news.json")
+    try:
+        return (json.load(open(p, encoding="utf-8")) or {}).get("players") or {}
+    except Exception:
+        return {}
+
+
 def espn_ids():
     """Oyuncu → ESPN athlete id (oyuncu kartındaki fotoğraf ESPN'den doğrudan gösterilir; kopyası tutulmaz)."""
     p = os.path.join(RAW, "espn_rosters.json")
@@ -506,8 +527,9 @@ def main():
         "prev": prev_season(),
         "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
-        "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
+        "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
+        "news": news(),
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
         "nsched": nba_sched(weeks),
