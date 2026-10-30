@@ -1,0 +1,225 @@
+"""Çıktılar: brief.md (sabah raporunun taslağı — kısa), brief.json (makine-okur), detail.md (ihtiyaç olursa diye ham tablo)."""
+import datetime as dt, os
+
+from core import REPORTS, save_json, short_line
+from model import games_in
+
+GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AY = ["", "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+
+
+def tr_date(d):
+    return f"{d.day} {AY[d.month]} {GUN[d.weekday()]}"
+
+
+def who(p):
+    return f"{p['name']} ({p['team'] or '?'})"
+
+
+def brief_md(ctx, D, now):
+    report_day = (now + dt.timedelta(hours=2)).date()
+    me = ctx.cfg["my_team"]
+    L = [f"# Sabah raporu — {tr_date(report_day)}", f"_Son maç günü: {ctx.last_game_date or '-'}_", ""]
+
+    # 1) Karar
+    mv, worst = D["moves"], D["worst"]
+    L.append("## 1. Karar")
+    def _ret(name):
+        i = next((i for i in ctx.injuries if i["name"] == name), None)
+        try:
+            return dt.date.fromisoformat(i["return"]) if i and i.get("return") else None
+        except ValueError:
+            return None
+    for p in D.get("il_tips", []):
+        r = _ret(p["name"])
+        L.append(f"- **IL: {p['name']}'i IL'e koy** (Out, IL yeri boş) → kimseyi bırakmadan bir ekleme yapabilirsin; "
+                 "bırakma kararı o dönene kadar ertelenir" + (f" (dönüşü ~{r.day}.{r.month})." if r else "."))
+    cand = worst[0]["name"] if worst else "?"
+    for p in D.get("on_il", []):
+        if p in D.get("il_back", []):
+            L.append(f"- ⚠️ **IL'deki {p['name']} artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; "
+                     f"aktif etmek için birini bırak (aday: {cand}). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.")
+        else:
+            r = _ret(p["name"])
+            if r:
+                L.append(f"- IL'de {p['name']} (dönüşü ~{r.day}.{r.month}): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, "
+                         f"aktif etmek için birini bırakmak gerekir (aday: {cand}).")
+    if mv:
+        for m in mv:
+            drop_txt = f"{m['drop']['name']} bırak" if m["drop"] else "kimseyi bırakma (boş yer)"
+            L.append(f"- **{m['kind']}: {m['add']['name']} ({m['add']['team']}) al, {drop_txt}** — teklif ${m['bid']}")
+            if m["why"]:
+                L.append(f"  - Neden dikkat çekti: {'; '.join(w for w, _ in m['why'] if w)}" + (f" ({m['context']})" if m["context"] else ""))
+            L.append(f"  - Gerekçe: {m['text']}")
+            L.append(f"  - {m['add']['name']}: {m['add_form']} · {m['add_sched']}" + (f" | {m['drop']['name']}: {m['drop_form']}" if m["drop"] else ""))
+    else:
+        L.append("- **Bugün hamle yok.** Radardaki oyuncuların hiçbiri şu an kadrodaki en zayıf oyuncudan açıkça daha iyi değil (gerekçeler aşağıda).")
+    if worst:
+        L.append("- Bırakma sırası (en zayıftan): " + ", ".join(p["name"] for p in worst))
+    L.append("")
+
+    # 2) Dan'in burger board'u — sadece boştakiler ve yeniler ayrıntılı
+    dan = ctx.dan or {}
+    L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')}")
+    rows = D["dan"]
+    show = [r for r in rows if r.get("any_fa", r["owner"] == "FA") or r["new"]]
+    for r in show:
+        b = r["b"]
+        cat = b["category"] + (f" ({b['note']})" if b["note"] else "")
+        L.append(f"- {'🆕 ' if r['new'] else ''}**{b['name']}** — {cat} · sahibi: {r['owner']} · karar: {r['verdict']}" +
+                 (f" · {r['form']}" if r["form"] else ""))
+    rest = [r for r in rows if r not in show]
+    if not rows:
+        L.append("- Board'da oyuncu yok.")
+    elif not [r for r in rows if r.get("any_fa", r["owner"] == "FA")]:
+        L.append("- Boşta oyuncu yok" + (f" (sahipli: {', '.join(r['b']['name'] + ' – ' + r['owner'] for r in rest)})" if rest else "."))
+    rem = (D["diff"] or {}).get("dan_removed", [])
+    if rem:
+        L.append(f"- Board'dan çıkanlar: {', '.join(rem)}")
+    L.append("")
+
+    # 3) Sakatlık haberleri — yeni/değişen, ligimizle ilgili
+    since = (D["diff"] or {}).get("since")
+    L.append("## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)")
+    if D["news"]:
+        for n in D["news"]:
+            opps = {ctx.cfg["opponents"].get(str(ctx.cur_week)): "bu haftaki rakip", D["next"].get("opp"): "lineup haftasının rakibi"}
+            who_ = "BENİM" if n["owner"] == me else n["owner"] + (f" — {opps[n['owner']]}" if n["owner"] in opps else "")
+            ben = f" → dakika açılabilir: {', '.join(n['beneficiaries'])}" if n["beneficiaries"] else ""
+            L.append(f"- {'🆕 ' if n['new'] and since else ''}**{n['name']}** ({n['team']}, {who_}) {n['status']}: {n['text']}{ben}")
+    else:
+        L.append("- Yeni bir şey yok.")
+    cleared = (D["diff"] or {}).get("inj_cleared", [])
+    mine_cleared = [c for c in cleared if ctx.owner.get(c, "FA") != "FA"]
+    if mine_cleared:
+        L.append(f"- Sakatlık listesinden çıkanlar (sahipli): {', '.join(mine_cleared[:8])}")
+    L.append("")
+
+    # 4) Radar
+    L.append("## 4. Radar — boştakilerde ilginç gelişmeler")
+    if D["radar"]:
+        for r in D["radar"]:
+            L.append(f"- **{who(r['p'])} → {r['kind']}** ({r['horizon']})")
+            L.append(f"  - Neden radarda: {'; '.join(r['why'])}" + (f" — {r['context']}" if r["context"] else ""))
+            L.append(f"  - Karar gerekçesi: {r['verdict']}")
+            L.append(f"  - {r['form']} · {r['sched']}")
+    else:
+        L.append("- Kayda değer bir gelişme yok.")
+    L.append("")
+
+    # 5) Kadrom
+    L.append("## 5. Kadrom")
+    if D["alerts"]:
+        for a in D["alerts"]:
+            icon = "ℹ️" if all("faul" in t for t in a["texts"]) else "⚠️"
+            L.append(f"- {icon} {a['p']['name']}: {'; '.join(a['texts'])}")
+    from core import value as _v
+    w8 = ctx.cfg["category_weights"]
+    nights = [p for p in D["mine"] if p["rows"] and p["rows"][-1]["date"] == ctx.last_game_date]
+    good = [p for p in nights if _v(p["rows"][-1], w8) >= 3]
+    bad = [p for p in nights if _v(p["rows"][-1], w8) <= -3 and p["rows"][-1].get("pf", 0) < 5]
+    if good:
+        L.append("- Dün gece iyi: " + " · ".join(f"{p['name']} {short_line(dict(p['rows'][-1], gp=1, starts=0))}" for p in good))
+    if bad:
+        L.append("- Dün gece kötü: " + " · ".join(f"{p['name']} {short_line(dict(p['rows'][-1], gp=1, starts=0))}" for p in bad))
+    if not D["alerts"] and not nights:
+        L.append("- Dikkat gerektiren bir şey yok.")
+    L.append("")
+
+    # 6) Hafta
+    L.append("## 6. Hafta")
+    mu = D["matchup"]
+    if mu:
+        L.append(f"- Bu hafta vs {mu['opp']} (şimdiye kadar, 12'şer kişi, yaklaşık): önde {', '.join(mu['lead']) or '—'} · geride {', '.join(mu['trail']) or '—'} · oynanan maç {mu['gp'][0]}–{mu['gp'][1]}")
+    nx = D["next"]
+    lab = "Bu hafta — lineup bugün kilitleniyor" if nx.get("this_week") else "Gelecek hafta"
+    if nx["opp"]:
+        theirs = f" vs {nx['opp']} {nx['theirs']}" if nx["theirs"] is not None else ""
+        L.append(f"- {lab} (H{nx['week']}, {nx['opp']}): benim ilk 10 {nx['mine']} maç{theirs}")
+    if D["lineup"]:
+        st = ", ".join(f"{p['name']} {games_in(ctx, p['team'], nx['week'])}" for p in D["lineup"]["start"])
+        bn = ", ".join(f"{p['name']} {games_in(ctx, p['team'], nx['week'])}" for p in D["lineup"]["bench"])
+        L.append(f"- H{nx['week']} önerilen ilk 10: {st} · yedek: {bn}")
+    mp = D.get("mu_proj")
+    if mp:
+        def grp(lo, hi):
+            return [c for c, v in mp["cats"].items() if c not in mp["punt"] and lo <= v < hi]
+        L.append(f"- {mp['opp']}'a karşı tahmin (bu lineup'la): rahat önde {', '.join(grp(0.8, 1.01)) or '—'} · "
+                 f"çekişmeli {', '.join(grp(0.2, 0.8)) or '—'} · geride {', '.join(grp(0, 0.2)) or '—'}"
+                 + (f" · punt: {', '.join(mp['punt'])} ({int(mp['cats'][mp['punt'][0]] * 100)}%)" if mp["punt"] else ""))
+        sw = mp.get("closest_swap")
+        if sw:
+            ch = ", ".join(f"{c} {v:+.0%}" for c, v in sw[3].items() if abs(v) >= 0.03) or "fark yok"
+            L.append(f"- En yakın alternatif: {sw[1]} ↔ {sw[2]} ({ch})")
+    L.append("")
+    ck = D.get("checks") or []
+    fails = [c for c in ck if c["bad"]]
+    L.append("## Kontrol (docs/tavsiye.md)")
+    if fails:
+        for c in fails:
+            L.append(f"- ❌ {c['text']}: {', '.join(c['bad'])}")
+        L.append(f"- Geçen: {len(ck) - len(fails)}/{len(ck)}")
+    elif ck:
+        L.append(f"- ✅ {len(ck)}/{len(ck)} kural geçti")
+    L.append("")
+    if ctx.notes:
+        L.append("_Not: " + " · ".join(ctx.notes) + "_")
+    return "\n".join(L) + "\n"
+
+
+def detail_md(ctx, D, signals):
+    L = [f"# Detay — son maç günü {ctx.last_game_date}", "", "## Kadrom (tutma skoruna göre)"]
+    for p in D["mine"]:
+        evs = signals.get(p["key"], [])
+        L.append(f"- {p['keep']:+.1f} {who(p)} · " + " · ".join(e.text for e in evs))
+    L += ["", "## Boştaki en iyi 25 aday (alma skoruna göre)"]
+    for p in D["cands"]:
+        evs = signals.get(p["key"], [])
+        L.append(f"- {p['pickup']:+.1f} {who(p)} · " + " · ".join(e.text for e in evs))
+    if ctx.last_game_date:
+        L += ["", f"## {ctx.last_game_date} gecesi boştakilerden öne çıkanlar"]
+        night = [(p, r) for p in ctx.players.values() if p["owner"] == "FA" for r in p["rows"] if r["date"] == ctx.last_game_date]
+        from core import value
+        for p, r in sorted(night, key=lambda x: -value(x[1], ctx.cfg["category_weights"]))[:10]:
+            L.append(f"- {who(p)} {'ilk5' if r['starter'] else 'yedek'}: {short_line(dict(r, gp=1, starts=0))}")
+    nw = ctx.cur_week + 1
+    L += ["", f"## Gelecek hafta (H{nw}) takım maç sayıları"]
+    by_n = {}
+    for t, ds in ctx.week_games.get(nw, {}).items():
+        by_n.setdefault(len(ds), []).append(t)
+    for n in sorted(by_n, reverse=True):
+        L.append(f"- {n} maç: {', '.join(sorted(by_n[n]))}")
+    dan = ctx.dan or {}
+    if dan.get("board"):
+        L += ["", f"## Dan'in burger board'u {dan.get('board_updated', '')}"]
+        for b in dan["board"]:
+            L.append(f"- {b['name']} — {b['category']} — sahibi: {ctx.owner.get(b['name'], 'FA')}")
+    return "\n".join(L) + "\n"
+
+
+def to_json(D):
+    def pj(p):
+        return {"name": p["name"], "team": p["team"], "owner": p["owner"], "pos": sorted(p["pos"])}
+    return {
+        "moves": [{"add": pj(m["add"]), "drop": pj(m["drop"]) if m["drop"] else None, "bid": m["bid"], "margin": m["margin"],
+                   "add_reasons": m["add_reasons"], "add_form": m["add_form"], "add_schedule": m["add_sched"],
+                   "drop_reasons": m["drop_reasons"], "drop_form": m["drop_form"]} for m in D["moves"]],
+        "alerts": [{"player": pj(a["p"]), "texts": a["texts"]} for a in D["alerts"]],
+        "watch": [{"player": pj(w["p"]), "why": w["why"], "trigger": w["trigger"], "schedule": w["sched"]} for w in D["watch"]],
+        "matchup": D["matchup"], "next": D["next"], "checks": D.get("checks", []),
+        "lineup": {"start": [p["name"] for p in D["lineup"]["start"]], "bench": [p["name"] for p in D["lineup"]["bench"]]} if D["lineup"] else None,
+        "my_roster": [{"name": p["name"], "keep": p["keep"]} for p in D["mine"]],
+        "top_candidates": [{"name": p["name"], "team": p["team"], "pickup": p["pickup"]} for p in D["cands"][:10]],
+    }
+
+
+def write(ctx, D, signals, now):
+    b = brief_md(ctx, D, now)
+    os.makedirs(REPORTS, exist_ok=True)
+    with open(os.path.join(REPORTS, "brief.md"), "w") as f:
+        f.write(b)
+    with open(os.path.join(REPORTS, "detail.md"), "w") as f:
+        f.write(detail_md(ctx, D, signals))
+    save_json(os.path.join(REPORTS, "brief.json"), dict(to_json(D), generated_utc=now.isoformat(timespec="seconds"),
+                                                     last_game_date=ctx.last_game_date, notes=ctx.notes))
+    return b

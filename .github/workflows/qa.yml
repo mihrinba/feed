@@ -1,0 +1,31 @@
+name: Ekran testi
+on:
+  # by hand only: the full screen test (~10 min) ran on every site push and used up the Actions minutes;
+  # it runs locally before each commit (CLAUDE.md step 3)
+  workflow_dispatch: {}
+jobs:
+  qa:
+    if: ${{ !startsWith(github.event.head_commit.message, 'hat:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests openpyxl pillow playwright && python -m playwright install --with-deps chromium
+      - name: Ekran testi (son commit, önce / sonra)
+        run: |
+          if git rev-parse -q --verify HEAD~1 >/dev/null; then python qa/run.py --before HEAD~1; else python qa/run.py; fi
+      - name: Rapor
+        if: always()
+        run: cat qa/out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekran-testi
+          path: |
+            qa/out/report.md
+            qa/out/sheet_*.png
+            qa/out/diff_*.png
+          retention-days: 14

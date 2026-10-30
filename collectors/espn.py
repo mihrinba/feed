@@ -1,0 +1,159 @@
+"""ESPN toplayıcıları: takvim, box score'lar, sakatlıklar, takım kadroları (pozisyon), fantasy sahiplik trendi.
+Her fonksiyon data/nba/<sezon>/raw/ veya data/nba/<sezon>/ (box.jsonl, snapshots) altına normalize JSON yazar ve sonucu döndürür."""
+import datetime as dt, json, os, time
+
+from core import BOX, DATA, HIST, RAW, http_json, load_json, save_json
+
+SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+ABBR = {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS", "PHO": "PHX"}
+BOX_FILE = BOX
+
+
+def tri(a):
+    return ABBR.get(a, a)
+
+
+def schedule(cal, today_et, through):
+    """Sezon başından `through` tarihine kadar tüm maçlar. Geçmiş günler önbellekten."""
+    cache_p = os.path.join(RAW, "espn_schedule_cache.json")
+    cache = load_json(cache_p, {})
+    games, d = [], cal.season_start
+    while d <= through:
+        key = d.strftime("%Y%m%d")
+        evs = cache.get(key) if (key in cache and d < today_et - dt.timedelta(days=1)) else None
+        if evs is None:
+            j = http_json(f"{SITE}/scoreboard?dates={key}&limit=50")
+            if j is None:
+                raise RuntimeError(f"ESPN takvim alınamadı: {key}")
+            evs = []
+            for e in j.get("events", []):
+                c = e["competitions"][0]
+                tm = {x["homeAway"]: tri(x["team"]["abbreviation"]) for x in c["competitors"]}
+                evs.append({"id": e["id"], "home": tm.get("home"), "away": tm.get("away"),
+                            "done": bool(e.get("status", {}).get("type", {}).get("completed"))})
+            cache[key] = evs
+            time.sleep(0.15)
+        games += [dict(e, date=d.isoformat()) for e in evs]
+        d += dt.timedelta(days=1)
+    save_json(cache_p, cache)
+    return games
+
+
+# İstatistik düzeltmeleri: her maç, oynandığı günden en az 1 gün sonra BİR KEZ daha çekilir (ESPN de sonradan düzeltiyor).
+
+
+def boxscores(games):
+    """Tamamlanmış maçların oyuncu satırlarını history'ye yazar; son RECHECK_DAYS günün maçlarını yeniden çekip günceller."""
+    rows = []
+    if os.path.exists(BOX_FILE):
+        with open(BOX_FILE) as f:
+            rows = [json.loads(l) for l in f if l.strip()]
+    have = {r["gid"] for r in rows}
+    yday = (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    checked = {r["gid"] for r in rows if r.get("rechecked")}
+    redo = {g["id"] for g in games if g["done"] and g["id"] in have and g["id"] not in checked and g["date"] <= yday}
+    new = []
+    for g in games:
+        if not g["done"] or (g["id"] in have and g["id"] not in redo):
+            continue
+        b = http_json(f"{SITE}/summary?event={g['id']}")
+        if not b:
+            continue
+        for tb in b.get("boxscore", {}).get("players", []):
+            team = tri(tb["team"]["abbreviation"])
+            opp = g["away"] if team == g["home"] else g["home"]
+            st = (tb.get("statistics") or [{}])[0]
+            lab = [x.upper() for x in (st.get("labels") or [])]
+
+            def col(s, n):
+                return s[lab.index(n)] if n in lab and lab.index(n) < len(s) else "0"
+
+            def num(v):
+                try:
+                    return float(v)
+                except (TypeError, ValueError):
+                    return 0.0
+
+            def pair(v):
+                try:
+                    m, a = str(v).split("-")
+                    return int(m), int(a)
+                except ValueError:
+                    return 0, 0
+
+            for ath in st.get("athletes", []):
+                s = ath.get("stats") or []
+                fgm, fga = pair(col(s, "FG")); tpm, _ = pair(col(s, "3PT")); ftm, fta = pair(col(s, "FT"))
+                mins = num(col(s, "MIN"))
+                played = bool(s) and not ath.get("didNotPlay") and mins > 0
+                new.append({"gid": g["id"], "date": g["date"], "team": team, "opp": opp,
+                            "name": ath["athlete"]["displayName"], "starter": bool(ath.get("starter")),
+                            "played": played,
+                            "dnp": "" if played else (ath.get("reason") or "DNP"), "min": mins,
+                            "pf": num(col(s, "PF")), "ejected": bool(ath.get("ejected")),
+                            "pts": num(col(s, "PTS")), "reb": num(col(s, "REB")), "ast": num(col(s, "AST")),
+                            "stl": num(col(s, "STL")), "blk": num(col(s, "BLK")), "tpm": tpm,
+                            "fgm": fgm, "fga": fga, "ftm": ftm, "fta": fta, "tov": num(col(s, "TO"))})
+        time.sleep(0.25)
+    for r in new:
+        if r["gid"] in redo:
+            r["rechecked"] = True
+    fetched = {r["gid"] for r in new}
+    rows = [r for r in rows if r["gid"] not in fetched]          # yeniden çekilen maçların eski satırları atılır
+    if new:
+        os.makedirs(HIST, exist_ok=True)
+        with open(BOX_FILE, "w") as f:
+            for r in rows + new:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return rows + new, len([g for g in fetched if g not in have])
+
+
+def injuries():
+    j = http_json(f"{SITE}/injuries")
+    out = []
+    for tm in (j or {}).get("injuries", []):
+        for it in tm.get("injuries", []):
+            ath = it.get("athlete", {})
+            out.append({"name": ath.get("displayName", ""), "status": it.get("status", ""),
+                        "short": it.get("shortComment", ""), "long": it.get("longComment", ""),
+                        "date": (it.get("date") or "")[:10],
+                        "return": ((it.get("details") or {}).get("returnDate") or "")[:10]})
+    save_json(os.path.join(RAW, "espn_injuries.json"), out)
+    return out
+
+
+def team_rosters():
+    """Oyuncu -> {team, pos}. Pozisyonlar ESPN'in (G/F/C) — Yahoo uygunluğu için yaklaşık."""
+    out = {}
+    tl = http_json(f"{SITE}/teams")
+    if not tl:
+        return load_json(os.path.join(RAW, "espn_rosters.json"), {})
+    for t in tl["sports"][0]["leagues"][0]["teams"]:
+        t = t["team"]
+        rj = http_json(f"{SITE}/teams/{t['id']}/roster")
+        for a in (rj or {}).get("athletes", []):
+            out[a.get("displayName")] = {"team": tri(t["abbreviation"]),
+                                         "pos": (a.get("position") or {}).get("abbreviation", ""),
+                                         "id": a.get("id", "")}   # ESPN athlete id → headshot on the player card
+        time.sleep(0.1)
+    save_json(os.path.join(RAW, "espn_rosters.json"), out)
+    return out
+
+
+def ownership(season_year):
+    """ESPN fantasy genel lig sahiplik % ve haftalık değişim (piyasa sinyali). Başarısız olursa {}."""
+    url = (f"https://lm-api-reads.fantasy.espn.com/apis/v3/games/fba/seasons/{season_year}"
+           f"/segments/0/leaguedefaults/3?view=kona_player_info")
+    filt = {"players": {"limit": 400, "sortPercOwned": {"sortAsc": False, "sortPriority": 1},
+                        "filterStatsForTopScoringPeriodIds": {"value": 1}}}
+    j = http_json(url, headers={"X-Fantasy-Filter": json.dumps(filt)})
+    out = {}
+    for p in (j or {}).get("players", []):
+        pl = p.get("player", {})
+        own = pl.get("ownership", {})
+        if pl.get("fullName"):
+            out[pl["fullName"]] = {"pct": round(own.get("percentOwned", 0), 1),
+                                   "chg": round(own.get("percentChange", 0), 1)}
+    if out:
+        save_json(os.path.join(RAW, "espn_ownership.json"), out)
+    return out

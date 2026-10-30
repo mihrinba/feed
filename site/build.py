@@ -1,0 +1,555 @@
+"""Lig sitesini üretir → site/out/index.html (tek dosya, veri içine gömülü).
+Veri: data/league/<sezon>/sources/<kaynak>/weeks/*.json. Yoksa site/mock/weeks/ (ÖRNEK veri, sitede belirtilir).
+Bu betik advisor/ klasörünü ve strategy.json'u okumaz: site herkese eşit.
+"""
+import datetime as dt, glob, json, os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
+sys.path.insert(0, HERE)
+import haram  # noqa: E402
+
+
+def load_weeks():
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import league_source
+    w, src = league_source.weeks()
+    return w, src
+
+
+def _wnum(p):
+    return int(os.path.basename(p)[1:-5])
+
+
+def short_name(n, overrides):
+    """Uzun takım adlarını kısalt: elle verilen (settings.json → short_names) > 12 harfe kadar olduğu gibi > baş harfler."""
+    import re
+    if n in overrides:
+        return overrides[n]
+    if len(n) <= 12:
+        return n
+    words = n.split() if " " in n else re.findall(r"[A-ZÇĞİÖŞÜ][a-zçğıöşü]*", n)
+    return "".join(w[0] for w in words).upper() if len(words) > 1 else n[:11] + "…"
+
+
+def pending(wk):
+    """Kilitli haftalık lineup ile güncel kadro (rosters.json) farkı: hafta içi bırakılan / alınan (Pazartesi geçerli)."""
+    if not wk or not wk.get("lineups"):
+        return {}
+    _r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    ros, il = _r["teams"], _r.get("il") or {}
+    out = {}
+    for t, slots in wk["lineups"].items():
+        locked = {s["player"] for s in slots}
+        cur = set(ros.get(t, [])) | set(il.get(t, []))          # IL players are still on the roster (not a drop)
+        add, drop = sorted(cur - locked), sorted(locked - cur)
+        if add or drop:
+            out[t] = {"alindi": add, "birakildi": drop}
+    return out
+
+
+def rosters():
+    """Lig kadroları (oyuncu → NBA takımı) — canlı takip için. Lig içi açık bilgi."""
+    ros = json.load(open(os.path.join(LEAGUE, "rosters.json")))["teams"]
+    p = os.path.join(RAW, "espn_rosters.json")
+    nba = json.load(open(p)) if os.path.exists(p) else {}
+    il = json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("il") or {}
+    return {t: [{"name": n, "nba": (nba.get(n) or {}).get("team", "")} for n in pl]
+               + [{"name": n, "nba": (nba.get(n) or {}).get("team", ""), "il": True} for n in il.get(t, [])] for t, pl in ros.items()}
+
+
+STATS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")
+
+
+def _box():
+    p = BOX
+    return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
+
+
+_FA = None
+def fa_names(top=200):
+    """Players sayfası için boştaki iyi oyuncular: sezonda (tüm box score'lar) 9 kategori değeri en yüksek `top` NBA oyuncusu
+    (kadrodakiler dahil sayılır; kadroda olmayanlar Players'a '–' ile girer). Değer = kategori z toplamı (havuzun kendi ort./std'si)."""
+    global _FA
+    if _FA is not None:
+        return _FA
+    import math
+    tot = {}
+    for r in _box():
+        if r.get("played"):
+            o = tot.setdefault(r["name"], {"gp": 0, **{c: 0 for c in STATS}})
+            o["gp"] += 1
+            for c in STATS:
+                o[c] += r[c] or 0
+    P = [(n, t) for n, t in tot.items() if t["gp"] and t["min"] / t["gp"] >= 12]
+    if not P:
+        _FA = set(); return _FA
+    lg = {"fg": sum(t["fgm"] for _, t in P) / max(1, sum(t["fga"] for _, t in P)), "ft": sum(t["ftm"] for _, t in P) / max(1, sum(t["fta"] for _, t in P))}
+    raw = lambda t: {"fg": t["fgm"] - lg["fg"] * t["fga"], "ft": t["ftm"] - lg["ft"] * t["fta"], "tov": -t["tov"], **{c: t[c] for c in ("tpm", "pts", "reb", "ast", "stl", "blk")}}
+    R = [(n, raw(t)) for n, t in P]
+    val = {n: 0 for n, _ in R}
+    for c in ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
+        v = [r[c] for _, r in R]; m = sum(v) / len(v); sd = math.sqrt(sum((x - m) ** 2 for x in v) / len(v)) or 1
+        for n, r in R:
+            val[n] += (r[c] - m) / sd
+    _FA = set(sorted(val, key=lambda n: -val[n])[:top])
+    return _FA
+
+
+def player_names(weeks):
+    """Kadrolardaki oyuncular → [orta ad, kısa ad], data/nba/players.json'dan (tek kaynak). Havuzda olmayan atlanır; site kendisi kısaltır."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    from core import norm
+    path = os.path.join(NBA, "players.json")
+    if not os.path.exists(path):
+        return {}
+    db = {norm(p["name"]): [p["mid"], p["short"]] for p in json.load(open(path, encoding="utf-8"))["players"]}
+    seen = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    _r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    seen |= {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    seen |= set(((draft_prices() or {}).get("prices") or {})) | fa_names()      # Players page: every rostered / drafted player + the best free agents
+    return {n: db[norm(n)] for n in sorted(seen) if norm(n) in db}
+
+
+def player_lines(weeks):
+    """Haftaların oyuncu satırları (sadece o haftanın kilitli lineup'ındaki oyuncular; ESPN box score).
+    Biten haftalar: oyuncu başına hafta toplamı. Süren hafta: gün gün (tarayıcı bugünü canlı ekler, çift sayım olmasın diye)."""
+    box = _box()
+    out = {}
+    _r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    rostered = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    dp = draft_prices()
+    rostered |= set((dp or {}).get("prices", {})) | fa_names()          # + every drafted player + the best free agents (Players page)
+    for w in weeks:
+        if not w.get("lineups"):
+            continue
+        names = {s["player"] for sl in w["lineups"].values() for s in sl} | rostered   # + everyone on a league roster (Player Stats)
+        rows = [r for r in box if w["start"] <= r["date"] <= w["end"] and r["name"] in names and r.get("played")]
+        if w.get("final"):
+            tot = {}
+            for r in rows:
+                o = tot.setdefault(r["name"], {"gp": 0, "team": r["team"], **{c: 0 for c in STATS}})
+                o["gp"] += 1
+                for c in STATS:
+                    o[c] += r[c]
+            out[w["week"]] = {"total": tot}
+        else:
+            days = {}
+            for r in rows:
+                days.setdefault(r["date"], {})[r["name"]] = {"team": r["team"], **{c: r[c] for c in STATS}}
+            out[w["week"]] = {"days": days, "through": max(days) if days else ""}
+    return out
+
+GLOG = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")
+
+
+def game_logs(weeks):
+    """Oyuncu kartı için maç maç satırlar (ESPN box score): kadrodaki / draft edilen / lineup'a giren herkes.
+    oyuncu → [[tarih, rakip, min, pts, reb, ast, stl, blk, tpm, fgm, fga, ftm, fta, tov], ...] (eskiden yeniye; oynamadığı maç yok)."""
+    _r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    names = {n for pl in _r["teams"].values() for n in pl} | {n for pl in (_r.get("il") or {}).values() for n in pl}
+    names |= set(((draft_prices() or {}).get("prices") or {}))
+    names |= {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl} | fa_names()
+    out = {}
+    for r in sorted(_box(), key=lambda r: r["date"]):
+        if r["name"] in names and r.get("played"):
+            out.setdefault(r["name"], []).append([r["date"], r.get("opp", "")] + [round(r[c], 1) if c == "min" else int(r[c]) for c in GLOG])
+    return out
+
+
+def player_pos(names):
+    """Oyuncu kartı: oyuncu → pozisyon (data/nba/players.json; isim eşleşmesi core.norm ile)."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    from core import norm
+    path = os.path.join(NBA, "players.json")
+    if not os.path.exists(path):
+        return {}
+    db = {norm(p["name"]): p.get("pos", "") for p in json.load(open(path, encoding="utf-8"))["players"]}
+    return {n: db[norm(n)] for n in names if db.get(norm(n))}
+
+def draft_prices():
+    """Draft fiyatı (collectors/draft.py: günlük çekilmez; draft.json yoksa 2025 yedeği).
+    prices: oyuncu → ödenen $ (kadroda olan kadro yazımıyla, bırakılan box score yazımıyla); by: oyuncu → draft eden takım (lig adıyla)."""
+    sys.path.insert(0, os.path.join(ROOT, "collectors")); sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import draft
+    from core import norm
+    d = draft.load()
+    if not d:
+        return None
+    r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    names = {n for pl in r["teams"].values() for n in pl} | {n for pl in (r.get("il") or {}).values() for n in pl}
+    spell = {norm(n): n for n in {b["name"] for b in _box()}}          # box score spelling for players not on a roster now
+    spell.update({norm(n): n for n in names})                          # roster spelling wins
+    alias = {"game time": "Game Time Decision", "thnc": "TheHouseNegroCollective", "wonderkid": "Wonderkid"}
+    teams = {norm(t): t for t in r["teams"]}
+    src = d.get("raw") or []
+    by = {}
+    for p in src:
+        t = p.get("team") or ""
+        by[spell.get(norm(p["name"]), p["name"])] = alias.get(t.lower(), teams.get(norm(t), t))
+    prices = {spell.get(k, k): v for k, v in d["prices"].items()}
+    return {"season": d["season"], "fallback": d["fallback"], "prices": prices, "by": by,
+            "curve": sorted(d["prices"].values(), reverse=True), "spent": sum(d["prices"].values())}   # every sale, priciest first
+
+
+def transactions():
+    """Kadro hareketleri (data/league/<sezon>/transactions.json → moves; eski 'adds' da okunur): oyuncu → son alımı
+    {team, date, faab, from_week}. Site: oyuncu kartı ve 'Waiver' satırı (gelecek haftadan geçerli)."""
+    p = os.path.join(LEAGUE, "transactions.json")
+    d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    mv = list(d.get("moves") or []) + [{**a, "type": "add"} for a in (d.get("adds") or [])]
+    out = {}
+    for a in sorted(mv, key=lambda a: a.get("date", "")):
+        if a.get("type") == "add":
+            out[a["player"]] = {"team": a.get("team", ""), "date": a.get("date", ""), "faab": a.get("faab"), "from": a.get("from_week")}
+    return out
+
+
+def _jsn(s):
+    """Same key as the site's nm(): accents off, lower case, letters and digits only."""
+    import re, unicodedata
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).lower())
+
+
+def starter_pos():
+    """Games tab Pos column: real starting positions from NBA.com (collectors/nba_pos.py).
+    by: day → {player key: PG/SG/SF/PF/C} (last 21 days); last: player key → his most recent starting position."""
+    p = os.path.join(RAW, "nba_starter_pos.json")
+    if not os.path.exists(p):
+        return {}
+    J = json.load(open(p, encoding="utf-8"))
+    gs = sorted(J.get("games", {}).values(), key=lambda g: g["date"])
+    depth = {_jsn(n): v for n, v in (J.get("depth") or {}).items()}
+    if not gs:
+        return {"by": {}, "last": {}, "depth": depth}
+    lo = (dt.date.fromisoformat(gs[-1]["date"]) - dt.timedelta(days=21)).isoformat()
+    by, last = {}, {}
+    for g in gs:
+        for n, pos in g["pos"].items():
+            k = _jsn(n); last[k] = pos
+            if g["date"] >= lo:
+                by.setdefault(g["date"], {})[k] = pos
+    return {"by": by, "last": last, "depth": depth}
+
+
+def prev_season():
+    """Player cards: last season's per-game line, z-scores and our per-game rank (data/nba/<prev>/season.json).
+    Keyed like the site's nm() so names match across sources (BBM writes 'Nikola Jokic')."""
+    p = os.path.join(PREV_NBA, "season.json")
+    if not os.path.exists(p):
+        return {}
+    d = json.load(open(p, encoding="utf-8"))
+    keep = ("team", "g", "min", "pts", "tpm", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "ftm", "fta", "z", "rank")
+    pl = {_jsn(n): {k: v[k] for k in keep if k in v} for n, v in d["players"].items()}
+    ep = os.path.join(PREV_NBA, "espn_avgs.json")        # players BBM's export left out (collectors/prev_avgs.py): line only, no z / rank
+    if os.path.exists(ep):
+        for n, v in json.load(open(ep, encoding="utf-8")).items():
+            if v and v.get("g") and _jsn(n) not in pl:
+                pl[_jsn(n)] = {k: v[k] for k in keep if k in v}
+    return {"season": d["season"], "pool": d.get("pool", 168), "n": d.get("players_in_file"), "players": pl}
+
+
+def day_files(out):
+    """Games tab, past days: one small file per NBA day (site/out/days/<date>.json) from our own box scores, so the browser
+    reads finished days from the site instead of asking ESPN again. Today stays live from ESPN."""
+    d = os.path.join(out, "days")
+    os.makedirs(d, exist_ok=True)
+    by = {}
+    for r in _box():
+        by.setdefault(r["date"], []).append(r)
+    sp = os.path.join(RAW, "espn_schedule_cache.json")
+    sched = json.load(open(sp)) if os.path.exists(sp) else {}
+    idx = []
+    for day, rows in sorted(by.items()):
+        games, players = {}, {}
+        for r in rows:
+            g = games.setdefault(r["gid"], {"id": r["gid"], "state": "post", "detail": "Final", "start": "", "teams": [], "home": "", "score": {}})
+            for t in (r["team"], r.get("opp", "")):
+                if t and t not in g["teams"]:
+                    g["teams"].append(t)
+            if not r.get("played"):
+                continue
+            g["score"][r["team"]] = g["score"].get(r["team"], 0) + int(r["pts"])
+            players[_jsn(r["name"])] = {"name": r["name"], "st": bool(r.get("starter")), "team": r["team"], "ej": bool(r.get("ejected")),
+                                        **{c: (round(r[c]) if c == "min" else int(r[c])) for c in STATS}}
+        ha = {e["id"]: e for e in sched.get(day.replace("-", ""), [])}
+        for g in games.values():
+            e = ha.get(g["id"])
+            g["teams"] = [e["away"], e["home"]] if e else g["teams"][:2]     # away first, like ESPN
+            g["home"] = e["home"] if e else ""
+        json.dump({"date": day, "games": list(games.values()), "players": players, "inj": {}}, open(os.path.join(d, f"{day}.json"), "w"), ensure_ascii=False)
+        want = {e["id"] for e in sched.get(day.replace("-", ""), [])}
+        if want and want <= set(games):                       # only a complete day (every scheduled game saved) is served from the site
+            idx.append(day)
+    return idx
+
+
+def roster_check():
+    """rosters.json: bir oyuncu hem aktif kadroda hem IL'de olamaz (iki ayrı bilgi: şu anki kadro / IL)."""
+    r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    bad = [(t, n) for t, pl in (r.get("il") or {}).items() for n in pl if n in r["teams"].get(t, [])]
+    if bad:
+        raise SystemExit(f"rosters.json: hem kadroda hem IL'de: {bad}")
+
+
+def upcoming_weeks(weeks):
+    """Weeks after the last week file, from data/league/<sezon>/schedule.json: matchups, games per NBA team, and the current
+    rosters in the latest lineup's slots (a preview: managers can still change lineups)."""
+    import datetime as _dt
+    p = os.path.join(LEAGUE, "schedule.json")
+    if not os.path.exists(p) or not weeks:
+        return []
+    sch = json.load(open(p, encoding="utf-8")).get("weeks", {})
+    scp = os.path.join(RAW, "espn_schedule_cache.json")
+    cache = json.load(open(scp)) if os.path.exists(scp) else {}
+    last = weeks[-1]
+    r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
+    ros, il = r["teams"], r.get("il") or {}
+    lu = last.get("lineups") or {}
+    out = []
+    for k in sorted((int(x) for x in sch), key=int):
+        if k <= last["week"]:
+            continue
+        e = sch[str(k)]
+        end0 = _dt.date.fromisoformat(last["end"])
+        start = e.get("start") or (end0 + _dt.timedelta(days=1 + 7 * (k - last["week"] - 1))).isoformat()
+        end = e.get("end") or (_dt.date.fromisoformat(start) + _dt.timedelta(days=6)).isoformat()
+        games = {}
+        for d, gl in cache.items():
+            iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+            if start <= iso <= end:
+                for g in gl:
+                    for t in (g["home"], g["away"]):
+                        games[t] = games.get(t, 0) + 1
+        lineups = {}
+        for t, pl in ros.items():
+            slots = [dict(sl) for sl in lu.get(t, []) if sl["player"] in pl or sl["player"] in il.get(t, [])]
+            have = {sl["player"] for sl in slots}
+            slots += [{"pos": "BN", "player": n, "nba": "", "starter": False} for n in pl if n not in have]
+            lineups[t] = slots
+        out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups})
+    return out
+
+def league_norms(weeks, top_n=None):
+    """Z-score için lig geneli ortalama ve std (Basketball Monster usulü, dinamik havuz).
+    Havuz = periyotta değeri en yüksek top_n NBA oyuncusu (varsayılan 14 takım x 12 kadro = 168).
+    İki geçiş: önce tüm oyuncularla değer hesaplanır, ilk N seçilir, normlar o N ile yeniden hesaplanır, N yeniden seçilir.
+    Her periyotta (hafta / sezon-o-haftaya-kadar) baştan seçildiği için sezonda yükselen oyuncu havuza kendiliğinden girer.
+    Seçim totals değerine göre (maç sayısı önemli); 'pg' normları aynı havuzun maç başı değerleriyle hesaplanır.
+    norms[hafta][week|season][tot|pg] = {kategori: [ort, std], 'lg': {fg, ft}, 'n': havuz}. FG%/FT% etki = yapılan - lig% x denenen."""
+    import math
+    if top_n is None:
+        st = json.load(open(os.path.join(LEAGUE, "settings.json"))) if os.path.exists(os.path.join(LEAGUE, "settings.json")) else {}
+        top_n = int(st.get("zpool", 168))
+    box = [r for r in _box() if r.get("played")]
+    stats = ["pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+    K = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+
+    def raw(t, lg, pg):
+        k = 1 / t["gp"] if pg else 1
+        d = {"fg": t["fgm"] - lg["fg"] * t["fga"], "ft": t["ftm"] - lg["ft"] * t["fta"], "tov": -t["tov"]}
+        for c in ("tpm", "pts", "reb", "ast", "stl", "blk"):
+            d[c] = t[c]
+        return {c: v * k for c, v in d.items()}
+
+    def norms(pool, pg):
+        lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
+              "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
+        R = [raw(t, lg, pg) for t in pool]
+        ent = {"lg": lg, "n": len(pool)}
+        for c in K:
+            v = [r[c] for r in R]
+            m = sum(v) / max(1, len(v))
+            ent[c] = [round(m, 4), round(math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1, 4)]
+        return ent
+
+    def value(t, ent, pg):
+        r = raw(t, ent["lg"], pg)
+        return sum((r[c] - ent[c][0]) / ent[c][1] for c in K)
+
+    out = {}
+    for w in weeks:
+        out[w["week"]] = {}
+        for scope, lo in (("week", w["start"]), ("season", weeks[0]["start"])):
+            tot = {}
+            for r in box:
+                if lo <= r["date"] <= w["end"]:
+                    o = tot.setdefault(r["name"], {"gp": 0, **{c: 0 for c in stats}})
+                    o["gp"] += 1
+                    for c in stats:
+                        o[c] += r[c] or 0
+            allp = list(tot.values())
+            pool = allp
+            for _ in range(2):
+                if not pool:
+                    break
+                ent = norms(pool, False)
+                pool = sorted(allp, key=lambda t: -value(t, ent, False))[:top_n]
+            if pool:
+                tot_n = norms(pool, False)
+                tot_n["zs"] = [round(value(t, tot_n, False), 2) for t in pool]      # z sums of the pool, best first ($ curves: rank, replacement)
+                tot_n["zs"].sort(reverse=True)
+                out[w["week"]][scope] = {"tot": tot_n, "pg": norms(pool, True)}
+            else:
+                out[w["week"]][scope] = {}
+    return out
+
+
+def nba_sched(weeks):
+    """Player card: NBA games from the current week on (date → [[home, away]]), for this / next week counts and the next game."""
+    p = os.path.join(RAW, "espn_schedule_cache.json")
+    sc = json.load(open(p)) if os.path.exists(p) else {}
+    cur = next((w for w in weeks if not w.get("final")), weeks[-1] if weeks else None)
+    st = cur["start"] if cur else "0000"
+    out = {}
+    for d, games in sorted(sc.items()):
+        iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        if iso >= st:
+            out[iso] = [[g["home"], g["away"]] for g in games]
+    return out
+
+
+def week_schedule(weeks):
+    """Süren haftanın NBA programı: tarih → o gün oynayan takımlar (kalan maç sayısı için)."""
+    p = os.path.join(RAW, "espn_schedule_cache.json")
+    sc = json.load(open(p)) if os.path.exists(p) else {}
+    cur = next((w for w in weeks if not w.get("final")), None)
+    if not cur:
+        return {}
+    out = {}
+    for d, games in sc.items():
+        iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        if cur["start"] <= iso <= cur["end"]:
+            out[iso] = sorted({t for g in games for t in (g["home"], g["away"])})
+    return out
+
+
+def injured_out(weeks):
+    """Lineup players ESPN lists as Out: like Yahoo, their remaining games are not counted."""
+    p = os.path.join(RAW, "espn_injuries.json")
+    inj = json.load(open(p)) if os.path.exists(p) else []
+    names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    extra = {n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}     # Yahoo NA (manual week file)
+    return sorted({i["name"] for i in inj if i.get("status") == "Out" and i["name"] in names} | extra)
+
+
+def injury_status(weeks):
+    """Lineup players on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day)."""
+    p = os.path.join(RAW, "espn_injuries.json")
+    inj = json.load(open(p)) if os.path.exists(p) else []
+    names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+    tag = {"Out": "O", "Day-To-Day": "DTD", "Questionable": "Q", "Doubtful": "D", "Suspension": "SUSP"}
+    return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i["name"] in names}
+
+
+def espn_ids():
+    """Oyuncu → ESPN athlete id (oyuncu kartındaki fotoğraf ESPN'den doğrudan gösterilir; kopyası tutulmaz)."""
+    p = os.path.join(RAW, "espn_rosters.json")
+    nba = json.load(open(p)) if os.path.exists(p) else {}
+    return {n: str(v["id"]) for n, v in nba.items() if v.get("id")}
+
+
+def nba_team_of(weeks):
+    """Lineup oyuncularının NBA takımı (ESPN kısaltması) — canlı maç eşleştirmesi için."""
+    p = os.path.join(RAW, "espn_rosters.json")
+    nba = json.load(open(p)) if os.path.exists(p) else {}
+    return {s["player"]: (nba.get(s["player"]) or {}).get("team", "") or s["nba"]
+            for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
+
+
+def demo_live():
+    rows = _box()
+    last = max(r["date"] for r in rows)
+    day = [r for r in rows if r["date"] == last]
+    games, players = {}, {}
+    for i, gid in enumerate(sorted({r["gid"] for r in day})):
+        g = [r for r in day if r["gid"] == gid]
+        teams = sorted({r["team"] for r in g})
+        st = ["in", "post", "in", "pre"][i % 4]
+        games[gid] = {"id": gid, "state": st, "home": teams[0], "detail": {"post": "Final", "in": "Q3 05:21", "pre": "02:30"}[st],
+                      "teams": teams, "score": {t: int(sum(r["pts"] for r in g if r["team"] == t)) for t in teams}}
+        for r in g:
+            k = 0.7 if st == "in" else 0 if st == "pre" else 1
+            players[r["name"]] = {"team": r["team"], "gid": gid, "st": bool(r.get("starter")), "played": r["played"] and st != "pre",
+                                  "line": {c: round(r[c] * k) for c in ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")}}
+    return {"date": last, "games": list(games.values()), "players": players}
+
+
+def main():
+    weeks, source = load_weeks()
+    sample = source == "mock"
+    settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
+    names = sorted(weeks[-1]["teams"]) if weeks else []
+    data = {
+        "league": settings.get("league", "Lig"),
+        "short": {n: short_name(n, settings.get("short_names", {})) for n in names},
+        "abbr": {n: (settings.get("abbr") or {}).get(n) or "".join(w[0] for w in n.split())[:4].upper() if len(n) > 4 else n.upper() for n in names},
+        "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+        "sample": sample, "source": source, "seasonId": SEASON,
+        "rules": {"faab": settings.get("faab_total"), "adds": settings.get("adds_per_week")},   # team page: FAAB left, adds used this week
+        "snapshot": (weeks[-1].get("snapshot") if weeks else "") or "",
+        "pending": pending(weeks[-1] if weeks else None),
+        "cats": [{"key": c, "name": n, "short": s, "dir": d} for c, n, s, d in haram.CATS],
+        "weeks": [{"week": w["week"], "start": w["start"], "end": w["end"], "final": w.get("final", False),
+                   "rows": haram.week_table(w), "lineups": w.get("lineups") or {},
+                   "snapshot": w.get("snapshot", "")} for w in weeks],
+        "season": haram.season(weeks),
+        "records": haram.records(weeks),
+        "rosters": rosters(),
+        "lines": player_lines(weeks),
+        "glog": (_gl := game_logs(weeks)),
+        "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
+        "spos": starter_pos(),
+        "prev": prev_season(),
+        "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
+        "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
+        "ppos": player_pos(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
+        "espnId": espn_ids(),
+        "nbaTeam": nba_team_of(weeks),
+        "schedule": week_schedule(weeks),
+        "nsched": nba_sched(weeks),
+        "out": injured_out(weeks),
+        "inj": injury_status(weeks),
+        "pnames": player_names(weeks),
+        "draft": draft_prices(),
+        "tx": (roster_check(), transactions())[1],
+        "moves": (json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") if os.path.exists(os.path.join(LEAGUE, "transactions.json")) else []),   # League → Moves
+        "upcoming": upcoming_weeks(weeks),
+        "norms": league_norms(weeks),
+    }
+    if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
+        data["demoLive"] = demo_live()
+    data["days"] = day_files(os.path.join(HERE, "out"))        # finished NBA days served by the site itself (Games tab)
+    tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html = tpl.replace("__DATA__", blob).replace("__LEAGUE__", data["league"])
+    if os.environ.get("SITE_ENV") == "dev":        # test sitesi (mihrinba.github.io/dev/): göze batan DEV etiketi
+        html = html.replace('<span class="badge" id="sample"', '<span style="display:inline-block;vertical-align:3px;margin-left:6px;background:#f97316;color:#fff;'
+                            'font:800 9.5px/1 Inter,sans-serif;letter-spacing:.08em;padding:3px 7px;border-radius:999px">DEV</span><span class="badge" id="sample"', 1)   # next to the league name (no overlap with the header buttons)
+    out = os.path.join(HERE, "out")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    open(os.path.join(out, ".nojekyll"), "w").close()
+    for f in os.listdir(os.path.join(HERE, "static")):                  # simge vb.
+        shutil.copy(os.path.join(HERE, "static", f), out)
+    dev = os.environ.get("SITE_ENV") == "dev"
+    if dev:                                                             # test sitesi: açık zeminli DEV simgesi, ana ekranda ayrı uygulama
+        for f in os.listdir(os.path.join(HERE, "static-dev")):
+            shutil.copy(os.path.join(HERE, "static-dev", f), out)
+    json.dump({"name": data["league"] + (" DEV" if dev else ""), "short_name": "Mihri DEV" if dev else data["league"], "start_url": "/dev/" if dev else "/", "scope": "/dev/" if dev else "/", "display": "standalone",
+               "id": "./?app=" + ("mihrinba-dev" if dev else "mihrinba"),   # sabit uygulama kimliği: eski kurulumların kalıntısıyla karışmasın
+               "background_color": "#0f1b33", "theme_color": "#15803d" if dev else "#0f1b33",
+               "icons": [{"src": f"icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]},
+              open(os.path.join(out, "manifest.webmanifest"), "w"), ensure_ascii=False)
+    shutil.copytree(os.path.join(HERE, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)   # kendi fontlarımız      # GitHub Pages: dosyaları olduğu gibi yayınla
+    with open(os.path.join(out, "data.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    print(f"site: {len(weeks)} hafta · kaynak {source} → {out}/index.html")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,64 @@
+name: Günlük hat (NBA + lig → tavsiye + site)
+on:
+  schedule:            # UTC. Sabah: maçlar bittikten sonra, 09:00 waiver'ından önce (yaz saati 07:10–08:30, kış 06:10–07:30).
+    - cron: "10 5 * * *"
+    - cron: "40 5 * * *"
+    - cron: "10 6 * * *"
+    - cron: "30 6 * * *"
+    - cron: "30 10 * * *"   # öğlen: waiver sonrası transferler (yaz 12:30, kış 11:30)
+  workflow_dispatch: {}
+  push:                # bir push hattı SADECE veri isteğiyle çalıştırır (data/run_request.txt): kod / kadro push'u Actions dakikası yemez.
+    branches: [main]   # kadro düzeltmesi hemen sitede görünsün isteniyorsa aynı commit'te run_request.txt'e zaman yazılır (docs/hat.md)
+    paths: ["data/run_request.txt"]
+permissions:
+  contents: write
+  issues: write          # Yahoo/ESPN check: closes 'ignore check …' issues
+concurrency: hat
+jobs:
+  hat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10      # takılan bir iş kotayı yemesin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests openpyxl
+      - name: NBA.com ilk beş pozisyonları (PG/SG/SF/PF/C)
+        continue-on-error: true
+        run: python collectors/nba_pos.py
+      - name: Oyuncu haberleri (başlık + link; deneme)
+        continue-on-error: true
+        run: python collectors/news.py
+      - name: Geçen sezon ortalamaları (eksik oyuncular, bir kez)
+        continue-on-error: true
+        run: python collectors/prev_avgs.py
+      - name: Tavsiye (sadece Underwood)
+        run: python advisor/run.py
+      - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python collectors/checks.py
+      - name: Lig sitesi
+        run: python site/build.py
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data reports
+          git diff --cached --quiet || git commit -m "hat: $(date -u +%F' '%H:%M) UTC"
+          git pull --rebase -q origin main && git push
+      - name: Siteyi yayınla (açık repo mihrinba/mihrinba.github.io)
+        env:
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          if [ -z "$SITE_TOKEN" ]; then echo "SITE_TOKEN yok, yayın atlandı"; exit 0; fi
+          if [ -f .prod-paused ]; then echo "Canlı yayın duraklatıldı (.prod-paused); sadece dev güncelleniyor"; exit 0; fi
+          git clone -q "https://x-access-token:${SITE_TOKEN}@github.com/mihrinba/mihrinba.github.io.git" pub
+          rsync -a --delete --exclude .git --exclude README.md --exclude dev site/out/ pub/   # dev/ = test sitesi (dev.yml), dokunma
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
+          git push -q

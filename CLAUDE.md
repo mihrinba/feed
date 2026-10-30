@@ -1,0 +1,51 @@
+# mihrinba-feed — Claude için çalışma kuralları
+
+Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kalır. Büyük resim: `docs/mimari.md`.
+
+## Dev / prod
+- **prod** = `main` dalı → https://mihrinba.github.io (hat.yml yayınlar). **dev** = `dev` dalı → https://mihrinba.github.io/dev/
+  (dev.yml; site kodu dev'den, veri main'den; üstte turuncu DEV etiketi).
+- Site / tasarım değişiklikleri **dev**'e: `git checkout dev && git pull -q && git merge -q main` (güncel veri ve hat düzeltmeleri),
+  değiştir, test et, `git push -q origin dev`. Serhat dev sitesinde bakar.
+- Veri (kadro, hareketler, hafta dosyaları) ve acil düzeltmeler doğrudan **main**'e (canlı veri bekleyemez).
+- Serhat **"proda aktar"** derse: `git checkout main && git pull -q && git merge --no-edit dev && python3 -m pytest -q && git push -q`,
+  sonra `git checkout dev && git merge -q main && git push -q origin dev`. Kısa not: ne canlıya çıktı (dev'deki commit başlıkları).
+  Canlı site bir sonraki hat çalışmasında güncellenir; hemen istenirse `data/run_request.txt`'e UTC zamanı yazılıp aynı push'la gönderilir.
+- Kökte `.prod-paused` varsa canlı yayın duraklatılmıştır (hat.yml yayın adımını atlar; veri ve tavsiye çalışır, dev güncellenir).
+  Şu an canlı adreste sadece "Back soon" sayfası var (mihrinba/mihrinba.github.io kökü boşaltıldı; dev ayrı repoda: mihrinba/dev). Serhat "produ aç" derse
+  `.prod-paused`'ı sil, push et: hat.yml kökü yeniden yayınlar (rsync --delete, dev/ hariç).
+
+## Gereksinimler (git-gel olmasın)
+- Serhat'ın her site isteği `docs/tasarim.md`'ye kural olarak yazılır (genel → G, ekran → S, ölçülebilir → R + `qa/run.py`), aynı commit'te.
+- Yeni istek mevcut bir kuralı bozuyorsa **değiştirmeden önce** söyle: "bu, S6'yı bozar (…); kuralı şöyle değiştirelim mi?" — onay gelince kural da değişir.
+
+## Siteye dokunan her değişiklik (site/template.html, site/build.py, site/haram.py)
+1. **Önce** `docs/tasarim.md`'yi oku. İstek bir kuralla çakışıyorsa değişiklikten önce söyle: "bu, G4'ü bozar; kuralı şöyle değiştirelim mi?"
+   Kural değişirse `docs/tasarim.md`'yi de güncelle (ve ölçülebiliyorsa `qa/run.py`'ye ekle).
+2. Değişikliği yap. Yeni CSS `site/template.html`'de son `</style>`'dan önce.
+3. `python3 -m pytest -q` ve **ekran testi**: `python3 qa/run.py --before HEAD` (tümü ~4 dk; hızlı deneme için
+   `--only android,desk --light --views mu,lg`). Rapor `qa/out/report.md`.
+4. `qa/out/diff_<cihaz>.png` (önce | sonra) ve gerekirse `qa/out/sheet_<cihaz>.png` görüntülerine **kendin bak**; G kurallarını
+   da kontrol et. Kural ihlali varsa düzelt, gerçekten istisnaysa nedeniyle `qa/known.json`'a yaz.
+5. Serhat'a: ne değişti (1–3 madde), değişen ekranın önce/sonra görüntüsü (SendUserFile), test sonucu; kural değişikliği önerisi varsa.
+6. `python3 site/build.py`, commit, `git pull -q --rebase && git push -q`.
+
+## Actions dakikası (Ekim 2026'da kota doldu: ekran testi her push'ta GitHub'da 10 dk koşuyordu, main'e her push tüm hattı + testleri çalıştırıyordu)
+- Push = bitmiş iş grubu. Her küçük düzeltme ayrı push edilmez; dev'e bir istek grubu bitince tek push (dev.yml arka arkaya gelenleri iptal eder).
+- Testler (`pytest`, `qa/run.py`) yerelde koşar; GitHub'da `tests.yml` / `qa.yml` sadece elle (workflow_dispatch) ya da PR'da.
+- `hat.yml` sadece zamanlanmış saatlerde, elle, ya da `data/run_request.txt` push'unda çalışır. Kadro / kod push'u hattı çalıştırmaz;
+  sitede hemen görünmesi gerekiyorsa aynı commit'te `data/run_request.txt`'e zaman yazılır.
+- Her iş akışında `timeout-minutes` var; yeni iş akışı eklenirse o da konur.
+- Ekran testi: her değişiklikte `--scope` ile sadece dokunulan ekranlar (tüm cihaz × tema); tam koşu gün sonunda ve "proda aktar"dan önce.
+
+## Sabit kurallar
+- Gizli bilgiler sohbete yazılmaz; repo görünürlüğü / ayarları değiştirilmez.
+- Yahoo entegrasyonuna dokunma (`collectors/yahoo_feed.py`, `feed.yml`, `auth.yml`).
+- Site `advisor/` ve `strategy.json`'u okumaz (G12).
+- Kadro verisi olmadan oyuncu önerisi yapılmaz.
+- Geçmiş yeniden yazma (force push) sadece Serhat'ın onayı ve yedekle.
+- Repoya ekran görüntüsü commit'leme (`qa/out/` ve `*.png` kökte yok).
+- Commit mesajlarının sonunda oturumun verdiği Co-Authored-By / Claude-Session satırları.
+
+## Sürüm
+Etiket `vX.Y` (bu repo `mihrinba/feed` + açık site reposu `mihrinba/mihrinba.github.io`). Bu oturumun bağlantısı etiket atamaz; Serhat GitHub'da Releases'tan atar.

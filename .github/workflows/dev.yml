@@ -1,0 +1,43 @@
+name: Test sitesi (dev)
+# dev dalındaki site kodu + main'deki güncel veri → https://mihrinba.github.io/dev/ (ayrı açık repo: canlı uygulamayla çakışmaz)
+# Canlıya alma: dev → main birleştirilir (tek komut) (Claude'a "proda aktar"); main'e gelen push hat.yml ile canlı siteyi yayınlar.
+on:
+  push:
+    branches: [dev]
+    paths: ["site/**", "lib/**", ".github/workflows/dev.yml"]
+  workflow_run:
+    workflows: ["Günlük hat (NBA + lig → tavsiye + site)"]
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: dev-site, cancel-in-progress: true }   # arka arkaya push: sadece sonuncusu kurulur
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: dev, fetch-depth: 0 }
+      - name: Güncel veri main'den
+        run: git fetch -q origin main && git checkout origin/main -- data reports
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests openpyxl
+      - name: Site (dev)
+        env: { SITE_ENV: dev }
+        run: python site/build.py
+      - name: Yayınla → mihrinba/dev
+        env:
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          if [ -z "$SITE_TOKEN" ]; then echo "SITE_TOKEN yok, yayın atlandı"; exit 0; fi
+          git clone -q "https://x-access-token:${SITE_TOKEN}@github.com/mihrinba/dev.git" pub
+          rsync -a --delete --exclude .git --exclude README.md site/out/ pub/
+          touch pub/.nojekyll
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "dev: $(date -u +%F' '%H:%M) UTC"
+          git pull --rebase -q origin main && git push -q

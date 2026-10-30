@@ -1,0 +1,28 @@
+# Hat (GitHub Actions)
+
+| Workflow | Ne zaman | Ne yapar |
+|---|---|---|
+| `hat.yml` "Günlük hat" | Sabah 05:10–06:30 UTC (09:00 waiver'ından önce, 4 deneme) + 10:30 UTC (waiver sonrası); sadece `data/run_request.txt` push'u (kod / kadro push'u hattı çalıştırmaz — Actions dakikası); `data/run_request.txt` | `advisor/run.py` (ESPN, Dan → tavsiye) → `site/build.py` → commit → siteyi `mihrinba/mihrinba.github.io`'ya kopyala |
+| `tests.yml` | Elle ya da PR (her commit öncesi yerelde koşar) | `pytest` |
+| `feed.yml` | Kapalı (Yahoo onayı bekleniyor); `data/yahoo_test.txt` push'u debug çalıştırır | Yahoo API'den lig verisi |
+| `auth.yml` | Elle, tek seferlik | Yahoo OAuth: kod → şifreli token (`auth/token.enc`, anahtar `FEED_KEY`) |
+
+## Secret'lar / değişkenler
+- `SITE_TOKEN` — sadece `mihrinba/mihrinba.github.io` ve `mihrinba/dev` için *Contents: read & write* yetkili fine-grained token (site yayını).
+- `YAHOO_CLIENT_ID` (var ya da secret), `YAHOO_CLIENT_SECRET`, `FEED_KEY` — Yahoo.
+Secret'lar sohbete yazılmaz; doğrudan GitHub ayarlarına girilir.
+
+## Elle tetikleme
+`data/run_request.txt` dosyasına şu anki zamanı yaz, commit, push. `gh run list -L1` ile bitişini bekle.
+Hata: `gh api repos/mihrinba/feed/check-runs/<job_id>/annotations`.
+
+## Maliyet
+Özel repo Actions dakikası harcar (ücretsiz: ayda ~2.000 dk; her iş en az 1 dk sayılır). Bir hat çalışması ~1 dk, günde 5 → ayda ~150 dk; dev sitesi her hattan sonra +1 dk → toplam ~300 dk/ay. Ekim 2026'da kota doldu (ekran testi push başına 10 dk, main'e her push hat + test): bu yüzden push tetikleyicileri kaldırıldı. ESPN istekleri ücretsiz; maç başına
+özet bir kez + ertesi gün bir kez. Canlı veriyi ziyaretçinin tarayıcısı çeker (Actions harcamaz).
+
+## Dev / prod
+- `hat.yml` (main) canlı siteyi depo köküne yayınlar; `dev/` klasörüne dokunmaz.
+- `dev.yml`: `dev` dalına push'ta ve her hat çalışmasından sonra, dev dalının site koduyla main'in güncel verisini birleştirip
+  ayrı açık repo `mihrinba/dev`'e yayınlar → https://mihrinba.github.io/dev/ (DEV etiketli).
+- `qa.yml`: sadece elle (workflow_dispatch); ekran testi normalde yerelde koşar (CLAUDE.md).
+- Canlıya alma: dev → main birleştirme ("proda aktar", CLAUDE.md).
