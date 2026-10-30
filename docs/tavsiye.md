@@ -118,6 +118,8 @@ Her rapor üretildiğinde iki kontrol yapılır:
 - Kalan ekleme hakkı ve FAAB'a göre hamle sayısı kısaltıldı mı?
 - Kadromdaki oyuncu hakkında olumsuz bir şey söylüyorsan o maçın haberine baktın mı (faul, maç içi sakatlık, fark)?
 - Algoritmanın AL dediğini önermiyorsan nedenini yazdın mı?
+- Bırakma kararında algoritmanın ilk sırasını olduğu gibi almadın, ilk 2–3 adayı (lineup haftasına etki, uzun vade, taşıdığı tek kategori) karşılaştırdın mı? Fark küçükse uzun vadeli değeri düşük olanı bırak (30 Eki: Wiggins/Toppin).
+- Rapordaki her sayıyı ve sonucu veriden doğruladın mı (eşleşme kilitli ilk 10 ile; oynanan ve kalan maç)?
 - Sadece radara değil, `reports/detail.md` → boştaki ilk ~8 adaya da baktın mı? Radarda olmayan yüksek skorlu biri varsa nedenini kontrol et (28 Eki: Eason 4. sıradaydı, radarda yoktu).
 - Önemli sakatlık haberleri (rakiplerin dahil) ve kime dakika açtığı raporda mı?
 - Pazartesi: bu haftanın lineup'ı; Cuma–Pazar: gelecek haftanınki; yedeklerin maç sayısı ve rakibe göre yorum var mı?
