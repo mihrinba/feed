@@ -12,6 +12,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 |---|---|---|---|---|---|
 | F1 | P1 | **Compare ekranı** (S22): 2–4 oyuncu. Oyuncu kartında küçük "⇄ Compare" → "Compare … with" seçici (arama, Same position / FA / My team / Everyone); Players'ta seçim modu + alttaki "Compare ›" çubuğu; telefonda 2 oyuncu = head to head, 3–4 ve geniş ekranda tablo + çizgi profili (Shape); Season \| Last 14 days. Takas etkisi ve kalan maçlar yok (Serhat istemedi). Test kuralları R31–R32. | dalda | B1 (test takılıyor) | `wip-compare` |
 | F2 | P2 | **Oyuncu kartı: eski sezonlar.** Önceki sezonların sırası (rank) da gösterilsin; daha eski sezonlar (2024-25 ve öncesi) da gelsin. Sorun: yer yok, tablo daha kalabalık olursa okunmaz → ayrı tasarım gerekiyor (ör. sezon satırına dokununca açılan detay, ya da sezon seçici). Maketle başlanacak. | açık | eski sezon verisi (BBM/ESPN) | — |
+| F3 | P2 | **Maç canlıyken Today kendiliğinden açılsın.** Eşleşmede (Matchups) o gece sahada oyuncu varken açılış görünümü Week total değil Today olsun; maçlar bitince / ertesi gün yine Week total. Kişi elle Week total'e geçerse o gece öyle kalır. (Players'taki Season \| Today için de aynı mı? — Serhat'a sorulacak.) | açık | — | — |
 
 ### F1'e bağlı hatalar / dalda hazır düzeltmeler
 
