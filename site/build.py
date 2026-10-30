@@ -70,8 +70,8 @@ def _box():
 
 
 _FA = None
-def fa_names(top=200):
-    """Players sayfası için boştaki iyi oyuncular: sezonda (tüm box score'lar) 9 kategori değeri en yüksek `top` NBA oyuncusu
+def fa_names(top=None):
+    """Players sayfası için boştaki oyuncular: varsayılan bu sezon en az bir maç oynamış HERKES (eskiden en iyi 200 — De'Andre Hunter gibi oyuncular eksik kalıyordu); `top` verilirse 9 kategori değeri en yüksek `top` NBA oyuncusu
     (kadrodakiler dahil sayılır; kadroda olmayanlar Players'a '–' ile girer). Değer = kategori z toplamı (havuzun kendi ort./std'si)."""
     global _FA
     if _FA is not None:
@@ -95,7 +95,7 @@ def fa_names(top=200):
         v = [r[c] for _, r in R]; m = sum(v) / len(v); sd = math.sqrt(sum((x - m) ** 2 for x in v) / len(v)) or 1
         for n, r in R:
             val[n] += (r[c] - m) / sd
-    _FA = set(sorted(val, key=lambda n: -val[n])[:top])
+    _FA = set(sorted(val, key=lambda n: -val[n])[:top]) if top else {n for n, t in tot.items() if t["gp"]}   # top=None: everyone who has played (Serhat: "Hunter yok")
     return _FA
 
 
