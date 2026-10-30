@@ -8,7 +8,7 @@
 | `auth.yml` | Elle, tek seferlik | Yahoo OAuth: kod → şifreli token (`auth/token.enc`, anahtar `FEED_KEY`) |
 
 ## Secret'lar / değişkenler
-- `SITE_TOKEN` — sadece `mihrinba/mihrinba.github.io` ve `mihrinba/dev` için *Contents: read & write* yetkili fine-grained token (site yayını).
+- `SITE_TOKEN` — `mihrinba/mihrinba.github.io` (canlı site) için; `DEV_TOKEN` — `ssolak/mihrinba-dev` (dev sitesi) için. İkisi de *Contents: read & write* yetkili fine-grained token (site yayını).
 - `YAHOO_CLIENT_ID` (var ya da secret), `YAHOO_CLIENT_SECRET`, `FEED_KEY` — Yahoo.
 Secret'lar sohbete yazılmaz; doğrudan GitHub ayarlarına girilir.
 
@@ -23,6 +23,6 @@ Hata: `gh api repos/mihrinba/feed/check-runs/<job_id>/annotations`.
 ## Dev / prod
 - `hat.yml` (main) canlı siteyi depo köküne yayınlar; `dev/` klasörüne dokunmaz.
 - `dev.yml`: `dev` dalına push'ta ve her hat çalışmasından sonra, dev dalının site koduyla main'in güncel verisini birleştirip
-  ayrı açık repo `mihrinba/dev`'e yayınlar → https://mihrinba.github.io/dev/ (DEV etiketli).
+  ayrı açık repo `ssolak/mihrinba-dev`'e yayınlar → https://ssolak.github.io/mihrinba-dev/ (DEV etiketli).
 - `qa.yml`: sadece elle (workflow_dispatch); ekran testi normalde yerelde koşar (CLAUDE.md).
 - Canlıya alma: dev → main birleştirme ("proda aktar", CLAUDE.md).
