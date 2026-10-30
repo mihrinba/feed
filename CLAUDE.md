@@ -12,7 +12,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
   sonra `git checkout dev && git merge -q main && git push -q origin dev`. Kısa not: ne canlıya çıktı (dev'deki commit başlıkları).
   Canlı site bir sonraki hat çalışmasında güncellenir; hemen istenirse `data/run_request.txt`'e UTC zamanı yazılıp aynı push'la gönderilir.
 - Kökte `.prod-paused` varsa canlı yayın duraklatılmıştır (hat.yml yayın adımını atlar; veri ve tavsiye çalışır, dev güncellenir).
-  Şu an canlı adreste sadece "Back soon" sayfası var (mihrinba/mihrinba.github.io kökü boşaltıldı; dev ayrı repoda: mihrinba/dev). Serhat "produ aç" derse
+  Canlı açık (30 Eki 2026, mihrinba.github.io). Duraklatmak için `.prod-paused` geri konur. Serhat "produ aç" derse
   `.prod-paused`'ı sil, push et: hat.yml kökü yeniden yayınlar (rsync --delete, dev/ hariç).
 
 ## Gereksinimler (git-gel olmasın)
