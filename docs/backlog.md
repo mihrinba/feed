@@ -16,6 +16,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | F4 | P2 | **Standings: sıra değişimi geri gelsin.** Her takımın yanında geçen haftaya göre kaç sıra çıktığı / indiği (▲2 yeşil, ▼1 kırmızı, değişmediyse boş). Bir ara vardı, sonra ekrandan düştü; hesap kodda hâlâ duruyor (standings önceki haftanın sırasını hesaplıyor), eski stiller de template'te. Telefonda ve geniş ekranda sığdığı kontrol edilecek (R5). | açık | — | — |
 | F5 | P2 | **My team / takım sayfası: Season \| Today anahtarı.** Kadro tablosunun başlığında ("ROSTER · season per game" yerine) bir anahtar: Season = bugünkü sezon ortalamaları, Today = o gecenin istatistikleri (Players'taki Today gibi: maç satırı, dakika, tam sayılar; oynamayanlar silik, maçı başlamamışsa saati). Takım sayfasında (başka takımlar) da aynı anahtar. F3 ile birlikte düşünülebilir (maç canlıysa Today açılsın mı?). | açık | F3 ile ilişkili | — |
 | F6 | P2 | **Takım sayfası: gelecek haftanın rakibi.** Üstteki bantta (Record · Matchups · This week yanında) "Next week vs Y. Bloods" gibi; rakibe basınca o eşleşme açılır. Veri hazır: bütün sezonun fikstürü `schedule.json`'da (W3–W18, 30 Eki). Belki rakibin kaydı / sırası da küçük yazıyla. Dar ekranda sığması kontrol edilecek. | açık | — | — |
+| F7 | P2 | **Takım sayfası: "This week" kutusuna basınca bu haftanın eşleşmesi açılsın** (Matchups'ta o eşleşme, açık). Matchups kutucuklarındaki (W/L) davranışla aynı; F6'daki "Next week" kutusu da böyle çalışacak. | açık | F6 ile birlikte | — |
 
 ### F1'e bağlı hatalar / dalda hazır düzeltmeler
 
