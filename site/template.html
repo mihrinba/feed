@@ -3756,15 +3756,12 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   .mv5 .mlr>.mlb>.mll.in{grid-column:1} .mv5 .mlr>.mlb>.mll.out{grid-column:2;grid-row:2}
   .mv5 .mlr>.mlb>.mll:not(.in):not(.out),.mv5 .mlr>.mlb>.mlo{grid-column:1 / -1}
 }
-/* live: a number that just changed flashes (green = good for me, red = bad), then fades back (S21) */
-@keyframes lvtx{0%,40%{font-weight:800}100%{}}
-@keyframes lvbg{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}22%,45%{opacity:1;transform:none}100%{opacity:0}}
-#out td.lvup,#out td.lvdn,#out td.lvnu,#out .mwi .sc.lvup,#out .mwi .sc.lvdn,#out .mwi .sc.lvnu{position:relative;animation:lvtx 2.6s ease-out}
-#out td.lvup{color:var(--g) !important} #out td.lvdn{color:var(--m) !important}
-#out .lvup::after,#out .lvdn::after,#out .lvnu::after{content:"";position:absolute;inset:3px 1px;border-radius:7px;pointer-events:none;z-index:0;animation:lvbg 2.6s ease-out forwards;
-  background:color-mix(in srgb,var(--g) 26%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--g) 70%,transparent)}
-#out .lvdn::after{background:color-mix(in srgb,var(--m) 24%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m) 70%,transparent)}
-#out .lvnu::after{background:color-mix(in srgb,var(--acc) 22%,transparent);box-shadow:none}
+/* live: a number that just changed only turns green (good for me) / red (bad) for a moment, then fades back — no box, no flash (S21, K10) */
+@keyframes lvcu{0%,30%{color:var(--g)}100%{}}
+@keyframes lvcd{0%,30%{color:var(--m)}100%{}}
+@keyframes lvcn{0%,30%{color:var(--acc)}100%{}}
+#out .lvup{animation:lvcu 2.6s ease-out} #out .lvdn{animation:lvcd 2.6s ease-out} #out .lvnu{animation:lvcn 2.6s ease-out}
+#out .mwi .sc.lvup .n,#out .mwi .sc.lvup b{animation:lvcu 2.6s ease-out} #out .mwi .sc.lvdn .n,#out .mwi .sc.lvdn b{animation:lvcd 2.6s ease-out}
 /* matchup list (wide): the joined EMPTY | OUT pill keeps the tag size — the list's name style (.mwi b) must not reach it (G13) */
 #out .mwi .al-eo b,#out .mwi .al-eo i{display:inline-block !important;font:800 9px/1.35 Inter,sans-serif !important;letter-spacing:.04em;padding:1px 5px !important;overflow:visible;white-space:nowrap}
 #out .mwi .al-eo{vertical-align:1px}
