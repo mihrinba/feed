@@ -33,11 +33,12 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K4 | P3 | Moves: kendi hamlelerim belli değil → takım yuvarlağının etrafında ince turuncu halka (abartısız). | dalda | F1 ile birlikte gelir | `wip-compare` |
 | K5 | P3 | Takım sayfası, koyu tema: kategori kaydırıcısının rayının ortası arka planla aynı renk. | dalda | F1 ile birlikte gelir | `wip-compare` |
 | K6 | P3 | Players, iPad dikey: "⇄ Compare" düğmesi arama kutusunu sıkıştırıyordu → sadece "⇄". | dalda | F1'in parçası | `wip-compare` |
-| K7 | P3 | Veri: GTD kadrosu 13 oyuncu görünüyor; Hayes'in kaybeden teklifleri (outbids) veride yok. | açık | Yahoo ekran görüntüsü | — |
+| K7 | P3 | Veri: Hayes'in kaybeden teklifleri (outbids) veride yok; Wonderkid'in Dillon Brooks alımının FAAB'ı ve tarihi bilinmiyor (30 Eki, Kuzma bırakıldı). GTD'nin 13 oyuncusu doğru çıktı (Beal IL'de). | açık | Yahoo Transactions ekran görüntüsü | — |
 | K8 | P3 | Koyu temada Adi'nin takım rengi siyah: takım penceresi çerçevesi neredeyse görünmüyor (öneri: koyu temada açık kenar). | açık | — | — |
 | K9 | P2 | **Telefonda canlı takip (Matchups / Games box score): FG ve FT'de deneme sayısı yok** (sadece yüzde) → oyuncunun gecesi tam anlaşılmıyor (.500 = 1/2 mi 6/12 mi). Eklersek sığmıyor; tasarım çözümü gerekiyor (ör. yüzdenin altında küçük 6/12, ya da sadece canlı maçta made/att). | açık | — | — |
 | K10 | P1 | **Canlı değişim parlaması (S21) çirkin.** Kutuyla yanıp sönme yerine **sadece sayının rengi kısa süre yeşil / kırmızı olsun, sonra normale dönsün** (Serhat seçti). | dalda | — | `fix-live-color` (ekran testi temiz) |
 | K11 | P3 | **Matchups kategori çubukları tutarsız ölçekleniyor.** Değerler doğru (kontrol: SRTKLR FG .474 = 99/209, TEKGERÇEK .511 = 134/262; PTS 276–348 de doğru). Ama çubuk FG% / FT%'de sabit ölçekle (.05 fark = dolu), sayılarda ise tam bir haftanın lig ortalamasına göre çiziliyor; hafta ortasında sayı farkları küçük, yüzde farkları büyük görünüyor (.037 FG farkı neredeyse dolu çubuk, 72 sayı farkı yarım). Öneri: hepsi aynı ölçüyle — farkın lig içindeki haftalık yayılıma (projeksiyonda kullanılan `weekSpread`) oranı, hafta ilerleyişine göre. | açık | — | — |
+| K12 | P2 | **Gelecek hafta görünümü (Week 3) Underwood'a "1 EMPTY" diyor**, oysa Yahoo'da 10 başlangıç yeri dolu (30 Eki ekran görüntüsü). Kilitlenmemiş hafta güncel kadrodan (rosters.json) tahmin ediliyor; pozisyon uygunluğu ya da IL'den dönen Holmgren yüzünden bir yer boş sayılıyor olabilir. Bakılacak; Pazartesi kilitten sonra W3.json gerçek lineup'ı yazınca kendiliğinden düzelir. Ayrıca telefonda bu listede birleşik "EMPTY \| OUT" etiketi büyük görünüyor (geniş ekran düzeltmesi `wip-compare`'de; telefon için de kontrol). | açık | — | — |
 
 ## 3. Hatırlatmalar
 

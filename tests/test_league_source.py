@@ -19,4 +19,4 @@ def test_week_files_have_required_shape():
             for a, b in w["matchups"]:
                 assert a in w["teams"] and b in w["teams"]
             for t, slots in (w.get("lineups") or {}).items():
-                assert sum(s["starter"] for s in slots) == 10, t   # haftalık lineup: ilk 10
+                assert sum(s["starter"] for s in slots) <= 10, t   # haftalık lineup: ilk 10 (Yahoo'da boş bırakılan yer olabilir: "(Empty)")
