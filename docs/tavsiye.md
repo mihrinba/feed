@@ -82,6 +82,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 ### Eşleşme durumu (decide.py)
 | Kural | Neden / vaka |
 |---|---|
+| Eşleşme satırında oynanan maçın yanında **kalan maç** (kilitli ilk 10, bugünden hafta sonuna) da yazılır. | 30 Eki: 16–20 oynanan maçtan "4 maç eksiğimiz var" sonucu çıkarıldı; kalan maç aslında 14–13'tü. |
 | "Bu hafta" durumu haftanın **kilitli ilk 10'uyla** ve gerçek maç satırlarıyla (sakatlıkla yarıda kalanlar dahil) hesaplanır; kilitli lineup yoksa kadroyla. | 30 Eki: şu anki 12 kişilik kadroyla hesaplandı; PTS'de önde, FG%'de geride görünüyordu, gerçekte tam tersi. |
 
 ### Sakatlık haberleri (decide.py, run.py)

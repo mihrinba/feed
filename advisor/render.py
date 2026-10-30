@@ -130,7 +130,7 @@ def brief_md(ctx, D, now):
     L.append("## 6. Hafta")
     mu = D["matchup"]
     if mu:
-        L.append(f"- Bu hafta vs {mu['opp']} (şimdiye kadar, kilitli ilk 10'larla): önde {', '.join(mu['lead']) or '—'} · geride {', '.join(mu['trail']) or '—'} · oynanan maç {mu['gp'][0]}–{mu['gp'][1]}")
+        L.append(f"- Bu hafta vs {mu['opp']} (şimdiye kadar, kilitli ilk 10'larla): önde {', '.join(mu['lead']) or '—'} · geride {', '.join(mu['trail']) or '—'} · oynanan maç {mu['gp'][0]}–{mu['gp'][1]}" + (f" · kalan maç {mu['left'][0]}–{mu['left'][1]}" if mu.get("left") else ""))
     nx = D["next"]
     lab = "Bu hafta — lineup bugün kilitleniyor" if nx.get("this_week") else "Gelecek hafta"
     if nx["opp"]:

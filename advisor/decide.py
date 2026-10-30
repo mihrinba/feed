@@ -248,6 +248,16 @@ def decide(ctx, signals):
                 for r in p["all_rows"] if r["played"] and s.isoformat() <= r["date"] <= e.isoformat()]   # gerçek skor: sakatlıkla yarıda kalan maç da sayılır
         t = {c: sum(r[c] for r in rows) for c in STATS}; t["gp"] = len(rows)
         return t
+    def left(team):
+        """Kilitli ilk 10'un bu haftaki kalan maçı (bugünden itibaren, ABD tarihi) — 30 Eki: 'oynanan maç' tek başına yanıltıyordu."""
+        s, e = ctx.cal.week_range(ctx.cur_week)
+        names = (getattr(ctx, "week_lineups", {}) or {}).get(team) or [p["name"] for p in P.values() if p["owner"] == team]
+        n = 0
+        for nm_ in names:
+            p = next((q for q in P.values() if _n(q["name"]) == _n(nm_)), None)
+            if p and p["team"]:
+                n += sum(1 for d in ctx.week_games.get(ctx.cur_week, {}).get(p["team"], []) if d > ctx.today - __import__("datetime").timedelta(days=1) and d >= s and d <= e and d.isoformat() > (ctx.last_game_date or ""))
+        return n
     opp = cfg["opponents"].get(str(ctx.cur_week))
     matchup = None
     if opp:
@@ -258,7 +268,7 @@ def decide(ctx, signals):
             lead = [c for c in CATS if (cv(a, c) < cv(b, c) if c == "tov" else cv(a, c) > cv(b, c))]
             trail = [c for c in CATS if c not in lead and cv(a, c) != cv(b, c)]
             matchup = {"opp": opp, "lead": [CAT_TR[c] for c in lead], "trail": [CAT_TR[c] for c in trail],
-                       "gp": (a["gp"], b["gp"])}
+                       "gp": (a["gp"], b["gp"]), "left": (left(me), left(opp))}
     nopp = cfg["opponents"].get(str(lw))
     starters = lineup["start"] if lineup else sorted(mine, key=lambda p: -p["keep"])[:10]
     my_next = sum(games_in(ctx, p["team"], lw) for p in starters if p["team"])
