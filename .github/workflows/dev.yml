@@ -5,9 +5,6 @@ on:
   push:
     branches: [dev]
     paths: ["site/**", "lib/**", ".github/workflows/dev.yml"]
-  workflow_run:
-    workflows: ["Günlük hat (NBA + lig → tavsiye + site)"]
-    types: [completed]
   workflow_dispatch: {}
 permissions:
   contents: read

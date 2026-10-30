@@ -12,6 +12,7 @@ on:
     paths: ["data/run_request.txt"]
 permissions:
   contents: write
+  actions: write        # starts the dev site build at the end (workflow_run did not fire)
   issues: write          # Yahoo/ESPN check: closes 'ignore check …' issues
 concurrency: hat
 jobs:
@@ -62,3 +63,8 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
           git push -q
+      - name: Dev sitesini güncel veriyle yeniden kur
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dev.yml --ref dev -R ${{ github.repository }}

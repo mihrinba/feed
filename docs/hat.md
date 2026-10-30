@@ -22,7 +22,7 @@ Hata: `gh api repos/mihrinba/feed/check-runs/<job_id>/annotations`.
 
 ## Dev / prod
 - `hat.yml` (main) canlı siteyi depo köküne yayınlar; `dev/` klasörüne dokunmaz.
-- `dev.yml`: `dev` dalına push'ta ve her hat çalışmasından sonra, dev dalının site koduyla main'in güncel verisini birleştirip
+- `dev.yml`: `dev` dalına push'ta ve her hat çalışmasının sonunda (hat.yml son adımı `gh workflow run dev.yml`; workflow_run tetiklemesi çalışmıyordu), dev dalının site koduyla main'in güncel verisini birleştirip
   ayrı açık repo `ssolak/mihrinba-dev`'e yayınlar → https://ssolak.github.io/mihrinba-dev/ (DEV etiketli).
 - `qa.yml`: sadece elle (workflow_dispatch); ekran testi normalde yerelde koşar (CLAUDE.md).
 - Canlıya alma: dev → main birleştirme ("proda aktar", CLAUDE.md).
