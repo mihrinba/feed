@@ -79,6 +79,11 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | "A, B" gibi çok isimli satırlar isimlere bölünüp ayrı eşleşir. | "PJ Washington, Zaccharie Risacher" satırı ikisi de sahipliyken "FA" görünüyordu. |
 | Board başlığındaki tarih ("Updated 08/17") güvenilmez; Dan içeriği güncelliyor ama başlığa dokunmuyor. | 25 Eki: içerik güncelken "eski" sanıldı. |
 
+### Eşleşme durumu (decide.py)
+| Kural | Neden / vaka |
+|---|---|
+| "Bu hafta" durumu haftanın **kilitli ilk 10'uyla** ve gerçek maç satırlarıyla (sakatlıkla yarıda kalanlar dahil) hesaplanır; kilitli lineup yoksa kadroyla. | 30 Eki: şu anki 12 kişilik kadroyla hesaplandı; PTS'de önde, FG%'de geride görünüyordu, gerçekte tam tersi. |
+
 ### Sakatlık haberleri (decide.py, run.py)
 | Kural | Neden / vaka |
 |---|---|

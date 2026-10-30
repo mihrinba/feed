@@ -242,7 +242,10 @@ def decide(ctx, signals):
     # ---- eşleşme: bu hafta şimdiye kadar (12'şer kişi, yaklaşık) ----
     def week_tot(team, week):
         s, e = ctx.cal.week_range(week)
-        rows = [r for k, p in P.items() if p["owner"] == team for r in p["rows"] if s.isoformat() <= r["date"] <= e.isoformat()]
+        lu = {_n(x) for x in (getattr(ctx, "week_lineups", {}) or {}).get(team, [])}
+        # kilitli ilk 10 varsa sadece onlar (30 Eki: şu anki 12 kişilik kadroyla hesaplanınca PTS/FG% ters çıktı); yoksa kadro
+        rows = [r for k, p in P.items() if (_n(p["name"]) in lu if lu else p["owner"] == team)
+                for r in p["all_rows"] if r["played"] and s.isoformat() <= r["date"] <= e.isoformat()]   # gerçek skor: sakatlıkla yarıda kalan maç da sayılır
         t = {c: sum(r[c] for r in rows) for c in STATS}; t["gp"] = len(rows)
         return t
     opp = cfg["opponents"].get(str(ctx.cur_week))

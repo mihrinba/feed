@@ -89,6 +89,14 @@ def main():
     ctx.diff = snapshot_diff(report_day, inj, dn)
     ctx.lineup_week = lineup_week(cal, report_day)
     ctx.il = ros.get("il", {})
+    # haftanın KİLİTLİ lineup'ları (skor sadece ilk 10'dan): eşleşme durumu bunlarla hesaplanır
+    try:
+        from league_source import weeks as _weeks
+        _ws, _ = _weeks()
+        _w = next((w for w in _ws if w.get("week") == ctx.cur_week), None)
+        ctx.week_lineups = {t: [s["player"] for s in sl if s.get("starter")] for t, sl in ((_w or {}).get("lineups") or {}).items()}
+    except Exception as e:
+        ctx.week_lineups = {}; ctx.notes.append(f"kilitli lineup okunamadı: {e}")
     ctx.league = load_json(os.path.join(LEAGUE, "settings.json"))
     ctx.notes += notes
     stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
