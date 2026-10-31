@@ -112,6 +112,9 @@ PROBE = r"""
   // R29 geniş ekranda League tabloları ekranın altına kadar iner (satırlar boşluk bırakmadan büyür)
   if (W >= 1080 && document.body.dataset.tab === 'lg') { const t = document.querySelector('#out > .card.stand, #out .lgt.heat:not(.pl2)'); if (t && vis(t)) { const b = (t.closest('.card') || t).getBoundingClientRect().bottom;
     if (innerHeight - b > 70) add('R29', `League tablosu ${Math.round(innerHeight - b)} px boşluk bırakıyor`); } }
+  // R35 oyuncu kartının bandındaki etiketler (takım, sakatlık) tek satır: bir etiket iki satıra bölünmez (Castle: "ROOSTERS this week's opponent" + "DAY-TO-DAY" bozuldu)
+  { document.querySelectorAll('.pcd .ptg > *').forEach(e => { if (!vis(e)) return; const h = e.getBoundingClientRect().height; const lh = parseFloat(getComputedStyle(e).fontSize) * 1.6 + 12;
+      if (h > lh) add('R35', `kart etiketi iki satıra bölündü: "${e.textContent.trim().slice(0, 30)}" (${Math.round(h)}px)`); }); }
   // R30 aynı tür etiket (EMPTY / OUT / DTD …) her yerde aynı boyda
   { const hs = [...document.querySelectorAll('#out .al, #out .al-eo b, #out .al-eo i')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
     if (hs.length && Math.max(...hs) - Math.min(...hs) > 2) add('R30', `etiket yükseklikleri farklı: ${[...new Set(hs)].join(', ')}`); }

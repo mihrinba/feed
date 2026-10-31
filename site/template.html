@@ -3881,6 +3881,16 @@ html{touch-action:manipulation}
 html body .pct2 tr.glv td{background:color-mix(in srgb,var(--live) 12%,transparent) !important}
 html body .pct2 tr.glv td.l{color:var(--live) !important;font-weight:800 !important}
 html body .pct2 tr.glv td.l .ld{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);margin-left:5px;vertical-align:1px;animation:pulse 1.8s infinite}
+/* card tags (owner, injury): never squeezed into two lines — a long pair wraps as whole tags (R35; Castle "ROOSTERS this week's opponent" + "DAY-TO-DAY" broke the band) */
+html body .pcd .ptg{flex-wrap:wrap;row-gap:6px} html body .pcd .ptg>*{flex:none;white-space:nowrap}
+/* Games box score: your rows are marked by the row (stripe + tint) only; the owner name under the player stays plain (Serhat: one marker is enough) */
+html body .gbx tr.me .gow,html body .gbx .gow.me{font-weight:500 !important;color:var(--muted) !important}
+/* F4 (Serhat): the place change right after the team name, a bit bigger (not tiny under the rank) */
+html body .stand td.t i.mv{display:inline-block;font:800 12px/1 Inter,sans-serif !important;font-style:normal;margin-left:7px;vertical-align:2px;letter-spacing:-.01em;white-space:nowrap}
+html body .stand td.t i.mv.up{color:var(--g) !important} html body .stand td.t i.mv.dn{color:var(--m) !important}
+@media (min-width:1080px){ html body .stand td.t i.mv{font-size:13px !important} }
+/* team roster on phones: the stats line starts under the photo, like Players (S11) — the slot column's room stays empty */
+@media (max-width:1079px){ html body .tprs tr.tpav td,html body .tprs tr.tpah th{padding-left:48px !important;padding-right:8px !important} }
 </style>
 </head>
 <body>
@@ -4766,7 +4776,7 @@ function pcard(name){
   const dp = ((D.draft || {}).prices || {})[name], dby = ((D.draft || {}).by || {})[name], tx = ((D.tx || {})[name] || {}).team === owner && owner ? D.tx[name] : null;   // only while he is still on the team that picked him up
   const dfmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   // one quiet line under the name: fantasy team · draft price · waiver pick-up
-  const own = owner ? `<span class="pmt" data-tm="${esc(owner)}">${esc(SN(owner))}${owner === me ? '' : owner === opp ? ' <small>this week’s opponent</small>' : ''}</span>` : '<span class="pmt fa">Free agent</span>';
+  const own = owner ? `<span class="pmt" data-tm="${esc(owner)}">${esc(SN(owner))}</span>` : '<span class="pmt fa">Free agent</span>';
   // under the band, one quiet line: how he got to his team · games this week · next week (from the NBA schedule)
   const NS = D.nsched || {}, plays = d => (NS[d] || []).find(g => g.includes(nba)), today = nbaDay();
   const gIn = (a, b) => Object.keys(NS).filter(d => d >= a && d <= b && plays(d));
@@ -5374,7 +5384,7 @@ function tableView(w, me){
     S.forEach(s => { const x = (CP[s.team] || {})[k.slice(2)] || 0, top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
       const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });
   const lwCol = live, lwC = x => { const n = String(x || '').split(/[–-]/).map(Number); return n.length < 2 ? '' : n[0] > n[1] ? 'up' : n[0] < n[1] ? 'dn' : ''; }, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
-  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rk}${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span></td>
+  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${s.team === OPW ? ' opw' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}"><td class="rk">${s.rk}</td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>
       <td class="wlt">${s.W}-${s.L}-${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
   const nL = 4 + (lwCol ? 1 : 0) + (showH ? 1 : 0);
   // controls: a plain segmented switch (which weeks count) and an on/off switch for the Haram column
@@ -5467,7 +5477,7 @@ function strip(){
 
 const WIDE = matchMedia('(min-width:1080px)');
 // phones: swipe the page content left/right to move between tabs (not inside sideways-scrolling tables)
-let tabDir = 0;
+let tabDir = 0, tabFade = false;
 (() => { let x0 = null, y0 = 0, t0 = 0;
   const hScroll = el => { for (; el && el.id !== 'out'; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
   document.addEventListener('touchstart', e => { x0 = null; if (WIDE.matches || e.touches.length > 1) return; const o = $('#out');
@@ -5478,13 +5488,13 @@ let tabDir = 0;
     // K18: in League, a swipe first walks its own sections (Standings ↔ Team stats ↔ Moves ↔ FAAB); past the ends it moves to the next tab
     const isS = v => ['week', 'season', 'pts'].includes(v), SEC = ['stand', 'stats', 'moves', 'bud'], sec = v => isS(v) ? 'stats' : v;
     if (tab === 'lg') { const k = SEC.indexOf(sec(lgV)) + (dx < 0 ? 1 : -1);
-      if (k >= 0 && k < SEC.length) { tabDir = dx < 0 ? 1 : -1; lgV = SEC[k] === 'stats' ? (st.get('lgs') || 'week') : SEC[k]; st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); scrollTo(0, 0); return; } }   /* top of the new section: a long Moves list scrolled down made FAAB jump */
+      if (k >= 0 && k < SEC.length) { tabDir = dx < 0 ? 1 : -1; tabFade = true; lgV = SEC[k] === 'stats' ? (st.get('lgs') || 'week') : SEC[k]; st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); scrollTo(0, 0); return; } }   /* top of the new section: a long Moves list scrolled down made FAAB jump */
     const ks = TABL.map(t => t[0]), j = ks.indexOf(tab) + (dx < 0 ? 1 : -1); if (j < 0 || j >= ks.length) return;
     tabDir = dx < 0 ? 1 : -1; tab = ks[j]; st.set('tab', tab);
     if (tab === 'lg') { lgV = dx < 0 ? 'stand' : 'bud'; st.set('lgv', lgV); }  /* coming in from the left: Standings, from the right: FAAB */ openMu = null; sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }, {passive: true});
 })();
-function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir; tabDir = 0; if (!o) return;
-  o.style.transition = 'none'; o.style.transform = `translateX(${d * 36}px)`; o.style.opacity = '0';
+function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir, fade = tabFade; tabDir = 0; tabFade = false; if (!o) return;
+  o.style.transition = 'none'; o.style.transform = fade ? '' : `translateX(${d * 36}px)`;   // League sections: fade only (a slide showed a grey strip beside the card) o.style.opacity = '0';
   requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; o.style.transform = ''; o.style.opacity = ''; })); }
 function paint(){
   const me = sel.value, out = $('#out');
