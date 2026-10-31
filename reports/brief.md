@@ -20,14 +20,14 @@ _Son maç günü: 2026-10-30_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Chet Holmgren** (OKC, BENİM) Out: Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports. → dakika açılabilir: Jalen Williams, Josh Dix, Jaylin Williams
-- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) is listed as questionable for Saturday's game against Portland. → dakika açılabilir: Darryn Peterson, Josh Green, Josh Okogie
 - 🆕 **Obi Toppin** (IND, BENİM) Day-To-Day: Toppin (back) has been ruled out for Friday's game against Miami.
+- 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) is listed as questionable for Saturday's game against Portland. → dakika açılabilir: Josh Green, Josh Okogie, Svi Mykhailiuk
 - 🆕 **Ja Morant** (POR, Adi) Out: Morant has been diagnosed with a Grade 2 left hamstring strain and is expected to miss four weeks, Portland announced Friday. → dakika açılabilir: Sidy Cissoko, Scoot Henderson
 - Sakatlık listesinden çıkanlar (sahipli): Jalen Smith, Cameron Johnson, Andrew Nembhard, Rui Hachimura, Dejounte Murray
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 16dk (önceki maçlar 6); Jalen Williams yokken 20dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 20dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden radarda: dakikası arttı: son 3 maç 16dk (önceki maçlar 6); Chet Holmgren yokken 20dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 20dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: sayı, üçlük; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 3 maç: 16dk 4.3p 3.7r FG %36 · gelecek hafta 4 maç
 - **Jase Richardson (ORL) → AL (hamlede)** (kısa vade)
@@ -35,9 +35,17 @@ _Son maç günü: 2026-10-30_
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: blok; kaybettirdiği: sayı, FG%. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 21dk 6.7p 2.7r 1.3 3PM FG %40 · gelecek hafta 3 maç
 - **Bennett Stirtz (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 21dk (önceki maçlar 2); Jalen Williams yokken 26dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 26dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden radarda: dakikası arttı: son 3 maç 21dk (önceki maçlar 2); Chet Holmgren yokken 26dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 26dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - Karar gerekçesi: Grayson Allen yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: üçlük, sayı; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 3 maç: 21dk 5.7p 0.7r FG %36 · gelecek hafta 4 maç
+- **De'Andre Hunter (SAC) → AL (hamlede)** (kısa vade)
+  - Neden radarda: dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor
+  - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: üçlük; kaybettirdiği: FG%, daha çok top kaybı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - son 3 maç: 33dk 18.3p 5.7r 3.7 3PM FG %52 · gelecek hafta 4 maç
+- **Jake LaRavia (LAL) → ALMA** (kısa vade)
+  - Neden radarda: beklenenden çok dakika aldı: 28dk (beklenen ~22); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 16) — o maçta Ziaire Williams oynamadı → büyük ihtimalle onların dakikası
+  - Karar gerekçesi: dakikaları Ziaire Williams yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - son 4 maç: 24dk 4.2p 4.2r 2.2s 1.0b · gelecek hafta 4 maç
 - **Sidy Cissoko (POR) → BEKLE** (kısa vade)
   - Neden radarda: Ja Morant dönüşü ~1.12 bekleniyor; henüz onsuz maç yok — 22 dk oynayan bu oyuncunun dakikası artabilir
   - Karar gerekçesi: Ja Morant uzun süre yok; onsuz ilk maçta dakikasını gör (28+ dk ya da ilk 5 ise al).
@@ -46,18 +54,10 @@ _Son maç günü: 2026-10-30_
   - Neden radarda: Ja Morant dönüşü ~1.12 bekleniyor; henüz onsuz maç yok — 19 dk oynayan bu oyuncunun dakikası artabilir
   - Karar gerekçesi: Ja Morant uzun süre yok; onsuz ilk maçta dakikasını gör (28+ dk ya da ilk 5 ise al).
   - son 2 maç: 18dk 5.5p 3.0r FG %27 · gelecek hafta 4 maç
-- **De'Andre Hunter (SAC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 33dk (önceki maçlar 22); Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor
-  - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: üçlük; kaybettirdiği: FG%, daha çok top kaybı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 33dk 18.3p 5.7r 3.7 3PM FG %52 · gelecek hafta 4 maç
 - **Quenton Jackson (IND) → BEKLE** (belirsiz)
   - Neden radarda: normalinin çok üstünde üretti (FG%, top çalma, sayı) — dakikası normal; isabet/şans kaynaklı olabilir
   - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
   - son 4 maç: 21dk 8.8p 2.2r FG %46 · gelecek hafta 3 maç
-- **Aday Mara (OKC) → ALMA** (kısa vade)
-  - Neden radarda: Jalen Williams yokken 20dk (normalde 13); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 20dk (normalde 13); Chet Holmgren dönüşü ~2.1 bekleniyor
-  - Karar gerekçesi: Grayson Allen yerine alırsak kazandırdığı: blok, FG%, ribaund; kaybettirdiği: üçlük, sayı; ama genel olarak fark küçük — bırakacağımız en zayıf oyuncu Grayson Allen (28dk 12.2p 3.2r 2.2 3PM FG %34). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 3 maç: 18dk 6.3p 5.3r 1.7b FG %54 · gelecek hafta 4 maç
 - **Jevon Carter (ORL) → ALMA** (kısa vade)
   - Neden radarda: Jalen Suggs yokken 22dk (normalde 13); Jalen Suggs dönüşü ~10.11 bekleniyor; Paolo Banchero yokken 22dk (normalde 13); Paolo Banchero dönüşü ~22.11 bekleniyor
   - Karar gerekçesi: Grayson Allen yerine alırsak kazandırdığı: daha az top kaybı, top çalma; kaybettirdiği: üçlük, sayı; ama genel olarak Grayson Allen hâlâ daha değerli — bırakacağımız en zayıf oyuncu Grayson Allen (28dk 12.2p 3.2r 2.2 3PM FG %34). Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
@@ -73,11 +73,10 @@ _Son maç günü: 2026-10-30_
 ## 6. Hafta
 - Bu hafta vs Roosters (şimdiye kadar, kilitli ilk 10'larla): önde 3PM, FT% · geride PTS, REB, AST, STL, BLK, FG%, TO · oynanan maç 21–27 · kalan maç 8–6
 - Gelecek hafta (H3, TEKGERÇEK): benim ilk 10 37 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Lauri Markkanen 4, Tyler Herro 4, Norman Powell 3, Austin Reaves 4, Jaxson Hayes 4, Karl-Anthony Towns 3, Kel'el Ware 4, Andrew Wiggins 4, Obi Toppin 3, Chet Holmgren 4 · yedek: Jared McCain 4, Grayson Allen 3
+- H3 önerilen ilk 10: Tyler Herro 4, Kel'el Ware 4, Lauri Markkanen 4, Andrew Wiggins 4, Obi Toppin 3, Karl-Anthony Towns 3, Jaxson Hayes 4, Norman Powell 3, Chet Holmgren 4, Austin Reaves 4 · yedek: Grayson Allen 3, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde PTS, FT% · çekişmeli REB, STL, BLK, 3PM, FG%, TO · geride — · punt: AST (19%)
 - En yakın alternatif: Grayson Allen ↔ Norman Powell (PTS -4%, STL -6%)
 
 ## Kontrol (docs/tavsiye.md)
-- ❌ Boştaki en yüksek skorlu 5 aday radarda değerlendirildi: Zaccharie Risacher
-- Geçen: 9/10
+- ✅ 10/10 kural geçti
 
