@@ -4649,7 +4649,7 @@ const gAuto = () => { const t = D.demoLive ? D.demoLive.date : nbaDay(); if (D.d
 let gA = null;                                     // the default the current day was picked against
 const gSync = () => { const a = gAuto(); if (gDay && a === gA) return false; gDay = gDay ? a : gStart(); gA = a; return true; };   // default moved on → follow it
 const gStart = () => { const a = gAuto(); try { const s = JSON.parse(st.get('gday') || 'null'); if (s && s.a === a && s.d) return s.d; } catch (e) {} return a; };
-const gSet = d => { gDay = d; st.set('gday', JSON.stringify({d, a: gAuto()})); };
+const gSet = d => { gDay = d; gA = gAuto(); st.set('gday', JSON.stringify({d, a: gA})); };   // gA too: coming from another tab (a player's game) the picked day must stick
 function dayBox(){
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
@@ -4729,8 +4729,8 @@ function gamesView(me){
   const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn"></th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b>${NMS(n)}${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
-  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   if (GOTM) { const x = gs.find(g => g.teams.includes(GOTM)); if (x) { gOpen = x.id; gTm = ''; } if (gs.length) GOTM = ''; }   // F16: came from a player: his team's game
+  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="gwide"><div class="card gms"><div class="wslot"></div>${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
     <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
@@ -5192,10 +5192,10 @@ function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
   const pool0 = playerPool(w, season), nAll = zScores(pool0, w, season);
   let TD = null;
-  // F16: Players → Today: the player's game ("@ POR · 45–52 · Q2 2:03"); a tap opens it in Games
+  // Players → Today: the player's game ("vs LAL · 112–95 · Q3 5:21"); not a link (Serhat removed it, the row opens the card)
   const PGM = r => { const g = TD && (TD.games || []).find(x => x.teams.includes(r.nba)); if (!g) return '';
     const op = g.teams.find(x => x !== r.nba) || '', a = (g.score || {})[r.nba] || 0, b = (g.score || {})[op] || 0;
-    return `<span class="plg" data-gogame="${esc(TD.date)}|${esc(g.id)}|${esc(r.nba)}" role="button">${g.home === r.nba ? 'vs' : '@'} ${esc(op)}${g.state === 'pre' ? '' : ` · ${a}–${b}`} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}</span>`; };
+    return `<span class="plg">${g.home === r.nba ? 'vs' : '@'} ${esc(op)}${g.state === 'pre' ? '' : ` · ${a}–${b}`} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}</span>`; };
   if (pTd) { const now = D.demoLive ? D.demoLive.date : nbaDay(), played = T => T && Object.values(T.players || {}).some(l => (l.min || 0) > 0);
     const T0 = LV.today && LV.today.date === now ? LV.today : GD[now];
     pDay = T0 && !T0.err && !played(T0) ? addDay(now, -1) : now;   // Today = tonight once games are on; until then last night's games stay (into the afternoon)
