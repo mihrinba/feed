@@ -459,12 +459,12 @@ def injured_out(weeks):
 
 
 def injury_status(weeks):
-    """Lineup players on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day)."""
+    """Every player on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day)."""
     p = os.path.join(RAW, "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
     names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
     tag = {"Out": "O", "Day-To-Day": "DTD", "Questionable": "Q", "Doubtful": "D", "Suspension": "SUSP"}
-    return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i["name"] in names}
+    return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
 
 
 def news():

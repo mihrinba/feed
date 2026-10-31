@@ -3891,6 +3891,10 @@ html body .stand td.t i.mv.up{color:var(--g) !important} html body .stand td.t i
 @media (min-width:1080px){ html body .stand td.t i.mv{font-size:13px !important} }
 /* team roster on phones: the stats line starts under the photo, like Players (S11) — the slot column's room stays empty */
 @media (max-width:1079px){ html body .tprs tr.tpav td,html body .tprs tr.tpah th{padding-left:48px !important;padding-right:8px !important} }
+/* K20: injury tag on the Players row (before position · team) */
+.pl2 td.pn small .pli,.plc td.pn small .pli{font-style:normal;font-weight:800;color:var(--m);margin-right:5px;font-size:.95em}
+/* F20: History rows: IN green, OUT red */
+.pdhr b.in{color:var(--g)} .pdhr b.out{color:var(--m)} .pdhr b.in,.pdhr b.out{font:700 14px Inter,sans-serif}
 </style>
 </head>
 <body>
@@ -4145,7 +4149,7 @@ async function fetchDay(iso){
   return {date: iso, games, players, inj};
 }
 // K13: ESPN's injury report straight from the browser (on load and with every live refresh, at most every 2 min); the pipeline's copy is from the morning.
-// Same players and tags as the pipeline (lineup players); Yahoo NA (manual week file) stays out. If ESPN doesn't answer, the morning copy stays.
+// Tags for every player on the report (Players shows them, K20); the 'out' list (games not counted) only for lineup players; Yahoo NA (manual week file) stays out. If ESPN doesn't answer, the morning copy stays.
 const LNAMES = new Set(W.flatMap(w => Object.values(w.lineups || {}).flat().map(s => s.player)));
 const ITAG = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Suspension: 'SUSP'};
 let injAt = 0;
@@ -4154,8 +4158,8 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
   try { const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries', {signal: c.signal}); if (!r.ok) return false;
     const j = await r.json(); if (!(j.injuries || []).length) return false;
     const inj = {}, out = new Set(D.na || []);
-    for (const tm of j.injuries) for (const it of tm.injuries || []) { const n = it.athlete && it.athlete.displayName, x = it.status || ''; if (!n || !LNAMES.has(n)) continue;
-      inj[n] = ITAG[x] || x.slice(0, 4).toUpperCase(); if (x === 'Out') out.add(n); }
+    for (const tm of j.injuries) for (const it of tm.injuries || []) { const n = it.athlete && it.athlete.displayName, x = it.status || ''; if (!n) continue;
+      inj[n] = ITAG[x] || x.slice(0, 4).toUpperCase(); if (x === 'Out' && LNAMES.has(n)) out.add(n); }   // tags for everyone (Players, K20); 'out' only counts lineup players
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}); D.inj = inj; D.out = [...out].sort(); D.injAt = new Date(); return ch;
   } catch (e) { return false; } finally { clearTimeout(t); } }
 async function refreshLive(){
@@ -4648,7 +4652,7 @@ let gDay = null, GOTM = '';
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gogame]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [d, id, tm] = b.dataset.gogame.split('|'), sh = $('#sheet');
   if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
-  closeTeam(); tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = ''; GOTM = id ? '' : (tm || ''); render(); scrollTo(0, 0); }, true);
+  closeTeam(); tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ render(); scrollTo(0, 0); }, true);
 // opening day: last night's results until 12:00 New York (18:00 Amsterdam), then tonight's games —
 // earlier if a game of tonight's slate has already started (live data); a day you stepped to is kept
 // (across reloads too) until that default moves on
@@ -4739,7 +4743,7 @@ function gamesView(me){
   const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn"></th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b>${NMS(n)}${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
-  if (GOTM) { const x = gs.find(g => g.teams.includes(GOTM)); if (x) { gOpen = x.id; gTm = ''; } if (gs.length) GOTM = ''; }   // F16: came from a player: his team's game
+  if (GOTM) { const x = gs.find(g => g.teams.includes(GOTM)); if (x) { gOpen = x.id; gTm = GOTM; } if (gs.length) GOTM = ''; }   // F16: came from a player: his team's game
   if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm${on ? ' on' : ''}">${head(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="gwide"><div class="card gms"><div class="wslot"></div>${gs.map(g => `<div class="gm${g === sel ? ' on' : ''}">${head(g, info(g), g === sel)}</div>`).join('')}</div>
@@ -4783,12 +4787,16 @@ function pcard(name){
   const U1 = (UP || [])[0], wk = CUR ? gIn(CUR.start, CUR.end) : [], left = wk.filter(d => d >= today && !G.some(g => g.date === d && !g.live)).length;
   const nx = U1 && U1.start ? gIn(U1.start, U1.end || U1.start) : [];
   const DH = (((D.draft || {}).hist) || {})[name] || [];
+  // F20: one History for everyone — this season's moves (IN $ / OUT) and every season's draft, newest first; opened from whichever fact shows (Draft / Waiver / Added)
+  const HIST = [...(D.moves || []).filter(m => m.player === name && (m.type === 'add' || m.type === 'drop')).map(m => ({d: m.date + (m.time || ''), when: dfmt(m.date), team: m.team, v: m.type === 'add' ? `IN${m.faab != null ? ' $' + m.faab : ''}` : 'OUT', k: m.type === 'add' ? 'in' : 'out'})),
+    ...DH.map(([sz, t, pr]) => ({d: sz.slice(0, 4) + '-10-01', when: sz.slice(0, 4) + ' draft', team: t, v: pr != null ? '$' + pr : '—', k: ''}))].sort((a, b) => b.d.localeCompare(a.d));
+  const HT = v => HIST.length ? `<span class="pdtap" data-dh role="button">${v}<i>▾</i></span>` : v;
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const fact = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<em>${x}</em>` : ''}</b></div>`;
   const gw = n => `${n} game${n === 1 ? '' : 's'}`;
   const how = [nba && CUR ? fact('This week', gw(wk.length), wk.length ? `${left} left` : '') : '',
     nba && nx.length ? fact(`Week ${U1.week}`, gw(nx.length)) : '',
-    tx ? fact('Waiver', tx.faab != null ? '$' + tx.faab : dfmt(tx.date), tx.faab != null ? dfmt(tx.date) : '') : dp != null ? fact(dby && dby !== owner ? 'Draft · ' + esc(SN(dby)) : 'Draft', DH.length ? `<span class="pdtap" data-dh role="button">$${dp}<i>▾</i></span>` : '$' + dp) : owner ? fact('Added', 'After draft') : ''].filter(Boolean).join('');
+    tx ? fact('Waiver', HT(tx.faab != null ? '$' + tx.faab : dfmt(tx.date)), tx.faab != null ? dfmt(tx.date) : '') : dp != null ? fact(dby && dby !== owner ? 'Draft · ' + esc(SN(dby)) : 'Draft', HT('$' + dp)) : owner ? fact('Added', HT('After draft')) : HIST.length ? fact('History', HT('Show')) : ''].filter(Boolean).join('');
   const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
   const nextG = nextD ? (() => { const g = plays(nextD), home = g[0] === nba; return {d: nextD, opp: g[home ? 1 : 0]}; })() : null;
   // K14: team games he missed (on his current NBA team, from his first game of the season on) show as dashed rows
@@ -4809,7 +4817,7 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${DH.length ? `<div class="pdh" hidden><div class="pcl">Draft history</div>${DH.map(([sz, t, pr]) => `<div class="pdhr"><span>${esc(sz.slice(0, 4))}</span><span${t ? ` data-tm="${esc(t)}"` : ''}>${esc(t ? SN(t) : '—')}</span><b>${pr != null ? '$' + pr : '—'}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">History</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -5202,6 +5210,7 @@ function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
   const pool0 = playerPool(w, season), nAll = zScores(pool0, w, season);
   let TD = null;
+  const PINJ = r => { const x = (D.inj || {})[r.name]; return x ? `<i class="ijs pli">${esc(x)}</i>` : ''; };   // K20: injury tag first on the player's small line
   // Players → Today: the player's game ("vs LAL · 112–95 · Q3 5:21"); not a link (Serhat removed it, the row opens the card)
   const PGM = r => { const g = TD && (TD.games || []).find(x => x.teams.includes(r.nba)); if (!g) return '';
     const op = g.teams.find(x => x !== r.nba) || '', a = (g.score || {})[r.nba] || 0, b = (g.score || {})[op] || 0;
@@ -5236,7 +5245,7 @@ function playerView(w, me, season){
   const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? th('dp', dfb ? "'25 $" : 'Draft $', 'dpc') : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const EL = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';   // Yahoo eligibility
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
-    <td class="t pn">${PLPH(r.name)}<b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b><small><span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>` : ''}
+    <td class="t pn">${PLPH(r.name)}<b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b><small>${PINJ(r)}<span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>` : ''}
     ${D.cats.map(c => `<td style="${heatOn && !pTd ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pTd ? r.t[k] : pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
