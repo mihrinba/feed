@@ -4967,6 +4967,8 @@ new MutationObserver(() => { const on = $('#sheet').classList.contains('on'), st
   if (on && !st.sh) history.pushState({...st, sh: 1, tp: 0}, '');
   else if (!on && st.sh) { if (SHPOP) SHPOP = false; else { SKIPPOP = true; history.back(); } } else SHPOP = false; }).observe($('#sheet'), {attributes: true, attributeFilter: ['class']});
 function openCard(name){ $('#help').innerHTML = pcard(name); freshNews(name);
+  requestAnimationFrame(() => { const nb = $('#help .pch > b'), w = name.split(' ');   // a name too long for the band: first name as an initial ("L. MARKKANEN"), never cut
+    if (nb && w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); });
   $('#help').querySelectorAll('[data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });   // owner chip → team page
   const gb = $('#help [data-glm]'); if (gb) gb.onclick = () => { gb.closest('.pcd').classList.add('glall'); gb.remove(); }; $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
@@ -5193,7 +5195,7 @@ function playerView(w, me, season){
   // F16: Players → Today: the player's game ("@ POR · 45–52 · Q2 2:03"); a tap opens it in Games
   const PGM = r => { const g = TD && (TD.games || []).find(x => x.teams.includes(r.nba)); if (!g) return '';
     const op = g.teams.find(x => x !== r.nba) || '', a = (g.score || {})[r.nba] || 0, b = (g.score || {})[op] || 0;
-    return `<span class="plg" data-gogame="${esc(TD.date)}|${esc(g.id)}|${esc(r.nba)}" role="button">${g.home === r.nba ? 'vs' : '@'} ${esc(op)}${g.state === 'pre' ? '' : ` · <span class="${a > b ? 'up' : a < b ? 'dn' : ''}">${a}–${b}</span>`} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}</span>`; };
+    return `<span class="plg" data-gogame="${esc(TD.date)}|${esc(g.id)}|${esc(r.nba)}" role="button">${g.home === r.nba ? 'vs' : '@'} ${esc(op)}${g.state === 'pre' ? '' : ` · ${a}–${b}`} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}</span>`; };
   if (pTd) { const now = D.demoLive ? D.demoLive.date : nbaDay(), played = T => T && Object.values(T.players || {}).some(l => (l.min || 0) > 0);
     const T0 = LV.today && LV.today.date === now ? LV.today : GD[now];
     pDay = T0 && !T0.err && !played(T0) ? addDay(now, -1) : now;   // Today = tonight once games are on; until then last night's games stay (into the afternoon)
