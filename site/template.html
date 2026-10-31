@@ -3858,6 +3858,10 @@ html body .tph3 .tph2g.tpg3>div{align-items:center !important;text-align:center 
 @media (max-width:1079px){ html body .bud td{padding-top:0 !important;padding-bottom:0 !important;height:clamp(30px, calc((100svh - 225px) / 14), 54px) !important} html body .bud td.bl b{font-size:17px} }
 /* a double tap no longer zooms the page in (it left the tab bar half under the phone's own buttons); pinch zoom still works */
 html{touch-action:manipulation}
+/* F5: opponent and score on the roster's Today line; the opponent drops first if the line is short */
+.tprs small .tpsc{font-weight:800;color:var(--ink)} .tprs small .tpsc.up{color:var(--g)} .tprs small .tpsc.dn{color:var(--m)}
+.tprs td.pl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media (max-width:379px){ .tprs small .tpvs{display:none} }
 </style>
 </head>
 <body>
@@ -4857,11 +4861,16 @@ function teamPage(team, inline){
   const tLine = n => TT ? TT.players[nm(n)] : null;
   const tVals = n => { const l = tLine(n); if (!l) return D.cats.map(() => '–'); const pc = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
     return [pc(l.fgm, l.fga), pc(l.ftm, l.fta), l.tpm, l.pts, l.reb, l.ast, l.stl, l.blk, l.tov]; };
-  const tState = s => { const g = tGame(s); return !TT ? '' : !g ? 'no game' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final'); };
+  // tonight's game after the club: "@ POR · 45–52 · Q2 2:03" (his team's score first, green ahead / red behind); before tip-off "vs DAL · 01:00"; "no game" (Serhat: opponent and score fit on that line)
+  const tState = s => { const g = tGame(s); if (!TT) return ' · –'; if (!g) return ' · no game';
+    const op = g.teams.find(x => x !== s.nba) || '', vs = `<span class="tpvs"> ${g.home === s.nba ? 'vs' : '@'} ${esc(op)}</span>`;
+    const a = (g.score || {})[s.nba] || 0, b = (g.score || {})[op] || 0, sc = g.state === 'pre' ? '' : ` · <span class="tpsc ${a > b ? 'up' : a < b ? 'dn' : ''}">${a}–${b}</span>`;
+    return vs + sc + ' · ' + (g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')); };
+  const tOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';   // out tonight: faint like no game
   const VALS = n => TDY ? tVals(n) : avg(n);
-  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${TDY && !tLine(s.player) && !(tGame(s) && tGame(s).state === 'pre') ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
+  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   const row = s => { const nba = s.nba, inj = (D.inj || {})[s.player], g = gms(s), r = rk(s.player);
-    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${TDY && !tLine(s.player) && !(tGame(s) && tGame(s).state === 'pre') ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'BN' ? 'BN' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''} · ${TDY ? (tState(s) || '–') : `${(PR[s.player] && PR[s.player].t.gp) || 0} GP`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
+    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'BN' ? 'BN' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? tState(s) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
   const starters = slots.filter(s => s.pos !== 'BN' && s.pos !== 'IL'), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL');
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
