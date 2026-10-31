@@ -3794,6 +3794,9 @@ body.lvwait #out .sc{opacity:.35;transition:opacity .3s}
   :root[data-theme="dark"] body #tpage>.tpg.tcdk>.tprs{border-left-color:color-mix(in srgb,var(--tc) 45%,#cbd5e1) !important} }
 /* F7: team page "This week" opens this week's matchup */
 .tph2g>.tpthis{cursor:pointer;border-radius:8px;transition:background .15s} .tph2g>.tpthis:hover{background:var(--soft)} .tph2g>.tpthis:focus-visible{outline:2px solid var(--acc,#f97316);outline-offset:2px}
+/* F4: the place change sits small under the rank number (the rank column is narrow on phones; never over the team name) */
+html body .stand td.rk i.mv{display:block;margin:1px 0 0 !important;font:800 8.5px/1 Inter,sans-serif !important;font-style:normal;letter-spacing:-.02em;white-space:nowrap}
+html body .stand td.rk i.mv.up{color:var(--g) !important} html body .stand td.rk i.mv.dn{color:var(--m) !important}
 </style>
 </head>
 <body>
