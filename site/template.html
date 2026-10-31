@@ -3825,6 +3825,10 @@ html body .al-eo{height:auto !important} html body .al-eo b,html body .al-eo i{h
 .bud td.bb{width:38%;padding-right:14px} .bud td.t{width:30%}
 /* F6: next week's opponent in the band's context line (no extra height under This week) */
 .tpctx .tpnx{cursor:pointer;opacity:.85;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:2px;white-space:nowrap} .tpctx .tpnx:hover{opacity:1}
+/* phone matchups: EMPTY / OUT tags always on their own line under GP (the joined pill didn't fit next to GP, single ones did → mixed) */
+@media (max-width:699px){ #out .mt small .al{display:flex !important;width:max-content;margin:4px auto 0 0 !important} #out .mt.r small .al{margin:4px 0 0 auto !important} }
+/* FAAB bar: shorter and thinner (Serhat) */
+.bud td.bb{width:22% !important} .bud td.bb span{height:4px !important;max-width:90px}
 </style>
 </head>
 <body>
