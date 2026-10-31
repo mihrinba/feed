@@ -5161,10 +5161,12 @@ function budgetView(me){
   if (B == null) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No FAAB budget in the league rules.</div></div>`;
   const R = Object.keys(D.rosters || {}).map(t => { const adds = (D.moves || []).filter(m => m.team === t && m.type === 'add');
     const spent = adds.reduce((n, m) => n + (m.faab || 0), 0), unk = adds.filter(m => m.faab == null).length, wk = CUR ? adds.filter(m => m.date >= CUR.start && m.date <= CUR.end).length : 0;
-    return {t, left: B - spent, spent, unk, wk, n: adds.length}; }).sort((a, b) => b.left - a.left || a.t.localeCompare(b.t));
-  const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${1 + R.filter(x => x.left > r.left).length}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
+    return {t, left: B - spent, spent, unk, wk, n: adds.length}; });
+  // same order and rank as Standings (with its Completed / Incl. switch), not by money left
+  const SS = played(LASTP()) ? standA().S : []; R.forEach(r => { const x = SS.find(y => y.team === r.t); r.rk = x ? x.rk : 99; }); R.sort((a, b) => a.rk - b.rk || a.t.localeCompare(b.t));
+  const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${r.rk < 99 ? r.rk : ''}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
     <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td>${A && CUR ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
-  return `<div class="card lg bud"><div class="chd2">${SEGH}</div><div class="bdk">FAAB left of $${B}${A && CUR ? ` · adds this week of ${A} (Week ${CUR.week})` : ''}${R.some(r => r.unk) ? ' · ? = a pick-up with unknown $' : ''}</div>
+  return `<div class="card lg bud"><div class="chd2">${SEGH}</div>
     <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th>${A && CUR ? '<th>Adds</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function movesView(me){
