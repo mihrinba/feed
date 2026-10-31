@@ -2,27 +2,6 @@
  "moves": [
   {
    "add": {
-    "name": "De'Andre Hunter",
-    "team": "SAC",
-    "owner": "FA",
-    "pos": [
-     "F"
-    ]
-   },
-   "drop": null,
-   "bid": 3,
-   "margin": 3.3,
-   "add_reasons": [
-    "dakikası arttı: son 3 maç 33dk (önceki maçlar 22)",
-    "Keegan Murray yokken 33dk (normalde 22); Keegan Murray dönüşü ~6.11 bekleniyor"
-   ],
-   "add_form": "son 3 maç: 33dk 18.3p 5.7r 3.7 3PM FG %52",
-   "add_schedule": "gelecek hafta 4 maç",
-   "drop_reasons": [],
-   "drop_form": ""
-  },
-  {
-   "add": {
     "name": "Jase Richardson",
     "team": "ORL",
     "owner": "FA",
@@ -30,29 +9,63 @@
      "G"
     ]
    },
+   "drop": null,
+   "bid": 6,
+   "margin": 4.3,
+   "add_reasons": [
+    "dakikası arttı: son 3 maç 21dk (önceki maçlar 14)",
+    "Paolo Banchero yokken 21dk (normalde 14); Paolo Banchero dönüşü ~22.11 bekleniyor"
+   ],
+   "add_form": "son 3 maç: 21dk 6.7p 2.7r 1.3 3PM FG %40",
+   "add_schedule": "gelecek hafta 3 maç",
+   "drop_reasons": [],
+   "drop_form": ""
+  },
+  {
+   "add": {
+    "name": "Anfernee Simons",
+    "team": "PHI",
+    "owner": "FA",
+    "pos": [
+     "G"
+    ]
+   },
    "drop": {
-    "name": "Obi Toppin",
-    "team": "IND",
+    "name": "Lauri Markkanen",
+    "team": "UTA",
     "owner": "Underwood",
     "pos": [
      "F"
     ]
    },
    "bid": 3,
-   "margin": 2.9,
+   "margin": 3.2,
    "add_reasons": [
-    "dakikası arttı: son 3 maç 21dk (önceki maçlar 14)",
-    "Jalen Suggs yokken 24dk (normalde 15); Jalen Suggs dönüşü ~10.11 bekleniyor"
+    "dakikası arttı: son 3 maç 26dk (önceki maçlar 21)",
+    "diğer liglerde hızla ekleniyor (+%4, %16 sahipli)"
    ],
-   "add_form": "son 3 maç: 21dk 6.7p 2.7r 1.3 3PM FG %40",
-   "add_schedule": "gelecek hafta 3 maç",
+   "add_form": "son 4 maç: 26dk 12.5p 2.2r 3.2 3PM FG %44",
+   "add_schedule": "gelecek hafta 4 maç",
    "drop_reasons": [
-    "gün gün: Toppin (back) has been ruled out for Friday's game against Miami."
+    "dakikası düştü: son 3 maç 26dk (önceki maçlar 36)"
    ],
-   "drop_form": "son 3 maç: 22dk 14.3p 6.0r 2.3 3PM FG %53"
+   "drop_form": "son 2 maç: 22dk 15.0p 3.5r 2.5 3PM FG %41"
   }
  ],
  "alerts": [
+  {
+   "player": {
+    "name": "Lauri Markkanen",
+    "team": "UTA",
+    "owner": "Underwood",
+    "pos": [
+     "F"
+    ]
+   },
+   "texts": [
+    "dakikası düştü: son 3 maç 26dk (önceki maçlar 36)"
+   ]
+  },
   {
    "player": {
     "name": "Obi Toppin",
@@ -77,20 +90,8 @@
     ]
    },
    "texts": [
-    "uzun süre yok: Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at leas"
-   ]
-  },
-  {
-   "player": {
-    "name": "Lauri Markkanen",
-    "team": "UTA",
-    "owner": "Underwood",
-    "pos": [
-     "F"
-    ]
-   },
-   "texts": [
-    "gün gün: Markkanen (wrist) is listed as questionable for Saturday's game against Portland."
+    "uzun süre yok: Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at leas",
+    "diğer liglerde bırakılıyor (%-6)"
    ]
   }
  ],
@@ -110,6 +111,19 @@
   },
   {
    "player": {
+    "name": "De'Andre Hunter",
+    "team": "SAC",
+    "owner": "FA",
+    "pos": [
+     "F"
+    ]
+   },
+   "why": "dakikası arttı: son 3 maç 33dk (önceki maçlar 22)",
+   "trigger": "rolü sürerse",
+   "schedule": "gelecek hafta 4 maç"
+  },
+  {
+   "player": {
     "name": "Bennett Stirtz",
     "team": "OKC",
     "owner": "FA",
@@ -118,19 +132,6 @@
     ]
    },
    "why": "dakikası arttı: son 3 maç 21dk (önceki maçlar 2)",
-   "trigger": "rolü sürerse",
-   "schedule": "gelecek hafta 4 maç"
-  },
-  {
-   "player": {
-    "name": "Jake LaRavia",
-    "team": "LAL",
-    "owner": "FA",
-    "pos": [
-     "F"
-    ]
-   },
-   "why": "dakikası arttı: son 3 maç 27dk (önceki maçlar 16)",
    "trigger": "rolü sürerse",
    "schedule": "gelecek hafta 4 maç"
   }
@@ -210,7 +211,9 @@
   {
    "code": "ust_aday_radarda",
    "text": "Boştaki en yüksek skorlu 5 aday radarda değerlendirildi",
-   "bad": []
+   "bad": [
+    "De'Andre Hunter"
+   ]
   },
   {
    "code": "lineup_il",
@@ -220,34 +223,30 @@
  ],
  "lineup": {
   "start": [
+   "Chet Holmgren",
    "Tyler Herro",
-   "Kel'el Ware",
-   "Lauri Markkanen",
-   "Andrew Wiggins",
+   "Jaxson Hayes",
+   "Austin Reaves",
    "Obi Toppin",
    "Karl-Anthony Towns",
-   "Jaxson Hayes",
+   "Kel'el Ware",
    "Norman Powell",
-   "Chet Holmgren",
-   "Austin Reaves"
+   "Lauri Markkanen",
+   "Andrew Wiggins"
   ],
   "bench": [
-   "Grayson Allen",
-   "Jared McCain"
+   "Jared McCain",
+   "Grayson Allen"
   ]
  },
  "my_roster": [
   {
+   "name": "Jaxson Hayes",
+   "keep": 5.14
+  },
+  {
    "name": "Karl-Anthony Towns",
    "keep": 4.09
-  },
-  {
-   "name": "Lauri Markkanen",
-   "keep": 2.71
-  },
-  {
-   "name": "Jaxson Hayes",
-   "keep": 2.21
   },
   {
    "name": "Jared McCain",
@@ -274,16 +273,20 @@
    "keep": 0.92
   },
   {
-   "name": "Chet Holmgren",
-   "keep": 0.86
-  },
-  {
    "name": "Grayson Allen",
    "keep": 0.73
   },
   {
+   "name": "Chet Holmgren",
+   "keep": 0.36
+  },
+  {
    "name": "Obi Toppin",
    "keep": -0.55
+  },
+  {
+   "name": "Lauri Markkanen",
+   "keep": -1.96
   }
  ],
  "top_candidates": [
@@ -318,6 +321,16 @@
    "pickup": 1.58
   },
   {
+   "name": "Josh Okogie",
+   "team": "UTA",
+   "pickup": 1.38
+  },
+  {
+   "name": "Anfernee Simons",
+   "team": "PHI",
+   "pickup": 1.21
+  },
+  {
    "name": "Matisse Thybulle",
    "team": "LAL",
    "pickup": 1.05
@@ -326,19 +339,9 @@
    "name": "Jay Huff",
    "team": "IND",
    "pickup": 0.89
-  },
-  {
-   "name": "Brooks Barnhizer",
-   "team": "OKC",
-   "pickup": 0.86
-  },
-  {
-   "name": "Anfernee Simons",
-   "team": "PHI",
-   "pickup": 0.51
   }
  ],
- "generated_utc": "2026-10-31T15:51:20+00:00",
+ "generated_utc": "2026-10-31T19:59:55+00:00",
  "last_game_date": "2026-10-30",
  "notes": []
 }
