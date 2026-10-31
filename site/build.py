@@ -411,11 +411,10 @@ def league_norms(weeks, top_n=None):
 
 
 def nba_sched(weeks):
-    """Player card: NBA games from the current week on (date → [[home, away]]), for this / next week counts and the next game."""
+    """Player card: NBA games of the season (date → [[home, away]]): this / next week counts, the next game, and missed games in the log."""
     p = os.path.join(RAW, "espn_schedule_cache.json")
     sc = json.load(open(p)) if os.path.exists(p) else {}
-    cur = next((w for w in weeks if not w.get("final")), weeks[-1] if weeks else None)
-    st = cur["start"] if cur else "0000"
+    st = weeks[0]["start"] if weeks else "0000"   # whole season: the card's game log also lists the games he missed (K14)
     out = {}
     for d, games in sorted(sc.items()):
         iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
@@ -535,6 +534,7 @@ def main():
         "nsched": nba_sched(weeks),
         "out": injured_out(weeks),
         "inj": injury_status(weeks),
+        "na": sorted({n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}),   # Yahoo NA (manual week file): stays out when the browser refreshes ESPN injuries (K13)
         "pnames": player_names(weeks),
         "draft": draft_prices(),
         "tx": (roster_check(), transactions())[1],
