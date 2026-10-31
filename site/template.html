@@ -4322,7 +4322,8 @@ function detail(w, A, B){
 let pScope = 'week', wSide = null;
 // F3: while a game is on, Matchups opens on Today; once tonight's games are over it goes back to the week total.
 // A manual pick (This week / Today) holds for the rest of that NBA night.
-function autoScope(){ if (!CUR || st.get('pman') === nbaDay()) return; pScope = isLive(CUR) ? 'today' : 'week'; }   // wSide: which team table shows when the two don't fit side by side (1080–1439)
+let PMAN = false;   // a manual This week / Today pick holds until the page is reloaded (Serhat: after a refresh it opens on Today again)
+function autoScope(){ if (!CUR || PMAN) return; pScope = isLive(CUR) ? 'today' : 'week'; }   // wSide: which team table shows when the two don't fit side by side (1080–1439)
 // ESPN "5:21 - 3rd" → "Q3 5:21", "End of 3rd" → "End Q3", "Halftime" → "Half", "2:10 - OT" → "OT 2:10"
 function clockTxt(t){
   const q = x => /OT/.test(x) ? x.replace(/^1/, '') : 'Q' + x.replace(/\D/g, '');
@@ -4767,9 +4768,23 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${newsBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
+// K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
+const NWAT = {};
+async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.demoLive || Date.now() - (NWAT[name] || 0) < 300000) return; NWAT[name] = Date.now();
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 12000);
+  try { const r = await fetch(`https://site.api.espn.com/apis/fantasy/v2/games/fba/news/players?playerId=${id}&limit=10`, {signal: c.signal}); if (!r.ok) return;
+    const feed = ((await r.json()) || {}).feed || [], got = [];
+    for (const it of feed) { const t = (it.headline || '').trim(), url = ((it.links || {}).web || {}).href || '', ty = String(it.type || '');
+      if (!t || /^(media|video)$/i.test(ty) || url.includes('/video/')) continue;
+      got.push({t, at: (it.published || it.lastModified || '').replace(/\.\d+Z$/, 'Z'), src: 'espn', url, ty}); }
+    if (!got.length) return;
+    const old = (D.news || {})[name] || [], seen = new Set(got.map(x => x.t));
+    D.news = D.news || {}; D.news[name] = [...got, ...old.filter(x => !seen.has(x.t))].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+    document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = newsBlock(name); });
+  } catch (e) {} finally { clearTimeout(t); } }
 function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i;   // box-score recaps add nothing to the game log below
@@ -4912,7 +4927,7 @@ let SHPOP = false;
 new MutationObserver(() => { const on = $('#sheet').classList.contains('on'), st = history.state || {};
   if (on && !st.sh) history.pushState({...st, sh: 1, tp: 0}, '');
   else if (!on && st.sh) { if (SHPOP) SHPOP = false; else { SKIPPOP = true; history.back(); } } else SHPOP = false; }).observe($('#sheet'), {attributes: true, attributeFilter: ['class']});
-function openCard(name){ $('#help').innerHTML = pcard(name);
+function openCard(name){ $('#help').innerHTML = pcard(name); freshNews(name);
   $('#help').querySelectorAll('[data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });   // owner chip → team page
   const gb = $('#help [data-glm]'); if (gb) gb.onclick = () => { gb.closest('.pcd').classList.add('glall'); gb.remove(); }; $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
@@ -5517,7 +5532,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) { const o = document.querySelector('.mi.open .ft.on'), fr = o && o.getBoundingClientRect(); dView0 = dView; const to = b.dataset.v; keep(() => { dView = to; paint(); }); return swAnim(fr, to); }
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
-  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; st.set('pman', nbaDay()); paint(); }));
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; PMAN = true; paint(); }));
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pv2]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pv2; st.set('pview', pShow); paint(); });
   document.querySelectorAll('[data-pb]').forEach(b => b.onclick = e => { e.stopPropagation(); pBasis = b.dataset.pb; st.set('pbasis', pBasis); paint(); });
