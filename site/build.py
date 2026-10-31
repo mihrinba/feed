@@ -203,7 +203,18 @@ def draft_prices():
         t = p.get("team") or ""
         by[spell.get(norm(p["name"]), p["name"])] = alias.get(t.lower(), teams.get(norm(t), t))
     prices = {spell.get(k, k): v for k, v in d["prices"].items()}
-    return {"season": d["season"], "fallback": d["fallback"], "prices": prices, "by": by,
+    # F9: every season's draft we have (data/league/<season>/draft.json) → player → [[season, team, $], …], newest first
+    hist = {}
+    lroot = os.path.dirname(LEAGUE)
+    for sd in sorted(os.listdir(lroot), reverse=True):
+        fp = os.path.join(lroot, sd, "draft.json")
+        if not os.path.exists(fp):
+            continue
+        for p in (json.load(open(fp, encoding="utf-8")).get("players") or []):
+            t = (p.get("team") or "").strip(". ").replace(" ", "") if (p.get("team") or "").startswith(". s") else (p.get("team") or "")
+            t = alias.get(t.lower(), teams.get(norm(t), "Game Time Decision" if norm(t).startswith("game time") else t))
+            hist.setdefault(spell.get(norm(p["name"]), p["name"]), []).append([sd, t, p.get("price")])
+    return {"season": d["season"], "fallback": d["fallback"], "prices": prices, "by": by, "hist": hist,
             "curve": sorted(d["prices"].values(), reverse=True), "spent": sum(d["prices"].values())}   # every sale, priciest first
 
 
