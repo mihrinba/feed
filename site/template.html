@@ -3803,9 +3803,6 @@ html body .stand td.rk i.mv.up{color:var(--g) !important} html body .stand td.rk
 /* K14: a team game he missed: dashed row like the next game's (date and opponent stay readable) */
 html body .pct2 tr.gdnp td{color:color-mix(in srgb,var(--muted) 60%,transparent) !important;font:600 11px Inter,sans-serif}
 html body .pct2 tr.gdnp td.l,html body .pct2 tr.gdnp td.m{color:var(--muted) !important}
-/* F6: next week's opponent, a quiet second line under This week (tap opens that matchup) */
-.tph2g .tpnx{display:block;margin-top:3px;white-space:normal !important;overflow:visible !important;line-height:1.25;font:700 10.5px Inter,sans-serif !important;color:var(--muted) !important;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 40%,transparent);text-underline-offset:2px}
-.tph2g .tpnx:hover{color:var(--ink) !important}
 /* F13: League → FAAB / Budgets */
 .bud .bdk{padding:8px 14px 6px;font:600 11px Inter,sans-serif;color:var(--muted)}
 .bud table{width:100%;border-collapse:collapse} .bud th{font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 6px;text-align:right}
@@ -3820,6 +3817,13 @@ html body .pct2 tr.gdnp td.l,html body .pct2 tr.gdnp td.m{color:var(--muted) !im
   html body .bud .bdk{font-size:12px;padding:12px 18px 8px} html body .bud th{font-size:10.5px;padding:8px 10px}
   html body .bud td{padding:0 10px;height:clamp(40px, calc((100svh - 280px) / 14), 64px)} html body .bud td.rk{font-size:15px;padding-left:18px;width:40px}
   html body .bud td.t{font-size:16px} html body .bud td.bl{width:80px} html body .bud td.bl b{font-size:24px} html body .bud td.bs,html body .bud td.ba{font-size:17px} html body .bud td small{font-size:10.5px} }
+/* R30: the joined EMPTY | OUT pill is tag size everywhere (the open matchup's big team-name style leaked into its <b> on phones) */
+html body .al-eo b,html body .al-eo i{display:inline-block !important;font:800 9px/1.35 Inter,sans-serif !important;letter-spacing:.04em !important;padding:1px 5px !important;white-space:nowrap;text-transform:none}
+html body .al-eo b{color:#fff !important;background:var(--m) !important} html body .al-eo i{color:var(--m) !important}
+/* F13: no Spent column (Serhat: not needed) — the bar takes the room */
+.bud td.bb{width:38%;padding-right:14px} .bud td.t{width:30%}
+/* F6: next week's opponent in the band's context line (no extra height under This week) */
+.tpctx .tpnx{cursor:pointer;opacity:.85;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:2px;white-space:nowrap} .tpctx .tpnx:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -4829,8 +4833,8 @@ function teamPage(team, inline){
   const FREC = (c => `${c.W}-${c.L}${c.T ? '-' + c.T : ''}`)(FW.reduce((c, f) => (c[f.k]++, c), {W: 0, L: 0, T: 0}));
   const WKS = FORM ? `<div class="tpwk"><small>Matchups</small><span class="tpfm">${FORM}</span></div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
-    <div class="card tph1 tpfull tph2 tph3" style="--tc:${TCOL(team)}"><div class="tpb"><div class="tph2t"><h2 class="${team.length > 20 ? 'nl3' : team.length > 14 ? 'nl2' : ''}">${esc(team)}</h2><div class="tpctx">${SA.incl ? `<span class="tplv"><i></i>Week ${CUR.week} live</span>` : `After Week ${SA.live ? CUR.week - 1 : LP.week}`}</div></div>${ST ? `<b class="tpbr" title="Rank in the standings">#${ST.rk}</b>` : ''}</div>
-      <div class="tph2g">${ST ? `<div><small>Record</small><b>${ST.W}-${ST.L}-${ST.T}</b></div>${WKS}` : ''}${sc && oppT ? `<div class="tpthis" data-gomu="${CUR.week}|${esc(team)}" role="button" tabindex="0" title="Open this week’s matchup"><small>This week</small><b>${sc[0]}–${sc[1]}</b><em>vs ${esc(SN(oppT))}</em>${NXO ? `<em class="tpnx" data-gomu="${NXW.week}|${esc(team)}" role="button" title="Open next week’s matchup">Next: ${esc(SN(NXO))}</em>` : ''}</div>` : ''}</div></div>
+    <div class="card tph1 tpfull tph2 tph3" style="--tc:${TCOL(team)}"><div class="tpb"><div class="tph2t"><h2 class="${team.length > 20 ? 'nl3' : team.length > 14 ? 'nl2' : ''}">${esc(team)}</h2><div class="tpctx">${SA.incl ? `<span class="tplv"><i></i>Week ${CUR.week} live</span>` : `After Week ${SA.live ? CUR.week - 1 : LP.week}`}${NXO ? ` · <span class="tpnx" data-gomu="${NXW.week}|${esc(team)}" role="button" title="Open next week’s matchup">next: ${esc(SN(NXO))}</span>` : ''}</div></div>${ST ? `<b class="tpbr" title="Rank in the standings">#${ST.rk}</b>` : ''}</div>
+      <div class="tph2g">${ST ? `<div><small>Record</small><b>${ST.W}-${ST.L}-${ST.T}</b></div>${WKS}` : ''}${sc && oppT ? `<div class="tpthis" data-gomu="${CUR.week}|${esc(team)}" role="button" tabindex="0" title="Open this week’s matchup"><small>This week</small><b>${sc[0]}–${sc[1]}</b><em>vs ${esc(SN(oppT))}</em></div>` : ''}</div></div>
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><span>season per game</span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
@@ -5159,10 +5163,9 @@ function budgetView(me){
     const spent = adds.reduce((n, m) => n + (m.faab || 0), 0), unk = adds.filter(m => m.faab == null).length, wk = CUR ? adds.filter(m => m.date >= CUR.start && m.date <= CUR.end).length : 0;
     return {t, left: B - spent, spent, unk, wk, n: adds.length}; }).sort((a, b) => b.left - a.left || a.t.localeCompare(b.t));
   const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${1 + R.filter(x => x.left > r.left).length}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
-    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td>
-    <td class="bs">$${r.spent}<small>${r.n} pick-up${r.n === 1 ? '' : 's'}</small></td>${A && CUR ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
+    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td>${A && CUR ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
   return `<div class="card lg bud"><div class="chd2">${SEGH}</div><div class="bdk">FAAB left of $${B}${A && CUR ? ` · adds this week of ${A} (Week ${CUR.week})` : ''}${R.some(r => r.unk) ? ' · ? = a pick-up with unknown $' : ''}</div>
-    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th><th>Spent</th>${A && CUR ? '<th>Adds</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th>${A && CUR ? '<th>Adds</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function movesView(me){
   // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids

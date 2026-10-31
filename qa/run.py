@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -176,6 +176,8 @@ def open_view(p, url, view, phone):
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
     if view == "mu_team": tap('#out .mi.open [data-v="Z"]')
+    if view == "mu_next": tap('[data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
+    if view == "lg_bud": p.evaluate("() => { const b = document.querySelector('#out [data-lv=\"bud\"]'); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); tap('#out .pseg [data-p="today"]')
     if view == "games" and phone: tap('#out .gm .gh')
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
