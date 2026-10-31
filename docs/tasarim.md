@@ -12,7 +12,7 @@ görüntülerden bakar.
 | R2 | Düğme, sekme ve sütun başlığı yazısı kesilmez (… ile kısaltma hariç). | "Per game stats" / arama kutusu kesikti. |
 | R3 | 6 sekmelik menü her ekranda görünür (takım sayfası ve oyuncu kartı hariç). | iPad'de My team / League / Players'ta menü kayboldu. |
 | R4 | Telefonda tablo satırlarında isim, sayılar (ve konum / sıra) aynı satırda hizalı; ikinci satır ismin altında. Players hariç (S11: sayılar alt satırda). | Matchups, Games, Standings. |
-| R5 | Her cihazda (telefon, iPad dikey / yatay, masaüstü) Standings ve Team stats'ın 14 takımı, açık eşleşmenin oyuncu tablosu (Total dahil) kaydırmadan, alt menünün üstünde sığar. | "liste sığmıyor"; iPad dikeyde 14 takım sığmadı. |
+| R5 | Her cihazda (telefon, iPad dikey / yatay, masaüstü) Standings, Team stats ve FAAB'ın 14 takımı, açık eşleşmenin oyuncu tablosu (Total dahil) kaydırmadan, alt menünün üstünde sığar. | "liste sığmıyor"; iPad dikeyde 14 takım sığmadı. |
 | R6 | Telefonda sekme ve anahtar düğmeleri en az 30 px yüksek. | Dokunma hedefi. |
 | R7 | Yenileyince düzen değişmez (Haram). | Haram yenilemede boy değiştiriyordu (dvh → svh). |
 | R8 | Sekme değişince üst menü yerinde kalır. | "standings moves arası top bar oynak". |
@@ -56,6 +56,7 @@ görüntülerden bakar.
 | G13 | Seçim boyut değiştirmez (sağ / sol oklu her tasarımda oklar hep yerinde, seçili değilken silik; League menüsünde Week 2 ↔ Season zıplaması bu yüzden düzeltildi): seçili sekme, maç, satır sadece renk / çizgi ile ayrılır. |
 | G14 | Bir satırda isim ile sayılar aynı görsel ağırlıkta: geniş ekran tablolarında sayılar da Inter (Oswald'ın ince kalınlığı yok, daha kalın görünür); sadece senin / rakibinin satırı kalın. |
 | G15 | Kategori sütun başlıkları her tabloda aynı: ince açık bant (üst ve alt çizgi), küçük kalın soluk büyük harf etiketler (takım sayfası Roster, Players, Matchups takım tablosu, Games box score). Sıralanan sütun turuncu. |
+| G17 | Telefonda çift dokunma sayfayı yakınlaştırmaz (`touch-action: manipulation`; yakınlaşan sayfada alt menü telefonun tuşlarının altında kalıyordu); iki parmakla yakınlaştırma serbest. |
 | G16 | Yüklü uygulamada (saat çubuğu sayfanın üstünde) saat çubuğunun altı hep başlık renginde bir şerit: kaydırılan içerik saatin altına girmez. | iPad'de yukarı kaydırınca "MihriNBA" saatle üst üste bindi. |
 | G12 | Site herkese eşit: `advisor/` ve `strategy.json` okunmaz; tavsiye, strateji siteye girmez. |
 

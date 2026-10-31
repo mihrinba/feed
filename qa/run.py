@@ -62,7 +62,7 @@ PROBE = r"""
   }
   // R5 ekrana sığması gereken listeler
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
-  const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb'};
+  const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb', lg_bud: '#out .card.bud table'};
   if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
     if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
   // R17 iPad dikey: Standings / Team stats ekranı doldurur (tablonun altı ile alt menü arasında en çok 90 px boşluk)

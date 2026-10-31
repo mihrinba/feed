@@ -3854,6 +3854,10 @@ html body .tph3 .tph2g.tpg3>div{align-items:center !important;text-align:center 
 /* K9 fix: weekly made / attempted (15/33) didn't fit the narrow phone columns: smaller and tighter, may run into the cell padding; not on the Total row (134/298) */
 @media (max-width:1079px){ html body .ptb td .ma,html body .gbx td .ma{font-size:8.5px !important;letter-spacing:-.03em !important;overflow:visible} html body .ptb td.kp,html body .gbx td{overflow:visible !important;text-overflow:clip !important}
   html body .ptb tr.tot td .ma{display:none !important} }
+/* FAAB on phones: all 14 teams fit above the tab bar (like Standings, R5) */
+@media (max-width:1079px){ html body .bud td{padding-top:0 !important;padding-bottom:0 !important;height:clamp(30px, calc((100svh - 225px) / 14), 54px) !important} html body .bud td.bl b{font-size:17px} }
+/* a double tap no longer zooms the page in (it left the tab bar half under the phone's own buttons); pinch zoom still works */
+html{touch-action:manipulation}
 </style>
 </head>
 <body>
