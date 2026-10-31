@@ -5494,7 +5494,7 @@ let tabDir = 0, tabFade = false;
     if (tab === 'lg') { lgV = dx < 0 ? 'stand' : 'bud'; st.set('lgv', lgV); }  /* coming in from the left: Standings, from the right: FAAB */ openMu = null; sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }, {passive: true});
 })();
 function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir, fade = tabFade; tabDir = 0; tabFade = false; if (!o) return;
-  o.style.transition = 'none'; o.style.transform = fade ? '' : `translateX(${d * 36}px)`;   // League sections: fade only (a slide showed a grey strip beside the card) o.style.opacity = '0';
+  o.style.transition = 'none'; o.style.transform = '';   // every swipe: fade only — sliding the page sideways showed a grey strip beside the cards (Serhat: Moves → FAAB, Matchups → Games) o.style.opacity = '0';
   requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; o.style.transform = ''; o.style.opacity = ''; })); }
 function paint(){
   const me = sel.value, out = $('#out');
