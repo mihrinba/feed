@@ -57,7 +57,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Kural | Neden / vaka |
 |---|---|
 | Önemli oyuncu (26+ dk) Out/Doubtful iken takım arkadaşının dakikası ölçülür ("X yokken Y dk, normalde Z"). | Dakika artışının nedenini (geçici mi kalıcı mı) ayırmak için. |
-| Pozisyon yakınlığı: G↔F ve F↔C dakikaları birbirine geçer; sadece G ile C ayrı. | 27 Eki: Jalen Williams "F", McCain "G" kayıtlı olduğu için J-Dub'ın sezonluk açığı McCain'e hiç bağlanmadı. |
+| Pozisyon yakınlığı: G↔F ve F↔C dakikaları birbirine geçer; G ile C ayrı. **Saf pivot (sadece C) sadece pivot/F-C açığından pay alır**, kanat açığından almaz. | 27 Eki: Jalen Williams "F", McCain "G" kayıtlı olduğu için J-Dub'ın sezonluk açığı McCain'e hiç bağlanmadı. 1 Kas: Edwards (kanat, veride "F") açığı Gobert'in yedeği pivot Beringer'e bağlandı. |
 | Uzun açıkta (dönüş gelecek haftadan sonra) oyuncu **yeni dakikasıyla** değerlendirilir; sadece normal dakikası 15+ olan rotasyon oyuncusu için (az dakikalı yedeği 3 katına ölçeklemek yanıltır). | McCain 20 → 30 dk; eski dakikasıyla değeri olduğundan düşük görünüyordu. |
 | "Yokken" maçlarında yakın pozisyonda, gelecek haftadan önce dönecek başka bir rotasyon oyuncusu (18+ dk) da yoksa, dakika artışı ona da ait olabilir → fırsat **geçici** sayılır (`confounded`). | 28 Eki: Bamba'nın 29 dk'sı Jackson Jr.'ın sakatlığından değil, Hayes'in omuz sakatlığından geliyordu; Hayes dönünce Bamba yine oynamaz. |
 | Yayılmış dakika artışı kontrolünde, eksik oyuncu sakatlık listesinden çıkmışsa **zaten dönmüş** sayılır. | 28 Eki: Ausar döndükten sonra Jenkins hâlâ "dakikası arttı" diye öne çıkıyordu. |

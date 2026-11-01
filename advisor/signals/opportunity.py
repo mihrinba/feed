@@ -53,7 +53,7 @@ def compute(ctx):
             # Uzun süre yok ama henüz onsuz maç oynanmadı: dakika açılacak boştakileri ÖNCEDEN işaretle
             # (28 Eki: Edwards'ın ameliyat haberi geldi, Shannon Jr. 'yokken' verisi olmadığı için radara girmedi; GTD $12'ye aldı)
             if long_ and not any(r["date"] in missed for c in roster if c is not s for r in c["rows"]):
-                near0 = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
+                near0 = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"C"}}   # saf pivot sadece pivot açığından pay alır (1 Kas: Edwards → Beringer)
                 pool = [c for c in roster if c is not s and c["owner"] == "FA" and c["rows"]
                         and (c["l3"] or {}).get("min", 0) >= 15 and any(near0[a] & s["pos"] for a in c["pos"])]
                 for c in sorted(pool, key=lambda c: -(c["l3"] or {}).get("min", 0))[:2]:
@@ -65,7 +65,7 @@ def compute(ctx):
                 if c is s or not c["rows"]:
                     continue
                 # G↔F ve F↔C dakikaları birbirine geçer; sadece G ile C ayrı kabul edilir
-                near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
+                near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"C"}}   # saf pivot sadece pivot açığından pay alır (1 Kas: Edwards → Beringer)
                 if not any(near[a] & s["pos"] for a in c["pos"]):
                     continue
                 with_ = avg([r for r in c["rows"] if r["date"] not in missed])

@@ -350,7 +350,7 @@ def decide(ctx, signals):
         txt = (i.get("short") or "").lower()   # uzun metin genel geçmiş anlatır ("weeks" vb.), sadece son haber
         return (r is not None and r >= ctx.today + _d2.timedelta(days=14)) or any(
             w in txt for w in ("torn", "surgery", "fracture", "weeks", "months", "season", "indefinitely"))
-    near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"F", "C"}}
+    near = {"G": {"G", "F"}, "F": {"G", "F", "C"}, "C": {"C"}}   # saf pivot sadece pivot açığından pay alır (1 Kas: Edwards → Beringer)
     upd = set(diff.get("inj_updated", []))
     for name in list(newsy | upd):
         i = inj_ix.get(name)
