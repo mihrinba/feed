@@ -35,6 +35,9 @@ jobs:
         run: python collectors/prev_avgs.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
+      - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
+        continue-on-error: true
+        run: python collectors/events.py
       - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
         continue-on-error: true
         env:
