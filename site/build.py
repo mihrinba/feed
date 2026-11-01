@@ -467,6 +467,13 @@ def injury_status(weeks):
     return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
 
 
+def advice():
+    """F22: Claude's short takes per player (newest first, at most 2 on the site)."""
+    p = os.path.join(os.path.dirname(RAW), "advice.json")
+    d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return {n: sorted(v, key=lambda x: x.get("at", ""), reverse=True)[:2] for n, v in (d.get("players") or {}).items() if v}
+
+
 def news():
     """Son haber başlıkları (collectors/news.py): sadece başlık + tarih + kaynak; metin yok."""
     p = os.path.join(RAW, "news.json")
@@ -540,6 +547,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
         "nsched": nba_sched(weeks),

@@ -3907,7 +3907,11 @@ html body .ptb.td tr.g-post td.n b,html body .wt tr.g-post td.pn b{font-weight:6
 html body .ptb.td tr.g-in td.n b,html body .wt tr.g-in td.pn b{font-weight:800 !important}
 html body .ptb.td tr.g-in td.rp{box-shadow:inset 3px 0 0 var(--live)} html body .wt tr.g-in td.ps{box-shadow:inset 3px 0 0 var(--live)}
 /* F21: the date in the Games day box opens a day list (an invisible select over the label, like League's week list) */
-.gwb .wsel{position:relative;cursor:pointer} .gwb .gdsel{position:absolute;inset:-6px -4px;width:calc(100% + 8px);opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+.gwb .wsel{position:relative;cursor:pointer} .gwb .gdsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
+/* F22: Claude's take under Latest */
+.pcd .ptake{padding:0 16px 6px} .pcd .ptk{padding:8px 0;border-top:1px solid var(--line)} .pcd .ptk:first-child{border-top:0}
+.pcd .ptk p{margin:0;font:500 14.5px/1.45 Inter,sans-serif;color:var(--ink)} .pcd .ptk small{display:block;margin-top:4px;font:600 11.5px Inter,sans-serif;color:var(--muted)}
+@media (min-width:700px){ .pcd .ptake{padding:0 20px 6px} }
 </style>
 </head>
 <body>
@@ -4837,7 +4841,7 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">History</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">History</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${takeBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -4854,6 +4858,11 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
     D.news = D.news || {}; D.news[name] = [...got, ...old.filter(x => !seen.has(x.t))].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
     document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = newsBlock(name); });
   } catch (e) {} finally { clearTimeout(t); } }
+// F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
+function takeBlock(name){ const xs = (D.advice || {})[name] || []; if (!xs.length) return '';
+  const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
+  const KD = {game: 'after the game', injury: 'injury', trade: 'trade'};
+  return `<div class="pcl">Claude's take</div><div class="ptake">${xs.map(x => `<div class="ptk"><p>${esc(x.text)}</p><small>${esc(ago(x.at))}${KD[x.kind] ? ' · ' + KD[x.kind] : ''}</small></div>`).join('')}</div>`; }
 function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i;   // box-score recaps add nothing to the game log below
