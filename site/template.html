@@ -4909,7 +4909,7 @@ function teamPage(team, inline){
   // tonight's game after the club: "@ POR · 45–52 · Q2 2:03" (his team's score first, green ahead / red behind); before tip-off "vs DAL · 01:00"; "no game" (Serhat: opponent and score fit on that line)
   const tState = s => { const g = tGame(s); if (!TT) return ' · –'; if (!g) return ' · no game';
     const op = g.teams.find(x => x !== s.nba) || '', vs = `<span class="tpvs"> ${g.home === s.nba ? 'vs' : '@'} ${esc(op)}</span>`;
-    const a = (g.score || {})[s.nba] || 0, b = (g.score || {})[op] || 0, sc = g.state === 'pre' ? '' : ` · <span class="tpsc ${a > b ? 'up' : a < b ? 'dn' : ''}">${a}–${b}</span>`;
+    const a = (g.score || {})[s.nba] || 0, b = (g.score || {})[op] || 0, sc = g.state === 'pre' ? '' : ` · ${a}–${b}`;   // not coloured (same as Players)
     return vs + sc + ' · ' + (g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')); };
   const tOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';   // out tonight: faint like no game
   const VALS = n => TDY ? tVals(n) : avg(n);
