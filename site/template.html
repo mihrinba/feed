@@ -3895,6 +3895,19 @@ html body .stand td.t i.mv.up{color:var(--g) !important} html body .stand td.t i
 .pl2 td.pn small .pli,.plc td.pn small .pli{font-style:normal;font-weight:800;color:var(--m);margin-right:5px;font-size:.95em}
 /* F20: History rows: IN green, OUT red */
 .pdhr b.in{color:var(--g)} .pdhr b.out{color:var(--m)} .pdhr b.in,.pdhr b.out{font:700 14px Inter,sans-serif}
+/* K24: our own clear (×) in the search box — the browser's own one only showed while the box had focus (gone after coming back from a card) */
+html body .pq::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+html body #out .pq:not(:placeholder-shown),html body #nav .pq:not(:placeholder-shown){background-color:var(--soft) !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23999'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") !important;background-repeat:no-repeat,no-repeat !important;background-position:9px 50%,calc(100% - 9px) 50% !important;background-size:13px,16px !important;padding-right:30px !important}
+/* K22: the live game's row: the game clock (Q3 4:12) where the date is, his minutes bold */
+html body .pct2 tr.glv td.l{overflow:visible !important;text-overflow:clip !important} html body .pct2 tr.glv td.l .glk{font:800 10.5px/1.1 Inter,sans-serif;letter-spacing:-.03em;font-style:normal;color:var(--live);white-space:nowrap;letter-spacing:-.01em}
+html body .pct2 tr.glv td:nth-child(3){font-weight:800 !important;color:var(--ink) !important}
+/* K23: Matchups → Today: the games still on stand out; finished games step back (soft), not started stay normal (S8) */
+html body .ptb.td tr.g-post td,html body .wt tr.g-post td{opacity:.55}
+html body .ptb.td tr.g-post td.n b,html body .wt tr.g-post td.pn b{font-weight:600 !important}
+html body .ptb.td tr.g-in td.n b,html body .wt tr.g-in td.pn b{font-weight:800 !important}
+html body .ptb.td tr.g-in td.rp{box-shadow:inset 3px 0 0 var(--live)} html body .wt tr.g-in td.ps{box-shadow:inset 3px 0 0 var(--live)}
+/* F21: the date in the Games day box opens a day list (an invisible select over the label, like League's week list) */
+.gwb .wsel{position:relative;cursor:pointer} .gwb .gdsel{position:absolute;inset:-6px -4px;width:calc(100% + 8px);opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
 </style>
 </head>
 <body>
@@ -4664,13 +4677,20 @@ let gA = null;                                     // the default the current da
 const gSync = () => { const a = gAuto(); if (gDay && a === gA) return false; gDay = gDay ? a : gStart(); gA = a; return true; };   // default moved on → follow it
 const gStart = () => { const a = gAuto(); try { const s = JSON.parse(st.get('gday') || 'null'); if (s && s.a === a && s.d) return s.d; } catch (e) {} return a; };
 const gSet = d => { gDay = d; gA = gAuto(); st.set('gday', JSON.stringify({d, a: gA})); };   // gA too: coming from another tab (a player's game) the picked day must stick
+// F21: tap the date → a list of game nights (season start → two weeks ahead, with the number of games), pick one
+function gdSel(today, fmtD){ const NS = D.nsched || {}, a = (W[0] || {}).start || addDay(today, -14), b = addDay(today, 14), out = [];
+  for (let d = a; d <= b; d = addDay(d, 1)) { const n = (NS[d] || []).length; if (!n && d !== today) continue;
+    out.push(`<option value="${d}"${d === gDay ? ' selected' : ''}>${fmtD(d)}${d === today ? ' · tonight' : ''}${n ? ` · ${n} game${n > 1 ? 's' : ''}` : ''}</option>`); }
+  return `<select class="gdsel" aria-label="Pick a day">${out.join('')}</select>`; }
+document.addEventListener('change', e => { if (!e.target.matches || !e.target.matches('.gdsel')) return; gSet(e.target.value); gOpen = ''; gTm = ''; render(); });
+document.addEventListener('click', e => { if (e.target.matches && e.target.matches('.gdsel')) e.stopPropagation(); }, true);
 function dayBox(){
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
   const n = Math.round((Date.parse(gDay) - Date.parse(today)) / 864e5);
   const sub = !n ? 'Tonight' : n === -1 ? 'Last night' : n === 1 ? 'Tomorrow night' : n < 0 ? `${-n} days ago` : `in ${n} days`;   // US game nights, the same everywhere
   return `<div class="wbx gwb"><button class="st" data-gd="-1" aria-label="Previous day">${ARR('M15 6l-6 6 6 6')}</button>
-    <label class="wsel"><b>${fmtD(gDay)}</b><span class="nb">${sub}</span></label><button class="st" data-gd="1" aria-label="Next day">${ARR('M9 6l6 6-6 6')}</button></div>`; }
+    <label class="wsel"><b>${fmtD(gDay)}</b><span class="nb">${sub}</span>${gdSel(today, fmtD)}</label><button class="st" data-gd="1" aria-label="Next day">${ARR('M9 6l6 6-6 6')}</button></div>`; }
 function gDayBar(){
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -4813,7 +4833,7 @@ function pcard(name){
   const sh = (m, a) => `<span class="pq2">${m}/${a}</span><span class="pq3">${P3(m, a)}</span>`;        // phones: 7/12 · wide: .583 (makes / attempts in their own columns)
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
   const log = !ROWS.length && !nextG ? '<div class="pce">No games yet.</div>' : `<table class="pct2">${PCOLS_()}<thead><tr><th class="l">Date</th><th>Opp</th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${nextG ? `<tr class="gnx" data-gogame="${nextG.d}||${esc(nba)}"><td class="l">${dsh(nextG.d)}</td><td class="m">${esc(nextG.opp)}</td>${'<td>–</td>'.repeat(CWX() ? 14 : 10)}</tr>` : ''}${[...ROWS].reverse().map((g, i) => g.dnp ? `<tr class="gdnp${i >= GL5 ? ' glx' : ''}" data-gogame="${g.date}||${esc(nba)}"><td class="l">${dsh(g.date)}</td><td class="m">${esc(g.opp || '')}</td>${'<td>–</td>'.repeat(CWX() ? 14 : 10)}</tr>` :
-    `<tr class="${i >= GL5 ? 'glx' : ''}${g.live || (LIVEG && g.date === LV.today.date) ? ' glv' : ''}" data-gogame="${g.date}||${esc(g.team || nba)}"><td class="l">${dsh(g.date)}${g.live || (LIVEG && g.date === LV.today.date) ? '<i class="ld"></i>' : ''}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>${ROWS.length > GL5 ? `<button class="glm" data-glm>All ${ROWS.length} games</button>` : ''}`;
+    `<tr class="${i >= GL5 ? 'glx' : ''}${g.live || (LIVEG && g.date === LV.today.date) ? ' glv' : ''}" data-gogame="${g.date}||${esc(g.team || nba)}"><td class="l">${g.live || (LIVEG && g.date === LV.today.date) ? `<em class="glk">${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em>` : dsh(g.date)}</td><td class="m">${esc(g.opp || '')}</td><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`).join('')}</tbody></table>${ROWS.length > GL5 ? `<button class="glm" data-glm>All ${ROWS.length} games</button>` : ''}`;
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
@@ -5140,7 +5160,8 @@ function wtable(w, team){
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
       sub = `${esc(s.nba)} · ${lv ? `<em>${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const inj = (D.inj || {})[s.player];
-    return `<tr class="${l || soon ? '' : 'dnp'}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; }).join('');
+    const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
+    return `<tr class="${l || soon ? '' : 'dnp'}${gst}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; }).join('');
   const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
@@ -5613,7 +5634,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   { const q = $('.plc .pq'), card = $('.plt');
     const run = () => { const v = pQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); card.classList.toggle('srch', !!v);
       card.querySelectorAll('tbody tr').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'); fitAll(); };
-    if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => e.stopPropagation(); if (pQ) run(); } }
+    if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => { e.stopPropagation(); const r = q.getBoundingClientRect(); if (q.value && e.clientX > r.right - 32) { q.value = ''; pQ = ''; run(); } }; if (pQ) run(); } }   // K24: a tap on the × clears
   document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
   document.querySelectorAll('[data-psb]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.closest('.plc'), q = c.querySelector('.pq');
     const open = !c.classList.contains('sopen') || !!q.value; c.classList.toggle('sopen', open || !!q.value); if (c.classList.contains('sopen')) q.focus(); });
