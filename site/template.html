@@ -3945,6 +3945,16 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 @media (max-width:1079px){ html body #nav .ntabs button[aria-pressed="true"]::before{display:none !important}
   html body #nav .ntabs button[aria-pressed="true"] .tic{color:var(--acc) !important;background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:99px;padding:3px 16px;box-sizing:content-box;margin:-3px 0}
   html body #nav .ntabs button[aria-pressed="true"]{font-weight:800 !important;color:var(--ink) !important} }
+/* F18: the card's thin top strip (appears when the band has scrolled away) */
+.pcd .pmini{position:sticky;top:0;z-index:4;height:48px;margin-bottom:-48px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;background:var(--tc);color:#fff;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.pcd.pmon .pmini{opacity:1;transform:none;pointer-events:auto}
+.pcd .pmini b{font:700 19px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pcd .pmini span{font:700 12px Inter,sans-serif;opacity:.85;white-space:nowrap;margin-right:auto}
+.pcd .pmini .pmx{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;cursor:pointer}
+@media (min-width:700px){ .pcd .pmini{padding-left:20px} }
+/* F17: what a link opened on another tab flashes once (soft orange glow) */
+@keyframes jflash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+#out .jflash{animation:jflash .7s ease-out 1}
 </style>
 </head>
 <body>
@@ -4075,6 +4085,10 @@ function debugInfo(){
   }</table>${checksInfo()}`;
 }
 $('#close').onclick = () => $('#sheet').classList.remove('on', 'pcs');
+// F18: once the colour band has scrolled away, a thin strip (short name, team, rank, ×) stays on top of the card; scrolling back up brings the band back
+(() => { const bx = $('#sheet .box');
+  bx.addEventListener('scroll', () => { const c = $('#help .pcd'), b = c && c.querySelector('.pband'); if (!c || !b) return; c.classList.toggle('pmon', bx.scrollTop > b.offsetHeight - 40); }, {passive: true});
+  bx.addEventListener('click', e => { if (e.target.closest('.pmx')) { e.stopPropagation(); $('#sheet').classList.remove('on', 'pcs'); } }); })();
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.remove('on', 'pcs'); };
 // K15: pinch-zoomed → our swipes stay out of the way (the zoomed page pans freely)
 const ZOOMED = () => !!(window.visualViewport && visualViewport.scale > 1.02);
@@ -4742,7 +4756,7 @@ let gDay = null, GOTM = '';
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gogame]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [d, id, tm] = b.dataset.gogame.split('|'), sh = $('#sheet');
   if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
-  closeTeam(); tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ render(); scrollTo(0, 0); }, true);
+  closeTeam(); JUMP = tab !== 'games'; tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ render(); scrollTo(0, 0); }, true);
 // opening day: last night's results until 12:00 New York (18:00 Amsterdam), then tonight's games —
 // earlier if a game of tonight's slate has already started (live data); a day you stepped to is kept
 // (across reloads too) until that default moves on
@@ -4922,7 +4936,8 @@ function pcard(name){
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
-  return `<div class="pcd"><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${ro && ro[1] >= ROHOT ? `<i class="phot" title="${ro[2] ? `ESPN leagues, last ${ro[2]} days` : 'ESPN leagues'}">▲ ${ro[1].toFixed(1)}% rostered</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">History</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${takeBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  const sn = (w => w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : name)(name.split(' '));   // F18: the thin strip that stays on top once the band scrolls away
+  return `<div class="pcd"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${ro && ro[1] >= ROHOT ? `<i class="phot" title="${ro[2] ? `ESPN leagues, last ${ro[2]} days` : 'ESPN leagues'}">▲ ${ro[1].toFixed(1)}% rostered</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">History</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${takeBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -5625,7 +5640,7 @@ let tabDir = 0, tabFade = false;
     if (tab === 'lg') { lgV = dx < 0 ? 'stand' : 'bud'; st.set('lgv', lgV); }  /* coming in from the left: Standings, from the right: FAAB */ openMu = null; sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); }, {passive: true});
 })();
 function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir, fade = tabFade; tabDir = 0; tabFade = false; if (!o) return;
-  o.style.transition = 'none'; o.style.transform = '';   // every swipe: fade only — sliding the page sideways showed a grey strip beside the cards (Serhat: Moves → FAAB, Matchups → Games) o.style.opacity = '0';
+  o.style.transition = 'none'; o.style.transform = ''; o.style.opacity = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : '0';   /* every swipe / tab change: fade only — sliding the page sideways showed a grey strip beside the cards (Serhat: Moves → FAAB, Matchups → Games) */
   requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; o.style.transform = ''; o.style.opacity = ''; })); }
 function paint(){
   const me = sel.value, out = $('#out');
@@ -5668,7 +5683,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const [wk, t] = b.dataset.gomu.split('|'), x = W.find(y => y.week === +wk), pr = x ? pairsOf(rowsOf(x), sel.value).find(p => p.includes(t)) : null;
   if (!x) { const u = (UP || []).find(y => y.week === +wk), pp = u ? (u.matchups || []).find(p => p.includes(t)) : null;   // an upcoming week (F6): its preview, that matchup open
     closeTeam(); tab = 'mu'; st.set('tab', tab); sel_ = +wk; pvOpen = pp ? (pp[1] === sel.value ? pp[1] : pp[0]) : ''; render(); scrollTo(0, 0); return; }
-  closeTeam(); tab = 'mu'; st.set('tab', tab); sel_ = +wk; openMu = pr ? pr[0] : null; dView = 'cat'; render(); scrollTo(0, 0); }, true);
+  closeTeam(); JUMP = true; tab = 'mu'; st.set('tab', tab); sel_ = +wk; openMu = pr ? pr[0] : null; dView = 'cat'; render(); scrollTo(0, 0); }, true);
 function fitTeamName(){ document.querySelectorAll('.tph3 h2').forEach(h => { h.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(h).fontSize);   // team page: the full name on one line, a smaller size if needed (never cut)
   while (h.scrollWidth > h.clientWidth + .5 && fs > 14) { fs -= .5; h.style.setProperty('font-size', fs + 'px', 'important'); } }); }
 function fitAll(){ fitBoard(); fitTeamName(); document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
@@ -5800,7 +5815,9 @@ function navHost(){
   ['.ptd', '.psm:not(.ptd)', '.pq'].forEach(q => { const el = tb.querySelector(q); if (el) h.appendChild(el); });   // Season | Tonight, All / My / FA, search
   host.appendChild(h); document.body.classList.add('plnav');
 }
-function render(){ autoScope(); document.body.dataset.tab = tab; strip(); paint(); drawIcons(); tabSlide(); }
+let lastTab = null, JUMP = false;   // F17: any tab change fades the new page in; a jump from a link (game log → Games…) also flashes what it opened
+function render(){ autoScope(); document.body.dataset.tab = tab; strip(); if (lastTab && tab !== lastTab && !tabDir) tabDir = 1; lastTab = tab; paint(); drawIcons(); tabSlide();
+  if (JUMP) { JUMP = false; const t = document.querySelector('#out .gm.on, #out .mi.open'); if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('jflash'); void t.offsetWidth; t.classList.add('jflash'); } } }
 // phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
 document.addEventListener('click', e => {
   if (WIDE.matches || !openMu || tab !== 'mu' || $('#sheet').classList.contains('on')) return;
