@@ -3915,7 +3915,6 @@ html body .ptb.td tr.g-in td.rp{box-shadow:inset 3px 0 0 var(--live)} html body 
 /* K15: zoomed in, the card's scroll may hand the pan over to the page; F8: card fades between players, ‹ › beside it on wide screens */
 html.zoomed .sheet.pcs .box{overscroll-behavior:auto}
 .sheet.pcs .box{overscroll-behavior-x:auto}
-.sheet .box{transition:opacity .12s} .sheet .box.pfade{opacity:0}
 .sheet .pnav{display:none}
 @media (min-width:900px){ .sheet.pcs.pnl .pnav{display:grid;place-items:center;position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#14181f;font:600 28px/1 Inter,sans-serif;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   .sheet.pcs.pnl .pnav[data-pn="-1"]{left:max(12px, calc(50% - 380px - 60px))} .sheet.pcs.pnl .pnav[data-pn="1"]{right:max(12px, calc(50% - 380px - 60px))}
@@ -3938,6 +3937,14 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 .lgt.pl2 th.t .adk{float:right;margin-right:10px;font:800 inherit;font-size:inherit;letter-spacing:inherit;color:var(--muted);cursor:pointer;text-transform:uppercase}
 .lgt.pl2 th.t .adk.on{color:var(--acc)} .lgt.pl2 th.t .adk i{font-style:normal;margin-left:2px}
 .lgt.pl2 small .adv{font-weight:800;margin-right:6px} .lgt.pl2 small .adv.rup{color:var(--g)} .lgt.pl2 small .adv.rdn{color:var(--m)}
+/* F8 (+ team pages): sideways slide — the neighbour is drawn beside and follows the finger */
+.sheet .box.sliding,#tpage.sliding{overflow-x:hidden !important}
+.sheet .box .pslg{position:absolute;z-index:1;background:var(--card);pointer-events:none}
+#tpage .slgh{pointer-events:none}
+/* K19 (A, Serhat 1 Nov): the selected bottom tab — soft orange pill behind the icon, label bold; no top line */
+@media (max-width:1079px){ html body #nav .ntabs button[aria-pressed="true"]::before{display:none !important}
+  html body #nav .ntabs button[aria-pressed="true"] .tic{color:var(--acc) !important;background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:99px;padding:3px 16px;box-sizing:content-box;margin:-3px 0}
+  html body #nav .ntabs button[aria-pressed="true"]{font-weight:800 !important;color:var(--ink) !important} }
 </style>
 </head>
 <body>
@@ -4072,20 +4079,43 @@ $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.
 // K15: pinch-zoomed → our swipes stay out of the way (the zoomed page pans freely)
 const ZOOMED = () => !!(window.visualViewport && visualViewport.scale > 1.02);
 if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.classList.toggle('zoomed', ZOOMED()));
-// F8: swipe the card sideways → next / previous player of the list it came from; wide screens: ‹ › and arrow keys
-(() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let x0 = null, y0 = 0, t0 = 0;
-  const hScroll = el => { for (; el && el !== bx; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
-  bx.addEventListener('touchstart', e => { x0 = null; if (!sh.classList.contains('pcs') || e.touches.length > 1 || ZOOMED() || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive: true});
-  bx.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - t0 > 700 || ZOOMED()) return; cardStep(dx < 0 ? 1 : -1); }, {passive: true});
-  sh.querySelectorAll('.pnav').forEach(b => b.onclick = e => { e.stopPropagation(); cardStep(+b.dataset.pn); });
-  document.addEventListener('keydown', e => { if (!sh.classList.contains('on') || !sh.classList.contains('pcs') || e.target.closest && e.target.closest('input,select,textarea')) return;
-    if (e.key === 'ArrowRight') cardStep(1); else if (e.key === 'ArrowLeft') cardStep(-1); });
+// F8: sideways between players (card) and fantasy teams (team page): the page follows the finger, the next one slides in beside it (G18 exception)
+// slider(host, opt): host scrolls vertically; opt.cur() = element that moves, opt.html(d) = neighbour's markup (or ''), opt.ghost(html) = element shown beside, opt.go(d) = switch for real
+function slider(host, opt){ let x0 = null, y0 = 0, t0 = 0, lock = null, gh = null, gd = 0, dx = 0;
+  const hScroll = el => { for (; el && el !== host; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+  const W = () => (opt.cur() || host).getBoundingClientRect().width + 16;
+  const clear = () => { if (gh) gh.remove(); gh = null; gd = 0; const c = opt.cur(); if (c) c.style.transform = c.style.transition = ''; host.classList.remove('sliding'); };
+  const place = () => { const c = opt.cur(), w = W(), d = dx < 0 ? 1 : -1;
+    if (d !== gd) { if (gh) gh.remove(); gh = null; gd = d; const h = opt.html(d); if (h) { gh = opt.ghost(h); gh.classList.add('slgh'); } }
+    const m = gh ? dx : dx * .3; c.style.transform = `translateX(${m}px)`; if (gh) gh.style.transform = `translateX(${m + d * w}px)`; };
+  const finish = (go, d) => { const c = opt.cur(), w = W(), tr = 'transform .22s cubic-bezier(.2,.7,.3,1)';
+    c.style.transition = tr; if (gh) gh.style.transition = tr;
+    if (go && gh) { c.style.transform = `translateX(${-d * w}px)`; gh.style.transform = 'translateX(0)'; setTimeout(() => { clear(); opt.go(d); }, 230); }
+    else { c.style.transform = 'translateX(0)'; if (gh) gh.style.transform = `translateX(${d * w}px)`; setTimeout(clear, 230); } };
+  host.addEventListener('touchstart', e => { x0 = null; if (!opt.on() || e.touches.length > 1 || ZOOMED() || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); lock = null; dx = 0; }, {passive: true});
+  host.addEventListener('touchmove', e => { if (x0 == null) return; const ddx = e.touches[0].clientX - x0, ddy = e.touches[0].clientY - y0;
+    if (!lock) { if (Math.abs(ddx) < 10 && Math.abs(ddy) < 10) return; lock = Math.abs(ddx) > Math.abs(ddy) * 1.2 ? 'h' : 'v'; if (lock === 'h') { host.classList.add('sliding'); host._hx = 1; } }
+    if (lock !== 'h') return; e.preventDefault(); dx = ddx; place(); }, {passive: false});
+  host.addEventListener('touchend', () => { if (x0 == null) return; x0 = null; host._hx = 0; if (lock !== 'h') return; const d = dx < 0 ? 1 : -1, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+    finish(Math.abs(dx) > W() * .28 || (v > .5 && Math.abs(dx) > 40), d); });
+  host.addEventListener('touchcancel', () => { if (x0 != null && lock === 'h') finish(false, gd || 1); x0 = null; host._hx = 0; });
+  return d => { if (!opt.html(d) || host.classList.contains('sliding')) return; host.classList.add('sliding'); dx = -d; place(); requestAnimationFrame(() => finish(true, d)); };   // arrows / keys: the same slide
+}
+let cardSlide = () => {}, teamSlide = () => {};
+(() => { const sh = $('#sheet'), bx = sh.querySelector('.box'), help = $('#help');
+  const nb = d => { const i = CLIST.indexOf(CNAME); return i >= 0 && CLIST[i + d] ? CLIST[i + d] : ''; };
+  cardSlide = slider(bx, {on: () => sh.classList.contains('pcs'), cur: () => help, html: d => nb(d) ? pcard(nb(d)) : '',
+    ghost: h => { const g = document.createElement('div'); g.className = 'pslg'; g.innerHTML = h; g.style.top = (bx.scrollTop + help.offsetTop) + 'px'; g.style.left = help.offsetLeft + 'px'; g.style.width = help.offsetWidth + 'px'; bx.appendChild(g); return g; },
+    go: d => { const n = nb(d); if (n) { openCard(n); bx.scrollTop = 0; } }});
+  sh.querySelectorAll('.pnav').forEach(b => b.onclick = e => { e.stopPropagation(); cardSlide(+b.dataset.pn); });
+  document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,select,textarea')) return; const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
+    if (sh.classList.contains('on') && sh.classList.contains('pcs')) cardSlide(k); else if ($('#tpage') && $('#tpage').classList.contains('on')) teamSlide(k); });
 })();
 // phones: drag the sheet down from its top to close it (like any bottom sheet); a grab handle shows it can be done
 (() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let y0 = null, dy = 0, t0 = 0, drag = false;
-  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
-  bx.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0;
+  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; bx._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
+  bx.addEventListener('touchmove', e => { if (y0 == null) return; if (bx._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0;
+    if (!drag && Math.abs(e.touches[0].clientX - bx._xs) > Math.abs(dy)) { y0 = null; return; }   /* sideways: the player slide's, not a close */
     if (!drag && (dy < 6 || bx.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
     drag = true; e.preventDefault(); bx.style.transition = 'none'; bx.style.transform = `translateY(${Math.max(0, dy)}px)`; sh.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
   bx.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
@@ -5044,8 +5074,13 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tps]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   tpScope = b.dataset.tps; const tp = $('#tpage');
   if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else { const y = scrollY; paint(); scrollTo(0, y); } }, true);
-function openTeam(t){
-  let tp = $('#tpage'); if (!tp) { tp = document.createElement('div'); tp.id = 'tpage'; document.body.appendChild(tp); }
+let TLIST = [];
+function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closest('.card') || $('#out'); TLIST = [...new Set([...box.querySelectorAll('[data-tm]')].filter(x => x.offsetParent !== null).map(x => x.dataset.tm))]; } else if (!TLIST.includes(t)) TLIST = [];
+  let tp = $('#tpage'); if (!tp) { tp = document.createElement('div'); tp.id = 'tpage'; document.body.appendChild(tp);
+    const nb = d => { const i = TLIST.indexOf(tp.dataset.tm); return i >= 0 && TLIST[i + d] ? TLIST[i + d] : ''; };
+    teamSlide = slider(tp, {on: () => tp.classList.contains('on'), cur: () => tp.querySelector('.tpg:not(.slgh)'), html: d => nb(d) ? teamPage(nb(d), false) : '',
+      ghost: h => { const w = document.createElement('div'); w.innerHTML = h; const g = w.firstElementChild; const c = tp.querySelector('.tpg'); g.style.position = 'absolute'; g.style.top = (tp.scrollTop + c.offsetTop) + 'px'; g.style.left = c.offsetLeft + 'px'; g.style.width = c.offsetWidth + 'px'; g.style.margin = '0'; tp.appendChild(g); return g; },
+      go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }}); }
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon');
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = () => history.back();
@@ -5068,8 +5103,6 @@ new MutationObserver(() => { const on = $('#sheet').classList.contains('on'), st
 let CLIST = [], CNAME = '';
 function cardList(el){ const box = el && (el.closest('table') || el.closest('.tpr') || el.closest('#tpage') || $('#out')); if (!box) return [];
   return [...new Set([...box.querySelectorAll('[data-pc]')].filter(x => x.offsetParent !== null).map(x => x.dataset.pc))]; }
-function cardStep(d){ const i = CLIST.indexOf(CNAME); if (i < 0 || !CLIST[i + d]) return; const bx = $('#sheet .box'); bx.classList.add('pfade');
-  setTimeout(() => { openCard(CLIST[i + d]); bx.classList.remove('pfade'); }, 120); }
 function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
   $('#sheet').classList.toggle('pnl', CLIST.length > 1); const ci = CLIST.indexOf(name); $('#sheet').dataset.pfirst = ci <= 0 ? 1 : ''; $('#sheet').dataset.plast = ci < 0 || ci >= CLIST.length - 1 ? 1 : '';
   $('#help').innerHTML = pcard(name); freshNews(name);
@@ -5722,7 +5755,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   // phones, Games: a tap in the open box score closes the game, except on a player's name (that opens his card)
   const gClose = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
-  document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); if (el.dataset.wsd && innerWidth >= 1080 && innerWidth < 1440) { wSide = el.dataset.wsd; paint(); return; } openTeam(el.dataset.tm); });   // 1080–1439: the team names over the tables switch which table shows
+  document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); if (el.dataset.wsd && innerWidth >= 1080 && innerWidth < 1440) { wSide = el.dataset.wsd; paint(); return; } openTeam(el.dataset.tm, el); });   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
 
