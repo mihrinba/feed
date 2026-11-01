@@ -619,6 +619,7 @@ def main():
         "espnId": espn_ids(),
         "news": news(),
         "nstand": nba_standings(),   # F11
+        "injRet": {i["name"]: i["return"] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24
         "rost": rostered(),   # F23
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
