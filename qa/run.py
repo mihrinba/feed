@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -93,13 +93,14 @@ PROBE = r"""
     if (l && r && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R23', `sol alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ kadro alt ${Math.round(r.getBoundingClientRect().bottom)}`); } }
   // R24 kontroller çakışmaz: görünen iki düğme / anahtar / arama kutusu üst üste binmez
   { const nb = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : innerHeight; })();
-    const cs = [...document.querySelectorAll('#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs')).map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.top >= 0 && r.bottom <= nb);   // the fixed bottom tab bar covers scrolled content by design
+    const ov = document.querySelector('#cmp.on, #cpk.on'), lim = nb;   // an open window: only its controls; the compare bar floats over the list by design
+    const cs = [...document.querySelectorAll(ov ? '#cmp.on button, #cmp.on .mini, #cpk.on button, #cpk.on input, #cpk.on .mini' : '#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.top >= 0 && (r.bottom <= lim || e.closest('#cpbar')));   // the fixed bottom tab bar covers scrolled content by design
     for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const [a, ra] = cs[i], [b, rb] = cs[j]; if (a.contains(b) || b.contains(a)) continue;
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
       if (ox > 3 && oy > 3) { add('R24', `${name(a)} ↔ ${name(b)} üst üste`); i = cs.length; break; } } }
   // R27 kapatma / geri düğmesi hiçbir yazının, başlığın ya da tablo başlığının üstüne binmez (pencerelerde de)
-  { const xs = [...document.querySelectorAll('#tpage .tpcl, #tpage .tpback, #sheet .x, #sheet [aria-label="Close"]')].filter(vis).map(e => [e, e.getBoundingClientRect()]);
-    const ts = [...document.querySelectorAll('#tpage th, #tpage .tpkh *, #tpage .tpbr, #tpage h2, #tpage .tpag span, #sheet th, #sheet h2, #sheet b')].filter(e => vis(e) && e.textContent.trim());
+  { const xs = [...document.querySelectorAll('#tpage .tpcl, #tpage .tpback, #sheet .x, #sheet [aria-label="Close"], #cmp.on .cpx, #cmp.on .cpbk, #cmp.on .cprm, #cpk.on .cpx')].filter(vis).map(e => [e, e.getBoundingClientRect()]);
+    const ts = [...document.querySelectorAll('#tpage th, #tpage .tpkh *, #tpage .tpbr, #tpage h2, #tpage .tpag span, #sheet th, #sheet h2, #sheet b, #cmp.on .cphd b, #cmp.on .cphd small, #cmp.on .cptop b, #cmp.on .cpkh b, #cpk.on .cpkt b')].filter(e => vis(e) && e.textContent.trim());
     for (const [x, rx] of xs) { const hit = ts.find(t => { if (x.contains(t)) return false; const r = t.getBoundingClientRect(); return Math.min(rx.right, r.right) - Math.max(rx.left, r.left) > 1 && Math.min(rx.bottom, r.bottom) - Math.max(rx.top, r.top) > 1; });
       if (hit) add('R27', `${name(x)} ↔ ${name(hit)} üst üste`); } }
   // R28 hafta / gün kutusu ve League menüsü taşmaz: başlık kesilmez, oklarla çakışmaz (her yerde: üst bar, liste üstü, menü)
@@ -118,6 +119,37 @@ PROBE = r"""
   // R30 aynı tür etiket (EMPTY / OUT / DTD …) her yerde aynı boyda
   { const hs = [...document.querySelectorAll('#out .al, #out .al-eo b, #out .al-eo i')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
     if (hs.length && Math.max(...hs) - Math.min(...hs) > 2) add('R30', `etiket yükseklikleri farklı: ${[...new Set(hs)].join(', ')}`); }
+  // R31 Compare hizası: head to head satırları eşit, değerler sütun hizasında; tabloda başlık = hücre sütunu, hücreler aynı boyda, değer kesilmez
+  { const two = document.querySelector('#cmp.on .cp2');
+    if (two) { const rs = [...two.querySelectorAll('.cpr')].filter(vis), hs = rs.map(r => Math.round(r.getBoundingClientRect().height));
+      if (Math.max(...hs) - Math.min(...hs) > 1) add('R31', `head to head satırları eşit değil: ${[...new Set(hs)].join(', ')}`);
+      const col = (q, side) => rs.map(r => { const e = r.querySelector(q); const g = document.createRange(); g.selectNodeContents(e); const b = g.getBoundingClientRect(); return side === 'l' ? b.left : side === 'r' ? b.right : (b.left + b.right) / 2; });
+      [['.cpv:not(.r)', 'l'], ['.cpv.r', 'r'], ['.cpk', 'c']].forEach(([q, sd]) => { const xs = col(q, sd); if (Math.max(...xs) - Math.min(...xs) > 1.5) add('R31', `${q} sütunu hizasız (${Math.round(Math.min(...xs))}–${Math.round(Math.max(...xs))})`); });
+      const sides = [...two.querySelectorAll('.cps')].map(e => e.getBoundingClientRect()); if (sides.length === 2 && sides[0].right > sides[1].left + 1) add('R31', 'iki oyuncu başlığı çakışıyor'); }
+    const t = document.querySelector('#cmp.on .cpt');
+    if (t) { const ths = [...t.querySelectorAll('thead th.cpc:not(.cpa)')], rows = [...t.querySelectorAll('tbody tr.cpcat')];
+      ths.forEach((th, i) => { const hb = th.querySelector('.cphd').getBoundingClientRect(), hx = (hb.left + hb.right) / 2;
+        const cs = rows.map(r => r.querySelectorAll('td')[i + 1].querySelector('.cpcl').getBoundingClientRect());
+        if (cs.some(c => Math.abs((c.left + c.right) / 2 - hx) > 1.5)) add('R31', `${i + 1}. oyuncu sütunu başlığıyla hizasız`);
+        const ws = cs.map(c => Math.round(c.width)), hh = cs.map(c => Math.round(c.height)); if (Math.max(...ws) - Math.min(...ws) > 1 || Math.max(...hh) - Math.min(...hh) > 1) add('R31', `${i + 1}. sütunda hücreler farklı boyda`); });
+      const cw = ths.map(th => Math.round(th.getBoundingClientRect().width)); if (cw.length && Math.max(...cw) - Math.min(...cw) > 2) add('R31', `oyuncu sütunları eşit değil: ${cw.join(', ')}`);
+      const rh = rows.map(r => Math.round(r.getBoundingClientRect().height)); if (rh.length && Math.max(...rh) - Math.min(...rh) > 1) add('R31', `kategori satırları eşit değil: ${[...new Set(rh)].join(', ')}`); }
+    document.querySelectorAll('#cmp.on .cpcl, #cmp.on .cpv, #cmp.on .cpk, #cmp.on .cprk b, #cmp.on .cpo, #cmp.on .cptop b, #cpk.on .cpkk, #cpk.on .cpkc button').forEach(e => { if (vis(e) && e.scrollWidth > e.clientWidth + 1) add('R31', `${name(e)} kesiliyor`); });
+    if (document.querySelector('#cmp.on') && document.documentElement.scrollWidth > W + 1) add('R31', 'Compare yatay taşıyor'); }
+  // R32 seçici: satırlar eşit, arama kutusu tam boy, filtreler pencerenin içinde
+  { const k = document.querySelector('#cpk.on .cpkb');
+    if (k) { const b = k.getBoundingClientRect(), hs = [...k.querySelectorAll('.cpkr')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
+      if (hs.length && Math.max(...hs) - Math.min(...hs) > 1) add('R32', `seçici satırları eşit değil: ${[...new Set(hs)].join(', ')}`);
+      const q = k.querySelector('.cpkq').getBoundingClientRect(); if (q.height < 36) add('R32', `arama kutusu basık (${Math.round(q.height)} px)`);
+      const c = k.querySelector('.cpkc').getBoundingClientRect(); if (c.right > b.right + 1 || c.height < 24) add('R32', 'filtreler sığmıyor'); } }
+  // R33 tablolar kartlarını doldurur: görünen son sütun tablonun sağ kenarına kadar gelir (sağda boş üçte bir kalmaz)
+  document.querySelectorAll('#out table, #help table, #tpage.on table, #cmp.on table').forEach(t => { if (!vis(t)) return; const tb = t.getBoundingClientRect(); if (tb.width < 200) return;
+    const row = [...t.querySelectorAll('tbody tr')].find(r => vis(r) && r.cells.length > 2); if (!row) return;
+    const right = Math.max(...[...row.cells].filter(vis).map(c => c.getBoundingClientRect().right));
+    if (tb.right - right > 24) add('R33', `${name(t)}: sağda ${Math.round(tb.right - right)} px boş`); });
+  // R34 bir oyuncu satırında küçük alt satır tek: aynı bilgi iki kez yazılmaz
+  document.querySelectorAll('#out td.pn small').forEach(sm => { if (!vis(sm)) return; const parts = [...sm.children].filter(vis).map(e => e.textContent.trim()).filter(Boolean);
+    if (parts.length > 1 && parts.some((x, i) => parts.slice(i + 1).some(y => y.includes(x.replace(/^· /, '').split(' · ')[0])))) add('R34', `alt satır tekrar ediyor: "${sm.textContent.trim().slice(0, 40)}"`); });
   // R25 geniş ekranda oyuncu adı yer varken kısaltılmaz (tam ad sığıyorsa tam ad yazar)
   if (W >= 1080) { const cv = document.createElement('canvas').getContext('2d'); let n = 0;
     document.querySelectorAll('[data-full]').forEach(e => { if (n > 2 || !vis(e) || e.textContent === e.dataset.full) return; const box = e.tagName === 'B' ? e : e.parentElement, cs = getComputedStyle(e);
@@ -161,7 +193,7 @@ def build(src_root, dest):
 def serve(path):
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
-    srv = socketserver.TCPServer(("127.0.0.1", 0), functools.partial(Q, directory=path))
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=path)); srv.daemon_threads = True   # threads: one stuck connection must not freeze every later page
     t = threading.Thread(target=srv.serve_forever, daemon=True); t.start()
     try: yield f"http://127.0.0.1:{srv.server_address[1]}/"
     finally: srv.shutdown(); srv.server_close()
@@ -190,6 +222,9 @@ def open_view(p, url, view, phone):
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
     if view == "pl_day": tap('[data-ptd="1"]')   # a night open (Season | ‹ date ›)
     if view == "pl_card": tap('#out tr[data-pc]')
+    if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
+        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .pcmp'); p.wait_for_timeout(400)
+        if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
     if view == "tpage":   # the team with the longest waiver list, list opened (Show all): the window must not grow (R23, R27)
         p.wait_for_timeout(300); p.evaluate("() => { const r = [...document.querySelectorAll('#out tr[data-tm]')].find(x => /House|THNC/.test(x.dataset.tm)) || document.querySelector('#out tr[data-tm]'); r.click(); }")
         p.wait_for_timeout(400); p.evaluate("() => { const b = document.querySelector('#tpage .tpmore'); if (b) b.click(); }")
@@ -222,7 +257,7 @@ def shoot(url, tag, devices, views, themes):
                         again = p.evaluate("() => [...document.querySelectorAll('#out > *')].filter(e => e.getBoundingClientRect().height).map(e => Math.round(e.getBoundingClientRect().height))")
                         if again != m["cards"] and v == "haram": m["bad"].append(["R7", f"kart boyları {m['cards']} → {again}"])
                         open_view(p, url, v, phone)
-                    p.screenshot(path=os.path.join(OUT, tag, key + ".png"))
+                    p.screenshot(path=os.path.join(OUT, tag, key + ".png"), timeout=20000)
                     m["errs"] = errs[:]; errs.clear(); res[key] = m
                 ctx.close()
         br.close()

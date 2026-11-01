@@ -3974,6 +3974,77 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 .nbt tr.nbp td{text-align:left;height:auto;padding:8px 14px 10px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
 .nbt tr.nbp span{color:var(--ink);display:inline-block;margin:0 12px 4px 0;font:700 12.5px Inter,sans-serif;cursor:pointer} .nbt tr.nbp span i{font-style:normal;font-weight:600;color:var(--muted);font-size:11.5px} .nbt tr.nbp span.me{color:var(--acc)} .nbt tr.nbp em{font:600 12px Inter,sans-serif;color:var(--muted)}
 .nbnote{font:600 11.5px Inter,sans-serif;color:var(--muted);text-align:center;padding:10px 16px 4px}
+/* ===== Compare (S22, F1: two players) ===== */
+/* ===== Compare (S22) ===== */
+.pcmp{display:inline-flex;align-items:center;margin-left:12px;border:0;border-radius:7px;padding:4px 8px;font:700 10.5px Inter,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;align-self:center;white-space:nowrap}
+.pcmp:hover{background:rgba(255,255,255,.28)}
+#cmp{display:none;position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(6px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}
+#cmp.on{display:block} body.cpon{overflow:hidden}
+.cpg{max-width:640px;margin:0 auto;padding:0 10px}
+.cptop{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
+.cptop>b{font:700 20px Oswald,sans-serif;color:var(--ink);letter-spacing:.01em}
+.cpbk{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--ink);font:700 15px Inter,sans-serif;padding:8px 6px 8px 0;cursor:pointer} .cpbk svg{width:22px;height:22px}
+.cpx{display:none;margin-left:auto;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);cursor:pointer;place-items:center} .cpx svg{width:17px;height:17px}
+/* head to head (phone, 2 players) */
+.cp2{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(20,22,28,.08);overflow:hidden;padding-bottom:6px}
+.cph{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;padding:14px 14px 6px}
+.cps{display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer} .cps.r{flex-direction:row-reverse;text-align:right}
+.cps>div{min-width:0;display:flex;flex-direction:column;gap:2px} .cps.r>div{align-items:flex-end}
+.cps b{font:700 14.5px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cps small,.cphd small{font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+.cps .plph,.cphd .plph{position:static !important;transform:none !important;width:40px !important;height:40px !important;flex:none}
+.cpvs{font:600 12px Oswald,sans-serif;color:var(--muted);text-align:center;text-transform:uppercase}
+.cpo{display:inline-block;font:800 8.5px Inter,sans-serif;font-style:normal;letter-spacing:.05em;padding:2px 5px;border-radius:4px;color:#fff;background:var(--tc);margin-top:2px;align-self:flex-start;white-space:nowrap}
+.cps.r .cpo{align-self:flex-end} .cpo.fa{background:var(--muted)}
+.cprk{display:flex;justify-content:space-between;align-items:baseline;padding:2px 16px 10px} .cprk b{font:600 24px Oswald,sans-serif;color:var(--ink)} .cprk span{font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.cpsw{display:flex !important;width:max-content;margin:0 auto 8px}
+.cprs{border-top:1px solid var(--line)}
+.cpr{display:grid;grid-template-columns:54px minmax(0,1fr) 40px minmax(0,1fr) 54px;align-items:center;height:40px;padding:0 14px}
+.cpr:nth-child(even){background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.cpv{font:500 18px Oswald,sans-serif;color:var(--muted);text-align:left;white-space:nowrap} .cpv.r{text-align:right} .cpv.w{font-weight:700;color:var(--g)}
+.cpk{font:800 9.5px Inter,sans-serif;letter-spacing:.05em;color:var(--muted);text-align:center;text-transform:uppercase}
+.cpb{display:flex;justify-content:flex-end;padding:0 5px} .cpb.r{justify-content:flex-start}
+.cpb i{display:block;height:10px;border-radius:5px 0 0 5px;opacity:.38} .cpb.r i{border-radius:0 5px 5px 0}
+.cpb i.up{background:var(--g)} .cpb i.dn{background:var(--m)} .cpb i.w{opacity:.95}
+.cpsum{padding:10px 16px 6px;font:600 12.5px Inter,sans-serif;color:var(--ink);text-align:center} .cpsum em{font-style:normal;color:var(--g);font-weight:800}
+.cpact{display:flex;justify-content:center;padding:4px 0 8px}
+.cpadd{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);background:none;color:var(--muted);border-radius:10px;padding:8px 14px;font:700 12px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cpadd span{font:600 18px/1 Inter,sans-serif}
+@media (min-width:700px){ .cpg{max-width:680px;padding:0 18px} .cpr{height:44px} .cpv{font-size:20px} }
+/* wide: a centred popup */
+@media (min-width:1080px){
+  #cmp{background:rgba(5,8,14,.45);padding:5vh 24px !important}
+  :root[data-theme="dark"] #cmp{background:rgba(0,0,0,.74)}
+  #cmp>.cpg{max-width:680px;background:var(--bg);border-radius:20px;padding:12px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  :root[data-theme="dark"] #cmp>.cpg{background:color-mix(in srgb,var(--bg) 85%,#fff);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 80px rgba(0,0,0,.7)}
+  .cpbk{display:none} .cpx{display:grid} .cptop{padding:4px 2px 10px} }
+.cpact{gap:8px;flex-wrap:wrap} .cpmn{padding-top:0 !important} .cpmn span{font:600 12px Inter,sans-serif !important;color:var(--muted)}
+.cpmn span:first-child,.cpmn span:last-child{color:var(--ink) !important;font:600 15px Oswald,sans-serif !important}
+/* picker */
+#cpk{display:none;position:fixed;inset:0;z-index:95;background:rgba(5,8,14,.45);align-items:flex-end;justify-content:center}
+#cpk.on{display:flex}
+.cpkb{background:var(--card);width:100%;max-width:640px;max-height:88dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:12px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.cpkt{display:flex;align-items:center;gap:10px;padding:2px 16px 10px} .cpkt b{font:800 15px Inter,sans-serif;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cpkt .cpx{display:grid;flex:none}
+.cpkq{flex:none;margin:0 16px 10px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 12px;font:500 14px Inter,sans-serif;outline:none}
+.cpkc{flex:none;display:flex !important;gap:0;margin:0 16px 8px;width:max-content;max-width:calc(100% - 32px);overflow-x:auto}
+.cpkl{overflow-y:auto;flex:1 1 auto;border-top:1px solid var(--line);overscroll-behavior:contain}
+.cpkr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;height:54px;padding:0 16px;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.cpkr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.cpkr .plph{position:static !important;transform:none !important;width:32px !important;height:32px !important}
+.cpkn{min-width:0;display:flex;flex-direction:column;gap:2px} .cpkn b{font:700 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cpkn small{font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpkk{font:600 15px Oswald,sans-serif;color:var(--muted)}
+.cpke{padding:24px;text-align:center;color:var(--muted);font:500 13px Inter,sans-serif}
+@media (min-width:700px){ #cpk{align-items:center} .cpkb{border-radius:18px;max-height:80vh;max-width:560px} }
+:root[data-theme="dark"] .cpkb{background:color-mix(in srgb,var(--card) 88%,#fff)}
+/* player card, iPad portrait: the made / attempted columns exist (CWX) so they must show — no empty right third (S10, R33) */
+@media (min-width:700px){ #help .pct2 .wx{display:table-cell !important} }
+/* Players, iPad portrait: one small line only (the phone line), not two run together (S11) */
+@media (min-width:700px) and (max-width:1079px){ html body #out .lgt.pl2 td.pn small .nbo,html body #out .lgt.pl2 td.pn small .abm,html body #out .lgt.pl2 td.pn small .gpm{display:none !important} }
+/* Moves: my own moves — a thin accent ring round my team disc, nothing more (S5) */
+.mv5 .mlr.mine .mla{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--acc)}
+/* dark theme: the rank sliders' track keeps its middle visible (grey on dark is lighter) (S6) */
+:root[data-theme="dark"] .tpsl i{background:linear-gradient(to bottom,color-mix(in srgb,var(--g) 45%,var(--card)),color-mix(in srgb,#fff 26%,var(--card)) 50%,color-mix(in srgb,var(--m) 45%,var(--card)))}
+:root[data-theme="dark"] .tpsl i em{box-shadow:0 0 0 3px var(--card),0 0 0 4px rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
@@ -4947,7 +5018,7 @@ function pcard(name){
   // K14: team games he missed (on his current NBA team, from his first game of the season on) show as dashed rows
   const g0 = G.length ? G[0].date : (W[0] || {}).start || '';
   const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && d < today && plays(d) && !G.some(g => g.date === d)).map(d => { const x = plays(d); return {date: d, opp: x[x[0] === nba ? 1 : 0], dnp: 1}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
-  const rank = `<div class="prk"><b>${R ? '#' + (ri + 1) : '–'}</b><span>Rank<br>per game</span></div>`;
+  const rank = `<div class="prk"><b>${R ? '#' + (ri + 1) : '–'}</b><span>Rank<br>per game</span><button class="pcmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄ Compare</button></div>`;
   const kpi = `<div class="pck"><span><small>Rank · per game</small><b>${R ? '#' + (ri + 1) : '–'}</b><em>${R ? 'of ' + pool.length : 'not ranked'}</em></span>
     <span><small>Games</small><b>${t.gp}</b><em>this season</em></span><span><small>Minutes</small><b>${mins ? mins.toFixed(1) : '–'}</b><em>per game</em></span></div>`;
   // categories as tiles: per-game value + a plain-word grade from the z-score (vs the top 168 NBA players)
@@ -5138,6 +5209,8 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
 }
 let SKIPPOP = false;   // the card closed by its own × / outside tap: its history entry is popped, nothing else closes
 window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP) { SKIPPOP = false; return; }
+  if ($('#cpk') && $('#cpk').classList.contains('on')) { closePick(); return; }      // back: the picker first, then Compare (S22)
+  if ($('#cmp') && $('#cmp').classList.contains('on')) { closeCmp(); return; }
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
   const t = (history.state || {}).tabh || FIRSTTAB; if (t && t !== tab) { tab = t; st.set('tab', tab); render(); scrollTo(0, 0); } });   // Android back: previous tab, then out of the app
@@ -5147,6 +5220,96 @@ let SHPOP = false;
 new MutationObserver(() => { const on = $('#sheet').classList.contains('on'), st = history.state || {};
   if (on && !st.sh) history.pushState({...st, sh: 1, tp: 0}, '');
   else if (!on && st.sh) { if (SHPOP) SHPOP = false; else { SKIPPOP = true; history.back(); } } else SHPOP = false; }).observe($('#sheet'), {attributes: true, attributeFilter: ['class']});
+// ---- Compare (S22, F1): two players head to head (Serhat 1 Nov: only 2 for now). Opened from the player card (⇄ Compare) → the "Compare … with" picker ----
+let CMP = [], cpPer = (() => { try { return st.get('cpp') || 'season'; } catch (e) { return 'season'; } })(), cpPick = {f: 'pos', q: '', slot: 1};
+function cpData(){
+  const LP = LASTP(); let pool;
+  if (cpPer === 'l14') { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), -14), info = new Map(playerPool(LP, true).map(r => [r.name, r])); pool = [];
+    Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] >= lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
+      const i = info.get(name); if (t.gp > 0) pool.push({name, owner: i ? i.owner : '', nba: i ? i.nba : '', t}); }); }
+  else pool = playerPool(LP, true);
+  zScores(pool, LP, true); [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);
+  return new Map(pool.map(r => [r.name, r])); }
+const cpOwner = n => { let o = ''; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => { if (p.name === n) o = t; })); return o; };
+const cpNba = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || '';
+const cpPos = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
+const cpVal = (r, k) => !r || !r.t.gp ? '–' : k === 'fg' ? pct(r.t.fgm, r.t.fga, 2) : k === 'ft' ? pct(r.t.ftm, r.t.fta, 2) : (r.t[k] / r.t.gp).toFixed(1);
+const cpChip = n => { const o = cpOwner(n); return o ? `<i class="cpo" style="--tc:${TCOL(o)}">${esc((D.abbr || {})[o] || SN(o))}</i>` : '<i class="cpo fa">FA</i>'; };
+function cpHTML(){
+  const M = cpData(), [a, b] = CMP.map(n => ({n, r: M.get(n)}));
+  const per = `<div class="cpsw mini psm">${[['season', 'Season'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-cpp="${k}" aria-pressed="${cpPer === k}">${l}</button>`).join('')}</div>`;
+  const sub = p => `${esc(cpPos(p.n) || '')}${cpNba(p.n) ? ' · ' + esc(cpNba(p.n)) : ''} · ${p.r ? p.r.t.gp : 0} GP`;
+  const rk = p => p.r ? '#' + p.r.rk : '–';
+  const side = (p, r) => `<div class="cps${r ? ' r' : ''}" data-pc="${esc(p.n)}">${PLPH(p.n)}<div><b>${NMS(p.n)}</b><small>${sub(p)}</small>${cpChip(p.n)}</div></div>`;
+  const za = c => a.r ? a.r.z[c] : -9, zb = c => b.r ? b.r.z[c] : -9, bw = z => Math.max(4, Math.min(100, Math.abs(z) / 2.2 * 100));
+  const bar = (z, w, r) => `<span class="cpb${r ? ' r' : ''}"><i class="${z > 0 ? 'up' : 'dn'}${w ? ' w' : ''}" style="width:${z > -9 ? bw(z) : 0}%"></i></span>`;
+  const rows = D.cats.map(c => { const x = za(c.key), y = zb(c.key), wa = x > y + 1e-9, wb = y > x + 1e-9;
+    return `<div class="cpr"><b class="cpv${wa ? ' w' : ''}">${cpVal(a.r, c.key)}</b>${bar(x, wa, 0)}<span class="cpk">${c.short}</span>${bar(y, wb, 1)}<b class="cpv r${wb ? ' w' : ''}">${cpVal(b.r, c.key)}</b></div>`; }).join('');
+  const won = (p, q) => D.cats.filter(c => (p.r ? p.r.z[c.key] : -9) > (q.r ? q.r.z[c.key] : -9) + 1e-9).map(c => c.short);
+  const wa = won(a, b), wb = won(b, a), ln = p => esc(PLFULL(p.n).split(' ').slice(-1)[0]);
+  const [f, s, wf, ws] = wa.length >= wb.length ? [a, b, wa, wb] : [b, a, wb, wa];
+  const sum = wf.length === ws.length ? `Even: <em>${wf.length}</em> categories each` : `${ln(f)} wins <em>${wf.length}</em> (${wf.join(', ')}) · ${ln(s)} <em>${ws.length}</em>${ws.length ? ` (${ws.join(', ')})` : ''}`;
+  const mins = p => p.r && p.r.t.gp ? Math.round(p.r.t.min / p.r.t.gp) + ' min' : '–';
+  return `<div class="cpg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="cp2"><div class="cph">${side(a, 0)}<span class="cpvs">vs</span>${side(b, 1)}</div>
+    <div class="cprk"><b>${rk(a)}</b><span>rank per game</span><b>${rk(b)}</b></div>
+    <div class="cprk cpmn"><span>${mins(a)}</span><span>minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
+    <div class="cpsum">${sum}</div>
+    <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`;
+}
+function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; el.innerHTML = cpHTML(); cpBind(el); }
+function cpBind(el){
+  el.querySelector('.cpbk').onclick = el.querySelector('.cpx').onclick = () => history.back();
+  el.onclick = e => { if (e.target === el) history.back(); };
+  el.querySelectorAll('[data-cpp]').forEach(b => b.onclick = e => { e.stopPropagation(); cpPer = b.dataset.cpp; st.set('cpp', cpPer); cpPaint(); });
+  el.querySelectorAll('[data-cpch]').forEach(b => b.onclick = e => { e.stopPropagation(); openPick(null, +b.dataset.cpch); });
+  el.querySelectorAll('[data-pc]').forEach(x => x.onclick = e => { e.stopPropagation(); openCard(x.dataset.pc); });
+}
+function openCmp(names){
+  CMP = [...new Set(names)].slice(0, 2); if (CMP.length < 2) return openPick(CMP[0]);
+  let el = $('#cmp'); if (!el) { el = document.createElement('div'); el.id = 'cmp'; document.body.appendChild(el); }
+  const pk = $('#cpk'); if (pk) pk.classList.remove('on');
+  const sh = $('#sheet'), hs = history.state || {};
+  if (hs.cp || hs.sh || hs.pk) history.replaceState({cp: 1}, ''); else history.pushState({cp: 1}, '');   // from the card / picker: Compare takes its history entry
+  if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');
+  el.classList.add('on'); document.body.classList.add('cpon'); el.scrollTop = 0; cpPaint(); }
+function closeCmp(){ const el = $('#cmp'); if (el) el.classList.remove('on'); document.body.classList.remove('cpon'); }
+// the "Compare … with" picker: search + suggestions (same position free agents, free agents, my team, everyone)
+function pickList(){
+  const M = cpData(), base = CMP[cpPick.slot ? 0 : 1] || CMP[0], me = sel.value, el0 = base ? cpPos(base) : '', has = n => CMP.includes(n);
+  const posOK = n => !el0 || el0.split(/[\/,]/).some(p => cpPos(n).includes(p.trim()));
+  const q = cpPick.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  let L = [...M.values()].filter(r => !has(r.name));
+  if (q) L = L.filter(r => r.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q));
+  else if (cpPick.f === 'pos') L = L.filter(r => !r.owner && posOK(r.name));
+  else if (cpPick.f === 'fa') L = L.filter(r => !r.owner);
+  else if (cpPick.f === 'mine') L = L.filter(r => r.owner === me);
+  return L.sort((a, b) => a.rk - b.rk).slice(0, 40); }
+function pickHTML(){
+  const base = CMP[cpPick.slot ? 0 : 1] || CMP[0], L = pickList();
+  const chips = [['pos', 'Same position'], ['fa', 'Free agents'], ['mine', 'My team'], ['all', 'Everyone']];
+  const rows = L.map(r => `<button class="cpkr" data-cpk="${esc(r.name)}">${PLPH(r.name)}<span class="cpkn"><b>${esc(PLFULL(r.name))}</b><small>${esc(cpPos(r.name))}${r.nba ? ' · ' + esc(r.nba) : ''} · ${r.owner ? esc(SN(r.owner)) : 'FA'} · ${r.t.gp} GP</small></span><span class="cpkk">#${r.rk}</span></button>`).join('') || '<div class="cpke">No players</div>';
+  return `<div class="cpkb"><div class="cpkt"><b>${base ? `Compare ${esc(PLFULL(base))} with…` : 'Compare'}</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <input class="cpkq" type="search" placeholder="Search any player" value="${esc(cpPick.q)}" autocomplete="off">
+    <div class="cpkc mini psm">${chips.map(([k, l]) => `<button data-cpf="${k}" aria-pressed="${!cpPick.q && cpPick.f === k}">${l}</button>`).join('')}</div><div class="cpkl">${rows}</div></div>`; }
+function openPick(base, slot){      // base: from the card (a new pair); slot: from Compare, which side to change
+  if (base) { CMP = [base]; slot = 1; }
+  let el = $('#cpk'); if (!el) { el = document.createElement('div'); el.id = 'cpk'; document.body.appendChild(el); }
+  cpPick = {f: 'pos', q: '', slot: slot == null ? 1 : slot};
+  const sh = $('#sheet'), hs = history.state || {};
+  if (hs.sh) history.replaceState({pk: 1}, ''); else history.pushState({...hs, pk: 1, sh: 0}, '');
+  if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');
+  el.classList.add('on'); pickPaint(); }
+function pickPaint(keep){
+  const el = $('#cpk'); if (!el) return; const q0 = el.querySelector('.cpkq'), caret = q0 && document.activeElement === q0 ? q0.selectionStart : null;
+  el.innerHTML = pickHTML();
+  el.querySelector('.cpx').onclick = () => history.back();
+  el.onclick = e => { if (e.target === el) history.back(); };
+  const q = el.querySelector('.cpkq'); q.oninput = () => { cpPick.q = q.value; pickPaint(true); };
+  if (keep || caret != null) { q.focus(); try { q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} }
+  el.querySelectorAll('[data-cpf]').forEach(b => b.onclick = () => { cpPick.f = b.dataset.cpf; cpPick.q = ''; pickPaint(); });
+  el.querySelectorAll('[data-cpk]').forEach(b => b.onclick = () => { const n = b.dataset.cpk, P = [...CMP]; P[cpPick.slot] = n; if (P.length < 2) P.push(n); openCmp(P.filter(Boolean)); }); }
+function closePick(){ const el = $('#cpk'); if (el) el.classList.remove('on'); }
 /* F8: the card remembers the list it was opened from (its order on screen: sort / filter / search) → swipe / ‹ › / arrow keys walk it */
 let CLIST = [], CNAME = '';
 function cardList(el){ const box = el && (el.closest('table') || el.closest('.tpr') || el.closest('#tpage') || $('#out')); if (!box) return [];
@@ -5157,6 +5320,7 @@ function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.inclu
   requestAnimationFrame(() => { const nb = $('#help .pch > b'), w = name.split(' ');   // a name too long for the band: first name as an initial ("L. MARKKANEN"), never cut
     if (nb && w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); });
   $('#help').querySelectorAll('[data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });   // owner chip → team page
+  const cb = $('#help [data-cmp]'); if (cb) cb.onclick = e => { e.stopPropagation(); openPick(cb.dataset.cmp); };   // ⇄ Compare → the picker (S22)
   const gb = $('#help [data-glm]'); if (gb) gb.onclick = () => { gb.closest('.pcd').classList.add('glall'); gb.remove(); }; $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function muSwitch(){ return `<div class="mus2"><button data-mut="mu" aria-pressed="${muTab === 'mu'}">Matchups</button><button data-mut="games" aria-pressed="${muTab === 'games'}">Tonight’s games</button></div>`; }
 
@@ -5507,7 +5671,7 @@ function movesView(me){
     const pr = a ? `<span class="mlp${a.faab ? '' : ' z'}">${a.faab != null ? '$' + a.faab : '–'}</span>` : '<span class="mlp"></span>';
     const ob = B ? `<div class="mlo mlo2" data-mvx role="button" aria-label="Show the other bids"><span class="mlol">Bids</span>${B.map(x => `<span class="mlc" style="--tc:${TCOL(x.team)}" title="${esc(SN(x.team))} bid $${x.faab}"><i>${esc(AB2(x.team))}</i><b>$${x.faab}</b></span>`).join('')}<span class="mlcn">${B.length} other bid${B.length > 1 ? 's' : ''}</span></div>` : '';   // losing bids: closed = overlapping team discs + "N other bids"; a tap opens them into team-colour chips with the bid (S5)
     const il = g.ms.find(m => m.type === 'il_off' || m.type === 'il_on'), lnIL = il ? `<div class="mll ${il.type === 'il_off' ? 'act' : 'ilo'}"><i>${il.type === 'il_off' ? 'ACT' : 'IL'}</i><b data-pc="${esc(il.player)}">${esc(il.player)}</b><small>${il.type === 'il_off' ? 'back from IL' : 'to IL'}</small></div>` : '';
-    return `${head}<div class="mlr">${disc(g.team, 'mla', g.team)}<div class="mlb"><div class="mlt" data-tm="${esc(g.team)}">${esc(SN(g.team))}</div>${ln(a, 'in')}${ln(d, 'out')}${lnIL}${ob}</div>${il ? '<span class="mlp"></span>' : pr}</div>`; }).join('');
+    return `${head}<div class="mlr${g.team === me ? ' mine' : ''}">${disc(g.team, 'mla', g.team)}<div class="mlb"><div class="mlt" data-tm="${esc(g.team)}">${esc(SN(g.team))}</div>${ln(a, 'in')}${ln(d, 'out')}${lnIL}${ob}</div>${il ? '<span class="mlp"></span>' : pr}</div>`; }).join('');
   return `<div class="card lg mvs mv5"><div class="chd2">${SEGH}</div><div class="mlw">${ledger}</div></div>`;
 }
 function catRanks(){
