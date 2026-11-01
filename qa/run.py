@@ -148,7 +148,7 @@ PROBE = r"""
     const right = Math.max(...[...row.cells].filter(vis).map(c => c.getBoundingClientRect().right));
     if (tb.right - right > 24) add('R33', `${name(t)}: sağda ${Math.round(tb.right - right)} px boş`); });
   // R34 bir oyuncu satırında küçük alt satır tek: aynı bilgi iki kez yazılmaz
-  document.querySelectorAll('#out td.pn small').forEach(sm => { if (!vis(sm)) return; const parts = [...sm.children].filter(vis).map(e => e.textContent.trim()).filter(Boolean);
+  document.querySelectorAll('#out td.pn small').forEach(sm => { if (!vis(sm)) return; const parts = [...sm.children].filter(e => vis(e) && !e.matches('.ijs, .itag, .pli')).map(e => e.textContent.trim()).filter(x => x.replace(/^· /, '').length >= 3);   // injury tags ("O") are not repeated info
     if (parts.length > 1 && parts.some((x, i) => parts.slice(i + 1).some(y => y.includes(x.replace(/^· /, '').split(' · ')[0])))) add('R34', `alt satır tekrar ediyor: "${sm.textContent.trim().slice(0, 40)}"`); });
   // R25 geniş ekranda oyuncu adı yer varken kısaltılmaz (tam ad sığıyorsa tam ad yazar)
   if (W >= 1080) { const cv = document.createElement('canvas').getContext('2d'); let n = 0;
