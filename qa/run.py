@@ -150,6 +150,10 @@ PROBE = r"""
   // R34 bir oyuncu satırında küçük alt satır tek: aynı bilgi iki kez yazılmaz
   document.querySelectorAll('#out td.pn small').forEach(sm => { if (!vis(sm)) return; const parts = [...sm.children].filter(e => vis(e) && !e.matches('.ijs, .itag, .pli')).map(e => e.textContent.trim()).filter(x => x.replace(/^· /, '').length >= 3);   // injury tags ("O") are not repeated info
     if (parts.length > 1 && parts.some((x, i) => parts.slice(i + 1).some(y => y.includes(x.replace(/^· /, '').split(' · ')[0])))) add('R34', `alt satır tekrar ediyor: "${sm.textContent.trim().slice(0, 40)}"`); });
+  // R36 oyuncu fotoğrafı kendi çerçevesinden taşmaz (listeler, kart, Compare, seçici)
+  document.querySelectorAll('.plph img, .pph img').forEach(im => { if (!vis(im)) return; const f = im.parentElement.getBoundingClientRect(), r = im.getBoundingClientRect();
+    const cut = getComputedStyle(im.parentElement).overflow !== 'visible';
+    if (!cut && (r.width > f.width + 2 || r.height > f.height + 2)) add('R36', `${name(im.parentElement)} fotoğrafı taşıyor (${Math.round(r.width)}×${Math.round(r.height)} > ${Math.round(f.width)}×${Math.round(f.height)})`); });
   // R25 geniş ekranda oyuncu adı yer varken kısaltılmaz (tam ad sığıyorsa tam ad yazar)
   if (W >= 1080) { const cv = document.createElement('canvas').getContext('2d'); let n = 0;
     document.querySelectorAll('[data-full]').forEach(e => { if (n > 2 || !vis(e) || e.textContent === e.dataset.full) return; const box = e.tagName === 'B' ? e : e.parentElement, cs = getComputedStyle(e);
@@ -231,6 +235,16 @@ def open_view(p, url, view, phone):
     p.wait_for_timeout(450)
 
 
+def _headshot():
+    """A 240×175 PNG like ESPN's headshots (grey figure on transparent), made once."""
+    import io
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (240, 175), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse((85, 20, 155, 95), fill=(150, 120, 100, 255)); d.rectangle((45, 100, 195, 175), fill=(200, 40, 60, 255))
+    b = io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+HEADSHOT = _headshot()
+
+
 def shoot(url, tag, devices, views, themes):
     from playwright.sync_api import sync_playwright
     res = {}
@@ -241,6 +255,7 @@ def shoot(url, tag, devices, views, themes):
             for theme in themes:
                 ctx = br.new_context(viewport={"width": W, "height": H}, is_mobile=phone, has_touch=phone, color_scheme=theme, reduced_motion="reduce")   # no animation: screenshots stay stable (R0)
                 ctx.route(lambda u: "espn" in u, lambda r: r.abort())   # any ESPN host (scores, headshots): offline and fast
+                ctx.route("**/a.espncdn.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=HEADSHOT))   # ESPN photos can't load here: a stand-in of the same size, so layouts with photos are tested too (Serhat: the Compare picker's photos were huge)
                 p = ctx.new_page(); errs = []
                 p.on("pageerror", lambda e: errs.append(str(e)))
                 p.set_default_timeout(6000)

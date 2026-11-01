@@ -4045,6 +4045,11 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 /* dark theme: the rank sliders' track keeps its middle visible (grey on dark is lighter) (S6) */
 :root[data-theme="dark"] .tpsl i{background:linear-gradient(to bottom,color-mix(in srgb,var(--g) 45%,var(--card)),color-mix(in srgb,#fff 26%,var(--card)) 50%,color-mix(in srgb,var(--m) 45%,var(--card)))}
 :root[data-theme="dark"] .tpsl i em{box-shadow:0 0 0 3px var(--card),0 0 0 4px rgba(255,255,255,.35)}
+/* Compare / picker photos: the same round frame as Players (the frame rules were only for the Players table → full-size photos, Serhat 1 Nov) */
+.cps .plph,.cphd .plph,.cpkr .plph{display:block;position:relative !important;border-radius:50%;overflow:hidden;background:var(--soft)}
+.cps .plph svg,.cps .plph img,.cpkr .plph svg,.cpkr .plph img{position:absolute;inset:0;width:100%;height:100%}
+.cps .plph svg,.cpkr .plph svg{fill:color-mix(in srgb,var(--muted) 35%,transparent)}
+.cps .plph img,.cpkr .plph img{object-fit:cover;object-position:center top;transform:scale(1.25) translateY(8%)} .cps .plph.ok svg,.cpkr .plph.ok svg{display:none}
 </style>
 </head>
 <body>
