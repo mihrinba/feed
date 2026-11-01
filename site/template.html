@@ -4075,6 +4075,20 @@ html body .pct2.p2l tr.gnx .pgx{color:var(--acc) !important;font-weight:600 !imp
 .pcd .pst em{font:600 17px Oswald,sans-serif;font-style:normal;text-align:right;white-space:nowrap} .pcd .pst em small{font:600 10.5px Inter,sans-serif;color:var(--muted);margin-left:4px}
 .pcd .pown .pq{font:600 12.5px Inter,sans-serif;color:var(--muted);padding:6px 0 2px}
 @media (min-width:700px){ .pcd .pown{padding:0 20px 6px} }
+/* Game log (Serhat chose "2"): date block left (big day, month), opponent + W/L + score on top, numbers under the heads; season rows: the season and GP in the same block */
+html body .pct2.p2l col.kd{width:13%} html body .pct2.p2l col.k3{width:8%} html body .pct2.p2l col.kf{width:10.5%} html body .pct2.p2l col.kn{width:8.3%}
+@media (min-width:700px){ html body .pct2.p2l col.kd{width:9%} html body .pct2.p2l col.k3{width:6.5%} html body .pct2.p2l col.kf{width:7.5%} html body .pct2.p2l col.kx{width:5.5%} html body .pct2.p2l col.kn{width:6.8%} }
+html body .pct2.p2l td.pdb{text-align:center !important;vertical-align:middle;line-height:1;padding:8px 0 !important;height:auto !important;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent) !important}
+html body .pct2.p2l td.pdb b{display:block;font:600 21px Oswald,sans-serif;color:var(--ink)} html body .pct2.p2l td.pdb small{display:block;font:800 9px Inter,sans-serif;letter-spacing:.07em;color:var(--muted);margin-top:3px}
+html body .pct2.p2l td.pds b{font-size:15px} html body .pct2.p2l tr.pss td{height:46px !important}
+html body .pct2.p2l tr.pgi td.l{padding:9px 0 0 6px !important;font:600 12px Inter,sans-serif !important;color:var(--muted)}
+html body .pct2.p2l tr.pgi .pgo{font:700 13.5px Inter,sans-serif !important;color:var(--ink) !important;margin-right:8px}
+html body .pct2.p2l .pgr{font:600 12.5px Inter,sans-serif;color:var(--muted)} html body .pct2.p2l .pgr i{display:inline-block;font:800 9px Inter,sans-serif;font-style:normal;padding:1px 4px;border-radius:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);margin-right:5px;vertical-align:1px}
+html body .pct2.p2l tr.pgn td{height:32px !important} html body .pct2.p2l tr.pgn:not(.pss) td{vertical-align:top;padding-top:4px !important}
+html body .pct2.p2l tr.gnx td.l,html body .pct2.p2l tr.gdnp td.l{padding-top:0 !important;vertical-align:middle}
+html body .pct2.p2l tr.gnx .pgx{font:700 12px Inter,sans-serif !important;color:var(--acc) !important} html body .pct2.p2l tr.gdnp .pgx{font:600 12px Inter,sans-serif !important;color:var(--muted) !important}
+html body .pct2.p2l tr.gnx td,html body .pct2.p2l tr.gdnp td{opacity:1} html body .pct2.p2l tr.gdnp td.pdb b,html body .pct2.p2l tr.gdnp .pgo{color:var(--muted) !important}
+html body .pct2.p2l tr > :first-child:not([colspan]){padding-left:0 !important}
 </style>
 </head>
 <body>
@@ -5071,12 +5085,14 @@ function pcard(name){
   const dsh = d => { const x = new Date(d + 'T12:00:00Z'); return `${x.getUTCDate()}/${x.getUTCMonth() + 1}`; };
   // F24: two lines per game — the game on top (date · vs / @ opponent · result), his numbers under it; next game and missed games: the top line only
   const NC = CWX() ? 14 : 10, ha = (d, tm) => { const x = (NS[d] || []).find(g => g.includes(tm)); return x && x[1] === tm ? '@' : 'vs'; };
-  const resOf = (d, tm) => { const r = (D.nres || {})[d + '|' + tm]; return r ? `<b class="${r[0] > r[1] ? 'gw' : 'gl'}">${r[0] > r[1] ? 'W' : 'L'} ${r[0]}–${r[1]}</b>` : ''; };
-  const top = (cls, d, tm, opp, tail) => `<tr class="pgi${cls}" data-gogame="${d}||${esc(tm)}"><td class="l" colspan="${NC}"><span class="pgd">${d === 'live' ? '' : dsh(d)}</span>${tail[0] || ''}<span class="pgo">${opp ? ha(d, tm) + ' ' + esc(opp) : ''}</span>${tail[1] || ''}</td></tr>`;
-  const log = !ROWS.length && !nextG ? '<div class="pce">No games yet.</div>' : `<table class="pct2 p2l">${PCOLS_()}<thead><tr><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${nextG ? top(' gnx', nextG.d, nba, nextG.opp, ['', '<span class="pgx">next game</span>']) : ''}${[...ROWS].reverse().map((g, i) => { const x = i >= GL5 ? ' glx' : '', tm = g.team || nba;
+  const resOf = (d, tm) => { const r = (D.nres || {})[d + '|' + tm]; return r ? `<span class="pgr"><i>${r[0] > r[1] ? 'W' : 'L'}</i>${r[0]}–${r[1]}</span>` : ''; };
+  // game log (Serhat chose 2): a date block on the left (day, month); opponent + result on top, the numbers under the column heads
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], blk = d => { const x = new Date(d + 'T12:00:00Z'); return `<b>${x.getUTCDate()}</b><small>${MON[x.getUTCMonth()]}</small>`; };
+  const top = (cls, d, tm, opp, tail, two) => `<tr class="pgi${cls}" data-gogame="${d}||${esc(tm)}"><td class="pdb"${two ? ' rowspan="2"' : ''}>${blk(d)}</td><td class="l" colspan="${NC}"><span class="pgo">${opp ? ha(d, tm) + ' ' + esc(opp) : ''}</span>${tail[0] || ''}${tail[1] || ''}</td></tr>`;
+  const log = !ROWS.length && !nextG ? '<div class="pce">No games yet.</div>' : `<table class="pct2 p2l">${PCOLS_()}<thead><tr><th></th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${nextG ? top(' gnx', nextG.d, nba, nextG.opp, ['', '<span class="pgx">next game</span>']) : ''}${[...ROWS].reverse().map((g, i) => { const x = i >= GL5 ? ' glx' : '', tm = g.team || nba;
     if (g.dnp) return top(' gdnp' + x, g.date, nba, g.opp, ['', '<span class="pgx">did not play</span>']);
     const live = g.live || (LIVEG && g.date === LV.today.date), lg = live && LIVEG, sc = lg && LIVEG.score ? `<b class="pgs">${LIVEG.score[tm] || 0}–${LIVEG.score[g.opp] || 0}</b>` : '';
-    return top((live ? ' glv' : '') + x, g.date, tm, g.opp, live ? ['', `${sc}<em class="glk">${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em>`] : ['', resOf(g.date, tm)]) +
+    return top((live ? ' glv' : '') + x, g.date, tm, g.opp, live ? ['', `${sc}<em class="glk">${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em>`] : ['', resOf(g.date, tm)], true) +
       `<tr class="pgn${x}${live ? ' glv' : ''}" data-gogame="${g.date}||${esc(tm)}"><td>${Math.round(g.min || 0)}</td><td>${sh(g.fgm, g.fga)}</td>${WXD(g.fgm, g.fga)}<td>${sh(g.ftm, g.fta)}</td>${WXD(g.ftm, g.fta)}<td>${g.tpm}</td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td>${g.stl}</td><td>${g.blk}</td><td>${g.tov}</td></tr>`; }).join('')}</tbody></table>${ROWS.length > GL5 ? `<button class="glm" data-glm>All ${ROWS.length} games</button>` : ''}`;
   const hs = HSU(name), seen = hs && HSOK.has(hs);
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
@@ -5116,7 +5132,7 @@ function newsBlock(name){
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
 const CWX = () => matchMedia('(min-width:700px)').matches;      // wide card: FGM / FGA / FTM / FTA columns
-const PCOLS_ = () => { const x = CWX() ? '<col class="kx"><col class="kx">' : ''; return `<colgroup><col class="k3"><col class="kf">${x}<col class="kf">${x}` + '<col class="kn">'.repeat(7) + '</colgroup>'; };   // F24: no Date / Season columns (they sit on the line above)
+const PCOLS_ = () => { const x = CWX() ? '<col class="kx"><col class="kx">' : ''; return `<colgroup><col class="kd"><col class="k3"><col class="kf">${x}<col class="kf">${x}` + '<col class="kn">'.repeat(7) + '</colgroup>'; };   // F24: no Date / Season columns (they sit on the line above)
 function prevBlock(name, grade, cur){
   // per-season averages, one row per season, on the game log's column grid; cells tinted by the grade vs the top 168
   const P = D.prev || {}, q = P.players ? P.players[nm(name)] : null;
@@ -5124,10 +5140,10 @@ function prevBlock(name, grade, cur){
     return `<span class="pq2">${d(2)}</span><span class="pq3">${d(3)}</span>`; }, f1 = x => (+x).toFixed(1);
   const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
   const cell = (z, v) => `<td class="${z == null ? '' : 'h-' + grade(z)[1]}">${v}</td>`;
-  const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr class="pgi"><td class="l" colspan="${CWX() ? 14 : 10}"><span class="pgd">${lab}</span><span class="pgo">${g} GP</span></td></tr><tr class="pgn"><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${WXD(f1(t.fgm), f1(t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${WXD(f1(t.ftm), f1(t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}</tr>`; };
+  const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr class="pgn pss"><td class="pdb pds"><b>${lab}</b><small>${g} GP</small></td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${WXD(f1(t.fgm), f1(t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${WXD(f1(t.ftm), f1(t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}</tr>`; };
   const rows = (cur ? row(yy(SEASON_ID), cur.t, cur.g, cur.rk, cur.z) : '') + (q ? row(yy(P.season), q, q.g, q.rank, q.z) : '');
   if (!rows) return '';
-  return `<div class="pcl">Season averages</div><table class="pct2 p2l">${PCOLS_()}<thead><tr><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<div class="pcl">Season averages</div><table class="pct2 p2l">${PCOLS_()}<thead><tr><th></th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function teamCard(team){
   // team sheet: record, category profile (rank 1–14 per category), current roster by per-game rank, recent moves
