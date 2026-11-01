@@ -38,8 +38,8 @@
 - -0.1 Saddiq Bey (NOP) · son 3 maç: 25dk 14.7p 3.3r 2.0s 1.0 3PM FG %52 · gelecek hafta 4 maç · dün gece yedekten: 26dk 25.0p 6.0r 4.0s 1.0 3PM FG %69 (maç değeri +8.5)
 - -0.3 Bub Carrington (WAS) · son 3 maç: 23dk 6.0p 1.7r 1.7 3PM FG %33 · dakikası arttı: son 3 maç 23dk (önceki maçlar 17) · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.3 Chaney Johnson (BKN) · son 3 maç: 23dk 8.3p 3.3r 1.0 3PM FG %47 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · gelecek hafta 4 maç
-- -0.4 Royce O'Neale (CHA) · son 4 maç: 20dk 6.0p 3.2r 1.5 3PM FG %36 · dakikası arttı: son 3 maç 25dk (önceki maçlar 13) · gelecek hafta 3 maç
 - -0.4 Meleek Thomas (CLE) · son 3 maç: 21dk 13.0p 2.3r 1.0s 2.3 3PM FG %52 · gelecek hafta 4 maç
+- -0.4 Royce O'Neale (CHA) · son 4 maç: 20dk 6.0p 3.2r 1.5 3PM FG %36 · dakikası arttı: son 3 maç 25dk (önceki maçlar 13) · gelecek hafta 3 maç
 
 ## 2026-10-31 gecesi boştakilerden öne çıkanlar
 - Marcus Smart (HOU) ilk5: 36dk 24.0p 5.0r 1.0s 7.0 3PM FG %70
