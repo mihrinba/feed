@@ -3941,10 +3941,6 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 .sheet .box.sliding,#tpage.sliding{overflow-x:hidden !important}
 .sheet .box .pslg{position:absolute;z-index:1;background:var(--card);pointer-events:none}
 #tpage .slgh{pointer-events:none}
-/* K19 (A, Serhat 1 Nov): the selected bottom tab — soft orange pill behind the icon, label bold; no top line */
-@media (max-width:1079px){ html body #nav .ntabs button[aria-pressed="true"]::before{display:none !important}
-  html body #nav .ntabs button[aria-pressed="true"] .tic{color:var(--acc) !important;background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:99px;padding:3px 16px;box-sizing:content-box;margin:-3px 0}
-  html body #nav .ntabs button[aria-pressed="true"]{font-weight:800 !important;color:var(--ink) !important} }
 /* F18: the card's thin top strip (appears when the band has scrolled away) */
 .pcd .pmini{position:sticky;top:0;z-index:4;height:48px;margin-bottom:-48px;display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;background:var(--tc);color:#fff;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .pcd.pmon .pmini{opacity:1;transform:none;pointer-events:auto}
@@ -4066,6 +4062,19 @@ html body .pct2.p2l tr.gnx .pgx{color:var(--acc) !important;font-weight:600 !imp
 .lgt.pl2 td.adc{font:600 14px Oswald,sans-serif} .lgt.pl2 td.adc .adu{color:var(--ink)} .lgt.pl2 td.adc .add{color:var(--muted)}
 @media (max-width:1079px){ #out .lgt.pl2 thead th.adc,#out .lgt.pl2 tbody td.adc{grid-column:1 !important;grid-row:2 !important;font-size:12.5px !important;text-align:center !important;padding-left:0 !important;padding-right:0 !important}
   #out .lgt.pl2 thead th.adc{font-size:8.5px !important} }
+/* F26: Season | ‹ day › on the team page roster */
+.tpkh .tpsw .tpdy{display:inline-flex;align-items:center;border-radius:6px} .tpkh .tpsw .tpdy.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tpkh .tpsw .tpdy.on button[aria-pressed="true"]{background:none;box-shadow:none}
+.tpkh .tpsw .tpdy [data-tpd]{padding:4px 6px;font-size:14px;line-height:1} .tpkh .tpsw .tpdy [data-tpd]:disabled{opacity:.3;cursor:default}
+.tpkh .tpsw .tpdy:not(.on) [data-tpd]{display:none}
+/* Ownership (A): stretches on fantasy teams, newest first; the current one marked NOW */
+.pcd .pown{padding:0 16px 6px} .pcd .pown .pcl{padding-left:0 !important;padding-right:0 !important}
+.pcd .pst{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)} .pcd .pown .pcl + .pst{border-top:0}
+.pcd .pst>i{width:10px;height:10px;border-radius:50%} .pcd .pst b{font:700 14px Inter,sans-serif;cursor:pointer} .pcd .pst span{font:600 12px Inter,sans-serif;color:var(--muted);margin-left:6px}
+.pcd .pst.now b::after{content:"now";font:800 8.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--card);background:var(--ink);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:2px}
+.pcd .pst em{font:600 17px Oswald,sans-serif;font-style:normal;text-align:right;white-space:nowrap} .pcd .pst em small{font:600 10.5px Inter,sans-serif;color:var(--muted);margin-left:4px}
+.pcd .pown .pq{font:600 12.5px Inter,sans-serif;color:var(--muted);padding:6px 0 2px}
+@media (min-width:700px){ .pcd .pown{padding:0 20px 6px} }
 </style>
 </head>
 <body>
@@ -5028,7 +5037,16 @@ function pcard(name){
   // F20: one History for everyone — this season's moves (IN $ / OUT) and every season's draft, newest first; opened from whichever fact shows (Draft / Waiver / Added)
   const HIST = [...(D.moves || []).filter(m => m.player === name && (m.type === 'add' || m.type === 'drop')).map(m => ({d: m.date + (m.time || ''), when: dfmt(m.date), team: m.team, v: m.type === 'add' ? `IN${m.faab != null ? ' $' + m.faab : ''}` : 'OUT', k: m.type === 'add' ? 'in' : 'out'})),
     ...DH.map(([sz, t, pr]) => ({d: sz.slice(0, 4) + '-10-01', when: sz.slice(0, 4) + ' draft', team: t, v: pr != null ? '$' + pr : '—', k: ''}))].sort((a, b) => b.d.localeCompare(a.d));
-  const HT = v => HIST.length ? `<span class="pdtap" data-dh role="button">${v}<i>▾</i></span>` : v;
+  const HT = v => v;   // the ownership list is always open now (A, Serhat 1 Nov)
+  // Ownership (Serhat chose A): one line per stretch on a team — from the draft or a pick-up to a drop (or "now"); older seasons' drafts in one quiet line
+  const SZ = String(SEASON_ID || ''), dNow = DH.find(h => h[0] === SZ), mvs = (D.moves || []).filter(m => m.player === name && (m.type === 'add' || m.type === 'drop')).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const ST_ = []; let open = dNow ? {team: dNow[1], from: null, price: dNow[2], k: 'draft'} : null;
+  mvs.forEach(m => { if (m.type === 'add') { if (open) ST_.push({...open, to: m.date}); open = {team: m.team, from: m.date, price: m.faab, k: 'waiver'}; }
+    else if (open) { ST_.push({...open, to: m.date}); open = null; } });
+  if (open) ST_.push({...open, to: null});
+  const sd = d => dfmt(d), rng = (a, b) => { if (!a) return b ? `draft – ${sd(b)}` : 'since the draft'; if (!b) return `since ${sd(a)}`; const [x, y] = [sd(a), sd(b)]; return x.split(' ')[1] === y.split(' ')[1] ? `${x.split(' ')[0]}–${y}` : `${x} – ${y}`; };
+  const OLD = DH.filter(h => h[0] !== SZ).map(h => `${h[0].slice(0, 4)} draft · ${esc(SN(h[1]))} ${h[2] != null ? '$' + h[2] : ''}`);
+  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season${OLD.length ? '' : ' · never drafted'}</div>`}${OLD.length || (ST_.length && !dNow) ? `<div class="pq">${[...(ST_.length && !dNow ? [SZ.slice(0, 4) + ' undrafted'] : []), ...OLD].join(' · ')}</div>` : ''}</div>`;
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const ro = RO(name);
   const fact = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<em>${x}</em>` : ''}</b></div>`;
@@ -5064,7 +5082,7 @@ function pcard(name){
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
   const tc = NBAC[nba] ? (LUM(NBAC[nba][0]) > .55 ? NBAC[nba][1] : NBAC[nba][0]) : '#3b4352';
   const sn = (w => w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : name)(name.split(' '));   // F18: the thin strip that stays on top once the band scrolls away
-  return `<div class="pcd"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${HIST.length ? `<div class="pdh" hidden><div class="pcl">Draft history</div>${HIST.map(h => `<div class="pdhr"><span>${esc(h.when)}</span><span${h.team ? ` data-tm="${esc(h.team)}"` : ''}>${esc(h.team ? SN(h.team) : '—')}</span><b class="${h.k}">${h.v}</b></div>`).join('')}</div>` : ''}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${takeBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
+  return `<div class="pcd"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div><div class="pband" style="--tc:${tc}"><div class="pch"><div class="ptg">${own}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}</div><b class="${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span>${rank}</div>${ph}</div>${how ? `<div class="pfx">${how}</div>` : ''}${OWN}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${takeBlock(name)}${prevBlock(name, grade, {t: {...Object.fromEntries(KEYS.map(k => [k, t.gp ? t[k] / t.gp : 0])), fgm: t.gp ? t.fgm / t.gp : 0, fga: t.gp ? t.fga / t.gp : 0, ftm: t.gp ? t.ftm / t.gp : 0, fta: t.gp ? t.fta / t.gp : 0, min: mins}, g: t.gp, rk: R ? ri + 1 : 0, team: nba, z: R ? R.z : null})}<div class="pcl">Game log</div>${log}</div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -5143,7 +5161,15 @@ function teamPage(team, inline){
   const live = CUR ? rowsOf(CUR).find(r => r.team === team) : null, act = live && live.actual, sc = act && act.score ? act.score.split('-').map(Number) : null;
   const U = (UP || [])[0], lu = U ? (U.lineups || {})[team] : null, wkL = lu ? U : CUR;
   const RO = Object.fromEntries((D.rosters[team] || []).map(p => [p.player || p.name, p]));
-  const slots = (lu || (CUR && roster(CUR, team)) || (D.rosters[team] || []).map(p => ({player: p.name, nba: p.nba, pos: p.il ? 'IL' : 'BN'})))
+  // F26 (Serhat chose A): Season | ‹ day ›. A day shows that day's games with the roster of that day (later pick-ups not yet there, later drops still there)
+  const TDY = tpScope === 'day', TD0 = D.demoLive ? D.demoLive.date : nbaDay(), TDD = tpDay || TD0;
+  const TT = !TDY ? null : TDD === TD0 && LV.today && (D.demoLive || LV.today.date === TD0) ? LV.today : (GD[TDD] && !GD[TDD].err ? GD[TDD] : dayLocal(TDD));
+  if (TDY && !TT && !GD['_' + TDD]) { GD['_' + TDD] = 1; fetchDay(TDD).then(x => { GD[TDD] = x; tpRe(); }).catch(() => { GD[TDD] = {err: 1, games: [], players: {}}; tpRe(); }); }
+  const onDay = TDY ? rosterOn(team, TDD) : null, wkD = TDY ? W.find(x => x.start <= TDD && TDD <= x.end) : null;
+  const slots0 = TDY ? (() => { const base = (wkD && roster(wkD, team)) || [], have = new Set(base.map(s => s.player));
+      return [...base.filter(s => onDay.has(s.player)), ...[...onDay].filter(n => !have.has(n)).map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'BN'}))]; })()
+    : (lu || (CUR && roster(CUR, team)) || (D.rosters[team] || []).map(p => ({player: p.name, nba: p.nba, pos: p.il ? 'IL' : 'BN'})));
+  const slots = slots0
     .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: (RO[s.player] || {}).il ? 'IL' : s.pos}));
   const gms = s => { if (!wkL || s.pos === 'IL') return null; return wkL === U ? (U.games || {})[s.nba] || 0 : null; };
   const yel = D.yelig || {};
@@ -5153,7 +5179,6 @@ function teamPage(team, inline){
     const pc = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2), g = t.gp, f = v => (v / g).toFixed(1);
     return [pc(t.fgm, t.fga), pc(t.ftm, t.fta), f(t.tpm), f(t.pts), f(t.reb), f(t.ast), f(t.stl), f(t.blk), f(t.tov)]; };
   // F5 (Serhat chose A): Season | Today in the roster title; Today = tonight's game in the same columns, the game state next to position · club
-  const TT = tpScope === 'today' && LV.today && (D.demoLive || LV.today.date === nbaDay()) ? LV.today : null, TDY = tpScope === 'today';
   const tGame = s => TT ? (TT.games || []).find(x => x.teams.includes(s.nba)) : null;
   const tLine = n => TT ? TT.players[nm(n)] : null;
   const tVals = n => { const l = tLine(n); if (!l) return D.cats.map(() => '–'); const pc = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
@@ -5163,7 +5188,7 @@ function teamPage(team, inline){
     const op = g.teams.find(x => x !== s.nba) || '', vs = `<span class="tpvs"> ${g.home === s.nba ? 'vs' : '@'} ${esc(op)}</span>`;
     const a = (g.score || {})[s.nba] || 0, b = (g.score || {})[op] || 0, sc = g.state === 'pre' ? '' : ` · ${a}–${b}`;   // not coloured (same as Players)
     return vs + sc + ' · ' + (g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')); };
-  const tOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';   // out tonight: faint like no game
+  const tOut = s => TDD === TD0 && ((D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O');   // out tonight: faint like no game
   const VALS = n => TDY ? tVals(n) : avg(n);
   const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   const row = s => { const nba = s.nba, inj = (D.inj || {})[s.player], g = gms(s), r = rk(s.player);
@@ -5203,18 +5228,31 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph2 tph3" style="--tc:${TCOL(team)}"><div class="tpb"><div class="tph2t"><h2 class="${team.length > 20 ? 'nl3' : team.length > 14 ? 'nl2' : ''}">${esc(team)}</h2></div>${ST ? `<b class="tpbr" title="Rank in the standings">#${ST.rk}</b>` : ''}</div>
       ${WKS}<div class="tph2g tpg3">${ST ? `<div><small>Record</small><b>${ST.W}-${ST.L}-${ST.T}</b></div>` : '<div></div>'}${sc && oppT ? `<div class="tpthis" data-gomu="${CUR.week}|${esc(team)}" role="button" tabindex="0" title="Open this week’s matchup"><small>This week</small><b class="${sc[0] > sc[1] ? 'up' : sc[0] < sc[1] ? 'dn' : ''}">${sc[0]}–${sc[1]}</b><em>vs ${esc(SN(oppT))}${SA.incl ? ' · live' : ''}</em></div>` : '<div></div>'}${NXO ? `<div class="tpthis tpnxt" data-gomu="${NXW.week}|${esc(team)}" role="button" tabindex="0" title="Open next week’s matchup"><small>Next week</small><b class="tpnn">${esc(SN(NXO))}</b><em>Week ${NXW.week} ›</em></div>` : '<div></div>'}</div></div>
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><button data-tps="today" aria-pressed="${TDY}">Today</button></span></div>
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= TD0 ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps">${budget}${moves}</div>` : ''}</div>`;
 }
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
-let tpScope = 'season';
+let tpScope = 'season', tpDay = null;
+// F26: who was on a fantasy team on a day: today's roster with later moves undone (pick-ups after the day removed, drops after the day put back; a 09:00 waiver counts that day)
+function rosterOn(team, d){ const R = new Set((D.rosters[team] || []).map(p => p.name));
+  (D.moves || []).filter(m => m.team === team && m.date > d && (m.type === 'add' || m.type === 'drop')).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''))).forEach(m => { if (m.type === 'add') R.delete(m.player); else R.add(m.player); });
+  return R; }
+// a past day from our own data (box scores in the site, results, schedule) — no need to ask ESPN
+function dayLocal(d){ const NS = (D.nsched || {})[d]; if (!NS || !NS.length) return null; const players = {};
+  Object.entries(D.glog || {}).forEach(([n, rows]) => rows.forEach(r => { if (r[0] === d) players[nm(n)] = {gp: 1, ...Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2]]))}; }));
+  if (!Object.keys(players).length) return null;
+  const games = NS.map(([h, a]) => { const r = (D.nres || {})[d + '|' + h]; return {teams: [a, h], home: h, state: 'post', detail: 'Final', score: r ? {[h]: r[0], [a]: r[1]} : {}}; });
+  return {date: d, games, players}; }
+function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else if (tab === 'team') { const y = scrollY; paint(); scrollTo(0, y); } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpd]'); if (!b) return; e.stopPropagation(); e.preventDefault(); if (b.disabled) return;
+  const t0 = D.demoLive ? D.demoLive.date : nbaDay(); tpScope = 'day'; tpDay = addDay(tpDay || t0, +b.dataset.tpd); if (tpDay > t0) tpDay = t0; tpRe(); }, true);
 // F9: the card's Draft $ opens / closes its draft history
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dh]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const card = b.closest('.pcd'), box = card && card.querySelector('.pdh'); if (!box) return; box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); }, true);
 // F5: Season | Today switch on the team page (popup or My team tab); the popup keeps its scroll
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tps]'); if (!b) return; e.stopPropagation(); e.preventDefault();
-  tpScope = b.dataset.tps; const tp = $('#tpage');
+  tpScope = b.dataset.tps; if (tpScope !== 'day') tpDay = null; const tp = $('#tpage');
   if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else { const y = scrollY; paint(); scrollTo(0, y); } }, true);
 let TLIST = [];
 function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closest('.card') || $('#out'); TLIST = [...new Set([...box.querySelectorAll('[data-tm]')].filter(x => x.offsetParent !== null).map(x => x.dataset.tm))]; } else if (!TLIST.includes(t)) TLIST = [];
