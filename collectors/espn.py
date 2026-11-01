@@ -156,4 +156,9 @@ def ownership(season_year):
                                    "chg": round(own.get("percentChange", 0), 1)}
     if out:
         save_json(os.path.join(RAW, "espn_ownership.json"), out)
+        # F23: our own daily snapshot (ESPN's percentChange period is not documented) → the site shows the change over N days
+        hp = os.path.join(RAW, "espn_ownership_hist.json")
+        hist = load_json(hp, {})
+        hist[dt.date.today().isoformat()] = {n: v["pct"] for n, v in out.items()}
+        save_json(hp, {d: hist[d] for d in sorted(hist)[-21:]})
     return out
