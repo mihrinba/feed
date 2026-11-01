@@ -467,6 +467,46 @@ def injury_status(weeks):
     return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
 
 
+def load_json(p, d):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def game_results():
+    """F24: final score of every game in the box file, "date|TEAM" → [team pts, opponent pts] (sum of the box score)."""
+    pts, opp = {}, {}
+    for r in _box():
+        k = (r["gid"], r["team"]); pts[k] = pts.get(k, 0) + int(r.get("pts") or 0); opp[k] = (r["date"], r.get("opp", ""))
+    out = {}
+    for (gid, t), v in pts.items():
+        d, o = opp[(gid, t)]
+        if (gid, o) in pts:
+            out[f"{d}|{t}"] = [v, pts[(gid, o)]]
+    return out
+
+
+def rostered():
+    """F23: ESPN % rostered + change. Our own daily snapshots (espn_ownership_hist.json): change over up to 3 days;
+    until we have two days, ESPN's own change number (days = 0). name → [pct, change, days]."""
+    own = load_json(os.path.join(RAW, "espn_ownership.json"), {})
+    hist = load_json(os.path.join(RAW, "espn_ownership_hist.json"), {})
+    ds = sorted(hist)
+    out = {}
+    if len(ds) >= 2:
+        last = ds[-1]; d0 = dt.date.fromisoformat(last) - dt.timedelta(days=3)
+        base = next((d for d in ds if d >= d0.isoformat()), ds[0])
+        if base == last: base = ds[-2]
+        days = (dt.date.fromisoformat(last) - dt.date.fromisoformat(base)).days
+        for n, v in own.items():
+            b = hist[base].get(n)
+            out[n] = [v["pct"], round(v["pct"] - b, 1) if b is not None else None, days]
+    else:
+        out = {n: [v["pct"], v.get("chg"), 0] for n, v in own.items()}
+    return out
+
+
 def advice():
     """F22: Claude's short takes per player (newest first, at most 2 on the site)."""
     p = os.path.join(os.path.dirname(RAW), "advice.json")
@@ -547,6 +587,8 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        "nres": game_results(),   # F24
+        "rost": rostered(),   # F23
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
