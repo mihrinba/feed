@@ -3912,6 +3912,14 @@ html body .ptb.td tr.g-in td.rp{box-shadow:inset 3px 0 0 var(--live)} html body 
 .pcd .ptake{padding:0 16px 6px} .pcd .ptk{padding:8px 0;border-top:1px solid var(--line)} .pcd .ptk:first-child{border-top:0}
 .pcd .ptk p{margin:0;font:500 14.5px/1.45 Inter,sans-serif;color:var(--ink)} .pcd .ptk small{display:block;margin-top:4px;font:600 11.5px Inter,sans-serif;color:var(--muted)}
 @media (min-width:700px){ .pcd .ptake{padding:0 20px 6px} }
+/* K15: zoomed in, the card's scroll may hand the pan over to the page; F8: card fades between players, ‹ › beside it on wide screens */
+html.zoomed .sheet.pcs .box{overscroll-behavior:auto}
+.sheet.pcs .box{overscroll-behavior-x:auto}
+.sheet .box{transition:opacity .12s} .sheet .box.pfade{opacity:0}
+.sheet .pnav{display:none}
+@media (min-width:700px){ .sheet.pcs.pnl .pnav{display:grid;place-items:center;position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#14181f;font:600 28px/1 Inter,sans-serif;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .sheet.pcs.pnl .pnav[data-pn="-1"]{left:max(12px, calc(50% - 380px - 60px))} .sheet.pcs.pnl .pnav[data-pn="1"]{right:max(12px, calc(50% - 380px - 60px))}
+  .sheet.pcs.pnl[data-pfirst="1"] .pnav[data-pn="-1"], .sheet.pcs.pnl[data-plast="1"] .pnav[data-pn="1"]{visibility:hidden} }
 </style>
 </head>
 <body>
@@ -3924,7 +3932,7 @@ html body .ptb.td tr.g-in td.rp{box-shadow:inset 3px 0 0 var(--live)} html body 
   <button class="ib" id="dbg" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></div></header>
 <div class="wrap"><nav class="card nav" id="nav"></nav><div id="out"></div></div>
-<div class="sheet" id="sheet"><div class="box"><button class="x" id="close" aria-label="Close">✕</button><div id="help"></div></div></div>
+<div class="sheet" id="sheet"><button class="pnav" data-pn="-1" aria-label="Previous player">‹</button><button class="pnav" data-pn="1" aria-label="Next player">›</button><div class="box"><button class="x" id="close" aria-label="Close">✕</button><div id="help"></div></div></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 (function(){
@@ -4043,9 +4051,22 @@ function debugInfo(){
 }
 $('#close').onclick = () => $('#sheet').classList.remove('on', 'pcs');
 $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.remove('on', 'pcs'); };
+// K15: pinch-zoomed → our swipes stay out of the way (the zoomed page pans freely)
+const ZOOMED = () => !!(window.visualViewport && visualViewport.scale > 1.02);
+if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.classList.toggle('zoomed', ZOOMED()));
+// F8: swipe the card sideways → next / previous player of the list it came from; wide screens: ‹ › and arrow keys
+(() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let x0 = null, y0 = 0, t0 = 0;
+  const hScroll = el => { for (; el && el !== bx; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
+  bx.addEventListener('touchstart', e => { x0 = null; if (!sh.classList.contains('pcs') || e.touches.length > 1 || ZOOMED() || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive: true});
+  bx.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - t0 > 700 || ZOOMED()) return; cardStep(dx < 0 ? 1 : -1); }, {passive: true});
+  sh.querySelectorAll('.pnav').forEach(b => b.onclick = e => { e.stopPropagation(); cardStep(+b.dataset.pn); });
+  document.addEventListener('keydown', e => { if (!sh.classList.contains('on') || !sh.classList.contains('pcs') || e.target.closest && e.target.closest('input,select,textarea')) return;
+    if (e.key === 'ArrowRight') cardStep(1); else if (e.key === 'ArrowLeft') cardStep(-1); });
+})();
 // phones: drag the sheet down from its top to close it (like any bottom sheet); a grab handle shows it can be done
 (() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let y0 = null, dy = 0, t0 = 0, drag = false;
-  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
+  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
   bx.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0;
     if (!drag && (dy < 6 || bx.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
     drag = true; e.preventDefault(); bx.style.transition = 'none'; bx.style.transform = `translateY(${Math.max(0, dy)}px)`; sh.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
@@ -5000,7 +5021,7 @@ function openTeam(t){
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = () => history.back();
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
-  tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc); }; });
+  tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });
 }
 let SKIPPOP = false;   // the card closed by its own × / outside tap: its history entry is popped, nothing else closes
 window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP) { SKIPPOP = false; return; }
@@ -5013,7 +5034,15 @@ let SHPOP = false;
 new MutationObserver(() => { const on = $('#sheet').classList.contains('on'), st = history.state || {};
   if (on && !st.sh) history.pushState({...st, sh: 1, tp: 0}, '');
   else if (!on && st.sh) { if (SHPOP) SHPOP = false; else { SKIPPOP = true; history.back(); } } else SHPOP = false; }).observe($('#sheet'), {attributes: true, attributeFilter: ['class']});
-function openCard(name){ $('#help').innerHTML = pcard(name); freshNews(name);
+/* F8: the card remembers the list it was opened from (its order on screen: sort / filter / search) → swipe / ‹ › / arrow keys walk it */
+let CLIST = [], CNAME = '';
+function cardList(el){ const box = el && (el.closest('table') || el.closest('.tpr') || el.closest('#tpage') || $('#out')); if (!box) return [];
+  return [...new Set([...box.querySelectorAll('[data-pc]')].filter(x => x.offsetParent !== null).map(x => x.dataset.pc))]; }
+function cardStep(d){ const i = CLIST.indexOf(CNAME); if (i < 0 || !CLIST[i + d]) return; const bx = $('#sheet .box'); bx.classList.add('pfade');
+  setTimeout(() => { openCard(CLIST[i + d]); bx.classList.remove('pfade'); }, 120); }
+function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
+  $('#sheet').classList.toggle('pnl', CLIST.length > 1); const ci = CLIST.indexOf(name); $('#sheet').dataset.pfirst = ci <= 0 ? 1 : ''; $('#sheet').dataset.plast = ci < 0 || ci >= CLIST.length - 1 ? 1 : '';
+  $('#help').innerHTML = pcard(name); freshNews(name);
   requestAnimationFrame(() => { const nb = $('#help .pch > b'), w = name.split(' ');   // a name too long for the band: first name as an initial ("L. MARKKANEN"), never cut
     if (nb && w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); });
   $('#help').querySelectorAll('[data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });   // owner chip → team page
@@ -5519,7 +5548,7 @@ const WIDE = matchMedia('(min-width:1080px)');
 let tabDir = 0, tabFade = false;
 (() => { let x0 = null, y0 = 0, t0 = 0;
   const hScroll = el => { for (; el && el.id !== 'out'; el = el.parentElement) { const o = getComputedStyle(el).overflowX; if ((o === 'auto' || o === 'scroll') && el.scrollWidth > el.clientWidth + 2) return true; } return false; };
-  document.addEventListener('touchstart', e => { x0 = null; if (WIDE.matches || e.touches.length > 1) return; const o = $('#out');
+  document.addEventListener('touchstart', e => { x0 = null; if (WIDE.matches || e.touches.length > 1 || ZOOMED()) return; const o = $('#out');
     if (!o || !o.contains(e.target) || hScroll(e.target) || e.target.closest('select,input,#sheet')) return;
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive: true});
   document.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
@@ -5670,7 +5699,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('#out .ptb tbody td:not(.n), #out .wt tbody td:not(.ps):not(.pn), #out .gbx tbody td:not(.gn):not(.gp):not(.go):not(.mn)').forEach(td => { if (/^(0|–|-|\.00|0\.0)$/.test(td.textContent.trim())) td.classList.add('z'); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
     if (!WIDE.matches && tab === 'games' && el.closest('.gm.on') && !e.target.closest('td.gn') && !el.closest('.gprel')) return gClose();   // pre-game player names open the card too
-    openCard(el.dataset.pc); });
+    openCard(el.dataset.pc, el); });
   if (!WIDE.matches && tab === 'games') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { if (e.target.closest('[data-pc]')) return; e.stopPropagation(); gClose(); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
     if (!WIDE.matches && gOpen === g && gTm === t) return gClose();   // phones / iPad: tapping the selected team again closes the game (S9)
