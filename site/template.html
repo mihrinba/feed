@@ -3955,6 +3955,25 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 /* F17: what a link opened on another tab flashes once (soft orange glow) */
 @keyframes jflash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 #out .jflash{animation:jflash .7s ease-out 1}
+/* F11: NBA tab — Games | Standings switch, conference tables */
+.nbsw{display:flex;gap:4px;width:max-content;margin:0 auto 10px;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.nbsw button{border:0;background:transparent;font:800 11.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:7px 16px;border-radius:8px;cursor:pointer}
+.nbsw button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.nbgrid{display:grid;gap:12px} @media (min-width:1080px){ .nbgrid{grid-template-columns:1fr 1fr;align-items:start} }
+.card.nbst{padding:0 0 4px;overflow:hidden} .nbh{font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:12px 14px 8px}
+.nbt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.nbt td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .nbt tr.nbp td{white-space:normal !important}
+.nbt th{font:800 9px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+.nbt td{font:500 14px Oswald,sans-serif;text-align:center;padding:0 4px;height:36px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nbt .r{color:var(--muted);font:700 11px Inter,sans-serif;padding:0 0 0 12px;text-align:left} .nbt th.tn,.nbt td.tn{text-align:left}
+.nbt td.tn b{font:700 13.5px Inter,sans-serif;margin-left:4px} .nbt td.tn span{display:none;font:700 13px Inter,sans-serif;margin-left:4px}
+@media (max-width:699px){ .nbt td.tn b{display:none} .nbt td.tn span{display:inline} }
+.nbt tr[data-nbt]{cursor:pointer} .nbt tr.out td{color:var(--muted)} .nbt tr.out td.tn b,.nbt tr.out td.tn span{color:var(--muted)}
+.nbt tr.pi6 td{border-bottom:1.5px dashed color-mix(in srgb,var(--muted) 60%,transparent)} .nbt tr.pi10 td{border-bottom:1.5px solid color-mix(in srgb,var(--muted) 70%,transparent)}
+.nbt td.nbw{color:var(--g)} .nbt td.nbl{color:var(--m)} .nbt tr.on td{background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.nbt tr.nbp td{text-align:left;height:auto;padding:8px 14px 10px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.nbt tr.nbp span{color:var(--ink);display:inline-block;margin:0 12px 4px 0;font:700 12.5px Inter,sans-serif;cursor:pointer} .nbt tr.nbp span i{font-style:normal;font-weight:600;color:var(--muted);font-size:11.5px} .nbt tr.nbp span.me{color:var(--acc)} .nbt tr.nbp em{font:600 12px Inter,sans-serif;color:var(--muted)}
+.nbnote{font:600 11.5px Inter,sans-serif;color:var(--muted);text-align:center;padding:10px 16px 4px}
 </style>
 </head>
 <body>
@@ -4753,10 +4772,12 @@ let muTab = st.get('mut') === 'games' ? 'games' : 'mu', gOpen = '', gTm = '';
 const GD = {};                                     // day → {games, players} fetched for the Games tab
 let gDay = null, GOTM = '';
 // F16: a player's game (Players → Today, the card's live tag / game log) opens in Games; the card / team page closes first
+document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('[data-nbv]'); if (v) { e.stopPropagation(); if (nbV !== v.dataset.nbv) { nbV = v.dataset.nbv; st.set('nbv', nbV); render(); } return; }
+  const t = e.target.closest && e.target.closest('tr[data-nbt]'); if (t && !e.target.closest('[data-pc]')) { nbOpen = nbOpen === t.dataset.nbt ? '' : t.dataset.nbt; paint(); } }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gogame]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [d, id, tm] = b.dataset.gogame.split('|'), sh = $('#sheet');
   if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
-  closeTeam(); JUMP = tab !== 'games'; tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ render(); scrollTo(0, 0); }, true);
+  closeTeam(); JUMP = tab !== 'games'; nbV = 'g'; st.set('nbv', 'g'); tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ render(); scrollTo(0, 0); }, true);
 // opening day: last night's results until 12:00 New York (18:00 Amsterdam), then tonight's games —
 // earlier if a game of tonight's slate has already started (live data); a day you stepped to is kept
 // (across reloads too) until that default moves on
@@ -4789,7 +4810,19 @@ function gDayBar(){
   const lab = gDay === today ? 'Today' : gDay === addDay(today, -1) ? 'Yesterday' : gDay === addDay(today, 1) ? 'Tomorrow' : fmtD(gDay);
   const bar = `<div class="gday"><button class="cst" data-gd="-1" aria-label="Previous day">${CHV('15 6l-6 6 6 6')}</button><span><b>${lab}</b>${lab !== fmtD(gDay) ? `<small>${fmtD(gDay)}</small>` : ''}</span><button class="cst" data-gd="1" aria-label="Next day">${CHV('9 6l6 6-6 6')}</button></div>`;
   return bar; }
+/* F11 (A): the NBA tab — Games | Standings; standings from our box scores (East / West, play-in lines) */
+let nbV = (() => { try { return st.get('nbv') || 'g'; } catch (e) { return 'g'; } })(), nbOpen = '';
+const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV === 'g'}">Games</button><button data-nbv="s" aria-pressed="${nbV === 's'}">Standings</button></div>`;
+function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(min-width:700px)').matches;
+  Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) (own[t] = own[t] || []).push([p.name, tm]); }));
+  const pc = x => { const n = x.w + x.l; return !n ? '–' : (x.w / n).toFixed(3).replace(/^0/, ''); };
+  const conf = (k, title) => `<div class="card nbst"><div class="nbh">${title}</div><table class="nbt"><colgroup><col style="width:38px"><col><col style="width:30px"><col style="width:30px"><col style="width:52px"><col style="width:40px">${L10 ? '<col style="width:48px">' : ''}<col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W</th><th>L</th><th>Pct</th><th>GB</th>${L10 ? '<th>L10</th>' : ''}<th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
+      const ps = (own[x.t] || []).sort((a, b) => (a[1] === me ? 0 : 1) - (b[1] === me ? 0 : 1) || a[0].localeCompare(b[0]));
+      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(NBAN[x.t] || x.t)}</b><span>${esc(x.t)}</span></td><td>${x.w}</td><td>${x.l}</td><td>${pc(x)}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td>${L10 ? `<td>${x.l10[0]}-${x.l10[1]}</td>` : ''}<td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="${L10 ? 8 : 7}">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(n)} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
+  const thru = S.through ? new Date(S.through + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}) : '';
+  return `${nbSw()}<div class="nbgrid">${conf('E', 'East')}${conf('W', 'West')}</div><div class="nbnote">Through ${thru} · 1–6 playoffs, 7–10 play-in · tap a team for its players in MihriNBA</div>`; }
 function gamesView(me){
+  if (nbV === 's') return nbaStand(me);
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const bar = '';                                  // the day box sits in the top bar, where the week box is on the other tabs
   const T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
@@ -5555,7 +5588,7 @@ function myRank(){
 }
 const SEASON_ID = D.seasonId || (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}-${String(y + 1).slice(2)}`; })();
 const SEASON = (() => { const y = +((W[0] || {}).start || '2026').slice(0, 4); return `${y}–${String(y + 1).slice(2)}`; })();   // 2026–27
-const TABL = [['team','My team','Team'],['mu','Matchups','Matchups'],['games','Games','Games'],['lg','League','League'],['haram','Haram','Haram'],['pl','Players','Players']];   // ['val','Draft & Waiver','Value'] hidden for now
+const TABL = [['team','My team','Team'],['mu','Matchups','Matchups'],['games','NBA','NBA'],['lg','League','League'],['haram','Haram','Haram'],['pl','Players','Players']];   // ['val','Draft & Waiver','Value'] hidden for now
 const TIC = {team: '<path d="M8.5 3.5 12 5l3.5-1.5L20 6.5l-2 4h-2.2V20H8.2v-9.5H6l-2-4z"/>', mu: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
   my: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
   games: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.2"/>',
@@ -5598,7 +5631,7 @@ function strip(){
   const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>thru W${LASTP().week}</span></span></div>`;
   const seg = lgSeg(w, !scoped);      // League's four views; on other tabs the same bar stays (hidden) so the strip never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
-    <div class="nctl">${seg}${sc === 'none' ? dayBox() : sc === 'week' ? weekBox : seasonBox}</div></div>`;
+    <div class="nctl">${seg}${sc === 'none' ? (nbV === 's' ? `<div class="wbx sbx"><span class="wsel"><b>NBA standings</b><span>${SEASON}</span></span></div>` : dayBox()) : sc === 'week' ? weekBox : seasonBox}</div></div>`;
   SEGH = seg;                                       // phones show the same switch in the table card's header (see chd)
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
@@ -5648,7 +5681,7 @@ function paint(){
   const w = curW();
   const sc = scopeOf(), last = LASTP();
   const notYet = `<div class="card empty">Week ${w.week} hasn't started yet. ${tab === 'lg' ? 'The tables' : 'The haram table'} will appear once the first game is played.</div>`;
-  const main = tab === 'team' ? (me ? teamPage(me, true) : '<div class="card empty">Pick your team at the top.</div>') : tab === 'games' ? gamesView(me) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
+  const main = tab === 'team' ? (me ? teamPage(me, true) : '<div class="card empty">Pick your team at the top.</div>') : tab === 'games' ? (nbV === 's' ? gamesView(me) : nbSw() + gamesView(me)) : tab === 'mu' ? (WIDE.matches ? muWide(w, me) : muView(w, me))
     : tab === 'lg' && lgV === 'moves' ? movesView(me)
     : tab === 'lg' && lgV === 'bud' ? budgetView(me)
     : tab === 'lg' ? (!played(w) ? notYet : lgV === 'stand' ? tableView(last, me) : (sPts = lgV === 'pts', statView(lgV === 'week' ? w : last, me, lgV !== 'week')))

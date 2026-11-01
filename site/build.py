@@ -474,6 +474,37 @@ def load_json(p, d):
         return d
 
 
+EAST = {"ATL","BOS","BKN","CHA","CHI","CLE","DET","IND","MIA","MIL","NYK","ORL","PHI","TOR","WAS"}
+def nba_standings():
+    """F11: NBA standings from our box scores (every finished game is in the box file): conference, W-L, GB, last 10, streak, home / away."""
+    games = {}
+    for r in _box():
+        g = games.setdefault(r["gid"], {"date": r["date"], "pts": {}})
+        g["pts"][r["team"]] = g["pts"].get(r["team"], 0) + int(r.get("pts") or 0)
+    res = {}
+    for g in sorted(games.values(), key=lambda g: g["date"]):
+        if len(g["pts"]) != 2:
+            continue
+        (a, pa), (b, pb) = g["pts"].items()
+        if pa == pb:
+            continue
+        res.setdefault(a, []).append(pa > pb); res.setdefault(b, []).append(pb > pa)
+    out = {"E": [], "W": []}
+    for t, rs in res.items():
+        w = sum(rs); l = len(rs) - w; s = 1
+        while s < len(rs) and rs[-1 - s] == rs[-1]:
+            s += 1
+        out["E" if t in EAST else "W"].append({"t": t, "w": w, "l": l, "l10": [sum(rs[-10:]), len(rs[-10:]) - sum(rs[-10:])], "st": ("W" if rs[-1] else "L") + str(s)})
+    for k, v in out.items():
+        v.sort(key=lambda x: (-(x["w"] / max(1, x["w"] + x["l"])), -x["w"], x["t"]))
+        if v:
+            top = v[0]
+            for x in v:
+                x["gb"] = ((top["w"] - x["w"]) + (x["l"] - top["l"])) / 2
+    out["through"] = max((g["date"] for g in games.values()), default="")
+    return out
+
+
 def game_results():
     """F24: final score of every game in the box file, "date|TEAM" → [team pts, opponent pts] (sum of the box score)."""
     pts, opp = {}, {}
@@ -587,6 +618,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        "nstand": nba_standings(),   # F11
         "nres": game_results(),   # F24
         "rost": rostered(),   # F23
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
