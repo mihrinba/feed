@@ -114,7 +114,7 @@ PROBE = r"""
   if (W >= 1080 && document.body.dataset.tab === 'lg') { const t = document.querySelector('#out > .card.stand, #out .lgt.heat:not(.pl2)'); if (t && vis(t)) { const b = (t.closest('.card') || t).getBoundingClientRect().bottom;
     if (innerHeight - b > 70) add('R29', `League tablosu ${Math.round(innerHeight - b)} px boşluk bırakıyor`); } }
   // R35 oyuncu kartının bandındaki etiketler (takım, sakatlık) tek satır: bir etiket iki satıra bölünmez (Castle: "ROOSTERS this week's opponent" + "DAY-TO-DAY" bozuldu)
-  { document.querySelectorAll('.pcd .ptg > *').forEach(e => { if (!vis(e)) return; const h = e.getBoundingClientRect().height; const lh = parseFloat(getComputedStyle(e).fontSize) * 1.6 + 12;
+  { document.querySelectorAll('.pcd .ptg > *, .pc1 .ptg > *').forEach(e => { if (!vis(e)) return; const h = e.getBoundingClientRect().height; const lh = parseFloat(getComputedStyle(e).fontSize) * 1.6 + 12;
       if (h > lh) add('R35', `kart etiketi iki satıra bölündü: "${e.textContent.trim().slice(0, 30)}" (${Math.round(h)}px)`); }); }
   // R30 aynı tür etiket (EMPTY / OUT / DTD …) her yerde aynı boyda
   { const hs = [...document.querySelectorAll('#out .al, #out .al-eo b, #out .al-eo i')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
@@ -227,7 +227,7 @@ def open_view(p, url, view, phone):
     if view == "pl_day": tap('[data-ptd="1"]')   # a night open (Season | ‹ date ›)
     if view == "pl_card": tap('#out tr[data-pc]')
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
-        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .pcmp'); p.wait_for_timeout(400)
+        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
     if view == "tpage":   # the team with the longest waiver list, list opened (Show all): the window must not grow (R23, R27)
         p.wait_for_timeout(300); p.evaluate("() => { const r = [...document.querySelectorAll('#out tr[data-tm]')].find(x => /House|THNC/.test(x.dataset.tm)) || document.querySelector('#out tr[data-tm]'); r.click(); }")
