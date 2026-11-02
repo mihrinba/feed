@@ -69,7 +69,9 @@ def main():
     cur_w = max(1, cal.week_of(today))
     notes = []
 
-    games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1])
+    _sch = load_json(os.path.join(LEAGUE, "schedule.json")).get("weeks") or {}
+    _last = max([int(k) for k in _sch] + [cur_w + 2])
+    games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1], far=cal.week_range(_last)[1])   # the whole season's games per team (Matchups' later weeks)
     box, n_new = espn.boxscores(games)
     inj = espn.injuries()
     rost = espn.team_rosters()
