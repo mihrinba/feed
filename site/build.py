@@ -633,8 +633,30 @@ def demo_live():
     return {"date": last, "games": list(games.values()), "players": players}
 
 
+def estimated_week(weeks):
+    """K35 (Serhat 2 Kas: "Today yok"): a week that has started but has no lineup file yet (Yahoo screenshots / API not in) is built from the
+    preview (last lineup, a dropped starter's slot filled by the best eligible bench player, G22) so the site can follow it live. Marked est."""
+    from zoneinfo import ZoneInfo
+    if not weeks or os.environ.get("DEMO_LIVE"):      # the screen test's fake live day has its own date
+        return None
+    d = (dt.datetime.now(ZoneInfo("Europe/Amsterdam")) - dt.timedelta(hours=13)).date().isoformat()   # the site's day (switches at 13:00, G20)
+    if d <= weeks[-1]["end"]:
+        return None
+    up = upcoming_weeks(weeks)
+    if not up or up[0]["start"] > d:
+        return None
+    u = up[0]
+    zero = {"fg": 0.0, "ft": 0.0, "tpm": 0, "pts": 0, "reb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "gp": 0}
+    return {"week": u["week"], "start": u["start"], "end": u["end"], "final": False, "source": "estimated", "snapshot": "", "est": True,
+            "teams": {t: dict(zero) for t in u["lineups"]}, "matchups": u["matchups"], "lineups": u["lineups"],
+            "inactive": weeks[-1].get("inactive", [])}
+
+
 def main():
     weeks, source = load_weeks()
+    ew = estimated_week(weeks)
+    if ew:
+        weeks = weeks + [ew]
     sample = source == "mock"
     settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
     names = sorted(weeks[-1]["teams"]) if weeks else []
@@ -650,7 +672,7 @@ def main():
         "cats": [{"key": c, "name": n, "short": s, "dir": d} for c, n, s, d in haram.CATS],
         "weeks": [{"week": w["week"], "start": w["start"], "end": w["end"], "final": w.get("final", False),
                    "rows": haram.week_table(w), "lineups": w.get("lineups") or {},
-                   "snapshot": w.get("snapshot", "")} for w in weeks],
+                   "snapshot": w.get("snapshot", ""), "est": bool(w.get("est"))} for w in weeks],
         "season": haram.season(weeks),
         "records": haram.records(weeks),
         "rosters": rosters(),
