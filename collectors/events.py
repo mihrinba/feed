@@ -8,7 +8,7 @@ Olaylar:
   trade   — ESPN kadrosunda NBA takımı değişen oyuncu.
 İki katman:
   auto_takes.json — her olay için veriden üretilen kısa şablon not (bedava, herkes için; sitede "Quick note").
-  events.json     — Claude'un yazacağı olaylar (en çok CLAUDE_MAX, öncelik puanına göre; bir gecenin seçimi bir kez yapılır,
+  events.json     — Claude'un yazacağı olaylar (en çok CLAUDE_MAX, öncelik puanına göre; sakin maçlar da "steady" olarak; bir gecenin seçimi bir kez yapılır,
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
 Durum:  data/nba/<sezon>/events_state.json; advice.json'daki id'ler işlenmiş sayılır.
 Hata olursa eski dosyalar kalır; hattı durdurmaz."""
@@ -22,7 +22,7 @@ OUT = os.path.join(NBA_SEASON, "events.json")
 AUTO = os.path.join(NBA_SEASON, "auto_takes.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
 KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
-CLAUDE_MAX = 35      # Claude'un bir çalıştırmada yazacağı en çok olay
+CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme)
 AUTO_KEEP = 3        # oyuncu başına saklanan şablon not
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
 
@@ -271,14 +271,15 @@ def main():
         wo = with_without(name, g["team"], rs)
         e = {"id": eid, "kind": "game", "date": g["date"], "player": name, "team": g["team"]}
         auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]), pct(name) >= 50)))
-        if not why or eid in done:
+        if eid in done:
             continue
+        why = why or ["steady"]
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
         score = (3 if rostered else 0) + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (1 if why[0].startswith("minutes") else 0) + (1 if "back after missing games" in why else 0) + min(pct(name), 100) / 50
-        if score >= 2:
+        if True:   # all events go to Claude (the template note stays as a fallback until Claude writes)
             cand.append((score, dict(e, why=why, line={k: g[k] for k in KEYS + ["starter", "opp"]}, ctx=ctx(name))))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
