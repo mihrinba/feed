@@ -218,7 +218,7 @@ def open_view(p, url, view, phone):
     if view == "mu_next": tap('[data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = document.querySelector('#out [data-lv=\"bud\"]'); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); tap('#out .pseg [data-p="today"]')
-    if view == "games" and phone: tap('#out .gm .gh')
+    if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
     if view == "lg_stats": tap('#out .lgvm > .lgvi:nth-of-type(2)' if wide else '#out .lgs button:nth-child(2)')
     if view == "lg_moves": tap('#out .lgvm > .lgvi:nth-of-type(3)' if wide else '#out .lgs button:nth-child(3)')
