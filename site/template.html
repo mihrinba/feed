@@ -4410,8 +4410,6 @@ html body .tpkh .tpsw .tpdy [data-tps="day"]{min-width:92px;text-align:center;ju
 html body .card.stand.stA td.wlt,html body .card.stand.stA td.gb,html body .card.stand.stA td.hrm,html body .card.stand.stA td.lwc{font-family:Inter,sans-serif !important;font-weight:600 !important;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 html body .card.stand.stA td.gb{color:var(--muted) !important}
 html body .card.stand.stA td.rk{font-family:Inter,sans-serif !important;font-weight:600 !important;font-variant-numeric:tabular-nums}
-html body .card.stand.stA tr.po td:first-child{box-shadow:none !important}
-html body .card.stand.stA tr.pocut td{border-bottom:2px dashed color-mix(in srgb,var(--muted) 55%,transparent) !important}
 .card.stand .stleg{display:flex;align-items:center;gap:8px;padding:10px 16px 14px;font:600 11.5px Inter,sans-serif;color:var(--muted)} .card.stand .stleg i{width:22px;border-top:2px dashed color-mix(in srgb,var(--muted) 55%,transparent)}
 @media (max-width:1079px){
   html body #out .chd2 .nseg.lgs{display:flex !important;gap:6px !important;padding:8px 10px 4px !important;background:none !important;border:0 !important;box-shadow:none !important;overflow-x:auto;scrollbar-width:none;height:auto !important}
@@ -4459,6 +4457,13 @@ html body .pc1 .n1cmp{background:var(--card) !important;box-shadow:inset 0 0 0 1
 .pc1 .n1ch.dnp{opacity:.55} .pc1 .n1ch.dnp i{font-style:italic}
 .pc1 .n1old summary{list-style:none;cursor:pointer;margin:8px 18px 2px;font:700 13px Inter,sans-serif;color:var(--acc)} .pc1 .n1old summary::-webkit-details-marker{display:none}
 .pc1 .n1old summary::after{content:" ▾"} .pc1 .n1old[open] summary::after{content:" ▴"}
+/* Serhat 2 Nov: League's four tabs look alike — the same header row (a light band, darker label), the same row height, no opponent dashes */
+html body #out#out .stand tr.opw td:first-child,html body #out#out .lgt tr.opw td:first-child{background-image:none !important}
+html body #out#out .card.stand thead th,html body #out#out .card.lg .lgt thead th,html body #out#out .bud thead th{background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important;color:color-mix(in srgb,var(--ink) 62%,var(--card)) !important;font-weight:800 !important;height:40px !important;padding-top:0 !important;padding-bottom:0 !important;vertical-align:middle !important;border-bottom:1px solid var(--line) !important}
+@media (max-width:1079px){
+  html body[data-tab="lg"] #out#out#out .card.stand tbody td,html body[data-tab="lg"] #out#out#out .card.lg .lgt tbody td,html body[data-tab="lg"] #out#out#out .bud tbody td{height:clamp(36px, calc((100svh - 330px) / 14), 52px) !important;padding-top:0 !important;padding-bottom:0 !important}
+  html body #out#out .card.stand thead th,html body #out#out .card.lg .lgt thead th,html body #out#out .bud thead th{font-size:10px !important}
+}
 </style>
 </head>
 <body>
@@ -5373,7 +5378,7 @@ function gamesView(me){
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const bxOK = !pre || Object.values(T.players || {}).some(l => g.teams.includes(l.team));
     const tr = (t, sc, lo) => `<span class="g2t${lo ? ' lo' : ''}${on && bxOK && wide ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${tdot(t)}<b>${t}</b><small>${REC[t] || ''}</small><em>${pre ? '' : sc}</em></span>`;
-    const st = g.state === 'in' ? `<em class="g2lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : (g.detail || 'Final'))}</em>`;
+    const st = g.state === 'in' ? `<em class="g2lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : (g.detail || 'Final')) || '&nbsp;'}</em>`;   // the line is there before the tip-off time arrives → YOU / OPP don't move
     return `<button class="gh2${nM ? ' mine' : ''}${on ? ' on' : ''}" data-g="${esc(g.id)}"><span class="g2rs">${tr(aw, sa, !pre && sa < sh)}${tr(hm, sh, !pre && sh < sa)}</span><span class="g2s">${st}<span class="g2b">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></span></button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
   const pickT = (g, d) => { const side = f => d.ps.filter(x => f(x.o.team)).map(x => x.o.nba)[0]; return side(t => t === me) || side(t => t === opp) || d.aw; };
@@ -5498,7 +5503,13 @@ function pcard(name){
     const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY);
     const dnp = !q && pvY ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
     if (!old.length) return dnp;
-    const row = r => `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b></div>${strip(r, null, null, true, ' pv')}`;
+    // z-scores on last season's scale (the BBM pool's per-game means / spreads; FG / FT as made above the pool's average) → the same box colours
+    const pool = Object.values(PV.players || {}).filter(x => x.rank && x.rank <= (PV.pool || 168) && x.g);
+    const sF = a => a.reduce((n, x) => n + x, 0), lgF = sF(pool.map(x => x.fgm)) / (sF(pool.map(x => x.fga)) || 1), lgT = sF(pool.map(x => x.ftm)) / (sF(pool.map(x => x.fta)) || 1);
+    const val = (r, k) => k === 'fg' ? r.fgm - lgF * r.fga : k === 'ft' ? r.ftm - lgT * r.fta : k === 'tov' ? -r.tov : r[k];
+    const NZ = Object.fromEntries(CK.map(k => { const v = pool.map(x => val(x, k)), m = sF(v) / (v.length || 1), sd = Math.sqrt(sF(v.map(x => (x - m) ** 2)) / (v.length || 1)) || 1; return [k, [m, sd]]; }));
+    const zOf = r => pool.length > 20 ? Object.fromEntries(CK.map(k => [k, (val(r, k) - NZ[k][0]) / NZ[k][1]])) : null;
+    const row = r => `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b></div>${strip(r, zOf(r), null, true, ' pv')}`;
     const first = !q ? row(old[0]) : '', rest = (!q ? old.slice(1) : old);
     return dnp + first + (rest.length ? `<details class="n1old"><summary>More seasons</summary>${rest.map(row).join('')}</details>` : ''); };
   const cats = `<div class="n1s">Categories</div>
@@ -6286,7 +6297,7 @@ function tableView(w, me){
   const Lw = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0);   // left block width (%), same as the colgroup below
   const sgl = wide && ck.length ? `<span class="sgl" style="left:${Lw}%">Season points per category</span>` : '';
   const ctl = `<div class="stc3">${sgl}${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}</div>`.replace(/^<div class="stc3"><span><\/span><\/div>$/, '');   // F36: no empty strip when there is no switch
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (showH ? 1 : 0), o = 14; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T</th><th>GB</th>${lwCol ? `<th class="lwh">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${PLAYOFF && S.some(x => x.rk > PLAYOFF) ? `<div class="stleg"><i></i>Playoff line · top ${PLAYOFF}</div>` : ''}</div>`;
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (showH ? 1 : 0), o = 14; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T</th><th>GB</th>${lwCol ? `<th class="lwh">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
@@ -6367,7 +6378,7 @@ function strip(){
   document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) go(+b.dataset.wk); });
   requestAnimationFrame(scrollKeep); setTimeout(scrollKeep, 250);   // again after the phone's date picker has closed   // the picked week / day in the middle of its scrolling row
   // swipe the week bar: left = next week, right = previous week
-  const wb = $('#nav .wbx:not(.sbx):not(.gwb)');
+  const wb = $('#nav .wbx:not(.sbx):not(.gwb):not(.nbhd)');
   if (wb) { let x0 = null, y0 = 0;
     wb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     wb.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
@@ -6471,7 +6482,9 @@ function hTip(){ let t = $('#htip'); if (!t) { t = document.createElement('div')
     td.onmouseleave = () => t.classList.remove('on'); }); }
 // K37: open / close of a game (NBA) or a matchup on phones: the card folds to a row's height / unfolds from it, contents fade
 const RMO = () => matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'height .32s cubic-bezier(.4,0,.2,1)';
-function foldClose(el, toH, done){ if (!el || RMO() || el.dataset.cl) return done(); el.dataset.cl = 1;
+function foldClose(el, toH, done, flip){ if (!el || RMO() || el.dataset.cl) return done(); el.dataset.cl = 1;
+  if (flip) { const o = $('#out'), h0 = o.offsetHeight, y = scrollY; flip(false); paint(); const h1 = o.offsetHeight; flip(true); paint(); scrollTo(0, y);   // measure the closed layout (no frame is drawn in between)
+    el = document.querySelector(flip.sel); if (!el) return done(); el.dataset.cl = 1; toH = el.offsetHeight - (h0 - h1); }   // K37: fold to exactly the height the closed list will have → no jump at the end
   el.style.height = el.offsetHeight + 'px'; el.style.overflow = 'hidden'; [...el.children].slice(1).forEach(c => { c.style.transition = 'opacity .16s'; c.style.opacity = '0'; });
   void el.offsetHeight; el.style.transition = EASE; el.style.height = Math.max(0, toH) + 'px';
   let f = false; const end = () => { if (!f) { f = true; done(); } }; el.addEventListener('transitionend', e => { if (e.propertyName === 'height') end(); }); setTimeout(end, 380); }
@@ -6486,8 +6499,9 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   // (opening starts the card at the top; switching to the player table later uses keep(), which now stops above the bottom tab bar)
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (WIDE.matches) { if (!closing) { openMu = a; paint(); } return; }      // wide: list on the left, detail pane on the right: just switch
-    if (closing) return foldClose(document.querySelector('#out .mi.open'), rowH('#out .mi:not(.open)', 64), () => { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);
-      if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
+    const flM = open => { openMu = open ? a : ''; }; flM.sel = '#out .mi.open';
+    if (closing) return foldClose(document.querySelector('#out .mi.open'), 0, () => { openMu = ''; paint(); const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`);
+      if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); }, flM);
     const h0 = b.closest('.mi') ? b.closest('.mi').offsetHeight : 0; openMu = a; dView = 'cat'; paint(); unfold(document.querySelector('#out .mi.open'), h0); toOpen(); });
   // switching team / categories / today inside an open matchup keeps the page where it is
   // keep the page where it is; only if the open card no longer fits below, scroll up just enough (never past its top)
@@ -6545,7 +6559,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' || k === 'own' ? 1 : -1; } paint(); });
   // phones, Games: a tap in the open box score closes the game, except on a player's name (that opens his card)
-  const gClose = () => foldClose(document.querySelector('#out .gm.on'), rowH('#out .gms .gm:not(.on)', 72), gClose0);   // K37
+  const gClose = () => { const g = gOpen, fl = open => { gOpen = open ? g : '-'; }; fl.sel = '#out .gm.on'; foldClose(document.querySelector('#out .gm.on'), 0, gClose0, fl); };   // K37
   const gClose0 = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); if (el.dataset.wsd && innerWidth >= 1080 && innerWidth < 1440) { wSide = el.dataset.wsd; paint(); return; } openTeam(el.dataset.tm, el); });   // 1080–1439: the team names over the tables switch which table shows
@@ -6609,8 +6623,8 @@ function render0(){ autoScope(); document.body.dataset.tab = tab; strip(); if (l
 document.addEventListener('click', e => {
   if (WIDE.matches || !openMu || tab !== 'mu' || $('#sheet').classList.contains('on')) return;
   if (e.target.closest('button,select,a,label,input,[data-m],[data-v],[data-p],[data-pc],.ntabs,#nav,header,#sheet')) return;
-  const a = openMu; foldClose(document.querySelector('#out .mi.open'), rowH('#out .mi:not(.open)', 64), () => { openMu = ''; paint();
-  const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); }); });
+  const a = openMu, flM = open => { openMu = open ? a : ''; }; flM.sel = '#out .mi.open'; foldClose(document.querySelector('#out .mi.open'), 0, () => { openMu = ''; paint();
+  const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); }, flM); });
 WIDE.addEventListener ? WIDE.addEventListener('change', render) : WIDE.addListener(render);
 render();
 refreshLive();
