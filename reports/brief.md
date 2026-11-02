@@ -32,7 +32,7 @@ _Son maç günü: 2026-11-01_
   - Karar gerekçesi: dakikaları Ziaire Williams yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 4 maç: 27dk 6.2p 3.8r 2.0s 1.0b 1.2 3PM FG %53 · gelecek hafta 3 maç
 - **Larry Nance Jr. (IND) → ALMA** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~15); dakikası arttı: son 3 maç 22dk (önceki maçlar 12); Tyrese Haliburton yokken 22dk (normalde 12) ama o maçlarda Ivica Zubac da yoktu ve yakında dönüyor; Ivica Zubac yokken 22dk (normalde 9); Ivica Zubac dönüşü ~2.11 bekleniyor (gelecek haftadan önce) — o maçta Tyrese Haliburton, Ivica Zubac, Obi Toppin oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 26dk (beklenen ~15); dakikası arttı: son 3 maç 22dk (önceki maçlar 12); Ivica Zubac yokken 22dk (normalde 9); Ivica Zubac dönüşü ~2.11 bekleniyor (gelecek haftadan önce); Tyrese Haliburton yokken 22dk (normalde 12) ama o maçlarda Ivica Zubac da yoktu ve yakında dönüyor — o maçta Ivica Zubac, Obi Toppin, Tyrese Haliburton oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: dakikaları Ivica Zubac yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 4 maç: 22dk 4.2p 4.0r 1.8s 1.0 3PM FG %30 · gelecek hafta 4 maç
 - **Jase Richardson (ORL) → ALMA** (kısa vade)
@@ -50,7 +50,7 @@ _Son maç günü: 2026-11-01_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H3, TEKGERÇEK): benim ilk 10 37 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Moritz Wagner 4, Kel'el Ware 4, Norman Powell 3, Karl-Anthony Towns 3, Tyler Herro 4, Grayson Allen 3, Lauri Markkanen 4, Austin Reaves 4, Jaxson Hayes 4, Andrew Wiggins 4 · yedek: Jared McCain 4, Obi Toppin 3
+- H3 önerilen ilk 10: Kel'el Ware 4, Jaxson Hayes 4, Norman Powell 3, Grayson Allen 3, Lauri Markkanen 4, Moritz Wagner 4, Tyler Herro 4, Karl-Anthony Towns 3, Austin Reaves 4, Andrew Wiggins 4 · yedek: Obi Toppin 3, Jared McCain 4
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli REB, STL, BLK, FG% · geride TO · punt: AST (28%)
 - En yakın alternatif: Obi Toppin ↔ Grayson Allen (PTS -5%, STL -5%, 3PM -11%, FG% +7%, TO +9%)
 
