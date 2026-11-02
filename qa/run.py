@@ -182,10 +182,22 @@ PROBE = r"""
     const tr = [...t.querySelectorAll('tbody tr')].find(r => vis(r) && r.children.length > 1); if (!tr) return;
     const right = Math.max(...[...tr.children].filter(vis).map(c => c.getBoundingClientRect().right));
     if (T.right - right > 6) add('R14', `${name(t)}: son hücre ${Math.round(right)} < tablo ${Math.round(T.right)}`); });
+  // R38 sayfa çizildi: "This page failed to draw" yok (render() hatası)
+  { const o = document.querySelector('#out'); if (o && /failed to draw/i.test(o.textContent)) add('R38', 'sayfa çizilemedi: ' + o.textContent.trim().slice(0, 80)); }
+  // R40 tablo başlıkları: bir başlık satırındaki görünen hücreler aynı üst / alt kenarda (Players başlığı iki kat oldu, Serhat 2 Kas)
+  document.querySelectorAll('#out thead tr, #tpage thead tr').forEach(tr => { const cs = [...tr.children].filter(vis).map(c => c.getBoundingClientRect()); if (cs.length < 3) return;
+    const G = {}; cs.forEach(r => { const k = Math.round(r.top / 3); (G[k] = G[k] || []).push(r); });   // phones may put the header on two lines (# Player / the stats): each line on its own
+    if (Object.values(G).some(g => Math.max(...g.map(r => r.bottom)) - Math.min(...g.map(r => r.bottom)) > 2) || Object.keys(G).length > 2) add('R40', `${name(tr.closest('table'))} başlık hücreleri hizasız`); });
+  // R42 geniş ekran hafta kartları: kart ya tamamen görünür ya hiç (kenarda yarım kart yok)
+  if (W >= 1080) document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (!vis(r)) return; const b = r.getBoundingClientRect();
+    [...r.children].forEach(c => { const a = c.getBoundingClientRect(), inn = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (inn > 2 && inn < a.width - 2) add('R42', `hafta kartı yarım görünüyor (${Math.round(inn)}/${Math.round(a.width)}px)`); }); });
+  // R43 geniş ekran: Matchups / Haram hafta kutuları ve NBA gün kutuları aynı boy (64×51)
+  if (W >= 1080 && ['mu', 'haram', 'games'].includes(view)) document.querySelectorAll('.wchips .wch, .gstrip .gsd').forEach((e, i) => { if (i > 40 || !vis(e)) return; const r = e.getBoundingClientRect(); if (Math.abs(r.width - 64) > 1 || Math.abs(r.height - 51) > 1) add('R43', `${e.className} ${Math.round(r.width)}×${Math.round(r.height)} ≠ 64×51`); });
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
-  return {bad, segH, nav: navEl && vis(navEl) ? Math.round(navEl.getBoundingClientRect().top + scrollY) : null,
+  const lgT = ['lg', 'lg_stats', 'lg_bud'].includes(view) ? (() => { const c = document.querySelector('#out > .card'); const h = c && c.querySelector('thead tr'), r = c && c.querySelector('tbody tr'); return h && r ? [Math.round(h.getBoundingClientRect().height), Math.round(r.getBoundingClientRect().height)] : null; })() : null;   // R41
+  return {bad, segH, lgT, nav: navEl && vis(navEl) ? Math.round(navEl.getBoundingClientRect().top + scrollY) : null,
           cards: [...document.querySelectorAll('#out > *')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height))};
 }
 """
@@ -276,6 +288,23 @@ def shoot(url, tag, devices, views, themes):
                         m = p.evaluate(PROBE, {"view": v, "phone": phone, "device": dev})
                     except Exception as e:
                         m = {"bad": [["R0", f"ekran açılamadı: {str(e).splitlines()[0]}"]], "segH": [], "nav": None, "cards": []}
+                    if phone and v in ("games", "mu", "haram"):   # R39 şeridi parmakla kaydırmak seçimi değiştirmez, hata vermez (Serhat 2 Kas: kaydırınca gün değişti, sonra sayfa çöktü)
+                        try:
+                            sel = ".gstrip .gsc" if v == "games" else ".wchips"; on = ".gsd.on" if v == "games" else ".wch.on"
+                            b0 = p.evaluate(f"() => {{ const e = document.querySelector('{on}'); return e ? e.textContent : null; }}")
+                            bx = p.locator(sel).first.bounding_box()
+                            if b0 is not None and bx:
+                                cdp = ctx.new_cdp_session(p); y = bx["y"] + bx["height"] / 2; x0 = bx["x"] + bx["width"] * 0.7
+                                for dx in (-1, 1):
+                                    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0 if dx < 0 else bx["x"] + 40, "y": y}]})
+                                    for k in range(1, 9): cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": (x0 if dx < 0 else bx["x"] + 40) + dx * k * 22, "y": y}]}); p.wait_for_timeout(12)
+                                    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); p.wait_for_timeout(350)
+                                b1 = p.evaluate(f"() => {{ const e = document.querySelector('{on}'); return e ? e.textContent : null; }}")
+                                if b1 != b0: m["bad"].append(["R39", f"kaydırınca seçim değişti: {b0} → {b1}"])
+                                if p.evaluate("() => /failed to draw/i.test((document.querySelector('#out') || {}).textContent || '')"): m["bad"].append(["R39", "kaydırınca sayfa çöktü"])
+                                open_view(p, url, v, phone)
+                        except Exception as e:
+                            m["bad"].append(["R39", f"kaydırma denenemedi: {str(e).splitlines()[0][:80]}"])
                     if v in ("haram", "lg") and theme == "light":   # R7 yenileyince düzen değişmez
                         p.reload(); p.wait_for_timeout(1500)
                         again = p.evaluate("() => [...document.querySelectorAll('#out > *')].filter(e => e.getBoundingClientRect().height).map(e => Math.round(e.getBoundingClientRect().height))")
@@ -296,6 +325,9 @@ def cross_checks(res, devices, themes):
             ks = [k for k in res if k.startswith(f"{dev}_{th}_")]
             navs = {k: res[k]["nav"] for k in ks if res[k]["nav"] is not None and not k.endswith(("pl_card", "tpage"))}
             if navs and max(navs.values()) - min(navs.values()) > 1: bad.append((f"{dev}_{th}", "R8", f"üst menü yüksekliği ekrana göre değişiyor: {sorted(set(navs.values()))}"))
+            lgs = {k: res[k].get("lgT") for k in ks if res[k].get("lgT")}   # R41 League sekmeleri aynı görünür: başlık satırı ve satır boyu aynı (Serhat 2 Kas)
+            if len(lgs) > 1 and (len({v[0] for v in lgs.values()}) > 1 or max(v[1] for v in lgs.values()) - min(v[1] for v in lgs.values()) > 2):
+                bad.append((f"{dev}_{th}", "R41", "League sekmelerinde başlık / satır boyu farklı: " + ", ".join(f"{k.split('_', 2)[2]} {v[0]}/{v[1]}" for k, v in lgs.items())))
             segs = sorted({h for k in ks for h in res[k]["segH"]})
             if segs and segs[-1] - segs[0] > 3: bad.append((f"{dev}_{th}", "R9", f"anahtar yükseklikleri farklı: {segs}"))
     for k, m in res.items():

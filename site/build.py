@@ -710,7 +710,7 @@ def main():
         "records": haram.records(weeks),
         "rosters": rosters(),
         "lines": player_lines(weeks),
-        "glog": (_gl := game_logs(weeks)),
+        "glog": (_gl := game_logs(weeks)), "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "prev": prev_season(),
@@ -721,7 +721,9 @@ def main():
         "espnId": espn_ids(),
         "news": news(),
         "nstand": nba_standings(),   # F11
-        "injRet": {i["name"]: i["return"] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},   # K31: ESPN return estimate of players who are out
+        "injRet": {i["name"]: i["return"] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},
+        "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
+                 for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24
         "rost": rostered(),   # F23
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
