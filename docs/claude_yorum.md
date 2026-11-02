@@ -56,6 +56,6 @@ Son 3 maçta belirgin bir eğilim varsa (veride görünüyorsa) onu söyle.
 Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"), push (site ~2 dk içinde güncellenir).
 
 ## Zamanlama
-- Sabah ~07:52 (hat sabah koşularından sonra: gecenin maçları).
-- Akşam ~18:52: hat 16:20 UTC'de kendisi koşar (maç öncesi sakatlıklar), Claude tetiklemez. `events` boşsa hiçbir şey okumadan
+- Sabah ~07:30 (hat sabah koşularından sonra: gecenin maçları; Serhat 2 Kas: 07:52 → 07:30).
+- Akşam ~18:30: hat 16:20 UTC'de kendisi koşar (maç öncesi sakatlıklar), Claude tetiklemez. `events` boşsa hiçbir şey okumadan
   bitir — çoğu akşam böyle olur.

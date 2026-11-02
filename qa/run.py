@@ -61,7 +61,7 @@ PROBE = r"""
       if (!n || !c || !vis(n)) return; const d = Math.abs(lineMid(n) - lineMid(c)); if (d > 4) add('R4', `${rs.split(' ')[0]} "${n.textContent.trim().slice(0, 14)}" ${d.toFixed(0)}px`); }));
   }
   // R37 kart kutuları (This week, Next week, Draft…): yazı kutudan taşmaz, kesilmez
-  document.querySelectorAll('.pc1 .n1k>div').forEach(b => { if (!vis(b)) return; [...b.querySelectorAll('small, b')].forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > b.getBoundingClientRect().right + 1) add('R37', `kart kutusu "${e.textContent.trim().slice(0, 24)}" taşıyor`); }); });
+  document.querySelectorAll('.pc1 .n1k>div').forEach(b => { if (!vis(b)) return; [...b.querySelectorAll('small, b')].forEach(e => { const g = document.createRange(); g.selectNodeContents(e); if (e.scrollWidth > e.clientWidth + 1 || g.getBoundingClientRect().right > b.getBoundingClientRect().right - 6) add('R37', `kart kutusu "${e.textContent.trim().slice(0, 24)}" taşıyor`); }); });
   // R5 ekrana sığması gereken listeler
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
   const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb', lg_bud: '#out .card.bud table'};

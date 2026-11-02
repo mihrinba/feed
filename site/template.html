@@ -4356,6 +4356,43 @@ html body .gstrip .gsc::-webkit-scrollbar{display:none}
 html body .gstrip .wcar{position:static !important} html body .gstrip .gcal{position:relative !important;right:auto;align-self:stretch}
 /* Serhat 2 Nov: on phones / tablets the day strip and week chips are swiped, no ‹ › arrows (they stay on wide screens) */
 @media (max-width:1079px){ html body .gstrip .wcar,html body .wchips .wcar{display:none !important} }
+/* Serhat 2 Nov: phones — both box scores stacked, each under its team's name, then Claude's notes on the game */
+.gm .gtt{display:flex;align-items:center;gap:8px;padding:12px 14px 6px;font:800 13px Inter,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.gm .gtt + .gbx{margin-top:0}
+.gm .gnotes{padding:6px 14px 12px;border-top:1px solid var(--line)}
+.gm .gnh{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0 2px}
+.gm .gnt{padding:8px 0;border-top:1px solid var(--line)} .gm .gnt:first-of-type{border-top:0}
+.gm .gnt b{font:700 13px Inter,sans-serif;color:var(--ink);cursor:pointer} .gm .gnt b small{font:600 11px Inter,sans-serif;color:var(--muted);margin-left:4px}
+.gm .gnt p{margin:3px 0 0;font:500 13px/1.45 Inter,sans-serif;color:var(--ink)} .gm .gnt.pta p{color:var(--muted)}
+.gm .gnmore summary{list-style:none;cursor:pointer;padding:10px 0 2px;font:700 13px Inter,sans-serif;color:var(--acc)} .gm .gnmore summary::-webkit-details-marker{display:none} .gm .gnmore[open] summary{display:none}
+.gm .gnmore .gnt:first-of-type{border-top:1px solid var(--line)}
+/* Serhat 2 Nov: Compare title centred; Season / Last 7 / Last 14 days as large as on the player card */
+.cptop{display:grid !important;grid-template-columns:1fr auto 1fr}
+.cptop>.cpbk{grid-column:1;justify-self:start} .cptop>b{grid-column:2;justify-self:center} .cptop>.cpx{grid-column:3;justify-self:end}
+.cpsw.mini.psm{gap:6px !important;background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important}
+.cpsw.mini.psm button{font:700 14px Inter,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;padding:8px 14px !important;border-radius:99px !important;border:0 !important;background:color-mix(in srgb,var(--ink) 6%,var(--card)) !important;color:var(--muted) !important;box-shadow:none !important;height:auto !important}
+.cpsw.mini.psm button[aria-pressed="true"]{background:var(--ink) !important;color:var(--card) !important}
+/* Serhat 2 Nov: card boxes one size smaller (all alike) so Rostered's % and its change fit on phones */
+.pc1 .n1k b{font-size:17px} .pc1 .n1k b i{font-size:10.5px;margin-left:3px}
+@media (max-width:370px){ .pc1 .n1k b{font-size:15.5px} .pc1 .n1k>div{padding:9px 9px} }
+/* Serhat 2 Nov: Compare — rank and minutes centred under each player's card, the label in the middle, one grid */
+html body #cmp .cp2 .cprk{display:grid !important;grid-template-columns:1fr 92px 1fr;align-items:center;padding:12px 16px 2px !important;gap:0}
+html body #cmp .cp2 .cprk>*:first-child,html body #cmp .cp2 .cprk>*:last-child{text-align:center}
+html body #cmp .cp2 .cprk:not(.cpmn) b{font:600 34px/1 Oswald,sans-serif !important;color:var(--ink)}
+html body #cmp .cp2 .cprk>span:nth-child(2){text-align:center;font:700 10px/1.3 Inter,sans-serif !important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted) !important}
+html body #cmp .cp2 .cpmn{padding:4px 16px 14px !important}
+html body #cmp .cp2 .cpmn span:first-child,html body #cmp .cp2 .cpmn span:last-child{font:600 16px Oswald,sans-serif !important;color:var(--muted) !important}
+.pc1 .n1br .ptg{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap} .pc1 .n1br .ptg .pinj{flex:none}
+/* Serhat 2 Nov: FAAB table — header over its numbers: "$ left" over the amounts, Moves and Wn adds centred, # over the ranks */
+html body .bud th.rk{text-align:left;padding-left:12px} html body .bud th.bhc,html body .bud td.bc{text-align:center}
+html body .bud td.bb{padding-left:10px}
+@media (max-width:1079px){ html body .bud th.rk{padding-left:18px} html body .bud th:not(.rk):not(.tl){padding-left:10px;padding-right:10px}
+  html body .bud td.ba.bc{width:64px} html body .bud td.bb span{max-width:70px} }
+.emp td.n b,.emp td.pn b{font-style:italic;color:var(--muted) !important;font-weight:600} .emp{cursor:default}
+/* R5 with the Completed / Incl. Wn switch above the standings (a week in progress): rows a bit lower so all 14 fit */
+@media (min-width:1080px){ html body[data-tab="lg"] #out#out .card.stand:has(.pseg, .psm, .sw2, [data-sv]) table tbody td{height:clamp(34px, calc((100svh - 200px) / 14), 60px) !important} }
+/* R13: wide Games list rows one height (a row with YOU + OPP tags was 3px taller) */
+@media (min-width:1080px){ #out .gwide .gms .gm{min-height:72px;box-sizing:border-box} }
 </style>
 </head>
 <body>
@@ -4879,8 +4916,13 @@ function clockTxt(t){
   m = t.match(/^End of (\S+)/i); if (m) return `End ${q(m[1])}`;
   return /half/i.test(t) ? 'Half' : t;
 }
+// Serhat 2 Nov: an empty starter slot shows as its own row ("Empty", no player) where Yahoo has it, not only as the "1 EMPTY" tag
+function slotFill(ros){ const SL = D.slots; if (!SL || !Object.keys(SL).length || !ros.length) return ros;
+  const need = Object.entries(SL).flatMap(([p, n]) => Array(n).fill(p.toUpperCase() === 'UTIL' ? 'Util' : p)), left = [...ros], out = [];
+  need.forEach(p => { const i = left.findIndex(x => (x.pos || '').toLowerCase() === p.toLowerCase()); if (i >= 0) out.push(left.splice(i, 1)[0]); else out.push({pos: p, empty: true}); });
+  return out.concat(left); }
 function ptable(w, team, compact){
-  const ros = roster(w, team).filter(s => s.starter), isCur = w === CUR && LIVEOK;
+  const ros = slotFill(roster(w, team).filter(s => s.starter)), isCur = w === CUR && LIVEOK;
   if (!ros.length) return `<div class="empty" style="padding:14px">No player data for this week.</div>`;
   if (!isCur) pScope = 'week';
   const today = pScope === 'today';
@@ -4896,7 +4938,8 @@ function ptable(w, team, compact){
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
-  const trs = ros.map(s => { const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s);
+  const trs = ros.map(s => { if (s.empty) return `<tr class="dnp emp"><td class="rp">${esc(s.pos)}</td><td class="n"><b><span>Empty</span></b><small>no player</small></td>${dash}</tr>`;
+    const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s);
     left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row, gpH = "";
     if (today) { const g = gameOf(s);
@@ -5193,7 +5236,7 @@ function dayBox(){
 // F30 (Serhat chose A): days as a strip (weekday, date, number of games / today); tap a day. Phones 7 days, wide 9, the picked one in the middle
 function gStrip(){ const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync(); const NS = D.nsched || {}, n = matchMedia('(min-width:1080px)').matches ? 1 : 2;   // Serhat 2 Nov: fewer days (wide 3, phones 5), ‹ › one day at a time, a calendar for any date
   const WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'], out = [];
-  const d0 = (W[0] || {}).start || addDay(today, -14), dN = Math.round((Date.parse(addDay(today, 21)) - Date.parse(d0)) / 864e5);   // Serhat 2 Nov: the whole range scrolls, a tap picks the day
+  const dA = (W[0] || {}).start || addDay(today, -14), d0 = gDay < dA ? addDay(gDay, -3) : dA, dE = addDay(gDay, 3) > addDay(today, 21) ? addDay(gDay, 3) : addDay(today, 21), dN = Math.round((Date.parse(dE) - Date.parse(d0)) / 864e5);   // a day picked in the calendar is always in the strip (Serhat 2 Nov)   // Serhat 2 Nov: the whole range scrolls, a tap picks the day
   for (let i = 0; i <= dN; i++) { const d = addDay(d0, i), x = new Date(d + 'T12:00:00Z'), k = (NS[d] || []).length;
     out.push(`<button class="gsd${d === gDay ? ' on' : ''}${d === today ? ' td' : ''}" data-gday="${d}"><small>${WD[x.getUTCDay()]}</small><b>${x.getUTCDate()}</b><em>${d === today ? 'today' : k ? k + (k > 1 ? ' games' : ' game') : '–'}</em></button>`); }
   const cal = `<label class="gcal" title="Pick a date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" class="gdate" value="${gDay}" min="${(W[0] || {}).start || ''}" max="${addDay(today, 30)}" aria-label="Pick a date"></label>`;
@@ -5250,7 +5293,7 @@ function gamesView(me){
       return `<span class="gtt ${side}">${m ? `<span class="gtag me">You ${m}</span>` : ''}${o ? `<span class="gtag op">Opp ${o}</span>` : ''}</span>`; };
     const tag = nM || nO ? `<span class="gw1">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : '';      // one short line: how many of yours / your opponent's
     const bxOK = g.state !== 'pre' || Object.values(T.players || {}).some(l => g.teams.includes(l.team));   // before tip-off there is no team to pick, so neither side looks selected
-    const tt = (t, r) => `<span class="gt${r}${on && bxOK ? (gTm === t ? ' sel' : ' uns') : ''}${pane && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && NBAN[t] ? NBAN[t] : `<span class="tab">${t}</span>${NBAN[t] ? `<span class="tfl">${NBAN[t]}</span>` : ''}`}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
+    const tt = (t, r) => `<span class="gt${r}${on && bxOK && (wide || pane) ? (gTm === t ? ' sel' : ' uns') : ''}${pane && NBAN[t] ? ' full' : ''}" data-gt="${esc(g.id)}|${t}">${r ? '' : tdot(t)}${pane && NBAN[t] ? NBAN[t] : `<span class="tab">${t}</span>${NBAN[t] ? `<span class="tfl">${NBAN[t]}</span>` : ''}`}${r ? tdot(t) : ''}</span>`;   // wide pane: the team shown, in full
     return `<button class="gh${on ? ' on' : ''}" data-g="${esc(g.id)}">${tt(aw, '')}<span class="gs">${sc}</span>${tt(hm, ' r')}<span class="gst">${stt}</span>
       ${tagT(aw, 'l')}${tagT(hm, 'r')}</button>`; };
   // F30 (Serhat chose A, 2 Nov): a game = two team rows (dot, team, record, score; the loser faint), on the right the state and YOU n / OPP n; left edge orange when one of yours plays
@@ -5258,7 +5301,7 @@ function gamesView(me){
   const head2 = (g, d, on) => { const {aw, hm, ps} = d, pre = g.state === 'pre', sa = (g.score || {})[aw], sh = (g.score || {})[hm];
     const nM = ps.filter(x => x.o.team === me).length, nO = ps.filter(x => x.o.team === opp).length;
     const bxOK = !pre || Object.values(T.players || {}).some(l => g.teams.includes(l.team));
-    const tr = (t, sc, lo) => `<span class="g2t${lo ? ' lo' : ''}${on && bxOK ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${tdot(t)}<b>${t}</b><small>${REC[t] || ''}</small><em>${pre ? '' : sc}</em></span>`;
+    const tr = (t, sc, lo) => `<span class="g2t${lo ? ' lo' : ''}${on && bxOK && wide ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${tdot(t)}<b>${t}</b><small>${REC[t] || ''}</small><em>${pre ? '' : sc}</em></span>`;
     const st = g.state === 'in' ? `<em class="g2lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : (g.detail || 'Final'))}</em>`;
     return `<button class="gh2${nM ? ' mine' : ''}${on ? ' on' : ''}" data-g="${esc(g.id)}"><span class="g2rs">${tr(aw, sa, !pre && sa < sh)}${tr(hm, sh, !pre && sh < sa)}</span><span class="g2s">${st}<span class="g2b">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></span></button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
@@ -5294,7 +5337,16 @@ function gamesView(me){
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b>${NMS(n)}${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go">${ab(o.team)}</td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
   if (GOTM) { const x = gs.find(g => g.teams.includes(GOTM)); if (x) { gOpen = x.id; gTm = GOTM; } if (gs.length) GOTM = ''; }   // F16: came from a player: his team's game
-  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? box(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
+  // Serhat 2 Nov: phones show both teams' box scores one under the other, then Claude's notes on this game's players
+  const gNotes = (g, d) => { const ns = new Set(Object.entries(T.players || {}).filter(([, l]) => g.teams.includes(l.team)).map(([k, l]) => byN[k] || l.name || k));
+    Object.entries(own).forEach(([n, o]) => { if (g.teams.includes(o.nba)) ns.add(n); });
+    const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay).map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (b.x.at || '').localeCompare(a.x.at || ''));
+    if (!xs.length) return '';
+    return `<div class="gnotes"><div class="gnh">${xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes'}</div>${xs.slice(0, 3).map(nt).join('')}${xs.length > 3 ? `<details class="gnmore"><summary>${xs.length - 3} more</summary>${xs.slice(3).map(nt).join('')}</details>` : ''}</div>`; };   // three open, the rest behind "N more"
+  const nt = ({n, x}) => `<div class="gnt${x.src === 'a' ? ' pta' : ''}"><b data-pc="${esc(n)}">${esc(pshort(n))}${own[n] ? ` <small>${esc(SN(own[n].team))}</small>` : ''}</b><p>${esc(x.text)}</p></div>`;
+  const both = (g, d) => { const a = tbox(g, d.aw), h = tbox(g, d.hm), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b></div>`;
+    return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
+  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="gwide"><div class="card gms"><div class="wslot"></div>${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
     <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}</div></div>`;
@@ -5395,9 +5447,9 @@ function pcard(name){
   const NC2 = NBAC[nba] || ['#5b6472', '#9aa1ad'];
   // Serhat 2 Nov: the coloured band from the earlier card is back on top (NBA team colour, name, team · position, tags, photo); the rest is N1'
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch">${inj ? `<div class="ptg"><i class="pinj">${esc(INJW[inj] || inj)}</i></div>` : ''}<b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${roT}</span></div></div>${ph}</div>`;
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
-  const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP') : ''}${nba && nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1])}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
+  const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP') : ''}${nba && nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const upc = nba && nextG ? Object.keys(NS).filter(d => d > nextG.d && plays(d)).sort().slice(0, 4).map(d => { const x = plays(d); return x[0] === nba ? x[1] : '@' + x[0]; }) : [];
   const nxs = nextG ? `<div class="n1nx"><span class="n1nt">NEXT</span><b>${wdn(nextG.d)} · ${ha(nextG.d, nba)} ${esc(nextG.opp)}</b>${upc.length ? `<span>then ${upc.map(esc).join(', ')}</span>` : ''}</div>` : '';
@@ -5433,7 +5485,9 @@ function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i;   // box-score recaps add nothing to the game log below
   const fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;   // older than a week = not news any more
-  const xs = ((D.news || {})[name] || []).filter(x => fresh(x) && !/preseason/i.test(x.t) && !BOX.test(x.t) && (x.ty !== 'Story' || nm(x.t).includes(last))).slice(0, 2);
+  const GDAY = /\b(won'?t|will|to) (start|play|suit up)|\b(available|questionable|probable|doubtful|out|game-time decision|starting|start)\b.*\b(for|against|vs\.?|at)\b.*\b(game|matchup|contest|tonight)|\b(mon|tues|wednes|thurs|fri|satur|sun)day'?s (game|matchup|contest)\b|\b(out|available|questionable|doubtful|probable|active|inactive)\b[^.]*\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btonight\b/i;   // Serhat 2 Nov: "won't start Monday's game" means nothing after that game
+  const live = x => !GDAY.test(x.t) || Date.now() - Date.parse(x.at) < 20 * 36e5;   // a game-day note lives ~20 hours
+  const xs = ((D.news || {})[name] || []).filter(x => fresh(x) && live(x) && !/preseason/i.test(x.t) && !BOX.test(x.t) && (x.ty !== 'Story' || nm(x.t).includes(last))).slice(0, 2);
   if (!xs.length) return '';
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
@@ -5654,8 +5708,8 @@ function cpHTML(){
   const mins = p => p.r && p.r.t.gp ? Math.round(p.r.t.min / p.r.t.gp) + ' min' : '–';
   return `<div class="cpg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="cp2"><div class="cph">${side(a, 0)}<span class="cpvs">vs</span>${side(b, 1)}</div>
-    <div class="cprk"><b>${rk(a)}</b><span>rank per game</span><b>${rk(b)}</b></div>
-    <div class="cprk cpmn"><span>${mins(a)}</span><span>minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
+    <div class="cprk"><b>${rk(a)}</b><span>Rank<br>per game</span><b>${rk(b)}</b></div>
+    <div class="cprk cpmn"><span>${mins(a)}</span><span>Minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
     <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`;
 }
 function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; el.innerHTML = cpHTML(); cpBind(el); }
@@ -5860,7 +5914,7 @@ function seasonWide(me){
 
 // ---- Wide screens: matchups on the left (with scores), one fixed-size detail pane on the right (categories + both rosters) ----
 function wtable(w, team){
-  const ros = roster(w, team).filter(s => s.starter), isCur = w === CUR && LIVEOK;
+  const ros = slotFill(roster(w, team).filter(s => s.starter)), isCur = w === CUR && LIVEOK;
   if (!ros.length) return `<div class="wtE">No player data for this week.</div>`;
   if (!isCur) pScope = 'week';
   const today = pScope === 'today';
@@ -5871,7 +5925,8 @@ function wtable(w, team){
   const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${p3(l.fgm, l.fga)}</td><td>${p3(l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
   const dash = '<td class="mn">–</td>' + '<td>–</td>'.repeat(9);
   const tot = {...zero(), gp: 0};
-  const trs = ros.map(s => { const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s); let soon = false;
+  const trs = ros.map(s => { if (s.empty) return `<tr class="dnp emp"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>Empty</b><small>no player</small></td>${dash}</tr>`;
+    const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s); let soon = false;
     if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
     if (today) { const g = gameOf(s), tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
@@ -6039,9 +6094,9 @@ function budgetView(me){
   // same order and rank as Standings (with its Completed / Incl. switch), not by money left
   const SS = played(LASTP()) ? standA().S : []; R.forEach(r => { const x = SS.find(y => y.team === r.t); r.rk = x ? x.rk : 99; }); R.sort((a, b) => a.rk - b.rk || a.t.localeCompare(b.t));
   const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${r.rk < 99 ? r.rk : ''}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
-    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td><td class="ba" title="Pick-ups this season">${r.n}</td>${A && NOWW() ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
+    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td><td class="ba bc" title="Pick-ups this season">${r.n}</td>${A && NOWW() ? `<td class="ba bc">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
   return `<div class="card lg bud"><div class="chd2">${SEGH}</div>
-    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th><th title="Pick-ups this season">Moves</th>${A && NOWW() ? `<th title="Adds this week">Adds W${NOWW().week}</th>` : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th class="bhl">$ left</th><th></th><th class="bhc" title="Pick-ups this season">Moves</th>${A && NOWW() ? `<th class="bhc" title="Adds this week">W${NOWW().week} adds</th>` : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function movesView(me){
   // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids
@@ -6223,7 +6278,7 @@ function strip(){
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(NWL[i + +b.dataset.step].week));
   document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) go(+b.dataset.wk); });
-  requestAnimationFrame(() => document.querySelectorAll('.wchips .wch.on, .gstrip .gsd.on').forEach(on => { on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2; }));   // the picked week / day in the middle of its scrolling row
+  const ctr = () => document.querySelectorAll('.wchips .wch.on, .gstrip .gsd.on').forEach(on => { on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2; }); requestAnimationFrame(ctr); setTimeout(ctr, 250);   // again after the phone's date picker has closed   // the picked week / day in the middle of its scrolling row
   // swipe the week bar: left = next week, right = previous week
   const wb = $('#nav .wbx:not(.sbx):not(.gwb)');
   if (wb) { let x0 = null, y0 = 0;
@@ -6404,7 +6459,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
     openCard(el.dataset.pc, el); });
   if (!WIDE.matches && tab === 'games') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { if (e.target.closest('[data-pc]')) return; e.stopPropagation(); gClose(); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
-    if (!WIDE.matches && gOpen === g && gTm === t) return gClose();   // phones / iPad: tapping the selected team again closes the game (S9)
+    if (!WIDE.matches && gOpen === g) return gClose();   // phones: both teams are open, a tap on the open game closes it   // phones / iPad: tapping the selected team again closes the game (S9)
     if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = t; paint(); });
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.closest('.lsub') && b.getAttribute('aria-pressed') === 'true') return; lgV = b.dataset.lv; if (['week','season','pts'].includes(lgV)) st.set('lgs', lgV); st.set('lgv', lgV); sortK = 'rank'; sK = 'rk'; sD = sortD = -1; render(); });
   document.querySelectorAll('[data-sr]').forEach(b => b.onclick = e => { e.stopPropagation(); sRec = b.dataset.sr === 'rec'; st.set('srec', sRec ? '1' : '0'); render(); });
