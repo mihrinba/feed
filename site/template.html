@@ -4151,6 +4151,12 @@ html body .pct2.p2l tr > :first-child:not([colspan]){padding-left:0 !important}
   .pc1 .n1gs{padding-top:24px !important;padding-right:62px !important}
 }
 .tpgone{font-style:italic;color:var(--muted)}   /* K33: dropped during the week / counts from next week */
+/* Serhat 2 Nov: wide card keeps one height (no jump between players or when Ownership opens); team popup itself is not a link (it carries data-tm) */
+@media (min-width:700px){ .sheet.pcs .box:has(.pc1){height:92vh} }
+#tpage[data-tm]{cursor:auto} @media (hover:hover){ #tpage[data-tm]:hover{text-decoration:none} }
+.pc1 .n1z small{font:800 9px Inter,sans-serif;opacity:.75;margin-right:3px}
+.pc1 .n1own{background:var(--n1c);border-radius:14px;overflow:hidden} .pc1 .n1ow{background:none;border-radius:0}
+.pcd.pc1 .n1owb{border-top:1px solid var(--line);margin:0 12px;padding:2px 0 8px} .pcd.pc1 .n1owb .pown{padding:0 !important}
 </style>
 </head>
 <body>
@@ -5141,7 +5147,7 @@ function pcard(name){
   const PV = D.prev || {}, q = PV.players ? PV.players[nm(name)] : null;
   const cats = `<div class="n1s">Categories<span>${PR_ ? 'rank of ' + PL.length + ' · per game' : 'per game'}</span></div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
-    <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span>value ${VF(PR_.zt)}</span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
+    <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Value: z-score, same scale as the Players page">V ${VF(PR_.zt)}</span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
     ${q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}</span></div>${strip(q, q.z, null, true, ' pv')}` : ''}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
@@ -5149,7 +5155,7 @@ function pcard(name){
   const WX = CWX();
   const nums = g => `<div class="n1l${WX ? ' n1w' : ''}">${(WX ? [['FG%', P3(g.fgm, g.fga)], ['FGM', g.fgm], ['FGA', g.fga], ['FT%', P3(g.ftm, g.fta)], ['FTM', g.ftm], ['FTA', g.fta]] : [['FG', `${g.fgm}/${g.fga}`], ['FT', `${g.ftm}/${g.fta}`]])
     .concat([['3PT', g.tpm], ['PTS', g.pts], ['REB', g.reb], ['AST', g.ast], ['ST', g.stl], ['BLK', g.blk], ['TO', g.tov]]).map(([h, v]) => `<div><small>${h}</small><b>${v}</b></div>`).join('')}</div>`;
-  const gc = (d, tm, cls, opp, sub, z, body) => `<div class="n1g${cls}" data-gogame="${d}||${esc(tm)}"><div class="n1g1"><div class="n1d">${blk(d)}</div><div class="n1o">${opp}<span>${sub}</span></div>${z != null ? `<span class="n1z ${z >= 0 ? 'p' : 'n'}">${VF(z)}</span>` : ''}</div>${body || ''}</div>`;
+  const gc = (d, tm, cls, opp, sub, z, body) => `<div class="n1g${cls}" data-gogame="${d}||${esc(tm)}"><div class="n1g1"><div class="n1d">${blk(d)}</div><div class="n1o">${opp}<span>${sub}</span></div>${z != null ? `<span class="n1z ${z >= 0 ? 'p' : 'n'}" title="Game value: z-score, same scale as the Players page"><small>V</small>${VF(z)}</span>` : ''}</div>${body || ''}</div>`;
   const res = (d, tm) => { const r = (D.nres || {})[d + '|' + tm]; return r ? `<i class="n1wl">${r[0] > r[1] ? 'W' : 'L'}</i>${r[0]}–${r[1]} · ` : ''; };
   const RV = [...ROWS].reverse(), GL3 = matchMedia('(min-width:900px)').matches ? 5 : 3;   // two columns: the games column takes five
   const games = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : (nextG ? gc(nextG.d, nba, ' nx', `${ha(nextG.d, nba)} ${esc(nextG.opp)}`, nextG.d === today ? 'today · next game' : 'next game', null) : '') + RV.map((g, i) => {
@@ -5175,7 +5181,7 @@ function pcard(name){
   const ownF = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}${nsz > 1 ? ' · ' + nsz + ' seasons' : ''}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
   return `<div class="pcd pc1"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div>
     <div class="n1"><div class="n1L">${head}${krow}${nxs}${cats}${takeBlock(name)}<div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${ownF}</div>
-    <div class="n1R"><div class="n1s n1gs">Games<span>value · same scale as Players</span></div>${games}</div></div></div>`;
+    <div class="n1R"><div class="n1s n1gs">Games</div>${games}</div></div></div>`;
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -5793,9 +5799,9 @@ function budgetView(me){
   // same order and rank as Standings (with its Completed / Incl. switch), not by money left
   const SS = played(LASTP()) ? standA().S : []; R.forEach(r => { const x = SS.find(y => y.team === r.t); r.rk = x ? x.rk : 99; }); R.sort((a, b) => a.rk - b.rk || a.t.localeCompare(b.t));
   const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${r.rk < 99 ? r.rk : ''}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
-    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td>${A && CUR ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
+    <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td><td class="ba" title="Pick-ups this season">${r.n}</td>${A && CUR ? `<td class="ba">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
   return `<div class="card lg bud"><div class="chd2">${SEGH}</div>
-    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th>${A && CUR ? '<th>Adds</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>Left</th><th></th><th title="Pick-ups this season">Moves</th>${A && CUR ? '<th title="Adds this week">This week</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function movesView(me){
   // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids
