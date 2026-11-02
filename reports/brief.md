@@ -50,7 +50,7 @@ _Son maç günü: 2026-11-01_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H3, TEKGERÇEK): benim ilk 10 37 maç vs TEKGERÇEK 36
-- H3 önerilen ilk 10: Austin Reaves 4, Norman Powell 3, Andrew Wiggins 4, Tyler Herro 4, Lauri Markkanen 4, Kel'el Ware 4, Jaxson Hayes 4, Grayson Allen 3, Karl-Anthony Towns 3, Moritz Wagner 4 · yedek: Obi Toppin 3, Jared McCain 4
+- H3 önerilen ilk 10: Moritz Wagner 4, Kel'el Ware 4, Norman Powell 3, Karl-Anthony Towns 3, Tyler Herro 4, Grayson Allen 3, Lauri Markkanen 4, Austin Reaves 4, Jaxson Hayes 4, Andrew Wiggins 4 · yedek: Jared McCain 4, Obi Toppin 3
 - TEKGERÇEK'a karşı tahmin (bu lineup'la): rahat önde PTS, 3PM, FT% · çekişmeli REB, STL, BLK, FG% · geride TO · punt: AST (28%)
 - En yakın alternatif: Obi Toppin ↔ Grayson Allen (PTS -5%, STL -5%, 3PM -11%, FG% +7%, TO +9%)
 
