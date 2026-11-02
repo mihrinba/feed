@@ -128,7 +128,8 @@ def main():
     # gelecek hafta eşleşmeleri (varsa)
     nxt = next((w for w in weeks if w["week"] == n + 1), None)
     out = {
-        "week": n, "range": f"{int(wk['start'][8:])}–{int(wk['end'][8:])} {AY[int(wk['end'][5:7])]}",
+        "week": n, "range": (f"{int(wk['start'][8:])}–{int(wk['end'][8:])} {AY[int(wk['end'][5:7])]}" if wk['start'][5:7] == wk['end'][5:7]
+                  else f"{int(wk['start'][8:])} {AY[int(wk['start'][5:7])]}–{int(wk['end'][8:])} {AY[int(wk['end'][5:7])]}"),
         "sample": sample, "results": results,
         "kisa_adlar": {t: short_name(t, settings.get("short_names", {})) for t in wk["teams"]},
         "takimlar": sorted(per, key=lambda p: -(p["hak"])),

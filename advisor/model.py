@@ -109,12 +109,23 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         pl = [r for r in rows if r["played"]]
         # maç içinde sakatlanıp çıktığı son maç: ortalamalardan ve dakika trendinden çıkar (rolü değişmedi)
         inj_exit = None
-        if len(pl) >= 2 and k in inj_keys:
-            prev = avg(pl[:-1])["min"]
-            # son OYNADIĞI maç; sonraki takım maçlarını sakatlıktan kaçırmış olabilir (29 Eki: Markkanen 6 dk çıktı, sonra 1 maç yok)
-            if pl[-1]["min"] < 0.5 * prev:
-                inj_exit = pl[-1]
-                pl = pl[:-1]
+        if len(pl) >= 2:
+            # maç içinde sakatlanıp çıktığı maçlar (her yerde, sadece sonuncusu değil): dakika diğer maçlarının medyanının
+            # %50'sinden az VE takımının bir sonraki maçını kaçırmış — ya da son maçıysa şu an sakatlık listesinde.
+            # (27 Eki: Markkanen 6 dk çıktı; 2 Kas: döndükten sonra o maç yine ortalamaya girip onu bırakma sırasına soktu)
+            played_d = {r["date"] for r in pl}
+            tds = sorted(team_dates_map.get(pl[-1]["team"], ()))
+            keep = []
+            for i, r in enumerate(pl):
+                others = sorted(x["min"] for j, x in enumerate(pl) if j != i)
+                med = others[len(others) // 2]
+                nxt = next((d for d in tds if d > r["date"]), None)
+                hurt = (nxt is not None and nxt not in played_d) or (nxt is None and k in inj_keys)
+                if r["min"] < 0.5 * med and hurt:
+                    inj_exit = r
+                else:
+                    keep.append(r)
+            pl = keep
         name = (rows[-1]["name"] if rows else None) or next((n for n in rost_espn if norm(n) == k), None) \
             or next((p for ps in rosters.values() for p in ps if norm(p) == k), k)
         er = espn_ix.get(k, {})
@@ -124,7 +135,7 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         l7 = [r for r in pl if r["date"] >= (last_dt - dt.timedelta(days=6)).isoformat()]
         l14 = [r for r in pl if r["date"] >= (last_dt - dt.timedelta(days=13)).isoformat()]
         team_dates = sorted(team_dates_map.get(team, ())) if team else []
-        missed = [d for d in team_dates if d not in {r["date"] for r in pl}]
+        missed = [d for d in team_dates if d not in {r["date"] for r in rows if r["played"]}]
         season = avg(pl)
         n = len(pl)
         prior_n = cfg["decision"]["prior_games"]

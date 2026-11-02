@@ -115,4 +115,13 @@ def run(ctx, D, signals):
     bad = [p["name"] for p in ((D.get("lineup") or {}).get("start", []) + (D.get("lineup") or {}).get("bench", []))
            if p["name"] in on_il]
     add("lineup_il", "Lineup'ta IL'deki oyuncu yok", bad)
+
+    # 10) ilk 10'da haftayı tamamen kaçıracak oyuncu yok (yedekte maçı olan varken) (2 Kas: Toppin vakası)
+    from decide import avail_games
+    lu = D.get("lineup") or {}
+    wk = D["next"]["week"]
+    bad = []
+    if any(avail_games(ctx, p, wk) >= 1 for p in lu.get("bench", [])):
+        bad = [p["name"] for p in lu.get("start", []) if avail_games(ctx, p, wk) < 0.5]
+    add("lineup_musait", "İlk 10'da haftayı kaçırması beklenen oyuncu yok", bad)
     return out

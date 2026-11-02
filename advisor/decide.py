@@ -44,11 +44,35 @@ def lineup_ok(players):
 MU_SD = {"fg": 0.022, "ft": 0.035}           # haftalık yüzde kategorilerinde tipik oynaklık
 
 
+def avail_games(ctx, p, week):
+    """Beklenen maç sayısı: Out → dönüşten sonraki maçlar; Day-To-Day ve son 2 takım maçını kaçırmış → yarısı;
+    sadece Day-To-Day → %85. (2 Kas: belinden 2 maç kaçıran Toppin kilitli lineup'a 3 tam maçla girdi.)"""
+    import datetime as _d
+    if not p["team"]:
+        return 0
+    days = ctx.week_games.get(week, {}).get(p["team"], [])
+    i = next((i for i in ctx.injuries if i["name"] == p["name"]), None)
+    if not i:
+        return len(days)
+    st = i["status"].lower()
+    try:
+        ret = _d.date.fromisoformat(i["return"]) if i.get("return") else None
+    except ValueError:
+        ret = None
+    if st in ("out", "doubtful", "suspension"):
+        return 0.8 * sum(1 for d in days if d >= ret) if ret else 0.3 * len(days)
+    missed = p.get("missed_team_dates") or []
+    tds = sorted({d for d in missed} | {r["date"] for r in p.get("rows", [])})[-2:]
+    if tds and all(d in missed for d in tds):
+        return 0.5 * len(days)
+    return 0.85 * len(days)
+
+
 def week_proj(ctx, players, week):
-    """Oyuncuların harmanlanmış maç başı çizgisi × o haftaki maç sayısı → kategori toplamları."""
+    """Oyuncuların harmanlanmış maç başı çizgisi × o haftaki (beklenen) maç sayısı → kategori toplamları."""
     T = {c: 0.0 for c in STATS}; gp = 0
     for p in players:
-        g = games_in(ctx, p["team"], week) if p["team"] else 0
+        g = avail_games(ctx, p, week)
         if not p.get("line") or not g:
             continue
         for c in STATS:
@@ -190,7 +214,7 @@ def decide(ctx, signals):
     nw = ctx.cur_week + 1                          # bugün alınan oyuncunun oynayacağı hafta
     lw = ctx.lineup_week or nw
     def lu_score(p):                               # takvim etkisi tek kez (tutma skorunda yok)
-        return p["keep"] + 0.8 * (games_in(ctx, p["team"], lw) - 3.3) if p["team"] else p["keep"]
+        return p["keep"] + 0.8 * (avail_games(ctx, p, lw) - 3.3) if p["team"] else p["keep"]
     # rakibin muhtemel ilk 10'u (skora göre) → kategori bazında kazanma olasılığını en çok artıran lineup
     lopp = cfg["opponents"].get(str(lw))
     opp_il = {_n(n) for n in (getattr(ctx, "il", {}) or {}).get(lopp, [])}
