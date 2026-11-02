@@ -56,39 +56,95 @@ def last_name(n):
     return " ".join(p[1:]) if len(p) > 1 and p[-1] not in ("Jr.", "Sr.", "II", "III", "IV") else (p[-2] if len(p) > 2 else n)
 
 
-def statline(g):
-    s = [f"{int(g['pts'])} pts", f"{int(g['reb'])} reb", f"{int(g['ast'])} ast"]
-    for k, lab in (("tpm", "3s"), ("stl", "stl"), ("blk", "blk")):
-        if g[k] >= 2:
-            s.append(f"{int(g[k])} {lab}")
-    return ", ".join(s)
+CAT = [("pts", "pts"), ("reb", "reb"), ("ast", "ast"), ("tpm", "3s"), ("stl", "stl"), ("blk", "blk")]
 
 
-def auto_game(e, why, g, a, wo, tm_inj):
-    """Template note for a game event: what happened, the likely reason from with/without minutes, how long."""
+def n_(x):
+    return str(int(x)) if float(x).is_integer() else f"{x:.1f}"
+
+
+SCALE = {"pts": 4.5, "reb": 2.5, "ast": 2, "tpm": 1.2, "stl": .9, "blk": .9}   # roughly one game-to-game spread
+
+
+def vs_usual(g, a, up):
+    """The 2–3 categories that moved most against his average, in the night's direction ("19 pts (avg 23.8)")."""
+    d = []
+    for k, lab in CAT:
+        z = (g[k] - a[k]) / SCALE[k]
+        if (z > 0) == up and abs(z) >= 1:
+            d.append((abs(z), f"{n_(g[k])} {lab} (avg {a[k]})"))
+    d.sort(reverse=True)
+    top = {x for _, x in d[:3]}
+    out = [x for _, x in sorted(d, key=lambda y: [l for _, l in CAT].index(y[1].split(" (")[0].split(" ", 1)[1])) if x in top]   # pts, reb, ast… order
+    fg, fga = g["fgm"], g["fga"]
+    pa = a["fgm"] / a["fga"] if a["fga"] else 0
+    if fga >= 8 and pa and abs(fg / fga - pa) >= .08 and (fg / fga > pa) == up:
+        out.append(f"{int(fg)}-of-{int(fga)} FG")
+    if not up and g["tov"] >= a["tov"] + 2:
+        out.append(f"{int(g['tov'])} turnovers")
+    return out
+
+
+def auto_game(e, why, g, prev, wo, tm_inj, n_next=None):
+    """Template note answering the reader's question: did anything change, why, for how long, what to watch.
+    Never a bare box score: everything is said against his own average / role."""
     nm = last_name(e["player"])
-    role = "starting" if g["starter"] else "off the bench"
-    if why == ["steady"]:
-        return f"{nm} played {int(g['min'])} minutes {role} ({statline(g)}), close to his {a['min']} average; no change in role."
-    t = f"{nm}: {int(g['min'])} minutes {role} (avg {a['min']}), {statline(g)}."
+    a = avg(prev)
+    role_same = (g["starter"] == (sum(r["starter"] for r in prev) / len(prev) >= .5)) if prev else True
+    min_same = abs(g["min"] - a["min"]) < MIN_DELTA
+    nx = f" {n_next} games next week." if n_next else ""
     out_now = {i["name"]: i for i in tm_inj if i["status"] in ("Out", "Day-To-Day", "Suspension")}
-    up = [w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA]
-    up.sort(key=lambda w: w["without"] - w["with"], reverse=True)
-    if g["min"] > a["min"] and up:
-        w = up[0]
-        t += f" With {w['teammate']} out he averages {w['without']} minutes ({w['with']} with him)."
-        r = out_now[w["teammate"]].get("return", "")
-        if r:
-            t += f" ESPN estimates {last_name(w['teammate'])} back around {md(r)}."
-    elif "moved into the starting five" in why:
-        t += " He moved into the starting five."
-    elif "came off the bench" in why:
-        t += " He came off the bench after mostly starting."
-    elif "back after missing games" in why:
-        t += " He was back after missing games."
+    up = sorted([w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA and w.get("games_with", 2) >= 2],
+                key=lambda w: w["without"] - w["with"], reverse=True)
+    good, bad = "big night" in why, "bad night" in why
+    # 1) what happened, against his own numbers
+    if good or bad:
+        cats = vs_usual(g, a, good)
+        t = (f"{'Above' if good else 'Below'} his usual: " + ", ".join(cats) + ".") if cats else \
+            f"{'A strong' if good else 'A quiet'} all-round night against his averages."
+        if not min_same:
+            t += f" {int(g['min'])} minutes (avg {a['min']})."
+    elif why == ["steady"]:
+        t = ""
     else:
-        t += " No clear reason in the data."
-    return t
+        t = f"{int(g['min'])} minutes (avg {a['min']})."
+    # trend: the last 3 games against the earlier ones, only when it runs the same way as tonight (a slump / a hot run)
+    trend = 0
+    if len(prev) >= 4:
+        last3 = prev[-2:] + [g]
+        v3, v0 = sum(fval(r) for r in last3) / 3, sum(fval(r) for r in prev[:-2]) / len(prev[:-2])
+        if abs(v3 - v0) >= 8 and ((good and v3 > v0) or (bad and v3 < v0) or why == ["steady"]):
+            trend = 1 if v3 > v0 else -1
+            t += f" Last 3 games: {', '.join(n_(r['pts']) for r in last3)} pts, after {round(sum(r['pts'] for r in prev[:-2]) / len(prev[:-2]), 1)} per game before."
+    # 2) why  3) how long  4) what it means
+    if g["min"] > a["min"] and not min_same and up:
+        w = up[0]; r = out_now[w["teammate"]].get("return", "")
+        t += f" The extra minutes come from {w['teammate']}'s absence: {w['without']} without him, {w['with']} with him."
+        t += (f" ESPN estimates {last_name(w['teammate'])} back around {md(r)}; relevant until then, then watch his minutes." if r
+              else f" Relevant while {last_name(w['teammate'])} is out.") + nx
+    elif "moved into the starting five" in why:
+        t += " He moved into the starting five" + (", with no injury in the data to explain it: watch whether he keeps the spot." if not up
+                                                  else f" with {up[0]['teammate']} out; likely back to the bench when he returns.")
+    elif "came off the bench" in why:
+        t += " He came off the bench after mostly starting; watch whether the starting spot is gone."
+    elif "back after missing games" in why:
+        t += " He was back after missing games; " + ("full minutes, so no restriction showed." if min_same else "minutes were limited, watch the next game.")
+    elif not min_same and g["min"] > a["min"]:
+        t += " No clear reason in the data for the extra minutes; one game is not a new role yet."
+    elif not min_same:
+        t += " No injury in the data explains the drop; if the next game is also short, the role may be shrinking."
+    elif (good or bad) and trend:
+        t += f" Minutes ({int(g['min'])}) and role have not changed, so this is " + \
+             ("a hot run in the same role." if good else "a slump, not a role change; watch whether the minutes start to slip.")
+    elif good or bad:
+        t += f" Minutes ({int(g['min'])}) and role were normal, so this is {'a hot night' if good else 'a cold night'}, not a role change: " \
+             + ("expect him back near his averages." if good else "nothing to act on while the minutes hold.")
+    else:
+        t = f"Normal night: {int(g['min'])} minutes {'starting' if g['starter'] else 'off the bench'}, close to his {a['min']} average." + t
+        if trend:
+            t += " Same role, so " + ("the scoring jump is coming from his own play; watch whether it holds." if trend > 0
+                                       else "the dip is not about playing time; watch whether the minutes start to slip.")
+    return t.strip()
 
 
 def main():
@@ -150,7 +206,8 @@ def main():
             w = [r["min"] for r in rs if r["date"] in mate]
             x = [r["min"] for r in rs if r["date"] in dates - mate]
             if w and x:
-                wo.append({"teammate": i["name"], "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1), "games_without": len(x)})
+                wo.append({"teammate": i["name"], "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1),
+                           "games_with": len(w), "games_without": len(x)})
         return wo
 
     def ctx(name):
@@ -197,7 +254,7 @@ def main():
         tm = team_ctx(g["team"])
         wo = with_without(name, g["team"], rs)
         e = {"id": eid, "kind": "game", "date": g["date"], "player": name, "team": g["team"]}
-        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, a, wo, tm["injuries"])))
+        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]))))
         if not why or eid in done:
             continue
         explained = any(w["without"] - w["with"] >= 4 for w in wo
