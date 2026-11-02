@@ -24,9 +24,9 @@
 - +0.2 Bilal Coulibaly (WAS) · son 3 maç: 26dk 7.0p 4.0r 1.0s 1.0b FG %56 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - +0.1 Jay Huff (IND) · son 4 maç: 19dk 5.5p 4.0r 1.0 3PM FG %43 · ilk beşe girdi (ama bu dakikada üretimi zayıf) · Ivica Zubac yokken 19dk (normalde 13); Ivica Zubac dönüşü ~2.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · Dan: 1 burger, Zubac yerine
 - +0.1 Nolan Traore (BKN) · son 3 maç: 27dk 13.3p 1.7r 1.3s 1.7 3PM FG %44 · dakikası arttı: son 3 maç 27dk (önceki maçlar 15) · ilk beşe girdi · gelecek hafta 2 maç
-- -0.0 Saddiq Bey (NOP) · son 3 maç: 25dk 14.7p 3.3r 2.0s 1.0 3PM FG %52 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.0 Kobe Sanders (LAC) · son 3 maç: 27dk 10.7p 3.7r 1.3s 2.0 3PM FG %55 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · gelecek hafta 3 maç
 - -0.0 Jaylen Wells (MEM) · son 3 maç: 26dk 9.3p 2.0r 1.3 3PM FG %48 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
+- -0.0 Saddiq Bey (NOP) · son 3 maç: 25dk 14.7p 3.3r 2.0s 1.0 3PM FG %52 · gelecek hafta 4 maç · Dan'in takviminde gelecek hafta yeşil takım
 - -0.1 Clint Capela (HOU) · son 4 maç: 16dk 4.2p 6.2r 1.2s 1.0b · dakikası arttı: son 3 maç 15dk (önceki maçlar 8) · gün gün: Capela (ankle) is questionable to play in Monday's game against the Celtics. · gelecek hafta 4 maç
 - -0.2 Aaron Nesmith (IND) · son 4 maç: 25dk 12.8p 2.0r 1.0s 1.8 3PM FG %38 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) (ama bu dakikada üretimi zayıf) · Ivica Zubac yokken 25dk (normalde 20); Ivica Zubac dönüşü ~2.11 bekleniyor (gelecek haftadan önce) · Tyrese Haliburton yokken 26dk (normalde 20) ama o maçlarda Ivica Zubac da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - -0.4 Meleek Thomas (CLE) · son 3 maç: 21dk 13.0p 2.3r 1.0s 2.3 3PM FG %52 · gelecek hafta 4 maç
