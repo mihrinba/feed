@@ -85,66 +85,81 @@ def vs_usual(g, a, up):
     return out
 
 
+WORD = {"pts": "points", "reb": "rebounds", "ast": "assists", "tpm": "threes", "stl": "steals", "blk": "blocks"}
+
+
+def and_(xs):
+    xs = [str(x) for x in xs]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
 def auto_game(e, why, g, prev, wo, tm_inj, n_next=None):
-    """Template note answering the reader's question: did anything change, why, for how long, what to watch.
-    Never a bare box score: everything is said against his own average / role."""
+    """Template note in three short sentences: the message first, then one line of proof, then what to watch.
+    Said against the player's own average and role, never a bare box score."""
     nm = last_name(e["player"])
     a = avg(prev)
-    role_same = (g["starter"] == (sum(r["starter"] for r in prev) / len(prev) >= .5)) if prev else True
+    mins = int(g["min"])
     min_same = abs(g["min"] - a["min"]) < MIN_DELTA
     nx = f" {n_next} games next week." if n_next else ""
     out_now = {i["name"]: i for i in tm_inj if i["status"] in ("Out", "Day-To-Day", "Suspension")}
     up = sorted([w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA and w.get("games_with", 2) >= 2],
                 key=lambda w: w["without"] - w["with"], reverse=True)
     good, bad = "big night" in why, "bad night" in why
-    # 1) what happened, against his own numbers
-    if good or bad:
-        cats = vs_usual(g, a, good)
-        t = (f"{'Above' if good else 'Below'} his usual: " + ", ".join(cats) + ".") if cats else \
-            f"{'A strong' if good else 'A quiet'} all-round night against his averages."
-        if not min_same:
-            t += f" {int(g['min'])} minutes (avg {a['min']})."
-    elif why == ["steady"]:
-        t = ""
-    else:
-        t = f"{int(g['min'])} minutes (avg {a['min']})."
-    # trend: the last 3 games against the earlier ones, only when it runs the same way as tonight (a slump / a hot run)
-    trend = 0
+    # the one category that moved most, and the shooting if it stood out
+    best = None
+    for k in WORD:
+        z = (g[k] - a[k]) / SCALE[k]
+        if (good and z >= 1) or (bad and z <= -1):
+            if not best or abs(z) > best[0]:
+                best = (abs(z), k)
+    pa = a["fgm"] / a["fga"] if a["fga"] else 0
+    fg = (g["fga"] >= 8 and pa and abs(g["fgm"] / g["fga"] - pa) >= .08 and (g["fgm"] / g["fga"] > pa) == good)
+    shot = f"{int(g['fgm'])}-of-{int(g['fga'])} shooting"
+    stat = f"{n_(g[best[1]])} {WORD[best[1]]} against his {a[best[1]]} average" if best else ""
+    # trend: last 3 games against the earlier ones, only when it runs the same way as tonight
+    trend, tr = 0, ""
     if len(prev) >= 4:
         last3 = prev[-2:] + [g]
         v3, v0 = sum(fval(r) for r in last3) / 3, sum(fval(r) for r in prev[:-2]) / len(prev[:-2])
         if abs(v3 - v0) >= 8 and ((good and v3 > v0) or (bad and v3 < v0) or why == ["steady"]):
             trend = 1 if v3 > v0 else -1
-            t += f" Last 3 games: {', '.join(n_(r['pts']) for r in last3)} pts, after {round(sum(r['pts'] for r in prev[:-2]) / len(prev[:-2]), 1)} per game before."
-    # 2) why  3) how long  4) what it means
+            tr = f"{and_([n_(r['pts']) for r in last3])} points in his last three games, after {round(sum(r['pts'] for r in prev[:-2]) / len(prev[:-2]), 1)} per game before"
+
     if g["min"] > a["min"] and not min_same and up:
-        w = up[0]; r = out_now[w["teammate"]].get("return", "")
-        t += f" The extra minutes come from {w['teammate']}'s absence: {w['without']} without him, {w['with']} with him."
-        t += (f" ESPN estimates {last_name(w['teammate'])} back around {md(r)}; relevant until then, then watch his minutes." if r
-              else f" Relevant while {last_name(w['teammate'])} is out.") + nx
-    elif "moved into the starting five" in why:
-        t += " He moved into the starting five" + (", with no injury in the data to explain it: watch whether he keeps the spot." if not up
-                                                  else f" with {up[0]['teammate']} out; likely back to the bench when he returns.")
-    elif "came off the bench" in why:
-        t += " He came off the bench after mostly starting; watch whether the starting spot is gone."
-    elif "back after missing games" in why:
-        t += " He was back after missing games; " + ("full minutes, so no restriction showed." if min_same else "minutes were limited, watch the next game.")
-    elif not min_same and g["min"] > a["min"]:
-        t += " No clear reason in the data for the extra minutes; one game is not a new role yet."
-    elif not min_same:
-        t += " No injury in the data explains the drop; if the next game is also short, the role may be shrinking."
-    elif (good or bad) and trend:
-        t += f" Minutes ({int(g['min'])}) and role have not changed, so this is " + \
-             ("a hot run in the same role." if good else "a slump, not a role change; watch whether the minutes start to slip.")
-    elif good or bad:
-        t += f" Minutes ({int(g['min'])}) and role were normal, so this is {'a hot night' if good else 'a cold night'}, not a role change: " \
-             + ("expect him back near his averages." if good else "nothing to act on while the minutes hold.")
-    else:
-        t = f"Normal night: {int(g['min'])} minutes {'starting' if g['starter'] else 'off the bench'}, close to his {a['min']} average." + t
-        if trend:
-            t += " Same role, so " + ("the scoring jump is coming from his own play; watch whether it holds." if trend > 0
-                                       else "the dip is not about playing time; watch whether the minutes start to slip.")
-    return t.strip()
+        w = up[0]; mate = last_name(w["teammate"]); r = out_now[w["teammate"]].get("return", "")
+        return (f"Bigger role while {mate} is out. {mins} minutes tonight; he averages {w['without']} without {mate} "
+                f"and {w['with']} with him. " + (f"ESPN estimates {mate} back around {md(r)}; useful until then." if r
+                else f"Useful while {mate} is out.") + nx)
+    if "moved into the starting five" in why:
+        if up:
+            mate = last_name(up[0]["teammate"])
+            return f"Starting while {mate} is out. He played {mins} minutes in the starting five; expect the bench again when {mate} returns."
+        return f"New starter, no injury behind it. He started and played {mins} minutes (usually {a['min']}). Watch whether he keeps the spot."
+    if "came off the bench" in why:
+        return f"Moved to the bench. He came off the bench for {mins} minutes after mostly starting. Watch whether the starting spot is gone."
+    if "back after missing games" in why:
+        return (f"Back from missed games with no limit: {mins} minutes, his usual load." if min_same else
+                f"Back from missed games, minutes limited. He played {mins} minutes (usually {a['min']}); watch the next game.")
+    if not min_same and g["min"] > a["min"]:
+        return f"More minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. One game is not a new role yet."
+    if not min_same:
+        return f"Fewer minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. If the next game is short too, his role may be shrinking."
+    if bad and trend:
+        head = "Shooting slump, not a role change." if fg else "Quiet stretch, not a role change."
+        return f"{head} He still played {mins} minutes but has {tr}" + (f", with {shot} tonight." if fg else ".") + \
+               " Nothing changes while his minutes hold."
+    if good and trend:
+        return f"Hot stretch in the same role. He has {tr}, on unchanged minutes ({mins} tonight). Watch whether it holds."
+    if bad:
+        return f"One quiet night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Below his averages'}" + \
+               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Nothing to act on."
+    if good:
+        return f"One big night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Above his averages'}" + \
+               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Expect him back near his averages."
+    if trend:
+        return (f"{'Scoring up' if trend > 0 else 'Scoring down'} in the same role. He has {tr}, on unchanged minutes. Watch whether it "
+                + ("holds." if trend > 0 else "turns into fewer minutes."))
+    return f"Normal night. {mins} minutes, close to his {a['min']} average; no change in role."
 
 
 def main():

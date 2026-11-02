@@ -23,18 +23,19 @@ def test_auto_game_explains_minutes_with_absent_teammate():
     wo = [{"teammate": "Mitchell Robinson", "with": 19.6, "without": 27.0, "games_without": 1}]
     inj = [{"name": "Mitchell Robinson", "status": "Out", "return": "2026-11-02"}]
     t = events.auto_game(e, ["minutes 27 vs 19.6 avg"], g(), prev(min=19.6, starter=False), wo, inj, 3)
-    assert "Robinson's absence: 27.0 without him, 19.6 with him" in t and "around Nov 2" in t and "3 games next week" in t
+    assert t.startswith("Bigger role while Robinson is out.") and "27.0 without Robinson and 19.6 with him" in t
+    assert "around Nov 2" in t and "3 games next week" in t
 
 
 def test_auto_game_bad_night_in_normal_role_says_so():
     e = {"player": "Austin Reaves"}
     p = prev(min=36.0, pts=25.0, fgm=8, fga=14, stl=1.0, tov=3.0)
     t = events.auto_game(e, ["bad night"], g(min=39.0, pts=15.0, fgm=5, fga=16, stl=0.0, blk=0.0, tov=6.0), p, [], [])
-    assert t.startswith("Below his usual: 15 pts (avg 25.0)") and "5-of-16 FG" in t and "not a role change" in t
+    assert t.startswith("One quiet night, role unchanged. 15 points against his 25.0 average, on 5-of-16 shooting")
     assert "No clear reason" not in t
 
 
 def test_auto_game_no_reason_and_steady():
     e = {"player": "Tristan da Silva"}
-    assert "No clear reason in the data for the extra minutes" in events.auto_game(e, ["minutes"], g(min=35.0), prev(min=27.6), [], [])
+    assert events.auto_game(e, ["minutes"], g(min=35.0), prev(min=27.6), [], []).startswith("More minutes, no clear reason.")
     assert events.auto_game(e, ["steady"], g(), prev(min=26.0), [], []).startswith("Normal night")
