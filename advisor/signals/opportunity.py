@@ -95,14 +95,18 @@ def compute(ctx):
                         sc = 0.7
                         if long_:
                             # uzun açık: oyuncuyu YENİ dakikasıyla değerlendir (maç başı çizgisi dakika başına ölçeklenir)
-                            sc = 1.5
+                            # yeni dakikasındaki üretimi ortalamanın altındaysa bonus küçük (2 Kas: Kenrich Williams 21 dk'da 7 sayı, AL çıkıyordu)
+                            w8_ = ctx.cfg["category_weights"]
+                            v_wo = value(without, w8_)
+                            sc = 1.5 if v_wo > 0 else 0.3
                             ln = c.get("line")
                             if ln and ln.get("min") and ref >= 15:      # sadece rotasyonun oturmuş oyuncusu için ölçekle
                                 r = without["min"] / ln["min"]
                                 new = {k2: v * r for k2, v in ln.items() if k2 != "gp"}
                                 for k2 in ("fgm", "fga", "ftm", "fta"):
                                     new[k2] = ln[k2] * r
-                                sc = max(1.5, min(4.0, value(new, ctx.cfg["category_weights"]) - c["val"]))
+                                v_new = value(new, w8_)
+                                sc = 0.3 if v_new < 0 else max(0.5, min(4.0, v_new - c["val"]))
                         out.setdefault(c["key"], []).append(Evidence(
                             "opportunity", round(sc, 2),
                             f"{s['name']} yokken {without['min']:.0f}dk (normalde {ref:.0f}); {s['name']} {dur}",

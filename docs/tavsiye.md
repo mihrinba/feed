@@ -22,7 +22,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 |---|---|
 | Sezon verisi az iken BBM projeksiyonu ön bilgi olarak karışır (`prior_games`). | Sezon başında 2–3 maçlık şans gecesi aşırı ağırlık almasın. |
 | Projeksiyon, oyuncunun **bu sezonki dakikasına ölçeklenir** (oran 0.7–1.4). | 26 Eki: Toppin 23–25 dk oynarken 20 dk'lık eski projeksiyonla değerlendirilip bırakma sırasına girdi. |
-| Maç içinde sakatlanıp yarıda bıraktığı son maç (dakika < önceki ortalamanın yarısı + sakatlık listesinde) ortalamalardan ve dakika trendinden çıkar. "Son maç" = oyuncunun **son oynadığı** maç (sonraki maçları sakatlıktan kaçırmış olabilir). | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. 28 Eki: ertesi gün Jazz oynamayınca kural devre dışı kaldı, Markkanen yine bırakma sırasına girdi. |
+| Maç içinde sakatlanıp yarıda bıraktığı **her** maç ortalamalardan ve dakika trendinden çıkar: dakika < diğer maçlarının medyanının yarısı **ve** takımının bir sonraki maçını kaçırmış (son maçıysa: şu an sakatlık listesinde). Oyuncu dönüp sakatlık listesinden çıksa da o maç elenmiş kalır; "kaçırdığı maç" sayılmaz. | 27 Eki: Markkanen 6 dk sonra bileğinden çıktı; algoritma onu "dakikası düştü" deyip bırakma sırasında 1. yaptı. 28 Eki: ertesi gün Jazz oynamayınca kural devre dışı kaldı. 2 Kas: Markkanen döndü, sakatlık listesinden çıktı, 6 dk'lık maç yine ortalamaya girip onu bırakma sırasının başına koydu. |
 | Sahiplik = aktif kadro **+ IL**. Rakibin IL'deki oyuncusu rakip tahminine girmez. | 29 Eki: IL'deki Holmgren "boşta" sanılıp aday listesine girdi. |
 | İsim eşleştirme: tam isim; yoksa "baş harf + soyad" yedeği **sadece bir taraf kısaltmaysa ya da biri ötekinin önekiyse** (A. Wiggins ↔ Andrew, Nic ↔ Nicolas). | 28 Eki: Aaron Wiggins'in diz sakatlığı Andrew Wiggins'e yazıldı. |
 | Faulle kısalan maç (5+ PF) dakika trendine girmez. | Ware 6 faulle 14 dk oynadı; rol düşüşü sanıldı. |
@@ -51,6 +51,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | Sadece son maçtaki isabet (dakika normal) → **BEKLE**, 2–3 maç daha gör. | Tek gecelik şans; rol değişmedi. |
 | Sadece diğer liglerdeki sahiplik artışı → radara girmez / BEKLE. | Piyasa tek başına sebep değil; maçı olmayan oyuncu (Tyson) radara girmişti. |
 | Güçlü kategorilerimizden (PTS, REB, 3PM, FT%, BLK, FG%) **hiçbirinde kazanç yoksa AL değil BEKLE**; sadece TO/STL kazancı yetmez. | 26–27 Eki: Traore, Stirtz, Kenrich Williams genel skorla AL çıktı ama bize somut katkıları yoktu. |
+| Dakika artışı / ilk beşe giriş, **yeni dakikasındaki üretimi hâlâ zayıfsa** (son 3 maç değeri < −2.5; kadrodaki pivot Hayes ≈ −1) %30'a düşer; uzun açıkta yeni dakika bonusu da yeni dakikadaki değeri negatifse küçük kalır (taban 1.5 kaldırıldı). | 30 Eki – 2 Kas: Kenrich Williams 21 dk'da 7 sayı FG %35 ile rol + fırsat sinyalleriyle her gün AL çıktı. |
 | "En az 2 maç gör" kuralı Pzt–Per esneyebilir (SPEKÜLATİF AL); Cuma–Pazar esnemez. | Hafta sonu alınan oyuncu kilitten önce yeterince görülemez. |
 
 ### Fırsat (signals/opportunity.py)
@@ -71,6 +72,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | **Pazartesi sabahı** önerilen lineup BU haftanındır (o gün kilitlenir); Salı–Pazar gelecek haftanın. | 26 Eki: Pazartesi raporu gelecek haftanın lineup'ını verdi. |
 | Lineup, rakibin muhtemel ilk 10'una karşı **kategori kazanma olasılığını** en çok artıran 10 kişiyle seçilir (punt kategorisi sayılmaz). | Serhat: rakibin güçlü/zayıf yanını hesaba kat. Rahat önde olunan kategoriye ek oyuncu koymak boşa; çekişmeli kategoriler belirleyici. |
 | Sakatlık yastığı: %60 normal hafta + %40 "ilk 10'dan biri haftayı tamamen kaçırırsa" senaryoları (`lineup_risk`). | Kilitli haftada yedek giremez; ince farkla önde olunan kategorilere yastık gerekir. |
+| Lineup ve tahmin **beklenen maç sayısıyla** hesaplanır: Out/Doubtful/Suspension → dönüş tarihinden sonraki maçların %80'i (tarih yoksa %30); Day-To-Day ve takımının son 2 maçını kaçırmış → yarısı; sadece Day-To-Day → %85. | 2 Kas: belinden 2 maç kaçıran Toppin (DTD) 3 tam maçla kilitli ilk 10'a girdi; Allen yedekte kaldı. |
 | Raporda yedeklerin de maç sayısı yazılır; en yakın alternatif (değiş-tokuş ve kategori etkisi) gösterilir. | Serhat kararı kendisi verebilsin. |
 
 ### Dan'in board'u
@@ -111,6 +113,7 @@ Her rapor üretildiğinde iki kontrol yapılır:
 | `uzun_firsat_radarda` | Uzun süreli açıkta 20+ dk alan boştaki oyuncu radarda değerlendirildi. |
 | `ust_aday_radarda` | Boştaki en yüksek skorlu 5 aday raporun radarında görünüyor (ALMA olsa bile, "ALMA en fazla 2" sınırına takılmaz) (radara girmeyen yüksek skorlu aday = bir kural onu yanlışlıkla eliyor olabilir). |
 | `lineup_il` | Lineup'ta IL'deki oyuncu yok. |
+| `lineup_musait` | İlk 10'da haftayı tamamen kaçırması beklenen oyuncu yok (yedekte maçı olan varken). |
 
 **2. Claude (rapor göndermeden önce):** otomatik kontrolde ❌ varsa nedenini raporda söyle. Ayrıca elle bak:
 - Kadro tazeliği: `updated`/`processed` son waiver'dan sonra mı? Önerdiğin herkes boşta mı?
