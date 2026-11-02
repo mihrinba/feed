@@ -6,8 +6,8 @@ Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: 2–4 
 ## İki katman
 - **Şablon not** (`auto_takes.json`, yapay zekâ yok): `collectors/events.py` her olaya ve ligdeki her oyuncunun maçına veriden
   kısa bir cümle yazar. Sitede "Quick note". Claude buna dokunmaz.
-- **Claude yorumu** (`advice.json`): sadece `events.json`'daki olaylar (events.py öncelik puanıyla seçer, en çok 35; bir gecenin
-  seçimi bir kez yapılır). Aynı olay için Claude yorumu varsa sitede şablon notun yerine o görünür.
+- **Claude yorumu** (`advice.json`): sadece `events.json`'daki olaylar (2 Kas'tan beri hepsi: ligdeki her oyuncunun maçı ve öne çıkan FA'lar, en çok 150; bir gecenin
+  seçimi bir kez yapılır). Şablon not, Claude yazana kadar (ya da çalıştırma olmazsa) yedek olarak görünür. Aynı olay için Claude yorumu varsa sitede şablon notun yerine o görünür.
 
 ## Girdi
 `data/nba/<sezon>/events.json` (sıkıştırılmış JSON, satır başına bir takım / grup / olay):
@@ -32,6 +32,10 @@ Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: 2–4 
 `groups`'taki her grup için **bir** takım notu yaz (1–2 cümle: kim yok, ESPN dönüş tahmini, gelecek hafta maç sayısı).
 Gruptaki oyuncuların yorumları o zaman kısalır (1–2 cümle: o oyuncunun kendi rakamı ve kategorileri); ortak sebebi tekrar etme.
 Oyuncu yorumuna `"group": "<grup id>"` ekle; site takım notunu oyuncu yorumunun üstünde gösterir.
+
+## Sakin maç (`why: ["steady"]`)
+Tek cümle yeter: rol ve dakika aynı, kayda değer bir şey yok ("Normal night: 34 minutes in his usual starting role; nothing changes.").
+Son 3 maçta belirgin bir eğilim varsa (veride görünüyorsa) onu söyle.
 
 ## Kurallar
 - Sadece verilen veriyi kullan; rakam uydurma. Haber başlığındaki bilgiyi kendi cümlenle söyle (RotoWire metnini kopyalama).

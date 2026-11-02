@@ -8,7 +8,7 @@ Olaylar:
   trade   — ESPN kadrosunda NBA takımı değişen oyuncu.
 İki katman:
   auto_takes.json — her olay için veriden üretilen kısa şablon not (bedava, herkes için; sitede "Quick note").
-  events.json     — Claude'un yazacağı olaylar (en çok CLAUDE_MAX, öncelik puanına göre; bir gecenin seçimi bir kez yapılır,
+  events.json     — Claude'un yazacağı olaylar (en çok CLAUDE_MAX, öncelik puanına göre; sakin maçlar da "steady" olarak; bir gecenin seçimi bir kez yapılır,
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
 Durum:  data/nba/<sezon>/events_state.json; advice.json'daki id'ler işlenmiş sayılır.
 Hata olursa eski dosyalar kalır; hattı durdurmaz."""
@@ -22,7 +22,7 @@ OUT = os.path.join(NBA_SEASON, "events.json")
 AUTO = os.path.join(NBA_SEASON, "auto_takes.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
 KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
-CLAUDE_MAX = 35      # Claude'un bir çalıştırmada yazacağı en çok olay
+CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme)
 AUTO_KEEP = 3        # oyuncu başına saklanan şablon not
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
 
@@ -56,39 +56,111 @@ def last_name(n):
     return " ".join(p[1:]) if len(p) > 1 and p[-1] not in ("Jr.", "Sr.", "II", "III", "IV") else (p[-2] if len(p) > 2 else n)
 
 
-def statline(g):
-    s = [f"{int(g['pts'])} pts", f"{int(g['reb'])} reb", f"{int(g['ast'])} ast"]
-    for k, lab in (("tpm", "3s"), ("stl", "stl"), ("blk", "blk")):
-        if g[k] >= 2:
-            s.append(f"{int(g[k])} {lab}")
-    return ", ".join(s)
+CAT = [("pts", "pts"), ("reb", "reb"), ("ast", "ast"), ("tpm", "3s"), ("stl", "stl"), ("blk", "blk")]
 
 
-def auto_game(e, why, g, a, wo, tm_inj):
-    """Template note for a game event: what happened, the likely reason from with/without minutes, how long."""
+def n_(x):
+    return str(int(x)) if float(x).is_integer() else f"{x:.1f}"
+
+
+SCALE = {"pts": 4.5, "reb": 2.5, "ast": 2, "tpm": 1.2, "stl": .9, "blk": .9}   # roughly one game-to-game spread
+
+
+def vs_usual(g, a, up):
+    """The 2–3 categories that moved most against his average, in the night's direction ("19 pts (avg 23.8)")."""
+    d = []
+    for k, lab in CAT:
+        z = (g[k] - a[k]) / SCALE[k]
+        if (z > 0) == up and abs(z) >= 1:
+            d.append((abs(z), f"{n_(g[k])} {lab} (avg {a[k]})"))
+    d.sort(reverse=True)
+    top = {x for _, x in d[:3]}
+    out = [x for _, x in sorted(d, key=lambda y: [l for _, l in CAT].index(y[1].split(" (")[0].split(" ", 1)[1])) if x in top]   # pts, reb, ast… order
+    fg, fga = g["fgm"], g["fga"]
+    pa = a["fgm"] / a["fga"] if a["fga"] else 0
+    if fga >= 8 and pa and abs(fg / fga - pa) >= .08 and (fg / fga > pa) == up:
+        out.append(f"{int(fg)}-of-{int(fga)} FG")
+    if not up and g["tov"] >= a["tov"] + 2:
+        out.append(f"{int(g['tov'])} turnovers")
+    return out
+
+
+WORD = {"pts": "points", "reb": "rebounds", "ast": "assists", "tpm": "threes", "stl": "steals", "blk": "blocks"}
+
+
+def and_(xs):
+    xs = [str(x) for x in xs]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def auto_game(e, why, g, prev, wo, tm_inj, n_next=None, core=False):
+    """Template note in three short sentences: the message first, then one line of proof, then what to watch.
+    Said against the player's own average and role, never a bare box score."""
     nm = last_name(e["player"])
-    role = "starting" if g["starter"] else "off the bench"
-    if why == ["steady"]:
-        return f"{nm} played {int(g['min'])} minutes {role} ({statline(g)}), close to his {a['min']} average; no change in role."
-    t = f"{nm}: {int(g['min'])} minutes {role} (avg {a['min']}), {statline(g)}."
+    a = avg(prev)
+    mins = int(g["min"])
+    min_same = abs(g["min"] - a["min"]) < MIN_DELTA
+    nx = f" {n_next} games next week." if n_next else ""
     out_now = {i["name"]: i for i in tm_inj if i["status"] in ("Out", "Day-To-Day", "Suspension")}
-    up = [w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA]
-    up.sort(key=lambda w: w["without"] - w["with"], reverse=True)
-    if g["min"] > a["min"] and up:
-        w = up[0]
-        t += f" With {w['teammate']} out he averages {w['without']} minutes ({w['with']} with him)."
-        r = out_now[w["teammate"]].get("return", "")
-        if r:
-            t += f" ESPN estimates {last_name(w['teammate'])} back around {md(r)}."
-    elif "moved into the starting five" in why:
-        t += " He moved into the starting five."
-    elif "came off the bench" in why:
-        t += " He came off the bench after mostly starting."
-    elif "back after missing games" in why:
-        t += " He was back after missing games."
-    else:
-        t += " No clear reason in the data."
-    return t
+    up = sorted([w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA and w.get("games_with", 2) >= 2],
+                key=lambda w: w["without"] - w["with"], reverse=True)
+    good, bad = "big night" in why, "bad night" in why
+    # the one category that moved most, and the shooting if it stood out
+    best = None
+    for k in WORD:
+        z = (g[k] - a[k]) / SCALE[k]
+        if (good and z >= 1) or (bad and z <= -1):
+            if not best or abs(z) > best[0]:
+                best = (abs(z), k)
+    pa = a["fgm"] / a["fga"] if a["fga"] else 0
+    fg = (g["fga"] >= 8 and pa and abs(g["fgm"] / g["fga"] - pa) >= .08 and (g["fgm"] / g["fga"] > pa) == good)
+    shot = f"{int(g['fgm'])}-of-{int(g['fga'])} shooting"
+    stat = f"{n_(g[best[1]])} {WORD[best[1]]} against his {a[best[1]]} average" if best else ""
+    # trend: last 3 games against the earlier ones, only when it runs the same way as tonight
+    trend, tr = 0, ""
+    if len(prev) >= 4:
+        last3 = prev[-2:] + [g]
+        v3, v0 = sum(fval(r) for r in last3) / 3, sum(fval(r) for r in prev[:-2]) / len(prev[:-2])
+        if abs(v3 - v0) >= 8 and ((good and v3 > v0) or (bad and v3 < v0) or why == ["steady"]):
+            trend = 1 if v3 > v0 else -1
+            tr = f"{and_([n_(r['pts']) for r in last3])} points in his last three games, after {round(sum(r['pts'] for r in prev[:-2]) / len(prev[:-2]), 1)} per game before"
+
+    if g["min"] > a["min"] and not min_same and up:
+        w = up[0]; mate = last_name(w["teammate"]); r = out_now[w["teammate"]].get("return", "")
+        return (f"Bigger role while {mate} is out. {mins} minutes tonight; he averages {w['without']} without {mate} "
+                f"and {w['with']} with him. " + ((f"ESPN estimates {mate} back around {md(r)}; expect the extra minutes until then." if r
+                 else f"Expect the extra minutes while {mate} is out.") if core else
+                (f"ESPN estimates {mate} back around {md(r)}; useful until then." if r else f"Useful while {mate} is out.")) + nx)
+    if "moved into the starting five" in why:
+        if up:
+            mate = last_name(up[0]["teammate"])
+            return f"Starting while {mate} is out. He played {mins} minutes in the starting five; expect the bench again when {mate} returns."
+        return f"New starter, no injury behind it. He started and played {mins} minutes (usually {a['min']}). Watch whether he keeps the spot."
+    if "came off the bench" in why:
+        return f"Moved to the bench. He came off the bench for {mins} minutes after mostly starting. Watch whether the starting spot is gone."
+    if "back after missing games" in why:
+        return (f"Back from missed games with no limit: {mins} minutes, his usual load." if min_same else
+                f"Back from missed games, minutes limited. He played {mins} minutes (usually {a['min']}); watch the next game.")
+    if not min_same and g["min"] > a["min"]:
+        return f"More minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. One game is not a new role yet."
+    if not min_same:
+        return f"Fewer minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. If the next game is short too, his role may be shrinking."
+    if bad and trend:
+        head = "Shooting slump, not a role change." if fg else "Quiet stretch, not a role change."
+        return f"{head} He still played {mins} minutes but has {tr}" + (f", with {shot} tonight." if fg else ".") + \
+               " Nothing changes while his minutes hold."
+    if good and trend:
+        return f"Hot stretch in the same role. He has {tr}, on unchanged minutes ({mins} tonight). Watch whether it holds."
+    if bad:
+        return f"One quiet night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Below his averages'}" + \
+               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Nothing to act on."
+    if good:
+        return f"One big night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Above his averages'}" + \
+               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Expect him back near his averages."
+    if trend:
+        return (f"{'Scoring up' if trend > 0 else 'Scoring down'} in the same role. He has {tr}, on unchanged minutes. Watch whether it "
+                + ("holds." if trend > 0 else "turns into fewer minutes."))
+    return f"Normal night. {mins} minutes, close to his {a['min']} average; no change in role."
 
 
 def main():
@@ -150,7 +222,8 @@ def main():
             w = [r["min"] for r in rs if r["date"] in mate]
             x = [r["min"] for r in rs if r["date"] in dates - mate]
             if w and x:
-                wo.append({"teammate": i["name"], "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1), "games_without": len(x)})
+                wo.append({"teammate": i["name"], "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1),
+                           "games_with": len(w), "games_without": len(x)})
         return wo
 
     def ctx(name):
@@ -197,15 +270,16 @@ def main():
         tm = team_ctx(g["team"])
         wo = with_without(name, g["team"], rs)
         e = {"id": eid, "kind": "game", "date": g["date"], "player": name, "team": g["team"]}
-        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, a, wo, tm["injuries"])))
-        if not why or eid in done:
+        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]), pct(name) >= 50)))
+        if eid in done:
             continue
+        why = why or ["steady"]
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
         score = (3 if rostered else 0) + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (1 if why[0].startswith("minutes") else 0) + (1 if "back after missing games" in why else 0) + min(pct(name), 100) / 50
-        if score >= 2:
+        if True:   # all events go to Claude (the template note stays as a fallback until Claude writes)
             cand.append((score, dict(e, why=why, line={k: g[k] for k in KEYS + ["starter", "opp"]}, ctx=ctx(name))))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
