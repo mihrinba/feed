@@ -64,7 +64,9 @@ PROBE = r"""
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
   const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb', lg_bud: '#out .card.bud table'};
   if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
-    if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
+    if (view === 'mu_team') { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
+      if (r.bottom - top > navTop - 70) add('R5', `Players → Total ${Math.round(r.bottom - top)}px > ekran ${Math.round(navTop - 70)}px`); }
+    else if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
   // R17 iPad dikey: Standings / Team stats ekranı doldurur (tablonun altı ile alt menü arasında en çok 90 px boşluk)
   if (W >= 700 && W < 1080 && (view === 'lg' || view === 'lg_stats')) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { const g = navTop - t.getBoundingClientRect().bottom; if (g > 90) add('R17', `altta ${Math.round(g)}px boşluk`); } }
   // R6 dokunma hedefleri (telefon): sekmeler ve anahtarlar en az 30 px
@@ -215,9 +217,9 @@ def open_view(p, url, view, phone):
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
     if view == "mu_team": tap('#out .mi.open [data-v="Z"]')
-    if view == "mu_next": tap('[data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
+    if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = document.querySelector('#out [data-lv=\"bud\"]'); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
-    if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); tap('#out .pseg [data-p="today"]')
+    if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); tap('#out .pseg2 [data-p="today"], #out .pseg [data-p="today"]')
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
     if view == "lg_stats": tap('#out .lgvm > .lgvi:nth-of-type(2)' if wide else '#out .lgs button:nth-child(2)')

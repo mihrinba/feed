@@ -4178,6 +4178,27 @@ html body #out .gstrip .gsd.on,html body #nav .gstrip .gsd.on{background:var(--i
 .gm.g2m+.gm.g2m{border-top:1px solid var(--line)}
 .nbs2 .nbt td.tn b{display:inline !important} .nbs2 .nbh{display:flex;justify-content:space-between;align-items:baseline} .nbs2 .nbh span{font:600 11px Inter,sans-serif;color:var(--muted);text-transform:none;letter-spacing:0}
 .nbs2 .nbyou{font:800 8.5px Inter,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:#fff;border-radius:3px;padding:1px 4px;margin-left:6px;vertical-align:2px}
+/* F29 Matchups (Serhat chose 1 + bar A, 2 Nov) */
+html body #out .wbx.wchips,html body #nav .wbx.wchips{display:flex !important;flex-wrap:nowrap !important;gap:6px !important;width:100% !important;max-width:none !important;height:auto !important;min-height:0 !important;padding:6px 2px !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;}
+html body #out .wchips .wch,html body #nav .wchips .wch{flex:1 1 0 !important;min-width:0 !important;width:auto !important;height:auto !important;margin:0 !important;border:0 !important;border-radius:12px !important;padding:6px 0 5px !important;background:var(--soft);color:var(--ink);cursor:pointer;white-space:nowrap;display:block !important;text-align:center}
+html body .wchips .wch b{display:block;font:800 15px/1.15 Inter,sans-serif} html body .wchips .wch small{display:block;font:600 10px Inter,sans-serif;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+html body .wchips .wch.lv small{color:var(--live);font-weight:800} html body #out .wchips .wch.on small,html body #nav .wchips .wch.on small{color:color-mix(in srgb,var(--card) 70%,transparent)}
+:root[data-theme="dark"] body #out .wchips .wch:not(.on),:root[data-theme="dark"] body #nav .wchips .wch:not(.on){background:color-mix(in srgb,#fff 6%,var(--card))}
+html body .wchips .wch.lv{box-shadow:inset 0 0 0 1.5px var(--live) !important}
+html body #out .wchips .wch.on,html body #nav .wchips .wch.on{background:var(--ink) !important;color:var(--card) !important}
+#nav .nctl:has(.wchips){height:auto}
+.mi2 .mh2{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:16px 12px 8px}
+.mi2 .mt2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0} .mi2 .mt2 b{font:800 14px Inter,sans-serif;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mi2 .mt2 small{font:600 11px Inter,sans-serif;color:var(--muted)}
+.mi2 .tav{width:44px;height:44px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#fff;font:800 13px Inter,sans-serif;font-style:normal;letter-spacing:.02em}
+.mi2 .mc2{display:flex;flex-direction:column;align-items:center;gap:3px} .mi2 .mc2 .ms{font:800 38px/1 Inter,sans-serif;letter-spacing:-.04em;display:flex;gap:6px;align-items:baseline} .mi2 .mc2 .ms i{font-style:normal;color:var(--muted)} .mi2 .mc2 .ms b{font-weight:800;color:var(--muted)} .mi2 .mc2 .ms b.w{color:var(--ink)}
+.mi2 .mst{font:800 10px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)} .mi2 .mst.lv{color:var(--live)} .mi2 .mpj{font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.mi2 .mps{display:flex;justify-content:space-between;align-items:center;padding:18px 14px 8px} .mi2 .mps>b{font:700 14px Inter,sans-serif;color:var(--ink)}
+.pseg2{display:inline-flex;gap:4px} .pseg2 button{border:0;font:700 11.5px Inter,sans-serif;padding:6px 11px;border-radius:99px;background:var(--soft);color:var(--muted);cursor:pointer} .pseg2 button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+:root[data-theme="dark"] .pseg2 button:not([aria-pressed="true"]),:root[data-theme="dark"] .mtabs button:not([aria-pressed="true"]){background:color-mix(in srgb,#fff 6%,var(--card))}
+.mtabs{display:flex;gap:6px;padding:0 12px 8px} .mtabs button{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:8px;background:var(--soft);color:var(--muted);font:700 12.5px Inter,sans-serif;cursor:pointer} .mtabs button b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mtabs button small{font:600 11px Inter,sans-serif;opacity:.8;white-space:nowrap}
+.mtabs button i{width:14px;height:14px;border-radius:50%;flex:none} .mtabs button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--muted);background:var(--card)}
+.md2 .pseg{display:none !important}
+.cmp.ot .cr span.w{color:var(--ta) !important} .cmp.ot .cr span.w:last-child{color:var(--tb) !important} .cmp.ot .tug b.l{background:var(--ta) !important} .cmp.ot .tug b.r{background:var(--tb) !important}
 </style>
 </head>
 <body>
@@ -4636,11 +4657,10 @@ function muView(w, me){
         <span class="mt"><b class="tcn" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub(a)}</small></span><span class="msw"><span class="ms">${sc}</span>${CHEV}</span>
         <span class="mt r"><b class="tcn" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small></span></button></div>`;
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
-    const tabBtn = (k, inner, cls) => `<button class="ft ${cls}${dView===k?' on':''}" data-v="${k}">${inner}</button>`;
-    return `<div class="mi open${a===me?' mine':''}"><div class="mh">
-        ${tabBtn('A', `<b class="tcn" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub(a)}</small>`, 'mt')}
-        ${tabBtn('cat', `<span class="ms">${sc}</span>${(PJo => PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : '')(projPair(w, a, b))}`, 'mc')}
-        ${tabBtn('Z', `<b class="tcn" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small>`, 'mt r')}</div>
+    // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
+    const PJo = projPair(w, a, b), stT = isLive(w) ? '<em class="mst lv">● Live</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
+    const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b>${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
+    return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms">${sc}</span>${stT}${PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : ''}</span>${tm2(b, ' r')}</div>
       ${detail(w, by[a], by[b])}</div>`; });
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
   const parts = []; list.forEach(h => { const o = h.startsWith('<div class="mi open'); if (o || !parts.length || parts[parts.length - 1].o) parts.push({o, h: [h]}); else parts[parts.length - 1].h.push(h); });
@@ -4654,7 +4674,11 @@ function catRec(team){ const R = D.cats.map(() => [0, 0]);
 // season average per week in each category (what a normal week of this team looks like)
 function catAvg(team){ const ws = W.filter(x => x.week <= LASTP().week && played(x)).map(x => rowsOf(x).find(y => y.team === team)).filter(Boolean);
   return D.cats.map(c => ws.length ? ws.reduce((n, r) => n + r.vals[c.key], 0) / ws.length : 0); }
-function detail(w, A, B){
+function detail(w, A, B){ const cat = detailCat(w, A, B), team = dView === 'Z' ? B.team : A.team, isCur = w === CUR && LIVEOK;
+  const seg = isCur ? `<span class="pseg2" role="group">${[['week', 'This week'], ['today', 'Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>` : '';
+  const tabs = `<div class="mtabs">${[[A, 'A'], [B, 'Z']].map(([r, k]) => `<button data-v="${k}" aria-pressed="${team === r.team}"><i style="background:${TCOL(r.team)}"></i><b>${esc(SN(r.team))}</b><small>${r.gp || 0} GP</small></button>`).join('')}</div>`;
+  return `${cat}<div class="mps"><b>Players</b>${seg}</div>${tabs}<div class="md pl md2">${ptable(w, team)}</div>`; }
+function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
     const cr = D.cats.map((c, i) => { const a = ra[i], b = rb[i], d = c.dir * (a - b), ga = d > 1e-9, gb = d < -1e-9;
@@ -4665,7 +4689,7 @@ function detail(w, A, B){
     const hd = `<div class="cr hp hh"><span>Now</span><em class="pv">Avg wk</em><i></i><em class="pv">Avg wk</em><span>Now</span></div>`;
     return `<div class="md"><div class="cmp pjx">${hd}${cr}</div><div class="crh">Avg wk = average week so far (${nW > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div></div>`;
   }
-  if (dView === 'cat') {
+  {
     const mine = A.team === sel.value || B.team === sel.value, PJ = projPair(w, A.team, B.team);   // your matchup: your wins green, theirs red
     const cr = D.cats.map((c,i) => { const o = A.vs[B.team][3][i], a = A.vals[c.key], b = B.vals[c.key], pc = c.key === 'fg' || c.key === 'ft';
       // bar (K11): every category on one ruler — the lead against how much two teams' weeks normally differ in that category (finished weeks' spread),
@@ -4681,7 +4705,7 @@ function detail(w, A, B){
         return `<div class="cr hp"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><em class="pv">${fv2(c.key, q.pa)}</em><i>${c.short}${pp}</i><em class="pv">${fv2(c.key, q.pb)}</em><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }
       return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }).join('');
     const hd = PJ ? `<div class="cr hp hh"><span>Now</span><em class="pv">Proj.</em><i>Win %</i><em class="pv">Proj.</em><span>Now</span></div>` : '';
-    return `<div class="md"><div class="cmp${PJ ? ' pjx' : ''}${mine ? '' : ' ot'}">${hd}${cr}</div></div>`;
+    return `<div class="md"><div class="cmp${PJ ? ' pjx' : ''}${mine ? '' : ' ot'}" style="--ta:${TCOL(A.team)};--tb:${TCOL(B.team)}">${hd}${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
 }
@@ -4993,7 +5017,7 @@ const gAuto = () => { const t = D.demoLive ? D.demoLive.date : nbaDay(); if (D.d
   return t; };   // K26: the 13:00 Amsterdam switch is in nbaDay
 let gA = null;                                     // the default the current day was picked against
 const gSync = () => { const a = gAuto(); if (gDay && a === gA) return false; gDay = gDay ? a : gStart(); gA = a; return true; };   // default moved on → follow it
-const gStart = () => { const a = gAuto(); try { const s = JSON.parse(st.get('gday') || 'null'); if (s && s.a === a && s.d) return s.d; } catch (e) {} return a; };
+const gStart = () => gAuto();   // the app always opens on today's games (Serhat 2 Nov: it reopened on a day picked earlier)
 const gSet = d => { gDay = d; gA = gAuto(); st.set('gday', JSON.stringify({d, a: gA})); };   // gA too: coming from another tab (a player's game) the picked day must stick
 // F21: tap the date → a list of game nights (season start → two weeks ahead, with the number of games), pick one
 function gdSel(today, fmtD){ const NS = D.nsched || {}, a = (W[0] || {}).start || addDay(today, -14), b = addDay(today, 14), out = [];
@@ -5038,10 +5062,10 @@ function gamesView(me){
   if (nbV === 's') return nbaStand(me);
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const bar = '';                                  // the day box sits in the top bar, where the week box is on the other tabs
-  const T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
+  let T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
   if (!T) { if (!GD['_' + gDay]) { GD['_' + gDay] = 1; fetchDay(gDay).then(x => { GD[gDay] = x; if (tab === 'games') paint(); }).catch(e => { GD[gDay] = {err: 1, games: [], players: {}}; if (tab === 'games') paint(); }); }
     return `${bar}<div class="card empty gmempty">Loading games…</div>`; }
-  if (T.err) return `${bar}<div class="card empty gmempty">Scores unavailable right now.</div>`;
+  if (T.err) { const L = dayLocal(gDay); if (L) T = L; else return `${bar}<div class="card empty gmempty">Scores unavailable right now.</div>`; }   // ESPN failed: a past day from our own box scores
   if (!T.games.length) return `${bar}<div class="card empty gmempty">No NBA games on this day.</div>`;
   const own = {}, start = {};                       // player → fantasy team; starter this week?
   // who owns a player = today's rosters (S9): the current state, no drop / pick-up notes
@@ -5380,9 +5404,9 @@ function rosterOn(team, d){ const R = new Set((D.rosters[team] || []).map(p => p
   return R; }
 // a past day from our own data (box scores in the site, results, schedule) — no need to ask ESPN
 function dayLocal(d){ const NS = (D.nsched || {})[d]; if (!NS || !NS.length) return null; const players = {};
-  Object.entries(D.glog || {}).forEach(([n, rows]) => rows.forEach(r => { if (r[0] === d) players[nm(n)] = {gp: 1, ...Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2]]))}; }));
+  Object.entries(D.glog || {}).forEach(([n, rows]) => rows.forEach(r => { if (r[0] === d) { const g = NS.find(x => x.includes(r[1])); players[nm(n)] = {gp: 1, name: n, team: g ? g.find(x => x !== r[1]) : '', ...Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2]]))}; } }));
   if (!Object.keys(players).length) return null;
-  const games = NS.map(([h, a]) => { const r = (D.nres || {})[d + '|' + h]; return {teams: [a, h], home: h, state: 'post', detail: 'Final', score: r ? {[h]: r[0], [a]: r[1]} : {}}; });
+  const games = NS.map(([h, a]) => { const r = (D.nres || {})[d + '|' + h]; return {id: d + h, teams: [a, h], home: h, state: 'post', detail: 'Final', score: r ? {[h]: r[0], [a]: r[1]} : {}}; });
   return {date: d, games, players}; }
 function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else if (tab === 'team') { const y = scrollY; paint(); scrollTo(0, y); } }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpd]'); if (!b) return; e.stopPropagation(); e.preventDefault(); if (b.disabled) return;
@@ -5998,14 +6022,19 @@ function strip(){
   const weekBox = `<div class="wbx"><button class="st" data-step="-1" ${i <= 0 ? 'disabled' : ''} aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button>
       <label class="wsel"><b>Week ${w.week}</b><span>${rng(w)}</span>${badge}<select aria-label="Week">${opts}</select></label>
       <button class="st" data-step="1" ${i >= NWL.length - 1 ? 'disabled' : ''} aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button></div>`;
+  // F29 (Serhat chose bar A, 2 Nov): Matchups' week box is a row of week chips (your score in played weeks, the live week outlined), tap a week
+  const meC = sel.value, c0 = Math.max(0, Math.min(i - 3, NWL.length - 7)), wChips = `<div class="wbx gwb wchips">${NWL.slice(c0, c0 + 7).map(x => { const r = x.upcoming ? null : (rowsOf(x) || []).find(y => y.team === meC), a = r && r.actual, lv = !x.upcoming && isLive(x), pl = !x.upcoming && played(x), sc = pl && a && a.score ? a.score.split('-').slice(0, 2).join('–') : '';
+      return `<button class="wch${x === w ? ' on' : ''}${lv ? ' lv' : ''}" data-wk="${x.week}"><b>W${x.week}</b><small>${lv ? 'live' : sc || (x.upcoming || !pl ? fd(x.start) : '–')}</small></button>`; }).join('')}</div>`;
   const seasonBox = `<div class="wbx sbx"><span class="wsel"><b>${SEASON} Season</b><span>thru W${LASTP().week}</span></span></div>`;
   const seg = lgSeg(w, !scoped);      // League's four views; on other tabs the same bar stays (hidden) so the strip never changes width
   $('#nav').innerHTML = `<div class="nrow"><div class="ntabs">${TABL.map(([k, l, m]) => `<button data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span class="tl">${l}</span><span class="tm">${m}</span></button>`).join('')}</div>
-    <div class="nctl">${seg}${sc === 'none' ? (nbV === 's' ? '' : gStrip()) : sc === 'week' ? weekBox : seasonBox}</div></div>`;
+    <div class="nctl">${seg}${sc === 'none' ? (nbV === 's' ? '' : gStrip()) : sc === 'week' ? (tab === 'mu' ? wChips : weekBox) : seasonBox}</div></div>`;
   SEGH = seg;                                       // phones show the same switch in the table card's header (see chd)
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(NWL[i + +b.dataset.step].week));
+  document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) go(+b.dataset.wk); });
+  requestAnimationFrame(() => { const on = document.querySelector('.wchips .wch.on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - (on.parentNode.clientWidth - on.offsetWidth) / 2; });
   // swipe the week bar: left = next week, right = previous week
   const wb = $('#nav .wbx:not(.sbx):not(.gwb)');
   if (wb) { let x0 = null, y0 = 0;
@@ -6133,7 +6162,8 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
     bar.animate([a, z], {duration: 220, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards'}).onfinish = () => { on.classList.remove('ftq'); bar.remove(); };
     const md = el.querySelector('.md') || on.parentElement.nextElementSibling; if (md) md.animate([{opacity: 0, transform: `translateX(${dir * 14}px)`}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); };
   let dView0 = dView;
-  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.dataset.v !== dView) { const o = document.querySelector('.mi.open .ft.on'), fr = o && o.getBoundingClientRect(); dView0 = dView; const to = b.dataset.v; keep(() => { dView = to; paint(); }); return swAnim(fr, to); }
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (b.closest('.mtabs')) { const to = b.dataset.v, cur = dView === 'Z' ? 'Z' : 'A'; if (to !== cur) keep(() => { dView = to; paint(); }); return; }
+    if (b.dataset.v !== dView) { const o = document.querySelector('.mi.open .ft.on'), fr = o && o.getBoundingClientRect(); dView0 = dView; const to = b.dataset.v; keep(() => { dView = to; paint(); }); return swAnim(fr, to); }
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; PMAN = true; paint(); }));
