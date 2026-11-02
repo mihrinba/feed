@@ -4268,6 +4268,9 @@ html body .tn1 .tn1n h2{font:600 27px/1.05 Oswald,sans-serif !important;text-tra
   html body #out .wslot .wchips .wch{padding:9px 0 8px !important;border-radius:14px !important;max-width:76px !important} html body #out .wslot .wchips .wch b{font-size:17px} html body #out .wslot .wchips .wch small{font-size:11px}
   .card.hrank2{display:flex;flex-direction:column} .card.hrank2 .hg{flex:var(--hn,1) 1 0;display:flex;flex-direction:column;min-height:0} .card.hrank2 .hg .hgr{flex:1 1 0;min-height:0}
 }
+/* F22: quick notes (template, no AI) in a grey box; a group's team note above Claude's take */
+.pcd .ptk.pta,.pcd.pc1 .ptk.pta,.pcd.pc1 .ptk.pta:first-child{border-color:var(--line);background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+.pcd .ptk .ptm{margin:0 0 6px;font:500 13px/1.45 Inter,sans-serif;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -5332,7 +5335,8 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
 function takeBlock(name){ const xs = (D.advice || {})[name] || []; if (!xs.length) return '';
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const KD = {game: 'after the game', injury: 'injury', trade: 'trade'};
-  return `<div class="pcl">Claude's take</div><div class="ptake">${xs.map(x => `<div class="ptk"><p>${esc(x.text)}</p><small>${esc(ago(x.at))}${KD[x.kind] ? ' · ' + KD[x.kind] : ''}</small></div>`).join('')}</div>`; }
+  const cl = xs.some(x => x.src !== 'a'), head = cl ? "Claude's take" : 'Quick note';   // F22: template notes (src a) where Claude did not write
+  return `<div class="pcl">${head}</div><div class="ptake">${xs.map(x => `<div class="ptk${x.src === 'a' ? ' pta' : ''}">${x.team_text ? `<p class="ptm">${esc(x.team_text)}</p>` : ''}<p>${esc(x.text)}</p><small>${esc(ago(x.at))}${KD[x.kind] ? ' · ' + KD[x.kind] : ''}${x.src === 'a' && cl ? ' · quick note' : ''}</small></div>`).join('')}</div>`; }
 function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i;   // box-score recaps add nothing to the game log below
