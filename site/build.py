@@ -318,6 +318,37 @@ def roster_check():
         raise SystemExit(f"rosters.json: hem kadroda hem IL'de: {bad}")
 
 
+def _fits(slot, pos):
+    """Yahoo slot (G / F / C / Util) ← player's positions ("G/F", "PG", "SF" …)."""
+    if slot in ("Util", "UTIL"):
+        return True
+    ps = set(str(pos).replace(",", "/").split("/"))
+    want = {"G": {"G", "PG", "SG"}, "F": {"F", "SF", "PF"}, "C": {"C"}}.get(slot, {slot})
+    return bool(ps & want)
+
+
+def _season_values(weeks):
+    """Season per-game value (sum of 9-cat z, same method as the site) and latest NBA team per player, from our box scores."""
+    box = [x for x in _box() if x.get("played")]
+    tot, team = {}, {}
+    for x in sorted(box, key=lambda x: x["date"]):
+        o = tot.setdefault(x["name"], {"gp": 0, **{c: 0 for c in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")}})
+        o["gp"] += 1
+        for c in o:
+            if c != "gp":
+                o[c] += x.get(c) or 0
+        team[x["name"]] = x.get("team", "")
+    N = (league_norms(weeks).get(weeks[-1]["week"]) or {}).get("season", {}).get("pg")
+    if not N:
+        return {}, team
+    K = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+    def v(t):
+        k = 1 / t["gp"]
+        d = {"fg": t["fgm"] - N["lg"]["fg"] * t["fga"], "ft": t["ftm"] - N["lg"]["ft"] * t["fta"], "tov": -t["tov"], **{c: t[c] for c in ("tpm", "pts", "reb", "ast", "stl", "blk")}}
+        return sum((d[c] * k - N[c][0]) / N[c][1] for c in K)
+    return {n: v(t) for n, t in tot.items()}, team
+
+
 def upcoming_weeks(weeks):
     """Weeks after the last week file, from data/league/<sezon>/schedule.json: matchups, games per NBA team, and the current
     rosters in the latest lineup's slots (a preview: managers can still change lineups)."""
@@ -332,6 +363,9 @@ def upcoming_weeks(weeks):
     r = json.load(open(os.path.join(LEAGUE, "rosters.json")))
     ros, il = r["teams"], r.get("il") or {}
     lu = last.get("lineups") or {}
+    elig = r.get("positions") or {}
+    ppos = ppos_all({n for pl in ros.values() for n in pl})
+    val, nba_of = _season_values(weeks)
     out = []
     for k in sorted((int(x) for x in sch), key=int):
         if k <= last["week"]:
@@ -351,7 +385,19 @@ def upcoming_weeks(weeks):
         for t, pl in ros.items():
             slots = [dict(sl) for sl in lu.get(t, []) if sl["player"] in pl or sl["player"] in il.get(t, [])]
             have = {sl["player"] for sl in slots}
-            slots += [{"pos": "BN", "player": n, "nba": "", "starter": False} for n in pl if n not in have]
+            bench = [n for n in pl if n not in have]
+            # K12: a starter dropped since the last lineup leaves his slot open — fill it like a manager would:
+            # the best eligible bench player (season per-game value), so the preview doesn't show a false EMPTY
+            for sl in lu.get(t, []):
+                if not sl.get("starter") or sl.get("pos") == "IL" or sl["player"] in pl or sl["player"] in il.get(t, []):
+                    continue
+                ok = [n for n in bench if _fits(sl["pos"], elig.get(n) or ppos.get(n, ""))]
+                if not ok:
+                    continue
+                b = max(ok, key=lambda n: val.get(n, -99))
+                bench.remove(b)
+                slots.append({"pos": sl["pos"], "player": b, "nba": nba_of.get(b, ""), "starter": True, "auto": True})
+            slots += [{"pos": "BN", "player": n, "nba": nba_of.get(n, ""), "starter": False} for n in bench]
             lineups[t] = slots
         out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups})
     return out
