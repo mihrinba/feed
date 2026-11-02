@@ -1,5 +1,5 @@
 """Rol değişimi: dakika trendi, ilk beşe giriş/çıkış, hücum payı (kullanım) değişimi."""
-from core import Evidence
+from core import Evidence, value
 
 
 def usage(a):
@@ -40,6 +40,11 @@ def compute(ctx):
             u0, u1 = usage(ref), usage(l3)
             if u0 and u1 / u0 >= 1.25 and l3["min"] >= 20:
                 evs.append(Evidence("role", 0.5, "hücumda daha fazla top alıyor"))
+        # yeni dakikasında üretimi hâlâ ortalamanın altındaysa dakika/ilk beş artışı az şey ifade eder
+        # (2 Kas: Kenrich Williams 21dk'da 7 sayı FG %35 — rol sinyalleri +4 verip onu AL'a taşıyordu)
+        if evs and l3["min"] >= 15 and value(l3, ctx.cfg["category_weights"]) < -2.5:
+            evs = [Evidence(e.signal, e.score * 0.3, e.text + " (ama bu dakikada üretimi zayıf)", e.tags + ["role_poor"])
+                   if e.score > 0 else e for e in evs]
         if evs:
             out[k] = evs
     return out

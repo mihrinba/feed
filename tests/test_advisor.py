@@ -22,3 +22,16 @@ def test_scale_proj_to_current_minutes():
     s = model.scale_proj(pr, {"min": 25.0})
     assert abs(s["pts"] - 1.25) < 1e-9 and abs(s["min"] - 25.0) < 1e-9
     assert abs(model.scale_proj(pr, {"min": 60.0})["pts"] - 1.4) < 1e-9   # üst sınır
+
+
+def test_avail_games_injury_discount():
+    import decide
+    from types import SimpleNamespace
+    d = [dt.date(2026, 11, x) for x in (3, 5, 7)]
+    ctx = SimpleNamespace(week_games={3: {"IND": d}}, injuries=[
+        {"name": "A", "status": "Day-To-Day", "return": ""},
+        {"name": "B", "status": "Out", "return": "2026-11-06"}])
+    base = {"team": "IND", "rows": [{"date": "2026-10-28"}], "missed_team_dates": ["2026-10-31", "2026-11-01"]}
+    assert decide.avail_games(ctx, dict(base, name="C"), 3) == 3
+    assert decide.avail_games(ctx, dict(base, name="A"), 3) == 1.5          # DTD + son 2 maç yok
+    assert abs(decide.avail_games(ctx, dict(base, name="B"), 3) - 0.8) < 1e-9  # sadece 7 Kas
