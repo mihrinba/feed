@@ -585,10 +585,25 @@ def rostered():
 
 
 def advice():
-    """F22: Claude's short takes per player (newest first, at most 2 on the site)."""
-    p = os.path.join(os.path.dirname(RAW), "advice.json")
-    d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-    return {n: sorted(v, key=lambda x: x.get("at", ""), reverse=True)[:2] for n, v in (d.get("players") or {}).items() if v}
+    """F22: notes per player, newest first, at most 2 on the site: Claude's takes (advice.json; a group's team note on top)
+    and template notes (auto_takes.json, events.py) for events Claude did not write. src: c = Claude, a = template."""
+    def rd(f):
+        p = os.path.join(os.path.dirname(RAW), f)
+        try:
+            return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        except Exception:
+            return {}
+    d, au = rd("advice.json"), rd("auto_takes.json")
+    tn = {x["id"]: x["text"] for v in (d.get("teams") or {}).values() for x in v if x.get("id")}
+    out = {}
+    for n in set(d.get("players") or {}) | set(au.get("players") or {}):
+        cs = [dict(x, src="c", **({"team_text": tn[x["group"]]} if x.get("group") in tn else {})) for x in (d.get("players") or {}).get(n, [])]
+        ids = {x.get("id") for x in cs}
+        as_ = [dict(x, src="a") for x in (au.get("players") or {}).get(n, []) if x.get("id") not in ids]
+        xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:2]
+        if xs:
+            out[n] = xs
+    return out
 
 
 def news():
