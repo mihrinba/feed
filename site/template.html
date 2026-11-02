@@ -4066,7 +4066,7 @@ html body .pct2.p2l tr.gnx .pgx{color:var(--acc) !important;font-weight:600 !imp
 .tpkh .tpsw .tpdy{display:inline-flex;align-items:center;border-radius:6px} .tpkh .tpsw .tpdy.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .tpkh .tpsw .tpdy.on button[aria-pressed="true"]{background:none;box-shadow:none}
 .tpkh .tpsw .tpdy [data-tpd]{padding:4px 6px;font-size:14px;line-height:1} .tpkh .tpsw .tpdy [data-tpd]:disabled{opacity:.3;cursor:default}
-.tpkh .tpsw .tpdy:not(.on) [data-tpd]{display:none}
+.tpkh .tpsw .tpdy:not(.on) [data-tpd="1"]{opacity:.3}
 /* Ownership (A): stretches on fantasy teams, newest first; the current one marked NOW */
 .pcd .pown{padding:0 16px 6px} .pcd .pown .pcl{padding-left:0 !important;padding-right:0 !important}
 .pcd .pst{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)} .pcd .pown .pcl + .pst{border-top:0}
@@ -4150,6 +4150,7 @@ html body .pct2.p2l tr > :first-child:not([colspan]){padding-left:0 !important}
   .pc1 .n1L,.pc1 .n1R{display:block} .pc1 .n1L{border-right:1px solid var(--line);padding-bottom:6px;align-self:stretch}
   .pc1 .n1gs{padding-top:24px !important;padding-right:62px !important}
 }
+.tpgone{font-style:italic;color:var(--muted)}   /* K33: dropped during the week / counts from next week */
 </style>
 </head>
 <body>
@@ -5257,9 +5258,14 @@ function teamPage(team, inline){
   const TDY = tpScope === 'day', TD0 = D.demoLive ? D.demoLive.date : nbaDay(), TDD = tpDay || TD0;
   const TT = !TDY ? null : TDD === TD0 && LV.today && (D.demoLive || LV.today.date === TD0) ? LV.today : (GD[TDD] && !GD[TDD].err ? GD[TDD] : dayLocal(TDD));
   if (TDY && !TT && !GD['_' + TDD]) { GD['_' + TDD] = 1; fetchDay(TDD).then(x => { GD[TDD] = x; tpRe(); }).catch(() => { GD[TDD] = {err: 1, games: [], players: {}}; tpRe(); }); }
-  const onDay = TDY ? rosterOn(team, TDD) : null, wkD = TDY ? W.find(x => x.start <= TDD && TDD <= x.end) : null;
+  // K33 (Serhat 2 Nov): a day shows that week's lineup as it counted — a pick-up joins at the next Monday lock (shown apart, "from Week N"),
+  // a player dropped during the week stays in his slot, faint, "dropped 30 Oct"; a week with no lineup file yet uses the preview (G22)
+  const onDay = TDY ? rosterOn(team, TDD) : null, wkD = TDY ? (W.find(x => x.start <= TDD && TDD <= x.end) || (UP || []).find(x => x.start <= TDD && TDD <= x.end)) : null;
+  const dropOn = n => { const m = (D.moves || []).filter(x => x.team === team && x.player === n && x.type === 'drop' && x.date <= TDD).pop(); return m ? m.date : ''; };
   const slots0 = TDY ? (() => { const base = (wkD && roster(wkD, team)) || [], have = new Set(base.map(s => s.player));
-      return [...base.filter(s => onDay.has(s.player)), ...[...onDay].filter(n => !have.has(n)).map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'BN'}))]; })()
+      if (!base.length) return [...onDay].map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'BN'}));
+      return [...base.filter(s => s.player).map(s => onDay.has(s.player) ? s : {...s, gone: dropOn(s.player)}),
+        ...[...onDay].filter(n => !have.has(n)).map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'NX', from: wkD.week + 1}))]; })()
     : (lu || (CUR && roster(CUR, team)) || (D.rosters[team] || []).map(p => ({player: p.name, nba: p.nba, pos: p.il ? 'IL' : 'BN'})));
   const slots = slots0
     .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: (RO[s.player] || {}).il ? 'IL' : s.pos}));
@@ -5282,10 +5288,10 @@ function teamPage(team, inline){
     return vs + sc + ' · ' + (g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final')); };
   const tOut = s => TDD === TD0 && ((D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O');   // out tonight: faint like no game
   const VALS = n => TDY ? tVals(n) : avg(n);
-  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
+  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.gone || s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   const row = s => { const nba = s.nba, inj = (D.inj || {})[s.player], g = gms(s), r = rk(s.player);
-    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'BN' ? 'BN' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? tState(s) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
-  const starters = slots.filter(s => s.pos !== 'BN' && s.pos !== 'IL'), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL');
+    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.gone || s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? ` · <span class="tpgone">dropped ${dl(s.gone)}</span>` : s.pos === 'NX' ? ` · <span class="tpgone">counts from Week ${s.from}</span>` : tState(s)) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
+  const starters = slots.filter(s => !['BN', 'IL', 'NX'].includes(s.pos)), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL'), nxg = slots.filter(s => s.pos === 'NX');
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
   // category rank as bars: taller = better (1 = full), green top 3, red bottom 3
@@ -5321,7 +5327,7 @@ function teamPage(team, inline){
       ${WKS}<div class="tph2g tpg3">${ST ? `<div><small>Record</small><b>${ST.W}-${ST.L}-${ST.T}</b></div>` : '<div></div>'}${sc && oppT ? `<div class="tpthis" data-gomu="${CUR.week}|${esc(team)}" role="button" tabindex="0" title="Open this week’s matchup"><small>This week</small><b class="${sc[0] > sc[1] ? 'up' : sc[0] < sc[1] ? 'dn' : ''}">${sc[0]}–${sc[1]}</b><em>vs ${esc(SN(oppT))}${SA.incl ? ' · live' : ''}</em></div>` : '<div></div>'}${NXO ? `<div class="tpthis tpnxt" data-gomu="${NXW.week}|${esc(team)}" role="button" tabindex="0" title="Open next week’s matchup"><small>Next week</small><b class="tpnn">${esc(SN(NXO))}</b><em>Week ${NXW.week} ›</em></div>` : '<div></div>'}</div></div>
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= TD0 ? ' disabled' : ''}>›</button></span></span></div>
-      <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}</tbody></table></div>
+      <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps">${budget}${moves}</div>` : ''}</div>`;
 }
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }

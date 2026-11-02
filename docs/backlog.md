@@ -52,6 +52,8 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K30 | P2 | **Kart tablolarında yazı tipi karışık, göz yoruyor**: üst satırdaki tarih / rakip (Inter) ile istatistikler (Oswald) farklı; sütun başlıkları (MIN, FG, FT…) çok silik; "next game" satırı da silik, başlık gibi duruyor. Tek bir düzen: tarih satırı ve sayılar uyumlu yazı tipiyle, başlıklar okunur, sıradaki maç satırı başlıktan ayırt edilir. | dev'de | — | — |
 | K31 | P2 | **Matchups gelecek hafta: Chet Holmgren "0/4 GP"** görünüyor, oysa uzun süre (≈10 hafta) yok. Ne yapılacağına karar: OUT etiketiyle GP'si 0 sayılsın ("OUT · 0/4 GP") ya da ESPN dönüş tahminine göre o hafta oynamayacaksa maçları toplam GP'ye eklenmesin. | dev'de (ESPN dönüş tahmini hafta sonundan sonraysa 0 maç; hafta içinde dönüyorsa dönüşten sonraki maçlar) | — | — |
 | K32 | P3 | Kartın bandındaki yeşil "▲ x% ROSTERED" etiketi kalksın (F23). | dev'de | — | — |
+| K33 | P1 | **Takım sayfası gün gün: kadro kafa karıştırıyor** (Serhat 2 Kas). Gün görünümü o günün Yahoo kadrosunu gösteriyordu: hafta içinde alınan oyuncu (Pazartesi'ye kadar sayılmaz) kadroda, bırakılan yok; bu hafta dosyası yoksa herkes BN. ‹ › oklar Today'e basmadan görünmüyordu (dünü açmak zordu). Düzeltme: o haftanın lineup'ı, yeni alınan altta "counts from Week N", bırakılan silik "dropped", oklar hep görünür. Yeni Team tasarımına (F28) da aynı mantık. | dev'de | — | — |
+| F28 | P1 | **Team ekranı yeni tasarım** (Serhat 2 Kas: üst kısım 3 "hafta kartları", Category rank eski kaydırıcılar, kadro kutular (kart gibi), waiver A "bütçe + liste"). Matchups ve NBA tasarımları seçiliyor. | tasarım seçildi | — | — |
 
 ## 3. Hatırlatmalar
 
