@@ -6,6 +6,7 @@ on:
     - cron: "10 6 * * *"
     - cron: "30 6 * * *"
     - cron: "30 10 * * *"   # öğlen: waiver sonrası transferler (yaz 12:30, kış 11:30)
+    - cron: "20 16 * * *"   # akşam: maç öncesi sakatlıklar, Claude yorumundan (18:52 Amsterdam) önce (yaz 18:20, kış 17:20)
   workflow_dispatch: {}
   push:                # bir push hattı SADECE veri isteğiyle çalıştırır (data/run_request.txt): kod / kadro push'u Actions dakikası yemez.
     branches: [main]   # kadro düzeltmesi hemen sitede görünsün isteniyorsa aynı commit'te run_request.txt'e zaman yazılır (docs/hat.md)
