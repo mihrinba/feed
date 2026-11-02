@@ -193,6 +193,13 @@ PROBE = r"""
     [...r.children].forEach(c => { const a = c.getBoundingClientRect(), inn = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (inn > 2 && inn < a.width - 2) add('R42', `hafta kartı yarım görünüyor (${Math.round(inn)}/${Math.round(a.width)}px)`); }); });
   // R43 geniş ekran: Matchups / Haram hafta kutuları ve NBA gün kutuları aynı boy (64×51)
   if (W >= 1080 && ['mu', 'haram', 'games'].includes(view)) document.querySelectorAll('.wchips .wch, .gstrip .gsd').forEach((e, i) => { if (i > 40 || !vis(e)) return; const r = e.getBoundingClientRect(); if (Math.abs(r.width - 64) > 1 || Math.abs(r.height - 51) > 1) add('R43', `${e.className} ${Math.round(r.width)}×${Math.round(r.height)} ≠ 64×51`); });
+  // R44 League sekmeleri aynı yazı: Standings / Team stats / FAAB'da sıra ve takım adı aynı font ve boy; Standings ve FAAB sayıları Inter
+  if (['lg', 'lg_bud', 'lg_stats'].includes(view)) { const t = [...document.querySelectorAll('#out .card.stand table, #out .card.lg .lgt, #out .bud table')].find(vis), r = t && [...t.querySelectorAll('tbody tr')].find(vis);
+    if (r) { const f = e => { const c = getComputedStyle(e); return [c.fontFamily.split(',')[0].replace(/"/g, ''), parseFloat(c.fontSize)]; }, big = W >= 700;
+      const rk = r.querySelector('td.rk'), tm = r.querySelector('td.t'), tb = tm && (tm.querySelector('b') || tm);
+      if (rk && (f(rk)[0] !== 'Inter' || Math.abs(f(rk)[1] - (big ? 15 : 12.5)) > .6)) add('R44', `sıra yazısı ${f(rk).join(' ')}`);
+      if (tb && (f(tb)[0] !== 'Inter' || Math.abs(f(tb)[1] - (big ? 17 : 15)) > .6)) add('R44', `takım adı ${f(tb).join(' ')}`);
+      if (view !== 'lg_stats') r.querySelectorAll('td.wlt, td.gb, td.bl b, td.ba').forEach(e => { if (f(e)[0] !== 'Inter') add('R44', `sayı yazısı ${f(e).join(' ')}`); }); } }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');

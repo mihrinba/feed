@@ -4533,6 +4533,35 @@ html body .tn1 .tn1w>.tn1c{box-sizing:border-box}
 .mi2 .mh2{align-items:start !important} .mi2 .mh2 .mc2{align-self:center}
 /* Serhat 2 Nov: the card band is the same for everyone — rank on one line, team chip + injury tag always on the line under it */
 html body .pcd.pc1 .n1br .ptg{flex-basis:100%;display:flex !important;margin-top:2px !important}
+
+/* League: FAAB (and Team stats' # / Team) in the Standings type — same rank, name and number fonts on every tab (Serhat 2 Nov: "standings / faab fonts very different on mobile") (R44) */
+html body[data-tab="lg"] #out#out .bud td.rk,html body[data-tab="lg"] #out#out .card.lg .lgt td.rk,html body[data-tab="lg"] #out#out .card.stand td.rk{font:600 12.5px Inter,sans-serif !important;color:var(--muted)}
+html body[data-tab="lg"] #out#out .bud td.t,html body[data-tab="lg"] #out#out .card.lg .lgt td.t,html body[data-tab="lg"] #out#out .card.stand td.t,html body[data-tab="lg"] #out#out .card.stand td.t>b{font:600 15px Inter,sans-serif !important;color:var(--ink)}
+html body[data-tab="lg"] #out#out .bud td.bl b{font:700 15px Inter,sans-serif !important}
+html body[data-tab="lg"] #out#out .bud td.bs,html body[data-tab="lg"] #out#out .bud td.ba{font:500 15px Inter,sans-serif !important}
+html body[data-tab="lg"] #out#out .bud tr.me td.t,html body[data-tab="lg"] #out#out .card.lg .lgt tr.me td.t,html body[data-tab="lg"] #out#out .card.stand tr.me td.t,html body[data-tab="lg"] #out#out .card.stand tr.me td.t>b{font-weight:800 !important}
+@media (min-width:700px){
+  html body[data-tab="lg"] #out#out .bud td.rk,html body[data-tab="lg"] #out#out .card.lg .lgt td.rk,html body[data-tab="lg"] #out#out .card.stand td.rk{font-size:15px !important}
+  html body[data-tab="lg"] #out#out .bud td.t,html body[data-tab="lg"] #out#out .card.lg .lgt td.t,html body[data-tab="lg"] #out#out .card.stand td.t,html body[data-tab="lg"] #out#out .card.stand td.t>b{font-size:17px !important;font-weight:700 !important}
+  html body[data-tab="lg"] #out#out .bud td.bl b{font-size:19px !important}
+  html body[data-tab="lg"] #out#out .bud td.bs,html body[data-tab="lg"] #out#out .bud td.ba{font-size:19px !important;font-weight:600 !important}
+}
+
+/* team news as Yahoo's Player Updates (Serhat 3 Nov): a card per player and day — photo, name, team - position, status, time · source; news lines bold, Claude's take under them */
+#tnews .tnb{padding:4px 12px 14px}
+#tnews .tnc{background:var(--soft);border-radius:16px;padding:14px 14px 12px;margin:10px 0 0}
+:root[data-theme="dark"] #tnews .tnc{background:color-mix(in srgb,#fff 5%,var(--card))}
+#tnews .tnc.new{box-shadow:inset 3px 0 0 var(--acc)}
+#tnews .tnch{display:flex;align-items:center;gap:12px;cursor:pointer}
+#tnews .tnph{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--card);display:grid;place-items:center}
+#tnews .tnph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:1;background:var(--card)} #tnews .tnph em{font:800 15px Inter,sans-serif;font-style:normal;color:var(--muted)}
+#tnews .tnch>div{min-width:0;flex:1} #tnews .tnch b{display:block;font:700 15px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tnews .tnch b span{font-weight:500;color:var(--muted);margin-left:7px;font-size:13px} #tnews .tnch b .itag{margin-left:6px}
+#tnews .tnch small{display:block;margin-top:2px;font:500 12.5px Inter,sans-serif;color:var(--muted)}
+#tnews .tnch .tndot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+#tnews .tnhl{margin:12px 0 0;font:700 15px/1.4 Inter,sans-serif;color:var(--ink)}
+#tnews .tnct{margin-top:12px} #tnews .tnct span{display:block;font:800 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b46c1} :root[data-theme="dark"] #tnews .tnct span{color:#b9a4ff}
+#tnews .tnct p{margin:4px 0 0;font:500 14.5px/1.5 Inter,sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -5580,13 +5609,15 @@ function pcard(name){
     const val = (r, k) => k === 'fg' ? r.fgm - lgF * r.fga : k === 'ft' ? r.ftm - lgT * r.fta : k === 'tov' ? -r.tov : r[k];
     const NZ = Object.fromEntries(CK.map(k => { const v = pool.map(x => val(x, k)), m = sF(v) / (v.length || 1), sd = Math.sqrt(sF(v.map(x => (x - m) ** 2)) / (v.length || 1)) || 1; return [k, [m, sd]]; }));
     const zOf = r => pool.length > 20 ? Object.fromEntries(CK.map(k => [k, (val(r, k) - NZ[k][0]) / NZ[k][1]])) : null;
-    const row = r => `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b></div>${strip(r, zOf(r), null, true, ' pv')}`;
+    const row = r => { const z = zOf(r); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b>${VPILL(z)}</div>${strip(r, z, null, true, ' pv')}`; };
     const first = !q ? row(old[0]) : '', rest = (!q ? old.slice(1) : old);
     return dnp + first + (rest.length ? `<details class="n1old"><summary>More seasons</summary>${rest.map(row).join('')}</details>` : ''); };
+  function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
+    return `<span><em class="n1sv ${v >= 0 ? 'p' : 'n'}">${VF(v)}<small>v</small></em></span>`; }
   const cats = `<div class="n1s">Averages</div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
     <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
-    ${q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}</span></div>${strip(q, q.z, null, true, ' pv')}` : ''}${older()}`;
+    ${q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}${VPILL(q.z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, q.z, null, true, ' pv')}` : ''}${older()}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
   const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
@@ -5651,7 +5682,8 @@ function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   return ((D.news || {})[name] || []).filter(x => fresh(x) && live(x) && !/preseason/i.test(x.t) && !BOX.test(x.t) && (x.ty !== 'Story' || nm(x.t).includes(last))); }
 // F33 (Serhat chose A, 2 Nov): a team's news — Claude takes and headlines for its players, newest first; what came after the last look is "new" (per device)
 const TNSEEN = t => { try { return localStorage.getItem('tnews:' + t) || ''; } catch (e) { return ''; } };
-function teamNewsItems(team){ const ps = [...new Set([...(D.rosters[team] || []).map(p => p.name)])], out = [];
+function teamNewsItems(team){ const wk = NOWW();   // the roster now + this week's locked lineup (dropped players still count this week; Serhat 3 Nov)
+  const ps = [...new Set([...(D.rosters[team] || []).map(p => p.name), ...roster(wk, team).map(s => s.player)])], out = [];
   ps.forEach(n => { ((D.advice || {})[n] || []).filter(x => x.src !== 'a').forEach(x => out.push({n, k: 'c', at: x.at || '', t: x.text, kind: x.kind}));
     NEWSF(n).forEach(x => out.push({n, k: 'n', at: x.at, t: x.t, ty: x.ty})); });
   return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
@@ -5661,9 +5693,13 @@ function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.crea
   const seen = TNSEEN(team), xs = teamNewsItems(team), nNew = xs.filter(x => x.at > seen).length, today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString();
   const dayL = at => { const d = new Date(at), k = d.toDateString(); return k === today ? 'Today' : k === yd ? 'Yesterday' : d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); };
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
-  let lastD = '', body = '';
-  xs.forEach(x => { const dl = dayL(x.at); if (dl !== lastD) { body += `<div class="tnd">${dl}</div>`; lastD = dl; }
-    body += `<div class="tni${x.at > seen ? ' new' : ''}"><span class="tndot"></span><div><b data-pc="${esc(x.n)}">${esc(pshort(x.n))}<span class="tnk tk${x.k}">${x.k === 'c' ? 'Claude' : 'News'}</span></b><p>${esc(x.t)}</p><small>${ago(x.at)}${x.k === 'c' ? (x.kind === 'game' ? ' · after the game' : x.kind === 'injury' ? ' · injury' : '') : x.ty ? ' · ' + esc(x.ty === 'Rotowire' ? 'RotoWire via ESPN' : x.ty) : ''}</small></div></div>`; });
+  // Serhat 3 Nov (Yahoo's "Player Updates"): one card per player and day — photo, name, NBA team · position, status; the news lines bold on top, Claude's take under them
+  const tm = at => { const d = new Date(at); return dayL(at) + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
+  const SRC = x => x.ty === 'Rotowire' ? 'RotoWire' : x.ty === 'Story' ? 'ESPN story' : 'ESPN';
+  const G = []; xs.forEach(x => { const k = x.n + '|' + dayL(x.at); let g = G.find(y => y.k === k); if (!g) G.push(g = {k, n: x.n, at: x.at, nw: [], cl: []}); (x.k === 'c' ? g.cl : g.nw).push(x); if (x.at > g.at) g.at = x.at; });
+  const body = G.map(g => { const u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.nw[0] || g.cl[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
+    return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
+      ${g.nw.map(x => `<p class="tnhl">${esc(x.t)}</p>`).join('')}${g.cl.map(x => `<div class="tnct"><span>Claude's take${x.kind === 'game' ? ' · after the game' : x.kind === 'injury' ? ' · injury' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${nNew ? nNew + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div><div class="tnb">${body || '<div class="tne">No news this week.</div>'}</div></div>`;
   el.classList.add('on'); document.body.classList.add('tnon');
   try { localStorage.setItem('tnews:' + team, new Date().toISOString()); } catch (e) {}
@@ -5975,7 +6011,10 @@ function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.inclu
   $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function cardWire(name){
   requestAnimationFrame(() => { const nb = $('#help .n1nm'), w = name.split(' ');   // in the band: uppercase, one line   // a name too long for the line: first name as an initial ("L. Markkanen"), never cut
-    if (nb && w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); });
+    const fit = () => { if (!nb || !nb.clientWidth) return; nb.style.fontSize = ''; nb.textContent = name; const f0 = parseFloat(getComputedStyle(nb).fontSize);   // Serhat 3 Nov ("KARL-ANTHONY TOW…"): shrink first (down to 70%), only then the initial
+      for (let f = f0; nb.scrollWidth > nb.clientWidth + 1 && f > f0 * .7; f -= 1) nb.style.fontSize = f - 1 + 'px';
+      if (w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) { nb.style.fontSize = ''; nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); } };
+    fit(); setTimeout(fit, 350); if (document.fonts) document.fonts.ready.then(fit); });
   $('#help').querySelectorAll('[data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm); });   // owner chip → team page
   const cb = $('#help [data-cmp]'); if (cb) cb.onclick = e => { e.stopPropagation(); openPick(cb.dataset.cmp); };   // ⇄ Compare → the picker (S22)
   const gb = $('#help [data-glm]'); if (gb) gb.onclick = e => { e.stopPropagation(); gb.closest('.pcd').classList.add('glall'); gb.remove(); };
@@ -6605,7 +6644,9 @@ function unfold(el, fromH){ if (!el || RMO() || !fromH) return; const h = el.off
   el.addEventListener('transitionend', e => { if (e.propertyName === 'height') end(); }); setTimeout(end, 420); }
 const rowH = (sel, fb) => { const x = document.querySelector(sel); return x ? x.offsetHeight : fb; };
 function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAll(); } catch (e) {} }); setTimeout(() => { try { fitAll(); } catch (e) {} }, 250); hTip();   // again after layout settles (opened game, new widths)
-  const toOpen = () => { const el = document.querySelector('.mi.open'); if (el) el.scrollIntoView({block: 'start', behavior: 'smooth'}); };
+  const toOpen = () => { const el = document.querySelector('.mi.open'); if (!el) return;   // the card is still growing (unfold): lower matchups need room below, or the scroll stops short of the header (Serhat 3 Nov)
+    const y = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), b = document.body; b.style.minHeight = (y + innerHeight + 2) + 'px';
+    scrollTo({top: y, behavior: 'smooth'}); setTimeout(() => { b.style.minHeight = ''; }, 700); };
   // (opening starts the card at the top; switching to the player table later uses keep(), which now stops above the bottom tab bar)
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = e => { e.stopPropagation(); const a = b.dataset.m, closing = openMu === a;
     if (WIDE.matches) { if (!closing) { openMu = a; paint(); } return; }      // wide: list on the left, detail pane on the right: just switch
