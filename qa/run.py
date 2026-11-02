@@ -47,7 +47,7 @@ PROBE = r"""
   { const hs = [...document.querySelectorAll('.hero .opp:not(.oh)')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
     if (hs.length && Math.max(...hs) - Math.min(...hs) > 1) add('R16', `satır boyları ${[...new Set(hs)].join('/')}`); }
   // R3 sekme menüsü her ekranda görünür
-  const tabs = [...document.querySelectorAll('.ntabs button, .ntabs a')].filter(vis);
+  const tabs = [...document.querySelectorAll('.ntabs button, .ntabs a, #rail .rti')].filter(vis);   // wide: the left menu (F31)
   if (view !== 'tpage' && view !== 'pl_card' && tabs.length < 6) add('R3', `görünen sekme ${tabs.length}/6`);
   // R4 satırlarda isim ile sayılar aynı hizada (telefon)
   if (phone) {
@@ -95,11 +95,15 @@ PROBE = r"""
   // R23 geniş takım sayfası: sol sütunun son kartı (waiver) ile sağdaki kadro aynı hizada biter
   if ((view === 'tpage' || view === 'team') && W >= 1080) { const g = document.querySelector(view === 'tpage' ? '#tpage .tpg' : '#out .tpg'); if (g && vis(g)) { const l = g.querySelector(':scope > .tps'), r = g.querySelector(':scope > .tprs');
     if (l && r && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R23', `sol alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ kadro alt ${Math.round(r.getBoundingClientRect().bottom)}`); } }
+  // scrolling rows (week chips, NBA days; Serhat 2 Nov: they scroll freely): an item scrolled out of the row's view is hidden, not overflowing; the sticky arrows sit over the chips by design
+  const SCR = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if ((o === 'auto' || o === 'scroll') && a.scrollWidth > a.clientWidth + 1) return a; } return null; };
+  const scrHid = e => { const a = SCR(e); if (!a) return false; const r = e.getBoundingClientRect(), b = a.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1; };
+  const stk = e => getComputedStyle(e).position === 'sticky';
   // R24 kontroller çakışmaz: görünen iki düğme / anahtar / arama kutusu üst üste binmez
   { const nb = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : innerHeight; })();
     const ov = document.querySelector('#cmp.on, #cpk.on'), lim = nb;   // an open window: only its controls; the compare bar floats over the list by design
-    const cs = [...document.querySelectorAll(ov ? '#cmp.on button, #cmp.on .mini, #cpk.on button, #cpk.on input, #cpk.on .mini' : '#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs')).map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.top >= 0 && (r.bottom <= lim || e.closest('#cpbar')));   // the fixed bottom tab bar covers scrolled content by design
-    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const [a, ra] = cs[i], [b, rb] = cs[j]; if (a.contains(b) || b.contains(a)) continue;
+    const cs = [...document.querySelectorAll(ov ? '#cmp.on button, #cmp.on .mini, #cpk.on button, #cpk.on input, #cpk.on .mini' : '#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs') && !scrHid(e) && getComputedStyle(e).opacity !== '0').map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.top >= 0 && (r.bottom <= lim || e.closest('#cpbar')));   // the fixed bottom tab bar covers scrolled content by design
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const [a, ra] = cs[i], [b, rb] = cs[j]; if (a.contains(b) || b.contains(a)) continue; if ((stk(a) || stk(b)) && SCR(a) && SCR(a) === SCR(b)) continue;
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
       if (ox > 3 && oy > 3) { add('R24', `${name(a)} ↔ ${name(b)} üst üste`); i = cs.length; break; } } }
   // R27 kapatma / geri düğmesi hiçbir yazının, başlığın ya da tablo başlığının üstüne binmez (pencerelerde de)
@@ -109,7 +113,7 @@ PROBE = r"""
       if (hit) add('R27', `${name(x)} ↔ ${name(hit)} üst üste`); } }
   // R28 hafta / gün kutusu ve League menüsü taşmaz: başlık kesilmez, oklarla çakışmaz (her yerde: üst bar, liste üstü, menü)
   document.querySelectorAll('.wbx, .lgvm .lgvi').forEach(bx => { if (!vis(bx)) return; const b = bx.getBoundingClientRect();
-    const ws = bx.querySelector('.wsel') || bx; if (ws.scrollWidth > ws.clientWidth + 1) { add('R28', `${name(bx)} sığmıyor (${ws.scrollWidth} > ${ws.clientWidth})`); return; }
+    const ws = bx.querySelector('.wsel') || bx; if (ws.scrollWidth > ws.clientWidth + 1 && !/auto|scroll/.test(getComputedStyle(ws).overflowX)) { add('R28', `${name(bx)} sığmıyor (${ws.scrollWidth} > ${ws.clientWidth})`); return; }
     const arrows = [...bx.querySelectorAll('.st, .tst')].filter(vis).map(e => e.getBoundingClientRect());
     const txt = [...bx.querySelectorAll('.wsel b, .wsel span, :scope > span')].filter(e => vis(e) && e.textContent.trim()).map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); });   // the text itself, not its (maybe full-width) box
     for (const r of txt) { if (r.right > b.right + 1 || r.left < b.left - 1) { add('R28', `${name(bx)} yazısı kutudan taşıyor`); return; }
@@ -164,7 +168,7 @@ PROBE = r"""
       cv.font = cs.font; const need = cv.measureText(e.dataset.full).width, have = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) - (box === e ? 0 : [...box.children].filter(c => c !== e).reduce((a, c) => a + c.getBoundingClientRect().width, 0));
       if (need <= have - 2) { add('R25', `"${e.textContent}" yerine "${e.dataset.full}" sığıyor`); n++; } }); }
   // R26 üst menüdeki her şey ekranın / barın içinde (sağdan taşmaz)
-  { const nv = document.querySelector('#nav'); if (nv && vis(nv)) { const nr = nv.getBoundingClientRect(); nv.querySelectorAll('button, input, .mini').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), fx = e.closest('.ntabs') && getComputedStyle(e.closest('.ntabs')).position === 'fixed'; if (r.right > (fx ? W : Math.min(W, nr.right)) + 1) add('R26', `${name(e)} menünün dışına taşıyor`); }); } }
+  { const nv = document.querySelector('#nav'); if (nv && vis(nv)) { const nr = nv.getBoundingClientRect(); nv.querySelectorAll('button, input, .mini').forEach(e => { if (!vis(e) || scrHid(e)) return; const r = e.getBoundingClientRect(), fx = e.closest('.ntabs') && getComputedStyle(e.closest('.ntabs')).position === 'fixed'; if (r.right > (fx ? W : Math.min(W, nr.right)) + 1) add('R26', `${name(e)} menünün dışına taşıyor`); }); } }
   // R12 Standings (≥700): anahtar tablonun sol kenarında, Haram tablonun sağ kenarında
   if (view === 'lg' && W >= 700) { const t = document.querySelector('#out .card.stand table'), sg = document.querySelector('#out .card.stand .stc3 .pseg'), tg = document.querySelector('#out .card.stand .stc3 .tgl');
     const C = t && t.closest('.card').getBoundingClientRect();
@@ -229,7 +233,8 @@ def open_view(p, url, view, phone):
     if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
     if view == "pl_day": tap('[data-ptd="1"]')   # a night open (Season | ‹ date ›)
-    if view == "pl_card": tap('#out tr[data-pc]')
+    if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
+        p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
         tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
