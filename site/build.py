@@ -275,6 +275,23 @@ def prev_season():
     return {"season": d["season"], "pool": d.get("pool", 168), "n": d.get("players_in_file"), "players": pl}
 
 
+CAREER_K = ("g", "min", "fgm", "fga", "ftm", "fta", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+
+
+def career():
+    """F2: older seasons per player (collectors/career.py → data/nba/career.json): {nm: [[year, g, min, fgm, …, tov], …]}, newest first.
+    year = ESPN season year (2025 = 2024-25). Compact arrays: the card opens them behind "More seasons"."""
+    p = os.path.join(NBA, "career.json")
+    if not os.path.exists(p):
+        return {}
+    out = {}
+    for n, ys in (json.load(open(p, encoding="utf-8")) or {}).items():
+        rows = [[int(y)] + [round(float(v.get(k, 0) or 0), 1) for k in CAREER_K] for y, v in sorted((ys or {}).items(), reverse=True) if v.get("g")]
+        if rows:
+            out[_jsn(n)] = rows
+    return out
+
+
 def day_files(out):
     """Games tab, past days: one small file per NBA day (site/out/days/<date>.json) from our own box scores, so the browser
     reads finished days from the site instead of asking ESPN again. Today stays live from ESPN."""
@@ -697,6 +714,7 @@ def main():
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "prev": prev_season(),
+        "career": career(),   # F2: older seasons (card → More seasons)
         "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),

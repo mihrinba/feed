@@ -4455,6 +4455,10 @@ html body .pc1 .n1cmp{background:var(--card) !important;box-shadow:inset 0 0 0 1
 @media (min-width:1080px) and (max-width:1279px){ #rail .rsub{margin:-2px 4px 4px} #rail .rsub button{padding:6px 4px !important;font-size:10.5px !important} }
 /* touch screens (iPad): no ‹ › on the week chips / day strip — they are swiped */
 @media (pointer:coarse){ html body .wchips .wcar,html body .gstrip .wcar{display:none !important} }
+/* F2: older seasons behind "More seasons"; "did not play" faint */
+.pc1 .n1ch.dnp{opacity:.55} .pc1 .n1ch.dnp i{font-style:italic}
+.pc1 .n1old summary{list-style:none;cursor:pointer;margin:8px 18px 2px;font:700 13px Inter,sans-serif;color:var(--acc)} .pc1 .n1old summary::-webkit-details-marker{display:none}
+.pc1 .n1old summary::after{content:" ▾"} .pc1 .n1old[open] summary::after{content:" ▴"}
 </style>
 </head>
 <body>
@@ -5488,10 +5492,19 @@ function pcard(name){
   const strip = (t, z, rk, pg, cls) => `<div class="n1c${cls}">${CK.map(k => `<div class="${zcl(z ? z[k] : null)}"><small>${CL[k]}</small><b>${cv(t, k, pg)}</b></div>`).join('')}</div>`;
   const cmin = r => r.t.gp && r.t.min ? ' · ' + Math.round(r.t.min / r.t.gp) + ' min' : '';
   const PV = D.prev || {}, q = PV.players ? PV.players[nm(name)] : null;
+  // F2: older seasons from ESPN (D.career): behind "More seasons"; a player who missed last season (Kyrie) gets a faint "did not play" row and his last played season shown
+  const CKS = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], YL = y => `${String(y - 1).slice(2)}-${String(y).slice(2)}`;
+  const older = () => { const rows = ((D.career || {})[nm(name)] || []).map(r => Object.fromEntries([['y', r[0]], ...CKS.map((k, i) => [k, r[i + 1]])]));
+    const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY);
+    const dnp = !q && pvY ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
+    if (!old.length) return dnp;
+    const row = r => `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b></div>${strip(r, null, null, true, ' pv')}`;
+    const first = !q ? row(old[0]) : '', rest = (!q ? old.slice(1) : old);
+    return dnp + first + (rest.length ? `<details class="n1old"><summary>More seasons</summary>${rest.map(row).join('')}</details>` : ''); };
   const cats = `<div class="n1s">Categories</div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
     <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
-    ${q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}</span></div>${strip(q, q.z, null, true, ' pv')}` : ''}`;
+    ${q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}</span></div>${strip(q, q.z, null, true, ' pv')}` : ''}${older()}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
   const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
