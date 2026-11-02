@@ -4393,6 +4393,10 @@ html body .bud td.bb{padding-left:10px}
 @media (min-width:1080px){ html body[data-tab="lg"] #out#out .card.stand:has(.pseg, .psm, .sw2, [data-sv]) table tbody td{height:clamp(34px, calc((100svh - 200px) / 14), 60px) !important} }
 /* R13: wide Games list rows one height (a row with YOU + OPP tags was 3px taller) */
 @media (min-width:1080px){ #out .gwide .gms .gm{min-height:72px;box-sizing:border-box} }
+.mt2 .tav[data-tm],.mt2 b[data-tm]{cursor:pointer}
+/* Serhat 2 Nov: ‹ › around the team roster's day are easy to hit (bigger touch area, same look) */
+html body .tpkh .tpsw .tpdy [data-tpd]{padding:6px 12px !important;font-size:20px !important;line-height:1;min-width:38px}
+@media (max-width:699px){ html body .tpkh .tpsw .tpdy [data-tpd]{min-width:42px;padding:6px 13px !important} }
 </style>
 </head>
 <body>
@@ -4853,7 +4857,7 @@ function muView(w, me){
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
     // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
     const PJo = projPair(w, a, b), stT = isLive(w) ? '<em class="mst lv">● Live</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
-    const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b>${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
+    const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
     return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms">${sc}</span>${stT}${PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : ''}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>
       ${detail(w, by[a], by[b])}</div>`; });
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
@@ -5257,9 +5261,9 @@ function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(mi
   Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) (own[t] = own[t] || []).push([p.name, tm]); }));
   const pc = x => { const n = x.w + x.l; return !n ? '–' : (x.w / n).toFixed(3).replace(/^0/, ''); };
   // F30 (Serhat chose A, no East / West switch): one table style, East then West (side by side on wide screens): #, team (YOU when one of yours plays there), W-L, GB, L10, streak
-  const conf = (k, title) => `<div class="card nbst nbs2"><div class="nbh">${title}<span>1–6 playoffs · 7–10 play-in</span></div><table class="nbt"><colgroup><col style="width:30px"><col><col style="width:46px"><col style="width:40px"><col style="width:46px"><col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W-L</th><th>GB</th><th>L10</th><th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
+  const conf = (k, title) => `<div class="card nbst nbs2"><div class="nbh">${title}</div><table class="nbt"><colgroup><col style="width:30px"><col><col style="width:46px"><col style="width:40px"><col style="width:46px"><col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W-L</th><th>GB</th><th>L10</th><th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
       const ps = (own[x.t] || []).sort((a, b) => (a[1] === me ? 0 : 1) - (b[1] === me ? 0 : 1) || a[0].localeCompare(b[0])), mine = ps.some(p => p[1] === me);
-      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td><td>${x.l10[0]}-${x.l10[1]}</td><td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="6">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(n)} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
+      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td><td>${x.l10[0]}-${x.l10[1]}</td><td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="6">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
   const thru = S.through ? new Date(S.through + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}) : '';
   return `${nbSw()}<div class="nbgrid">${conf('E', 'East')}${conf('W', 'West')}</div><div class="nbnote">Through ${thru} · tap a team for its players in MihriNBA</div>`; }
 function gamesView(me){
@@ -5647,8 +5651,15 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // F9: the card's Draft $ opens / closes its draft history
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dh]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const card = b.closest('.pcd'), box = card && card.querySelector('.pdh'); if (!box) return; box.hidden = !box.hidden; b.classList.toggle('on', !box.hidden); }, true);
+// a native date picker over an element (phones: the system calendar)
+function pickDay(anchor, min, max, val, cb){ const i = document.createElement('input'), r = anchor.getBoundingClientRect(); i.type = 'date'; i.min = min; i.max = max; i.value = val;
+  Object.assign(i.style, {position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 0, border: 0, padding: 0, zIndex: 1});
+  document.body.appendChild(i); i.addEventListener('change', () => { if (i.value) cb(i.value); i.remove(); }); i.addEventListener('blur', () => setTimeout(() => i.remove(), 800));
+  try { i.showPicker(); } catch (x) { i.focus(); i.click(); } }
 // F5: Season | Today switch on the team page (popup or My team tab); the popup keeps its scroll
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tps]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  if (b.dataset.tps === 'day' && tpScope === 'day') { const t0 = D.demoLive ? D.demoLive.date : nbaDay();   // Serhat 2 Nov: a tap on the day (Today / a date) opens a calendar
+    return pickDay(b, (W[0] || {}).start || addDay(t0, -60), t0, tpDay || t0, d => { tpDay = d; tpRe(); }); }
   tpScope = b.dataset.tps; if (tpScope !== 'day') tpDay = null; const tp = $('#tpage');
   if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else { const y = scrollY; paint(); scrollTo(0, y); } }, true);
 let TLIST = [];
@@ -6439,14 +6450,18 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('[data-gday]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.gday === gDay) return; gSet(b.dataset.gday); gOpen = ''; gTm = ''; render(); });
   document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gSet(addDay(gDay, +b.dataset.gd)); gOpen = ''; gTm = ''; render(); });
   document.querySelectorAll('[data-mut]').forEach(b => b.onclick = e => { e.stopPropagation(); muTab = b.dataset.mut; st.set('mut', muTab); paint(); });
-  document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); gOpen = !WIDE.matches && gOpen === b.dataset.g ? '-' : b.dataset.g; gTm = ''; paint(); });
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); if (!WIDE.matches && gOpen === b.dataset.g) return gClose(); gOpen = b.dataset.g; gTm = ''; paint(); });
   document.querySelectorAll('[data-pall]').forEach(b => b.onclick = e => { e.stopPropagation(); pAll = true; paint(); });
   document.querySelectorAll('[data-pz]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pz; st.set('pshow', pShow); paint(); });
   document.querySelectorAll('[data-pk2]').forEach(b => b.onclick = e => { e.stopPropagation(); if (pK === 'adds') pD = -pD; else { pK = 'adds'; pD = -1; } paint(); });   // F23: Players sorted by most added
   document.querySelectorAll('th.so[data-pk]').forEach(h => h.onclick = () => { const k = h.dataset.pk;
     if (pK === k) pD = -pD; else { pK = k; const c = D.cats.find(c => c.key === k); pD = k === 'name' || k === 'own' ? 1 : -1; } paint(); });
   // phones, Games: a tap in the open box score closes the game, except on a player's name (that opens his card)
-  const gClose = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
+  const gClose = () => { const g = gOpen, el = document.querySelector('#out .gm.on'), hd = el && el.firstElementChild;   // Serhat 2 Nov: the game folds up (~0.3 s) instead of vanishing
+    if (el && hd && !matchMedia('(prefers-reduced-motion: reduce)').matches && !el.dataset.cl) { el.dataset.cl = 1; el.style.overflow = 'hidden'; el.style.height = el.offsetHeight + 'px';
+      requestAnimationFrame(() => { el.style.transition = 'height .3s cubic-bezier(.3,.7,.3,1)'; el.style.height = hd.offsetHeight + 'px'; }); setTimeout(gClose0, 310); return; }
+    gClose0(); };
+  const gClose0 = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); if (el.dataset.wsd && innerWidth >= 1080 && innerWidth < 1440) { wSide = el.dataset.wsd; paint(); return; } openTeam(el.dataset.tm, el); });   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
