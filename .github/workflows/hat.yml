@@ -34,6 +34,10 @@ jobs:
       - name: Geçen sezon ortalamaları (eksik oyuncular, bir kez)
         continue-on-error: true
         run: python collectors/prev_avgs.py
+      - name: Eski sezonlar (kart → More seasons; eksik oyuncular, bir kez)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python collectors/career.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)

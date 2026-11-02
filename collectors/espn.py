@@ -13,8 +13,10 @@ def tri(a):
     return ABBR.get(a, a)
 
 
-def schedule(cal, today_et, through):
-    """Sezon başından `through` tarihine kadar tüm maçlar. Geçmiş günler önbellekten."""
+def schedule(cal, today_et, through, far=None):
+    """Sezon başından `through` tarihine kadar tüm maçlar. Geçmiş günler önbellekten.
+    far: `through`'dan sonra bu tarihe kadar olan günler sadece önbelleğe yazılır (yoksa bir kez çekilir, sonra yenilenmez),
+    döndürülmez: ileri haftaların maç sayısı için (Serhat 2 Kas: W6'dan sonra '0 GP')."""
     cache_p = os.path.join(RAW, "espn_schedule_cache.json")
     cache = load_json(cache_p, {})
     games, d = [], cal.season_start
@@ -34,6 +36,16 @@ def schedule(cal, today_et, through):
             cache[key] = evs
             time.sleep(0.15)
         games += [dict(e, date=d.isoformat()) for e in evs]
+        d += dt.timedelta(days=1)
+    while far and d <= far:
+        key = d.strftime("%Y%m%d")
+        if key not in cache:
+            j = http_json(f"{SITE}/scoreboard?dates={key}&limit=50")
+            if j is not None:
+                cache[key] = [{"id": e["id"], "home": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("home")),
+                               "away": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("away")), "done": False}
+                              for e in j.get("events", [])]
+                time.sleep(0.15)
         d += dt.timedelta(days=1)
     save_json(cache_p, cache)
     return games
