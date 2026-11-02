@@ -4397,6 +4397,9 @@ html body .bud td.bb{padding-left:10px}
 /* Serhat 2 Nov: ‹ › around the team roster's day are easy to hit (bigger touch area, same look) */
 html body .tpkh .tpsw .tpdy [data-tpd]{padding:6px 12px !important;font-size:20px !important;line-height:1;min-width:38px}
 @media (max-width:699px){ html body .tpkh .tpsw .tpdy [data-tpd]{min-width:42px;padding:6px 13px !important} }
+/* Serhat 2 Nov: Compare's Change buttons — one per player, each half of the card, centred under its player, whatever the name */
+html body #cmp .cpact{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 16px !important;justify-items:stretch}
+html body #cmp .cpact .cpadd{width:100%;min-width:0;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 !important}
 </style>
 </head>
 <body>
@@ -5422,7 +5425,7 @@ function pcard(name){
   const crk = k => 1 + PL.filter(r => r.z[k] > PR_.z[k] + 1e-9).length;
   const P2c = (m, a) => !a ? '–' : m >= a ? '1.0' : (m / a).toFixed(2).replace(/^0/, '');   // Serhat 2 Nov: two decimals, 100% = 1.0
   const cv = (t, k, pg) => { if (!t || (!pg && !t.gp)) return '–'; return k === 'fg' ? P2c(t.fgm, t.fga) : k === 'ft' ? P2c(t.ftm, t.fta) : (t[k] / (pg ? 1 : t.gp)).toFixed(1); };
-  const strip = (t, z, rk, pg, cls) => `<div class="n1c${cls}">${CK.map(k => `<div><small>${CL[k]}</small><b>${cv(t, k, pg)}</b><i class="${zcl(z ? z[k] : null)}"></i>${rk ? `<em>${ORD(rk(k))}</em>` : ''}</div>`).join('')}</div>`;
+  const strip = (t, z, rk, pg, cls) => `<div class="n1c${cls}">${CK.map(k => `<div><small>${CL[k]}</small><b>${cv(t, k, pg)}</b><i class="${zcl(z ? z[k] : null)}"></i></div>`).join('')}</div>`;
   const cmin = r => r.t.gp && r.t.min ? ' · ' + Math.round(r.t.min / r.t.gp) + ' min' : '';
   const PV = D.prev || {}, q = PV.players ? PV.players[nm(name)] : null;
   const cats = `<div class="n1s">Categories</div>
