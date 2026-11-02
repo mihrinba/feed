@@ -4354,6 +4354,8 @@ html body #out .wbx.gstrip,html body #nav .wbx.gstrip{overflow:visible !importan
 html body .gstrip .gsc{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;position:relative}
 html body .gstrip .gsc::-webkit-scrollbar{display:none}
 html body .gstrip .gcal,html body .gstrip .wcar{position:static !important} html body .gstrip .gcal{align-self:stretch}
+/* Serhat 2 Nov: on phones / tablets the day strip and week chips are swiped, no ‹ › arrows (they stay on wide screens) */
+@media (max-width:1079px){ html body .gstrip .wcar,html body .wchips .wcar{display:none !important} }
 </style>
 </head>
 <body>
@@ -6232,7 +6234,7 @@ function strip(){
   if (wb && swDir) { const ws = wb.querySelector('.wsel'), d = swDir; swDir = 0;      // the new week slides in from the side it came from
     ws.style.transition = 'none'; ws.style.opacity = '0';        // a quick fade only: nothing slides, so title and tag never shift
     requestAnimationFrame(() => requestAnimationFrame(() => { ws.style.transition = 'opacity .14s ease-out'; ws.style.opacity = ''; })); }
-  const db = $('#nav .gwb');           // swipe the day box: left = next day, right = previous day
+  const db = $('#nav .gwb:not(.gstrip):not(.wchips)');   // swipe the (old) day box: left = next day, right = previous day. Not the day strip / week chips: they scroll freely and change only on a tap (Serhat 2 Nov)
   if (db) { let x0 = null, y0 = 0;
     db.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     db.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
