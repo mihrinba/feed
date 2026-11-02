@@ -93,7 +93,7 @@ def and_(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
-def auto_game(e, why, g, prev, wo, tm_inj, n_next=None):
+def auto_game(e, why, g, prev, wo, tm_inj, n_next=None, core=False):
     """Template note in three short sentences: the message first, then one line of proof, then what to watch.
     Said against the player's own average and role, never a bare box score."""
     nm = last_name(e["player"])
@@ -128,8 +128,9 @@ def auto_game(e, why, g, prev, wo, tm_inj, n_next=None):
     if g["min"] > a["min"] and not min_same and up:
         w = up[0]; mate = last_name(w["teammate"]); r = out_now[w["teammate"]].get("return", "")
         return (f"Bigger role while {mate} is out. {mins} minutes tonight; he averages {w['without']} without {mate} "
-                f"and {w['with']} with him. " + (f"ESPN estimates {mate} back around {md(r)}; useful until then." if r
-                else f"Useful while {mate} is out.") + nx)
+                f"and {w['with']} with him. " + ((f"ESPN estimates {mate} back around {md(r)}; expect the extra minutes until then." if r
+                 else f"Expect the extra minutes while {mate} is out.") if core else
+                (f"ESPN estimates {mate} back around {md(r)}; useful until then." if r else f"Useful while {mate} is out.")) + nx)
     if "moved into the starting five" in why:
         if up:
             mate = last_name(up[0]["teammate"])
@@ -269,7 +270,7 @@ def main():
         tm = team_ctx(g["team"])
         wo = with_without(name, g["team"], rs)
         e = {"id": eid, "kind": "game", "date": g["date"], "player": name, "team": g["team"]}
-        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]))))
+        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]), pct(name) >= 50)))
         if not why or eid in done:
             continue
         explained = any(w["without"] - w["with"] >= 4 for w in wo

@@ -39,3 +39,11 @@ def test_auto_game_no_reason_and_steady():
     e = {"player": "Tristan da Silva"}
     assert events.auto_game(e, ["minutes"], g(min=35.0), prev(min=27.6), [], []).startswith("More minutes, no clear reason.")
     assert events.auto_game(e, ["steady"], g(), prev(min=26.0), [], []).startswith("Normal night")
+
+
+def test_core_player_gets_minutes_not_useful():
+    e = {"player": "Desmond Bane"}
+    wo = [{"teammate": "Paolo Banchero", "with": 30.0, "without": 37.0, "games_without": 4}]
+    inj = [{"name": "Paolo Banchero", "status": "Out", "return": "2026-11-22"}]
+    t = events.auto_game(e, ["minutes"], g(min=40.0), prev(min=33.6), wo, inj, 3, core=True)
+    assert "expect the extra minutes until then" in t and "useful" not in t
