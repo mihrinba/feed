@@ -2,7 +2,6 @@
 import datetime as dt, re
 from core import Evidence, NameIndex
 
-
 def board_age(dan, today):
     """Days since Dan's board was updated ('(Updated 10/29/26 @ 11am PT)'); None if unknown."""
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", (dan or {}).get("board_updated", ""))

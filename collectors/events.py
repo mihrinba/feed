@@ -7,8 +7,9 @@ Olaylar:
   injury  — ESPN sakatlık listesinde yeni "Out" olan oyuncu + etkilenen takım arkadaşları (o yokken dakikası 4+ artanlar).
   trade   — ESPN kadrosunda NBA takımı değişen oyuncu.
 İki katman:
-  auto_takes.json — her olay için veriden üretilen kısa şablon not (bedava, herkes için; sitede "Quick note").
-  events.json     — Claude'un yazacağı olaylar (en çok CLAUDE_MAX, öncelik puanına göre; sakin maçlar da "steady" olarak; bir gecenin seçimi bir kez yapılır,
+  auto_takes.json — her olay için veriden üretilen kısa şablon not (3 Kas'tan beri sitede GÖSTERİLMEZ; sadece kayıt / hata ayıklama).
+  events.json     — Claude'un yazacağı olaylar (`must: true` = görüş değişmese de yorum yazılır: takım arkadaşı yokken artan dakika,
+                    ilk 5'e girme / çıkma, sakatlıktan dönüş, yeni sakatlık, takas) (en çok CLAUDE_MAX, öncelik puanına göre; sakin maçlar da "steady" olarak; bir gecenin seçimi bir kez yapılır,
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
 Durum:  data/nba/<sezon>/events_state.json; advice.json'daki id'ler işlenmiş sayılır.
 Hata olursa eski dosyalar kalır; hattı durdurmaz."""
@@ -370,7 +371,8 @@ def main():
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (1 if why[0].startswith("minutes") else 0) + (1 if "back after missing games" in why else 0) + min(pct(name), 100) / 50
         if True:   # all events go to Claude (the template note stays as a fallback until Claude writes)
-            cand.append((score, dict(e, why=why, line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
+            must = explained or any(w in why for w in ("moved into the starting five", "came off the bench", "back after missing games"))
+            cand.append((score, dict(e, why=why, must=must, line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
     prev_inj = st.get("inj") or {}
@@ -407,7 +409,7 @@ def main():
         if eid in done or short:   # a rest day / one-game absence: the template note says it, no Claude take (F37 2.4)
             continue
         team_ctx(team)
-        cand.append((100, {"id": eid, "kind": "injury", "date": i.get("date", ""), "player": n, "team": team,
+        cand.append((100, {"id": eid, "kind": "injury", "must": True, "date": i.get("date", ""), "player": n, "team": team,
                            "why": [f"Out: {i.get('short', '')[:160]}", f"ESPN return estimate {r}"],
                            "affected": mates, "ctx": ctx(n)}))
     # 3) trades: NBA team changed
@@ -419,7 +421,7 @@ def main():
             auto.append((eid, n, "trade", today.isoformat(), f"{last_name(n)} moved from {t0} to {t1}."))
             if eid not in done:
                 team_ctx(t1)
-                cand.append((100, {"id": eid, "kind": "trade", "date": today.isoformat(), "player": n, "team": t1,
+                cand.append((100, {"id": eid, "kind": "trade", "must": True, "date": today.isoformat(), "player": n, "team": t1,
                                    "why": [f"moved {t0} → {t1}"], "ctx": ctx(n)}))
 
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)

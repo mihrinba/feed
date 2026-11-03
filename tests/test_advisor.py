@@ -43,3 +43,4 @@ def test_dan_board_age_decay():
     assert board_age({"board_updated": "(Updated 10/29/26 @ 11am PT)"}, dt.date(2026, 11, 3)) == 5
     assert board_age({}, dt.date(2026, 11, 3)) is None
     assert decay(2) == 1.0 and abs(decay(5) - .7) < 1e-9 and decay(30) == .25
+
