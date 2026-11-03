@@ -616,7 +616,7 @@ def advice():
     for n in set(d.get("players") or {}) | set(au.get("players") or {}):
         cs = [dict(x, src="c", **({"team_text": tn[x["group"]]} if x.get("group") in tn else {})) for x in (d.get("players") or {}).get(n, [])]
         ids = {x.get("id") for x in cs}
-        as_ = [dict(x, src="a") for x in (au.get("players") or {}).get(n, []) if x.get("id") not in ids]
+        as_ = []   # Serhat 3 Nov: no template notes ("Quick note") on the site; only Claude's takes (auto_takes.json stays as a log)
         xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:2]
         if xs:
             out[n] = xs
