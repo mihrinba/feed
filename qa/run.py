@@ -23,14 +23,15 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
-TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg",
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
+TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
        "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
 (args) => {
-  const {view, phone, device} = args, W = document.documentElement.clientWidth, H = innerHeight, bad = [];
+  const {phone, device} = args, view = args.view === 'lg_wk' ? 'lg_stats' : args.view,   // lg_wk = Team stats Week (GM, F47): same checks
+        W = document.documentElement.clientWidth, H = innerHeight, bad = [];
   const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   const name = e => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) + (e.textContent ? ' "' + e.textContent.trim().slice(0, 18) + '"' : '');
   const add = (id, msg) => bad.push([id, msg]);
@@ -277,6 +278,7 @@ def applies(dev, v):
 def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
+    if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
@@ -287,7 +289,7 @@ def open_view(p, url, view, phone):
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
     tapv = lambda n: p.evaluate("n => { const b = [...document.querySelectorAll(`#rail .rsl button:nth-child(${n}), #out .lgpills button:nth-child(${n}), #out .lgs button:nth-child(${n})`)].find(x => x.offsetParent); if (b) b.click(); }", n)   # 4A: wide = League's sections in the left menu; iPad / phones = the tabs on the page
-    if view == "lg_stats": tapv(2)
+    if view in ("lg_stats", "lg_wk"): tapv(2)
     if view == "lg_moves": tapv(3)
     if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")

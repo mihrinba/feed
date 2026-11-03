@@ -143,3 +143,4 @@ görüntülerden bakar.
 - **Players'ta etiket rozeti (K84, Serhat 3 Kas):** oyuncu satırında Claude'un etiketi (LOCK T50 …) sadece Free agents (FA) görünümünde; kartta her zaman.
 - **NBA gün seçici geniş ekran (K64 A, Serhat seçti 3 Kas):** sayfanın üstünde tam genişlik fantezi haftası şeridi: solda ‹ ve "WEEK 3 · 2–8 Nov", 7 eşit gün kutusu (gün, maç sayısı, final / today), › ve takvim. ‹ › bir hafta kaydırır. Telefonda eski kayan şerit.
 - **Şerit sürükleme (F46):** PC'de hafta / gün şeritleri fareyle tutulup sağa sola çekilir (el imleci); bırakınca tam kutuya oturur; sürükleme tıklama sayılmaz.
+- **Team stats GM (F47):** GP'nin yanında "GM" = seçili dönemde (Week / Season) ilk 10'daki oyuncuların, NBA takımı oynadığı hâlde oynamadığı maç toplamı (0 soluk). Tablo başlıklarında fareyle açıklama (title). Ekran testi `lg_wk` (Week modu) bunu R2 / R48 / R49 ile ölçer.

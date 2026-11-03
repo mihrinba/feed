@@ -4819,6 +4819,9 @@ html body #out > .wslot.gws{margin:0 0 12px} html body #out > .wslot.gws > .wbx{
 
 /* F46: draggable strips — grab cursor with a mouse */
 @media (hover:hover) and (pointer:fine){ .tn1w,.wcs,.gsc{cursor:grab} .tn1w.drag,.wcs.drag,.gsc.drag{cursor:grabbing;user-select:none} .tn1w.drag *,.wcs.drag *,.gsc.drag *{pointer-events:none} }
+
+/* F47: games missed next to GP; zero is faint */
+.lgt td.gmc.z{opacity:.45}
 </style>
 </head>
 <body>
@@ -5456,6 +5459,14 @@ function seasonPts(w){
   return Object.entries(acc).map(([team, v]) => ({team, gp: D.cats.reduce((n,c) => n + v[c.key], 0), vals: v}));
 }
 const kn = x => Math.round(x).toLocaleString('en-US');
+// F47 (Serhat 3 Nov): games missed — a starter's NBA team played (finished day) but he did not; summed for the lineup over the chosen week / season
+function missedOf(w, team){ if (!w || !w.start) return 0; const today = D.demoLive ? D.demoLive.date : nbaDay(), NS = D.nsched || {}, GL = D.glog || {};
+  let n = 0; roster(w, team).filter(s => s.starter && s.pos !== 'IL' && s.player).forEach(s => { const tm = (D.nbaTeam || {})[s.player] || s.nba, rows = GL[s.player] || [];
+    const played = new Set(rows.filter(r => (r[2] || 0) > 0).map(r => r[0]));
+    for (let d = w.start; d <= w.end && d < today; d = addDay(d, 1)) if ((NS[d] || []).some(g => g.includes(tm)) && !played.has(d)) n++; });
+  return n; }
+const TTIP = {rk: 'Rank in the standings', team: 'Fantasy team', gp: 'Games played by the starting lineup', gm: 'Games missed: a starter\'s NBA team played but he did not (injury, rest, DNP)', tot: 'Category points: 1 for a category won, ½ for a tie',
+  fg: 'Field goal %', ft: 'Free throw %', tpm: 'Three-pointers made', pts: 'Points', reb: 'Rebounds', ast: 'Assists', stl: 'Steals', blk: 'Blocks', tov: 'Turnovers (fewer is better)'};
 function statView(w, me, season){
   const pts = season && sPts;
   const rows = pts ? seasonPts(w) : season ? seasonRows(w) : rowsOf(w).map(r => ({...r, mk: madeOf(w, r.team)}));
@@ -5463,7 +5474,7 @@ function statView(w, me, season){
   { const rk = Object.fromEntries(standAt(w, false).map(x => [x.team, x.rank])); rows.forEach(r => r.rk = rk[r.team]); }
   if (pts) { const g = Object.fromEntries(seasonRows(w).map(x => [x.team, x.gp])); rows.forEach(r => r.gpn = g[r.team]); }
   const MK = {};       // Serhat 2 Nov: percentages are enough, no makes / attempts columns
-  const v = (r,k) => k === 'gp' ? r.gp : k === 'rk' ? -r.rk : k in (r.mk || {}) ? r.mk[k] : r.vals[k];   // in Points mode the 'gp' column holds the total category points
+  const v = (r,k) => k === 'gp' ? r.gp : k === 'gm' ? r.gm || 0 : k === 'rk' ? -r.rk : k in (r.mk || {}) ? r.mk[k] : r.vals[k];   // in Points mode the 'gp' column holds the total category points
   // colour by how far from the league average (z-score), not by rank: near the average stays white, the further out the deeper
   // green (good) / red (bad); a 1st place that is only a hair ahead stays pale, a runaway leader is dark (S4)
   const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]), m = vs.reduce((a, b) => a + b, 0) / vs.length,
@@ -5471,17 +5482,18 @@ function statView(w, me, season){
     rows.forEach(r => { const z = (dir(c) * r.vals[c.key] - m) / sd, k = Math.min(1, (Math.abs(z) - 0.45) / 1.55);
       shade[r.team + c.key] = rows.length > 6 && k > 0 ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${Math.round(8 + k * 42)}%),var(--card))` : ''; }); });
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
-  const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
+  const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}" title="${esc(TTIP[k === 'gp' && pts ? 'tot' : k] || '')}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
+  if (!pts) rows.forEach(r => { r.gm = season ? W.filter(x => x.week <= w.week).reduce((n, x) => n + missedOf(x, r.team), 0) : missedOf(w, r.team); });
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
-  const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${pts ? '' : `<td class="mu gmc${r.gm ? '' : ' z'}">${r.gm || 0}</td>`}${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   const NL = NW(), wi = NL.indexOf(w), CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M';
   // phones: Week / Season / Points tabs; the active Week tab carries its own ‹ › to change the week
   const arr = (d, dis, path) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH}${path}"/></svg></span>`;
   const wkTab = season ? 'Week' : `${arr(-1, wi <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, wi >= NL.length - 1, '9 6l6 6-6 6')}`;
   const tabs = `<div class="nseg"><button data-sc="week" aria-pressed="${!season}">${wkTab}</button><button data-sc="season" aria-pressed="${season && !pts}">Season</button><button data-sc="pts" aria-pressed="${pts}">Points</button></div>`;
-  return `<div class="card lg"><div class="chd2">${SEGH}</div>${tab === 'lg' ? lgSub(w) : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="card lg"><div class="chd2">${SEGH}</div>${tab === 'lg' ? lgSub(w) : ''}<table class="lgt heat"><colgroup><col class="c-rk"><col class="c-t"><col class="c-gp">${pts ? '' : '<col class="c-gp">'}${D.cats.map(c => '<col>' + (!pts && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}</colgroup><thead><tr>${th('rk','#','rk')}${th('team','Team','t')}${th('gp', pts ? 'TOT' : 'GP')}${pts ? '' : th('gm', 'GM')}${D.cats.map(c => th(c.key, c.short) + (!pts && MK[c.key] ? th(MK[c.key][0], MK[c.key][0].toUpperCase(), 'wx') + th(MK[c.key][1], MK[c.key][1].toUpperCase(), 'wx') : '')).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Haram check (selected team vs everyone) ----
