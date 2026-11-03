@@ -88,3 +88,22 @@ def test_check_takes_v5_rules():
     assert "aynı" in C.rental_link_issue("until Poole returns ~Nov 4", ww)
     assert "yok" in C.rental_link_issue("until Jones returns ~Nov 4", ww)
     assert C.rental_link_issue("until Missi returns", [{"teammate": "Yves Missi", "with": 20, "without": 27, "games_with": 4}]) is None
+
+
+def test_check_takes_v6_rules():
+    import check_takes as C
+    powell = ("He's a Lock at Top 75: not Top 100, since nothing points to a decline; not Top 50, since he's settled "
+              "in the #73-81 range.")
+    assert len(C.rote_not_tiers(powell)) == 2
+    assert len(C.rote_not_tiers("a Lock at Top 75, not Top 25 or Top 50 like last season")) == 2
+    assert len(C.rote_not_tiers("Top 75 because the shooting should cool, not Top 50 yet.")) == 1
+    out = {"Alex Caruso": "OKC", "Ousmane Dieng": "OKC"}
+    mc = "McCain is starting with Caruso and Topic out. He's a Radar."
+    assert C.names_out_without_date(mc, out, "Jared McCain") == ["Alex Caruso"]
+    assert C.names_out_without_date(mc, {"Grant Williams": "CHA"}, "Jared McCain", "OKC") == []
+    assert C.names_out_without_date("With Caruso out (ESPN ~Nov 12), he's a Radar.", out, "Jared McCain") == []
+    assert C.names_out_without_date("Caruso has no return date yet.", out, "Jared McCain") == []
+    mk = "Once it clears, the Top 25 upside from last season is back in play."
+    assert C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75"})
+    assert not C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75", "upside": "Top 25"})
+    assert not C.upside_unrecorded("A Rental at Top 125.", {"tag": "Lock"})
