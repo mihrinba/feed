@@ -24,6 +24,8 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | F13 | P2 | **Herkesin kalan waiver bütçesi (FAAB) tek yerde.** 14 takım, kalan $ (100'den harcanan düşülür), harcanan, bu hafta kalan ekleme hakkı (3'ten); kalan $'a göre sıralı, küçük çubuk. Yer: League menüsünde "Budgets" ya da Moves'un üstünde özet şerit (karar verilecek). Veri: transactions.json'daki kazanan teklifler; FAAB'ı bilinmeyen hamleler (K7, ör. Brooks) "?" ile işaretlenir, toplam "en az" diye gösterilir. Yahoo'nun gösterdiği kalan bütçeyle bir kez karşılaştırılmalı (ekran görüntüsü). | açık | K7 (eksik FAAB verisi) | — |
 | F9 | P2 | **Oyuncunun draft geçmişi.** Oyuncu kartında DRAFT kutusundaki fiyata (ör. "$18") basınca o oyuncunun ligdeki draft geçmişi açılsın: her sezon hangi takım kaç $'a aldı (2026, 2025, 2024…), belki küçük fiyat çizgisi. Veri: lig draft geçmişi (proje dokümanı `04_DRAFT_GECMISI`, `2026_Draft_Tablosu.xlsx`) → repoya `data/league/draft_history.json` olarak alınmalı; isim eşleştirmesi (B. Portis gibi) kontrol edilecek. Draft edilmemiş sezon "—". | açık | draft geçmişi verisi | — |
 
+| FY | P1 | **Claude yorum sistemi**: iki eksen (ifade / mantık) + sonuç değerlendirmesi, laboratuvar ve kapı, dış kaynaklar, panel. Yol haritası (Y1–Y16, ürün yönü dahil) `docs/yorum_sistemi.md` §9–10'da tutulur, burada tekrar edilmez. | açık | – | main |
+
 ### F1'e bağlı hatalar / dalda hazır düzeltmeler
 
 | # | Öncelik | Sorun | Durum | Dal |

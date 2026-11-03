@@ -14,7 +14,7 @@ Draft (açık artırma) araçları bu repoda değil: board `ssolak/mihrinba-boar
 collectors/   veri toplama: espn.py (takvim, box score, sakatlık, kadro, sahiplik), nba_pos.py, news.py (haber başlıkları),
               career.py / prev_avgs.py (eski sezonlar), dan.py (Dan'in G-Sheet'i, sadece tavsiye), checks.py (Yahoo ↔ ESPN),
               manual.py (Yahoo ekran görüntüsü metni → hafta dosyası), yahoo_feed.py (Yahoo API, onay bekleniyor);
-              Claude yorumları: events.py (olaylar), check_takes.py, take_scorecard.py, take_export.py
+              Claude yorumları: events.py, check_takes.py, take_eval.py, take_export.py, experts.py, lab.py (docs/yorum_sistemi.md)
 lib/          core.py (isim eşleştirme, takvim, 9-cat değer, dosya yolları), league_source.py (lig verisi kaynağı)
 data/nba/<sezon>/     ESPN/Dan/haber/projeksiyon verisi (hat yazar), Claude yorumları (advice, player_state, player_notes);
               data/nba/players.json, career.json, career_ranks.json ortak

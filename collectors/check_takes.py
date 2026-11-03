@@ -29,7 +29,9 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  (v7) dönen cümle: "even though" / "although" (Ware); önce sonuç, neden ayrı cümlede.
   UYARI  (v7) elenen bağlantı: "too few to separate", "than with …" (Bey–Missi); elediğin oyuncuyu anma.
   UYARI  (v7) Radar'da upside yok (Ware): yüksek tavan kayda yazılır ve yorumda net söylenir.
-Çıkış kodu: hata varsa 1."""
+v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
+Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
+Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
 import datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -159,9 +161,132 @@ def nums_in(obj):
     return out
 
 
-def main():
-    allx = "--all" in sys.argv
-    adv = load(ADV, {}).get("players") or {}
+# Two axes (Serhat 3 Kas): how we said it (ifade / style) and whether what we said holds up (mantık / logic). Outcome accuracy is
+# the third measure, later, in take_eval.py. Every check code belongs to one axis; the dashboard and the lab gate count them apart.
+AXIS = {
+    # ifade: how it reads
+    "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
+    "turn": "style", "label": "style", "dash": "style", "repeat_basis": "style", "ruled_out": "style", "no_rv": "style",
+    "window_len": "style", "window_self": "style", "tier_unknown": "style",
+    # mantık: what it claims
+    "no_view": "logic", "no_return_date": "logic", "return_dir": "logic", "injured_gain": "logic", "num_not_in_data": "logic",
+    "tier_vs_adjusted": "logic", "stash_short": "logic", "rental_link": "logic", "below_last_season": "logic",
+    "upside_unrecorded": "logic", "fade_no_last_season": "logic", "radar_no_upside": "logic", "short_upside": "logic",
+    "rental_window": "logic", "below150_tag": "logic",
+}
+STRICT_V = 8   # v8: the most frequent v7 warnings become errors (vague view, turning sentence, long sentence, Out name without return)
+
+
+def check_take(player, x, E, T, out_names, strict=None):
+    """One take → [(level, code, message)]. level: "HATA" / "UYARI". Used by main(), collectors/lab.py and tests.
+    E: events by id (for the data behind the take), T: team context, out_names: {name: team} of Out / Suspension players."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    t, rv = x.get("text", ""), x.get("rv") or 0
+    hard = (strict if strict is not None else rv) >= STRICT_V
+    ss = sentences(t)
+    if len(ss) > 4:
+        add("HATA", "sentences", f"{len(ss)} cümle (en çok 4)")
+    if bad_top_n(t):
+        add("HATA", "top_n", f"kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de)")
+    if x.get("at", "9") >= "2026-11-03T17" and OPENER.search(t):
+        add("HATA", "opener", f"kalıp açılış (\"{OPENER.search(t).group(0).strip()}\"); soruyu cevapla")
+    rn = rote_not_tiers(t)
+    if len(rn) >= 2:
+        add("HATA", "not_tier", f"komşu kademe kalıbı ({' / '.join(rn)}); kademenin nedenini söyle (v6)")
+    for kind_, det in v7_issues(t):
+        lv = "HATA" if (kind_ == "range" and rv >= 7) or (hard and kind_ in ("vague", "turn", "long")) else "UYARI"
+        add(lv, kind_, f"v7 {V7_MSG[kind_]}: {det}")
+    ev6 = E.get(x.get("id", "")) or {}
+    nd = names_out_without_date(t, out_names, player, ev6.get("team") or (ev6.get("ctx") or {}).get("team") or x.get("team"))
+    if nd:
+        add("HATA" if hard else "UYARI", "no_return_date", f"{', '.join(nd[:4])} Out ama yorumda dönüş tahmini yok (v6)")
+    if LABEL.search(t):
+        add("HATA", "label", f"etiketli cümle ({LABEL.search(t).group(0).strip()})")
+    if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "9") >= "2026-11-03T10" and \
+            not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
+        add("HATA", "no_view", "görüş cümlesi yok (\"Expect a Top 150 player for the rest of the season (Lock).\")")
+    if x.get("at", "9") >= "2026-11-03T13:30" and not x.get("rv"):
+        add("UYARI", "no_rv", "rv (kural sürümü) yok")
+    for snt in ss:
+        if RET_LOOK.search(snt):
+            add("UYARI", "return_dir", f"dönüş yönü? \"{snt[:120]}\" (dönüş yedeğin dakikasını düşürür)")
+    if ev6.get("kind") == "review":
+        sv = {f"{v:.1f}" for v in ((ev6.get("ctx") or {}).get("season") or {}).values() if isinstance(v, (int, float))}
+        rep_ = [v for v in NUM.findall(t) if v in sv]
+        if len(rep_) >= 3:
+            add("UYARI", "repeat_basis", f"dayanak tekrarı (ortalamalar üstte yazıyor): {', '.join(rep_)}")
+    if "—" in t:
+        add("UYARI", "dash", "uzun çizgi (—)")
+    me = set(player.replace("-", " ").split())
+    for snt in ss:
+        for m in out_names:
+            p_ = m.split(); last = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
+            if m == player or last in me:
+                continue
+            nm_ = r"(?:" + re.escape(m) + r"|(?<![\w-])" + re.escape(last) + r"(?![\w-]))"
+            for g in re.finditer(r"\b(toward|towards|to|lean|leans|shift|shifts|go|goes|flow|flows)\b([^.;]{0,50}?)" + nm_, snt, re.I):
+                if GAIN.search(snt[:g.end()]) and not NOT_GAIN.search(g.group(2)) and not NOT_GAIN.search(snt[g.end():g.end() + 40]):
+                    add("HATA", "injured_gain", f"{m} sakat (Out) ama cümle ona dakika / rol veriyor: \"{snt[:140]}\"")
+                    break
+    if ev6:
+        ok = nums_in(ev6) | nums_in(T.get(ev6.get("team", ""), {}))
+        for v in NUM.findall(t):
+            if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
+                add("UYARI", "num_not_in_data", f"{v} veride yok")
+    return out
+
+
+def check_view(pn, v, cx, last_text):
+    """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
+    p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
+    if len(w) > 28:
+        add("HATA", "window_len", f"window {len(w)} karakter (en çok 28): \"{w}\"")
+    if re.search(r"(?<![\w-])" + re.escape(ln) + r"(?![\w-])", w):
+        add("HATA", "window_self", f"window'da kendi adı: \"{w}\"")
+    if tr and tr not in TIERS:
+        add("HATA", "tier_unknown", f"tanımsız kademe {tr}")
+    ra = ((cx or {}).get("rank") or {}).get("adjusted")
+    if ra and tr in ORDER and tg not in ("Stash", "Fade") and abs(ORDER.index(tr) - band(ra)) >= 2:
+        add("UYARI", "tier_vs_adjusted", f"kademe {tr} ama düzeltilmiş sıra #{ra} ({ORDER[band(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
+    if tg == "Stash" and re.search(r"~?\s*(Nov|Dec|Jan|Feb|Mar|Apr)\s+\d+", w or ""):
+        m_ = re.search(r"(Nov|Dec|Jan|Feb|Mar|Apr)\s+(\d+)", w)
+        mo = {"Nov": 11, "Dec": 12, "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}[m_.group(1)]
+        td = dt.date.today()
+        yr = td.year + (1 if mo < td.month and mo <= 4 else 0)
+        try:
+            if (dt.date(yr, mo, int(m_.group(2))) - td).days < 7:
+                add("HATA", "stash_short", f"Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
+        except ValueError:
+            pass
+    if tg == "Rental":
+        li = rental_link_issue(w, (cx or {}).get("with_without"))
+        if li:
+            add("UYARI", "rental_link", f"Rental bağlantısı zayıf: {li}")
+    sea = (cx or {}).get("seasons") or []
+    if tr in ORDER and tg in ("Lock", "Rental") and sea and isinstance(sea[0][-1], int) and ORDER.index(tr) - band(sea[0][-1]) >= 2:
+        if not re.search(r"last season|last year|\b20\d\d-\d\d\b", last_text, re.I):
+            add("UYARI", "below_last_season", f"kademe {tr}, geçen sezon #{sea[0][-1]}; neden daha aşağı, yorumda söylenmeli")
+    if upside_unrecorded(last_text, v):
+        add("UYARI", "upside_unrecorded", "yorum tavandan söz ediyor ama kayıtta upside yok (v6)")
+    if tg == "Fade" and last_text and not re.search(r"last season|last year|\b20\d\d-\d\d\b", last_text, re.I):
+        add("UYARI", "fade_no_last_season", "Fade ama yorum geçen sezonla karşılaştırmıyor (v6)")
+    if tg == "Radar" and (v.get("rv") or 0) >= 7 and not v.get("upside"):
+        add("UYARI", "radar_no_upside", "Radar ama upside yok (v7)")
+    if tg in ("Rental", "Stream") and v.get("upside"):
+        add("HATA", "short_upside", f"{tg} tek kademe; upside yazılmaz (v4)")
+    if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
+        add("HATA", "rental_window", f"Rental dönemi kim / ne zaman belli değil: \"{w}\"")
+    if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
+        add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
+    return out
+
+
+def context():
+    """Everything check_take / check_view need from disk."""
     ev = load(EV, {})
     E = {e["id"]: e for e in ev.get("events") or []}
     T = ev.get("teams") or {}
@@ -169,126 +294,59 @@ def main():
     for i in load(os.path.join(RAW, "espn_injuries.json"), []):
         if i.get("status") in ("Out", "Suspension"):
             out_names.setdefault(i["name"], "")
+    return E, T, out_names
+
+
+def main():
+    """--all: every take (default: last 24 h) · --store: the whole archive instead of advice.json · --json PATH: write a summary for the dashboard · --report: never exit 1 (hat)."""
+    allx = "--all" in sys.argv
+    jpath = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
+    adv = load(ADV, {}).get("players") or {}
+    E, T, out_names = context()
+    src = adv
+    if "--store" in sys.argv:          # every take ever written (takes/*.jsonl), for the dashboard's per-version comparison
+        import takestore
+        src = {}
+        for t in takestore.load_takes().values():
+            src.setdefault(t["player"], []).append(t)
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    err, warn, n = [], [], 0
-    for player, L in adv.items():
+    err, warn, n, per = [], [], 0, []
+    for player, L in src.items():
         for x in L:
             if not allx and x.get("at", "") < since:
                 continue
             n += 1
-            t, tag = x.get("text", ""), f"{player} [{x.get('id', '')}]"
-            ss = sentences(t)
-            if len(ss) > 4:
-                err.append(f"{tag}: {len(ss)} cümle (en çok 4)")
-            if bad_top_n(t):
-                err.append(f"{tag}: kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de, kademe 25/50/75/100/125/150)")
-            if x.get("at", "") >= "2026-11-03T17" and OPENER.search(t):
-                err.append(f"{tag}: kalıp açılış (\"{OPENER.search(t).group(0).strip()}\"); soruyu cevapla")
-            rn = rote_not_tiers(t)
-            if len(rn) >= 2:
-                err.append(f"{tag}: komşu kademe kalıbı ({' / '.join(rn)}); kademenin nedenini söyle, komşu sadece tartışmalıysa ve tek yönde (v6)")
-            for kind_, det in v7_issues(t):
-                (err if kind_ == "range" and (x.get("rv") or 0) >= 7 else warn).append(f"{tag}: v7 {V7_MSG[kind_]}: {det}")
-            ev6 = E.get(x.get("id", "")) or {}
-            nd = names_out_without_date(t, out_names, player, ev6.get("team") or (ev6.get("ctx") or {}).get("team") or x.get("team"))
-            if nd:
-                warn.append(f"{tag}: {', '.join(nd[:4])} Out ama yorumda dönüş tahmini yok (ESPN ~tarih ya da \"no return date yet\", v6)")
-            if LABEL.search(t):
-                err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
-            if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
-                    not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
-                err.append(f"{tag}: görüş cümlesi yok (etiket + kademe + dönem: \"Expect a Top 150 player for the rest of the season (Lock).\")")
-            if x.get("at", "") >= "2026-11-03T13:30" and not x.get("rv"):
-                warn.append(f"{tag}: rv (kural sürümü) yok")
-            for snt in ss:
-                if RET_LOOK.search(snt):
-                    warn.append(f"{tag}: dönüş yönü? \"{snt[:120]}\" (dönüş yedeğin dakikasını düşürür)")
-            ev_ = E.get(x.get("id", ""))
-            if ev_ and ev_.get("kind") == "review":
-                sv = {f"{v:.1f}" for v in ((ev_.get("ctx") or {}).get("season") or {}).values() if isinstance(v, (int, float))}
-                rep_ = [v for v in NUM.findall(t) if v in sv]
-                if len(rep_) >= 3:
-                    warn.append(f"{tag}: dayanak tekrarı (ortalamalar üstte yazıyor): {', '.join(rep_)}")
-            if "—" in t:
-                warn.append(f"{tag}: uzun çizgi (—)")
-            me = set(player.replace("-", " ").split())
-            for snt in ss:
-                for m in out_names:
-                    p_ = m.split(); last = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
-                    if m == player or last in me:
-                        continue
-                    nm_ = r"(?:" + re.escape(m) + r"|(?<![\w-])" + re.escape(last) + r"(?![\w-]))"
-                    for g in re.finditer(r"\b(toward|towards|to|lean|leans|shift|shifts|go|goes|flow|flows)\b([^.;]{0,50}?)" + nm_, snt, re.I):
-                        if GAIN.search(snt[:g.end()]) and not NOT_GAIN.search(g.group(2)) and not NOT_GAIN.search(snt[g.end():g.end() + 40]):
-                            err.append(f"{tag}: {m} sakat (Out) ama cümle ona dakika / rol veriyor: \"{snt[:140]}\"")
-                            break
-            e = E.get(x.get("id", ""))
-            if e:
-                ok = nums_in(e) | nums_in(T.get(e.get("team", ""), {}))
-                for v in NUM.findall(t):
-                    if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
-                        warn.append(f"{tag}: {v} veride yok")
+            res = check_take(player, x, E, T, out_names)
+            per.append({"id": x.get("id"), "player": player, "rv": x.get("rv"), "at": x.get("at"),
+                        "issues": [[lv, code, msg, AXIS.get(code, "style")] for lv, code, msg in res]})
+            for lv, code, msg in res:
+                (err if lv == "HATA" else warn).append(f"{player} [{x.get('id', '')}]: {msg}")
     E_ctx = {e["player"]: e.get("ctx") or {} for e in E.values()}
     for pn, v in (load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}).items():
-        if (not allx and v.get("at", "") < since):
+        if not allx and v.get("at", "") < since:
             continue
         for k in ("story", "question"):
             if bad_top_n(v.get(k)):
                 warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
+    views = []
     for pn, v in (load(STATE, {}).get("players") or {}).items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
-        w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
-        p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
-        if len(w) > 28:
-            err.append(f"{pn} görüş: window {len(w)} karakter (en çok 28): \"{w}\"")
-        if re.search(r"(?<![\w-])" + re.escape(ln) + r"(?![\w-])", w):
-            err.append(f"{pn} görüş: window'da kendi adı: \"{w}\" (Stash → \"from his return ~<tarih>\")")
-        if tr and tr not in TIERS:
-            err.append(f"{pn} görüş: tanımsız kademe {tr}")
-        ra = ((E_ctx.get(pn) or {}).get("rank") or {}).get("adjusted")
-        if ra and tr in ORDER and tg not in ("Stash", "Fade") and abs(ORDER.index(tr) - band(ra)) >= 2:
-            warn.append(f"{pn} görüş: kademe {tr} ama düzeltilmiş sıra #{ra} ({ORDER[band(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
-        if tg == "Stash" and re.search(r"~?\s*(Nov|Dec|Jan|Feb|Mar|Apr)\s+\d+", w or ""):
-            import datetime as _d
-            m_ = re.search(r"(Nov|Dec|Jan|Feb|Mar|Apr)\s+(\d+)", w)
-            mo = {"Nov": 11, "Dec": 12, "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}[m_.group(1)]
-            yr = _d.date.today().year + (1 if mo < _d.date.today().month and mo <= 4 else 0)
-            try:
-                if (_d.date(yr, mo, int(m_.group(2))) - _d.date.today()).days < 7:
-                    err.append(f"{pn} görüş: Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
-            except ValueError:
-                pass
-        cx = E_ctx.get(pn) or {}
-        if tg == "Rental":
-            li = rental_link_issue(w, cx.get("with_without"))
-            if li:
-                warn.append(f"{pn} görüş: Rental bağlantısı zayıf: {li}")
-        sea = cx.get("seasons") or []
-        if tr in ORDER and tg in ("Lock", "Rental") and sea and isinstance(sea[0][-1], int) and \
-                ORDER.index(tr) - band(sea[0][-1]) >= 2:
-            lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
-            if not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt, re.I):
-                warn.append(f"{pn} görüş: kademe {tr}, geçen sezon #{sea[0][-1]}; neden daha aşağı, yorumda söylenmeli")
-        lt6 = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
-        if upside_unrecorded(lt6, v):
-            warn.append(f"{pn} görüş: yorum tavandan söz ediyor ama kayıtta upside yok (v6)")
-        if tg == "Fade" and lt6 and not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt6, re.I):
-            warn.append(f"{pn} görüş: Fade ama yorum geçen sezonla karşılaştırmıyor (v6: sıra, dakika, isabet, kategoriler)")
-        if tg == "Radar" and (v.get("rv") or 0) >= 7 and not v.get("upside"):
-            warn.append(f"{pn} görüş: Radar ama upside yok (v7, Ware): tetik gelirse hangi kademe, kayda yaz")
-        if tg in ("Rental", "Stream") and v.get("upside"):
-            err.append(f"{pn} görüş: {tg} tek kademe; upside yazılmaz (v4)")
-        if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
-            err.append(f"{pn} görüş: Rental dönemi kim / ne zaman belli değil: \"{w}\" (until X returns ~tarih)")
-        if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
-            err.append(f"{pn} görüş: {tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
+        lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
+        res = check_view(pn, v, E_ctx.get(pn), lt)
+        views.append({"player": pn, "rv": v.get("rv"), "issues": [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in res]})
+        for lv, code, msg in res:
+            (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")
     for x in err:
         print("HATA ", x)
     for x in warn:
         print("UYARI", x)
     print(f"{n} yorum kontrol edildi · {len(err)} hata · {len(warn)} uyarı")
-    sys.exit(1 if err else 0)
+    if jpath:
+        os.makedirs(os.path.dirname(jpath) or ".", exist_ok=True)
+        json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "takes": per, "views": views,
+                   "errors": len(err), "warnings": len(warn)}, open(jpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    sys.exit(1 if err and "--report" not in sys.argv else 0)
 
 
 if __name__ == "__main__":
