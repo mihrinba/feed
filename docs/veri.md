@@ -22,7 +22,10 @@ Yeni sezon: `data/league/<yeni>/` ve `data/nba/<yeni>/` klasörlerini aç, `curr
 | `data/nba/<sezon>/raw/espn_injuries.json` | Sakatlık listesi (`Out`, `Day-To-Day`…). Site rozetleri (O, DTD) ve "Out oyuncunun kalan maçı sayılmaz" kuralı buradan. |
 | `data/nba/<sezon>/raw/espn_rosters.json` | Oyuncu → NBA takımı, pozisyon |
 | `data/nba/<sezon>/raw/espn_ownership.json` | ESPN fantasy sahiplik ve değişimi (tavsiye: piyasa sinyali) |
-| `data/nba/<sezon>/raw/dan.json` | Dan'in "Injury Replacement Board"u ve streaming takvimi (`collectors/sources.json`) |
+| `data/nba/<sezon>/raw/dan.json` | Dan'in "Injury Replacement Board"u ve streaming takvimi (`collectors/sources.json`; sadece tavsiye) |
+| `data/nba/<sezon>/raw/news.json` | Oyuncu haber başlıkları (`collectors/news.py`: ESPN fantasy akışı + RotoWire RSS; sadece başlık, tarih, link) |
+| `data/nba/<önceki sezon>/espn_avgs.json` | Geçen sezon ortalamaları, BBM'de olmayanlar (`collectors/prev_avgs.py`) |
+| `data/nba/career.json`, `career_ranks.json` | Eski sezon ortalamaları ve her sezonun kendi havuzundaki sıra (`collectors/career.py`; kart → More seasons) |
 | `data/nba/<sezon>/projections/` | Sezon öncesi BBM projeksiyonu |
 
 ## Lig verisi: üç kaynak, tek seçim
@@ -79,3 +82,14 @@ Draft board şimdilik adları hâlâ Excel'in FEED sekmesinden okuyor. Board Git
 3. **Hareket günlüğü** — `data/league/<sezon>/transactions.json → moves`: `{date, team, type: add|drop|il|il_off, player, faab, from_week}`. Site: oyuncu kartında "Waiver 27 Oct · $5 · plays from W3", Matchups'taki Waiver satırında "+ McCain from W3".
 
 Transfer ekranı gelince: rosters.json'ı güncelle (+ `updated`), transactions.json'a hareketi ekle, kilitli hafta dosyasına dokunma.
+
+## Claude yorumları — `data/nba/<sezon>/` (ayrıntı `docs/claude_yorum.md`)
+| Dosya | Kim yazar | İçerik |
+|---|---|---|
+| `events.json`, `events_state.json` | hat (`events.py`) | Yorum bekleyen olaylar + bağlam (`ctx.rank.adjusted` / `rank.luck`, `seasons`, `notes`, `view`); pilot set |
+| `auto_takes.json` | hat (`events.py`) | Şablon notlar (sitede gösterilmez, kayıt) |
+| `advice.json` | Claude yorum görevi | Oyuncu başına en yeni 5 yorum, takım notları; her girdide `rv` (kural sürümü) |
+| `player_state.json` | Claude yorum görevi | Oyuncu başına görüş: `tag`, `tier` (Top 25…Top 150 / Below 150), `window`, `changes`, `history` |
+| `player_notes.json` | Claude yorum görevi | Oyuncu dosyası (F40): `story`, `question`, `watch`, `answered` |
+| `take_runs.json` | Claude yorum görevi | Çalıştırma kaydı (model, olay / yorum sayısı, tahmini token) |
+| `take_log.json`, `take_scorecard.json` | hat (`take_export.py`, `take_scorecard.py`) | Bütün yorumların geçmişi; 14+ günlük kademelerin karnesi (+ `reports/take_export.json`, `reports/yorum_karnesi.md`) |

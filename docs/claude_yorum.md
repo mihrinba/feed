@@ -37,7 +37,6 @@ Sonuç: tek gecelik / gün gün fırsatlar (dinlenme, tek maçlık yokluk) burad
     ESPN dönüşü 3 gün içinde olan kısa yokluklar gelmez), `trade`, `review` (görüşü olmayan ya da 7 günden eski kadro oyuncusu / en iyi boştakiler:
     sadece durum kaydı güncellenir, yorum isteğe bağlı)
   - `why`: neden seçildi (ör. "minutes 36 vs 28.0 avg", "big night", "moved into the starting five", "back after missing games")
-  - `line`: o maçın box score'u (game)
   - `line`: o maçın box score'u + `pf` (faul) + `margin` (takımının sayı farkı; ±15 ve üstü = fark açık maç, yıldızlar erken oturur)
   - `ctx`: sezon / son 3 maç ortalaması; `rank` (9-cat maç başı sıra: `season`, `last14`, `v`, sitedeki kartla aynı yöntem);
     `shooting` (bu sezon FG% / FT%), `usage36` (36 dakikada şut + serbest atış girişimi + top kaybı: kullanım vekili);
