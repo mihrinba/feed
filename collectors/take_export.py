@@ -19,8 +19,16 @@ STATE = os.path.join(NBA_SEASON, "player_state.json")
 LOG = os.path.join(NBA_SEASON, "take_log.json")
 RUNS = os.path.join(NBA_SEASON, "take_runs.json")
 OUT = os.path.join(ROOT, "reports", "take_export.json")
-TIER = {"Top 50": (1, 50), "Top 100": (51, 100), "Top 150": (101, 150), "Below 150": (151, 9999)}
+TIER = {"Top 25": (1, 25), "Top 50": (26, 50), "Top 75": (51, 75), "Top 100": (76, 100), "Top 125": (101, 125),
+        "Top 150": (126, 150), "Below 150": (151, 9999)}   # K55 (3 Kas): 7 kademe
+TIER_V1 = {"Top 50": (1, 50), "Top 100": (51, 100), "Top 150": (101, 150), "Below 150": (151, 9999)}
 DAYS, SLACK = 60, 15
+
+
+def rng(tier, rv):
+    """Aralık: v2+ görüş 7 kademe (K55), v1 eski 4 kademe."""
+    T = TIER if (rv or 0) >= 2 else TIER_V1
+    return T.get(tier)
 
 
 def merge(log, adv):
@@ -33,7 +41,7 @@ def merge(log, adv):
                 continue
             old = log.get(k)
             e = {"id": k, "player": n, "kind": x.get("kind", ""), "date": x.get("date", ""), "at": x.get("at", ""),
-                 "text": x.get("text", ""), **({"team_text": tn[x["group"]]} if x.get("group") in tn else {})}
+                 "text": x.get("text", ""), **({"rv": x["rv"]} if x.get("rv") else {}), **({"team_text": tn[x["group"]]} if x.get("group") in tn else {})}
             if old:
                 e["first_at"] = old.get("first_at") or old.get("at")
                 if old.get("view") and not x.get("at", "") > old.get("at", ""):
@@ -60,7 +68,7 @@ def view_at(st, at):
     vs = sorted([st] + list(st.get("history") or []), key=lambda v: v.get("at", ""))
     ok = [v for v in vs if v.get("at", "") <= lim]
     v = ok[-1] if ok else None
-    return {k: v.get(k) for k in ("tag", "tier", "window", "rank_now", "changes") if v and v.get(k) is not None} if v else None
+    return {k: v.get(k) for k in ("tag", "tier", "window", "rank_now", "changes", "rv") if v and v.get(k) is not None} if v else None
 
 
 def main():
@@ -104,15 +112,15 @@ def main():
                  "games": [[r["date"][5:], r["opp"], int(r["min"]), int(r["pts"]), int(r["reb"]), int(r["ast"])] for r in g[-8:]]}
         v = e.get("view") or {}
         hit, grade = None, None
-        if v.get("tier") in TIER and q and len(g) >= 3:
-            a, b = TIER[v["tier"]]
+        if rng(v.get("tier"), v.get("rv")) and q and len(g) >= 3:
+            a, b = rng(v["tier"], v.get("rv"))
             off = 0 if a <= q["rank"] <= b else min(abs(q["rank"] - a), abs(q["rank"] - b))
             hit = off <= SLACK
             grade = 5 if off == 0 else 4 if off <= SLACK else 3 if off <= 30 else 2 if off <= 60 else 1   # Claude's own score: how far the rank landed from the tier
             if v.get("tag") == "Fade" and v.get("rank_now"):
                 grade = 5 if q["rank"] > v["rank_now"] + 10 else 3 if q["rank"] > v["rank_now"] else 1      # Fade = the rank should fall
                 hit = grade >= 3
-        takes.append({**{k: e.get(k) for k in ("id", "player", "kind", "date", "at", "first_at", "text", "team_text")},
+        takes.append({**{k: e.get(k) for k in ("id", "player", "kind", "date", "at", "first_at", "text", "team_text", "rv")},
                       "nba": (ros.get(e["player"]) or {}).get("team", ""), "owner": owner.get(e["player"], "FA"),
                       "view": v or None, "since": since, "hit": hit, "grade": grade})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

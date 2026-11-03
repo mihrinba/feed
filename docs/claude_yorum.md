@@ -1,9 +1,20 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
+**Kural sürümü: 2** (3 Kas 2026, 14:30: pilot set, oyuncu dosyası, şansa göre düzeltilmiş sıra, 7 kademe, kısa dönem, Below 150 etiketsiz,
+yorumda dayanak tekrarı yok). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
+
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
 Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: 2–4 cümle.
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
+
+## Pilot set (F41, Serhat 3 Kas)
+Kurallar oturana kadar Claude **sadece pilot sete** yazar: Underwood'un kadrosu (+ IL) + sezon sırasına göre en iyi 10 boştaki oyuncu
+(+ `pilot.json` → `extra`). `events.json` → `pilot` listesi; başka oyuncuya olay gelmez (diğerlerinin eski yorumları kalır). Kural sürümü
+artınca pilot oyuncular `review` olayıyla yeniden gelir: hepsini yeni kurallarla yeniden yaz (görüş + yorum), böylece Serhat yeni kuralların
+sonucunu aynı oyuncularda karşılaştırır (id'si `…:v2` ile biten review). Yeniden yazarken o oyuncunun eski sürümle yazılmış yorumlarından
+**bugünkü review yorumunu sil** (aynı gün iki tarama görünmesin); maç / sakatlık yorumları kalır. Sitede yeni sürümle yazılan yorumda "NEW" işareti çıkar.
 
 ## Lig (her yorumda akılda)
 14 takım × 12 kişi, 9 kategori, **haftalık kilitli ilk 10** (Pazartesi kilitlenir; hafta içinde alınan oyuncu ancak gelecek hafta oynar),
@@ -33,6 +44,9 @@ Sonuç: tek gecelik / gün gün fırsatlar (dinlenme, tek maçlık yokluk) burad
     `minutes`: son 6 maç [tarih, dakika, rakip, S/B ilk 5, sayı farkı, faul];
     `with_without` (eksik takım arkadaşı varken / yokken dakika, sadece 3+ dk fark olanlar), son haber başlıkları, ESPN % rostered;
     `view`: senin bu oyuncu için kayıtlı görüşün (`player_state.json`, yoksa null). Takımın sakatları ve maçları `teams[ctx.team]`'de.
+    `rank.adjusted` + `rank.luck` (K51): şansa göre düzeltilmiş sıra: FG% / FT% ve dakika başı 3'lük / steal / blok son sezonlarına doğru
+    çekilir (iki yönlü: soğuk FT% yükselir, sıcak 3'lük düşer); `luck` = {kategori: [şimdi, beklenen]}. **Kademe buna dayanır**, şimdiki sıraya değil.
+    `seasons` (K52): son sezonlar [yıl, maç, dakika, o sezonki sıra] (her sezon kendi havuzunda); `notes`: oyuncu dosyan (aşağıda).
 
 ## Oyuncu durum kaydı (`data/nba/<sezon>/player_state.json`) — her olayda önce bu
 Her oyuncu için tek, kalıcı görüş:
@@ -40,24 +54,31 @@ Her oyuncu için tek, kalıcı görüş:
 {"updated": "ISO", "players": {"Wendell Carter Jr.": {"at": "ISO", "rank_now": 58, "tag": "Fade", "tier": "Top 150",
   "window": "rest of season", "changes": "Banchero's return cuts his minutes", "history": [{"at": "ISO", "tier": "Top 100", "rank_now": 25}]}}}
 ```
-- `tier`: bu ligde **önümüzdeki dönem için beklenen** maç başı sıra kademesi: `Top 50` / `Top 100` / `Top 150` / `Below 150`.
-  Şu anki sıra değil, beklenti: rol (dakika, ilk 5, kullanım), geçen sezon, kariyer isabeti ve şans göstergelerinden.
+- `tier`: bu ligde **önümüzdeki dönem için beklenen** maç başı sıra kademesi (K55, 3 Kas: karar bölgesi 90–170 olduğu için ince):
+  `Top 25` / `Top 50` / `Top 75` / `Top 100` / `Top 125` / `Top 150` / `Below 150`.
+  Şu anki sıra değil, beklenti: başlangıç noktası `rank.adjusted` (şansa göre düzeltilmiş); üstüne rol (dakika, ilk 5, kullanım), sakatlık riski
+  (`seasons`'taki maç sayıları), takımdaki dönüşler. Kademe şimdiki sıradan farklıysa yorum nedenini söyler
+  ("FT back toward his career 88% puts him near the Top 60" / "the hot three-point start should cool").
 - `tag` (F34, Serhat 3 Kas: sitede herkese görünür): oyuncunun durumu tek kelimeyle, `tier` ile birlikte okunur ("Lock · Top 50"):
   `Lock` kalıcı rol, kademesini sezon boyu korur · `Rental` geçici rol (biri dönene kadar; `window`'da kim / ne zaman) ·
   `Stream` sadece maç sayısı için kısa süreli değer · `Stash` şimdi oynamıyor / sakat, dönünce değerli ·
   `Radar` rol değişiyor gibi ama kanıt az (1–2 maç), izlenir · `Fade` değeri düşüyor (rol küçülüyor ya da isabet / steal şansı geri dönecek).
+  **Below 150 → etiket yok** (`tag: null`, Radar ya da Fade hariç), dönem yazılmaz (K54, Serhat 3 Kas, McCain / Cain): Below 150 zaten "alma"
+  demek; Rental / Stream / Lock sadece dönemi içinde ≥ Top 150 beklenen oyuncuya.
   Etiket takıma özel değildir (herkese aynı): "kimin kadrosunda iyi olur" deme.
   **Kademe her zaman etiketin dönemi için beklenen maç başı sıradır** (Serhat 3 Kas); dönem `window`'da yazar:
 
   | tag | window | tier ne demek | sitede |
   |---|---|---|---|
   | Lock | `rest of season` | sezonun kalanında beklenen sıra | Lock · Top 50 |
-  | Rental | `until Holmgren returns (ESPN ~Jan 2)` | o süredeki sıra | Rental · Top 100 · until Holmgren (~Jan 2) |
-  | Stream | `next week: 4 games` (maç sayısı şart) | o haftanın maç başı sırası | Stream · Top 150 · 4 games next week |
-  | Stash | `after his return (~Dec)` | döndükten sonra beklenen sıra | Stash · Top 100 · back ~Dec |
+  | Rental | `until Holmgren returns` / `until injured bigs return` | o süredeki sıra | Rental · Top 100 · until Holmgren returns |
+  | Stream | `next week: 4 games` (maç sayısı şart) | o haftanın maç başı sırası | Stream · Top 150 · next week: 4 games |
+  | Stash | `from his return ~Jan 2` | döndükten sonra beklenen sıra | Stash · Top 50 · from his return ~Jan 2 |
   | Radar | kanıt (`2 games as a starter`) | yok (`tier: null`) | Radar · 2 games as a starter |
   | Fade | `next weeks` | indiği sıra (`rank_now` ile) | Fade · Top 150 (now #58) |
-- `window`: beklentinin süresi: `rest of season` ya da `until <oyuncu> returns (ESPN ~Nov 22)`.
+- `window`: beklentinin süresi, **en çok 28 karakter** (K59: rozet sığsın): `rest of season`, `until Jackson Jr. returns`,
+  `until injured bigs return`, `from his return ~Jan 2`, `next week: 4 games`. Birden çok isim, ESPN tarihleri ve ayrıntı yorum metnine.
+  Dönemde oyuncunun **kendi adı geçmez** (K58: Holmgren'e "until Holmgren returns" YANLIŞ → Stash `from his return ~Jan 2`).
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade).
 - **`must: true` olaylar her zaman yorum alır** (Serhat 3 Kas: takım arkadaşı yokken artan dakika, ilk 5'e girme / çıkma, sakatlıktan dönüş,
   yeni sakatlık, takas). Görüş değişmediyse tek cümle yeter ("Still a Rental: 37 minutes with Leonard out, ESPN ~Nov 23.").
@@ -65,36 +86,56 @@ Her oyuncu için tek, kalıcı görüş:
 - Diğer olaylarda önce `ctx.view`'e bak. Görüş değişmiyorsa **yorum yazma** (sadece `at`'i güncelle); değişiyorsa ya da hiç yoksa
   kaydı yaz (eski `tier` / `rank_now`'ı `history`'ye ekle, en çok 6) ve yorum yaz. `review` olaylarında yorum isteğe bağlı: sadece söylenecek
   yeni bir şey varsa.
-- Şans mı kalıcı mı: FG% / FT% kariyerinden 5+ puan saparsa, steal / blok sezon ortalaması geçen sezonun çok üstündeyse, TO şüphe
+- Şans mı kalıcı mı: önce `rank.adjusted` ve `rank.luck`'a bak (hesap hazır). FG% / FT% kariyerinden 5+ puan saparsa, steal / blok sezon ortalaması geçen sezonun çok üstündeyse, TO şüphe
   uyandıracak kadar düşükse bunu söyle ve beklentiyi ona göre koy (ör. Walter: TO neredeyse sıfır, sıra şişkin).
 - Kullanım: `usage36` geçen sezondan belirgin yüksekse (2+) rol büyümüş olabilir (ör. Nembhard, Haliburton yokken); dakika aynı olsa bile.
+
+## Oyuncu dosyası (F40, Serhat 3 Kas: "her oyuncunun hikâyesi farklı") — `data/nba/<sezon>/player_notes.json`
+Görüşten önce oku, sonra güncelle. Oyuncu başına (İngilizce, kısa):
+```json
+{"updated": "ISO", "players": {"Lauri Markkanen": {"at": "ISO", "rv": 2,
+  "story": "Top 15 two of the last four seasons (#10 in 2025-26) but only 42 and 33 games; wrist injury this October. Since returning his FG is 38% and minutes 29-31 vs 34-38 before.",
+  "question": "Is the wrist slump temporary, and will he miss big chunks again?",
+  "watch": ["FG back over 45% in the next 5 games", "minutes back to 34+"],
+  "answered": [{"at": "ISO", "q": "…", "a": "…"}]}}}
+```
+- `story`: son sezonlardaki yeri (`seasons`: sıra, maç sayısı = sakatlık geçmişi), rol / takım değişiklikleri, bu sezonki sapma ve olası
+  nedeni. Olgular `ctx`'ten; uydurma yok. `question`: **bu oyuncunun asıl sorusu** (Markkanen: "#8'den #88'e: bilek mi, düzelir mi, yine
+  çok maç kaçırır mı?"; Herro: "FT% düzelirse nerede biter?"; Wagner: "Demin dönünce dakikası kalır mı?"). `watch`: cevabı ne gösterir.
+- **Her yorum bu soruya cevap verir ya da ilerletir.** Soru cevaplanınca `answered`'a taşı, yeni soruyu yaz.
+- Dosya pilot setteki her oyuncu için olmalı (ilk turda hepsini yaz).
 
 ## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
 Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
 haftalık taramada o güne kadarki ortalamalar, son haber başlığı, takım notu. **Yorum bunları tekrar etmez** (ör. "Reaves is averaging 23.6
 points, 5.1 assists…" YANLIŞ: o satır zaten üstte). Yorum = neden + görüş (etiket / kademe / dönem) + ne değiştirir; bir sayıyı ancak
-yorumun kendisi için gerekiyorsa an (ör. "turnovers at 4.6 are the drag", "career 89.7% FT").
+yorumun kendisi için gerekiyorsa an (ör. "turnovers at 4.6 are the drag", "career 89.7% FT"). Haftalık taramada (`review`) üstte
+"WEEKLY REVIEW" satırı ortalamaları zaten gösterir (K50); yorum ortalamaları **saymaz**, ilk cümle oyuncunun sorusuyla başlar.
+Haber başlığı da üstte; yorum haberi yeniden anlatmaz, anlamını söyler (K58, Holmgren).
+`check_takes.py` dayanaktaki 3+ sayının yorumda tekrarını UYARI sayar.
 
 ## Yorumun asgari içeriği (Serhat 3 Kas: "yorumlar bize hiçbir şey anlatmıyor")
 Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 rebounds… in a 19-point win." → YANLIŞ, yazma).
 Her yorumda şu üçü olmalı (en çok 4 cümle):
 1. **Neden:** gecenin sebebi tek cümlede (kim yoktu, fark açıldı ve erken oturdu, faul, ilk 5'ten çıktı; ya da "no clear reason in the data").
 2. **Görüş:** etiket + kademe + dönem, okunur bir cümleyle: "Still a Lock around the Top 150 for the season." /
-   "A Rental at Top 100 level until Johnson returns (ESPN ~Nov 4)." / "Stash: out until about Jan 2, a Top 50 player when back."
+   "A Rental at Top 100 level until Johnson returns (ESPN ~Nov 4)." / "Stash: out until about Jan 2, a Top 50 player when back." /
+   "Below 150 even with the extra minutes: no threes and few steals or blocks."
    ("no fantasy value for the rest of 2026" gibi muğlak ifade yok: dönemi ve dönüşte beklenen kademeyi söyle.)
 3. **Ne değiştirir / neye bakılır:** tek kısa ifade (görüş kaydındaki `changes`).
 Örnek (Grayson Allen): "Allen played only 19 minutes because Charlotte lost by 33 and sat its starters early, not a role change.
 Still a Lock around the Top 150 for the season. Watch his minutes in a close game; two short nights in a row would mean a smaller role."
-`check_takes.py` görüş cümlesi (etiket ve kademe) olmayan yorumu HATA sayar.
+`check_takes.py` görüş cümlesi (etiket ya da Below 150, ve kademe) olmayan yorumu HATA sayar.
 
-## Format (4 soru, bu sırayla, gereksizini atla)
-1. **Ne oldu** — tek cümle, rakamla.
+## Format (bu sırayla, gereksizini atla; "ne oldu" üstteki dayanakta, tekrar yok)
+1. **Oyuncunun sorusu** (dosyadaki `question`) bu olayla nasıl değişti — tek cümle.
 2. **Neden** — kim yok / kim döndü / rol değişti; varken / yokken dakika; ilk 5 geçmişi. Bağlantıları kur
    (ör. Allen'ın dakikası Knueppel'in yokluğundan; Matkovic'in rolü Missi'nin dizinden). Sebep veride yoksa **"no clear reason in the data"** de, uydurma.
 3. **Ne kadar sürer** — eksiklerin ESPN dönüş tahmini (**"ESPN estimates … around Nov 2"** — tahmin olduğunu söyle) ve o süredeki maç sayısı.
 4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect him around the Top 150 once Banchero is back"),
    hangi kategoriler, neye bakmalı. Takıma özel tavsiye yok (G12). Durum etiketi (`tag`) herkese aynı ve sitede görünür
    (Serhat 3 Kas, F34); yorumda "al / bırak" demek yerine etiket ve kademe konuşur. Takıma göre al-sat sadece Serhat'ın sabah raporunda.
+- **Yön kontrolü** (K57, Wagner hatası): eksik bir takım arkadaşının dönüşü yedeğin dakikasını **düşürür**; "worth a look when X returns" YANLIŞ.
 - Sebep listesine faul ve maç farkını da kat: düşük dakika + 5–6 faul = faul problemi; düşük dakika + 15+ fark = erken oturdu
   ("no clear reason" deme, sebep bu).
 
@@ -130,6 +171,7 @@ Dinlenme ya da 1–3 günlük yokluk (ESPN dönüşü yakın, `Day-To-Day`): ayr
 `group` sadece gruptaki oyuncularda. Oyuncu başına en yeni 5 yorum, takım başına en yeni 3 not tutulur (eskiler silinir).
 `id` events.json'daki olay / grup id'si — events.py yazılanları bir daha listelemez.
 `player_state.json`'ı da güncelle (yukarıdaki şema; `updated`).
+Her girdiye `"rv"` (kural sürümü) koy; `player_notes.json`'ı da güncelle.
 **Push'tan önce kontrol:** `python3 collectors/check_takes.py` — HATA varsa ilgili yorumu düzelt ve tekrar çalıştır; UYARI'lara bak
 (veride olmayan sayı → düzelt ya da çıkar). Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"),
 push (site ~2 dk içinde güncellenir).
@@ -163,5 +205,13 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
 - Akşam ~18:30: hat 16:20 UTC'de kendisi koşar (maç öncesi sakatlıklar), Claude tetiklemez. `events` boşsa hiçbir şey okumadan
   bitir — çoğu akşam böyle olur.
 
+## Sürüm geçmişi
+- v2 (3 Kas 14:30): pilot set (F41), oyuncu dosyası (F40), `rank.adjusted` (K51), `seasons` (K52), 7 kademe (K55), window ≤ 28 karakter ve
+  kendi adı yok (K58, K59), Below 150 etiketsiz (K54), review'da ortalama / haber tekrarı yok (K50), dönüş yönü (K57).
+- v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
+
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
-- (henüz yok — ilk değerlendirme 10 Kas Pazartesi; o zamana kadar notlanacak kadar maç birikmiş olur)
+- **3 Kas (Serhat'ın puanları, Take Tracker):**
+  - *Rental + Below 150 olmaz* (Jamal Cain, 1/5 "says nothing"): rolü büyüse bile ilk 150'ye giremeyecek oyuncuya etiket verme (ya da Radar); yorum "dakikası arttı ama şu sebeplerden ilk 150'ye girmez" desin (kategoriler, isabet, kullanım).
+  - *Yarın dönen yıldızın yedeği işe yaramaz* (Walter Clayton Jr., 2/5): haftalık kilit var; eksik oyuncu 1–3 gün içinde dönüyorsa (Kyrie ~4 Kas) yorum bunu söylesin: "Irving is due back Nov 4; his minutes drop then, so this is not usable in a locked weekly lineup." Rental etiketi sadece eksik en az ~1 hafta sürüyorsa.
+  - *Kademe ileriye bakar, şimdiki sıraya değil* (Norman Powell, Lock · Top 150 dendi): 7 maçta %41.8 FG, kariyeri 4 sezon üst üste ~%48, rol ve kullanım aynı, haber yok → büyük ihtimalle şans; geçen sezon #78. Kısa dönem isabet / steal sapması kariyer ortalamasına döner kabul edilir; kademe o dönüşle verilir (Powell ≈ Top 100) ve yorum bunu açıkça söyler ("shooting should return toward his career 48%").

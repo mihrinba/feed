@@ -10,6 +10,11 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  veride olmayan sayı: yorumdaki bir sayı o olayın events.json kaydında (ya da sakatlık / takvim bağlamında) yok.
   HATA   görüş yok: yorumda durum etiketi (Lock / Rental / Stream / Stash / Radar / Fade) geçmiyor (3 Kas'tan sonra yazılanlar).
   UYARI  uzun çizgi (—): üslup sabit olsun diye cümleler noktayla ayrılır.
+  HATA   görüş kaydı (player_state.json, kural v2+): window > 28 karakter (K59) · window'da oyuncunun kendi adı (K58) ·
+         Lock / Rental / Stream + Below 150 (K54) · tanımsız kademe (K55: Top 25/50/75/100/125/150, Below 150).
+  UYARI  dayanak tekrarı (K50): yorum olayın sezon ortalamalarından 3+ sayıyı tekrar ediyor.
+  UYARI  dönüş yönü (K57): aynı cümlede bir dönüş ve "worth a look / add / pick up" (dönüş yedeğin dakikasını düşürür).
+  UYARI  rv yok: kural sürümü yazılmamış yorum / görüş (v2'den sonra).
 Çıkış kodu: hata varsa 1."""
 import datetime as dt, json, os, re, sys
 
@@ -18,6 +23,9 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import NBA_SEASON, RAW  # noqa: E402
 
 ADV = os.path.join(NBA_SEASON, "advice.json")
+STATE = os.path.join(NBA_SEASON, "player_state.json")
+TIERS = {"Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"}
+RET_LOOK = re.compile(r"\b(return\w*|back)\b.{0,80}\b(worth a (look|flier|add)|pick him up|add him)\b|\b(worth a (look|flier|add)|pick him up)\b.{0,80}\b(returns?|back)\b", re.I)
 EV = os.path.join(NBA_SEASON, "events.json")
 GAIN = re.compile(r"\b(minutes?|role|touches|usage|shots?|starts?|starting|backcourt|frontcourt)\b[^.]{0,60}\b(to|toward|towards|for|lean|shift|go|goes|flow)\b", re.I)
 NOT_GAIN = re.compile(r"\b(out|injur\w*|sidelined|returns?|back|without|absen\w*|miss\w*|sits|sitting|until)\b", re.I)
@@ -74,8 +82,19 @@ def main():
             if LABEL.search(t):
                 err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
             if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
-                    not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade)\b", t):
+                    not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
                 err.append(f"{tag}: görüş cümlesi yok (etiket + kademe + dönem: \"Still a Lock around the Top 150 for the season.\")")
+            if x.get("at", "") >= "2026-11-03T13:30" and not x.get("rv"):
+                warn.append(f"{tag}: rv (kural sürümü) yok")
+            for snt in ss:
+                if RET_LOOK.search(snt):
+                    warn.append(f"{tag}: dönüş yönü? \"{snt[:120]}\" (dönüş yedeğin dakikasını düşürür)")
+            ev_ = E.get(x.get("id", ""))
+            if ev_ and ev_.get("kind") == "review":
+                sv = {f"{v:.1f}" for v in ((ev_.get("ctx") or {}).get("season") or {}).values() if isinstance(v, (int, float))}
+                rep_ = [v for v in NUM.findall(t) if v in sv]
+                if len(rep_) >= 3:
+                    warn.append(f"{tag}: dayanak tekrarı (ortalamalar üstte yazıyor): {', '.join(rep_)}")
             if "—" in t:
                 warn.append(f"{tag}: uzun çizgi (—)")
             me = set(player.replace("-", " ").split())
@@ -95,6 +114,19 @@ def main():
                 for v in NUM.findall(t):
                     if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                         warn.append(f"{tag}: {v} veride yok")
+    for pn, v in (load(STATE, {}).get("players") or {}).items():
+        if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
+            continue
+        w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
+        p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
+        if len(w) > 28:
+            err.append(f"{pn} görüş: window {len(w)} karakter (en çok 28): \"{w}\"")
+        if re.search(r"(?<![\w-])" + re.escape(ln) + r"(?![\w-])", w):
+            err.append(f"{pn} görüş: window'da kendi adı: \"{w}\" (Stash → \"from his return ~<tarih>\")")
+        if tr and tr not in TIERS:
+            err.append(f"{pn} görüş: tanımsız kademe {tr}")
+        if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
+            err.append(f"{pn} görüş: {tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     for x in err:
         print("HATA ", x)
     for x in warn:

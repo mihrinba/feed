@@ -72,6 +72,24 @@ def main():
     print("alındı:", got, "hata:", err)
     if got or not os.path.exists(OUT):
         json.dump(have, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    season_ranks(have)
+
+
+def season_ranks(car):
+    """K52 (Serhat 3 Kas): every older season ranked on its own pool (the site's per-game method, events.ranks_tot), not on
+    last season's scale. Pool = players in career.json (today's NBA players): retired players are missing, so older seasons'
+    pools are a little thinner (2022-23 ≈ 260 players) — good enough for "where did he finish that year".
+    Çıktı: data/nba/career_ranks.json = {oyuncu: {"2025": {rank, v, z: {cat: z}}}}."""
+    sys.path.insert(0, os.path.join(ROOT, "collectors"))
+    from events import ranks_tot
+    K = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+    out = {}
+    for y in sorted({y for v in car.values() for y in (v or {})}):
+        tot = {n: {"gp": v[y]["g"], **{k: (v[y].get(k) or 0) * v[y]["g"] for k in K}} for n, v in car.items() if (v or {}).get(y, {}).get("g")}
+        for n, q in ranks_tot(tot, z=True).items():
+            out.setdefault(n, {})[y] = {"rank": q["rank"], "v": q["v"], "of": len(tot), "z": q["z"]}
+    json.dump(out, open(os.path.join(ROOT, "data", "nba", "career_ranks.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("sezon sıraları:", len(out), "oyuncu")
 
 
 if __name__ == "__main__":
