@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -293,7 +293,14 @@ def open_view(p, url, view, phone):
     if view == "lg_moves": tapv(3)
     if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
-    if view == "pl_day": tap('[data-pper="today"]')   # a night open (Season | ‹ date ›)
+    pfb = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('[data-pfb]')].find(x => x.offsetParent); if (b) b.click(); return !!b; }")   # F54: phones keep period / scope / tags in the Filters panel
+    if view == "pl_day":
+        o = pfb(); p.wait_for_timeout(300); tap('[data-pper="today"]')   # a night open (Season | ‹ date ›)
+        if o: p.wait_for_timeout(300); pfb()
+    if view == "pl_flt":   # F53 / F54: free agents, Claude's Rental tag, sorted by Adds; phones: the Filters panel open
+        o = pfb(); p.wait_for_timeout(300)
+        for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-psort="adds"]'):
+            p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
