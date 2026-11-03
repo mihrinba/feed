@@ -601,6 +601,45 @@ def rostered():
     return out
 
 
+def _basis(eid, name, rows_by, inj, news):
+    """F39 (Serhat 3 Nov): what a take is based on, as plain facts built here (never by Claude): the game line, the injury note,
+    the stats at the time of a weekly review, or the trade; plus the newest headline about the player before the take."""
+    import datetime as _dt
+    parts = (eid or "").split(":")
+    kind, date = parts[0], (parts[-1] if len(parts) > 2 else "")
+    rs = rows_by.get(name, [])
+    f1 = lambda x: f"{x:.1f}"
+    md = lambda d: (lambda x: x.strftime("%b ") + str(x.day))(_dt.date.fromisoformat(d[:10])) if d else ""
+    out = None
+    if kind == "game":
+        g = next((r for r in rs if r["date"] == date), None)
+        if g:
+            res = ""
+            if g.get("margin") is not None:
+                res = f" · {'W' if g['margin'] > 0 else 'L'} by {abs(int(g['margin']))}"
+            out = {"t": "game", "x": f"{md(date)} vs {g['opp']} · {int(g['min'])} min{' · bench' if not g.get('starter') else ''} · "
+                   f"{int(g['pts'])} pts, {int(g['reb'])} reb, {int(g['ast'])} ast, {int(g['stl'])} stl, {int(g['blk'])} blk, {int(g['tpm'])} 3s, {int(g['tov'])} to · "
+                   f"{int(g['fgm'])}/{int(g['fga'])} FG, {int(g['ftm'])}/{int(g['fta'])} FT{' · ' + str(int(g['pf'])) + ' fouls' if (g.get('pf') or 0) >= 5 else ''}{res}"}
+    elif kind == "injury":
+        i = inj.get(name)
+        out = {"t": "injury", "x": (f"{i.get('status', 'Out')}: {i.get('short', '')[:150]}" + (f" · ESPN return ~{md(i['return'])}" if i.get("return") else "")) if i else f"{md(date)} · listed out"}
+    elif kind == "trade":
+        out = {"t": "trade", "x": f"Moved {parts[2].replace('>', ' → ')}" if len(parts) > 2 else "Trade"}
+    elif kind == "review":
+        b = [r for r in rs if r["date"] <= date] if date else rs
+        if b:
+            n = len(b); a = lambda k: sum(r[k] for r in b) / n
+            fga, fta = sum(r["fga"] for r in b), sum(r["fta"] for r in b)
+            pc = lambda m, a_: ("1.000" if a_ and m == a_ else f"{m / a_:.3f}"[1:]) if a_ else "–"
+            out = {"t": "stats", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {f1(a('pts'))} pts, {f1(a('reb'))} reb, {f1(a('ast'))} ast, "
+                   f"{f1(a('stl'))} stl, {f1(a('blk'))} blk, {f1(a('tpm'))} 3s, {f1(a('tov'))} to · "
+                   f"{pc(sum(r['fgm'] for r in b), fga)} FG, {pc(sum(r['ftm'] for r in b), fta)} FT"}
+    hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
+    if out is not None and hl and hl[0].get("ty") != "Story":
+        out["n"] = hl[0]["t"][:200]; out["na"] = hl[0].get("at", "")
+    return out
+
+
 def advice():
     """F22: notes per player, newest first, at most 2 on the site: Claude's takes (advice.json; a group's team note on top)
     and template notes (auto_takes.json, events.py) for events Claude did not write. src: c = Claude, a = template."""
@@ -611,10 +650,25 @@ def advice():
         except Exception:
             return {}
     d, au = rd("advice.json"), rd("auto_takes.json")
+    rows_by = {}
+    for r in _box():
+        if r.get("played"):
+            rows_by.setdefault(r["name"], []).append(r)
+    pts = {}
+    for v in rows_by.values():
+        for r in v:
+            pts.setdefault(r["gid"], {}).setdefault(r["team"], 0)
+            pts[r["gid"]][r["team"]] += r.get("pts") or 0
+    for v in rows_by.values():
+        for r in v:
+            g = pts.get(r["gid"], {}); r["margin"] = g.get(r["team"], 0) - g.get(r["opp"], 0)
+    inj = {i["name"]: i for i in load_json(os.path.join(RAW, "espn_injuries.json"), [])}
+    nw = news()
     tn = {x["id"]: x["text"] for v in (d.get("teams") or {}).values() for x in v if x.get("id")}
     out = {}
     for n in set(d.get("players") or {}) | set(au.get("players") or {}):
-        cs = [dict(x, src="c", **({"team_text": tn[x["group"]]} if x.get("group") in tn else {})) for x in (d.get("players") or {}).get(n, [])]
+        cs = [dict(x, src="c", **({"team_text": tn[x["group"]], "team_of": x["group"].split(":")[1]} if x.get("group") in tn else {}),
+                   **({"basis": b} if (b := _basis(x.get("id"), n, rows_by, inj, nw)) else {})) for x in (d.get("players") or {}).get(n, [])]
         ids = {x.get("id") for x in cs}
         as_ = []   # Serhat 3 Nov: no template notes ("Quick note") on the site; only Claude's takes (auto_takes.json stays as a log)
         xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:2]

@@ -193,6 +193,13 @@ PROBE = r"""
     [...r.children].forEach(c => { const a = c.getBoundingClientRect(), inn = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (inn > 2 && inn < a.width - 2) add('R42', `hafta kartı yarım görünüyor (${Math.round(inn)}/${Math.round(a.width)}px)`); }); });
   // R43 geniş ekran: Matchups / Haram hafta kutuları ve NBA gün kutuları aynı boy (64×51)
   if (W >= 1080 && ['mu', 'haram', 'games'].includes(view)) document.querySelectorAll('.wchips .wch, .gstrip .gsd').forEach((e, i) => { if (i > 40 || !vis(e)) return; const r = e.getBoundingClientRect(); if (Math.abs(r.width - 64) > 1 || Math.abs(r.height - 51) > 1) add('R43', `${e.className} ${Math.round(r.width)}×${Math.round(r.height)} ≠ 64×51`); });
+  // R46 geniş ekran: sol menünün üstü sayfanın ilk kartının üstüyle aynı hizada (±2 px)
+  if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view)) { const rl = document.querySelector('#rail .rtl') || document.querySelector('#rail'), o = document.querySelector('#out');
+    if (rl && vis(rl) && o && window.scrollY < 5) { const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : o.firstElementChild, f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
+      const hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12, exp = f ? Math.max(hb, f.getBoundingClientRect().top) : hb;   // like railTop(): never above the header gap
+      if (f && Math.abs(rl.getBoundingClientRect().top - exp) > 2) add('R46', `sol menü üstü ${Math.round(rl.getBoundingClientRect().top)} ≠ ilk kart ${Math.round(exp)}`); } }
+  // R47 FAAB: takım adı kesilmez
+  if (view === 'lg_bud') document.querySelectorAll('.bud td.t').forEach(t => { if (vis(t) && t.scrollWidth > t.clientWidth + 1) add('R47', `takım adı kesik: ${t.textContent.trim()}`); });
   // R45 hafta / gün şeridi: sabit ‹ › okun dışında (okla şeridin kenarı arasında) hiçbir kutu görünmez
   document.querySelectorAll('.wchips, .gstrip').forEach(st => { if (!vis(st)) return; const sc = st.classList.contains('gstrip') ? st.querySelector('.gsc') || st : st, r = sc.getBoundingClientRect();
     [['-1', 'left'], ['1', 'right']].forEach(([d, side]) => { const a = st.querySelector(`.wcar[data-step="${d}"], .wcar[data-gd="${d}"]`); if (!a || !vis(a)) return; const ar = a.getBoundingClientRect();
