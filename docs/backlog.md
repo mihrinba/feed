@@ -122,6 +122,9 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K76 | P2 | **Etiket rengi değeri göstersin** (Serhat 3 Kas, Take Tracker, Dean Wade: "Fade Below 150 hiç ilgilenmeyeceğim adam, rengi Radar'dan farklı olmalı"): Below 150 görüşü etiketi ne olursa olsun gri. | dev'de (3 Kas) | F34 | dev |
 | F48 | P2 | **"upside" rozette** (Serhat 3 Kas, Kel'el Ware: "Radar ve upside 50 gibi bir şey"): görüş kaydında `upside` (v3 kuralı); kartta "RADAR · Top 150 · upside 50", Players'ta "T150 ↑50". | dev'de (3 Kas) | F34 | main + dev |
 | F49 | P1 | **Geri bildirim düğmesi** (Serhat 3 Kas: "bir tuşa basayım, yorumlarımı al, değişikliğe başla"): Take Tracker'da "Send feedback to Claude (N new)" → Claude Code Remote bağlantısıyla "MihriNBA geri bildirimi işle" görevini başlatır: işlenmemiş puan / notlar → Dersler + kural sürümü + check_takes; site notları reports/geri_bildirim_site.md; pilot yeniden yazılır; Serhat'a mesaj. İşlenen puanlara `processed_at`. | bitti (3 Kas) | F41 | main |
+| K77 | P2 | **Oyuncu kartında haberler çok yer kaplıyor** (Serhat 3 Kas): "Latest"te ilk 1–2 haber açık, gerisi "More news (N)" ile açılır. | açık | K53 | dev |
+| K78 | P2 | **Compare başlığında sahip etiketi gereksiz alt satırda** (Serhat 3 Kas, ekran görüntüsü: "G · GSW · 6 GP" altında ayrı satırda "TEK" / "FA"): yer varken 3 harfli etiket üst satırlara (ad satırının yanı ya da G · GSW · 6 GP · TEK) çıkar; kutu yüksekliği azalır. | açık | – | dev |
+| K79 | P1 | **PC koyu tema: oyuncu kartında ‹ › ile gezinirken zemin griye dönüyor** (Serhat 3 Kas, eskiden kalma): yeni oyuncu önce koyu zeminle geliyor, sonra gri zemine geçiyor (geçiş animasyonu / açık tema rengi sızıyor). Düzelt + ekran testine ‹ › gezinme adımı (koyu temada kart zemini değişmez). | açık | – | dev |
 
 ## 3. Hatırlatmalar
 
