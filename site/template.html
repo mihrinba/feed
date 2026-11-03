@@ -4804,24 +4804,37 @@ function tmOut(e){ if (!e.target.closest('#tmenu') && !e.target.closest('.tp')) 
 $('.tp').addEventListener('click', e => { e.preventDefault(); teamMenu(true); });
 $('.tp').tabIndex = 0; $('.tp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); teamMenu(true); } });
 
-const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'sstat', pts: 'sstat'})[lgV] : tab;
+const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'sstat', pts: 'sstat', moves: 'moves', bud: 'bud'})[lgV] : tab;
+// "How to read this page" (Serhat 3 Nov: one round of docs — every tab and League section has its note)
+const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writes from our data after games, injuries and trades, plus a weekly review. On top, the facts it is based on, each with its source and time (e.g. RotoWire · Nov 3 ↗ opens the news). The line under them: when it was written, how long ago, what it followed (after BKN @ NYK) and the rules version; <b>NEW</b> = written under the current rules. "N games since the newest take" means he has played since. "No take yet": Claude writes for a small test set first. The same for every team, never advice for one team.</p>
+  <p><b>Tag + tier</b>, e.g. <b>LOCK · Top 50</b>: the tier is the per-game rank expected for the tag's period (Top 25 / 50 / 75 / 100 / 125 / 150). <b>Lock</b> steady role, keeps his tier all season · <b>Rental</b> bigger role until someone returns · <b>Stream</b> worth it for one week's games · <b>Stash</b> out now, valuable when back · <b>Radar</b> role may be changing, little proof yet · <b>Fade</b> value going down. <b>upside 50</b> (↑50 in lists): a realistic higher ceiling. <b>BELOW 150</b> (150+ in lists): not expected in the top 150, so no tag (a grey Radar or Fade can still show).</p>`;
 const HELP = {
- games: `<h3>Games</h3>
-  <p>Every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score; tap a team (left / right) for that team's full box score, free agents (FA) too; tap it again for our league's players. Tap a player for his card. ‹ › changes the day; the game day is the US one and flips at 06:00 New York (12:00 Amsterdam). Finished days are read from the site itself; tonight's games come live from ESPN.</p>`,
+ team: `<h3>My team</h3>
+  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (‹ Today ›) with the games; <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top.</p>
+  ${TAKEH}`,
+ games: `<h3>NBA</h3>
+  <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too; Claude's takes on that game's players under it. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. <b>Standings</b>: the NBA standings.</p>`,
  mu: `<h3>Matchups</h3>
-  <p>Tap a matchup for the category totals. Tap a team name for its players: <b>Matchup Totals</b> (week) or <b>Today's Stats</b>.</p>
-  <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
+  <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
+  <p><b>21/30 GP +1 live</b>: 21 games done of 30, 1 going on now. Only the 10 starters of the locked lineup count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
- sstat: `<h3>League · Season / Points</h3><p><b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
+ sstat: `<h3>League · Team stats · Season / Points</h3><p><b>Season</b>: season totals, the live week included (4.7K = 4,700). <b>Points</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
- stat: `<h3>League · Week</h3><p>All teams' totals for the selected week (‹ › in the Week tab). Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>
+ stat: `<h3>League · Team stats · Week</h3><p>All teams' totals for the selected week (‹ Week › ; tap the week for the list). Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  haram: `<h3>Haram</h3>
   <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  table: `<h3>League · Standings</h3>
-  <p>Latest standings. <b>W#</b> (this week) is the matchup score, categories won–lost. On wide screens the table goes on with each team's season points per category. <b>Total</b>: categories won in real matchups (ties half), the live week included as if it ended now. <b>W1–6</b>: points before this week. <b>W7</b>: this week so far. <b>W#</b>: points this week. <b>▲▼</b> next to the rank: places gained or lost with this week. <b>Haram</b>: Pts minus what you'd average vs a random opponent — plus means the schedule helped you. The green line under 8th marks the playoff spots. Tap # to sort by rank.</p>
-  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`
+  <p>Like Yahoo: <b>W-L-T</b> = categories won, lost, tied over the season; <b>GB</b> = points behind the leader. <b>W#</b> (this week): the score so far, with the opponent under it on wide screens; the next <b>W#</b> (wide): next week's opponent. <b>▲▼</b> next to the name: places gained or lost since last week. <b>Haram</b>: points minus what you'd average vs a random opponent; plus means the schedule helped you. <b>Completed | Incl. W#</b>: count finished weeks only, or this week too as if it ended now. The line marks the playoff spots. Tap a team for its page.</p>
+  <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
+ moves: `<h3>League · Transactions</h3>
+  <p>Every logged pick-up, newest first: <b>IN</b> added, <b>OUT</b> dropped, the $ bid that won; IL moves on their own line. When the other bids are known they show under it (Bids). Tap a name for his card, a team for its page. Moves come from Yahoo screenshots, so the newest can be a few hours late.</p>`,
+ bud: `<h3>League · Budgets</h3>
+  <p>Each team's FAAB left (budget minus the winning bids logged), the bar, pick-ups this season and adds used this week, in standings order. <b>?</b> = a pick-up with unknown $, so at most this much is left.</p>`,
+ pl: `<h3>Players</h3>
+  <p><b>Stats</b>: Season, last 2 weeks, last week or Today, per game. <b>Show</b>: all players, yours or free agents (FA); search by player or team. # = per-game rank in 9-cat; <b>Value</b> = average z-score (v on the card); colors per column from best (green) to worst (red). Under the name: injury, Claude's tag + tier, games played. Tap a player for his card: averages, <b>More seasons</b> (older seasons, each with its rank that year), games, news, Claude's take, ownership, ⇄ Compare.</p>
+  ${TAKEH}`
 };
 
 let heatOn = st.get('heat') !== '0';
