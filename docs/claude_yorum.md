@@ -103,22 +103,11 @@ Dinlenme ya da 1–3 günlük yokluk (ESPN dönüşü yakın, `Day-To-Day`): ayr
 (veride olmayan sayı → düzelt ya da çıkar). Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"),
 push (site ~2 dk içinde güncellenir).
 
-## Dan'in bölümleri (F37 1.6; `data/nba/<sezon>/dan/`)
-Hat günde iki kez Dan Besbris'in (Old Man Squad) oynatma listesindeki yeni bölümlerin YouTube altyazısını indirir
-(`collectors/dan_podcast.py` → `dan/<tarih>_<id>.txt`, `dan/index.json`'da `status: "new"`). Her `new` bölüm için:
-1. Metni oku (büyükse parça parça; otomatik altyazı: isimler yanlış yazılmış olabilir, NBA kadrosuyla eşleştir).
-2. Dan'in **oyuncu hakkında söylediği her somut görüşü** bir not yap: kim, ne dedi (kısa, kendi cümlenle, İngilizce), yön, varsa kademe.
-   Sadece 9-cat ve haftalık lig için anlamlı olanlar; tek günlük oynatma / DFS / points ligi notları alınmaz (F37 2.5).
-3. `data/nba/<sezon>/expert_notes.json`'a ekle:
-```json
-{"updated": "ISO", "notes": [{"player": "Jalen Smith", "date": "2026-11-01", "episode": "<video id>",
-  "view": "Claxton is back at full practice; Smith's run as a starter is probably over", "direction": "down", "tier": "Below 150"}]}
-```
-   `direction`: `up` (değeri artıyor / tut / al), `down` (düşüyor / sat / bırak), `neutral`. `tier` isteğe bağlı (Top 50 / 100 / 150 / Below 150).
-   30 günden eski notları sil.
-4. Bölümün `.txt` dosyasını **sil** (metin repoda kalmaz; sadece notlar kalır) ve `index.json`'da `status: "done"` yap.
-Notlar sadece tavsiye motoruna girer (`advisor/signals/expert.py`, tarihle azalan ağırlık); site okumaz (G12). Kendi görüş kaydını
-(`player_state.json`) yazarken Dan'in notunu bir girdi olarak kullanabilirsin ama kopyalama: kendi verine göre karar ver.
+## Dan'in bölümleri: sadece karşılaştırma (Serhat 3 Kas)
+Dan'in podcast görüşleri bizim görüşlerimize ve tavsiyeye **girdi değildir**; sadece karşılaştırma içindir. Serhat ara sıra bir bölümün
+dökümünü sohbete atar. O zaman: Dan'in oyuncu görüşlerini çıkar, `player_state.json`'daki bizim görüşümüzle yan yana koy
+(aynı / ters / bizde yok) ve `reports/dan_karsilastirma.md`'ye tarihli bir bölüm olarak ekle. Ters gittiğimiz oyuncularda kimin haklı
+çıktığı karnede (2 hafta sonra) görülür. Döküm metni repoya konmaz. Zamanlanmış görev bu adımı yapmaz.
 
 ## Karne (haftalık, otomatik)
 `collectors/take_scorecard.py` hat ile koşar: 14+ gün önce verilen her kademe, o günden beri oynanan maçların sırasıyla karşılaştırılır
