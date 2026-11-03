@@ -231,8 +231,9 @@ def check_take(player, x, E, T, out_names, strict=None):
                     break
     if ev6:
         ok = nums_in(ev6) | nums_in(T.get(ev6.get("team", ""), {}))
+        tiers_in_text = {m.group(1) for m in TOP_N.finditer(t)} | ({"150"} if re.search(r"\bBelow (?:the )?(?:Top )?150\b", t) else set())   # tiers are not data claims
         for v in NUM.findall(t):
-            if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
+            if v not in ok and v not in tiers_in_text and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                 add("UYARI", "num_not_in_data", f"{v} veride yok")
     return out
 
