@@ -4733,6 +4733,9 @@ html body #out .card.stand td.nxw{font:700 13px Inter,sans-serif !important;colo
   html body .lsub .tst{width:28px !important;height:28px !important;display:inline-grid !important;place-items:center;border-radius:8px;cursor:pointer}
   html body .lsub .tst svg{width:17px;height:17px} html body .lsub .tst:not(.dis):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 }
+
+/* K76: a Below 150 view is grey whatever its tag (Fade · Below 150 must not look like a Rental worth a look) */
+html body .tgb.tg-low{background:color-mix(in srgb,var(--muted) 16%,transparent) !important;color:var(--muted) !important}
 </style>
 </head>
 <body>
@@ -5878,7 +5881,9 @@ const TGC = {Lock: 'lock', Rental: 'rent', Stream: 'strm', Stash: 'stsh', Radar:
 const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return '';
   if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
-  return `<i class="tgb tg-${TGC[t.tag]}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small>${esc(tier)}${win ? ' · ' + esc(win) : ''}</small>` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
+  // K76 / F48 (Serhat 3 Nov, Take Tracker notes): colour says the value — a Below 150 view is grey whatever its tag; "upside 50" when Claude sees a higher ceiling
+  const up = t.upside && t.upside !== t.tier ? (full ? ' · upside ' : ' ↑') + t.upside.replace('Top ', '') : '', low = t.tier === 'Below 150' ? ' tg-low' : '';
+  return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small>${esc(tier)}${esc(up)}${win ? ' · ' + esc(win) : ''}</small>` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
 // F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));

@@ -128,3 +128,4 @@ görüntülerden bakar.
 - **Games box score OPP (K69):** geniş ekranda Team sütunu "TEK OPP" sığacak genişlikte; telefonda OPP rozeti yok, rakibin kısaltması turuncu çerçeveli.
 - **Team stats anahtarı (K62, PC):** Week / Season / Points eşit (156 × 36 px); Week'in ‹ › okları düğmenin iki ucunda, 28 px dokunma alanı, üzerine gelince zemin.
 - **League adları (K63):** League alt bölümleri her yerde "Standings · Team stats · Transactions · Budgets" (eski "FAAB" / "Moves" yok; telefonda segmentte "Moves" kalabilir).
+- **Etiket rozeti rengi (K76) ve upside (F48):** Below 150 görüşü etiketi ne olursa olsun gri; Claude daha yüksek tavan görüyorsa "· upside 50" (Players'ta "T150 ↑50").

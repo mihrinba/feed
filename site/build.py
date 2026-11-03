@@ -627,7 +627,7 @@ def _basis(eid, name, rows_by, inj, news):
     the stats at the time of a weekly review, or the trade; plus the newest headline about the player before the take."""
     import datetime as _dt
     parts = (eid or "").split(":")
-    kind, date = parts[0], (parts[-1] if len(parts) > 2 else "")
+    kind, date = parts[0], next((x for x in parts[2:] if len(x) == 10 and x[4] == "-"), "")   # ids may end with ":v2" (F41 rules rewrite)
     rs = rows_by.get(name, [])
     f1 = lambda x: f"{x:.1f}"
     md = lambda d: (lambda x: x.strftime("%b ") + str(x.day))(_dt.date.fromisoformat(d[:10])) if d else ""
@@ -804,7 +804,7 @@ def main():
         "nres": game_results(),   # F24
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
-        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv") if v.get(k) is not None} for n, v in st.items()
+        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside") if v.get(k) is not None} for n, v in st.items()
                              if v.get("tag") or v.get("tier") == "Below 150"})(
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
