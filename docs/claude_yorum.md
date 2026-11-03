@@ -69,6 +69,12 @@ Her oyuncu için tek, kalıcı görüş:
   uyandıracak kadar düşükse bunu söyle ve beklentiyi ona göre koy (ör. Walter: TO neredeyse sıfır, sıra şişkin).
 - Kullanım: `usage36` geçen sezondan belirgin yüksekse (2+) rol büyümüş olabilir (ör. Nembhard, Haliburton yokken); dakika aynı olsa bile.
 
+## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
+Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
+haftalık taramada o güne kadarki ortalamalar, son haber başlığı, takım notu. **Yorum bunları tekrar etmez** (ör. "Reaves is averaging 23.6
+points, 5.1 assists…" YANLIŞ: o satır zaten üstte). Yorum = neden + görüş (etiket / kademe / dönem) + ne değiştirir; bir sayıyı ancak
+yorumun kendisi için gerekiyorsa an (ör. "turnovers at 4.6 are the drag", "career 89.7% FT").
+
 ## Yorumun asgari içeriği (Serhat 3 Kas: "yorumlar bize hiçbir şey anlatmıyor")
 Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 rebounds… in a 19-point win." → YANLIŞ, yazma).
 Her yorumda şu üçü olmalı (en çok 4 cümle):
