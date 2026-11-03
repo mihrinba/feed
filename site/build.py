@@ -798,7 +798,9 @@ def main():
         "espnId": espn_ids(),
         "news": news(),
         "nstand": nba_standings(),   # F11
-        "injRet": {i["name"]: i["return"] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},
+        "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},
+                   **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
+                      if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's
         "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
                  for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24

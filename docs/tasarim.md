@@ -133,3 +133,10 @@ görüntülerden bakar.
 - **Kart kaydırma (K79):** ‹ › ile gelen komşu kart, açık kartın kendi zemin rengiyle kayar (koyu temada geniş kart zemini --card'dan açık; önce koyu, sonra gri görünüyordu).
 - **Haberler (K77):** kartta en yeni haber açık, gerisi "More news (N)" altında (en çok 6).
 - **Compare başlığı (K78):** sahip etiketi (3 harf / FA) "G · GSW · 6 GP" satırının sonunda; ayrı satır yok.
+- **Takım sayfası geniş ekran (K75 B, Serhat seçti 3 Kas):** sol sütun (340–420 px): takım bandı (yazı boyları aynı, sıra bandın içinde sağa yaslı), Category rank, Waiver; sağ sütun: üstte hafta kartları şeridi, hemen altında Roster. Telefonda / iPad dikeyde eski düzen.
+- **Waiver (K73, Serhat seçti):** geniş ekranda iki sütun: solda hareketler tam boy (iç kaydırma yok, en çok 10), sağda FAAB left ve Adds alt alta.
+- **Oyuncu kartı bandı PC (K74 A, Serhat seçti 3 Kas):** ≥ 900 px'te ince tek bant (~100 px): solda 64 px daire foto, ad + sağda "#N per game rank", altında takım · pozisyon + sahip / sakatlık etiketi.
+- **Yorum kartı sırası (K80, Serhat 3 Kas):** önce "CLAUDE · tarih saat · …" ve yorum; altında küçük "Based on" (maç / haftalık tarama / sakatlık / haber, kaynak + saat). Bir haber kartta bir kez (en yeni yorumla); sakatlık notu aynı haberi söylüyorsa haber satırı yok.
+- **Telefon küçük işler (3 Kas):** Players'ta STATS / SHOW etiketi yok, arama kutusu boş yeri doldurur (K81); gün / hafta şeridinde seçilen kutu görünüyorsa şerit kımıldamaz, görünmüyorsa yumuşak kayar (K82); NBA Standings'te East / West düğmeleri yok (K83).
+- **G24 Tıklanabilir geri bildirim (F44, Serhat 3 Kas):** sadece fareyle (hover: hover): el imleci; düğme / hap / gün-hafta kutusu üzerine gelince hafif ton (seçili olan değişmez); kart / takım açan satırda ad turuncu; basınca düğme %3 küçülür; klavye odağı turuncu halka. Dokunmatikte hover yok.
+- **Kalan maç (F45, Serhat 3 Kas):** Out oyuncunun kalan maçları beklenen dönüşünden sonra sayılır (Claude görüşündeki `return`, yoksa ESPN tahmini); tarih yoksa 0 (Yahoo gibi). Day-To-Day tam sayılır.

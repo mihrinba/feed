@@ -1937,7 +1937,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:699px){
   #out .card.hero .mr.hvs{display:grid !important;width:100% !important;box-sizing:border-box;grid-template-columns:1fr 1fr !important;grid-template-areas:"a b" "s s";align-items:end;row-gap:2px;padding:12px 18px 12px !important}
   #out .card.hero .mr.hvs > .mt:first-child{grid-area:a;text-align:left;min-width:0}
-  #out .card.hero .mr.hvs > .mt.r{grid-area:b;text-align:right;min-width:0}
+  #out .card.hero .mr.hvs > .mt.r{grid-area:b !important;text-align:right;min-width:0}
   #out .card.hero .mr.hvs > .ms{grid-area:s;justify-self:center;display:flex;align-items:center}
   #out .card.hero .mr.hvs > .mt b{white-space:nowrap;overflow:visible}
   #out .card.hero .mr.hvs .ms b{font-size:52px !important;line-height:1 !important}
@@ -2018,7 +2018,7 @@ th.pwh{text-align:left !important;position:relative;overflow:visible !important}
 .gms{padding:0;overflow:hidden}
 .gm{border-top:1px solid var(--line)} .gm:first-child{border-top:0}
 .gh{display:grid;grid-template-columns:48px auto 48px 1fr;grid-template-areas:"a s h st" "c c c c";align-items:center;column-gap:10px;row-gap:3px;width:100%;border:0;background:none;padding:12px 16px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
-.gh .gt{grid-area:a;font:700 17px Oswald,sans-serif;letter-spacing:.02em} .gh .gt.r{grid-area:h;text-align:right}
+.gh .gt{grid-area:a;font:700 17px Oswald,sans-serif;letter-spacing:.02em} .gh .gt.r{grid-area:h !important;text-align:right}
 .gh .gs{grid-area:s;font:700 22px Oswald,sans-serif;text-align:center;min-width:86px;color:var(--ink)} .gh .gs i{font-style:normal;color:var(--muted);margin:0 6px}
 .gh .gst{grid-area:st;text-align:right;font:700 11px Inter,sans-serif;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .gh .gst em{font-style:normal} .gh .gst .lv{color:var(--live);display:inline-flex;align-items:center;gap:5px}
@@ -3471,7 +3471,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .mv4 .mvg5 .mp{min-width:0;white-space:normal;overflow:hidden;font-size:13px !important;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   #out .mv4 .mvg5 .mp.ad b{font-weight:700;color:var(--ink)} #out .mv4 .mvg5 .mp.dr b{font-weight:500}
   #out .mv4 .mvt span{font:600 11.5px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap}
-  #out .mv4 .mvg5 .mvbd{grid-area:b}
+  #out .mv4 .mvg5 .mvbd{grid-area:b !important}
   #out .mv4 .mvi.on .mvbl{grid-row:3 !important}
   #out#out .mv4 .mvg5 .mvt{display:block !important;text-align:left !important;align-self:end;padding:0 !important;margin:0 !important;width:auto !important}
   #out .mv4 .mvg5 .mf{align-self:start}
@@ -4746,6 +4746,61 @@ html body .sheet .box .pslg{background:var(--pslbg,var(--card)) !important}
 /* K78 (Serhat 3 Nov): Compare header — the 3-letter owner tag sits at the end of "G · GSW · 6 GP" */
 html body .cps small .cpo{display:inline-block !important;margin:0 0 0 7px !important;vertical-align:1px;position:static !important}
 
+
+/* K75 B (Serhat 3 Nov): wide team page — the team band (same type sizes, rank right-aligned in it), category rank and waiver in a left
+   column; the week strip on top of the right column, the roster right under it */
+@media (min-width:1080px){
+  html body #out .tpg,html body #tpage .tpg{grid-template-columns:minmax(340px,420px) minmax(0,1fr) !important;grid-template-areas:"bk bk" "hd wk" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto 1fr !important;align-items:start !important}
+  html body #out .tpg{grid-template-areas:"hd wk" "ca ro" "wv ro" !important;grid-template-rows:auto auto 1fr !important}
+  html body .tpg > .tph1{grid-area:hd !important;align-self:stretch} html body .tpg > .tpwk{grid-area:wk !important;align-self:stretch;display:flex;align-items:center;padding:12px 14px !important;min-width:0}
+  html body .tpg > .tpcc{grid-area:ca !important} html body .tpg > .tprs{grid-area:ro !important;align-self:stretch !important} html body .tpg > .tn1s{grid-area:wv !important;align-self:stretch !important}   /* R23: both columns end together */
+  html body .tpg > .tph1 .tn1h{display:flex;align-items:center;gap:12px} html body .tpg > .tph1 .tn1rk{margin-left:auto;text-align:right}
+  html body .tpg > .tpwk .tn1w{width:100%;margin:0 !important;padding:0 !important} html body #tpage .tpg > .tpwk{padding-right:58px !important}   /* room for the page's × */
+  /* K73: waiver — moves on the left at full length (no inner scroll), FAAB left and adds stacked on the right */
+  html body #out .tpg > .tn1s,html body #tpage .tpg > .tn1s{display:grid !important;grid-template-columns:minmax(0,1fr) 124px;grid-template-areas:"h h" "mv b";align-items:start;padding-bottom:12px}
+  html body #out .tpg > .tn1s > .tpk:first-child,html body #tpage .tpg > .tn1s > .tpk:first-child{grid-area:h !important} html body #out .tpg > .tn1s > .tn1bud,html body #tpage .tpg > .tn1s > .tn1bud{grid-area:b !important;grid-template-columns:1fr !important;grid-auto-rows:min-content;align-self:start !important;align-content:start;padding:2px 14px 0 0 !important;gap:8px}
+  html body #out .tpg > .tn1s > .tpk:not(:first-child),html body #tpage .tpg > .tn1s > .tpk:not(:first-child){display:none} html body #out .tpg > .tn1s > .tn1mv,html body #tpage .tpg > .tn1s > .tn1mv{grid-area:mv !important;max-height:none !important;overflow:visible !important;margin-top:2px}
+  html body #out .tpg > .tn1s .tn1mv.lim .tn1m:nth-child(n+6):nth-child(-n+10),html body #tpage .tpg > .tn1s .tn1mv.lim .tn1m:nth-child(n+6):nth-child(-n+10){display:grid}
+}
+
+/* K74 A (Serhat 3 Nov, PC): thin one-line card band — small round photo left; name with the per-game rank right; under it team · position
+   and the owner chip; ~96 px instead of ~250 */
+@media (min-width:900px){
+  html body #help .pcd.pc1 .n1band{display:flex !important;flex-direction:row !important;align-items:center !important;gap:16px;min-height:0 !important;height:auto !important;padding:14px 76px 14px 22px !important}
+  html body #help .pcd.pc1 .n1band .pph{order:-1;flex:none;width:64px !important;height:64px !important;margin:0 !important;border-radius:50% !important;overflow:hidden;position:relative !important;inset:auto !important;background:rgba(255,255,255,.14) !important;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+  html body #help .pcd.pc1 .n1band .pph img{width:100% !important;height:100% !important;object-fit:cover;object-position:50% 20%;position:static !important}
+  html body #help .pcd.pc1 .n1band .pch{flex:1;min-width:0;padding:0 !important;display:flex !important;flex-direction:row !important;flex-wrap:wrap;align-items:center;justify-content:flex-start !important;text-align:left !important;column-gap:10px;row-gap:4px}
+  html body #help .pcd.pc1 .n1band .n1nl{flex:1 1 100% !important;width:100%;display:flex !important;justify-content:space-between !important;align-items:baseline !important}
+  html body #help .pcd.pc1 .n1band .n1nl .n1nm{font-size:30px !important;line-height:1.05 !important}
+  html body #help .pcd.pc1 .n1band .pch>span{font-size:14px;opacity:.9;flex:0 0 auto !important;width:auto !important;text-align:left !important;margin:0 !important;display:inline-block !important}
+  html body #help .pcd.pc1 .n1band .n1br,html body #help .pcd.pc1 .n1band .n1br .ptg{flex:0 0 auto !important;width:auto !important;justify-content:flex-start !important;margin:0 !important}
+  html body #help .pcd.pc1 .n1band .n1br{display:inline-flex !important;margin:0 !important;padding:0 !important;position:static !important}
+  html body #help .pcd.pc1 .n1band .n1rkw{font-size:32px !important}
+}
+
+/* K80: the facts a take is based on sit under Claude's text, smaller, with a "Based on" label */
+.ptk .pbon{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.ptk .pbon .pbonl{display:block;font:800 9px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ptk .pbon .pbs{margin:0 !important;padding:0 !important;border:0 !important} .ptk .pbon .pbs p{font-size:12px !important;color:var(--muted) !important}
+.ptk .pbon .pbs .pbl{font-size:9px}
+
+/* K81 (Serhat 3 Nov, phone Players): no STATS / SHOW labels; the search box takes the free room to the left */
+@media (max-width:699px){ html body #out .ptop .plab{display:none !important} html body #out .ptop .prow:last-child{flex-wrap:nowrap !important} html body #out .ptop .prow:last-child .pq{flex:1 1 auto !important;margin-left:0 !important;min-width:90px} html body #out .ptop .prow:first-child .pseg{flex:1 1 auto} }
+@media (max-width:400px){ html body #out .ptop .prow:last-child{flex-wrap:wrap !important} html body #out .ptop .prow:last-child .pq{flex:1 1 100% !important} }   /* iPhone: All / Mine / FA and the search do not fit on one line (R24) */
+/* K83: no East / West jump buttons (both tables are on the page) */
+html body #nav .nbjump{display:none !important}
+
+/* F44 (Serhat 3 Nov: "mouse ile dolanırken basabileceğim şeylerde bir hareket olmalı"): one feedback system for everything clickable, only with a
+   real mouse (no hover on touch): hand cursor; buttons, chips and day / week boxes take a faint tone (the selected one stays as it is); rows that
+   open a card or a team light their name; a press shrinks a button a little; keyboard focus gets an orange ring */
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled),[data-tm],[data-pc],[data-gomu],[data-nbt],.wch:not(.off),.gsd,.tn1c,summary,a.pnw{cursor:pointer}
+  button:not(:disabled):not([aria-pressed="true"]):not(.on):not(.lv):not(.x):not(.pnav):hover,.wch:not(.on):not(.off):not(.lv):hover,.gsd:not(.on):hover,.tn1c:not(.lv):hover,a.pnw:hover,.ptk summary:hover{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--ink) 7%,transparent) !important;transition:box-shadow .12s}
+  tr[data-pc]:hover td.pn b,tr[data-pc]:hover td.n b,tr[data-pc]:hover td.gn b,tr[data-tm]:hover td.t span,tr[data-tm]:hover td.t b,tr[data-nbt]:hover td.tn b,[data-tm]:hover > .nm .tn{color:var(--acc) !important;transition:color .12s}
+  .pnav:hover,.x:hover{filter:brightness(1.08)}
+}
+button:not(:disabled):active,.wch:active,.gsd:active,.tn1c:active{transform:scale(.97);transition:transform .08s}
+:focus-visible{outline:2px solid var(--acc) !important;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -5188,9 +5243,12 @@ function leftOf(w, s){
     return (w.games || {})[tm] || 0; }
   if (!(w === CUR && LIVEOK)) return 0;
   const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay();
-  if ((D.out || []).includes(s.player)) return 0;            // injured (Out): Yahoo doesn't count his remaining games
+  // F45 (Serhat 3 Nov): an Out player counts again from his expected return (ESPN estimate, or Claude's view when it has one); no date → 0, like Yahoo
+  const ret = (D.injRet || {})[s.player];
+  if ((D.out || []).includes(s.player) && !ret) return 0;
   let n = 0;
   Object.entries(D.schedule || {}).forEach(([d, ts]) => { if (!ts.includes(team)) return;
+    if ((D.out || []).includes(s.player) && d < ret) return;   // still out that day
     if (d > today) n++;
     else if (d === today) {                       // today's game is either already played (counted in GP) or still to come — never both
       const g = LV.today && LV.today.games.find(g => g.teams.includes(team));
@@ -5916,10 +5974,14 @@ function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(nam
   // K56: "after BKN @ NYK" instead of "after the game"; the matchup comes from the game line ("Nov 2 @ NYK · …")
   const KD = x => { const b = x.basis || {}, m = x.kind === 'game' && (b.x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/);
     return m ? `after ${team ? team + ' ' : ''}${m[1]} ${m[2]}` : {game: 'after the game', injury: 'after injury news', trade: 'after the trade', review: 'weekly review'}[x.kind] || ''; };
+  // K80 (Serhat 3 Nov, Toppin): Claude's words first, the facts under them ("Based on"); a headline is shown once (with the newest take), and not
+  // when the injury note already says the same
+  const seenN = new Set(), dd = x => { const b = x.basis; if (!b || !b.n) return x; const same = seenN.has(b.n) || (b.x || '').includes(b.n.slice(0, 40)); seenN.add(b.n);
+    return same ? {...x, basis: {...b, n: '', na: ''}} : x; };
   const isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;   // F41: written under the current comment rules
   // K57: games played after the newest take (a quiet night gets no take; say the take is older than his last games)
   const gl = (D.glog || {})[name] || [], d0 = (xs[0].date || (xs[0].at || '').slice(0, 10)), since = gl.filter(r => r[0] > d0 && (r[2] || 0) > 0).length;
-  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => `<div class="ptk">${BASIS(x, name)}<div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p></div>`).join('')}</div>`; }
+  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => { const bx = BASIS(dd(x), name); return `<div class="ptk">`.concat(`<div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>`, bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : '', '</div>'); }).join('')}</div>`; }
 // the news a person would want for a player: fresh (a week), not a box-score recap, game-day notes only ~20 h, stories only when they name him
 function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i, fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;
@@ -6101,7 +6163,7 @@ function teamPage(team, inline){
   const WKS = FORM ? `<div class="tpstrip"><small>Matchups</small>${FORM}${NXO ? `<button class="fs nx" data-gomu="${NXW.week}|${esc(team)}" title="Week ${NXW.week} vs ${esc(SN(NXO))}" aria-label="Week ${NXW.week} next">${NXW.week}</button>` : ''}</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2>${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
-      <div class="tn1w">${WCARDS}</div></div>
+      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpwk"><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
@@ -7021,7 +7083,11 @@ const SCRK = {};
 function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs').forEach(el => { el.style.flex = ''; const w = el.parentNode.clientWidth - 2 * 40, n = Math.max(1, Math.floor((w + 6) / 70)); el.style.flex = `0 1 ${n * 70 - 6}px`; });   // 3A (Serhat 3 Nov): whole chips only, arrows outside
   document.querySelectorAll('.wchips .wcs, .gstrip .gsc').forEach(el => { const k = el.closest('.wchips') ? 'w' + tab : 'g', on = el.querySelector('.wch.on, .gsd.on'); if (!on) return;
   const id = on.dataset.wk || on.dataset.gday || on.textContent, c = SCRK[k];
-  if (c && c.id === id) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return; el.scrollLeft += a.left - b.left - (b.width - a.width) / 2; SCRK[k] = {id, x: el.scrollLeft}; }
+  // K82 (Serhat 3 Nov, phone: the strip jumped to centre the tapped day): a chip already in view stays where it is; one off screen glides in
+  if (c && c.id === id) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return;
+    const inView = a.left >= b.left - 1 && a.right <= b.right + 1, first = !c;
+    if (!inView || first) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }
+    SCRK[k] = {id, x: el.scrollLeft}; }
   if (!el._sk) { el._sk = 1; el.addEventListener('scroll', () => { const o = el.querySelector('.wch.on, .gsd.on'); SCRK[k] = {id: o ? (o.dataset.wk || o.dataset.gday || o.textContent) : '', x: el.scrollLeft}; }, {passive: true}); } }); }
 let WBX = null;
 function navHost(){
