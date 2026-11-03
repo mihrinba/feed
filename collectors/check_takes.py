@@ -23,6 +23,12 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  (v6) dönüş tarihi yok: yorum Out bir oyuncunun adını anıyor ama hiçbir dönüş tahmini / "no return date" yok (McCain).
   UYARI  (v6) upside kayıtta yok: son yorum bir tavandan söz ediyor ("Top 25 upside") ama görüş kaydında upside yok (Markkanen).
   UYARI  (v6) Fade geçen sezonla karşılaştırmıyor: yorumda "last season" / "last year" yok (Wiggins).
+  HATA   (v7) sıra aralığı: "#85-88", "108th-129th" (Bey); tek sıra ya da kademe yaz. Kural v7 ve sonrası yazılanlarda HATA, öncekilerde UYARI.
+  UYARI  (v7) karışık cümle: 50+ kelime ya da 8+ sayı tek cümlede (Reaves: 52 kelime, 11 sayı).
+  UYARI  (v7) bulanık görüş: "Lock around the Top 150", "near Top 75", "Top 75 range" (Bey); "Expect a Top 150 player … (Lock)".
+  UYARI  (v7) dönen cümle: "even though" / "although" (Ware); önce sonuç, neden ayrı cümlede.
+  UYARI  (v7) elenen bağlantı: "too few to separate", "than with …" (Bey–Missi); elediğin oyuncuyu anma.
+  UYARI  (v7) Radar'da upside yok (Ware): yüksek tavan kayda yazılır ve yorumda net söylenir.
 Çıkış kodu: hata varsa 1."""
 import datetime as dt, json, os, re, sys
 
@@ -55,6 +61,30 @@ DATE_HINT = re.compile(r"\b(Nov|Dec|Jan|Feb|Mar|Apr|May|October|November|Decembe
                        r"\bESPN\b|no return date|without a (?:return )?date|out for the season|season-ending|indefinitely|day-to-day|"
                        r"(?:this|next) week|tomorrow|tonight|in \w+ weeks?", re.I)
 UPSIDE_TXT = re.compile(r"\bTop[- ](?:25|50|75|100|125)\b[^.]{0,12}\bupside\b|\bupside\b[^.]{0,30}\bTop[- ](?:25|50|75|100|125)\b", re.I)
+
+
+RANK_RANGE = re.compile(r"#\d+\s*[-–]\s*#?\d+\b|\b\d+(?:st|nd|rd|th)\s*[-–]\s*\d+(?:st|nd|rd|th)\b")
+VAGUE = re.compile(r"\b(?:around|near|close to) (?:the )?Top[- ](?:25|50|75|100|125|150)\b|\bTop[- ](?:25|50|75|100|125|150) (?:range|territory)\b", re.I)
+TURN = re.compile(r"\b(even though|although)\b", re.I)
+RULED_OUT = re.compile(r"\b(too few to separate|can'?t separate|cannot separate|than with [A-Z]|rather than [A-Z][a-z]+ [A-Z])", re.I)
+
+
+def v7_issues(t):
+    """v7 (Reaves / Bey / Ware): sade yazım kontrolleri. [(tür, ayrıntı)] — tür: range / long / vague / turn / ruled_out."""
+    out = [("range", m.group(0)) for m in RANK_RANGE.finditer(t or "")]
+    for snt in sentences(t or ""):
+        w, n = len(snt.split()), len(NUM.findall(snt))
+        if w >= 50 or n >= 8:
+            out.append(("long", f"{w} kelime, {n} sayı: \"{snt[:80]}…\""))
+    out += [("vague", m.group(0)) for m in VAGUE.finditer(t or "")]
+    out += [("turn", m.group(0)) for m in TURN.finditer(t or "")]
+    out += [("ruled_out", m.group(0)) for m in RULED_OUT.finditer(t or "")]
+    return out
+
+
+V7_MSG = {"range": "sıra aralığı (tek sıra ya da kademe yaz)", "long": "karışık cümle (bir cümle bir fikir)",
+          "vague": "bulanık görüş (\"Expect a Top 150 player … (Lock)\")", "turn": "dönen cümle (önce sonuç, neden ayrı cümlede)",
+          "ruled_out": "elenen bağlantı anılmış (sadece asıl sebebi yaz)"}
 
 
 def rote_not_tiers(t):
@@ -157,6 +187,8 @@ def main():
             rn = rote_not_tiers(t)
             if len(rn) >= 2:
                 err.append(f"{tag}: komşu kademe kalıbı ({' / '.join(rn)}); kademenin nedenini söyle, komşu sadece tartışmalıysa ve tek yönde (v6)")
+            for kind_, det in v7_issues(t):
+                (err if kind_ == "range" and (x.get("rv") or 0) >= 7 else warn).append(f"{tag}: v7 {V7_MSG[kind_]}: {det}")
             ev6 = E.get(x.get("id", "")) or {}
             nd = names_out_without_date(t, out_names, player, ev6.get("team") or (ev6.get("ctx") or {}).get("team") or x.get("team"))
             if nd:
@@ -165,7 +197,7 @@ def main():
                 err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
             if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
                     not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
-                err.append(f"{tag}: görüş cümlesi yok (etiket + kademe + dönem: \"Still a Lock around the Top 150 for the season.\")")
+                err.append(f"{tag}: görüş cümlesi yok (etiket + kademe + dönem: \"Expect a Top 150 player for the rest of the season (Lock).\")")
             if x.get("at", "") >= "2026-11-03T13:30" and not x.get("rv"):
                 warn.append(f"{tag}: rv (kural sürümü) yok")
             for snt in ss:
@@ -243,6 +275,8 @@ def main():
             warn.append(f"{pn} görüş: yorum tavandan söz ediyor ama kayıtta upside yok (v6)")
         if tg == "Fade" and lt6 and not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt6, re.I):
             warn.append(f"{pn} görüş: Fade ama yorum geçen sezonla karşılaştırmıyor (v6: sıra, dakika, isabet, kategoriler)")
+        if tg == "Radar" and (v.get("rv") or 0) >= 7 and not v.get("upside"):
+            warn.append(f"{pn} görüş: Radar ama upside yok (v7, Ware): tetik gelirse hangi kademe, kayda yaz")
         if tg in ("Rental", "Stream") and v.get("upside"):
             err.append(f"{pn} görüş: {tg} tek kademe; upside yazılmaz (v4)")
         if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):

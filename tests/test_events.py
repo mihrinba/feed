@@ -107,3 +107,18 @@ def test_check_takes_v6_rules():
     assert C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75"})
     assert not C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75", "upside": "Top 25"})
     assert not C.upside_unrecorded("A Rental at Top 125.", {"tag": "Lock"})
+
+
+def test_check_takes_v7_rules():
+    import check_takes as C
+    bey = ("He's a Lock around the Top 150 for the season, matching his #85-88 finish last season and the 108th-129th run before; "
+           "with Missi off the floor he's played only two games, too few to separate that link.")
+    k = [x[0] for x in C.v7_issues(bey)]
+    assert k.count("range") == 2 and "vague" in k and "ruled_out" in k
+    assert "turn" in [x[0] for x in C.v7_issues("Ware's minutes are capped at 19-20 even though nobody is hurt.")]
+    reaves = ("Reaves' 53.9% shooting is above his 48% mark, rank (54) above (77), minutes 35.8 and usage 22 match 34.5 and 22, "
+              "turnovers 4.6 up from 3.0.")
+    assert [x[0] for x in C.v7_issues(reaves)] == ["long"]
+    herro = ("Herro's free throws (69.6%) are far below his 89.7% career mark. Expect a Top 75 player for the rest of the season (Lock). "
+             "Top 50 if the free throws recover.")
+    assert C.v7_issues(herro) == []

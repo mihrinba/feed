@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 6** (3 Kas 2026, 18:15 UTC: "not Top X / not Top Y" kalıbı yok, geçen sezonla tam karşılaştırma, adı geçen her eksiğe dönüş tarihi, yorumdaki upside kayda; önceki v5 16:10). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 7** (3 Kas 2026, 20:00 UTC: sade cümle (tek fikir, ≤ 50 kelime, < 8 sayı), görüş cümlesi düz beklentiyle ("around" yok), sıra aralığı yok, elenen bağlantı anılmaz, yüksek tavanlı Radar net söylenir; önceki v6 18:15). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -126,14 +126,27 @@ Haber başlığı da üstte; yorum haberi yeniden anlatmaz, anlamını söyler (
 Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 rebounds… in a 19-point win." → YANLIŞ, yazma).
 Her yorumda şu üçü olmalı (en çok 4 cümle):
 1. **Neden:** gecenin sebebi tek cümlede (kim yoktu, fark açıldı ve erken oturdu, faul, ilk 5'ten çıktı; ya da "no clear reason in the data").
-2. **Görüş:** etiket + kademe + dönem, okunur bir cümleyle: "Still a Lock around the Top 150 for the season." /
-   "A Rental at Top 100 level until Johnson returns (ESPN ~Nov 4)." / "Stash: out until about Jan 2, a Top 50 player when back." /
+2. **Görüş:** etiket + kademe + dönem, okunur bir cümleyle, **önce düz beklenti** (v7, Bey: "He's a Lock around the Top 150" açık değil):
+   "Expect a Top 150 player for the rest of the season (Lock)." / "A Top 100 player until Johnson returns (ESPN ~Nov 4), then back to
+   the bench (Rental)." / "Out until about Jan 2, a Top 50 player when back (Stash)." /
    "Below 150 even with the extra minutes: no threes and few steals or blocks."
+   "around / near the Top N" yok: kademe zaten bir aralık; "Lock around", "Top 75 range" gibi bulanık ifade UYARI.
    ("no fantasy value for the rest of 2026" gibi muğlak ifade yok: dönemi ve dönüşte beklenen kademeyi söyle.)
 3. **Ne değiştirir / neye bakılır:** tek kısa ifade (görüş kaydındaki `changes`).
 Örnek (Grayson Allen): "Allen played only 19 minutes because Charlotte lost by 33 and sat its starters early, not a role change.
-Still a Lock around the Top 150 for the season. Watch his minutes in a close game; two short nights in a row would mean a smaller role."
+Expect a Top 150 player for the rest of the season (Lock). Watch his minutes in a close game; two short nights in a row would mean a smaller role."
 `check_takes.py` görüş cümlesi (etiket ya da Below 150, ve kademe) olmayan yorumu HATA sayar.
+
+## Sade yazım (v7, Serhat 3 Kas: Reaves "bilgiler güzel ama çok karışık", Ware "ilk cümleyi anlamadım", Bey "net değil")
+İyi örnekler v6'dan: Herro 5/5, Hayes 5/5 (tek sebep, tek görüş, tek tetik). Kurallar:
+- **Bir cümle, bir fikir.** Bir cümle en çok ~30 kelime ve 3–4 sayı; 50 kelime ya da 8 sayı üstü check_takes UYARI. Rakamları
+  parantezle yığma ("rank (54) above his shot-adjusted one (77)") ve iç terim kullanma ("shot-adjusted rank", "per-36 usage"):
+  okur ne demek olduğunu bilmez; anlamını söyle ("he takes more shots than last year").
+- **Önce sonuç, sonra neden.** İlk cümle oyuncu hakkındaki ana yargı; ikinci cümle onu taşıyan tek kanıt. "even though / although" ile
+  açılan ya da ortasında dönen cümle yok (Ware: "capped at 19-20 even though Milwaukee hasn't had any new frontcourt injury"): iki cümleye böl.
+- **Sıra aralığı yok:** "#85-88", "#108-129" yazma; tek sıra ("ranked 85th last season") ya da kademe (check_takes HATA).
+- **Kendi içinde çelişme:** kademe ile verdiğin dayanak aynı yönü göstermeli (Reaves: "Top 75, the range his role produced last season
+  (#27)" çelişik: #27 Top 50'dir). Geçen sezonu anıyorsan farkı söyle ("ranked 27th last season; the turnovers are what cost him a tier now").
 
 ## Format (bu sırayla, gereksizini atla; "ne oldu" üstteki dayanakta, tekrar yok)
 1. **Oyuncunun sorusu** (dosyadaki `question`) bu olayla nasıl değişti — tek cümle.
@@ -145,9 +158,14 @@ Still a Lock around the Top 150 for the season. Watch his minutes in a close gam
 4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect him around the Top 150 once Banchero is back"),
    hangi kategoriler, neye bakmalı. Takıma özel tavsiye yok (G12). Durum etiketi (`tag`) herkese aynı ve sitede görünür
    (Serhat 3 Kas, F34); yorumda "al / bırak" demek yerine etiket ve kademe konuşur. Takıma göre al-sat sadece Serhat'ın sabah raporunda.
+   İstisna değil ama netlik (v7, Ware 2/5: "freedeyse bakınca direk almalıyım demeliyim"): beklenenin 2+ kademe üstünde gerçekçi tavanı olan
+   Radar / Stash'te yorum bunu açıkça söyler, herkese aynı cümleyle ("one of the highest-upside players likely to be available: Top 75 if
+   he gets 2-3 more minutes"), `upside` kayda yazılır ve **önündeki engel** adıyla söylenir: dakikasını kim alıyor, o oyuncunun
+   sakatlık / dönüş durumu (veriden), haberlerde takas söylentisi varsa o. "Kimin kadrosunda" yok (G12), ama değer belirsiz bırakılmaz.
 - **Bağlantı kanıtı** (v5, Bey–Missi): Rental döneminde adı geçen eksik oyuncu `with_without`'ta en az 3 maç "varken" ve başka bir eksikten
   ayrı bir bölünmeyle görünmeli; yoksa dönemi onun dönüşüne bağlama. Aynı maçlarda birden çok eksik varsa en çok örtüşen pozisyondakini
-  (guard'ın yedeği guard) esas al ya da "can't separate" de.
+  (guard'ın yedeği guard) esas al. **Elediğin bağlantıyı yorumda anma** (v7, Bey 2/5: "Missi ile ilgili değilse niye bahsediyoruz?"):
+  "more with Murray and Poole than with Missi" yazma; sadece asıl sebebi söyle. Sebep ayrılamıyorsa "several guards out" de, tek tek eleme.
 - **Yön kontrolü** (K57, Wagner hatası): eksik bir takım arkadaşının dönüşü yedeğin dakikasını **düşürür**; "worth a look when X returns" YANLIŞ.
 - Sebep listesine faul ve maç farkını da kat: düşük dakika + 5–6 faul = faul problemi; düşük dakika + 15+ fark = erken oturdu
   ("no clear reason" deme, sebep bu).
@@ -219,6 +237,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v7 (3 Kas 20:00 UTC): Serhat'ın 10 v6 puanı (Herro 5, Hayes 5, Allen 4, Markkanen 4, Sanders 4, Toppin 4, Reaves 3, McCain 3, Ware 2, Bey 2) → sade yazım (bir cümle bir fikir, önce sonuç, "even though" yok, rakam yığma ve iç terim yok); görüş cümlesi düz beklentiyle ("Expect a Top 150 player … (Lock)", "around the Top N" yok); sıra aralığı ("#85-88") yok; elenen bağlantı anılmaz; yüksek tavanlı Radar / Stash net söylenir + upside kayda + önündeki engel. check_takes: 5 yeni kontrol.
 - v6 (3 Kas 18:15 UTC): Serhat'ın 6 v5 puanı (Powell 4, Reaves 3, Wiggins 3, Markkanen 3, Hayes 3, McCain 3) → iki yönlü "not Top X / not Top Y" kalıbı kalktı (komşu kademe sadece tartışmalıysa, tek yönde); geçen sezondan düşüşte "o sırayı ne getirdi, şimdi ne eksik"; tek gösterge yerine geçen sezonla tam karşılaştırma; adı geçen her eksiğin dönüş tarihi (her etikette); yorumdaki tavan kayıtta `upside`. check_takes: 3 yeni kontrol.
 - v5 (3 Kas 16:10 UTC): Serhat'ın 3 v4 puanı (Reaves 2, Ware 2, Bey 1) → kademe neden bu / neden komşusu değil, geçmiş sezonlar kademeye girer; "Top N" sadece kademe sayısı; Rental bağlantısı `with_without` kanıtlı (3+ maç, ayrı bölünme); "X's question is" açılışı HATA; dönüş yakınsa Rental yok (Bey: Murray / Poole Nov 4). check_takes: 4 yeni kontrol.
 - v4 (3 Kas 16:50): Rental / Stream'de `upside` yok (kısa dönem, tek kademe); Rental dönemi kim + ne zaman (`until Siakam returns ~Nov 20`); yorum eksikleri ve dönüş tahminlerini ve dönüşten sonra ne olacağını söyler.
@@ -228,6 +247,13 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
 - v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
+- **3 Kas 20:00 UTC (Serhat'ın v6 puanları, Take Tracker; v7 kuralları):**
+  - *Bilgi doğru, yazı karışık* (Austin Reaves, 3/5: "bilgiler güzel ama çok karışık yazmış"): ilk cümle 52 kelime ve 11 sayıydı (isabet, kariyer, şimdiki sıra, düzeltilmiş sıra, dakika, kullanım, TO, hepsi bir arada); ikinci cümle "Top 75 … geçen sezon #27" diye kendiyle çelişti. Kural: bir cümle bir fikir, ≤ 50 kelime ve < 8 sayı (check_takes UYARI); kademe ile anılan geçen sezon sırası farklı kademedeyse farkı söyleyen ayrı cümle.
+  - *Elenen bağlantıyı anma* (Saddiq Bey, 2/5: "Yves Missi ile ilgili değilse niye bahsediyoruz?"): v5 dersini uygularken yorum Missi'yi eledi ama adını yine yazdı. Sadece asıl sebep (Murray / Poole, dönüş ~Nov 4) yazılır. "too few to separate" gibi iç muhakeme okura gitmez (check_takes UYARI).
+  - *Görüş cümlesi düz* (Saddiq Bey, 2/5: "he is a Lock around ile başlayan cümle açık değil. doğru yorumlar var ama net değil"): "Lock around the Top 150 … matching his #85-88 finish … #108-129 run" hem bulanık hem aralıklı. Kural: "Expect a Top 150 player for the rest of the season (Lock)."; "around / near the Top N" ve "#85-88" sıra aralığı yok (UYARI / HATA). Talimattaki örnek cümleler de buna göre değişti.
+  - *"even though" ile dönen cümle yok* (Kel'el Ware, 2/5: "ilk cümleyi anlamadım, even though derken?"): "minutes are capped at 19-20 even though Milwaukee hasn't had any new frontcourt injury" okura neyin neye karşı olduğunu söylemiyor. Önce sonuç ("His minutes have dropped to 19-20 a night"), sonra bilinen ya da bilinmeyen neden, ayrı cümlede (check_takes UYARI).
+  - *Yüksek tavanlı Radar net söylenir* (Kel'el Ware, 2/5: "bu durumda bile 157. … 2-3 dakika daha alırsa top 75 olacaksa bu adama daha çok dikkat çekmeliyiz; önündeki adamlar kimler, sakatlanır mı, takaslanır mı; freedeyse direk almalıyım demeliyim"): Radar'da tavan yazıldı ama kayda `upside` girmedi ve önündeki oyuncular anılmadı. Kural: beklenenden 2+ kademe yüksek tavan varsa yorum bunu herkese aynı, açık bir cümleyle söyler ("one of the highest-upside players likely to be available"), `upside` kayda yazılır (Radar'da upside yoksa check_takes UYARI) ve dakikasını kimin aldığı + o oyuncuların sakatlık / takas durumu (veride ya da haberde varsa) söylenir.
+  - *Ne iyi gitti* (Tyler Herro 5/5, Jaxson Hayes 5/5 "right", Allen / Markkanen / Sanders / Toppin 4/5): tek sebep (Herro: FT% kariyerinin çok altında), geçmiş sezonla tek kıyas (Hayes: "never ranked better than 215th"), dönem ve dönünce ne olacağı. Bu yapı korunur.
 - **3 Kas 18:15 UTC (Serhat'ın v5 puanları, Take Tracker; v6 kuralları):**
   - *Komşu kademe ezberi yok* (Norman Powell, 4/5: "not top 100 not top 50 kalıplarını çok sık ezbere bağladık, sadece gerekli yerde"; Jaxson Hayes, 3/5: "not top 150 kısmı gereksiz"; Lauri Markkanen, 3/5: "not top 25 not top 50 gereksiz"): v5'in "neden komşusu değil" cümlesi her yoruma iki yönlü kalıp olarak girdi. Kural: yorum kademenin nedenini söyler; komşu kademe ancak seçim gerçekten tartışmalıysa ve tek yönde, kendi cümlesinde ("Top 75 because the shooting should cool toward his 48% career mark"). Bir yorumda iki "not Top N" = HATA (check_takes). v5 dersindeki (Reaves 2/5) örnek cümle bu kuralla değişti.
   - *Geçen sezondan düşüşte: o sırayı ne getirdi, şimdi ne eksik* (Austin Reaves, 3/5: "geçen sene onu 27. yapan neydi, şu an ne eksik"): yorum "isabet sıcak, soğuyacak" dedi ama #27'den #54 / düzeltilmiş #77'ye neden indiğini açıklamadı; isabet daha iyiyken sıra düşükse fark başka kategorilerde (`last_season`: dakika, steal / blok, TO, kullanım). Kademe geçen sezondan aşağıdaysa o farkı kategoriyle söyle: "ranked 27th last season on X and Y; X is down to …".
@@ -247,7 +273,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   - *Radar'da tetik sayıyla* (McCain, 4/5): "shooting must improve" yetmez; normali ne (kariyer / geçen sezon FG%), hangi sayıda alınır: "Add if his FG gets back toward his 44% from last season over the next 5 games while starting."
   - *Sıra cümleleri anlaşılır* (Ware, 3/5): "finished a top-51 season" gibi yarım ifade yok; "ranked 51st last season" de. Kademe beklentidir; şimdiki sıra ayrıca söylenir ("#120 now, expected Top 150, upside Top 50").
   - *Bağlantıyı kanıtla* (Wagner–Demin 2/5, Saddiq Bey–Yves Missi 3/5): bir oyuncunun dakikasını bir eksik oyuncuya bağlamadan önce `with_without`'ta fark olmalı **ve** pozisyonlar örtüşmeli (aynı mevki ya da aynı rotasyon dakikaları). Pozisyonlar farklıysa bağlantıyı kurma ya da nasıl etkilediğini açıkla ("Missi out means Bey plays some small-ball four"); veri desteklemiyorsa "no clear link" de.
-  - *Yarın dönen oyuncu Stash değildir* (Toppin, 2/5 "wrong"): ESPN dönüşü 7 günden yakınsa Stash verme; haftalık kilit için dönüş haftasındaki beklentiyle Lock / kademe yaz ("back Nov 4, Lock around Top 150 from next week"). Stash sadece en az ~1 hafta dışarıda olan için.
+  - *Yarın dönen oyuncu Stash değildir* (Toppin, 2/5 "wrong"): ESPN dönüşü 7 günden yakınsa Stash verme; haftalık kilit için dönüş haftasındaki beklentiyle Lock / kademe yaz ("back Nov 4; expect a Top 150 player from next week (Lock)"). Stash sadece en az ~1 hafta dışarıda olan için.
   - *Renk = değer* (Dean Wade 4/5): site rozet rengini kademeye göre soldurur (Below 150 gri); yorum bundan etkilenmez (backlog K76).
 - **3 Kas, v2 pilot (Claude'un kendi kontrolü):**
   - *Kademe = düzeltilmiş sıranın kademesi* (Herro: düzeltilmiş #60, yorum "FT dönerse Top 75" diyor ama kademe Top 100 yazıldı). Başlangıç `rank.adjusted`'ın düştüğü kademe; ondan ayrılırsan nedenini yorumda söyle (sakatlık riski, rol değişikliği). check_takes iki kademeden fazla farkı UYARI sayar.
