@@ -4572,6 +4572,10 @@ html body[data-tab="lg"] #out#out .bud tr.me td.t,html body[data-tab="lg"] #out#
   .pcd.pc1 .n1nl .n1nm{flex:0 1 auto;min-width:0}
   .pcd.pc1 .n1br>b,.pcd.pc1 .n1br>small{display:none}
 }
+
+/* week chips: no side padding on the scrolling strip, so the sticky ‹ › arrows sit on its very edge and nothing peeks out beside them (Serhat 3 Nov, Haram desktop: "W1 5-" showed left of ‹; reported twice) (R45) */
+html body #out#out .wslot .wbx.wchips,html body #out#out .hero>.wslot .wbx.wchips,html body #nav#nav .wbx.wchips{padding-left:0 !important;padding-right:0 !important}
+html body .wchips .wcar[data-step="-1"]{box-shadow:10px 0 10px -2px var(--card) !important} html body .wchips .wcar[data-step="1"]{box-shadow:-10px 0 10px -2px var(--card) !important}   /* a chip under the arrow fades out instead of showing a sliver */
 </style>
 </head>
 <body>

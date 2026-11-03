@@ -47,6 +47,7 @@ görüntülerden bakar.
 | R42 | Geniş ekranda takımın hafta kartları: kart ya tamamen görünür ya hiç (kenarda yarım kart yok). | iPad'de yarım kart (Serhat 2 Kas). |
 | R43 | Geniş ekranda (iPad yatay dahil) Matchups ve Haram'ın hafta kutuları ile NBA Games'in gün kutuları aynı boy: 64×51, seçili / canlı kutu da aynı. | "hafta seçim kutuları aynı büyüklükte olsun, games gün kutucuğu da" (Serhat 2 Kas). |
 | R44 | League sekmelerinde aynı yazı: Standings / Team stats / FAAB'da sıra (Inter 12.5 px telefon, 15 px iPad ve üstü) ve takım adı (Inter 15 / 17 px) aynı; Standings ve FAAB sayıları Inter (FAAB'da $ kalın). Team stats'ın 9 kategori sütunu sığması için Oswald kalır. | "standings faab fontları çok farklı mobilde" (Serhat 2 Kas). |
+| R45 | Hafta / gün şeridinde sabit ‹ › okların dışında (okla şeridin kenarı arasında) hiçbir kutu parçası görünmez. | Haram masaüstünde ‹'nin solunda "W1 5-" görünüyordu; iki kez bildirildi (Serhat 3 Kas). |
 | R12 | Standings (≥700, tablo karttan darsa): hafta anahtarı tablonun sol kenarında, Haram anahtarı tablonun sağ kenarında. | "en solda olması saçma". |
 | R31 | Compare hizası: head to head satırları eşit yükseklikte, iki taraftaki değerler ve kategori adları kendi sütununda hizalı; hiçbir değer / etiket kesilmez, ekran yatay taşmaz. | Yeni ekran (Serhat: "alignment vs de testlere eklensin şimdiden"). |
 | R32 | "Compare … with" seçicisi: satırlar eşit, arama kutusu tam boy (≥ 36 px), filtreler pencerenin içinde. | Yeni ekran. |
