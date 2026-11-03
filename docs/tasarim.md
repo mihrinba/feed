@@ -130,3 +130,6 @@ görüntülerden bakar.
 - **Team stats anahtarı (K62, PC):** Week / Season / Points eşit (156 × 36 px); Week'in ‹ › okları düğmenin iki ucunda, 28 px dokunma alanı, üzerine gelince zemin.
 - **League adları (K63):** League alt bölümleri her yerde "Standings · Team stats · Transactions · Budgets" (eski "FAAB" / "Moves" yok; telefonda segmentte "Moves" kalabilir).
 - **Etiket rozeti rengi (K76) ve upside (F48):** Below 150 görüşü etiketi ne olursa olsun gri; Claude daha yüksek tavan görüyorsa "· upside 50" (Players'ta "T150 ↑50").
+- **Kart kaydırma (K79):** ‹ › ile gelen komşu kart, açık kartın kendi zemin rengiyle kayar (koyu temada geniş kart zemini --card'dan açık; önce koyu, sonra gri görünüyordu).
+- **Haberler (K77):** kartta en yeni haber açık, gerisi "More news (N)" altında (en çok 6).
+- **Compare başlığı (K78):** sahip etiketi (3 harf / FA) "G · GSW · 6 GP" satırının sonunda; ayrı satır yok.

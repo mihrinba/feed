@@ -4736,6 +4736,16 @@ html body #out .card.stand td.nxw{font:700 13px Inter,sans-serif !important;colo
 
 /* K76: a Below 150 view is grey whatever its tag (Fade · Below 150 must not look like a Rental worth a look) */
 html body .tgb.tg-low{background:color-mix(in srgb,var(--muted) 16%,transparent) !important;color:var(--muted) !important}
+
+/* K79 (Serhat 3 Nov): the sliding neighbour card takes the open card's own background (wide dark cards are lighter than --card; the ghost was dark, then the real card turned grey) */
+html body .sheet .box .pslg{background:var(--pslbg,var(--card)) !important}
+
+/* K77: older headlines behind "More news (N)" */
+.pnmore summary{cursor:pointer;list-style:none;font:700 13px Inter,sans-serif;color:var(--acc,#e8590c);padding:6px 2px} .pnmore summary::-webkit-details-marker{display:none} .pnmore[open] summary{margin-bottom:6px} .pnmore .pnw{margin-top:8px}
+
+/* K78 (Serhat 3 Nov): Compare header — the 3-letter owner tag sits at the end of "G · GSW · 6 GP" */
+html body .cps small .cpo{display:inline-block !important;margin:0 0 0 7px !important;vertical-align:1px;position:static !important}
+
 </style>
 </head>
 <body>
@@ -4927,7 +4937,7 @@ let cardSlide = () => {}, teamSlide = () => {};
 (() => { const sh = $('#sheet'), bx = sh.querySelector('.box'), help = $('#help');
   const nb = d => { const i = CLIST.indexOf(CNAME); return i >= 0 && CLIST[i + d] ? CLIST[i + d] : ''; };
   cardSlide = slider(bx, {on: () => sh.classList.contains('pcs'), cur: () => help, html: d => nb(d) ? pcard(nb(d)) : '',
-    ghost: h => { const g = document.createElement('div'); g.className = 'pslg'; g.innerHTML = h; g.style.top = (bx.scrollTop + help.offsetTop) + 'px'; g.style.left = help.offsetLeft + 'px'; g.style.width = help.offsetWidth + 'px'; bx.appendChild(g); return g; },
+    ghost: h => { const g = document.createElement('div'); g.className = 'pslg'; g.innerHTML = h; g.style.setProperty('--pslbg', getComputedStyle(bx).backgroundColor); g.style.top = (bx.scrollTop + help.offsetTop) + 'px'; g.style.left = help.offsetLeft + 'px'; g.style.width = help.offsetWidth + 'px'; bx.appendChild(g); return g; },
     go: d => { const n = nb(d); if (n) { openCard(n); bx.scrollTop = 0; } }});
   sh.querySelectorAll('.pnav').forEach(b => b.onclick = e => { e.stopPropagation(); cardSlide(+b.dataset.pn); });
   document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,select,textarea')) return; const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
@@ -5953,11 +5963,12 @@ function newsBlock(name){
   const GDAY = /\b(won'?t|will|to) (start|play|suit up)|\b(available|questionable|probable|doubtful|out|game-time decision|starting|start)\b.*\b(for|against|vs\.?|at)\b.*\b(game|matchup|contest|tonight)|\b(mon|tues|wednes|thurs|fri|satur|sun)day'?s (game|matchup|contest)\b|\b(out|available|questionable|doubtful|probable|active|inactive)\b[^.]*\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btonight\b/i;   // Serhat 2 Nov: "won't start Monday's game" means nothing after that game
   const live = x => !GDAY.test(x.t) || Date.now() - Date.parse(x.at) < 20 * 36e5;   // a game-day note lives ~20 hours
   const shown = new Set(((D.advice || {})[name] || []).map(x => (x.basis || {}).n).filter(Boolean));   // K58: a headline already above a take is not repeated
-  const xs = NEWSF(name).filter(x => !shown.has(x.t.slice(0, 200))).slice(0, 2);
+  const xs = NEWSF(name).filter(x => !shown.has(x.t.slice(0, 200))).slice(0, 6);   // K77: the newest open, the rest behind "More news (N)"
   if (!xs.length) return '';
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
-  return `<div class="pcl">Latest</div><div class="pnews">${xs.map(x => { const u = x.url || pg; return `<a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(ago(x.at))} · ${esc(src(x))}</small></a>`; }).join('')}</div>`; }
+  const one = x => { const u = x.url || pg; return `<a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(ago(x.at))} · ${esc(src(x))}</small></a>`; };
+  return `<div class="pcl">Latest</div><div class="pnews">${one(xs[0])}${xs.length > 1 ? `<details class="pnmore"><summary>More news (${xs.length - 1})</summary>${xs.slice(1).map(one).join('')}</details>` : ''}</div>`; }
 // last season (data/nba/<prev>/season.json): per-game line, grades and rank with the same method as this season
 const WXH = (a, b) => CWX() ? `<th class="wx">${a}</th><th class="wx">${b}</th>` : '', WXD = (a, b) => CWX() ? `<td class="wx">${a}</td><td class="wx">${b}</td>` : '';
 const CWX = () => matchMedia('(min-width:700px)').matches;      // wide card: FGM / FGA / FTM / FTA columns
@@ -6175,7 +6186,7 @@ function cpHTML(){
   const sub = p => `${esc(cpPos(p.n) || '')}${cpNba(p.n) ? ' · ' + esc(cpNba(p.n)) : ''} · ${p.r ? p.r.t.gp : 0} GP`;
   const rk = p => p.r ? '#' + p.r.rk : '–';
   const cpTc = n => { const t = cpNba(n); return NBAC[t] ? (LUM(NBAC[t][0]) > .55 ? NBAC[t][1] : NBAC[t][0]) : '#3b4352'; };
-  const side = (p, r) => `<div class="cps${r ? ' r' : ''}" data-pc="${esc(p.n)}" style="--tc:${cpTc(p.n)}">${PLPH(p.n)}<div><b>${NMS(p.n)}</b><small>${sub(p)}</small>${cpChip(p.n)}</div></div>`;
+  const side = (p, r) => `<div class="cps${r ? ' r' : ''}" data-pc="${esc(p.n)}" style="--tc:${cpTc(p.n)}">${PLPH(p.n)}<div><b>${NMS(p.n)}</b><small>${sub(p)}${cpChip(p.n)}</small></div></div>`;   // K78: the owner tag on the same line (no extra row)
   const za = c => a.r ? a.r.z[c] : -9, zb = c => b.r ? b.r.z[c] : -9, bw = z => Math.max(4, Math.min(100, Math.abs(z) / 2.2 * 100));
   const bar = (z, w, r) => `<span class="cpb${r ? ' r' : ''}"><i class="${w ? 'w' : ''}" style="width:${z > -9 ? Math.max(4, Math.min(100, (z + 2.5) / 5 * 100)) : 0}%"></i></span>`;   // one colour: the better side's bar dark, the other grey (Serhat: green / red was unclear)
   const rows = D.cats.map(c => { const x = za(c.key), y = zb(c.key), wa = x > y + 1e-9, wb = y > x + 1e-9;
