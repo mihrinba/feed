@@ -1,7 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 3** (3 Kas 2026, 16:10: Serhat'ın v2 puanlarından dersler, `upside` alanı; önceki v2 14:30: pilot set, oyuncu dosyası, şansa göre düzeltilmiş sıra, 7 kademe, kısa dönem, Below 150 etiketsiz,
-yorumda dayanak tekrarı yok). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 4** (3 Kas 2026, 16:50: Rental / Stream tek kademe, dönem uzunluğu ve kimler; önceki v3 16:10). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -207,12 +206,16 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v4 (3 Kas 16:50): Rental / Stream'de `upside` yok (kısa dönem, tek kademe); Rental dönemi kim + ne zaman (`until Siakam returns ~Nov 20`); yorum eksikleri ve dönüş tahminlerini ve dönüşten sonra ne olacağını söyler.
 - v3 (3 Kas 16:10): Serhat'ın 10 v2 puanı → Dersler (beklenti + yukarı potansiyel açık, Radar'da tetik sayısı, Stash en az ~1 hafta, pozisyon bağlantısı kanıtlanmadan dakika bağlantısı kurma, "finished a top 51 season" gibi sıra cümleleri yok); görüş kaydına `upside`.
 - v2 (3 Kas 14:30): pilot set (F41), oyuncu dosyası (F40), `rank.adjusted` (K51), `seasons` (K52), 7 kademe (K55), window ≤ 28 karakter ve
   kendi adı yok (K58, K59), Below 150 etiketsiz (K54), review'da ortalama / haber tekrarı yok (K50), dönüş yönü (K57).
 - v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
+- **3 Kas 16:45 (Serhat, Obi Toppin kartı: "RENTAL · Top 125 · upside 100 · while Indiana's bigs are out"):**
+  - *Rental / Stream tek kademe:* dönem zaten kısa; `upside` sadece Lock / Radar / Stash'te. Rental'de iki sayı yazma.
+  - *Dönem ölçülebilir:* "while Indiana's bigs are out" yetmez; kim ve ne zaman: window `until Turner returns ~Nov 20` (çok kişiyse en geç dönen ve tarih: `until ~Nov 20 (2 bigs out)`), yorumda isimler, ESPN / haber tahminleri ve **dönünce ne olur** ("back to 15 minutes, Below 150").
 - **3 Kas 16:00 (Serhat'ın v2 puanları, Take Tracker; v3 kuralları):**
   - *Beklentini söyle, güvenli kademeye saklanma* (Reaves, 3/5): "Top 75" deyip bırakma; ana beklenti + yukarı / aşağı senaryo ve hangisini beklediğimiz: "We expect Top 75; Top 50 needs his threes back to 2.8, which we don't expect with LeBron back." Yukarı tavan varsa `upside`.
   - *Radar'da tetik sayıyla* (McCain, 4/5): "shooting must improve" yetmez; normali ne (kariyer / geçen sezon FG%), hangi sayıda alınır: "Add if his FG gets back toward his 44% from last season over the next 5 games while starting."

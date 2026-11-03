@@ -141,6 +141,10 @@ def main():
                     err.append(f"{pn} görüş: Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
             except ValueError:
                 pass
+        if tg in ("Rental", "Stream") and v.get("upside"):
+            err.append(f"{pn} görüş: {tg} tek kademe; upside yazılmaz (v4)")
+        if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
+            err.append(f"{pn} görüş: Rental dönemi kim / ne zaman belli değil: \"{w}\" (until X returns ~tarih)")
         if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
             err.append(f"{pn} görüş: {tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     for x in err:
