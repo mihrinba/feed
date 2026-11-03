@@ -58,20 +58,23 @@
 - 3 maç: ATL, BOS, CHA, CHI, DEN, DET, GSW, LAC, LAL, MIA, ORL, PHI, POR, SAC
 - 2 maç: BKN, MIN
 
-## Dan'in burger board'u (Updated 10/29/26 @ 11am PT)
-- Anthony Black — Assessing Value — sahibi: Roosters
-- Precious Achiuwa — French Fries (H2H Schedule Plays) — sahibi: skynet
-- Dennis Schroder — 1 Burger 🍔 — sahibi: Young Bloods
+## Dan'in burger board'u (Updated 11/3/26 @ 11am PT)
+- Tristan da Silva — French Fries (H2H Schedule Plays) — sahibi: TEKGERÇEK
+- Grayson Allen — 1 Burger 🍔 — sahibi: Underwood
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: FA
-- Grayson Allen — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
-- Terrence Shannon Jr. — Assessing Value — sahibi: FA
+- Ayo Dosunmu — 3 Burgers 🍔🍔🍔 — sahibi: The Monk
+- Jay Huff — French Fries (H2H Schedule Plays) — sahibi: FA
 - Jaxson Hayes — 1 Burger 🍔 — sahibi: Underwood
 - Paul Reed — 2 Burgers 🍔🍔 — sahibi: Wonderkid
-- Ja'Kobe Walter — Assessing Value — sahibi: UC
-- Tristan da Silva — 1 Burger 🍔 — sahibi: TEKGERÇEK
-- Ajay Mitchell — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
-- Jay Huff — 1 Burger 🍔 — sahibi: FA
-- Ayo Dosunmu — 2 Burgers 🍔🍔 — sahibi: The Monk
+- Ja'Kobe Walter — French Fries (H2H Schedule Plays) — sahibi: UC
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
-- Reed Sheppard — 1 Burger 🍔 — sahibi: skynet
-- Derik Queen — 1 Burger 🍔 — sahibi: SRTKLR
+- Ajay Mitchell — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
+- Aday Mara — French Fries (H2H Schedule Plays) — sahibi: SRTKLR
+- Anthony Black — 1 Burger 🍔 — sahibi: Roosters
+- Derik Queen — 2 Burgers 🍔🍔 — sahibi: SRTKLR
+- Jonthan Kuminga — 1 Burger 🍔 — sahibi: FA
+- Jrue Holiday — 2 Burgers 🍔🍔 — sahibi: Nevermind
+- Karlo Matkovic — 1 Burger 🍔 — sahibi: Roosters
+- Jeremiah Fears — 1 Burger 🍔 — sahibi: skynet
+- Ace Bailey — 1 Burger 🍔 — sahibi: skynet
+- Precious Achiuwa — 1 Burger 🍔 — sahibi: skynet
