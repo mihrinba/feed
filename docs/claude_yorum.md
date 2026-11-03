@@ -11,10 +11,10 @@ haftada 3 ekleme. Ligde **~140 oyuncu başlıyor** (14 × 10): "ilk 100" eşiği
 Sonuç: tek gecelik / gün gün fırsatlar (dinlenme, tek maçlık yokluk) burada işe yaramaz; önemli olan haftalar süren rol.
 
 ## İki katman
-- **Şablon not** (`auto_takes.json`, yapay zekâ yok): `collectors/events.py` her olaya ve ligdeki her oyuncunun maçına veriden
-  kısa bir cümle yazar. Sitede "Quick note". Claude buna dokunmaz.
+- **Şablon not** (`auto_takes.json`, yapay zekâ yok): `collectors/events.py` veriden kısa cümle yazar. 3 Kas'tan beri sitede gösterilmez
+  (Serhat: boş laf); sadece kayıt. Claude buna dokunmaz.
 - **Claude yorumu** (`advice.json`): sadece `events.json`'daki olaylar (2 Kas'tan beri hepsi: ligdeki her oyuncunun maçı ve öne çıkan FA'lar, en çok 150; bir gecenin
-  seçimi bir kez yapılır). Şablon not, Claude yazana kadar (ya da çalıştırma olmazsa) yedek olarak görünür. Aynı olay için Claude yorumu varsa sitede şablon notun yerine o görünür.
+  seçimi bir kez yapılır).
 
 ## Girdi
 `data/nba/<sezon>/events.json` (sıkıştırılmış JSON, satır başına bir takım / grup / olay):
@@ -59,7 +59,10 @@ Her oyuncu için tek, kalıcı görüş:
   | Fade | `next weeks` | indiği sıra (`rank_now` ile) | Fade · Top 150 (now #58) |
 - `window`: beklentinin süresi: `rest of season` ya da `until <oyuncu> returns (ESPN ~Nov 22)`.
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade).
-- Her olayda önce `ctx.view`'e bak. Görüş değişmiyorsa **yorum yazma** (sadece `at`'i güncelle); değişiyorsa ya da hiç yoksa
+- **`must: true` olaylar her zaman yorum alır** (Serhat 3 Kas: takım arkadaşı yokken artan dakika, ilk 5'e girme / çıkma, sakatlıktan dönüş,
+  yeni sakatlık, takas). Görüş değişmediyse tek cümle yeter ("Still a Rental: 37 minutes with Leonard out, ESPN ~Nov 23.").
+  Sitede şablon not (Quick note) artık yok; görünen tek şey Claude yorumu.
+- Diğer olaylarda önce `ctx.view`'e bak. Görüş değişmiyorsa **yorum yazma** (sadece `at`'i güncelle); değişiyorsa ya da hiç yoksa
   kaydı yaz (eski `tier` / `rank_now`'ı `history`'ye ekle, en çok 6) ve yorum yaz. `review` olaylarında yorum isteğe bağlı: sadece söylenecek
   yeni bir şey varsa.
 - Şans mı kalıcı mı: FG% / FT% kariyerinden 5+ puan saparsa, steal / blok sezon ortalaması geçen sezonun çok üstündeyse, TO şüphe
