@@ -47,6 +47,16 @@ Her oyuncu için tek, kalıcı görüş:
   `Stream` sadece maç sayısı için kısa süreli değer · `Stash` şimdi oynamıyor / sakat, dönünce değerli ·
   `Radar` rol değişiyor gibi ama kanıt az (1–2 maç), izlenir · `Fade` değeri düşüyor (rol küçülüyor ya da isabet / steal şansı geri dönecek).
   Etiket takıma özel değildir (herkese aynı): "kimin kadrosunda iyi olur" deme.
+  **Kademe her zaman etiketin dönemi için beklenen maç başı sıradır** (Serhat 3 Kas); dönem `window`'da yazar:
+
+  | tag | window | tier ne demek | sitede |
+  |---|---|---|---|
+  | Lock | `rest of season` | sezonun kalanında beklenen sıra | Lock · Top 50 |
+  | Rental | `until Holmgren returns (ESPN ~Jan 2)` | o süredeki sıra | Rental · Top 100 · until Holmgren (~Jan 2) |
+  | Stream | `next week: 4 games` (maç sayısı şart) | o haftanın maç başı sırası | Stream · Top 150 · 4 games next week |
+  | Stash | `after his return (~Dec)` | döndükten sonra beklenen sıra | Stash · Top 100 · back ~Dec |
+  | Radar | kanıt (`2 games as a starter`) | yok (`tier: null`) | Radar · 2 games as a starter |
+  | Fade | `next weeks` | indiği sıra (`rank_now` ile) | Fade · Top 150 (now #58) |
 - `window`: beklentinin süresi: `rest of season` ya da `until <oyuncu> returns (ESPN ~Nov 22)`.
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade).
 - Her olayda önce `ctx.view`'e bak. Görüş değişmiyorsa **yorum yazma** (sadece `at`'i güncelle); değişiyorsa ya da hiç yoksa
