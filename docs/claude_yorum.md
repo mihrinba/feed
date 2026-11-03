@@ -10,11 +10,12 @@ F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dai
 geceler sadece görüşü değiştiriyorsa yazılır.
 
 ## Pilot set (F41, Serhat 3 Kas)
-Kurallar oturana kadar Claude **sadece pilot sete** yazar: Underwood'un kadrosu (+ IL) + sezon sırasına göre en iyi 10 boştaki oyuncu
-(+ `pilot.json` → `extra`). `events.json` → `pilot` listesi; başka oyuncuya olay gelmez (diğerlerinin eski yorumları kalır). Kural sürümü
-artınca pilot oyuncular `review` olayıyla yeniden gelir: hepsini yeni kurallarla yeniden yaz (görüş + yorum), böylece Serhat yeni kuralların
-sonucunu aynı oyuncularda karşılaştırır (id'si `…:v2` ile biten review). Yeniden yazarken o oyuncunun eski sürümle yazılmış yorumlarından
-**bugünkü review yorumunu sil** (aynı gün iki tarama görünmesin); maç / sakatlık yorumları kalır. Sitede yeni sürümle yazılan yorumda "NEW" işareti çıkar.
+Günlük çalıştırma **geniş** kalır: ligdeki kadroların maçları, sakatlıklar, takaslar, haftalık taramada kadrolar + en iyi 40 boştaki;
+hepsi o anki kurallarla yazılır. **Pilot set** (Underwood kadrosu + IL + sezon sırasına göre en iyi 10 boştaki + `pilot.json` → `extra`;
+`events.json` → `pilot`) sadece kural geliştirme içindir: kural sürümü artınca **yalnız pilot oyuncular** `review` olayıyla hemen
+yeniden gelir (id'si `…:v<N>` ile biter; listenin başında). Hepsini yeni kurallarla yeniden yaz (görüş + dosya + yorum), böylece Serhat yeni
+kuralların sonucunu aynı oyuncularda karşılaştırır. Yeniden yazarken o oyuncunun eski sürümle yazılmış **bugünkü review yorumunu sil**
+(aynı gün iki tarama görünmesin); maç / sakatlık yorumları kalır. Sitede yeni sürümle yazılan yorumda "NEW" işareti çıkar.
 
 ## Lig (her yorumda akılda)
 14 takım × 12 kişi, 9 kategori, **haftalık kilitli ilk 10** (Pazartesi kilitlenir; hafta içinde alınan oyuncu ancak gelecek hafta oynar),

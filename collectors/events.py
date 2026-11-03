@@ -33,6 +33,7 @@ STATE_F = os.path.join(NBA_SEASON, "player_state.json")
 PILOT_F = os.path.join(NBA_SEASON, "pilot.json")   # F41: {"fa": 10, "extra": [names]} (optional)
 PILOT_FA = 10        # F41 (Serhat 3 Kas): while the comment rules change, Claude writes only for a small set: my team + the best free agents
 RULES_F = os.path.join(ROOT, "docs", "claude_yorum.md")
+FA_REVIEW = 40       # free agents in weekly review coverage: the best FA by season per-game rank (neutral list; never the advisor's candidates, G12)
 
 
 def rules_version():
@@ -516,22 +517,22 @@ def main():
         picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:CLAUDE_MAX]}
     keep = set(picked.get(last, []))
     ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:CLAUDE_MAX]
-    skipped = sum(1 for e in ev if e["player"] not in PILOT and not any(m["player"] in PILOT for m in e.get("affected") or []))
-    ev = [e for e in ev if e["player"] in PILOT or any(m["player"] in PILOT for m in e.get("affected") or [])]   # F41
+    skipped = 0   # F41 (Serhat 3 Kas, düzeltme): günlük çalıştırma geniş kalır; pilot set sadece kural değişince yeniden yazılır
 
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
     in_ev = {e["player"] for e in ev}
-    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat()) \
-        or (PST[n].get("rv") or 0) < RV                 # F41: written under older rules → rewrite (pilot only)
-    pool_r = sorted(PILOT, key=lambda n: (n not in owner, (RK.get(n) or {}).get("rank", 999)))   # F41: was every roster + FA top 40
+    old_rules = lambda n: n in PILOT and PST.get(n) and (PST[n].get("rv") or 0) < RV      # F41: written under older rules → rewrite (pilot only)
+    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat()) or old_rules(n)
+    fa_top = [n for n in fa_rank][:FA_REVIEW]
+    pool_r = sorted({n for n in owner} | set(fa_top) | PILOT, key=lambda n: (not old_rules(n), n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999)))   # pilot rewrites first
     rev = []
     for n in pool_r:
-        eid = f"review:{n}:{today.isoformat()}" + (f":v{RV}" if PST.get(n) and (PST[n].get("rv") or 0) < RV else "")   # F41: a rules rewrite is a new event
+        eid = f"review:{n}:{today.isoformat()}" + (f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if n in in_ev or eid in done or not stale(n) or not by.get(n):
             continue
         rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
                     "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"
-                            if (PST[n].get("rv") or 0) < RV else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
+                            if old_rules(n) else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
         if len(rev) >= REVIEW_MAX:
             break
     ev += rev
@@ -575,7 +576,7 @@ def main():
     st["picked"] = picked
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade", "review")),
-          "· gruplar:", len(grp), "· şablon not:", len(auto), f"· pilot {len(PILOT)} oyuncu (dışarıda kalan olay {skipped}) · kural v{RV}")
+          "· gruplar:", len(grp), "· şablon not:", len(auto), f"· pilot {len(PILOT)} oyuncu · kural v{RV} (yeniden yazılacak pilot: {sum(1 for e in rev if e['id'].endswith(f':v{RV}'))})")
 
 
 if __name__ == "__main__":
