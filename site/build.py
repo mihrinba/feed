@@ -160,6 +160,16 @@ def game_logs(weeks):
     return out
 
 
+def dnp_reasons(names):
+    """K70: oyuncu kartında oynamadığı maçın sebebi (ESPN box score'daki DNP gerekçesi): oyuncu → {tarih: "Coach's decision" / "Left ankle sprain" …}."""
+    out = {}
+    for r in _box():
+        if r["name"] in names and not r.get("played") and r.get("dnp") and r["dnp"] != "DNP":
+            t = r["dnp"].strip().replace("/", " / ")
+            out.setdefault(r["name"], {})[r["date"]] = t[:1].upper() + t[1:].lower()
+    return out
+
+
 def player_pos(names):
     """Oyuncu kartı: oyuncu → pozisyon (data/nba/players.json; isim eşleşmesi core.norm ile)."""
     sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -785,7 +795,7 @@ def main():
         "records": haram.records(weeks),
         "rosters": rosters(),
         "lines": player_lines(weeks),
-        "glog": (_gl := game_logs(weeks)), "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
+        "glog": (_gl := game_logs(weeks)), "dnpr": dnp_reasons(set(_gl)), "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "prev": prev_season(),
