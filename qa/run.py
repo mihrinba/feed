@@ -201,7 +201,7 @@ PROBE = r"""
   // R47 FAAB: takım adı kesilmez
   if (view === 'lg_bud') document.querySelectorAll('.bud td.t').forEach(t => { if (vis(t) && t.scrollWidth > t.clientWidth + 1) add('R47', `takım adı kesik: ${t.textContent.trim()}`); });
   // R45 hafta / gün şeridi: sabit ‹ › okun dışında (okla şeridin kenarı arasında) hiçbir kutu görünmez
-  document.querySelectorAll('.wchips, .gstrip').forEach(st => { if (!vis(st)) return; const sc = st.classList.contains('gstrip') ? st.querySelector('.gsc') || st : st, r = sc.getBoundingClientRect();
+  document.querySelectorAll('.wchips, .gstrip').forEach(st => { if (!vis(st)) return; const sc = st.querySelector('.gsc, .wcs') || st, r = sc.getBoundingClientRect();
     [['-1', 'left'], ['1', 'right']].forEach(([d, side]) => { const a = st.querySelector(`.wcar[data-step="${d}"], .wcar[data-gd="${d}"]`); if (!a || !vis(a)) return; const ar = a.getBoundingClientRect();
       sc.querySelectorAll('.wch, .gsd').forEach(c => { const cr = c.getBoundingClientRect(); const out = side === 'left' ? Math.min(cr.right, ar.left) - Math.max(cr.left, r.left) : Math.min(cr.right, r.right) - Math.max(cr.left, ar.right);
         if (out > 1) add('R45', `kutu okun ${side === 'left' ? 'solunda' : 'sağında'} görünüyor (${Math.round(out)} px)`); }); }); });
@@ -255,15 +255,16 @@ def open_view(p, url, view, phone):
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
     if view == "mu_team": tap('#out .mi.open [data-v="Z"]')
     if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
-    if view == "lg_bud": p.evaluate("() => { const b = document.querySelector('#out [data-lv=\"bud\"]'); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
+    if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
-    if view == "lg_stats": tap('#out .lgvm > .lgvi:nth-of-type(2)' if wide else '#out .lgs button:nth-child(2)')
-    if view == "lg_moves": tap('#out .lgvm > .lgvi:nth-of-type(3)' if wide else '#out .lgs button:nth-child(3)')
+    tapv = lambda n: p.evaluate("n => { const b = [...document.querySelectorAll(`#rail .rsl button:nth-child(${n}), #out .lgpills button:nth-child(${n}), #out .lgs button:nth-child(${n})`)].find(x => x.offsetParent); if (b) b.click(); }", n)   # 4A: wide = League's sections in the left menu; iPad / phones = the tabs on the page
+    if view == "lg_stats": tapv(2)
+    if view == "lg_moves": tapv(3)
     if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
-    if view == "pl_day": tap('[data-ptd="1"]')   # a night open (Season | ‹ date ›)
+    if view == "pl_day": tap('[data-pper="today"]')   # a night open (Season | ‹ date ›)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
@@ -309,7 +310,7 @@ def shoot(url, tag, devices, views, themes):
                         m = {"bad": [["R0", f"ekran açılamadı: {str(e).splitlines()[0]}"]], "segH": [], "nav": None, "cards": []}
                     if phone and v in ("games", "mu", "haram"):   # R39 şeridi parmakla kaydırmak seçimi değiştirmez, hata vermez (Serhat 2 Kas: kaydırınca gün değişti, sonra sayfa çöktü)
                         try:
-                            sel = ".gstrip .gsc" if v == "games" else ".wchips"; on = ".gsd.on" if v == "games" else ".wch.on"
+                            sel = ".gstrip .gsc" if v == "games" else ".wchips .wcs"; on = ".gsd.on" if v == "games" else ".wch.on"
                             b0 = p.evaluate(f"() => {{ const e = document.querySelector('{on}'); return e ? e.textContent : null; }}")
                             bx = p.locator(sel).first.bounding_box()
                             if b0 is not None and bx:
