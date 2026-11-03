@@ -37,11 +37,16 @@ Sonuç: tek gecelik / gün gün fırsatlar (dinlenme, tek maçlık yokluk) burad
 ## Oyuncu durum kaydı (`data/nba/<sezon>/player_state.json`) — her olayda önce bu
 Her oyuncu için tek, kalıcı görüş:
 ```json
-{"updated": "ISO", "players": {"Wendell Carter Jr.": {"at": "ISO", "rank_now": 58, "tier": "Top 150",
+{"updated": "ISO", "players": {"Wendell Carter Jr.": {"at": "ISO", "rank_now": 58, "tag": "Fade", "tier": "Top 150",
   "window": "rest of season", "changes": "Banchero's return cuts his minutes", "history": [{"at": "ISO", "tier": "Top 100", "rank_now": 25}]}}}
 ```
 - `tier`: bu ligde **önümüzdeki dönem için beklenen** maç başı sıra kademesi: `Top 50` / `Top 100` / `Top 150` / `Below 150`.
   Şu anki sıra değil, beklenti: rol (dakika, ilk 5, kullanım), geçen sezon, kariyer isabeti ve şans göstergelerinden.
+- `tag` (F34, Serhat 3 Kas: sitede herkese görünür): oyuncunun durumu tek kelimeyle, `tier` ile birlikte okunur ("Lock · Top 50"):
+  `Lock` kalıcı rol, kademesini sezon boyu korur · `Rental` geçici rol (biri dönene kadar; `window`'da kim / ne zaman) ·
+  `Stream` sadece maç sayısı için kısa süreli değer · `Stash` şimdi oynamıyor / sakat, dönünce değerli ·
+  `Radar` rol değişiyor gibi ama kanıt az (1–2 maç), izlenir · `Fade` değeri düşüyor (rol küçülüyor ya da isabet / steal şansı geri dönecek).
+  Etiket takıma özel değildir (herkese aynı): "kimin kadrosunda iyi olur" deme.
 - `window`: beklentinin süresi: `rest of season` ya da `until <oyuncu> returns (ESPN ~Nov 22)`.
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade).
 - Her olayda önce `ctx.view`'e bak. Görüş değişmiyorsa **yorum yazma** (sadece `at`'i güncelle); değişiyorsa ya da hiç yoksa
@@ -57,8 +62,8 @@ Her oyuncu için tek, kalıcı görüş:
    (ör. Allen'ın dakikası Knueppel'in yokluğundan; Matkovic'in rolü Missi'nin dizinden). Sebep veride yoksa **"no clear reason in the data"** de, uydurma.
 3. **Ne kadar sürer** — eksiklerin ESPN dönüş tahmini (**"ESPN estimates … around Nov 2"** — tahmin olduğunu söyle) ve o süredeki maç sayısı.
 4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect him around the Top 150 once Banchero is back"),
-   hangi kategoriler, neye bakmalı. **Al / bırak / tut / sat deme** (G12, Serhat 3 Kas B kararı): beklentiyi söyle, karar okuyanın.
-   "Yüksekken sat / düşükken al" dili sadece Serhat'ın sabah raporunda.
+   hangi kategoriler, neye bakmalı. Takıma özel tavsiye yok (G12). Durum etiketi (`tag`) herkese aynı ve sitede görünür
+   (Serhat 3 Kas, F34); yorumda "al / bırak" demek yerine etiket ve kademe konuşur. Takıma göre al-sat sadece Serhat'ın sabah raporunda.
 - Sebep listesine faul ve maç farkını da kat: düşük dakika + 5–6 faul = faul problemi; düşük dakika + 15+ fark = erken oturdu
   ("no clear reason" deme, sebep bu).
 
