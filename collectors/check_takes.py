@@ -24,6 +24,8 @@ from seasons import NBA_SEASON, RAW  # noqa: E402
 
 ADV = os.path.join(NBA_SEASON, "advice.json")
 STATE = os.path.join(NBA_SEASON, "player_state.json")
+ORDER = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
+band = lambda r: min(6, (r - 1) // 25)
 TIERS = {"Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"}
 RET_LOOK = re.compile(r"\b(return\w*|back)\b.{0,80}\b(worth a (look|flier|add)|pick him up|add him)\b|\b(worth a (look|flier|add)|pick him up)\b.{0,80}\b(returns?|back)\b", re.I)
 EV = os.path.join(NBA_SEASON, "events.json")
@@ -114,6 +116,7 @@ def main():
                 for v in NUM.findall(t):
                     if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                         warn.append(f"{tag}: {v} veride yok")
+    E_ctx = {e["player"]: e.get("ctx") or {} for e in E.values()}
     for pn, v in (load(STATE, {}).get("players") or {}).items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
@@ -125,6 +128,9 @@ def main():
             err.append(f"{pn} görüş: window'da kendi adı: \"{w}\" (Stash → \"from his return ~<tarih>\")")
         if tr and tr not in TIERS:
             err.append(f"{pn} görüş: tanımsız kademe {tr}")
+        ra = ((E_ctx.get(pn) or {}).get("rank") or {}).get("adjusted")
+        if ra and tr in ORDER and tg not in ("Stash", "Fade") and abs(ORDER.index(tr) - band(ra)) >= 2:
+            warn.append(f"{pn} görüş: kademe {tr} ama düzeltilmiş sıra #{ra} ({ORDER[band(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
         if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
             err.append(f"{pn} görüş: {tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     for x in err:
