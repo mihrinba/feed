@@ -4848,10 +4848,10 @@ html body #out .ptop .pfp .pseg button{flex:1 1 0;min-width:0}
 html body #out .ptop .pfp .pseg button[disabled]{opacity:.4;cursor:default}
 html body #out .ptop .pfp .pseg .tl{display:none} html body #out .ptop .pfp .pseg .tm{display:inline}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.pch{border:0;border-radius:99px;padding:6px 11px;font:700 12px Inter,sans-serif;background:var(--card);color:var(--muted);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.pch[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:none}
-.pch.pclr{background:transparent;box-shadow:none;text-decoration:underline}
-html body #out .ptop .prow.ptags .pchips .pch{background:var(--soft);box-shadow:none} html body #out .ptop .prow.ptags .pchips .pch[aria-pressed="true"]{background:var(--ink)}
+.pfc{border:0;border-radius:99px;padding:6px 11px;font:700 12px Inter,sans-serif;background:var(--card);color:var(--muted);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.pfc[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:none}
+.pfc.pclr{background:transparent;box-shadow:none;text-decoration:underline}
+html body #out .ptop .prow.ptags .pfcips .pfc{background:var(--soft);box-shadow:none} html body #out .ptop .prow.ptags .pfcips .pfc[aria-pressed="true"]{background:var(--ink)}
 .lgt.pl2 td.pn .pnl{display:flex;align-items:center;gap:6px;min-width:0}
 .lgt.pl2 td.pn .pnl>b{flex:0 1 auto;min-width:0}
 .lgt.pl2 td.pn .pnl .tgb{flex:none;padding:1px 5px;font-size:9px} .lgt.pl2 td.pn .pnl .tgb small{font-size:9px !important}
@@ -4860,6 +4860,15 @@ html body #out .ptop .prow.ptags .pchips .pch{background:var(--soft);box-shadow:
 html body #out .ptop.pfx .pfr{flex-direction:row !important} html body #out .ptop.pfx .pfr .pq{order:0 !important} html body #out .ptop.pfx .pfr .pfb{order:1 !important}
 @media (max-width:1079px){ html body .tn1 .tn1n h2.tl2{font-size:23px !important} html body .tn1 .tn1n h2.tl3{font-size:19px !important} }   /* K89: long team names fit the band */
 html body #out > .card.ptop.pfx{height:auto !important;display:block !important}   /* F54: iPad portrait too (the old 54 px flex bar squeezed the panel) */
+/* tier colours (Serhat 3 Nov): Top 25 → Top 125 coloured, darker = higher; Top 150 / 150+ stay plain; upside a bold orange ↑ */
+html body .tgb small.tr{border-radius:4px;padding:1px 4px !important;font-weight:800 !important;opacity:1 !important}
+html body .tgb small.tr.tr-25{background:#0e6b39 !important;color:#fff !important}
+html body .tgb small.tr.tr-50{background:#178a4a !important;color:#fff !important}
+html body .tgb small.tr.tr-75{background:#2fa865 !important;color:#fff !important}
+html body .tgb small.tr.tr-100{background:#9ad8b2 !important;color:#0b4a28 !important}
+html body .tgb small.tr.tr-125{background:#d4efdd !important;color:#14603a !important}
+:root[data-theme="dark"] .tgb small.tr.tr-100,:root[data-theme="dark"] .tgb small.tr.tr-125{color:#0b3a20 !important}
+html body .tgb b.tup,html body .lgt.pl2 td.pn .tgb b.tup{display:inline !important;font-weight:800 !important;font-size:inherit !important;line-height:inherit !important;color:var(--acc) !important;letter-spacing:0;overflow:visible !important}
 </style>
 </head>
 <body>
@@ -5521,9 +5530,9 @@ function statView(w, me, season){
       sd = Math.sqrt(vs.reduce((a, b) => a + (b - m) ** 2, 0) / vs.length) || 1;
     rows.forEach(r => { const z = (dir(c) * r.vals[c.key] - m) / sd, k = Math.min(1, (Math.abs(z) - 0.45) / 1.55);
       shade[r.team + c.key] = rows.length > 6 && k > 0 ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${Math.round(8 + k * 42)}%),var(--card))` : ''; }); });
+  if (!pts) rows.forEach(r => { r.gm = season ? W.filter(x => x.week <= w.week).reduce((n, x) => n + missedOf(x, r.team), 0) : missedOf(w, r.team); });   // before the sort (Serhat 3 Nov: sorting by GM did nothing)
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}" title="${esc(TTIP[k === 'gp' && pts ? 'tot' : k] || '')}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
-  if (!pts) rows.forEach(r => { r.gm = season ? W.filter(x => x.week <= w.week).reduce((n, x) => n + missedOf(x, r.team), 0) : missedOf(w, r.team); });
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
   const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${pts ? '' : `<td class="mu gmc${r.gm ? '' : ' z'}">${r.gm || 0}</td>`}${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
@@ -5782,13 +5791,13 @@ const nbHead = () => WIDE.matches ? (nbV === 's' ? '' : gStrip()) : `<div class=
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nbj]'); if (!b) return; const t = document.getElementById(b.dataset.nbj); if (!t) return;
   const y = t.getBoundingClientRect().top + scrollY - (($('#nav') || {}).offsetHeight || 0) - 8; scrollTo({top: Math.max(0, y), behavior: 'smooth'}); });
 const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV === 'g'}">Games</button><button data-nbv="s" aria-pressed="${nbV === 's'}">Standings</button></div>`;
-function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(min-width:700px)').matches;
+function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(min-width:700px)').matches, LX = Object.values(S).flat().some(x => x && x.w + x.l > 10);   // Serhat 3 Nov: L10 only once some team has played more than 10 (before that it repeats W-L)
   Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) (own[t] = own[t] || []).push([p.name, tm]); }));
   const pc = x => { const n = x.w + x.l; return !n ? '–' : (x.w / n).toFixed(3).replace(/^0/, ''); };
   // F30 (Serhat chose A, no East / West switch): one table style, East then West (side by side on wide screens): #, team (YOU when one of yours plays there), W-L, GB, L10, streak
-  const conf = (k, title) => `<div class="card nbst nbs2" id="nb${k}"><div class="nbh">${title}</div><table class="nbt"><colgroup><col style="width:30px"><col><col style="width:46px"><col style="width:40px"><col style="width:46px"><col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W-L</th><th>GB</th><th>L10</th><th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
+  const conf = (k, title) => `<div class="card nbst nbs2" id="nb${k}"><div class="nbh">${title}</div><table class="nbt"><colgroup><col style="width:30px"><col><col style="width:46px"><col style="width:40px">${LX ? '<col style="width:46px">' : ''}<col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W-L</th><th>GB</th>${LX ? '<th>L10</th>' : ''}<th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
       const ps = (own[x.t] || []).sort((a, b) => (a[1] === me ? 0 : 1) - (b[1] === me ? 0 : 1) || a[0].localeCompare(b[0])), mine = ps.some(p => p[1] === me);
-      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td><td>${x.l10[0]}-${x.l10[1]}</td><td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="6">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
+      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td>${LX ? `<td>${x.l10[0]}-${x.l10[1]}</td>` : ''}<td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="${LX ? 6 : 5}">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
   const thru = S.through ? new Date(S.through + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}) : '';
   return `${nbSw()}<div class="nbgrid">${conf('E', 'East')}${conf('W', 'West')}</div><div class="nbnote">Through ${thru} · tap a team for its players in MihriNBA</div>`; }
 function gamesView(me){
@@ -6050,7 +6059,9 @@ const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
   // K76 / F48 (Serhat 3 Nov, Take Tracker notes): colour says the value — a Below 150 view is grey whatever its tag; "upside 50" when Claude sees a higher ceiling
   const up = t.upside && t.upside !== t.tier ? (full ? ' · upside ' : ' ↑') + t.upside.replace('Top ', '') : '', low = t.tier === 'Below 150' ? ' tg-low' : '';
-  return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small>${esc(tier)}${esc(up)}${win ? ' · ' + esc(win) : ''}</small>` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
+  // Serhat 3 Nov: Top 125 and better get a coloured tier (darker = higher) so the levels read at a glance; upside its own bold orange mark
+  const tn = (t.tier || '').match(/Top (\d+)/), tc = tn && +tn[1] <= 125 ? ' tr-' + tn[1] : '', upB = up ? `<b class="tup">${esc(up.replace(' · upside ', '↑ ').trim())}</b>` : '';
+  return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small class="tr${tc}">${esc(tier)}</small>${upB}${win ? `<small>${esc(win)}</small>` : ''}` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
 // F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
@@ -6709,7 +6720,7 @@ function playerView(w, me, season){
   const PERS = [['season', 'Season', 'Season'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['today', 'Today', 'Today']];
   const segPer = `<span class="pseg">${PERS.map(([k, a, b]) => `<button data-pper="${k}" aria-pressed="${pPer === k}">${L2(a, b)}</button>`).join('')}</span>`;
   const segShow = `<span class="pseg"><button data-pall2="1" aria-pressed="${!pMine && !pFA}">${L2('All players','All')}</button>${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span>`;
-  const TAGL = [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pch tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pch pclr" data-ptag="">Clear</button>' : ''}</div>`;
+  const TAGL = [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pfc tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pfc pclr" data-ptag="">Clear</button>' : ''}</div>`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}">`;
   const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
   const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button></span>`;

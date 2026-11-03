@@ -235,6 +235,13 @@ PROBE = r"""
   if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view) && window.scrollY < 5) { const o = document.querySelector('#out'), hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12;
     const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : [...(o ? o.children : [])].find(c => c.offsetHeight > 4), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
     if (f && Math.abs(f.getBoundingClientRect().top - hb) > 2) add('R50', `ilk kart üstü ${Math.round(f.getBoundingClientRect().top)} ≠ ${Math.round(hb)} (sekme geçişinde zıplar)`); }
+  // R52 (Serhat 3 Kas: oyuncu kartında isim beyaz bir oval altında kaldı — Players'ın yeni .pch çipinin CSS'i kartın .pch'ına uydu): ana başlık metni görünür, üstünü başka bir şey örtmez
+  { const ovl = !!document.querySelector('#sheet.on, #tpage.on, #cpk.on, #tnews.on'); ['#sheet .n1nm', '#tpage .tn1n h2', '#out .tn1n h2', '#out .mi.open .mtabs button b', '#out .pnl > b'].filter(q => !(ovl && q.startsWith('#out'))).flatMap(q => [...document.querySelectorAll(q)].filter(vis).slice(0, 12)).forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+    const x = r.left + Math.min(r.width, 40) / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y);
+    const fixd = x => { for (let n = x; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return n; } return null; };   // under the tab bar / a sheet: not this rule
+    if (top && top !== e && !e.contains(top) && !top.contains(e)) { if (!(fixd(top) && fixd(top) !== fixd(e))) add('R52', `${name(e)} üstünde ${name(top)}`); }
+    else { let n = e, bad = ''; while (n && n !== document.body) { const c = getComputedStyle(n); if (n !== e && c.backgroundColor === getComputedStyle(e).color && c.backgroundColor !== 'rgba(0, 0, 0, 0)') { bad = name(n); break; } if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none') break; n = n.parentElement; }
+      if (bad) add('R52', `${name(e)} yazı rengi zeminiyle aynı (${bad})`); } }); }
   // R51 (Serhat 3 Kas, F42): geniş ekranda Standings ve Team stats aynı görünüm: kart sayfa genişliğinde, tablo (satır çizgileri, başlık zemini) kartın iki kenarına kadar
   if (W >= 1080 && ['lg', 'lg_stats'].includes(view)) { const o = document.querySelector('#out'), c = document.querySelector('#out > .card.stand, #out > .card.lg'), t = c && c.querySelector('table');
     if (c && t && vis(t)) { const O = o.getBoundingClientRect(), C = c.getBoundingClientRect(), T = t.getBoundingClientRect();

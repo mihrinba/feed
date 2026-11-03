@@ -145,6 +145,10 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | F54 | P2 | **Players üst kısım: dönem seçimi (Season / 2 wks / Week / Today) dropdown ya da daha sade; filtreler de** (Serhat 3 Kas). | dev'de (3 Kas): B — tek satır: arama + "Filters (n)" düğmesi; panel: dönem, kapsam, etiketler | – | dev |
 | F55 | P2 | **Players FA listesi: Adds kolonu rank ile iç içe; liste elemanı yeniden** (Serhat 3 Kas): üst kısım + liste satırı için birkaç teklif (F53, F54 ile birlikte). | dev'de (3 Kas): rank solda kalır, değişmez; Filters panelinde Sort (Rank / Adds / kategoriler); Adds ile sıralanınca Adds değeri ismin satırının sağında küçük yeşil hap, başka sıralamada görünmez (Serhat onayladı) | F53, F54 | dev |
 | K89 | P2 | **Telefon takım sayfası bandında uzun takım adı kesik** (Claude 3 Kas, K87 ekran görüntüsünde): "THEHOUSENEGROCOLLECTIV" … olmadan yarıda kesiliyor; ya küçülsün ya kısa ad (THNC) ya da … ile bitsin. R48 bunu yakalamadı (overflow:hidden). | dev'de (3 Kas): uzun adda yazı küçülür (16+ / 20+ harf) | – | dev |
+| K90 | P0 | **Oyuncu kartında isim beyaz ovalin altında** (Serhat 3 Kas, telefon): F53'teki etiket çiplerine `.pch` sınıfı verilmişti, kartın bant başlığı da `.pch` → beyaz yuvarlak zemin. Çip `.pfc` oldu; R52 artık bunu yakalıyor. | dev'de (3 Kas) | F53 | dev |
+| K91 | P1 | **Team stats GM'ye göre sıralama çalışmıyor** (Serhat 3 Kas): GM sıralamadan sonra hesaplanıyordu. | dev'de (3 Kas) | F47 | dev |
+| K92 | P2 | **NBA Standings L10 gereksiz** (Serhat 3 Kas): 10 maçtan önce W-L ile aynı; o zamana kadar gizli. | dev'de (3 Kas) | – | dev |
+| F56 | P2 | **Etiket kademeleri renkli, upside belirgin** (Serhat 3 Kas): T125 ve üstü renkli (koyudan açığa), upside kalın turuncu ↑. | dev'de (3 Kas) | F53 | dev |
 
 ## 3. Hatırlatmalar
 
