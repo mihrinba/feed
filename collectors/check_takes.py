@@ -19,6 +19,10 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   HATA   (v5) kalıp açılış: yorum "X's question is…" ile başlıyor (v2 dersi; soruyu cevapla).
   UYARI  (v5) Rental bağlantısı: window'daki eksik oyuncu with_without'ta yok, 3'ten az maçla ya da başka bir eksikle aynı bölünme (ayrılamaz; Bey–Missi).
   UYARI  (v5) kademe geçen sezondan 2+ kademe düşük ve yorum nedenini ("last season") söylemiyor (Reaves: #27 → Top 100).
+  HATA   (v6) komşu kademe kalıbı: bir yorumda iki ya da daha çok "not Top N" (Powell / Hayes / Markkanen: ezber "not Top 100 … not Top 50").
+  UYARI  (v6) dönüş tarihi yok: yorum Out bir oyuncunun adını anıyor ama hiçbir dönüş tahmini / "no return date" yok (McCain).
+  UYARI  (v6) upside kayıtta yok: son yorum bir tavandan söz ediyor ("Top 25 upside") ama görüş kaydında upside yok (Markkanen).
+  UYARI  (v6) Fade geçen sezonla karşılaştırmıyor: yorumda "last season" / "last year" yok (Wiggins).
 Çıkış kodu: hata varsa 1."""
 import datetime as dt, json, os, re, sys
 
@@ -44,6 +48,42 @@ OPENER = re.compile(r"^\s*[A-Z][\w.'’ -]{0,40}?['’]s? (?:main |big |real )?q
 def bad_top_n(t):
     """v5 (Ware "Top 51", Bey "Top 88"): "Top N" sadece kademe sayılarıyla; başka sayı sıra olarak yazılır ("51st", "#51")."""
     return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (25, 50, 75, 100, 125, 150)]
+
+
+NOT_TIER = re.compile(r"\bnot (?:a |the |even )?Top[- ](?:25|50|75|100|125|150)\b(?:,? (?:or|nor) (?:the )?Top[- ](?:25|50|75|100|125|150)\b)?", re.I)
+DATE_HINT = re.compile(r"\b(Nov|Dec|Jan|Feb|Mar|Apr|May|October|November|December|January|February|March|April)\.?\s*\d+|~\s*\w|"
+                       r"\bESPN\b|no return date|without a (?:return )?date|out for the season|season-ending|indefinitely|day-to-day|"
+                       r"(?:this|next) week|tomorrow|tonight|in \w+ weeks?", re.I)
+UPSIDE_TXT = re.compile(r"\bTop[- ](?:25|50|75|100|125)\b[^.]{0,12}\bupside\b|\bupside\b[^.]{0,30}\bTop[- ](?:25|50|75|100|125)\b", re.I)
+
+
+def rote_not_tiers(t):
+    """v6 (Powell / Hayes / Markkanen): iki yönlü "not Top X … not Top Y" ezberi. Eşleşen ifadeler (2+ = kalıp)."""
+    out = []
+    for m in NOT_TIER.finditer(t or ""):
+        out += [x.group(0) for x in TOP_N.finditer(m.group(0))]    # "not Top 25 or Top 50" = iki
+    return out
+
+
+def names_out_without_date(t, out_names, player="", team=None):
+    """v6 (McCain): yorumda adı geçen Out oyuncular; metinde hiçbir dönüş ipucu yoksa listelenir (yoksa boş)."""
+    if DATE_HINT.search(t or ""):
+        return []
+    me = set(player.replace("-", " ").split())
+    hit = []
+    for m in out_names:
+        p_ = m.split()
+        last = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") or len(p_) < 2 else p_[-2]
+        if m == player or last in me or len(last) < 4 or (team and out_names[m] and out_names[m] != team):
+            continue
+        if re.search(r"(?<![\w-])" + re.escape(m if m in t else last) + r"(?![\w-])", t or ""):
+            hit.append(m)
+    return hit
+
+
+def upside_unrecorded(t, view):
+    """v6 (Markkanen): yorumda tavan var ("Top 25 upside") ama kayıtta upside yok."""
+    return bool(UPSIDE_TXT.search(t or "")) and (view or {}).get("tag") in ("Lock", "Radar", "Stash") and not (view or {}).get("upside")
 
 
 def rental_link_issue(window, ww):
@@ -114,6 +154,13 @@ def main():
                 err.append(f"{tag}: kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de, kademe 25/50/75/100/125/150)")
             if x.get("at", "") >= "2026-11-03T17" and OPENER.search(t):
                 err.append(f"{tag}: kalıp açılış (\"{OPENER.search(t).group(0).strip()}\"); soruyu cevapla")
+            rn = rote_not_tiers(t)
+            if len(rn) >= 2:
+                err.append(f"{tag}: komşu kademe kalıbı ({' / '.join(rn)}); kademenin nedenini söyle, komşu sadece tartışmalıysa ve tek yönde (v6)")
+            ev6 = E.get(x.get("id", "")) or {}
+            nd = names_out_without_date(t, out_names, player, ev6.get("team") or (ev6.get("ctx") or {}).get("team") or x.get("team"))
+            if nd:
+                warn.append(f"{tag}: {', '.join(nd[:4])} Out ama yorumda dönüş tahmini yok (ESPN ~tarih ya da \"no return date yet\", v6)")
             if LABEL.search(t):
                 err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
             if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
@@ -191,6 +238,11 @@ def main():
             lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
             if not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt, re.I):
                 warn.append(f"{pn} görüş: kademe {tr}, geçen sezon #{sea[0][-1]}; neden daha aşağı, yorumda söylenmeli")
+        lt6 = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
+        if upside_unrecorded(lt6, v):
+            warn.append(f"{pn} görüş: yorum tavandan söz ediyor ama kayıtta upside yok (v6)")
+        if tg == "Fade" and lt6 and not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt6, re.I):
+            warn.append(f"{pn} görüş: Fade ama yorum geçen sezonla karşılaştırmıyor (v6: sıra, dakika, isabet, kategoriler)")
         if tg in ("Rental", "Stream") and v.get("upside"):
             err.append(f"{pn} görüş: {tg} tek kademe; upside yazılmaz (v4)")
         if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
