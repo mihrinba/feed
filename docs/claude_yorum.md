@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 4** (3 Kas 2026, 16:50: Rental / Stream tek kademe, dönem uzunluğu ve kimler; önceki v3 16:10). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 5** (3 Kas 2026, 16:10 UTC: kademe seçimini gerekçelendir, "Top N" sadece kademe, Rental bağlantısı kanıtlı; önceki v4 16:50). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -56,7 +56,9 @@ Her oyuncu için tek, kalıcı görüş:
 - `tier`: bu ligde **önümüzdeki dönem için beklenen** maç başı sıra kademesi (K55, 3 Kas: karar bölgesi 90–170 olduğu için ince):
   `Top 25` / `Top 50` / `Top 75` / `Top 100` / `Top 125` / `Top 150` / `Below 150`.
   Şu anki sıra değil, beklenti: başlangıç noktası `rank.adjusted` (şansa göre düzeltilmiş); üstüne rol (dakika, ilk 5, kullanım), sakatlık riski
-  (`seasons`'taki maç sayıları), takımdaki dönüşler. Kademe şimdiki sıradan farklıysa yorum nedenini söyler
+  (`seasons`'taki maç sayıları), takımdaki dönüşler ve **geçmiş sezonlar** (`seasons`: rolü aynı kalan oyuncuda 8–10 maçlık `rank.adjusted`
+  tek başına yetmez; v5, Reaves). Yorum **neden bu kademe, neden komşusu değil** sorusuna tek cümleyle cevap verir.
+  "Top N" sadece kademe sayılarıyla yazılır (25/50/75/100/125/150); başka sıra "ranked 51st last season" / "#51" (v5, Ware / Bey). Kademe şimdiki sıradan farklıysa yorum nedenini söyler
   ("FT back toward his career 88% puts him near the Top 60" / "the hot three-point start should cool").
 - `tag` (F34, Serhat 3 Kas: sitede herkese görünür): oyuncunun durumu tek kelimeyle, `tier` ile birlikte okunur ("Lock · Top 50"):
   `Lock` kalıcı rol, kademesini sezon boyu korur · `Rental` geçici rol (biri dönene kadar; `window`'da kim / ne zaman) ·
@@ -135,6 +137,9 @@ Still a Lock around the Top 150 for the season. Watch his minutes in a close gam
 4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect him around the Top 150 once Banchero is back"),
    hangi kategoriler, neye bakmalı. Takıma özel tavsiye yok (G12). Durum etiketi (`tag`) herkese aynı ve sitede görünür
    (Serhat 3 Kas, F34); yorumda "al / bırak" demek yerine etiket ve kademe konuşur. Takıma göre al-sat sadece Serhat'ın sabah raporunda.
+- **Bağlantı kanıtı** (v5, Bey–Missi): Rental döneminde adı geçen eksik oyuncu `with_without`'ta en az 3 maç "varken" ve başka bir eksikten
+  ayrı bir bölünmeyle görünmeli; yoksa dönemi onun dönüşüne bağlama. Aynı maçlarda birden çok eksik varsa en çok örtüşen pozisyondakini
+  (guard'ın yedeği guard) esas al ya da "can't separate" de.
 - **Yön kontrolü** (K57, Wagner hatası): eksik bir takım arkadaşının dönüşü yedeğin dakikasını **düşürür**; "worth a look when X returns" YANLIŞ.
 - Sebep listesine faul ve maç farkını da kat: düşük dakika + 5–6 faul = faul problemi; düşük dakika + 15+ fark = erken oturdu
   ("no clear reason" deme, sebep bu).
@@ -206,6 +211,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v5 (3 Kas 16:10 UTC): Serhat'ın 3 v4 puanı (Reaves 2, Ware 2, Bey 1) → kademe neden bu / neden komşusu değil, geçmiş sezonlar kademeye girer; "Top N" sadece kademe sayısı; Rental bağlantısı `with_without` kanıtlı (3+ maç, ayrı bölünme); "X's question is" açılışı HATA; dönüş yakınsa Rental yok (Bey: Murray / Poole Nov 4). check_takes: 4 yeni kontrol.
 - v4 (3 Kas 16:50): Rental / Stream'de `upside` yok (kısa dönem, tek kademe); Rental dönemi kim + ne zaman (`until Siakam returns ~Nov 20`); yorum eksikleri ve dönüş tahminlerini ve dönüşten sonra ne olacağını söyler.
 - v3 (3 Kas 16:10): Serhat'ın 10 v2 puanı → Dersler (beklenti + yukarı potansiyel açık, Radar'da tetik sayısı, Stash en az ~1 hafta, pozisyon bağlantısı kanıtlanmadan dakika bağlantısı kurma, "finished a top 51 season" gibi sıra cümleleri yok); görüş kaydına `upside`.
 - v2 (3 Kas 14:30): pilot set (F41), oyuncu dosyası (F40), `rank.adjusted` (K51), `seasons` (K52), 7 kademe (K55), window ≤ 28 karakter ve
@@ -213,7 +219,12 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
 - v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
-- **3 Kas 16:45 (Serhat, Obi Toppin kartı: "RENTAL · Top 125 · upside 100 · while Indiana's bigs are out"):**
+- **3 Kas 16:10 UTC (Serhat'ın v4 puanları, Take Tracker; v5 kuralları):**
+  - *Kademeyi gerekçelendir, komşu kademeleri ele* (Austin Reaves, 2/5: "niye Top 100, 75 veya 50 değil anlamadım"): yorumda #54 şimdi, düzeltilmiş #77, kademe Top 100, upside Top 50 ve geçen sezon #27 yan yana; okur hangisinin neden seçildiğini göremiyor. Kural: tek beklenti cümlesi + tek "neden komşusu değil" cümlesi ("Top 75, not Top 50: the shooting cools toward his 48% career mark; not Top 100: same role that ranked 27th last season."). Rolü değişmeyen oyuncuda geçen sezon (`seasons`) kademeye girer; düzeltilmiş sıra sınıra yakınsa (#77) aşağı yuvarlama. Kademe geçen sezondan 2+ aşağıdaysa yorum nedenini söyler (check_takes UYARI).
+  - *"Top N" sadece kademe* (Kel'el Ware, 2/5: "top 51 gibi küsüratlar saçma"; Bey "Top 88"): "last year's Top 51 level" YANLIŞ → "ranked 51st last season" ya da kademe "Top 50". Yorumda ve oyuncu dosyasında (`story`) da (check_takes HATA / UYARI).
+  - *Bağlantı kanıtı ve yön* (Saddiq Bey, 1/5 "wrong": "Missi ile alakası var mı? cümle de yanlış"): v3 dersine rağmen Bey'in Rental'ı Missi'ye bağlandı; `with_without`'ta Missi varken sadece 2 maç ve Murray / Poole bölünmesiyle aynı maçlar, yani ayrılamaz. Bölünmesi ayrı ve 3+ maçlı değilse dönemi o oyuncuya bağlama (check_takes UYARI). Asıl sebep (Murray / Poole, aynı mevki) yarın dönüyorsa Rental de yok (Walter dersi): "Below 150 once Murray and Poole are back Nov 4". Bir de cümle yönü: "shrink back toward Top 88" Top 150'den **yukarı**; "küçülür" diyorsan düşen bir kademe yaz.
+  - *Kalıp açılış hâlâ var* (v4'teki 5 pilot yorumun hepsi "X's question is…" ile başladı): artık check_takes HATA.
+- **3 Kas 16:45 (Serhat, Obi Toppin kartı: "RENTAL · Top 125 · upside 100 · while Indiana's bigs are out"):**- **3 Kas 16:45 (Serhat, Obi Toppin kartı: "RENTAL · Top 125 · upside 100 · while Indiana's bigs are out"):**
   - *Rental / Stream tek kademe:* dönem zaten kısa; `upside` sadece Lock / Radar / Stash'te. Rental'de iki sayı yazma.
   - *Dönem ölçülebilir:* "while Indiana's bigs are out" yetmez; kim ve ne zaman: window `until Turner returns ~Nov 20` (çok kişiyse en geç dönen ve tarih: `until ~Nov 20 (2 bigs out)`), yorumda isimler, ESPN / haber tahminleri ve **dönünce ne olur** ("back to 15 minutes, Below 150").
 - **3 Kas 16:00 (Serhat'ın v2 puanları, Take Tracker; v3 kuralları):**

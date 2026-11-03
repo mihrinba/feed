@@ -72,3 +72,19 @@ def test_check_takes_flags_minutes_to_injured_teammate():
            if C.GAIN.search(snt[:g_.end()]) and not C.NOT_GAIN.search(g_.group(2)) and not C.NOT_GAIN.search(snt[g_.end():g_.end() + 40])]
     assert hit
     assert C.LABEL.search("Good game. Why: minutes.") and not C.LABEL.search("The reason is clear: minutes.")
+
+
+def test_check_takes_v5_rules():
+    import check_takes as C
+    assert C.bad_top_n("near last year's Top 51 level, Top-88 too") == ["Top 51", "Top-88"]
+    assert C.bad_top_n("Lock around the Top 75, upside Top 50; ranked 51st") == []
+    assert C.OPENER.search("Reaves' question is whether his shooting holds.")
+    assert C.OPENER.search("LaRavia's question is whether it sticks.")
+    assert not C.OPENER.search("Reaves' shooting is the question.")
+    ww = [{"teammate": "Dejounte Murray", "with": 24.2, "without": 28.7, "games_with": 4, "games_without": 3},
+          {"teammate": "Jordan Poole", "with": 24.2, "without": 28.7, "games_with": 4, "games_without": 3},
+          {"teammate": "Yves Missi", "with": 23.0, "without": 27.4, "games_with": 2, "games_without": 5}]
+    assert "2 maç" in C.rental_link_issue("until Missi returns ~Nov 8", ww)
+    assert "aynı" in C.rental_link_issue("until Poole returns ~Nov 4", ww)
+    assert "yok" in C.rental_link_issue("until Jones returns ~Nov 4", ww)
+    assert C.rental_link_issue("until Missi returns", [{"teammate": "Yves Missi", "with": 20, "without": 27, "games_with": 4}]) is None

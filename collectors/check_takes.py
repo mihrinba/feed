@@ -15,6 +15,10 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  dayanak tekrarı (K50): yorum olayın sezon ortalamalarından 3+ sayıyı tekrar ediyor.
   UYARI  dönüş yönü (K57): aynı cümlede bir dönüş ve "worth a look / add / pick up" (dönüş yedeğin dakikasını düşürür).
   UYARI  rv yok: kural sürümü yazılmamış yorum / görüş (v2'den sonra).
+  HATA   (v5) kademe olmayan "Top N": yorumda / dosyada "Top 51", "Top 88" gibi (Ware, Bey): sıra "51st" / "#51", kademe sadece 25/50/…/150.
+  HATA   (v5) kalıp açılış: yorum "X's question is…" ile başlıyor (v2 dersi; soruyu cevapla).
+  UYARI  (v5) Rental bağlantısı: window'daki eksik oyuncu with_without'ta yok, 3'ten az maçla ya da başka bir eksikle aynı bölünme (ayrılamaz; Bey–Missi).
+  UYARI  (v5) kademe geçen sezondan 2+ kademe düşük ve yorum nedenini ("last season") söylemiyor (Reaves: #27 → Top 100).
 Çıkış kodu: hata varsa 1."""
 import datetime as dt, json, os, re, sys
 
@@ -33,6 +37,31 @@ GAIN = re.compile(r"\b(minutes?|role|touches|usage|shots?|starts?|starting|backc
 NOT_GAIN = re.compile(r"\b(out|injur\w*|sidelined|returns?|back|without|absen\w*|miss\w*|sits|sitting|until)\b", re.I)
 LABEL = re.compile(r"(^|\.\s+)[A-Z][a-z]+(?: [a-z]+)?:\s")
 NUM = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?![\w])")
+TOP_N = re.compile(r"\bTop[- ](\d+)\b", re.I)
+OPENER = re.compile(r"^\s*[A-Z][\w.'’ -]{0,40}?['’]s? (?:main |big |real )?question (?:is|remains)\b")
+
+
+def bad_top_n(t):
+    """v5 (Ware "Top 51", Bey "Top 88"): "Top N" sadece kademe sayılarıyla; başka sayı sıra olarak yazılır ("51st", "#51")."""
+    return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (25, 50, 75, 100, 125, 150)]
+
+
+def rental_link_issue(window, ww):
+    """v5 (Bey–Missi): Rental dönemindeki eksik oyuncu with_without'ta kanıtlı mı? Sorun metni ya da None."""
+    m = re.search(r"until ([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)*) returns", window or "")
+    if not m or ww is None:
+        return None
+    who = m.group(1).split()[-1]
+    hit = [w for w in ww if who in (w.get("teammate") or "").split()]
+    if not hit:
+        return f"{m.group(1)} with_without'ta yok (dakika farkı kanıtı yok)"
+    h = hit[0]
+    if (h.get("games_with") or 0) < 3:
+        return f"{h['teammate']} varken sadece {h.get('games_with')} maç (kanıt zayıf)"
+    same = [w["teammate"] for w in ww if w is not h and (w.get("with"), w.get("without")) == (h.get("with"), h.get("without"))]
+    if same:
+        return f"{h['teammate']} bölünmesi {', '.join(same)} ile aynı (aynı maçlar; hangisi etkili ayrılamaz)"
+    return None
 
 
 def load(p, d):
@@ -81,6 +110,10 @@ def main():
             ss = sentences(t)
             if len(ss) > 4:
                 err.append(f"{tag}: {len(ss)} cümle (en çok 4)")
+            if bad_top_n(t):
+                err.append(f"{tag}: kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de, kademe 25/50/75/100/125/150)")
+            if x.get("at", "") >= "2026-11-03T17" and OPENER.search(t):
+                err.append(f"{tag}: kalıp açılış (\"{OPENER.search(t).group(0).strip()}\"); soruyu cevapla")
             if LABEL.search(t):
                 err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
             if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
@@ -117,6 +150,12 @@ def main():
                     if v not in ok and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                         warn.append(f"{tag}: {v} veride yok")
     E_ctx = {e["player"]: e.get("ctx") or {} for e in E.values()}
+    for pn, v in (load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}).items():
+        if (not allx and v.get("at", "") < since):
+            continue
+        for k in ("story", "question"):
+            if bad_top_n(v.get(k)):
+                warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
     for pn, v in (load(STATE, {}).get("players") or {}).items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
@@ -141,6 +180,17 @@ def main():
                     err.append(f"{pn} görüş: Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
             except ValueError:
                 pass
+        cx = E_ctx.get(pn) or {}
+        if tg == "Rental":
+            li = rental_link_issue(w, cx.get("with_without"))
+            if li:
+                warn.append(f"{pn} görüş: Rental bağlantısı zayıf: {li}")
+        sea = cx.get("seasons") or []
+        if tr in ORDER and tg in ("Lock", "Rental") and sea and isinstance(sea[0][-1], int) and \
+                ORDER.index(tr) - band(sea[0][-1]) >= 2:
+            lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
+            if not re.search(r"last season|last year|\b20\d\d-\d\d\b", lt, re.I):
+                warn.append(f"{pn} görüş: kademe {tr}, geçen sezon #{sea[0][-1]}; neden daha aşağı, yorumda söylenmeli")
         if tg in ("Rental", "Stream") and v.get("upside"):
             err.append(f"{pn} görüş: {tg} tek kademe; upside yazılmaz (v4)")
         if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
