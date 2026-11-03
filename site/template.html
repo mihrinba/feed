@@ -4562,6 +4562,22 @@ html body[data-tab="lg"] #out#out .bud tr.me td.t,html body[data-tab="lg"] #out#
 #tnews .tnhl{margin:12px 0 0;font:700 15px/1.4 Inter,sans-serif;color:var(--ink)}
 #tnews .tnct{margin-top:12px} #tnews .tnct span{display:block;font:800 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b46c1} :root[data-theme="dark"] #tnews .tnct span{color:#b9a4ff}
 #tnews .tnct p{margin:4px 0 0;font:500 14.5px/1.5 Inter,sans-serif;color:var(--ink)}
+
+/* Matchups on phones (Serhat 3 Nov, A): the open matchup's row looks exactly like the closed one (only the light ground and the left bar say it is open) */
+html body #out .mi.mi3>.mr{background:transparent !important;color:var(--ink) !important;padding:14px 12px 14px 14px !important;gap:10px !important}
+html body #out .mi.mi3 .mt small{color:var(--muted) !important;opacity:1 !important}
+html body #out .mi.mi3 .ms{opacity:1 !important} html body #out .mi.mi3 .ms b{color:var(--muted) !important} html body #out .mi.mi3 .ms b.w{color:var(--ink) !important} html body #out .mi.mi3 .ms i{color:var(--muted) !important}
+html body #out .mi.mi3 .chev{color:var(--muted) !important}
+html body #out .ml .mi.mi3{background:transparent !important}   /* the categories' grey stripes need the card's ground; the left bar says it is open */
+
+/* player card, wide (Serhat 3 Nov): the per-game rank right of the name; on phones it stays on its own line under the team */
+.pcd .n1nl{display:flex;align-items:baseline;gap:18px;min-width:0} .pcd .n1nl .n1rkw{display:none}
+@media (min-width:900px){
+  .pcd.pc1 .n1nl .n1rkw{display:inline-flex;align-items:baseline;gap:8px;flex:none;font:600 30px/1 Oswald,sans-serif;font-style:normal;color:#fff}
+  .pcd.pc1 .n1nl .n1rkw small{font:700 9.5px/1.15 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75);white-space:nowrap}
+  .pcd.pc1 .n1nl .n1nm{flex:0 1 auto;min-width:0}
+  .pcd.pc1 .n1br>b,.pcd.pc1 .n1br>small{display:none}
+}
 </style>
 </head>
 <body>
@@ -5023,9 +5039,15 @@ function muView(w, me){
     // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
     const PJo = projPair(w, a, b), stT = isLive(w) ? '<em class="mst lv">● Live</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
     const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
+    // phones (Serhat 3 Nov, A): the open matchup keeps its row exactly — same names, sizes and places; only the categories fold out below, so nothing jumps on open / close
+    if (!WIDE.matches) return `<div class="mi open mi2 mi3${a===me?' mine':''}"><button class="mr" data-m="${esc(a)}">
+        <span class="mt"><b class="tcn" data-tm="${esc(a)}" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub(a)}</small></span><span class="msw"><span class="ms">${sc}</span>${CHEV}</span>
+        <span class="mt r"><b class="tcn" data-tm="${esc(b)}" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small></span></button>
+      ${detail(w, by[a], by[b])}</div>`;
     return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms">${sc}</span>${stT}${PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : ''}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>
       ${detail(w, by[a], by[b])}</div>`; });
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
+  if (!WIDE.matches) return `<div class="card ml">${list.join('')}</div>`;   // phones: one card, the open matchup in place (no card of its own, no gap)
   const parts = []; list.forEach(h => { const o = h.startsWith('<div class="mi open'); if (o || !parts.length || parts[parts.length - 1].o) parts.push({o, h: [h]}); else parts[parts.length - 1].h.push(h); });
   return parts.map(x => `<div class="card ml${x.o ? ' mlo' : ''}">${x.h.join('')}</div>`).join('');
 }
@@ -5640,7 +5662,7 @@ function pcard(name){
   const NC2 = NBAC[nba] || ['#5b6472', '#9aa1ad'];
   // Serhat 2 Nov: the coloured band from the earlier card is back on top (NBA team colour, name, team · position, tags, photo); the rest is N1'
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw">${R ? '#' + (ri + 1) : '–'}<small>per game<br>rank</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP') : ''}${nba && nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -6011,7 +6033,10 @@ function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.inclu
   $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
 function cardWire(name){
   requestAnimationFrame(() => { const nb = $('#help .n1nm'), w = name.split(' ');   // in the band: uppercase, one line   // a name too long for the line: first name as an initial ("L. Markkanen"), never cut
-    const fit = () => { if (!nb || !nb.clientWidth) return; nb.style.fontSize = ''; nb.textContent = name; const f0 = parseFloat(getComputedStyle(nb).fontSize);   // Serhat 3 Nov ("KARL-ANTHONY TOW…"): shrink first (down to 70%), only then the initial
+    const fit = () => { if (!nb || !nb.clientWidth) return; nb.style.fontSize = ''; nb.textContent = name;
+      const bd = nb.closest('.n1band'), cx = $('#sheet #close'); if (bd) { const lim = Math.min(bd.getBoundingClientRect().right, cx && cx.offsetParent ? cx.getBoundingClientRect().left : 1e9) - 10;   // the name may run over the photo's empty top (Serhat 3 Nov: "there is room next to it"), up to the × button
+        const rw = nb.nextElementSibling && nb.nextElementSibling.offsetParent ? nb.nextElementSibling.getBoundingClientRect().width + 18 : 0;   // wide: the rank sits right of the name
+        nb.style.width = rw ? '' : Math.max(nb.clientWidth, lim - nb.getBoundingClientRect().left) + 'px'; if (rw) nb.style.maxWidth = Math.max(120, lim - rw - nb.getBoundingClientRect().left) + 'px'; nb.style.position = 'relative'; nb.style.zIndex = 2; } const f0 = parseFloat(getComputedStyle(nb).fontSize);   // Serhat 3 Nov ("KARL-ANTHONY TOW…"): shrink first (down to 70%), only then the initial
       for (let f = f0; nb.scrollWidth > nb.clientWidth + 1 && f > f0 * .7; f -= 1) nb.style.fontSize = f - 1 + 'px';
       if (w.length > 1 && nb.scrollWidth > nb.clientWidth + 1) { nb.style.fontSize = ''; nb.textContent = w[0][0] + '. ' + w.slice(1).join(' '); } };
     fit(); setTimeout(fit, 350); if (document.fonts) document.fonts.ready.then(fit); });
