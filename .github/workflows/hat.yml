@@ -43,6 +43,10 @@ jobs:
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
         continue-on-error: true
         run: python collectors/events.py
+      - name: Claude görüş karnesi (F37; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/take_scorecard.py
       - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
         continue-on-error: true
         env:

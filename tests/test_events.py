@@ -47,3 +47,28 @@ def test_core_player_gets_minutes_not_useful():
     inj = [{"name": "Paolo Banchero", "status": "Out", "return": "2026-11-22"}]
     t = events.auto_game(e, ["minutes"], g(min=40.0), prev(min=33.6), wo, inj, 3, core=True)
     assert "expect the extra minutes until then" in t and "useful" not in t
+
+
+def _row(name, date, team, opp, gid, **k):
+    r = {"name": name, "date": date, "team": team, "opp": opp, "gid": gid, "played": True, "starter": True, "pf": 2}
+    r.update(g(**k))
+    return r
+
+
+def test_ranks_per_game_order():
+    rows = [_row("A", "2026-11-01", "X", "Y", "1", pts=30.0, reb=10.0), _row("B", "2026-11-01", "X", "Y", "1", pts=5.0, reb=2.0),
+            _row("A", "2026-11-02", "X", "Y", "2", pts=28.0, reb=9.0), _row("C", "2026-11-02", "Y", "X", "2", pts=15.0)]
+    R = events.ranks(rows, "0000", "2026-11-02")
+    assert R["A"]["rank"] == 1 and R["B"]["rank"] == 3 and R["A"]["gp"] == 2
+    assert events.ranks(rows, "2026-11-02", "2026-11-02").keys() == {"A", "C"}
+
+
+def test_check_takes_flags_minutes_to_injured_teammate():
+    import re, check_takes as C
+    snt = "With him out, expect backcourt minutes to lean more toward Franz Wagner and Jalen Suggs; not worth chasing."
+    m = "Jalen Suggs"; last = "Suggs"
+    nm_ = r"(?:" + re.escape(m) + r"|(?<![\w-])" + re.escape(last) + r"(?![\w-]))"
+    hit = [g_ for g_ in re.finditer(r"\b(toward|towards|to|lean|leans|shift|shifts|go|goes|flow|flows)\b([^.;]{0,50}?)" + nm_, snt, re.I)
+           if C.GAIN.search(snt[:g_.end()]) and not C.NOT_GAIN.search(g_.group(2)) and not C.NOT_GAIN.search(snt[g_.end():g_.end() + 40])]
+    assert hit
+    assert C.LABEL.search("Good game. Why: minutes.") and not C.LABEL.search("The reason is clear: minutes.")
