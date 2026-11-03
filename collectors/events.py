@@ -25,6 +25,12 @@ KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "f
 CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme)
 AUTO_KEEP = 3        # oyuncu başına saklanan şablon not
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
+REVIEW_MAX = 25      # F37: players whose view (player_state.json) is missing or older than REVIEW_DAYS get a "review" event, this many per run
+REVIEW_DAYS = 7
+FA_REVIEW = 40       # free agents in review coverage: the best FA by season per-game rank (neutral list; never the advisor's candidates, G12)
+SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
+STATE_F = os.path.join(NBA_SEASON, "player_state.json")
+K9 = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
 
 
 def load(p, d):
@@ -54,6 +60,54 @@ def md(d):     # "2026-11-10" → "Nov 10"
 def last_name(n):
     p = n.split()
     return " ".join(p[1:]) if len(p) > 1 and p[-1] not in ("Jr.", "Sr.", "II", "III", "IV") else (p[-2] if len(p) > 2 else n)
+
+
+def ranks(rows, lo, hi, top_n=168):
+    """9-cat per-game rank of every player who played between lo and hi (inclusive), the site's method (build.py league_norms +
+    template zScores): pool = top_n by totals value (two passes), z per game against the pool's per-game spread, rank by the average z."""
+    import math
+    tot = {}
+    for r in rows:
+        if lo <= r["date"] <= hi:
+            o = tot.setdefault(r["name"], {"gp": 0, **{k: 0 for k in KEYS}})
+            o["gp"] += 1
+            for k in KEYS:
+                o[k] += r[k] or 0
+    if not tot:
+        return {}
+
+    def raw(t, lg, pg):
+        k = 1 / t["gp"] if pg else 1
+        d = {"fg": t["fgm"] - lg["fg"] * t["fga"], "ft": t["ftm"] - lg["ft"] * t["fta"], "tov": -t["tov"]}
+        for c in ("tpm", "pts", "reb", "ast", "stl", "blk"):
+            d[c] = t[c]
+        return {c: v * k for c, v in d.items()}
+
+    def norms(pool, pg):
+        lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
+              "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
+        R = [raw(t, lg, pg) for t in pool]
+        ent = {"lg": lg}
+        for c in K9:
+            v = [x[c] for x in R]
+            m = sum(v) / max(1, len(v))
+            ent[c] = (m, math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1)
+        return ent
+
+    def val(t, ent, pg):
+        r = raw(t, ent["lg"], pg)
+        return sum((r[c] - ent[c][0]) / ent[c][1] for c in K9) / len(K9)
+    allp = list(tot.values()); pool = allp
+    for _ in range(2):
+        ent = norms(pool, False)
+        pool = sorted(allp, key=lambda t: -val(t, ent, False))[:top_n]
+    pg = norms(pool, True)
+    order = sorted(tot, key=lambda n: -val(tot[n], pg, True))
+    return {n: {"rank": i + 1, "v": round(val(tot[n], pg, True), 2), "gp": tot[n]["gp"]} for i, n in enumerate(order)}
+
+
+def shooting(fgm, fga, ftm, fta):
+    return {"fg": round(fgm / fga, 3) if fga else None, "ft": round(ftm / fta, 3) if fta else None}
 
 
 CAT = [("pts", "pts"), ("reb", "reb"), ("ast", "ast"), ("tpm", "3s"), ("stl", "stl"), ("blk", "blk")]
@@ -180,6 +234,36 @@ def main():
     adv = load(os.path.join(NBA_SEASON, "advice.json"), {}).get("players", {})
     done = set(st.get("done") or []) | {x.get("id") for v in adv.values() for x in v}   # already written by Claude
     pct = lambda n: (own.get(n) or {}).get("pct") or 0
+    # F37: ranks (season and last 14 days, the site's per-game method), game margins, last season, career shooting, Claude's saved view
+    last_d = max((r["date"] for r in rows), default="")
+    lo14 = (dt.date.fromisoformat(last_d) - dt.timedelta(days=13)).isoformat() if last_d else ""
+    RK = ranks(rows, "0000", last_d) if last_d else {}
+    RK14 = ranks(rows, lo14, last_d) if last_d else {}
+    pts_g = {}
+    for r in rows:
+        pts_g.setdefault(r["gid"], {}).setdefault(r["team"], 0)
+        pts_g[r["gid"]][r["team"]] += r["pts"] or 0
+    margin = lambda r: int(pts_g.get(r["gid"], {}).get(r["team"], 0) - pts_g.get(r["gid"], {}).get(r["opp"], 0))
+    PREV = load(os.path.join(os.path.dirname(NBA_SEASON), "2025-26", "season.json"), {}).get("players") or {}
+    CAR = load(os.path.join(os.path.dirname(NBA_SEASON), "career.json"), {})
+    PST = load(STATE_F, {}).get("players") or {}
+
+    def last_season(n):
+        q = PREV.get(n)
+        if not q:
+            return None
+        g = q.get("g") or 0
+        use = lambda x: round((x["fga"] + .44 * x["fta"] + x["tov"]) / x["min"] * 36, 1) if x.get("min") else None   # shots + trips + turnovers per 36: a usage proxy
+        return {"gp": g, "min": round(q["min"], 1), "rank": q.get("rank"), "usage36": use(q), **shooting(q["fgm"], q["fga"], q["ftm"], q["fta"]),
+                "stl": round(q["stl"], 1), "blk": round(q["blk"], 1), "tov": round(q["tov"], 1)}
+
+    def career_shoot(n):
+        c = CAR.get(n) or {}
+        g = sum(v.get("g") or 0 for v in c.values())
+        if g < 60:
+            return None
+        t = {k: sum((v.get(k) or 0) * (v.get("g") or 0) for v in c.values()) for k in ("fgm", "fga", "ftm", "fta")}
+        return {"games": int(g), **shooting(t["fgm"], t["fga"], t["ftm"], t["fta"])}
 
     by = {}
     for r in rows:
@@ -231,11 +315,16 @@ def main():
         team = rs[-1]["team"] if rs else (ros.get(name) or {}).get("team", "")
         team_ctx(team)
         wo = [w for w in with_without(name, team, rs) if abs(w["without"] - w["with"]) >= WO_DELTA]
+        tt = {k: sum(r[k] for r in rs) for k in ("fgm", "fga", "ftm", "fta")}
+        use = round(sum(r["fga"] + .44 * r["fta"] + r["tov"] for r in rs) / max(1, sum(r["min"] for r in rs)) * 36, 1) if rs else None
         return {"team": team, "fantasy_team": owner.get(name, "FA"), "gp": len(rs), "season": avg(rs), "last3": avg(rs[-3:]),
-                "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B"] for r in rs[-6:]],
+                "rank": {"season": (RK.get(name) or {}).get("rank"), "last14": (RK14.get(name) or {}).get("rank"),
+                         "v": (RK.get(name) or {}).get("v"), "of": len(RK)},
+                "shooting": shooting(**tt), "usage36": use, "last_season": last_season(name), "career": career_shoot(name),
+                "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
-                "espn_rostered_pct": (own.get(name) or {}).get("pct")}
+                "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name)}
 
     cand, auto = [], []   # cand: (score, event) for Claude; auto: (id, player, kind, date, text)
     # 1) games: the latest night in the box file
@@ -273,14 +362,15 @@ def main():
         auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]), pct(name) >= 50)))
         if eid in done:
             continue
-        why = why or ["steady"]
+        if not why:      # steady night: the template note is enough (F37); a player without a recent view gets a "review" event instead
+            continue
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
         score = (3 if rostered else 0) + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (1 if why[0].startswith("minutes") else 0) + (1 if "back after missing games" in why else 0) + min(pct(name), 100) / 50
         if True:   # all events go to Claude (the template note stays as a fallback until Claude writes)
-            cand.append((score, dict(e, why=why, line={k: g[k] for k in KEYS + ["starter", "opp"]}, ctx=ctx(name))))
+            cand.append((score, dict(e, why=why, line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
     prev_inj = st.get("inj") or {}
@@ -307,13 +397,14 @@ def main():
         if not (relevant(n) or mates):
             continue
         r = i.get("return", "")
+        short = bool(r) and (dt.date.fromisoformat(r[:10]) - today).days <= SHORT_DAYS
         t = f"{last_name(n)} is out ({i.get('short', '')[:140].rstrip()})" + (f"; ESPN estimates a return around {md(r)}." if r else ".")
         auto.append((eid, n, "injury", i.get("date", ""), t))
         for m in mates:
             auto.append((eid + ">" + m["player"], m["player"], "injury", i.get("date", ""),
                          f"With {n} out: {last_name(m['player'])} has averaged {m['without']} minutes without him ({m['with']} with)."
                          + (f" ESPN estimates {last_name(n)} back around {md(r)}." if r else "")))
-        if eid in done:
+        if eid in done or short:   # a rest day / one-game absence: the template note says it, no Claude take (F37 2.4)
             continue
         team_ctx(team)
         cand.append((100, {"id": eid, "kind": "injury", "date": i.get("date", ""), "player": n, "team": team,
@@ -339,6 +430,22 @@ def main():
         picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:CLAUDE_MAX]}
     keep = set(picked.get(last, []))
     ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:CLAUDE_MAX]
+
+    # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
+    in_ev = {e["player"] for e in ev}
+    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
+    fa_top = [n for n in sorted(RK, key=lambda n: RK[n]["rank"]) if n not in owner and RK[n]["gp"] >= 3][:FA_REVIEW]
+    pool_r = sorted({n for n in owner} | set(fa_top), key=lambda n: (n not in owner, (RK.get(n) or {}).get("rank", 999)))
+    rev = []
+    for n in pool_r:
+        eid = f"review:{n}:{today.isoformat()}"
+        if n in in_ev or eid in done or not stale(n) or not by.get(n):
+            continue
+        rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
+                    "why": ["no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
+        if len(rev) >= REVIEW_MAX:
+            break
+    ev += rev
 
     # groups: players of the same team whose minutes rose with the same teammate(s) out (one shared team note)
     groups = {}
@@ -378,7 +485,7 @@ def main():
     st["team"] = {n: v.get("team") for n, v in ros.items()}
     st["picked"] = picked
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade")),
+    print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade", "review")),
           "· gruplar:", len(grp), "· şablon not:", len(auto))
 
 
