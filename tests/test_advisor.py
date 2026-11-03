@@ -43,3 +43,15 @@ def test_dan_board_age_decay():
     assert board_age({"board_updated": "(Updated 10/29/26 @ 11am PT)"}, dt.date(2026, 11, 3)) == 5
     assert board_age({}, dt.date(2026, 11, 3)) is None
     assert decay(2) == 1.0 and abs(decay(5) - .7) < 1e-9 and decay(30) == .25
+
+
+def test_dan_podcast_notes_fade(tmp_path):
+    import datetime as dt, json
+    from signals.expert import notes
+    p = tmp_path / "n.json"
+    p.write_text(json.dumps({"notes": [{"player": "Jalen Smith", "date": "2026-11-01", "direction": "down", "view": "Claxton back"},
+                                       {"player": "Jalen Smith", "date": "2026-10-20", "direction": "up", "view": "old"},
+                                       {"player": "Ace Bailey", "date": "2026-10-10", "direction": "up", "view": "too old"}]}))
+    N = notes(dt.date(2026, 11, 3), str(p))
+    assert N["Jalen Smith"][0]["view"] == "Claxton back" and N["Jalen Smith"][1] == 1.0
+    assert "Ace Bailey" not in N

@@ -52,6 +52,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python collectors/checks.py
+      - name: Dan'in podcast altyazıları (F37; günde iki kez, yapay zekâ yok)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '10 5 * * *' || github.event.schedule == '20 16 * * *'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: pip install -q yt-dlp && python collectors/dan_podcast.py
       - name: Lig sitesi
         run: python site/build.py
       - name: Kaydet
