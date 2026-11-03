@@ -143,7 +143,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | F52 | P2 | **Standings: Haram aç / kapa anahtarı geri, varsayılan kapalı** (Serhat 3 Kas): Haram açıkken telefonda tablo sıkışık. (S1/S2'deki "isteğe bağlı Haram"a dönüş; S9'daki "Standings'te Haram anahtarı yok, hep açık" notu değişir.) | dev'de (3 Kas) | – | dev |
 | F53 | P2 | **Players: etiketler (Radar / Lock / Rental …) ismin sağına, daha sade + etikete göre filtre** (Serhat 3 Kas): rozet + tier şimdi karışık; ör. sadece Rental ve Lock'lara bakabilmek. | karar (3 Kas): B — etiket ismin sağında küçük kutu; etiket filtresi Filters panelinde | K84 | dev |
 | F54 | P2 | **Players üst kısım: dönem seçimi (Season / 2 wks / Week / Today) dropdown ya da daha sade; filtreler de** (Serhat 3 Kas). | karar (3 Kas): B — tek satır: arama + "Filters (n)" düğmesi; panel: dönem, kapsam, etiketler | – | dev |
-| F55 | P2 | **Players FA listesi: Adds kolonu rank ile iç içe; liste elemanı yeniden** (Serhat 3 Kas): üst kısım + liste satırı için birkaç teklif (F53, F54 ile birlikte). | karar (3 Kas): rank solda kalır, değişmez; Adds nasıl gösterilir/sıralanır açık (öneri: Filters'ta Sort; Adds ile sıralanınca değer ismin satırında sağda) | F53, F54 | dev |
+| F55 | P2 | **Players FA listesi: Adds kolonu rank ile iç içe; liste elemanı yeniden** (Serhat 3 Kas): üst kısım + liste satırı için birkaç teklif (F53, F54 ile birlikte). | karar (3 Kas): rank solda kalır, değişmez; Filters panelinde Sort (Rank / Adds / kategoriler); Adds ile sıralanınca Adds değeri ismin satırının sağında küçük yeşil hap, başka sıralamada görünmez (Serhat onayladı) | F53, F54 | dev |
 
 ## 3. Hatırlatmalar
 
