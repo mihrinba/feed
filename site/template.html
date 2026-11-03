@@ -4336,7 +4336,7 @@ html body .wchips .wcar[data-step="-1"],html body .gstrip .wcar[data-gd="-1"]{le
 html body .gstrip .gcal{position:sticky;right:24px;z-index:1}
 /* My team on wide screens: the colour band and the week cards across the whole width (Serhat 2 Nov), category rank / waiver left, roster right */
 @media (min-width:1080px){
-  html body #out .tpg{grid-template-areas:"bk bk" "hd hd" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto 1fr !important}
+  html body #out .tpg{grid-template-areas:"hd hd" "ca ro" "wv ro" !important;grid-template-rows:auto auto 1fr !important}   /* K71: My team has no Back row — the empty row + gap pushed the page 12 px below the other tabs */
   html body .tn1 .tn1w{overflow:visible !important;direction:ltr !important;flex-direction:row !important}
   html body .tn1 .tn1w>.tn1c{flex:1 1 0 !important;max-width:240px}
 }
@@ -4715,6 +4715,9 @@ html body #out .ptop .pseg{max-width:none !important}
 /* R49 (3 Nov): phone Standings — the green rank badge (5B) fits its narrow column; Games box score (phone) — OPP goes under the name, not over the stats */
 @media (max-width:699px){ html body #out .card.stand th.rk{width:30px !important;padding-left:4px !important} html body #out .card.stand td.rk{padding-left:4px !important;padding-right:2px !important;width:30px !important;min-width:30px} html body #out .card.stand td.rk .rkb{min-width:22px;height:22px;padding:0 3px} }
 @media (max-width:1079px){ html body #out .gbx td.gn small.gsm .gopp{display:none !important} html body #out .gbx td.gn small.gsm .gow.op{box-shadow:inset 0 0 0 1.5px var(--you);color:var(--you);border-radius:4px;padding:0 4px} }
+
+/* K65 / K67: while a day / week redraws, the page dims a little and the cursor says "working" */
+body.busy #out{opacity:.55;transition:opacity .12s} body.busy{cursor:progress}
 </style>
 </head>
 <body>
@@ -6739,7 +6742,7 @@ function strip(){
   const go = v => { sel_ = v; openMu = null; render(); };
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(NWL[i + +b.dataset.step].week));
-  document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) go(+b.dataset.wk); });
+  document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) SOON(b, () => go(+b.dataset.wk)); });
   requestAnimationFrame(scrollKeep); setTimeout(scrollKeep, 250);   // again after the phone's date picker has closed   // the picked week / day in the middle of its scrolling row
   // swipe the week bar: left = next week, right = previous week
   const wb = $('#nav .wbx:not(.sbx):not(.gwb):not(.nbhd)');
@@ -6825,15 +6828,17 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   closeTeam(); JUMP = true; tab = 'mu'; st.set('tab', tab); sel_ = +wk; openMu = pr ? pr[0] : null; dView = 'cat'; render(); scrollTo(0, 0); }, true);
 function fitTeamName(){ document.querySelectorAll('.tph3 h2').forEach(h => { h.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(h).fontSize);   // team page: the full name on one line, a smaller size if needed (never cut)
   while (h.scrollWidth > h.clientWidth + .5 && fs > 14) { fs -= .5; h.style.setProperty('font-size', fs + 'px', 'important'); } }); }
-function fitAll(){ fitBoard(); fitTeamName(); document.querySelectorAll('[data-fit]').forEach(el => { const box = el.tagName === 'B' ? el : el.parentElement;
-  if (el.classList.contains('tn')) return;
-  if (el.dataset.orig == null) el.dataset.orig = el.textContent; else el.textContent = el.dataset.orig;   // always start from the normal form, one font size for everyone
-  el.style.removeProperty('font-size');
-  const avail = () => box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);   // (tags beside the name show up as box overflow)
-  const tw = () => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
-  const over = () => box.scrollWidth > box.clientWidth + .5 || (el !== box && el.clientWidth && el.scrollWidth > el.clientWidth + .5) || tw() > avail() + .5;
-  if (!box.clientWidth || !over()) return;
-  for (const alt of el.dataset.fit.split('|')) { if (!alt || alt === el.textContent) continue; el.textContent = alt; if (!over()) break; } }); }   // shorter forms in order until one fits; still too long → the usual ellipsis
+function fitAll(){ fitBoard(); fitTeamName();
+  // K65 / K66 / K72 (3 Nov): batched — first reset every name (writes), then measure all (one layout), then try the short forms only where
+  // a name overflows. Before, each of the hundreds of names reset + measured in turn: a forced layout per name (the page froze on taps / resizes)
+  const els = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
+  els.forEach(el => { if (el.dataset.orig == null) el.dataset.orig = el.textContent; else if (el.textContent !== el.dataset.orig) el.textContent = el.dataset.orig; if (el.style.fontSize) el.style.removeProperty('font-size'); });
+  const boxOf = el => el.tagName === 'B' ? el : el.parentElement;
+  const avail = box => { const cs = getComputedStyle(box); return box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); };   // (tags beside the name show up as box overflow)
+  const tw = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+  const over = (el, box) => box.scrollWidth > box.clientWidth + .5 || (el !== box && el.clientWidth && el.scrollWidth > el.clientWidth + .5) || tw(el) > avail(box) + .5;
+  const bad = els.filter(el => { const box = boxOf(el); return el.offsetParent !== null && box.clientWidth && over(el, box); });
+  bad.forEach(el => { const box = boxOf(el); for (const alt of el.dataset.fit.split('|')) { if (!alt || alt === el.textContent) continue; el.textContent = alt; if (!over(el, box)) break; } }); }   // shorter forms in order until one fits; still too long → the usual ellipsis
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { fitAll(); } catch (e) {} });   // re-measure once the web fonts are in
 window.fitNames = fitNames; window.fitAll = fitAll;
 // Haram grid (wide): a small styled tooltip per cell — category, both teams and values, the winner in bold
@@ -6920,7 +6925,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('#out [data-sth]').forEach(b => b.onclick = e => { e.stopPropagation(); st.set('sth', st.get('sth') === '1' ? '0' : '1'); render(); });
   document.querySelectorAll('#out .lsel').forEach(x => { x.onclick = e => e.stopPropagation(); x.onchange = e => { sel_ = +e.target.value; openMu = null; render(); }; });
   document.querySelectorAll('#out [data-sc]').forEach(b => b.onclick = e => { e.stopPropagation(); scClick(b.dataset.sc); });
-  document.querySelectorAll('[data-gday]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.gday === gDay) return; gSet(b.dataset.gday); gOpen = ''; gTm = ''; render(); });
+  document.querySelectorAll('[data-gday]').forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.gday === gDay) return; SOON(b, () => { gSet(b.dataset.gday); gOpen = ''; gTm = ''; render(); }); });
   document.querySelectorAll('[data-gd]').forEach(b => b.onclick = e => { e.stopPropagation(); gSet(addDay(gDay, +b.dataset.gd)); gOpen = ''; gTm = ''; render(); });
   document.querySelectorAll('[data-mut]').forEach(b => b.onclick = e => { e.stopPropagation(); muTab = b.dataset.mut; st.set('mut', muTab); paint(); });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = e => { e.stopPropagation(); if (!WIDE.matches && gOpen === b.dataset.g) return gClose(); const h0 = !WIDE.matches && b.closest('.gm') ? b.closest('.gm').offsetHeight : 0; gOpen = b.dataset.g; gTm = ''; paint(); if (h0) unfold(document.querySelector('#out .gm.on'), h0); });
@@ -6989,6 +6994,10 @@ function navHost(){
 }
 let lastTab = null, JUMP = false;   // F17: any tab change fades the new page in; a jump from a link (game log → Games…) also flashes what it opened
 // a page that fails to draw says so on screen (with the error) instead of silently doing nothing (Serhat 2 Nov: "NBA does nothing")
+// K65 / K67 (Serhat 3 Nov: a day / week tap froze the page for a moment): the tapped chip lights up and the page dims at once;
+// the redraw runs after that paint, so the tap is never "lost"
+function SOON(btn, fn){ const row = btn.parentElement; if (row) row.querySelectorAll('.on').forEach(x => x.classList.remove('on')); btn.classList.add('on');
+  document.body.classList.add('busy'); requestAnimationFrame(() => setTimeout(() => { try { fn(); } finally { document.body.classList.remove('busy'); } }, 0)); }
 function render(){ try { render0(); } catch (e) { console.error(e); const o = $('#out'); if (o) o.innerHTML = `<div class="card empty gmempty">This page failed to draw: ${esc(String(e && e.message || e))}<br><small>${esc(String(e && e.stack || '').split('\n').slice(1, 3).join(' · '))}</small></div>`; } }
 function render0(){ autoScope(); document.body.dataset.tab = tab; strip(); if (lastTab && tab !== lastTab && !tabDir) tabDir = 1; lastTab = tab; paint(); drawIcons(); tabSlide();
   if (JUMP) { JUMP = false; const t = document.querySelector('#out .gm.on, #out .mi.open'); if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('jflash'); void t.offsetWidth; t.classList.add('jflash'); } } }

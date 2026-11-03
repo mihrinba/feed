@@ -230,6 +230,10 @@ PROBE = r"""
       const clip = e => { for (let x = e.parentElement; x && x !== td.parentElement; x = x.parentElement) if (getComputedStyle(x).overflowX !== 'visible') return true; return false; };   // clipped = cut, not overlapping (R48 / R25 cover cut text)
       td.querySelectorAll('i, b, span, em, small').forEach(e => { if (n49 > 5 || !vis(e) || e.children.length > 3 || !e.textContent.trim() || clip(e)) return; const r = e.getBoundingClientRect(); if (!r.width) return;
         if (r.right > T.right + 2 || r.left < T.left - 2) { add('R49', `${name(e)} "${e.textContent.trim().slice(0, 16)}" hücresinin dışına taşıyor (${name(td)})`); n49++; } }); }); }
+  // R50 (Serhat 3 Kas, K71): geniş ekranda sekmeler arası geçişte sayfa zıplamaz: ilk kartın üstü her sekmede başlığın 12 px altında (±2)
+  if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view) && window.scrollY < 5) { const o = document.querySelector('#out'), hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12;
+    const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : [...(o ? o.children : [])].find(c => c.offsetHeight > 4), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
+    if (f && Math.abs(f.getBoundingClientRect().top - hb) > 2) add('R50', `ilk kart üstü ${Math.round(f.getBoundingClientRect().top)} ≠ ${Math.round(hb)} (sekme geçişinde zıplar)`); }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
