@@ -155,7 +155,7 @@ Expect a Top 150 player for the rest of the season (Lock). Watch his minutes in 
 3. **Ne kadar sürer** — eksiklerin ESPN dönüş tahmini (**"ESPN estimates … around Nov 2"** — tahmin olduğunu söyle) ve o süredeki maç sayısı.
    Her etikette (Radar dahil, sadece Rental değil): yorumda adı geçen her eksik oyuncunun dönüşü yazılır; tarih yoksa "no return date yet"
    (v6, McCain: "Caruso, Topic, Wallace, Williams all out" ama ne zaman dönüyorlar?; check_takes UYARI).
-4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect him around the Top 150 once Banchero is back"),
+4. **Fantezide ne demek** — beklenen kademe ve süre ("ranks 58th now; expect a Top 150 player once Banchero is back"),
    hangi kategoriler, neye bakmalı. Takıma özel tavsiye yok (G12). Durum etiketi (`tag`) herkese aynı ve sitede görünür
    (Serhat 3 Kas, F34); yorumda "al / bırak" demek yerine etiket ve kademe konuşur. Takıma göre al-sat sadece Serhat'ın sabah raporunda.
    İstisna değil ama netlik (v7, Ware 2/5: "freedeyse bakınca direk almalıyım demeliyim"): beklenenin 2+ kademe üstünde gerçekçi tavanı olan

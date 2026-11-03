@@ -43,13 +43,16 @@ jobs:
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
         continue-on-error: true
         run: python collectors/events.py
-      - name: Claude görüş karnesi (F37; yapay zekâ yok)
+      - name: Dış kaynaklar (Dan'in board'u → experts/; yapay zekâ yok)
+        continue-on-error: true
+        run: python collectors/experts.py dan-board
+      - name: Yorum kontrolü, bütün arşiv (iki eksen; panel için reports/lint.json)
         continue-on-error: true
         timeout-minutes: 2
-        run: python collectors/take_scorecard.py
-      - name: Yorum takip dışa aktarımı (take tracker; yapay zekâ yok)
+        run: python collectors/check_takes.py --all --store --report --json reports/lint.json
+      - name: Yorum arşivi + değerlendirme + panel verisi (takes/, evals/, take_summary.json; yapay zekâ yok)
         continue-on-error: true
-        timeout-minutes: 2
+        timeout-minutes: 4
         run: python collectors/take_export.py
       - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
         continue-on-error: true
