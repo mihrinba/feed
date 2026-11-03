@@ -75,6 +75,7 @@ th:first-child,td:first-child{text-align:left}
 .send{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #sendfb{border:0;background:var(--ink);color:var(--card);font:700 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
 #sendfb:disabled{opacity:.45;cursor:default} #sendmsg{color:var(--muted);font-size:12.5px}
+.done{font-size:12px;color:var(--good);font-weight:600} .wait{font-size:12px;color:var(--warn);font-weight:600}
 </style>
 
 <div class="wrap">
@@ -142,7 +143,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="since"><small>Since then</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${hitTxt(t)}${t.grade ? `<span class="hit ${t.grade >= 4 ? 'y' : t.grade <= 2 ? 'n' : 'p'}">Claude's score ${t.grade}/5</span>` : ''}</div>${nums}${then}${gl}</div>
       <div class="rate"><small style="font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Your check</small><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n => `<button data-s="${n}" aria-pressed="${sc === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>
         ${[['right','Called it'],['wrong','Wrong'],['empty','Says nothing'],['long','Too long']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}
-        <input class="note" id="n-${esc(key(t.id))}" placeholder="Note (why)" value="${esc(r.note || '')}" aria-label="Note"><span class="saved" aria-live="polite"></span></div>
+        <input class="note" id="n-${esc(key(t.id))}" placeholder="Note (why)" value="${esc(r.note || '')}" aria-label="Note"><span class="saved" aria-live="polite"></span>${r.processed_at ? `<span class="done" title="Claude turned this into comment rules">Processed ${esc(fd(r.processed_at))} · rules v${esc(r.rules_v || '?')}</span>` : (r.score || r.note || (r.flags || []).length) ? '<span class="wait">Not sent yet</span>' : ''}</div>
     </article>`;
   }
 
@@ -228,9 +229,11 @@ th:first-child,td:first-child{text-align:left}
   // Claude Code Remote connector; that task turns the notes into comment rules, bumps the rules version and rewrites the pilot takes.
   const FB_TRIGGER = 'trig_01Lurzfd7utmP4wA4qfa6i8U';
   const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.score || r.note || (r.flags || []).length)).length;
-  function renderSend(){ const n = pending(), b = $('#sendfb'); if (!b) return; b.disabled = !n || b.dataset.busy === '1'; b.textContent = n ? `Send feedback to Claude (${n} new)` : 'Send feedback to Claude'; }
+  function renderSend(){ const n = pending(), b = $('#sendfb'); if (!b) return; b.disabled = !n || b.dataset.busy === '1'; b.textContent = n ? `Send feedback to Claude (${n} new)` : 'Send feedback to Claude';
+    const last = Object.values(R).map(r => r && r.processed_at).filter(Boolean).sort().pop(), m = $('#sendmsg');
+    if (m && !m.dataset.live && last) m.textContent = `Last processed ${fd(last)} ${String(last).slice(11, 16)} UTC`; }
   $('#sendfb').addEventListener('click', async () => { const b = $('#sendfb'), m = $('#sendmsg');
-    b.dataset.busy = '1'; renderSend(); m.textContent = 'Starting…';
+    b.dataset.busy = '1'; renderSend(); m.dataset.live = '1'; m.textContent = 'Starting…';
     try { const mcp = window.claude && await window.claude.use('mcp'); if (!mcp) throw {code: 'unavailable'};
       await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: FB_TRIGGER, text: `Started from Take Tracker: ${pending()} new ratings.`});
       m.textContent = 'Sent. Claude is reading your notes; you get a message when the rules are updated (~10–15 min).'; }
