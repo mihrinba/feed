@@ -128,6 +128,15 @@ Her rapor üretildiğinde iki kontrol yapılır:
 - Pazartesi: bu haftanın lineup'ı; Cuma–Pazar: gelecek haftanınki; yedeklerin maç sayısı ve rakibe göre yorum var mı?
 - Rapordaki her cümle yeni bilgi ya da karar veriyor mu (lüzumsuz cümle yok)?
 
+## Vakalar (yanlış giden tavsiyeler ve dersi)
+- **Jalen Smith ve De'Andre Hunter (2 Kas raporu: ikisi de AL).** Smith'in gerekçesi Dan'in 29 Eki board'uydu; Dan cumartesi bölümünde
+  Claxton'ın tam antrenmana çıktığını, Smith'in döneminin bitebileceğini söyledi. Hunter'a da açıkça ilgisizdi. İkisinin de Claude yorumu yoktu.
+  **Ders:** board tarihi eskiyse (3+ gün) Dan sinyalinin ağırlığı günde %15 azalır (en az %25; `advisor/signals/expert.py`) ve raporda uyarı çıkar;
+  board'a dayanan her AL için son bölümde / haberde fikir değişmiş mi bakılır. AL denen oyuncunun güncel bir görüşü (`player_state.json`) yoksa
+  raporda bunu söyle (F37).
+- **McCain (2 Kas).** Yorum "büyük rol haftalarca sürer" derken rapor "bırak" dedi. Rapor ile site yorumu çelişirse raporda nedenini yaz
+  (takıma özel: kadro dengesi, punt; ya da yorum yanlış).
+
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
 - Rakibin sakatlıkları lineup tahmininde maç sayısından düşülmüyor.

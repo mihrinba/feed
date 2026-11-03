@@ -61,6 +61,13 @@ def brief_md(ctx, D, now):
     # 2) Dan'in burger board'u — sadece boştakiler ve yeniler ayrıntılı
     dan = ctx.dan or {}
     L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')}")
+    try:
+        from signals.expert import board_age
+        _age = board_age(dan, dt.date.today())
+        if _age is not None and _age > 3:
+            L.append(f"⚠️ Board {_age} gün önce güncellenmiş: bölümlerde fikir değişmiş olabilir (ör. Claxton döndü → Jalen Smith). Ağırlığı azaltıldı; podcast'te güncel görüşe bak.")
+    except Exception:
+        pass
     rows = D["dan"]
     show = [r for r in rows if r.get("any_fa", r["owner"] == "FA") or r["new"]]
     for r in show:

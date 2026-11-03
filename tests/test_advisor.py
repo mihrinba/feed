@@ -35,3 +35,11 @@ def test_avail_games_injury_discount():
     assert decide.avail_games(ctx, dict(base, name="C"), 3) == 3
     assert decide.avail_games(ctx, dict(base, name="A"), 3) == 1.5          # DTD + son 2 maç yok
     assert abs(decide.avail_games(ctx, dict(base, name="B"), 3) - 0.8) < 1e-9  # sadece 7 Kas
+
+
+def test_dan_board_age_decay():
+    import datetime as dt
+    from signals.expert import board_age, decay
+    assert board_age({"board_updated": "(Updated 10/29/26 @ 11am PT)"}, dt.date(2026, 11, 3)) == 5
+    assert board_age({}, dt.date(2026, 11, 3)) is None
+    assert decay(2) == 1.0 and abs(decay(5) - .7) < 1e-9 and decay(30) == .25
