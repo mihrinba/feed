@@ -4689,6 +4689,25 @@ td.pn small .tgb{margin-right:6px;padding:1px 5px;font-size:9px} td.pn small .tg
   html body[data-tab="lg"] #out#out#out#out .card.stand tbody td,html body[data-tab="lg"] #out#out#out#out .card.lg .lgt tbody td,html body[data-tab="lg"] #out#out#out#out .bud tbody td{height:clamp(34px, calc((100svh - var(--lgtop, 194px)) / 14), 56px) !important;padding-top:0 !important;padding-bottom:0 !important}
   html body[data-tab="lg"] #out#out > .card{min-height:0 !important;height:auto !important}   /* the card ends with its table (no empty band under it) */
 }
+
+/* K53 / K56 / K57 / K59 / K60 / F41 (Serhat 3 Nov): facts with their own source and time, Claude's line with time and matchup, NEW for the current
+   comment rules, "N games since", badges never wider than the card, "No take yet" for rostered players */
+.pbsrc{font:600 11px Inter,sans-serif;color:var(--muted);white-space:nowrap} .pbsrc a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.pbtm summary{list-style:none;cursor:pointer;font:500 12.5px/1.45 Inter,sans-serif;color:var(--ink)} .pbtm summary::-webkit-details-marker{display:none}
+.pbtm summary::after{content:' · more';color:var(--muted);font-weight:600} .pbtm[open] summary::after{content:''} .pbtm p{margin:4px 0 0 !important}
+.ptby{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 4px;font:600 11px Inter,sans-serif;color:var(--muted)}
+.ptby b{font:800 9.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.ptnew{font:800 9px Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:#fff;background:#e8590c;border-radius:5px;padding:2px 5px}
+.ptsince{margin:0 0 8px;font:600 12px Inter,sans-serif;color:var(--muted)}
+.ptnone{font:500 13px/1.45 Inter,sans-serif;color:var(--muted)}
+.tgb{max-width:100%;white-space:normal;flex-wrap:wrap} .tgb small{overflow-wrap:anywhere}
+.tg-none{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+
+/* K61 (Serhat 3 Nov): Players top rows — the segment grows with its buttons (the general .pseg max-width:320px cut "Today" off its background) */
+html body #out .ptop .pseg{max-width:none !important}
+
+/* K61 / R48: iPhone (≤400 px) team page — "Season ‹ Today ›" fits inside its card */
+@media (max-width:400px){ html body .tpkh .tpsw .tpdy [data-tpd]{min-width:30px !important;padding:6px 7px !important} html body .tpkh .tpsw .tpdy [data-tps="day"]{min-width:62px !important;padding:4px 6px !important} html body .tpkh .tpsw > button{padding:4px 8px} }
 </style>
 </head>
 <body>
@@ -5750,7 +5769,9 @@ function pcard(name){
     const val = (r, k) => k === 'fg' ? r.fgm - lgF * r.fga : k === 'ft' ? r.ftm - lgT * r.fta : k === 'tov' ? -r.tov : r[k];
     const NZ = Object.fromEntries(CK.map(k => { const v = pool.map(x => val(x, k)), m = sF(v) / (v.length || 1), sd = Math.sqrt(sF(v.map(x => (x - m) ** 2)) / (v.length || 1)) || 1; return [k, [m, sd]]; }));
     const zOf = r => pool.length > 20 ? Object.fromEntries(CK.map(k => [k, (val(r, k) - NZ[k][0]) / NZ[k][1]])) : null;
-    const row = r => { const z = zOf(r); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b>${VPILL(z)}</div>${strip(r, z, null, true, ' pv')}`; };
+    // K52 (Serhat 3 Nov): each older season on its own pool (collectors/career.py → career_ranks.json): rank, v and box colours of that year
+    const CRK = (D.crank || {})[nm(name)] || {};
+    const row = r => { const c = CRK[String(r.y)], z = c ? c[2] : zOf(r); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b><span>${c ? 'rank #' + c[0] : ''}${VPILL(z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(r, z, null, true, ' pv')}`; };
     const all = (QROW || '') + dnp + old.map(row).join('');   // K45 (Serhat 3 Nov): only this season open; last season and older behind More seasons
     return all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
@@ -5812,20 +5833,36 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
   } catch (e) {} finally { clearTimeout(t); } }
 // F39 (Serhat 3 Nov): what a take is based on, on top as plain facts (built by build.py, never by Claude): the game line, the injury note,
 // the stats at a weekly review, the newest headline; the team note (K42: same ink, with its team) — Claude's take under it says only the view
-const BLAB = {game: 'The game', injury: 'Injury', trade: 'Trade', stats: 'Stats'};
-const BASIS = x => { const b = x.basis || x.b, tt = x.team_text || x.tt, to = x.team_of || x.to; if (!b && !tt) return '';
-  return `<div class="pbs">${b ? `<p><span class="pbl">${BLAB[b.t] || 'Data'}</span>${esc(b.x)}</p>` : ''}${b && b.n ? `<p><span class="pbl">News</span>${esc(b.n)}</p>` : ''}${tt ? `<p><span class="pbl">${esc(to || 'Team')}</span>${esc(tt)}</p>` : ''}</div>`; };
+const BLAB = {game: 'The game', injury: 'Injury', trade: 'Trade', stats: 'Weekly review', review: 'Weekly review'};
+// K53 (Serhat 3 Nov): each fact with its own source and time (they did not arrive together); the news line links to the player's news page;
+// a long team note opens on tap (it repeats on every teammate)
+const WHEN = at => { if (!at) return ''; const d = new Date(at); return d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
+const BASIS = (x, name) => { const b = x.basis || x.b, tt = x.team_text || x.tt, to = x.team_of || x.to; if (!b && !tt) return '';
+  const id = (D.espnId || {})[name || x.n], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
+  const src = b && b.n ? `<span class="pbsrc">${pg ? `<a href="${pg}" target="_blank" rel="noopener">` : ''}${esc(b.ns || 'ESPN')}${b.na ? ' · ' + esc(WHEN(b.na)) : ''}${pg ? ' ↗</a>' : ''}</span>` : '';
+  const one = tt ? (tt.match(/^[^:.]{12,90}[:.]/) || [tt.slice(0, 80) + '…'])[0].replace(/[:.]$/, '') : '';
+  return `<div class="pbs">${b ? `<p><span class="pbl">${BLAB[b.t] || 'Data'}</span>${esc(b.x)}</p>` : ''}${b && b.n ? `<p><span class="pbl">News</span>${esc(b.n)} ${src}</p>` : ''}${tt ? (tt.length > 110
+    ? `<details class="pbtm"><summary><span class="pbl">${esc(to || 'Team')}</span>${esc(one)}</summary><p>${esc(tt)}</p></details>`
+    : `<p><span class="pbl">${esc(to || 'Team')}</span>${esc(tt)}</p>`) : ''}</div>`; };
 // F34 (Serhat 3 Nov): Claude's status tag — the same for everyone; full on the card, short in Players
 const TGC = {Lock: 'lock', Rental: 'rent', Stream: 'strm', Stash: 'stsh', Radar: 'radr', Fade: 'fade'};
-const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t || !TGC[t.tag]) return '';
+const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return '';
+  if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
   return `<i class="tgb tg-${TGC[t.tag]}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small>${esc(tier)}${win ? ' · ' + esc(win) : ''}</small>` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
 // F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
-function takeBlock(name){ const xs = (D.advice || {})[name] || []; if (!xs.length) return TAGB(name, true) ? `<div class="pcl">Claude's take</div><div class="ptag">${TAGB(name, true)}</div>` : '';
+function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
+  const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
+  if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
-  const KD = {game: 'after the game', injury: 'injury', trade: 'trade', review: 'weekly review'};
-  const cl = xs.some(x => x.src !== 'a'), head = cl ? "Claude's take" : 'Quick note';   // F22: template notes (src a) where Claude did not write
-  return `<div class="pcl">${head}</div>${TAGB(name, true) ? `<div class="ptag">${TAGB(name, true)}</div>` : ''}<div class="ptake">${xs.map(x => `<div class="ptk${x.src === 'a' ? ' pta' : ''}">${BASIS(x)}<p class="ptx">${esc(x.text)}</p><small>${esc(ago(x.at))}${KD[x.kind] ? ' · ' + KD[x.kind] : ''}${x.src === 'a' && cl ? ' · quick note' : ''}</small></div>`).join('')}</div>`; }
+  const team = cpNba(name) || '';
+  // K56: "after BKN @ NYK" instead of "after the game"; the matchup comes from the game line ("Nov 2 @ NYK · …")
+  const KD = x => { const b = x.basis || {}, m = x.kind === 'game' && (b.x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/);
+    return m ? `after ${team ? team + ' ' : ''}${m[1]} ${m[2]}` : {game: 'after the game', injury: 'after injury news', trade: 'after the trade', review: 'weekly review'}[x.kind] || ''; };
+  const isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;   // F41: written under the current comment rules
+  // K57: games played after the newest take (a quiet night gets no take; say the take is older than his last games)
+  const gl = (D.glog || {})[name] || [], d0 = (xs[0].date || (xs[0].at || '').slice(0, 10)), since = gl.filter(r => r[0] > d0 && (r[2] || 0) > 0).length;
+  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => `<div class="ptk">${BASIS(x, name)}<div class="ptby"><b>Claude</b>${esc(ago(x.at))}${KD(x) ? ' · ' + esc(KD(x)) : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p></div>`).join('')}</div>`; }
 // the news a person would want for a player: fresh (a week), not a box-score recap, game-day notes only ~20 h, stories only when they name him
 function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i, fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;
@@ -5851,7 +5888,7 @@ function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.crea
   const G = []; xs.forEach(x => { const k = x.n + '|' + dayL(x.at); let g = G.find(y => y.k === k); if (!g) G.push(g = {k, n: x.n, at: x.at, nw: [], cl: []}); (x.k === 'c' ? g.cl : g.nw).push(x); if (x.at > g.at) g.at = x.at; });
   const body = G.map(g => { const u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.nw[0] || g.cl[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
     return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
-      ${g.nw.map(x => `<p class="tnhl">${esc(x.t)}</p>`).join('')}${g.cl.map(x => `${BASIS(x)}<div class="tnct"><span>Claude's take${x.kind === 'game' ? ' · after the game' : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
+      ${g.nw.map(x => `<p class="tnhl">${esc(x.t)}</p>`).join('')}${g.cl.map(x => `${BASIS(x, g.n)}<div class="tnct"><span>Claude's take${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${nNew ? nNew + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div><div class="tnb">${body || '<div class="tne">No news this week.</div>'}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
   el.classList.add('on'); document.body.classList.add('tnon');
@@ -5868,7 +5905,8 @@ function newsBlock(name){
   const fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;   // older than a week = not news any more
   const GDAY = /\b(won'?t|will|to) (start|play|suit up)|\b(available|questionable|probable|doubtful|out|game-time decision|starting|start)\b.*\b(for|against|vs\.?|at)\b.*\b(game|matchup|contest|tonight)|\b(mon|tues|wednes|thurs|fri|satur|sun)day'?s (game|matchup|contest)\b|\b(out|available|questionable|doubtful|probable|active|inactive)\b[^.]*\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btonight\b/i;   // Serhat 2 Nov: "won't start Monday's game" means nothing after that game
   const live = x => !GDAY.test(x.t) || Date.now() - Date.parse(x.at) < 20 * 36e5;   // a game-day note lives ~20 hours
-  const xs = NEWSF(name).slice(0, 2);
+  const shown = new Set(((D.advice || {})[name] || []).map(x => (x.basis || {}).n).filter(Boolean));   // K58: a headline already above a take is not repeated
+  const xs = NEWSF(name).filter(x => !shown.has(x.t.slice(0, 200))).slice(0, 2);
   if (!xs.length) return '';
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';

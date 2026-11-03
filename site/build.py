@@ -601,6 +601,27 @@ def rostered():
     return out
 
 
+_LR, _HOME = {}, {}
+
+
+def _vs(g):
+    """'vs' at home, '@' away (ESPN schedule cache: game id → home team)."""
+    if not _HOME:
+        sc = load_json(os.path.join(RAW, "espn_schedule_cache.json"), {}) or {}
+        _HOME.update({e["id"]: e.get("home", "") for v in sc.values() for e in v if e.get("id")} or {"": ""})
+    h = _HOME.get(g.get("gid"))
+    return "@" if h and h != g["team"] else "vs"
+
+
+def _last_rank():
+    """Last season's per-game rank by player name (season.json; BBM names)."""
+    if not _LR:
+        p = os.path.join(PREV_NBA, "season.json")
+        d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+        _LR.update({n: v["rank"] for n, v in (d.get("players") or {}).items() if v.get("rank")} or {"": 0})
+    return _LR
+
+
 def _basis(eid, name, rows_by, inj, news):
     """F39 (Serhat 3 Nov): what a take is based on, as plain facts built here (never by Claude): the game line, the injury note,
     the stats at the time of a weekly review, or the trade; plus the newest headline about the player before the take."""
@@ -617,7 +638,7 @@ def _basis(eid, name, rows_by, inj, news):
             res = ""
             if g.get("margin") is not None:
                 res = f" · {'W' if g['margin'] > 0 else 'L'} by {abs(int(g['margin']))}"
-            out = {"t": "game", "x": f"{md(date)} vs {g['opp']} · {int(g['min'])} min{' · bench' if not g.get('starter') else ''} · "
+            out = {"t": "game", "x": f"{md(date)} {_vs(g)} {g['opp']} · {int(g['min'])} min{' · bench' if not g.get('starter') else ''} · "
                    f"{int(g['pts'])} pts, {int(g['reb'])} reb, {int(g['ast'])} ast, {int(g['stl'])} stl, {int(g['blk'])} blk, {int(g['tpm'])} 3s, {int(g['tov'])} to · "
                    f"{int(g['fgm'])}/{int(g['fga'])} FG, {int(g['ftm'])}/{int(g['fta'])} FT{' · ' + str(int(g['pf'])) + ' fouls' if (g.get('pf') or 0) >= 5 else ''}{res}"}
     elif kind == "injury":
@@ -631,12 +652,12 @@ def _basis(eid, name, rows_by, inj, news):
             n = len(b); a = lambda k: sum(r[k] for r in b) / n
             fga, fta = sum(r["fga"] for r in b), sum(r["fta"] for r in b)
             pc = lambda m, a_: ("1.000" if a_ and m == a_ else f"{m / a_:.3f}"[1:]) if a_ else "–"
-            out = {"t": "stats", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {f1(a('pts'))} pts, {f1(a('reb'))} reb, {f1(a('ast'))} ast, "
-                   f"{f1(a('stl'))} stl, {f1(a('blk'))} blk, {f1(a('tpm'))} 3s, {f1(a('tov'))} to · "
-                   f"{pc(sum(r['fgm'] for r in b), fga)} FG, {pc(sum(r['ftm'] for r in b), fta)} FT"}
+            # K50 (Serhat 3 Nov): the averages are in the card's Averages block; the review line says only where he stands
+            out = {"t": "review", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {pc(sum(r['fgm'] for r in b), fga)} FG, "
+                   f"{pc(sum(r['ftm'] for r in b), fta)} FT" + (f" · last season #{ls}" if (ls := _last_rank().get(name)) else "")}
     hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
     if out is not None and hl and hl[0].get("ty") != "Story":
-        out["n"] = hl[0]["t"][:200]; out["na"] = hl[0].get("at", "")
+        out["n"] = hl[0]["t"][:200]; out["na"] = hl[0].get("at", ""); out["ns"] = "RotoWire" if hl[0].get("ty") == "Rotowire" else "ESPN"   # K53
     return out
 
 
@@ -769,6 +790,8 @@ def main():
         "spos": starter_pos(),
         "prev": prev_season(),
         "career": career(),   # F2: older seasons (card → More seasons)
+        "crank": {_jsn(n): {y: [q["rank"], q["of"], {k: q["z"][k] for k in q["z"]}] for y, q in ys.items()}   # K52: each older season ranked on its own pool
+                  for n, ys in (load_json(os.path.join(NBA, "career_ranks.json"), {}) or {}).items()},
         "yelig": json.load(open(os.path.join(LEAGUE, "rosters.json"))).get("positions") or {},   # Yahoo position eligibility (where known)
         "fa": (lambda own, tm: {n: tm.get(n, "") for n in sorted(fa_names() - own)})({n for pl in rosters().values() for n in [p["name"] for p in pl]}, {r["name"]: r["team"] for r in sorted(_box(), key=lambda r: r["date"])}),   # free agent → NBA team
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
@@ -780,7 +803,9 @@ def main():
                  for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24
         "rost": rostered(),   # F23
-        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now") if v.get(k) is not None} for n, v in st.items() if v.get("tag")})(
+        "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
+        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv") if v.get(k) is not None} for n, v in st.items()
+                             if v.get("tag") or v.get("tier") == "Below 150"})(
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),

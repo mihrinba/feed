@@ -212,6 +212,19 @@ PROBE = r"""
       if (rk && (f(rk)[0] !== 'Inter' || Math.abs(f(rk)[1] - (big ? 15 : 12.5)) > .6)) add('R44', `sıra yazısı ${f(rk).join(' ')}`);
       if (tb && (f(tb)[0] !== 'Inter' || Math.abs(f(tb)[1] - (big ? 17 : 15)) > .6)) add('R44', `takım adı ${f(tb).join(' ')}`);
       if (view !== 'lg_stats') r.querySelectorAll('td.wlt, td.gb, td.bl b, td.ba').forEach(e => { if (f(e)[0] !== 'Inter') add('R44', `sayı yazısı ${f(e).join(' ')}`); }); } }
+  // R48 (Serhat 3 Kas, K61): kutucuğa sığmayan metin. (a) hap / düğme / rozet (kendi zemini olan küçük kutu) en yakın zeminli ebeveyninin dışına taşmaz
+  // (Players STATS satırı: "Today" zeminin dışında; Hayes rozeti kartın dışında); kaydırılan şeritler hariç. (b) düğme / rozet yazısı kesilmez.
+  { const bg = e => { const c = getComputedStyle(e).backgroundColor; return c && c !== 'transparent' && !/rgba\(\d+, \d+, \d+, 0\)/.test(c); };
+    const scrl = e => /(auto|scroll)/.test(getComputedStyle(e).overflowX);
+    let n48 = 0;
+    document.querySelectorAll('button, a, i, span, b, small, label, .tgb').forEach(e => { if (n48 > 6 || !vis(e) || !bg(e) || scrHid(e)) return; const r = e.getBoundingClientRect(); if (r.width < 8 || r.width > 520 || r.height > 90) return;
+      let p = e.parentElement; while (p && p !== document.body && !bg(p) && !scrl(p)) p = p.parentElement;
+      if (!p || p === document.body || scrl(p) || p.closest('table')) return;
+      const q = p.getBoundingClientRect(); if (q.width < r.width) return;
+      const out = Math.max(r.right - q.right, q.left - r.left);
+      if (out > 1.5) { add('R48', `${name(e)} "${e.textContent.trim().slice(0, 20)}" zemininin dışına taşıyor (${Math.round(out)} px, ${name(p)})`); n48++; } });
+    document.querySelectorAll('button, .tgb, .pseg > *, .n1seg > *').forEach(e => { if (n48 > 8 || !vis(e) || scrHid(e)) return; const c = getComputedStyle(e);
+      if (c.overflow !== 'visible' && c.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) { add('R48', `${name(e)} yazısı kesik: "${e.textContent.trim().slice(0, 24)}"`); n48++; } }); }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
