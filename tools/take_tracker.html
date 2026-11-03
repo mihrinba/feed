@@ -72,12 +72,16 @@ th:first-child,td:first-child{text-align:left}
 .note2{color:var(--muted);font-size:12.5px;max-width:75ch;margin:0}
 .more{justify-self:center;border:0;background:var(--soft);color:var(--ink);font:600 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.tk{transition:box-shadow .15s}}
+.send{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#sendfb{border:0;background:var(--ink);color:var(--card);font:700 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
+#sendfb:disabled{opacity:.45;cursor:default} #sendmsg{color:var(--muted);font-size:12.5px}
 </style>
 
 <div class="wrap">
   <div class="top">
     <h1>Take Tracker</h1>
     <small id="upd">Loading takes…</small>
+    <div class="send"><button id="sendfb" disabled>Send feedback to Claude</button><span id="sendmsg" role="status"></span></div>
   </div>
   <div class="tabs" role="group" aria-label="View">
     <button id="tab-takes" aria-pressed="true">Takes</button>
@@ -220,7 +224,19 @@ th:first-child,td:first-child{text-align:left}
     renderSum(); renderList(); renderCost();
   }).catch(() => { $('#upd').textContent = 'Could not load takes.json'; renderCost(); });
 
+  // One button: new ratings / notes (not yet processed by Claude) start the scheduled "process feedback" task through the
+  // Claude Code Remote connector; that task turns the notes into comment rules, bumps the rules version and rewrites the pilot takes.
+  const FB_TRIGGER = 'trig_01Lurzfd7utmP4wA4qfa6i8U';
+  const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.score || r.note || (r.flags || []).length)).length;
+  function renderSend(){ const n = pending(), b = $('#sendfb'); if (!b) return; b.disabled = !n || b.dataset.busy === '1'; b.textContent = n ? `Send feedback to Claude (${n} new)` : 'Send feedback to Claude'; }
+  $('#sendfb').addEventListener('click', async () => { const b = $('#sendfb'), m = $('#sendmsg');
+    b.dataset.busy = '1'; renderSend(); m.textContent = 'Starting…';
+    try { const mcp = window.claude && await window.claude.use('mcp'); if (!mcp) throw {code: 'unavailable'};
+      await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: FB_TRIGGER, text: `Started from Take Tracker: ${pending()} new ratings.`});
+      m.textContent = 'Sent. Claude is reading your notes; you get a message when the rules are updated (~10–15 min).'; }
+    catch (e) { m.textContent = e && e.code === 'unavailable' ? 'Not available in this view: open the page in Claude.' : 'Could not start (' + ((e && e.code) || 'error') + ').'; }
+    finally { b.dataset.busy = ''; renderSend(); } });
   if (window.claude && window.claude.use) window.claude.use('db').then(x => { db = x; if (!db) return;
-    db.collection('ratings').onSnapshot(sn => { sn.docs.forEach(d => { R[d.id] = d.data(); }); renderSum(); renderList(); }, () => {}); });
+    db.collection('ratings').onSnapshot(sn => { sn.docs.forEach(d => { R[d.id] = d.data(); }); renderSum(); renderList(); renderSend(); }, () => {}); });
 })();
 </script>
