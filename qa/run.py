@@ -225,6 +225,11 @@ PROBE = r"""
       if (out > 1.5) { add('R48', `${name(e)} "${e.textContent.trim().slice(0, 20)}" zemininin dışına taşıyor (${Math.round(out)} px, ${name(p)})`); n48++; } });
     document.querySelectorAll('button, .tgb, .pseg > *, .n1seg > *').forEach(e => { if (n48 > 8 || !vis(e) || scrHid(e)) return; const c = getComputedStyle(e);
       if (c.overflow !== 'visible' && c.textOverflow !== 'ellipsis' && e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) { add('R48', `${name(e)} yazısı kesik: "${e.textContent.trim().slice(0, 24)}"`); n48++; } }); }
+  // R49 (Serhat 3 Kas, K69): tablo hücresindeki öğe (rozet, etiket) kendi hücresinin dışına taşıp yandaki hücrenin üstüne binmez ("TEK OPP 22")
+  { let n49 = 0; document.querySelectorAll('#out td, #tpage td, #sheet td').forEach(td => { if (n49 > 5 || !vis(td)) return; const T = td.getBoundingClientRect();
+      const clip = e => { for (let x = e.parentElement; x && x !== td.parentElement; x = x.parentElement) if (getComputedStyle(x).overflowX !== 'visible') return true; return false; };   // clipped = cut, not overlapping (R48 / R25 cover cut text)
+      td.querySelectorAll('i, b, span, em, small').forEach(e => { if (n49 > 5 || !vis(e) || e.children.length > 3 || !e.textContent.trim() || clip(e)) return; const r = e.getBoundingClientRect(); if (!r.width) return;
+        if (r.right > T.right + 2 || r.left < T.left - 2) { add('R49', `${name(e)} "${e.textContent.trim().slice(0, 16)}" hücresinin dışına taşıyor (${name(td)})`); n49++; } }); }); }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');

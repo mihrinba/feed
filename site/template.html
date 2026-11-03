@@ -4708,6 +4708,13 @@ html body #out .ptop .pseg{max-width:none !important}
 
 /* K61 / R48: iPhone (≤400 px) team page — "Season ‹ Today ›" fits inside its card */
 @media (max-width:400px){ html body .tpkh .tpsw .tpdy [data-tpd]{min-width:30px !important;padding:6px 7px !important} html body .tpkh .tpsw .tpdy [data-tps="day"]{min-width:62px !important;padding:4px 6px !important} html body .tpkh .tpsw > button{padding:4px 8px} }
+
+/* K69 (Serhat 3 Nov): Games box score (wide) — the Team column is wide enough for "TEK OPP"; the tag no longer hangs over the minutes */
+@media (min-width:1080px){ #out .gbx th.go,#out .gbx td.go{min-width:104px;width:104px} }
+
+/* R49 (3 Nov): phone Standings — the green rank badge (5B) fits its narrow column; Games box score (phone) — OPP goes under the name, not over the stats */
+@media (max-width:699px){ html body #out .card.stand th.rk{width:30px !important;padding-left:4px !important} html body #out .card.stand td.rk{padding-left:4px !important;padding-right:2px !important;width:30px !important;min-width:30px} html body #out .card.stand td.rk .rkb{min-width:22px;height:22px;padding:0 3px} }
+@media (max-width:1079px){ html body #out .gbx td.gn small.gsm .gopp{display:none !important} html body #out .gbx td.gn small.gsm .gow.op{box-shadow:inset 0 0 0 1.5px var(--you);color:var(--you);border-radius:4px;padding:0 4px} }
 </style>
 </head>
 <body>
@@ -5155,9 +5162,10 @@ const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t);    
   return (L || n ? `${gp - n}/${gp + L} GP` : `${gp} GP`) + (n ? ` <span class="lvn" title="${n} playing now">+${n} live</span>` : ''); };
 // lineup alerts for a week still to play: empty starter slot (serious) · starter out · starter day-to-day (minor)
 function alerts(w, team){
-  if (w.final || (!w.upcoming && played(w))) return '';
+  if (w.final) return '';
   const st = roster(w, team).filter(s => s.starter && s.pos !== 'IL'), need = (D.settings && D.settings.starters) || 10;
   const empty = Math.max(0, need - st.filter(s => s.player).length);
+  if (!w.upcoming && played(w)) return empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''} all week">${empty} EMPTY</span>` : '';   // K68 (Serhat 3 Nov): an empty slot stays flagged after the games start
   const isOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O' || (D.inj || {})[s.player] === 'SUSP';
   const out = st.filter(isOut).length, dtd = st.filter(s => !isOut(s) && ['DTD', 'Q', 'D'].includes((D.inj || {})[s.player])).length;
   const names = f => st.filter(f).map(s => pshort(s.player)).join(', ');
@@ -5865,7 +5873,7 @@ function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(nam
   const isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;   // F41: written under the current comment rules
   // K57: games played after the newest take (a quiet night gets no take; say the take is older than his last games)
   const gl = (D.glog || {})[name] || [], d0 = (xs[0].date || (xs[0].at || '').slice(0, 10)), since = gl.filter(r => r[0] > d0 && (r[2] || 0) > 0).length;
-  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => `<div class="ptk">${BASIS(x, name)}<div class="ptby"><b>Claude</b>${esc(ago(x.at))}${KD(x) ? ' · ' + esc(KD(x)) : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p></div>`).join('')}</div>`; }
+  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => `<div class="ptk">${BASIS(x, name)}<div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p></div>`).join('')}</div>`; }
 // the news a person would want for a player: fresh (a week), not a box-score recap, game-day notes only ~20 h, stories only when they name him
 function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i, fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;
@@ -5891,7 +5899,7 @@ function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.crea
   const G = []; xs.forEach(x => { const k = x.n + '|' + dayL(x.at); let g = G.find(y => y.k === k); if (!g) G.push(g = {k, n: x.n, at: x.at, nw: [], cl: []}); (x.k === 'c' ? g.cl : g.nw).push(x); if (x.at > g.at) g.at = x.at; });
   const body = G.map(g => { const u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.nw[0] || g.cl[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
     return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
-      ${g.nw.map(x => `<p class="tnhl">${esc(x.t)}</p>`).join('')}${g.cl.map(x => `${BASIS(x, g.n)}<div class="tnct"><span>Claude's take${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
+      ${g.nw.map(x => `<p class="tnhl">${esc(x.t)}</p>`).join('')}${g.cl.map(x => `${BASIS(x, g.n)}<div class="tnct"><span>Claude's take · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${nNew ? nNew + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div><div class="tnb">${body || '<div class="tne">No news this week.</div>'}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
   el.classList.add('on'); document.body.classList.add('tnon');
