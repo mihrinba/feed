@@ -1,4 +1,4 @@
-# Claude görüş karnesi — 2026-11-01
+# Claude görüş karnesi — 2026-11-02
 
 0 görüş ölçüldü (14+ gün önce verilen, o günden beri 4+ maç) · tutan 0
 
