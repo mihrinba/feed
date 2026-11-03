@@ -1,5 +1,10 @@
 # Claude's Take — değerlendirme ve yapılacaklar
 
+> **Durum (3 Kas akşam):** bu belge tarihsel değerlendirmedir; maddelerin çoğu yapıldı (oyuncu durum kaydı, etiket + kademe,
+> `margin` / `pf`, sıra ve `rank.adjusted`, `seasons`, `check_takes.py`, karne, Take Tracker; G12 için B seçildi). Dan notlarının tavsiyeye
+> girmesi (madde 6) **yapılmadı**: Dan'in görüşleri sadece karşılaştırma içindir. Şablon not ("Quick note") artık sitede yok.
+> Geçerli talimat: `docs/claude_yorum.md`.
+
 3 Kas 2026. Konu: `mihrinba/feed`'deki Claude yorumları (F22) — mevcut tasarımın açıkları ve Dan Besbris'in (Old Man Squad) 1–2 Kas bölümleriyle karşılaştırma.
 
 ## Mevcut durum (kısa)

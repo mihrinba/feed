@@ -2,8 +2,10 @@
 
 | Workflow | Ne zaman | Ne yapar |
 |---|---|---|
-| `hat.yml` "Günlük hat" | Sabah 05:10–06:30 UTC (09:00 waiver'ından önce, 4 deneme) + 10:30 UTC (waiver sonrası); sadece `data/run_request.txt` push'u (kod / kadro push'u hattı çalıştırmaz — Actions dakikası); `data/run_request.txt` | `advisor/run.py` (ESPN, Dan → tavsiye) → `site/build.py` → commit → siteyi `mihrinba/mihrinba.github.io`'ya kopyala |
+| `hat.yml` "Günlük hat" | Sabah 05:10–06:30 UTC (09:00 waiver'ından önce, 4 deneme) + 10:30 UTC (waiver sonrası) + 16:20 UTC (maç öncesi sakatlıklar, akşam Claude yorumundan önce); elle; sadece `data/run_request.txt` push'u (kod / kadro push'u hattı çalıştırmaz — Actions dakikası). `timeout-minutes: 10` | `nba_pos.py` → `news.py` → `prev_avgs.py` → `career.py` → `advisor/run.py` (ESPN, Dan → tavsiye) → `events.py` → `take_scorecard.py` → `take_export.py` → `collectors/checks.py` → `site/build.py` → `data/` + `reports/` commit → siteyi `mihrinba/mihrinba.github.io`'ya kopyala (`.prod-paused` yoksa) → `dev.yml`'i başlat. Tavsiye ve site dışındaki adımlar `continue-on-error`: biri çökerse hat sürer |
+| `dev.yml` "Test sitesi (dev)" | `dev` dalına push + her hattın sonunda | Dev dalının site kodu + main'in verisi → `ssolak/mihrinba-dev` (aşağıda) |
 | `tests.yml` | Elle ya da PR (her commit öncesi yerelde koşar) | `pytest` |
+| `qa.yml` | Elle | Ekran testi (`qa/run.py`; normalde yerelde) |
 | `feed.yml` | Kapalı (Yahoo onayı bekleniyor); `data/yahoo_test.txt` push'u debug çalıştırır | Yahoo API'den lig verisi |
 | `auth.yml` | Elle, tek seferlik | Yahoo OAuth: kod → şifreli token (`auth/token.enc`, anahtar `FEED_KEY`) |
 
@@ -17,7 +19,7 @@ Secret'lar sohbete yazılmaz; doğrudan GitHub ayarlarına girilir.
 Hata: `gh api repos/mihrinba/feed/check-runs/<job_id>/annotations`.
 
 ## Maliyet
-Özel repo Actions dakikası harcar (ücretsiz: ayda ~2.000 dk; her iş en az 1 dk sayılır). Bir hat çalışması ~1 dk, günde 5 → ayda ~150 dk; dev sitesi her hattan sonra +1 dk → toplam ~300 dk/ay. Ekim 2026'da kota doldu (ekran testi push başına 10 dk, main'e her push hat + test): bu yüzden push tetikleyicileri kaldırıldı. ESPN istekleri ücretsiz; maç başına
+Özel repo Actions dakikası harcar (ücretsiz: ayda ~2.000 dk; her iş en az 1 dk sayılır). Bir hat çalışması ~1–2 dk, günde 6 + yorum push'larındaki `run_request` → ayda ~250 dk; dev sitesi her hattan sonra +1 dk → toplam ~400 dk/ay. Ekim 2026'da kota doldu (ekran testi push başına 10 dk, main'e her push hat + test): bu yüzden push tetikleyicileri kaldırıldı. ESPN istekleri ücretsiz; maç başına
 özet bir kez + ertesi gün bir kez. Canlı veriyi ziyaretçinin tarayıcısı çeker (Actions harcamaz).
 
 ## Dev / prod
