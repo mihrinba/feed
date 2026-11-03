@@ -164,4 +164,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
-- (henüz yok — ilk değerlendirme 10 Kas Pazartesi; o zamana kadar notlanacak kadar maç birikmiş olur)
+- **3 Kas (Serhat'ın puanları, Take Tracker):**
+  - *Rental + Below 150 olmaz* (Jamal Cain, 1/5 "says nothing"): rolü büyüse bile ilk 150'ye giremeyecek oyuncuya etiket verme (ya da Radar); yorum "dakikası arttı ama şu sebeplerden ilk 150'ye girmez" desin (kategoriler, isabet, kullanım).
+  - *Yarın dönen yıldızın yedeği işe yaramaz* (Walter Clayton Jr., 2/5): haftalık kilit var; eksik oyuncu 1–3 gün içinde dönüyorsa (Kyrie ~4 Kas) yorum bunu söylesin: "Irving is due back Nov 4; his minutes drop then, so this is not usable in a locked weekly lineup." Rental etiketi sadece eksik en az ~1 hafta sürüyorsa.
+  - *Kademe ileriye bakar, şimdiki sıraya değil* (Norman Powell, Lock · Top 150 dendi): 7 maçta %41.8 FG, kariyeri 4 sezon üst üste ~%48, rol ve kullanım aynı, haber yok → büyük ihtimalle şans; geçen sezon #78. Kısa dönem isabet / steal sapması kariyer ortalamasına döner kabul edilir; kademe o dönüşle verilir (Powell ≈ Top 100) ve yorum bunu açıkça söyler ("shooting should return toward his career 48%").
