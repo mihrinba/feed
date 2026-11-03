@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 2** (3 Kas 2026, 14:30: pilot set, oyuncu dosyası, şansa göre düzeltilmiş sıra, 7 kademe, kısa dönem, Below 150 etiketsiz,
+**Kural sürümü: 3** (3 Kas 2026, 16:10: Serhat'ın v2 puanlarından dersler, `upside` alanı; önceki v2 14:30: pilot set, oyuncu dosyası, şansa göre düzeltilmiş sıra, 7 kademe, kısa dönem, Below 150 etiketsiz,
 yorumda dayanak tekrarı yok). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
@@ -81,6 +81,7 @@ Her oyuncu için tek, kalıcı görüş:
   `until injured bigs return`, `from his return ~Jan 2`, `next week: 4 games`. Birden çok isim, ESPN tarihleri ve ayrıntı yorum metnine.
   Dönemde oyuncunun **kendi adı geçmez** (K58: Holmgren'e "until Holmgren returns" YANLIŞ → Stash `from his return ~Jan 2`).
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade).
+- `upside` (v3, Serhat 3 Kas, Ware): beklenen kademenin üstünde gerçekçi bir tavan varsa o kademe (`"Top 50"`), yoksa yazma. Sitede rozet: "RADAR · Top 150 · upside 50". Kademe = beklenen (şimdiki değil); yorum ikisini ayırır: "expect Top 150; Top 50 if his minutes reach 28+".
 - **`must: true` olaylar her zaman yorum alır** (Serhat 3 Kas: takım arkadaşı yokken artan dakika, ilk 5'e girme / çıkma, sakatlıktan dönüş,
   yeni sakatlık, takas). Görüş değişmediyse tek cümle yeter ("Still a Rental: 37 minutes with Leonard out, ESPN ~Nov 23.").
   Sitede şablon not (Quick note) artık yok; görünen tek şey Claude yorumu.
@@ -207,11 +208,19 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v3 (3 Kas 16:10): Serhat'ın 10 v2 puanı → Dersler (beklenti + yukarı potansiyel açık, Radar'da tetik sayısı, Stash en az ~1 hafta, pozisyon bağlantısı kanıtlanmadan dakika bağlantısı kurma, "finished a top 51 season" gibi sıra cümleleri yok); görüş kaydına `upside`.
 - v2 (3 Kas 14:30): pilot set (F41), oyuncu dosyası (F40), `rank.adjusted` (K51), `seasons` (K52), 7 kademe (K55), window ≤ 28 karakter ve
   kendi adı yok (K58, K59), Below 150 etiketsiz (K54), review'da ortalama / haber tekrarı yok (K50), dönüş yönü (K57).
 - v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
+- **3 Kas 16:00 (Serhat'ın v2 puanları, Take Tracker; v3 kuralları):**
+  - *Beklentini söyle, güvenli kademeye saklanma* (Reaves, 3/5): "Top 75" deyip bırakma; ana beklenti + yukarı / aşağı senaryo ve hangisini beklediğimiz: "We expect Top 75; Top 50 needs his threes back to 2.8, which we don't expect with LeBron back." Yukarı tavan varsa `upside`.
+  - *Radar'da tetik sayıyla* (McCain, 4/5): "shooting must improve" yetmez; normali ne (kariyer / geçen sezon FG%), hangi sayıda alınır: "Add if his FG gets back toward his 44% from last season over the next 5 games while starting."
+  - *Sıra cümleleri anlaşılır* (Ware, 3/5): "finished a top-51 season" gibi yarım ifade yok; "ranked 51st last season" de. Kademe beklentidir; şimdiki sıra ayrıca söylenir ("#120 now, expected Top 150, upside Top 50").
+  - *Bağlantıyı kanıtla* (Wagner–Demin 2/5, Saddiq Bey–Yves Missi 3/5): bir oyuncunun dakikasını bir eksik oyuncuya bağlamadan önce `with_without`'ta fark olmalı **ve** pozisyonlar örtüşmeli (aynı mevki ya da aynı rotasyon dakikaları). Pozisyonlar farklıysa bağlantıyı kurma ya da nasıl etkilediğini açıkla ("Missi out means Bey plays some small-ball four"); veri desteklemiyorsa "no clear link" de.
+  - *Yarın dönen oyuncu Stash değildir* (Toppin, 2/5 "wrong"): ESPN dönüşü 7 günden yakınsa Stash verme; haftalık kilit için dönüş haftasındaki beklentiyle Lock / kademe yaz ("back Nov 4, Lock around Top 150 from next week"). Stash sadece en az ~1 hafta dışarıda olan için.
+  - *Renk = değer* (Dean Wade 4/5): site rozet rengini kademeye göre soldurur (Below 150 gri); yorum bundan etkilenmez (backlog K76).
 - **3 Kas, v2 pilot (Claude'un kendi kontrolü):**
   - *Kademe = düzeltilmiş sıranın kademesi* (Herro: düzeltilmiş #60, yorum "FT dönerse Top 75" diyor ama kademe Top 100 yazıldı). Başlangıç `rank.adjusted`'ın düştüğü kademe; ondan ayrılırsan nedenini yorumda söyle (sakatlık riski, rol değişikliği). check_takes iki kademeden fazla farkı UYARI sayar.
   - *Kalıp açılış yok:* "X's question is…" ile başlama; soruyu cevapla ("Powell's 42% shooting is a slump, not a role change: …").

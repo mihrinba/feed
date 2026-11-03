@@ -131,6 +131,16 @@ def main():
         ra = ((E_ctx.get(pn) or {}).get("rank") or {}).get("adjusted")
         if ra and tr in ORDER and tg not in ("Stash", "Fade") and abs(ORDER.index(tr) - band(ra)) >= 2:
             warn.append(f"{pn} görüş: kademe {tr} ama düzeltilmiş sıra #{ra} ({ORDER[band(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
+        if tg == "Stash" and re.search(r"~?\s*(Nov|Dec|Jan|Feb|Mar|Apr)\s+\d+", w or ""):
+            import datetime as _d
+            m_ = re.search(r"(Nov|Dec|Jan|Feb|Mar|Apr)\s+(\d+)", w)
+            mo = {"Nov": 11, "Dec": 12, "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}[m_.group(1)]
+            yr = _d.date.today().year + (1 if mo < _d.date.today().month and mo <= 4 else 0)
+            try:
+                if (_d.date(yr, mo, int(m_.group(2))) - _d.date.today()).days < 7:
+                    err.append(f"{pn} görüş: Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
+            except ValueError:
+                pass
         if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
             err.append(f"{pn} görüş: {tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     for x in err:
