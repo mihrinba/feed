@@ -4991,6 +4991,9 @@ async function fetchDay(iso){
     try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
   const sb = await J(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`);
   const games = [], players = {}, inj = {};
+  // K72 (Serhat 3 Nov: "Today" took ~10 s): the games' box scores in parallel, not one after another
+  const PRE = {}; await Promise.all((sb.events || []).filter(e => { const st = ((e.competitions[0] || {}).status || {}).type || {}; return st.state !== 'pre' && !sumCache[e.id]; })
+    .map(e => J(`${base}/summary?event=${e.id}`).then(sm => { PRE[e.id] = sm; }).catch(() => {})));
   for (const e of sb.events || []) {
     const c = e.competitions[0], stt = c.status.type;
     const tm = c.competitors.map(x => ABR[x.team.abbreviation] || x.team.abbreviation);
@@ -5001,7 +5004,7 @@ async function fetchDay(iso){
       score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0])),
       names: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, x.team.shortDisplayName || x.team.name || '']))});
     if (stt.state === 'pre') continue;
-    let sm; try { sm = sumCache[e.id] || await J(`${base}/summary?event=${e.id}`); } catch (err) { continue; }   // one game failing doesn't block the day
+    const sm = sumCache[e.id] || PRE[e.id]; if (!sm) continue;   // one game failing doesn't block the day
     if (stt.state === 'post') sumCache[e.id] = sm;
     const IT = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P'};
     for (const ti of sm.injuries || []) for (const x of ti.injuries || []) { const n = x.athlete && x.athlete.displayName; if (n) inj[nm(n)] = IT[x.status] || x.status || ''; }
