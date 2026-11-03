@@ -4563,12 +4563,6 @@ html body[data-tab="lg"] #out#out .bud tr.me td.t,html body[data-tab="lg"] #out#
 #tnews .tnct{margin-top:12px} #tnews .tnct span{display:block;font:800 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b46c1} :root[data-theme="dark"] #tnews .tnct span{color:#b9a4ff}
 #tnews .tnct p{margin:4px 0 0;font:500 14.5px/1.5 Inter,sans-serif;color:var(--ink)}
 
-/* Matchups on phones (Serhat 3 Nov, A): the open matchup's row looks exactly like the closed one (only the light ground and the left bar say it is open) */
-html body #out .mi.mi3>.mr{background:transparent !important;color:var(--ink) !important;padding:14px 12px 14px 14px !important;gap:10px !important}
-html body #out .mi.mi3 .mt small{color:var(--muted) !important;opacity:1 !important}
-html body #out .mi.mi3 .ms{opacity:1 !important} html body #out .mi.mi3 .ms b{color:var(--muted) !important} html body #out .mi.mi3 .ms b.w{color:var(--ink) !important} html body #out .mi.mi3 .ms i{color:var(--muted) !important}
-html body #out .mi.mi3 .chev{color:var(--muted) !important}
-html body #out .ml .mi.mi3{background:transparent !important}   /* the categories' grey stripes need the card's ground; the left bar says it is open */
 
 /* player card, wide (Serhat 3 Nov): the per-game rank right of the name; on phones it stays on its own line under the team */
 .pcd .n1nl{display:flex;align-items:baseline;gap:18px;min-width:0} .pcd .n1nl .n1rkw{display:none}
@@ -5039,15 +5033,9 @@ function muView(w, me){
     // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
     const PJo = projPair(w, a, b), stT = isLive(w) ? '<em class="mst lv">● Live</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
     const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
-    // phones (Serhat 3 Nov, A): the open matchup keeps its row exactly — same names, sizes and places; only the categories fold out below, so nothing jumps on open / close
-    if (!WIDE.matches) return `<div class="mi open mi2 mi3${a===me?' mine':''}"><button class="mr" data-m="${esc(a)}">
-        <span class="mt"><b class="tcn" data-tm="${esc(a)}" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub(a)}</small></span><span class="msw"><span class="ms">${sc}</span>${CHEV}</span>
-        <span class="mt r"><b class="tcn" data-tm="${esc(b)}" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small></span></button>
-      ${detail(w, by[a], by[b])}</div>`;
     return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms">${sc}</span>${stT}${PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : ''}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>
       ${detail(w, by[a], by[b])}</div>`; });
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
-  if (!WIDE.matches) return `<div class="card ml">${list.join('')}</div>`;   // phones: one card, the open matchup in place (no card of its own, no gap)
   const parts = []; list.forEach(h => { const o = h.startsWith('<div class="mi open'); if (o || !parts.length || parts[parts.length - 1].o) parts.push({o, h: [h]}); else parts[parts.length - 1].h.push(h); });
   return parts.map(x => `<div class="card ml${x.o ? ' mlo' : ''}">${x.h.join('')}</div>`).join('');
 }
@@ -6656,13 +6644,14 @@ function hTip(){ let t = $('#htip'); if (!t) { t = document.createElement('div')
     td.onmouseleave = () => t.classList.remove('on'); }); }
 // K37: open / close of a game (NBA) or a matchup on phones: the card folds to a row's height / unfolds from it, contents fade
 const RMO = () => matchMedia('(prefers-reduced-motion: reduce)').matches, EASE = 'height .32s cubic-bezier(.4,0,.2,1)';
-function foldClose(el, toH, done, flip){ if (!el || RMO() || el.dataset.cl) return done(); el.dataset.cl = 1;
+const NOFOLD = true;   // Serhat 3 Nov: open / close without the fold animation (it never felt smooth); the code stays for a later try
+function foldClose(el, toH, done, flip){ if (NOFOLD || !el || RMO() || el.dataset.cl) return done(); el.dataset.cl = 1;
   if (flip) { const o = $('#out'), h0 = o.offsetHeight, y = scrollY; flip(false); paint(); const h1 = o.offsetHeight; flip(true); paint(); scrollTo(0, y);   // measure the closed layout (no frame is drawn in between)
     el = document.querySelector(flip.sel); if (!el) return done(); el.dataset.cl = 1; toH = el.offsetHeight - (h0 - h1); }   // K37: fold to exactly the height the closed list will have → no jump at the end
   el.style.height = el.offsetHeight + 'px'; el.style.overflow = 'hidden'; [...el.children].slice(1).forEach(c => { c.style.transition = 'opacity .16s'; c.style.opacity = '0'; });
   void el.offsetHeight; el.style.transition = EASE; el.style.height = Math.max(0, toH) + 'px';
   let f = false; const end = () => { if (!f) { f = true; done(); } }; el.addEventListener('transitionend', e => { if (e.propertyName === 'height') end(); }); setTimeout(end, 380); }
-function unfold(el, fromH){ if (!el || RMO() || !fromH) return; const h = el.offsetHeight; if (h <= fromH) return;
+function unfold(el, fromH){ if (NOFOLD || !el || RMO() || !fromH) return; const h = el.offsetHeight; if (h <= fromH) return;
   el.style.overflow = 'hidden'; el.style.height = fromH + 'px'; [...el.children].slice(1).forEach(c => c.style.opacity = '0');
   void el.offsetHeight; el.style.transition = EASE; el.style.height = h + 'px'; [...el.children].slice(1).forEach(c => { c.style.transition = 'opacity .24s .08s'; c.style.opacity = ''; });
   let f = false; const end = () => { if (f) return; f = true; el.style.height = el.style.overflow = el.style.transition = ''; [...el.children].forEach(c => c.style.transition = ''); };
