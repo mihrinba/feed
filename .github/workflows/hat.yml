@@ -47,6 +47,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python collectors/take_scorecard.py
+      - name: Yorum takip dışa aktarımı (take tracker; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/take_export.py
       - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
         continue-on-error: true
         env:

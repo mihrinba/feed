@@ -69,6 +69,18 @@ Her oyuncu için tek, kalıcı görüş:
   uyandıracak kadar düşükse bunu söyle ve beklentiyi ona göre koy (ör. Walter: TO neredeyse sıfır, sıra şişkin).
 - Kullanım: `usage36` geçen sezondan belirgin yüksekse (2+) rol büyümüş olabilir (ör. Nembhard, Haliburton yokken); dakika aynı olsa bile.
 
+## Yorumun asgari içeriği (Serhat 3 Kas: "yorumlar bize hiçbir şey anlatmıyor")
+Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 rebounds… in a 19-point win." → YANLIŞ, yazma).
+Her yorumda şu üçü olmalı (en çok 4 cümle):
+1. **Neden:** gecenin sebebi tek cümlede (kim yoktu, fark açıldı ve erken oturdu, faul, ilk 5'ten çıktı; ya da "no clear reason in the data").
+2. **Görüş:** etiket + kademe + dönem, okunur bir cümleyle: "Still a Lock around the Top 150 for the season." /
+   "A Rental at Top 100 level until Johnson returns (ESPN ~Nov 4)." / "Stash: out until about Jan 2, a Top 50 player when back."
+   ("no fantasy value for the rest of 2026" gibi muğlak ifade yok: dönemi ve dönüşte beklenen kademeyi söyle.)
+3. **Ne değiştirir / neye bakılır:** tek kısa ifade (görüş kaydındaki `changes`).
+Örnek (Grayson Allen): "Allen played only 19 minutes because Charlotte lost by 33 and sat its starters early, not a role change.
+Still a Lock around the Top 150 for the season. Watch his minutes in a close game; two short nights in a row would mean a smaller role."
+`check_takes.py` görüş cümlesi (etiket ve kademe) olmayan yorumu HATA sayar.
+
 ## Format (4 soru, bu sırayla, gereksizini atla)
 1. **Ne oldu** — tek cümle, rakamla.
 2. **Neden** — kim yok / kim döndü / rol değişti; varken / yokken dakika; ilk 5 geçmişi. Bağlantıları kur
@@ -122,6 +134,20 @@ dökümünü sohbete atar. O zaman: Dan'in oyuncu görüşlerini çıkar, `playe
 (aynı / ters / bizde yok) ve `reports/dan_karsilastirma.md`'ye tarihli bir bölüm olarak ekle. Ters gittiğimiz oyuncularda kimin haklı
 çıktığı karnede (2 hafta sonra) görülür. Döküm metni repoya konmaz. Zamanlanmış görev bu adımı yapmaz.
 
+## Çalıştırma kaydı ve Take Tracker (Serhat 3 Kas)
+Her çalıştırmanın sonunda `data/nba/<sezon>/take_runs.json` → `runs`'a bir satır ekle:
+`{"at": ISO, "kind": "morning|evening|manual", "model": "<çalışan model id>", "events": N, "comments": yazılan yorum, "views": güncellenen görüş,
+"in_tokens": tahmin, "out_tokens": tahmin, "minutes": süre}`. Tahmin: okuduğun dosyaların karakter toplamı ÷ 3.5 × 1.5 (tekrar okumalar) + 20000
+(talimat ve sistem) = in; yazdığın metin ve betiklerin karakter toplamı ÷ 3.5 × 2 (düşünme payı) = out. Kaba tahmin olduğu sayfada yazar.
+Sonra `python3 collectors/take_export.py` ve özel sayfayı güncelle: Artifact aracıyla publish, `url` https://claude.ai/artifact/LKaexsuHEtnWFJonkcBK43,
+`file_path` tools/take_tracker.html, `files` {"takes.json": "reports/take_export.json"} (capabilities verme: korunur). Sayfada her yorumun
+"Claude's score"u (kademe tuttu mu, 1–5) ve Serhat'ın ara sıra verdiği puanlar ("ratings" koleksiyonu) görünür.
+
+## Haftalık öz değerlendirme (Pazartesi, ayrı zamanlanmış görev)
+`reports/take_export.json`'daki notlu yorumlar (grade ≤ 2 olanlar ve Serhat'ın "Wrong" / "Says nothing" işaretledikleri) okunur, ortak hata
+bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Rental'lerde dönüş tarihini kaçırdık") ve bu dosyanın sonundaki
+**Dersler** bölümüne tarihli kural olarak yazılır; gerekirse yukarıdaki kurallar da düzeltilir. Yorum yazarken Dersler'e uy.
+
 ## Karne (haftalık, otomatik)
 `collectors/take_scorecard.py` hat ile koşar: 14+ gün önce verilen her kademe, o günden beri oynanan maçların sırasıyla karşılaştırılır
 (`data/nba/<sezon>/take_scorecard.json`, `reports/yorum_karnesi.md`). Tutmayan kademelerden ders: talimata kural olarak ekle.
@@ -130,3 +156,6 @@ dökümünü sohbete atar. O zaman: Dan'in oyuncu görüşlerini çıkar, `playe
 - Sabah ~07:30 (hat sabah koşularından sonra: gecenin maçları; Serhat 2 Kas: 07:52 → 07:30).
 - Akşam ~18:30: hat 16:20 UTC'de kendisi koşar (maç öncesi sakatlıklar), Claude tetiklemez. `events` boşsa hiçbir şey okumadan
   bitir — çoğu akşam böyle olur.
+
+## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
+- (henüz yok — ilk değerlendirme 10 Kas Pazartesi; o zamana kadar notlanacak kadar maç birikmiş olur)

@@ -8,6 +8,7 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
          (ör. "minutes lean toward Suggs" — Suggs sakat; 2 Kas Anthony Black vakası).
   HATA   üslup: "Why:" gibi etiketle başlayan cümle; 5+ cümle (game / injury / trade / review en çok 4).
   UYARI  veride olmayan sayı: yorumdaki bir sayı o olayın events.json kaydında (ya da sakatlık / takvim bağlamında) yok.
+  HATA   görüş yok: yorumda durum etiketi (Lock / Rental / Stream / Stash / Radar / Fade) geçmiyor (3 Kas'tan sonra yazılanlar).
   UYARI  uzun çizgi (—): üslup sabit olsun diye cümleler noktayla ayrılır.
 Çıkış kodu: hata varsa 1."""
 import datetime as dt, json, os, re, sys
@@ -72,6 +73,9 @@ def main():
                 err.append(f"{tag}: {len(ss)} cümle (en çok 4)")
             if LABEL.search(t):
                 err.append(f"{tag}: etiketli cümle ({LABEL.search(t).group(0).strip()})")
+            if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "") >= "2026-11-03T10" and \
+                    not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade)\b", t):
+                err.append(f"{tag}: görüş cümlesi yok (etiket + kademe + dönem: \"Still a Lock around the Top 150 for the season.\")")
             if "—" in t:
                 warn.append(f"{tag}: uzun çizgi (—)")
             me = set(player.replace("-", " ").split())
