@@ -69,6 +69,18 @@ Her oyuncu için tek, kalıcı görüş:
   uyandıracak kadar düşükse bunu söyle ve beklentiyi ona göre koy (ör. Walter: TO neredeyse sıfır, sıra şişkin).
 - Kullanım: `usage36` geçen sezondan belirgin yüksekse (2+) rol büyümüş olabilir (ör. Nembhard, Haliburton yokken); dakika aynı olsa bile.
 
+## Yorumun asgari içeriği (Serhat 3 Kas: "yorumlar bize hiçbir şey anlatmıyor")
+Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 rebounds… in a 19-point win." → YANLIŞ, yazma).
+Her yorumda şu üçü olmalı (en çok 4 cümle):
+1. **Neden:** gecenin sebebi tek cümlede (kim yoktu, fark açıldı ve erken oturdu, faul, ilk 5'ten çıktı; ya da "no clear reason in the data").
+2. **Görüş:** etiket + kademe + dönem, okunur bir cümleyle: "Still a Lock around the Top 150 for the season." /
+   "A Rental at Top 100 level until Johnson returns (ESPN ~Nov 4)." / "Stash: out until about Jan 2, a Top 50 player when back."
+   ("no fantasy value for the rest of 2026" gibi muğlak ifade yok: dönemi ve dönüşte beklenen kademeyi söyle.)
+3. **Ne değiştirir / neye bakılır:** tek kısa ifade (görüş kaydındaki `changes`).
+Örnek (Grayson Allen): "Allen played only 19 minutes because Charlotte lost by 33 and sat its starters early, not a role change.
+Still a Lock around the Top 150 for the season. Watch his minutes in a close game; two short nights in a row would mean a smaller role."
+`check_takes.py` görüş cümlesi (etiket ve kademe) olmayan yorumu HATA sayar.
+
 ## Format (4 soru, bu sırayla, gereksizini atla)
 1. **Ne oldu** — tek cümle, rakamla.
 2. **Neden** — kim yok / kim döndü / rol değişti; varken / yokken dakika; ilk 5 geçmişi. Bağlantıları kur
