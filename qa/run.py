@@ -234,6 +234,11 @@ PROBE = r"""
   if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view) && window.scrollY < 5) { const o = document.querySelector('#out'), hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12;
     const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : [...(o ? o.children : [])].find(c => c.offsetHeight > 4), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
     if (f && Math.abs(f.getBoundingClientRect().top - hb) > 2) add('R50', `ilk kart üstü ${Math.round(f.getBoundingClientRect().top)} ≠ ${Math.round(hb)} (sekme geçişinde zıplar)`); }
+  // R51 (Serhat 3 Kas, F42): geniş ekranda Standings ve Team stats aynı görünüm: kart sayfa genişliğinde, tablo (satır çizgileri, başlık zemini) kartın iki kenarına kadar
+  if (W >= 1080 && ['lg', 'lg_stats'].includes(view)) { const o = document.querySelector('#out'), c = document.querySelector('#out > .card.stand, #out > .card.lg'), t = c && c.querySelector('table');
+    if (c && t && vis(t)) { const O = o.getBoundingClientRect(), C = c.getBoundingClientRect(), T = t.getBoundingClientRect();
+      if (Math.abs(C.width - O.width) > 3) add('R51', `${name(c)} ${Math.round(C.width)} px, sayfa ${Math.round(O.width)} px`);
+      if (T.left - C.left > 4 || C.right - T.right > 4) add('R51', `tablo kart kenarına gitmiyor (sol ${Math.round(T.left - C.left)}, sağ ${Math.round(C.right - T.right)} px)`); } }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');

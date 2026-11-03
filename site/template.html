@@ -3343,7 +3343,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 @media (min-width:700px){ .tph3 .tph2g>.tpwk .tpfm .fm{width:24px !important;height:30px !important} }
 /* wide: Standings and Transactions cards as wide as their table, centred — the card edge is the table edge (S1, S5) */
 @media (min-width:1080px){
-  #out#out > .card.stand.stw{max-width:924px !important;width:auto !important;margin-left:auto !important;margin-right:auto !important}
+  /* F42 (Serhat 3 Nov): Standings no longer as narrow as its table — full width like Team stats */
   #out > .card.mv4{max-width:944px;margin-left:auto !important;margin-right:auto !important}
 }
 /* desktop: the scrollbar's room is always kept, so a long page (or a long box score) never shifts the layout sideways (G2) */
@@ -4718,6 +4718,21 @@ html body #out .ptop .pseg{max-width:none !important}
 
 /* K65 / K67: while a day / week redraws, the page dims a little and the cursor says "working" */
 body.busy #out{opacity:.55;transition:opacity .12s} body.busy{cursor:progress}
+
+/* F43 (Serhat 3 Nov): Standings on wide screens — "vs TEK" under this week's score, next week's opponent column */
+.stand td.lwc .lwo{display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-top:1px;letter-spacing:.02em}
+html body #out .card.stand td.nxw{font:700 13px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.04em}
+
+/* F42 (Serhat 3 Nov): wide Standings looks like Team stats — the card spans the page, the table and its header band run edge to edge */
+@media (min-width:1080px){ html body #out > .card.stand{max-width:none !important;width:auto !important} #out#out > .card.stand > table{margin:0 !important;width:100% !important;max-width:none !important} html body #out > .card.stand .stc3{display:flex !important;justify-content:center !important;padding-left:21px;padding-right:21px} html body #out > .card.stand .stc3 .pseg{margin:0 auto !important} }
+
+/* K62 (Serhat 3 Nov, PC Team stats): Week / Season / Points the same size; the week arrows at the ends of their button, bigger targets */
+@media (min-width:1080px){
+  html body .lsub .psm>button{flex:0 0 156px !important;width:156px !important;min-width:0 !important;height:36px !important;display:inline-flex;align-items:center;justify-content:center}
+  html body .lsub .psm>button[data-lv="week"]{justify-content:space-between !important;padding:0 4px !important}
+  html body .lsub .tst{width:28px !important;height:28px !important;display:inline-grid !important;place-items:center;border-radius:8px;cursor:pointer}
+  html body .lsub .tst svg{width:17px;height:17px} html body .lsub .tst:not(.dis):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+}
 </style>
 </head>
 <body>
@@ -6654,15 +6669,18 @@ function tableView(w, me){
   const shade = {}; ck.forEach(k => { const vs = S.map(s => (CP[s.team] || {})[k.slice(2)] || 0);
     S.forEach(s => { const x = (CP[s.team] || {})[k.slice(2)] || 0, top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
       const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });
+  // F43 (Serhat 3 Nov): wide screens — under this week's score whom it is against, and next week's opponent in its own column (3 letters, like Transactions)
+  const A3 = t => t ? esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase()) : '', NX = wide ? (UP || [])[0] : null, nxCol = !!(NX && (NX.matchups || []).length);
+  const nxOf = t => { const pr = NX ? (NX.matchups || []).find(p => p.includes(t)) : null; return pr ? pr.find(x => x !== t) : ''; };
   const lwCol = live, lwC = x => { const n = String(x || '').split(/[–-]/).map(Number); return n.length < 2 ? '' : n[0] > n[1] ? 'up' : n[0] < n[1] ? 'dn' : ''; }, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
   const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}${PLAYOFF && s.rk <= PLAYOFF && S[S.indexOf(s) + 1] && S[S.indexOf(s) + 1].rk > PLAYOFF ? ' pocut' : ''}"><td class="rk"><span class="rkb">${s.rk}</span></td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>
-      <td class="wlt">${s.W}–${s.L}–${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
-  const nL = 4 + (lwCol ? 1 : 0) + (showH ? 1 : 0);
+      <td class="wlt">${s.W}–${s.L}–${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}${wide && oppIn(CUR, s.team) ? `<small class="lwo">vs ${A3(oppIn(CUR, s.team))}</small>` : ''}</td>` : ''}${nxCol ? `<td class="nxw" title="Week ${NX.week}: vs ${esc(nxOf(s.team))}">${A3(nxOf(s.team))}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
+  const nL = 4 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0);
   // controls: a plain segmented switch (which weeks count) and an on/off switch for the Haram column
   const Lw = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0);   // left block width (%), same as the colgroup below
   const sgl = wide && ck.length ? `<span class="sgl" style="left:${Lw}%">Season points per category</span>` : '';
   const ctl = `<div class="stc3">${sgl}${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}</div>`.replace(/^<div class="stc3"><span><\/span><\/div>$/, '');   // F36: no empty strip when there is no switch
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (showH ? 1 : 0), o = 14; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T</th><th>GB</th>${lwCol ? `<th class="lwh">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0), o = 13; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T</th><th>GB</th>${lwCol ? `<th class="lwh" title="This week's score (category wins) and opponent">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${nxCol ? `<th class="nxh" title="Next week's opponent">W${NX.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
@@ -6696,7 +6714,7 @@ const lgSeg = (w, off) => { const L = NW(), i = L.indexOf(w), CH = p => `<svg vi
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
   const wk = lgV === 'week' && !off ? `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b>Week ${w.week}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}` : 'Week';   // the active Week tab has its own ‹ ›
   const isS = ['week','season','pts'].includes(lgV);   // Points is part of Team stats on every screen (S4)
-  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],[st.get('lgs') || 'week','Team stats','stats'],['moves',WIDE.matches ? 'Transactions' : 'Moves'],['bud','FAAB']].map(([k, l, g]) => `<button data-lv="${k}" aria-pressed="${g ? isS : lgV === k}">${l}</button>`).join('')}</div>`; };
+  return `<div class="nseg lgs${off ? ' off' : ''}">${[['stand','Standings'],[st.get('lgs') || 'week','Team stats','stats'],['moves',WIDE.matches ? 'Transactions' : 'Moves'],['bud','Budgets']].map(([k, l, g]) => `<button data-lv="${k}" aria-pressed="${g ? isS : lgV === k}">${l}</button>`).join('')}</div>`; };
 // wide League: a vertical menu on the left — Standings, Team stats (its Week / Season / Points under it), Transactions (S14)
 const lgMenu = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M${p}"/></svg>`;
   const arr = (d, dis, p) => `<span class="tst${dis ? ' dis' : ''}" data-cs="${d}" role="button" aria-label="${d < 0 ? 'Previous' : 'Next'} week">${CH(p)}</span>`;
@@ -6736,7 +6754,7 @@ function strip(){
     <div class="nctl">${seg}${sc === 'none' ? nbHead() : sc === 'week' ? (tab === 'mu' || tab === 'haram' ? wChips : weekBox) : seasonBox}</div></div>`;
   // F31 (Serhat chose the wide left menu, 2 Nov): on wide screens (≥ 1080) the main sections are a menu on the left, like League's; NBA's Games / Standings sit under NBA
   document.body.classList.toggle('nbs', tab === 'games' && nbV === 's');
-  const RL = $('#rail'); if (RL) RL.innerHTML = `<div class="rtl">${TABL.map(([k, l]) => `<button class="rti" data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span>${l}</span></button>${k === 'games' && tab === 'games' ? `<div class="rsub">${[['g', 'Games'], ['s', 'Standings']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${nbV === v}">${t}</button>`).join('')}</div>` : ''}${k === 'lg' && tab === 'lg' ? `<div class="rsub rsl">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Moves'], ['bud', 'FAAB']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : ''}`).join('')}</div>`;
+  const RL = $('#rail'); if (RL) RL.innerHTML = `<div class="rtl">${TABL.map(([k, l]) => `<button class="rti" data-tab="${k}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span>${l}</span></button>${k === 'games' && tab === 'games' ? `<div class="rsub">${[['g', 'Games'], ['s', 'Standings']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${nbV === v}">${t}</button>`).join('')}</div>` : ''}${k === 'lg' && tab === 'lg' ? `<div class="rsub rsl">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : ''}`).join('')}</div>`;
   SEGH = seg;                                       // phones show the same switch in the table card's header (see chd)
   railTop();
   const go = v => { sel_ = v; openMu = null; render(); };
@@ -6798,7 +6816,7 @@ function paint(){
     : sc === 'season' ? haramSeason(me) : played(w) ? haramView(w, me) : notYet;
   const y = window.scrollY;
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
-  const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Moves'], ['bud', 'FAAB']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
+  const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
   out.innerHTML = LGP + main;   // 4A (Serhat 3 Nov): League's sections live in the left menu (wide) — no separate menu column   // the menu is a sibling: the League cards stay direct children of #out
   window.scrollTo(0, y);
   bind();
