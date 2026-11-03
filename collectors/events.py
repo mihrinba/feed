@@ -30,6 +30,7 @@ REVIEW_MAX = 40      # F37: players whose view (player_state.json) is missing, o
 MISS_MUST = 2        # "back after missing games" is a must-comment only after 2+ missed team games (one rest day is not news)
 LAB_DIR = os.path.join(NBA_SEASON, "lab")   # weekly frozen context of a fixed player set (collectors/lab.py: replay + backtest)
 LAB_N = 30
+BASELINE = "--baseline" in sys.argv   # every covered player gets a fresh review (3 Kas başlangıç noktası)
 REVIEW_DAYS = 7
 SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
 STATE_F = os.path.join(NBA_SEASON, "player_state.json")
@@ -489,7 +490,16 @@ def main():
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
+    if BASELINE:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
+        ev = []
+        in_ev = set()
     for n in sorted(pool, key=prio):
+        if BASELINE:
+            if not by.get(n):
+                continue
+            rev.append({"id": f"review:{n}:{today.isoformat()}:base", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
+                        "team": by[n][-1]["team"], "why": ["baseline: fresh view for every covered player"], "ctx": ctx(n)})
+            continue
         reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
                                 "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
         if not reason or n in in_ev or not by.get(n):
@@ -502,6 +512,8 @@ def main():
         if len(rev) >= REVIEW_MAX:
             break
     ev += rev
+    if BASELINE:
+        ev = rev
 
     # groups: players of the same team whose minutes rose with the same teammate(s) out (one shared team note)
     groups = {}

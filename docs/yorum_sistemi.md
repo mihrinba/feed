@@ -136,6 +136,11 @@ Sabitler: gizli bilgi yazma; Yahoo dosyaları, site kodu ve workflow'lar değiş
 
 ## 8. Temizlenenler (3 Kas)
 
+- **Başlangıç noktası (3 Kas gece, Serhat):** o güne kadarki bütün yorumlar, görüşler, oyuncu dosyaları, arşiv ve değerlendirmeler
+  `data/nba/2026-27/arsiv/oncesi_3kas/`'a kaldırıldı (silinmedi). Kapsamdaki 212 oyuncunun hepsi etkin kurallarla (v7) sıfırdan yazıldı
+  (`events.py --baseline` → `lab/baseline_3kas/in_*.json` → 6 paralel Sonnet → `tools/baseline_merge.py`). Değerlendirme, panel ve
+  laboratuvar bu noktadan sayar; v8 adayı bu çıktılarla karşılaştırılır. Yeniden gerekirse aynı yol.
+
 - Şablon not katmanı (`auto_takes.json`, `auto_game`): sitede gösterilmiyordu, kaldırıldı.
 - `take_scorecard.py`, `take_scorecard.json`: `take_eval.py` yerine geçti (dönem farkında, referanslı, tarihli).
 - Take Tracker'ın 3 maçla verdiği "Claude's score": kaldırıldı (gürültü); yerine 4 maçtan provisional, 10 maç / dönem sonu final.

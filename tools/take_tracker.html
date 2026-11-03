@@ -228,15 +228,23 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   function viewTxt(v){ if (!v || !(v.tag || v.tier)) return ''; return `<span class="view">${esc(v.tag || 'No tag')}${v.tier ? ' · ' + esc(v.tier) : ''}${v.upside ? ' · upside ' + esc(String(v.upside).replace('Top ', '')) : ''}${v.window ? `<em>${esc(v.window)}</em>` : ''}</span>`; }
   function lintTxt(t){ const L = t.lint || []; if (!L.length) return ''; return `<div class="lint">${L.map(i => `<span class="lc ${esc(i[3] || 'style')}${i[0] === 'HATA' ? ' err' : ''}" title="${esc(i[2])}">${esc(i[1])}</span>`).join('')}</div>`; }
   function evalTxt(t){
-    const e = t.eval; if (!e) return '<span class="st waiting">No view to measure</span>';
-    const g = e.grade ? `<b class="g${e.grade}">${e.grade}/5</b>` : '';
+    // Plain words: is the take graded yet, on how many games, how close was the call, and would the no-AI guess have done better.
+    const e = t.eval;
+    if (!e) return '<div class="verdict">No tier to grade (Radar or no view).</div>';
+    const then = t.rank_then ? `<div class="hist">Rank when written: #${t.rank_then} on the season so far${t.adjusted_then ? ` · #${t.adjusted_then} after luck adjustment (the no-AI guess: ${esc(rankTier(t.adjusted_then))})` : ''}.</div>` : '';
+    const hist = (t.evals || []).length > 1 ? `<details class="hist"><summary>History: ${t.evals.length} checks</summary>${t.evals.map(x => `${esc(ft(x.evaluated_at))} UTC · games through ${esc(fd(x.through))} · ${esc(x.status)} · ${x.gp || 0} games${x.rank ? ' · played like #' + x.rank : ''}${x.grade ? ' · ' + x.grade + '/5' : ''}`).join('<br>')}</details>` : '';
+    if (e.status === 'waiting' || !e.grade) {
+      const n = e.gp || 0;
+      return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st waiting">Not graded yet</span></div>
+        <div class="verdict">A take is graded once the player has played 4 games in the period it is about (${esc(e.window || 'since it was written')}). So far: ${n} game${n === 1 ? '' : 's'}, with games through ${esc(fd(e.through))}.</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC.</div>`;
+    }
     const nb = e.adjusted || e.naive;
-    const vs = nb ? ` · no-AI guess ${esc(nb.tier)}: <b class="${nb.vs === 'better' ? 'ok' : nb.vs === 'worse' ? 'no' : 'na'}">${nb.vs === 'better' ? 'we were closer' : nb.vs === 'worse' ? 'it was closer' : 'same'}</b>` : '';
-    const hist = (t.evals || []).length ? `<details class="hist"><summary>${t.evals.length} evaluation${t.evals.length > 1 ? 's' : ''} logged</summary>${t.evals.map(x => `${esc(ft(x.evaluated_at))} UTC · games through ${esc(fd(x.through))} · ${esc(x.status)} · ${x.gp || 0} gp${x.rank ? ' · #' + x.rank + ' (' + esc(x.tier_actual) + ')' : ''}${x.grade ? ' · ' + x.grade + '/5' : ''}`).join('<br>')}</details>` : '';
-    const then = t.rank_then ? `<span class="hist">When written: #${t.rank_then}${t.adjusted_then ? ' · luck-adjusted #' + t.adjusted_then : ''}</span>` : '';
-    return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${esc(e.status)}">${esc(e.status)}</span>${g}<span class="hist">checked ${esc(ft(e.evaluated_at))} UTC</span></div>
-      ${e.verdict ? `<div class="verdict">${esc(e.verdict)}${vs}</div>` : `<div class="hist">${e.gp || 0} game${e.gp === 1 ? '' : 's'} in the period so far (${esc(e.window || '')}); measured from 4.</div>`}${then}${hist}`;
+    const vs = nb ? ` The no-AI guess said ${esc(nb.tier)}: <b class="${nb.vs === 'better' ? 'ok' : nb.vs === 'worse' ? 'no' : 'na'}">${nb.vs === 'better' ? 'we were closer' : nb.vs === 'worse' ? 'it was closer' : 'same distance'}</b>.` : '';
+    const lab = e.status === 'final' ? 'Graded' : 'Graded so far';
+    return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${esc(e.status)}">${lab}</span><b class="g${e.grade}">${e.grade}/5</b></div>
+      <div class="verdict">Called ${esc((t.view || {}).tier || '')}; over ${e.gp} games (${esc(e.window || '')}) he played like #${e.rank} (${esc(e.tier_actual)}).${vs}${e.status !== 'final' ? ' Final after 10 games or when the period ends.' : ''}</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC. 5 = inside the tier, 4 = within 12 places, 3 = within 25, 2 = within 50, 1 = further.</div>`;
   }
+  const rankTier = r => ['Top 25','Top 50','Top 75','Top 100','Top 125','Top 150','Below 150'][Math.min(6, Math.floor((r - 1) / 25))];
   function stars(axis, cur){ return `<div class="stars" role="group" aria-label="${axis} rating">${[1,2,3,4,5].map(n => `<button data-a="${axis}" data-s="${n}" aria-pressed="${cur === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>`; }
   function card(t){
     const r = rOf(t), s = t.since || {};
@@ -245,7 +253,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     return `<article class="tk" data-k="${esc(key(t.id))}">
       <div><div class="hd"><b data-p="${esc(t.player)}">${esc(t.player)}</b><span>${esc([t.nba, t.owner === 'FA' ? 'free agent' : t.owner].filter(Boolean).join(' · '))}</span><span>${fd(t.date)} · ${esc(KIND[t.kind] || t.kind)}</span><span>written ${esc(ft(t.at))} UTC${t.rv ? ' · rules v' + esc(t.rv) : ' · rules v1'}</span></div>
         ${viewTxt(t.view)}${t.team_text ? `<p class="team">${esc(t.team_text)}</p>` : ''}<p class="txt">${esc(t.text)}</p>${lintTxt(t)}</div>
-      <div class="side"><small>Outcome</small>${evalTxt(t)}${games}</div>
+      <div class="side"><small>Did it hold up?</small>${evalTxt(t)}${games}</div>
       <div class="rate">
         <div class="rrow"><small class="w">Writing</small>${stars('w', r.w || 0)}${[['long','Too long'],['unclear','Unclear']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>
         <div class="rrow"><small class="l">Logic</small>${stars('l', r.l || 0)}${[['right','Called it'],['wrong','Wrong'],['empty','Says nothing']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>
