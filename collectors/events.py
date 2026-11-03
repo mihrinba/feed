@@ -28,9 +28,21 @@ AUTO_KEEP = 3        # oyuncu başına saklanan şablon not
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
 REVIEW_MAX = 25      # F37: players whose view (player_state.json) is missing or older than REVIEW_DAYS get a "review" event, this many per run
 REVIEW_DAYS = 7
-FA_REVIEW = 40       # free agents in review coverage: the best FA by season per-game rank (neutral list; never the advisor's candidates, G12)
 SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
 STATE_F = os.path.join(NBA_SEASON, "player_state.json")
+PILOT_F = os.path.join(NBA_SEASON, "pilot.json")   # F41: {"fa": 10, "extra": [names]} (optional)
+PILOT_FA = 10        # F41 (Serhat 3 Kas): while the comment rules change, Claude writes only for a small set: my team + the best free agents
+RULES_F = os.path.join(ROOT, "docs", "claude_yorum.md")
+
+
+def rules_version():
+    """F41: "Kural sürümü: N" line in docs/claude_yorum.md; a view written under an older version is re-reviewed (pilot only)."""
+    import re
+    try:
+        m = re.search(r"Kural sürümü:\s*(\d+)", open(RULES_F, encoding="utf-8").read())
+        return int(m.group(1)) if m else 0
+    except Exception:
+        return 0
 K9 = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
 
 
@@ -74,6 +86,12 @@ def ranks(rows, lo, hi, top_n=168):
             o["gp"] += 1
             for k in KEYS:
                 o[k] += r[k] or 0
+    return ranks_tot(tot, top_n)
+
+
+def ranks_tot(tot, top_n=168, z=False):
+    """Same ranking from totals {name: {gp, min, pts, …, fga, fta}} (K52: older seasons from career.json; K51: adjusted lines)."""
+    import math
     if not tot:
         return {}
 
@@ -104,7 +122,56 @@ def ranks(rows, lo, hi, top_n=168):
         pool = sorted(allp, key=lambda t: -val(t, ent, False))[:top_n]
     pg = norms(pool, True)
     order = sorted(tot, key=lambda n: -val(tot[n], pg, True))
+    if z:
+        zz = lambda t: (lambda r: {c: round((r[c] - pg[c][0]) / pg[c][1], 2) for c in K9})(raw(t, pg["lg"], True))
+        return {n: {"rank": i + 1, "v": round(val(tot[n], pg, True), 2), "gp": tot[n]["gp"], "z": zz(tot[n])} for i, n in enumerate(order)}
     return {n: {"rank": i + 1, "v": round(val(tot[n], pg, True), 2), "gp": tot[n]["gp"]} for i, n in enumerate(order)}
+
+
+PRIOR = {"fg": 25, "ft": 40, "tpm": 15, "stl": 15, "blk": 15}   # K51: games of "career" mixed into this season's rate (FT% settles slowest)
+
+
+def adjusted(rows, car, lo, hi):
+    """K51 (Serhat 3 Kas, Powell / Herro): luck-adjusted rank. For each player this season: FG%, FT% and 3PM / STL / BLK per minute
+    are pulled toward his last seasons (career.json, games-weighted) by PRIOR games; minutes, usage, pts-from-volume stay his own.
+    Both ways: a cold FT% comes up, a hot 3PT streak comes down. Returns {name: {rank, v, moves: {cat: [now, adj]}}}."""
+    tot = {}
+    for r in rows:
+        if lo <= r["date"] <= hi:
+            o = tot.setdefault(r["name"], {"gp": 0, **{k: 0 for k in KEYS}})
+            o["gp"] += 1
+            for k in KEYS:
+                o[k] += r[k] or 0
+    out_m = {}
+    for n, t in tot.items():
+        c = car.get(n) or {}
+        G = sum((v.get("g") or 0) for v in c.values())
+        if G < 40 or not t["min"]:
+            continue
+        cs = {k: sum((v.get(k) or 0) * (v.get("g") or 0) for v in c.values()) for k in ("fgm", "fga", "ftm", "fta", "tpm", "stl", "blk", "min")}
+        g, mv = t["gp"], {}
+        w = lambda k: g / (g + PRIOR[k])
+        for k in ("tpm", "stl", "blk"):              # per minute, then back to his current minutes
+            if cs["min"]:
+                now = t[k] / t["min"]; car_r = cs[k] / cs["min"]
+                new = (w(k) * now + (1 - w(k)) * car_r) * t["min"]
+                d = new - t[k]
+                if k == "tpm":
+                    t["pts"] += 3 * d; t["fgm"] += d; t["fga"] += d / .36   # a three made / missed changes points and shots
+                t[k] = new
+                if abs(d / g) >= .15:
+                    mv[k] = [round((new - d) / g, 1), round(new / g, 1)]
+        for m, a, k in (("fgm", "fga", "fg"), ("ftm", "fta", "ft")):
+            if t[a] and cs[a]:
+                now = t[m] / t[a]; car_r = cs[m] / cs[a]
+                new = w(k) * now + (1 - w(k)) * car_r
+                d = new * t[a] - t[m]
+                t["pts"] += (2 if k == "fg" else 1) * d; t[m] += d
+                if abs(new - now) >= .015:
+                    mv[k] = [round(now, 3), round(new, 3)]
+        out_m[n] = mv
+    R = ranks_tot(tot)
+    return {n: {"rank": q["rank"], "v": q["v"], "moves": out_m.get(n, {})} for n, q in R.items()}
 
 
 def shooting(fgm, fga, ftm, fta):
@@ -248,6 +315,14 @@ def main():
     PREV = load(os.path.join(os.path.dirname(NBA_SEASON), "2025-26", "season.json"), {}).get("players") or {}
     CAR = load(os.path.join(os.path.dirname(NBA_SEASON), "career.json"), {})
     PST = load(STATE_F, {}).get("players") or {}
+    RKA = adjusted(rows, CAR, "0000", last_d) if last_d else {}   # K51
+    CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
+    NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
+
+    def seasons_of(n):
+        c, r = CAR.get(n) or {}, CR.get(n) or {}
+        return [[f"{int(y) - 1}-{y[2:]}", int(v.get("g") or 0), round(v.get("min") or 0, 1), (r.get(y) or {}).get("rank")]
+                for y, v in sorted(c.items(), reverse=True) if v.get("g")]
 
     def last_season(n):
         q = PREV.get(n)
@@ -320,12 +395,21 @@ def main():
         use = round(sum(r["fga"] + .44 * r["fta"] + r["tov"] for r in rs) / max(1, sum(r["min"] for r in rs)) * 36, 1) if rs else None
         return {"team": team, "fantasy_team": owner.get(name, "FA"), "gp": len(rs), "season": avg(rs), "last3": avg(rs[-3:]),
                 "rank": {"season": (RK.get(name) or {}).get("rank"), "last14": (RK14.get(name) or {}).get("rank"),
-                         "v": (RK.get(name) or {}).get("v"), "of": len(RK)},
+                         "v": (RK.get(name) or {}).get("v"), "of": len(RK),
+                         **({"adjusted": (RKA.get(name) or {}).get("rank"), "luck": RKA[name]["moves"]} if (RKA.get(name) or {}).get("moves") else {})},
                 "shooting": shooting(**tt), "usage36": use, "last_season": last_season(name), "career": career_shoot(name),
                 "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
-                "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name)}
+                "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
+                "seasons": seasons_of(name), "notes": NOTES.get(name)}
+
+    # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
+    pc = load(PILOT_F, {})
+    me = lg.get("my_team", "")
+    fa_rank = [n for n in sorted(RK, key=lambda n: RK[n]["rank"]) if n not in owner and RK[n]["gp"] >= 3]
+    PILOT = set((lg.get("teams") or {}).get(me, [])) | set((lg.get("il") or {}).get(me, [])) | set(fa_rank[:pc.get("fa", PILOT_FA)]) | set(pc.get("extra") or [])
+    RV = rules_version()
 
     cand, auto = [], []   # cand: (score, event) for Claude; auto: (id, player, kind, date, text)
     # 1) games: the latest night in the box file
@@ -432,19 +516,22 @@ def main():
         picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:CLAUDE_MAX]}
     keep = set(picked.get(last, []))
     ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:CLAUDE_MAX]
+    skipped = sum(1 for e in ev if e["player"] not in PILOT and not any(m["player"] in PILOT for m in e.get("affected") or []))
+    ev = [e for e in ev if e["player"] in PILOT or any(m["player"] in PILOT for m in e.get("affected") or [])]   # F41
 
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
     in_ev = {e["player"] for e in ev}
-    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
-    fa_top = [n for n in sorted(RK, key=lambda n: RK[n]["rank"]) if n not in owner and RK[n]["gp"] >= 3][:FA_REVIEW]
-    pool_r = sorted({n for n in owner} | set(fa_top), key=lambda n: (n not in owner, (RK.get(n) or {}).get("rank", 999)))
+    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat()) \
+        or (PST[n].get("rv") or 0) < RV                 # F41: written under older rules → rewrite (pilot only)
+    pool_r = sorted(PILOT, key=lambda n: (n not in owner, (RK.get(n) or {}).get("rank", 999)))   # F41: was every roster + FA top 40
     rev = []
     for n in pool_r:
-        eid = f"review:{n}:{today.isoformat()}"
+        eid = f"review:{n}:{today.isoformat()}" + (f":v{RV}" if PST.get(n) and (PST[n].get("rv") or 0) < RV else "")   # F41: a rules rewrite is a new event
         if n in in_ev or eid in done or not stale(n) or not by.get(n):
             continue
         rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
-                    "why": ["no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
+                    "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"
+                            if (PST[n].get("rv") or 0) < RV else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
         if len(rev) >= REVIEW_MAX:
             break
     ev += rev
@@ -466,8 +553,8 @@ def main():
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tms = {t: teams[t] for t in sorted({e["team"] for e in ev}) if t in teams}
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write('{"updated":%s,"last_night":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
-            J(now), J(last), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
+        f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
+            J(now), RV, J(sorted(PILOT)), J(last), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
             ",\n".join(J(g) for g in grp), ",\n".join(J(e) for e in ev)))
 
     # template notes: keep the first `at` of an id, newest AUTO_KEEP per player
@@ -488,7 +575,7 @@ def main():
     st["picked"] = picked
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade", "review")),
-          "· gruplar:", len(grp), "· şablon not:", len(auto))
+          "· gruplar:", len(grp), "· şablon not:", len(auto), f"· pilot {len(PILOT)} oyuncu (dışarıda kalan olay {skipped}) · kural v{RV}")
 
 
 if __name__ == "__main__":
