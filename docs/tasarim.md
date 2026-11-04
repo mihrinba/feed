@@ -158,6 +158,12 @@ görüntülerden bakar.
 - **Büyük ekranda NBA Standings (Serhat 4 Kas):** ≥ 1500 px'te yazı ve satır yüksekliği ekranla biraz büyür (clamp), sütun araları neredeyse aynı.
 - **PC hafta şeridi okları:** okla seçilen hafta / gün görünmüyorsa şerit hemen kayar ve onu gösterir (telefonda yumuşak kayma).
 - **Projeksiyon (F32, Serhat 4 Kas):** oyuncu kartında Averages'ın altında "Projection": Week N · rest (bugünden Pazar'a) | Week N+1 (Pzt–Paz); maç sayısı (sakat günleri "out 4, back ~Nov 23" ve B2B dinlenmesi düşülmüş, takvimdeki sayı "of 4"), beklenen dakika, 9 kategori maç başı, altında ağırlıklar (Claude'un ya da varsayılan) ve Claude'un nedeni. Matchups oyuncu satırında maç sayısı takvimdeki gibi kalır; dinlenmesi beklenen B2B gecesi yanında turuncu "· B2B rest Sat" (seçenek a).
+- **Takım bandı gradyanı (Serhat 4 Kas, prod'daki gibi):** takım renginden sağa doğru açılan gradyan; her ekranda.
+- **PC takım sayfası, Serhat 4 Kas düzeltmesi:** Waiver'da 3 hamle + "Show all" (ekranın odağı değil); Category rank rayları orta boy (190 px, prod kadar uzun değil).
+- **PC hafta şeridi:** okla seçilen hafta / gün hep şeridin ortasında (sağa basınca yeni seçilen ortaya gelir, sonraki sağdan girer).
+- **Geniş ekranda sol menü:** sayfayla birlikte ortalanır (ekranın soluna yapışmaz).
+- **NBA gün şeridi:** yuvarlak köşeli kart; kutuda büyük yazı tarih (gün adı üstte küçük), maç sayısı altta küçük ("15 games").
+- **CSS:** `tests/test_template_css.py` şablondaki CSS parantezlerini sayar (Serhat 4 Kas: fazladan bir `}` sonrasındaki bütün kuralları sildi).
 - **Pencere boyutu değişince (K66):** yeniden çizim yok; boyut değişimi bitince (120 ms) isim sığdırma ve şeritler yeni genişliğe göre ayarlanır.
 - **Takım bandında uzun ad (K89):** < 1080 px'te 16+ harfli ad 23 px, 20+ harfli 19 px; kesilmez.
 - **Takım sayfası hafta kartları (K87):** telefonda da bütün haftalar (oynanan, canlı, gelecek) tek sırada; açılışta canlı + gelecek hafta sağ kenarda, kalanlar kaydırınca.

@@ -4873,7 +4873,6 @@ html body .tgb b.tup,html body .lgt.pl2 td.pn .tgb b.tup{display:inline !importa
 @media (min-width:1080px){ html body #out .lgt.pl2 col.c-pn{width:280px !important} html body #out .lgt.pl2 col.c-gp{width:40px !important} html body #out .lgt.pl2 col.c-dp{width:58px !important} }
 @media (min-width:1280px){ html body #out .lgt.pl2 col.c-pn{width:330px !important} }
 html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor:help} html body small.gpo{display:block !important;font:600 10px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-}
 /* F58 A (Serhat 4 Nov, PC only; phones / iPad portrait unchanged): left column = team band, MATCHUPS (its own titled card; the weeks one
    grouped list: last two finished + live + next, "All weeks" opens the rest), category rank, waiver (last 5, "Show all" opens the list);
    right column = the whole roster, Season | Today at its right edge. Nothing is squeezed to fit the window: the page / popup scrolls (4 Nov). */
@@ -4898,7 +4897,7 @@ html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor
   html body #tpage > .tpg{height:auto !important;flex:0 0 auto !important;max-height:none !important;align-self:flex-start !important;overflow:visible !important}
   html body .tpg > .tps.tn1s{overflow:visible !important;align-self:start !important;min-height:auto !important}
   html body .tpg > .tps.tn1s .tn1mv{flex:none !important;overflow:visible !important;max-height:none !important}
-  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+6){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
+  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+4){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
   html body .tpg > .tprs .tpkh .tpsw{margin-left:auto !important}
   html body .tpg > .tprs > table > thead th{padding-top:10px !important;padding-bottom:10px !important}
   html body .tpg > .tprs > .tpkh{padding-bottom:12px !important}
@@ -4943,6 +4942,12 @@ html body #out > .wslot.gws > .wbx{background:var(--card) !important;box-shadow:
 .pc1 .n1pjw{font:600 10.5px Inter,sans-serif;color:var(--muted);margin-top:6px;line-height:1.35}
 .pc1 .n1c.pj{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 35%,transparent);border:0 !important}
 .sb2b{color:var(--acc);font-weight:700}
+/* Serhat 4 Nov (after seeing prod): team band gradient like prod; category rails a middle height between prod (very tall) and dev */
+html body .tn1 .tn1h{background:linear-gradient(120deg,var(--tc) 0%,var(--tc) 38%,color-mix(in srgb,var(--tc) 62%,#9db4e8) 100%) !important}
+@media (min-width:1080px){ html body .tpg > .tpcc .tpsl i{min-height:190px !important} }
+/* wide screens: the left menu travels with the centred page instead of sticking to the screen edge (Serhat 4 Nov) */
+@media (min-width:1080px){ html body #rail{left:max(14px, calc((100vw - (1600px + var(--railw) + 30px)) / 2 + 14px)) !important} }
+html body #out > .wslot.gws > .wbx{border-radius:18px !important;overflow:hidden}
 </style>
 </head>
 <body>
@@ -5841,7 +5846,7 @@ function gWeekStrip(){ const today = D.demoLive ? D.demoLive.date : nbaDay(), NS
   const mon = wk ? wk.start : (d => addDay(d, -((new Date(d + 'T12:00:00Z').getUTCDay() + 6) % 7)))(gDay), end = wk ? wk.end : addDay(mon, 6);
   const nD = Math.round((Date.parse(end) - Date.parse(mon)) / 864e5), days = [];
   for (let i = 0; i <= nD; i++) { const d = addDay(mon, i), x = new Date(d + 'T12:00:00Z'), k = (NS[d] || []).length;
-    days.push(`<button class="gwd${d === gDay ? ' on' : ''}${d === today ? ' td' : ''}" data-gday="${d}"><small>${WD[x.getUTCDay()]} ${x.getUTCDate()}${d === today ? ' · today' : ''}</small><b>${k || '–'}</b><em>${k ? (k > 1 ? 'games' : 'game') + (d < today ? ' · final' : '') : 'no games'}</em></button>`); }
+    days.push(`<button class="gwd${d === gDay ? ' on' : ''}${d === today ? ' td' : ''}" data-gday="${d}"><small>${WD[x.getUTCDay()]}${d === today ? ' · today' : ''}</small><b>${x.getUTCDate()}</b><em>${k ? k + (k > 1 ? ' games' : ' game') + (d < today ? ' · final' : '') : 'no games'}</em></button>`); }
   const fm = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const cal = `<label class="gcal" title="Pick a date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" class="gdate" value="${gDay}"></label>`;
   return `<div class="wbx gwb gwk"><button class="gwa" data-gwk="-1" aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button><div class="gwl"><b>${wk ? 'Week ' + wk.week : 'Week'}</b><span>${fm(mon)} – ${fm(end)}</span></div><div class="gwds" style="--n:${nD + 1}">${days.join('')}</div><button class="gwa" data-gwk="1" aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button>${cal}</div>`; }
@@ -6358,8 +6363,8 @@ function teamPage(team, inline){
   const budget = RU.faab != null ? `<div class="tn1bud"><div><small>FAAB left</small><b>$${RU.faab - spent}<i>of $${RU.faab}</i></b><span class="tn1pb"><i style="width:${Math.max(0, Math.min(100, (RU.faab - spent) / RU.faab * 100)).toFixed(0)}%"></i></span>${unk ? `<em>${unk} pick-up${unk > 1 ? 's' : ''} with unknown $</em>` : ''}</div>${RU.adds && NW_ ? `<div><small>Adds · week ${NW_.week}</small><b>${wkAdds}<i>/ ${RU.adds} · ${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</i></b><span class="tn1dots">${Array.from({length: RU.adds}, (_, k) => `<i class="${k < wkAdds ? 'on' : ''}"></i>`).join('')}</span></div>` : ''}</div>` : '';
   const budget0 = RU.faab != null ? `<div class="tpbud"><div><small>FAAB left</small><b>$${RU.faab - spent}</b><span>of $${RU.faab}${unk ? ` · ${unk} pick-up${unk > 1 ? 's' : ''} with unknown $` : ''}</span></div>${RU.adds && CUR ? `<div><small>Adds this week</small><b>${wkAdds}<i>/${RU.adds}</i></b><span>${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</span></div>` : ''}</div>` : '';
   const MVN = 3;
-  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > 5 ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
-      return `<div class="tn1m${m.type === 'add' ? '' : ' dr'}" data-pc="${esc(m.player)}"><small>${dl(m.date)}</small><span class="s ${m.type === 'add' ? 'a' : 'd'}">${m.type === 'add' ? '+' : '−'}</span><b>${esc(m.player)}</b><em>${m.type === 'add' && m.faab != null ? '$' + m.faab : ''}${nb ? `<span>${nb} other bid${nb > 1 ? 's' : ''}</span>` : ''}</em></div>`; }).join('')}${mv.length > 5 ? `<button class="tpmore" onclick="this.parentNode.classList.remove('lim');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
+  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 3 : 5) ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
+      return `<div class="tn1m${m.type === 'add' ? '' : ' dr'}" data-pc="${esc(m.player)}"><small>${dl(m.date)}</small><span class="s ${m.type === 'add' ? 'a' : 'd'}">${m.type === 'add' ? '+' : '−'}</span><b>${esc(m.player)}</b><em>${m.type === 'add' && m.faab != null ? '$' + m.faab : ''}${nb ? `<span>${nb} other bid${nb > 1 ? 's' : ''}</span>` : ''}</em></div>`; }).join('')}${mv.length > (WIDE.matches ? 3 : 5) ? `<button class="tpmore" onclick="this.parentNode.classList.remove('lim');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const moves0 = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > MVN ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > MVN ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
   // F6: next week's opponent (from the season schedule), under This week; tap = that matchup
@@ -7333,7 +7338,7 @@ function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs
   if (c) el.scrollLeft = c.x;
   if (c && c.id === id) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return;
     const inView = a.left >= b.left - 1 && a.right <= b.right + 1, first = !c;
-    if (!inView || first) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first || WIDE.matches) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }   // Serhat 4 Nov, PC: the arrow's pick off screen must come into view (a smooth scroll was undone by the next repaint)
+    if (!inView || first || WIDE.matches) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first || WIDE.matches) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }   // Serhat 4 Nov, PC: the arrow's pick off screen must come into view (a smooth scroll was undone by the next repaint)
     SCRK[k] = {id, x: el.scrollLeft}; }
   if (!el._sk) { el._sk = 1; el.addEventListener('scroll', () => { const o = el.querySelector('.wch.on, .gsd.on'); SCRK[k] = {id: o ? (o.dataset.wk || o.dataset.gday || o.textContent) : '', x: el.scrollLeft}; }, {passive: true}); } }); }
 let WBX = null;
