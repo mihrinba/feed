@@ -127,6 +127,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   <div class="tabs" role="group" aria-label="View">
     <button data-v="over" aria-pressed="true">Overview</button>
     <button data-v="takes" aria-pressed="false">Takes</button>
+    <button data-v="players" aria-pressed="false">Players</button>
     <button data-v="teams" aria-pressed="false">Teams</button>
     <button data-v="src" aria-pressed="false">Sources</button>
     <button data-v="rules" aria-pressed="false">Rules &amp; lab</button>
@@ -157,6 +158,13 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     </div>
     <div class="legend"><span><span class="lc style">style</span> writing check</span><span><span class="lc logic">logic</span> logic check</span><span><span class="lc style err">red edge</span> error (blocks the push)</span></div>
     <div class="list" id="list"><div class="empty">Takes appear here after the first sync.</div></div>
+  </section>
+
+  <section id="v-players" class="list" hidden>
+    <div class="filters"><input type="search" id="pq" placeholder="Player or team" aria-label="Search players">
+      <select id="pown" aria-label="Owner"><option value="">All players</option><option value="Underwood">Underwood</option><option value="FA">Free agents</option></select>
+      <select id="prv" aria-label="Rules"><option value="">Any rules</option></select></div>
+    <div class="list" id="plist"></div>
   </section>
 
   <section id="v-teams" class="list" hidden>
@@ -283,7 +291,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
         <p style="margin:0 0 6px">${esc(N.story || '')}</p>${N.question ? `<div><b>Question:</b> ${esc(N.question)}</div>` : ''}${(N.watch || []).length ? `<div><b>Watch:</b> ${N.watch.map(esc).join(' · ')}</div>` : ''}
         ${Object.keys(pr).length ? `<div><b>Profile:</b> ${Object.entries(pr).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
         ${(N.injuries || []).length ? `<div><b>Injuries:</b><ul>${N.injuries.map(i => `<li>${esc(i.what || '')} ${esc(i.from || '')}${i.to ? '–' + esc(i.to) : ''}${i.missed ? ', ' + i.missed + ' missed' : ''}${i.note ? ': ' + esc(i.note) : ''}</li>`).join('')}</ul></div>` : ''}
-        ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || '')}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
+        ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || (o.without ? "without " + o.without + (o.games ? " (" + o.games + " g)" : "") : ""))}${o.also_out && o.also_out.length ? " · also out: " + esc([].concat(o.also_out).join(", ")) : ""}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
         ${(N.log || []).length ? `<div><b>Log:</b><ul>${N.log.slice(-8).reverse().map(l => `<li>${esc(l.date || '')} ${esc(l.kind || '')}: ${esc(l.text || '')}</li>`).join('')}</ul></div>` : ''}
         ${N.arc && Object.keys(N.arc).length ? `<div><b>Season arc:</b> ${Object.entries(N.arc).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
         ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}</div>`);
@@ -409,7 +417,30 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       <p class="a">${esc([s.add.why, s.drop.why].filter(Boolean).join(' · ') || 'Next-week value from the tiers above.')}</p></div>`).join('') : '<div class="empty">No add beats anyone on this roster by a full tier.</div>')
       + `<div class="box"><table><thead><tr><th>Roster, best to worst for next week</th><th style="text-align:left">View</th><th style="text-align:left">Note</th></tr></thead><tbody>${o.roster.map(r => `<tr><td>${esc(r.player)}</td><td style="text-align:left">${vt(r)}</td><td style="text-align:left">${esc(r.keep ? 'hold (injured, good when back)' : r.why || '')}</td></tr>`).join('')}</tbody></table></div>`;
   }
-  function renderAll(){ renderOver(); renderList(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }
+  function noteHtml(N){
+    if (!N) return '<div class="hist">No player file yet.</div>';
+    const pr = N.profile || {};
+    return `<p style="margin:0 0 6px">${esc(N.story || '')}</p>${N.question ? `<div><b>Question:</b> ${esc(N.question)}</div>` : ''}${(N.watch || []).length ? `<div><b>Watch:</b> ${N.watch.map(esc).join(' · ')}</div>` : ''}
+      ${Object.keys(pr).length ? `<div><b>Profile:</b> ${Object.entries(pr).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+      ${(N.injuries || []).length ? `<div><b>Injuries:</b><ul>${N.injuries.map(i => `<li>${esc(i.what || '')} ${esc(i.from || '')}${i.to ? '–' + esc(i.to) : ''}${i.missed ? ', ' + i.missed + ' missed' : ''}${i.note ? ': ' + esc(i.note) : ''}</li>`).join('')}</ul></div>` : ''}
+      ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || (o.without ? "without " + o.without + (o.games ? " (" + o.games + " g)" : "") : ""))}${o.also_out && o.also_out.length ? " · also out: " + esc([].concat(o.also_out).join(", ")) : ""}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
+      ${(N.log || []).length ? `<div><b>Log:</b><ul>${[...N.log].reverse().map(l => `<li>${esc(l.date || '')} ${esc(l.kind || '')}: ${esc(l.text || '')}</li>`).join('')}</ul></div>` : ''}
+      ${N.arc && Object.keys(N.arc).length ? `<div><b>Season arc:</b> ${Object.entries(N.arc).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+      ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}${(N.answered || []).length ? `<div><b>Answered:</b><ul>${N.answered.map(a => `<li>${esc(a.q || '')} → ${esc(a.a || '')}</li>`).join('')}</ul></div>` : ''}
+      <div class="hist">File updated ${esc(ft(N.at))} UTC · rules v${esc(N.rv || '?')}</div>`;
+  }
+  let pshown = 30;
+  function renderPlayers(){
+    const P = D.players || {}, q = $('#pq').value.trim().toLowerCase(), ow = $('#pown').value, rv = $('#prv').value;
+    if ($('#prv').options.length < 2) { const vs = [...new Set(Object.values(P).map(p => String((p.view || {}).rv || 1)))].sort((a, b) => b - a); $('#prv').innerHTML = '<option value="">Any rules</option>' + vs.map(v => `<option value="${v}">Rules v${v}</option>`).join(''); }
+    const xs = Object.entries(P).filter(([n, p]) => (!q || (n + ' ' + p.nba + ' ' + p.owner).toLowerCase().includes(q)) && (!ow || p.owner === ow) && (!rv || String((p.view || {}).rv || 1) === rv))
+      .sort((a, b) => (a[1].owner === 'Underwood' ? 0 : 1) - (b[1].owner === 'Underwood' ? 0 : 1) || a[0].localeCompare(b[0]));
+    $('#plist').innerHTML = xs.slice(0, pshown).map(([n, p]) => { const v = p.view || {};
+      return `<article class="tk" style="grid-template-columns:minmax(0,1fr)"><div><div class="hd"><b data-pt="${esc(n)}">${esc(n)}</b><span>${esc([p.nba, p.owner === 'FA' ? 'free agent' : p.owner].filter(Boolean).join(' · '))}</span><span>${p.takes.length} take${p.takes.length === 1 ? '' : 's'} · view ${esc(ft(v.at))} UTC · rules v${esc(v.rv || 1)}</span></div>
+        ${viewTxt(v)}${v.changes ? `<div class="hist">What would change it: ${esc(v.changes)}</div>` : ''}</div>
+        <div class="srcb">${noteHtml(p.notes)}</div></article>`; }).join('') + (xs.length > pshown ? `<button class="more" id="pmore">Show more (${xs.length - pshown})</button>` : '') || '<div class="empty">No players match.</div>';
+  }
+  function renderAll(){ renderOver(); renderList(); renderPlayers(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }
 
   async function save(k, patch, el){
     R[k] = {...(R[k] || {}), ...patch, at: new Date().toISOString()};
@@ -423,6 +454,8 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   document.addEventListener('click', e => {
     const tb = e.target.closest('.tabs button'); if (tb) { document.querySelectorAll('.tabs button').forEach(b => { const on = b === tb; b.setAttribute('aria-pressed', on); $('#v-' + b.dataset.v).hidden = !on; }); return; }
     if (e.target.id === 'more') { shown += 40; renderList(); return; }
+    if (e.target.id === 'pmore') { pshown += 30; renderPlayers(); return; }
+    const pt = e.target.closest('[data-pt]'); if (pt) { document.querySelector('.tabs button[data-v="takes"]').click(); $('#q').value = pt.dataset.pt; shown = 40; renderList(); return; }
     const p = e.target.closest('[data-p]'); if (p) { $('#q').value = p.dataset.p; shown = 40; renderList(); window.scrollTo({top: 0}); return; }
     const art = e.target.closest('.tk'); if (!art) return; const k = art.dataset.k;
     const s = e.target.closest('[data-s]'); if (s) { const ax = s.dataset.a, n = +s.dataset.s, cur = (R[k] || {})[ax], v = cur === n ? 0 : n;
@@ -433,6 +466,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   ['#q', '#ftag', '#fown', '#fsort', '#funr', '#frv', '#fst'].forEach(s => $(s).addEventListener('input', () => { shown = 40; renderList(); }));
   ['#sq', '#sdiff'].forEach(s => $(s).addEventListener('input', renderSrc));
   $('#tsel').addEventListener('input', renderTeams);
+  ['#pq', '#pown', '#prv'].forEach(x => $(x).addEventListener('input', () => { pshown = 30; renderPlayers(); }));
   ['#ps-in', '#ps-out', '#po-in', '#po-out'].forEach(s => $(s).addEventListener('input', renderCost));
 
   const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.w || r.l || r.score || r.note || (r.flags || []).length)).length;

@@ -24,7 +24,7 @@ from seasons import LEAGUE, NBA_SEASON, RAW, BOX  # noqa: E402
 OUT = os.path.join(NBA_SEASON, "events.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
 KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
-CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme)
+CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme); budget.json küçültür
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
 REVIEW_MAX = 40      # F37: players whose view (player_state.json) is missing, older than REVIEW_DAYS, under older rules or past its window get a "review" event, this many per run
 MISS_MUST = 2        # "back after missing games" is a must-comment only after 2+ missed team games (one rest day is not news)
@@ -474,12 +474,16 @@ def main():
 
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)
     picked = st.get("picked") or {}
-    cand.sort(key=lambda x: -x[0])
+    # 4 Kas (Serhat: kota): data/nba/<sezon>/budget.json → {"max_games": N, "max_reviews": M}; must events always first
+    BUD = load(os.path.join(NBA_SEASON, "budget.json"), {})
+    cmax = int(BUD.get("max_games", CLAUDE_MAX))
+    rmax = int(BUD.get("max_reviews", REVIEW_MAX))
+    cand.sort(key=lambda x: (not x[1].get("must"), -x[0]))
     frozen = any(i in done for i in picked.get(last, []))   # Claude already wrote for this night → keep its pick
     if last and not frozen:
-        picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:CLAUDE_MAX]}
+        picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:cmax]}
     keep = set(picked.get(last, []))
-    ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:CLAUDE_MAX]
+    ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:max(cmax, sum(1 for s, e in cand if e["kind"] != "game"))]
     skipped = 0   # F41 (Serhat 3 Kas, düzeltme): günlük çalıştırma geniş kalır; pilot set sadece kural değişince yeniden yazılır
 
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
@@ -511,7 +515,7 @@ def main():
             continue
         rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
                     **({"must": True} if n in DUE else {}), "why": [reason], "ctx": ctx(n)})
-        if len(rev) >= REVIEW_MAX:
+        if len(rev) >= rmax:
             break
     ev += rev
     if BASELINE:
