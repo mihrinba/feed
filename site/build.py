@@ -651,9 +651,12 @@ def _basis(eid, name, rows_by, inj, news):
             out = {"t": "game", "x": f"{md(date)} {_vs(g)} {g['opp']} · {int(g['min'])} min{' · bench' if not g.get('starter') else ''} · "
                    f"{int(g['pts'])} pts, {int(g['reb'])} reb, {int(g['ast'])} ast, {int(g['stl'])} stl, {int(g['blk'])} blk, {int(g['tpm'])} 3s, {int(g['tov'])} to · "
                    f"{int(g['fgm'])}/{int(g['fga'])} FG, {int(g['ftm'])}/{int(g['fta'])} FT{' · ' + str(int(g['pf'])) + ' fouls' if (g.get('pf') or 0) >= 5 else ''}{res}"}
-    elif kind == "injury":
+    elif kind in ("injury", "status"):   # K17: status = an injury report update between games (events.py, 4 Kas)
         i = inj.get(name)
         out = {"t": "injury", "x": (f"{i.get('status', 'Out')}: {i.get('short', '')[:150]}" + (f" · ESPN return ~{md(i['return'])}" if i.get("return") else "")) if i else f"{md(date)} · listed out"}
+    elif kind == "news":
+        h = next((x for x in (news.get(name) or []) if x.get("t")), None)
+        out = {"t": "news", "x": h["t"][:200]} if h else None
     elif kind == "trade":
         out = {"t": "trade", "x": f"Moved {parts[2].replace('>', ' → ')}" if len(parts) > 2 else "Trade"}
     elif kind == "review":
@@ -666,7 +669,7 @@ def _basis(eid, name, rows_by, inj, news):
             out = {"t": "review", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {pc(sum(r['fgm'] for r in b), fga)} FG, "
                    f"{pc(sum(r['ftm'] for r in b), fta)} FT" + (f" · last season #{ls}" if (ls := _last_rank().get(name)) else "")}
     hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
-    if out is not None and hl and hl[0].get("ty") != "Story":
+    if out is not None and hl and hl[0].get("ty") != "Story" and kind != "news":
         out["n"] = hl[0]["t"][:200]; out["na"] = hl[0].get("at", ""); out["ns"] = "RotoWire" if hl[0].get("ty") == "Rotowire" else "ESPN"   # K53
     return out
 
