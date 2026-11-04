@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 7** (3 Kas 2026, 20:00 UTC: sade cümle (tek fikir, ≤ 50 kelime, < 8 sayı), görüş cümlesi düz beklentiyle ("around" yok), sıra aralığı yok, elenen bağlantı anılmaz, yüksek tavanlı Radar net söylenir; önceki v6 18:15). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 8** (4 Kas 2026, 09:45 UTC: oyuncu dosyası uzun ve yapılı — profil, sakatlık geçmişi, fırsat notları, tarihli olay günlüğü, sezon seyri, draft notu; `ctx.facts`; önceki v7 3 Kas 20:00). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -98,20 +98,58 @@ Her oyuncu için tek, kalıcı görüş:
   Tek gösterge (kullanım, isabet) yorumu taşımaz: geçen sezonla **tam karşılaştırma** yap (`last_season`: sıra, dakika, isabet, steal / blok / TO,
   kullanım) ve neyin değiştiğini, neyin aynı kaldığını söyle (v6, Wiggins: "sadece usage mı, geri kalan her şey aynı mı? geçen sene neydi").
 
-## Oyuncu dosyası (F40, Serhat 3 Kas: "her oyuncunun hikâyesi farklı") — `data/nba/<sezon>/player_notes.json`
-Görüşten önce oku, sonra güncelle. Oyuncu başına (İngilizce, kısa):
+## Oyuncu dosyası (F40, v8 — Serhat 4 Kas: "daha uzun olmalı, daha çok bilgi tutmalıyız; önemli, ilginç şeyleri kaydetmeliyiz") — `data/nba/<sezon>/player_notes.json`
+Amaç: oyuncu hakkında **kalıcı hafıza**. Bugünkü yorum, bir sonraki benzer olay (aynı oyuncu yine sakatlanınca, aynı yedek yine 30 dakikaya
+çıkınca), haftalık rapor ve **gelecek yılın draftı** bu dosyadan beslenir. Görüşten önce oku, sonra güncelle; bilgi **silinmez, eklenir**
+(yanlış çıkan not düzeltilir ve neden yanlış çıktığı yazılır). İngilizce, kısa cümleler; olgular `ctx`'ten (uydurma yok).
+
+**Veriden gelen kısım (`ctx.facts`, `player_facts.py`, yapay zekâsız; yeniden hesaplama, yorumla):** `teams` (takas), `months` (ay ay
+maç / ilk 5 / dakika / kategoriler — sezon seyri), `opportunity` (takımın 24+ dk oynayan biri yokken bu oyuncunun dakikası ve sayıları;
+`also_out` aynı maçlarda eksik olan diğerleri — tek kişiye bağlama), `blowouts` (20+ farklı maçlarda dakika vs yakın maçlar), `dnp`
+(oynamadığı maçların sebebi ve sayısı).
+
 ```json
-{"updated": "ISO", "players": {"Lauri Markkanen": {"at": "ISO", "rv": 2,
-  "story": "Top 15 two of the last four seasons (#10 in 2025-26) but only 42 and 33 games; wrist injury this October. Since returning his FG is 38% and minutes 29-31 vs 34-38 before.",
-  "question": "Is the wrist slump temporary, and will he miss big chunks again?",
-  "watch": ["FG back over 45% in the next 5 games", "minutes back to 34+"],
-  "answered": [{"at": "ISO", "q": "…", "a": "…"}]}}}
+{"updated": "ISO", "players": {"Jalen Slawson": {"at": "ISO", "rv": 8,
+  "story": "Undrafted wing who spent 2025-26 at the end of the bench (9 min). Haliburton's hamstring (Oct 28) and Nembhard's neck (Nov 2) pushed him into the rotation: 22 min in the 4 games without Haliburton, a first start on Nov 2 with 41 min. Defensive stats carry him (steals, blocks); his shot is not there yet. Indiana has no other healthy wing behind Mathurin, so the minutes hold while both guards are out.",
+  "question": "Do the minutes survive Haliburton's return (~Nov 20)?",
+  "watch": ["starts when Nembhard is back", "20+ min with Haliburton active"],
+  "answered": [{"at": "ISO", "q": "…", "a": "…"}],
+  "profile": {"role": "bench wing, spot starter", "minutes": "9 → 22 without Haliburton", "skills": "stl, blk; weak 3PT",
+              "team": "IND, injuries at guard; coach Carlisle trusts defense", "contract": "two-way (if known)", "age": 25},
+  "injuries": [{"what": "left ankle sprain", "from": "2026-01-12", "to": "2026-01-20", "missed": 4, "note": "came back limited (22 min) for 2 games"}],
+  "opportunity": [{"when": "Haliburton out", "since": "2026-10-28", "games": 4, "min": [9, 22], "note": "with Nembhard also out: 41 min, starter", "again": "next time an IND guard sits, he is the first call"}],
+  "log": [{"date": "2026-11-02", "kind": "role", "text": "First start, 41 min, with Haliburton and Nembhard out; 3 stl 2 blk."},
+          {"date": "2026-10-25", "kind": "blowout", "text": "Played 7 min in a 27-point win; garbage time only."}],
+  "arc": {"2026-10": "deep bench, 11 min", "2026-11": "rotation, 29 min while guards are out"},
+  "draft": "Not a keeper unless the role lasts past the All-Star break; watch his March minutes."}}}
 ```
-- `story`: son sezonlardaki yeri (`seasons`: sıra, maç sayısı = sakatlık geçmişi), rol / takım değişiklikleri, bu sezonki sapma ve olası
-  nedeni. Olgular `ctx`'ten; uydurma yok. `question`: **bu oyuncunun asıl sorusu** (Markkanen: "#8'den #88'e: bilek mi, düzelir mi, yine
-  çok maç kaçırır mı?"; Herro: "FT% düzelirse nerede biter?"; Wagner: "Demin dönünce dakikası kalır mı?"). `watch`: cevabı ne gösterir.
-- **Her yorum bu soruya cevap verir ya da ilerletir.** Soru cevaplanınca `answered`'a taşı, yeni soruyu yaz.
-- Dosya pilot setteki her oyuncu için olmalı (ilk turda hepsini yaz).
+
+Alanlar (hepsi her oyuncuda dolmak zorunda değil; olan yazılır):
+- `story` **3–6 cümle**: kim (geçmiş sezonlardaki yeri: sıra, maç sayısı = sakatlık geçmişi; rolü), bu sezon ne değişti ve neden, şu an
+  neye bağlı. Her güncellemede yeniden yaz ama eski önemli bilgiyi atma.
+- `question` / `watch` / `answered`: önceki gibi; her yorum bu soruya cevap verir ya da ilerletir.
+- `profile`: `role` (starter / 6th man / bench / spot starter / garbage time), `minutes` (normal dakika ve neye göre değişir), `skills`
+  (hangi kategorileri taşır, hangisini bozar — bizim 9 kategoriye göre), `team` (kimle top / dakika paylaşıyor, koç eğilimi, tank / play-off
+  durumu), `contract` / `age` (biliniyorsa; keeper ve draft için), `fit` (punt yapılarına uyum: "FT% punt için iyi").
+- `injuries`: her sakatlık bir satır: ne, ne zaman, kaç maç, dönüşte nasıldı (kısıtlı dakika, isabet düşüşü). Geçmiş sezonlarınki
+  `seasons`'taki düşük maç sayısıyla birlikte not edilir ("2024-25: 47 games, back"). **Tekrarlayan sakatlık** ayrıca `story`'de.
+- `opportunity` (**Serhat: "15 dk oynayan adam biri sakatlanınca 30'a çıkıyorsa onu not almalıyız"**): `ctx.facts.opportunity`'deki her
+  kalıcı fırsat bir satır: kim yokken (`when`), kaç maç, dakika [önce, sonra], ne üretti, `also_out` notu, ve **`again`**: bir dahaki sefere ne
+  beklenir. Aynı durum yine olduğunda (aynı oyuncu yine sakatlanınca) yorum bu satırı **anar** ("last time Haliburton sat, he played 22
+  min"). Bir takımın sakatlığı başka oyuncunun dosyasına da yazılır: sakatlanan oyuncunun `log`'unda "Slawson took his minutes".
+- `log`: **tarihli olay günlüğü** — önemli ya da ilginç her şey, bir satır: `kind` ∈ injury, return, role (ilk 5'e girdi / çıktı),
+  minutes (kalıcı artış / düşüş), trade, blowout (fark açıldı, erken oturdu ya da garbage time'da şişti), foul (faul derdi), hot / cold
+  (kariyerinden sapan seri), news (koç açıklaması, rotasyon haberi), rest (back-to-back dinlenme), milestone (kariyer rekoru),
+  ejection, personal. Sakin geceyi yazma; **sebebi olan sapmayı** yaz ("Nov 2: 22 min in a 22-point loss; sat the 4th"). En çok 60 satır;
+  dolarsa en eski sıradan olanları (blowout, hot/cold) sil, sakatlık / rol / takas kalır.
+- `arc`: ay ay tek satır seyir (`ctx.facts.months`'tan; rol, dakika, kategoriler). **Sezonun son iki ayı (Mart, Nisan) ayrıntılı:** kimin
+  dakikası arttı (tank eden takımda gençler), kim dinlendirildi (play-off'u garantileyenler), kim sakatlıkla kapattı — gelecek yılın draftı
+  için en kritik bilgi (Serhat 4 Kas).
+- `draft`: gelecek yıl draftta ne düşünmeli (tek-iki cümle): sezonu nasıl bitirdi, yaş / sözleşme / rol değişikliği, risk. Sezon boyunca
+  güncellenir; Mart'tan sonra her yorumda gözden geçirilir.
+- Dosya kadrolardaki ve pilot setteki her oyuncu için doldurulur; boştakiler için en azından `story`, `profile.role`, varsa `opportunity`.
+- `check_takes.py`: `story` 3+ cümle değilse, `log` satırında `date` / `kind` / `text` yoksa ya da `kind` listede değilse, `ctx.facts.opportunity`
+  olan oyuncunun dosyasında `opportunity` yoksa UYARI.
 
 ## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
 Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
@@ -237,6 +275,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v8 (4 Kas 09:45 UTC): Serhat (F40: "daha uzun, daha çok bilgi; 15 dk oynayan biri sakatlık olunca 30'a çıkıyorsa not al; sezon sonu draft için kritik; blowout'larda ne oldu") → oyuncu dosyası yapılı: profile, injuries, opportunity (+ `again`), tarihli `log`, ay ay `arc`, `draft`; veriden `ctx.facts` (player_facts.py). check_takes: dosya kontrolleri.
 - v7 (3 Kas 20:00 UTC): Serhat'ın 10 v6 puanı (Herro 5, Hayes 5, Allen 4, Markkanen 4, Sanders 4, Toppin 4, Reaves 3, McCain 3, Ware 2, Bey 2) → sade yazım (bir cümle bir fikir, önce sonuç, "even though" yok, rakam yığma ve iç terim yok); görüş cümlesi düz beklentiyle ("Expect a Top 150 player … (Lock)", "around the Top N" yok); sıra aralığı ("#85-88") yok; elenen bağlantı anılmaz; yüksek tavanlı Radar / Stash net söylenir + upside kayda + önündeki engel. check_takes: 5 yeni kontrol.
 - v6 (3 Kas 18:15 UTC): Serhat'ın 6 v5 puanı (Powell 4, Reaves 3, Wiggins 3, Markkanen 3, Hayes 3, McCain 3) → iki yönlü "not Top X / not Top Y" kalıbı kalktı (komşu kademe sadece tartışmalıysa, tek yönde); geçen sezondan düşüşte "o sırayı ne getirdi, şimdi ne eksik"; tek gösterge yerine geçen sezonla tam karşılaştırma; adı geçen her eksiğin dönüş tarihi (her etikette); yorumdaki tavan kayıtta `upside`. check_takes: 3 yeni kontrol.
 - v5 (3 Kas 16:10 UTC): Serhat'ın 3 v4 puanı (Reaves 2, Ware 2, Bey 1) → kademe neden bu / neden komşusu değil, geçmiş sezonlar kademeye girer; "Top N" sadece kademe sayısı; Rental bağlantısı `with_without` kanıtlı (3+ maç, ayrı bölünme); "X's question is" açılışı HATA; dönüş yakınsa Rental yok (Bey: Murray / Poole Nov 4). check_takes: 4 yeni kontrol.

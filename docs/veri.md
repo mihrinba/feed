@@ -90,6 +90,7 @@ Transfer ekranı gelince: rosters.json'ı güncelle (+ `updated`), transactions.
 | `auto_takes.json` | hat (`events.py`) | Şablon notlar (sitede gösterilmez, kayıt) |
 | `advice.json` | Claude yorum görevi | Oyuncu başına en yeni 5 yorum, takım notları; her girdide `rv` (kural sürümü) |
 | `player_state.json` | Claude yorum görevi | Oyuncu başına görüş: `tag`, `tier` (Top 25…Top 150 / Below 150), `window`, `changes`, `history` |
-| `player_notes.json` | Claude yorum görevi | Oyuncu dosyası (F40): `story`, `question`, `watch`, `answered` |
+| `player_notes.json` | Claude yorum görevi | Oyuncu dosyası (F40, v8): `story` (3–6 cümle), `question`, `watch`, `answered`, `profile`, `injuries`, `opportunity` (+ `again`), tarihli `log`, ay ay `arc`, `draft` (docs/claude_yorum.md) |
+| `player_facts.json` | `collectors/player_facts.py` (hat, yapay zekâsız) | Oyuncu olguları: takımlar, ay ay ortalama, fırsat (24+ dk oynayan takım arkadaşı yokken dakika farkı, `also_out`), blowout dakikaları, DNP sebepleri; `events.json` → `ctx.facts` |
 | `take_runs.json` | Claude yorum görevi | Çalıştırma kaydı (model, olay / yorum sayısı, tahmini token) |
 | `take_log.json`, `take_scorecard.json` | hat (`take_export.py`, `take_scorecard.py`) | Bütün yorumların geçmişi; 14+ günlük kademelerin karnesi (+ `reports/take_export.json`, `reports/yorum_karnesi.md`) |
