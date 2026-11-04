@@ -166,6 +166,7 @@ def nums_in(obj):
 # Two axes (Serhat 3 Kas): how we said it (ifade / style) and whether what we said holds up (mantık / logic). Outcome accuracy is
 # the third measure, later, in take_eval.py. Every check code belongs to one axis; the dashboard and the lab gate count them apart.
 AXIS = {
+    "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
     "turn": "style", "label": "style", "dash": "style", "repeat_basis": "style", "ruled_out": "style", "no_rv": "style",
@@ -281,6 +282,18 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         add("UYARI", "radar_no_upside", "Radar ama upside yok (v7)")
     if tg in ("Rental", "Stream") and v.get("upside"):
         add("HATA", "short_upside", f"{tg} tek kademe; upside yazılmaz (v4)")
+    pj = v.get("proj")      # F32 (4 Kas): projection weights Claude writes with the view
+    if pj is not None:
+        w_ = pj.get("w") if isinstance(pj, dict) else None
+        if not isinstance(w_, dict) or not w_ or any(k not in ("season", "l14", "l7", "prev") or not isinstance(x, (int, float)) or x < 0 for k, x in w_.items()) \
+                or sum(w_.values()) <= 0:
+            add("HATA", "proj_w", f"proj.w sayısal ağırlıklar olmalı (season / l14 / l7 / prev, ≥ 0, toplam > 0): {w_}")
+        if isinstance(pj, dict) and pj.get("b2b") not in (None, "plays", "rests"):
+            add("HATA", "proj_b2b", f"proj.b2b \"plays\" ya da \"rests\" olmalı: {pj.get('b2b')}")
+        if isinstance(pj, dict) and pj.get("min") is not None and not (isinstance(pj["min"], (int, float)) and 0 < pj["min"] <= 48):
+            add("HATA", "proj_min", f"proj.min 0–48 arası sayı olmalı: {pj.get('min')}")
+        if isinstance(pj, dict) and not (pj.get("why") or "").strip():
+            add("HATA", "proj_why", "proj.why boş")
     if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
         add("HATA", "rental_window", f"Rental dönemi kim / ne zaman belli değil: \"{w}\"")
     # 4 Kas (Jalen Smith: Lock · Top 125, oysa rolü Claxton'ın yokluğundan ve Claxton o hafta dönüyordu): geçmişinin 2+ kademe üstünde
