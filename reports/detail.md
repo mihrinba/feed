@@ -39,7 +39,7 @@
 - -0.2 Aaron Nesmith (IND) · son 3 maç: 26dk 12.7p 2.7r 1.0s 1.3 3PM FG %36 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) (ama bu dakikada üretimi zayıf) · Tyrese Haliburton yokken 26dk (normalde 20) ama o maçlarda Ivica Zubac da yoktu ve yakında dönüyor · Ivica Zubac yokken 25dk (normalde 20); Ivica Zubac dönüşü ~4.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -0.4 Dillon Brooks (PHX) · son 2 maç: 28dk 20.0p 4.5r 3.0 3PM FG %70 · gelecek hafta 4 maç · dün gece ilk 5: 34dk 18.0p 8.0r 2.0 3PM FG %62 (maç değeri -0.4)
 - -0.6 Max Strus (LAC) · son 1 maç: 23dk 11.0p 4.0r 1.0s 3.0 3PM FG %30 · gelecek hafta 3 maç
-- -0.7 Bilal Coulibaly (WAS) · son 3 maç: 27dk 8.3p 2.7r 1.0s 2.0b FG %69 · ilk beşten çıktı · gelecek hafta 4 maç · dün gece yedekten: 33dk 7.0p 1.0r 1.0s 3.0b FG %60 (maç değeri +1.0)
+- -0.7 Brooks Barnhizer (OKC) · son 2 maç: 10dk 4.0p 2.0r · dakikası arttı: son 3 maç 8dk (önceki maçlar 1) · Chet Holmgren yokken 8dk (normalde 1); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 8dk (normalde 1); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 
 ## 2026-11-02 gecesi boştakilerden öne çıkanlar
 - Leaky Black (SAC) yedek: 25dk 12.0p 3.0r 4.0s 4.0 3PM FG %57
