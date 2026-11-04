@@ -6900,7 +6900,12 @@ function playerView(w, me, season){
   [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);      // # = rank by Value, whatever the sort
   if (pMine) rows = rows.filter(r => r.owner === me); else if (pFA) rows = rows.filter(r => !r.owner);
   const tagOf = n => { const t = (D.tags || {})[n]; return !t ? '' : t.role ? (t.role === 'out' ? 'Out' : t.tier || '') : TGC[t.tag] && t.tier !== 'Below 150' ? t.tag : t.tier === 'Below 150' ? '150+' : ''; };
-  if (pTags.size) rows = rows.filter(r => pTags.has(tagOf(r.name)) || (pTags.has('Upside') && ((D.tags || {})[r.name] || {}).upside));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
+  // v9 (Serhat 4 Nov): a tier chip is "this good or better" — Top 160 includes Top 120, Top 80 …; 160+ / Out / Upside add their own groups
+  const V9O = ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160'], tMax = Math.max(-1, ...[...pTags].map(x => V9O.indexOf(x)));
+  const pMatch = n => { const t = (D.tags || {})[n] || {}, g = tagOf(n);
+    if (!t.role) return pTags.has(g);
+    return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
+  if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
   const showTag = pFA || pTags.size > 0;
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
