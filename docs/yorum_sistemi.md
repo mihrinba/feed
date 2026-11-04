@@ -58,6 +58,24 @@ Tahmini büyüklük: ~15–20 bin yorum, düz ~15 MB, git'te sıkıştırılmı�
 | 08:13 | **Sabah raporu (Underwood)** (`trig_01PcW88T4f2pyUXyjikqjFnx`, Opus) | `mihrinba-waiver-raporu` skill'i + görüşler + `reports/team_advice.json`; Türkçe al / bırak / oynat, waiver 09:00'dan önce |
 | Pazartesi 13:17 | **İyileştirme turu, haftalık** (`trig_01UF1kiBhpiz2Tm2C8ADApYo` → bu dosya §5) | öneriler, gerekirse aday + laboratuvar |
 
+## 3b. Günlük seçim: neye yorum yazılır (4 Kas)
+
+Kapsam: lig kadroları + sezon sırasına göre en iyi 100 boştaki (`budget.json` → `fa_pool`), ~280 oyuncu; hepsinin görüşü ve dosyası var.
+Haberler de bu kapsam için toplanır ve sezon boyu saklanır (`news_log/`). Her çalıştırmada `events.py` adayları bu sırayla seçer:
+
+| Sıra | Tetik | Örnek | Yorum |
+|---|---|---|---|
+| 1 | **Durum değişti** (must): eksik takım arkadaşı yüzünden dakika artışı, ilk 5'e girme / çıkma, 2+ maçlık yokluktan dönüş, yeni sakatlık (Out), takas | "X yokken 15 → 30 dk" | zorunlu |
+| 2 | **İzleme maddesi karara bağlandı** (`watch`, must): dosyadaki `watch_rules` hit / miss / expired | "dakikası 34'e dönerse…: döndü (35)" | zorunlu; beklediğimiz oldu mu |
+| 3 | **Dönemi bitti** (`:due`, must): Rental tarihi geçti ya da eksik döndü, Stash oyuncusu döndü, Stream haftası bitti | "until Poeltl returns" → Poeltl oynadı | zorunlu |
+| 4 | **Kayda değer maç**: dakika ±5, ortalamanın çok üstü / altı gece | | görüş değişirse |
+| 5 | **Kural sürümü değişti** (`:vN`) | | pilot önce |
+| 6 | **Tazeleme**: görüş 7 günden eski (arada bir, hiçbir şey olmasa da) | | görüş + dosya; yorum isteğe bağlı |
+
+Bütçe (`budget.json`): çalıştırma başına en çok `max_games` maç olayı ve `max_reviews` tazeleme; must olaylar sınırsız ve önce.
+Toplu işler (başlangıç, kural yenilemesi) zamanlanmış görevle değil, bu sohbetten paralel ajanlarla yapılır: `events.py --refresh` →
+`lab/<ad>/in_*.json` → ajanlar → `tools/batch_merge.py`.
+
 ## 4. Elle tetiklenenler: ne zaman, nasıl
 
 | Ne zaman | Ne yap | Nerede |

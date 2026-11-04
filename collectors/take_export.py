@@ -242,7 +242,16 @@ def players_view(st, owner, ros, takes):
     tk = {}
     for t in takes:
         tk.setdefault(t["player"], []).append(t["id"])
-    return {n: {"view": v, "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, [])}
+    nl = {}
+    d = os.path.join(NBA_SEASON, "news_log")
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        for l in open(os.path.join(d, f), encoding="utf-8"):
+            try:
+                x = json.loads(l); nl.setdefault(x["player"], []).append([x["at"][:10], x["t"], x.get("url", "")])
+            except ValueError:
+                pass
+    return {n: {"view": v, "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, []),
+                "news": (nl.get(n) or [])[-15:][::-1]}
             for n, v in st.items()}
 
 

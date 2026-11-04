@@ -30,6 +30,7 @@ REVIEW_MAX = 40      # F37: players whose view (player_state.json) is missing, o
 MISS_MUST = 2        # "back after missing games" is a must-comment only after 2+ missed team games (one rest day is not news)
 LAB_DIR = os.path.join(NBA_SEASON, "lab")   # weekly frozen context of a fixed player set (collectors/lab.py: replay + backtest)
 LAB_N = 30
+REFRESH = "--refresh" in sys.argv     # 4 Kas: every covered player whose view is missing or under older rules, no cap (one-off, parallel agents)
 BASELINE = "--baseline" in sys.argv   # every covered player gets a fresh review (3 Kas başlangıç noktası)
 REVIEW_DAYS = 7
 SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
@@ -223,6 +224,36 @@ def window_due(n, v, by, today):
     return None
 
 
+WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
+
+
+def watch_status(w, rs, today):
+    """A machine-checkable watch item (player_notes → watch_rules) against the player's games since `since`.
+    {"id", "text", "metric": min|pts|…|fg|ft|starts|gp, "op": ">="|"<=", "value", "games": N, "since": date, "expires": date}
+    → ("hit" | "miss" | "expired" | None, measured value, games). Decided once N games are played since `since` (averages; fg / ft over the
+    window; starts / gp counts); "expired" when the expiry date passes first. None = still open."""
+    m, op, val = w.get("metric"), w.get("op", ">="), w.get("value")
+    if m not in WATCH_METRICS or val is None or not w.get("since"):
+        return None, None, 0
+    g = [r for r in rs if r["date"] >= w["since"]][: int(w.get("games") or 3)]
+    need = int(w.get("games") or 3)
+    if len(g) < need:
+        if w.get("expires") and today.isoformat() > w["expires"]:
+            return "expired", None, len(g)
+        return None, None, len(g)
+    if m in ("fg", "ft"):
+        a = sum(r[m + "a"] for r in g)
+        x = round(sum(r[m + "m"] for r in g) / a, 3) if a else 0
+    elif m == "starts":
+        x = sum(1 for r in g if r.get("starter"))
+    elif m == "gp":
+        x = len(g)
+    else:
+        x = round(sum(r[m] or 0 for r in g) / len(g), 1)
+    ok = x >= val if op == ">=" else x <= val
+    return ("hit" if ok else "miss"), x, len(g)
+
+
 def lab_snapshot(today, last, PILOT, PST, owner, RK, fa_rank, by, ctx, teams, team_ctx, RV):
     """Freeze this week's context of a fixed, stratified player set (pilot + every tag + rostered + FA) → lab/snap_<YYYY>W<ww>_<date>.json.
     collectors/lab.py replays rule versions on it and, once games have been played since, backtests the tiers."""
@@ -254,6 +285,14 @@ def main():
     ros = load(os.path.join(RAW, "espn_rosters.json"), {})
     own = load(os.path.join(RAW, "espn_ownership.json"), {})
     news = load(os.path.join(RAW, "news.json"), {}).get("players", {})
+    NEWSLOG = {}
+    _nl = os.path.join(NBA_SEASON, "news_log")
+    for _f in sorted(os.listdir(_nl)) if os.path.isdir(_nl) else []:
+        for _l in open(os.path.join(_nl, _f), encoding="utf-8"):
+            try:
+                _x = json.loads(_l); NEWSLOG.setdefault(_x["player"], []).append([_x["at"][:10], _x["t"][:200]])
+            except Exception:
+                pass
     sched = load(os.path.join(RAW, "espn_schedule_cache.json"), {})
     lg = load(os.path.join(LEAGUE, "rosters.json"), {})
     owner = {n: t for t, pl in (lg.get("teams") or {}).items() for n in pl}
@@ -364,6 +403,7 @@ def main():
                 "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
+                "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name),
                 "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")}}
@@ -472,6 +512,20 @@ def main():
                 cand.append((100, {"id": eid, "kind": "trade", "must": True, "date": today.isoformat(), "player": n, "team": t1,
                                    "why": [f"moved {t0} → {t1}"], "ctx": ctx(n)}))
 
+    # 4 Kas (Serhat: "watch / monitor diye yazdıklarımızda beklediğimiz olmuş mu"): decided watch items are must events
+    for n, nt in NOTES.items():
+        for w in (nt.get("watch_rules") or []):
+            stt, x, gp_ = watch_status(w, by.get(n, []), today)
+            if not stt:
+                continue
+            eid = f"watch:{n}:{w.get('id', w.get('text', '')[:20])}:{stt}"
+            if eid in done or not by.get(n):
+                continue
+            cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
+                              "why": [f"watch {stt}: {w.get('text', '')} ({w.get('metric')} {w.get('op', '>=')} {w.get('value')} over {w.get('games')} games"
+                                      + (f"; got {x}" if x is not None else f"; only {gp_} games before {w.get('expires')}") + ")"],
+                              "watch": w, "result": {"status": stt, "value": x, "games": gp_}, "ctx": ctx(n)}))
+
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)
     picked = st.get("picked") or {}
     # 4 Kas (Serhat: kota): data/nba/<sezon>/budget.json → {"max_games": N, "max_reviews": M}; must events always first
@@ -491,15 +545,22 @@ def main():
     # 3 Kas: every view written under older rules is rewritten (pilot first, then rostered, then FA); 72% of the views were still v1
     old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
     stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
-    fa_top = [n for n in fa_rank][:FA_REVIEW]
+    fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
     pool = {n for n in owner} | set(fa_top) | PILOT
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
-    if BASELINE:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
+    if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
         in_ev = set()
     for n in sorted(pool, key=prio):
+        if REFRESH:
+            if not by.get(n) or not (not PST.get(n) or old_rules(n)):
+                continue
+            rev.append({"id": f"review:{n}:{today.isoformat()}:v{RV}", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
+                        "team": by[n][-1]["team"], "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
+                        "ctx": ctx(n)})
+            continue
         if BASELINE:
             if not by.get(n):
                 continue
@@ -518,7 +579,7 @@ def main():
         if len(rev) >= rmax:
             break
     ev += rev
-    if BASELINE:
+    if BASELINE or REFRESH:
         ev = rev
 
     # groups: players of the same team whose minutes rose with the same teammate(s) out (one shared team note)

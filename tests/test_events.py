@@ -126,3 +126,14 @@ def test_check_take_codes_and_v8_strictness():
     good = {"id": "g", "kind": "review", "at": "2026-11-04T07:00:00Z", "rv": 8,
             "text": "Herro's free throws are far below his career mark, and that will turn. Expect a Top 50 player for the rest of the season (Lock). Watch his FT% over the next ten games."}
     assert not [1 for lv, c, m in C.check_take("Tyler Herro", good, {}, {}, {}) if lv == "HATA"]
+
+
+def test_watch_status():
+    import datetime as dt
+    rs = [_row("P", d, "X", "Y", d, min=m, fgm=5, fga=10) for d, m in (("2026-11-05", 30.0), ("2026-11-07", 36.0), ("2026-11-09", 39.0))]
+    w = {"id": "w1", "metric": "min", "op": ">=", "value": 34, "games": 3, "since": "2026-11-05", "expires": "2026-11-25"}
+    assert events.watch_status(w, rs, dt.date(2026, 11, 10)) == ("hit", 35.0, 3)
+    assert events.watch_status(dict(w, value=36), rs, dt.date(2026, 11, 10))[0] == "miss"
+    assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 10))[0] is None
+    assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 26))[0] == "expired"
+    assert events.watch_status(dict(w, metric="fg", op=">=", value=.45), rs, dt.date(2026, 11, 10)) == ("hit", 0.5, 3)

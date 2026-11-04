@@ -32,7 +32,7 @@ Sonuç: tek gecelik / gün gün fırsatlar (dinlenme, tek maçlık yokluk) burad
 - `teams`: takım başına bir kez — `injuries` (`status`, ESPN `return` tahmini, kısa not) ve `next_week` (gelecek haftanın maçları)
 - `groups`: aynı takımda aynı eksik(ler) yüzünden dakikası artan oyuncular — `id`, `team`, `absent`, `players`
 - `events`: her olay
-  - `kind`: `game` (kayda değer maç; sakin maçlar artık gelmez, şablon not yeter), `injury` (yeni Out + etkilenen takım arkadaşları `affected`;
+  - `kind`: `watch` (oyuncu dosyasındaki ölçülebilir izleme maddesinin sonucu: hit / miss / expired; yorum zorunlu), `game` (kayda değer maç; sakin maçlar artık gelmez, şablon not yeter), `injury` (yeni Out + etkilenen takım arkadaşları `affected`;
     ESPN dönüşü 3 gün içinde olan kısa yokluklar gelmez), `trade`, `review` (görüşü olmayan ya da 7 günden eski kadro oyuncusu / en iyi boştakiler:
     sadece durum kaydı güncellenir, yorum isteğe bağlı)
   - `why`: neden seçildi (ör. "minutes 36 vs 28.0 avg", "big night", "moved into the starting five", "back after missing games")
@@ -150,6 +150,21 @@ Alanlar (hepsi her oyuncuda dolmak zorunda değil; olan yazılır):
 - Dosya kadrolardaki ve pilot setteki her oyuncu için doldurulur; boştakiler için en azından `story`, `profile.role`, varsa `opportunity`.
 - `check_takes.py`: `story` 3+ cümle değilse, `log` satırında `date` / `kind` / `text` yoksa ya da `kind` listede değilse, `ctx.facts.opportunity`
   olan oyuncunun dosyasında `opportunity` yoksa UYARI.
+
+**Haber günlüğü (`ctx.news_log`, v8 eki 4 Kas):** hat oyuncunun bütün haber başlıklarını sezon boyu saklar ([tarih, başlık], son 12'si ctx'te).
+Dosyanın `log`'unda olmayan önemli bir haber varsa (sakatlık, rol, koç açıklaması, takas söylentisi) `kind: news` satırı olarak kendi cümlenle ekle.
+
+### Ölçülebilir izleme: `watch_rules` (v8 eki, Serhat 4 Kas: "watch dediğimizde beklediğimiz olmuş mu")
+`watch` metin olarak kalır; her maddenin yanına makinenin kontrol edebileceği bir kural yaz (yazabildiğin kadar; en az bir tane):
+```json
+"watch_rules": [{"id": "w1", "text": "minutes back to 34+", "metric": "min", "op": ">=", "value": 34, "games": 3,
+                 "since": "2026-11-05", "expires": "2026-11-25"}]
+```
+`metric` ∈ min, pts, reb, ast, stl, blk, tpm, tov (maç başı ortalama), fg, ft (pencerede isabet oranı, 0–1), starts (ilk 5 sayısı), gp
+(oynadığı maç). `games`: kaç maç sonra karar verilir. `since`: bugünden sonraki ilk gün. `expires`: maç sayısı dolmadan bu tarih geçerse
+"expired". Hat her çalışmada kontrol eder; karar çıkınca `watch` olayı gelir (`must`): `result.status` hit / miss / expired. O zaman
+yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes would come back to 34; they did: 35 over three games."),
+görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
 
 ## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
 Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
