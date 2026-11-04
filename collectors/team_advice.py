@@ -9,6 +9,7 @@ Kural (açık ve ölçülebilir):
   - Bırakılabilecekler: kadrodaki en zayıf gelecek-hafta değerleri (Stash'te yüksek kademe hariç: o tutulur).
   - Alınabilecekler: boştakiler (lig kadrosunda olmayan, görüşü olan), gelecek-hafta değeri bırakılandan en az 1 kademe iyi;
     Radar sadece upside'ı bırakılandan 2+ kademe iyiyse ("spekülatif").
+  - Radar'ın kademesi sayılmaz (kanıt az); sadece upside'ı 2+ kademe iyiyse spekülatif. Aynı kazançta Lock önce, Fade sonra.
   - Takım başına en çok 3 öneri, en büyük kazanç önce; bir boştaki birden çok takıma önerilebilir (herkesin gördüğü havuz).
 Çıktı: reports/team_advice.json (panel) + data/nba/<sezon>/team_advice/YYYY-MM.jsonl (önerilerin geçmişi; sonradan ölçülür, Y14)."""
 import datetime as dt, json, os, sys
@@ -32,7 +33,7 @@ def load(p, d):
         return d
 
 
-def week_value(v, today):
+def week_value(v, today, side="add"):
     """Tier index for next fantasy week (lower = better) and a short reason."""
     if not v:
         return 6, "no view"
@@ -47,6 +48,8 @@ def week_value(v, today):
         return i, "back for next week" if d else "return unclear"
     if tag == "Rental" and d and d < nm + dt.timedelta(days=4):
         return min(6, i + 1), f"role ends ~{d:%b %d}"
+    if tag == "Radar":                 # Radar = evidence still thin: as an add only the upside counts (speculative);
+        return (6, "radar") if side == "add" else (min(i, 5), "radar: hold while it plays out")   # on a roster it is not a drop by default
     if tag is None and t is None:
         return 6, "no tier"
     return i, ""
@@ -71,7 +74,7 @@ def main():
         roster = []
         for n in pl:
             v = st.get(n)
-            wv, why = week_value(v, today)
+            wv, why = week_value(v, today, "drop")
             keep = (v or {}).get("tag") == "Stash" and (ORDER.index(v["tier"]) if v.get("tier") in ORDER else 6) <= 3   # injured good player: hold
             roster.append({"player": n, "wv": wv, "why": why, "tag": (v or {}).get("tag"), "tier": (v or {}).get("tier"), "window": (v or {}).get("window"), "keep": keep})
         drops = sorted([r for r in roster if not r["keep"]], key=lambda r: -r["wv"])[:4]
@@ -82,14 +85,14 @@ def main():
                 if f["player"] in used:
                     continue
                 gain = d["wv"] - f["wv"]
-                spec = f["tag"] == "Radar" and f["up"] is not None and d["wv"] - f["up"] >= 2
+                spec = f["tag"] == "Radar" and f["up"] is not None and d["wv"] == 6 and d["wv"] - f["up"] >= 2   # only for a real drop (Below 150)
                 if gain >= 1 or spec:
-                    score = gain if gain >= 1 else .5
+                    score = (gain if gain >= 1 else .5) + {"Lock": .2, "Fade": -.3}.get(f["tag"], 0)   # same gain: a held role beats a fading one
                     if not best or score > best[0]:
                         best = (score, f, spec and gain < 1)
             if best:
                 used.add(best[1]["player"])
-                sug.append({"add": best[1], "drop": d, "gain": best[0], "speculative": best[2]})
+                sug.append({"add": best[1], "drop": d, "gain": max(0, d["wv"] - best[1]["wv"]), "speculative": best[2]})
         sug.sort(key=lambda s: -s["gain"])
         out[team] = {"roster": sorted(roster, key=lambda r: r["wv"]), "suggestions": sug[:MAX_PER_TEAM]}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
