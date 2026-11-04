@@ -128,6 +128,24 @@ def sync_store():
         if e and t["id"] not in have_in:
             ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"),
                         "ctx": e.get("ctx"), "team_injuries": ((ev.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
+    # events.json may already have been regenerated (hat ran in between, rebase): look back through its recent git versions
+    left = [t for t in new if t["id"] not in have_in and t["id"] not in {x["id"] for x in ins}]
+    if left:
+        rel = os.path.relpath(os.path.join(NBA_SEASON, "events.json"), ROOT)
+        shas = subprocess.run(["git", "-C", ROOT, "log", "--format=%H", "-15", "--", rel], capture_output=True, text=True).stdout.split()
+        for h in shas:
+            if not left:
+                break
+            try:
+                ev2 = json.loads(subprocess.run(["git", "-C", ROOT, "show", f"{h}:{rel}"], capture_output=True, text=True).stdout)
+            except ValueError:
+                continue
+            E2 = {e["id"]: e for e in ev2.get("events") or []}
+            for t in [t for t in left if t["id"] in E2]:
+                e = E2[t["id"]]
+                ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "ctx": e.get("ctx"),
+                            "team_injuries": ((ev2.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
+            left = [t for t in left if t["id"] not in E2]
     takestore.append_inputs(ins)
     # the player's file: a new version whenever it changed
     last = {p: v[-1]["notes"] for p, v in takestore.load_notes().items()}
