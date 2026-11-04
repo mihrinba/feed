@@ -170,3 +170,16 @@ görüntülerden bakar.
 - **Takım sayfası hafta kartları (K87):** telefonda da bütün haftalar (oynanan, canlı, gelecek) tek sırada; açılışta canlı + gelecek hafta sağ kenarda, kalanlar kaydırınca.
 - **Team stats GM (F47):** GP'nin yanında "GM" = seçili dönemde (Week / Season) ilk 10'daki oyuncuların, NBA takımı oynadığı hâlde oynamadığı maç toplamı (0 soluk). Tablo başlıklarında fareyle açıklama (title). Ekran testi `lg_wk` (Week modu) bunu R2 / R48 / R49 ile ölçer.
 - **Oyuncu kartı ince şeridi (F18, K100, Serhat 4 Kas):** kart aşağı kaydırılmışken kartın içindeki bir sekmeye (Last 7 days, Week 4) basınca ince şerit kaybolmaz.
+- **Hover (K103, Serhat 4 Kas):** fareyle üstüne gelince hiçbir şeyin altı çizilmez; tıklanabilir satırda isim turuncu olur (League budgets'taki GTD gibi), başka değişiklik yok.
+- **Takım haberleri (K104, Serhat 4 Kas):** kesin olarak en yeni en üstte; bir kart sadece aynı oyuncunun art arda gelen kayıtlarını toplar (eski bir kayıt yenisiyle birlikte üste çıkmaz), kartın içinde de en yeni üstte.
+- **Projeksiyon (K105, Serhat 4 Kas):** sitede şimdilik kapalı (oyuncu kartındaki bölüm ve Matchups'taki "B2B rest" notu); veri hatta üretilmeye devam ediyor. Açmak için `F32ON`.
+- **Geniş takım sayfası hafta kartları (K106, Serhat 4 Kas; F58'in ayrı MATCHUPS kartı kalktı):** haftalar telefondaki gibi takım bandının altında yan yana (3 kart görünür, kayar); boşluğu Category rank doldurur (R23).
+- **NBA maç listesi (K107):** geniş ekranda liste 310 px (takım adıyla skor arası boşluk az).
+- **Standings bu hafta sütunu (K108):** geniş ekranda skor ve rakip tek satırda: "5–3 vs MON".
+- **Team stats adları (K109'dan sonra, Serhat 4 Kas):** "Week N totals | Season totals | Category wins" (telefonda hafta düğmesi "‹ Week N ›", dar telefonda "Cat. wins"; düğme yazısı iki satıra bölünmez).
+- **Oyuncu kartı Out etiketi (K109):** dönüş tahmini varsa (Claude'unki, yoksa ESPN) etikette "Out · back ~Nov 20 · 3 games" (takımının o tarihe kadarki maç sayısı).
+- **Takım sayfası Roster başlığı (K110):** Season / Today anahtarının üstünde ve altında 14 px boşluk.
+- **Kart kaydırma (K111):** yana kayarken görünen sonraki kart, yerine oturan kartla aynı stilde (kartın `#help` kuralları kayan kopyaya da uygulanır).
+- **Sol menü (K112, Serhat 4 Kas):** NBA ve League'in alt menüleri hep açık; açık sekmenin adına yeniden basınca o katlanır, başka sekmeye geçince diğerleri olduğu gibi kalır; alt menüden bir öğeye basmak o sekmeye geçirir.
+- **Seçili / şimdiki hafta ve gün (K113, Serhat 4 Kas, seçenek B):** Matchups / Haram hafta çipleri ve NBA gün şeritleri aynı: seçili çip beyaz kart + ince çerçeve + altında turuncu çizgi; canlı hafta / bugün sağ üstte yeşil nokta (yeşil çerçeve, siyah dolgu yok).
+

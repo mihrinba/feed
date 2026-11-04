@@ -164,6 +164,18 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K100 | P1 | **Oyuncu kartında sekme değişince üstteki ince şerit kayboluyor** (Serhat 4 Kas): kart yeniden çizilince sınıf düşüyordu; artık yeniden çizimde de kontrol ediliyor. | dev'de (4 Kas) | – | dev |
 | K101 | P2 | **NBA box score: bizim / rakip oyuncu işareti sade** (Serhat 4 Kas, seçenek "sadece takım adı renkli"): bizim takım adı turuncu, rakip lacivert; şerit / zemin / çerçeve / OPP kalktı (G9). | dev'de (4 Kas) | – | dev |
 | K102 | P2 | **Matchups: Players başlığı yerine ortada Weekly totals \| Today's stats**, takım şeridi kalın (Serhat 4 Kas). | dev'de (4 Kas) | F51 | dev |
+| K103 | P2 | **Hover'da alt çizgi** (Serhat 4 Kas): kalktı, isim turuncu. | dev'de (4 Kas) | – | dev |
+| K104 | P2 | **Takım haberleri oyuncu bazında gruplanıyordu** (eski haber yenisiyle üste çıkıyordu). | dev'de (4 Kas) | – | dev |
+| K105 | P1 | **Projeksiyon şimdilik kapalı** (Serhat 4 Kas). | dev'de (4 Kas) | F32 | dev |
+| K106 | P2 | **PC takım sayfası haftalar yine enine, takım adının altında** (Serhat 4 Kas). | dev'de (4 Kas) | F58 | dev |
+| K107 | P3 | **NBA maç listesi daha dar (PC).** | dev'de (4 Kas) | – | dev |
+| K108 | P3 | **PC Standings: "5–3 vs MON" tek satır.** | dev'de (4 Kas) | – | dev |
+| K109 | P2 | **Oyuncu kartı Out etiketinde dönüş tarihi + kaç maç; Team stats adları (Week N totals / Season totals / Category wins).** | dev'de (4 Kas) | – | dev |
+| K110 | P2 | **Takım sayfası Roster başlığına boşluk** (Serhat daha önce istemişti, yapılmamıştı). | dev'de (4 Kas) | – | dev |
+| K111 | P2 | **Kart kaydırırken sonraki kartın başlığı önce farklı çiziliyordu** (kayan kopyada `#help` stilleri yoktu). | dev'de (4 Kas) | – | dev |
+| K112 | P2 | **Sol menü: alt menüler hep açık, ikinci basışta katlanır** (Serhat 4 Kas, deneme). | dev'de (4 Kas) | – | dev |
+| K113 | P2 | **Seçili / şimdiki hafta ve gün işareti B: beyaz kart + turuncu çizgi, yeşil nokta** (Matchups, Haram, NBA aynı). | dev'de (4 Kas) | – | dev |
+| K114 | P2 | **PC sol üst Underwood menüsü ~2 sn geç açılıyor** (Serhat 4 Kas): burada (yavaşlatılmış işlemciyle de) 0,2 sn altında açılıyor; Chrome'da, bazen (Serhat). Tahmin: tık, canlı skor yenilemesinin sayfayı yeniden çizdiği ana denk geliyor; ölçüm eklenecek. | açık | – | – |
 
 | K17 | P1 | **Games sekmesi: maçın altındaki "Claude's takes" maçla ilgisiz.** Kart o günün tarihli bütün yorumlarını gösteriyor (`gNotes`: `x.date === gDay`); 4 Kas'ın haftalık bakışları (kind `review`) Bucks–Celtics'in altına düştü. Serhat 4 Kas: waiver kararını maçtan sonra bu notlara bakarak verecek; hızlı okunmalı (sakatlık, dakika artışı, takip edilen boştaki oyuncu alma seviyesine geldi mi). **Karar: statik / deterministik satır yok, içerik Claude'un yazdığı olmalı.** Yapılacaklar: (1) maçın altında sadece o maçın tetiklediği yorumlar (kind game / team / watch / injury, olay tarihi = maç), review'lar çıkar; (2) maç notuna kısa başlık satırı (Claude yazar, ifade ekseni → kural sürümü + lab); (3) ~~seçim önceliği~~ yapıldı 4 Kas: herkese not, üç kademe (görüşe dokunan / olağandışı → ilk 100 dışı 20+ dk → ilk 100), dinlendirme gecesi (yorum_sistemi §3b). 2 Kas denemesi: prototip `/tmp` (deterministik, reddedildi; sadece seçim önceliği için fikir). | dev'de 4 Kas (maçın altında review yok; status / news / watch etiketleri) — proda aktarılınca Bitti | — | dev |
 
