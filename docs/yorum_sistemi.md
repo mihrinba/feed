@@ -150,6 +150,20 @@ Sabitler: gizli bilgi yazma; Yahoo dosyaları, site kodu ve workflow'lar değiş
 - `docs/claude_take_iyilestirme.md`: `docs/arsiv/`.
 - Ölü zamanlanmış görev "MihriNBA sabah waiver raporu" (22 Eki'den beri kapalı, eski repoyu okuyordu): silindi; yerine `mihrinba-waiver-raporu` skill'i.
 
+## 8b. Kararlılık (4 Kas araştırması)
+
+Aynı kurallar (v7), aynı veri, 2,5 saat arayla iki çalıştırma (akşam pilot / gece başlangıç): 23 oyuncunun 14'ünde aynı kademe, 8'inde
+bir kademe, 1'inde iki kademe fark. Tek fark: akşamki çalıştırmanın elinde önceki görüş ve oyuncu dosyası vardı, gece çalıştırması sıfırdan.
+Sonuç: tek bir çalıştırmanın kademesi sınırdaki oyuncularda ±1 kademe gürültülü.
+- Jalen Smith (Lock · Top 125, oysa rolü Claxton'ın yokluğundan, Claxton o hafta dönüyordu, son 4 sezon 170+): yorum kendi metniyle
+  çelişiyordu; düzeltildi (Fade · Below 150). Yeni mantık kontrolü `role_from_returning`.
+- Bilal Coulibaly (akşam Lock · Top 125 / gece Fade · Top 150): sınırda bir oyuncu. Veri Top 150'yi gösteriyor (düzeltilmiş sıra #150,
+  son 3 sezonun en iyisi #135, kullanım 17.2 → 9.5, son 3 maç yedek ve bu Sarr sağlıklıyken başladı); Top 125 savunmadaki gelişimin
+  kalıcı olmasını varsayıyor.
+- Yeni mantık kontrolü `flip_no_new_data`: önceki görüşten beri maç yokken kademe değişiyorsa neden yazılmalı.
+- Laboratuvar kapısı gürültü tabanını hesaba katıyor (`--replicate`, varsayılan %40); "sadece ifade" değişikliği bu tabanın üstünde kademe oynatmamalı.
+- Plan (Y17): sınırdaki oyuncularda iki bağımsız çalıştırma; anlaşmazlık varsa üçüncüsü ve panelde "belirsiz" işareti.
+
 ## 9. Yol haritası ve eksikler
 
 | # | İş | Eksen | Öncelik | Durum |
@@ -192,3 +206,4 @@ haftalık rapor (röntgen gibi). Bugünkü tasarım buna şöyle bağlanır:
 | Y14 | Kişisel tavsiyelerin değerlendirmesi: `team_advice.py` (14 takım, görüşlerden, panel → Teams) her gün `team_advice/` geçmişine yazıyor; "alınan bırakılandan iyi oynadı mı" ölçümü eklenecek. Sonra FAAB, kalan ekleme hakkı, pozisyon | ürün öncesi, kanıt için |
 | Y15 | Veri katmanı kararı (kullanıcılar, giriş, favoriler, tavsiye geçmişi); tarafsız katmanın taşınması | ürün başlangıcı |
 | Y16 | Kişisel haftalık rapor (röntgen tabanlı) | ikinci paket |
+| Y17 | Kararlılık: sınırdaki oyuncularda iki bağımsız çalıştırma + oylama, panelde "belirsiz"; her lab koşusunda kontrolün ikinci çalıştırması | yüksek |
