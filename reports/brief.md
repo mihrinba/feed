@@ -4,11 +4,11 @@ _Son maç günü: 2026-11-02_
 ## 1. Karar
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Moritz Wagner).
 - **AL: Quenton Jackson (IND) al, Moritz Wagner bırak** — teklif $6
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 35dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, blok, FT%); dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor (o maçta Tyrese Haliburton, Ivica Zubac, Andrew Nembhard oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 35dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, blok, FT%); dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor (o maçta Ivica Zubac, Pascal Siakam, Tyrese Haliburton oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Moritz Wagner yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: FG%, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Quenton Jackson: son 4 maç: 24dk 14.5p 4.0r 1.5s 1.5 3PM FG %49 · gelecek hafta 4 maç | Moritz Wagner: son 4 maç: 22dk 12.8p 4.8r 1.0s 1.2 3PM FG %59
 - **AL: Kenrich Williams (OKC) al, Jared McCain bırak** — teklif $6
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 11); ilk beşe girdi; hücumda daha fazla top alıyor; Chet Holmgren yokken 23dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 23dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Alex Caruso, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 11); ilk beşe girdi; hücumda daha fazla top alıyor; Jalen Williams yokken 23dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 23dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor (o maçta Alex Caruso, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Jared McCain yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Kenrich Williams: son 3 maç: 23dk 10.0p 4.3r 2.0 3PM FG %52 · gelecek hafta 4 maç | Jared McCain: son 3 maç: 28dk 9.0p 5.7r FG %29
 - Bırakma sırası (en zayıftan): Moritz Wagner, Jared McCain, Obi Toppin
@@ -39,19 +39,19 @@ _Son maç günü: 2026-11-02_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 11); ilk beşe girdi; hücumda daha fazla top alıyor; Chet Holmgren yokken 23dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 23dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Alex Caruso, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 11); ilk beşe girdi; hücumda daha fazla top alıyor; Jalen Williams yokken 23dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 23dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Alex Caruso, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 23dk 10.0p 4.3r 2.0 3PM FG %52 · gelecek hafta 4 maç
 - **Quenton Jackson (IND) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 35dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, blok, FT%); dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor — o maçta Tyrese Haliburton, Ivica Zubac, Andrew Nembhard oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 35dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, blok, FT%); dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor — o maçta Ivica Zubac, Pascal Siakam, Tyrese Haliburton oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Moritz Wagner yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: FG%, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 24dk 14.5p 4.0r 1.5s 1.5 3PM FG %49 · gelecek hafta 4 maç
 - **Kobe Sanders (LAC) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, sayı, FT%); dakikası arttı: son 3 maç 31dk (önceki maçlar 21) — o maçta Rui Hachimura, Derrick Jones Jr., Yanic Konan Niederhauser oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, sayı, FT%); dakikası arttı: son 3 maç 31dk (önceki maçlar 21) — o maçta Derrick Jones Jr., Rui Hachimura, Brandon Ingram oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: top çalma, FT%; kaybettirdiği: FG%, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 30dk 14.5p 3.8r 1.0s 2.8 3PM FG %51 · gelecek hafta 3 maç
 - **Tyrese Proctor (CLE) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 19dk (beklenen ~12); dakikası arttı: son 3 maç 19dk (önceki maçlar 7); Peyton Watson yokken 19dk (normalde 12) ama o maçlarda Jaylon Tyson da yoktu ve yakında dönüyor — o maçta Peyton Watson, Jaylon Tyson oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 19dk (beklenen ~12); dakikası arttı: son 3 maç 19dk (önceki maçlar 7); Peyton Watson yokken 19dk (normalde 12) ama o maçlarda Jaylon Tyson da yoktu ve yakında dönüyor — o maçta Jaylon Tyson, Peyton Watson oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: sayı, ribaund; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 16dk 7.0p 3.8r 1.5 3PM FG %53 · gelecek hafta 4 maç
 - **Jaylen Wells (MEM) → BEKLE** (kısa vade)
@@ -63,7 +63,7 @@ _Son maç günü: 2026-11-02_
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: FT%; kaybettirdiği: ribaund, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 19dk 10.2p 1.2r 2.2 3PM FG %46 · gelecek hafta 4 maç
 - **Leaky Black (SAC) → BEKLE** (kısa vade)
-  - Neden radarda: rotasyondaki yeri belirsizdi (projeksiyonu yok), 25dk oynadı; normalinin çok üstünde üretti (top çalma, üçlük) — o maçta Ben Simmons, Maxime Raynaud, Jonathan Mogbo oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: rotasyondaki yeri belirsizdi (projeksiyonu yok), 25dk oynadı; normalinin çok üstünde üretti (top çalma, üçlük) — o maçta Jonathan Mogbo, Dylan Cardwell, Ben Simmons oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: top çalma, üçlük, daha az top kaybı; kaybettirdiği: ribaund, blok; ama tek maç verisi. Bir maç daha benzer dakika alırsa al. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 1 maç: 25dk 12.0p 3.0r 4.0s 4.0 3PM FG %57 · gelecek hafta 3 maç
 - **Dillon Brooks (PHX) → AL** (uzun vade)
@@ -71,7 +71,7 @@ _Son maç günü: 2026-11-02_
   - Karar gerekçesi: Obi Toppin yerine alırsak kazandırdığı: top çalma, sayı; kaybettirdiği: FG%, daha çok top kaybı. Ufuk: uzun vade (sezon başı projeksiyonu da iyi; maç sayısı sadece ince ayar).
   - son 2 maç: 28dk 20.0p 4.5r 3.0 3PM FG %70 · gelecek hafta 4 maç
 - **Charles Bassey (GSW) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~9); dakikası arttı: son 3 maç 17dk (önceki maçlar 6) — o maçta Al Horford, Kristaps Porzingis, Gui Santos oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~9); dakikası arttı: son 3 maç 17dk (önceki maçlar 6) — o maçta Gui Santos, Al Horford, Kristaps Porzingis oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Moritz Wagner yerine alırsak kazandırdığı: blok, daha az top kaybı; kaybettirdiği: üçlük, top çalma. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 14dk 7.8p 5.5r FG %60 · gelecek hafta 3 maç
 
@@ -83,7 +83,7 @@ _Son maç günü: 2026-11-02_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, STL, BLK, 3PM, FT%, TO · geride REB, AST, FG% · oynanan maç 10–9 · kalan maç 27–26
 - Gelecek hafta (H4, UC): benim ilk 10 36 maç vs UC 37
-- H4 önerilen ilk 10: Kel'el Ware 4, Austin Reaves 3, Grayson Allen 3, Tyler Herro 4, Norman Powell 3, Karl-Anthony Towns 4, Jaxson Hayes 4, Obi Toppin 4, Andrew Wiggins 3, Lauri Markkanen 4 · yedek: Jared McCain 4, Moritz Wagner 2
+- H4 önerilen ilk 10: Austin Reaves 3, Norman Powell 3, Kel'el Ware 4, Andrew Wiggins 3, Lauri Markkanen 4, Tyler Herro 4, Karl-Anthony Towns 4, Grayson Allen 3, Jaxson Hayes 4, Obi Toppin 4 · yedek: Jared McCain 4, Moritz Wagner 2
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, BLK, 3PM, FG%, FT%, TO · geride STL · punt: AST (3%)
 - En yakın alternatif: Moritz Wagner ↔ Andrew Wiggins (PTS -8%, BLK -5%, 3PM -4%, FG% +7%)
 
