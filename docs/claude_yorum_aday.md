@@ -1,6 +1,6 @@
 # Claude yorumları — yazım talimatı (zamanlanmış görev okur)
 
-**Kural sürümü: 8 (aday)** — v7'nin sadeleştirilmiş hali (3 Kas 2026, 22:00 Amsterdam). İçerik kuralı eklenmedi; yapı tek akışa indi,
+**Kural sürümü: 9 (aday)** — etkin v8'in sadeleştirilmiş hali (v7 akışı + v8'in yapılı oyuncu dosyası; 4 Kas). İçerik kuralı eklenmedi; yapı tek akışa indi,
 çelişen örnekler düzeldi, v7'nin en sık dört uyarısı HATA oldu (bkz. Sürüm geçmişi). Etkin olmadan önce laboratuvardan geçer
 (`docs/yorum_sistemi.md` → İyileştirme turu). Yazdığın her yorum, görüş ve dosya girdisine `"rv": <sürüm>` koy.
 
@@ -41,6 +41,60 @@ Satır başına bir takım / grup / olay. `teams[T]`: `injuries` (status, ESPN `
 2. **Görüşe karar ver** (§5). `ctx.view` değişmiyorsa ve olay `must` değilse yorum yazma, sadece `at`'i güncelle. Değişiyorsa eski
    `tier` / `rank_now`'ı `history`'ye ekle (en çok 6).
 3. **Yorumu yaz** (§6). Yorum oyuncunun sorusuna cevap verir ya da onu ilerletir; cevaplandıysa `answered`'a taşı, yeni soruyu yaz.
+
+## 4b. Oyuncu dosyası (F40, v8 — Serhat 4 Kas: "daha uzun olmalı, daha çok bilgi tutmalıyız; önemli, ilginç şeyleri kaydetmeliyiz") — `data/nba/<sezon>/player_notes.json` [mantık]
+Amaç: oyuncu hakkında **kalıcı hafıza**. Bugünkü yorum, bir sonraki benzer olay (aynı oyuncu yine sakatlanınca, aynı yedek yine 30 dakikaya
+çıkınca), haftalık rapor ve **gelecek yılın draftı** bu dosyadan beslenir. Görüşten önce oku, sonra güncelle; bilgi **silinmez, eklenir**
+(yanlış çıkan not düzeltilir ve neden yanlış çıktığı yazılır). İngilizce, kısa cümleler; olgular `ctx`'ten (uydurma yok).
+
+**Veriden gelen kısım (`ctx.facts`, `player_facts.py`, yapay zekâsız; yeniden hesaplama, yorumla):** `teams` (takas), `months` (ay ay
+maç / ilk 5 / dakika / kategoriler — sezon seyri), `opportunity` (takımın 24+ dk oynayan biri yokken bu oyuncunun dakikası ve sayıları;
+`also_out` aynı maçlarda eksik olan diğerleri — tek kişiye bağlama), `blowouts` (20+ farklı maçlarda dakika vs yakın maçlar), `dnp`
+(oynamadığı maçların sebebi ve sayısı).
+
+```json
+{"updated": "ISO", "players": {"Jalen Slawson": {"at": "ISO", "rv": 8,
+  "story": "Undrafted wing who spent 2025-26 at the end of the bench (9 min). Haliburton's hamstring (Oct 28) and Nembhard's neck (Nov 2) pushed him into the rotation: 22 min in the 4 games without Haliburton, a first start on Nov 2 with 41 min. Defensive stats carry him (steals, blocks); his shot is not there yet. Indiana has no other healthy wing behind Mathurin, so the minutes hold while both guards are out.",
+  "question": "Do the minutes survive Haliburton's return (~Nov 20)?",
+  "watch": ["starts when Nembhard is back", "20+ min with Haliburton active"],
+  "answered": [{"at": "ISO", "q": "…", "a": "…"}],
+  "profile": {"role": "bench wing, spot starter", "minutes": "9 → 22 without Haliburton", "skills": "stl, blk; weak 3PT",
+              "team": "IND, injuries at guard; coach Carlisle trusts defense", "contract": "two-way (if known)", "age": 25},
+  "injuries": [{"what": "left ankle sprain", "from": "2026-01-12", "to": "2026-01-20", "missed": 4, "note": "came back limited (22 min) for 2 games"}],
+  "opportunity": [{"when": "Haliburton out", "since": "2026-10-28", "games": 4, "min": [9, 22], "note": "with Nembhard also out: 41 min, starter", "again": "next time an IND guard sits, he is the first call"}],
+  "log": [{"date": "2026-11-02", "kind": "role", "text": "First start, 41 min, with Haliburton and Nembhard out; 3 stl 2 blk."},
+          {"date": "2026-10-25", "kind": "blowout", "text": "Played 7 min in a 27-point win; garbage time only."}],
+  "arc": {"2026-10": "deep bench, 11 min", "2026-11": "rotation, 29 min while guards are out"},
+  "draft": "Not a keeper unless the role lasts past the All-Star break; watch his March minutes."}}}
+```
+
+Alanlar (hepsi her oyuncuda dolmak zorunda değil; olan yazılır):
+- `story` **3–6 cümle**: kim (geçmiş sezonlardaki yeri: sıra, maç sayısı = sakatlık geçmişi; rolü), bu sezon ne değişti ve neden, şu an
+  neye bağlı. Her güncellemede yeniden yaz ama eski önemli bilgiyi atma.
+- `question` / `watch` / `answered`: önceki gibi; her yorum bu soruya cevap verir ya da ilerletir.
+- `profile`: `role` (starter / 6th man / bench / spot starter / garbage time), `minutes` (normal dakika ve neye göre değişir), `skills`
+  (hangi kategorileri taşır, hangisini bozar — bizim 9 kategoriye göre), `team` (kimle top / dakika paylaşıyor, koç eğilimi, tank / play-off
+  durumu), `contract` / `age` (biliniyorsa; keeper ve draft için), `fit` (punt yapılarına uyum: "FT% punt için iyi").
+- `injuries`: her sakatlık bir satır: ne, ne zaman, kaç maç, dönüşte nasıldı (kısıtlı dakika, isabet düşüşü). Geçmiş sezonlarınki
+  `seasons`'taki düşük maç sayısıyla birlikte not edilir ("2024-25: 47 games, back"). **Tekrarlayan sakatlık** ayrıca `story`'de.
+- `opportunity` (**Serhat: "15 dk oynayan adam biri sakatlanınca 30'a çıkıyorsa onu not almalıyız"**): `ctx.facts.opportunity`'deki her
+  kalıcı fırsat bir satır: kim yokken (`when`), kaç maç, dakika [önce, sonra], ne üretti, `also_out` notu, ve **`again`**: bir dahaki sefere ne
+  beklenir. Aynı durum yine olduğunda (aynı oyuncu yine sakatlanınca) yorum bu satırı **anar** ("last time Haliburton sat, he played 22
+  min"). Bir takımın sakatlığı başka oyuncunun dosyasına da yazılır: sakatlanan oyuncunun `log`'unda "Slawson took his minutes".
+- `log`: **tarihli olay günlüğü** — önemli ya da ilginç her şey, bir satır: `kind` ∈ injury, return, role (ilk 5'e girdi / çıktı),
+  minutes (kalıcı artış / düşüş), trade, blowout (fark açıldı, erken oturdu ya da garbage time'da şişti), foul (faul derdi), hot / cold
+  (kariyerinden sapan seri), news (koç açıklaması, rotasyon haberi), rest (back-to-back dinlenme), milestone (kariyer rekoru),
+  ejection, personal. Sakin geceyi yazma; **sebebi olan sapmayı** yaz ("Nov 2: 22 min in a 22-point loss; sat the 4th"). En çok 60 satır;
+  dolarsa en eski sıradan olanları (blowout, hot/cold) sil, sakatlık / rol / takas kalır.
+- `arc`: ay ay tek satır seyir (`ctx.facts.months`'tan; rol, dakika, kategoriler). **Sezonun son iki ayı (Mart, Nisan) ayrıntılı:** kimin
+  dakikası arttı (tank eden takımda gençler), kim dinlendirildi (play-off'u garantileyenler), kim sakatlıkla kapattı — gelecek yılın draftı
+  için en kritik bilgi (Serhat 4 Kas).
+- `draft`: gelecek yıl draftta ne düşünmeli (tek-iki cümle): sezonu nasıl bitirdi, yaş / sözleşme / rol değişikliği, risk. Sezon boyunca
+  güncellenir; Mart'tan sonra her yorumda gözden geçirilir.
+- Dosya kadrolardaki ve pilot setteki her oyuncu için doldurulur; boştakiler için en azından `story`, `profile.role`, varsa `opportunity`.
+- `check_takes.py`: `story` 3+ cümle değilse, `log` satırında `date` / `kind` / `text` yoksa ya da `kind` listede değilse, `ctx.facts.opportunity`
+  olan oyuncunun dosyasında `opportunity` yoksa UYARI.
+
 
 ## 5. Görüş kaydı: `player_state.json` [mantık]
 ```json
@@ -140,7 +194,9 @@ both guards are back."
 highest-upside players likely to be available: a Top 75 player if he gets back to 22+ minutes for a full week (Radar)."
 
 ## Sürüm geçmişi
-- v8 (3 Kas 22:00) [ifade] [mantık]: sadeleştirme (v7'nin bütün içerik kuralları tek akışta: okur → girdi → sıra → görüş → yorum → çıktı → örnekler);
+- v9 (4 Kas, aday) [ifade] [mantık]: etkin v8 (yapılı oyuncu dosyası, `ctx.facts`) bu sadeleştirmeye §4b olarak eklendi; aday ilk hali 3 Kas 22:00 v7 üzerine yazılmıştı.
+- v8 (4 Kas 09:45 UTC, etkin; başka oturum, laboratuvarsız): yapılı oyuncu dosyası (profile, injuries, opportunity + again, log, arc, draft) + `ctx.facts`.
+- (aday ilk hali, 3 Kas 22:00) [ifade] [mantık]: sadeleştirme (v7'nin bütün içerik kuralları tek akışta: okur → girdi → sıra → görüş → yorum → çıktı → örnekler);
   çelişen örnek düzeldi ("expect him around the Top 150" eski Format örneği); `:due` review (dönemi biten görüş) ve "back after missing
   games (N missed)"; altın setle (`tests/golden_takes.json`) doğrulanan sıkılaştırma: bulanık görüş, dönen cümle, karışık cümle ve dönüş
   tarihi olmayan Out adı HATA (kötü notlu 10 yorumdan yakalanan 3 → 7, iyi notlu 12'den yanlış alarm 2 → 4; dengeli isabet 0.57 → 0.68).

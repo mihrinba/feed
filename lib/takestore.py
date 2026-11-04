@@ -79,3 +79,28 @@ def load_experts(source=None):
 
 def append_experts(source, items):
     _append(os.path.join(EXPERTS, source), [dict(x, source=source) for x in items], lambda x: x.get("date"))
+
+
+# 4 Kas (Serhat: "bir hata varsa kaynağını görebilmek için"): yorumun dayandığı girdi ve oyuncu dosyasının o anki hali.
+INPUTS = os.path.join(NBA_SEASON, "inputs")   # bir satır = bir yorumun gördüğü bağlam (events.json'daki ctx + takımın sakatları), id ile
+NOTES = os.path.join(NBA_SEASON, "notes")     # bir satır = bir oyuncu dosyasının bir sürümü (değiştikçe eklenir)
+
+
+def load_inputs():
+    return {x["id"]: x for x in _read(INPUTS)}
+
+
+def append_inputs(items):
+    _append(INPUTS, items, lambda x: x.get("at"))
+
+
+def load_notes():
+    """{player: [version, …]} oldest first."""
+    out = {}
+    for x in _read(NOTES):
+        out.setdefault(x["player"], []).append(x)
+    return out
+
+
+def append_notes(items):
+    _append(NOTES, items, lambda x: x.get("at"))
