@@ -256,7 +256,7 @@ def check_view(pn, v, cx, last_text):
     if tg == "Stash" and re.search(r"~?\s*(Nov|Dec|Jan|Feb|Mar|Apr)\s+\d+", w or ""):
         m_ = re.search(r"(Nov|Dec|Jan|Feb|Mar|Apr)\s+(\d+)", w)
         mo = {"Nov": 11, "Dec": 12, "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}[m_.group(1)]
-        td = dt.date.today()
+        td = dt.date.fromisoformat(v["at"][:10]) if v.get("at") else dt.date.today()   # judged on the day it was written
         yr = td.year + (1 if mo < td.month and mo <= 4 else 0)
         try:
             if (dt.date(yr, mo, int(m_.group(2))) - td).days < 7:
