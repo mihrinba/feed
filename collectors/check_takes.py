@@ -353,6 +353,12 @@ def main():
         src = {}
         for t in takestore.load_takes().values():
             src.setdefault(t["player"], []).append(t)
+        # 4 Kas (Saddiq Bey "Murray"): judge each stored take against what it saw when written (inputs/), not today's events.json
+        for i in takestore.load_inputs().values():
+            if i["id"] not in E and i.get("ctx"):
+                tm = i["ctx"].get("team")
+                E[i["id"]] = {"id": i["id"], "kind": i["id"].split(":")[0], "player": i["player"], "team": tm, "ctx": i["ctx"]}
+                T.setdefault(tm, {"injuries": i.get("team_injuries") or []})
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     err, warn, n, per = [], [], 0, []
     for player, L in src.items():

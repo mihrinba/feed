@@ -231,8 +231,19 @@ def main():
                "lab": load(LAB_RES, {}).get("runs") or [],
                "sources": sources_view(calls, st, by),
                "team_advice": load(os.path.join(ROOT, "reports", "team_advice.json"), {}),
+               "players": players_view(st, owner, ros, takes),
                "runs": (load(RUNS, {}).get("runs") or [])[-120:]}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("yorum dışa aktarım:", len(log), "yorum arşivde ·", n_new, "yeni ·", len(takes), "son", DAYS, "gün")
+
+
+def players_view(st, owner, ros, takes):
+    """Every covered player's current state: view + the full player file (Serhat 4 Kas: "oyuncuların status notları da görünsün")."""
+    notes = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}
+    tk = {}
+    for t in takes:
+        tk.setdefault(t["player"], []).append(t["id"])
+    return {n: {"view": v, "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, [])}
+            for n, v in st.items()}
 
 
 def slim(inp):
