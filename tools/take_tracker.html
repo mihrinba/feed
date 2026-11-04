@@ -120,6 +120,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   <div class="tabs" role="group" aria-label="View">
     <button data-v="over" aria-pressed="true">Overview</button>
     <button data-v="takes" aria-pressed="false">Takes</button>
+    <button data-v="teams" aria-pressed="false">Teams</button>
     <button data-v="src" aria-pressed="false">Sources</button>
     <button data-v="rules" aria-pressed="false">Rules &amp; lab</button>
     <button data-v="cost" aria-pressed="false">Cost</button>
@@ -149,6 +150,12 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     </div>
     <div class="legend"><span><span class="lc style">style</span> writing check</span><span><span class="lc logic">logic</span> logic check</span><span><span class="lc style err">red edge</span> error (blocks the push)</span></div>
     <div class="list" id="list"><div class="empty">Takes appear here after the first sync.</div></div>
+  </section>
+
+  <section id="v-teams" class="list" hidden>
+    <div class="filters"><select id="tsel" aria-label="Team"></select><span class="hist" id="tupd"></span></div>
+    <div id="tadv" class="list"></div>
+    <p class="note2">Built from the takes, no extra AI: each roster player's value for next week (his tier; a Stash still out next week counts as Below 150, a Rental ending before next week drops one tier) is compared with the free agents'. A suggestion needs at least one tier of gain; a Radar only qualifies if its upside is two tiers better ("speculative"). Weekly lock: an add plays from next Monday. Not considered yet: FAAB, adds left this week, positions. Every suggestion is logged and will be graded like the takes (did the add outplay the drop?).</p>
   </section>
 
   <section id="v-src" class="list" hidden>
@@ -352,7 +359,18 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       [...RUNS].reverse().map(r => `<tr><td>${esc(ft(r.at))} ${esc(r.kind || '')}</td><td>${esc((r.model || '').replace('claude-', ''))}</td><td>${r.rv ? 'v' + r.rv : '–'}</td><td>${r.events ?? '–'}</td><td>${r.comments ?? '–'}</td><td>${r.views ?? '–'}</td><td>${r.in_tokens ? Math.round(r.in_tokens / 1000) + 'k' : '–'}</td><td>${r.out_tokens ? Math.round(r.out_tokens / 1000) + 'k' : '–'}</td><td>${r.minutes ?? '–'}</td><td>$${cost(r, 's').toFixed(2)}</td><td>$${cost(r, 'o').toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="11">No runs logged yet.</td></tr>'}</tbody>`;
   }
 
-  function renderAll(){ renderOver(); renderList(); renderSrc(); renderRules(); renderCost(); renderSend(); }
+  function renderTeams(){
+    const A = D.team_advice || {}, T_ = A.teams || {}, names = Object.keys(T_).sort((a, b) => (a === A.my_team ? -1 : b === A.my_team ? 1 : a.localeCompare(b)));
+    const sel = $('#tsel'); if (!sel.options.length) sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+    const t = sel.value || A.my_team || names[0], o = T_[t]; $('#tupd').textContent = A.date ? `for ${fd(A.date)} · from the views of that morning` : '';
+    if (!o) { $('#tadv').innerHTML = '<div class="empty">No team advice yet.</div>'; return; }
+    const vt = r => `${esc(r.tag || 'No tag')}${r.tier ? ' · ' + esc(r.tier) : ''}${r.window ? ' · ' + esc(r.window) : ''}`;
+    $('#tadv').innerHTML = (o.suggestions.length ? o.suggestions.map(s => `<div class="sg"><span class="sev ${s.speculative ? 'mid' : 'high'}">${s.speculative ? 'speculative' : '+' + s.gain + ' tier' + (s.gain > 1 ? 's' : '')}</span>
+      <p><b>Add ${esc(s.add.player)}</b> (${vt(s.add)}${s.add.upside ? ' · upside ' + esc(s.add.upside) : ''}) · <b>drop ${esc(s.drop.player)}</b> (${vt(s.drop)})</p>
+      <p class="a">${esc([s.add.why, s.drop.why].filter(Boolean).join(' · ') || 'Next-week value from the tiers above.')}</p></div>`).join('') : '<div class="empty">No add beats anyone on this roster by a full tier.</div>')
+      + `<div class="box"><table><thead><tr><th>Roster, best to worst for next week</th><th style="text-align:left">View</th><th style="text-align:left">Note</th></tr></thead><tbody>${o.roster.map(r => `<tr><td>${esc(r.player)}</td><td style="text-align:left">${vt(r)}</td><td style="text-align:left">${esc(r.keep ? 'hold (injured, good when back)' : r.why || '')}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function renderAll(){ renderOver(); renderList(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }
 
   async function save(k, patch, el){
     R[k] = {...(R[k] || {}), ...patch, at: new Date().toISOString()};
@@ -375,6 +393,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   document.addEventListener('change', e => { if (e.target.classList.contains('note')) { const art = e.target.closest('.tk'); save(art.dataset.k, {note: e.target.value.trim()}, e.target); renderSend(); } });
   ['#q', '#ftag', '#fown', '#fsort', '#funr', '#frv', '#fst'].forEach(s => $(s).addEventListener('input', () => { shown = 40; renderList(); }));
   ['#sq', '#sdiff'].forEach(s => $(s).addEventListener('input', renderSrc));
+  $('#tsel').addEventListener('input', renderTeams);
   ['#ps-in', '#ps-out', '#po-in', '#po-out'].forEach(s => $(s).addEventListener('input', renderCost));
 
   const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.w || r.l || r.score || r.note || (r.flags || []).length)).length;
