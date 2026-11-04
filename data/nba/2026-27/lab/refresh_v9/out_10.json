@@ -1,0 +1,1462 @@
+{
+ "rules": 9,
+ "at": "2026-11-04T21:16:31Z",
+ "players": {
+  "Darryn Peterson": {
+   "text": "Expect a Top 120 player now and a Top 80 player for the rest of the season. He starts every night at 30 minutes with a heavy shot load, and FG at 36% is what holds his rank back. A rookie's shooting usually climbs through the year, and his free throws, threes and steals already carry value.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 107,
+    "changes": "FG climbing toward a normal level",
+    "proj": {
+     "w": {
+      "season": 0.7,
+      "l14": 0.3,
+      "l7": 0,
+      "prev": 0
+     },
+     "min": 30,
+     "why": "Rookie with no history, starter at 30 minutes: lean on this season",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Rookie with no earlier pro seasons in the data. He has started all seven games at 30 minutes with a heavy shot load (usage 18 per 36 minutes). FG is 36% and FT% is 89%, with threes 1.7, steals 1.3 and blocks 0.7. A head injury and nose problem took him to the locker room in the first quarter on Oct 28, but he returned in the second quarter and played 26 minutes. Utah has lost six of seven games.",
+    "question": "Does his shooting rise to a normal level?",
+    "watch": [
+     "FG above 40% over the next 5 games",
+     "30 minutes holds"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG above 40%",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes stay at 30+",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting guard, rookie",
+     "minutes": "30 on average, 26 to 36",
+     "skills": "threes, steals, blocks, FT%; poor FG%",
+     "team": "UTA, starts with George; Utah lost 6 of 7 games",
+     "fit": "threes, steals and FT% help; FG% hurts until the shot settles"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "news",
+      "text": "33 min, 3 steals and 3 blocks in a 22-point loss at SAS."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "minutes",
+      "text": "36 min in a 22-point loss to POR, his season high."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "injury",
+      "text": "Went to the locker room in the first quarter with a head injury; back in the second, 26 min."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 29.8 min, 13.3 points, 1.7 threes, FG 36%",
+     "2026-11": "1 start, 33 min, 3 steals, 3 blocks"
+    },
+    "draft": "Top 120 as a rookie with a heavy role; check his March minutes and whether Utah shuts him down. Rookie FG at 36% is the main risk to the price.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "head injury (nose)",
+      "from": "2026-10-28",
+      "to": "2026-10-28",
+      "missed": 0,
+      "note": "left in the first quarter, returned for the second; 26 min"
+     }
+    ]
+   }
+  },
+  "Jaren Jackson Jr.": {
+   "text": "Out until about Dec 14 with a torn MCL (ESPN, 6 to 8 weeks); a Top 50 player when healthy and a Top 80 player for the rest of the season after the missed games. He played 48 games last season and 74 the year before, so this injury comes on top of a thin health record. Expect a minutes limit in his first games back.",
+   "view": {
+    "tag": null,
+    "tier": null,
+    "role": "out",
+    "window": "out until ~Dec 14",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 161,
+    "changes": "torn MCL, back ~Dec 14",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "l14": 0,
+      "l7": 0,
+      "prev": 0.7
+     },
+     "min": 24,
+     "why": "Returning from a torn MCL: prior seasons count, first-week minutes limited",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "return": "2026-12-14"
+   },
+   "note": {
+    "story": "Ranked 49th last season in 48 games, 37th in 2024-25 (74 games), 52nd in 2023-24 and 14th in 2022-23. This year he played four games at 26 minutes, with 16 points and 3.0 turnovers, before leaving the MEM game on Oct 26 with a right knee injury. The MCL tear means 6 to 8 weeks (ESPN, about Dec 14). He missed 34 games last season, so durability is part of his price. When back he may come in on a minutes limit.",
+    "question": "How soon after the return does he get back to 30 minutes?",
+    "watch": [
+     "recovery news in early December",
+     "minutes in his first games back"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "back on court by Dec 21",
+      "metric": "gp",
+      "op": ">=",
+      "value": 1,
+      "games": 1,
+      "since": "2026-11-05",
+      "expires": "2026-12-21"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting big (when healthy)",
+     "minutes": "26 in four games this year, 30 last season",
+     "skills": "points, blocks, threes; turnovers hurt",
+     "team": "UTA, losing; Bailey and Bamba took his minutes; Nurkic (foot) out to ~Nov 13 per ESPN",
+     "contract": ""
+    },
+    "log": [
+     {
+      "date": "2026-11-04",
+      "kind": "news",
+      "text": "Utah's other bigs: Nurkic (foot) out to about Nov 13 and Bamba day-to-day; minutes at center go to them while Jackson is out."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "injury",
+      "text": "Left the MEM game after 10 min with a right knee injury; later diagnosed with a torn MCL, out 6 to 8 weeks per ESPN."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 26.0 min, 16.2 points, 1.2 blocks, 3.0 turnovers"
+    },
+    "draft": "A Top 50 player when healthy but only 48 and 74 games in the last two seasons, and a torn MCL this year; price him on games played, not per-game rank.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "torn MCL, right knee",
+      "from": "2026-10-26",
+      "to": "2026-12-14",
+      "missed": 3,
+      "note": "6 to 8 weeks per Shams Charania of ESPN; ESPN return ~Dec 14"
+     },
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 34,
+      "note": "48 games played, reason not in data"
+     },
+     {
+      "what": "games missed in 2024-25",
+      "from": "2024-25",
+      "to": "2024-25",
+      "missed": 8,
+      "note": "74 games"
+     }
+    ]
+   }
+  },
+  "Keyonte George": {
+   "text": "A Top 160 player now and a Top 120 player for the rest of the season. He ranked 38th last season at 33 minutes; this year his steals and free throws are down and turnovers are up, which costs him a tier. Free throws should move back toward his 85% career mark, and the 22-minute night on Nov 2 was a blowout, not a role change.",
+   "view": {
+    "tag": null,
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 167,
+    "changes": "free throws and steals recovering",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.2,
+      "l7": 0,
+      "prev": 0.3
+     },
+     "min": 31,
+     "why": "Role unchanged: blend this season with last season's rates",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 243rd in 2023-24, 187th in 2024-25 and 38th last season in 54 games at 33 minutes. This year he starts and plays 31 minutes with the same shot load, and his steals fell to 0.6 from 1.1 and FT% to 80% from 89%. Turnovers are 3.9 against 3.1 last season. FG is 44% against a 41% career mark. He played 22 minutes in a 22-point loss on Nov 2 with no fouls, so the blowout cut explains the low game.",
+    "question": "Was last season's jump real, or a one-year peak?",
+    "watch": [
+     "free throws back above 85%",
+     "steals above 1 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FT% back above 85%",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.85,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "steals at 1 a game",
+      "metric": "stl",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting point guard",
+     "minutes": "31 on average; 22 in a 22-point loss",
+     "skills": "points, assists, threes; heavy turnovers, low steals and blocks",
+     "team": "UTA, Peterson shares the backcourt; Utah loses most games"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "22 min in a 22-point loss at SAS, 0 fouls; sat early with the game decided."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "37 min at SAS, his season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 32.2 min, 21.7 points, 6.3 assists, 4.0 turnovers",
+     "2026-11": "1 start, 22 min, FG 25%"
+    },
+    "draft": "Last season's 38th is the high-water mark; the three years before ranged from 187th to 243rd. This year he is Top 160 now with free throws and steals down.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 28,
+      "note": "54 games played, reason not in data"
+     }
+    ]
+   }
+  },
+  "Isaiah Collier": {
+   "text": "Outside the Top 160 now and for the rest of the season. He plays 18 minutes behind George and Peterson, shoots 58% from the line and has no threes. Utah is declining his 2027-28 option, so there is no sign the role grows.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 390,
+    "changes": "stuck behind George and Peterson",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.2
+     },
+     "min": 18,
+     "why": "Backup guard with stable minutes: season and last year",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 292nd in 2024-25 (71 games) and 232nd last season in 59 games at 26 minutes. This year he plays 18 minutes off the bench and ranks 390th now, with the adjusted view near 298. He gives assists (5.1), but his FT% is 58%, FG is 41%, and he has no threes. Utah will decline his 2027-28 team option. His minutes went from 15.7 without Bamba to 19.2 with him, a small split.",
+    "question": "Is there any chance of more minutes?",
+    "watch": [
+     "minutes above 25 for a week"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 25+",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "backup point guard",
+     "minutes": "18, range 12-24",
+     "skills": "assists, rebounds; FT% weak, no threes or blocks",
+     "team": "UTA, behind George and Peterson",
+     "contract": "2027-28 team option to be declined"
+    },
+    "log": [
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "24 min at SAS, a season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 18.7 min, 5.7 assists, FG 37%",
+     "2026-11": "1 game, 12 min"
+    },
+    "draft": "A 160+ backup on a team that is declining his option; skip unless a guard injury opens minutes.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 23,
+      "note": "59 games played, reason not in data"
+     }
+    ]
+   }
+  },
+  "Brice Sensabaugh": {
+   "text": "Outside the Top 160 now and for the rest of the season: his minutes fell from 23.5 last season to 15, and steals and blocks are near zero. Top 160 is the realistic ceiling if Utah's wings miss time, which is unlikely. Jackson Jr. is out until about Dec 14, and that raised his minutes only from 14 to 17.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 160",
+    "upside_p": "low",
+    "upside_if": "Utah's wings miss time",
+    "rank_now": 218,
+    "changes": "a Utah wing getting hurt",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 15,
+     "why": "Bench scorer, role stable at 15 minutes",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 259th in 2023-24 (32 games), 220th in 2024-25 and 231st last season in 75 games at 23.5 minutes. This year he is down to 15 minutes in a bench scorer's role, with usage near 21 per 36 minutes that matches last year. Threes (1.9) are a little above what his history predicts, steals and blocks are near zero. With Jackson Jr. out, his minutes went from 14 to 17 in three games, a small gain. FG is 43% against a 46% career mark.",
+    "question": "Is there any path to 22+ minutes?",
+    "watch": [
+     "22+ minutes for a week",
+     "threes above 2 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 20+",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 2 a game",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench scorer",
+     "minutes": "15 on average; 17 without Jackson Jr., 14 with",
+     "skills": "threes, FT%; no steals or blocks",
+     "team": "UTA, behind Bailey and Peterson on the wings; Jackson Jr. out to ~Dec 14 per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "19 min in a 22-point loss to POR, a season high."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "Only 9 min at MEM, his season low."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 15.5 min, 2.0 threes, FG 49%",
+     "2026-11": "1 game, 14 min, FG 20%"
+    },
+    "draft": "Lost a third of his minutes from last season; only a Utah wing trade or injury makes him relevant.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2023-24",
+      "from": "2023-24",
+      "to": "2023-24",
+      "missed": 50,
+      "note": "32 games played, reason not in data"
+     }
+    ]
+   }
+  },
+  "AJ Dybantsa": {
+   "text": "A Top 80 player now and for the rest of the season, with Top 50 possible if he keeps playing 33 minutes as the lead scorer. His ankle restriction ended on Nov 2, and Washington has few wings behind him with Champagnie (out to about Feb 25), Beekman (about Dec 3) and Watkins (ACL, about Apr 2) all out. Three games is a small sample, so the chance of Top 50 is middling.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": "Top 50",
+    "upside_p": "mid",
+    "upside_if": "plays 33+ minutes every night",
+    "rank_now": 62,
+    "changes": "minutes staying above 32",
+    "proj": {
+     "w": {
+      "season": 0.6,
+      "l14": 0.2,
+      "l7": 0.2,
+      "prev": 0
+     },
+     "min": 32,
+     "why": "Rookie, three games, restriction over: weight what he has done since debut",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Rookie with three NBA games, all as a starter, and no earlier seasons in the data. He was on a minutes restriction for his ankle in the first two games (Oct 28 and Oct 30), then played 33 minutes on Nov 2 with 21 points and 3 steals. His 19 points a game come on 50% FG and 93% FT, but blocks are zero so far. With Sarr (knee) day-to-day for Nov 4 per ESPN and several Wizards out, his minutes are the thing to watch.",
+    "question": "Does the ankle stay quiet now that the restriction is over?",
+    "watch": [
+     "33 minutes without restriction",
+     "assists above 2 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 32+",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "assists at 2 a game",
+      "metric": "ast",
+      "op": ">=",
+      "value": 2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting wing, rookie",
+     "minutes": "30 on average; 27, 30, 33 in his first three games",
+     "skills": "points, FT%, steals; no blocks so far; few threes",
+     "team": "WAS, starts next to Young; Champagnie, Beekman and Watkins are out long term per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-10-24",
+      "kind": "injury",
+      "text": "Left ankle sprain kept him out of the first games; on-court work resumed Oct 27, debut Oct 28."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "33 min at ORL with 21 points and 3 steals, his season high."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "news",
+      "text": "First game in the data, a start at CLE: 27 min under an ankle minutes restriction."
+     }
+    ],
+    "arc": {
+     "2026-10": "2 starts, 28.5 min, 18.0 points, FG 57%",
+     "2026-11": "1 start, 33 min, 21 points, 3 steals"
+    },
+    "draft": "Rookie with a Top 80 start; the ankle and how Washington uses him in March decide his second-year price.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "left ankle sprain",
+      "from": "2026-10-21",
+      "to": "2026-10-28",
+      "missed": 4,
+      "note": "ruled out vs CHI (Oct 24) and CHA (Oct 26); debut Oct 28 on a minutes restriction, restriction over by Nov 2"
+     }
+    ]
+   }
+  },
+  "Justin Champagnie": {
+   "text": "Out until about Feb 25 with a foot injury that is expected to last several months. Only the end of the season is left when he returns, so he is outside the Top 160 for the rest of the season. Before the injury he was an 18-minute bench big, and his hot 60% FG start was not a role change.",
+   "view": {
+    "tag": null,
+    "tier": null,
+    "role": "out",
+    "window": "out until ~Feb 25",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 100,
+    "changes": "foot injury, back ~Feb 25",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0,
+      "l7": 0,
+      "prev": 0.6
+     },
+     "min": 14,
+     "why": "Returns late in the season on limited minutes: prior seasons and early rates",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "return": "2027-02-25"
+   },
+   "note": {
+    "at": "2026-11-04T21:16:31Z",
+    "rv": 9,
+    "story": "Ranked 143rd in 2024-25 and 149th last season as a bench big. He is out with a foot injury expected to last several months (ESPN return ~Feb 25), so little of this season is left when he is back. Through 4 games he ranked 100th, driven by 60% FG, with adjusted rank near 115.",
+    "question": "Does he come back to a rotation spot at all?",
+    "watch": [
+     "return date before Feb 25"
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench big (before the injury)",
+     "minutes": "18.5 before the injury",
+     "skills": "reb, limited scoring",
+     "team": "WAS"
+    },
+    "injuries": [
+     {
+      "what": "foot injury",
+      "from": "2026-10-26",
+      "to": "~2027-02-25",
+      "missed": "ongoing",
+      "note": "expected to miss several months"
+     }
+    ],
+    "arc": {
+     "2026-10": "4g (0 starts), 18.5 min, 7.2 pts, 60% FG"
+    },
+    "draft": "Not relevant before late February; last season's 149th-place finish was the ceiling even when healthy.",
+    "log": [
+     {
+      "date": "2026-10-28",
+      "kind": "injury",
+      "text": "Foot injury reported as several months (Athletic), out vs CLE."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "injury",
+      "text": "Left the CHA game in the first quarter after 4 minutes with an apparent ankle injury."
+     }
+    ]
+   }
+  },
+  "Bilal Coulibaly": {
+   "text": "A Top 160 player now and for the rest of the season. His 54% FG is far above his 43% career mark and he takes far fewer shots than last year, so the 120th rank overstates him, and steals and blocks keep him in the Top 160. He has come off the bench in his last three games, and Sarr's return (knee, ESPN ~Nov 4) could cap his minutes; Top 120 needs him back in the starting five, which looks unlikely.",
+   "view": {
+    "tag": null,
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "Top 160",
+    "upside": "Top 120",
+    "upside_p": "low",
+    "upside_if": "returns to the starting five",
+    "rank_now": 120,
+    "changes": "Sarr returning and FG cooling",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.1,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 26,
+     "why": "FG hot with lower usage than before: lean on career rates",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "at": "2026-11-04T21:16:31Z",
+    "rv": 9,
+    "story": "Ranked 135th last season and 155th the year before. He shoots 54% against a 43% career mark with usage far below last year, so the 120th rank overstates him. He started four of the first seven games, then came off the bench in the next three, and is questionable Nov 4 with an illness. Sarr (knee) returning could cap his minutes.",
+    "question": "Is this a one-week rise with a hot shot?",
+    "watch": [
+     "minutes below 25 once Sarr is back"
+    ],
+    "answered": [],
+    "profile": {
+     "role": "wing, recently bumped to the bench",
+     "minutes": "27.3, trending down",
+     "skills": "stl/blk, FG currently hot",
+     "team": "WAS",
+     "fit": "steals and blocks; low usage"
+    },
+    "arc": {
+     "2026-10": "6g (4 starts), 26.3 min, 8.3 pts, 53% FG",
+     "2026-11": "1g (0 starts), 33.0 min, 7.0 pts, 60% FG"
+    },
+    "draft": "Not a keeper right now; both the minutes and the shooting point down once Sarr returns.",
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes below 25 once Sarr is back",
+      "metric": "min",
+      "op": "<=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "starts again",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "injuries": [
+     {
+      "what": "illness",
+      "from": "2026-11-04",
+      "to": "2026-11-04",
+      "missed": 0,
+      "note": "questionable vs ATL"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-28",
+      "kind": "role",
+      "text": "Did not start vs CLE; bench for three games in a row, 33 min on Nov 2."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "news",
+      "text": "Questionable for the ATL game with an illness."
+     }
+    ]
+   }
+  },
+  "Anthony Davis": {
+   "text": "Expect a Top 25 player now and for the rest of the season. His blocks and FG are below his history and should rise, so the 27th rank understates him. The health record keeps him from a higher tier: he played 20 games last season and 51 the year before.",
+   "view": {
+    "tag": null,
+    "tier": "Top 25",
+    "role": "own",
+    "window": "",
+    "ros": "Top 25",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 27,
+    "changes": "any missed game",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 33,
+     "why": "Role stable; blocks and FG below history so prior seasons count",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 5th in 2022-23 (56 games), 4th in 2023-24 (76), 4th in 2024-25 (51) and 22nd last season in 20 games. He has played all seven games this year at 34 minutes with 9 rebounds and 1.6 steals. FG is 48% against a 54% career mark and blocks are 0.9, below last year's 1.6, so both can improve. Free throws (82%) are above his 79% career level. He had 27 points, 9 rebounds and 4 steals on Nov 2, but also 5 turnovers.",
+    "question": "Can he stay healthy for 65 games?",
+    "watch": [
+     "blocks above 1.2 a game",
+     "no missed games before December"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "blocks at 1.2 a game",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "plays all of next 5",
+      "metric": "gp",
+      "op": ">=",
+      "value": 5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "star big, starter",
+     "minutes": "34 on average, 31 to 36",
+     "skills": "points, rebounds, steals, blocks, FT%; turnovers 2.3",
+     "team": "WAS, first option with Young; Washington has several players out per ESPN",
+     "fit": "anchors a bigs build; injury risk is the cost"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "27 points, 9 rebounds, 4 steals and 5 turnovers at ORL in a 9-point win."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "36 min at CHA, his season high, in a 7-point loss."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 33.5 min, 22.3 points, 9.2 rebounds, FG 44%",
+     "2026-11": "1 game, 34 min, 27 points, FG 71%"
+    },
+    "draft": "Elite when on the court (5th, 4th and 4th in 2022-25) but 20 games last season; price him with a 55-game expectation.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 62,
+      "note": "20 games played, ranked 22nd in them; reason not in data"
+     },
+     {
+      "what": "games missed in 2024-25",
+      "from": "2024-25",
+      "to": "2024-25",
+      "missed": 31,
+      "note": "51 games, ranked 4th"
+     },
+     {
+      "what": "games missed in 2022-23",
+      "from": "2022-23",
+      "to": "2022-23",
+      "missed": 26,
+      "note": "56 games, ranked 5th"
+     }
+    ]
+   }
+  },
+  "Trae Young": {
+   "text": "A Top 50 player now and for the rest of the season. His FG is cold at 39% against a 42% career mark, but he still gets 10 assists in 36 minutes, so this is a slow start, not a role change. The shot should recover; the 15 games he played last season keep the rest-of-season view at Top 50.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 59,
+    "changes": "FG recovering above 42%",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 35,
+     "why": "Role unchanged, FG cold: blend this season with prior years",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 40th in 2022-23, 38th in 2023-24 and 45th in 2024-25, then 123rd last season in 15 games (25.6 minutes). This year he plays 36 minutes with 10 assists and 1.9 threes. FG is 39% against a 42% career mark and the expected 42%, so the dip looks like bad luck. Turnovers (2.9) and low blocks are the drag. He has started all seven games with no injury listed.",
+    "question": "Is the low shooting just a slow start?",
+    "watch": [
+     "FG above 42% over the next 5 games",
+     "no new injury"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG above 42%",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.42,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "plays all of next 5",
+      "metric": "gp",
+      "op": ">=",
+      "value": 5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "star guard, starter",
+     "minutes": "36 on average, 34 to 38",
+     "skills": "assists, threes, FT%; turnovers hurt, no blocks",
+     "team": "WAS, first option; Washington has several injuries per ESPN",
+     "fit": "anchor for an assists build; FG% hurts"
+    },
+    "log": [
+     {
+      "date": "2026-10-30",
+      "kind": "minutes",
+      "text": "38 min vs CHA in a 16-point win; no early cut."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "38 min at CHA in a 7-point loss, his season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 36.5 min, 20.7 points, 10.2 assists, FG 39%",
+     "2026-11": "1 start, 34 min, 9 assists, FG 42%"
+    },
+    "draft": "Top 50 each year when healthy (40th, 38th, 45th); 15 games last season is the risk.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 67,
+      "note": "15 games played, 123rd in them; reason not in data"
+     },
+     {
+      "what": "games missed in 2023-24",
+      "from": "2023-24",
+      "to": "2023-24",
+      "missed": 28,
+      "note": "54 games"
+     }
+    ]
+   }
+  },
+  "Kyshawn George": {
+   "text": "A Top 120 player now and for the rest of the season. His 48% FG is well above his 41% career mark and will fade, while the starting role and 32 minutes next to Young are real. He ranked 111th last season, and turnovers at 3.1 are the drag.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 95,
+    "changes": "FG cooling and turnovers",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 33,
+     "why": "Hot FG over a career mark, role stable: lean on season and last year",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 197th in 2024-25 (68 games) and 111th last season in 48 games at 29 minutes. This year he starts all seven games and plays 32 minutes, with 4.6 assists and 1.3 blocks. FG is 48% against a 41% career mark and 42% expected, so some of it will fade. Turnovers are 3.1 against 2.6 last season. Washington exercised his fourth-year team option, so the team is committed.",
+    "question": "Does the shooting hold up past this hot start?",
+    "watch": [
+     "FG above 44% over the next 5 games",
+     "turnovers at 3 or fewer"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG above 44%",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.44,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "turnovers at 3 or fewer",
+      "metric": "tov",
+      "op": "<=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting wing",
+     "minutes": "32 on average; 36-38 in the longest games",
+     "skills": "assists, blocks, threes; turnovers, low steals",
+     "team": "WAS, plays with Young; Champagnie out to ~Feb 25 per ESPN",
+     "contract": "fourth-year team option exercised (Nov 1)"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "37 min at ORL, 22 points and 4 threes."
+     },
+     {
+      "date": "2026-11-01",
+      "kind": "news",
+      "text": "Wizards exercised his fourth-year team option."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "38 min at CLE, a season high, in a 10-point loss."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 31.7 min, 4.5 assists, 1.3 threes, FG 46%",
+     "2026-11": "1 start, 37 min, 22 points, 4 threes"
+    },
+    "draft": "Improving each year (197th, 111th, now Top 125); the contract is safe, check FG in March.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 34,
+      "note": "48 games played, reason not in data"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Justin Champagnie out",
+      "since": "2026-10-21",
+      "games": 3,
+      "min": [
+       30.0,
+       35.7
+      ],
+      "note": "overlaps with Gill, Beekman and Sarr absences, so not a clean split",
+      "again": "expect 35+ minutes when the Wizards are short on wings"
+     }
+    ]
+   }
+  },
+  "Alex Sarr": {
+   "text": "A Top 120 player now and for the rest of the season. He ranked 49th last season in 48 games, and this year his blocks are below what his history predicts while his FG runs hot, so the two partly cancel. The knee is day-to-day for Nov 4, so a missed game or two is possible.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 128,
+    "changes": "knee day-to-day, FG cooling",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 26,
+     "why": "Knee day-to-day: blend this season with last season's rates",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 159th in 2024-25 (67 games) and 49th last season in 48 games at 27 minutes. This year he started all six games he played at 25.5 minutes, and he sat out Nov 2 with a knee issue. His FG (52%) is above the 43% career mark and his expected 45%, while blocks (1.0) and threes are below what his history predicts. That mix puts the real level in the Top 120. The knee is day-to-day (ESPN), and with Washington missing several players his minutes matter.",
+    "question": "Is last season's jump real once his shooting cools?",
+    "watch": [
+     "minutes at 28+",
+     "FG still above 47%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 28+",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FG above 47%",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.47,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starting big",
+     "minutes": "25.5 on average, 23 to 29",
+     "skills": "blocks, steals, rebounds, FG%; low threes; FT% 73%",
+     "team": "WAS, front court with Davis; Champagnie, Vukcevic, Beekman and Watkins out per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-11-04",
+      "kind": "news",
+      "text": "Questionable vs ATL with the knee; Wizards exercised his fourth-year team option on Nov 1."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "injury",
+      "text": "Sat out the ORL game with a knee issue."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "minutes",
+      "text": "29 min vs CHA, his season high, in a 16-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 25.5 min, 9.3 points, 1.0 blocks, FG 52%"
+    },
+    "draft": "Ranked 49th last season and 159th before; his 2027 price depends on knee health and the real FG level.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "knee",
+      "from": "2026-11-02",
+      "to": "2026-11-04",
+      "missed": 1,
+      "note": "out Nov 2 at ORL; questionable for Nov 4 per ESPN (day-to-day)"
+     },
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 34,
+      "note": "48 games played, reason not in data"
+     }
+    ]
+   }
+  },
+  "Bub Carrington": {
+   "text": "Outside the Top 160 now and for the rest of the season. He plays 20 minutes off the bench with very low usage and little beyond threes, and the team option Washington exercised did not change his role. Top 160 is possible if Young or George misses time, which is unlikely.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 160",
+    "upside_p": "low",
+    "upside_if": "a Wizards guard misses time",
+    "rank_now": 213,
+    "changes": "a bigger guard role",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.2
+     },
+     "min": 20,
+     "why": "Backup guard, minutes stable at about 20",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 202nd in 2024-25 (82 games, 30 minutes) and 289th last season (82 games, 28 minutes), so he has not missed games. This year he plays 20 minutes off the bench with low usage and 1.7 threes. FG is in line with his career mark, so there is nothing to wait for on shooting. He played 28 minutes at CHA on Oct 26 but 11 minutes at TOR on Oct 23. He plays 21 minutes in the six games Gill and Beekman missed against 11 in the one game they played, and ESPN has Beekman out until about Dec 3.",
+    "question": "Is there any role growth ahead?",
+    "watch": [
+     "minutes above 26 for a week",
+     "threes at 2 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 26+",
+      "metric": "min",
+      "op": ">=",
+      "value": 26,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 2 a game",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "backup guard",
+     "minutes": "20 on average; 11 to 28",
+     "skills": "threes; low everything else",
+     "team": "WAS, behind Young and Kyshawn George; Beekman out to ~Dec 3 per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-11-01",
+      "kind": "news",
+      "text": "Wizards exercised his fourth-year team option."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "28 min at CHA, his season high."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "Only 11 min at TOR, his season low."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 19.8 min, 1.8 threes, FG 39%",
+     "2026-11": "1 game, 19 min, 4 assists"
+    },
+    "draft": "Two straight seasons with no games missed but no production; a 160+ backup.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "none on record",
+      "from": "2026-10-21",
+      "to": "2026-11-02",
+      "missed": 0,
+      "note": "82 games in each of the last two seasons"
+     }
+    ]
+   }
+  },
+  "Deandre Ayton": {
+   "text": "Outside the Top 160 now and for the rest of the season. He ranked 92nd last season at 27 minutes, but now plays 16 behind Sarr and Davis, with 50% free throws and no threes, steals or blocks. Top 160 is possible if Sarr misses time, since he played 24 minutes in the one game Sarr sat; Sarr is questionable again for Nov 4.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 160",
+    "upside_p": "mid",
+    "upside_if": "Sarr misses time",
+    "rank_now": 251,
+    "changes": "Sarr missing games",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.1,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 17,
+     "why": "Bench big, minutes jump only when Sarr sits: season plus last year's rates",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Ranked 37th in 2023-24, 83rd in 2024-25 and 105th last season in 72 games at 27 minutes. This year he plays 16 minutes off the bench with lower usage than last season. FG is 67% and FT% is 50% against a 73% career mark, so his stats are lopsided. With Sarr available he plays 14 minutes in 6 games, and 24 in the one game Sarr missed. His trend has been down for three years.",
+    "question": "Does he get back to 25+ minutes?",
+    "watch": [
+     "24+ minutes when Sarr sits",
+     "shot attempts above 7 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 22+",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "plays in next 3",
+      "metric": "gp",
+      "op": ">=",
+      "value": 3,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "backup big, spot starter",
+     "minutes": "16 on average; 24 when Sarr is out, 14 when he plays",
+     "skills": "rebounds and FG%; poor FT%, no threes, steals or blocks",
+     "team": "WAS, behind Sarr and Davis; Vukcevic (hip) out to ~Nov 9 per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-11-04",
+      "kind": "news",
+      "text": "Sarr questionable again for Nov 4; Ayton is the first call at center if he sits."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "Started at ORL with Sarr out: 24 min, 4 points, 6 rebounds."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 14.3 min, FG 70%, FT 50%",
+     "2026-11": "1 start, 24 min, 4 points"
+    },
+    "draft": "Three seasons of decline from 37th to 105th; a role shrink, not an injury.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "none on record",
+      "from": "2026-10-21",
+      "to": "2026-11-02",
+      "missed": 0,
+      "note": "72 games last season, 40 in 2024-25 (reason not in data)"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Sarr out",
+      "since": "2026-11-02",
+      "games": 1,
+      "min": [
+       14.3,
+       24.0
+      ],
+      "note": "started Nov 2; 4 points, 6 rebounds in 24 min",
+      "again": "next time Sarr sits expect 22+ minutes, but low scoring; useful for rebounds and FG% only"
+     }
+    ]
+   }
+  },
+  "Tre Johnson": {
+   "text": "Outside the Top 160 now and for the rest of the season. He is a second-year bench guard at 21 minutes who gives threes and free throws and little else, and his minutes are not higher with Beekman out (back about Dec 3). Top 160 is possible if a Wizards guard misses time, which is unlikely.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 160",
+    "upside_p": "low",
+    "upside_if": "a Wizards guard misses time",
+    "rank_now": 264,
+    "changes": "a bigger guard role",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.2
+     },
+     "min": 21,
+     "why": "Bench guard, minutes steady at about 21",
+     "at": "2026-11-04T21:16:31Z"
+    },
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z"
+   },
+   "note": {
+    "story": "Second-year guard who played 60 games last season at 24 minutes and ranked 286th. This year he plays 21 minutes off the bench and has had one coach's decision DNP (Oct 28). Threes (1.2 a game), a 43% FG and a 100% FT are all he gives. His minutes ran from 13 to 26. Beekman (out until about Dec 3 per ESPN) and Gill (day-to-day) are missing, but his minutes are not higher with them out.",
+    "question": "Is there a path to a starting role?",
+    "watch": [
+     "25+ minutes for a week",
+     "threes at 2 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 25+",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 2 a game",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench guard",
+     "minutes": "21 on average, 13 to 26",
+     "skills": "threes, FT%; little else",
+     "team": "WAS, behind Young and Kyshawn George; Beekman out to ~Dec 3 per ESPN"
+    },
+    "log": [
+     {
+      "date": "2026-11-01",
+      "kind": "news",
+      "text": "Wizards exercised his third-year team option."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "13 min in a 16-point win over CHA, his season low."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "news",
+      "text": "Coach's decision DNP at CLE."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 20.8 min, 1.4 threes, FG 44%",
+     "2026-11": "1 game, 22 min, 4 points"
+    },
+    "draft": "Second-year bench guard ranked 286th last season; revisit only if the Wizards trade or lose a guard.",
+    "rv": 9,
+    "at": "2026-11-04T21:16:31Z",
+    "injuries": [
+     {
+      "what": "right Achilles soreness",
+      "from": "2026-10-28",
+      "to": "2026-10-28",
+      "missed": 1,
+      "note": "ruled out vs CLE (listed as coach's decision DNP in the box score); available vs CHA Oct 30"
+     },
+     {
+      "what": "games missed in 2025-26",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 22,
+      "note": "60 games played, reason not in data"
+     }
+    ]
+   }
+  }
+ }
+}

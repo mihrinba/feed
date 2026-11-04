@@ -1,0 +1,2655 @@
+{
+ "rules": 9,
+ "at": "2026-11-04T21:18:49Z",
+ "players": {
+  "Jalen Suggs": {
+   "text": "A Top 50 player now, with a short absence: ESPN lists Nov 10 for the right knee bone bruise, and the team re-evaluates him around then. Top 80 for the rest of the season, because of the games missed and 57 games played last season. The cold start (36% from the field, 0.3 threes) is bad luck, not a role change, and steals and assists held up. Orlando's other injuries (Banchero ESPN ~Nov 22, Isaac ESPN ~Nov 10, Penda ESPN ~Nov 18) keep his load high when he returns.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "back ~Nov 10",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 172,
+    "changes": "knee re-evaluation ~Nov 10; three-point shot",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.5,
+      "l14": 0.2
+     },
+     "min": 28,
+     "why": "Back from a knee bruise ~Nov 10: lean on last season and the three starts, with limited minutes at first",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Ranked 150th in 2022-23, 102nd in 2023-24, 79th in 2024-25 (35 games) and 50th last season in 57 games. This year he started 3 games at 33 minutes with a cold shot (36% from the field, 0.3 threes) before a right knee bone bruise on Oct 25. ESPN lists Nov 10 and the team re-evaluates him in two weeks. His steals (2.0) and assists held up. Orlando also has Banchero (ESPN ~Nov 22), Isaac (ESPN ~Nov 10) and Penda (ESPN ~Nov 18) out, so the load is there when he returns.",
+    "question": "Does the bruise clear on schedule, and does the three-point shot return?",
+    "watch": [
+     "return on or near Nov 10",
+     "threes back to 1.5 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays a game by Nov 12",
+      "metric": "gp",
+      "op": ">=",
+      "value": 1,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-14"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 1.5 or more over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 1.5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-12-01"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter (out)",
+     "minutes": "33 before the injury",
+     "skills": "stl, ast, FT%; weak 3PM now",
+     "team": "ORL guard; out with Banchero, Isaac and Penda"
+    },
+    "injuries": [
+     {
+      "what": "mild bone bruise, right knee",
+      "from": "2026-10-25",
+      "to": "2026-11-10 (ESPN re-evaluation)",
+      "missed": 5,
+      "note": "did not return to the Knicks game; re-evaluated in two weeks"
+     },
+     {
+      "what": "availability",
+      "from": "2024-10-01",
+      "to": "2026-04-30",
+      "missed": 47,
+      "note": "57 games last season, 35 in 2024-25"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-25",
+      "kind": "injury",
+      "text": "Left the Knicks game after 34 minutes with a right knee problem; diagnosed as a mild bone bruise."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "34 minutes in a 22-point loss to Minnesota with 0 fouls."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 33.3 min, 8.0 pts, 2.0 stl, 3 games then injured"
+    },
+    "draft": "Ranked 50th last year in 57 games; a Top 80 pick with a health discount, Top 50 per game if the threes return.",
+    "rv": 9,
+    "at": "2026-11-04T21:18:49Z"
+   }
+  },
+  "Jase Richardson": {
+   "text": "A 160+ player until Suggs returns (ESPN ~Nov 10), and 160+ for the rest of the season. The starts and the 26 to 33 minute games came with Suggs out, and with him in the lineup he played 15. Even at 25 minutes the line is empty: 36% shooting and almost no steals or blocks. Top 160 only if Orlando's guard injuries run well past Suggs's return, which looks unlikely.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "borrowed",
+    "window": "until Suggs returns ~Nov 10",
+    "ros": "160+",
+    "upside": "Top 160",
+    "upside_p": "low",
+    "upside_if": "guard injuries run past Suggs's return",
+    "rank_now": 263,
+    "changes": "Suggs returning ~Nov 10",
+    "proj": {
+     "w": {
+      "l7": 0.5,
+      "l14": 0.3,
+      "season": 0.2
+     },
+     "min": 22,
+     "why": "Starting only while Suggs is out ~Nov 10: weight the last week, minutes fall when he returns",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Ranked 408th last season as a rookie over 54 games at 11 minutes. This year he started 5 of the last 6 games, playing 26 to 33 minutes in three, while Suggs and Banchero were out. He scores 5.9 on 36% shooting with few steals or blocks. The role depends on the guards' return.",
+    "question": "Does he keep minutes once Suggs returns?",
+    "watch": [
+     "minutes after Nov 10"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 20 or more over 4 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "spot starter",
+     "minutes": "21 average; 15.0 with Suggs, 25.5 without",
+     "skills": "ast; weak pts, FG% (36%), stl",
+     "team": "ORL guard; second-year"
+    },
+    "opportunity": [
+     {
+      "when": "Suggs out",
+      "since": "2026-10-28",
+      "games": 4,
+      "min": [
+       15.0,
+       25.5
+      ],
+      "note": "points 4.7 to 6.8, assists 2.0 to 2.8",
+      "again": "next time Suggs sits he plays about 25 minutes and starts, but the line stays 160+"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-30",
+      "kind": "role",
+      "text": "33 minutes against Toronto, his longest game, in a 7-point win."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "blowout",
+      "text": "14 minutes in a 30-point loss to Toronto with 5 fouls."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench then starter, 18.4 min, FG 39%",
+     "2026-11": "2 games: 27.5 min, 6.5 pts, 4.0 ast"
+    },
+    "draft": "A second-year guard without a rotation spot when the guards are healthy; not a target.",
+    "rv": 9,
+    "at": "2026-11-04T21:18:49Z"
+   }
+  },
+  "Dean Wade": {
+   "text": "A 160+ player now and for the rest of the season, with Top 120 as the upside if Philadelphia's frontcourt loses a starter. He started four of the first six games because Embiid, LeBron and Edgecombe each missed time, and he came off the bench on Nov 2 with all of them back. His 2.0 steals are almost three times last season's rate (0.7), so even the 27 minutes would not have held the rank. Embiid has sat both second nights of back-to-backs, which is where the Top 120 minutes (33 in his two absences) would come from.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 120",
+    "upside_p": "mid",
+    "upside_if": "Embiid or LeBron misses time",
+    "rank_now": 115,
+    "changes": "Bench role and steal luck",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.4,
+      "l14": 0.2,
+      "l7": 0.1
+     },
+     "min": 23,
+     "b2b": "plays",
+     "why": "Back on the bench: the 27-minute starts came with starters out, and the steal rate is lucky, so lean on last season",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9,
+    "story": "Ranked 219th last season, 235th, 187th and 190th before that. He starts four of six games this year at 27 minutes with 2.0 steals, far above anything in his history, mostly because Philadelphia's frontcourt (Embiid, James, Edgecombe) has been short-handed. Through 6 games this season he ranks 115th in the 9-cat format. On Nov 2 he came off the bench for 23 minutes with Embiid, LeBron and Edgecombe all back, which ended the starting run.",
+    "question": "Does a starting role turn into any value once the steal luck ends?",
+    "watch": [
+     "steals under 1.3",
+     "bench role returning"
+    ],
+    "answered": [],
+    "profile": {
+     "role": "fill-in starter/forward",
+     "minutes": "27, tied to PHI's frontcourt injuries",
+     "skills": "stl/blk, almost no scoring",
+     "team": "PHI"
+    },
+    "opportunity": [
+     {
+      "without": "Joel Embiid",
+      "team": "PHI",
+      "games": 2,
+      "min": [
+       23.8,
+       33.5
+      ],
+      "also_out": [
+       "LeBron James",
+       "VJ Edgecombe"
+      ],
+      "pts": [
+       3.8,
+       5.5
+      ],
+      "reb": [
+       1.8,
+       5.0
+      ],
+      "ast": [
+       0.8,
+       5.5
+      ],
+      "dates": [
+       "2026-10-25",
+       "2026-10-31"
+      ],
+      "again": "His minutes jumped to 33.5 a game over Embiid's two absences; once the Sixers' frontcourt is whole, expect both the minutes and the steals luck to come down."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "Came off the bench for 23 minutes with Embiid, LeBron and Edgecombe back; the starting run ended."
+     },
+     {
+      "date": "2026-10-22",
+      "kind": "personal",
+      "text": "Did not play: Coach's decision."
+     }
+    ],
+    "arc": {
+     "2026-10": "5g (4 starts), 27.8 min, 3.6 pts, 46% FG",
+     "2026-11": "1g (0 starts), 23.0 min, 8.0 pts, 75% FG"
+    },
+    "draft": "Not a keeper; the steal rate is a small-sample outlier that fades once the role is the bench.",
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 25 or more over 3 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ]
+   }
+  },
+  "Tyrese Maxey": {
+   "text": "A Top 10 player now and for the rest of the season. He ranked 5th last season and plays 37 minutes as the lead guard, so the role is as safe as any in the league. A long injury or a run of blowouts that shortens his nights is the only thing that moves him.",
+   "view": {
+    "tag": null,
+    "tier": "Top 10",
+    "role": "own",
+    "window": "",
+    "ros": "Top 10",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 8,
+    "changes": "A long injury or a blowout stretch",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 37,
+     "b2b": "plays",
+     "why": "Stable 37-minute lead role; no reason to lean on the last week",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9,
+    "story": "Ranked 5th last season, 9th, 21st and 74th in the years before that. He starts every game at 37.5 minutes with a career-high usage built around scoring and distributing. Through 8 games this season he ranks 8th in the 9-cat format.",
+    "question": "Does he stay in the top ten for a full season?",
+    "watch": [
+     "minutes of 36 or more",
+     "games missed"
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter/primary scorer",
+     "minutes": "37.5",
+     "skills": "elite pts/ast/stl",
+     "team": "PHI"
+    },
+    "arc": {
+     "2026-10": "7g (7 starts), 37.7 min, 29.6 pts, 49% FG",
+     "2026-11": "1g (1 starts), 36.0 min, 26.0 pts, 67% FG"
+    },
+    "draft": "A locked Top 10 keeper; only an injury or a smaller role behind a healthy Embiid would change that."
+   }
+  },
+  "Jaylen Brown": {
+   "text": "A Top 50 player now and for the rest of the season. Last season's 54th came with a bigger shot share (usage 30 against 21 now), and this year steals, rebounds and fewer turnovers (2.6 against 3.6) make up most of the gap. His shooting should rise toward his career 48%, but with Maxey, LeBron and Embiid sharing the ball, a Top 25 season is out of reach.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 74,
+    "changes": "Shot share and turnovers",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 35,
+     "b2b": "plays",
+     "why": "Stable 35-minute role with a lower shot share; shooting should rise toward career",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Wing who ranked 54th last season in 71 games, 98th in 2024-25, 72nd and 42nd before that. He starts all seven games at 36 minutes, but his shot volume per minute is well below last year's (usage 21.2 against 30.0). Scoring is 20.6 with 6.9 rebounds and 4.3 assists, and the 2.6 turnovers cost him. In the two games Embiid missed his minutes rose from 35 to 39, but his points fell from 22.4 to 16.0, and LeBron or Edgecombe were also out in those games. A knee was listed questionable for Oct 31 and he played 38 minutes.",
+    "question": "Do his minutes carry him despite a smaller shot share?",
+    "watch": [
+     "usage rising if Embiid or LeBron sit",
+     "turnovers under 2.5"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "turnovers under 2.5 a game over five games",
+      "metric": "tov",
+      "op": "<=",
+      "value": 2.5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "points reach 21+ over five games",
+      "metric": "pts",
+      "op": ">=",
+      "value": 21,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "36; 39 in two games without Embiid",
+     "skills": "pts, reb, ast, stl; weak blk, high tov",
+     "team": "PHI with Embiid, LeBron and Edgecombe; shots are shared",
+     "age": null,
+     "fit": "none"
+    },
+    "injuries": [
+     {
+      "what": "knee",
+      "from": "2026-10-31",
+      "to": "2026-10-31",
+      "missed": 0,
+      "note": "listed questionable for Oct 31, played 38 minutes"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Embiid out",
+      "since": "2026-10-25",
+      "games": 2,
+      "min": [
+       35.0,
+       39.0
+      ],
+      "note": "Minutes rose, points fell from 22.4 to 16.0; Edgecombe (Oct 25) and LeBron (Oct 31) were also out.",
+      "again": "When Embiid sits, expect about 39 minutes but not more scoring."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "milestone",
+      "text": "25 points, 11 rebounds and 5 assists on 60% shooting in 33 minutes against Chicago."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "injury",
+      "text": "Knee listed questionable at Charlotte, played 38 minutes."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "minutes",
+      "text": "40 minutes against Detroit with Embiid and Edgecombe out."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 6 starts, 36.7 min, 19.8 pts, 6.2 reb, 4.2 ast, 1.3 stl, 0.5 blk, 1.5 3pm, FG 44%, FT 73%; starter, shot volume below last year",
+     "2026-11": "1 games, 1 starts, 33.0 min, 25.0 pts, 11.0 reb, 5.0 ast, 1.0 stl, 0.0 blk, 4.0 3pm, FG 60%, FT 75%; one game: 25 points, 11 rebounds"
+    },
+    "draft": "Ranked 54th last season; a Top 80 pick whose shot share is the thing to check in the spring.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "LeBron James": {
+   "text": "A Top 50 player now, and Top 50 for the rest of the season once the games he will miss are counted. He ranked 46th last season in 60 games, and the cold shooting (44% against 51.7% career) should recover. His back already cost him a game on Oct 31, and at 41 he is likely to miss around the same number of games again, which keeps the season value below his per-game level.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 80,
+    "changes": "Shooting recovery and back health",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 32,
+     "why": "Stable 33-minute role; shooting is below career, so lean on last season too",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 46th last season in 60 games, 18th in 2024-25 (70 games), 16th and 20th before that. He starts all six games he has played at 33 minutes, the same as last year. The shooting is below his career marks across the board (45.1% FG, 62.1% FT, 0.8 threes a game), so the numbers should rise. He has played 6 of 8 games: Oct 24 (reason not in the data) and Oct 31 (back) are missed. The back is the one thing to watch.",
+    "question": "Does his shooting recover, and does his back hold?",
+    "watch": [
+     "field goals over 49% across 5 games",
+     "games missed with the back"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "field goals over 49% across five games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.49,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "plays at least 4 of the next 5 team games",
+      "metric": "gp",
+      "op": ">=",
+      "value": 4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33 as a starter; rests some games",
+     "skills": "ast, reb, stl, pts; weak FT% and 3pt now",
+     "team": "PHI with Brown, Embiid and Edgecombe; usage is shared",
+     "age": null,
+     "fit": "ast and reb help; FT% is a drag"
+    },
+    "injuries": [
+     {
+      "what": "back",
+      "from": "2026-10-31",
+      "to": "2026-10-31",
+      "missed": 1,
+      "note": "ruled out at Charlotte; back to 31 minutes on Nov 2"
+     },
+     {
+      "what": "missed Oct 24",
+      "from": "2026-10-24",
+      "to": "2026-10-24",
+      "missed": 1,
+      "note": "reason not in the data"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "return",
+      "text": "Returned against Chicago: 31 minutes, 9 assists, 3 turnovers."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "injury",
+      "text": "Ruled out at Charlotte with back trouble."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "rest",
+      "text": "Missed the Milwaukee game; reason not in the data."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 33.4 min, 16.4 pts, 7.0 reb, 7.0 ast, 1.6 stl, 1.0 blk, 1.0 3pm, FG 45%, FT 62%; five games, 33 minutes, 62% FT",
+     "2026-11": "1 games, 1 starts, 31.0 min, 15.0 pts, 7.0 reb, 9.0 ast, 1.0 stl, 0.0 blk, 0.0 3pm, FG 46%, FT 60%; one game: 15 points, 7 rebounds, 9 assists"
+    },
+    "draft": "Ranked 46th in 60 games last season and 18th the year before. Plan for about 60 games again; the age risk is in games played, not the per-game rank.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "VJ Edgecombe": {
+   "text": "A Top 80 player now and for the rest of the season. With free throws at his normal 83% he is still below last season's 57th, because he takes fewer shots (usage 14 against 17). He is a steady 33 to 37 minute starter, so the floor is safe, and steals, rebounds and threes are all solid.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 89,
+    "changes": "Free throws recovering and shot volume",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 34,
+     "b2b": "plays",
+     "why": "Stable starter; free throws are cold, so lean on season and last year",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 57th as a rookie last season in 75 games on 35 minutes. This season he starts all seven games for Philadelphia at 33 minutes with steals (1.1), rebounds (7.1), threes (1.7) and few turnovers (1.1). Free throws are 63.6% against 83.3% for his career, the main reason his rank is 89th now. He missed one game, Oct 25 (abdominal injury), and Brown played 40 minutes that night. His shot volume is lower than last year's (usage 14.2 against 17.1).",
+    "question": "Do his free throws return to normal, and does his shot volume grow?",
+    "watch": [
+     "free throws over 75% across 20 attempts",
+     "usage rising"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "free throws over 75% over five games",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.75,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "points reach 14+ over five games",
+      "metric": "pts",
+      "op": ">=",
+      "value": 14,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33 as a starter",
+     "skills": "reb, stl, 3pt, low tov; weak FT% now",
+     "team": "PHI behind Brown, Embiid and LeBron on the shot list",
+     "age": null,
+     "fit": "low turnovers help"
+    },
+    "injuries": [
+     {
+      "what": "abdominal injury",
+      "from": "2026-10-25",
+      "to": "2026-10-25",
+      "missed": 1,
+      "note": "one game missed (Detroit), back for the next"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "21 points on 75% shooting against Chicago, but only 33% on free throws."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "injury",
+      "text": "Missed the Detroit game with an abdominal injury; Brown played 40 minutes."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "foul",
+      "text": "5 fouls in 30 minutes against MIL (win by 11)."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 6 starts, 33.3 min, 11.3 pts, 7.8 reb, 2.7 ast, 1.2 stl, 0.5 blk, 1.7 3pm, FG 39%, FT 75%; starter, 39% FG, 75% FT",
+     "2026-11": "1 games, 1 starts, 33.0 min, 21.0 pts, 3.0 reb, 5.0 ast, 1.0 stl, 1.0 blk, 2.0 3pm, FG 75%, FT 33%; one game: 21 points, 5 assists, 33% FT"
+    },
+    "draft": "Ranked 57th as a rookie. Second-year growth is plausible; check shot volume and free throws in the spring.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Joel Embiid": {
+   "text": "A Top 25 player now, and Top 50 for the rest of the season once the games he will miss are counted. He ranked 21st last season in 38 games, and the cold shot (40.7% against 52% career) should come back. He has sat both second nights of back-to-backs this year (Oct 25 and Oct 31) and played 25 minutes on Nov 2 with the foot questionable, so expect that pattern to continue.",
+   "view": {
+    "tag": null,
+    "tier": "Top 25",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 99,
+    "changes": "Games missed and shooting",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.4,
+      "l14": 0.3
+     },
+     "min": 31,
+     "b2b": "rests",
+     "why": "Sat both second nights of back-to-backs and the foot is managed; shooting is cold, so lean on last season",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Center who ranked 21st last season in 38 games, 49th in 2024-25 in 19 games, then 1st in 39 games and 2nd in 66 before that. Per game he is a top-25 producer when he plays, so games missed are the whole question. This year he missed Oct 25 and Oct 31, both the second night of a back-to-back, and the foot was listed questionable for Nov 2 when he played 25 minutes in a 19-point win. The field goal rate is 40.7% against a 52% career mark, which is cold. He has barely made threes (0.5) and turnovers are high (3.3).",
+    "question": "How many games does he play, and does his shooting recover?",
+    "watch": [
+     "foot status before each game",
+     "field goals over 47% across 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays at least 4 of the next 5 team games",
+      "metric": "gp",
+      "op": ">=",
+      "value": 4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "field goals over 47% across five games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.47,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33 when healthy; 25 in a blowout on Nov 2",
+     "skills": "pts, reb, ast, ft%, blk; weak 3pt and tov",
+     "team": "PHI with Brown, LeBron and Edgecombe; foot is managed",
+     "age": null,
+     "fit": "FT% and blocks help"
+    },
+    "injuries": [
+     {
+      "what": "foot (reason for the two misses not in the data)",
+      "from": "2026-10-25",
+      "to": "2026-10-31",
+      "missed": 2,
+      "note": "missed Oct 25 and Oct 31, the second night of back-to-backs; listed questionable Nov 2 and played 25 minutes"
+     },
+     {
+      "what": "seasons: 38 games in 2025-26, 19 in 2024-25, 39 in 2023-24",
+      "from": "2023-24",
+      "to": "2025-26",
+      "missed": null,
+      "note": "a long history of missed games, the main reason for Top 50 instead of Top 25"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "25 minutes against Chicago in a 19-point win, foot listed questionable, so likely managed."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "rest",
+      "text": "Missed the second night of a back-to-back at Charlotte; Brown played 38 minutes."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "rest",
+      "text": "Missed the second night of a back-to-back against Detroit; reason not in the data. Brown played 40 minutes."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "foul",
+      "text": "5 fouls in 36 minutes against MIL (win by 11)."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 35.0 min, 19.2 pts, 9.4 reb, 5.2 ast, 0.8 stl, 1.0 blk, 0.6 3pm, FG 40%, FT 85%; five games, 35 minutes, 40% FG",
+     "2026-11": "1 games, 1 starts, 25.0 min, 15.0 pts, 8.0 reb, 3.0 ast, 0.0 stl, 0.0 blk, 0.0 3pm, FG 46%, FT 83%; one game, 25 minutes in a blowout"
+    },
+    "draft": "Always a games-played question: 38, 19, 39 and 66 games in four seasons. Value per game is a Top 25 pick, but the draft price must allow for 55 games.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Anfernee Simons": {
+   "text": "A 160+ player now and for the rest of the season. He comes off the bench in all eight games, and the points come from threes (2.8 a game) with almost no turnovers. Rebounds, assists and defense give nothing, so even 25 minutes do not reach the Top 160, and he ranked 211th last season in the same role. Only a starting job would change that, and nothing in the data points to one.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 166,
+    "changes": "A starting job or 30-plus minutes",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.3,
+      "l14": 0.3
+     },
+     "min": 25,
+     "why": "Steady bench role; shooting is slightly cold, so lean on season and last year",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 103rd in 2024-25 (70 games, 33 minutes) and 111th the year before, then fell to 211th last season in 55 games on 25 minutes. He comes off the bench for Philadelphia again this season and has not started in eight games. The scoring comes from threes (2.8 a game) and he almost never turns the ball over (0.5). Rebounds, assists and blocks are thin, so the points alone do not reach the top 150. His shooting is below his career mark (39.5% against 43.3%), a small drag that should correct.",
+    "question": "Does he get starter minutes again, or stay a bench scorer?",
+    "watch": [
+     "starting lineup change",
+     "minutes above 30"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "starts at least one game",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes reach 30+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "24 off the bench; 33 as a starter in 2024-25",
+     "skills": "3pt, low tov; weak reb, ast, blk",
+     "team": "PHI, behind Edgecombe and Brown in the backcourt",
+     "age": null,
+     "fit": "low turnovers help"
+    },
+    "log": [
+     {
+      "date": "2026-10-30",
+      "kind": "minutes",
+      "text": "31 minutes against New York, the most in his last six games."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "foul",
+      "text": "5 fouls in 27 minutes against DET (loss by 13)."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 games, 0 starts, 24.6 min, 12.0 pts, 2.0 reb, 1.3 ast, 0.9 stl, 0.3 blk, 3.0 3pm, FG 43%, FT 78%; bench scorer, 43% FG",
+     "2026-11": "1 games, 0 starts, 24.0 min, 6.0 pts, 2.0 reb, 1.0 ast, 0.0 stl, 0.0 blk, 1.0 3pm, FG 18%, FT 100%; one game, 6 points on 18% shooting"
+    },
+    "draft": "Ranked 211th last season in 55 games; not a keeper unless a starting job opens.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Kentavious Caldwell-Pope": {
+   "text": "A 160+ player now and for the rest of the season. His minutes have slid from 28 on Oct 24 to 13 on Nov 2, which is a role loss and the main signal. He ranked 288th last season, and steals with almost no turnovers are the only positives. A starting job returning would be the only thing to change this.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 191,
+    "changes": "A starting job and 28-plus minutes",
+    "proj": {
+     "w": {
+      "l7": 0.4,
+      "l14": 0.3,
+      "season": 0.3
+     },
+     "min": 17,
+     "why": "Minutes have slid from 28 to 13 in a week: weight the last week",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 288th last season in 51 games, 141st in 2024-25 (77 games, 30 minutes) and 98th and 72nd before that. This season he started one of eight games (Oct 25) and comes off the bench for the rest. His minutes have slid from 28 on Oct 24 to 13 on Nov 2, with the last three games at 21 or fewer. He contributes steals (1.0) and almost no turnovers (0.5), but points, rebounds and assists are all low.",
+    "question": "Does he regain a starting job, or stay a bench shooter?",
+    "watch": [
+     "starts",
+     "minutes above 25"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 25+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "23 this season; 13 on Nov 2",
+     "skills": "stl, low tov, FT%; weak everything else",
+     "team": "PHI, bench guard behind Edgecombe",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "13 minutes in a 19-point win over Chicago, the lowest in his last six games."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "role",
+      "text": "Only start of the season, 31 minutes against Detroit with Edgecombe out."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 games, 1 starts, 24.3 min, 6.3 pts, 2.7 reb, 1.7 ast, 1.1 stl, 0.1 blk, 1.4 3pm, FG 42%, FT 100%; bench guard, 24 minutes",
+     "2026-11": "1 games, 0 starts, 13.0 min, 3.0 pts, 1.0 reb, 0.0 ast, 0.0 stl, 0.0 blk, 1.0 3pm, FG 50%, FT n/a; 13 minutes in one game"
+    },
+    "draft": "Ranked 288th last season; not a draft target.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Jalen Green": {
+   "text": "A 160+ player now, and Top 160 for the rest of the season if the threes and free throws return to normal. He starts all five Phoenix games at 28 minutes, but threes (0.8 a game against 1.9 expected), steals and a 45% free throw rate on few attempts keep the line thin. He ranked 130th in 2024-25 over 82 games and 226th last season in 32, so the role is real and the question is the shot.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "Top 160",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 308,
+    "changes": "Threes and free throws returning",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 29,
+     "b2b": "plays",
+     "why": "Starting at 28 minutes; threes and free throws are far below normal, so lean on season and last year",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 158th in 2022-23, 133rd in 2023-24 and 130th in 2024-25, each over 76 or more games, then 226th last season in 32 games on 26 minutes. This year he starts all five Phoenix games at 28.6 minutes, with a first line of 11 points on 42% shooting. Threes (0.8 a game against 1.9 expected), steals (0.4) and free throws (45.5% on 2.2 attempts, against 79.6% career) are all well under his normal. On Nov 2 he played 36 minutes with 8 rebounds and 8 assists in a 3-point loss, his longest night.",
+    "question": "Do the threes and free throws return to normal, and does the starting job stay?",
+    "watch": [
+     "threes at 1.5 or more a game",
+     "minutes of 28 or more"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "threes at 1.5 or more over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 1.5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-12-01"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 28 or more over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-12-01"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "28.6 (25 to 36)",
+     "skills": "pts, tpm; weak stl, FT% now",
+     "team": "PHX guard; shares the ball with Booker, Brooks and Bridges",
+     "age": 24
+    },
+    "injuries": [
+     {
+      "what": "availability",
+      "from": "2025-10-01",
+      "to": "2026-04-30",
+      "missed": 50,
+      "note": "32 games last season after 82, 82 and 76 in the three seasons before"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "36 minutes in a 3-point loss to Golden State, 8 rebounds, 8 assists and 4 turnovers; his longest game."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "25 minutes in the 41-point opening loss to Portland."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 26.8 min, 11.0 pts, 44% FG, no steals",
+     "2026-11": "1 game: 36 min, 8 reb, 8 ast"
+    },
+    "draft": "Ranked 130th in 2024-25 over 82 games and 226th last season in 32; a Top 160 pick whose price depends on staying healthy and the threes returning.",
+    "rv": 9,
+    "at": "2026-11-04T21:18:49Z"
+   }
+  },
+  "Miles Bridges": {
+   "text": "A Top 80 player now and for the rest of the season, well below the 23rd place he has today. The 33 minutes, points and rebounds are real, but his steals (1.6) and blocks (1.0) run well above his normal rate. He ranked 120th last season and 69th the year before, and this start is hot on the defensive stats only.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 23,
+    "changes": "Steals and blocks cooling toward normal",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 33,
+     "b2b": "plays",
+     "why": "Stable 33-minute role; steals and blocks are well above normal, so lean on last season too",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 120th last season in 77 games, 69th in 2024-25 (64 games) and 64th the year before. This season he ranks 23rd on a 33-minute starting role, with 1.6 steals against an expected 0.9 and 1.0 blocks against 0.6. He scores 17.2 with 7.0 rebounds, and shoots 45.8% from the field, near his career mark of 45.1%. So the points and rebounds are real, while the steals and blocks are luck. Phoenix has four games next week.",
+    "question": "How much of the 23rd place survives once the steals and blocks cool?",
+    "watch": [
+     "steals under 1.2",
+     "minutes above 32"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals fall under 1.2 a game over five games",
+      "metric": "stl",
+      "op": "<=",
+      "value": 1.2,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes stay at 32+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33; 37 and 35 in his last two games",
+     "skills": "pts, reb, stl, blk, 3pt, FT%; weak ast",
+     "team": "PHX starter, Booker's partner",
+     "age": null,
+     "fit": "stocks help"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "21 points, 4 steals and 3 threes against Golden State in 35 minutes."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 4 starts, 32.8 min, 16.2 pts, 7.2 reb, 2.2 ast, 1.0 stl, 1.0 blk, 1.5 3pm, FG 45%, FT 88%; starter, 32.8 minutes, 1.0 steals",
+     "2026-11": "1 games, 1 starts, 35.0 min, 21.0 pts, 6.0 reb, 3.0 ast, 4.0 stl, 1.0 blk, 3.0 3pm, FG 50%, FT 80%; one game: 21 points, 4 steals"
+    },
+    "draft": "Ranked 120th last season and 69th before; this year's start is not a guide to next year's price.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Devin Booker": {
+   "text": "A Top 50 player now and for the rest of the season. He ranked 58th last season and 27th the year before, and this year's free throws (93%) should settle toward his career 88%. Turnovers (2.4) and fouls (5 and 6 in the last two games) keep him out of the Top 25.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 40,
+    "changes": "Turnovers and minutes in close games",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 35,
+     "b2b": "plays",
+     "why": "Stable 35-minute lead role; free throws a little hot",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 58th last season in 64 games, 27th in 2024-25 (75 games, 37 minutes), 17th and 29th before that. He starts all five games for Phoenix at 35 minutes, scores 23.0 with 5.2 assists and makes 93.3% of his free throws (89% expected). The turnovers (2.4) and the 41-point loss on Oct 21, when he played 29 minutes, are the soft spots. He played 39 minutes with 5 fouls on Oct 30 and 35 with 6 fouls on Nov 2, so foul trouble is already a small risk. Phoenix has four games next week.",
+    "question": "Does he stay in the top 50 once the free throws come down?",
+    "watch": [
+     "turnovers under 2.8",
+     "minutes of 34 or more"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes stay at 34+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 34,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "turnovers under 2.8 over five games",
+      "metric": "tov",
+      "op": "<=",
+      "value": 2.8,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "35; 29 in a blowout loss",
+     "skills": "pts, ast, FT%; weak reb, stl, blk, high tov",
+     "team": "PHX, first scorer; Bridges and Brooks start next to him",
+     "age": null,
+     "fit": "FT% and points help"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "foul",
+      "text": "6 fouls in 35 minutes against Golden State in a 3-point game, 26 points."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "foul",
+      "text": "5 fouls in 39 minutes against Denver in a 7-point loss."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "29 minutes in a 41-point loss to Portland, sat early."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 4 starts, 34.5 min, 22.2 pts, 3.8 reb, 5.2 ast, 0.8 stl, 0.5 blk, 1.2 3pm, FG 50%, FT 91%; four games, 34.5 minutes, 91% FT",
+     "2026-11": "1 games, 1 starts, 35.0 min, 26.0 pts, 3.0 reb, 5.0 ast, 0.0 stl, 0.0 blk, 2.0 3pm, FG 44%, FT 100%; one game: 26 points, 6 fouls"
+    },
+    "draft": "Ranked 58th last season and 27th the year before; a Top 50 pick if he plays 70 games. Check turnovers and games played.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Collin Gillespie": {
+   "text": "A Top 120 player now and for the rest of the season. He ranked 87th last season in a 28 minute role, and this year steals are far above normal (2.8 against 1.5 expected) while the shooting is far below, so the two roughly cancel. The bench role (26 minutes, no starts) is why he sits in the Top 120 and not at last year's level.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 145,
+    "changes": "Steals cooling and the bench role",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 25,
+     "why": "Stable bench role; steals hot and shooting cold, so lean on last season too",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 87th last season in 80 games on 28 minutes, after 245th (33 games, 14 minutes) and 284th in the two years before, so last season was his first real role. He comes off the bench for Phoenix at 26 minutes and has not started in five games. Steals are the standout (2.8 a game against an expected 1.5) with 5.0 assists and 2.0 threes. The shooting is cold: 32.6% from the field and 25% on a tiny number of free throws, against 42.4% and 86.9% for his career. Those two moves pull in opposite directions, so the rank should stay in the same band.",
+    "question": "Does he regain a starting role, or settle as a bench guard?",
+    "watch": [
+     "starting lineup",
+     "steals under 2 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals fall under 2.0 a game over five games",
+      "metric": "stl",
+      "op": "<=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "field goals back to 38%+ over five games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.38,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "6th man",
+     "minutes": "26 off the bench; 28 last season",
+     "skills": "stl, ast, 3pt; weak FG%, FT% now, blk",
+     "team": "PHX, behind Booker and Brooks; four games next week",
+     "age": null,
+     "fit": "steals help; FG% is a drag now"
+    },
+    "log": [
+     {
+      "date": "2026-10-30",
+      "kind": "minutes",
+      "text": "33 minutes against Denver in a 7-point loss, the most in his last five games."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "21 minutes in a 41-point loss to Portland, his lowest of the last five games."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 0 starts, 26.2 min, 9.0 pts, 2.2 reb, 5.8 ast, 3.0 stl, 0.2 blk, 2.2 3pm, FG 37%, FT 25%; bench guard, 3.0 steals, 37% FG",
+     "2026-11": "1 games, 0 starts, 24.0 min, 3.0 pts, 1.0 reb, 2.0 ast, 2.0 stl, 0.0 blk, 1.0 3pm, FG 12%, FT n/a; one game, 3 points on 13% shooting"
+    },
+    "draft": "Ranked 87th last season; an average Top 120 pick whose steals should come down. The key check is whether a starting job appears.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Khaman Maluach": {
+   "text": "A 160+ player while he starts for Mark Williams (back ~Feb 3), and 160+ for the rest of the season. His minutes fell from 28 and 26 in the first week to 17 and 13 in the last two, so even the starting job has not given him a steady role. He ranked 387th last season on 9 minutes, and rebounds and blocks are fine but turnovers (1.8) outnumber his steals and blocks combined.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "borrowed",
+    "window": "until Williams back ~Feb 3",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 185,
+    "changes": "Minutes settling above 25",
+    "proj": {
+     "w": {
+      "l7": 0.3,
+      "l14": 0.3,
+      "season": 0.4
+     },
+     "min": 19,
+     "why": "Starting for the injured Mark Williams, but minutes fell to 17 and 13; no earlier history",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Center who ranked 387th last season in 46 games on 9 minutes. This season he starts all five games for Phoenix at 20 minutes with 6.0 rebounds and 1.0 blocks. Mark Williams is out until about Feb 3 (ESPN) after shoulder surgery, so the starting job is his for now. His minutes have fallen from 28 and 26 on Oct 24 and Oct 26 to 17 and 13 in the last two games, the last a close game with 2 fouls. Free throws (72.7%) and field goals (58.3%) are fine but the volume is low, and his turnovers (1.8) outnumber his steals and blocks combined.",
+    "question": "Do his minutes settle at 25 or more now that he starts?",
+    "watch": [
+     "minutes of 25 or more across 5 games",
+     "blocks of 1.4 or more"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 25+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "blocks of 1.4 or more over five games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "20 and falling; 28 on Oct 24, 13 on Nov 2",
+     "skills": "reb, blk; weak 3pt, ast, stl",
+     "team": "PHX starting center with Williams out until ~Feb 3",
+     "age": null,
+     "fit": "blocks help"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "13 minutes in a 3-point loss to Golden State with 2 fouls; no clear reason in the data."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "28 minutes against Golden State, the most of his first five games."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 4 starts, 22.0 min, 8.0 pts, 7.0 reb, 1.2 ast, 0.5 stl, 1.0 blk, 0.2 3pm, FG 57%, FT 78%; starting center, 22 minutes",
+     "2026-11": "1 games, 1 starts, 13.0 min, 5.0 pts, 2.0 reb, 0.0 ast, 1.0 stl, 1.0 blk, 0.0 3pm, FG 67%, FT 50%; one game, 13 minutes"
+    },
+    "draft": "Ranked 387th last season on 9 minutes. A long-term prospect, with the real test being his minutes once Williams is back.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Jordan Goodwin": {
+   "text": "A 160+ player now and for the rest of the season. He ranked 140th last season on 22 minutes and is down to 19 off the bench, with 10 on Nov 2. His calf is questionable for Nov 4 (ESPN day-to-day), a short absence. Steals and threes are the useful parts and need the minutes back above 22 to count.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 132,
+    "changes": "Calf status and minutes above 22",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 18,
+     "why": "Bench role down from last year and a questionable calf",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 140th last season in 70 games on 22 minutes, then 223rd and 226th in the two years before. He comes off the bench for Phoenix at 19 minutes, down from 22 last year, with steals (1.6) and threes (1.8) as the useful parts. He has no free throw attempts, so FT% does not count. His calf is questionable for Wednesday (ESPN day-to-day Nov 4), and he played 10 minutes on Nov 2 in a 3-point game, down from 25 on Oct 30. The calf is the likely reason, but the data does not say.",
+    "question": "Is the calf injury minor, and does he hold a rotation role?",
+    "watch": [
+     "return around Nov 4",
+     "minutes above 22"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays at least 3 of the next 4 team games",
+      "metric": "gp",
+      "op": ">=",
+      "value": 3,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-11-20"
+     },
+     {
+      "id": "w2",
+      "text": "minutes reach 22+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "19 now; 22 last season",
+     "skills": "stl, 3pt; weak ft volume, blk",
+     "team": "PHX bench guard behind Booker, Gillespie",
+     "age": null,
+     "fit": "none"
+    },
+    "injuries": [
+     {
+      "what": "calf",
+      "from": "2026-11-02",
+      "to": "2026-11-04",
+      "missed": 0,
+      "note": "day-to-day, questionable for Nov 4; the 10-minute game on Nov 2 may be related, not confirmed in the data"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-04",
+      "kind": "injury",
+      "text": "Calf, day-to-day, questionable for Nov 4 against Portland."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "10 minutes in a 3-point game against Golden State, down from 25 on Oct 30."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 0 starts, 21.0 min, 8.8 pts, 3.8 reb, 2.8 ast, 1.8 stl, 0.0 blk, 2.2 3pm, FG 42%, FT n/a; bench guard, 21 minutes, 1.8 steals",
+     "2026-11": "1 games, 0 starts, 10.0 min, 4.0 pts, 2.0 reb, 2.0 ast, 1.0 stl, 0.0 blk, 0.0 3pm, FG 67%, FT n/a; one game, 10 minutes"
+    },
+    "draft": "Ranked 140th last season on a 22-minute role. Not a target unless the minutes return.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Dillon Brooks": {
+   "text": "A Top 160 player now, and 160+ for the rest of the season. The 30 minute starting role is stable, but his shooting (49% against 42% career) is hot and should fall back. He ranked 173rd last season and has not been better than 156th in four years, so the history supports 160+ more than this start does.",
+   "view": {
+    "tag": null,
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 133,
+    "changes": "Field goals cooling toward 42%",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.5,
+      "l14": 0.2
+     },
+     "min": 30,
+     "b2b": "plays",
+     "why": "Stable starter with hot shooting; four seasons at the same level, so lean on last year",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 173rd last season in 56 games, 156th, 174th and 174th before that, so he has been outside the Top 160 every year. This season he starts all five games for Phoenix at 30 minutes and shoots 49.1% from the field against a career 42.1%. The free throws are lower than his history (73.9% against 81.5%), and steals (0.8) and blocks (0.2) are thin. One night looked odd: 21 minutes with 4 fouls against Denver on Oct 30. Nothing in the data points to a change in his role.",
+    "question": "Is the hot shooting a new level, or the usual early noise?",
+    "watch": [
+     "field goals under 45%",
+     "minutes dropping under 28"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "field goals under 45% over five games",
+      "metric": "fg",
+      "op": "<=",
+      "value": 0.45,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes drop under 28 over five games",
+      "metric": "min",
+      "op": "<=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "30; 21 with 4 fouls on Oct 30",
+     "skills": "pts, 3pt; weak stl, blk, ast",
+     "team": "PHX starter next to Booker and Bridges",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "18 points, 8 rebounds on 63% shooting against Golden State, with 4 turnovers."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "minutes",
+      "text": "21 minutes with 4 fouls against Denver in a 7-point loss, the lowest in his last five games."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 4 starts, 28.8 min, 16.5 pts, 3.0 reb, 3.0 ast, 1.0 stl, 0.2 blk, 2.2 3pm, FG 47%, FT 69%; starter, 47% FG, 69% FT",
+     "2026-11": "1 games, 1 starts, 34.0 min, 18.0 pts, 8.0 reb, 4.0 ast, 0.0 stl, 0.0 blk, 2.0 3pm, FG 62%, FT 86%; one game: 18 points, 8 rebounds, 4 turnovers"
+    },
+    "draft": "Ranked 156th or lower for four straight seasons. Do not pay for this year's hot shooting.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Luke Kennard": {
+   "text": "A 160+ player now and for the rest of the season. Hot shooting (62% from the field against 49% career) is the whole line, and he gives almost nothing besides threes in 16 minutes off the bench. He ranked 227th last season on 21.5 minutes, and the role has not grown in four games.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 159,
+    "changes": "A rotation injury or a larger bench role",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.5,
+      "l14": 0.2
+     },
+     "min": 16,
+     "why": "Small bench role with very hot shooting, so lean on last season",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 227th last season in 78 games on 21.5 minutes, 169th and 176th before that. He has played four of five games for Phoenix, all off the bench, and missed the first game (Oct 21; reason not in the data). The shooting is hot: 52.4% from the field and 100% on one free throw a game, against 49% and 87.1% for his career. He makes 2.2 threes in 16 minutes but adds almost nothing else. The role has not grown in four games.",
+    "question": "Does the bench role grow, or stay at 16 minutes?",
+    "watch": [
+     "minutes of 22 or more",
+     "field goals under 52%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 22+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "field goals fall under 52% over five games",
+      "metric": "fg",
+      "op": "<=",
+      "value": 0.52,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "16 off the bench; 21.5 last season",
+     "skills": "3pt, FT%; weak everything else",
+     "team": "PHX bench behind Booker, Gillespie, Brooks",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-10-21",
+      "kind": "news",
+      "text": "Did not play the opener against Portland; reason not in the data."
+     }
+    ],
+    "arc": {
+     "2026-10": "3 games, 0 starts, 15.3 min, 9.7 pts, 2.0 reb, 1.7 ast, 0.3 stl, 0.0 blk, 2.3 3pm, FG 60%, FT 100%; bench shooter, 15 minutes, 60% FG in three games",
+     "2026-11": "1 games, 0 starts, 18.0 min, 6.0 pts, 2.0 reb, 1.0 ast, 0.0 stl, 0.0 blk, 2.0 3pm, FG 33%, FT n/a; one game, 18 minutes, 33% FG"
+    },
+    "draft": "Ranked 227th last season; not a draft target.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Ryan Dunn": {
+   "text": "A 160+ player now and for the rest of the season. He plays 12 minutes off the bench, down from 19 last season when he ranked 290th, so the issue is minutes, not luck. A weak free throw record (50% career) hurts, and nothing in the data points to a larger role.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 231,
+    "changes": "Rotation minutes above 20",
+    "proj": {
+     "w": {
+      "season": 0.6,
+      "prev": 0.2,
+      "l14": 0.2
+     },
+     "min": 12,
+     "why": "Steady 12-minute bench role",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 290th last season in 70 games on 19.4 minutes and 259th in 2024-25 (74 games), so he had a real role before. This season he plays 12.4 minutes off the bench for Phoenix and has not started in five games, with 14 the most in his last five. The production is 4.8 points, 3.0 rebounds and 0.8 blocks, with a career free throw rate of 50.2%. His minutes were also 14 in the 41-point loss on Oct 21. Nothing in the data points to a coming change.",
+    "question": "Does he get back to a rotation role of 20 minutes?",
+    "watch": [
+     "minutes of 20 or more",
+     "a rotation injury at forward"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 20+ over three games",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 3,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "12 off the bench; 19 last season",
+     "skills": "blk, reb; weak FT%, 3pt, ast",
+     "team": "PHX deep bench",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-04",
+      "kind": "minutes",
+      "text": "Review: minutes of 10 to 14 in all five games; the role is smaller than the 19 minutes of last season."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 0 starts, 13.0 min, 4.8 pts, 3.0 reb, 0.5 ast, 0.2 stl, 1.0 blk, 0.8 3pm, FG 50%, FT 67%; deep bench, 13 minutes",
+     "2026-11": "1 games, 0 starts, 10.0 min, 5.0 pts, 3.0 reb, 1.0 ast, 1.0 stl, 0.0 blk, 1.0 3pm, FG 40%, FT n/a; one game, 10 minutes"
+    },
+    "draft": "Ranked 290th and 259th in the last two seasons; not a draft target.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Ja Morant": {
+   "text": "Out until about Dec 1 with a Grade 2 left hamstring strain; a Top 120 player for the rest of the season after the missed games and his health record. Portland announced about four weeks on Oct 30. He has played 20, 9, 50 and 61 games in the last four seasons, so this comes on top of a long history of missed time. The 73rd place today overstates him, because his shooting (55% against 46% career) was hot.",
+   "view": {
+    "tag": null,
+    "tier": null,
+    "role": "out",
+    "window": "out until ~Dec 1",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 73,
+    "changes": "Hamstring recovery and games played",
+    "return": "2026-12-01",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.5,
+      "l14": 0.2
+     },
+     "min": 24,
+     "why": "Back ~Dec 1 from a hamstring strain: restricted minutes at first, hot shooting not trusted",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 144th last season in 20 games, 85th in 2024-25 in 50 games, 53rd in 9 games and 78th in 61 before that. He started all four games for Portland at 26 minutes, with 15.8 points and 5.5 assists on 54% shooting, against a career 46%. His shot volume was lower than last year (usage 19.3 against 28.1). Portland announced a Grade 2 left hamstring strain on Oct 30 with about four weeks out (ESPN ~Dec 1). The hamstring adds to a history of missed time.",
+    "question": "Does he stay healthy once back, and does his shooting settle?",
+    "watch": [
+     "return around Dec 1",
+     "games played after returning"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays at least 3 of the first 4 games after he returns",
+      "metric": "gp",
+      "op": ">=",
+      "value": 3,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-12-31"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "26 before the injury; 28-30 in earlier seasons",
+     "skills": "pts, ast, FT%; weak 3pt, reb, blk",
+     "team": "PORTLAND, Lillard and Avdija run the offense in his absence",
+     "age": null,
+     "fit": "none"
+    },
+    "injuries": [
+     {
+      "what": "Grade 2 left hamstring strain",
+      "from": "2026-10-30",
+      "to": "2026-12-01",
+      "missed": 2,
+      "note": "expected to miss four weeks (ESPN return ~Dec 1); missed Oct 31 and Nov 2 so far"
+     },
+     {
+      "what": "seasons: 20 games in 2025-26, 50 in 2024-25, 9 in 2023-24",
+      "from": "2023-24",
+      "to": "2025-26",
+      "missed": null,
+      "note": "a long history of missed games"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "injury",
+      "text": "Missed his second straight game; Camara's minutes rose from 25 to 31 with him out."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "injury",
+      "text": "Portland announced a Grade 2 left hamstring strain, about four weeks (ESPN ~Dec 1)."
+     },
+     {
+      "date": "2026-10-29",
+      "kind": "minutes",
+      "text": "23 minutes in a 21-point loss against Memphis, his last game before the injury."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 4 starts, 26.0 min, 15.8 pts, 2.5 reb, 5.5 ast, 1.0 stl, 0.0 blk, 1.5 3pm, FG 54%, FT 83%; four games, 26 minutes, 54% FG, then hamstring"
+    },
+    "draft": "20 games last season, 9 in 2023-24 and now a hamstring strain; per game he is a Top 80 player, but the draft price should assume about 55 games.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Scoot Henderson": {
+   "text": "A 160+ player while he starts for Morant (out until ~Dec 1), and 160+ for the rest of the season. In the two games without Morant he played 28 minutes, but the extra time brought 11 points on 34% shooting with 2.7 turnovers a game. He ranked 228th in both of the last two seasons, so nothing in his record says the starting job changes the line.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "borrowed",
+    "window": "until Morant returns ~Dec 1",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 349,
+    "changes": "Morant returning ~Dec 1",
+    "proj": {
+     "w": {
+      "l7": 0.4,
+      "l14": 0.3,
+      "season": 0.2,
+      "prev": 0.1
+     },
+     "min": 26,
+     "why": "Starting while Morant is out (~Dec 1); the extra minutes are real, the 34% shot is not trusted",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 251st in 2023-24, 228th in 2024-25 and 228th last season in 30 games on 25 minutes, so he has not yet had a season that counts. This year he came off the bench for four games at 17 to 21 minutes, then started the last two (31 and 26 minutes) while Morant is out with a Grade 2 hamstring strain (ESPN ~Dec 1). His shooting is poor (34.2% against 40.4% career) and he turns the ball over 2.7 times a game. Holiday still comes off the bench, so the starting spot is his for now, but that rests on only two games.",
+    "question": "Does the starting job last until Morant is back, and does the shot improve?",
+    "watch": [
+     "starts while Morant is out",
+     "field goals over 40%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 25 or more over 4 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "starts in 3 of the next 4 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 3,
+      "games": 4,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "spot starter",
+     "minutes": "22 average; 19 with Morant, 28.5 without",
+     "skills": "ast, FT%; weak FG%, TO",
+     "team": "POR guard behind Morant and Holiday; fourth season"
+    },
+    "opportunity": [
+     {
+      "when": "Morant out",
+      "since": "2026-10-31",
+      "games": 2,
+      "min": [
+       19.0,
+       28.5
+      ],
+      "note": "points 7.5 to 11.0, assists unchanged at 1.5",
+      "again": "next time Morant sits he starts and plays about 28 minutes, but the line stays 160+ unless the shot improves"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "Second straight start, 26 minutes, with Morant out."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "role",
+      "text": "First start of the year, 31 minutes in a 22-point win at Utah, after Morant's hamstring injury."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench then starter, 21.4 min, 34.9% FG, 3.0 TO",
+     "2026-11": "1 game: starter, 26 min"
+    },
+    "draft": "A third guard with a starting job only while Morant is out; a prospect, not a target.",
+    "rv": 9,
+    "at": "2026-11-04T21:18:49Z"
+   }
+  },
+  "Jrue Holiday": {
+   "text": "A Top 80 player now, and Top 120 for the rest of the season. Field goals at 52.8% against 46.5% career explain most of the 45th place and should cool. He ranked 113th last season and the rank has fallen four years in a row, and he comes off the bench at 26 minutes, so the history supports Top 120 more than this start.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 45,
+    "changes": "Shooting luck cooling and bench minutes",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 26,
+     "why": "Stable bench role; shooting hot, so lean on last year too",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 113th last season in 53 games, 104th in 2024-25, 66th and 30th before that, so the rank has fallen four years in a row. He comes off the bench for Portland at 26 minutes and has not started in six games. His field goals are 51.9% against a 46.5% career rate and steals are 1.2 against an expected 0.9. Assists (4.8) and threes (2.0) are the stable part. He played 31 minutes on Nov 2 with 17 points and 10 assists. A hand injury is not on the report for Nov 4.",
+    "question": "How much of the 45th place survives once the shooting cools?",
+    "watch": [
+     "field goals under 48%",
+     "minutes above 28"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "field goals under 48% across five games",
+      "metric": "fg",
+      "op": "<=",
+      "value": 0.48,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes reach 28+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "6th man",
+     "minutes": "26 off the bench; 31 on Nov 2",
+     "skills": "ast, 3pt, stl, FT%; weak reb, blk",
+     "team": "PORTLAND bench guard with Morant out until ~Dec 1",
+     "age": null,
+     "fit": "assists and low turnovers help"
+    },
+    "injuries": [
+     {
+      "what": "hand",
+      "from": "2026-11-04",
+      "to": "2026-11-04",
+      "missed": 0,
+      "note": "not listed on the injury report for Nov 4"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "31 minutes against Denver with 17 points and 10 assists."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 0 starts, 24.6 min, 12.4 pts, 3.8 reb, 3.8 ast, 1.2 stl, 0.2 blk, 1.8 3pm, FG 49%, FT 81%; bench guard, 25 minutes",
+     "2026-11": "1 games, 0 starts, 31.0 min, 17.0 pts, 8.0 reb, 10.0 ast, 1.0 stl, 1.0 blk, 3.0 3pm, FG 64%, FT n/a; one game: 17 points, 10 assists, 64% FG in 31 minutes"
+    },
+    "draft": "Ranked 113th last season and falling each year; not a draft target above the Top 80.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Toumani Camara": {
+   "text": "A Top 160 player now, and 160+ for the rest of the season. His 3.8 threes a game are about double his expected rate and he makes 74% of his shots, which will not last. He plays 31 minutes without Morant (ESPN ~Dec 1) against 25 with him, so the extra time ends when Morant is back. He ranked 139th last season on 33 minutes, and this year's role is smaller.",
+   "view": {
+    "tag": null,
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 56,
+    "changes": "Threes cooling and Morant's return",
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "prev": 0.5,
+      "l14": 0.2
+     },
+     "min": 29,
+     "why": "Threes and shooting are far above normal and the extra minutes end when Morant returns ~Dec 1",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 139th last season in 82 games on 33 minutes, 90th in 2024-25 (78 games) and 195th the year before. He starts all six games for Portland at 27 minutes, with 3.8 threes against an expected 2.2 and 100% free throws on 0.7 attempts a game. Points (14.2) and steals (1.2) are real but rebounds (2.8) and assists (1.2) are low. In the two games without Morant (Oct 31 and Nov 2) he played 31 minutes against 25 with him, but scored 11.5 against 15.5 with him. His minutes will go back to about 25 when Morant returns.",
+    "question": "Do the threes stay up, or fall back to his usual rate?",
+    "watch": [
+     "threes under 2.5 a game",
+     "minutes above 30"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "threes fall under 2.5 a game over five games",
+      "metric": "tpm",
+      "op": "<=",
+      "value": 2.5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes stay at 30+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "27; 31 in the two games without Morant",
+     "skills": "3pt, stl, low tov; weak reb, ast, blk",
+     "team": "PORTLAND forward; minutes depend on Morant's availability",
+     "age": null,
+     "fit": "threes help, but little else"
+    },
+    "opportunity": [
+     {
+      "when": "Morant out",
+      "since": "2026-10-31",
+      "games": 2,
+      "min": [
+       25.0,
+       31.0
+      ],
+      "note": "Minutes rose, but points fell from 15.5 to 11.5 and assists from 1.5 to 0.5; no other teammate was out.",
+      "again": "While Morant is out (ESPN ~Dec 1), expect about 31 minutes but not more scoring; at 25 minutes when he returns."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "cold",
+      "text": "31 minutes against Denver with 9 points on 38% shooting and 4 turnovers."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "minutes",
+      "text": "31 minutes at Utah, the first game without Morant, in a 22-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 26.2 min, 15.2 pts, 2.4 reb, 1.2 ast, 1.4 stl, 0.4 blk, 4.0 3pm, FG 58%, FT 100%; starter, 26 minutes, 4.0 threes",
+     "2026-11": "1 games, 1 starts, 31.0 min, 9.0 pts, 5.0 reb, 1.0 ast, 0.0 stl, 0.0 blk, 3.0 3pm, FG 38%, FT n/a; one game: 9 points, 3 threes, 4 turnovers in 31 minutes"
+    },
+    "draft": "Ranked 139th last season and 90th the year before; the three-point rate is the one thing keeping him in this year's range.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Donovan Clingan": {
+   "text": "A Top 80 player now and for the rest of the season, with Top 50 as the upside if his minutes return to 27 or more. He ranked 34th last season on 27 minutes and is at 24 this year with uneven nights (15 minutes in a 22-point win with 5 fouls). Rebounds and blocks (2.3) are elite, and free throws are the drag.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": "Top 50",
+    "upside_p": "mid",
+    "upside_if": "minutes return to 27 or more",
+    "rank_now": 57,
+    "changes": "Minutes returning to 27 or more",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 25,
+     "why": "Starter whose minutes are uneven; last season's role was 27 minutes",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Center who ranked 34th last season in 77 games on 27 minutes and 176th in 2024-25. He starts all six games for Portland at 24 minutes with 10.3 rebounds and 2.3 blocks, and his team option was exercised by the Blazers. The minutes have been uneven: 21, 21, 26, 29, 15 and 32. The 15 came in a 22-point win with 5 fouls, and the 32 on Nov 2 produced 17 points, 18 rebounds and 4 blocks. Free throws are 54.5% against 64.7% for his career.",
+    "question": "Do his minutes come back to 27, and does his block rate hold?",
+    "watch": [
+     "minutes of 27 or more",
+     "blocks over 2"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 27+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 27,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "blocks over 2.0 a game over five games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "24; 21 in the first two games, 32 on Nov 2",
+     "skills": "reb, blk, fg%; weak ft%, 3pt, ast",
+     "team": "PORTLAND, only starting center; Williams backs him up",
+     "contract": "team option exercised by Portland",
+     "age": null,
+     "fit": "blocks and rebounds help; FT% hurts"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "milestone",
+      "text": "32 minutes against Denver: 17 points, 18 rebounds, 4 blocks."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "foul",
+      "text": "15 minutes with 5 fouls in a 22-point win at Utah."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 22.4 min, 8.6 pts, 8.8 reb, 1.4 ast, 0.2 stl, 2.0 blk, 1.0 3pm, FG 53%, FT 55%; starter, 22 minutes, 2.0 blocks",
+     "2026-11": "1 games, 1 starts, 32.0 min, 17.0 pts, 18.0 reb, 3.0 ast, 0.0 stl, 4.0 blk, 1.0 3pm, FG 50%, FT n/a; one game: 17 points, 18 rebounds, 4 blocks in 32 minutes"
+    },
+    "draft": "Ranked 34th last season in 77 games. A Top 50 pick if the minutes reach 27; the team option is exercised, so the role is not in doubt.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Damian Lillard": {
+   "text": "A Top 50 player now, and Top 80 for the rest of the season. He ranked 8th in 2024-25 at 36 minutes and had no games last season; this year he plays 29 minutes, and the cold shot counts as luck. Age, a year away and minutes that look managed (24 to 33) mean he will miss games, which is why the season value sits below the per-game level.",
+   "view": {
+    "tag": null,
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 106,
+    "changes": "Minutes and his shot",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 29,
+     "why": "Minutes look managed after a year away; shot is cold, so lean on 2024-25 too",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Guard who ranked 8th in 2024-25 in 58 games on 36 minutes, 22nd the year before and 7th before that, with no games in 2025-26. He starts all six games for Portland at 29 minutes, below the 36 of 2024-25, with 19.3 points, 4.0 assists and 2.8 threes. The shot is cold (39.8% from the field against 44.5% career, 80.5% at the line against 92%), which the rank adjustment treats as luck. Turnovers (2.2) are fine. Minutes look managed: 24 in the 41-point win, 33 on Oct 23, then 27 and 30 in the last two games.",
+    "question": "Do his minutes and shot return to his old level?",
+    "watch": [
+     "minutes of 32 or more",
+     "field goals over 43% across 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes reach 32+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "field goals over 43% across five games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.43,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "29, managed after a missed season; 36 in 2024-25",
+     "skills": "pts, 3pt, ast, FT%; weak reb, blk, stl",
+     "team": "PORTLAND: Morant out until ~Dec 1, Sharpe until ~Mar 2; Lillard runs the offense",
+     "age": null,
+     "fit": "FT% and threes help"
+    },
+    "injuries": [
+     {
+      "what": "no games in 2025-26 (reason not in the data)",
+      "from": "2025-10",
+      "to": "2026-10",
+      "missed": null,
+      "note": "returned for the 2026-27 opener at 24 minutes, then 33 and 31"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "33 minutes against Sacramento in an 8-point win, the most in his first six games."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "return",
+      "text": "First game back after missing all of 2025-26: 24 minutes in a 41-point win over Phoenix."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 29.0 min, 19.2 pts, 4.0 reb, 3.6 ast, 1.0 stl, 0.2 blk, 3.2 3pm, FG 39%, FT 77%; starter, 29 minutes, 39% FG, 3.2 threes",
+     "2026-11": "1 games, 1 starts, 30.0 min, 20.0 pts, 6.0 reb, 6.0 ast, 1.0 stl, 0.0 blk, 1.0 3pm, FG 46%, FT 90%; one game: 20 points, 6 assists, 45% FG"
+    },
+    "draft": "Ranked 8th in 2024-25 before missing 2025-26. Age and the long layoff are the risk; check whether his minutes reach the mid-30s by March.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Deni Avdija": {
+   "text": "A Top 80 player now and for the rest of the season. He ranked 70th last season and has improved four years in a row. Free throws at 67% on 9.5 attempts a game are the one cold spot, and a normal rate lifts him. With Morant (ESPN ~Dec 1) and Sharpe (ESPN ~Mar 2) out, he carries the Portland offense, so the role is safe.",
+   "view": {
+    "tag": null,
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 80",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 131,
+    "changes": "Free throws and blocks recovering",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.3,
+      "l14": 0.2
+     },
+     "min": 32,
+     "b2b": "plays",
+     "why": "Stable 32-minute lead role; free throws are cold",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Forward who ranked 70th last season in 66 games on 33 minutes, 111th in 2024-25, 117th and 147th before that, so he has improved four years running. This year he starts all six games for Portland at 32 minutes, scoring 23.8 with 6.3 rebounds and 5.5 assists. The free throws are the cold spot (66.7% against 77.6% career) and he takes 9.5 a game, so a normal rate lifts his rank. Steals (0.8) and blocks (0.2) are thin. He played 23 minutes in the 41-point win and 35 on Nov 2.",
+    "question": "Do his free throws return to normal, and does he hold the role?",
+    "watch": [
+     "free throws over 72%",
+     "minutes above 32"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "free throws over 72% across five games",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.72,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes stay at 32+ over five games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "32; 23 in a 41-point win",
+     "skills": "pts, ast, reb, ft volume; weak stl, blk, 3pt",
+     "team": "PORTLAND: first option with Morant out until ~Dec 1",
+     "age": null,
+     "fit": "volume at the line helps FT% only if he shoots it well"
+    },
+    "log": [
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "38 minutes against Sacramento in an 8-point win, the most in his last six games."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "23 minutes in a 41-point win over Phoenix, sat early."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 5 starts, 31.2 min, 23.0 pts, 7.0 reb, 5.6 ast, 1.0 stl, 0.2 blk, 1.8 3pm, FG 49%, FT 67%; starter, 31 minutes, 67% FT",
+     "2026-11": "1 games, 1 starts, 35.0 min, 28.0 pts, 3.0 reb, 5.0 ast, 0.0 stl, 0.0 blk, 2.0 3pm, FG 46%, FT 67%; one game: 28 points, 3 rebounds, 5 assists"
+    },
+    "draft": "Ranked 70th last season and improving each year; a Top 80 pick with free throw upside.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Robert Williams III": {
+   "text": "A Top 120 player per game now, and Top 160 for the rest of the season because of the games he misses. He ranked 102nd last season in 59 games on the same 17 minutes, and rebounds and blocks are the value. His knee was questionable on Oct 31, and he has played 59, 20, 6 and 35 games in the last four seasons.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 160",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 150,
+    "changes": "Health and blocks recovering",
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "prev": 0.4,
+      "l14": 0.2
+     },
+     "min": 16,
+     "why": "Same 17-minute backup role as last season",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Center who ranked 102nd last season in 59 games on 17 minutes, 110th in 20 games, 93rd in 6 games and 75th in 35. He is a backup big for Portland at 17 minutes with 7.0 rebounds, 0.8 blocks and 65% shooting. His knee was listed questionable for Oct 31 and he played 14 minutes in the 22-point win. Blocks are below his usual (0.8 against an expected 1.2). Free throws (66.7%) are in line with his 64.9% career mark.",
+    "question": "Can he stay healthy enough to keep a 17 minute role?",
+    "watch": [
+     "knee availability",
+     "blocks of 1.0 or more"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "blocks of 1.0 or more over five games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "plays at least 4 of the next 5 team games",
+      "metric": "gp",
+      "op": ">=",
+      "value": 4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "17 behind Clingan; 14-21 in the last five",
+     "skills": "reb, blk, FG%; weak 3pt, FT%, ast",
+     "team": "PORTLAND, backup to Clingan",
+     "age": null,
+     "fit": "FG% helps; FT% hurts"
+    },
+    "injuries": [
+     {
+      "what": "knee",
+      "from": "2026-10-31",
+      "to": "2026-10-31",
+      "missed": 0,
+      "note": "listed questionable, played 14 minutes at Utah"
+     },
+     {
+      "what": "seasons: 59 games in 2025-26, 20 in 2024-25, 6 in 2023-24, 35 in 2022-23",
+      "from": "2022-23",
+      "to": "2025-26",
+      "missed": null,
+      "note": "under 60 games in each of the last four seasons"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "cold",
+      "text": "15 minutes against Denver with 2 points on 25% shooting."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "injury",
+      "text": "Knee listed questionable at Utah, played 14 minutes in a 22-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 games, 0 starts, 17.0 min, 8.0 pts, 7.2 reb, 0.8 ast, 0.8 stl, 1.0 blk, 0.0 3pm, FG 74%, FT 67%; backup big, 17 minutes, 74% FG",
+     "2026-11": "1 games, 0 starts, 15.0 min, 2.0 pts, 6.0 reb, 2.0 ast, 0.0 stl, 0.0 blk, 0.0 3pm, FG 25%, FT n/a; one game: 2 points, 6 rebounds in 15 minutes"
+    },
+    "draft": "Ranked 102nd last season. A cheap Top 120 pick whose games played, not talent, is the whole risk.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Yang Hansen": {
+   "text": "A 160+ player now and for the rest of the season. He has played three of Portland's six games, all blowouts of 20 or more points, and sat out the other three on coach's decisions. He ranked 437th last season on 7 minutes, and nothing in the data points to a rotation role.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 252,
+    "changes": "A rotation role at center",
+    "proj": {
+     "w": {
+      "season": 0.6,
+      "prev": 0.2,
+      "l14": 0.2
+     },
+     "min": 9,
+     "why": "Only plays in blowouts; small sample",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Center who ranked 437th last season in 43 games on 7 minutes. This season he has played 3 of Portland's 6 games and sat out three with a coach's decision (Oct 23, Oct 27 and Nov 2). In the three games he played 12, 5 and 13 minutes, all three in games decided by 20 or more, with 4.7 points and 3.3 rebounds. The rank (252nd) reflects a tiny sample. He has no free throw attempts and almost no blocks.",
+    "question": "Does he get a rotation role at center, or stay out of the rotation?",
+    "watch": [
+     "minutes of 15 or more",
+     "a frontcourt injury at Portland"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays at least 3 of the next 5 team games",
+      "metric": "gp",
+      "op": ">=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "garbage time",
+     "minutes": "10 in three games; three coach's decisions",
+     "skills": "none yet",
+     "team": "PORTLAND third center behind Clingan and Williams",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "news",
+      "text": "Did not play against Denver: coach's decision."
+     },
+     {
+      "date": "2026-10-27",
+      "kind": "news",
+      "text": "Did not play against the Lakers: coach's decision."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "news",
+      "text": "Did not play against Sacramento: coach's decision."
+     }
+    ],
+    "arc": {
+     "2026-10": "3 games, 0 starts, 10.0 min, 4.7 pts, 3.3 reb, 0.7 ast, 0.3 stl, 0.3 blk, 1.3 3pm, FG 50%, FT n/a; three games, 10 minutes, 4.7 points"
+    },
+    "draft": "Ranked 437th last season; a prospect, not a draft target.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Sidy Cissoko": {
+   "text": "A 160+ player now and for the rest of the season. He plays 22 minutes off the bench for little: 6.2 points and 4.2 rebounds with almost no steals or blocks. His shooting (56.5% against 40.8% career) should fall and the free throws (54.5%) hurt, and he ranked 361st last season.",
+   "view": {
+    "tag": null,
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "rank_now": 266,
+    "changes": "Steals, blocks or scoring picking up",
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "prev": 0.2,
+      "l14": 0.3
+     },
+     "min": 21,
+     "why": "Steady 22-minute bench role; shooting is hot",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Wing who ranked 361st last season in 75 games on 19 minutes, 370th in 2024-25 (22 games) and 261st before that. He plays 22 minutes off the bench for Portland and has not started in six games. The production is thin: 6.2 points, 4.2 rebounds, 1.8 assists, 0.5 steals and no blocks. Field goals are 56.5% against a 40.8% career rate, which should fall. Free throws are a drag at 54.5%.",
+    "question": "Does he do enough in 22 minutes to count, or stay a zero?",
+    "watch": [
+     "steals of 1.0 or more",
+     "field goals falling toward 41%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals reach 1.0 a game over five games",
+      "metric": "stl",
+      "op": ">=",
+      "value": 1.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "22 off the bench; 19 last season",
+     "skills": "reb; weak stl, blk, 3pt, FT%",
+     "team": "PORTLAND wing depth with Morant and Sharpe out",
+     "age": null,
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "25 minutes with 4 fouls in a 41-point win over Phoenix, the most in his last six games."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 0 starts, 21.8 min, 5.8 pts, 4.4 reb, 2.2 ast, 0.6 stl, 0.0 blk, 0.6 3pm, FG 50%, FT 55%; bench wing, 22 minutes",
+     "2026-11": "1 games, 0 starts, 22.0 min, 8.0 pts, 3.0 reb, 0.0 ast, 0.0 stl, 0.0 blk, 2.0 3pm, FG 100%, FT n/a; one game: 8 points in 22 minutes"
+    },
+    "draft": "Ranked 361st last season; not a draft target.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  },
+  "Darius Acuff Jr.": {
+   "text": "A Top 120 player now and for the rest of the season, with Top 80 as the upside if his shooting settles. The 37 minutes and 26 points as Sacramento's lead guard are real. The cost is 40.6% shooting on 24 shots a game and 3.6 turnovers, with almost no steals or blocks. Keegan Murray and Raynaud are out until about Nov 10 and Simmons is out for the season, so the load stays.",
+   "view": {
+    "tag": null,
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": "Top 80",
+    "upside_p": "mid",
+    "upside_if": "shooting settles toward 44% with the same load",
+    "rank_now": 109,
+    "changes": "Shooting recovering and turnovers falling",
+    "proj": {
+     "w": {
+      "season": 0.6,
+      "l14": 0.25,
+      "l7": 0.15
+     },
+     "min": 37,
+     "b2b": "plays",
+     "why": "Rookie with a 37-minute lead guard job; no earlier history",
+     "at": "2026-11-04T21:18:49Z"
+    },
+    "rv": 9
+   },
+   "note": {
+    "story": "Rookie guard with no earlier NBA seasons. He starts all seven games for Sacramento at 36.6 minutes, scoring 26.1 with 6.3 assists and 3.0 threes. The cost is 40.6% shooting on 23.6 attempts and 3.6 turnovers, with free throws at 84.8%. Sacramento has lost six of seven games, three of them by 25 or more. Keegan Murray (ESPN ~Nov 10) and Raynaud (ESPN ~Nov 10) are out, so the load is unlikely to shrink soon.",
+    "question": "Does his shooting improve, and does he keep the lead guard role all year?",
+    "watch": [
+     "field goals over 43% across 5 games",
+     "turnovers under 3 a game"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "field goals over 43% across five games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.43,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "turnovers under 3.0 a game over five games",
+      "metric": "tov",
+      "op": "<=",
+      "value": 3.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "37; 41 on Oct 29",
+     "skills": "pts, ast, 3pt, FT%; weak FG%, high tov, stl, blk",
+     "team": "SACRAMENTO, lead guard; LaVine starts next to him; Murray and Raynaud out until ~Nov 10",
+     "age": null,
+     "fit": "points and assists help; turnovers hurt"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "milestone",
+      "text": "25 points, 5 rebounds, 6 assists and 5 turnovers in 37 minutes in a 15-point win over Dallas, Sacramento's only win so far."
+     },
+     {
+      "date": "2026-10-29",
+      "kind": "minutes",
+      "text": "41 minutes against New Orleans in a 12-point loss, his season high in the last six games."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 6 starts, 36.5 min, 26.3 pts, 3.7 reb, 6.3 ast, 0.7 stl, 0.2 blk, 3.2 3pm, FG 40%, FT 86%; lead guard, 26.3 points, 40% FG, 3.3 turnovers",
+     "2026-11": "1 games, 1 starts, 37.0 min, 25.0 pts, 5.0 reb, 6.0 ast, 1.0 stl, 0.0 blk, 2.0 3pm, FG 48%, FT 75%; one game: 25 points, 6 assists, 5 turnovers"
+    },
+    "draft": "Rookie with a heavy role on a losing team. The load is a strong sign for next year, but wait for a full season of shooting.",
+    "at": "2026-11-04T21:18:49Z",
+    "rv": 9
+   }
+  }
+ }
+}
