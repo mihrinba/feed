@@ -37,6 +37,7 @@ import datetime as dt, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import NBA_SEASON, RAW  # noqa: E402
+import tiers as TR  # noqa: E402
 
 ADV = os.path.join(NBA_SEASON, "advice.json")
 STATE = os.path.join(NBA_SEASON, "player_state.json")
@@ -166,6 +167,8 @@ def nums_in(obj):
 # Two axes (Serhat 3 Kas): how we said it (ifade / style) and whether what we said holds up (mantık / logic). Outcome accuracy is
 # the third measure, later, in take_eval.py. Every check code belongs to one axis; the dashboard and the lab gate count them apart.
 AXIS = {
+    "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
+    "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -206,7 +209,12 @@ def check_take(player, x, E, T, out_names, strict=None):
         add("HATA" if hard else "UYARI", "no_return_date", f"{', '.join(nd[:4])} Out ama yorumda dönüş tahmini yok (v6)")
     if LABEL.search(t):
         add("HATA", "label", f"etiketli cümle ({LABEL.search(t).group(0).strip()})")
-    if x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "9") >= "2026-11-03T10" and \
+    if (x.get("rv") or 0) >= 9 and re.search(r"\((Lock|Rental|Stream|Stash|Radar|Fade)\)|\b(Lock|Rental|Stash|Radar)\b", t):
+        add("HATA", "v9_tag_word", "v9'da etiket kelimesi yok (Lock / Rental / Stash / Radar / Fade)")
+    if (x.get("rv") or 0) >= 9 and x.get("kind") in ("game", "injury", "trade", "review", "status", None) and \
+            not re.search(r"\bTop (10|25|50|80|120|160)\b|160\+|outside the Top 160", t):
+        add("HATA", "no_view", "görüş cümlesi yok (v9: \"Expect a Top 50 player for the rest of the season.\")")
+    elif (x.get("rv") or 0) < 9 and x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "9") >= "2026-11-03T10" and \
             not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
         add("HATA", "no_view", "görüş cümlesi yok (\"Expect a Top 150 player for the rest of the season (Lock).\")")
     if x.get("at", "9") >= "2026-11-03T13:30" and not x.get("rv"):
@@ -246,16 +254,42 @@ def check_view(pn, v, cx, last_text, team_inj=None):
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
+    v9 = (v.get("rv") or 0) >= 9
+    if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
+        O, bd, tg = TR.ORDER, (lambda r: TR.O.index(TR.bd(r))), TR.legacy_tag(v)
+    else:
+        O, bd = ORDER, band
     p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
     if len(w) > 28:
         add("HATA", "window_len", f"window {len(w)} karakter (en çok 28): \"{w}\"")
     if re.search(r"(?<![\w-])" + re.escape(ln) + r"(?![\w-])", w):
         add("HATA", "window_self", f"window'da kendi adı: \"{w}\"")
-    if tr and tr not in TIERS:
+    if tr and (tr not in TR.ORDER if v9 else tr not in TIERS):
         add("HATA", "tier_unknown", f"tanımsız kademe {tr}")
+    if v9:
+        if v.get("tag"):
+            add("HATA", "v9_tag", f"v9'da etiket yok (tag: {v['tag']})")
+        if v.get("role") not in TR.ROLES:
+            add("HATA", "v9_role", f"role own / borrowed / out olmalı: {v.get('role')}")
+        if v.get("ros") not in TR.ORDER:
+            add("HATA", "v9_ros", f"ros kademesi yok ya da tanımsız: {v.get('ros')}")
+        if not tr and v.get("role") != "out":
+            add("HATA", "v9_now", "Şimdi (tier) yok; sadece role out'ta boş olur")
+        if v.get("role") == "borrowed" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w):
+            add("HATA", "v9_borrowed_window", f"ödünç rolün dönemi kim / ne zaman belli değil: \"{w}\"")
+        if v.get("role") == "out" and not (w or v.get("return")):
+            add("HATA", "v9_out_window", "sakat ama dönüş (window / return) yok")
+        if v.get("upside"):
+            if v["upside"] not in TR.ORDER:
+                add("HATA", "v9_upside", f"upside kademesi tanımsız: {v['upside']}")
+            if v.get("upside_p") not in TR.UPSIDE_P or not (v.get("upside_if") or "").strip():
+                add("HATA", "v9_upside_p", "upside için upside_p (low / mid / high) ve upside_if (ne olursa) gerekli")
+            ref = v.get("ros") or tr
+            if v["upside"] in TR.ORDER and ref in TR.ORDER and TR.ORDER.index(v["upside"]) >= TR.ORDER.index(ref):
+                add("HATA", "v9_upside_low", f"upside {v['upside']}, ROS {ref}'tan iyi değil")
     ra = ((cx or {}).get("rank") or {}).get("adjusted")
-    if ra and tr in ORDER and tg not in ("Stash", "Fade") and abs(ORDER.index(tr) - band(ra)) >= 2:
-        add("UYARI", "tier_vs_adjusted", f"kademe {tr} ama düzeltilmiş sıra #{ra} ({ORDER[band(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
+    if ra and tr in O and tg not in ("Stash", "Fade") and abs(O.index(tr) - bd(ra)) >= 2:
+        add("UYARI", "tier_vs_adjusted", f"kademe {tr} ama düzeltilmiş sıra #{ra} ({O[bd(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
     if tg == "Stash" and re.search(r"~?\s*(Nov|Dec|Jan|Feb|Mar|Apr)\s+\d+", w or ""):
         m_ = re.search(r"(Nov|Dec|Jan|Feb|Mar|Apr)\s+(\d+)", w)
         mo = {"Nov": 11, "Dec": 12, "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4}[m_.group(1)]
@@ -271,7 +305,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         if li:
             add("UYARI", "rental_link", f"Rental bağlantısı zayıf: {li}")
     sea = (cx or {}).get("seasons") or []
-    if tr in ORDER and tg in ("Lock", "Rental") and sea and isinstance(sea[0][-1], int) and ORDER.index(tr) - band(sea[0][-1]) >= 2:
+    if tr in O and tg in ("Lock", "Rental") and sea and isinstance(sea[0][-1], int) and O.index(tr) - bd(sea[0][-1]) >= 2:
         if not re.search(r"last season|last year|\b20\d\d-\d\d\b", last_text, re.I):
             add("UYARI", "below_last_season", f"kademe {tr}, geçen sezon #{sea[0][-1]}; neden daha aşağı, yorumda söylenmeli")
     if upside_unrecorded(last_text, v):
@@ -298,16 +332,16 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         add("HATA", "rental_window", f"Rental dönemi kim / ne zaman belli değil: \"{w}\"")
     # 4 Kas (Jalen Smith: Lock · Top 125, oysa rolü Claxton'ın yokluğundan ve Claxton o hafta dönüyordu): geçmişinin 2+ kademe üstünde
     # sezonluk bir görüş, takımda birkaç gün içinde dönecek bir eksik varken kanıt ister.
-    best = min((band(x[-1]) for x in sea[:3] if isinstance(x[-1], int)), default=None)
-    if tr in ORDER and tg == "Lock" and best is not None and best - ORDER.index(tr) >= 2 and v.get("at"):
+    best = min((bd(x[-1]) for x in sea[:3] if isinstance(x[-1], int)), default=None)
+    if tr in O and tg == "Lock" and best is not None and best - O.index(tr) >= 2 and v.get("at"):
         d0 = dt.date.fromisoformat(v["at"][:10])
         soon = [i["name"] for i in (team_inj or []) if i.get("name") != pn and i.get("status") in ("Out", "Suspension", "Day-To-Day")
                 and i.get("return") and 0 <= (dt.date.fromisoformat(i["return"][:10]) - d0).days <= 7]
         if soon:
-            add("UYARI", "role_from_returning", f"{tr} sezon boyu, ama son sezonlarda en iyi {ORDER[best]}; {', '.join(soon[:3])} 7 gün içinde dönüyor: rol o eksikten mi geliyor? (Jalen Smith dersi)")
+            add("UYARI", "role_from_returning", f"{tr} sezon boyu, ama son sezonlarda en iyi {O[best]}; {', '.join(soon[:3])} 7 gün içinde dönüyor: rol o eksikten mi geliyor? (Jalen Smith dersi)")
     # 4 Kas (pilot v7 ile başlangıç aynı veriyle 23 oyuncunun 9'unda farklı kademe verdi): yeni maç yokken görüş değişiyorsa nedeni yazılmalı.
     pv = (cx or {}).get("view") or {}
-    if pv.get("tier") in ORDER and tr in ORDER and pv.get("tier") != tr and pv.get("at"):
+    if pv.get("tier") in O and tr in O and pv.get("tier") != tr and pv.get("at"):
         new_games = [m for m in (cx or {}).get("minutes") or [] if m and f"{pv['at'][:4]}-{m[0]}" > pv["at"][:10]]
         if not new_games:
             add("UYARI", "flip_no_new_data", f"{pv['tier']} → {tr} ama önceki görüşten beri maç yok: neyin değiştiğini yorumda söyle (yeni haber, düzeltme) ya da önceki görüşte kal")
