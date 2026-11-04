@@ -6935,7 +6935,10 @@ const lgSub = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="
 // the left menu follows the header out of view (the header scrolls away on wide screens)
 function railTop(){ const h = document.querySelector('header'); if (!h) return; requestAnimationFrame(() => { const nv = $('#nav'), o = $('#out'), f0 = [nv && nv.offsetHeight > 4 ? nv : null, o && o.firstElementChild].find(Boolean), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;   // iPad 2 Nov: the rail's top lines up with the page's first card; K47 (3 Nov): on My team that is the team band, not the page grid
     const hb = h.getBoundingClientRect().bottom + scrollY + 12, t = Math.max(hb, f ? f.getBoundingClientRect().top + scrollY : hb); document.documentElement.style.setProperty('--railtop', Math.round(t) + 'px'); }); }
-addEventListener('resize', railTop);   // iPad 2 Nov: the rail no longer follows the scroll in JS (it jittered); CSS sticky does it
+addEventListener('resize', railTop);
+// K66 (Serhat 3 Nov, PC: window ↔ full screen settled late): a resize that stays on the same side of 1080 px never re-rendered, so name fitting,
+// whole-chip week strips and the Haram board kept the old width until the next tap. Redo only those, once the resize has stopped (no full render).
+{ let rzT = 0; addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { try { scrollKeep(); fitAll(); } catch (e) {} }, 120); }); }   // iPad 2 Nov: the rail no longer follows the scroll in JS (it jittered); CSS sticky does it
 function strip(){
   const w = curW(), NWL = NW(), i = NWL.indexOf(w), sc = scopeOf(), scoped = tab === 'lg';
   const notYet = w === CUR && !played(w), g0 = notYet && LIVEOK && LV.today ? LV.today.games.filter(g => g.state === 'pre' && g.start).map(g => new Date(g.start)).sort((a, b) => a - b)[0] : null;
