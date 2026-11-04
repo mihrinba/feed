@@ -5003,6 +5003,10 @@ html body .lsub .psm button{white-space:nowrap} .lsub .lgcs{display:none} @media
 /* K116 (Serhat 4 Kas, iPad landscape): with plain (B) chips the arrows looked far from the weeks — beside arrows (wide screens) the chips keep a faint fill so the row reads as one group */
 @media (min-width:1080px){ html body #out .wslot .wbx.wchips .wch:not(.on){background:color-mix(in srgb,var(--ink) 5%,transparent) !important} }
 @media (min-width:1080px){ html body #out .wslot .wbx.wchips{justify-content:center !important;column-gap:8px !important} html body #out .wslot .wbx.wchips .wcs{margin:0 !important} }
+/* v9 view badge (Serhat 4 Nov): NOW tier · window → ROS tier · ↑upside; neutral background, the tiers carry the colour */
+html body .tgb.tg-v9{background:color-mix(in srgb,var(--muted) 10%,transparent);color:var(--txt,inherit)}
+html body .tgb.tg-v9 .v9l{font:800 9px Inter,sans-serif;letter-spacing:.06em;opacity:.7} html body .tgb.tg-v9 .v9a{opacity:.6;font-weight:600}
+html body .tgb small.tr.tr-10{background:#08502a !important;color:#fff !important}
 </style>
 </head>
 <body>
@@ -6243,7 +6247,16 @@ const BASIS = (x, name) => { const b = x.basis || x.b, tt = x.team_text || x.tt,
     : `<p><span class="pbl">${esc(to || 'Team')}</span>${esc(tt)}</p>`) : ''}</div>`; };
 // F34 (Serhat 3 Nov): Claude's status tag — the same for everyone; full on the card, short in Players
 const TGC = {Lock: 'lock', Rental: 'rent', Stream: 'strm', Stash: 'stsh', Radar: 'radr', Fade: 'fade'};
-const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return '';
+// v9 (Serhat 4 Nov): no tags. Now (tier for the window) → ROS (rest of season) · upside with its probability; tiers 10/25/50/80/120/160/160+
+const V9T = t => (t || '').replace('Top ', 'T');
+const V9C = t => ({'Top 10': 'tr-10', 'Top 25': 'tr-25', 'Top 50': 'tr-50', 'Top 80': 'tr-75', 'Top 120': 'tr-100'})[t] || '';
+const TAGB9 = (t, full) => { const out = t.role === 'out', now = out ? 'OUT' : V9T(t.tier), ros = t.ros && (out || t.ros !== t.tier) ? t.ros : '';
+  const P = {low: 'low', mid: 'mid', high: 'high'}, up = t.upside ? `<b class="tup">↑${esc(t.upside.replace('Top ', ''))}${full && t.upside_p ? ' ' + P[t.upside_p] : ''}</b>` : '';
+  const win = full && t.window ? `<small>${esc(t.window.replace(/^out until /, ''))}</small>` : '';
+  const ttl = `Claude's view: now ${out ? 'out' : t.tier}${t.window ? ' (' + t.window + ')' : ''}${t.ros ? ' · rest of season ' + t.ros : ''}${t.upside ? ' · upside ' + t.upside + ' (' + (t.upside_p || '?') + (t.upside_if ? ': ' + t.upside_if : '') + ')' : ''}`;
+  const lo = !out && !V9C(t.tier) && !V9C(t.ros) ? ' tg-low' : '';
+  return `<i class="tgb tg-v9${lo}" title="${esc(ttl)}">${full ? '<span class="v9l">NOW</span>' : ''}${out ? `<small class="tr">${now}</small>` : `<small class="tr ${V9C(t.tier)}">${esc(now)}</small>`}${win}${ros ? `<span class="v9a">→</span>${full ? '<span class="v9l">ROS</span>' : ''}<small class="tr ${V9C(ros)}">${esc(V9T(ros))}</small>` : ''}${up}</i>`; };
+const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''; if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
   if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
   // K76 / F48 (Serhat 3 Nov, Take Tracker notes): colour says the value — a Below 150 view is grey whatever its tag; "upside 50" when Claude sees a higher ceiling
@@ -6886,8 +6899,8 @@ function playerView(w, me, season){
   let rows = [...pool].sort((a, b) => pK === 'own' ? pD * SN(a.owner || 'zzz').localeCompare(SN(b.owner || 'zzz')) || b.zt - a.zt : pK === 'name' ? pD * a.name.localeCompare(b.name) : pD * (val(a, pK) - val(b, pK)) || b.zt - a.zt);
   [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);      // # = rank by Value, whatever the sort
   if (pMine) rows = rows.filter(r => r.owner === me); else if (pFA) rows = rows.filter(r => !r.owner);
-  const tagOf = n => { const t = (D.tags || {})[n]; return !t ? '' : TGC[t.tag] && t.tier !== 'Below 150' ? t.tag : t.tier === 'Below 150' ? '150+' : ''; };
-  if (pTags.size) rows = rows.filter(r => pTags.has(tagOf(r.name)));   // F53: e.g. only Rental + Lock
+  const tagOf = n => { const t = (D.tags || {})[n]; return !t ? '' : t.role ? (t.role === 'out' ? 'Out' : t.tier || '') : TGC[t.tag] && t.tier !== 'Below 150' ? t.tag : t.tier === 'Below 150' ? '150+' : ''; };
+  if (pTags.size) rows = rows.filter(r => pTags.has(tagOf(r.name)) || (pTags.has('Upside') && ((D.tags || {})[r.name] || {}).upside));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
   const showTag = pFA || pTags.size > 0;
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
@@ -6915,7 +6928,7 @@ function playerView(w, me, season){
   const PERS = [['season', 'Season', 'Season'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['today', 'Today', 'Today']];
   const segPer = `<span class="pseg">${PERS.map(([k, a, b]) => `<button data-pper="${k}" aria-pressed="${pPer === k}">${L2(a, b)}</button>`).join('')}</span>`;
   const segShow = `<span class="pseg"><button data-pall2="1" aria-pressed="${!pMine && !pFA}">${L2('All players','All')}</button>${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span>`;
-  const TAGL = [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pfc tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pfc pclr" data-ptag="">Clear</button>' : ''}</div>`;
+  const V9ON = Object.values(D.tags || {}).some(t => t.role), TAGL = V9ON ? ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160', '160+', 'Out', 'Upside'] : [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pfc tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pfc pclr" data-ptag="">Clear</button>' : ''}</div>`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}">`;
   const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
   const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button></span>`;
