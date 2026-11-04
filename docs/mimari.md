@@ -59,9 +59,11 @@ Tek repo (`mihrinba/feed`, özel), tek hat (`hat.yml`), üç ürün: **lig sites
 | `prev_avgs.py` | Geçen sezon ortalamaları (BBM'de olmayan oyuncular, ESPN) → `data/nba/<önceki>/espn_avgs.json` | Eksik oyuncular, bir kez |
 | `career.py` | Eski sezonlar (kart → More seasons) → `data/nba/career.json`; her sezon kendi havuzunda sıra (K52) → `data/nba/career_ranks.json` | Eksik oyuncular, bir kez (koşu başına sınırlı) |
 | `dan.py` | Dan'in G-Sheet'i (Injury Replacement Board, streaming takvimi) → `raw/dan.json` (sadece tavsiye) | Her çalışmada (`advisor/run.py` içinden) |
-| `events.py` | Claude yorumu bekleyen olaylar (maç, sakatlık, takas, haftalık tarama; pilot set) + bağlam (`rank.adjusted` / `rank.luck`, `seasons`, oyuncu dosyası) → `events.json`; şablon not → `auto_takes.json` (sitede gösterilmez) | Her çalışmada |
-| `take_scorecard.py` | Claude kademelerinin karnesi (14+ gün önceki görüş ↔ sonraki maçlar) → `take_scorecard.json`, `reports/yorum_karnesi.md` | Her çalışmada |
-| `take_export.py` | Bütün yorumlar + sonrası → `take_log.json`, `reports/take_export.json` (Take Tracker sayfası) | Her çalışmada |
+| `events.py` | Claude yorumu bekleyen olaylar (maç, sakatlık, takas, review: eski kural / dönemi biten / eski görüş) + bağlam → `events.json`; haftalık lab anlık görüntüsü → `lab/` | Her çalışmada |
+| `experts.py` | Dış kaynak görüşleri (Dan'in board'u otomatik; BBM / Yahoo / Dan bölümü elle) → `experts/` | Her çalışmada (dan-board) |
+| `take_eval.py` | Bütün görüşlerin değerlendirmesi (dönem farkında, no-AI referanslı) → `evals/`, `take_summary.json`, `reports/yorum_karnesi.md` | take_export içinden |
+| `lab.py` | Kural laboratuvarı: replay, mantık denetçisi, kapı, terfi (`docs/yorum_sistemi.md`) | İyileştirme turu |
+| `take_export.py` | advice.json → `takes/` arşivi; değerlendirme; panel verisi `reports/take_export.json` (repoya girmez) | Her çalışmada |
 | `check_takes.py` | Yazılan yorumların kontrolü (sakat takım arkadaşı, üslup, veride olmayan sayı, görüş cümlesi) | Claude yorum görevi, push'tan önce |
 | `manual.py` | Serhat'ın Yahoo ekran görüntüsünden yazılan metin → `sources/manual/weeks/W<n>.json` | Elle (Claude) |
 | `checks.py` | Yahoo takım toplamı ↔ bizim ESPN hesabımız farkları → `data/league/<sezon>/checks.json` | Her çalışmada (birikmeli) |
@@ -111,14 +113,14 @@ Siteye giden, herkese aynı yorumlar (G12: tavsiye değil). Talimat ve **kural s
 pilot set — Underwood kadrosu + en iyi 10 boştaki — yeniden yazılır; günlük koşular bütün kadroları kapsar). Hat `events.py` ile olayları
 ve bağlamı hazırlar (yapay zekâ yok); zamanlanmış Claude görevi (07:30 ve 18:30 Amsterdam) yorumları yazar:
 `advice.json` (yorumlar), `player_state.json` (etiket Lock / Rental / Stream / Stash / Radar / Fade + kademe Top 25…Top 150 / Below 150),
-`player_notes.json` (oyuncu dosyası), `take_runs.json` (çalıştırma kaydı). Kontrol: `check_takes.py`; karne: `take_scorecard.py`;
+`player_notes.json` (oyuncu dosyası), `take_runs.json` (çalıştırma kaydı). Kontrol: `check_takes.py` (iki eksen: ifade / mantık); değerlendirme: `take_eval.py`; ayrıntı `docs/yorum_sistemi.md`;
 Take Tracker (özel claude.ai sayfası, `tools/take_tracker.html` + `take_export.py`). Pazartesi ayrı bir görev haftalık öz değerlendirme
 yapar ve dersleri talimata yazar.
 
 ### 3.6 Hat — `.github/workflows/`
 `hat.yml`: sabah 05:10–06:30 UTC (09:00 waiver'ından önce, 4 deneme) + 10:30 UTC (waiver sonrası) + 16:20 UTC (maç öncesi sakatlıklar,
 akşam Claude yorumundan önce) + elle + `data/run_request.txt` push'u (kod / kadro push'u hattı çalıştırmaz). Adımlar: `nba_pos.py` →
-`news.py` → `prev_avgs.py` → `career.py` → `advisor/run.py` (ESPN, Dan → tavsiye) → `events.py` → `take_scorecard.py` → `take_export.py`
+`news.py` → `prev_avgs.py` → `career.py` → `advisor/run.py` (ESPN, Dan → tavsiye) → `events.py` → `experts.py` → `check_takes.py --store` → `take_export.py` (→ `take_eval.py`)
 → `collectors/checks.py` → `site/build.py` → `data/` ve `reports/` commit → canlı siteyi yayınla (`.prod-paused` yoksa) → `dev.yml`'i
 başlat. `tests.yml` / `qa.yml`: sadece elle ya da PR (testler yerelde koşar). Ayrıntı: `docs/hat.md`.
 
@@ -161,9 +163,9 @@ Waiver raporu zamanlanmış değildir: Serhat'ın sohbetinde üretilir.
 | Strateji | `advisor/strategy.json` | Serhat + Claude |
 | Kurallar ve nedenleri | `docs/tavsiye.md` | Claude (her kural değişikliğinde) |
 | Tavsiye çıktısı | `reports/brief.md`, `detail.md`, `brief.json` | hat |
-| Claude yorum olayları / şablon not | `data/nba/<sezon>/events.json`, `auto_takes.json`, `events_state.json` | hat (`events.py`) |
+| Claude yorum olayları | `data/nba/<sezon>/events.json`, `events_state.json`, `lab/snap_*` | hat (`events.py`) |
 | Claude yorumları, görüşler, oyuncu dosyası | `data/nba/<sezon>/advice.json`, `player_state.json`, `player_notes.json`, `take_runs.json` | Claude yorum görevi |
-| Yorum geçmişi ve karnesi | `take_log.json`, `take_scorecard.json`, `reports/take_export.json`, `reports/yorum_karnesi.md` | hat |
+| Yorum arşivi, değerlendirme, dış kaynaklar | `takes/`, `evals/`, `experts/`, `take_summary.json`, `reports/yorum_karnesi.md`, `reports/lint.json` | hat |
 | Yorum talimatı ve kural sürümü | `docs/claude_yorum.md` | Claude (Serhat'ın onayıyla), haftalık öz değerlendirme |
 | Site kuralları / iş listesi | `docs/tasarim.md`, `docs/backlog.md` | Claude (her site isteğinde) |
 

@@ -1,5 +1,13 @@
-# Claude görüş karnesi — 2026-11-02
+# Claude görüş karnesi: 2026-11-02
 
-0 görüş ölçüldü (14+ gün önce verilen, o günden beri 4+ maç) · tutan 0
+Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
-Henüz ölçülecek kadar eski görüş yok (görüşler 3 Kas 2026'dan beri yazılıyor; ilk karne ~17 Kas).
+| Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
+|---|---|---|---|---|---|---|---|
+| v7 | 213 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v8 | 255 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+
+## Öneriler (otomatik)
+
+- **info** No call has 4+ games in its window yet; accuracy numbers start about a week after a take. → Nothing to do; ratings and lint still guide the rules meanwhile.
+- **mid** Lint 'num_not_in_data' fired 5 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.

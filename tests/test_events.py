@@ -18,35 +18,26 @@ def prev(n=4, **k):
     return [g(**k) for _ in range(n)]
 
 
-def test_auto_game_explains_minutes_with_absent_teammate():
-    e = {"player": "Neemias Queta"}
-    wo = [{"teammate": "Mitchell Robinson", "with": 19.6, "without": 27.0, "games_without": 1}]
-    inj = [{"name": "Mitchell Robinson", "status": "Out", "return": "2026-11-02"}]
-    t = events.auto_game(e, ["minutes 27 vs 19.6 avg"], g(), prev(min=19.6, starter=False), wo, inj, 3)
-    assert t.startswith("Bigger role while Robinson is out.") and "27.0 without Robinson and 19.6 with him" in t
-    assert "around Nov 2" in t and "3 games next week" in t
+def test_window_date_season_year():
+    import datetime as dt
+    ref = dt.date(2026, 11, 3)
+    assert events.window_date("until Poeltl returns (ESPN ~Nov 4)", ref) == dt.date(2026, 11, 4)
+    assert events.window_date("from his return ~Jan 2", ref) == dt.date(2027, 1, 2)
+    assert events.window_date("rest of season", ref) is None
 
 
-def test_auto_game_bad_night_in_normal_role_says_so():
-    e = {"player": "Austin Reaves"}
-    p = prev(min=36.0, pts=25.0, fgm=8, fga=14, stl=1.0, tov=3.0)
-    t = events.auto_game(e, ["bad night"], g(min=39.0, pts=15.0, fgm=5, fga=16, stl=0.0, blk=0.0, tov=6.0), p, [], [])
-    assert t.startswith("One quiet night, role unchanged. 15 points against his 25.0 average, on 5-of-16 shooting")
-    assert "No clear reason" not in t
-
-
-def test_auto_game_no_reason_and_steady():
-    e = {"player": "Tristan da Silva"}
-    assert events.auto_game(e, ["minutes"], g(min=35.0), prev(min=27.6), [], []).startswith("More minutes, no clear reason.")
-    assert events.auto_game(e, ["steady"], g(), prev(min=26.0), [], []).startswith("Normal night")
-
-
-def test_core_player_gets_minutes_not_useful():
-    e = {"player": "Desmond Bane"}
-    wo = [{"teammate": "Paolo Banchero", "with": 30.0, "without": 37.0, "games_without": 4}]
-    inj = [{"name": "Paolo Banchero", "status": "Out", "return": "2026-11-22"}]
-    t = events.auto_game(e, ["minutes"], g(min=40.0), prev(min=33.6), wo, inj, 3, core=True)
-    assert "expect the extra minutes until then" in t and "useful" not in t
+def test_window_due():
+    import datetime as dt
+    by = {"Scottie Barnes": [_row("Scottie Barnes", "2026-11-02", "TOR", "X", "1")],
+          "Jakob Poeltl": [_row("Jakob Poeltl", "2026-10-28", "TOR", "X", "0")]}
+    v = {"tag": "Rental", "tier": "Top 100", "window": "until Poeltl returns (ESPN ~Nov 4)", "at": "2026-11-03T08:30:00Z"}
+    assert events.window_due("Scottie Barnes", v, by, dt.date(2026, 11, 3)) is None            # not yet
+    assert "date passed" in events.window_due("Scottie Barnes", v, by, dt.date(2026, 11, 5))
+    by["Jakob Poeltl"].append(_row("Jakob Poeltl", "2026-11-03", "TOR", "X", "2"))              # back early
+    assert "Jakob Poeltl played again" in events.window_due("Scottie Barnes", v, by, dt.date(2026, 11, 3))
+    st = {"tag": "Stash", "window": "from his return ~Jan 2", "at": "2026-11-01T08:00:00Z"}
+    assert events.window_due("Jakob Poeltl", st, by, dt.date(2026, 11, 3)).startswith("window over: back")
+    assert events.window_due("X", {"tag": "Lock", "window": "rest of season", "at": "2026-11-01"}, by, dt.date(2026, 12, 1)) is None
 
 
 def _row(name, date, team, opp, gid, **k):
@@ -88,3 +79,77 @@ def test_check_takes_v5_rules():
     assert "aynı" in C.rental_link_issue("until Poole returns ~Nov 4", ww)
     assert "yok" in C.rental_link_issue("until Jones returns ~Nov 4", ww)
     assert C.rental_link_issue("until Missi returns", [{"teammate": "Yves Missi", "with": 20, "without": 27, "games_with": 4}]) is None
+
+
+def test_check_takes_v6_rules():
+    import check_takes as C
+    powell = ("He's a Lock at Top 75: not Top 100, since nothing points to a decline; not Top 50, since he's settled "
+              "in the #73-81 range.")
+    assert len(C.rote_not_tiers(powell)) == 2
+    assert len(C.rote_not_tiers("a Lock at Top 75, not Top 25 or Top 50 like last season")) == 2
+    assert len(C.rote_not_tiers("Top 75 because the shooting should cool, not Top 50 yet.")) == 1
+    out = {"Alex Caruso": "OKC", "Ousmane Dieng": "OKC"}
+    mc = "McCain is starting with Caruso and Topic out. He's a Radar."
+    assert C.names_out_without_date(mc, out, "Jared McCain") == ["Alex Caruso"]
+    assert C.names_out_without_date(mc, {"Grant Williams": "CHA"}, "Jared McCain", "OKC") == []
+    assert C.names_out_without_date("With Caruso out (ESPN ~Nov 12), he's a Radar.", out, "Jared McCain") == []
+    assert C.names_out_without_date("Caruso has no return date yet.", out, "Jared McCain") == []
+    mk = "Once it clears, the Top 25 upside from last season is back in play."
+    assert C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75"})
+    assert not C.upside_unrecorded(mk, {"tag": "Lock", "tier": "Top 75", "upside": "Top 25"})
+    assert not C.upside_unrecorded("A Rental at Top 125.", {"tag": "Lock"})
+
+
+def test_check_takes_v7_rules():
+    import check_takes as C
+    bey = ("He's a Lock around the Top 150 for the season, matching his #85-88 finish last season and the 108th-129th run before; "
+           "with Missi off the floor he's played only two games, too few to separate that link.")
+    k = [x[0] for x in C.v7_issues(bey)]
+    assert k.count("range") == 2 and "vague" in k and "ruled_out" in k
+    assert "turn" in [x[0] for x in C.v7_issues("Ware's minutes are capped at 19-20 even though nobody is hurt.")]
+    reaves = ("Reaves' 53.9% shooting is above his 48% mark, rank (54) above (77), minutes 35.8 and usage 22 match 34.5 and 22, "
+              "turnovers 4.6 up from 3.0.")
+    assert [x[0] for x in C.v7_issues(reaves)] == ["long"]
+    herro = ("Herro's free throws (69.6%) are far below his 89.7% career mark. Expect a Top 75 player for the rest of the season (Lock). "
+             "Top 50 if the free throws recover.")
+    assert C.v7_issues(herro) == []
+
+
+def test_check_take_codes_and_v8_strictness():
+    import check_takes as C
+    x = {"id": "t", "kind": "review", "at": "2026-11-04T07:00:00Z", "rv": 7,
+         "text": "He is a Lock around the Top 150, even though his minutes fell. Expect him to hold the role (Lock)."}
+    codes = {c: lv for lv, c, m in C.check_take("P", x, {}, {}, {})}
+    assert codes["vague"] == "UYARI" and codes["turn"] == "UYARI"
+    codes8 = {c: lv for lv, c, m in C.check_take("P", dict(x, rv=8), {}, {}, {})}
+    assert codes8["vague"] == "HATA" and codes8["turn"] == "HATA"
+    good = {"id": "g", "kind": "review", "at": "2026-11-04T07:00:00Z", "rv": 8,
+            "text": "Herro's free throws are far below his career mark, and that will turn. Expect a Top 50 player for the rest of the season (Lock). Watch his FT% over the next ten games."}
+    assert not [1 for lv, c, m in C.check_take("Tyler Herro", good, {}, {}, {}) if lv == "HATA"]
+
+
+def test_watch_status():
+    import datetime as dt
+    rs = [_row("P", d, "X", "Y", d, min=m, fgm=5, fga=10) for d, m in (("2026-11-05", 30.0), ("2026-11-07", 36.0), ("2026-11-09", 39.0))]
+    w = {"id": "w1", "metric": "min", "op": ">=", "value": 34, "games": 3, "since": "2026-11-05", "expires": "2026-11-25"}
+    assert events.watch_status(w, rs, dt.date(2026, 11, 10)) == ("hit", 35.0, 3)
+    assert events.watch_status(dict(w, value=36), rs, dt.date(2026, 11, 10))[0] == "miss"
+    assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 10))[0] is None
+    assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 26))[0] == "expired"
+    assert events.watch_status(dict(w, metric="fg", op=">=", value=.45), rs, dt.date(2026, 11, 10)) == ("hit", 0.5, 3)
+
+
+def test_expert_due_is_blind_and_once():
+    import datetime as dt, events
+    from unittest import mock
+    xs = [{"player": "A", "source": "bbm", "date": "2026-11-04", "tier": "Top 25"},
+          {"player": "B", "source": "dan_youtube", "date": "2026-11-03", "tier": "Top 100"},
+          {"player": "C", "source": "bbm", "date": "2026-11-04", "tier": "Top 25"},
+          {"player": "D", "source": "bbm", "date": "2026-10-01", "tier": "Top 25"}]
+    PST = {"A": {"tier": "Top 100", "at": "2026-11-03T10:00:00Z"}, "C": {"tier": "Top 100", "at": "2026-11-05T10:00:00Z"},
+           "D": {"tier": "Top 150", "at": "2026-09-01"}}
+    by = {k: [{}] for k in "ABCD"}
+    with mock.patch("takestore.load_experts", return_value=xs):
+        d = events.expert_due(PST, by, dt.date(2026, 11, 5))
+    assert set(d) == {"A", "B"}                      # C: our view is newer; D: source too old
+    assert "Top 25" not in d["A"] and "bbm" not in d["A"]

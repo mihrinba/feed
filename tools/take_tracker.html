@@ -1,46 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MihriNBA Take Tracker</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: a scorer's sheet — summary strip, filter bar, then one row card per take: what we said (left) next to what happened (right). */
+/* A scorer's sheet for Claude's takes. Two axes everywhere: Writing (how we said it) and Logic (what we said; checked now by
+   rules, your rating and a blind judge, later by the games). */
 :root{
   --bg:#f3f2ee; --card:#fff; --soft:#efede7; --ink:#15171d; --muted:#6d7280; --line:#e4e1d9;
-  --take:#6b46c1; --take-soft:#efe9fb; --acc:#f26b1d; --good:#1f8a4c; --good-soft:#e2f3e8; --bad:#c2402d; --bad-soft:#f8e3df; --warn:#a86b00;
+  --take:#6b46c1; --take-soft:#efe9fb; --acc:#f26b1d; --good:#1f8a4c; --good-soft:#e2f3e8; --bad:#c2402d; --bad-soft:#f8e3df; --warn:#a86b00; --warn-soft:#fbf0d9;
+  --w:#2563a8; --w-soft:#e3eefa; --l:#8a4b12; --l-soft:#f6eadf;
   --f-num:"Oswald","Arial Narrow",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){:root{
   --bg:#0e1117; --card:#171b23; --soft:#1f242e; --ink:#eceef2; --muted:#9097a5; --line:#2a303b;
-  --take:#b9a4ff; --take-soft:#262040; --acc:#ff8a47; --good:#5fd38f; --good-soft:#163323; --bad:#ff8b7b; --bad-soft:#3a1f1b; --warn:#f0b24a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1117; --card:#171b23; --soft:#1f242e; --ink:#eceef2; --muted:#9097a5; --line:#2a303b;
-  --take:#b9a4ff; --take-soft:#262040; --acc:#ff8a47; --good:#5fd38f; --good-soft:#163323; --bad:#ff8b7b; --bad-soft:#3a1f1b; --warn:#f0b24a; color-scheme:dark}
-body{background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--f-body)}
+  --take:#b9a4ff; --take-soft:#262040; --acc:#ff8a47; --good:#5fd38f; --good-soft:#163323; --bad:#ff8b7b; --bad-soft:#3a1f1b; --warn:#f0b24a; --warn-soft:#3a2d12;
+  --w:#8cbcf5; --w-soft:#17283d; --l:#f0b27a; --l-soft:#3a2716; color-scheme:dark}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--f-body)}
 .wrap{max-width:1180px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
-h1{margin:0;font:600 26px/1.1 var(--f-num);letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
-.top small{color:var(--muted);font-size:12.5px}
+h1{margin:0;font:600 26px/1.1 var(--f-num);letter-spacing:.01em;text-transform:uppercase}
+h2{margin:6px 0 0;font:700 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.top small{color:var(--muted);font-size:12.5px;display:block;margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;background:var(--ink);color:var(--card);font:700 13px var(--f-body);padding:9px 14px;border-radius:999px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+#actmsg{color:var(--muted);font-size:12.5px;flex-basis:100%}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button,.chip{border:0;background:var(--soft);color:var(--ink);font:600 13px var(--f-body);padding:7px 13px;border-radius:999px;cursor:pointer}
-.tabs button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--ink);color:var(--card)}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .kpi{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
 .kpi small{font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .kpi b{font:600 26px/1.1 var(--f-num);font-variant-numeric:tabular-nums}
 .kpi span{color:var(--muted);font-size:12px}
-.bytag{background:var(--card);border-radius:14px;padding:4px 0;overflow-x:auto}
+.box{background:var(--card);border-radius:14px;padding:4px 0;overflow-x:auto}
+.box.pad{padding:14px 16px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th{font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 12px;white-space:nowrap}
-td{padding:8px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th{font:700 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 10px;white-space:nowrap}
+th.grp{text-align:center;border-bottom:2px solid var(--line)} th.gw{color:var(--w)} th.gl{color:var(--l)}
+td{padding:8px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
+td.wrap{white-space:normal;text-align:left;min-width:260px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .filters input[type=search],.filters select{font:500 14px var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0}
 .filters input[type=search]{flex:1 1 200px}
 .filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
 .list{display:grid;gap:10px}
-.tk{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 22px}
-.tk.r1,.tk.r2{box-shadow:inset 3px 0 0 var(--bad)} .tk.r4,.tk.r5{box-shadow:inset 3px 0 0 var(--good)}
+.tk{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 22px}
 @media (max-width:760px){.tk{grid-template-columns:minmax(0,1fr)}}
 .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .hd b{font:700 15.5px var(--f-body);cursor:pointer} .hd b:hover{text-decoration:underline}
@@ -49,73 +61,175 @@ th:first-child,td:first-child{text-align:left}
 .view em{font-style:normal;font-weight:500;color:var(--ink);opacity:.8}
 .txt{margin:8px 0 0;font-size:14.5px;line-height:1.55;max-width:68ch}
 .team{margin:8px 0 0;font-size:13px;color:var(--muted)}
-.since{display:grid;gap:8px;align-content:start}
-.since small{font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.nums{display:flex;flex-wrap:wrap;gap:6px 16px;font-variant-numeric:tabular-nums}
-.nums div{display:grid} .nums div b{font:600 20px/1.1 var(--f-num)} .nums div span{font-size:11px;color:var(--muted)}
-.hit{font:800 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;justify-self:start}
-.hit.y{color:var(--good);background:var(--good-soft)} .hit.n{color:var(--bad);background:var(--bad-soft)} .hit.p{color:var(--muted);background:var(--soft)}
-.gl{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.6}
-.rate{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.lint{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.lc{font:600 11px var(--f-body);padding:2px 7px;border-radius:6px}
+.lc.style{color:var(--w);background:var(--w-soft)} .lc.logic{color:var(--l);background:var(--l-soft)} .lc.err{outline:1.5px solid var(--bad)}
+.side{display:grid;gap:8px;align-content:start}
+.side small,.lab-h{font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.st{font:800 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;justify-self:start;display:inline-block}
+.st.final{color:var(--good);background:var(--good-soft)} .st.provisional{color:var(--warn);background:var(--warn-soft)} .st.waiting{color:var(--muted);background:var(--soft)}
+.g5,.g4{color:var(--good)} .g3{color:var(--warn)} .g2,.g1{color:var(--bad)}
+.verdict{font-size:13px;line-height:1.5}
+.hist{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.6}
+.hist summary{cursor:pointer;color:var(--ink);font-weight:600}
+.rate{grid-column:1/-1;display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.rrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rrow > small{width:62px;font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase}
+.rrow > small.w{color:var(--w)} .rrow > small.l{color:var(--l)}
 .stars{display:flex;gap:4px}
 .stars button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:700 13px var(--f-body);cursor:pointer}
 .stars button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .flag{border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 12px var(--f-body);padding:5px 9px;border-radius:999px;cursor:pointer}
 .flag[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
-.note{flex:1 1 200px;min-width:0;font:400 13px var(--f-body);color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:7px 10px}
-.saved{font-size:12px;color:var(--good)}
+.note{flex:1 1 220px;min-width:0;font:400 13px var(--f-body);color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:7px 10px}
+.saved{font-size:12px;color:var(--good)} .done{font-size:12px;color:var(--good);font-weight:600} .wait{font-size:12px;color:var(--warn);font-weight:600}
 .empty{background:var(--card);border-radius:16px;padding:28px 18px;color:var(--muted);text-align:center}
-.cost{display:grid;gap:12px}
-.cost .bytag td:first-child{white-space:normal}
+.more{justify-self:center;border:0;background:var(--soft);color:var(--ink);font:600 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
+.sug{display:grid;gap:8px}
+.sg{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.sev{font:800 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px}
+.sev.high{color:var(--bad);background:var(--bad-soft)} .sev.mid{color:var(--warn);background:var(--warn-soft)} .sev.info,.sev.low{color:var(--muted);background:var(--soft)}
+.sg p{margin:0} .sg .a{grid-column:2;color:var(--muted);font-size:13px}
+.ver{display:grid;gap:6px}
+.ver div{background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5}
+.ax{font:700 10.5px var(--f-body);padding:1px 6px;border-radius:5px;margin-right:4px}
+.ax.i{color:var(--w);background:var(--w-soft)} .ax.m{color:var(--l);background:var(--l-soft)}
+.ok{color:var(--good);font-weight:700} .no{color:var(--bad);font-weight:700} .na{color:var(--muted)}
+.gate{display:grid;gap:4px;font-size:13px}
 .prices{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;color:var(--muted);font-size:13px}
 .prices input{width:64px;font:500 13px var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
-.note2{color:var(--muted);font-size:12.5px;max-width:75ch;margin:0}
-.more{justify-self:center;border:0;background:var(--soft);color:var(--ink);font:600 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
-@media (prefers-reduced-motion:no-preference){.tk{transition:box-shadow .15s}}
-.send{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#sendfb{border:0;background:var(--ink);color:var(--card);font:700 13px var(--f-body);padding:9px 16px;border-radius:999px;cursor:pointer}
-#sendfb:disabled{opacity:.45;cursor:default} #sendmsg{color:var(--muted);font-size:12.5px}
-.done{font-size:12px;color:var(--good);font-weight:600} .wait{font-size:12px;color:var(--warn);font-weight:600}
+.note2{color:var(--muted);font-size:12.5px;max-width:80ch;margin:0}
+.guide{display:grid;gap:12px}
+.guide .box.pad h3{margin:0 0 6px;font:700 14px var(--f-body)}
+.guide ul{margin:4px 0 0;padding-left:18px} .guide li{margin:3px 0}
+.guide code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:12.5px}
+.src{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+.src > summary{cursor:pointer;font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.srcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 18px;margin-top:8px}
+.srcb{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.srcb h4{margin:0 0 4px;font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.srcb table td,.srcb table th{padding:2px 6px;font-size:12px;border:0} .srcb ul{margin:2px 0;padding-left:16px}
+.kv b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <div class="top">
-    <h1>Take Tracker</h1>
-    <small id="upd">Loading takes…</small>
-    <div class="send"><button id="sendfb" disabled>Send feedback to Claude</button><span id="sendmsg" role="status"></span></div>
+    <div><h1>Take Tracker</h1><small id="upd">Loading…</small></div>
+    <div class="acts">
+      <button class="btn" id="sendfb" disabled>Send feedback to Claude</button>
+      <button class="btn alt" id="runimp" title="Reads ratings, results and lint; drafts a candidate rule set; tests it in the lab; promotes it only if the gate passes">Run improvement round</button>
+      <button class="btn alt" id="runtakes" title="Runs the comment task now (otherwise 07:30 and 18:30)">Write takes now</button>
+      <span id="actmsg" role="status"></span>
+    </div>
   </div>
   <div class="tabs" role="group" aria-label="View">
-    <button id="tab-takes" aria-pressed="true">Takes</button>
-    <button id="tab-tags" aria-pressed="false">Tags</button>
-    <button id="tab-cost" aria-pressed="false">Cost</button>
+    <button data-v="over" aria-pressed="true">Overview</button>
+    <button data-v="takes" aria-pressed="false">Takes</button>
+    <button data-v="players" aria-pressed="false">Players</button>
+    <button data-v="teams" aria-pressed="false">Teams</button>
+    <button data-v="src" aria-pressed="false">Sources</button>
+    <button data-v="rules" aria-pressed="false">Rules &amp; lab</button>
+    <button data-v="cost" aria-pressed="false">Cost</button>
+    <button data-v="guide" aria-pressed="false">Guide</button>
   </div>
 
-  <section id="v-takes" class="list" aria-label="Takes">
-    <div class="sum" id="sum"></div>
+  <section id="v-over" class="list">
+    <div class="sum" id="ksum"></div>
+    <h2>By rules version: writing vs logic vs outcome</h2>
+    <div class="box"><table id="vertab"></table></div>
+    <p class="note2"><b style="color:var(--w)">Writing</b>: style checks per take (cumbersome sentences, vague view, repeats) and your Writing score. <b style="color:var(--l)">Logic</b>: logic checks per take (injured teammate gets minutes, unproven link, wrong tag for the period) and your Logic score. <b>Outcome</b>: once 4+ games are played in the period a view is about, its tier is compared with how the player actually ranked, next to the no-AI guess (the luck-adjusted rank's tier the same day). Outcome is final after 10 games or when the period ends.</p>
+    <h2>Improvement suggestions</h2>
+    <div class="sug" id="sug"></div>
+    <h2>Outcome by tag</h2>
+    <div class="box"><table id="tagtab"></table></div>
+  </section>
+
+  <section id="v-takes" class="list" hidden>
     <div class="filters">
       <input type="search" id="q" placeholder="Player, team or word" aria-label="Search">
       <select id="ftag" aria-label="Tag"><option value="">All tags</option><option>Lock</option><option>Rental</option><option>Stream</option><option>Stash</option><option>Radar</option><option>Fade</option><option value="-">No tag</option></select>
+      <select id="frv" aria-label="Rules version"><option value="">All versions</option></select>
+      <select id="fst" aria-label="Evaluation"><option value="">Any result</option><option value="final">Final</option><option value="provisional">Provisional</option><option value="waiting">Waiting</option></select>
       <select id="fown" aria-label="Owner"><option value="">All players</option><option value="Underwood">Underwood</option><option value="FA">Free agents</option><option value="other">Other teams</option></select>
-      <select id="fsort" aria-label="Sort"><option value="new">Newest</option><option value="miss">Misses first</option><option value="low">Lowest Claude score</option><option value="unr">Unrated first</option></select>
+      <select id="fsort" aria-label="Sort"><option value="new">Newest</option><option value="worst">Furthest off first</option><option value="lint">Most lint first</option><option value="unr">Unrated first</option></select>
       <label><input type="checkbox" id="funr"> Unrated only</label>
     </div>
+    <div class="legend"><span><span class="lc style">style</span> writing check</span><span><span class="lc logic">logic</span> logic check</span><span><span class="lc style err">red edge</span> error (blocks the push)</span></div>
     <div class="list" id="list"><div class="empty">Takes appear here after the first sync.</div></div>
   </section>
 
-  <section id="v-tags" hidden aria-label="By tag">
-    <div class="bytag"><table id="tagtab"></table></div>
-    <p class="note2">Claude's score: 5 = the per-game rank since the take landed inside the tier, 4 = within 15 places, 3 = within 30, 2 = within 60, 1 = further (Fade: the rank had to fall). Counted after 3+ games. Every Monday Claude reads the low scores and your checks, and rewrites its comment rules.</p>
+  <section id="v-players" class="list" hidden>
+    <div class="filters"><input type="search" id="pq" placeholder="Player or team" aria-label="Search players">
+      <select id="pown" aria-label="Owner"><option value="">All players</option><option value="Underwood">Underwood</option><option value="FA">Free agents</option></select>
+      <select id="prv" aria-label="Rules"><option value="">Any rules</option></select></div>
+    <div class="list" id="plist"></div>
   </section>
 
-  <section id="v-cost" class="cost" hidden aria-label="Cost">
+  <section id="v-teams" class="list" hidden>
+    <div class="filters"><select id="tsel" aria-label="Team"></select><span class="hist" id="tupd"></span></div>
+    <div id="tadv" class="list"></div>
+    <p class="note2">Built from the takes, no extra AI: each roster player's value for next week (his tier; a Stash still out next week counts as Below 150, a Rental ending before next week drops one tier) is compared with the free agents'. A suggestion needs at least one tier of gain; a Radar only qualifies if its upside is two tiers better ("speculative"). Weekly lock: an add plays from next Monday. Not considered yet: FAAB, adds left this week, positions. Every suggestion is logged and will be graded like the takes (did the add outplay the drop?).</p>
+  </section>
+
+  <section id="v-src" class="list" hidden>
+    <div class="sum" id="ssum"></div>
+    <h2>Same player, both measured: whose tier was closer?</h2>
+    <div class="box"><table id="h2h"></table></div>
+    <h2>Where the sources stand now</h2>
+    <div class="filters"><input type="search" id="sq" placeholder="Player" aria-label="Search sources"><label><input type="checkbox" id="sdiff"> Only where we differ</label></div>
+    <div class="box"><table id="srctab"></table></div>
+    <p class="note2">Dan's board comes in every day by itself (approximate translation: graduates = Lock · Top 100, 3 burgers = Rental · Top 100, 2 = Top 125, 1 = Top 150, fries = Stream). Basketball Monster, Yahoo and Dan's episodes are added from the chat (see Guide). Every source is scored the same way as our takes.</p>
+  </section>
+
+  <section id="v-rules" class="list" hidden>
+    <div class="sum" id="rsum"></div>
+    <h2>Lab runs (backtest gate)</h2>
+    <div class="list" id="labruns"></div>
+    <h2>Rules history</h2>
+    <div class="ver" id="hist"></div>
+  </section>
+
+  <section id="v-cost" class="list" hidden>
     <div class="sum" id="csum"></div>
     <div class="prices">
       <span>API price per million tokens (input / output), to compare models:</span>
       <label>Sonnet <input id="ps-in" type="number" step="0.5" value="2"> / <input id="ps-out" type="number" step="0.5" value="10"></label>
       <label>Opus <input id="po-in" type="number" step="0.5" value="4"> / <input id="po-out" type="number" step="0.5" value="20"></label>
     </div>
-    <div class="bytag"><table id="runtab"></table></div>
-    <p class="note2">Token counts are the task's own estimate (characters read and written ÷ 3.5, plus a fixed allowance for instructions). Scheduled tasks run on your Claude plan, not the API, so the dollar figures only compare the two models; your plan's usage page shows the real limit.</p>
+    <div class="box"><table id="runtab"></table></div>
+    <p class="note2">Token counts are the task's own estimate. Scheduled tasks run on your Claude plan, not the API; the dollar figures only compare models.</p>
+  </section>
+
+  <section id="v-guide" class="guide" hidden>
+    <div class="box pad"><h3>What runs by itself</h3><table>
+      <thead><tr><th>When (Amsterdam)</th><th style="text-align:left">What</th><th style="text-align:left">Writes</th></tr></thead><tbody>
+      <tr><td>06:10–07:30, 11:30, 17:20</td><td class="wrap">Data pipeline (GitHub): games, injuries, Dan's sheet → picks events, freezes the weekly lab snapshot, re-measures every call, lints every take</td><td class="wrap">events.json, evals/, take_summary.json, lint.json, experts/dan_board</td></tr>
+      <tr><td>07:30 and 18:30</td><td class="wrap">Comment task (Sonnet): writes takes, views and player files for the events; rewrites views under old rules (40 a run, pilot first) and views whose period ended; refreshes this page</td><td class="wrap">advice.json, player_state.json, player_notes.json, takes/</td></tr>
+      <tr><td>Monday 13:17</td><td class="wrap">Improvement round (Opus), weekly mode: reads results, ratings, lint and sources; writes suggestions; drafts a candidate rule set if needed and runs the lab gate</td><td class="wrap">reports/oneriler.json, docs/claude_yorum_aday.md, lab/</td></tr>
+    </tbody></table></div>
+    <div class="box pad"><h3>When to press what</h3><ul>
+      <li><b>Send feedback to Claude</b>: after rating a few takes (Writing and Logic, a note when the score is low). Starts the improvement round in feedback mode: notes become candidate rules, the lab tests them, they go live only if the gate passes.</li>
+      <li><b>Run improvement round</b>: when a suggestion on Overview looks worth acting on, or after adding a new source. Same round, weekly mode.</li>
+      <li><b>Write takes now</b>: after a roster or week-file change, or when you want today's takes before the next scheduled run.</li>
+      <li>Nothing needs pressing for the evaluation: it runs with every data update.</li>
+    </ul></div>
+    <div class="box pad"><h3>Say this in the chat</h3><ul>
+      <li><code>Dan bölümü</code> + the transcript (paste or file) → Dan's player views are extracted and added as the <i>dan_youtube</i> source.</li>
+      <li><code>BBM</code> + the Basketball Monster rankings export (xls / csv, weekly) → <i>bbm</i> source.</li>
+      <li><code>Yahoo sıralaması</code> + screenshot → <i>yahoo</i> source (automatic once the Yahoo API is approved).</li>
+      <li><code>lab: …</code> + a rule idea → a candidate rule set, tested on the frozen snapshots before anything changes.</li>
+      <li><code>aday kuralı canlıya al</code> → promote a candidate that passed the gate (or force it, your call, with the gate result in front of you).</li>
+      <li>Skills: <i>waiver raporu</i>, <i>tahmin</i>, <i>röntgen</i>, <i>draft asistanı</i> are separate and unchanged.</li>
+    </ul></div>
+    <div class="box pad"><h3>How a rule change goes live</h3><ul>
+      <li>Every change is tagged <span class="ax i">writing</span> or <span class="ax m">logic</span> (or both) and written to a candidate file; the live rules do not change yet.</li>
+      <li>The lab replays the candidate and the live rules on the same frozen weekly snapshot (30 players), with the same model as production.</li>
+      <li>Gate, writing: no errors, style warnings not worse, the checker still separates your low and high rated takes. A writing-only change must not move more than 10% of the tiers.</li>
+      <li>Gate, logic: logic warnings not worse; a separate model judges both versions' logic blind; once the snapshot has 4+ games, the tiers are scored against what happened.</li>
+      <li>Pass → promoted; every view is rewritten under the new rules within a few runs (pilot first). Fail → stays a candidate, with the reason on this page.</li>
+    </ul></div>
   </section>
 </div>
 
@@ -123,83 +237,219 @@ th:first-child,td:first-child{text-align:left}
 (() => {
   const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   const TAGS = ['Lock','Rental','Stream','Stash','Radar','Fade'];
-  let T = [], RUNS = [], R = {}, db = null, shown = 40, meta = {};
+  const FB_TRIGGER = 'trig_01Lurzfd7utmP4wA4qfa6i8U', TAKES_TRIGGER = 'trig_019rNzphaJDvz3KGSY7uJt99';
+  let D = {}, T = [], R = {}, db = null, shown = 40;
   const key = id => String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_').slice(0, 190);
-  const fd = d => { if (!d) return ''; const x = new Date(d.length > 10 ? d : d + 'T12:00:00Z'); return x.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
-  const KIND = {game: 'after the game', injury: 'injury', trade: 'trade', review: 'weekly review'};
+  const fd = d => { if (!d) return ''; const x = new Date(d.length > 10 ? d : d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
+  const ft = d => d ? `${fd(d)} ${String(d).slice(11, 16)}` : '';
+  const KIND = {game: 'after the game', injury: 'injury', trade: 'trade', review: 'review'};
+  const avg = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+  const f1 = x => x == null ? '–' : x.toFixed(1), f2 = x => x == null ? '–' : x.toFixed(2);
+  const rOf = t => R[key(t.id)] || {};
 
-  function viewTxt(v){ if (!v || !v.tag) return ''; const p = [v.tag, v.tier, v.window].filter(Boolean); return `<span class="view">${esc(v.tag)}${v.tier ? ' · ' + esc(v.tier) : ''}${v.window ? `<em>${esc(v.window)}</em>` : ''}</span>`; }
-  function hitTxt(t){ const s = t.since || {}; if (t.hit === true) return `<span class="hit y">In tier</span>`; if (t.hit === false) return `<span class="hit n">Missed tier</span>`;
-    return `<span class="hit p">${s.gp ? s.gp + (s.gp === 1 ? ' game' : ' games') + ', too early' : 'No games yet'}</span>`; }
+  function viewTxt(v){ if (!v || !(v.tag || v.tier)) return ''; return `<span class="view">${esc(v.tag || 'No tag')}${v.tier ? ' · ' + esc(v.tier) : ''}${v.upside ? ' · upside ' + esc(String(v.upside).replace('Top ', '')) : ''}${v.window ? `<em>${esc(v.window)}</em>` : ''}</span>`; }
+  function lintTxt(t){ const L = t.lint || []; if (!L.length) return ''; return `<div class="lint">${L.map(i => `<span class="lc ${esc(i[3] || 'style')}${i[0] === 'HATA' ? ' err' : ''}" title="${esc(i[2])}">${esc(i[1])}</span>`).join('')}</div>`; }
+  function evalTxt(t){
+    // Plain words: is the take graded yet, on how many games, how close was the call, and would the no-AI guess have done better.
+    const e = t.eval;
+    if (!e) return '<div class="verdict">No tier to grade (Radar or no view).</div>';
+    const then = t.rank_then ? `<div class="hist">Rank when written: #${t.rank_then} on the season so far${t.adjusted_then ? ` · #${t.adjusted_then} after luck adjustment (the no-AI guess: ${esc(rankTier(t.adjusted_then))})` : ''}.</div>` : '';
+    const hist = (t.evals || []).length > 1 ? `<details class="hist"><summary>History: ${t.evals.length} checks</summary>${t.evals.map(x => `${esc(ft(x.evaluated_at))} UTC · games through ${esc(fd(x.through))} · ${esc(x.status)} · ${x.gp || 0} games${x.rank ? ' · played like #' + x.rank : ''}${x.grade ? ' · ' + x.grade + '/5' : ''}`).join('<br>')}</details>` : '';
+    if (e.status === 'waiting' || !e.grade) {
+      const n = e.gp || 0;
+      return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st waiting">Not graded yet</span></div>
+        <div class="verdict">A take is graded once the player has played 4 games in the period it is about (${esc(e.window || 'since it was written')}). So far: ${n} game${n === 1 ? '' : 's'}, with games through ${esc(fd(e.through))}.</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC.</div>`;
+    }
+    const nb = e.adjusted || e.naive;
+    const vs = nb ? ` The no-AI guess said ${esc(nb.tier)}: <b class="${nb.vs === 'better' ? 'ok' : nb.vs === 'worse' ? 'no' : 'na'}">${nb.vs === 'better' ? 'we were closer' : nb.vs === 'worse' ? 'it was closer' : 'same distance'}</b>.` : '';
+    const lab = e.status === 'final' ? 'Graded' : 'Graded so far';
+    return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${esc(e.status)}">${lab}</span><b class="g${e.grade}">${e.grade}/5</b></div>
+      <div class="verdict">Called ${esc((t.view || {}).tier || '')}; over ${e.gp} games (${esc(e.window || '')}) he played like #${e.rank} (${esc(e.tier_actual)}).${vs}${e.status !== 'final' ? ' Final after 10 games or when the period ends.' : ''}</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC. 5 = inside the tier, 4 = within 12 places, 3 = within 25, 2 = within 50, 1 = further.</div>`;
+  }
+  const rankTier = r => ['Top 25','Top 50','Top 75','Top 100','Top 125','Top 150','Below 150'][Math.min(6, Math.floor((r - 1) / 25))];
+  function stars(axis, cur){ return `<div class="stars" role="group" aria-label="${axis} rating">${[1,2,3,4,5].map(n => `<button data-a="${axis}" data-s="${n}" aria-pressed="${cur === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>`; }
+  // What the take was based on: the data Claude saw (frozen when it was written) and the player file at that moment.
+  function srcTxt(t){
+    const I = t.inputs, N = t.notes; if (!I && !N) return '';
+    const c = (I && I.ctx) || {}, r = c.rank || {}, ls = c.last_season || {}, f = c.facts || {};
+    const pct = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+    const luck = Object.entries(r.luck || {}).map(([k, v]) => `${esc(k)} ${k === 'fg' || k === 'ft' ? pct(v[0]) + ' → ' + pct(v[1]) : v[0] + ' → ' + v[1]}`).join(' · ');
+    const box = [];
+    if (I) {
+      box.push(`<div class="srcb"><h4>Why it was picked</h4>${esc((I.why || []).join(' · ') || '–')}${I.line ? `<div class="hist">Game: ${esc(I.line.min)} min · ${esc(I.line.pts)} pts · ${esc(I.line.reb)} reb · ${esc(I.line.ast)} ast · margin ${esc(I.line.margin)} · ${esc(I.line.pf)} fouls${I.line.starter ? ' · started' : ''}</div>` : ''}</div>`);
+      box.push(`<div class="srcb kv"><h4>Rank and luck</h4><b>#${r.season ?? '–'}</b> season · #${r.last14 ?? '–'} last 14 days · <b>#${r.adjusted ?? '–'}</b> luck-adjusted<br>${luck ? 'Luck: ' + luck : 'No luck adjustment'}<br>${c.gp ?? '–'} games, ${c.starts ?? '–'} starts · usage ${c.usage36 ?? '–'} (last season ${ls.usage36 ?? '–'})<br>Shooting ${pct((c.shooting || {}).fg)} FG / ${pct((c.shooting || {}).ft)} FT · career ${pct((c.career || {}).fg)} / ${pct((c.career || {}).ft)}</div>`);
+      box.push(`<div class="srcb"><h4>Past seasons</h4><table>${(c.seasons || []).map(x => `<tr><td>${esc(x[0])}</td><td>${x[1]} gp</td><td>${x[2]} min</td><td>#${x[3] ?? '–'}</td></tr>`).join('') || '<tr><td>none</td></tr>'}</table>${ls.rank ? `<div class="hist">Last season: #${ls.rank}, ${ls.min} min, ${ls.stl} stl, ${ls.blk} blk, ${ls.tov} to</div>` : ''}</div>`);
+      box.push(`<div class="srcb"><h4>Last games (min, start, margin, fouls)</h4>${(c.minutes || []).map(m => `${esc(m[0])} ${esc(m[2])}: ${m[1]} min ${m[3]}, ${m[4] > 0 ? '+' : ''}${m[4]}, ${m[5]} pf`).join('<br>') || '–'}</div>`);
+      const ww = (c.with_without || []).map(w => `${esc(w.teammate)}: ${w.with} min with (${w.games_with} g), ${w.without} without (${w.games_without} g)`);
+      const op = (f.opportunity || []).map(o => `without ${esc(o.without)} (${o.games} g): ${o.min[0]} → ${o.min[1]} min${o.also_out && o.also_out.length ? ' · also out: ' + esc(o.also_out.join(', ')) : ''}`);
+      box.push(`<div class="srcb"><h4>Teammates and minutes</h4>${ww.length ? ww.join('<br>') : 'No with / without split of 3+ minutes.'}${op.length ? '<br><b>Opportunity log:</b><br>' + op.join('<br>') : ''}${(I.team_injuries || []).length ? `<div class="hist">Team injuries then: ${I.team_injuries.map(i => `${esc(i.name)} (${esc(i.status)}${i.return ? ', back ~' + esc(i.return.slice(5)) : ''})`).join(', ')}</div>` : ''}</div>`);
+      if ((c.news || []).length || c.view) box.push(`<div class="srcb"><h4>News and the previous view</h4>${(c.news || []).map(n => esc(n)).join('<br>') || 'No news.'}${c.view ? `<div class="hist">Previous view: ${esc(c.view.tag || 'No tag')} · ${esc(c.view.tier || '')} (${esc(fd(c.view.at))}, rules v${esc(c.view.rv || '?')})</div>` : '<div class="hist">No previous view (written from scratch).</div>'}</div>`);
+    }
+    if (N) {
+      const pr = N.profile || {};
+      box.push(`<div class="srcb" style="grid-column:1/-1"><h4>Player file${t.notes_at ? ' as of ' + esc(ft(t.notes_at)) + ' UTC' : ''}${t.notes_versions > 1 ? ' · ' + t.notes_versions + ' versions' : ''}</h4>
+        <p style="margin:0 0 6px">${esc(N.story || '')}</p>${N.question ? `<div><b>Question:</b> ${esc(N.question)}</div>` : ''}${(N.watch || []).length ? `<div><b>Watch:</b> ${N.watch.map(esc).join(' · ')}</div>` : ''}
+        ${Object.keys(pr).length ? `<div><b>Profile:</b> ${Object.entries(pr).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+        ${(N.injuries || []).length ? `<div><b>Injuries:</b><ul>${N.injuries.map(i => `<li>${esc(i.what || '')} ${esc(i.from || '')}${i.to ? '–' + esc(i.to) : ''}${i.missed ? ', ' + i.missed + ' missed' : ''}${i.note ? ': ' + esc(i.note) : ''}</li>`).join('')}</ul></div>` : ''}
+        ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || (o.without ? "without " + o.without + (o.games ? " (" + o.games + " g)" : "") : ""))}${o.also_out && o.also_out.length ? " · also out: " + esc([].concat(o.also_out).join(", ")) : ""}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
+        ${(N.log || []).length ? `<div><b>Log:</b><ul>${N.log.slice(-8).reverse().map(l => `<li>${esc(l.date || '')} ${esc(l.kind || '')}: ${esc(l.text || '')}</li>`).join('')}</ul></div>` : ''}
+        ${N.arc && Object.keys(N.arc).length ? `<div><b>Season arc:</b> ${Object.entries(N.arc).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+        ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}</div>`);
+    }
+    return `<details class="src"><summary>What it was based on</summary><div class="srcg">${box.join('')}</div></details>`;
+  }
 
   function card(t){
-    const s = t.since || {}, r = R[key(t.id)] || {}, sc = r.score || 0;
-    const nums = s.gp ? `<div class="nums"><div><b>${s.gp}</b><span>games</span></div><div><b>${s.min ?? '–'}</b><span>min</span></div><div><b>${s.rank ? '#' + s.rank : '–'}</b><span>rank since</span></div><div><b>${s.v != null ? (s.v > 0 ? '+' : '') + s.v.toFixed(2) : '–'}</b><span>v</span></div><div><b>${s.pts ?? '–'}</b><span>pts</span></div><div><b>${s.reb ?? '–'}</b><span>reb</span></div><div><b>${s.ast ?? '–'}</b><span>ast</span></div></div>` : '';
-    const gl = (s.games || []).length ? `<div class="gl">${s.games.map(g => `${esc(g[0])} ${esc(g[1])} · ${g[2]} min · ${g[3]}-${g[4]}-${g[5]}`).join('<br>')}</div>` : '';
-    const then = t.view && t.view.rank_now ? `<span class="gl">Rank when written: #${t.view.rank_now}</span>` : '';
-    return `<article class="tk${sc ? ' r' + sc : ''}" data-k="${esc(key(t.id))}">
-      <div><div class="hd"><b data-p="${esc(t.player)}">${esc(t.player)}</b><span>${esc([t.nba, t.owner === 'FA' ? 'free agent' : t.owner].filter(Boolean).join(' · '))}</span><span>${fd(t.date)} · ${esc(KIND[t.kind] || t.kind)}</span></div>
-        ${viewTxt(t.view)}${t.team_text ? `<p class="team">${esc(t.team_text)}</p>` : ''}<p class="txt">${esc(t.text)}</p></div>
-      <div class="since"><small>Since then</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${hitTxt(t)}${t.grade ? `<span class="hit ${t.grade >= 4 ? 'y' : t.grade <= 2 ? 'n' : 'p'}">Claude's score ${t.grade}/5</span>` : ''}</div>${nums}${then}${gl}</div>
-      <div class="rate"><small style="font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Your check</small><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n => `<button data-s="${n}" aria-pressed="${sc === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>
-        ${[['right','Called it'],['wrong','Wrong'],['empty','Says nothing'],['long','Too long']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}
-        <input class="note" id="n-${esc(key(t.id))}" placeholder="Note (why)" value="${esc(r.note || '')}" aria-label="Note"><span class="saved" aria-live="polite"></span>${r.processed_at ? `<span class="done" title="Claude turned this into comment rules">Processed ${esc(fd(r.processed_at))} · rules v${esc(r.rules_v || '?')}</span>` : (r.score || r.note || (r.flags || []).length) ? '<span class="wait">Not sent yet</span>' : ''}</div>
-    </article>`;
+    const r = rOf(t), s = t.since || {};
+    const legacy = r.score && !r.w && !r.l ? `<span class="hist">earlier single score ${r.score}/5</span>` : '';
+    const games = (s.games || []).length ? `<details class="hist"><summary>${s.gp} game${s.gp === 1 ? '' : 's'} since · ${s.min ?? '–'} min · ${s.pts ?? '–'} pts</summary>${s.games.map(g => `${esc(g[0])} ${esc(g[1])} · ${g[2]} min · ${g[3]}-${g[4]}-${g[5]}`).join('<br>')}</details>` : '';
+    return `<article class="tk" data-k="${esc(key(t.id))}">
+      <div><div class="hd"><b data-p="${esc(t.player)}">${esc(t.player)}</b><span>${esc([t.nba, t.owner === 'FA' ? 'free agent' : t.owner].filter(Boolean).join(' · '))}</span><span>${fd(t.date)} · ${esc(KIND[t.kind] || t.kind)}</span><span>written ${esc(ft(t.at))} UTC${t.rv ? ' · rules v' + esc(t.rv) : ' · rules v1'}</span></div>
+        ${viewTxt(t.view)}${t.team_text ? `<p class="team">${esc(t.team_text)}</p>` : ''}<p class="txt">${esc(t.text)}</p>${lintTxt(t)}</div>
+      <div class="side"><small>Did it hold up?</small>${evalTxt(t)}${games}</div>
+      ${srcTxt(t)}
+      <div class="rate">
+        <div class="rrow"><small class="w">Writing</small>${stars('w', r.w || 0)}${[['long','Too long'],['unclear','Unclear']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>
+        <div class="rrow"><small class="l">Logic</small>${stars('l', r.l || 0)}${[['right','Called it'],['wrong','Wrong'],['empty','Says nothing']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>
+        <div class="rrow"><input class="note" placeholder="Note (why)" value="${esc(r.note || '')}" aria-label="Note"><span class="saved" aria-live="polite"></span>${legacy}${r.processed_at ? `<span class="done">Processed ${esc(fd(r.processed_at))} · rules v${esc(r.rules_v || '?')}</span>` : (r.w || r.l || r.score || r.note || (r.flags || []).length) ? '<span class="wait">Not sent yet</span>' : ''}</div>
+      </div></article>`;
   }
 
   function filtered(){
-    const q = $('#q').value.trim().toLowerCase(), tg = $('#ftag').value, ow = $('#fown').value, un = $('#funr').checked, so = $('#fsort').value;
+    const q = $('#q').value.trim().toLowerCase(), tg = $('#ftag').value, ow = $('#fown').value, un = $('#funr').checked, so = $('#fsort').value, rv = $('#frv').value, fs = $('#fst').value;
     let xs = T.filter(t => (!q || (t.player + ' ' + t.text + ' ' + (t.nba || '') + ' ' + (t.owner || '')).toLowerCase().includes(q))
       && (!tg || (tg === '-' ? !(t.view && t.view.tag) : t.view && t.view.tag === tg))
+      && (!rv || String(t.rv || 1) === rv) && (!fs || (t.eval && t.eval.status) === fs)
       && (!ow || (ow === 'other' ? t.owner !== 'FA' && t.owner !== 'Underwood' : t.owner === ow))
-      && (!un || !(R[key(t.id)] || {}).score));
-    const sc = t => (R[key(t.id)] || {}).score || 0;
-    if (so === 'miss') xs = [...xs].sort((a, b) => (a.hit === false ? 0 : a.hit === null ? 1 : 2) - (b.hit === false ? 0 : b.hit === null ? 1 : 2));
-    if (so === 'low') xs = [...xs].sort((a, b) => (a.grade || 9) - (b.grade || 9));
-    if (so === 'unr') xs = [...xs].sort((a, b) => (sc(a) ? 1 : 0) - (sc(b) ? 1 : 0));
+      && (!un || !(rOf(t).w || rOf(t).l || rOf(t).score)));
+    if (so === 'worst') xs = [...xs].sort((a, b) => ((a.eval || {}).grade || 9) - ((b.eval || {}).grade || 9));
+    if (so === 'lint') xs = [...xs].sort((a, b) => (b.lint || []).length - (a.lint || []).length);
+    if (so === 'unr') xs = [...xs].sort((a, b) => (rOf(a).w || rOf(a).l ? 1 : 0) - (rOf(b).w || rOf(b).l ? 1 : 0));
     return xs;
   }
-
   function renderList(){
     const xs = filtered(), el = $('#list');
     el.innerHTML = xs.length ? xs.slice(0, shown).map(card).join('') + (xs.length > shown ? `<button class="more" id="more">Show ${Math.min(40, xs.length - shown)} more of ${xs.length - shown}</button>` : '')
       : `<div class="empty">${T.length ? 'No takes match these filters.' : 'Takes appear here after the first sync.'}</div>`;
   }
 
-  function stats(xs){ const m = xs.filter(t => t.hit !== null && t.hit !== undefined), h = m.filter(t => t.hit).length, rs = xs.map(t => (R[key(t.id)] || {}).score).filter(Boolean);
-    return {n: xs.length, measured: m.length, hits: h, rated: rs.length, avg: rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : null}; }
-
-  function renderSum(){
-    const s = stats(T), mine = stats(T.filter(t => t.owner === 'Underwood'));
-    const gs = T.map(t => t.grade).filter(Boolean), ga = gs.length ? gs.reduce((a, b) => a + b, 0) / gs.length : null;
-    $('#sum').innerHTML = [
-      ['Takes', s.n, `last 60 days · ${mine.n} on Underwood`],
-      ["Claude's score", ga ? ga.toFixed(1) : '–', gs.length ? `average of ${gs.length} graded (5 = rank inside the tier)` : 'graded after 3+ games'],
-      ['Tier hit', s.measured ? Math.round(100 * s.hits / s.measured) + '%' : '–', s.measured ? `${s.hits} of ${s.measured} measured` : 'measured after 3+ games'],
-      ['Your checks', s.rated, s.avg ? `average ${s.avg.toFixed(1)} of 5` : 'optional spot checks'],
+  function renderOver(){
+    const ru = D.rules || {}, cov = D.coverage || {}, sm = D.summary || {}, bv = sm.by_rv || {};
+    const meas = Object.values(bv).reduce((a, o) => (a.m += o.measured, a.f += o.final, a.b += o.vs_adjusted.better, a.w += o.vs_adjusted.worse, a), {m: 0, f: 0, b: 0, w: 0});
+    const ws = T.map(t => rOf(t).w).filter(Boolean), ls = T.map(t => rOf(t).l).filter(Boolean);
+    $('#ksum').innerHTML = [
+      ['Live rules', ru.active ? 'v' + ru.active : '–', ru.candidate ? `candidate v${ru.candidate} in the lab` : 'no candidate waiting'],
+      ['Views on live rules', cov.views ? `${cov.on_active}/${cov.views}` : '–', `rewritten 40 a run · ${cov.archived || 0} archived`],
+      ['Calls measured', meas.m, meas.m ? `${meas.f} final` : 'from 4 games in the period'],
+      ['Vs no-AI guess', meas.b + meas.w ? `${meas.b}–${meas.w}` : '–', 'closer – further (ties left out)'],
+      ['Your Writing', f1(avg(ws)), `${ws.length} rated`],
+      ['Your Logic', f1(avg(ls)), `${ls.length} rated`],
     ].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
-    const rows = [...TAGS, '-'].map(g => { const xs = T.filter(t => g === '-' ? !(t.view && t.view.tag) : t.view && t.view.tag === g), st = stats(xs);
-      return `<tr><td>${g === '-' ? 'No tag' : g}</td><td>${st.n}</td><td>${st.measured}</td><td>${st.measured ? Math.round(100 * st.hits / st.measured) + '%' : '–'}</td><td>${(g => g.length ? (g.reduce((a, b) => a + b, 0) / g.length).toFixed(1) : '–')(xs.map(t => t.grade).filter(Boolean))}</td><td>${st.rated}${st.avg ? ' · ' + st.avg.toFixed(1) : ''}</td></tr>`; }).join('');
-    $('#tagtab').innerHTML = `<thead><tr><th>Tag</th><th>Takes</th><th>Measured</th><th>Hit</th><th>Claude's score</th><th>Your checks</th></tr></thead><tbody>${rows}</tbody>`;
+    const lr = D.lint_by_rv || {};
+    const vers = [...new Set([...Object.keys(bv), ...Object.keys(lr)])].sort((a, b) => b - a);
+    $('#vertab').innerHTML = `<thead><tr><th></th><th></th><th class="grp gw" colspan="3">Writing</th><th class="grp gl" colspan="3">Logic</th><th class="grp" colspan="4">Outcome</th></tr>
+      <tr><th>Rules</th><th>Takes</th><th class="gw">Errors</th><th class="gw">Warn / take</th><th class="gw">Your score</th><th class="gl">Errors</th><th class="gl">Warn / take</th><th class="gl">Your score</th><th>Measured</th><th>Avg grade</th><th>In tier</th><th>Vs no-AI</th></tr></thead><tbody>${
+      vers.map(v => { const o = bv[v] || {vs_adjusted: {}}, l = lr[v] || {style: {}, logic: {}}, tk = T.filter(t => String(t.rv || 1) === v);
+        const w = avg(tk.map(t => rOf(t).w).filter(Boolean)), lg = avg(tk.map(t => rOf(t).l).filter(Boolean));
+        return `<tr><td><b>v${esc(v)}</b>${String(ru.active) === v ? ' <span class="ax i">live</span>' : ''}</td><td>${l.takes ?? tk.length}</td>
+          <td>${l.style.errors ?? '–'}</td><td>${l.takes ? f2(l.style.warnings / l.takes) : '–'}</td><td>${f1(w)}</td>
+          <td>${l.logic.errors ?? '–'}</td><td>${l.takes ? f2(l.logic.warnings / l.takes) : '–'}</td><td>${f1(lg)}</td>
+          <td>${o.measured ?? 0}${o.final ? ` (${o.final} final)` : ''}</td><td>${o.grade ?? '–'}</td><td>${o.hit_pct != null ? o.hit_pct + '%' : '–'}</td>
+          <td>${o.measured ? `${o.vs_adjusted.better}/${o.vs_adjusted.same}/${o.vs_adjusted.worse}` : '–'}</td></tr>`; }).join('')}</tbody>`;
+    const S = D.suggestions || [];
+    $('#sug').innerHTML = S.length ? S.map(s => `<div class="sg"><span class="sev ${esc(s.severity || 'info')}">${esc(s.severity || 'info')}</span><p>${esc(s.text)} <span class="hist">${esc(s.source === 'claude' ? 'from the improvement round' + (s.at ? ' · ' + fd(s.at) : '') : 'automatic')}${s.status ? ' · ' + esc(s.status) : ''}</span></p>${s.action ? `<p class="a">${esc(s.action)}</p>` : ''}</div>`).join('') : '<div class="empty">No suggestions yet.</div>';
+    const bt = sm.by_tag || {};
+    $('#tagtab').innerHTML = `<thead><tr><th>Tag</th><th>Calls</th><th>Measured</th><th>Avg grade</th><th>In tier</th><th>Played worse</th><th>Played better</th><th>Vs no-AI (closer/same/further)</th></tr></thead><tbody>${
+      [...TAGS, '-'].filter(g => bt[g]).map(g => { const o = bt[g]; return `<tr><td>${g === '-' ? 'No tag' : g}</td><td>${o.calls}</td><td>${o.measured}</td><td>${o.grade ?? '–'}</td><td>${o.hit_pct != null ? o.hit_pct + '%' : '–'}</td><td>${o.optimistic}</td><td>${o.pessimistic}</td><td>${o.measured ? `${o.vs_adjusted.better}/${o.vs_adjusted.same}/${o.vs_adjusted.worse}` : '–'}</td></tr>`; }).join('')}</tbody>`;
+  }
+
+  function renderSrc(){
+    const sm = D.summary || {}, bs = sm.by_source || {}, h = sm.head_to_head || {}, rows = D.sources || [];
+    const names = {claude: 'Claude', dan_board: "Dan's board", dan_youtube: "Dan's episodes", bbm: 'Basketball Monster', yahoo: 'Yahoo'};
+    $('#ssum').innerHTML = Object.entries(bs).map(([k, o]) => `<div class="kpi"><small>${esc(names[k] || k)}</small><b>${o.calls}</b><span>views · ${o.measured} measured${o.grade ? ' · avg ' + o.grade : ''}</span></div>`).join('');
+    const hr = Object.entries(h);
+    $('#h2h').innerHTML = `<thead><tr><th>Source</th><th>Pairs</th><th>Claude closer</th><th>Same</th><th>Source closer</th><th style="text-align:left">Examples</th></tr></thead><tbody>${
+      hr.length ? hr.map(([k, o]) => `<tr><td>${esc(names[k] || k)}</td><td>${o.n}</td><td>${o.claude_better}</td><td>${o.same}</td><td>${o.claude_worse}</td><td class="wrap">${(o.examples || []).map(x => `${esc(x.player)}: us ${esc(x.claude)}, them ${esc(x.them)}, actual ${esc(x.actual)}`).join(' · ')}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="wrap">No pair measured yet: both views need 4+ games in their period.</td></tr>'}</tbody>`;
+    const srcs = [...new Set(rows.flatMap(r => Object.keys(r.them)))];
+    const q = $('#sq').value.trim().toLowerCase(), only = $('#sdiff').checked;
+    const vt = v => v && (v.tag || v.tier) ? `${esc(v.tag || '')}${v.tier ? ' · ' + esc(v.tier) : ''}` : '–';
+    const xs = rows.filter(r => (!q || r.player.toLowerCase().includes(q)) && (!only || Object.values(r.them).some(v => v.tier !== r.ours.tier)));
+    $('#srctab').innerHTML = `<thead><tr><th>Player</th><th>Ours</th>${srcs.map(s => `<th>${esc(names[s] || s)}</th>`).join('')}</tr></thead><tbody>${
+      xs.map(r => `<tr><td>${esc(r.player)}</td><td>${vt(r.ours)}</td>${srcs.map(s => { const v = r.them[s]; return `<td title="${esc(v ? (v.note || '') + ' · ' + v.date : '')}" class="${v && v.tier && r.ours.tier && v.tier !== r.ours.tier ? 'no' : ''}">${vt(v)}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${2 + srcs.length}">No outside views yet.</td></tr>`}</tbody>`;
+  }
+
+  function renderRules(){
+    const ru = D.rules || {}, L = [...(D.lab || [])].reverse();
+    $('#rsum').innerHTML = [['Live rules', ru.active ? 'v' + ru.active : '–', 'docs/claude_yorum.md'], ['Candidate', ru.candidate ? 'v' + ru.candidate : 'none', ru.candidate ? 'docs/claude_yorum_aday.md' : 'drafted by the improvement round'],
+      ['Lab runs', L.length, L.length ? 'last ' + fd(L[0].at) : 'none yet']].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${esc(c)}</span></div>`).join('');
+    const col = (X, k) => X ? X[k] : null;
+    $('#labruns').innerHTML = L.length ? L.map(r => { const A = r.control, B = r.candidate, g = r.gate;
+      const row = (lab, f) => `<tr><td>${lab}</td><td>${f(A) ?? '–'}</td><td>${B ? f(B) ?? '–' : ''}</td></tr>`;
+      return `<div class="box pad"><div class="lab-h">${esc(ft(r.at))} UTC · snapshot ${esc(r.snap)} · games through ${esc(fd(r.through))}${r.note ? ' · ' + esc(r.note) : ''}</div>
+        <table><thead><tr><th></th><th>Live v${A.rules_v}</th><th>${B ? 'Candidate v' + B.rules_v : ''}</th></tr></thead><tbody>
+        ${row('Players', X => X.n)}${row('Errors (writing / logic)', X => `${X.style.errors} / ${X.logic.errors}`)}${row('Writing warnings / take', X => X.style.warn_per_take)}${row('Logic warnings / take', X => X.logic.warn_per_take)}
+        ${row('Words / take', X => X.words_avg)}${row('Numbers / take', X => X.numbers_avg)}${row('Measured (4+ games)', X => X.measured)}${row('Outcome grade', X => X.grade)}</tbody></table>
+        ${g ? `<div class="gate" style="margin-top:8px">${g.checks.map(c => `<div><span class="${c.ok ? 'ok' : c.ok === false ? 'no' : 'na'}">${c.ok ? '✓' : c.ok === false ? '✗' : '–'}</span> ${esc(c.text)}</div>`).join('')}
+        <div><b class="${g.pass ? 'ok' : 'no'}">${g.pass ? 'Gate passed' : 'Gate failed'}</b> · change: ${esc((g.kind || []).join(' + '))} · tiers changed for ${g.tier_changes} players</div></div>` : ''}</div>`; }).join('') : '<div class="empty">No lab run yet.</div>';
+    $('#hist').innerHTML = (ru.history || []).map(h => `<div><b>v${h.v}</b> <span class="hist">${esc(h.at)}</span> ${/\[ifade\]/.test(h.text) ? '<span class="ax i">writing</span>' : ''}${/\[mantık\]/.test(h.text) ? '<span class="ax m">logic</span>' : ''} ${esc(h.text.replace(/\[(ifade|mantık)\]\s*/g, ''))}</div>`).join('');
   }
 
   function renderCost(){
-    const p = id => parseFloat($(id).value) || 0, cost = (r, m) => ((r.in_tokens || 0) * (m === 'o' ? p('#po-in') : p('#ps-in')) + (r.out_tokens || 0) * (m === 'o' ? p('#po-out') : p('#ps-out'))) / 1e6;
+    const RUNS = D.runs || [], p = id => parseFloat($(id).value) || 0, cost = (r, m) => ((r.in_tokens || 0) * (m === 'o' ? p('#po-in') : p('#ps-in')) + (r.out_tokens || 0) * (m === 'o' ? p('#po-out') : p('#ps-out'))) / 1e6;
     const isO = r => /opus/i.test(r.model || '');
     const tot = RUNS.reduce((a, r) => (a.i += r.in_tokens || 0, a.o += r.out_tokens || 0, a.c += r.comments || 0, a.now += cost(r, isO(r) ? 'o' : 's'), a.s += cost(r, 's'), a.op += cost(r, 'o'), a), {i: 0, o: 0, c: 0, now: 0, s: 0, op: 0});
-    $('#csum').innerHTML = [
-      ['Runs', RUNS.length, RUNS.length ? `since ${fd(RUNS[0].at)}` : 'logged from 3 Nov'],
-      ['Tokens', RUNS.length ? Math.round((tot.i + tot.o) / 1000) + 'k' : '–', `${Math.round(tot.i / 1000)}k in · ${Math.round(tot.o / 1000)}k out`],
-      ['Per take', tot.c ? '$' + (tot.now / tot.c).toFixed(3) : '–', 'at API prices, current model'],
-      ['Same runs on Opus', RUNS.length ? '$' + tot.op.toFixed(2) : '–', RUNS.length ? `vs $${tot.s.toFixed(2)} on Sonnet` : ''],
-    ].map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
-    $('#runtab').innerHTML = `<thead><tr><th>Run</th><th>Model</th><th>Events</th><th>Takes</th><th>Views</th><th>Tokens in</th><th>Tokens out</th><th>Minutes</th><th>$ Sonnet</th><th>$ Opus</th></tr></thead><tbody>${
-      [...RUNS].reverse().map(r => `<tr><td>${esc(fd(r.at))} ${esc((r.at || '').slice(11, 16))} ${esc(r.kind || '')}</td><td>${esc((r.model || '').replace('claude-', ''))}</td><td>${r.events ?? '–'}</td><td>${r.comments ?? '–'}</td><td>${r.views ?? '–'}</td><td>${r.in_tokens ? Math.round(r.in_tokens / 1000) + 'k' : '–'}</td><td>${r.out_tokens ? Math.round(r.out_tokens / 1000) + 'k' : '–'}</td><td>${r.minutes ?? '–'}</td><td>$${cost(r, 's').toFixed(2)}</td><td>$${cost(r, 'o').toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="10">No runs logged yet; the comment task logs each run from 3 Nov.</td></tr>'}</tbody>`;
+    $('#csum').innerHTML = [['Runs', RUNS.length, RUNS.length ? `since ${fd(RUNS[0].at)}` : ''], ['Tokens', RUNS.length ? Math.round((tot.i + tot.o) / 1000) + 'k' : '–', `${Math.round(tot.i / 1000)}k in · ${Math.round(tot.o / 1000)}k out`],
+      ['Per take', tot.c ? '$' + (tot.now / tot.c).toFixed(3) : '–', 'at API prices'], ['Same runs on Opus', RUNS.length ? '$' + tot.op.toFixed(2) : '–', RUNS.length ? `vs $${tot.s.toFixed(2)} on Sonnet` : '']]
+      .map(([a, b, c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+    $('#runtab').innerHTML = `<thead><tr><th>Run</th><th>Model</th><th>Rules</th><th>Events</th><th>Takes</th><th>Views</th><th>Tokens in</th><th>Tokens out</th><th>Minutes</th><th>$ Sonnet</th><th>$ Opus</th></tr></thead><tbody>${
+      [...RUNS].reverse().map(r => `<tr><td>${esc(ft(r.at))} ${esc(r.kind || '')}</td><td>${esc((r.model || '').replace('claude-', ''))}</td><td>${r.rv ? 'v' + r.rv : '–'}</td><td>${r.events ?? '–'}</td><td>${r.comments ?? '–'}</td><td>${r.views ?? '–'}</td><td>${r.in_tokens ? Math.round(r.in_tokens / 1000) + 'k' : '–'}</td><td>${r.out_tokens ? Math.round(r.out_tokens / 1000) + 'k' : '–'}</td><td>${r.minutes ?? '–'}</td><td>$${cost(r, 's').toFixed(2)}</td><td>$${cost(r, 'o').toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="11">No runs logged yet.</td></tr>'}</tbody>`;
   }
+
+  function renderTeams(){
+    const A = D.team_advice || {}, T_ = A.teams || {}, names = Object.keys(T_).sort((a, b) => (a === A.my_team ? -1 : b === A.my_team ? 1 : a.localeCompare(b)));
+    const sel = $('#tsel'); if (!sel.options.length) sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+    const t = sel.value || A.my_team || names[0], o = T_[t]; $('#tupd').textContent = A.date ? `for ${fd(A.date)} · from the views of that morning` : '';
+    if (!o) { $('#tadv').innerHTML = '<div class="empty">No team advice yet.</div>'; return; }
+    const vt = r => `${esc(r.tag || 'No tag')}${r.tier ? ' · ' + esc(r.tier) : ''}${r.window ? ' · ' + esc(r.window) : ''}`;
+    $('#tadv').innerHTML = (o.suggestions.length ? o.suggestions.map(s => `<div class="sg"><span class="sev ${s.speculative ? 'mid' : 'high'}">${s.speculative ? 'speculative' : '+' + s.gain + ' tier' + (s.gain > 1 ? 's' : '')}</span>
+      <p><b>Add ${esc(s.add.player)}</b> (${vt(s.add)}${s.add.upside ? ' · upside ' + esc(s.add.upside) : ''}) · <b>drop ${esc(s.drop.player)}</b> (${vt(s.drop)})</p>
+      <p class="a">${esc([s.add.why, s.drop.why].filter(Boolean).join(' · ') || 'Next-week value from the tiers above.')}</p></div>`).join('') : '<div class="empty">No add beats anyone on this roster by a full tier.</div>')
+      + `<div class="box"><table><thead><tr><th>Roster, best to worst for next week</th><th style="text-align:left">View</th><th style="text-align:left">Note</th></tr></thead><tbody>${o.roster.map(r => `<tr><td>${esc(r.player)}</td><td style="text-align:left">${vt(r)}</td><td style="text-align:left">${esc(r.keep ? 'hold (injured, good when back)' : r.why || '')}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function noteHtml(N){
+    if (!N) return '<div class="hist">No player file yet.</div>';
+    const pr = N.profile || {};
+    return `<p style="margin:0 0 6px">${esc(N.story || '')}</p>${N.question ? `<div><b>Question:</b> ${esc(N.question)}</div>` : ''}${(N.watch || []).length ? `<div><b>Watch:</b> ${N.watch.map(esc).join(' · ')}</div>` : ''}
+      ${Object.keys(pr).length ? `<div><b>Profile:</b> ${Object.entries(pr).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+      ${(N.injuries || []).length ? `<div><b>Injuries:</b><ul>${N.injuries.map(i => `<li>${esc(i.what || '')} ${esc(i.from || '')}${i.to ? '–' + esc(i.to) : ''}${i.missed ? ', ' + i.missed + ' missed' : ''}${i.note ? ': ' + esc(i.note) : ''}</li>`).join('')}</ul></div>` : ''}
+      ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || (o.without ? "without " + o.without + (o.games ? " (" + o.games + " g)" : "") : ""))}${o.also_out && o.also_out.length ? " · also out: " + esc([].concat(o.also_out).join(", ")) : ""}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
+      ${(N.log || []).length ? `<div><b>Log:</b><ul>${[...N.log].reverse().map(l => `<li>${esc(l.date || '')} ${esc(l.kind || '')}: ${esc(l.text || '')}</li>`).join('')}</ul></div>` : ''}
+      ${N.arc && Object.keys(N.arc).length ? `<div><b>Season arc:</b> ${Object.entries(N.arc).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+      ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}${(N.answered || []).length ? `<div><b>Answered:</b><ul>${N.answered.map(a => `<li>${esc(a.q || '')} → ${esc(a.a || '')}</li>`).join('')}</ul></div>` : ''}
+      <div class="hist">File updated ${esc(ft(N.at))} UTC · rules v${esc(N.rv || '?')}</div>`;
+  }
+  // F32 (Serhat 4 Nov): the fantasy-week projection with the weights behind it and why (Claude's, or the default when Claude has not set them)
+  function projHtml(P){ if (!P) return ''; const W = P.w || {}, wk = x => x ? `<b>W${x.week}</b> ${x.g}/${x.g_sched} g${(x.drop || []).length ? ' (' + x.drop.map(d => d[1] === 'b2b' ? 'B2B rest ' + d[0].slice(5) : 'out ' + d[0].slice(5)).join(', ') + ')' : ''} · ${x.pg.pts} pts ${x.pg.reb} reb ${x.pg.ast} ast ${x.pg.stl} stl ${x.pg.blk} blk ${x.pg.tpm} 3pt ${x.pg.tov} to · FG ${x.pg.fg ?? '–'} FT ${x.pg.ft ?? '–'}` : '';
+    return `<div class="srcb"><h4>Projection · ${P.src === 'claude' ? "Claude's weights" : 'default weights (Claude has not set them)'}</h4>${wk(P.cur)}<br>${wk(P.next)}
+      <div class="hist">Weights: season ${W.season ?? 0} · last 14 d ${W.l14 ?? 0} · last 7 d ${W.l7 ?? 0} · last season ${W.prev ?? 0} · ${P.min} min · B2B: ${esc(P.b2b.rule)} (${P.b2b.from === 'claude' ? 'Claude' : `data: missed ${P.b2b.rested} of ${P.b2b.pairs} second nights`})${P.why ? ' · ' + esc(P.why) : ''}</div></div>`; }
+  let pshown = 30;
+  function renderPlayers(){
+    const P = D.players || {}, q = $('#pq').value.trim().toLowerCase(), ow = $('#pown').value, rv = $('#prv').value;
+    if ($('#prv').options.length < 2) { const vs = [...new Set(Object.values(P).map(p => String((p.view || {}).rv || 1)))].sort((a, b) => b - a); $('#prv').innerHTML = '<option value="">Any rules</option>' + vs.map(v => `<option value="${v}">Rules v${v}</option>`).join(''); }
+    const xs = Object.entries(P).filter(([n, p]) => (!q || (n + ' ' + p.nba + ' ' + p.owner).toLowerCase().includes(q)) && (!ow || p.owner === ow) && (!rv || String((p.view || {}).rv || 1) === rv))
+      .sort((a, b) => (a[1].owner === 'Underwood' ? 0 : 1) - (b[1].owner === 'Underwood' ? 0 : 1) || a[0].localeCompare(b[0]));
+    $('#plist').innerHTML = xs.slice(0, pshown).map(([n, p]) => { const v = p.view || {};
+      return `<article class="tk" style="grid-template-columns:minmax(0,1fr)"><div><div class="hd"><b data-pt="${esc(n)}">${esc(n)}</b><span>${esc([p.nba, p.owner === 'FA' ? 'free agent' : p.owner].filter(Boolean).join(' · '))}</span><span>${p.takes.length} take${p.takes.length === 1 ? '' : 's'} · view ${esc(ft(v.at))} UTC · rules v${esc(v.rv || 1)}</span></div>
+        ${viewTxt(v)}${v.changes ? `<div class="hist">What would change it: ${esc(v.changes)}</div>` : ''}</div>
+        <div class="srcb">${noteHtml(p.notes)}</div>${projHtml(p.proj)}
+        ${(p.news || []).length ? `<details class="src"><summary>News log (${p.news.length})</summary><div class="srcb" style="margin-top:6px">${p.news.map(x => `${esc(x[0])} · ${x[2] ? `<a href="${esc(x[2])}">${esc(x[1])}</a>` : esc(x[1])}`).join('<br>')}</div></details>` : ''}</article>`; }).join('') + (xs.length > pshown ? `<button class="more" id="pmore">Show more (${xs.length - pshown})</button>` : '') || '<div class="empty">No players match.</div>';
+  }
+  function renderAll(){ renderOver(); renderList(); renderPlayers(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }
 
   async function save(k, patch, el){
     R[k] = {...(R[k] || {}), ...patch, at: new Date().toISOString()};
-    const t = T.find(x => key(x.id) === k); if (t) R[k].id = t.id, R[k].player = t.player, R[k].tag = (t.view || {}).tag || null;
+    const t = T.find(x => key(x.id) === k); if (t) Object.assign(R[k], {id: t.id, player: t.player, tag: (t.view || {}).tag || null, rv: t.rv || 1});
     const msg = el && el.closest('.rate').querySelector('.saved');
     if (!db) { if (msg) msg.textContent = 'Not saved: storage unavailable here'; return; }
     try { await db.doc('ratings/' + k).set(R[k]); if (msg) { msg.textContent = 'Saved'; setTimeout(() => msg.textContent = '', 1500); } }
@@ -207,39 +457,47 @@ th:first-child,td:first-child{text-align:left}
   }
 
   document.addEventListener('click', e => {
-    const tb = e.target.closest('.tabs button'); if (tb) { ['takes','tags','cost'].forEach(v => { $('#tab-' + v).setAttribute('aria-pressed', tb.id === 'tab-' + v); $('#v-' + v).hidden = tb.id !== 'tab-' + v; }); return; }
+    const tb = e.target.closest('.tabs button'); if (tb) { document.querySelectorAll('.tabs button').forEach(b => { const on = b === tb; b.setAttribute('aria-pressed', on); $('#v-' + b.dataset.v).hidden = !on; }); return; }
     if (e.target.id === 'more') { shown += 40; renderList(); return; }
+    if (e.target.id === 'pmore') { pshown += 30; renderPlayers(); return; }
+    const pt = e.target.closest('[data-pt]'); if (pt) { document.querySelector('.tabs button[data-v="takes"]').click(); $('#q').value = pt.dataset.pt; shown = 40; renderList(); return; }
     const p = e.target.closest('[data-p]'); if (p) { $('#q').value = p.dataset.p; shown = 40; renderList(); window.scrollTo({top: 0}); return; }
     const art = e.target.closest('.tk'); if (!art) return; const k = art.dataset.k;
-    const s = e.target.closest('[data-s]'); if (s) { const n = +s.dataset.s, cur = (R[k] || {}).score; save(k, {score: cur === n ? 0 : n}, s);
-      art.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === (cur === n ? 0 : n))); art.className = 'tk' + (cur === n ? '' : ' r' + n); renderSum(); return; }
-    const f = e.target.closest('[data-f]'); if (f) { const fl = new Set((R[k] || {}).flags || []), x = f.dataset.f; fl.has(x) ? fl.delete(x) : fl.add(x); save(k, {flags: [...fl]}, f); f.setAttribute('aria-pressed', fl.has(x)); }
+    const s = e.target.closest('[data-s]'); if (s) { const ax = s.dataset.a, n = +s.dataset.s, cur = (R[k] || {})[ax], v = cur === n ? 0 : n;
+      save(k, {[ax]: v}, s); art.querySelectorAll(`[data-a="${ax}"]`).forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === v)); renderSend(); return; }
+    const f = e.target.closest('[data-f]'); if (f) { const fl = new Set((R[k] || {}).flags || []), x = f.dataset.f; fl.has(x) ? fl.delete(x) : fl.add(x); save(k, {flags: [...fl]}, f); f.setAttribute('aria-pressed', fl.has(x)); renderSend(); }
   });
-  document.addEventListener('change', e => { if (e.target.classList.contains('note')) { const art = e.target.closest('.tk'); save(art.dataset.k, {note: e.target.value.trim()}, e.target); } });
-  ['#q', '#ftag', '#fown', '#fsort', '#funr'].forEach(s => $(s).addEventListener('input', () => { shown = 40; renderList(); }));
+  document.addEventListener('change', e => { if (e.target.classList.contains('note')) { const art = e.target.closest('.tk'); save(art.dataset.k, {note: e.target.value.trim()}, e.target); renderSend(); } });
+  ['#q', '#ftag', '#fown', '#fsort', '#funr', '#frv', '#fst'].forEach(s => $(s).addEventListener('input', () => { shown = 40; renderList(); }));
+  ['#sq', '#sdiff'].forEach(s => $(s).addEventListener('input', renderSrc));
+  $('#tsel').addEventListener('input', renderTeams);
+  ['#pq', '#pown', '#prv'].forEach(x => $(x).addEventListener('input', () => { pshown = 30; renderPlayers(); }));
   ['#ps-in', '#ps-out', '#po-in', '#po-out'].forEach(s => $(s).addEventListener('input', renderCost));
 
-  fetch('takes.json').then(r => r.json()).then(d => {
-    T = d.takes || []; RUNS = d.runs || []; meta = d;
-    $('#upd').textContent = `Synced ${fd(d.updated)} ${String(d.updated || '').slice(11, 16)} UTC · games through ${fd(d.through)}`;
-    renderSum(); renderList(); renderCost();
-  }).catch(() => { $('#upd').textContent = 'Could not load takes.json'; renderCost(); });
-
-  // One button: new ratings / notes (not yet processed by Claude) start the scheduled "process feedback" task through the
-  // Claude Code Remote connector; that task turns the notes into comment rules, bumps the rules version and rewrites the pilot takes.
-  const FB_TRIGGER = 'trig_01Lurzfd7utmP4wA4qfa6i8U';
-  const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.score || r.note || (r.flags || []).length)).length;
-  function renderSend(){ const n = pending(), b = $('#sendfb'); if (!b) return; b.disabled = !n || b.dataset.busy === '1'; b.textContent = n ? `Send feedback to Claude (${n} new)` : 'Send feedback to Claude';
-    const last = Object.values(R).map(r => r && r.processed_at).filter(Boolean).sort().pop(), m = $('#sendmsg');
-    if (m && !m.dataset.live && last) m.textContent = `Last processed ${fd(last)} ${String(last).slice(11, 16)} UTC`; }
-  $('#sendfb').addEventListener('click', async () => { const b = $('#sendfb'), m = $('#sendmsg');
-    b.dataset.busy = '1'; renderSend(); m.dataset.live = '1'; m.textContent = 'Starting…';
+  const pending = () => Object.values(R).filter(r => r && !r.processed_at && (r.w || r.l || r.score || r.note || (r.flags || []).length)).length;
+  function renderSend(){ const n = pending(), b = $('#sendfb'); b.disabled = !n || b.dataset.busy === '1'; b.textContent = n ? `Send feedback to Claude (${n} new)` : 'Send feedback to Claude'; }
+  async function fire(trigger, text, okMsg){
+    const m = $('#actmsg'); m.textContent = 'Starting…';
     try { const mcp = window.claude && await window.claude.use('mcp'); if (!mcp) throw {code: 'unavailable'};
-      await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: FB_TRIGGER, text: `Started from Take Tracker: ${pending()} new ratings.`});
-      m.textContent = 'Sent. Claude is reading your notes; you get a message when the rules are updated (~10–15 min).'; }
+      await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: trigger, text}); m.textContent = okMsg; }
     catch (e) { m.textContent = e && e.code === 'unavailable' ? 'Not available in this view: open the page in Claude.' : 'Could not start (' + ((e && e.code) || 'error') + ').'; }
-    finally { b.dataset.busy = ''; renderSend(); } });
+  }
+  $('#sendfb').addEventListener('click', async () => { const b = $('#sendfb'); b.dataset.busy = '1'; renderSend();
+    await fire(FB_TRIGGER, `Mode: feedback. Started from Take Tracker: ${pending()} new ratings.`, 'Sent. Claude reads your ratings, drafts candidate rules and tests them in the lab; you get a message with the gate result (~20–30 min).');
+    b.dataset.busy = ''; renderSend(); });
+  $('#runimp').addEventListener('click', () => fire(FB_TRIGGER, 'Mode: weekly. Started from Take Tracker.', 'Started. You get a message with the suggestions and, if a candidate was tested, the gate result.'));
+  $('#runtakes').addEventListener('click', () => fire(TAKES_TRIGGER, 'Manual run from Take Tracker. Kind: manual.', 'Started. New takes appear here in ~15 min.'));
+
+  fetch('takes.json').then(r => r.json()).then(d => {
+    D = d; T = d.takes || [];
+    $('#upd').textContent = `Synced ${ft(d.updated)} UTC · games through ${fd(d.through)} · ${T.length} takes in the last 60 days`;
+    const vs = [...new Set(T.map(t => String(t.rv || 1)))].sort((a, b) => b - a);
+    $('#frv').innerHTML = '<option value="">All versions</option>' + vs.map(v => `<option value="${v}">Rules v${v}</option>`).join('');
+    renderAll();
+  }).catch(() => { $('#upd').textContent = 'Could not load takes.json'; });
   if (window.claude && window.claude.use) window.claude.use('db').then(x => { db = x; if (!db) return;
-    db.collection('ratings').onSnapshot(sn => { sn.docs.forEach(d => { R[d.id] = d.data(); }); renderSum(); renderList(); renderSend(); }, () => {}); });
+    db.collection('ratings').onSnapshot(sn => { sn.docs.forEach(d => { R[d.id] = d.data(); }); renderAll(); }, () => {}); });
 })();
 </script>
+</body>
+</html>

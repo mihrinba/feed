@@ -2,12 +2,14 @@
 yorumlayacaklarını seçer.
 Olaylar:
   game    — son biten maç gecesinde kayda değer maç: dakika ±5 (ortalamaya göre), ortalamadan çok iyi / kötü gece,
-            ilk 5'e girdi / düştü, kaçırdığı maçlardan döndü. Ligdeki kadrolar + öne çıkan FA'lar (20+ dk ya da ESPN'de %3+).
-            Ligdeki kadrolarda olup sakin geçen maç da şablon not alır ("steady"; Claude'a gitmez).
+            ilk 5'e girdi / düştü, kaçırdığı maçlardan döndü (sezona geç başlayanın ilk maçları dahil, 3 Kas düzeltmesi).
+            Ligdeki kadrolar + öne çıkan FA'lar (20+ dk ya da ESPN'de %3+). Sakin maç Claude'a gitmez.
   injury  — ESPN sakatlık listesinde yeni "Out" olan oyuncu + etkilenen takım arkadaşları (o yokken dakikası 4+ artanlar).
   trade   — ESPN kadrosunda NBA takımı değişen oyuncu.
-İki katman:
-  auto_takes.json — her olay için veriden üretilen kısa şablon not (3 Kas'tan beri sitede GÖSTERİLMEZ; sadece kayıt / hata ayıklama).
+  review  — görüşü yok, 7 günden eski, eski kural sürümüyle yazılmış (herkes; pilot önce) ya da dönemi bitmiş
+            (Rental / Stream / Stash: dönem tarihi geçti, adı geçen takım arkadaşı ya da oyuncunun kendisi yeniden oynadı).
+Şablon not katmanı (auto_takes.json) 3 Kas'ta kaldırıldı: sitede gösterilmiyordu.
+Çıktı:
   events.json     — Claude'un yazacağı olaylar (`must: true` = görüş değişmese de yorum yazılır: takım arkadaşı yokken artan dakika,
                     ilk 5'e girme / çıkma, sakatlıktan dönüş, yeni sakatlık, takas) (en çok CLAUDE_MAX, öncelik puanına göre; sakin maçlar da "steady" olarak; bir gecenin seçimi bir kez yapılır,
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
@@ -20,13 +22,20 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, NBA_SEASON, RAW, BOX  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "events.json")
-AUTO = os.path.join(NBA_SEASON, "auto_takes.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
 KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
-CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme)
-AUTO_KEEP = 3        # oyuncu başına saklanan şablon not
+CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme); budget.json küçültür
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
-REVIEW_MAX = 25      # F37: players whose view (player_state.json) is missing or older than REVIEW_DAYS get a "review" event, this many per run
+GAME_MIN, TIER2_MIN, BLOWOUT = 10, 20, 20
+LONG_WORDS = ("progress", "practice", "cleared", "re-evaluat", "timeline", "weeks", "surgery", "season debut", "indefinitely",
+              "setback", "ramp", "contact", "return")
+LAST_TOP = 175      # 4 Kas: news / injury updates also for players who ranked inside this last season (long injuries, late debuts)   # 4 Kas: note for everyone with 10+ min (followed players always); tier 2 = 20+ min outside the top 100
+REVIEW_MAX = 40      # F37: players whose view (player_state.json) is missing, older than REVIEW_DAYS, under older rules or past its window get a "review" event, this many per run
+MISS_MUST = 2        # "back after missing games" is a must-comment only after 2+ missed team games (one rest day is not news)
+LAB_DIR = os.path.join(NBA_SEASON, "lab")   # weekly frozen context of a fixed player set (collectors/lab.py: replay + backtest)
+LAB_N = 30
+REFRESH = "--refresh" in sys.argv     # 4 Kas: every covered player whose view is missing or under older rules, no cap (one-off, parallel agents)
+BASELINE = "--baseline" in sys.argv   # every covered player gets a fresh review (3 Kas başlangıç noktası)
 REVIEW_DAYS = 7
 SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
 STATE_F = os.path.join(NBA_SEASON, "player_state.json")
@@ -61,14 +70,6 @@ def fval(r):   # rough fantasy value of one game line (9-cat feel), only to spot
 def avg(rs):
     n = len(rs)
     return {k: round(sum(r[k] for r in rs) / n, 1) for k in KEYS} if n else {}
-
-
-def md(d):     # "2026-11-10" → "Nov 10"
-    try:
-        x = dt.date.fromisoformat(d[:10])
-        return x.strftime("%b ") + str(x.day)
-    except Exception:
-        return ""
 
 
 def last_name(n):
@@ -179,120 +180,153 @@ def shooting(fgm, fga, ftm, fta):
     return {"fg": round(fgm / fga, 3) if fga else None, "ft": round(ftm / fta, 3) if fta else None}
 
 
-CAT = [("pts", "pts"), ("reb", "reb"), ("ast", "ast"), ("tpm", "3s"), ("stl", "stl"), ("blk", "blk")]
+MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
 
 
-def n_(x):
-    return str(int(x)) if float(x).is_integer() else f"{x:.1f}"
+def window_date(w, ref):
+    """"until Poeltl returns (ESPN ~Nov 4)" / "from his return ~Jan 2" → date (season-aware year), else None."""
+    import re
+    m = re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b", w or "")
+    if not m:
+        return None
+    mo, d = MON[m.group(1)], int(m.group(2))
+    y = ref.year + (1 if mo < 7 <= ref.month else 0) - (1 if mo >= 7 > ref.month else 0)
+    try:
+        return dt.date(y, mo, d)
+    except ValueError:
+        return None
 
 
-SCALE = {"pts": 4.5, "reb": 2.5, "ast": 2, "tpm": 1.2, "stl": .9, "blk": .9}   # roughly one game-to-game spread
+def window_due(n, v, by, today):
+    """A view whose window is over needs a fresh look (3 Kas: "until Poeltl returns ~Nov 4" stayed on the card after Nov 4).
+    Returns the reason or None. Rental: window date passed or a teammate named in the window played again;
+    Stash: the player himself played again; Stream: the week it was for is over."""
+    import re
+    if not v or not v.get("tag") or not v.get("at"):
+        return None
+    tag, w, at = v["tag"], v.get("window") or "", v["at"][:10]
+    rs = by.get(n) or []
+    if tag == "Stash":
+        back = [r for r in rs if r["date"] >= at]
+        return f"window over: back on the court {back[0]['date'][5:]}" if back else None
+    if tag == "Stream":
+        a = dt.date.fromisoformat(at)
+        end = a + dt.timedelta(days=(7 - a.weekday()) % 7 or 7) + dt.timedelta(days=6)
+        return f"window over: the {end - dt.timedelta(days=6):%b %d} week ended" if today > end else None
+    if tag == "Rental":
+        d = window_date(w, today)
+        if d and d <= today:
+            return f"window over: {w} (date passed)"
+        team = rs[-1]["team"] if rs else ""
+        for nm in re.findall(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)*)", re.sub(r"^until ", "", w)):
+            last_ = nm.split()[-1]
+            if last_ in ("ESPN", "OKC", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr") or len(last_) < 3:
+                continue
+            for m, mr in by.items():
+                if m != n and last_ in m.split() and mr and mr[-1]["team"] == team and any(r["date"] >= at for r in mr):
+                    return f"window over: {m} played again"
+    return None
 
 
-def vs_usual(g, a, up):
-    """The 2–3 categories that moved most against his average, in the night's direction ("19 pts (avg 23.8)")."""
-    d = []
-    for k, lab in CAT:
-        z = (g[k] - a[k]) / SCALE[k]
-        if (z > 0) == up and abs(z) >= 1:
-            d.append((abs(z), f"{n_(g[k])} {lab} (avg {a[k]})"))
-    d.sort(reverse=True)
-    top = {x for _, x in d[:3]}
-    out = [x for _, x in sorted(d, key=lambda y: [l for _, l in CAT].index(y[1].split(" (")[0].split(" ", 1)[1])) if x in top]   # pts, reb, ast… order
-    fg, fga = g["fgm"], g["fga"]
-    pa = a["fgm"] / a["fga"] if a["fga"] else 0
-    if fga >= 8 and pa and abs(fg / fga - pa) >= .08 and (fg / fga > pa) == up:
-        out.append(f"{int(fg)}-of-{int(fga)} FG")
-    if not up and g["tov"] >= a["tov"] + 2:
-        out.append(f"{int(g['tov'])} turnovers")
+WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
+
+
+def watch_status(w, rs, today):
+    """A machine-checkable watch item (player_notes → watch_rules) against the player's games since `since`.
+    {"id", "text", "metric": min|pts|…|fg|ft|starts|gp, "op": ">="|"<=", "value", "games": N, "since": date, "expires": date}
+    → ("hit" | "miss" | "expired" | None, measured value, games). Decided once N games are played since `since` (averages; fg / ft over the
+    window; starts / gp counts); "expired" when the expiry date passes first. None = still open."""
+    m, op, val = w.get("metric"), w.get("op", ">="), w.get("value")
+    if m not in WATCH_METRICS or val is None or not w.get("since"):
+        return None, None, 0
+    g = [r for r in rs if r["date"] >= w["since"]][: int(w.get("games") or 3)]
+    need = int(w.get("games") or 3)
+    if len(g) < need:
+        if w.get("expires") and today.isoformat() > w["expires"]:
+            return "expired", None, len(g)
+        return None, None, len(g)
+    if m in ("fg", "ft"):
+        a = sum(r[m + "a"] for r in g)
+        x = round(sum(r[m + "m"] for r in g) / a, 3) if a else 0
+    elif m == "starts":
+        x = sum(1 for r in g if r.get("starter"))
+    elif m == "gp":
+        x = len(g)
+    else:
+        x = round(sum(r[m] or 0 for r in g) / len(g), 1)
+    ok = x >= val if op == ">=" else x <= val
+    return ("hit" if ok else "miss"), x, len(g)
+
+
+TIERS = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
+EXPERT_DAYS = 4
+
+
+def expert_due(PST, by, today):
+    """{player: reason} from outside sources (experts/) of the last EXPERT_DAYS days that are newer than our view and
+    either cover a player we have no view of or disagree with our tier by 2+ steps. Players without games are skipped.
+    The reason never names the source's tier or direction, so our rewrite stays independent and the source comparison fair."""
+    try:
+        import takestore
+        xs = takestore.load_experts()
+    except Exception:
+        return {}
+    since = (today - dt.timedelta(days=EXPERT_DAYS)).isoformat()
+    out = {}
+    for x in xs:
+        n, d = x.get("player"), (x.get("date") or "")[:10]
+        if not n or d < since or not by.get(n):
+            continue
+        v = PST.get(n) or {}
+        if v.get("at", "")[:10] > d:
+            continue
+        if not v:
+            out[n] = f"outside sources ({d}) cover him and we have no view yet"
+        elif x.get("tier") in TIERS and v.get("tier") in TIERS and abs(TIERS.index(x["tier"]) - TIERS.index(v["tier"])) >= 2:
+            out[n] = f"an outside source ({d}) is 2+ tiers away from our view: recheck it from the data alone"   # no tier / direction: keeps the head-to-head blind
     return out
 
 
-WORD = {"pts": "points", "reb": "rebounds", "ast": "assists", "tpm": "threes", "stl": "steals", "blk": "blocks"}
-
-
-def and_(xs):
-    xs = [str(x) for x in xs]
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
-
-
-def auto_game(e, why, g, prev, wo, tm_inj, n_next=None, core=False):
-    """Template note in three short sentences: the message first, then one line of proof, then what to watch.
-    Said against the player's own average and role, never a bare box score."""
-    nm = last_name(e["player"])
-    a = avg(prev)
-    mins = int(g["min"])
-    min_same = abs(g["min"] - a["min"]) < MIN_DELTA
-    nx = f" {n_next} games next week." if n_next else ""
-    out_now = {i["name"]: i for i in tm_inj if i["status"] in ("Out", "Day-To-Day", "Suspension")}
-    up = sorted([w for w in wo if w["teammate"] in out_now and w["without"] - w["with"] >= WO_DELTA and w.get("games_with", 2) >= 2],
-                key=lambda w: w["without"] - w["with"], reverse=True)
-    good, bad = "big night" in why, "bad night" in why
-    # the one category that moved most, and the shooting if it stood out
-    best = None
-    for k in WORD:
-        z = (g[k] - a[k]) / SCALE[k]
-        if (good and z >= 1) or (bad and z <= -1):
-            if not best or abs(z) > best[0]:
-                best = (abs(z), k)
-    pa = a["fgm"] / a["fga"] if a["fga"] else 0
-    fg = (g["fga"] >= 8 and pa and abs(g["fgm"] / g["fga"] - pa) >= .08 and (g["fgm"] / g["fga"] > pa) == good)
-    shot = f"{int(g['fgm'])}-of-{int(g['fga'])} shooting"
-    stat = f"{n_(g[best[1]])} {WORD[best[1]]} against his {a[best[1]]} average" if best else ""
-    # trend: last 3 games against the earlier ones, only when it runs the same way as tonight
-    trend, tr = 0, ""
-    if len(prev) >= 4:
-        last3 = prev[-2:] + [g]
-        v3, v0 = sum(fval(r) for r in last3) / 3, sum(fval(r) for r in prev[:-2]) / len(prev[:-2])
-        if abs(v3 - v0) >= 8 and ((good and v3 > v0) or (bad and v3 < v0) or why == ["steady"]):
-            trend = 1 if v3 > v0 else -1
-            tr = f"{and_([n_(r['pts']) for r in last3])} points in his last three games, after {round(sum(r['pts'] for r in prev[:-2]) / len(prev[:-2]), 1)} per game before"
-
-    if g["min"] > a["min"] and not min_same and up:
-        w = up[0]; mate = last_name(w["teammate"]); r = out_now[w["teammate"]].get("return", "")
-        return (f"Bigger role while {mate} is out. {mins} minutes tonight; he averages {w['without']} without {mate} "
-                f"and {w['with']} with him. " + ((f"ESPN estimates {mate} back around {md(r)}; expect the extra minutes until then." if r
-                 else f"Expect the extra minutes while {mate} is out.") if core else
-                (f"ESPN estimates {mate} back around {md(r)}; useful until then." if r else f"Useful while {mate} is out.")) + nx)
-    if "moved into the starting five" in why:
-        if up:
-            mate = last_name(up[0]["teammate"])
-            return f"Starting while {mate} is out. He played {mins} minutes in the starting five; expect the bench again when {mate} returns."
-        return f"New starter, no injury behind it. He started and played {mins} minutes (usually {a['min']}). Watch whether he keeps the spot."
-    if "came off the bench" in why:
-        return f"Moved to the bench. He came off the bench for {mins} minutes after mostly starting. Watch whether the starting spot is gone."
-    if "back after missing games" in why:
-        return (f"Back from missed games with no limit: {mins} minutes, his usual load." if min_same else
-                f"Back from missed games, minutes limited. He played {mins} minutes (usually {a['min']}); watch the next game.")
-    if not min_same and g["min"] > a["min"]:
-        return f"More minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. One game is not a new role yet."
-    if not min_same:
-        return f"Fewer minutes, no clear reason. He played {mins} minutes (usually {a['min']}) with no injury in the data behind it. If the next game is short too, his role may be shrinking."
-    if bad and trend:
-        head = "Shooting slump, not a role change." if fg else "Quiet stretch, not a role change."
-        return f"{head} He still played {mins} minutes but has {tr}" + (f", with {shot} tonight." if fg else ".") + \
-               " Nothing changes while his minutes hold."
-    if good and trend:
-        return f"Hot stretch in the same role. He has {tr}, on unchanged minutes ({mins} tonight). Watch whether it holds."
-    if bad:
-        return f"One quiet night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Below his averages'}" + \
-               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Nothing to act on."
-    if good:
-        return f"One big night, role unchanged. {stat[:1].upper() + stat[1:] if stat else 'Above his averages'}" + \
-               (f", on {shot}" if fg else "") + f", in his usual {mins} minutes. Expect him back near his averages."
-    if trend:
-        return (f"{'Scoring up' if trend > 0 else 'Scoring down'} in the same role. He has {tr}, on unchanged minutes. Watch whether it "
-                + ("holds." if trend > 0 else "turns into fewer minutes."))
-    return f"Normal night. {mins} minutes, close to his {a['min']} average; no change in role."
+def lab_snapshot(today, last, PILOT, PST, owner, RK, fa_rank, by, ctx, teams, team_ctx, RV):
+    """Freeze this week's context of a fixed, stratified player set (pilot + every tag + rostered + FA) → lab/snap_<YYYY>W<ww>_<date>.json.
+    collectors/lab.py replays rule versions on it and, once games have been played since, backtests the tiers."""
+    os.makedirs(LAB_DIR, exist_ok=True)
+    pick = [n for n in sorted(PILOT) if by.get(n)]
+    by_tag = {}
+    for n, v in PST.items():
+        if by.get(n) and n not in pick:
+            by_tag.setdefault(v.get("tag") or "-", []).append(n)
+    for tg in sorted(by_tag, key=lambda t: len(by_tag[t])):            # at least two of every tag (rarest first)
+        for n in sorted(by_tag[tg], key=lambda n: (RK.get(n) or {}).get("rank", 999))[:2]:
+            if len(pick) < LAB_N:
+                pick.append(n)
+    rest = [n for n in sorted(owner, key=lambda n: (RK.get(n) or {}).get("rank", 999)) if by.get(n) and n not in pick]
+    pick += rest[::max(1, len(rest) // max(1, LAB_N - len(pick)))][:max(0, LAB_N - len(pick))]   # spread across the ranks
+    players = {n: {"ctx": ctx(n), "prod_view": PST.get(n)} for n in pick}
+    tms = {t: teams[t] for t in sorted({p["ctx"]["team"] for p in players.values()}) if t in teams}
+    iso = today.isocalendar()
+    f = os.path.join(LAB_DIR, f"snap_{iso[0]}W{iso[1]:02d}_{today.isoformat()}.json")
+    json.dump({"date": today.isoformat(), "through": last, "rules": RV, "teams": tms, "players": players},
+              open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("lab snapshot:", os.path.basename(f), len(players), "oyuncu")
 
 
 def main():
     rows = [json.loads(l) for l in open(BOX, encoding="utf-8") if l.strip()]
+    dnps = [r for r in rows if not r.get("played")]     # 4 Kas: rest nights (team sat its regulars) are read from the DNP rows
     rows = [r for r in rows if r.get("played")]
     inj = load(os.path.join(RAW, "espn_injuries.json"), [])
     ros = load(os.path.join(RAW, "espn_rosters.json"), {})
     own = load(os.path.join(RAW, "espn_ownership.json"), {})
     news = load(os.path.join(RAW, "news.json"), {}).get("players", {})
+    NEWSLOG = {}
+    _nl = os.path.join(NBA_SEASON, "news_log")
+    for _f in sorted(os.listdir(_nl)) if os.path.isdir(_nl) else []:
+        for _l in open(os.path.join(_nl, _f), encoding="utf-8"):
+            try:
+                _x = json.loads(_l); NEWSLOG.setdefault(_x["player"], []).append([_x["at"][:10], _x["t"][:200]])
+            except Exception:
+                pass
     sched = load(os.path.join(RAW, "espn_schedule_cache.json"), {})
     lg = load(os.path.join(LEAGUE, "rosters.json"), {})
     owner = {n: t for t, pl in (lg.get("teams") or {}).items() for n in pl}
@@ -319,6 +353,7 @@ def main():
     RKA = adjusted(rows, CAR, "0000", last_d) if last_d else {}   # K51
     CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
     NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
+    FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
@@ -402,8 +437,10 @@ def main():
                 "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
+                "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
-                "seasons": seasons_of(name), "notes": NOTES.get(name)}
+                "seasons": seasons_of(name), "notes": NOTES.get(name),
+                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")}}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})
@@ -412,52 +449,94 @@ def main():
     PILOT = set((lg.get("teams") or {}).get(me, [])) | set((lg.get("il") or {}).get(me, [])) | set(fa_rank[:pc.get("fa", PILOT_FA)]) | set(pc.get("extra") or [])
     RV = rules_version()
 
-    cand, auto = [], []   # cand: (score, event) for Claude; auto: (id, player, kind, date, text)
+    cand = []   # (score, event) for Claude
     # 1) games: the latest night in the box file
+    # 4 Kas (Serhat): every player who played gets a note, except a few garbage minutes; three tiers decide the order:
+    #   tier 1 (must) = the night touches our view or is unusual: minutes / start change, return, big or bad night (explain it:
+    #                   role or just efficiency, blowout, opponent missing players, one-off);
+    #   tier 2 = outside the top 100 (FA or deep roster) with a real role (>= TIER2_MIN): is the role real, is he an add?
+    #   tier 3 = top 100 / players we follow on a normal night: one or two sentences, "nothing changes" is a valid note.
     last = max((r["date"] for r in rows), default="")
+    usage = lambda r: round((r["fga"] + .44 * r["fta"] + r["tov"]) / max(1, r["min"]) * 36, 1)
+    tsp = lambda rs: (lambda p, a: round(p / (2 * a), 3) if a else None)(sum(r["pts"] for r in rs), sum(r["fga"] + .44 * r["fta"] for r in rs))
+    # rest nights: a team that sat 3+ of its regulars (season 20+ min) for rest / coach's decision: minutes jumps are not roles
+    rested = {}
+    for r in dnps:
+        if r["date"] == last and any(w in (r.get("dnp") or "").upper() for w in ("REST", "COACH")):
+            prev = [x for x in by.get(r["name"], []) if x["date"] < last]
+            if prev and sum(x["min"] for x in prev) / len(prev) >= 20:
+                rested.setdefault(r["team"], []).append(r["name"])
+    rested = {t: v for t, v in rested.items() if len(v) >= 3}
     for name, rs in by.items():
         g = rs[-1]
-        if g["date"] != last or len(rs) < 4:
+        if g["date"] != last or not g.get("played", True) or g["min"] <= 0:
             continue
-        prev = rs[:-1]; a = avg(prev)
+        prev = rs[:-1]
         rostered = name in owner
-        if not (rostered or g["min"] >= 20 or pct(name) >= 3):
-            continue
-        why = []
-        if abs(g["min"] - a["min"]) >= MIN_DELTA:
-            why.append(f"minutes {int(g['min'])} vs {a['min']} avg")
-        fv, fa = fval(g), sum(fval(r) for r in prev) / len(prev)
-        if fv - fa >= VAL_DELTA:
-            why.append("big night")
-        elif fa - fv >= VAL_DELTA:
-            why.append("bad night")
-        s_prev = sum(1 for r in prev if r["starter"]) / len(prev)
+        view = PST.get(name)
+        rk = (RK.get(name) or {}).get("rank") or 999
+        # team games he missed right before this one (his previous game, or the team's first game if this is his first)
         tdates = sorted(d for d in team_dates.get(g["team"], set()) if d < g["date"])
-        if tdates and tdates[-1] not in {r["date"] for r in prev}:
-            why.append("back after missing games")
-        if g["starter"] and s_prev < .5:
-            why.append("moved into the starting five")
-        elif not g["starter"] and s_prev >= .5:
-            why.append("came off the bench")
-        if not why and not rostered:
+        p_last = prev[-1]["date"] if prev else ""
+        missed = sum(1 for d in tdates if d > p_last)
+        why = []
+        if len(prev) < 3:
+            # short sample (late start / long absence): no average to compare with; only the return itself is news (3 Kas: Strus, C. Johnson were skipped)
+            if missed >= 1:
+                why.append("back after missing games" if prev else "season debut after missing games")
+        else:
+            a = avg(prev)
+            if abs(g["min"] - a["min"]) >= MIN_DELTA:
+                why.append(f"minutes {int(g['min'])} vs {a['min']} avg")
+            fv, fa = fval(g), sum(fval(r) for r in prev) / len(prev)
+            if fv - fa >= VAL_DELTA:
+                why.append("big night")
+            elif fa - fv >= VAL_DELTA:
+                why.append("bad night")
+            if missed >= 1:
+                why.append("back after missing games")
+            s_prev = sum(1 for r in prev if r["starter"]) / len(prev)
+            if g["starter"] and s_prev < .5:
+                why.append("moved into the starting five")
+            elif not g["starter"] and s_prev >= .5:
+                why.append("came off the bench")
+        rest = g["team"] in rested
+        if g["min"] < GAME_MIN and not (rostered or view) or g["min"] < 6:
+            continue                                     # a few garbage minutes of a player nobody follows: no note
+        if why and (g["min"] >= GAME_MIN or rostered or view):
+            tier = 1
+        elif rk > 100 and g["min"] >= TIER2_MIN:
+            tier = 2
+        elif rk <= 100 or (view and g["min"] >= GAME_MIN):
+            tier = 3
+        else:
             continue
+        if rest and tier == 1 and not any(w.startswith("back") or w.endswith("bad night") for w in why):
+            tier = 2                                     # a rest night inflates bench minutes: still a note, not a must
         eid = f"game:{name}:{g['date']}"
-        tm = team_ctx(g["team"])
-        wo = with_without(name, g["team"], rs)
-        e = {"id": eid, "kind": "game", "date": g["date"], "player": name, "team": g["team"]}
-        auto.append((eid, name, "game", g["date"], auto_game(e, why or ["steady"], g, prev, wo, tm["injuries"], len(tm["next_week"]), pct(name) >= 50)))
         if eid in done:
             continue
-        if not why:      # steady night: the template note is enough (F37); a player without a recent view gets a "review" event instead
-            continue
+        if not why:
+            why = ["normal night: short note, say whether anything changes"]
+        if rest:
+            why.append(f"{g['team']} rested {len(rested[g['team']])} regulars ({', '.join(last_name(x) for x in rested[g['team']])}): minutes are not a role change")
+        wo = with_without(name, g["team"], rs)
+        e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"]}
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
-        score = (3 if rostered else 0) + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
+        score = {1: 300, 2: 200, 3: 100}[tier] + (3 if rostered else 0) + (2 if view else 0) \
+            + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
-            + (1 if why[0].startswith("minutes") else 0) + (1 if "back after missing games" in why else 0) + min(pct(name), 100) / 50
-        if True:   # all events go to Claude (the template note stays as a fallback until Claude writes)
-            must = explained or any(w in why for w in ("moved into the starting five", "came off the bench", "back after missing games"))
-            cand.append((score, dict(e, why=why, must=must, line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
+            + (2 if missed >= MISS_MUST and any("missing games" in w for w in why) else 0) \
+            + (g["min"] / 10 if tier == 2 else 0) + (max(0, 200 - rk) / 50 if tier == 3 else 0) + min(pct(name), 100) / 50
+        if missed >= 1:
+            why = [w if "missing games" not in w else f"{w} ({missed} team game{'s' if missed > 1 else ''} missed)" for w in why]
+        prv = [r for r in prev if r.get("played", True)]
+        game = {"margin": margin(g), "blowout": abs(margin(g)) >= BLOWOUT, "usage36": usage(g),
+                "season_usage36": round(sum(usage(r) * r["min"] for r in prv) / max(1, sum(r["min"] for r in prv)), 1) if prv else None,
+                "ts": tsp([g]), "season_ts": tsp(prv), "rest_night": rest}
+        cand.append((score, dict(e, why=why, must=tier == 1, game=game,
+                                 line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
     prev_inj = st.get("inj") or {}
@@ -485,13 +564,7 @@ def main():
             continue
         r = i.get("return", "")
         short = bool(r) and (dt.date.fromisoformat(r[:10]) - today).days <= SHORT_DAYS
-        t = f"{last_name(n)} is out ({i.get('short', '')[:140].rstrip()})" + (f"; ESPN estimates a return around {md(r)}." if r else ".")
-        auto.append((eid, n, "injury", i.get("date", ""), t))
-        for m in mates:
-            auto.append((eid + ">" + m["player"], m["player"], "injury", i.get("date", ""),
-                         f"With {n} out: {last_name(m['player'])} has averaged {m['without']} minutes without him ({m['with']} with)."
-                         + (f" ESPN estimates {last_name(n)} back around {md(r)}." if r else "")))
-        if eid in done or short:   # a rest day / one-game absence: the template note says it, no Claude take (F37 2.4)
+        if eid in done or short:   # a rest day / one-game absence: no Claude take (F37 2.4)
             continue
         team_ctx(team)
         cand.append((100, {"id": eid, "kind": "injury", "must": True, "date": i.get("date", ""), "player": n, "team": team,
@@ -503,39 +576,157 @@ def main():
         t0, t1 = prev_team.get(n), v.get("team")
         if t0 and t1 and t0 != t1:
             eid = f"trade:{n}:{t0}>{t1}"
-            auto.append((eid, n, "trade", today.isoformat(), f"{last_name(n)} moved from {t0} to {t1}."))
             if eid not in done:
                 team_ctx(t1)
                 cand.append((100, {"id": eid, "kind": "trade", "must": True, "date": today.isoformat(), "player": n, "team": t1,
                                    "why": [f"moved {t0} → {t1}"], "ctx": ctx(n)}))
 
+    # 4 Kas (Serhat: "Aldama questionable oldu, hemen bir take atmalıydık"; "Butler ilerleme gösterdiyse yorum yapmalıyız"):
+    # news between games. Universe = rosters + our views + the FA pool + anyone who ranked inside the top LAST_TOP last season
+    # (long injuries, late debuts: Aldama, Butler) + players an outside source mentioned. Two triggers:
+    #   status: the injury report text of such a player changed (questionable / cleared / progress / new timeline / out);
+    #   news:   a new headline about role (start, bench, rotation, minutes limit, trade, signing, suspension).
+    CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})
+    last_rank = lambda n: min([(v or {}).get("rank") or 999 for y, v in (CR.get(n) or {}).items() if y >= str(today.year - 2)] or [999])
+    xmen = set()
+    try:
+        import takestore
+        xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
+    except Exception:
+        pass
+    fa_pool = set(fa_rank[:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))])
+    def follow(n):
+        return n in owner or n in PST or n in fa_pool or n in xmen or last_rank(n) <= LAST_TOP
+    since1 = (today - dt.timedelta(days=1)).isoformat()
+    prev_txt = st.get("inj_t") or {i["name"]: (i.get("short") or "").strip() for i in inj if (i.get("date") or "") < since1}   # first run: last day's updates count
+    have = {e["player"] for s_, e in cand if e["kind"] in ("injury", "trade")}
+    for i in inj:
+        n = i["name"]
+        txt = (i.get("short") or "").strip()
+        if not txt or prev_txt.get(n) == txt or n in have or not follow(n):
+            continue                                  # first run only remembers; same text = nothing new
+        # a single-game questionable / probable / rest note is a short absence (no take, F37 2.4); news are a player we do not
+        # cover yet (no view, ranked inside LAST_TOP last season: Aldama, Knueppel) or a long absence moving (progress, timeline)
+        r = i.get("return", "")
+        long_ = bool(r) and (dt.date.fromisoformat(r[:10]) - today).days > SHORT_DAYS or not by.get(n)
+        moving = any(w in (txt + " " + (i.get("long") or "")).lower() for w in LONG_WORDS)
+        if not ((not PST.get(n) and last_rank(n) <= LAST_TOP) or (long_ and moving)):
+            continue
+        eid = f"status:{n}:{i.get('date', '')}:{abs(hash(txt)) % 10**6}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or last_rank(n) <= 150 or n in fa_pool
+        cand.append((95 if big else 70, {"id": eid, "kind": "status", "must": big, "date": today.isoformat(), "player": n, "team": team,
+                                         "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
+                                                 f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
+                                         "ctx": ctx(n)}))
+        have.add(n)
+    # pre-game lineup notes ("will start Monday") are covered by the game note after the game; these are the role news between games
+    ROLE = ("out of the rotation", "minutes restriction", "minutes limit", "traded", "acquired", "waived", "signed", "suspended",
+            "g league", "assigned", "recalled", "cleared", "season debut", "will return", "expected to return", "re-evaluated")
+    seen = st.get("news_seen") or {}
+    seen_new = dict(seen)
+    for n, L in (news.items() if isinstance(news, dict) else []):
+        latest = max((x.get("at") or "" for x in L), default="")
+        if latest:
+            seen_new[n] = max(latest, seen.get(n, ""))
+        if n in have or not follow(n):
+            continue
+        fresh = [x for x in L if (x.get("at") or "") > seen.get(n, since1) and any(w in (x.get("t") or "").lower() for w in ROLE)]
+        if not fresh:
+            continue
+        eid = f"news:{n}:{fresh[0].get('at', '')[:16]}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or n in fa_pool
+        cand.append((80 if big else 60, {"id": eid, "kind": "news", "must": big, "date": today.isoformat(), "player": n, "team": team,
+                                         "why": ["news: " + (x.get("t") or "")[:200] for x in fresh[:3]], "ctx": ctx(n)}))
+        have.add(n)
+    st["inj_t"] = {i["name"]: (i.get("short") or "").strip() for i in inj}
+    st["news_seen"] = seen_new
+
+    # 4 Kas (Serhat: "watch / monitor diye yazdıklarımızda beklediğimiz olmuş mu"): decided watch items are must events
+    for n, nt in NOTES.items():
+        for w in (nt.get("watch_rules") or []):
+            stt, x, gp_ = watch_status(w, by.get(n, []), today)
+            if not stt:
+                continue
+            eid = f"watch:{n}:{w.get('id', w.get('text', '')[:20])}:{stt}"
+            if eid in done or not by.get(n):
+                continue
+            cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
+                              "why": [f"watch {stt}: {w.get('text', '')} ({w.get('metric')} {w.get('op', '>=')} {w.get('value')} over {w.get('games')} games"
+                                      + (f"; got {x}" if x is not None else f"; only {gp_} games before {w.get('expires')}") + ")"],
+                              "watch": w, "result": {"status": stt, "value": x, "games": gp_}, "ctx": ctx(n)}))
+
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)
     picked = st.get("picked") or {}
-    cand.sort(key=lambda x: -x[0])
-    frozen = any(i in done for i in picked.get(last, []))   # Claude already wrote for this night → keep its pick
-    if last and not frozen:
-        picked = {last: [e["id"] for s, e in cand if e["kind"] == "game"][:CLAUDE_MAX]}
+    # 4 Kas (Serhat: kota): data/nba/<sezon>/budget.json → {"max_games": N, "max_reviews": M}; must events always first
+    BUD = load(os.path.join(NBA_SEASON, "budget.json"), {})
+    cmax = int(BUD.get("max_games", CLAUDE_MAX))
+    rmax = int(BUD.get("max_reviews", REVIEW_MAX))
+    cand.sort(key=lambda x: (not x[1].get("must"), -x[0]))
+    # a night's pick only grows: games that end later (west coast) join the earlier pick until the budget is full (4 Kas: night runs)
+    old_pick = picked.get(last, [])
+    if last:
+        add = [e["id"] for s, e in cand if e["kind"] == "game" and e["id"] not in old_pick]
+        picked = {last: old_pick + add[:max(0, cmax - len(old_pick))]}
     keep = set(picked.get(last, []))
-    ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:CLAUDE_MAX]
+    ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:max(cmax, sum(1 for s, e in cand if e["kind"] != "game"))]
     skipped = 0   # F41 (Serhat 3 Kas, düzeltme): günlük çalıştırma geniş kalır; pilot set sadece kural değişince yeniden yazılır
 
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
     in_ev = {e["player"] for e in ev}
-    old_rules = lambda n: n in PILOT and PST.get(n) and (PST[n].get("rv") or 0) < RV      # F41: written under older rules → rewrite (pilot only)
-    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat()) or old_rules(n)
-    fa_top = [n for n in fa_rank][:FA_REVIEW]
-    pool_r = sorted({n for n in owner} | set(fa_top) | PILOT, key=lambda n: (not old_rules(n), n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999)))   # pilot rewrites first
+    # 3 Kas: every view written under older rules is rewritten (pilot first, then rostered, then FA); 72% of the views were still v1
+    old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
+    stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
+    fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
+    pool = {n for n in owner} | set(fa_top) | PILOT
+    DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
+    # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
+    # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
+    for n, why_ in expert_due(PST, by, today).items():
+        DUE.setdefault(n, why_)
+        pool.add(n)
+    prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
-    for n in pool_r:
-        eid = f"review:{n}:{today.isoformat()}" + (f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
-        if n in in_ev or eid in done or not stale(n) or not by.get(n):
+    if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
+        ev = []
+        in_ev = set()
+    for n in sorted(pool, key=prio):
+        if REFRESH:
+            if not by.get(n) or not (not PST.get(n) or old_rules(n)):
+                continue
+            rev.append({"id": f"review:{n}:{today.isoformat()}:v{RV}", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
+                        "team": by[n][-1]["team"], "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
+                        "ctx": ctx(n)})
+            continue
+        if BASELINE:
+            if not by.get(n):
+                continue
+            rev.append({"id": f"review:{n}:{today.isoformat()}:base", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
+                        "team": by[n][-1]["team"], "why": ["baseline: fresh view for every covered player"], "ctx": ctx(n)})
+            continue
+        reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
+                                "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
+        if not reason or n in in_ev or not by.get(n):
+            continue
+        eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
+        if eid in done:
             continue
         rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
-                    "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"
-                            if old_rules(n) else f"view from {PST[n].get('at', '')[:10]}"], "ctx": ctx(n)})
-        if len(rev) >= REVIEW_MAX:
+                    **({"must": True} if n in DUE else {}), "why": [reason], "ctx": ctx(n)})
+        if len(rev) >= rmax:
             break
     ev += rev
+    if BASELINE or REFRESH:
+        ev = rev
 
     # groups: players of the same team whose minutes rose with the same teammate(s) out (one shared team note)
     groups = {}
@@ -558,25 +749,20 @@ def main():
             J(now), RV, J(sorted(PILOT)), J(last), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
             ",\n".join(J(g) for g in grp), ",\n".join(J(e) for e in ev)))
 
-    # template notes: keep the first `at` of an id, newest AUTO_KEEP per player
-    A = load(AUTO, {}).get("players") or {}
-    for eid, n, kind, date, text in auto:
-        L = A.setdefault(n, [])
-        old = next((x for x in L if x["id"] == eid), None)
-        if old:
-            old["text"] = text[:1].upper() + text[1:]
-        else:
-            L.append({"id": eid, "kind": kind, "date": date, "at": now, "text": text[:1].upper() + text[1:]})
-    for n in A:
-        A[n] = sorted(A[n], key=lambda x: (x.get("date", ""), x.get("at", "")), reverse=True)[:AUTO_KEEP]
-    json.dump({"updated": now, "players": A}, open(AUTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # lab (F: değerlendirme laboratuvarı): one frozen context per ISO week for a fixed, stratified player set
+    if "--snapshot" in sys.argv or not any(f.startswith("snap_" + today.isocalendar()[0].__str__() + "W" + f"{today.isocalendar()[1]:02d}")
+                                           for f in (os.listdir(LAB_DIR) if os.path.isdir(LAB_DIR) else [])):
+        try:
+            lab_snapshot(today, last, PILOT, PST, owner, RK, fa_rank, by, ctx, teams, team_ctx, RV)
+        except Exception as ex:   # never stop the pipeline
+            print("lab snapshot atlandı:", ex)
 
     st["inj"] = {i["name"]: i.get("status", "") for i in inj}
     st["team"] = {n: v.get("team") for n, v in ros.items()}
     st["picked"] = picked
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade", "review")),
-          "· gruplar:", len(grp), "· şablon not:", len(auto), f"· pilot {len(PILOT)} oyuncu · kural v{RV} (yeniden yazılacak pilot: {sum(1 for e in rev if e['id'].endswith(f':v{RV}'))})")
+          "· gruplar:", len(grp), f"· dönemi biten: {len(DUE)} · pilot {len(PILOT)} oyuncu · kural v{RV} (eski kuralla yazılmış görüş: {sum(1 for n in PST if (PST[n].get('rv') or 0) < RV)}, bu tur: {sum(1 for e in rev if e['id'].endswith(f':v{RV}'))})")
 
 
 if __name__ == "__main__":

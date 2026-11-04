@@ -40,16 +40,30 @@ jobs:
         run: python collectors/career.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
+      - name: Oyuncu olguları (F40; ay ay seyir, fırsat, blowout, DNP; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/player_facts.py
+      - name: Haftalık projeksiyon (F32; ağırlıklar Claude'un görüş kaydından, hesap yapay zekâsız)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/projections.py
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
         continue-on-error: true
         run: python collectors/events.py
-      - name: Claude görüş karnesi (F37; yapay zekâ yok)
+      - name: Dış kaynaklar (Dan'in board'u → experts/; yapay zekâ yok)
+        continue-on-error: true
+        run: python collectors/experts.py dan-board
+      - name: Yorum kontrolü, bütün arşiv (iki eksen; panel için reports/lint.json)
         continue-on-error: true
         timeout-minutes: 2
-        run: python collectors/take_scorecard.py
-      - name: Yorum takip dışa aktarımı (take tracker; yapay zekâ yok)
+        run: python collectors/check_takes.py --all --store --report --json reports/lint.json
+      - name: Takım başına al / bırak önerisi (görüşlerden; sadece panel, site okumaz)
         continue-on-error: true
-        timeout-minutes: 2
+        run: python collectors/team_advice.py
+      - name: Yorum arşivi + değerlendirme + panel verisi (takes/, evals/, take_summary.json; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 4
         run: python collectors/take_export.py
       - name: Yahoo ↔ ESPN kontrolü (birikmeli liste)
         continue-on-error: true
