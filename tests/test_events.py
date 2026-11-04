@@ -164,3 +164,18 @@ def test_check_view_proj():
     assert "proj_b2b" in codes({"w": {"l7": 1}, "b2b": "maybe", "why": "a"})
     assert "proj_why" in codes({"w": {"l7": 1}, "why": ""})
     assert "proj_min" in codes({"w": {"l7": 1}, "min": 60, "why": "a"})
+
+
+def test_check_view_v9():
+    import check_takes as ct
+    base = {"tag": None, "tier": "Top 120", "role": "own", "window": "", "ros": "Top 80", "rv": 9, "at": "2026-11-04T22:00:00Z"}
+    cx = {"rank": {"adjusted": 110}, "seasons": [["2025-26", "NOP", 70, 30.0, 90]]}
+    codes = lambda v: {c for lv, c, _ in ct.check_view("A B", v, cx, "last season") if lv == "HATA"}
+    assert not codes(base)
+    assert "v9_tag" in codes({**base, "tag": "Lock"})
+    assert "v9_ros" in codes({**base, "ros": "Top 75"})
+    assert "v9_borrowed_window" in codes({**base, "role": "borrowed", "window": "for now"})
+    assert "v9_now" in codes({**base, "tier": None})
+    assert not codes({**base, "tier": None, "role": "out", "window": "out until ~Jan 2"})
+    assert "v9_upside_p" in codes({**base, "upside": "Top 50"})
+    assert "v9_upside_low" in codes({**base, "upside": "Top 120", "upside_p": "low", "upside_if": "x"})
