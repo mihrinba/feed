@@ -39,6 +39,13 @@ def rostered():
         names |= set((json.load(open(os.path.join(os.path.dirname(RAW), "player_state.json"), encoding="utf-8")).get("players") or {}))
     except Exception:
         pass
+    try:   # 4 Kas (Serhat: Aldama, Butler): players who ranked inside the top 175 in the last two seasons, even without games now
+        import datetime as _dt
+        cr = json.load(open(os.path.join(os.path.dirname(os.path.dirname(RAW)), "career_ranks.json"), encoding="utf-8"))
+        y0 = str(_dt.date.today().year - 2)
+        names |= {n for n, s in cr.items() if any(((v or {}).get("rank") or 999) <= 175 for y, v in s.items() if y >= y0)}
+    except Exception:
+        pass
     return sorted(names)
 
 
