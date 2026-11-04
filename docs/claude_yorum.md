@@ -167,6 +167,29 @@ Dosyanın `log`'unda olmayan önemli bir haber varsa (sakatlık, rol, koç açı
 yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes would come back to 34; they did: 35 over three games."),
 görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
 
+## Projeksiyon ağırlıkları (F32, v8 eki, 4 Kas) — `player_state.json` → `players.<ad>.proj`
+Haftalık projeksiyon motoru (`collectors/projections.py`, her hat çalışmasında → `proj_week.json`; hafta Pzt–Paz, `cur` = bugünden
+Pazar'a, `next` = gelecek hafta) pencerelerin dakika başı oranlarını ağırlıklı ortalar × beklenen dakika = maç başı; × maç sayısı
+(takvim − sakat günleri − B2B dinlenmesi) = toplam. Senin işin hesap değil, **hangi geçmişin geleceği temsil ettiğine karar vermek**:
+```json
+"proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.0}, "min": 32, "b2b": "plays", "why": "Haliburton out: rotation minutes, weight the last 7 days", "at": "ISO"}
+```
+- **Ne zaman yazılır:** görüş kaydını yazdığın her seferde (review, görüşü değiştiren maç notu, status / news) — en azından lig
+  kadrolarındaki oyuncular ve pilot set için. Görüşle tutarlı olmalı: Rental → dönem içindeki rol (l7 / l14 ağır, `min` o roldeki
+  dakika); Stash → `min` dönüşten sonraki ilk haftanın kısıtlı dakikası; Buy low / şans → season + prev ağır.
+- **`w` (sayılar ≥ 0; motor normalize eder):**
+  - rol değişti (sakat takım arkadaşı, ilk 5'e girdi / çıktı, takas): l7 / l14 ağır (ör. l7 .5, l14 .3, season .2);
+  - sıcak / soğuk seri, rol aynı (dakika ve kullanım değişmedi, sadece isabet): season + prev ağır (ör. season .5, prev .3, l14 .2);
+  - sezon başı / az maç (< 8): prev'e pay (.25–.4); çaylakta prev 0;
+  - sakatlıktan dönüş: dönüş öncesi sezonu ve prev'i kullan, `min`'i kısıtlamaya göre düşür.
+- **`min`:** beklenen dakika. `ctx.facts.opportunity`'deki "X yokken" dakikalarını ve X'in dönüş tarihini kullan; X bu hafta
+  dönüyorsa haftanın ortalamasını yaz (ör. 3 maç 30 dk + 1 maç 20 dk ≈ 27). Yazmazsan pencerelerin ağırlıklı dakikası.
+- **`b2b`:** `"rests"` = B2B'nin ikinci maçında dinlenmesi bekleniyor (yaş, yük yönetimi, haber: motor o maçı düşer); `"plays"` =
+  oynar. Emin değilsen yazma: motor geçmiş B2B'lere bakar (yarıdan çoğunda ikinci maçı kaçırdıysa dinlenir).
+- **`why`:** tek kısa İngilizce cümle, ağırlığın nedeni (Take Tracker → Players ve oyuncu kartının Projection bölümünde görünür).
+- **`at`:** yazdığın zaman (ISO). Yazılmayan oyuncu varsayılan ağırlıkla hesaplanır (season .5 / l14 .3 / l7 .2; az maçta prev .25)
+  ve sitede "default weights" yazar.
+
 ## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
 Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
 haftalık taramada o güne kadarki ortalamalar, son haber başlığı, takım notu. **Yorum bunları tekrar etmez** (ör. "Reaves is averaging 23.6

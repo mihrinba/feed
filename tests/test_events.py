@@ -153,3 +153,14 @@ def test_expert_due_is_blind_and_once():
         d = events.expert_due(PST, by, dt.date(2026, 11, 5))
     assert set(d) == {"A", "B"}                      # C: our view is newer; D: source too old
     assert "Top 25" not in d["A"] and "bbm" not in d["A"]
+
+
+def test_check_view_proj():
+    import check_takes as ct
+    v = {"tag": None, "tier": "Top 100", "at": "2026-11-04T10:00:00Z"}
+    codes = lambda pj: {c for _, c, _ in ct.check_view("A B", {**v, "proj": pj}, {}, "")}
+    assert not codes({"w": {"season": .5, "l14": .3, "l7": .2}, "min": 30, "b2b": "plays", "why": "steady role"}) & {"proj_w", "proj_b2b", "proj_min", "proj_why"}
+    assert "proj_w" in codes({"w": {"season": "x"}, "why": "a"})
+    assert "proj_b2b" in codes({"w": {"l7": 1}, "b2b": "maybe", "why": "a"})
+    assert "proj_why" in codes({"w": {"l7": 1}, "why": ""})
+    assert "proj_min" in codes({"w": {"l7": 1}, "min": 60, "why": "a"})
