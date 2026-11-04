@@ -53,6 +53,7 @@ Tahmini büyüklük: ~15–20 bin yorum, düz ~15 MB, git'te sıkıştırılmı�
 |---|---|---|
 | 06:10–07:30, 11:30, 17:20 | hat (`hat.yml`) | olaylar, haftalık lab anlık görüntüsü (haftada bir), Dan'in board'u, lint, değerlendirme |
 | 07:30, 18:30 | **Yorum görevi** (`trig_019rNzphaJDvz3KGSY7uJt99`, Sonnet) | olaylar + eski kural sürümüyle yazılmış görüşler (40/çalıştırma, pilot önce) + dönemi biten görüşler (`:due`); paneli yayınlar |
+| 08:13 | **Sabah raporu (Underwood)** (`trig_01PcW88T4f2pyUXyjikqjFnx`, Opus) | `mihrinba-waiver-raporu` skill'i + görüşler + `reports/team_advice.json`; Türkçe al / bırak / oynat, waiver 09:00'dan önce |
 | Pazartesi 13:17 | **İyileştirme turu, haftalık** (`trig_01UF1kiBhpiz2Tm2C8ADApYo` → bu dosya §5) | öneriler, gerekirse aday + laboratuvar |
 
 ## 4. Elle tetiklenenler: ne zaman, nasıl
@@ -188,6 +189,6 @@ haftalık rapor (röntgen gibi). Bugünkü tasarım buna şöyle bağlanır:
 | # | İş | Öncelik |
 |---|---|---|
 | Y13 | Lig ayarı bloğu: kademe eşikleri, kilit tipi, kategori listesi talimata parametre olarak | ürün öncesi |
-| Y14 | Kişisel tavsiyelerin (advisor) değerlendirmesi: al / bırak / oynat kararlarının sonucu | ürün öncesi, kanıt için |
+| Y14 | Kişisel tavsiyelerin değerlendirmesi: `team_advice.py` (14 takım, görüşlerden, panel → Teams) her gün `team_advice/` geçmişine yazıyor; "alınan bırakılandan iyi oynadı mı" ölçümü eklenecek. Sonra FAAB, kalan ekleme hakkı, pozisyon | ürün öncesi, kanıt için |
 | Y15 | Veri katmanı kararı (kullanıcılar, giriş, favoriler, tavsiye geçmişi); tarafsız katmanın taşınması | ürün başlangıcı |
 | Y16 | Kişisel haftalık rapor (röntgen tabanlı) | ikinci paket |
