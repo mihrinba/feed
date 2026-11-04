@@ -26,7 +26,10 @@ STATE = os.path.join(NBA_SEASON, "events_state.json")
 KEYS = ["min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
 CLAUDE_MAX = 150     # Claude'un bir çalıştırmada yazacağı en çok olay (Serhat 2 Kas: hepsini Claude yazsın, deneme); budget.json küçültür
 MIN_DELTA, VAL_DELTA, WO_DELTA = 5, 10, 3
-GAME_MIN, TIER2_MIN, BLOWOUT = 10, 20, 20   # 4 Kas: note for everyone with 10+ min (followed players always); tier 2 = 20+ min outside the top 100
+GAME_MIN, TIER2_MIN, BLOWOUT = 10, 20, 20
+LONG_WORDS = ("progress", "practice", "cleared", "re-evaluat", "timeline", "weeks", "surgery", "season debut", "indefinitely",
+              "setback", "ramp", "contact", "return")
+LAST_TOP = 175      # 4 Kas: news / injury updates also for players who ranked inside this last season (long injuries, late debuts)   # 4 Kas: note for everyone with 10+ min (followed players always); tier 2 = 20+ min outside the top 100
 REVIEW_MAX = 40      # F37: players whose view (player_state.json) is missing, older than REVIEW_DAYS, under older rules or past its window get a "review" event, this many per run
 MISS_MUST = 2        # "back after missing games" is a must-comment only after 2+ missed team games (one rest day is not news)
 LAB_DIR = os.path.join(NBA_SEASON, "lab")   # weekly frozen context of a fixed player set (collectors/lab.py: replay + backtest)
@@ -577,6 +580,76 @@ def main():
                 team_ctx(t1)
                 cand.append((100, {"id": eid, "kind": "trade", "must": True, "date": today.isoformat(), "player": n, "team": t1,
                                    "why": [f"moved {t0} → {t1}"], "ctx": ctx(n)}))
+
+    # 4 Kas (Serhat: "Aldama questionable oldu, hemen bir take atmalıydık"; "Butler ilerleme gösterdiyse yorum yapmalıyız"):
+    # news between games. Universe = rosters + our views + the FA pool + anyone who ranked inside the top LAST_TOP last season
+    # (long injuries, late debuts: Aldama, Butler) + players an outside source mentioned. Two triggers:
+    #   status: the injury report text of such a player changed (questionable / cleared / progress / new timeline / out);
+    #   news:   a new headline about role (start, bench, rotation, minutes limit, trade, signing, suspension).
+    CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})
+    last_rank = lambda n: min([(v or {}).get("rank") or 999 for y, v in (CR.get(n) or {}).items() if y >= str(today.year - 2)] or [999])
+    xmen = set()
+    try:
+        import takestore
+        xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
+    except Exception:
+        pass
+    fa_pool = set(fa_rank[:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))])
+    def follow(n):
+        return n in owner or n in PST or n in fa_pool or n in xmen or last_rank(n) <= LAST_TOP
+    since1 = (today - dt.timedelta(days=1)).isoformat()
+    prev_txt = st.get("inj_t") or {i["name"]: (i.get("short") or "").strip() for i in inj if (i.get("date") or "") < since1}   # first run: last day's updates count
+    have = {e["player"] for s_, e in cand if e["kind"] in ("injury", "trade")}
+    for i in inj:
+        n = i["name"]
+        txt = (i.get("short") or "").strip()
+        if not txt or prev_txt.get(n) == txt or n in have or not follow(n):
+            continue                                  # first run only remembers; same text = nothing new
+        # a single-game questionable / probable / rest note is a short absence (no take, F37 2.4); news are a player we do not
+        # cover yet (no view, ranked inside LAST_TOP last season: Aldama, Knueppel) or a long absence moving (progress, timeline)
+        r = i.get("return", "")
+        long_ = bool(r) and (dt.date.fromisoformat(r[:10]) - today).days > SHORT_DAYS or not by.get(n)
+        moving = any(w in (txt + " " + (i.get("long") or "")).lower() for w in LONG_WORDS)
+        if not ((not PST.get(n) and last_rank(n) <= LAST_TOP) or (long_ and moving)):
+            continue
+        eid = f"status:{n}:{i.get('date', '')}:{abs(hash(txt)) % 10**6}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or last_rank(n) <= 150 or n in fa_pool
+        cand.append((95 if big else 70, {"id": eid, "kind": "status", "must": big, "date": today.isoformat(), "player": n, "team": team,
+                                         "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
+                                                 f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
+                                         "ctx": ctx(n)}))
+        have.add(n)
+    # pre-game lineup notes ("will start Monday") are covered by the game note after the game; these are the role news between games
+    ROLE = ("out of the rotation", "minutes restriction", "minutes limit", "traded", "acquired", "waived", "signed", "suspended",
+            "g league", "assigned", "recalled", "cleared", "season debut", "will return", "expected to return", "re-evaluated")
+    seen = st.get("news_seen") or {}
+    seen_new = dict(seen)
+    for n, L in (news.items() if isinstance(news, dict) else []):
+        latest = max((x.get("at") or "" for x in L), default="")
+        if latest:
+            seen_new[n] = max(latest, seen.get(n, ""))
+        if n in have or not follow(n):
+            continue
+        fresh = [x for x in L if (x.get("at") or "") > seen.get(n, since1) and any(w in (x.get("t") or "").lower() for w in ROLE)]
+        if not fresh:
+            continue
+        eid = f"news:{n}:{fresh[0].get('at', '')[:16]}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or n in fa_pool
+        cand.append((80 if big else 60, {"id": eid, "kind": "news", "must": big, "date": today.isoformat(), "player": n, "team": team,
+                                         "why": ["news: " + (x.get("t") or "")[:200] for x in fresh[:3]], "ctx": ctx(n)}))
+        have.add(n)
+    st["inj_t"] = {i["name"]: (i.get("short") or "").strip() for i in inj}
+    st["news_seen"] = seen_new
 
     # 4 Kas (Serhat: "watch / monitor diye yazdıklarımızda beklediğimiz olmuş mu"): decided watch items are must events
     for n, nt in NOTES.items():
