@@ -68,6 +68,7 @@ Haberler de bu kapsam için toplanır ve sezon boyu saklanır (`news_log/`). Her
 | 1 | **Durum değişti** (must): eksik takım arkadaşı yüzünden dakika artışı, ilk 5'e girme / çıkma, 2+ maçlık yokluktan dönüş, yeni sakatlık (Out), takas | "X yokken 15 → 30 dk" | zorunlu |
 | 2 | **İzleme maddesi karara bağlandı** (`watch`, must): dosyadaki `watch_rules` hit / miss / expired | "dakikası 34'e dönerse…: döndü (35)" | zorunlu; beklediğimiz oldu mu |
 | 3 | **Dönemi bitti** (`:due`, must): Rental tarihi geçti ya da eksik döndü, Stash oyuncusu döndü, Stream haftası bitti | "until Poeltl returns" → Poeltl oynadı | zorunlu |
+| 3b | **Dış kaynak ayrıştı** (`:due`, must): son 4 günün Dan / BBM / Yahoo görüşü bizim görüşümüzden yeniyse ve ya hiç görüşümüz yoksa ya da 2+ tier uzaksa | Monk, Strus (görüşümüz yok); Ware (BBM Top 50, biz Top 150) | zorunlu; neden'de kaynağın tier'ı ve yönü yazmaz (kör kalsın, karşılaştırma adil olsun); görüş yazılınca bizimki yeni olur, tekrar tetiklenmez |
 | 4 | **Kayda değer maç**: dakika ±5, ortalamanın çok üstü / altı gece | | görüş değişirse |
 | 5 | **Kural sürümü değişti** (`:vN`) | | pilot önce |
 | 6 | **Tazeleme**: görüş 7 günden eski (arada bir, hiçbir şey olmasa da) | | görüş + dosya; yorum isteğe bağlı |
@@ -136,7 +137,9 @@ Sabitler: gizli bilgi yazma; Yahoo dosyaları, site kodu ve workflow'lar değiş
   the rest of the season" → `tier: Top 75, tag: Lock`; "pick him up while X is out" → `Rental`; sıra söylerse `rank`. Belirsizse
   sadece `note` (ölçülmez, panelde görünür). Döküm metni repoya konmaz. `python3 collectors/experts.py add --source dan_youtube --file /tmp/dan.json --date <bölüm tarihi>`.
 - **BBM:** `python3 collectors/experts.py bbm --file <dosya> --basis "season"` (ya da "rest of season" projeksiyonsa).
-- **Yahoo:** ekran görüntüsündeki sıra → `{"player", "rank"}` listesi → `add --source yahoo`.
+- **Yahoo:** oyuncu sayfasındaki "Advice" (Rotowire / Rotoworld) ekran görüntüleri → oyuncu başına `{"player", "action", "tag"?, "window"?, "note"}`
+  (not kendi cümlemizle, alıntı yok; sıra vermez, o yüzden çoğu zaman sadece eylem ölçülür) → `add --source yahoo --date <yazı tarihi>`.
+  Sıra listesi gelirse `{"player", "rank"}`.
 - Adlar sitedeki yazıma çevrilir (yakın eşleşme); bulunamayanlar ekrana yazılır.
 - Sonra `python3 collectors/take_export.py`, commit, push. Panel → Sources.
 
@@ -199,6 +202,7 @@ Sonuç: tek bir çalıştırmanın kademesi sınırdaki oyuncularda ±1 kademe g
 | Y9 | Puanlamayı genişletmek (ligden 1–2 kişi, ya da haftalık rastgele 10 yorum) | ikisi | orta | Serhat'ın kararı |
 | Y10 | Claude's take'in canlı siteye çıkması (şu an sadece dev): Y1 bitip görüşlerin çoğu etkin kurallardayken | – | orta | Serhat "proda aktar" der |
 | Y11 | Sezon sonu arşiv etiketi + yeni sezon klasörü | – | düşük | Nisan |
+| Y18 | **Lock fazla cömert** (4 Kas, Dan / Yahoo karşılaştırması): Top 125–150'deki oyunculara ve "değeri şişkin, sat" denen oyunculara da Lock veriyoruz (Wiggins rank 196 iken Lock · Top 150; Sheppard, Gillespie, boştaki Jay Huff). Aday kural: Lock = tier en az Top 100 ve sürdürülebilir üretim; altı → etiketsiz, "satılacak kadar şişkin" → yeni eylem (Sell-high) ya da Fade | mantık | yüksek | sonraki iyileştirme turu (v9 adayıyla birlikte lab) |
 | Y12 | `tiers_stable` eşiği (%10) ve kapı toleranslarını ilk 4 lab koşusundan sonra gözden geçir | – | düşük | açık |
 
 ## 10. Ürün yönü (Serhat 3 Kas: bireylere satılacak uygulama)
