@@ -67,15 +67,16 @@ Her oyuncu için tek, kalıcı görüş:
   `window`'da kim + ne zaman) · `out` (sakat / oynamıyor; `window`'da dönüş, `return` alanı).
 - `window`: Şimdi'nin dönemi, **en çok 28 karakter**: `own` → `""` ya da `this week` / `next 2 weeks` (yakında değişecekse);
   `borrowed` → `until Claxton returns ~Nov 6` (kim + ne zaman; çok kişiyse en geç dönen); `out` → `out until ~Jan 2`. Kendi adı geçmez.
-- `ros`: **sezonun kalanı** için beklenen kademe (aynı basamaklar). Şimdi ile aynıysa yine yaz (site tek gösterir). Fark varsa yorum
-  nedenini söyler: ödünç rol biter; isabet normale döner ("FT back toward his career 88%" → ROS Şimdi'den iyi; sıcak üçlük soğur →
-  ROS kötü); sakat oyuncunun dönüşten sonraki değeri ve dönene kadar kaçırdığı maçlar (sezonun yarısını kaçıracak bir yıldızın ROS'u
-  maç başı değeri değil, kalan sezona katkısı: dönüş Ocak'taysa bir basamak aşağı düşün).
+- `ros`: **sezonun kalanı** için beklenen kademe, **oynadığı maçlarda maç başı** (aynı basamaklar; Serhat 4 Kas, Holmgren: "Top 25 / Top 50
+  olayını anlamadım"): sakat oyuncunun ROS'u döndüğündeki maç başı değeridir, kaçırdığı maçlar ROS'u düşürmez (o bilgi `window`'da:
+  "out until ~Jan 2"). Şimdi ile aynıysa yine yaz (site tek gösterir). Fark varsa yorum nedenini söyler: ödünç rol biter; isabet
+  normale döner ("FT back toward his career 88%" → ROS Şimdi'den iyi; sıcak üçlük soğur → ROS kötü); dönüşten sonra kısıtlı dakika.
 - `upside`: **gerçekleşmesi belirsiz** bir fırsatın getireceği kademe (beklenen düzelme upside değildir, ROS'tur). Üç alan birlikte:
   `upside` (kademe), `upside_p` (`low` / `mid` / `high`: fırsatın **ona gelme** ihtimali), `upside_if` (ne olursa, kısa İngilizce:
-  "Turner misses time", "keeps the starting job 3 more games"). Her yedeğin "biri sakatlanırsa" upside'ı vardır: ihtimal düşükse ve
-  oyuncu bir kadrodaysa yazma. Yazarsan yorumda da geçer ("Top 80 if Turner misses time, unlikely while he plays 31 minutes").
-  İhtimali kanıtla koy: takım arkadaşının sakatlık geçmişi ve yaşı, koçun son maçlardaki dağılımı, `ctx.facts.opportunity`.
+  "Turner misses time", "keeps the starting job 3 more games"). **Somut bir senaryo varsa ihtimali düşük de olsa yaz** (Serhat 4 Kas,
+  Ware: "kelelde beklerdim"); sitede ihtimaliyle görünür (↑80 low), okuyucu ihtimale göre tartar. Somut senaryo yoksa ("herhangi biri
+  sakatlanırsa") yazma. Yazarsan yorumda da geçer ("Top 80 if Turner misses time, unlikely while he plays 31 minutes"). İhtimali kanıtla
+  koy: takım arkadaşının sakatlık geçmişi ve yaşı, koçun son maçlardaki dağılımı, `ctx.facts.opportunity`.
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade). `rank_now` şimdiki sıra (veriden; kademe değil).
 - Eski alanlar: `tag` yazılmaz (`null`). Aşağıdaki derslerde geçen eski etiket adlarını şöyle oku: Lock = `role: own`, Rental =
   `role: borrowed`, Stash = `role: out`, Radar = `upside` (ihtimaliyle), Fade = ROS Şimdi'den / şimdiki sıradan kötü, Stream = yok.
@@ -85,7 +86,7 @@ Her oyuncu için tek, kalıcı görüş:
   |---|---|---|---|---|---|
   | KAT | Top 25 | own | | Top 25 | |
   | Herro (FT %70, kariyer %90) | Top 80 | own | | Top 50 | |
-  | Holmgren | null | out | out until ~Jan 2 | Top 50 | |
+  | Holmgren | null | out | out until ~Jan 2 | Top 25 | |
   | Jalen Smith | Top 120 | borrowed | until Claxton returns ~Nov 6 | 160+ | |
   | Ware | Top 160 | own | | Top 160 | Top 80 · low · Turner misses time |
   | Queta | Top 120 | own | | Top 120 | Top 80 · mid · keeps starting over Robinson |
@@ -327,6 +328,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v9.1 (4 Kas 22:50 UTC, Serhat): ROS = oynadığı maçlarda maç başı (sakatlık ROS'u düşürmez, Holmgren); somut senaryolu upside düşük ihtimalle de yazılır (Ware).
 - v9 (4 Kas 22:30 UTC, Serhat'ın kararı, laboratuvarsız canlıya: "bu gece deneyelim"): etiketler kalktı; görüş = Şimdi (`tier` + `role` + `window`) / ROS (`ros`) / Upside (`upside` + `upside_p` + `upside_if`); basamaklar Top 10 / 25 / 50 / 80 / 120 / 160 / 160+; ödünç rolde Şimdi dönem içi üretim. Gerekçe: Lock 120 oyuncuda (Top 150'dekiler dahil), Stream 0, "X yokken" oyuncular sezonluk sırayla aşağı itiliyordu (BBM 2 Kas notları, Dan 3 Kas).
 - v8 (4 Kas 09:45 UTC): Serhat (F40: "daha uzun, daha çok bilgi; 15 dk oynayan biri sakatlık olunca 30'a çıkıyorsa not al; sezon sonu draft için kritik; blowout'larda ne oldu") → oyuncu dosyası yapılı: profile, injuries, opportunity (+ `again`), tarihli `log`, ay ay `arc`, `draft`; veriden `ctx.facts` (player_facts.py). check_takes: dosya kontrolleri.
 - v7 (3 Kas 20:00 UTC): Serhat'ın 10 v6 puanı (Herro 5, Hayes 5, Allen 4, Markkanen 4, Sanders 4, Toppin 4, Reaves 3, McCain 3, Ware 2, Bey 2) → sade yazım (bir cümle bir fikir, önce sonuç, "even though" yok, rakam yığma ve iç terim yok); görüş cümlesi düz beklentiyle ("Expect a Top 150 player … (Lock)", "around the Top N" yok); sıra aralığı ("#85-88") yok; elenen bağlantı anılmaz; yüksek tavanlı Radar / Stash net söylenir + upside kayda + önündeki engel. check_takes: 5 yeni kontrol.
