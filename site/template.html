@@ -5960,7 +5960,7 @@ function gamesView(me){
   // Serhat 2 Nov: phones show both teams' box scores one under the other, then Claude's notes on this game's players
   const gNotes = (g, d) => { const ns = new Set(Object.entries(T.players || {}).filter(([, l]) => g.teams.includes(l.team)).map(([k, l]) => byN[k] || l.name || k));
     Object.entries(own).forEach(([n, o]) => { if (g.teams.includes(o.nba)) ns.add(n); });
-    const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a').map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (b.x.at || '').localeCompare(a.x.at || ''));
+    const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || ''))   /* K17 (Serhat 4 Kas): only notes this game / day triggered (game, injury, status, news, watch, trade); weekly reviews stay on the player card */.map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (b.x.at || '').localeCompare(a.x.at || ''));
     if (!xs.length) return '';
     return `<div class="gnotes"><div class="gnh">${xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes'}</div>${xs.slice(0, 3).map(nt).join('')}${xs.length > 3 ? `<details class="gnmore"><summary>${xs.length - 3} more</summary>${xs.slice(3).map(nt).join('')}</details>` : ''}</div>`; };   // three open, the rest behind "N more"
   const nt = ({n, x}) => `<div class="gnt${x.src === 'a' ? ' pta' : ''}"><b data-pc="${esc(n)}">${esc(pshort(n))}${own[n] ? ` <small>${esc(SN(own[n].team))}</small>` : ''}</b>${BASIS(x)}<p>${esc(x.text)}</p></div>`;
@@ -6163,7 +6163,7 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
   } catch (e) {} finally { clearTimeout(t); } }
 // F39 (Serhat 3 Nov): what a take is based on, on top as plain facts (built by build.py, never by Claude): the game line, the injury note,
 // the stats at a weekly review, the newest headline; the team note (K42: same ink, with its team) — Claude's take under it says only the view
-const BLAB = {game: 'The game', injury: 'Injury', trade: 'Trade', stats: 'Weekly review', review: 'Weekly review'};
+const BLAB = {game: 'The game', injury: 'Injury', status: 'Injury report', news: 'News', watch: 'Watch', trade: 'Trade', stats: 'Weekly review', review: 'Weekly review'};
 // K53 (Serhat 3 Nov): each fact with its own source and time (they did not arrive together); the news line links to the player's news page;
 // a long team note opens on tap (it repeats on every teammate)
 const WHEN = at => { if (!at) return ''; const d = new Date(at); return d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
