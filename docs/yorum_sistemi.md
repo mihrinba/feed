@@ -203,6 +203,7 @@ Sonuç: tek bir çalıştırmanın kademesi sınırdaki oyuncularda ±1 kademe g
 | Y10 | Claude's take'in canlı siteye çıkması (şu an sadece dev): Y1 bitip görüşlerin çoğu etkin kurallardayken | – | orta | Serhat "proda aktar" der |
 | Y11 | Sezon sonu arşiv etiketi + yeni sezon klasörü | – | düşük | Nisan |
 | Y18 | **Lock fazla cömert** (4 Kas, Dan / Yahoo karşılaştırması): Top 125–150'deki oyunculara ve "değeri şişkin, sat" denen oyunculara da Lock veriyoruz (Wiggins rank 196 iken Lock · Top 150; Sheppard, Gillespie, boştaki Jay Huff). Aday kural: Lock = tier en az Top 100 ve sürdürülebilir üretim; altı → etiketsiz, "satılacak kadar şişkin" → yeni eylem (Sell-high) ya da Fade | mantık | yüksek | sonraki iyileştirme turu (v9 adayıyla birlikte lab) |
+| Y19 | **Stream etiketi hiç kullanılmıyor** (272 görüşte 0): oyuncu başına bakışta haftalık takvim hesabı yapılmıyor. Stream'i Claude'un etiketlerinden çıkar; `team_advice.py` hesaplasın (maç başı değer × gelecek haftaki maç sayısı). Rental (sakat takım arkadaşının yerini dolduran) ayrı kalır | ikisi | orta | v9 adayıyla |
 | Y12 | `tiers_stable` eşiği (%10) ve kapı toleranslarını ilk 4 lab koşusundan sonra gözden geçir | – | düşük | açık |
 
 ## 10. Ürün yönü (Serhat 3 Kas: bireylere satılacak uygulama)
