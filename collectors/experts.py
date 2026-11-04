@@ -52,12 +52,17 @@ def known_names():
     return {norm(n): n for n in names}
 
 
+ALIAS = {"alexandre sarr": "alex sarr", "nicolas claxton": "nic claxton", "herb jones": "herbert jones", "lu dort": "luguentz dort",
+         "cam johnson": "cameron johnson", "tj mcconnell": "t j mcconnell", "dereck lively": "dereck lively", "jimmy butler": "jimmy butler iii"}
+
+
 def fix_names(items):
     """Map spellings to the site's names (Luka Dončić → Luka Doncic); report the ones not found."""
     K = known_names()
     miss = []
     for x in items:
         k = norm(x["player"])
+        k = norm(ALIAS.get(k, k)) if ALIAS.get(k) else k
         if x["player"] not in K.values():
             import difflib
             close = difflib.get_close_matches(k, list(K), n=1, cutoff=.88)
