@@ -4993,6 +4993,16 @@ html body #out .wchips .wch.lv.on,html body #nav .wchips .wch.lv.on,html body #o
 @media (max-width:1079px){ html body #out .wchips .wch,html body #nav .wchips .wch,html body #out .gstrip .gsd,html body #nav .gstrip .gsd{padding-bottom:9px !important}
   html body #out .wchips .wch.on::after,html body #nav .wchips .wch.on::after,html body #out .gstrip .gsd.on::after,html body #nav .gstrip .gsd.on::after{bottom:3px} }
 html body .lsub .psm button{white-space:nowrap} .lsub .lgcs{display:none} @media (max-width:499px){ .lsub .lgcl{display:none} .lsub .lgcs{display:inline} }
+/* K115 (Serhat 4 Kas): iPad landscape (1080–1279) — NBA's and League's sections in the narrow left menu (as on the PC), not as pills over the page */
+@media (min-width:1080px) and (max-width:1279px){
+  html body #rail .rsub,html body #rail .rsl{display:flex !important;flex-direction:column}
+  html body #rail .rsub button{text-align:center !important;padding:6px 2px !important;font:600 10.5px/1.2 Inter,sans-serif !important;white-space:normal}
+  html body #rail .rsub button[aria-pressed="true"]{color:var(--acc) !important;font-weight:800 !important}
+  html body #out .lgpills,html body .nbsw{display:none !important}
+}
+/* K116 (Serhat 4 Kas, iPad landscape): with plain (B) chips the arrows looked far from the weeks — beside arrows (wide screens) the chips keep a faint fill so the row reads as one group */
+@media (min-width:1080px){ html body #out .wslot .wbx.wchips .wch:not(.on){background:color-mix(in srgb,var(--ink) 5%,transparent) !important} }
+@media (min-width:1080px){ html body #out .wslot .wbx.wchips{justify-content:center !important;column-gap:8px !important} html body #out .wslot .wbx.wchips .wcs{margin:0 !important} }
 </style>
 </head>
 <body>
