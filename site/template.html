@@ -4873,6 +4873,37 @@ html body .tgb b.tup,html body .lgt.pl2 td.pn .tgb b.tup{display:inline !importa
 @media (min-width:1080px){ html body #out .lgt.pl2 col.c-pn{width:280px !important} html body #out .lgt.pl2 col.c-gp{width:40px !important} html body #out .lgt.pl2 col.c-dp{width:58px !important} }
 @media (min-width:1280px){ html body #out .lgt.pl2 col.c-pn{width:330px !important} }
 html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor:help} html body small.gpo{display:block !important;font:600 10px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* K94 C (Serhat 4 Nov: "#54 PER GAME RANK" looked bolted on): the rank sits on the name's line, same size and baseline, right-aligned; "per game" one small line under it */
+@media (min-width:900px){
+  html body .pcd.pc1 .n1nl .n1rkw{position:relative;display:inline-block !important;margin-left:auto;margin-right:52px;font:600 32px/1 Oswald,sans-serif !important;text-align:right}
+  html body .pcd.pc1 .n1nl .n1rkw small{position:absolute;right:0;top:100%;margin-top:7px;font:700 10px/1 Inter,sans-serif !important;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+}
+/* F58 A (Serhat 4 Nov, PC only; phones / iPad portrait unchanged): left column = team band, MATCHUPS (weeks as a short vertical list with its own
+   title, so it does not read as part of the roster), category rank, waiver (last 5, "Show all" scrolls inside); right column = the whole roster,
+   Season | Today at its right edge; the roster scrolls inside its card if the window is short */
+@media (min-width:1080px){
+  html body #tpage .tpg{grid-template-areas:"bk bk" "hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto auto minmax(230px,1fr) !important}
+  html body #out .tpg{grid-template-areas:"hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto minmax(230px,1fr) !important}
+  html body .tpg > .tpwk{display:block !important;padding:12px 14px 10px !important} html body #tpage .tpg > .tpwk{padding-right:14px !important}
+  html body .tpg > .tpwk .tpkh{margin:0 0 8px !important;padding:0 !important}
+  html body .tpg > .tpwk .tn1w{display:grid !important;grid-auto-flow:row !important;grid-template-columns:1fr !important;grid-auto-columns:auto !important;gap:6px !important;
+    max-height:140px;overflow-y:auto !important;overflow-x:hidden !important;scroll-snap-type:y proximity;margin:0 !important;padding:0 2px 0 0 !important;scrollbar-width:thin}
+  html body .tpg > .tpwk .tn1w > .tn1c{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"w o s";align-items:center;column-gap:10px;
+    min-height:40px;padding:6px 12px !important;scroll-snap-align:start;max-width:none !important;width:auto !important}
+  html body .tpg > .tpwk .tn1w > .tn1c > small{grid-area:w;margin:0 !important;white-space:nowrap} html body .tpg > .tpwk .tn1w > .tn1c > span{grid-area:o;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  html body .tpg > .tpwk .tn1w > .tn1c > b{grid-area:s;margin:0 !important;font-size:17px !important;white-space:nowrap;text-align:right}
+  html body .tpg > .tpwk .tn1w > .tn1c.nx > b{font-size:13px !important}
+  html body .tpg > .tn1s .tn1mv.lim .tn1m:nth-child(n+6):nth-child(-n+10){display:none !important}
+  html body .tpg > .tn1s{min-height:0 !important;overflow:hidden !important;grid-template-rows:auto minmax(0,1fr) !important;align-self:stretch !important}
+  html body .tpg > .tn1s > .tn1mv{max-height:none !important;min-height:0 !important;overflow-y:auto !important;align-self:stretch !important}
+  html body .tpg > .tpwk .tpkh b{font:800 11.5px Inter,sans-serif !important;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+  html body .tpg > .tprs{display:flex !important;flex-direction:column;min-height:0;overflow:hidden}
+  html body .tpg > .tprs > table{display:block;overflow-y:auto;min-height:0;flex:1 1 auto} html body .tpg > .tprs > table > thead,html body .tpg > .tprs > table > tbody{display:table;width:100%;table-layout:fixed}
+  html body .tpg > .tprs .tpkh .tpsw{margin-left:auto !important}
+}
+@media (min-width:1080px) and (max-height:860px){   /* F58 A on short windows (1280×720): the left column fits — shorter category rails, 2½ weeks in view */
+  html body .tpg > .tpcc .tpsl i{min-height:64px !important} html body .tpg > .tpwk .tn1w{max-height:116px !important} html body .tpg > .tpwk{padding-top:10px !important;padding-bottom:8px !important}
+}
 </style>
 </head>
 <body>
@@ -6018,7 +6049,7 @@ function pcard(name){
   const NC2 = NBAC[nba] || ['#5b6472', '#9aa1ad'];
   // Serhat 2 Nov: the coloured band from the earlier card is back on top (NBA team colour, name, team · position, tags, photo); the rest is N1'
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw">${R ? '#' + (ri + 1) : '–'}<small>per game<br>rank</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP') : ''}${nba && nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -6267,7 +6298,7 @@ function teamPage(team, inline){
   const WKS = FORM ? `<div class="tpstrip"><small>Matchups</small>${FORM}${NXO ? `<button class="fs nx" data-gomu="${NXW.week}|${esc(team)}" title="Week ${NXW.week} vs ${esc(SN(NXO))}" aria-label="Week ${NXW.week} next">${NXW.week}</button>` : ''}</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
-      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpwk"><div class="tn1w">${WCARDS}</div></div>` : ''}
+      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpwk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
@@ -7219,6 +7250,7 @@ function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs
 let WBX = null;
 function tnScroll(){
   if (!WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const e = c.nextElementSibling || c; r.scrollLeft = Math.max(0, r.scrollLeft + e.getBoundingClientRect().right - r.getBoundingClientRect().right + 16); }));   // K87: phones — live + next at the right edge, the rest a swipe away
+  if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tpwk .tn1w').forEach(r => { if (r._wv) return; r._wv = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const p = c.previousElementSibling; r.scrollTop = Math.max(0, (p || c).offsetTop - r.offsetTop); }));   // F58 A: the week list opens with the last finished + live week on top
   if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const cs = [...r.children], i = cs.indexOf(c), n = +getComputedStyle(r).getPropertyValue('--wcn') || 4; const st = cs[Math.max(0, i - n + 2)]; if (st) r.scrollLeft = st.offsetLeft - r.firstElementChild.offsetLeft; }));   // the current week second from the right
 }
 function navHost(){
