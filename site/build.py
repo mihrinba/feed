@@ -814,6 +814,9 @@ def main():
         "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
                  for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24
+        "proj": (lambda P: {"weeks": P.get("weeks"), "today": P.get("today"), "players": {n: {"src": v.get("src"), "why": v.get("why", ""), "min": v.get("min"), "w": v.get("w"), "b2b": v.get("b2b"),
+                 **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg")} for k in ("cur", "next") if v.get(k)}} for n, v in (P.get("players") or {}).items()}})(
+                 load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
         "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside") if v.get(k) is not None} for n, v in st.items()
