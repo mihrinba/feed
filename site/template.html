@@ -6936,7 +6936,7 @@ function playerView(w, me, season){
       <div class="prow"><span class="plab">Show</span>${segShow}${srch}</div><div class="prow ptags"><span class="plab">Tags</span>${chips}</div></div></div>`;
   // F54 B (Serhat 3 Nov): phones / iPad portrait — one row: search + "Filters (n)"; the panel holds period, scope, Claude's tags and the sort
   const topN = `<div class="card lg plc ptop pfx${pQ ? ' sopen' : ''}"><div class="pfr">${srch}<button class="pfb" data-pfb aria-expanded="${pFOpen}">Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
-      ${pFOpen ? `<div class="pfp"><div class="pft">Period</div>${segPer}<div class="pft">Show</div>${segShow}<div class="pft">Claude's tags</div>${chips}<div class="pft">Sort</div>${segSort}</div>` : ''}</div>`;
+      ${pFOpen ? `<div class="pfp"><div class="pft">Period</div>${segPer}<div class="pft">Show</div>${segShow}<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chips}<div class="pft">Sort</div>${segSort}</div>` : ''}</div>`;
   return `${wide ? topW : topN}
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList()}`;
 }
