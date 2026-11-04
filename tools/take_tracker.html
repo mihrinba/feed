@@ -438,7 +438,8 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     $('#plist').innerHTML = xs.slice(0, pshown).map(([n, p]) => { const v = p.view || {};
       return `<article class="tk" style="grid-template-columns:minmax(0,1fr)"><div><div class="hd"><b data-pt="${esc(n)}">${esc(n)}</b><span>${esc([p.nba, p.owner === 'FA' ? 'free agent' : p.owner].filter(Boolean).join(' · '))}</span><span>${p.takes.length} take${p.takes.length === 1 ? '' : 's'} · view ${esc(ft(v.at))} UTC · rules v${esc(v.rv || 1)}</span></div>
         ${viewTxt(v)}${v.changes ? `<div class="hist">What would change it: ${esc(v.changes)}</div>` : ''}</div>
-        <div class="srcb">${noteHtml(p.notes)}</div></article>`; }).join('') + (xs.length > pshown ? `<button class="more" id="pmore">Show more (${xs.length - pshown})</button>` : '') || '<div class="empty">No players match.</div>';
+        <div class="srcb">${noteHtml(p.notes)}</div>
+        ${(p.news || []).length ? `<details class="src"><summary>News log (${p.news.length})</summary><div class="srcb" style="margin-top:6px">${p.news.map(x => `${esc(x[0])} · ${x[2] ? `<a href="${esc(x[2])}">${esc(x[1])}</a>` : esc(x[1])}`).join('<br>')}</div></details>` : ''}</article>`; }).join('') + (xs.length > pshown ? `<button class="more" id="pmore">Show more (${xs.length - pshown})</button>` : '') || '<div class="empty">No players match.</div>';
   }
   function renderAll(){ renderOver(); renderList(); renderPlayers(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }
 

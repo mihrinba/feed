@@ -31,9 +31,14 @@ def norm(s):
 
 
 def rostered():
+    """League rosters + every player Claude covers (player_state.json: rosters + the best free agents, ~280; 4 Kas: waiver needs FA news)."""
     r = json.load(open(os.path.join(LEAGUE, "rosters.json"), encoding="utf-8"))
     names = {n for pl in r["teams"].values() for n in pl}
     names |= {n for pl in (r.get("il") or {}).values() for n in pl}
+    try:
+        names |= set((json.load(open(os.path.join(os.path.dirname(RAW), "player_state.json"), encoding="utf-8")).get("players") or {}))
+    except Exception:
+        pass
     return sorted(names)
 
 
@@ -129,6 +134,30 @@ def main():
         print("hiçbir kaynak cevap vermedi; eski dosya kalıyor"); return
     json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "sources": srcs, "players": players},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 4 Kas: every new headline is kept for the season (headline + date + link only) → news_log/YYYY-MM.jsonl, so a player's news history
+    # survives even when no take is written (player file, season arc, next year's draft). Claude reads the last ones in ctx.news_log.
+    log_dir = os.path.join(os.path.dirname(RAW), "news_log")
+    os.makedirs(log_dir, exist_ok=True)
+    seen = set()
+    for f in sorted(os.listdir(log_dir)):
+        for l in open(os.path.join(log_dir, f), encoding="utf-8"):
+            try:
+                x = json.loads(l); seen.add((x["player"], norm(x["t"])[:60]))
+            except Exception:
+                pass
+    new = [{"player": k, "t": it["t"], "at": it["at"], "src": it["src"], "url": it.get("url", "")}
+           for k, v in merged.items() for it in v if it.get("at") and it["at"] >= cut and (k, norm(it["t"])[:60]) not in seen]
+    uniq = {}
+    for x in sorted(new, key=lambda x: x["at"]):
+        uniq.setdefault((x["player"], norm(x["t"])[:60]), x)
+    by_m = {}
+    for x in uniq.values():
+        by_m.setdefault(x["at"][:7], []).append(x)
+    for m, xs in by_m.items():
+        with open(os.path.join(log_dir, f"{m}.jsonl"), "a", encoding="utf-8") as fh:
+            for x in xs:
+                fh.write(json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print("haber günlüğü:", len(uniq), "yeni başlık")
 
 
 if __name__ == "__main__":

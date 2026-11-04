@@ -1,0 +1,2604 @@
+{
+ "rules": 8,
+ "model": "claude-sonnet-5-5",
+ "at": "2026-11-04T10:30:00Z",
+ "players": {
+  "Keaton Wagler": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "FG rises toward 40%",
+    "rank_now": 203,
+    "rv": 8
+   },
+   "note": {
+    "story": "Rookie with no NBA seasons in the data. He has played all seven LAC games as the first guard off the bench, about 25 minutes a night with usage near 20 per 36. The FG is 29% on almost 9 attempts a game, which is the whole problem. The free throws are real: 5.6 made a night at 85% on 6.6 attempts. LAC has one win in seven games, and Beal and Ingram are due back around Nov 8 (ESPN), so his minutes face new competition soon.",
+    "question": "Does the FG climb toward 40% before the guard rotation changes when Beal and Ingram return?",
+    "watch": [
+     "FG over 40% in the next 5 games",
+     "a first start"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 40% across the next 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "a first start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "6th man (first guard off the bench)",
+     "minutes": "25 a night (range 19-28)",
+     "skills": "pts and FT%; FG% is the drag, turnovers 2.3 a game",
+     "team": "LAC, one win in seven games; Beal and Ingram out until about Nov 8 (ESPN)",
+     "fit": "FT% asset (85% on 6.6 attempts); FG% hurts"
+    },
+    "log": [
+     {
+      "date": "2026-11-01",
+      "kind": "minutes",
+      "text": "Season low 19 min in a 12-point loss to GSW; no injury in the data."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "25 min in a 26-point loss to MIN; minutes held in a lopsided game."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "foul",
+      "text": "5 fouls in 28 min in a 16-point loss to LAL."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "29 min in a 25-point win, the most of any game."
+     }
+    ],
+    "arc": {
+     "2026-10": "first guard off the bench, 26 min, FG 29%, FT 87%",
+     "2026-11": "2 games, 22 min, FG 31%, FT 71%"
+    },
+    "draft": "Rookie with no track record; a FG recovery would make the minutes and free throws useful. Check his March minutes if LAC is out of the race.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Wagler's shot is the only thing between him and lineup value, because the minutes and free throws are already steady. Expect a Below 150 player for the rest of the season. A FG near 40% would change that, since he draws free throws and makes 85% of them. Beal and Ingram are listed out and ESPN estimates both back around Nov 8, which could trim his minutes."
+  },
+  "Kris Dunn": {
+   "view": {
+    "tag": "Fade",
+    "tier": "Top 100",
+    "window": "next weeks",
+    "changes": "steals and FT cool",
+    "rank_now": 33,
+    "rv": 8
+   },
+   "note": {
+    "story": "Dunn ranked 142nd last season in all 82 games, 129th in 2024-25 and 194th in 2023-24. He has started all seven LAC games this year at about 30 minutes. Steals are 2.9 a game against 1.6 last season, and the 85% FT is far above his 75% career mark. Usage is low at 10.8 per 36, about the same as last season's 10.1, so almost all of his value is steals. Beal and Ingram are listed out with an ESPN return around Nov 8.",
+    "question": "Do the steals hold near 2.9, or settle back toward last season's 1.6?",
+    "watch": [
+     "steals under 2 over 5 games",
+     "starter minutes steady"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals settle at 2.0 or less over 5 games",
+      "metric": "stl",
+      "op": "<=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "starter minutes stay at 28+",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "30 (range 27-34)",
+     "skills": "stl (2.9), ast 4.7, FG% 50%; no threes, points low",
+     "team": "LAC, one win in seven games; Beal and Ingram out until about Nov 8 (ESPN)",
+     "fit": "steals specialist; FT% fine"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "foul",
+      "text": "6 fouls in 30 min at TOR (7-point loss)."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "9 steals over the last two games (4.5 a game), far above last season's 1.6."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "31 min in a 26-point loss; starters kept playing."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "27 min in a 25-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 30 min, 2.2 stl, FG 52%",
+     "2026-11": "2 games, 29 min, 4.5 stl, 12 pts"
+    },
+    "draft": "Ranked between 129th and 194th in the last three years; a Top 100 finish needs steals above 2 all year, so treat him as a regression candidate.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Dunn is a steals story, and last year's 1.6 a game says the 2.9 will not last. Expect a Top 100 player over the next weeks, down from 33rd now (Fade). He ranked 142nd last season in all 82 games, so a drop is the likelier direction. Beal and Ingram are listed out with an ESPN return around Nov 8, which could cut his minutes."
+  },
+  "Rui Hachimura": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "FG rises toward 48%",
+    "rank_now": 262,
+    "rv": 8
+   },
+   "note": {
+    "story": "Hachimura ranked 230th last season in 68 games, 119th in 2024-25 in 59 games and 137th in 2023-24. He starts for LAC at 30 minutes, with usage well above last year (19.7 against 12.5 per 36). The FG is 37% against a 51% career mark and the FT 58% against 74%, and both should rise. Even with normal shooting he would rank about 188th, so the ceiling is low. He missed Oct 28 for no reason in the data and Nov 2 with a quadriceps problem, and is not on the Nov 4 injury report.",
+    "question": "Does a shooting rebound lift him anywhere near the Top 150?",
+    "watch": [
+     "FG over 45% in the next 5 games",
+     "no more missed games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 45% across the next 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.45,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "starter minutes stay at 28+",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "30 (range 26-33)",
+     "skills": "tpm 2.4 and reb 6.0; FG% and FT% both drag now",
+     "team": "LAC, one win in seven games; 13 shots a game",
+     "fit": "none until the FG recovers"
+    },
+    "injuries": [
+     {
+      "what": "quadriceps",
+      "from": "2026-11-02",
+      "to": "2026-11-02",
+      "missed": 1,
+      "note": "ruled out at TOR; not on the Nov 4 injury report"
+     },
+     {
+      "what": "reason not in the data",
+      "from": "2026-10-28",
+      "to": "2026-10-28",
+      "missed": 1,
+      "note": "back Oct 30 for 26 min"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "injury",
+      "text": "Ruled out at TOR with a quadriceps problem."
+     },
+     {
+      "date": "2026-11-01",
+      "kind": "hot",
+      "text": "24 points with 4 threes on 62% FG at GSW, the one good shooting night so far."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "26 min in a 26-point loss to MIN."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "injury",
+      "text": "Missed the LAL game; no reason in the data."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "role",
+      "text": "Started the opener, 32 min in a 25-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 30 min, FG 29%, FT 58%",
+     "2026-11": "1 game, 24 pts, 4 threes, FG 63%"
+    },
+    "draft": "Ranked 119th to 230th in recent years. A shooting rebound makes him a Top 150 candidate at best, and the first month points to a lower ceiling than 2024-25.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Hachimura's 37% shooting is a slump, but fixing it would not lift him much. Expect a Below 150 player for the rest of the season. He takes more shots than last year, and even with his career shooting he would rank about 188th. Beal and Ingram are listed out with an ESPN return around Nov 8, which could cut his shots."
+  },
+  "Collin Sexton": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "minutes return above 22",
+    "rank_now": 274,
+    "rv": 8
+   },
+   "note": {
+    "story": "Sexton ranked 168th last season in 68 games at 24 minutes, 154th in 2024-25 and 99th in 2023-24. This year he is a bench guard at 17 minutes, 6 fewer than last season, with usage still near 22 per 36. The FT is 64% against 85% for his career and should rise, and the 44% FG is close to his 49% career mark. The data gives no clear reason for the lower minutes: they sit between 14 and 21 in every game, close or not.",
+    "question": "Why are his minutes down from 24 to 17, and do they come back?",
+    "watch": [
+     "minutes above 22 over 5 games",
+     "FT back above 75%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 22+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FT back above 75%",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.75,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "17 (range 14-21)",
+     "skills": "pts and usage; FT% drags now; almost no steals or blocks",
+     "team": "LAL, bench guard",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "16 min in a 21-point win over MIA."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "Season high 21 min vs LAC in a 16-point win."
+     },
+     {
+      "date": "2026-10-27",
+      "kind": "minutes",
+      "text": "Season low 14 min at POR (7-point loss)."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench guard, 17 min, FG 38%, FT 67%",
+     "2026-11": "2 games, 17.5 min, FG 64%"
+    },
+    "draft": "Third straight year of lower minutes (28, then 24, now 17); not a keeper unless the role grows.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Sexton's minutes are the problem, and the data gives no clear reason for the drop from 24 to 17. Expect a Below 150 player for the rest of the season. Free throws at 64% against his 85% career mark should rise, but 17 minutes cap what that is worth. Watch for 22 minutes over five games before moving him."
+  },
+  "Jake LaRavia": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "starting role holds; FT recovers",
+    "rank_now": 139,
+    "rv": 8
+   },
+   "note": {
+    "story": "LaRavia ranked 190th last season in all 82 games, 242nd in 2024-25 and 205th in 2023-24. He started four straight games from Oct 28: first while Ziaire Williams missed three games, then on Nov 2 after Williams returned to the bench. As a starter he plays about 26 minutes against 19 off the bench. His value is steals and blocks with almost no scoring, and the 55% FG is well above his 44% career mark. Free throws at 50% are far below his 75% career.",
+    "question": "Is the starting job his now that Williams is back, and is anything beyond steals and blocks worth rostering?",
+    "watch": [
+     "starting through next week",
+     "minutes at 25+"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "starts 4 of the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 4,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 25+",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "spot starter",
+     "minutes": "26 as a starter (range 15-35)",
+     "skills": "stl 1.7, blk 1.0, rebounds; 6 points a night, FT 50%",
+     "team": "LAL; Williams lost his starting spot on Nov 2",
+     "fit": "none"
+    },
+    "opportunity": [
+     {
+      "when": "Ziaire Williams out",
+      "since": "2026-10-28",
+      "games": 3,
+      "min": [
+       19.5,
+       29.3
+      ],
+      "note": "pts 5.5 to 6.7, reb 2.8 to 4.7; he kept the start after Williams returned (26 min on Nov 2)",
+      "again": "If Williams sits again, LaRavia is first in line to start and plays about 29 minutes."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "Kept the start after Williams returned: 26 min, 5 fouls, in a 21-point win."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "role",
+      "text": "First start of the year, 35 min vs LAC with Williams out."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "minutes",
+      "text": "Season low 15 min at UTA."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench to starter, 23 min, FG 53%, FT 50%",
+     "2026-11": "2 starts, 25.5 min, 7.5 pts"
+    },
+    "draft": "Never ranked better than 190th in four seasons. Not a draft target unless he keeps starting and the steals and blocks last all year.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "LaRavia kept his starting spot after Williams came back, so the role looks real, but it is worth little in this league. Expect a Below 150 player for the rest of the season. He gives steals and blocks with 6 points a night, a 50% FT, and a 55% FG that should cool toward his 44% career mark. Watch whether he starts through next week."
+  },
+  "Matisse Thybulle": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 125",
+    "window": "rest of season",
+    "changes": "FG cooling toward 41%",
+    "rank_now": 111,
+    "rv": 8
+   },
+   "note": {
+    "story": "Thybulle ranked 127th last season in only 30 games, 87th in 2024-25 in 15 games, 113th in 2023-24 and 166th in 2022-23. He has started all eight LAL games this season at about 24 minutes. Steals (1.6), blocks (0.9) and threes (2.1) carry him, and the 86% FT is on very few attempts. The 47% FG sits above his 41% career mark and should cool. His main risk is availability: no season above 71 games in the last four.",
+    "question": "Can he stay healthy enough for a full season in the starting five?",
+    "watch": [
+     "games missed",
+     "minutes at 24+"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 24+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 24,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "starts all of the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "24 (range 19-28)",
+     "skills": "stl, blk, tpm; FT% good on low volume; points and assists low",
+     "team": "LAL; starts next to the usual lineup, usage 11 per 36",
+     "fit": "defensive stats and FT%"
+    },
+    "injuries": [
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 52,
+      "note": "30 games played"
+     },
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2024-25",
+      "to": "2024-25",
+      "missed": 67,
+      "note": "15 games played, ranked 87th in them"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Ziaire Williams out",
+      "since": "2026-10-28",
+      "games": 3,
+      "min": [
+       22.8,
+       27.0
+      ],
+      "note": "pts 7.6 to 10.3; Williams is back as a bench player, Thybulle kept starting",
+      "again": "If Williams misses games again expect about 27 minutes; with him active about 23."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "Season low 19 min in a 21-point win over MIA."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "28 min vs LAC with Williams out."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "blowout",
+      "text": "23 min in a 22-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 25 min, FG 51%",
+     "2026-11": "2 games, 22 min, FG 33%"
+    },
+    "draft": "A health question every year; his 87th ranking in 2024-25 came in 15 games. Draft him as a late pick with the games count (71, 65, 15, 30) in mind.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Thybulle's starting spot is not in doubt, and the question is health, not role. Expect a Top 125 player for the rest of the season (Lock). He ranked 127th last season but played only 30 games, and the 47% FG should cool toward his 41% career mark. Watch the games he misses and whether he stays at 24 minutes."
+  },
+  "Quentin Grimes": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "starting job returns when a starter sits",
+    "rank_now": 243,
+    "rv": 8
+   },
+   "note": {
+    "story": "Grimes ranked 169th last season in 75 games at 29 minutes, 138th in 2024-25 and 239th in 2023-24. This year he plays 26 minutes off the bench, three fewer than last season, with usage down from 16.2 to 11.7 per 36. His one start (Oct 28, 38 minutes) came with Ziaire Williams out. Threes are 0.8 a game against about 1.5 expected, and the 71% FT is below his 80% career mark. He adds almost nothing in steals or blocks.",
+    "question": "Does a bench job at 26 minutes with low usage ever rank, or does he need a starting spot?",
+    "watch": [
+     "a second start",
+     "FT back above 75%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "a second start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FT back above 75%",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.75,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "26 (range 19-38)",
+     "skills": "ast 2.9 and FT volume; no steals, blocks or threes",
+     "team": "LAL, bench guard",
+     "fit": "none"
+    },
+    "opportunity": [
+     {
+      "when": "Ziaire Williams out",
+      "since": "2026-10-28",
+      "games": 3,
+      "min": [
+       24.0,
+       30.0
+      ],
+      "note": "pts 7.0 to 11.0, ast 2.6 to 3.3; one start (38 min on Oct 28)",
+      "again": "If Williams is out again expect about 30 minutes and a likely start."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "23 min in a 21-point win over MIA."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "role",
+      "text": "First start, 38 min vs LAC with Williams out (16-point win)."
+     },
+     {
+      "date": "2026-10-27",
+      "kind": "minutes",
+      "text": "Season low 19 min at POR."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench guard, 27 min, 1 start",
+     "2026-11": "2 games, 24.5 min, no starts"
+    },
+    "draft": "Usage has fallen to 11.7 per 36 from 16.2 last season. Not a keeper at this role.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Grimes plays real minutes but has no category that moves his ranking. Expect a Below 150 player for the rest of the season. His only start came when Ziaire Williams was out, and he went back to the bench afterwards. Threes at 0.8 a game should rise toward 1.5, which is the one thing to watch."
+  },
+  "Sandro Mamukelashvili": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 150",
+    "window": "rest of season",
+    "changes": "minutes steady near 24",
+    "rank_now": 146,
+    "rv": 8
+   },
+   "note": {
+    "story": "Mamukelashvili ranked 138th last season in 80 games at 22 minutes, after 278th and 268th in smaller roles in 2024-25 and 2023-24. This year he plays 24 bench minutes with no starts. His value is a 50% FG, 1.1 threes and 4.4 rebounds, with very few turnovers (0.8). Minutes stay between 20 and 30 and did not fall in blowouts. The ranking matches last year's, so nothing about the season looks lucky.",
+    "question": "Does he keep this rotation role?",
+    "watch": [
+     "minutes under 20",
+     "a start"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes stay at 22+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "24 (range 20-30)",
+     "skills": "pts, reb, tpm; low turnovers; FT 71% is fair",
+     "team": "LAL, bench frontcourt rotation",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "28 min in a 21-point win; blowouts did not cut his minutes."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "Season high 30 min vs LAC in a 16-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 23.5 min, FG 49%",
+     "2026-11": "2 games, 26 min, FG 53%"
+    },
+    "draft": "He ranked 138th last season, his best, on the same role. A late keeper if the minutes stay near 24.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Mamukelashvili's role looks stable, and the bench minutes near 24 are what hold him in the lineup range. Expect a Top 150 player for the rest of the season (Lock). He ranked 138th last season on a similar role, and the stats show no lucky streak. Two games under 20 minutes would be the first sign of a smaller role."
+  },
+  "Walker Kessler": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 50",
+    "window": "rest of season",
+    "changes": "health after 5 games last season",
+    "upside": "Top 25",
+    "rank_now": 21,
+    "rv": 8
+   },
+   "note": {
+    "story": "Kessler played only 5 games last season (ranked 8th in them), after 50th in 2024-25, 79th in 2023-24 and 58th in 2022-23. This year he starts all eight LAL games at 31 minutes with 10.5 rebounds and 2.5 blocks. His 71% FG and 54% FT are close to his career 68% and 56%, so the stats are not lucky. Rebounds jumped to 14.3 over the last three games. The only open question is health.",
+    "question": "Does he stay healthy, and do 2.5 blocks hold?",
+    "watch": [
+     "blocks above 2 over 5 games",
+     "games missed"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "blocks at 2.0+ over 5 games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "rebounds at 9+ over 5 games",
+      "metric": "reb",
+      "op": ">=",
+      "value": 9,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "31 (range 26-33)",
+     "skills": "reb, blk, FG%; FT% (54%) is a drag; no threes",
+     "team": "LAL starting big",
+     "fit": "FG% helps, FT% hurts"
+    },
+    "injuries": [
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 77,
+      "note": "5 games played; came back healthy, 8 games so far"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "15 rebounds a game over the last two games, 32 min in a 21-point win."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "26 min, lowest of the year, vs LAC (16-point win)."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 30.5 min, 9 reb, 2.8 blk, FG 73%",
+     "2026-11": "2 games, 31.5 min, 15 reb, FG 68%"
+    },
+    "draft": "If he plays 70+ games he is a Top 50 player for years; health is the risk (5 games last season).",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Kessler's role is secure and the stats are real, so the only question is health. Expect a Top 50 player for the rest of the season (Lock). His 71% FG is close to his 68% career mark, and he ranked 50th in 2024-25 when he played 58 games. Top 25 is realistic if he stays on the court and keeps the 2.5 blocks."
+  },
+  "Ziaire Williams": {
+   "view": {
+    "tag": "Fade",
+    "tier": "Top 150",
+    "window": "next weeks",
+    "changes": "bench minutes",
+    "rank_now": 78,
+    "rv": 8
+   },
+   "note": {
+    "story": "Williams ranked 181st last season in 56 games, 183rd in 2024-25 and 249th in 2023-24. He started the four LAL games he played, then missed Oct 28, Oct 30 and Nov 1 with a foot problem. On Nov 2 he came back off the bench for 15 minutes in a 21-point win, and LaRavia kept the start. His 56% FG is well above the 41% of his career, which is why his adjusted rank is 138th against 78th now. He is a threes and steals player in a smaller role.",
+    "question": "Does he get the starting spot back, or is the bench role permanent?",
+    "watch": [
+     "starting again",
+     "minutes above 25"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "a start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 25+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench (lost the starting spot on Nov 2)",
+     "minutes": "26 as a starter, 15 off the bench",
+     "skills": "tpm 2.0, stl 1.4, FT 86%; FG% is lucky",
+     "team": "LAL; LaRavia, Thybulle and Grimes all played more while he was out",
+     "fit": "none"
+    },
+    "injuries": [
+     {
+      "what": "foot",
+      "from": "2026-10-28",
+      "to": "2026-11-01",
+      "missed": 3,
+      "note": "returned Nov 2 off the bench for 15 min in a blowout win"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "return",
+      "text": "Back off the bench, 15 min in a 21-point win; LaRavia kept the start."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "injury",
+      "text": "Missed the LAC game with a foot problem; LaRavia, Thybulle and Grimes took his minutes (LaRavia 19.5 to 29.3)."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "role",
+      "text": "Started the opener, 24 min in a 22-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 28.5 min, FG 57%",
+     "2026-11": "bench, 15 min, 3 threes"
+    },
+    "draft": "Ranked 181st or lower in three straight years; the early FG is not repeatable. Skip unless the starting job returns.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Williams lost his starting spot to LaRavia on Nov 2, so the role is smaller than the early starts suggested. He ranks 78th now, but the 56% FG should fall toward his 41% career mark, and he ranked 181st last season. Expect a Top 150 player over the next weeks (Fade). A start or 25 minutes in the next five games would change that."
+  },
+  "Cam Spencer": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 150",
+    "window": "rest of season",
+    "changes": "minutes back to 24",
+    "rank_now": 129,
+    "rv": 8
+   },
+   "note": {
+    "story": "Spencer ranked 115th last season in 72 games at 24 minutes, after 300th in 25 games in 2024-25. This year he comes off the bench for 19 minutes with 5.3 assists and a perfect free-throw line (95% career). His minutes rose to 22 over the last three games, and he made his first start on Oct 31 in a 31-point win. FG at 51% and threes at 2.0 are slightly above normal. In the two games Pippen and Post both missed he played 22 minutes against 18 in the other five, a split the sample cannot assign to either one.",
+    "question": "Why are his minutes below last season's 24, and do they come back?",
+    "watch": [
+     "minutes back above 22",
+     "a start"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 22+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "6th man (spot starter)",
+     "minutes": "19 (range 16-25)",
+     "skills": "ast, tpm, FT% (100%, low volume); no steals or blocks",
+     "team": "MEM bench guard",
+     "fit": "FT% asset"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "19 min with 7 assists and 3 turnovers at NOP (1-point loss)."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "role",
+      "text": "First start, 25 min in a 31-point win over SAC."
+     },
+     {
+      "date": "2026-10-29",
+      "kind": "blowout",
+      "text": "23 min with 4 fouls in a 21-point win over POR."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench guard, 19 min, 5.0 ast, FT 100%",
+     "2026-11": "1 game, 19 min, 7 ast"
+    },
+    "draft": "Second straight year of rotation minutes; the 95% career FT is a real asset for FT% builds.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Spencer's minutes are below last year's 24, and the data shows no clear reason. Expect a Top 150 player for the rest of the season (Lock). He ranked 115th last season at 24 minutes, so he needs about 22 again to stay in the Top 150. Watch for 22 minutes over five games before moving him up."
+  },
+  "Cameron Boozer": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 50",
+    "window": "rest of season",
+    "changes": "FG rising toward 45%",
+    "upside": "Top 25",
+    "rank_now": 31,
+    "rv": 8
+   },
+   "note": {
+    "story": "Rookie with no NBA seasons in the data. He has started all seven MEM games at 32 minutes and fills points, rebounds, assists and threes (2.3) with a 94% FT. The 38% FG is the weak part and 3.0 turnovers a game hurt too. His minutes drop in blowouts: 26 in a 31-point win against 34 in close games. Steals are almost zero (0.3), so he is not a defensive-stats player.",
+    "question": "Does his shooting rise enough to keep him in the Top 50?",
+    "watch": [
+     "FG over 44% in the next 5 games",
+     "turnovers under 3"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 44% across the next 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.44,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "turnovers at 3.0 or less",
+      "metric": "tov",
+      "op": "<=",
+      "value": 3.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "32 (range 26-38)",
+     "skills": "pts, reb, ast, tpm, FT%; FG% and turnovers drag; no steals",
+     "team": "MEM, usage 21 per 36",
+     "fit": "FT% asset; FG% volume hurts"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "38 min and 5 fouls at NOP in a 1-point loss, a season high."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "26 min in a 31-point win over SAC."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 31 min, 17.7 pts, 10.5 reb, FG 38%, FT 97%",
+     "2026-11": "1 game, 38 min, FG 45%"
+    },
+    "draft": "He ranks 31st as a rookie. The FG should rise, but turnovers and almost no steals cap the ceiling.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Boozer's role is secure, and the shooting is the one thing that can still move his ranking. Expect a Top 50 player for the rest of the season (Lock). A 38% FG is low for a starter with this many shots, and a rise toward 45% brings Top 25 within reach. Turnovers at 3.0 a game are the other drag."
+  },
+  "Cedric Coward": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 100",
+    "window": "rest of season",
+    "changes": "steals and threes settling",
+    "rank_now": 51,
+    "rv": 8
+   },
+   "note": {
+    "story": "Coward ranked 161st last season as a rookie in 62 games at 26 minutes. This year he has started all six MEM games at 29 minutes with 8.7 rebounds a night. He takes fewer shots than last season (usage 13.9 against 18.6 per 36), so the jump comes from minutes, rebounds and threes. Threes (2.5 against 1.9 expected) and steals (1.2 against 0.8) are above normal. Free throws are 67% on one attempt a game.",
+    "question": "Do the extra minutes and rebounds hold for a full season?",
+    "watch": [
+     "minutes above 28",
+     "rebounds above 7"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 28+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "rebounds at 7+ over 5 games",
+      "metric": "reb",
+      "op": ">=",
+      "value": 7,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "29 (range 23-32)",
+     "skills": "reb, tpm, FG%; FT on one attempt a game; blocks 0.2",
+     "team": "MEM starter",
+     "fit": "unknown on FT% (1 attempt a game)"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "31 min at NOP in a 1-point loss."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "23 min in a 31-point win over SAC; sat early."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 28 min, 8.6 reb, FG 49%",
+     "2026-11": "1 game, 31 min, 9 reb"
+    },
+    "draft": "A second-year step from 161st to a Top 100 pace; verify the rebounds in December.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Coward ranks 51st on rebounds and a starting job, but his threes and steals are running above normal. Expect a Top 100 player for the rest of the season (Lock). He ranked 161st last season as a rookie, so the jump is large and rests on minutes, not shot volume. Watch for 28 minutes and 7 rebounds over five games."
+  },
+  "Jerami Grant": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "FG recovers; minutes return to 28",
+    "rank_now": 240,
+    "rv": 8
+   },
+   "note": {
+    "story": "Grant ranked 156th last season in 57 games at 30 minutes, after 124th, 119th and 65th in earlier years. This year he has not started a game and plays 24 minutes, with usage 16 per 36 against 21 last season. The FG is 38% against a 44% career mark and should rise, but even normal shooting only gets him to about 212th. Blocks (1.1) are the one bright spot. The data gives no clear reason for the bench role.",
+    "question": "Does he get back to 30 minutes, or is the bench role permanent?",
+    "watch": [
+     "minutes above 28",
+     "FG over 42%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 28+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FG over 42% across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.42,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "24 (range 22-27)",
+     "skills": "blk 1.1, tpm 1.4, pts; FG% drags",
+     "team": "MEM bench",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "news",
+      "text": "11 points with 2 threes at NOP, the best FG night of the year (50%)."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "23 min in a 31-point win over SAC."
+     },
+     {
+      "date": "2026-10-29",
+      "kind": "minutes",
+      "text": "Season high 27 min vs POR in a 21-point win."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 24 min, FG 36%",
+     "2026-11": "1 game, 24 min, FG 50%"
+    },
+    "draft": "His ranking slid from 65th to 156th over four years; unless he regains a starting role treat him as a declining trend.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Grant's drop from 30 to 24 minutes and a 38% FG explain the fall in value, and the data gives no clear reason for the bench role. Expect a Below 150 player for the rest of the season. He ranked 156th last season, and even with normal shooting he would rank about 212th. Minutes back near 30 would be the signal to revisit."
+  },
+  "Quinten Post": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "returns healthy; minutes above 15",
+    "rank_now": 242,
+    "rv": 8
+   },
+   "note": {
+    "story": "Post ranked 274th last season in 67 games at 17 minutes and 238th in 42 games in 2024-25. He played five of the first seven MEM games this year, with minutes falling from 19 and 20 in the first two to 7 on Oct 29. He then missed Oct 31 and Nov 2, and ESPN lists him questionable with an ankle problem for Nov 4. The 62% FG is far above his 44% career mark and will drop. A bench player with this little role has no category that ranks.",
+    "question": "Does he return healthy, and does he have a role when he does?",
+    "watch": [
+     "plays 15+ minutes after the return"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 15+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 15,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "15 (range 7-20), falling",
+     "skills": "FG% (62%, lucky) and tpm 1.0; no steals",
+     "team": "MEM bench",
+     "fit": "none"
+    },
+    "injuries": [
+     {
+      "what": "ankle",
+      "from": "2026-10-31",
+      "to": "2026-11-04",
+      "missed": 2,
+      "note": "questionable for Nov 4 vs IND; ESPN return Nov 4; start date of the problem not in the data"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-31",
+      "kind": "injury",
+      "text": "Missed the SAC game (31-point win); listed with an ankle problem on Nov 4."
+     },
+     {
+      "date": "2026-10-29",
+      "kind": "minutes",
+      "text": "Season low 7 min in a 21-point win over POR."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 15 min, minutes falling from 20 to 7"
+    },
+    "draft": "Not a draft target; minutes were falling before the ankle.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Post is a small-role player whose minutes were falling before the ankle problem, so he has little standing in this league. Expect a Below 150 player for the rest of the season. His 62% FG will fall toward his 44% career mark. ESPN lists him day-to-day with a return Nov 4."
+  },
+  "Zach Edey": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 150",
+    "window": "rest of season",
+    "changes": "ankle management; minutes back to 25",
+    "upside": "Top 100",
+    "rank_now": 141,
+    "rv": 8
+   },
+   "note": {
+    "story": "Edey ranked 132nd in 2024-25 in 66 games and 31st last season, but he played only 11 games in 2025-26. This year he has started all six games he played, at about 20 minutes with 7.3 rebounds and 1.5 blocks. He sat out Oct 25 for left ankle injury management and was off the injury report the next day. His minutes have not passed 22 in any game. The 86% FT is above his 75% career mark, and the 53% FG below his 59%.",
+    "question": "Do the ankle limits ease, and do his minutes rise toward 25?",
+    "watch": [
+     "minutes above 24",
+     "games missed"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 24+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 24,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FG at 55%+ across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.55,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "20 (range 18-22)",
+     "skills": "reb, blk, FG%; FT% fine now; no threes or steals",
+     "team": "MEM starting big",
+     "fit": "FG% anchor, low turnovers"
+    },
+    "injuries": [
+     {
+      "what": "left ankle injury management",
+      "from": "2026-10-25",
+      "to": "2026-10-25",
+      "missed": 1,
+      "note": "played 21 min the next day vs UTA"
+     },
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 71,
+      "note": "11 games played, 31st in them"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "foul",
+      "text": "6 fouls in 19 min at NOP in a 1-point loss."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "18 min in a 31-point win over SAC."
+     },
+     {
+      "date": "2026-10-25",
+      "kind": "rest",
+      "text": "Held out vs SAC for left ankle injury management; off the report by Oct 26."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 20 min, 7 reb, FG 58%",
+     "2026-11": "1 game, 19 min, 9 reb, FG 33%"
+    },
+    "draft": "He ranked 31st in 11 games at 26 minutes last year; the upside is real but needs minutes and health. Watch for 24 or more minutes.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Edey's minutes are held near 20, and the ankle management on Oct 25 is the only visible reason. Expect a Top 150 player for the rest of the season (Lock). He ranked 31st last season at 26 minutes in only 11 games, so Top 100 is possible if the minutes rise to 24 or more. Fouls (6 on Nov 2) are the other thing to watch."
+  },
+  "Bam Adebayo": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 50",
+    "window": "rest of season",
+    "changes": "steals cooling; threes still low",
+    "rank_now": 34,
+    "rv": 8
+   },
+   "note": {
+    "story": "Adebayo ranked 37th last season in 73 games, 48th in 2024-25, 55th in 2023-24 and 35th in 2022-23. He has started all seven MIA games at about 31 minutes. Steals are 2.3 against 1.2 last season and should settle near 1.5. Usage is lower than last year (19.0 against 22.1 per 36), which fits sharing the offense with Giannis, while the FG rose from 44% to 49%. Foul trouble cost him minutes once: 6 fouls and 23 minutes on Oct 23.",
+    "question": "Does he stay in the 35th to 55th range of the last four years?",
+    "watch": [
+     "steals under 1.7 (cooling)",
+     "minutes above 30"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals cool to 1.7 or less over 5 games",
+      "metric": "stl",
+      "op": "<=",
+      "value": 1.7,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 30+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "31 (range 23-39); lower in foul trouble",
+     "skills": "reb, ast, stl, FG%; threes low (0.6), FT 77% fair, TO 2.3",
+     "team": "MIA, shares the offense with Giannis; minutes 34 without Gardner, 30 with him",
+     "fit": "balanced big"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "31 min in a 21-point loss at LAL; the margin did not cut his minutes."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "39 min vs CHA, the season high."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "foul",
+      "text": "6 fouls in 23 min vs DET (17-point loss)."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 31.5 min, 2.3 stl, FG 49%",
+     "2026-11": "1 game, 31 min, 2 stl, 2 blk"
+    },
+    "draft": "Four straight finishes between 35th and 55th make him a reliable early pick; the 2.3 steals will fade.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Adebayo is the steadiest player in this file, with the same starting role and ranking level as the last four years. Expect a Top 50 player for the rest of the season (Lock). The 2.3 steals a game should drift back toward 1.5, and he takes fewer shots than last year, which caps the upside. Steals under 1.7 over five games would confirm the cooling."
+  },
+  "Bobby Portis": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 150",
+    "window": "rest of season",
+    "changes": "FG back toward 47%",
+    "rank_now": 136,
+    "rv": 8
+   },
+   "note": {
+    "story": "Portis ranked 153rd last season in 67 games at 24 minutes, after 112th, 107th and 106th in the three years before. This year he comes off the bench at 22 minutes with 6.7 rebounds and 1.7 threes. The 40% FG is below his 49% career mark and should rise. Minutes fell to 19 over the last three games and 18 in the Nov 2 loss. He played 25 minutes in the three games Gardner missed and 20 in the four he played.",
+    "question": "Does a shooting recovery lift him back toward his earlier level, or do shrinking minutes cap it?",
+    "watch": [
+     "FG over 45%",
+     "minutes above 22"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 45% across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.45,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 22+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 22,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "22 (range 17-27)",
+     "skills": "reb, tpm; FT 80% on low volume; FG% drags",
+     "team": "MIA bench big; more minutes when Gardner is out",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "18 min and 2 points in a 21-point loss at LAL."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "17 min in a 20-point win."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "27 min vs CHA with 4 fouls, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 22.8 min, FG 41%, 7.3 reb",
+     "2026-11": "1 game, 18 min, 2 pts"
+    },
+    "draft": "He slid from 106th to 153rd in four years. A bench role at 22 minutes keeps him in the Top 150 only with normal shooting.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Portis's value rests on a shooting recovery, but his minutes are also shrinking. Expect a Top 150 player for the rest of the season (Lock). The 40% FG should rise toward his 49% career mark, and last season's 153rd ranking came at a similar 24 minutes. Gardner is day-to-day, and Portis played 25 minutes without him and 20 with him."
+  },
+  "Davion Mitchell": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 125",
+    "window": "rest of season",
+    "changes": "threes and FG cooling",
+    "rank_now": 69,
+    "rv": 8
+   },
+   "note": {
+    "story": "Mitchell ranked 165th last season in 70 games at 29 minutes, after 207th, 285th and 216th. This year he starts all seven MIA games at 33 minutes with 8.0 assists, 2.3 threes and a 52% FG. Usage rose from 12.1 to 16.5 per 36, so the assists come from a bigger role, not only luck. The FG is above his 47% career mark and the 71% FT is below average. He has not ranked better than 165th in the last four seasons, so the 69th rank now should come down.",
+    "question": "Do the minutes and assists hold for the whole season?",
+    "watch": [
+     "minutes above 31",
+     "assists above 6"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 31+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 31,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "assists at 6+ over 5 games",
+      "metric": "ast",
+      "op": ">=",
+      "value": 6,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33 (range 29-37)",
+     "skills": "ast 8.0, tpm 2.3; FT 71%, turnovers 2.6 and rebounds 1.4 hurt",
+     "team": "MIA starting guard",
+     "fit": "assists specialist"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "15 points on 4 threes and perfect FG in 29 min at LAL."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "37 min vs CHA, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 34 min, 8.2 ast, FG 49%",
+     "2026-11": "1 game, 29 min, 4 threes, FG 100%"
+    },
+    "draft": "Career highs in minutes and assists, but he has not ranked better than 165th in four years. Treat the start as a bet on the role.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Mitchell's 8 assists on a 33-minute starting job are real, and his usage is up on last year. Expect a Top 125 player for the rest of the season (Lock). He ranked 165th last season at 29 minutes, and the 52% FG should fall toward his 47% career mark, which keeps him from a higher tier. Watch for assists staying above 6 over five games."
+  },
+  "Giannis Antetokounmpo": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 50",
+    "window": "rest of season",
+    "changes": "games missed, not form",
+    "upside": "Top 25",
+    "rank_now": 30,
+    "rv": 8
+   },
+   "note": {
+    "story": "Antetokounmpo ranked 30th in 2023-24 in 73 games, then 66th in 2024-25 in 67 games and 66th last season in only 36 games. This year he has started all seven MIA games at 32 minutes (35 in 2023-24, 34 in 2024-25). The 59% FG and 62% FT are close to his career marks, so the stats are not lucky. Usage near 30 per 36 matches last year. A sprained right wrist has him probable for Nov 4.",
+    "question": "Can he stay healthy for a full season?",
+    "watch": [
+     "games played through December",
+     "minutes above 30"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 30+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "points at 25+ over 5 games",
+      "metric": "pts",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "32 (range 25-39)",
+     "skills": "pts 28, reb 12, ast 5.7; FT 62% on 9 attempts and turnovers 3.4 hurt; threes low",
+     "team": "MIA, shares the offense with Adebayo",
+     "fit": "FT% is a heavy drag; big FG% and rebounds"
+    },
+    "injuries": [
+     {
+      "what": "right wrist sprain",
+      "from": "2026-11-04",
+      "to": null,
+      "missed": 0,
+      "note": "listed probable for Nov 4 vs LAC; start date not in the data"
+     },
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 46,
+      "note": "36 games played"
+     },
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2024-25",
+      "to": "2024-25",
+      "missed": 15,
+      "note": "67 games played"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "34 min in a 21-point loss at LAL with 7 turnovers; starters kept playing."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "39 min vs DAL, the season high."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "foul",
+      "text": "6 fouls in 25 min vs CHA (5-point loss)."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 31.5 min, 28.2 pts, 12.3 reb, FT 60%",
+     "2026-11": "1 game, 34 min, 30 pts, 12 reb, 7 turnovers"
+    },
+    "draft": "Availability is the whole question: 66th twice with 36 and 67 games, 30th in 2023-24. Healthy, he is the best player in this file.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Antetokounmpo's value is his health, not his form, and the wrist sprain is listed probable for Nov 4. Expect a Top 50 player for the rest of the season (Lock). He ranked 30th in 2023-24 in 73 games but 66th in each of the last two years because he missed games. Top 25 is the ceiling if he plays most of the season."
+  },
+  "Klay Thompson": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "minutes above 28",
+    "rank_now": 190,
+    "rv": 8
+   },
+   "note": {
+    "story": "Thompson ranked 300th last season in 69 games at 22 minutes, after 144th, 109th and 59th in the three years before. This year he starts all seven MIA games at 22 minutes and takes 3.3 threes a game with a perfect FT on 0.3 attempts. He gives almost nothing else: 1.3 rebounds, 1.3 assists and 0.1 steals. Minutes were 15 and 17 against DAL and ATL and 27 against LAL on Nov 2.",
+    "question": "Is a starting spot enough to make threes alone worth a lineup place?",
+    "watch": [
+     "minutes above 28 for a week",
+     "FT staying near 100%"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 28+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 3.0+ over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 3.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "22 (range 15-27)",
+     "skills": "tpm 3.3; FG 44% fine; nothing else",
+     "team": "MIA starting wing; minutes 23 with Gardner and 20 without",
+     "fit": "threes only"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "19 points with 4 threes in 27 min at LAL."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "26 min in a 20-point win."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "Season low 15 min vs DAL."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 21 min, 3.2 threes, FG 40%",
+     "2026-11": "1 game, 27 min, 19 pts, 4 threes"
+    },
+    "draft": "He slid from 59th in 2022-23 to 300th last year. A starter at 22 minutes with threes only is not a draft target.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Thompson starts but gives almost nothing outside threes, so the role adds little. Expect a Below 150 player for the rest of the season. He ranked 300th last season, and the 3.3 threes a game are slightly above the 2.9 his shooting history suggests. Minutes above 28 for a week would be the only reason to revisit."
+  },
+  "Pelle Larsson": {
+   "view": {
+    "tag": "Fade",
+    "tier": "Below 150",
+    "window": "next weeks",
+    "changes": "FT drops toward career 76%",
+    "rank_now": 108,
+    "rv": 8
+   },
+   "note": {
+    "story": "Larsson ranked 232nd last season in 70 games at 26 minutes and 318th in 55 games at 14 minutes in 2024-25. This year he comes off the bench for 30 minutes with 3.7 assists and 4.1 free throws made a night. The 91% FT is far above his 76% career mark. His minutes were 34 in the three games Gardner missed and 27 in the four he played. He has no threes, blocks or other category that would carry him once the FT cools.",
+    "question": "Is the 30-minute bench role real, and what is left once the FT cools?",
+    "watch": [
+     "FT back under 80%",
+     "minutes above 28"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FT back to 80% or less over 5 games",
+      "metric": "ft",
+      "op": "<=",
+      "value": 0.8,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 28+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "6th man",
+     "minutes": "30 (range 24-36)",
+     "skills": "ast 3.7, stl 1.1, FT 91% on 4.6 attempts; no threes or blocks",
+     "team": "MIA bench; more minutes when Gardner is out",
+     "fit": "FT% asset right now"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "foul",
+      "text": "5 fouls and 4 turnovers on 33% FG in 30 min at LAL."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "24 min in a 20-point win."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "36 min vs CHA, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "6th man, 29.7 min, FT 89%",
+     "2026-11": "1 game, 30 min, FG 33%, 4 turnovers"
+    },
+    "draft": "He ranked 318th two years ago and 232nd last season. This year's rank rests on an FT streak and a role that depends on Gardner.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Larsson's 30-minute bench job is the question, and the 91% free throws are the reason his ranking looks good. Expect a Below 150 player over the next weeks (Fade). He ranked 232nd last season, and his career FT is 76%, so the rank should fall as the FT cools. His minutes were 34 in the three games Gardner missed and 27 in the four he played, and Gardner is day-to-day."
+  },
+  "AJ Green": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "minutes return to 25+",
+    "rank_now": 216,
+    "rv": 8
+   },
+   "note": {
+    "story": "Green ranked 237th last season in 78 games at 29 minutes, after 250th, 273rd and 241st. This year he plays 20 minutes off the bench, about nine fewer than last season, with 2.3 threes and almost no other category (0.1 steals, no blocks). His FT is perfect on 0.1 attempts a game, so the 100% means nothing. He played 24 minutes in a 32-point loss at HOU and in a 12-point loss at MIN. The data gives no clear reason for the smaller role.",
+    "question": "Do the minutes return to last year's 29, and can threes alone ever rank?",
+    "watch": [
+     "minutes above 25",
+     "threes above 3"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 25+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 3.0+ over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 3.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "20 (range 17-24)",
+     "skills": "tpm only; FT is not used",
+     "team": "MIL bench; five losses in six games shown",
+     "fit": "threes only"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "13 points with 4 threes in 24 min at MIN (12-point loss)."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "blowout",
+      "text": "24 min, the season high, in a 32-point loss at HOU."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 19 min, 2.0 threes",
+     "2026-11": "1 game, 24 min, 4 threes"
+    },
+    "draft": "He has not ranked better than 237th in four seasons. Skip.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Green is a bench shooter with a role about nine minutes smaller than last year, and the data gives no clear reason. Expect a Below 150 player for the rest of the season. Threes are his only category, and the FT is perfect only because he rarely shoots one. Minutes back above 25 over five games would be the signal to revisit."
+  },
+  "Brayden Burries": {
+   "view": {
+    "tag": "Radar",
+    "tier": "Below 150",
+    "window": "1 start, 26 min",
+    "changes": "another start",
+    "upside": "Top 150",
+    "rank_now": 275,
+    "rv": 8
+   },
+   "note": {
+    "story": "Burries is a rookie with no NBA seasons in the data. He came off the bench in his first six games, then started on Nov 2 at MIN and played 26 minutes with 9 rebounds. Rollins was not in the starting lineup in that game. His minutes rose from 8 on Oct 23 to 17, 16, 17, 21 and 26. The FG is 41% and the FT 73% on 3.1 attempts, with usage near 19 per 36.",
+    "question": "Is the Nov 2 start the start of a bigger role, or a one-off?",
+    "watch": [
+     "another start in the next 5 games",
+     "20+ minutes in two games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "another start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 20+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench (one start)",
+     "minutes": "17 (range 8-26), rising",
+     "skills": "FT attempts 3.1, reb 4.3; FG 41% weak",
+     "team": "MIL; Rollins moved to the bench on Nov 2",
+     "fit": "none yet"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "First start, 26 min and 9 rebounds at MIN; Rollins moved to the bench (12-point loss)."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "foul",
+      "text": "4 fouls in 8 min vs CHI, the lowest minutes of the year."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 16 min",
+     "2026-11": "1 game, first start, 26 min, 9 reb, FG 27%"
+    },
+    "draft": "Rookie with rising minutes; revisit in March if MIL is out of the race.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Burries started on Nov 2 and played 26 minutes, which is a real change, but it is one game. Expect a Below 150 player until the role repeats (Radar), with a Top 150 upside if he keeps starting. Rollins went to the bench in that game, and his own minutes fell to 17. A second start would confirm the move."
+  },
+  "Jaime Jaquez Jr.": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 150",
+    "window": "rest of season",
+    "changes": "steals and shooting recover",
+    "rank_now": 149,
+    "rv": 8
+   },
+   "note": {
+    "story": "Jaquez ranked 172nd last season in 75 games at 28 minutes, after 260th in 2024-25 at 21 minutes and 154th in 2023-24. This year he starts all seven MIL games at 28 minutes with 16.6 points and 7.3 rebounds, but almost no steals (0.4) or blocks. The 51% FG is above his 49% career mark and the 71% FT below his 77%, which roughly cancel. Usage is slightly higher than last season (20.9 against 19.7 per 36).",
+    "question": "Is a stable 28-minute role enough to stay in the Top 150?",
+    "watch": [
+     "steals back above 0.7",
+     "minutes near 28"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "steals at 0.7+ over 5 games",
+      "metric": "stl",
+      "op": ">=",
+      "value": 0.7,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 26+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 26,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "28 (range 23-35)",
+     "skills": "pts, reb, tpm; steals and blocks near zero; FT 71%",
+     "team": "MIL starter, five losses in six games shown",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "23 min in a 25-point loss at CLE."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "35 min vs CHI, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 28 min, 16.2 pts, 7.2 reb",
+     "2026-11": "1 game, 28 min, 19 pts, 8 reb"
+    },
+    "draft": "His role has been 28 minutes in three of four years, and low defensive stats keep him near the bottom of the lineup range.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Jaquez's 28-minute starting job is stable, and his ranking looks about right. Expect a Top 150 player for the rest of the season (Lock). He ranked 172nd last season on the same minutes, and steals near zero (0.4) are what hold him back. Steals back above 0.7 over five games would help."
+  },
+  "Kasparas Jakucionis": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "minutes above 25",
+    "rank_now": 225,
+    "rv": 8
+   },
+   "note": {
+    "story": "Jakucionis ranked 294th last season in 53 games at 18 minutes. This year he plays 22 minutes off the bench with 4.4 assists and 2.3 turnovers. The 43% FG and 86% FT are fine, but threes (0.6) are below the 1.2 his shooting suggests. His minutes are steady between 19 and 25, and he has picked up 3 or more fouls in every game shown.",
+    "question": "Do the minutes and assists grow enough to rank, or is he a bench guard with no category?",
+    "watch": [
+     "minutes above 25",
+     "threes above 1"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 25+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "threes at 1.0+ over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 1.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "22 (range 19-25)",
+     "skills": "ast 4.4, FT 86%; turnovers 2.3 and few threes",
+     "team": "MIL bench guard",
+     "fit": "FT% decent"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "news",
+      "text": "7 assists and 4 turnovers in 22 min at MIN (12-point loss)."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "25 min with 4 fouls vs PHI, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench guard, 22.5 min, 4.0 ast",
+     "2026-11": "1 game, 22 min, 7 ast, 4 turnovers"
+    },
+    "draft": "Second NBA season with steadier minutes than the first, but no category carries him.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Jakucionis plays steady 22-minute bench minutes, but no category carries him. Expect a Below 150 player for the rest of the season. He ranked 294th last season, and his assists are offset by turnovers and few threes. Minutes above 25 over five games would be the sign of a bigger role."
+  },
+  "Kyle Kuzma": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "FT and steals recover with starter minutes",
+    "rank_now": 175,
+    "rv": 8
+   },
+   "note": {
+    "story": "Kuzma ranked 222nd last season in 69 games, 285th in 2024-25 and 110th and 120th the two years before. He starts all seven MIL games at 26 minutes, down from 30, 35 and 29 in the first three games to 18, 23 and 22 in the last three. The FT is 50% against a 73% career mark and the 44% FG is near his 46%. Blocks are zero. Even with normal free throws he would rank about 171st.",
+    "question": "Does a normal FT bring him back to a lineup level?",
+    "watch": [
+     "FT above 70%",
+     "minutes above 26"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FT above 70% across 5 games",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.7,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 26+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 26,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "26 (range 18-35), falling",
+     "skills": "reb 6.4, ast 2.9, tpm 1.3; FT 50% hurts; no blocks",
+     "team": "MIL starter, five losses in six games shown",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "cold",
+      "text": "2 points on 17% FG in 22 min at MIN."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "blowout",
+      "text": "18 min in a 32-point loss at HOU."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "minutes",
+      "text": "35 min vs PHI, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 27 min, 11.3 pts, 7.2 reb, FT 50%",
+     "2026-11": "1 game, 22 min, 2 pts, FG 17%"
+    },
+    "draft": "Two bad seasons in a row after two years around 110th to 120th; a normal FT is not enough on its own.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Kuzma starts, but his minutes are falling and the 50% FT is only part of the problem. Expect a Below 150 player for the rest of the season. He ranked 222nd last season, and even with normal free throws his ranking would be about 171st. Minutes back above 26 and an FT above 70% over five games would be the signal to revisit."
+  },
+  "Myles Turner": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 100",
+    "window": "rest of season",
+    "changes": "FG recovery toward 50%",
+    "rank_now": 117,
+    "rv": 8
+   },
+   "note": {
+    "story": "Turner ranked 21st in 2022-23, 54th in 2023-24 and 44th in 2024-25, then 105th last season in 71 games at 27 minutes. This year he starts all seven MIL games at 27 minutes with 2.9 blocks, though the FG is 39%, the lowest of his career. The blocks are above the 2.2 expected, so some will fade. The 80% FT is a bit above his 77% career mark. Nov 2 was his best night: 31 minutes, 5 blocks and 3 threes.",
+    "question": "Does the FG recover before the blocks cool?",
+    "watch": [
+     "FG above 45% over five games",
+     "blocks near 2"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 45% across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.45,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "blocks at 2.0+ over 5 games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "27 (range 20-31)",
+     "skills": "blk, FT%, reb; FG% and turnovers (2.1) drag",
+     "team": "MIL starting big, five losses in six games shown",
+     "fit": "blocks anchor"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "31 min, 5 blocks and 3 threes at MIN."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "foul",
+      "text": "4 fouls in 22 min at HOU (32-point loss)."
+     },
+     {
+      "date": "2026-10-24",
+      "kind": "foul",
+      "text": "4 fouls in 20 min vs PHI."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 26 min, 2.5 blk, FG 36%",
+     "2026-11": "1 game, 31 min, 5 blk, FG 50%"
+    },
+    "draft": "Four years from 21st to 105th. The blocks keep a floor, and a FG recovery is the swing.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Turner's 39% FG is the lowest of his career and his starting role is secure, so a recovery is more likely than a decline. Expect a Top 100 player for the rest of the season (Lock). He ranked 105th last season, and 2.9 blocks a game should cool toward 2.2, which limits how far he can climb. FG over 45% across five games is the thing to watch."
+  },
+  "Ryan Rollins": {
+   "view": {
+    "tag": "Radar",
+    "tier": "Top 125",
+    "window": "1 game off the bench",
+    "changes": "starting spot or 28+ minutes",
+    "upside": "Top 100",
+    "rank_now": 268,
+    "rv": 8
+   },
+   "note": {
+    "story": "Rollins broke out last season with 32 minutes in 74 games and a 43rd ranking, after 5 to 15 minutes a game in the three seasons before. This year he started six games, then came off the bench on Nov 2 for 17 minutes in a 12-point loss at MIN. The 35% FG is far below his 48% career mark and the 58% FT below 80%, which is why he ranks 268th now. With normal shooting he would rank about 111th. Burries started that game, and Rollins's minutes fell to 17.",
+    "question": "Is the Monday bench role the new normal, and does the FG recover?",
+    "watch": [
+     "starting again",
+     "FG above 42% over five games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "a start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     },
+     {
+      "id": "w2",
+      "text": "FG over 42% across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.42,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-25"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter (moved to the bench on Nov 2)",
+     "minutes": "25 (range 17-34)",
+     "skills": "ast 4.3, tpm 1.4, pts; FG% and FT% ugly now",
+     "team": "MIL; Burries started in his place on Nov 2",
+     "fit": "none"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "First game off the bench: 17 min at MIN; Burries started."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "blowout",
+      "text": "17 min in a 32-point loss at HOU."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "minutes",
+      "text": "34 min vs CHI, the season high."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 26 min, FG 34%, FT 60%",
+     "2026-11": "bench, 17 min, 10 pts"
+    },
+    "draft": "He ranked 43rd last season on 32 minutes. If the starting role does not return he is a late pick.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Rollins's move to the bench on Nov 2 is a one-game signal, and his shooting is the bigger problem. Expect a Top 125 player while the role is unclear (Radar). He ranked 43rd last season on 32 minutes, and normal shooting would put him at about 111th now. Top 100 is possible if he starts again and the FG returns to 42%."
+  },
+  "Ayo Dosunmu": {
+   "view": {
+    "tag": "Rental",
+    "tier": "Top 75",
+    "window": "until Edwards returns",
+    "changes": "Edwards' return (ESPN Dec 21)",
+    "rank_now": 52,
+    "rv": 8
+   },
+   "note": {
+    "story": "Dosunmu ranked 101st last season in 69 games at 27 minutes, after 136th, 131st and 175th. Anthony Edwards had knee surgery and ESPN estimates his return on Dec 21. In the four MIN games without Edwards Dosunmu played 34 minutes against 26 with him, and he moved into the starting five on Oct 28. His points rose from 12 to 19.5 and rebounds from 4 to 7.8 in those games. He has started all four since, with 37 minutes at MIL on Nov 2.",
+    "question": "How much of this lasts when Edwards comes back?",
+    "watch": [
+     "minutes above 32",
+     "Edwards's return date"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 32+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     },
+     {
+      "id": "w2",
+      "text": "starts all of the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 5,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter while Edwards is out",
+     "minutes": "30 (range 23-38); 34 without Edwards",
+     "skills": "pts, reb, ast, stl 1.2, FT 85%",
+     "team": "MIN; two games next week (Nov 12 and 14); Edwards out until about Dec 21 (ESPN)",
+     "fit": "balanced, FT% asset"
+    },
+    "opportunity": [
+     {
+      "when": "Edwards out",
+      "since": "2026-10-28",
+      "games": 4,
+      "min": [
+       26.2,
+       34.2
+      ],
+      "note": "pts 12.0 to 19.5, reb 4.0 to 7.8, ast 4.0 to 4.2; moved into the starting five; ESPN return Dec 21",
+      "again": "Whenever Edwards sits expect about 34 minutes and a starting job; with him back he is a 26-minute bench guard."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "37 min at MIL with 19 points, 12 rebounds and 8 assists."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "minutes",
+      "text": "38 min at SAS, the season high (10-point loss)."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "role",
+      "text": "Moved into the starting five at GSW, 32 min and 5 fouls, with Edwards out."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench to starter, 29 min, FG 53%",
+     "2026-11": "1 game, 37 min, 19 pts, 12 reb, 8 ast"
+    },
+    "draft": "A second-half drop is built in once Edwards returns (ESPN Dec 21); the value lasts about seven weeks.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Dosunmu's starting job and 34 minutes come from Edwards's knee surgery, so the value ends when Edwards returns. Expect a Top 75 player until Edwards returns (ESPN estimates Dec 21), then a bench guard again (Rental). He ranked 101st last season at 27 minutes, so the 52nd rank now is above his usual level. Minnesota plays only two games next week, which matters in a locked lineup."
+  },
+  "Bones Hyland": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "20+ minutes for a week",
+    "rank_now": 178,
+    "rv": 8
+   },
+   "note": {
+    "story": "Hyland ranked 297th last season in 71 games at 17 minutes, after 279th and 255th. This year he plays 12 minutes off the bench, but 16 in the four games without Edwards against 8 with him. Points rose from 2.2 to 12.0 and assists from 1.0 to 4.2 in those games. ESPN estimates Edwards back around Dec 21, so the bigger role should last about seven weeks. Even so he ranks only 178th, and 241st with normal shooting.",
+    "question": "Does the 16-minute role without Edwards turn into a ranked role?",
+    "watch": [
+     "20+ minutes for a week"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 20+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench",
+     "minutes": "12 (range 5-20); 16 without Edwards",
+     "skills": "pts, ast, tpm in short minutes; FT 100% on few attempts",
+     "team": "MIN bench guard; Edwards out until about Dec 21 (ESPN)",
+     "fit": "none"
+    },
+    "opportunity": [
+     {
+      "when": "Edwards out",
+      "since": "2026-10-28",
+      "games": 4,
+      "min": [
+       8.0,
+       16.0
+      ],
+      "note": "pts 2.2 to 12.0, ast 1.0 to 4.2, reb 1.5 to 0.8",
+      "again": "With Edwards out expect about 16 minutes; with him healthy about 8."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "Season high 20 min in a 26-point win over LAC."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "Season low 5 min vs CLE with Edwards active."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench, 11.7 min, 6.7 pts",
+     "2026-11": "1 game, 14 min, 10 pts, 2 steals"
+    },
+    "draft": "He peaked at 173rd in 2022-23. The Edwards absence is a seven-week window, not a keeper.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Hyland plays 16 minutes when Edwards is out, but that is not enough to rank. Expect a Below 150 player for the rest of the season. ESPN estimates Edwards back around Dec 21, so the 16 minutes should last until then. He ranked 297th last season, and 20 minutes for a week would be the signal to revisit."
+  },
+  "Jaden McDaniels": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 75",
+    "window": "rest of season",
+    "changes": "FT recovery toward 78%",
+    "rank_now": 70,
+    "rv": 8
+   },
+   "note": {
+    "story": "McDaniels ranked 67th last season in 73 games at 32 minutes, 78th in 2024-25, 169th in 2023-24 and 99th in 2022-23. He has started all eight MIN games at 33 minutes with 16.8 points, 6.0 rebounds and 1.5 threes. The FT is 67% against 78% for his career and should rise. His minutes did not change after Edwards's injury: 35, 33, 39 and 29 since, against 31 and 37 before. FG at 53% is close to his 50% career mark.",
+    "question": "Does a normal FT move him up a tier?",
+    "watch": [
+     "FT above 75% over five games",
+     "minutes above 30"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FT above 75% across 5 games",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.75,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 30+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "33 (range 29-39)",
+     "skills": "pts, reb, ast, tpm, FG% (53%); FT 67% on 1.5 attempts is a small drag",
+     "team": "MIN; two games next week (Nov 12 and 14)",
+     "fit": "FG% anchor"
+    },
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "cold",
+      "text": "29 min with 36% FG and 33% FT at MIL."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "minutes",
+      "text": "39 min at SAS, the season high."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "foul",
+      "text": "6 fouls in 37 min vs CLE (2-point loss)."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 33 min, 17.3 pts, FG 55%",
+     "2026-11": "1 game, 29 min, 13 pts, FG 36%"
+    },
+    "draft": "Two straight years at 67th to 78th; the steadiest of the Wolves starters in this file.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "McDaniels's minutes did not change when Edwards went out (ESPN estimates Dec 21), so his ranking rests on his own game. Expect a Top 75 player for the rest of the season (Lock). He ranked 67th last season at 32 minutes, and the 67% FT should rise toward his 78% career mark. Watch minutes above 30 and FT above 75% over five games."
+  },
+  "Joan Beringer": {
+   "view": {
+    "tag": null,
+    "tier": "Below 150",
+    "window": "",
+    "changes": "25+ minutes in two games",
+    "rank_now": 174,
+    "rv": 8
+   },
+   "note": {
+    "story": "Beringer played 40 games last season at 8 minutes and ranked 344th. This year he plays 18 minutes off the bench with 6.8 rebounds, and started once, on Oct 31 at SAS (34 minutes, 5 fouls). In the four games without Edwards his minutes were 21.5 against 14.8 with him, and the Oct 31 start is part of that. On Nov 2 he went back to 14 minutes. The 57% FG is a bit hot and blocks are lower than expected (0.8 against 1.3).",
+    "question": "Is the Oct 31 start a sign of a bigger role or a one-off?",
+    "watch": [
+     "25+ minutes in two games",
+     "another start"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "minutes at 25+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     },
+     {
+      "id": "w2",
+      "text": "another start within 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 1,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "bench (one start)",
+     "minutes": "18 (range 13-34)",
+     "skills": "reb 6.8; blocks 0.8 below normal; FT 71%; no threes or steals",
+     "team": "MIN bench big; Edwards out until about Dec 21 (ESPN)",
+     "fit": "none"
+    },
+    "opportunity": [
+     {
+      "when": "Edwards out",
+      "since": "2026-10-28",
+      "games": 4,
+      "min": [
+       14.8,
+       21.5
+      ],
+      "note": "one start (Oct 31, 34 min); points and rebounds did not rise (6.8 to 6.2, 7.0 to 6.5)",
+      "again": "A bigger role is not proven: minutes rose but production did not."
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "Back to 14 min at MIL in a 12-point win."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "role",
+      "text": "First start at SAS, 34 min and 5 fouls (10-point loss)."
+     }
+    ],
+    "arc": {
+     "2026-10": "bench big, 18.7 min, 6.7 reb, FG 61%",
+     "2026-11": "1 game, 14 min, 7 reb, 2 blk"
+    },
+    "draft": "Second NBA season with a real rotation role; revisit in March if MIN plays the young players.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Beringer's one start came with Edwards out (ESPN estimates Dec 21), and 14 minutes on Nov 2 shows the role is not settled. Expect a Below 150 player for the rest of the season. He ranks 174th now and 135th with normal shooting and blocks, so a few more minutes would put him in the Top 150. Watch for 25 minutes in two games."
+  },
+  "Jonathan Kuminga": {
+   "view": {
+    "tag": "Lock",
+    "tier": "Top 125",
+    "window": "rest of season",
+    "changes": "FT and FG recovery, Edwards' return",
+    "rank_now": 102,
+    "rv": 8
+   },
+   "note": {
+    "story": "Kuminga ranked 283rd last season in 36 games and 275th in 2024-25 in 47 games, after 153rd and 196th. This year he starts all eight MIN games at 31 minutes, 8 more than last year. Usage is 14.3 per 36. FG 43% and FT 55% are both below his career marks (50% and 70%) and should rise, while threes (1.9) and blocks (1.0) are above normal. His minutes did not change after Edwards went out: 26 and 36 before, 32, 22, 40 and 33 since.",
+    "question": "Is the bigger role plus better shooting enough to beat his history?",
+    "watch": [
+     "FG above 47%",
+     "minutes at 28+"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG over 47% across 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.47,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     },
+     {
+      "id": "w2",
+      "text": "minutes at 28+ over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-05",
+      "expires": "2026-11-30"
+     }
+    ],
+    "answered": [],
+    "profile": {
+     "role": "starter",
+     "minutes": "31 (range 22-40)",
+     "skills": "pts, reb, stl, blk, tpm; FT 55% on 2.5 attempts drags; turnovers low (0.8)",
+     "team": "MIN; two games next week (Nov 12 and 14)",
+     "fit": "all-around production"
+    },
+    "injuries": [
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2025-26",
+      "to": "2025-26",
+      "missed": 46,
+      "note": "36 games played"
+     },
+     {
+      "what": "games missed, cause not in the data",
+      "from": "2024-25",
+      "to": "2024-25",
+      "missed": 35,
+      "note": "47 games played"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "10 rebounds and 4 blocks at MIL."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "minutes",
+      "text": "40 min at SAS, the season high (10-point loss)."
+     },
+     {
+      "date": "2026-10-30",
+      "kind": "blowout",
+      "text": "22 min in a 26-point win over LAC; the starters sat late."
+     }
+    ],
+    "arc": {
+     "2026-10": "starter, 30.4 min, FG 44%, FT 55%",
+     "2026-11": "1 game, 33 min, 10 reb, 4 blk"
+    },
+    "draft": "Two bad seasons (283rd, 275th) are followed by a much bigger role; verify the shooting by Christmas.",
+    "at": "2026-11-04T10:30:00Z",
+    "rv": 8
+   },
+   "text": "Kuminga's starting job at 31 minutes is a clear change from the last two years, and the shooting is the second reason for hope. Expect a Top 125 player for the rest of the season (Lock). He ranked 283rd last season in 36 games, so the history keeps him from a higher tier. His minutes did not change when Edwards went out (ESPN estimates Dec 21), so the role does not depend on him."
+  }
+ }
+}
