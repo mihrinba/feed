@@ -256,7 +256,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
     v9 = (v.get("rv") or 0) >= 9
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
-        O, bd, tg = TR.ORDER, (lambda r: TR.O.index(TR.bd(r))), TR.legacy_tag(v)
+        O, bd, tg = TR.ORDER, (lambda r: TR.ORDER.index(TR.band(r))), TR.legacy_tag(v)
     else:
         O, bd = ORDER, band
     p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
