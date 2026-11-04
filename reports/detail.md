@@ -30,8 +30,8 @@
 - +0.8 Nolan Traore (BKN) · son 4 maç: 26dk 14.2p 2.0r 1.2s 2.5 3PM FG %50 · dakikası arttı: son 3 maç 27dk (önceki maçlar 18) · ilk beşe girdi · gelecek hafta 2 maç · dün gece ilk 5: 24dk 17.0p 3.0r 1.0s 1.0b 5.0 3PM FG %75 (maç değeri +6.1)
 - +0.7 Tyrese Proctor (CLE) · son 4 maç: 16dk 7.0p 3.8r 1.5 3PM FG %53 · dakikası arttı: son 3 maç 19dk (önceki maçlar 7) · Peyton Watson yokken 19dk (normalde 12) ama o maçlarda Jaylon Tyson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.2 Jaylen Wells (MEM) · son 3 maç: 27dk 10.0p 2.0r 1.7 3PM FG %48 · gelecek hafta 4 maç · dün gece ilk 5: 34dk 16.0p 3.0r 1.0s 3.0 3PM FG %55 (maç değeri +2.1)
-- +0.1 Meleek Thomas (CLE) · son 3 maç: 23dk 13.3p 3.3r 1.0s 2.0 3PM FG %46 · Peyton Watson yokken 26dk (normalde 21) ama o maçlarda Jaylon Tyson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.1 Cam Spencer (MEM) · son 3 maç: 22dk 10.3p 4.0r 1.0s 1.7 3PM FG %50 · dakikası arttı: son 3 maç 22dk (önceki maçlar 17) · gelecek hafta 4 maç
+- +0.1 Meleek Thomas (CLE) · son 3 maç: 23dk 13.3p 3.3r 1.0s 2.0 3PM FG %46 · Peyton Watson yokken 26dk (normalde 21) ama o maçlarda Jaylon Tyson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.1 Isaiah Stewart (MEM) · son 3 maç: 22dk 18.7p 4.0r 1.0b 2.0 3PM FG %72 · gelecek hafta 4 maç
 - -0.1 Jamison Battle (TOR) · son 4 maç: 19dk 10.2p 1.2r 2.2 3PM FG %46 · dakikası arttı: son 3 maç 19dk (önceki maçlar 14) · Kawhi Leonard yokken 18dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 4 maç
 - -0.1 Clint Capela (HOU) · son 3 maç: 21dk 5.0p 7.7r 1.7s 1.3b FG %58 · dakikası arttı: son 3 maç 15dk (önceki maçlar 8) · gün gün: Capela (ankle) is listed as questionable for Wednesday's game against the Timberwolves. · gelecek hafta 4 maç
