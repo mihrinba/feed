@@ -228,8 +228,21 @@ Expect a Top 150 player for the rest of the season (Lock). Watch his minutes in 
 Gruptaki oyuncuların yorumları o zaman kısalır (1–2 cümle: o oyuncunun kendi rakamı ve kategorileri); ortak sebebi tekrar etme.
 Oyuncu yorumuna `"group": "<grup id>"` ekle; site takım notunu oyuncu yorumunun üstünde gösterir.
 
-## Sakin maç
-Gelmez (events.py artık sakin maçı Claude'a göndermez; şablon not yeter). "Normal night" yorumu yazma.
+## Maç sonrası notları: kademeler (v8 eki, Serhat 4 Kas: "waiver kararını maçtan sonra bu notlara bakarak vereceğim")
+Her maç olayında `tier` ve `game` var (`margin`, `blowout`, `usage36` / `season_usage36`, `ts` / `season_ts`, `rest_night`).
+Not, maçın gördüğün kısmını görüşe bağlar: **bu gece görüşü değiştiriyor mu, neden?** Önce cevap, sonra en çok bir sebep.
+- **Kademe 1 (must): görüşe dokunan ya da olağandışı gece.** Takip ettiğimiz bir şart (dakika, ilk 5, birinin dönüşü) bu maçta
+  belli olduysa onu söyle: oldu / olmadı, görüş ne oldu. Olağandışı iyi / kötü gecede sebebi ayır: **rol mü** (dakika ve
+  `usage36` arttı, ilk 5'e girdi, takım arkadaşı yok) **yoksa sadece isabet mi** (dakika ve kullanım aynı, `ts` sezonunun çok
+  üstünde → "dikkate alma, hâlâ Top 150"), **blowout mu** (`blowout`: son çeyrek dakikaları), rakip mi, tek seferlik mi.
+  2–3 cümle. Görüş değiştiyse görüş kaydını da güncelle.
+- **Kademe 2: ilk 100 dışında, 20+ dakika (çoğu boştaki).** Soru: bu rol gerçek mi, alınır mı? Rol neden geldi (kim yok, ne
+  zamana kadar), kaç maç sürer, alma seviyesi mi (hangi kademe), değilse neyi bekliyoruz. `rest_night` ise: takım asları
+  dinlendirdi, dakikalar rol değildir; tek cümle yeter. 1–2 cümle.
+- **Kademe 3: ilk 100 / takip ettiğimiz oyuncu, normal gece.** 1 cümle: görüş aynı mı ("Nothing changes: Top 50, the
+  turnovers are still the only drag." gibi), varsa küçük bir işaret (dakika eğilimi, kategori). Rakam tekrar yok (dayanak
+  satırı sitede). "Normal night" tek başına yazılmaz; görüşe bağla.
+Her kademede: dayanak satırındaki box score'u tekrar etme; sakatlık haberi varsa önce o.
 
 ## Kısa yokluklar
 Dinlenme ya da 1–3 günlük yokluk (ESPN dönüşü yakın, `Day-To-Day`): ayrı yorum yok; başka bir yorumda geçerse tek cümle ve
