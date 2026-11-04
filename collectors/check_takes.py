@@ -172,7 +172,7 @@ AXIS = {
     "no_view": "logic", "no_return_date": "logic", "return_dir": "logic", "injured_gain": "logic", "num_not_in_data": "logic",
     "tier_vs_adjusted": "logic", "stash_short": "logic", "rental_link": "logic", "below_last_season": "logic",
     "upside_unrecorded": "logic", "fade_no_last_season": "logic", "radar_no_upside": "logic", "short_upside": "logic",
-    "rental_window": "logic", "below150_tag": "logic",
+    "rental_window": "logic", "below150_tag": "logic", "role_from_returning": "logic", "flip_no_new_data": "logic",
 }
 STRICT_V = 8   # v8: the most frequent v7 warnings become errors (vague view, turning sentence, long sentence, Out name without return)
 
@@ -238,7 +238,7 @@ def check_take(player, x, E, T, out_names, strict=None):
     return out
 
 
-def check_view(pn, v, cx, last_text):
+def check_view(pn, v, cx, last_text, team_inj=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
@@ -281,6 +281,21 @@ def check_view(pn, v, cx, last_text):
         add("HATA", "short_upside", f"{tg} tek kademe; upside yazılmaz (v4)")
     if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
         add("HATA", "rental_window", f"Rental dönemi kim / ne zaman belli değil: \"{w}\"")
+    # 4 Kas (Jalen Smith: Lock · Top 125, oysa rolü Claxton'ın yokluğundan ve Claxton o hafta dönüyordu): geçmişinin 2+ kademe üstünde
+    # sezonluk bir görüş, takımda birkaç gün içinde dönecek bir eksik varken kanıt ister.
+    best = min((band(x[-1]) for x in sea[:3] if isinstance(x[-1], int)), default=None)
+    if tr in ORDER and tg == "Lock" and best is not None and best - ORDER.index(tr) >= 2 and v.get("at"):
+        d0 = dt.date.fromisoformat(v["at"][:10])
+        soon = [i["name"] for i in (team_inj or []) if i.get("name") != pn and i.get("status") in ("Out", "Suspension", "Day-To-Day")
+                and i.get("return") and 0 <= (dt.date.fromisoformat(i["return"][:10]) - d0).days <= 7]
+        if soon:
+            add("UYARI", "role_from_returning", f"{tr} sezon boyu, ama son sezonlarda en iyi {ORDER[best]}; {', '.join(soon[:3])} 7 gün içinde dönüyor: rol o eksikten mi geliyor? (Jalen Smith dersi)")
+    # 4 Kas (pilot v7 ile başlangıç aynı veriyle 23 oyuncunun 9'unda farklı kademe verdi): yeni maç yokken görüş değişiyorsa nedeni yazılmalı.
+    pv = (cx or {}).get("view") or {}
+    if pv.get("tier") in ORDER and tr in ORDER and pv.get("tier") != tr and pv.get("at"):
+        new_games = [m for m in (cx or {}).get("minutes") or [] if m and f"{pv['at'][:4]}-{m[0]}" > pv["at"][:10]]
+        if not new_games:
+            add("UYARI", "flip_no_new_data", f"{pv['tier']} → {tr} ama önceki görüşten beri maç yok: neyin değiştiğini yorumda söyle (yeni haber, düzeltme) ya da önceki görüşte kal")
     if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
         add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     return out
@@ -334,7 +349,8 @@ def main():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
         lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
-        res = check_view(pn, v, E_ctx.get(pn), lt)
+        tm = (E_ctx.get(pn) or {}).get("team")
+        res = check_view(pn, v, E_ctx.get(pn), lt, (T.get(tm) or {}).get("injuries") if tm else None)
         views.append({"player": pn, "rv": v.get("rv"), "issues": [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in res]})
         for lv, code, msg in res:
             (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")

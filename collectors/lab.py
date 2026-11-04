@@ -12,7 +12,8 @@ Komutlar
   python3 collectors/lab.py prompt  --snap S --rules FILE --out F  replay alt ajanına verilecek talimat (stdout)
   python3 collectors/lab.py check   --snap S --out F              replay'in kendi check_takes adımı
   python3 collectors/lab.py judge-pack --snap S --control A --candidate B   mantık denetçisine kör A/B paketi + talimat (stdout)
-  python3 collectors/lab.py score   --snap S --control A --candidate B [--note "…"]
+  python3 collectors/lab.py score   --snap S --control A --candidate B [--replicate A2] [--note "…"]
+                                                                  A2 = kontrol kurallarının aynı veriyle ikinci çalıştırması (gürültü tabanı)
                                                                   iki çıktıyı karşılaştırır, kapı kararını yazar (çıkış 0 = geçti, 2 = kaldı)
   python3 collectors/lab.py golden                                altın set: kötü notluları yakalama / iyi notluları rahat bırakma oranı
   python3 collectors/lab.py promote                               adayı (docs/claude_yorum_aday.md) etkin kural yapar, eskisini docs/kurallar/'a arşivler
@@ -40,6 +41,7 @@ GOLD = os.path.join(ROOT, "tests", "golden_takes.json")
 RULES = os.path.join(ROOT, "docs", "claude_yorum.md")
 CAND = os.path.join(ROOT, "docs", "claude_yorum_aday.md")
 ARCH = os.path.join(ROOT, "docs", "kurallar")
+NOISE = 0.4   # share of tiers that change when the same rules run twice on the same data (measured 4 Kas: 9/23)
 
 
 def arg(k, d=None):
@@ -112,7 +114,8 @@ def score_out(snap, out, rows, by, through, cache):
         res["n"] += 1
         x = {"id": f"lab:{n}", "kind": "review", "at": O.get("at") or "9", "rv": rv, "text": p.get("text", ""), "team": sp["ctx"].get("team")}
         ev = {x["id"]: {"id": x["id"], "kind": "review", "player": n, "team": sp["ctx"].get("team"), "ctx": sp["ctx"]}}
-        iss = C.check_take(n, x, ev, S.get("teams") or {}, out_names) + C.check_view(n, dict(p.get("view") or {}, rv=rv), sp["ctx"], x["text"])
+        iss = C.check_take(n, x, ev, S.get("teams") or {}, out_names) + C.check_view(n, dict(p.get("view") or {}, rv=rv, at=S["date"] + "T07:00:00Z"), sp["ctx"], x["text"],
+                                                                                        ((S.get("teams") or {}).get(sp["ctx"].get("team")) or {}).get("injuries"))
         for lv, code, msg in iss:
             k = "errors" if lv == "HATA" else "warnings"
             res[k] += 1
@@ -205,9 +208,19 @@ def cmd_score():
                    f"ifade uyarısı/yorum {wp(B, 'style')} (kontrol {wp(A, 'style')})"),
                   ("logic", wp(B, "logic") <= wp(A, "logic") * 1.1 + .1,
                    f"mantık uyarısı/yorum {wp(B, 'logic')} (kontrol {wp(A, 'logic')})")]
-        if kind == {"ifade"}:      # a writing-only change must not move the calls
-            checks.append(("tiers_stable", changed <= max(2, round(.1 * B["n"])),
-                           f"sadece [ifade] değişikliği: kademesi değişen {changed}/{B['n']} (en çok %10; fazlası mantığın da değiştiğini gösterir)"))
+        # Noise floor (4 Kas): the same rules on the same data move ~40% of the tiers by themselves (v7 pilot vs baseline: 9 of 23).
+        # With --replicate (the control rules run a second time) the floor is measured; otherwise NOISE is assumed.
+        rep = arg("--replicate")
+        if rep:
+            R2 = score_out(snap, path(rep), rows, by, through, cache)
+            floor = sum(1 for n in A["players"] if (R2["players"].get(n) or {}).get("tier") not in (None, A["players"][n]["tier"]))
+            floor_txt = f"ölçülen gürültü {floor}/{A['n']} (kontrol iki kez)"
+        else:
+            floor = round(NOISE * B["n"])
+            floor_txt = f"varsayılan gürültü %{round(100 * NOISE)}"
+        if kind == {"ifade"}:      # a writing-only change must not move the calls more than the noise does
+            checks.append(("tiers_stable", changed <= floor + max(2, round(.1 * B["n"])),
+                           f"sadece [ifade] değişikliği: kademesi değişen {changed}/{B['n']}; {floor_txt} + %10 payı geçmemeli"))
         js = judge_scores(snap, path(ca), path(cb))
         checks.append(("logic_judge", (js["candidate"] >= js["control"] - .2) if js else None,
                        f"mantık denetçisi (kör, {js['model']}): aday {js['candidate']} · kontrol {js['control']} ({js['n']} oyuncu)" if js else
