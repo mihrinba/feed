@@ -35,6 +35,8 @@ Take Tracker puanları (Writing, Logic, not) ─► İyileştirme turu (Opus) �
 | `data/nba/<sezon>/takes/YYYY-MM.jsonl` | her yorum + yazıldığı andaki görüş + oyuncunun o anki sorusu | `take_export.py` | sezon boyu, sadece eklenir |
 | `evals/YYYY-MM.jsonl` | her değerlendirme (ne zaman, kaç maç, sıra, not, referansa göre) | `take_eval.py` | sezon boyu, sadece eklenir |
 | `experts/<kaynak>/YYYY-MM.jsonl` | dış kaynak görüşleri | `experts.py` | sezon boyu |
+| `inputs/YYYY-MM.jsonl` | her yorumun yazıldığı anda gördüğü veri (events.json'daki ctx + takımın sakatları); panel → "What it was based on" | `take_export.py` | sezon boyu (~2 KB / yorum) |
+| `notes/YYYY-MM.jsonl` | oyuncu dosyasının her sürümü (değiştikçe); panel yorumun yazıldığı andaki dosyayı gösterir | `take_export.py` | sezon boyu |
 | `lab/snap_<YYYY>W<ww>_<tarih>.json` | haftalık donmuş bağlam, 30 oyuncu | `events.py` | sezon boyu (backtest girdisi) |
 | `lab/out_*`, `lab/judge_*`, `lab/results.json` | replay çıktıları, denetçi puanları, kapı kararları | iyileştirme turu, `lab.py` | sezon boyu |
 | `player_state.json`, `player_notes.json` | **güncel** görüş ve oyuncu dosyası | yorum görevi | güncel; geçmişi `takes/`'ta |

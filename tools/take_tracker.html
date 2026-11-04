@@ -103,6 +103,13 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
 .guide .box.pad h3{margin:0 0 6px;font:700 14px var(--f-body)}
 .guide ul{margin:4px 0 0;padding-left:18px} .guide li{margin:3px 0}
 .guide code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:12.5px}
+.src{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+.src > summary{cursor:pointer;font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.srcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 18px;margin-top:8px}
+.srcb{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.srcb h4{margin:0 0 4px;font:700 10.5px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.srcb table td,.srcb table th{padding:2px 6px;font-size:12px;border:0} .srcb ul{margin:2px 0;padding-left:16px}
+.kv b{font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
@@ -253,6 +260,37 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   }
   const rankTier = r => ['Top 25','Top 50','Top 75','Top 100','Top 125','Top 150','Below 150'][Math.min(6, Math.floor((r - 1) / 25))];
   function stars(axis, cur){ return `<div class="stars" role="group" aria-label="${axis} rating">${[1,2,3,4,5].map(n => `<button data-a="${axis}" data-s="${n}" aria-pressed="${cur === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>`; }
+  // What the take was based on: the data Claude saw (frozen when it was written) and the player file at that moment.
+  function srcTxt(t){
+    const I = t.inputs, N = t.notes; if (!I && !N) return '';
+    const c = (I && I.ctx) || {}, r = c.rank || {}, ls = c.last_season || {}, f = c.facts || {};
+    const pct = x => x == null ? '–' : (x * 100).toFixed(1) + '%';
+    const luck = Object.entries(r.luck || {}).map(([k, v]) => `${esc(k)} ${k === 'fg' || k === 'ft' ? pct(v[0]) + ' → ' + pct(v[1]) : v[0] + ' → ' + v[1]}`).join(' · ');
+    const box = [];
+    if (I) {
+      box.push(`<div class="srcb"><h4>Why it was picked</h4>${esc((I.why || []).join(' · ') || '–')}${I.line ? `<div class="hist">Game: ${esc(I.line.min)} min · ${esc(I.line.pts)} pts · ${esc(I.line.reb)} reb · ${esc(I.line.ast)} ast · margin ${esc(I.line.margin)} · ${esc(I.line.pf)} fouls${I.line.starter ? ' · started' : ''}</div>` : ''}</div>`);
+      box.push(`<div class="srcb kv"><h4>Rank and luck</h4><b>#${r.season ?? '–'}</b> season · #${r.last14 ?? '–'} last 14 days · <b>#${r.adjusted ?? '–'}</b> luck-adjusted<br>${luck ? 'Luck: ' + luck : 'No luck adjustment'}<br>${c.gp ?? '–'} games, ${c.starts ?? '–'} starts · usage ${c.usage36 ?? '–'} (last season ${ls.usage36 ?? '–'})<br>Shooting ${pct((c.shooting || {}).fg)} FG / ${pct((c.shooting || {}).ft)} FT · career ${pct((c.career || {}).fg)} / ${pct((c.career || {}).ft)}</div>`);
+      box.push(`<div class="srcb"><h4>Past seasons</h4><table>${(c.seasons || []).map(x => `<tr><td>${esc(x[0])}</td><td>${x[1]} gp</td><td>${x[2]} min</td><td>#${x[3] ?? '–'}</td></tr>`).join('') || '<tr><td>none</td></tr>'}</table>${ls.rank ? `<div class="hist">Last season: #${ls.rank}, ${ls.min} min, ${ls.stl} stl, ${ls.blk} blk, ${ls.tov} to</div>` : ''}</div>`);
+      box.push(`<div class="srcb"><h4>Last games (min, start, margin, fouls)</h4>${(c.minutes || []).map(m => `${esc(m[0])} ${esc(m[2])}: ${m[1]} min ${m[3]}, ${m[4] > 0 ? '+' : ''}${m[4]}, ${m[5]} pf`).join('<br>') || '–'}</div>`);
+      const ww = (c.with_without || []).map(w => `${esc(w.teammate)}: ${w.with} min with (${w.games_with} g), ${w.without} without (${w.games_without} g)`);
+      const op = (f.opportunity || []).map(o => `without ${esc(o.without)} (${o.games} g): ${o.min[0]} → ${o.min[1]} min${o.also_out && o.also_out.length ? ' · also out: ' + esc(o.also_out.join(', ')) : ''}`);
+      box.push(`<div class="srcb"><h4>Teammates and minutes</h4>${ww.length ? ww.join('<br>') : 'No with / without split of 3+ minutes.'}${op.length ? '<br><b>Opportunity log:</b><br>' + op.join('<br>') : ''}${(I.team_injuries || []).length ? `<div class="hist">Team injuries then: ${I.team_injuries.map(i => `${esc(i.name)} (${esc(i.status)}${i.return ? ', back ~' + esc(i.return.slice(5)) : ''})`).join(', ')}</div>` : ''}</div>`);
+      if ((c.news || []).length || c.view) box.push(`<div class="srcb"><h4>News and the previous view</h4>${(c.news || []).map(n => esc(n)).join('<br>') || 'No news.'}${c.view ? `<div class="hist">Previous view: ${esc(c.view.tag || 'No tag')} · ${esc(c.view.tier || '')} (${esc(fd(c.view.at))}, rules v${esc(c.view.rv || '?')})</div>` : '<div class="hist">No previous view (written from scratch).</div>'}</div>`);
+    }
+    if (N) {
+      const pr = N.profile || {};
+      box.push(`<div class="srcb" style="grid-column:1/-1"><h4>Player file${t.notes_at ? ' as of ' + esc(ft(t.notes_at)) + ' UTC' : ''}${t.notes_versions > 1 ? ' · ' + t.notes_versions + ' versions' : ''}</h4>
+        <p style="margin:0 0 6px">${esc(N.story || '')}</p>${N.question ? `<div><b>Question:</b> ${esc(N.question)}</div>` : ''}${(N.watch || []).length ? `<div><b>Watch:</b> ${N.watch.map(esc).join(' · ')}</div>` : ''}
+        ${Object.keys(pr).length ? `<div><b>Profile:</b> ${Object.entries(pr).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+        ${(N.injuries || []).length ? `<div><b>Injuries:</b><ul>${N.injuries.map(i => `<li>${esc(i.what || '')} ${esc(i.from || '')}${i.to ? '–' + esc(i.to) : ''}${i.missed ? ', ' + i.missed + ' missed' : ''}${i.note ? ': ' + esc(i.note) : ''}</li>`).join('')}</ul></div>` : ''}
+        ${(N.opportunity || []).length ? `<div><b>Opportunity:</b><ul>${N.opportunity.map(o => `<li>${esc(o.when || '')}${o.min ? ': ' + o.min.join(' → ') + ' min' : ''}${o.note ? ' · ' + esc(o.note) : ''}${o.again ? ` · <i>next time:</i> ${esc(o.again)}` : ''}</li>`).join('')}</ul></div>` : ''}
+        ${(N.log || []).length ? `<div><b>Log:</b><ul>${N.log.slice(-8).reverse().map(l => `<li>${esc(l.date || '')} ${esc(l.kind || '')}: ${esc(l.text || '')}</li>`).join('')}</ul></div>` : ''}
+        ${N.arc && Object.keys(N.arc).length ? `<div><b>Season arc:</b> ${Object.entries(N.arc).map(([k, v]) => esc(k) + ': ' + esc(v)).join(' · ')}</div>` : ''}
+        ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}</div>`);
+    }
+    return `<details class="src"><summary>What it was based on</summary><div class="srcg">${box.join('')}</div></details>`;
+  }
+
   function card(t){
     const r = rOf(t), s = t.since || {};
     const legacy = r.score && !r.w && !r.l ? `<span class="hist">earlier single score ${r.score}/5</span>` : '';
@@ -261,6 +299,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       <div><div class="hd"><b data-p="${esc(t.player)}">${esc(t.player)}</b><span>${esc([t.nba, t.owner === 'FA' ? 'free agent' : t.owner].filter(Boolean).join(' · '))}</span><span>${fd(t.date)} · ${esc(KIND[t.kind] || t.kind)}</span><span>written ${esc(ft(t.at))} UTC${t.rv ? ' · rules v' + esc(t.rv) : ' · rules v1'}</span></div>
         ${viewTxt(t.view)}${t.team_text ? `<p class="team">${esc(t.team_text)}</p>` : ''}<p class="txt">${esc(t.text)}</p>${lintTxt(t)}</div>
       <div class="side"><small>Did it hold up?</small>${evalTxt(t)}${games}</div>
+      ${srcTxt(t)}
       <div class="rate">
         <div class="rrow"><small class="w">Writing</small>${stars('w', r.w || 0)}${[['long','Too long'],['unclear','Unclear']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>
         <div class="rrow"><small class="l">Logic</small>${stars('l', r.l || 0)}${[['right','Called it'],['wrong','Wrong'],['empty','Says nothing']].map(([f, l]) => `<button class="flag" data-f="${f}" aria-pressed="${(r.flags || []).includes(f)}">${l}</button>`).join('')}</div>

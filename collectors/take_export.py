@@ -118,6 +118,22 @@ def sync_store():
             e["question"] = nt["question"]
         new.append({k2: v for k2, v in e.items() if v not in (None, "")})
     takestore.append_takes(new)
+    # what each new take was based on: the event's ctx (events.json is overwritten every run, so freeze it now) + team injuries
+    ev = load(os.path.join(NBA_SEASON, "events.json"), {})
+    E = {e["id"]: e for e in ev.get("events") or []}
+    have_in = takestore.load_inputs()
+    ins = []
+    for t in new:
+        e = E.get(t["id"])
+        if e and t["id"] not in have_in:
+            ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"),
+                        "ctx": e.get("ctx"), "team_injuries": ((ev.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
+    takestore.append_inputs(ins)
+    # the player's file: a new version whenever it changed
+    last = {p: v[-1]["notes"] for p, v in takestore.load_notes().items()}
+    nv = [{"player": p, "at": n.get("at") or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "notes": n}
+          for p, n in notes.items() if last.get(p) != n]
+    takestore.append_notes(nv)
     return len(new)
 
 
@@ -151,6 +167,8 @@ def main():
             owner[n] = t
     ros = load(os.path.join(RAW, "espn_rosters.json"), {})
     lint = {(x.get("id"), x.get("player")): x.get("issues") or [] for x in (load(LINT, {}).get("takes") or [])}   # [level, code, msg, axis]
+    INP, NV = takestore.load_inputs(), takestore.load_notes()
+    lim2 = lambda at: (dt.datetime.fromisoformat(at.replace("Z", "+00:00")) + dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ") if at else "9"
     takes = []
     for e in sorted(log.values(), key=lambda x: x.get("at", ""), reverse=True):
         if (e.get("date") or e.get("at", "")[:10]) < lo:
@@ -161,10 +179,14 @@ def main():
                  **({k: round(sum(r[k] for r in g) / len(g), 1) for k in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov")} if g else {}),
                  "games": [[r["date"][5:], r["opp"], int(r["min"]), int(r["pts"]), int(r["reb"]), int(r["ast"])] for r in g[-8:]]}
         c = calls.get(e.get("call") or "") or {}
+        inp = INP.get(e["id"]) or {}
+        nvs = [v for v in NV.get(e["player"], []) if v["at"] <= lim2(e.get("at"))]
         takes.append({**{k: e.get(k) for k in ("id", "player", "kind", "date", "at", "first_at", "text", "team_text", "rv", "call")},
                       "nba": (ros.get(e["player"]) or {}).get("team", ""), "owner": owner.get(e["player"], "FA"),
                       "view": e.get("view") or None, "since": since, "lint": lint.get((e.get("id"), e["player"]), []),
-                      "eval": c.get("latest"), "evals": c.get("evals") or [], "rank_then": c.get("rank_then"), "adjusted_then": c.get("adjusted_then")})
+                      "eval": c.get("latest"), "evals": c.get("evals") or [], "rank_then": c.get("rank_then"), "adjusted_then": c.get("adjusted_then"),
+                      "inputs": slim(inp) if inp else None, "notes": (nvs[-1]["notes"] if nvs else None),
+                      "notes_at": (nvs[-1]["at"] if nvs else None), "notes_versions": len(NV.get(e["player"], []))})
     # coverage: how many saved views are on the active rules
     ri = rules_info()
     cov = {"views": len(st), "archived": len((load(ARCH, {}).get("players") or {})), "by_rv": {}}
@@ -193,6 +215,15 @@ def main():
                "team_advice": load(os.path.join(ROOT, "reports", "team_advice.json"), {}),
                "runs": (load(RUNS, {}).get("runs") or [])[-120:]}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("yorum dışa aktarım:", len(log), "yorum arşivde ·", n_new, "yeni ·", len(takes), "son", DAYS, "gün")
+
+
+def slim(inp):
+    """The parts of a take's input worth showing on the dashboard (what Claude saw when it wrote)."""
+    c = inp.get("ctx") or {}
+    keep = ("team", "gp", "starts", "season", "last3", "rank", "shooting", "usage36", "last_season", "career", "seasons", "minutes",
+            "with_without", "news", "injury", "view", "facts")
+    return {"why": inp.get("why"), "line": inp.get("line"), "ctx": {k: c.get(k) for k in keep if c.get(k) not in (None, [], {})},
+            "team_injuries": [i for i in inp.get("team_injuries") or [] if i.get("status") in ("Out", "Suspension", "Day-To-Day")]}
 
 
 def sources_view(calls, st, by):
