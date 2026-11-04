@@ -5,7 +5,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
 | v7 | 213 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
-| v8 | 255 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v8 | 288 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
