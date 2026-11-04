@@ -1,0 +1,124 @@
+"""Takım başına al / bırak önerisi (yapay zekâ yok; 4 Kas, Serhat: "her oyuncunun yorumu var, onu bilerek her takıma al-sat").
+
+Kişisel katmanın ilk denemesi (docs/yorum_sistemi.md §10). Tarafsız görüşlerin (player_state.json: etiket / kademe / dönem / upside)
+üstüne kurulur; görüşleri değiştirmez. Sadece Take Tracker'da (özel) görünür; site okumaz (G12).
+
+Kural (açık ve ölçülebilir):
+  - Bir oyuncunun "gelecek hafta değeri" = kademe sırası (Top 25 = 0 … Below 150 = 6); Stash / Rental dönemine göre:
+    Stash dönüşü gelecek haftadan sonraysa o hafta Below 150 sayılır; Rental dönemi gelecek hafta bitmeden sona eriyorsa bir kademe aşağı.
+  - Bırakılabilecekler: kadrodaki en zayıf gelecek-hafta değerleri (Stash'te yüksek kademe hariç: o tutulur).
+  - Alınabilecekler: boştakiler (lig kadrosunda olmayan, görüşü olan), gelecek-hafta değeri bırakılandan en az 1 kademe iyi;
+    Radar sadece upside'ı bırakılandan 2+ kademe iyiyse ("spekülatif").
+  - Takım başına en çok 3 öneri, en büyük kazanç önce; bir boştaki birden çok takıma önerilebilir (herkesin gördüğü havuz).
+Çıktı: reports/team_advice.json (panel) + data/nba/<sezon>/team_advice/YYYY-MM.jsonl (önerilerin geçmişi; sonradan ölçülür, Y14)."""
+import datetime as dt, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+sys.path.insert(0, os.path.join(ROOT, "collectors"))
+from seasons import NBA_SEASON, LEAGUE  # noqa: E402
+from events import window_date  # noqa: E402
+
+ORDER = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
+OUT = os.path.join(ROOT, "reports", "team_advice.json")
+LOG = os.path.join(NBA_SEASON, "team_advice")
+MAX_PER_TEAM = 3
+
+
+def load(p, d):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def week_value(v, today):
+    """Tier index for next fantasy week (lower = better) and a short reason."""
+    if not v:
+        return 6, "no view"
+    t = v.get("tier")
+    i = ORDER.index(t) if t in ORDER else 6
+    tag, w = v.get("tag"), v.get("window") or ""
+    nm = today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
+    d = window_date(w, today)
+    if tag == "Stash":
+        if d and d > nm + dt.timedelta(days=3):
+            return 6, f"out until {d:%b %d}"
+        return i, "back for next week" if d else "return unclear"
+    if tag == "Rental" and d and d < nm + dt.timedelta(days=4):
+        return min(6, i + 1), f"role ends ~{d:%b %d}"
+    if tag is None and t is None:
+        return 6, "no tier"
+    return i, ""
+
+
+def main():
+    st = load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
+    lg = load(os.path.join(LEAGUE, "rosters.json"), {})
+    teams = lg.get("teams") or {}
+    il = lg.get("il") or {}
+    owned = {n for pl in teams.values() for n in pl} | {n for pl in il.values() for n in pl}
+    today = dt.date.today()
+    fa = []
+    for n, v in st.items():
+        if n in owned:
+            continue
+        wv, why = week_value(v, today)
+        up = ORDER.index(v["upside"]) if v.get("upside") in ORDER else None
+        fa.append({"player": n, "wv": wv, "why": why, "tag": v.get("tag"), "tier": v.get("tier"), "window": v.get("window"), "upside": v.get("upside"), "up": up})
+    out = {}
+    for team, pl in teams.items():
+        roster = []
+        for n in pl:
+            v = st.get(n)
+            wv, why = week_value(v, today)
+            keep = (v or {}).get("tag") == "Stash" and (ORDER.index(v["tier"]) if v.get("tier") in ORDER else 6) <= 3   # injured good player: hold
+            roster.append({"player": n, "wv": wv, "why": why, "tag": (v or {}).get("tag"), "tier": (v or {}).get("tier"), "window": (v or {}).get("window"), "keep": keep})
+        drops = sorted([r for r in roster if not r["keep"]], key=lambda r: -r["wv"])[:4]
+        sug, used = [], set()
+        for d in drops:
+            best = None
+            for f in fa:
+                if f["player"] in used:
+                    continue
+                gain = d["wv"] - f["wv"]
+                spec = f["tag"] == "Radar" and f["up"] is not None and d["wv"] - f["up"] >= 2
+                if gain >= 1 or spec:
+                    score = gain if gain >= 1 else .5
+                    if not best or score > best[0]:
+                        best = (score, f, spec and gain < 1)
+            if best:
+                used.add(best[1]["player"])
+                sug.append({"add": best[1], "drop": d, "gain": best[0], "speculative": best[2]})
+        sug.sort(key=lambda s: -s["gain"])
+        out[team] = {"roster": sorted(roster, key=lambda r: r["wv"]), "suggestions": sug[:MAX_PER_TEAM]}
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump({"updated": now, "date": today.isoformat(), "my_team": lg.get("my_team"), "teams": out}, open(OUT, "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
+    # history: one line per (team, add, drop) per day, for evaluation later
+    os.makedirs(LOG, exist_ok=True)
+    f = os.path.join(LOG, today.strftime("%Y-%m") + ".jsonl")
+    seen = set()
+    if os.path.exists(f):
+        for l in open(f, encoding="utf-8"):
+            try:
+                x = json.loads(l)
+                seen.add((x["date"], x["team"], x["add"], x["drop"]))
+            except Exception:
+                pass
+    with open(f, "a", encoding="utf-8") as fh:
+        for team, o in out.items():
+            for s in o["suggestions"]:
+                k = (today.isoformat(), team, s["add"]["player"], s["drop"]["player"])
+                if k not in seen:
+                    fh.write(json.dumps({"date": k[0], "team": team, "add": k[2], "drop": k[3], "add_tier": s["add"]["tier"], "drop_tier": s["drop"]["tier"],
+                                         "gain": s["gain"], "speculative": s["speculative"]}, ensure_ascii=False) + "\n")
+    print("takım önerileri:", sum(len(o["suggestions"]) for o in out.values()), "öneri,", len(out), "takım")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as ex:
+        print("takım önerileri atlandı:", ex)

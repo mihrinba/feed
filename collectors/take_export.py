@@ -190,6 +190,7 @@ def main():
                "suggestions": (ev.get("suggestions") or []) + [dict(x, source=x.get("source") or "claude") for x in llm],
                "lab": load(LAB_RES, {}).get("runs") or [],
                "sources": sources_view(calls, st, by),
+               "team_advice": load(os.path.join(ROOT, "reports", "team_advice.json"), {}),
                "runs": (load(RUNS, {}).get("runs") or [])[-120:]}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("yorum dışa aktarım:", len(log), "yorum arşivde ·", n_new, "yeni ·", len(takes), "son", DAYS, "gün")
 

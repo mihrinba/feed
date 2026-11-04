@@ -50,6 +50,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python collectors/check_takes.py --all --store --report --json reports/lint.json
+      - name: Takım başına al / bırak önerisi (görüşlerden; sadece panel, site okumaz)
+        continue-on-error: true
+        run: python collectors/team_advice.py
       - name: Yorum arşivi + değerlendirme + panel verisi (takes/, evals/, take_summary.json; yapay zekâ yok)
         continue-on-error: true
         timeout-minutes: 4
