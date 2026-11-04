@@ -4873,37 +4873,69 @@ html body .tgb b.tup,html body .lgt.pl2 td.pn .tgb b.tup{display:inline !importa
 @media (min-width:1080px){ html body #out .lgt.pl2 col.c-pn{width:280px !important} html body #out .lgt.pl2 col.c-gp{width:40px !important} html body #out .lgt.pl2 col.c-dp{width:58px !important} }
 @media (min-width:1280px){ html body #out .lgt.pl2 col.c-pn{width:330px !important} }
 html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor:help} html body small.gpo{display:block !important;font:600 10px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* K94 C (Serhat 4 Nov: "#54 PER GAME RANK" looked bolted on): the rank sits on the name's line, same size and baseline, right-aligned; "per game" one small line under it */
-@media (min-width:900px){
-  html body .pcd.pc1 .n1nl .n1rkw{position:relative;display:inline-block !important;margin-left:auto;margin-right:52px;font:600 32px/1 Oswald,sans-serif !important;text-align:right}
-  html body .pcd.pc1 .n1nl .n1rkw small{position:absolute;right:0;top:100%;margin-top:7px;font:700 10px/1 Inter,sans-serif !important;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 }
-/* F58 A (Serhat 4 Nov, PC only; phones / iPad portrait unchanged): left column = team band, MATCHUPS (weeks as a short vertical list with its own
-   title, so it does not read as part of the roster), category rank, waiver (last 5, "Show all" scrolls inside); right column = the whole roster,
-   Season | Today at its right edge; the roster scrolls inside its card if the window is short */
+/* F58 A (Serhat 4 Nov, PC only; phones / iPad portrait unchanged): left column = team band, MATCHUPS (its own titled card; the weeks one
+   grouped list: last two finished + live + next, "All weeks" opens the rest), category rank, waiver (last 5, "Show all" opens the list);
+   right column = the whole roster, Season | Today at its right edge. Nothing is squeezed to fit the window: the page / popup scrolls (4 Nov). */
 @media (min-width:1080px){
-  html body #tpage .tpg{grid-template-areas:"bk bk" "hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto auto minmax(230px,1fr) !important}
-  html body #out .tpg{grid-template-areas:"hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto minmax(230px,1fr) !important}
-  html body .tpg > .tpwk{display:block !important;padding:12px 14px 10px !important} html body #tpage .tpg > .tpwk{padding-right:14px !important}
-  html body .tpg > .tpwk .tpkh{margin:0 0 8px !important;padding:0 !important}
-  html body .tpg > .tpwk .tn1w{display:grid !important;grid-auto-flow:row !important;grid-template-columns:1fr !important;grid-auto-columns:auto !important;gap:6px !important;
-    max-height:140px;overflow-y:auto !important;overflow-x:hidden !important;scroll-snap-type:y proximity;margin:0 !important;padding:0 2px 0 0 !important;scrollbar-width:thin}
-  html body .tpg > .tpwk .tn1w > .tn1c{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"w o s";align-items:center;column-gap:10px;
-    min-height:40px;padding:6px 12px !important;scroll-snap-align:start;max-width:none !important;width:auto !important}
+  html body #tpage .tpg{grid-template-areas:"bk bk" "hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto auto 1fr !important}
+  html body #out .tpg{grid-template-areas:"hd ro" "wk ro" "ca ro" "wv ro" !important;grid-template-rows:auto auto auto 1fr !important}
+  html body .tpg > .tph1{padding-bottom:0 !important;border-bottom:0 !important;overflow:hidden} html body .tpg > .tph1 .tn1h{border-radius:inherit !important;margin:0 !important}
+  html body .tpg > .tpwk{display:block !important;padding:14px 14px 12px !important} html body #tpage .tpg > .tpwk{padding-right:14px !important}
+  html body .tpg > .tpwk .tpkh{margin:0 0 10px !important;padding:0 !important}
+  html body .tpg > .tpwk .tpkh b{font:800 11.5px Inter,sans-serif !important;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+  html body .tpg > .tpwk .tn1w{display:block !important;max-height:none !important;overflow:visible !important;margin:0 !important;padding:0 !important;border-radius:14px;background:var(--soft);
+    box-shadow:inset 0 0 0 1px var(--line)}
+  html body .tpg > .tpwk .tn1w > .tn1c{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"w o s";align-items:center;column-gap:10px;width:100% !important;max-width:none !important;
+    min-height:42px;margin:0 !important;padding:8px 14px !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;border-top:1px solid var(--line) !important}
+  html body .tpg > .tpwk .tn1w > .tn1c:first-child{border-top:0 !important}
+  html body .tpg > .tpwk .tn1w > .tn1c.lv{box-shadow:inset 3px 0 0 var(--live) !important;background:color-mix(in srgb,var(--live) 9%,transparent) !important}
   html body .tpg > .tpwk .tn1w > .tn1c > small{grid-area:w;margin:0 !important;white-space:nowrap} html body .tpg > .tpwk .tn1w > .tn1c > span{grid-area:o;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
   html body .tpg > .tpwk .tn1w > .tn1c > b{grid-area:s;margin:0 !important;font-size:17px !important;white-space:nowrap;text-align:right}
   html body .tpg > .tpwk .tn1w > .tn1c.nx > b{font-size:13px !important}
-  html body .tpg > .tn1s .tn1mv.lim .tn1m:nth-child(n+6):nth-child(-n+10){display:none !important}
-  html body .tpg > .tn1s{min-height:0 !important;overflow:hidden !important;grid-template-rows:auto minmax(0,1fr) !important;align-self:stretch !important}
-  html body .tpg > .tn1s > .tn1mv{max-height:none !important;min-height:0 !important;overflow-y:auto !important;align-self:stretch !important}
-  html body .tpg > .tpwk .tpkh b{font:800 11.5px Inter,sans-serif !important;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
-  html body .tpg > .tprs{display:flex !important;flex-direction:column;min-height:0;overflow:hidden}
-  html body .tpg > .tprs > table{display:block;overflow-y:auto;min-height:0;flex:1 1 auto} html body .tpg > .tprs > table > thead,html body .tpg > .tprs > table > tbody{display:table;width:100%;table-layout:fixed}
+  html body .tpg > .tpwk:not(.all) .tn1w > .tn1c.old,html body .tpg > .tpwk:not(.all) .tn1w > .tn1c.fut{display:none !important}
+  html body .tpg > .tpwk .tpwa{display:block;margin:8px 0 0 auto;border:0;background:none;color:var(--acc);font:700 12px Inter,sans-serif;cursor:pointer;padding:2px 0}
+  html body #tpage > .tpg{height:auto !important;flex:0 0 auto !important;max-height:none !important;align-self:flex-start !important;overflow:visible !important}
+  html body .tpg > .tps.tn1s{overflow:visible !important;align-self:start !important;min-height:auto !important}
+  html body .tpg > .tps.tn1s .tn1mv{flex:none !important;overflow:visible !important;max-height:none !important}
+  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+6){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
   html body .tpg > .tprs .tpkh .tpsw{margin-left:auto !important}
+  html body .tpg > .tprs > table > thead th{padding-top:10px !important;padding-bottom:10px !important}
+  html body .tpg > .tprs > .tpkh{padding-bottom:12px !important}
 }
-@media (min-width:1080px) and (max-height:860px){   /* F58 A on short windows (1280×720): the left column fits — shorter category rails, 2½ weeks in view */
-  html body .tpg > .tpcc .tpsl i{min-height:64px !important} html body .tpg > .tpwk .tn1w{max-height:116px !important} html body .tpg > .tpwk{padding-top:10px !important;padding-bottom:8px !important}
+html body #out > .wslot.gws > .wbx{background:var(--card) !important;box-shadow:var(--shadow) !important;padding:8px 10px !important}   /* Serhat 4 Nov: the NBA week strip lost its card colour on PC */
+/* Serhat 4 Nov (wide monitor, ~2000 px): NBA standings grow a little with the screen — type and row height, the columns barely */
+@media (min-width:1500px){
+  html body .nbt td{font-size:clamp(14px,.95vw,19px) !important;height:clamp(36px,2.35vw,46px) !important}
+  html body .nbt td.tn b,html body .nbt td.tn span{font-size:clamp(13.5px,.88vw,17px) !important}
+  html body .nbt th{font-size:clamp(9px,.55vw,11px) !important;padding-top:8px !important;padding-bottom:8px !important} html body .nbt .r{font-size:clamp(11px,.7vw,13px) !important}
+  html body .nbs2 .nbh{font-size:clamp(12px,.75vw,15px)}
 }
+/* K94 (Serhat 4 Nov, second try): like the phone — rank in its own box on the left, name and team · position right of it, a big photo on the
+   right standing on the band's bottom edge; the band keeps its height (K74 A) */
+.n1rkb{display:none}
+@media (min-width:900px){
+  html body #help .pcd.pc1 .n1band{position:relative;align-items:center !important;padding:14px 76px 14px 22px !important;overflow:hidden}
+  html body #help .pcd.pc1 .n1band .n1rkb{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;order:-2;min-width:76px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.24);color:#fff}
+  html body #help .pcd.pc1 .n1band .n1rkb b{font:600 32px/1 Oswald,sans-serif} html body #help .pcd.pc1 .n1band .n1rkb small{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:5px}
+  html body #help .pcd.pc1 .n1band .n1nl .n1rkw{display:none !important}
+  html body #help .pcd.pc1 .n1band .pph{order:3;position:absolute !important;inset:auto 64px 0 auto !important;width:150px !important;height:calc(100% - 4px) !important;margin:0 !important;border-radius:0 !important;
+    background:none !important;box-shadow:none !important;overflow:visible}
+  html body #help .pcd.pc1 .n1band .pph img{width:100% !important;height:100% !important;object-fit:contain;object-position:50% 100%;position:static !important}
+  html body #help .pcd.pc1 .n1band .pph svg{position:absolute;right:0;bottom:0;width:100%;height:100%;opacity:.35}
+  html body #help .pcd.pc1 .n1band .pch{padding-right:170px !important}
+}
+/* F19 draft chart */
+.dchw{margin:10px 0 4px;padding:10px 10px 8px;border-radius:14px;background:var(--soft)} .dchh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.dchh b{font:800 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)} .dchh span{font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.dch{display:block;width:100%;height:auto;font-family:Inter,sans-serif} .dch .dg{stroke:var(--line)} .dch .dax{font-size:9px;fill:var(--muted);text-anchor:end}
+.dch .dpv{font:700 11px Oswald,sans-serif;fill:var(--ink);text-anchor:middle} .dch .dpw{font:700 10px Inter,sans-serif;fill:var(--muted);text-anchor:middle}
+.dch .dno{fill:none;stroke:var(--line);stroke-dasharray:3 3} .dch .dnt{font-size:8.5px;fill:var(--muted);text-anchor:middle}
+.dch .dyr{font-size:10px;fill:var(--muted);text-anchor:middle} .dch .dtm{font:700 10px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.dch .drl{fill:none;stroke:var(--g);stroke-width:2.5} .dch .ddot{fill:var(--g);stroke:var(--g);stroke-width:2} .dch .dhol{fill:var(--soft);stroke:var(--g);stroke-width:2} .dch .dnow{fill:var(--soft);stroke:var(--acc);stroke-width:2.5}
+.dch .drk{font:700 10.5px Inter,sans-serif;fill:var(--g);text-anchor:middle} .dch .drn{font:700 10.5px Inter,sans-serif;fill:var(--acc);text-anchor:middle} .dch .d0{font:700 10px Inter,sans-serif;fill:var(--m);text-anchor:middle}
+.dchl{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 10.5px Inter,sans-serif;color:var(--muted);margin-top:2px} .dchl i{display:inline-block;width:10px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.dchl i.b{background:var(--ink)} .dchl i.w{border:1.5px dashed var(--muted)} .dchl i.r{height:3px;background:var(--g);vertical-align:2px} .dchl i.h{width:8px;border-radius:50%;border:2px solid var(--g)}
 </style>
 </head>
 <body>
@@ -5972,7 +6004,40 @@ function pcard(name){
   if (open) ST_.push({...open, to: null});
   const sd = d => dfmt(d), rng = (a, b) => { if (!a) return b ? `draft – ${sd(b)}` : 'since the draft'; if (!b) return `since ${sd(a)}`; const [x, y] = [sd(a), sd(b)]; return x.split(' ')[1] === y.split(' ')[1] ? `${x.split(' ')[0]}–${y}` : `${x} – ${y}`; };
   const OLD = DH.filter(h => h[0] !== SZ).map(h => `${h[0].slice(0, 4)} draft · ${esc(SN(h[1]))} ${h[2] != null ? '$' + h[2] : ''}`);
-  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season${OLD.length ? '' : ' · never drafted'}</div>`}${OLD.length || (ST_.length && !dNow) ? `<div class="pq">${[...(ST_.length && !dNow ? [SZ.slice(0, 4) + ' undrafted'] : []), ...OLD].join(' · ')}</div>` : ''}</div>`;
+  // F19 (Serhat 4 Nov): draft history as one chart — bars = the draft price that season (owner's colour), dashed bar "W $3" = not drafted but picked up
+  // on waivers (this season), dashed box = nobody drafted him; green line = his per-game rank that season (#1 on top). No games → no dot, the line
+  // breaks, "0 g"; under 25 games → hollow dot + games (shaky rank); this season → orange ring "now". Ownership above still lists this season's stretches.
+  const DCH = (() => { const S = [...new Set([...DH.map(h => h[0]), SZ])].filter(Boolean).sort().slice(-4); if (S.length < 2) return '';
+    const CRk = (D.crank || {})[nm(name)] || {}, CAR = (D.career || {})[nm(name)] || [];
+    const col = S.map(z => { const y = String(+z.slice(0, 4) + 1), d = DH.find(h => h[0] === z), cur = z === SZ;
+      const w = cur && !d ? ST_.find(x => x.k === 'waiver') : null;
+      const rk = cur ? (R ? ri + 1 : null) : (CRk[y] || [])[0] || null, g = cur ? (R ? R.t.gp : 0) : ((CAR.find(r => String(r[0]) === y) || [])[1] || 0);
+      return {z, d, w, rk, g, cur}; });
+    // two zones so labels never meet: the rank line on top (#1 at the top edge, 250+ at the zone's bottom), the price bars below it
+    const Wd = 340, H = 184, L = 26, B = 34, T = 16, RZ = 44, BT = T + RZ + 18, cw = (Wd - L - 6) / col.length, mx = Math.max(30, ...col.map(c => c.d && c.d[2] || 0));
+    const yp = v => H - B - (v / mx) * (H - B - BT), yr = r => T + Math.min(r, 250) / 250 * RZ;
+    let o = `<svg class="dch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Draft price and season rank">`;
+    [0, Math.round(mx / 2), mx].forEach(v => { o += `<line x1="${L}" x2="${Wd - 2}" y1="${yp(v)}" y2="${yp(v)}" class="dg"/><text x="${L - 5}" y="${yp(v) + 3}" class="dax">$${v}</text>`; });
+    const pts = [];
+    col.forEach((c, i) => { const cx = L + cw * i + cw / 2, bw = Math.min(42, cw * .5);
+      let top = H - B;
+      if (c.d && c.d[2] != null) { top = yp(c.d[2]); o += `<rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="${H - B - top}" rx="5" fill="${TCOL(c.d[1])}"/><text x="${cx}" y="${top - 5}" class="dpv">$${c.d[2]}</text>`; }
+      else if (c.w) { top = yp(Math.max(2, c.w.price || 0)); o += `<rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="${H - B - top}" rx="4" fill="none" stroke="${TCOL(c.w.team)}" stroke-width="2" stroke-dasharray="3 2"/><text x="${cx}" y="${top - 5}" class="dpw">W $${c.w.price || 0}</text>`; }
+      else { top = H - B - 26; o += `<rect x="${cx - bw / 2}" y="${top}" width="${bw}" height="26" rx="4" class="dno"/><text x="${cx}" y="${H - B - 9}" class="dnt">none</text>`; }
+      const tm = c.d ? c.d[1] : c.w ? c.w.team : '';
+      o += `<text x="${cx}" y="${H - B + 13}" class="dyr">${c.z.slice(2)}</text><text x="${cx}" y="${H - B + 26}" class="dtm">${tm ? esc(((D.abbr || {})[tm] || SN(tm)).slice(0, 3).toUpperCase()) : '—'}</text>`;
+      pts.push({cx, c, top}); });
+    let seg = [];
+    const segs = [];
+    pts.forEach(p => { if (!p.c.rk || !p.c.g) { if (seg.length) segs.push(seg); seg = []; } else seg.push(p); }); if (seg.length) segs.push(seg);
+    segs.forEach(sg => { if (sg.length > 1) o += `<polyline class="drl" points="${sg.map(p => `${p.cx},${yr(p.c.rk)}`).join(' ')}"/>`; });
+    pts.forEach(p => { const c = p.c;
+      if (!c.rk || !c.g) { o += `<text x="${p.cx}" y="${T + RZ / 2}" class="d0">0 g</text>`; return; }
+      const y = yr(c.rk), hol = c.cur || c.g < 25, below = y < T + 10;   // near the top edge: label under the dot
+      o += `<circle cx="${p.cx}" cy="${y}" r="4.5" class="${c.cur ? 'dnow' : hol ? 'dhol' : 'ddot'}"/><text x="${p.cx}" y="${below ? y + 16 : y - 8}" class="${c.cur ? 'drn' : 'drk'}">#${c.rk}${c.cur ? ' now' : c.g < 25 ? ' · ' + c.g + 'g' : ''}</text>`; });
+    return `<div class="dchw"><div class="dchh"><b>Draft $ · season rank</b><span>last ${S.length} seasons</span></div>${o}</svg><div class="dchl"><i class="b"></i>draft $ <i class="w"></i>waiver <i class="r"></i>per-game rank <i class="h"></i>&lt; 25 games</div></div>`; })();
+  if (DCH) OLD.length = 0;   // the chart shows the older drafts
+  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season${OLD.length ? '' : ' · never drafted'}</div>`}${OLD.length || (ST_.length && !dNow) ? `<div class="pq">${[...(ST_.length && !dNow ? [SZ.slice(0, 4) + ' undrafted'] : []), ...OLD].join(' · ')}</div>` : ''}${DCH}</div>`;
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const ro = RO(name);
   const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
@@ -6049,7 +6114,7 @@ function pcard(name){
   const NC2 = NBAC[nba] || ['#5b6472', '#9aa1ad'];
   // Serhat 2 Nov: the coloured band from the earlier card is back on top (NBA team colour, name, team · position, tags, photo); the rest is N1'
   const ph = `<div class="pph${seen ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</div>`;
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj ? `<i class="pinj">${esc(INJW[inj] || inj)}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP') : ''}${nba && nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -6289,8 +6354,8 @@ function teamPage(team, inline){
   const FREC = (c => `${c.W}-${c.L}${c.T ? '-' + c.T : ''}`)(FW.reduce((c, f) => (c[f.k]++, c), {W: 0, L: 0, T: 0}));
   // F14 (Serhat chose A): matchups as a thin strip under the band (past weeks W/L, the live one outlined, next week dashed)
   // F28 (Serhat chose 3, 2 Nov): one card per week — played weeks with score, W / L and the opponent, the live week outlined, next week dashed; tap = that matchup
-  const WCARDS0 = [...FW.map(f => { const x = W.find(y => y.week === f.wk), op = x ? oppIn(x, team) : '', [a1, b1] = f.sc.split('-').map(Number);
-      return `<button class="tn1c${f.live ? ' lv' : ''}" data-gomu="${f.wk}|${esc(team)}"><small>Week ${f.wk}${f.live ? ' · live' : ''}</small><b class="${f.live ? (a1 > b1 ? 'up' : a1 < b1 ? 'dn' : '') : ''}">${a1}–${b1}${f.live ? '' : `<i class="tn1r ${f.k}">${f.k}</i>`}</b><span>vs ${esc(SN(op || ''))}</span></button>`; }),
+  const WCARDS0 = [...FW.map((f, fi) => { const x = W.find(y => y.week === f.wk), op = x ? oppIn(x, team) : '', [a1, b1] = f.sc.split('-').map(Number);
+      return `<button class="tn1c${f.live ? ' lv' : ''}${!f.live && fi < FW.length - 2 - (FW.some(z => z.live) ? 1 : 0) ? ' old' : ''}" data-gomu="${f.wk}|${esc(team)}"><small>Week ${f.wk}${f.live ? ' · live' : ''}</small><b class="${f.live ? (a1 > b1 ? 'up' : a1 < b1 ? 'dn' : '') : ''}">${a1}–${b1}${f.live ? '' : `<i class="tn1r ${f.k}">${f.k}</i>`}</b><span>vs ${esc(SN(op || ''))}</span></button>`; }),
     ((NWk => NWk && !FW.some(f => f.wk === NWk.week) && W.includes(NWk) ? `<button class="tn1c lv" data-gomu="${NWk.week}|${esc(team)}"><small>Week ${NWk.week} · now</small><b>0–0</b><span>vs ${esc(SN(oppIn(NWk, team) || ''))}</span></button>` : '')(NOWW())),   // this week before its first game (Serhat 2 Nov: "this week is missing")
     (NXO ? `<button class="tn1c nx" data-gomu="${NXW.week}|${esc(team)}"><small>Week ${NXW.week}</small><b>${esc(SN(NXO))}</b><span>${NXW.start ? fd(NXW.start) : 'next'} ›</span></button>` : ''),
     ...(UP || []).slice(1).map(u => { const pr = (u.matchups || []).find(p => p.includes(team)), o = pr ? pr.find(x => x !== team) : ''; return o ? `<button class="tn1c nx fut" data-gomu="${u.week}|${esc(team)}"><small>Week ${u.week}</small><b>${esc(SN(o))}</b><span>${u.start ? fd(u.start) : ''} ›</span></button>` : ''; })].filter(Boolean);   // iPad 2 Nov: the whole season, the rest scrolls
@@ -6298,7 +6363,7 @@ function teamPage(team, inline){
   const WKS = FORM ? `<div class="tpstrip"><small>Matchups</small>${FORM}${NXO ? `<button class="fs nx" data-gomu="${NXW.week}|${esc(team)}" title="Week ${NXW.week} vs ${esc(SN(NXO))}" aria-label="Week ${NXW.week} next">${NXW.week}</button>` : ''}</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
-      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpwk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
+      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpwk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div>${/ (old|fut)"/.test(WCARDS) ? `<button class="tpwa" data-tpwa>All ${WCARDS0.length} weeks ▾</button>` : ''}</div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
@@ -7081,6 +7146,7 @@ function fitBoard(){ const ns = [...document.querySelectorAll('.hero .tn')].filt
   ns.forEach(x => x.style.removeProperty('font-size'));   // start from the CSS size again (it differs per device)
   let fs = parseFloat(getComputedStyle(ns[0]).fontSize);
   while (ov() && fs > 11) { fs -= .5; ns.forEach(x => x.style.setProperty('font-size', fs + 'px', 'important')); } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpwa]'); if (!b) return; e.stopPropagation(); const c = b.closest('.tpwk'), on = c.classList.toggle('all'); if (!b.dataset.l) b.dataset.l = b.textContent; b.textContent = on ? 'Fewer weeks ▴' : b.dataset.l; });   // F58 A
 // team page week boxes → that week's matchup; delegated, so it works in the team popup too (opened after bind)
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gomu]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [wk, t] = b.dataset.gomu.split('|'), x = W.find(y => y.week === +wk), pr = x ? pairsOf(rowsOf(x), sel.value).find(p => p.includes(t)) : null;
@@ -7244,13 +7310,12 @@ function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs
   if (c) el.scrollLeft = c.x;
   if (c && c.id === id) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return;
     const inView = a.left >= b.left - 1 && a.right <= b.right + 1, first = !c;
-    if (!inView || first) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }
+    if (!inView || first) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first || WIDE.matches) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }   // Serhat 4 Nov, PC: the arrow's pick off screen must come into view (a smooth scroll was undone by the next repaint)
     SCRK[k] = {id, x: el.scrollLeft}; }
   if (!el._sk) { el._sk = 1; el.addEventListener('scroll', () => { const o = el.querySelector('.wch.on, .gsd.on'); SCRK[k] = {id: o ? (o.dataset.wk || o.dataset.gday || o.textContent) : '', x: el.scrollLeft}; }, {passive: true}); } }); }
 let WBX = null;
 function tnScroll(){
   if (!WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const e = c.nextElementSibling || c; r.scrollLeft = Math.max(0, r.scrollLeft + e.getBoundingClientRect().right - r.getBoundingClientRect().right + 16); }));   // K87: phones — live + next at the right edge, the rest a swipe away
-  if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tpwk .tn1w').forEach(r => { if (r._wv) return; r._wv = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const p = c.previousElementSibling; r.scrollTop = Math.max(0, (p || c).offsetTop - r.offsetTop); }));   // F58 A: the week list opens with the last finished + live week on top
   if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const cs = [...r.children], i = cs.indexOf(c), n = +getComputedStyle(r).getPropertyValue('--wcn') || 4; const st = cs[Math.max(0, i - n + 2)]; if (st) r.scrollLeft = st.offsetLeft - r.firstElementChild.offsetLeft; }));   // the current week second from the right
 }
 function navHost(){
