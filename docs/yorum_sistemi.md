@@ -69,11 +69,11 @@ Haberler de bu kapsam için toplanır ve sezon boyu saklanır (`news_log/`). Her
 | 2 | **İzleme maddesi karara bağlandı** (`watch`, must): dosyadaki `watch_rules` hit / miss / expired | "dakikası 34'e dönerse…: döndü (35)" | zorunlu; beklediğimiz oldu mu |
 | 3 | **Dönemi bitti** (`:due`, must): Rental tarihi geçti ya da eksik döndü, Stash oyuncusu döndü, Stream haftası bitti | "until Poeltl returns" → Poeltl oynadı | zorunlu |
 | 3b | **Dış kaynak ayrıştı** (`:due`, must): son 4 günün Dan / BBM / Yahoo görüşü bizim görüşümüzden yeniyse ve ya hiç görüşümüz yoksa ya da 2+ tier uzaksa | Monk, Strus (görüşümüz yok); Ware (BBM Top 50, biz Top 150) | zorunlu; neden'de kaynağın tier'ı ve yönü yazmaz (kör kalsın, karşılaştırma adil olsun); görüş yazılınca bizimki yeni olur, tekrar tetiklenmez |
-| 4 | **Kayda değer maç**: dakika ±5, ortalamanın çok üstü / altı gece | | görüş değişirse |
+| 4 | **Maç sonrası notu, herkese** (4 Kas, Serhat): maçta 10+ dk oynayan herkes (takip edilenler her zaman; birkaç çöp dakika elenir). Kademe 1 (must) = görüşe dokunan / olağandışı gece (dakika ±5, ilk 5, dönüş, çok iyi / kötü gece; sebebi ayır: rol mü isabet mi, blowout, tek seferlik); 2 = ilk 100 dışı 20+ dk (rol gerçek mi, alınır mı); 3 = ilk 100 normal gece (1 cümle, görüş aynı mı). Takım 3+ asını dinlendirdiyse (REST / koç kararı) dakika artışı rol sayılmaz, kademe 2'ye iner | Jarace Walker 45 dk, IND dinlendirdi → kademe 2 | 2 Kas gecesi: 255 not (158 / 51 / 46); 40+ olayda görev paralel alt ajan kullanır (`tools/event_chunks.py`) |
 | 5 | **Kural sürümü değişti** (`:vN`) | | pilot önce |
 | 6 | **Tazeleme**: görüş 7 günden eski (arada bir, hiçbir şey olmasa da) | | görüş + dosya; yorum isteğe bağlı |
 
-Bütçe (`budget.json`): çalıştırma başına en çok `max_games` maç olayı ve `max_reviews` tazeleme; must olaylar sınırsız ve önce.
+Bütçe (`budget.json`): çalıştırma başına en çok `max_games` maç olayı (4 Kas: 300; gecenin seçimi sonra biten maçlarla büyür) ve `max_reviews` tazeleme; must olaylar sınırsız ve önce.
 Toplu işler (başlangıç, kural yenilemesi) zamanlanmış görevle değil, bu sohbetten paralel ajanlarla yapılır: `events.py --refresh` →
 `lab/<ad>/in_*.json` → ajanlar → `tools/batch_merge.py`.
 
