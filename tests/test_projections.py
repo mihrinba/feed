@@ -6,7 +6,7 @@ import projections as pj  # noqa: E402
 def test_b2b_second_night_missed():
     rows = [{"date": d} for d in ("2026-10-21", "2026-10-23", "2026-10-25")]
     team = {"2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25"}
-    assert pj.facts_b2b(rows, team) == (3, 3)
+    assert pj.facts_b2b(rows, team) == (2, 2)   # 21→22 and 23→24; 22 and 24 he did not play, so no pair starts there
 
 
 def test_rates_per_minute():
