@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "collectors"))
 from seasons import NBA_SEASON, BOX  # noqa: E402
 from events import ranks, adjusted, load, window_date  # noqa: E402
-import takestore  # noqa: E402
+import takestore
+import tiers  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "take_summary.json")   # small: version / tag / source summaries + suggestions (history lives in evals/)
 CAR = os.path.join(os.path.dirname(NBA_SEASON), "career.json")
@@ -36,11 +37,13 @@ MIN_GP, FINAL_GP = 4, 10
 
 
 def rng(tier, rv):
+    if (rv or 0) >= 9:                         # v9 (4 Kas): Top 10 / 25 / 50 / 80 / 120 / 160 / 160+
+        return tiers.bounds(tier, 9)
     return (TIER if (rv or 0) >= 2 else TIER_V1).get(tier)
 
 
-def band(r):
-    return ORDER[min(6, (r - 1) // 25)]
+def band(r, rv=8):
+    return tiers.band(r) if (rv or 0) >= 9 else ORDER[min(6, (r - 1) // 25)]
 
 
 def dist(rank, r):
@@ -72,11 +75,12 @@ def calls_from_log(log):
     calls = {}
     for t in sorted(log.values(), key=lambda x: x.get("first_at") or x.get("at") or ""):
         v = t.get("view") or {}
-        if not v.get("tag") and not v.get("tier"):
+        if not v.get("tag") and not v.get("tier") and not v.get("role"):
             continue
         rv = v.get("rv") or t.get("rv") or 0
         cid = f"{t['player']}|{v['at']}" if v.get("at") else f"{t['player']}|{v.get('tag')}|{v.get('tier')}|{v.get('window')}|{rv}"
-        c = calls.setdefault(cid, {"id": cid, "source": "claude", "player": t["player"], "tag": v.get("tag"), "tier": v.get("tier"), "window": v.get("window"),
+        c = calls.setdefault(cid, {"id": cid, "source": "claude", "player": t["player"], "tag": v.get("tag") or tiers.legacy_tag(v), "tier": v.get("tier"), "window": v.get("window"),
+                                   "ros": v.get("ros"), "role": v.get("role"), "upside_p": v.get("upside_p"),
                                    "upside": v.get("upside"), "rank_now": v.get("rank_now"), "rv": rv,
                                    "at": t.get("first_at") or t.get("at"), "takes": []})
         c["takes"].append(t["id"])
@@ -175,16 +179,17 @@ def main():
                 closed = end < through
                 e["status"] = "final" if gp >= FINAL_GP or closed else "provisional"
                 e["rank"] = q["rank"]
-                e["tier_actual"] = band(q["rank"])
-                if c.get("upside") and c["upside"] in TIER:
-                    e["upside_reached"] = q["rank"] <= TIER[c["upside"]][1]
+                e["tier_actual"] = band(q["rank"], c["rv"])
+                ub = rng(c.get("upside"), c["rv"]) if c.get("upside") else None
+                if ub:
+                    e["upside_reached"] = q["rank"] <= ub[1]
                 if rr:
                     dc = dist(q["rank"], rr)
                     e.update(dist=dc, grade=grade(dc))
                     for k, base in (("naive", c["rank_then"]), ("adjusted", c["adjusted_then"])):
                         if base:
-                            bt = band(base)
-                            db = dist(q["rank"], TIER[bt])
+                            bt = band(base, c["rv"])
+                            db = dist(q["rank"], rng(bt, c["rv"]))
                             e[k] = {"tier": bt, "dist": db, "grade": grade(db), "vs": "better" if dc < db else "worse" if dc > db else "same"}
                     e["miss_dir"] = 0 if dc == 0 else (1 if q["rank"] > rr[1] else -1)   # 1 = played worse than called (too optimistic)
                     if c.get("tag") == "Fade" and c.get("rank_now"):

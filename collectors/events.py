@@ -20,6 +20,7 @@ import datetime as dt, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, NBA_SEASON, RAW, BOX  # noqa: E402
+import tiers as TR  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "events.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
@@ -202,9 +203,10 @@ def window_due(n, v, by, today):
     Returns the reason or None. Rental: window date passed or a teammate named in the window played again;
     Stash: the player himself played again; Stream: the week it was for is over."""
     import re
-    if not v or not v.get("tag") or not v.get("at"):
+    tag = TR.legacy_tag(v)      # v9: role borrowed / out → the old Rental / Stash rules
+    if not v or not tag or not v.get("at"):
         return None
-    tag, w, at = v["tag"], v.get("window") or "", v["at"][:10]
+    w, at = v.get("window") or "", v["at"][:10]
     rs = by.get(n) or []
     if tag == "Stash":
         back = [r for r in rs if r["date"] >= at]
@@ -282,7 +284,8 @@ def expert_due(PST, by, today):
             continue
         if not v:
             out[n] = f"outside sources ({d}) cover him and we have no view yet"
-        elif x.get("tier") in TIERS and v.get("tier") in TIERS and abs(TIERS.index(x["tier"]) - TIERS.index(v["tier"])) >= 2:
+        elif TR.is_tier(x.get("tier")) and TR.is_tier(v.get("ros") or v.get("tier")) and \
+                abs(TR.idx(x["tier"], 8) - TR.idx(v.get("ros") or v["tier"], v.get("rv") or 8)) >= 2:   # outside sources speak rest of season
             out[n] = f"an outside source ({d}) is 2+ tiers away from our view: recheck it from the data alone"   # no tier / direction: keeps the head-to-head blind
     return out
 
@@ -618,7 +621,7 @@ def main():
         team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
         if team:
             team_ctx(team)
-        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or last_rank(n) <= 150 or n in fa_pool
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+") or last_rank(n) <= 150 or n in fa_pool
         cand.append((95 if big else 70, {"id": eid, "kind": "status", "must": big, "date": today.isoformat(), "player": n, "team": team,
                                          "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
                                                  f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
@@ -644,7 +647,7 @@ def main():
         team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
         if team:
             team_ctx(team)
-        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150") or n in fa_pool
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+") or n in fa_pool
         cand.append((80 if big else 60, {"id": eid, "kind": "news", "must": big, "date": today.isoformat(), "player": n, "team": team,
                                          "why": ["news: " + (x.get("t") or "")[:200] for x in fresh[:3]], "ctx": ctx(n)}))
         have.add(n)

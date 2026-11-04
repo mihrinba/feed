@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "collectors"))
 from seasons import NBA_SEASON, LEAGUE  # noqa: E402
+import tiers as TR  # noqa: E402
 from events import window_date  # noqa: E402
 
 ORDER = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
@@ -38,8 +39,13 @@ def week_value(v, today, side="add"):
     if not v:
         return 6, "no view"
     t = v.get("tier")
-    i = ORDER.index(t) if t in ORDER else 6
-    tag, w = v.get("tag"), v.get("window") or ""
+    rv = v.get("rv") or 8
+    if v.get("role") == "out" and not t:
+        t = v.get("ros")                # v9: an injured player has no "now"; his value is from the return on
+    i = TR.idx(t, rv) if TR.is_tier(t) else 6
+    tag, w = TR.legacy_tag(v), v.get("window") or ""
+    if rv >= 9 and v.get("role") == "own" and v.get("upside_p") in ("mid", "high") and side == "add" and TR.is_tier(v.get("upside")):
+        return min(i, TR.idx(v["upside"], 9) + 1), f"upside {v['upside']} ({v['upside_p']}): {v.get('upside_if') or ''}"[:80]
     nm = today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
     d = window_date(w, today)
     if tag == "Stash":
@@ -67,16 +73,19 @@ def main():
         if n in owned:
             continue
         wv, why = week_value(v, today)
-        up = ORDER.index(v["upside"]) if v.get("upside") in ORDER else None
-        fa.append({"player": n, "wv": wv, "why": why, "tag": v.get("tag"), "tier": v.get("tier"), "window": v.get("window"), "upside": v.get("upside"), "up": up})
+        up = TR.idx(v["upside"], v.get("rv") or 8) if TR.is_tier(v.get("upside")) else None
+        fa.append({"player": n, "wv": wv, "why": why, "tag": TR.legacy_tag(v) if v.get("rv", 0) < 9 else None, "tier": v.get("tier"), "ros": v.get("ros"),
+                   "role": v.get("role"), "window": v.get("window"), "upside": v.get("upside"), "upside_p": v.get("upside_p"), "up": up})
     out = {}
     for team, pl in teams.items():
         roster = []
         for n in pl:
             v = st.get(n)
             wv, why = week_value(v, today, "drop")
-            keep = (v or {}).get("tag") == "Stash" and (ORDER.index(v["tier"]) if v.get("tier") in ORDER else 6) <= 3   # injured good player: hold
-            roster.append({"player": n, "wv": wv, "why": why, "tag": (v or {}).get("tag"), "tier": (v or {}).get("tier"), "window": (v or {}).get("window"), "keep": keep})
+            vt = (v or {}).get("tier") or (v or {}).get("ros")
+            keep = TR.legacy_tag(v) == "Stash" and (TR.idx(vt, (v or {}).get("rv") or 8) if TR.is_tier(vt) else 6) <= 3   # injured good player: hold
+            roster.append({"player": n, "wv": wv, "why": why, "tag": (v or {}).get("tag"), "tier": (v or {}).get("tier"), "ros": (v or {}).get("ros"),
+                           "role": (v or {}).get("role"), "window": (v or {}).get("window"), "keep": keep})
         drops = sorted([r for r in roster if not r["keep"]], key=lambda r: -r["wv"])[:4]
         sug, used = [], set()
         for d in drops:
@@ -85,7 +94,7 @@ def main():
                 if f["player"] in used:
                     continue
                 gain = d["wv"] - f["wv"]
-                spec = f["tag"] == "Radar" and f["up"] is not None and d["wv"] == 6 and d["wv"] - f["up"] >= 2   # only for a real drop (Below 150)
+                spec = (f["tag"] == "Radar" or f.get("upside_p") in ("mid", "high")) and f["up"] is not None and d["wv"] == 6 and d["wv"] - f["up"] >= 2   # only for a real drop (Below 150)
                 if gain >= 1 or spec:
                     score = (gain if gain >= 1 else .5) + {"Lock": .2, "Fade": -.3}.get(f["tag"], 0)   # same gain: a held role beats a fading one
                     if not best or score > best[0]:
