@@ -137,3 +137,19 @@ def test_watch_status():
     assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 10))[0] is None
     assert events.watch_status(dict(w, games=5), rs, dt.date(2026, 11, 26))[0] == "expired"
     assert events.watch_status(dict(w, metric="fg", op=">=", value=.45), rs, dt.date(2026, 11, 10)) == ("hit", 0.5, 3)
+
+
+def test_expert_due_is_blind_and_once():
+    import datetime as dt, events
+    from unittest import mock
+    xs = [{"player": "A", "source": "bbm", "date": "2026-11-04", "tier": "Top 25"},
+          {"player": "B", "source": "dan_youtube", "date": "2026-11-03", "tier": "Top 100"},
+          {"player": "C", "source": "bbm", "date": "2026-11-04", "tier": "Top 25"},
+          {"player": "D", "source": "bbm", "date": "2026-10-01", "tier": "Top 25"}]
+    PST = {"A": {"tier": "Top 100", "at": "2026-11-03T10:00:00Z"}, "C": {"tier": "Top 100", "at": "2026-11-05T10:00:00Z"},
+           "D": {"tier": "Top 150", "at": "2026-09-01"}}
+    by = {k: [{}] for k in "ABCD"}
+    with mock.patch("takestore.load_experts", return_value=xs):
+        d = events.expert_due(PST, by, dt.date(2026, 11, 5))
+    assert set(d) == {"A", "B"}                      # C: our view is newer; D: source too old
+    assert "Top 25" not in d["A"] and "bbm" not in d["A"]

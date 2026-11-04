@@ -254,6 +254,35 @@ def watch_status(w, rs, today):
     return ("hit" if ok else "miss"), x, len(g)
 
 
+TIERS = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
+EXPERT_DAYS = 4
+
+
+def expert_due(PST, by, today):
+    """{player: reason} from outside sources (experts/) of the last EXPERT_DAYS days that are newer than our view and
+    either cover a player we have no view of or disagree with our tier by 2+ steps. Players without games are skipped.
+    The reason never names the source's tier or direction, so our rewrite stays independent and the source comparison fair."""
+    try:
+        import takestore
+        xs = takestore.load_experts()
+    except Exception:
+        return {}
+    since = (today - dt.timedelta(days=EXPERT_DAYS)).isoformat()
+    out = {}
+    for x in xs:
+        n, d = x.get("player"), (x.get("date") or "")[:10]
+        if not n or d < since or not by.get(n):
+            continue
+        v = PST.get(n) or {}
+        if v.get("at", "")[:10] > d:
+            continue
+        if not v:
+            out[n] = f"outside sources ({d}) cover him and we have no view yet"
+        elif x.get("tier") in TIERS and v.get("tier") in TIERS and abs(TIERS.index(x["tier"]) - TIERS.index(v["tier"])) >= 2:
+            out[n] = f"an outside source ({d}) is 2+ tiers away from our view: recheck it from the data alone"   # no tier / direction: keeps the head-to-head blind
+    return out
+
+
 def lab_snapshot(today, last, PILOT, PST, owner, RK, fa_rank, by, ctx, teams, team_ctx, RV):
     """Freeze this week's context of a fixed, stratified player set (pilot + every tag + rostered + FA) → lab/snap_<YYYY>W<ww>_<date>.json.
     collectors/lab.py replays rule versions on it and, once games have been played since, backtests the tiers."""
@@ -548,6 +577,11 @@ def main():
     fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
     pool = {n for n in owner} | set(fa_top) | PILOT
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
+    # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
+    # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
+    for n, why_ in expert_due(PST, by, today).items():
+        DUE.setdefault(n, why_)
+        pool.add(n)
     prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
