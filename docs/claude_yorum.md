@@ -53,6 +53,7 @@ Her oyuncu için tek, kalıcı görüş:
 {"updated": "ISO", "players": {"Wendell Carter Jr.": {"at": "ISO", "rank_now": 58, "tag": "Fade", "tier": "Top 150",
   "window": "rest of season", "changes": "Banchero's return cuts his minutes", "history": [{"at": "ISO", "tier": "Top 100", "rank_now": 25}]}}}
 ```
+- `return` (F45, Serhat 3–4 Kas): oyuncu Out ise beklenen dönüş günü `"YYYY-MM-DD"` (haber / ESPN'e göre senin tahminin; ESPN'den farklıysa nedeni `changes`'te). Site kalan maç sayısında bu tarihten sonraki maçları sayar ve "Murray out, back ~Nov 20" diye gösterir; dönüş bilinmiyorsa alanı yazma (ESPN tahmini kullanılır). Döndüğünde alanı sil.
 - `tier`: bu ligde **önümüzdeki dönem için beklenen** maç başı sıra kademesi (K55, 3 Kas: karar bölgesi 90–170 olduğu için ince):
   `Top 25` / `Top 50` / `Top 75` / `Top 100` / `Top 125` / `Top 150` / `Below 150`.
   Şu anki sıra değil, beklenti: başlangıç noktası `rank.adjusted` (şansa göre düzeltilmiş); üstüne rol (dakika, ilk 5, kullanım), sakatlık riski
