@@ -150,6 +150,8 @@ görüntülerden bakar.
 - **NBA gün seçici geniş ekran (K64 A, Serhat seçti 3 Kas):** sayfanın üstünde tam genişlik fantezi haftası şeridi: solda ‹ ve "WEEK 3 · 2–8 Nov", 7 eşit gün kutusu (gün, maç sayısı, final / today), › ve takvim. ‹ › bir hafta kaydırır. Telefonda eski kayan şerit.
 - **Şerit sürükleme (F46):** PC'de hafta / gün şeritleri fareyle tutulup sağa sola çekilir (el imleci); bırakınca tam kutuya oturur; sürükleme tıklama sayılmaz.
 - **Matchups "Players" başlığı (F51 A, Serhat 3 Kas):** iki takım tek parça, ikiye bölünmüş düğme (seçili yarı koyu: açık temada siyah, koyu temada beyaz; renk noktası çerçeveli); Week / Today başlığın sağında küçük hap anahtar ("This week" yerine "Week").
+- **PC Players isim sütunu (K93):** ≥ 1080 px 280 px, ≥ 1280 px 330 px (isim + Claude etiketi sığar); GP 40, Adds / Draft $ 58 px.
+- **Kalan maç notu (F45):** "x/y GP" sakat starter yüzünden eksikse altı noktalı çizgili, üstüne gelince "Games left exclude: Murray out, back ~Nov 20"; Week görünümünün Total satırında aynı not her sakat için küçük satır. Dönüş: Claude'un görüş kaydındaki `return`, yoksa ESPN.
 - **Pencere boyutu değişince (K66):** yeniden çizim yok; boyut değişimi bitince (120 ms) isim sığdırma ve şeritler yeni genişliğe göre ayarlanır.
 - **Takım bandında uzun ad (K89):** < 1080 px'te 16+ harfli ad 23 px, 20+ harfli 19 px; kesilmez.
 - **Takım sayfası hafta kartları (K87):** telefonda da bütün haftalar (oynanan, canlı, gelecek) tek sırada; açılışta canlı + gelecek hafta sağ kenarda, kalanlar kaydırınca.

@@ -4869,6 +4869,10 @@ html body .tgb small.tr.tr-100{background:#9ad8b2 !important;color:#0b4a28 !impo
 html body .tgb small.tr.tr-125{background:#d4efdd !important;color:#14603a !important}
 :root[data-theme="dark"] .tgb small.tr.tr-100,:root[data-theme="dark"] .tgb small.tr.tr-125{color:#0b3a20 !important}
 html body .tgb b.tup,html body .lgt.pl2 td.pn .tgb b.tup{display:inline !important;font-weight:800 !important;font-size:inherit !important;line-height:inherit !important;color:var(--acc) !important;letter-spacing:0;overflow:visible !important}
+/* K93 (Serhat 4 Nov, PC: "Tho…" cut while GP / Adds had room): the name column carries Claude's tag too, so it gets the room */
+@media (min-width:1080px){ html body #out .lgt.pl2 col.c-pn{width:280px !important} html body #out .lgt.pl2 col.c-gp{width:40px !important} html body #out .lgt.pl2 col.c-dp{width:58px !important} }
+@media (min-width:1280px){ html body #out .lgt.pl2 col.c-pn{width:330px !important} }
+html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor:help} html body small.gpo{display:block !important;font:600 10px Inter,sans-serif !important;color:var(--muted) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -5328,8 +5332,11 @@ const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => 
 const liveCount = (w, t) => { if (!(w === CUR && LIVEOK && LV.today)) return 0;
   const gOf = {}; LV.today.games.forEach(g => g.teams.forEach(x => gOf[x] = g));
   return roster(w, t).filter(s => s.starter && LV.today.players[nm(s.player)] && (gOf[(D.nbaTeam || {})[s.player] || s.nba] || {}).state === 'in').length; };
-const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t);     // finished games / total, + games going on now
-  return (L || n ? `${gp - n}/${gp + L} GP` : `${gp} GP`) + (n ? ` <span class="lvn" title="${n} playing now">+${n} live</span>` : ''); };
+// F45 (Serhat 3 Nov: "neden 32?"): which starters' missing games shrink the total, and from when they count again
+const outNote = (w, t) => { if (!(w === CUR && LIVEOK)) return []; return roster(w, t).filter(s => s.starter && (D.out || []).includes(s.player)).map(s => { const r = (D.injRet || {})[s.player];
+  const sn = s.player.split(' ').slice(-1)[0]; return r ? `${sn} out, back ~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}` : `${sn} out, no return date`; }); };
+const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t);     // finished games / total, + games going on now
+  return (L || n ? `<span${on.length ? ` class="gpx" title="${esc('Games left exclude: ' + on.join('; '))}"` : ''}>${gp - n}/${gp + L} GP</span>` : `${gp} GP`) + (n ? ` <span class="lvn" title="${n} playing now">+${n} live</span>` : ''); };
 // lineup alerts for a week still to play: empty starter slot (serious) · starter out · starter day-to-day (minor)
 function alerts(w, team){
   if (w.final) return '';
@@ -5464,7 +5471,7 @@ function ptable(w, team, compact){
       gpH = lv ? `${g - 1}/${g + L} GP` : `${L ? `${g}/${g + L}` : g} GP`; sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
     return `<tr class="${l ? '' : 'dnp'}${gs}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; }).join('');
-  const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
+  const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : outNote(w, team).map(x => `<small class="gpo">${esc(x)}</small>`).join('')}</td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = '';   // Week / Today now lives in a clear segmented control above the table
   const segP = isCur ? `<div class="pseg" role="group">${[['week','This week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</div>` : '';
@@ -6590,7 +6597,7 @@ function wtable(w, team){
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
     return `<tr class="${l || soon ? '' : 'dnp'}${gst}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; }).join('');
-  const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small></td>${cells(tot)}</tr>`;
+  const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : outNote(w, team).map(x => `<small class="gpo">${esc(x)}</small>`).join('')}</td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const moves = '';   // waiver moves: League → Moves and the team page
