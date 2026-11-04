@@ -54,8 +54,8 @@ Tahmini büyüklük: ~15–20 bin yorum, düz ~15 MB, git'te sıkıştırılmı�
 | Saat (Amsterdam) | Ne | Not |
 |---|---|---|
 | 06:10–07:30, 11:30, 17:20 | hat (`hat.yml`) | olaylar, haftalık lab anlık görüntüsü (haftada bir), Dan'in board'u, lint, değerlendirme |
-| 07:30, 18:30 | **Yorum görevi** (`trig_019rNzphaJDvz3KGSY7uJt99`, Sonnet) | olaylar + eski kural sürümüyle yazılmış görüşler (40/çalıştırma, pilot önce) + dönemi biten görüşler (`:due`); paneli yayınlar |
-| 08:13 | **Sabah raporu (Underwood)** (`trig_01PcW88T4f2pyUXyjikqjFnx`, Opus) | `mihrinba-waiver-raporu` skill'i + görüşler + `reports/team_advice.json`; Türkçe al / bırak / oynat, waiver 09:00'dan önce |
+| 06:35, 07:35, 18:35 | **Yorum görevi** (`trig_019rNzphaJDvz3KGSY7uJt99`, Sonnet; 40+ olayda paralel Sonnet alt ajanlar) | 06:35: o saate kadar biten maçlar (14 maçlı gecede ~12 maç, ~200 not) + maç arası haberler; 07:35: geç biten batı maçları (gecenin seçimi büyür, aynı oyuncuya iki kez yazılmaz); 18:35: maç öncesi sakatlık / haber, tazeleme, dış kaynak ayrışması. Veri 45 dk'dan eskiyse hattı kendisi başlatır; bitince siteye yayın için hattı bir kez daha çalıştırır |
+| 08:40 | **Sabah raporu (Underwood)** (`trig_01PcW88T4f2pyUXyjikqjFnx`, Opus) | `mihrinba-waiver-raporu` skill'i + görüşler + dün gecenin notları (sadece kadrom değil, boştakiler de) + `reports/team_advice.json`; göndermeden önce kontrol listesi ve itiraz eden bir Opus alt ajanı (4 Kas: rapor itiraz edildikçe fikir değiştiriyordu); waiver 09:00 |
 | Pazartesi 13:17 | **İyileştirme turu, haftalık** (`trig_01UF1kiBhpiz2Tm2C8ADApYo` → bu dosya §5) | öneriler, gerekirse aday + laboratuvar |
 
 ## 3b. Günlük seçim: neye yorum yazılır (4 Kas)
