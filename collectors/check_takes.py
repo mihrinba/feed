@@ -313,6 +313,34 @@ def context():
     return E, T, out_names
 
 
+LOG_KINDS = {"injury", "return", "role", "minutes", "trade", "blowout", "foul", "hot", "cold", "news", "rest", "milestone", "ejection", "personal"}
+
+
+def check_dossier(v, facts):
+    """F40 v8: the player file is long and structured (docs/claude_yorum.md → Oyuncu dosyası). Only v8+ files are held to it."""
+    if (v.get("rv") or 0) < 8:
+        return []
+    out = []
+    st = v.get("story") or ""
+    if len([x for x in re.split(r"(?<=[.!?])\s+", st.strip()) if x]) < 3:
+        out.append("story 3 cümleden kısa (v8: 3–6 cümle)")
+    for x in v.get("log") or []:
+        if not (isinstance(x, dict) and x.get("date") and x.get("text") and x.get("kind") in LOG_KINDS):
+            out.append(f"log satırı eksik / tanımsız kind: {str(x)[:60]}")
+            break
+    if len(v.get("log") or []) > 60:
+        out.append(f"log {len(v['log'])} satır (en çok 60)")
+    if facts and facts.get("opportunity") and not v.get("opportunity"):
+        out.append("veride fırsat var (ctx.facts.opportunity) ama dosyada opportunity yok")
+    for x in v.get("opportunity") or []:
+        if isinstance(x, dict) and not x.get("again"):
+            out.append(f"opportunity '{x.get('when', '?')}': again (bir dahaki sefere ne beklenir) yok")
+            break
+    if not (v.get("profile") or {}).get("role"):
+        out.append("profile.role yok")
+    return out
+
+
 def main():
     """--all: every take (default: last 24 h) · --store: the whole archive instead of advice.json · --json PATH: write a summary for the dashboard · --report: never exit 1 (hat)."""
     allx = "--all" in sys.argv
@@ -338,12 +366,14 @@ def main():
             for lv, code, msg in res:
                 (err if lv == "HATA" else warn).append(f"{player} [{x.get('id', '')}]: {msg}")
     E_ctx = {e["player"]: e.get("ctx") or {} for e in E.values()}
+    FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}
     for pn, v in (load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}).items():
         if not allx and v.get("at", "") < since:
             continue
         for k in ("story", "question"):
             if bad_top_n(v.get(k)):
                 warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
+        warn.extend(f"{pn} dosya: {m}" for m in check_dossier(v, FACTS.get(pn)))
     views = []
     for pn, v in (load(STATE, {}).get("players") or {}).items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):

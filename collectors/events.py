@@ -280,6 +280,7 @@ def main():
     RKA = adjusted(rows, CAR, "0000", last_d) if last_d else {}   # K51
     CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
     NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
+    FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
@@ -364,7 +365,8 @@ def main():
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
-                "seasons": seasons_of(name), "notes": NOTES.get(name)}
+                "seasons": seasons_of(name), "notes": NOTES.get(name),
+                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")}}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})

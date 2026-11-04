@@ -40,6 +40,10 @@ jobs:
         run: python collectors/career.py
       - name: Tavsiye (sadece Underwood)
         run: python advisor/run.py
+      - name: Oyuncu olguları (F40; ay ay seyir, fırsat, blowout, DNP; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/player_facts.py
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
         continue-on-error: true
         run: python collectors/events.py
