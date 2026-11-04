@@ -247,6 +247,10 @@ PROBE = r"""
     if (c && t && vis(t)) { const O = o.getBoundingClientRect(), C = c.getBoundingClientRect(), T = t.getBoundingClientRect();
       if (Math.abs(C.width - O.width) > 3) add('R51', `${name(c)} ${Math.round(C.width)} px, sayfa ${Math.round(O.width)} px`);
       if (T.left - C.left > 4 || C.right - T.right > 4) add('R51', `tablo kart kenarına gitmiyor (sol ${Math.round(T.left - C.left)}, sağ ${Math.round(C.right - T.right)} px)`); } }
+  // R53 (Serhat 4 Kas, K99: telefonda Projection kartın en üstüne çıktı — order'ı yoktu): telefonda oyuncu kartı bölümleri okuma sırasında
+  if (W < 900) { const sh = document.querySelector('#sheet.on .pc1 .n1'); if (sh) { const ord = ['.n1k', '.n1nx', '.n1cat', '.n1pj', '.n1tk', '.pnwrap', '.n1gw', '.n1own'];
+    let prev = null; ord.forEach(q => { const e = sh.querySelector(q); if (!e || !vis(e)) return; const t = e.getBoundingClientRect().top;
+      if (prev && t < prev[1] - 1) add('R53', `${q} ${prev[0]} bölümünün üstünde (sıra: ${ord.join(' → ')})`); prev = [q, t]; }); } }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
