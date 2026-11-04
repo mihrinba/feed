@@ -429,6 +429,10 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       ${N.draft ? `<div><b>Draft:</b> ${esc(N.draft)}</div>` : ''}${(N.answered || []).length ? `<div><b>Answered:</b><ul>${N.answered.map(a => `<li>${esc(a.q || '')} → ${esc(a.a || '')}</li>`).join('')}</ul></div>` : ''}
       <div class="hist">File updated ${esc(ft(N.at))} UTC · rules v${esc(N.rv || '?')}</div>`;
   }
+  // F32 (Serhat 4 Nov): the fantasy-week projection with the weights behind it and why (Claude's, or the default when Claude has not set them)
+  function projHtml(P){ if (!P) return ''; const W = P.w || {}, wk = x => x ? `<b>W${x.week}</b> ${x.g}/${x.g_sched} g${(x.drop || []).length ? ' (' + x.drop.map(d => d[1] === 'b2b' ? 'B2B rest ' + d[0].slice(5) : 'out ' + d[0].slice(5)).join(', ') + ')' : ''} · ${x.pg.pts} pts ${x.pg.reb} reb ${x.pg.ast} ast ${x.pg.stl} stl ${x.pg.blk} blk ${x.pg.tpm} 3pt ${x.pg.tov} to · FG ${x.pg.fg ?? '–'} FT ${x.pg.ft ?? '–'}` : '';
+    return `<div class="srcb"><h4>Projection · ${P.src === 'claude' ? "Claude's weights" : 'default weights (Claude has not set them)'}</h4>${wk(P.cur)}<br>${wk(P.next)}
+      <div class="hist">Weights: season ${W.season ?? 0} · last 14 d ${W.l14 ?? 0} · last 7 d ${W.l7 ?? 0} · last season ${W.prev ?? 0} · ${P.min} min · B2B: ${esc(P.b2b.rule)} (${P.b2b.from === 'claude' ? 'Claude' : `data: missed ${P.b2b.rested} of ${P.b2b.pairs} second nights`})${P.why ? ' · ' + esc(P.why) : ''}</div></div>`; }
   let pshown = 30;
   function renderPlayers(){
     const P = D.players || {}, q = $('#pq').value.trim().toLowerCase(), ow = $('#pown').value, rv = $('#prv').value;
@@ -438,7 +442,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     $('#plist').innerHTML = xs.slice(0, pshown).map(([n, p]) => { const v = p.view || {};
       return `<article class="tk" style="grid-template-columns:minmax(0,1fr)"><div><div class="hd"><b data-pt="${esc(n)}">${esc(n)}</b><span>${esc([p.nba, p.owner === 'FA' ? 'free agent' : p.owner].filter(Boolean).join(' · '))}</span><span>${p.takes.length} take${p.takes.length === 1 ? '' : 's'} · view ${esc(ft(v.at))} UTC · rules v${esc(v.rv || 1)}</span></div>
         ${viewTxt(v)}${v.changes ? `<div class="hist">What would change it: ${esc(v.changes)}</div>` : ''}</div>
-        <div class="srcb">${noteHtml(p.notes)}</div>
+        <div class="srcb">${noteHtml(p.notes)}</div>${projHtml(p.proj)}
         ${(p.news || []).length ? `<details class="src"><summary>News log (${p.news.length})</summary><div class="srcb" style="margin-top:6px">${p.news.map(x => `${esc(x[0])} · ${x[2] ? `<a href="${esc(x[2])}">${esc(x[1])}</a>` : esc(x[1])}`).join('<br>')}</div></details>` : ''}</article>`; }).join('') + (xs.length > pshown ? `<button class="more" id="pmore">Show more (${xs.length - pshown})</button>` : '') || '<div class="empty">No players match.</div>';
   }
   function renderAll(){ renderOver(); renderList(); renderPlayers(); renderTeams(); renderSrc(); renderRules(); renderCost(); renderSend(); }

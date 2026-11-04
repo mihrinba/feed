@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python collectors/player_facts.py
+      - name: Haftalık projeksiyon (F32; ağırlıklar Claude'un görüş kaydından, hesap yapay zekâsız)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/projections.py
       - name: Claude yorumu bekleyen olaylar (F22; yapay zekâ yok)
         continue-on-error: true
         run: python collectors/events.py

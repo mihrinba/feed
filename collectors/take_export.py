@@ -250,8 +250,9 @@ def players_view(st, owner, ros, takes):
                 x = json.loads(l); nl.setdefault(x["player"], []).append([x["at"][:10], x["t"], x.get("url", "")])
             except ValueError:
                 pass
+    pj = load(os.path.join(NBA_SEASON, "proj_week.json"), {}).get("players") or {}   # F32: the week projection, its weights and why
     return {n: {"view": v, "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, []),
-                "news": (nl.get(n) or [])[-15:][::-1]}
+                "news": (nl.get(n) or [])[-15:][::-1], "proj": pj.get(n)}
             for n, v in st.items()}
 
 
