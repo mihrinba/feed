@@ -56,10 +56,10 @@ OPENER = re.compile(r"^\s*[A-Z][\w.'’ -]{0,40}?['’]s? (?:main |big |real )?q
 
 def bad_top_n(t):
     """v5 (Ware "Top 51", Bey "Top 88"): "Top N" sadece kademe sayılarıyla; başka sayı sıra olarak yazılır ("51st", "#51")."""
-    return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (25, 50, 75, 100, 125, 150)]
+    return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (10, 25, 50, 75, 80, 100, 120, 125, 150, 160)]   # v9 adds 10 / 80 / 120 / 160
 
 
-NOT_TIER = re.compile(r"\bnot (?:a |the |even )?Top[- ](?:25|50|75|100|125|150)\b(?:,? (?:or|nor) (?:the )?Top[- ](?:25|50|75|100|125|150)\b)?", re.I)
+NOT_TIER = re.compile(r"\bnot (?:a |the |even )?Top[- ](?:10|25|50|75|80|100|120|125|150|160)\b(?:,? (?:or|nor) (?:the )?Top[- ](?:10|25|50|75|80|100|120|125|150|160)\b)?", re.I)
 DATE_HINT = re.compile(r"\b(Nov|Dec|Jan|Feb|Mar|Apr|May|October|November|December|January|February|March|April)\.?\s*\d+|~\s*\w|"
                        r"\bESPN\b|no return date|without a (?:return )?date|out for the season|season-ending|indefinitely|day-to-day|"
                        r"(?:this|next) week|tomorrow|tonight|in \w+ weeks?", re.I)
@@ -297,7 +297,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         yr = td.year + (1 if mo < td.month and mo <= 4 else 0)
         try:
             if (dt.date(yr, mo, int(m_.group(2))) - td).days < 7:
-                add("HATA", "stash_short", f"Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
+                add("HATA", "stash_short", f"{'out' if v9 else 'Stash'} ama dönüş 7 günden yakın ({w}); kısa yokluk Şimdi'yi boşaltmaz (role own + yorumda kısa yokluk)" if v9 else f"Stash ama dönüş 7 günden yakın ({w}); Stash en az ~1 hafta dışarıda olana (v3)")
         except ValueError:
             pass
     if tg == "Rental":
@@ -314,7 +314,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         add("UYARI", "fade_no_last_season", "Fade ama yorum geçen sezonla karşılaştırmıyor (v6)")
     if tg == "Radar" and (v.get("rv") or 0) >= 7 and not v.get("upside"):
         add("UYARI", "radar_no_upside", "Radar ama upside yok (v7)")
-    if tg in ("Rental", "Stream") and v.get("upside"):
+    if tg in ("Rental", "Stream") and v.get("upside") and not v9:   # v9: a borrowed role may carry an upside (with its probability)
         add("HATA", "short_upside", f"{tg} tek kademe; upside yazılmaz (v4)")
     pj = v.get("proj")      # F32 (4 Kas): projection weights Claude writes with the view
     if pj is not None:
@@ -341,7 +341,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
             add("UYARI", "role_from_returning", f"{tr} sezon boyu, ama son sezonlarda en iyi {O[best]}; {', '.join(soon[:3])} 7 gün içinde dönüyor: rol o eksikten mi geliyor? (Jalen Smith dersi)")
     # 4 Kas (pilot v7 ile başlangıç aynı veriyle 23 oyuncunun 9'unda farklı kademe verdi): yeni maç yokken görüş değişiyorsa nedeni yazılmalı.
     pv = (cx or {}).get("view") or {}
-    if pv.get("tier") in O and tr in O and pv.get("tier") != tr and pv.get("at"):
+    if pv.get("tier") in O and tr in O and pv.get("tier") != tr and pv.get("at") and not (v9 and (pv.get("rv") or 0) < 9):   # a v8 → v9 rewrite changes the scale
         new_games = [m for m in (cx or {}).get("minutes") or [] if m and f"{pv['at'][:4]}-{m[0]}" > pv["at"][:10]]
         if not new_games:
             add("UYARI", "flip_no_new_data", f"{pv['tier']} → {tr} ama önceki görüşten beri maç yok: neyin değiştiğini yorumda söyle (yeni haber, düzeltme) ya da önceki görüşte kal")
