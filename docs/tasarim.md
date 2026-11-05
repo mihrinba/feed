@@ -202,4 +202,11 @@ görüntülerden bakar.
 - **Canlı hafta / bugün (K136, K113'ü değiştirir):** yeşil nokta yok; çipteki "live" / "today" yazısı yeşil.
 - **Kart oturması (K137, Serhat 5 Kas):** kart akışında sadece en yeni öğe açık, gerisi "More" altında; pencere kaydırma çubuğuna baştan yer ayırır (içerik genişliği ve ortadaki çizgi değişmez); tarayıcıdaki haber yenilemesi daha yeni başlık gelmedikçe kartı yeniden çizmez.
 - **Claude & news, seçenek A (K138, Serhat 5 Kas; K134'ün yerine):** başlıklı kartlar: solda renkli simge (W yeşil / L kırmızı maç, + turuncu sakatlık, N gri haber, R mor haftalık), "Game · @ BOS · L by 7" / "Injury · RotoWire" / "Weekly review" başlığı, sağda tarih; gövdede maç satırı ya da haber; aynı maçın haberleri maç kartında ("RotoWire: …"); Claude'un yorumu altında mor balonda (CLAUDE, en yenisinde NOW → ROS etiketi, NEW, tarih). Aynı günün haftalık yorumlarından sadece en yenisi. İlk 2 kart açık, gerisi "Older (n)".
+- **Son sezon sırası (K139, Serhat 5 Kas):** More seasons'ta 25-26 satırının sırası BBM listesinde yoksa kendi sezon sıramızdan (career_ranks); BBM listesinde hiç olmayan ama oynamış oyuncu "did not play" değil, ESPN satırıyla.
+- **iPad yatay sol menü (K140):** menü sola, boş alana genişler (104 px), sayfa yerinde kalır; alt maddeler 12.5 px, içeride, solda ince çizgi, seçili turuncu çizgi.
+- **Players arama kutusu (K141):** satırın kalanını kaplar.
+- **Haram geniş (K142):** rakibin kesikli çizgisi yok; grup etiketleri tek satır; üç kart ekranın altına kadar, liste satırları en az 30 px, "teams beaten" çubukları yüksekliğe yayılır.
+- **Matchups kartındaki "X out, back ~…" notları kalktı (K143):** liste uzayıp kısalmasın.
+- **Geniş ekranda hafta şeridi (K144):** oklar ve haftalar tek yumuşak zemin içinde; seçili beyaz + turuncu çizgi; aradaki boşluk kalmaz, okların gerçek genişliğine göre 3 hafta.
+- **Geniş takım sayfası boyu (K145):** sayfa kutusu en az kadro kartı kadar uzun (iPad Safari'de kadro kutudan taşıyordu).
 

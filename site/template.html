@@ -5109,6 +5109,31 @@ html body .pfbh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margi
 html body .pfbh .pfbd{margin-left:auto;font:600 11px Inter,sans-serif;color:var(--muted)} html body .pfbh .ptnew{margin:0}
 html body .pfb2 p{margin:0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink)}
 html body .pfeedA .pnmore summary{color:var(--acc)} html body .pfeedA .pnmore[open]{display:flex;flex-direction:column;gap:10px}
+/* K140 (Serhat 5 Kas): iPad landscape — the narrow menu uses the empty room on its left (the page doesn't move): wider, sub-items bigger and indented */
+@media (min-width:1080px) and (max-width:1279px){
+  html body #rail{left:6px !important;width:104px !important}
+  html body .wrap{padding-left:116px !important}
+  html body #rail .rsub,html body #rail .rsl{margin:0 6px 6px 12px !important;padding:2px 0 4px !important;border-left:2px solid var(--line) !important}
+  html body #rail .rsub button{text-align:left !important;padding:7px 8px 7px 10px !important;font:600 12.5px/1.2 Inter,sans-serif !important;margin-left:-2px;border-left:2px solid transparent !important;white-space:nowrap}
+  html body #rail .rsub button[aria-pressed="true"]{border-left-color:var(--acc) !important}
+  html body #rail .rti{font-size:12px !important}
+}
+/* K141 (Serhat 5 Kas): Players — the search box takes the rest of the row */
+@media (min-width:700px){ html body .ptop .ptb2 .prow .pq{flex:1 1 auto;max-width:none !important;min-width:200px} }
+/* K142 (Serhat 5 Kas, Haram wide): no dashed opponent bar here; the band labels never wrap; the three cards reach the bottom of the screen
+   (the haram list and the "teams beaten" bars spread over the height; the middle grid as it is) */
+html body #out .hw .hgr.opw,html body #out .hw .mx tr.real td:first-child,html body #out .hw tr.opw td:first-child{background-image:none !important}
+html body .hrank2 .hgh{white-space:nowrap;overflow:hidden} html body .hrank2 .hgh span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1080px){
+  html body #out .hw{min-height:calc(100svh - 96px)}
+  html body #out .hw>.hero .bars{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around;padding-bottom:10px}
+  html body #out .hw>.hero .bars>.bar{flex:0 0 auto}
+  html body .card.hrank2 .hg .hgr{min-height:30px}
+}
+/* K144 (Serhat 5 Kas): wide week chips sit in one soft track with the arrows (they looked like they were floating) */
+@media (min-width:1080px){ html body #out .wslot .wbx.wchips{background:var(--soft) !important;border-radius:16px !important;padding:4px 4px !important;margin:10px 8px !important;width:auto !important;max-width:none !important;box-sizing:border-box !important;box-shadow:none !important;justify-content:space-between !important}
+  html body #out .wslot .wbx.wchips .wch:not(.on){background:transparent !important}
+  html body #out .wslot .wbx.wchips .wcar{background:var(--card) !important;box-shadow:none !important} }
 </style>
 </head>
 <body>
@@ -5713,7 +5738,7 @@ function ptable(w, team, compact){
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
     const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
     return `<tr class="${l ? '' : 'dnp'}${gs}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; }).join('');
-  const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : outNote(w, team).map(x => `<small class="gpo">${esc(x)}</small>`).join('')}</td>${cells(tot)}</tr>`;
+  const totr = `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : ''}</td>${cells(tot)}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = '';   // Week / Today now lives in a clear segmented control above the table
   const segP = isCur ? `<div class="pseg" role="group">${[['week','This week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</div>` : '';
@@ -6282,8 +6307,8 @@ function pcard(name){
   // F2: older seasons from ESPN (D.career): behind "More seasons"; a player who missed last season (Kyrie) gets a faint "did not play" row and his last played season shown
   const CKS = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], YL = y => `${String(y - 1).slice(2)}-${String(y).slice(2)}`;
   const older = () => { const rows = ((D.career || {})[nm(name)] || []).map(r => Object.fromEntries([['y', r[0]], ...CKS.map((k, i) => [k, r[i + 1]])]));
-    const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY);
-    const dnp = !q && pvY ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
+    const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY || (!q && r.y === pvY)).sort((a, b) => b.y - a.y);   // K139: not in BBM's list but he played → his ESPN line
+    const dnp = !q && pvY && !rows.some(r => r.y === pvY) ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
     if (!old.length) return dnp;
     // z-scores on last season's scale (the BBM pool's per-game means / spreads; FG / FT as made above the pool's average) → the same box colours
     const pool = Object.values(PV.players || {}).filter(x => x.rank && x.rank <= (PV.pool || 168) && x.g);
@@ -6298,7 +6323,8 @@ function pcard(name){
     return all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
     return `<span><em class="n1sv ${v >= 0 ? 'p' : 'n'}">${VF(v)}<small>v</small></em></span>`; }
-  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${q.rank ? 'rank #' + q.rank : ''}${VPILL(q.z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, q.z, null, true, ' pv')}` : '';
+  const QRK = q && (q.rank || (((D.crank || {})[nm(name)] || {})[String(+String(PV.season || '').slice(0, 4) + 1)] || [])[0]);   // K139 (Serhat 5 Kas): last season's rank — BBM's list ranks only its pool; outside it, our own season rank (career_ranks)
+  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${QRK ? 'rank #' + QRK : ''}${VPILL(q.z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, q.z, null, true, ' pv')}` : '';
   const cats = `<div class="n1s">Averages</div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
     <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
@@ -6522,7 +6548,7 @@ function prevBlock(name, grade, cur){
   const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
   const cell = (z, v) => `<td class="${z == null ? '' : 'h-' + grade(z)[1]}">${v}</td>`;
   const row = (lab, t, g, rk, z) => { z = z || {}; return `<tr class="pgn pss"><td class="pdb pds"><b>${lab}</b><small>${g} GP</small></td><td>${t.min != null ? Math.round(t.min) : '–'}</td>${cell(z.fg, pc(t.fgm, t.fga))}${WXD(f1(t.fgm), f1(t.fga))}${cell(z.ft, pc(t.ftm, t.fta))}${WXD(f1(t.ftm), f1(t.fta))}${['tpm','pts','reb','ast','stl','blk','tov'].map(k => cell(z[k], f1(t[k]))).join('')}</tr>`; };
-  const rows = (cur ? row(yy(SEASON_ID), cur.t, cur.g, cur.rk, cur.z) : '') + (q ? row(yy(P.season), q, q.g, q.rank, q.z) : '');
+  const rows = (cur ? row(yy(SEASON_ID), cur.t, cur.g, cur.rk, cur.z) : '') + (q ? row(yy(P.season), q, q.g, q.rank || (((D.crank || {})[nm(name)] || {})[String(+String(P.season || '').slice(0, 4) + 1)] || [])[0], q.z) : '');
   if (!rows) return '';
   return `<div class="pcl">Season averages</div><table class="pct2 p2l">${PCOLS_()}<thead><tr><th></th><th>Min</th><th>FG</th>${WXH("FGM", "FGA")}<th>FT</th>${WXH("FTM", "FTA")}<th>3PT</th><th>Pts</th><th>Reb</th><th>Ast</th><th>St</th><th>Blk</th><th>TO</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -6976,7 +7002,7 @@ function wtable(w, team){
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
     return `<tr class="${l || soon ? '' : 'dnp'}${gst}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; }).join('');
-  const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : outNote(w, team).map(x => `<small class="gpo">${esc(x)}</small>`).join('')}</td>${cells(tot)}</tr>`;
+  const totr = `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : ''}</td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">Player</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const moves = '';   // waiver moves: League → Moves and the team page
@@ -7598,7 +7624,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
 // the week chips / day strip: the picked one in the middle when the pick changes; otherwise the row stays where the person scrolled it
 // (iPad 2 Nov: switching the matchup in W6 brought W3 back to the middle). Measured with getBoundingClientRect: the row moves between containers on wide screens
 const SCRK = {};
-function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs').forEach(el => { el.style.flex = ''; const w = el.parentNode.clientWidth - 2 * 40, n = Math.max(1, Math.floor((w + 6) / 70)); el.style.flex = `0 1 ${n * 70 - 6}px`; });   // 3A (Serhat 3 Nov): whole chips only, arrows outside
+function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs').forEach(el => { el.style.flex = ''; const P = el.parentNode, cs = getComputedStyle(P), ar = [...P.querySelectorAll('.wcar')].reduce((a, b) => a + b.offsetWidth + 4, 0), w = P.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (ar || 80), n = Math.max(1, Math.floor((w + 6) / 70));   /* K144: the arrows' real width */ el.style.flex = `0 1 ${n * 70 - 6}px`; });   // 3A (Serhat 3 Nov): whole chips only, arrows outside
   document.querySelectorAll('.wchips .wcs, .gstrip .gsc').forEach(el => { const k = el.closest('.wchips') ? 'w' + tab : 'g', on = el.querySelector('.wch.on, .gsd.on'); if (!on) return;
   const id = on.dataset.wk || on.dataset.gday || on.textContent, c = SCRK[k];
   // K82 (Serhat 3 Nov, phone: the strip jumped to centre the tapped day): a chip already in view stays where it is; one off screen glides in
@@ -7611,6 +7637,10 @@ function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs
   if (!el._sk) { el._sk = 1; el.addEventListener('scroll', () => { const o = el.querySelector('.wch.on, .gsd.on'); SCRK[k] = {id: o ? (o.dataset.wk || o.dataset.gday || o.textContent) : '', x: el.scrollLeft}; }, {passive: true}); } }); }
 let WBX = null;
 function tnScroll(){
+  // K145 (Serhat 5 Kas, iPad Safari): the wide team page's grid didn't grow with a long roster (the roster ran past the window, a grey band
+  // under the left column, no team-colour line above the roster) — the page box is made at least as tall as the roster card
+  if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('#out .tpg, #tpage .tpg').forEach(g => { const r = g.querySelector(':scope > .tprs'); if (!r) return;
+    g.style.minHeight = ''; const R = r.getBoundingClientRect(), G = g.getBoundingClientRect(), need = Math.ceil(R.bottom - G.top + parseFloat(getComputedStyle(g).paddingBottom || 0)); if (need > G.height + 1) g.style.minHeight = need + 'px'; }));
   if (!WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const e = c.nextElementSibling || c; r.scrollLeft = Math.max(0, r.scrollLeft + e.getBoundingClientRect().right - r.getBoundingClientRect().right + 16); }));   // K87: phones — live + next at the right edge, the rest a swipe away
   if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const cs = [...r.children], i = cs.indexOf(c), n = +getComputedStyle(r).getPropertyValue('--wcn') || 4; const st = cs[Math.max(0, i - n + 2)]; if (st) r.scrollLeft = st.offsetLeft - r.firstElementChild.offsetLeft; }));   // the current week second from the right
 }

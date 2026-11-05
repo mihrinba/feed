@@ -200,6 +200,13 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K136 | P3 | **Gün / hafta şeridinde yeşil nokta belirsizdi**: "today" / "live" yazısı yeşil. | dev'de (5 Kas) | K113 | dev |
 | K137 | P1 | **PC kartında oyuncular arası geçişte içerik birkaç saniye oynuyordu** (Serhat 5 Kas): tek öğe açık, kaydırma çubuğu yeri sabit, gereksiz yeniden çizim yok. | dev'de (5 Kas) | K127 | dev |
 | K138 | P1 | **Kart haber akışı başlıksız, ne ne belli değildi** (Serhat 5 Kas, Herro): seçenek A — başlıklı kartlar, maç + o maçın haberi tek kartta, Claude mor balonda. | dev'de (5 Kas) | K134 | dev |
+| K139 | P2 | **Bazı oyuncularda 25-26 sırası yok** (Serhat 5 Kas): BBM listesinde sırası olmayan 19 kadrolu oyuncu (McCain, Hayes, Claxton…) → kendi sezon sıramız. | dev'de (5 Kas) | – | dev |
+| K140 | P2 | **iPad yatay sol menü alt maddeleri küçük ve sıkışık.** | dev'de (5 Kas) | K115 | dev |
+| K141 | P3 | **iPad yatay Players arama kutusu kısa.** | dev'de (5 Kas) | – | dev |
+| K142 | P2 | **Haram (geniş): rakip çizgisi, etiket taşması, sıkışık ilk satırlar, kartlar alttan hizasız.** | dev'de (5 Kas) | – | dev |
+| K143 | P2 | **Matchups: seçince sol liste uzuyordu (Total altındaki out notları).** | dev'de (5 Kas) | F45 | dev |
+| K144 | P2 | **Hafta şeridi oklarla kopuk, havada duruyordu.** | dev'de (5 Kas) | K116 | dev |
+| K145 | P1 | **iPad yatay takım penceresi: altta gri bant, kadronun üstünde takım çizgisi yok** (Safari'de kadro kutudan taşıyor; Chrome'da tekrarlanamadı — dev'de bakılacak). | dev'de (5 Kas), Serhat'ın teyidi bekleniyor | – | dev |
 
 | K17 | P1 | **Games sekmesi: maçın altındaki "Claude's takes" maçla ilgisiz.** Kart o günün tarihli bütün yorumlarını gösteriyor (`gNotes`: `x.date === gDay`); 4 Kas'ın haftalık bakışları (kind `review`) Bucks–Celtics'in altına düştü. Serhat 4 Kas: waiver kararını maçtan sonra bu notlara bakarak verecek; hızlı okunmalı (sakatlık, dakika artışı, takip edilen boştaki oyuncu alma seviyesine geldi mi). **Karar: statik / deterministik satır yok, içerik Claude'un yazdığı olmalı.** Yapılacaklar: (1) maçın altında sadece o maçın tetiklediği yorumlar (kind game / team / watch / injury, olay tarihi = maç), review'lar çıkar; (2) maç notuna kısa başlık satırı (Claude yazar, ifade ekseni → kural sürümü + lab); (3) ~~seçim önceliği~~ yapıldı 4 Kas: herkese not, üç kademe (görüşe dokunan / olağandışı → ilk 100 dışı 20+ dk → ilk 100), dinlendirme gecesi (yorum_sistemi §3b). 2 Kas denemesi: prototip `/tmp` (deterministik, reddedildi; sadece seçim önceliği için fikir). | dev'de 4 Kas (maçın altında review yok; status / news / watch etiketleri) — proda aktarılınca Bitti | — | dev |
 
