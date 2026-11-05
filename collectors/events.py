@@ -262,6 +262,7 @@ def watch_status(w, rs, today):
 
 TIERS = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
 EXPERT_DAYS = 4
+EXPERT_TRIGGER = False   # 5 Kas (Serhat): dış kaynaklar sadece kontrol (Take Tracker karşılaştırması); yeniden bakış tetiklemez
 
 
 def expert_due(PST, by, today):
@@ -694,7 +695,7 @@ def main():
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
-    for n, why_ in expert_due(PST, by, today).items():
+    for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
         DUE.setdefault(n, why_)
         pool.add(n)
     prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
