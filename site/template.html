@@ -5075,6 +5075,13 @@ html body .hlr b{font:700 14px Inter,sans-serif;color:var(--ink);white-space:now
 html body .hlr em{font:700 11px Inter,sans-serif;font-style:normal;color:var(--muted);white-space:nowrap} html body .hlr em.me{color:var(--acc)} html body .hlr em.op{color:#1b2740} html body .hlr em.fa{color:var(--g)}
 :root[data-theme="dark"] body .hlr em.op{color:#9db4ff} @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body .hlr em.op{color:#9db4ff} }
 @media (hover:hover){ html body .hlr:hover b{color:var(--acc)} }
+/* K133: Today card — why a line matters (Claude's view, teammates out, rostered %, games left, Claude's newest sentence) */
+html body .hlr .hlw{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 2px} html body .hlr .hlw>span{font:600 12px Inter,sans-serif;color:var(--muted)}
+html body .hlr .hlw p{flex:1 1 100%;margin:0;font:500 12.5px/1.4 Inter,sans-serif;color:var(--ink);white-space:normal}
+/* K134: Claude's advice inside the frame, Yahoo-like; the current view tag on the newest one */
+html body .pcd .pfeed .pfn .ptk.ptnest,html body #help .pcd.pc1 .pfeed .pfn .ptk.ptnest{margin:8px 0 0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;padding:8px 0 0 !important;border-top:1px solid var(--line) !important;border-radius:0 !important}
+html body .pfeed .pfn{background:var(--n1c,var(--soft));border-radius:14px;padding:11px 12px} html body .pfeed .pfn > .pnw{background:transparent !important;padding:0 !important;border:0 !important}
+html body .pfeed .ptkt{display:block;margin:6px 0 2px}
 </style>
 </head>
 <body>
@@ -6111,15 +6118,26 @@ function gamesView(me){
       const top = cat.filter(([k]) => (z[k] || 0) > 0.8 || k === 'pts').map(([k, l]) => `${t[k]} ${l}`).slice(0, 4);
       return top.join(' · ') + (t.fga >= 10 && t.fgm / t.fga >= .6 ? ` · ${t.fgm}/${t.fga} FG` : ''); };
     const who = n => own[n] ? (own[n].team === me ? 'yours' : own[n].team === opp ? 'opponent' : SN(own[n].team)) : 'free agent';
-    const row = (r, note) => `<div class="hlr" data-pc="${esc(r.name)}"><b>${esc(pshort(r.name))}</b><span>${esc(stl(r))}</span><em class="${own[r.name] ? (own[r.name].team === me ? 'me' : own[r.name].team === opp ? 'op' : '') : 'fa'}">${esc(note || who(r.name))}</em></div>`;
     const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
+    // K133 (Serhat 5 Kas: "only numbers — I can't say I'll take him"): under the line, why it matters — Claude's view (now → rest of season),
+    // the role reason (rotation teammates out), how fast he is being picked up, games left, and Claude's newest sentence on him (last 3 days)
+    const nbaOf = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || (((T.players || {})[nm(n)]) || {}).team || '';
+    const outMates = n => { const t = nbaOf(n); return (D.inj0 || []).filter(i => i.t === t && i.n !== n && /out/i.test(i.s) && (avgMin(i.n) || 0) >= 22).map(i => pshort(i.n)).slice(0, 2); };
+    const left = n => { const t = nbaOf(n), e = (CUR || {}).end; return t && e ? Object.keys(D.nsched || {}).filter(d => d > gDay && d <= e && (D.nsched[d] || []).some(g => g.includes(t))).length : null; };
+    const why = (r, fa) => { const n = r.name, bits = [], om = outMates(n), ro = RO(n), lf = left(n), tk = ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && (Date.now() - Date.parse(x.at)) < 3 * 864e5).sort((a, b) => b.at.localeCompare(a.at))[0];
+      if (om.length) bits.push(`with ${om.join(', ')} out`);
+      if (fa && ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ` · ↑${ro[1].toFixed(1)}` : ''}`);
+      if (fa && lf != null) bits.push(`${lf} game${lf === 1 ? '' : 's'} left this week`);
+      const s1 = tk ? (tk.text.match(/^.*?[.!?](\s|$)/) || [tk.text])[0].trim() : '';
+      return `<div class="hlw">${TAGB(n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div>`; };
+    const row = (r, note, w) => `<div class="hlr" data-pc="${esc(r.name)}"><b>${esc(pshort(r.name))}</b><span>${esc(stl(r))}</span><em class="${own[r.name] ? (own[r.name].team === me ? 'me' : own[r.name].team === opp ? 'op' : '') : 'fa'}">${esc(note || who(r.name))}</em>${w ? why(r, !own[r.name]) : ''}</div>`;
     const sec = [];
-    if (lines.length) sec.push(['Monster lines', lines.slice(0, 3).map(r => row(r)).join('')]);
+    if (lines.length) sec.push(['Monster lines', lines.slice(0, 3).map(r => row(r, '', !own[r.name])).join('')]);
     const mine = lines.filter(r => own[r.name] && own[r.name].team === me);
     if (mine.length) { const best = mine[0], worst = mine[mine.length - 1];
       sec.push(['Your night', row(best, `best · #${lines.indexOf(best) + 1} tonight`) + (mine.length > 1 && worst.zt < -0.4 ? row(worst, 'worst') : '')]); }
     const fa = lines.filter((r, i) => !own[r.name] && (i < 25 || (avgMin(r.name) != null && r.t.min - avgMin(r.name) >= 8))).slice(0, 3);
-    if (fa.length) sec.push(['Free agents', fa.map(r => { const a = avgMin(r.name), j = a != null && r.t.min - a >= 8 ? `${Math.round(r.t.min)} min (avg ${Math.round(a)})` : `#${lines.indexOf(r) + 1} tonight`; return row(r, j); }).join('')]);
+    if (fa.length) sec.push(['Free agents', fa.map(r => { const a = avgMin(r.name), j = a != null && r.t.min - a >= 8 ? `${Math.round(r.t.min)} min (avg ${Math.round(a)})` : `#${lines.indexOf(r) + 1} tonight`; return row(r, j, true); }).join('')]);
     const plays = new Set(gs.flatMap(g => g.teams)), out = Object.entries(own).filter(([n, o]) => (o.team === me || o.team === opp) && start[n] && plays.has(o.nba) && /^(O|Out|SUSP)$/i.test((D.inj || {})[n] || ''));
     if (out.length) sec.push(['Out', out.map(([n, o]) => `<div class="hlr" data-pc="${esc(n)}"><b>${esc(pshort(n))}</b><span>${esc(o.nba)}${(D.injRet || {})[n] ? ' · back ~' + new Date((D.injRet || {})[n] + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : ''}</span><em class="${o.team === me ? 'me' : 'op'}">${o.team === me ? 'yours' : 'opponent'}</em></div>`).join('')]);
     if (!sec.length) return '';
@@ -6369,18 +6387,23 @@ function feedBlock(name){ const tk = (D.advice || {})[name] || [], tg = TAGB(nam
   const NK = ['news', 'injury', 'status', 'trade', 'watch'];
   const loose = tk.filter(x => { const k = key((x.basis || {}).n); if (k && NK.includes(x.kind) && nw.some(n => key(n.t) === k)) { (under[k] = under[k] || []).push(x); return false; } return true; });
   const games = {}, solo = loose.filter(x => { const g = x.kind === 'game' && (x.basis || {}).x; if (!g) return true; (games[g] = games[g] || []).push(x); return false; });
-  const card = (x, nested, gm) => { const b = x.basis, bx = BASIS(nested && b ? {...x, basis: {...b, n: '', na: '', ...(gm ? {x: ''} : {})}} : x, name);
-    return `<div class="ptk${nested ? ' ptnest' : ''}"><div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>${bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : ''}</div>`; };
+  const newest = [...tk].filter(x => x.src !== 'a').sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0];
+  const card = (x, nested, gm) => { const b = x.basis, bx = nested ? '' : BASIS(x, name), tgx = nested && x === newest && tg ? `<span class="ptkt">${tg}</span>` : '';
+    return `<div class="ptk${nested ? ' ptnest' : ''}"><div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div>${tgx}<p class="ptx">${esc(x.text)}</p>${bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : ''}</div>`; };
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
   const news = x => { const u = x.url || pg; return `<div class="pfn"><a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(WHEN(x.at))} · ${esc(ago(x.at))} · ${esc(src(x))}</small></a>${[...(under[key(x.t)] || [])].sort((a, b) => (b.at || '').localeCompare(a.at || '')).map(t => card(t, true)).join('')}</div>`; };
   const latest = (a, xs) => xs.reduce((m, t) => (t.at || '') > m ? t.at : m, a || '');   // a frame sorts by its newest part (a fresh take on an older headline comes up)
   const gframe = (g, xs) => { xs = [...xs].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
     return `<div class="pfn pfg"><div class="pnw pgl"><span><b class="pgk">The game</b> ${esc(g)}</span></div>${xs.map(t => card(t, true, true)).join('')}</div>`; };
-  const items = [...nw.map(x => ({at: latest(x.at, under[key(x.t)] || []), h: news(x)})), ...Object.entries(games).map(([g, xs]) => ({at: latest('', xs), h: gframe(g, xs)})), ...solo.map(x => ({at: x.at || '', h: card(x, false)}))].sort((a, b) => b.at.localeCompare(a.at));
+  // K134 (Serhat 5 Kas, like Yahoo): every item is a frame — the headline (news, the game's line, the weekly numbers) and Claude's advice under it;
+  // no "Based on" box (the frame is the basis); Claude's current view (NOW → ROS) rides on his newest advice
+  const solo1 = x => { const b = x.basis || {}, bx = typeof b === 'object' ? (b.x || '') : '', lab = x.kind === 'review' ? 'Weekly review' : KD(x).replace(/^after (the )?/, '') || 'Note';
+    return `<div class="pfn pfg"><div class="pnw pgl"><span><b class="pgk">${esc(lab)}</b> ${esc(bx)}</span></div>${card(x, true, true)}</div>`; };
+  const items = [...nw.map(x => ({at: latest(x.at, under[key(x.t)] || []), h: news(x)})), ...Object.entries(games).map(([g, xs]) => ({at: latest('', xs), h: gframe(g, xs)})), ...solo.map(x => ({at: x.at || '', h: solo1(x)}))].sort((a, b) => b.at.localeCompare(a.at));
   if (!items.length && !tg) return '';
   const N = 4;
-  return `<div class="pcl">Claude &amp; news</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>More (${items.length - N})</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
+  return `<div class="pcl">Claude &amp; news</div>${tg && !newest ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>More (${items.length - N})</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60

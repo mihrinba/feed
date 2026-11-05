@@ -196,4 +196,6 @@ görüntülerden bakar.
 - **Players filtreleri (K130):** Stats açılır liste: Season / Last month / Last 2 weeks / Last week / Yesterday / Today; Show açılır liste: All players / My players / Free agents. Geniş ekranda ikisi ve arama tek satırda.
 - **Maç altındaki yorumlar (K131):** tek satıra katlı: "Claude's takes · 4 — James, Embiid, Brown +1", basınca açılır.
 - **NBA → Games "Today" kartı (K132, Serhat 5 Kas):** maçların üstünde, günün özeti: Monster lines (gecenin en değerli 3 satırı), Your night (en iyi / en kötü), Free agents (gecenin ilk 25'i ya da ortalamasından 8+ dk fazla oynayan boştakiler), Out (senin ve rakibinin bu haftaki starter'larından çıkanlar). Veriden; Claude'un günlük cümlesi sonra (yorum hattı).
+- **Today kartı satırları (K133, Serhat 5 Kas: "sadece rakamlar var, bakıp alırım diyemem"):** boştaki oyuncuların (Monster lines'ta da) altında neden önemli olduğu: Claude'un görüşü (NOW → ROS etiketi), takımında çıkan rotasyon oyuncuları ("with X out"), sahiplik ve artışı, bu hafta kalan maç, Claude'un son 3 gündeki en yeni cümlesi.
+- **Kart akışı Yahoo gibi (K134, Serhat 5 Kas):** her öğe bir çerçeve: başlık (haber / maç satırı / haftalık sayılar) ve hemen altında Claude'un yorumu; "Based on" kutusu yok; Claude'un güncel görüş etiketi (NOW → ROS) en yeni yorumunun üstünde (ayrı etiket satırı yok).
 
