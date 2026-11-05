@@ -1,0 +1,2224 @@
+{
+ "rules": 10,
+ "at": "2026-11-05T19:45:00Z",
+ "players": {
+  "Jalen Johnson": {
+   "text": "Top 50 now and a Top 25 player for the rest of the season. The gap is his shooting: 42% from the field against 49% last season, in the same lead role that ranked 19th. The sprained ankle has cost two games; ESPN expects him back around Nov 6, and only a longer absence changes this.",
+   "view": {
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 25",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "ankle keeps him out past Nov 6, or FG stays under 45%",
+    "now_why": "Lead creator again; shooting 42% against his usual 49%, with a sprained ankle.",
+    "rank_now": 35,
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 33,
+     "why": "Same lead role as last season; lean on last season for FG%.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Atlanta's point forward: ranked 19th per game in both 2024-25 and 2025-26, after 42nd in 2023-24. Durability is the only blemish: 2024-25 ended on Jan 25 after 36 games (shoulder soreness first), but he played 75 games last season. Last season his share of the offense grew to lead-creator level and it is the same this year (33 minutes, 8 assists). This season his FG sits at 42%, well under his 49-50% norm, and his free throws and blocks run above his usual. It hinges on the right ankle, sprained Oct 31, and the shot coming back.",
+    "question": "Does the field-goal rate climb back toward 49% once the ankle is right?",
+    "watch": [
+     "FG back to 47%+ over his next 5 games",
+     "32+ minutes in his first 3 games back"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG back to 47%+ over 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.47,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "32+ minutes in first 3 games back",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 3,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starter, lead creator (point forward)",
+     "minutes": "33-35; ~28 in blowouts",
+     "skills": "pts, reb, ast, stl; FG% normally a plus; costs TO",
+     "team": "ATL: shares the ball with Alexander-Walker, McCollum and Daniels; Okongwu at center",
+     "fit": "fits any build; weakest in threes and TO",
+     "age": 24
+    },
+    "injuries": [
+     {
+      "what": "ankle sprain",
+      "from": "2026-10-31",
+      "to": "2026-11-05",
+      "missed": 2,
+      "note": "hurt vs NOP (28 min in a 22-point loss), missed Nov 2 and Nov 4; ESPN return ~Nov 6"
+     },
+     {
+      "what": "minor (quad contusion, calf)",
+      "from": "2025-11-08",
+      "to": "2026-03-23",
+      "missed": 9,
+      "note": "2025-26: nine single or two-game absences, back to full minutes immediately each time; 75 games"
+     },
+     {
+      "what": "right shoulder, season over",
+      "from": "2025-01-25",
+      "to": "2025-04-13",
+      "missed": 38,
+      "note": "2024-25: shoulder soreness in Dec-Jan, then out the last 38 games; 36 games total"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Okongwu out",
+      "since": "2025-26",
+      "games": 6,
+      "min": [
+       35.1,
+       36.3
+      ],
+      "note": "usage rose (23 to 26 per 36) and assists went from 7.7 to 10.0",
+      "again": "when Atlanta's center sits, more of the offense runs through him"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-01-25",
+      "kind": "injury",
+      "text": "2024-25 season ended after 36 games (shoulder); missed the last 38."
+     },
+     {
+      "date": "2025-11-13",
+      "kind": "minutes",
+      "text": "Minutes jumped from 31 to 38 a night; lead-creator role from here."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "blowout",
+      "text": "29 min in a 47-point win; sat late."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "injury",
+      "text": "Sprained ankle vs NOP, questionable to return; 28 min in a 22-point loss."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "injury",
+      "text": "Missed vs IND (ankle); Dort started, Daniels and Okongwu got 32 min."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "injury",
+      "text": "Missed at WAS (ankle); ESPN return estimate Nov 6."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 starts, 33 min, lead creator (8 ast), FG 42% well below his norm",
+     "2026-11": "missed the first two games with the ankle sprain",
+     "2025-26": "ranked 19th in 75 games; usage at lead-creator level",
+     "2024-25": "ranked 19th per game, but only 36 games (out from Jan 25)",
+     "2023-24": "ranked 42nd in 56 games"
+    },
+    "draft": "Top 25 per game two years running; price him as a second-rounder with a durability discount (36 games in 2024-25)."
+   }
+  },
+  "Nickeil Alexander-Walker": {
+   "text": "Expect a Top 50 player now and for the rest of the season. He takes more shots per minute than last season, when he ranked 28th in the same starting job. His threes should cool from the hot start, and his free throws should climb back toward last season's 90%; the two roughly cancel.",
+   "view": {
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "minutes slip under 30 for two weeks",
+    "now_why": "Starter taking more shots than last season; threes hot, free throws cold.",
+    "rank_now": 51,
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 31,
+     "why": "Same starting job with more shots; last season steadies the three and FT rates.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Bench wing in Minnesota through 2024-25 (ranked 218th, 25 min), then a breakout in Atlanta: ranked 28th in 2025-26 as a 33-minute starter, with 3+ threes and 90% free throws. Durable: 82 and 78 games the last two seasons. This year he takes even more of the offense (most shots per minute on the team), but plays 30 minutes instead of 33 because Atlanta's wing group is deeper (Dort, Wiggins, McCollum). The threes are running above his usual rate and the free throws below. It hinges on the minutes staying at 30+.",
+    "question": "Do the minutes stay at 30+ with Atlanta's deeper wing rotation?",
+    "watch": [
+     "30+ minutes over his next 5 games",
+     "3+ threes a game over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "30+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "3+ threes a game over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starter, top shot-taker",
+     "minutes": "30-32; ~28 in blowouts",
+     "skills": "pts, 3PM, FT%, stl; hurts reb, blk",
+     "team": "ATL: scoring share rises when Johnson sits",
+     "fit": "good for threes and FT% builds",
+     "age": 28
+    },
+    "injuries": [
+     {
+      "what": "low back spasms",
+      "from": "2025-11-08",
+      "to": "2025-11-10",
+      "missed": 2,
+      "note": "back at 22 min, full by the second game"
+     },
+     {
+      "what": "sprained right toe",
+      "from": "2026-04-12",
+      "to": "2026-04-12",
+      "missed": 1,
+      "note": "final day of 2025-26"
+     },
+     {
+      "what": "none",
+      "from": "2024-10-22",
+      "to": "2025-04-13",
+      "missed": 0,
+      "note": "2024-25: all 82 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       30.0,
+       31.5
+      ],
+      "note": "30 points and 7.5 threes a game; minutes barely moved, the shots did",
+      "again": "next time Johnson sits, he is the first scorer up"
+     },
+     {
+      "when": "Jalen Johnson out",
+      "since": "2025-26",
+      "games": 7,
+      "min": [
+       33.5,
+       32.0
+      ],
+      "note": "value rose with more shots, minutes flat",
+      "again": "same pattern as Nov 2026"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-02-08",
+      "kind": "role",
+      "text": "Minnesota: moved into the starting five for two weeks."
+     },
+     {
+      "date": "2025-10-31",
+      "kind": "role",
+      "text": "Atlanta: bench to starter; stayed there all season."
+     },
+     {
+      "date": "2025-11-23",
+      "kind": "minutes",
+      "text": "Minutes rose from 30 to 37."
+     },
+     {
+      "date": "2026-03-18",
+      "kind": "minutes",
+      "text": "Minutes back to 30 late in 2025-26."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "hot",
+      "text": "With Johnson out: 30 points and 7.5 threes a game over two games."
+     },
+     {
+      "date": "2026-11-05",
+      "kind": "lesson",
+      "text": "Nov 3-5 views had him Top 75-80 while he ranked about 50th as a starter; we leaned on the luck-adjusted rank and ignored his 28th-place finish in the same job."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 starts, 30 min, 3.1 threes, FG 43%, FT 81%",
+     "2026-11": "2 starts with Johnson out, 30 points and 7.5 threes a game",
+     "2025-26": "breakout: ranked 28th in 78 games, 33 min, FT 90%",
+     "2024-25": "Minnesota bench, ranked 218th, 25 min"
+    },
+    "draft": "Two seasons of real production as a starter; a Top 50 shooting guard price next year, more if Atlanta's minutes go back to 33.",
+    "lessons": [
+     "Nov 3-5 Top 75-80 was a tier low: a real starting role with more shots, and a 28th-place season behind it."
+    ]
+   }
+  },
+  "Dyson Daniels": {
+   "text": "Expect a Top 50 player now and for the rest of the season. Only his shooting is down, 44% against 52% last season, in the same starting role with steals still elite. Minutes under 30 are the risk; the two games without Johnson (ESPN ~Nov 6) brought them back to 32.",
+   "view": {
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "minutes stay under 30 once Johnson is back",
+    "now_why": "Starter with elite steals; field-goal rate 44% against 52% last season should recover.",
+    "rank_now": 68,
+    "proj": {
+     "w": {
+      "season": 0.35,
+      "l14": 0.15,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 30,
+     "why": "Same role; last season anchors FG% and steals.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Defensive guard who broke out in 2024-25 with Atlanta (ranked 14th, 3.0 steals a game, 76 games). Last season he fell to 45th: threes almost vanished and steals dropped to 2.0, while assists rose to 5.9. Durable: 76 games in each of the last two seasons, only one- or two-game absences. This season steals are back up but minutes fell from 33 to 30, and he shoots 44% against 52% last season. It hinges on minutes; steals keep him in the Top 50 at 30+.",
+    "question": "Do his minutes return to 32+ once Johnson is back?",
+    "watch": [
+     "32+ minutes over 5 games",
+     "FG back to 48%+ over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "32+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "FG 48%+ over 5 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.48,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starter, defensive guard / secondary handler",
+     "minutes": "29-31; 32+ when Johnson sits",
+     "skills": "stl (elite), ast, reb for a guard, FG%; hurts FT%, 3PM",
+     "team": "ATL: handles more when Johnson or Alexander-Walker sits",
+     "fit": "punt FT% and punt threes",
+     "age": 23
+    },
+    "injuries": [
+     {
+      "what": "minor (hip, ankle bursitis, big toe)",
+      "from": "2025-12-23",
+      "to": "2026-04-12",
+      "missed": 6,
+      "note": "2025-26: six single-game absences, back to full minutes within two games"
+     },
+     {
+      "what": "sore left ankle and two short absences",
+      "from": "2024-10-30",
+      "to": "2025-01-27",
+      "missed": 5,
+      "note": "2024-25: 76 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       28.9,
+       32.5
+      ],
+      "note": "12.5 rebounds and 6 assists a game; Landale also out both games",
+      "again": "next Johnson absence: 32 min and a rebounding bump"
+     },
+     {
+      "when": "Alexander-Walker out",
+      "since": "2025-26",
+      "games": 3,
+      "min": [
+       33.1,
+       36.0
+      ],
+      "note": "assists 5.7 to 10.7",
+      "again": "he becomes the main handler"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-11-30",
+      "kind": "minutes",
+      "text": "Minutes rose from 30 to 37."
+     },
+     {
+      "date": "2026-01-26",
+      "kind": "minutes",
+      "text": "Minutes back to 30."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "blowout",
+      "text": "23 min in a 47-point win."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "With Johnson out: 31 and 34 min, 12.5 rebounds a game, but 30% shooting."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 starts, 29 min, 3.0 steals, FG 49%",
+     "2026-11": "2 games without Johnson: 32.5 min, 12.5 reb, 6 ast, FG 30%",
+     "2025-26": "ranked 45th: steals down to 2.0, assists up to 5.9",
+     "2024-25": "ranked 14th, 3.0 steals, 76 games"
+    },
+    "draft": "2+ steals a game three seasons running with weak FT and no threes; a Top 50 pick, best in FT-punt builds."
+   }
+  },
+  "Onyeka Okongwu": {
+   "text": "Top 80 now and a Top 50 player for the rest of the season. His blocks and steals are both running about a third below last season, and those numbers tend to come back. Same starting job, so their return moves him toward last season's 41st; Johnson's absence (ESPN ~Nov 6) only adds minutes briefly.",
+   "view": {
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "blocks stay under 1 for two more weeks, or minutes under 29",
+    "now_why": "Starting center at 29 minutes; blocks and steals a third below last season.",
+    "rank_now": 85,
+    "proj": {
+     "w": {
+      "season": 0.35,
+      "l14": 0.15,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 30,
+     "why": "Same role; blocks and steals revert toward last season.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Atlanta's center: a backup through 2023-24 (ranked 100th in 55 games), starter from Jan 2025 (ranked 67th that season) and 36-41st in 2025-26 after adding threes (1.9 a game). Durable since 2024: 74 games both years, short absences only. Adding the three lowered his FG from the high 50s to 48%, and that lower level is his real one now. This season minutes are down to 29 and blocks and steals are down a third. It hinges on the stocks returning; the role is the same.",
+    "question": "Do his blocks and steals return to last season's 1.1 each?",
+    "watch": [
+     "1+ blocks a game over the next 8 games",
+     "30+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "1+ blocks a game over 8 games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.0,
+      "games": 8,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "30+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 30,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting center, stretch big",
+     "minutes": "28-31; 32 when Johnson sits",
+     "skills": "reb, blk, 3PM for a big, low TO; FG% now average",
+     "team": "ATL: only true center in the main rotation (Landale behind him)",
+     "fit": "rare threes-plus-blocks big; fits most builds",
+     "age": 25
+    },
+    "injuries": [
+     {
+      "what": "left ankle, illness, 4-game absence",
+      "from": "2025-11-22",
+      "to": "2026-03-28",
+      "missed": 7,
+      "note": "2025-26: back to full minutes on return each time"
+     },
+     {
+      "what": "toe; 5-game absence",
+      "from": "2024-10-28",
+      "to": "2024-12-28",
+      "missed": 7,
+      "note": "2024-25: returned at 18 min, full by the second game"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       28.3,
+       32.0
+      ],
+      "note": "13 rebounds a game; Landale also out",
+      "again": "next Johnson absence: 32 min and big rebounding nights"
+     },
+     {
+      "when": "Jalen Johnson out",
+      "since": "2024-25",
+      "games": 45,
+      "min": [
+       24.3,
+       30.1
+      ],
+      "note": "became the starter in the second half of 2024-25",
+      "again": "already a starter now"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-01-20",
+      "kind": "role",
+      "text": "Bench to starter."
+     },
+     {
+      "date": "2025-02-08",
+      "kind": "minutes",
+      "text": "Minutes rose from 24 to 31."
+     },
+     {
+      "date": "2025-11-13",
+      "kind": "role",
+      "text": "Back into the starting five for good."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "blowout",
+      "text": "22 min in a 47-point win."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "With Johnson out: 33 and 31 min, 13 rebounds a game."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 starts, 28 min, 7.1 reb, 0.7 blk, FG 45%",
+     "2026-11": "2 games without Johnson: 32 min, 13 reb, FG 50%",
+     "2025-26": "ranked 41st; starter from Nov 13, 1.9 threes, FG 48%",
+     "2024-25": "starter from Jan; ranked 67th",
+     "2023-24": "backup, ranked 100th in 55 games"
+    },
+    "draft": "Threes-plus-blocks center with a Top 50 season behind him; check in March whether the blocks came back."
+   }
+  },
+  "Aaron Wiggins": {
+   "text": "Expect a Top 120 player now and for the rest of the season. Atlanta gives him a bigger job than any he had in Oklahoma City: 26 minutes every night and about three more shots a game. His threes will cool somewhat; a cut below 24 minutes is what would push him outside the Top 120.",
+   "view": {
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "minutes fall below 24",
+    "now_why": "Sixth man with 26 minutes and more shots than at OKC; threes a bit hot.",
+    "rank_now": 115,
+    "proj": {
+     "w": {
+      "season": 0.45,
+      "l14": 0.25,
+      "l7": 0.1,
+      "prev": 0.2
+     },
+     "min": 26,
+     "why": "New, larger bench role; this season carries most of the weight.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Bench wing in Oklahoma City: ranked 146th in 2024-25 and 260th in 2025-26, at 22-23 minutes, starting only when someone sat. He missed 11 games in Nov 2025 and needed 13 games to regain his minutes. Atlanta made him a 26-minute sixth man this season with more shots (usage 18.4 vs 16.5); never a starter so far. Threes are up and running a bit hot; the role is the real change. It hinges on minutes staying at 25+.",
+    "question": "Do the 26 minutes last as Atlanta's wings get healthy?",
+    "watch": [
+     "25+ minutes over 5 games",
+     "2+ threes a game over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "25+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 25,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "2+ threes a game over 5 games",
+      "metric": "tpm",
+      "op": ">=",
+      "value": 2.0,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "sixth man (bench wing)",
+     "minutes": "24-27",
+     "skills": "pts, 3PM; little in ast, blk; FT% low volume",
+     "team": "ATL: behind Alexander-Walker, Daniels, Johnson; competes with McCollum and Dort",
+     "fit": "threes and points only",
+     "age": 27
+    },
+    "injuries": [
+     {
+      "what": "left knee contusion",
+      "from": "2026-10-27",
+      "to": "2026-10-28",
+      "missed": 0,
+      "note": "questionable, played"
+     },
+     {
+      "what": "11-game absence, then adductor and groin",
+      "from": "2025-11-07",
+      "to": "2026-01-23",
+      "missed": 15,
+      "note": "2025-26: came back at 20-22 min and took 13 games to regain his minutes"
+     },
+     {
+      "what": "5-game absence",
+      "from": "2025-03-25",
+      "to": "2025-04-02",
+      "missed": 5,
+      "note": "2024-25: slow return (19, 21, 13 min)"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "an OKC starter out (Gilgeous-Alexander, Wallace, Dort)",
+      "since": "2024-25",
+      "games": 13,
+      "min": [
+       21.5,
+       30.0
+      ],
+      "note": "30 minutes and Top 80-level value as a fill-in",
+      "again": "an Atlanta wing injury should push him toward 30 minutes"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-11-07",
+      "kind": "injury",
+      "text": "OKC: 11-game absence; 13 games to get his minutes back."
+     },
+     {
+      "date": "2026-01-05",
+      "kind": "role",
+      "text": "OKC: bench to starter for a month."
+     },
+     {
+      "date": "2026-03-21",
+      "kind": "minutes",
+      "text": "OKC: minutes cut from 21 to 15 late in the season."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "trade",
+      "text": "First game for Atlanta: 26-minute sixth man."
+     },
+     {
+      "date": "2026-11-05",
+      "kind": "lesson",
+      "text": "Nov 3-5 views had him Below 150 / Top 160 from his OKC ranks; the Atlanta role is bigger and he has ranked about 115th."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 games off the bench, 26 min, 2.9 threes, FG 49%",
+     "2026-11": "2 games, 26.5 min, cold (35% FG)",
+     "2025-26": "OKC, ranked 260th, 22 min, injuries early",
+     "2024-25": "OKC, ranked 146th, 23 min"
+    },
+    "draft": "Value is all minutes: at 26+ a Top 120 wing, below that waiver level.",
+    "lessons": [
+     "Nov 3-5 Below 150 / Top 160 read his OKC role, not the bigger Atlanta one."
+    ]
+   }
+  },
+  "CJ McCollum": {
+   "text": "Expect a Top 160 player now and for the rest of the season. At 35 he plays 27 minutes in a deeper Atlanta backcourt, takes fewer shots than last season, and came off the bench on Nov 4. Top 120 if Johnson's ankle keeps him out past ESPN's Nov 6 estimate; without Johnson last season he took far more shots.",
+   "view": {
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "Top 160",
+    "upside": "Top 120",
+    "upside_p": "low",
+    "upside_if": "Johnson misses more time",
+    "changes": "back to 30+ minutes as a starter",
+    "now_why": "Bench or spot starter at 27 minutes; fewer shots than last season, at 35.",
+    "rank_now": 139,
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 26,
+     "why": "Smaller role than last season; this season leads.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Veteran scorer: ranked 45th in 2023-24, 120th in 2024-25 (56 games, a 13-game absence early) and 128th in 2025-26, when Washington traded him to Atlanta in January. Durable last season (76 games). His value is points and threes; steals and blocks are thin. This season his minutes fell to 27 and his shot share to the lowest of these years, and Flemings took his starting spot on Nov 4. It hinges on minutes; only an injury to Johnson or another guard brings 30 back.",
+    "question": "Is he a starter or a bench scorer once Johnson returns?",
+    "watch": [
+     "3+ starts in the next 5 games",
+     "28+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "3+ starts in the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "28+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 28,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "bench scorer / spot starter",
+     "minutes": "25-30",
+     "skills": "pts, 3PM, FT%; hurts blk, reb",
+     "team": "ATL: behind Alexander-Walker and Daniels; Flemings and Wiggins push for minutes",
+     "fit": "points-and-threes builds",
+     "age": 35
+    },
+    "injuries": [
+     {
+      "what": "none",
+      "from": "2025-10-22",
+      "to": "2026-04-10",
+      "missed": 0,
+      "note": "2025-26: 76 of 76 games"
+     },
+     {
+      "what": "13-game absence; rest",
+      "from": "2024-10-30",
+      "to": "2025-03-28",
+      "missed": 18,
+      "note": "2024-25: back at full minutes right away; sat 5 second games of back-to-backs"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2025-26",
+      "games": 5,
+      "min": [
+       28.8,
+       28.2
+      ],
+      "note": "shots jumped (usage 22.6 to 28.2), Top 50-level value in a small sample",
+      "again": "if Johnson sits for weeks, McCollum gets the shots"
+     },
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       26.0,
+       28.5
+      ],
+      "note": "8.5 assists a game but 29% shooting; started one, came off the bench in the other",
+      "again": "short absences change little now"
+     }
+    ],
+    "log": [
+     {
+      "date": "2024-10-30",
+      "kind": "injury",
+      "text": "NOP: 13-game absence."
+     },
+     {
+      "date": "2026-01-11",
+      "kind": "trade",
+      "text": "Traded from Washington to Atlanta; moved to the bench, minutes 32 to 26."
+     },
+     {
+      "date": "2026-02-22",
+      "kind": "role",
+      "text": "Back into Atlanta's starting five."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "role",
+      "text": "Out of the starting lineup at WAS; Flemings started, McCollum played 25 min off the bench."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 starts, 26 min, 2.0 threes, FG 51%",
+     "2026-11": "1 start, 1 bench game; 8.5 ast with Johnson out, FG 29%",
+     "2025-26": "ranked 128th; traded to ATL in Jan",
+     "2024-25": "NOP, ranked 120th in 56 games"
+    },
+    "draft": "Late-round or undrafted next year at 36; value only returns with 30+ minutes."
+   }
+  },
+  "Kingston Flemings": {
+   "text": "Outside the Top 160 now and for the rest of the season. The rookie passes well in 20 minutes a night, but his only start came with Johnson out, and three veteran guards stand ahead of him. Top 120 if he keeps the starting job once Johnson is back (ESPN ~Nov 6), which looks unlikely.",
+   "view": {
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": "Top 120",
+    "upside_p": "low",
+    "upside_if": "keeps the starting job after Johnson returns",
+    "changes": "keeps starting after Johnson returns",
+    "now_why": "Rookie backup guard at 20 minutes; good passer, one start with Johnson out.",
+    "rank_now": 206,
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.3,
+      "l7": 0.2,
+      "prev": 0.0
+     },
+     "min": 20,
+     "why": "Rookie, no prior season; bench minutes.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Rookie guard on the Atlanta bench: 20 minutes a night, a natural passer (about 8 assists per 36) with a turnover cost. He was suspended for one game on Nov 2 and started the next game, Nov 4, with Johnson out and McCollum moved to the bench. Alexander-Walker, Daniels and McCollum stand ahead of him in the backcourt. His blowout minutes (25) are higher than his close-game minutes (19). It hinges on whether the start sticks once Johnson is back.",
+    "question": "Does the Nov 4 start stick once Johnson returns?",
+    "watch": [
+     "2+ starts in the next 4 games",
+     "24+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "2+ starts in the next 4 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 2,
+      "games": 4,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "24+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 24,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "rookie backup point guard",
+     "minutes": "16-23; 25 in blowouts",
+     "skills": "ast, FG% so far; costs TO, little in stl or blk",
+     "team": "ATL: behind Alexander-Walker, Daniels, McCollum",
+     "fit": "assists only for now"
+    },
+    "injuries": [
+     {
+      "what": "league suspension",
+      "from": "2026-11-02",
+      "to": "2026-11-02",
+      "missed": 1,
+      "note": "started the next game"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-04",
+      "games": 1,
+      "min": [
+       20.3,
+       23.0
+      ],
+      "note": "first start; McCollum to the bench",
+      "again": "a Johnson absence can bring a start and ~23 min"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "28 min in a 12-point loss to Miami, his high so far."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "personal",
+      "text": "Suspended one game by the league."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "role",
+      "text": "First career start at WAS with Johnson out; 23 min."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 games off the bench, 20 min, 4.6 ast, 2.3 TO",
+     "2026-11": "suspended Nov 2, first start Nov 4"
+    },
+    "draft": "Rookie passer; his minutes after the All-Star break decide next year's price."
+   }
+  },
+  "Luguentz Dort": {
+   "text": "Outside the Top 160 now and for the rest of the season. His two starts came with Johnson out (ESPN ~Nov 6), and he ranked 253rd as a 27-minute starter in Oklahoma City last season. Without many steals or blocks, a low-usage wing needs 30+ minutes and threes to matter, and those minutes end when Johnson returns.",
+   "view": {
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "keeps starting at 30+ minutes after Johnson returns",
+    "now_why": "Spot starter while Johnson sits; low usage and 35% shooting.",
+    "rank_now": 215,
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.2
+     },
+     "min": 24,
+     "why": "Bench minutes once Johnson is back; season and last season.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Defensive wing who started for Oklahoma City for years: ranked 140th-141st in 2022-24, 117th in 2024-25 (his best, 2.4 threes) and 253rd in 2025-26, when his minutes fell to 27 and his FG to 38.5%. His OKC minutes also dropped late in 2025-26. Atlanta signed him as a bench wing (24 min); he started Nov 2 and Nov 4 with Johnson out and played 31 both nights. Usage is among the lowest in the rotation and his shooting is at 35%. It hinges on 30+ minutes, which depend on Atlanta injuries.",
+    "question": "Does he keep any starting role once Johnson is back?",
+    "watch": [
+     "3+ starts in the next 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "3+ starts in the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "bench wing, spot starter",
+     "minutes": "22-25; 31 as a starter",
+     "skills": "3PM, some stl; hurts FG%, little ast",
+     "team": "ATL: behind Alexander-Walker, Daniels, Johnson; Wiggins is the sixth man",
+     "fit": "none in 9-cat beyond threes",
+     "age": 27
+    },
+    "injuries": [
+     {
+      "what": "stiff neck",
+      "from": "2025-11-05",
+      "to": "2025-11-12",
+      "missed": 5,
+      "note": "eased back: 22, 28, 33 min"
+     },
+     {
+      "what": "right knee; short absences",
+      "from": "2026-02-04",
+      "to": "2026-03-21",
+      "missed": 3,
+      "note": "2025-26: 69 games"
+     },
+     {
+      "what": "patellar tendinitis",
+      "from": "2025-04-09",
+      "to": "2025-04-09",
+      "missed": 1,
+      "note": "2024-25: 72 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       23.7,
+       31.0
+      ],
+      "note": "started both, 10 points and 3 threes a game; value still outside the Top 160",
+      "again": "next Johnson absence: a start and 31 min, still low value"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-10-30",
+      "kind": "minutes",
+      "text": "OKC: minutes cut from 36 to 25."
+     },
+     {
+      "date": "2026-03-12",
+      "kind": "minutes",
+      "text": "OKC: minutes down from 33 to 22 late in 2025-26."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "trade",
+      "text": "First game for Atlanta, off the bench."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "role",
+      "text": "Started vs IND with Johnson out; 31 min, 5 fouls."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "role",
+      "text": "Started again at WAS; 31 min."
+     }
+    ],
+    "arc": {
+     "2026-10": "7 games off the bench, 24 min, FG 35%",
+     "2026-11": "2 starts with Johnson out, 31 min, 3 threes a game",
+     "2025-26": "OKC starter at 27 min, ranked 253rd, FG 38.5%",
+     "2024-25": "OKC starter, ranked 117th (his best)"
+    },
+    "draft": "Not draftable in 9-cat at this usage."
+   }
+  },
+  "Corey Kispert": {
+   "text": "Outside the Top 160 now and for the rest of the season. He is out of the regular rotation, with four coach's-decision DNPs and single-digit minutes most nights. The extra minutes without Johnson are not a role; even 26 minutes a night in Washington two years ago ranked 221st.",
+   "view": {
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "a rotation spot of 18+ minutes",
+    "now_why": "Deep bench shooter; four DNPs and single-digit minutes in most games.",
+    "rank_now": 228,
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.3,
+      "l7": 0.2,
+      "prev": 0.0
+     },
+     "min": 8,
+     "why": "Out of the rotation; current minutes only.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Shooting wing whose ranks have slid every year: 168th in 2022-23, 196th, 221st and 323rd in 2025-26, when Washington traded him to Atlanta in January. He missed 15 games in Nov 2025-Jan 2026. This season he is out of the rotation: four coach's-decision DNPs and 8 minutes a game. Threes and free throws are his only categories. Nothing short of several wing injuries changes that.",
+    "question": "Does he get back into the regular rotation?",
+    "watch": [
+     "15+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "15+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 15,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "end of bench",
+     "minutes": "0-10; 13-18 when a wing sits",
+     "skills": "3PM, FT%; nothing in stl, blk",
+     "team": "ATL: behind six wings and guards",
+     "fit": "none",
+     "age": 27
+    },
+    "injuries": [
+     {
+      "what": "10-game and 5-game absences",
+      "from": "2025-11-28",
+      "to": "2026-01-07",
+      "missed": 17,
+      "note": "2025-26: returned at 13-18 min"
+     },
+     {
+      "what": "5-game absence",
+      "from": "2024-12-05",
+      "to": "2024-12-15",
+      "missed": 5,
+      "note": "2024-25"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jalen Johnson out",
+      "since": "2026-11-02",
+      "games": 2,
+      "min": [
+       5.3,
+       13.0
+      ],
+      "note": "18 and 8 minutes",
+      "again": "an Atlanta wing injury brings 13-18 min, not enough to matter"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-01-11",
+      "kind": "trade",
+      "text": "Traded from Washington to Atlanta."
+     },
+     {
+      "date": "2026-03-30",
+      "kind": "minutes",
+      "text": "Two coach's-decision DNPs late in 2025-26."
+     },
+     {
+      "date": "2026-10-21",
+      "kind": "minutes",
+      "text": "Season opened with a coach's-decision DNP; four in the first seven games."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "minutes",
+      "text": "18 min with Johnson out."
+     }
+    ],
+    "arc": {
+     "2026-10": "3 games at 5 min, 4 DNPs",
+     "2026-11": "13 min a game with Johnson out",
+     "2025-26": "ranked 323rd, traded to ATL in Jan",
+     "2024-25": "WAS bench, 26 min, ranked 221st"
+    },
+    "draft": "Not draftable."
+   }
+  },
+  "Lauri Markkanen": {
+   "text": "Expect a Top 50 player now and for the rest of the season. He takes far fewer shots than last season, when he ranked 8th, and that keeps him out of the Top 25. The 39% shooting against a career 48% is the part that comes back; a sprained right wrist in late October has not helped. Top 25 if his shot share climbs back with Jackson out (ESPN ~Dec 14), which looks unlikely beside George.",
+   "view": {
+    "tier": "Top 50",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": "Top 25",
+    "upside_p": "low",
+    "upside_if": "shot share returns to last season's",
+    "changes": "FG back near 46%, or the wrist flares again",
+    "now_why": "Starter at 33 minutes with Jackson out; 39% shooting and far fewer shots than last season.",
+    "rank_now": 72,
+    "proj": {
+     "w": {
+      "season": 0.3,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 33,
+     "why": "Same starting role, more minutes with Jackson out; last season anchors FG% and FT%.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Utah's scoring forward: ranked 19th in 2022-23, 12th in 2023-24 (55 games), 94th in 2024-25 (47 games, FG 42%) and 8th in 2025-26 with a career-high shot share, until his season ended Feb 23 after 42 games. Games have fallen four years in a row (66, 55, 47, 42), and Utah ended both of his last two seasons early. This year Jackson, George and the rookie Peterson share the ball, so his shot share fell back to his 2024-25 level. He sprained his right wrist on Oct 26 and missed one game. Jackson's torn MCL (out to ~Dec 14) gives him 33 minutes; it hinges on his FG recovering.",
+    "question": "Does his field-goal rate recover toward his career 48% after the wrist sprain?",
+    "watch": [
+     "FG 45%+ over the next 6 games",
+     "32+ minutes over 4 games while Jackson is out"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG 45%+ over 6 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.45,
+      "games": 6,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "32+ minutes over 4 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 32,
+      "games": 4,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting forward, second option",
+     "minutes": "29 with Jackson; 33 without",
+     "skills": "pts, 3PM, FT%, reb; little in ast, stl",
+     "team": "UTA: rebuilding; shares shots with George, Jackson, Peterson, Bailey",
+     "fit": "points, threes and FT% builds",
+     "age": 29
+    },
+    "injuries": [
+     {
+      "what": "right wrist sprain",
+      "from": "2026-10-26",
+      "to": "2026-10-30",
+      "missed": 1,
+      "note": "6 min the night it happened; back Oct 31 with 29, 31, 39 min"
+     },
+     {
+      "what": "7-game absence; season ended early",
+      "from": "2026-01-14",
+      "to": "2026-02-23",
+      "missed": 16,
+      "note": "2025-26: back to full minutes by the third game; last game Feb 23 (42 games)"
+     },
+     {
+      "what": "9-game absence; season ended early",
+      "from": "2025-02-24",
+      "to": "2025-03-17",
+      "missed": 22,
+      "note": "2024-25: returned at 28, 19, 26 min; last game Mar 17 (47 games)"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jaren Jackson Jr. out",
+      "since": "2026-10-31",
+      "games": 3,
+      "min": [
+       28.5,
+       33.0
+      ],
+      "note": "more rebounds (5.5 to 8.0) and a few more points",
+      "again": "while Jackson is out (~Dec 14): 33 min"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-03-17",
+      "kind": "injury",
+      "text": "2024-25 ended after 47 games."
+     },
+     {
+      "date": "2026-02-01",
+      "kind": "minutes",
+      "text": "Minutes cut from 37 to 28."
+     },
+     {
+      "date": "2026-02-23",
+      "kind": "injury",
+      "text": "Last game of 2025-26 (42 games); Utah closed his season."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "injury",
+      "text": "Sprained right wrist vs MEM after 6 min; same night Jackson tore his MCL."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "injury",
+      "text": "Missed vs SAS (wrist)."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "return",
+      "text": "Back vs POR, 29 min in a 22-point loss."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "minutes",
+      "text": "39 min at NOP with Jackson out."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games, 28.6 min, FG 35.5%, wrist sprain",
+     "2026-11": "2 games, 35 min, 21.5 pts, 4.5 threes, FG 45%",
+     "2025-26": "ranked 8th in 42 games; season ended Feb 23",
+     "2024-25": "ranked 94th in 47 games, FG 42%",
+     "2023-24": "ranked 12th in 55 games"
+    },
+    "draft": "Top 50 per game with a Top 10 ceiling when Utah gives him the ball, but 42-55 games a season lately; price in the missed games and Utah's late-season shutdowns."
+   }
+  },
+  "Jaxson Hayes": {
+   "text": "Top 120 until Nurkic returns (ESPN ~Nov 13), then a Top 160 player for the rest of the season. He starts at center with Nurkic and Jackson out, and blocks carry him; as a backup his best rank in four seasons was 215th. Top 120 for longer if Nurkic's foot keeps him out, and Jackson's absence (ESPN ~Dec 14) keeps frontcourt minutes open.",
+   "view": {
+    "tier": "Top 120",
+    "role": "borrowed",
+    "window": "until Nurkic returns ~Nov 13",
+    "ros": "Top 160",
+    "upside": "Top 120",
+    "upside_p": "mid",
+    "upside_if": "Nurkic's foot keeps him out",
+    "changes": "Nurkic's return date, and whether Hayes keeps 22+ minutes after it",
+    "now_why": "Starting center with Nurkic and Jackson out; blocks carry him, shooting below his usual 70%.",
+    "rank_now": 105,
+    "proj": {
+     "w": {
+      "season": 0.2,
+      "l14": 0.3,
+      "l7": 0.5,
+      "prev": 0.0
+     },
+     "min": 21,
+     "why": "Starter until Nurkic returns mid-week, then backup minutes; weight the recent role.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Athletic backup center: ranked between 215th and 259th in each of the last four seasons, at 12-20 minutes, with the Lakers in 2024-26. Whenever he started he produced (2025-26: 9 starts with Ayton out, 27 min, Top 50-level value). He missed 21 games in Nov-Dec 2024 and came back slowly. Utah signed him for 2026-27; after a shoulder scare on Oct 26 he has started since Oct 28 with Jackson (MCL) and Nurkic (foot) out. His FG is 56% against a career 70%, which should rise. It hinges entirely on starting.",
+    "question": "How many minutes does he keep once Nurkic is back?",
+    "watch": [
+     "3+ starts in the next 5 games",
+     "1.5+ blocks a game over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "3+ starts in the next 5 games",
+      "metric": "starts",
+      "op": ">=",
+      "value": 3,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "1.5+ blocks over 5 games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.5,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting center while Nurkic is out; backup otherwise",
+     "minutes": "21-26 as a starter; 15-18 as a backup",
+     "skills": "FG%, blk, reb; hurts FT%, no threes",
+     "team": "UTA: Nurkic (foot, ~Nov 13), Jackson (MCL, ~Dec 14) out; Bamba behind him",
+     "fit": "FT-punt big",
+     "age": 26
+    },
+    "injuries": [
+     {
+      "what": "right shoulder soreness",
+      "from": "2026-10-26",
+      "to": "2026-10-26",
+      "missed": 1,
+      "note": "returned with a start and 37 min"
+     },
+     {
+      "what": "left knee soreness, back, foot",
+      "from": "2025-10-24",
+      "to": "2026-04-07",
+      "missed": 13,
+      "note": "2025-26: short absences only"
+     },
+     {
+      "what": "6-game and 15-game absences",
+      "from": "2024-11-13",
+      "to": "2024-12-31",
+      "missed": 21,
+      "note": "2024-25: came back at 18, 11, 6 min"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jackson and Nurkic out",
+      "since": "2026-10-28",
+      "games": 5,
+      "min": [
+       20.5,
+       25.2
+      ],
+      "note": "starting center; blocks near 2 a game",
+      "again": "next Utah big injury: back to the starting five"
+     },
+     {
+      "when": "Ayton out (LAL)",
+      "since": "2025-26",
+      "games": 9,
+      "min": [
+       16.9,
+       27.4
+      ],
+      "note": "Top 50-level value as a starter",
+      "again": "as a starter he produces; as a backup he does not"
+     },
+     {
+      "when": "Davis gone (LAL)",
+      "since": "2024-25",
+      "games": 35,
+      "min": [
+       14.6,
+       22.5
+      ],
+      "note": "starter, value still outside the Top 160",
+      "again": "22 minutes is not enough"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-01-30",
+      "kind": "role",
+      "text": "LAL: bench to starter after Davis left; minutes 16 to 25."
+     },
+     {
+      "date": "2026-03-03",
+      "kind": "minutes",
+      "text": "LAL: minutes back from 13 to 23."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "injury",
+      "text": "Missed vs MEM (right shoulder soreness)."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "role",
+      "text": "First Utah start vs SAS, 37 min, with Jackson out."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "foul",
+      "text": "Fouled out in 21 min at NOP."
+     }
+    ],
+    "arc": {
+     "2026-10": "5 games (3 starts), 25.6 min, 2.0 blk, FG 60%",
+     "2026-11": "2 starts, 21.5 min, FG 45%, 2.5 TO",
+     "2025-26": "LAL backup, ranked 259th, 18 min",
+     "2024-25": "LAL, ranked 215th; 35 starts after Davis left"
+    },
+    "draft": "Only a late flier in years he projects as a starter; as a backup he has never ranked inside 200."
+   }
+  },
+  "Mo Bamba": {
+   "text": "Outside the Top 160 now and for the rest of the season. His current rank rests on 73% shooting against a career 48%, in 18 minutes off the bench. The blocks are real, but his last four seasons ranked 183rd or worse, and Nurkic's return (ESPN ~Nov 13) cuts his minutes.",
+   "view": {
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "starts at center or 22+ minutes a night",
+    "now_why": "Backup center at 18 minutes; 73% shooting inflates the rank, blocks are the real part.",
+    "rank_now": 92,
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 15,
+     "why": "Five games of hot shooting; last season's rates pull it back.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Shot-blocking center who has bounced around the league: ranked 183rd in 2022-23, then 234th, 268th (32 games with the Clippers and Pelicans) and only 4 games in 2025-26, mostly coach's-decision DNPs. Utah kept him; he sat the first three games, then entered the rotation the night Jackson tore his MCL (29 min). He has played 15-18 minutes since, behind Hayes. His FG is far above anything he has done before. A sprained right ankle on Nov 3 did not cost a game.",
+    "question": "Does he keep 15+ minutes once Nurkic is back?",
+    "watch": [
+     "18+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "18+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 18,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "backup center",
+     "minutes": "15-18; 29 the night Jackson was hurt",
+     "skills": "blk, reb, FG% (in short minutes); hurts FT%",
+     "team": "UTA: behind Hayes; Nurkic (~Nov 13) and Jackson (~Dec 14) out",
+     "fit": "blocks only",
+     "age": 28
+    },
+    "injuries": [
+     {
+      "what": "sprained right ankle",
+      "from": "2026-11-03",
+      "to": "2026-11-04",
+      "missed": 0,
+      "note": "questionable, played 15 min"
+     },
+     {
+      "what": "5-game absence",
+      "from": "2025-03-19",
+      "to": "2025-03-28",
+      "missed": 5,
+      "note": "2024-25; most other absences were coach's decisions"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jackson out",
+      "since": "2026-10-26",
+      "games": 5,
+      "min": [
+       0.0,
+       17.8
+      ],
+      "note": "from DNPs to the rotation; 1.6 blocks a game",
+      "again": "a Utah big injury puts him at 15-20 min"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-21",
+      "kind": "minutes",
+      "text": "Coach's-decision DNPs in the first three games."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "29 min vs MEM after Jackson's knee injury."
+     },
+     {
+      "date": "2026-11-03",
+      "kind": "injury",
+      "text": "Sprained right ankle; played Nov 4."
+     }
+    ],
+    "arc": {
+     "2026-10": "3 DNPs, then 3 games at 18.7 min, 1.7 blk",
+     "2026-11": "2 games, 16.5 min, 9 reb",
+     "2025-26": "4 games (TOR, UTA), mostly DNP",
+     "2024-25": "ranked 268th in 32 games"
+    },
+    "draft": "Not draftable."
+   }
+  },
+  "Ace Bailey": {
+   "text": "Top 120 now and a Top 160 player for the rest of the season. Blocks are the number that falls back: 1.5 a game against 0.7 last season, when he ranked 191st. Jackson's absence (ESPN ~Dec 14) adds minutes but not production; his rebounding jump came with Jackson playing, and that part should stay.",
+   "view": {
+    "tier": "Top 120",
+    "role": "own",
+    "window": "",
+    "ros": "Top 160",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "blocks stay near 1.5 for two more weeks",
+    "now_why": "Starting forward at 31 minutes; blocks double last season's, rebounding up for real.",
+    "rank_now": 103,
+    "proj": {
+     "w": {
+      "season": 0.4,
+      "l14": 0.2,
+      "l7": 0.1,
+      "prev": 0.3
+     },
+     "min": 31,
+     "why": "Starter; last season pulls the block rate back.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Second-year forward, a high pick in 2025: 72 games as a rookie (61 starts), ranked 191st, with a much better second half (17 points in 31 minutes as Utah rebuilt). Utah exercised his 2027-28 option on Nov 2. This season he starts at 31 minutes; rebounds and blocks jumped while his shots and threes fell. With Jackson he played 27 minutes and produced more; without him, 34 minutes and less. It hinges on the blocks; rebounding is the part that should last.",
+    "question": "Do the blocks stay above 1 a game?",
+    "watch": [
+     "1.2+ blocks a game over the next 8 games",
+     "6.5+ rebounds a game over 8 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "1.2+ blocks over 8 games",
+      "metric": "blk",
+      "op": ">=",
+      "value": 1.2,
+      "games": 8,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "6.5+ rebounds over 8 games",
+      "metric": "reb",
+      "op": ">=",
+      "value": 6.5,
+      "games": 8,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting forward",
+     "minutes": "27 with Jackson, 34 without",
+     "skills": "reb, blk, pts; little FT volume, few steals",
+     "team": "UTA: rebuilding; shares the frontcourt with Markkanen and Jackson",
+     "fit": "rebounds and blocks from a wing",
+     "age": 20
+    },
+    "injuries": [
+     {
+      "what": "5-game and 2-game absences",
+      "from": "2025-12-27",
+      "to": "2026-01-10",
+      "missed": 7,
+      "note": "2025-26: came back at 10 and 15 min, full by the third game"
+     },
+     {
+      "what": "single games",
+      "from": "2026-03-09",
+      "to": "2026-04-07",
+      "missed": 3,
+      "note": "2025-26: 72 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Jaren Jackson Jr. out",
+      "since": "2026-10-28",
+      "games": 4,
+      "min": [
+       27.2,
+       34.0
+      ],
+      "note": "more minutes, less production (rebounds 8.5 to 6.0, assists 3.0 to 1.0)",
+      "again": "Jackson's absence does not lift his value"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-11-10",
+      "kind": "role",
+      "text": "Rookie: bench to starter."
+     },
+     {
+      "date": "2026-01-28",
+      "kind": "minutes",
+      "text": "Minutes rose from 27 to 34."
+     },
+     {
+      "date": "2026-03-28",
+      "kind": "minutes",
+      "text": "Back to 34 min for the late-season rebuild stretch."
+     },
+     {
+      "date": "2026-10-23",
+      "kind": "role",
+      "text": "Into the starting five, game 2 of the season."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "news",
+      "text": "Utah exercised his 2027-28 team option."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games (5 starts), 31 min, 7.8 reb, 1.8 blk, FG 50%",
+     "2026-11": "2 starts, 29.5 min, FG 32%",
+     "2025-26": "rookie, ranked 191st; second half 17 pts in 31 min"
+    },
+    "draft": "Young forward with growth signs (rebounds, blocks); a late-round upside pick next year if the blocks last into spring."
+   }
+  },
+  "Keyonte George": {
+   "text": "Top 80 now and a Top 50 player for the rest of the season. Free throws are the gap: 77% against 89% last season, on more than six attempts a game, in the same lead-guard role that ranked 38th. The extra turnovers come with taking more of the offense and will stay.",
+   "view": {
+    "tier": "Top 80",
+    "role": "own",
+    "window": "",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "FT stays under 80% for two more weeks",
+    "now_why": "Lead guard taking more of the offense; free throws 77% against 89% last season.",
+    "rank_now": 129,
+    "proj": {
+     "w": {
+      "season": 0.35,
+      "l14": 0.15,
+      "l7": 0.1,
+      "prev": 0.4
+     },
+     "min": 33,
+     "why": "Same lead role; last season anchors FT%.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Utah's lead guard: ranked 243rd as a rookie and 187th in 2024-25 (FG 39%), then a breakout in 2025-26, ranked 38th with 89% free throws, in 54 games before Utah ended his season on Mar 11. He missed 9 games in February 2026 and was eased back. This season his share of the offense is even larger, and points and assists match last year. Free throws (77%) and more turnovers are what separate him from last season's rank. It hinges on the free throws.",
+    "question": "Do the free throws return to the high 80s?",
+    "watch": [
+     "FT 84%+ over the next 6 games",
+     "turnovers 3.5 or fewer over 6 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FT 84%+ over 6 games",
+      "metric": "ft",
+      "op": ">=",
+      "value": 0.84,
+      "games": 6,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "3.5 or fewer turnovers over 6 games",
+      "metric": "tov",
+      "op": "<=",
+      "value": 3.5,
+      "games": 6,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting lead guard",
+     "minutes": "32-35; 27 in blowouts",
+     "skills": "pts, ast, FT% (normally), 3PM; costs TO, no blocks",
+     "team": "UTA: rebuilding; shares the ball with Markkanen and the rookie Peterson",
+     "fit": "points and assists builds; poor for TO",
+     "age": 22
+    },
+    "injuries": [
+     {
+      "what": "3-game and 6-game absences; season ended early",
+      "from": "2026-02-01",
+      "to": "2026-03-11",
+      "missed": 12,
+      "note": "2025-26: came back at 13 and 23 min; last game Mar 11 (54 games)"
+     },
+     {
+      "what": "left heel; short absences",
+      "from": "2024-12-21",
+      "to": "2025-03-16",
+      "missed": 15,
+      "note": "2024-25: 68 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Markkanen out",
+      "since": "2025-26",
+      "games": 19,
+      "min": [
+       33.9,
+       31.5
+      ],
+      "note": "no gain: fewer assists and lower value",
+      "again": "a Markkanen absence does not help him"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-01-25",
+      "kind": "role",
+      "text": "2024-25: moved to the bench for the rest of the season until April."
+     },
+     {
+      "date": "2026-01-28",
+      "kind": "minutes",
+      "text": "Minutes cut from 34 to 26 before the February absences."
+     },
+     {
+      "date": "2026-03-11",
+      "kind": "injury",
+      "text": "Last game of 2025-26 (54 games); Utah closed his season."
+     },
+     {
+      "date": "2026-11-02",
+      "kind": "blowout",
+      "text": "22 min in a 22-point loss to the Spurs."
+     },
+     {
+      "date": "2026-11-04",
+      "kind": "milestone",
+      "text": "44 min at NOP; 39 points and 9 assists."
+     },
+     {
+      "date": "2026-11-05",
+      "kind": "lesson",
+      "text": "Nov 3-5 views had him Top 150-160; that read the free-throw slump as his level, while the same role ranked 38th last season."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 32 min, 21.7 pts, 6.3 ast, 4.0 TO, FT 80%",
+     "2026-11": "22-min blowout, then 39 points in 44 min",
+     "2025-26": "ranked 38th in 54 games, FT 89%; season ended Mar 11",
+     "2024-25": "ranked 187th, FG 39%"
+    },
+    "draft": "Points-assists guard with a turnover cost; a Top 50 price when the free throws are at last season's level.",
+    "lessons": [
+     "Nov 3-5 Top 150-160 took a cold free-throw month as his level."
+    ]
+   }
+  },
+  "Darryn Peterson": {
+   "text": "Top 160 now and a Top 120 player for the rest of the season. The rookie's 35% shooting is the whole drag; the starting job, 30 minutes, free throws and rising assists are already there. Rookie shooting improves through a season, though only partly, so expect a steady climb rather than a jump.",
+   "view": {
+    "tier": "Top 160",
+    "role": "own",
+    "window": "",
+    "ros": "Top 120",
+    "upside": "Top 80",
+    "upside_p": "low",
+    "upside_if": "his shot starts falling while he keeps 30+ minutes",
+    "changes": "field-goal rate climbs past 40%",
+    "now_why": "Rookie starter at 30 minutes; 35% shooting drags an otherwise complete line.",
+    "rank_now": 141,
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.3,
+      "l7": 0.2,
+      "prev": 0.0
+     },
+     "min": 30,
+     "why": "Rookie starter; this season only.",
+     "at": "2026-11-05T19:45:00Z",
+     "b2b": "plays"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Rookie guard who has started all eight games for rebuilding Utah at 30 minutes. Everything but the shot is in place: free throws at 86%, steals, and assists rising in November. His FG is 35%, the one big drag. He took a blow to the nose on Oct 29 and returned the same game. It hinges on how fast the shooting improves; minutes are safe on a rebuilding team.",
+    "question": "Does the field-goal rate climb past 40%?",
+    "watch": [
+     "FG 40%+ over the next 6 games",
+     "4.5+ assists over 6 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "FG 40%+ over 6 games",
+      "metric": "fg",
+      "op": ">=",
+      "value": 0.4,
+      "games": 6,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     },
+     {
+      "id": "w2",
+      "text": "4.5+ assists over 6 games",
+      "metric": "ast",
+      "op": ">=",
+      "value": 4.5,
+      "games": 6,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "rookie starting guard",
+     "minutes": "26-36",
+     "skills": "FT%, pts, ast, stl; hurts FG%",
+     "team": "UTA: rebuilding; shares the ball with George and Markkanen",
+     "fit": "FG-punt guard for now"
+    },
+    "injuries": [
+     {
+      "what": "nose (blow to the face)",
+      "from": "2026-10-29",
+      "to": "2026-10-29",
+      "missed": 0,
+      "note": "left in the first quarter, back in the second"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-10-29",
+      "kind": "injury",
+      "text": "Hit in the face vs SAS, left in the first quarter, returned in the second."
+     },
+     {
+      "date": "2026-10-31",
+      "kind": "blowout",
+      "text": "36 min in a 22-point loss; rebuilding team keeps him on the floor."
+     },
+     {
+      "date": "2026-11-05",
+      "kind": "lesson",
+      "text": "Nov 3-5 views (Top 100-120) assumed the shooting would improve quickly; his rank slid from 107 to about 130."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 starts, 29.8 min, 13.3 pts, 2.8 ast, FG 36%",
+     "2026-11": "2 starts, 31.5 min, 6.5 ast, FG 33%"
+    },
+    "draft": "Rookie starter on a rebuilding team; his March minutes and shooting decide next year's price.",
+    "lessons": [
+     "Nov 3-5 Top 100-120 priced in a shooting fix that has not come yet."
+    ]
+   }
+  },
+  "Jaren Jackson Jr.": {
+   "text": "Out until about Dec 14 with a torn MCL; a Top 50 player when back. He ranked 49th last season and 37th the year before as a starter. Expect a tier lower in his first week or two back while the minutes ramp up after a long absence.",
+   "view": {
+    "tier": null,
+    "role": "out",
+    "window": "out until ~Dec 14",
+    "ros": "Top 50",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "setback in the knee, or a slow minutes ramp",
+    "now_why": "Torn right MCL on Oct 26; ESPN estimate Dec 14 (6-8 weeks).",
+    "rank_now": 166,
+    "proj": {
+     "w": {
+      "season": 0.2,
+      "l14": 0.0,
+      "l7": 0.0,
+      "prev": 0.8
+     },
+     "min": 24,
+     "why": "Out; when back use last season's rates with reduced first-week minutes.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z",
+    "return": "2026-12-14"
+   },
+   "note": {
+    "story": "Shot-blocking scorer at forward/center: ranked 14th in 2022-23, 52nd, 37th and 49th last season, with 63-75 games a year until 2025-26 (48 games, traded from Memphis to Utah in February, last game Feb 11). In Utah he shares the frontcourt with Markkanen and Bailey, and his minutes were 26 before the injury. He tore his right MCL on Oct 26 (out after 10 minutes) and is out 6-8 weeks. Markkanen, Bailey and Hayes took his minutes. It hinges on the knee and on how much of Utah's offense he gets back.",
+    "question": "Is he back by mid-December, and at what minutes?",
+    "watch": [
+     "plays a game before Nov 26 (early return)"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "plays a game before Nov 26",
+      "metric": "gp",
+      "op": ">=",
+      "value": 1,
+      "games": 1,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "starting big (out)",
+     "minutes": "26-33 when healthy",
+     "skills": "blk, pts, FT%, stl, 3PM; costs TO",
+     "team": "UTA: rebuilding; frontcourt with Markkanen, Bailey, Nurkic, Hayes",
+     "fit": "blocks plus threes, a scarce mix",
+     "age": 27
+    },
+    "injuries": [
+     {
+      "what": "torn right MCL",
+      "from": "2026-10-26",
+      "to": "2026-12-14",
+      "missed": null,
+      "note": "6-8 weeks; ESPN estimate Dec 14; expect a lower tier for his first week or two back"
+     },
+     {
+      "what": "short absences; season ended Feb 11",
+      "from": "2025-11-20",
+      "to": "2026-02-11",
+      "missed": 3,
+      "note": "2025-26: 48 games, last one Feb 11 after the trade to Utah"
+     },
+     {
+      "what": "5-game absence",
+      "from": "2025-03-05",
+      "to": "2025-03-12",
+      "missed": 5,
+      "note": "2024-25: back at full minutes immediately; 75 games"
+     }
+    ],
+    "log": [
+     {
+      "date": "2026-02-07",
+      "kind": "trade",
+      "text": "Traded from Memphis to Utah."
+     },
+     {
+      "date": "2026-02-11",
+      "kind": "injury",
+      "text": "Last game of 2025-26 (48 games)."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "injury",
+      "text": "Right knee injury vs MEM after 10 min; torn MCL, 6-8 weeks."
+     },
+     {
+      "date": "2026-10-28",
+      "kind": "minutes",
+      "text": "His minutes went to Markkanen (29 to 33), Bailey (27 to 34) and Hayes, who moved into the starting five."
+     }
+    ],
+    "arc": {
+     "2026-10": "4 starts, 26 min, 1.2 blk, 0.2 stl; torn MCL Oct 26",
+     "2025-26": "ranked 49th in 48 games (MEM, then UTA)",
+     "2024-25": "ranked 37th, 75 games",
+     "2022-23": "ranked 14th"
+    },
+    "draft": "Top 50 per game four years running when on the floor; next year's price depends on how the knee looks in Jan-Mar and his share of Utah's offense."
+   }
+  },
+  "Brice Sensabaugh": {
+   "text": "Outside the Top 160 now and for the rest of the season. He is a 15-minute bench scorer behind a deeper Utah wing group, and he has never ranked better than 217th. Late-season minutes on a rebuilding team lifted him in each of the last two springs, so March is when he matters.",
+   "view": {
+    "tier": "160+",
+    "role": "own",
+    "window": "",
+    "ros": "160+",
+    "upside": null,
+    "upside_p": null,
+    "upside_if": null,
+    "changes": "a starting job or 25+ minutes",
+    "now_why": "Bench scorer at 15 minutes; no steals or blocks to lift him.",
+    "rank_now": 230,
+    "proj": {
+     "w": {
+      "season": 0.5,
+      "l14": 0.3,
+      "l7": 0.2,
+      "prev": 0.0
+     },
+     "min": 15,
+     "why": "Bench minutes; this season only.",
+     "at": "2026-11-05T19:45:00Z"
+    },
+    "tag": null,
+    "rv": 10,
+    "at": "2026-11-05T19:45:00Z"
+   },
+   "note": {
+    "story": "Scoring wing: ranked 259th in 2023-24 (32 games), 220th in 2024-25 and 217th in 2025-26. Both springs Utah moved him into the starting five late (Mar 31, 2025; Mar 9, 2026) and he scored more; the 2025-26 second half brought 19.8 points in 27 minutes. This season Bailey, Peterson and George push him to 15 bench minutes. He gives points, threes and free throws but nothing on defense. It hinges on Utah injuries now and the rebuild in March.",
+    "question": "Does a Utah injury or the late-season rebuild bring him 25+ minutes?",
+    "watch": [
+     "20+ minutes over 5 games"
+    ],
+    "watch_rules": [
+     {
+      "id": "w1",
+      "text": "20+ minutes over 5 games",
+      "metric": "min",
+      "op": ">=",
+      "value": 20,
+      "games": 5,
+      "since": "2026-11-06",
+      "expires": "2026-11-26"
+     }
+    ],
+    "profile": {
+     "role": "bench scorer",
+     "minutes": "12-19; 26-30 when he starts",
+     "skills": "pts, 3PM, FT%; nothing in stl, blk",
+     "team": "UTA: rebuilding; behind George, Peterson, Bailey, Markkanen",
+     "fit": "points and threes only"
+    },
+    "injuries": [
+     {
+      "what": "short absences",
+      "from": "2026-01-19",
+      "to": "2026-03-21",
+      "missed": 4,
+      "note": "2025-26: 74 games"
+     },
+     {
+      "what": "3-game absence",
+      "from": "2025-01-07",
+      "to": "2025-01-11",
+      "missed": 3,
+      "note": "2024-25: 71 games"
+     }
+    ],
+    "opportunity": [
+     {
+      "when": "Markkanen out",
+      "since": "2025-26",
+      "games": 34,
+      "min": [
+       21.9,
+       26.1
+      ],
+      "note": "shots up sharply, value near the Top 160 line",
+      "again": "a Markkanen absence gives him 26 min and many shots"
+     }
+    ],
+    "log": [
+     {
+      "date": "2025-03-31",
+      "kind": "role",
+      "text": "Bench to starter for the end of 2024-25; minutes 24 to 31."
+     },
+     {
+      "date": "2025-12-27",
+      "kind": "role",
+      "text": "Bench to starter for two weeks."
+     },
+     {
+      "date": "2026-03-09",
+      "kind": "role",
+      "text": "Bench to starter for the end of 2025-26; minutes 22 to 30."
+     },
+     {
+      "date": "2026-10-26",
+      "kind": "minutes",
+      "text": "9 min vs MEM; 15-minute bench role this season."
+     }
+    ],
+    "arc": {
+     "2026-10": "6 games, 15.5 min, 2.0 threes, FT 100%",
+     "2026-11": "2 games, 13 min",
+     "2025-26": "ranked 217th; second half 19.8 pts in 27 min as a starter",
+     "2024-25": "ranked 220th, started late"
+    },
+    "draft": "Not draftable; relevant only in March if Utah is rebuilding again."
+   }
+  }
+ }
+}

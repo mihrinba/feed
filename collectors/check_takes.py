@@ -378,7 +378,7 @@ def context():
     return E, T, out_names
 
 
-LOG_KINDS = {"injury", "return", "role", "minutes", "trade", "blowout", "foul", "hot", "cold", "news", "rest", "milestone", "ejection", "personal"}
+LOG_KINDS = {"injury", "return", "role", "minutes", "trade", "blowout", "foul", "hot", "cold", "news", "rest", "milestone", "ejection", "personal", "lesson"}
 
 
 def check_dossier(v, facts):
