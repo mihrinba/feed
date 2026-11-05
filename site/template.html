@@ -5029,6 +5029,10 @@ html body #out .tpg > .tprs > .tpkh{padding-top:14px !important;padding-bottom:1
 }
 html body #tpage .tpg > .tph1.tn1{padding-bottom:0 !important}   /* the window's band box: the cards' own 14 px is the air below (was 16 + 14) */
 @media (min-width:1080px){ html body #tpage > .tpg{overflow:clip !important} html body #tpage>.tpg>.card.tph1{background:linear-gradient(var(--tc),var(--tc)) 0 0 / 100% 40px no-repeat,var(--card) !important} }   /* K120: the window's rounded corner clips what is inside (a square team-colour corner showed behind the band) */
+/* Serhat 5 Nov: one timeline (headlines + Claude takes); a take written on a headline is indented under it */
+html body .pcd .pfeed{display:flex;flex-direction:column;gap:10px;padding:0 16px 6px} html body .pcd.pc1 .pfeed{padding:0 18px} @media (min-width:700px){ html body .pcd:not(.pc1) .pfeed{padding:0 20px 6px} } html body .pfeed .pfn{display:flex;flex-direction:column;gap:6px}
+html body .pfeed .ptk.ptnest{margin-left:14px;border-left:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+html body .pfeed .pnmore{display:flex;flex-direction:column;gap:10px} html body .pfeed .pnmore[open]>summary{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -6236,7 +6240,7 @@ function pcard(name){
   const nsz = new Set(DH.map(h => h[0])).size;
   const ownF = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}${nsz > 1 ? ' · ' + nsz + ' seasons' : ''}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
   return `<div class="pcd pc1"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div>
-    ${head}<div class="n1"><div class="n1L">${krow}<div class="n1tk">${takeBlock(name)}</div><div class="pnwrap" data-nw="${esc(name)}">${newsBlock(name)}</div>${ownF}</div>
+    ${head}<div class="n1"><div class="n1L">${krow}<div class="pnwrap" data-nw="${esc(name)}">${feedBlock(name)}</div>${ownF}</div>
     <div class="n1R"><div class="n1cat">${cats}</div>${projB}<div class="n1gw"><div class="n1s n1gs">Games</div>${games}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
@@ -6252,7 +6256,7 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
     if (!got.length) return;
     const old = (D.news || {})[name] || [], seen = new Set(got.map(x => x.t));
     D.news = D.news || {}; D.news[name] = [...got, ...old.filter(x => !seen.has(x.t))].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-    document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = newsBlock(name); });
+    document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = feedBlock(name); });
   } catch (e) {} finally { clearTimeout(t); } }
 // F39 (Serhat 3 Nov): what a take is based on, on top as plain facts (built by build.py, never by Claude): the game line, the injury note,
 // the stats at a weekly review, the newest headline; the team note (K42: same ink, with its team) — Claude's take under it says only the view
@@ -6287,6 +6291,24 @@ const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''
   const tn = (t.tier || '').match(/Top (\d+)/), tc = tn && +tn[1] <= 125 ? ' tr-' + tn[1] : '', upB = up ? `<b class="tup">${esc(up.replace(' · upside ', '↑ ').trim())}</b>` : '';
   return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small class="tr${tc}">${esc(tier)}</small>${upB}${win ? `<small>${esc(win)}</small>` : ''}` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
 // F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
+// Serhat 5 Nov: one timeline per player instead of "Claude's take" + "Latest": every headline and every take by time, newest first;
+// a take written on a headline sits under that headline, a take with no headline (weekly review, game note) stands on its own
+function feedBlock(name){ const tk = (D.advice || {})[name] || [], tg = TAGB(name, true), nw = ((D.news || {})[name] || []).slice(0, 20);
+  const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
+  const team = cpNba(name) || '', isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;
+  const KD = x => { const b = x.basis || {}, m = x.kind === 'game' && (b.x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/);
+    return m ? `after ${team ? team + ' ' : ''}${m[1]} ${m[2]}` : {game: 'after the game', injury: 'after injury news', status: 'after injury news', news: 'after the news', watch: 'watch result', trade: 'after the trade', review: 'weekly review'}[x.kind] || ''; };
+  const key = t => (t || '').slice(0, 200), under = {};
+  const loose = tk.filter(x => { const k = key((x.basis || {}).n); if (k && nw.some(n => key(n.t) === k)) { (under[k] = under[k] || []).push(x); return false; } return true; });
+  const card = (x, nested) => { const b = x.basis, bx = BASIS(nested && b ? {...x, basis: {...b, n: '', na: ''}} : x, name);
+    return `<div class="ptk${nested ? ' ptnest' : ''}"><div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>${bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : ''}</div>`; };
+  const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
+  const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
+  const news = x => { const u = x.url || pg; return `<div class="pfn"><a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(WHEN(x.at))} · ${esc(ago(x.at))} · ${esc(src(x))}</small></a>${(under[key(x.t)] || []).map(t => card(t, true)).join('')}</div>`; };
+  const items = [...nw.map(x => ({at: x.at || '', h: news(x)})), ...loose.map(x => ({at: x.at || '', h: card(x, false)}))].sort((a, b) => b.at.localeCompare(a.at));
+  if (!items.length && !tg) return '';
+  const N = 4;
+  return `<div class="pcl">Claude &amp; news</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>More (${items.length - N})</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
