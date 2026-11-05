@@ -178,23 +178,27 @@ def main(season):
     # 4. kıtlık
     pool = {n: agg(xs) for n, xs in P.items() if len(xs) >= 30}
     order = sorted(pool, key=lambda n: -value(pool[n]))
-    w(f"### 4. Kıtlık (9 kategori sırası, 30+ maç: {len(order)} oyuncu)")
-    w("İlk 140 oyuncunun (14 takım × 10) kategori z toplamının yüzde kaçı ilk 25 / 50'de; 10. / 50. / 140. sıradaki oyuncunun ortalaması "
-      "(o sıraya en yakın 5 oyuncunun ortalaması). Ilk 25'te payı yüksek olan kategori tepede yoğun, aşağıda bulunmaz.\n")
-    w("| kategori | ilk 25'in payı | ilk 50'nin payı | #10 civarı | #50 civarı | #140 civarı |")
-    w("|---|---|---|---|---|---|")
+    w(f"### 4. Kıtlık (30+ maç: {len(order)} oyuncu)")
+    w("Kategorinin kendi sıralamasında 10. / 25. / 50. / 100. / 140. oyuncunun maç başı değeri (isabet: z, hacimle) ve 10. / 140. oranı: "
+      "oran büyükse kategori tepede yoğun, aşağıda bulunmaz. Son sütun: genel sırada ilk 140'ın kategori z toplamının yüzde kaçı ilk 25'te.\n")
+    w("| kategori | #10 | #25 | #50 | #100 | #140 | #10 / #140 | ilk 25'in payı (ilk 140 içinde) |")
+    w("|---|---|---|---|---|---|---|---|")
     top = order[:140]
     for k in K9:
+        if k in ("fg", "ft"):
+            v = sorted((cat_z(a)[k] for a in pool.values()), reverse=True)
+            f = lambda x: f"{x:+.2f}z"
+        elif k == "tov":
+            v = sorted((a[k] for a in pool.values()))
+            f = lambda x: f"{x:.1f}"
+        else:
+            v = sorted((a[k] for a in pool.values()), reverse=True)
+            f = lambda x: f"{x:.1f}" if k in ("pts", "reb", "ast") else f"{x:.2f}"
         z = [max(0.0, cat_z(pool[n])[k]) for n in top]
         tot = sum(z) or 1
-        def near(i):
-            xs = [pool[n] for n in order[max(0, i - 3):i + 2]]
-            if k in ("fg", "ft"):
-                ma, mb = ("fgm", "fga") if k == "fg" else ("ftm", "fta")
-                return pct(sum(x[ma] for x in xs) / sum(x[mb] for x in xs), 1)
-            return f"{stt.mean(x[k] for x in xs):.1f}"
-        w(f"| {k} | {pct(sum(z[:25]) / tot)} | {pct(sum(z[:50]) / tot)} | {near(10)} | {near(50)} | {near(140)} |")
-    # who carries blocks / assists outside the top 50
+        ratio = f"{v[9] / v[139]:.1f}×" if k not in ("fg", "ft", "tov") and v[139] > 0 else "–"
+        w(f"| {k} | {f(v[9])} | {f(v[24])} | {f(v[49])} | {f(v[99])} | {f(v[139])} | {ratio} | {pct(sum(z[:25]) / tot)} |")
+    w("(TO küçükten büyüğe: 10. en az top kaybeden. TO'nun ilk 25'teki payı küçük: tepedeki oyuncular topu çok kullanır, TO onların bedelidir.)")
     w("")
 
     # 5. kullanım
@@ -242,7 +246,21 @@ def main(season):
     # 6. üçlük payı
     w("### 6. Şutlarının daha büyük kısmı üçlük olunca FG% (geçen sezona göre; 300+ FGA, geçen sezon 5+ FGA/maç)")
     ch = []
+    pprev = os.path.join(ROOT, "data", "nba", f"{int(season[:4]) - 1}-{season[2:4]}", "box.jsonl")
+    PB = collections.defaultdict(list)
+    if os.path.exists(pprev):
+        for l in open(pprev):
+            r = json.loads(l)
+            if r.get("played") and (r.get("min") or 0) > 0:
+                PB[r["name"]].append(r)
     for n, xs in P.items():
+        if PB.get(n) and len(PB[n]) >= 20:
+            a, b = agg(xs), agg(PB[n])
+            if a["fga"] * a["n"] >= 300 and b["fga"] >= 5 and b.get("tpa") is not None and a.get("tpa") is not None:
+                ch.append((a["tpa"] / a["fga"] - b["tpa"] / b["fga"], (a["fg"] or 0) - (b["fg"] or 0), n))
+            continue
+        if PB:
+            continue
         a = agg(xs); c = (CAR.get(n) or {}).get(py) or {}
         if a["fga"] * a["n"] < 300 or (c.get("fga") or 0) < 5:
             continue

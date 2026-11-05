@@ -1,10 +1,12 @@
 """Oyuncu dosyasının geçmiş kısmı (Serhat 5 Kas: "bir oyuncuya dair daha sonra işimize yarayabilecek her şey dosyada olmalı;
 geleceği tahmin etmek için geçmişte ne olduğunu kapsamlı tutmalıyız"). Yapay zekâsız, tamamen veriden.
 
+"tiers": {sezon: {"Top 10": değer, …, "Top 160": değer}}: roles / with_without'taki "value" (9 kategori z toplamı, maç başı) hangi
+kademeye denk gelir (o sezonun havuzunda o sıradaki oyuncunun değeri).
 Girdi: data/nba/<sezon>/box.jsonl (geçen sezon: collectors/history.py ile bir kez; bu sezon: hat), career.json, career_ranks.json,
 takes arşivi (Claude'un eski görüşleri). Çıktı: data/nba/player_history.json = {"updated", "players": {isim: {
   "career":   [[sezon, maç, dk, sıra]]                       # 4 sezon (career.json + career_ranks.json)
-  "seasons":  {"2025-26": S, "2026-27": S}                   # maç maç veriden; S aşağıda
+  "seasons":  {"2024-25": S, "2025-26": S, "2026-27": S}     # maç maç veriden (box'ı olan sezonlar); S aşağıda
   "views":    [[tarih, tier, ros, role, upside_p, o günkü sıra]]   # Claude'un görüş geçmişi (takes/), en çok 12
   "views_now": bugünkü sezon sırası (görüşlerle karşılaştırmak için)
 }}}
@@ -107,7 +109,7 @@ def season_profile(R, min_gp):
     V = {n: val(xs) for n, xs in play_of.items() if len(xs) >= min_gp}
     order = sorted(V, key=lambda n: -V[n])
     RANK = {n: i + 1 for i, n in enumerate(order)}
-    out = {}
+    out = {"_tiers": {f"Top {k}": V[order[k - 1]] for k in (10, 25, 50, 80, 120, 160) if len(order) >= k}}
     for n, xs in play_of.items():
         if len(xs) < 2:
             continue
@@ -263,11 +265,16 @@ def views(cur_rank):
 def build():
     CAR = load(os.path.join(NBA, "career.json"), {}) or {}
     CR = load(os.path.join(NBA, "career_ranks.json"), {}) or {}
-    prev = f"{int(SEASON[:4]) - 1}-{SEASON[2:4]}"
-    P, _ = season_profile(box(prev), MIN_GP["prev"])
+    ss = lambda k: f"{int(SEASON[:4]) - k}-{str(int(SEASON[:4]) - k + 1)[2:]}"
+    OLD = {}
+    for k in (2, 1):                      # iki biten sezon (box varsa): 2024-25, 2025-26
+        R = box(ss(k))
+        if R:
+            OLD[ss(k)] = season_profile(R, MIN_GP["prev"])[0]
     C, RC = season_profile(box(SEASON), MIN_GP["cur"])
+    TIERS = {k: X.pop("_tiers") for k, X in list(OLD.items()) + [(SEASON, C)]}
     V = views(RC)
-    names = set(P) | set(C) | set(V) | set(CAR)
+    names = set(C) | set(V) | set(CAR) | {n for X in OLD.values() for n in X}
     out = {}
     for n in sorted(names):
         e = {}
@@ -276,9 +283,7 @@ def build():
                for y, v in sorted(c.items(), reverse=True) if v.get("g")]
         if car:
             e["career"] = car
-        s = {}
-        if n in P:
-            s[prev] = P[n]
+        s = {k: X[n] for k, X in OLD.items() if n in X}
         if n in C:
             s[SEASON] = C[n]
         if s:
@@ -288,18 +293,18 @@ def build():
             e["views_now"] = RC.get(n)
         if e:
             out[n] = e
-    return out, len(P), len(C)
+    return out, TIERS, sum(len(X) for X in OLD.values()), len(C)
 
 
 def main():
-    if len(sys.argv) > 2 and sys.argv[1] == "--show":
+    if len(sys.argv) > 2 and sys.argv[1] == "--show":   # noqa
         H = (load(OUT, {}) or {}).get("players") or {}
         print(json.dumps(H.get(sys.argv[2]), ensure_ascii=False, indent=1))
         return
-    H, a, b = build()
-    json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "players": H},
+    H, T, a, b = build()
+    json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tiers": T, "players": H},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"player_history: {len(H)} oyuncu (geçen sezon maç maç {a}, bu sezon {b})")
+    print(f"player_history: {len(H)} oyuncu (biten sezonlar maç maç {a} oyuncu-sezon, bu sezon {b})")
 
 
 if __name__ == "__main__":

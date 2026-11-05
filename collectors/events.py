@@ -358,7 +358,8 @@ def main():
     CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
     NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
     FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
-    HIST = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}).get("players") or {}   # 5 Kas: geçen sezon maç maç + görüş geçmişi (player_history.py)
+    HJ = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}) or {}
+    HIST, HTIERS = HJ.get("players") or {}, HJ.get("tiers") or {}   # 5 Kas: geçen sezon maç maç + görüş geçmişi (player_history.py)
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
@@ -731,11 +732,11 @@ def main():
         ev = []
         in_ev = set()
     for n in sorted(pool, key=prio):
-        if REFRESH:
-            if not by.get(n) or not (not PST.get(n) or old_rules(n)):
+        if REFRESH:   # 5 Kas: kadrodaki ama bu sezon hiç oynamamış (sakat) oyuncu da yazılır
+            if not (by.get(n) or n in owner) or not (not PST.get(n) or old_rules(n)):
                 continue
             rev.append({"id": f"review:{n}:{today.isoformat()}:v{RV}", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
-                        "team": by[n][-1]["team"], "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
+                        "team": by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", ""), "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
                         "ctx": ctx(n)})
             continue
         if BASELINE:
@@ -776,8 +777,8 @@ def main():
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tms = {t: teams[t] for t in sorted({e["team"] for e in ev}) if t in teams}
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
-            J(now), RV, J(sorted(PILOT)), J(last), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
+        f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,"value_tiers":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
+            J(now), RV, J(sorted(PILOT)), J(last), J(HTIERS), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
             ",\n".join(J(g) for g in grp), ",\n".join(J(e) for e in ev)))
 
     # lab (F: değerlendirme laboratuvarı): one frozen context per ISO week for a fixed, stratified player set

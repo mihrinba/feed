@@ -114,6 +114,9 @@ Her oyuncu için tek, kalıcı görüş:
   sakatlanırsa") yazma. Yazarsan yorumda da geçer ("Top 80 if Turner misses time, unlikely while he plays 31 minutes"). İhtimali kanıtla
   koy: takım arkadaşının sakatlık geçmişi ve yaşı, koçun son maçlardaki dağılımı, `ctx.facts.opportunity`.
 - `changes`: bu görüşü ne değiştirir (tek kısa ifade). `rank_now` şimdiki sıra (veriden; kademe değil).
+- `now_why` (v10, Serhat 5 Kas: Quick catch-up'ta "neden şimdi"): **tek cümle, en çok 110 karakter**, Şimdi'nin sebebi bugünkü haliyle
+  ("Starting at center with Lively out; 30 minutes in the last four.", "Bench role, threes running hot."). Son maçın notu değil, görüşün
+  özeti. Sitede boştaki oyuncu satırında görünür. Her görüş kaydında yaz.
 - Eski alanlar: `tag` yazılmaz (`null`). Aşağıdaki derslerde geçen eski etiket adlarını şöyle oku: Lock = `role: own`, Rental =
   `role: borrowed`, Stash = `role: out`, Radar = `upside` (ihtimaliyle), Fade = ROS Şimdi'den / şimdiki sıradan kötü, Stream = yok.
 - Örnekler:
