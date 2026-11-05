@@ -39,7 +39,7 @@ def split(out, n):
         chunks.append(cur)
     for k, c in enumerate(chunks, 1):
         tms = {e.get("team") for e in c}
-        json.dump({"rules": ev.get("rules"), "last_night": ev.get("last_night"),
+        json.dump({"rules": ev.get("rules"), "last_night": ev.get("last_night"), "value_tiers": ev.get("value_tiers"),
                    "teams": {t: v for t, v in (ev.get("teams") or {}).items() if t in tms} if isinstance(ev.get("teams"), dict) else ev.get("teams"),
                    "groups": [g for g in (ev.get("groups") or []) if g.get("team") in tms],
                    "events": c}, open(os.path.join(out, f"in_{k}.json"), "w", encoding="utf-8"), ensure_ascii=False)

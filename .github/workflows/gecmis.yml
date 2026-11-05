@@ -1,0 +1,28 @@
+name: Geçen sezon box score'ları (bir kez)
+# Serhat 5 Kas: oyuncu dosyası için geçen sezonun maç maç verisi. Elle ya da data/history_request.txt push'uyla; yarıda kalırsa tekrar çalıştır.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["data/history_request.txt"]
+permissions:
+  contents: write
+concurrency: gecmis
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python collectors/history.py 2025-26 && python collectors/history.py 2024-25
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/nba/2025-26 data/nba/2024-25
+          git diff --cached --quiet || git commit -m "geçmiş: 2025-26 / 2024-25 box score'ları $(date -u +%F' '%H:%M) UTC"
+          git pull --rebase -q origin main && git push

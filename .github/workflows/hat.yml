@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python collectors/player_facts.py
+      - name: Oyuncu geçmişi (geçen sezon maç maç + görüş geçmişi; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python collectors/player_history.py
       - name: Haftalık projeksiyon (F32; ağırlıklar Claude'un görüş kaydından, hesap yapay zekâsız)
         continue-on-error: true
         timeout-minutes: 2

@@ -169,6 +169,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
+    "v10_now_why": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -287,6 +288,21 @@ def check_view(pn, v, cx, last_text, team_inj=None):
             ref = v.get("ros") or tr
             if v["upside"] in TR.ORDER and ref in TR.ORDER and TR.ORDER.index(v["upside"]) >= TR.ORDER.index(ref):
                 add("HATA", "v9_upside_low", f"upside {v['upside']}, ROS {ref}'tan iyi değil")
+    if (v.get("rv") or 0) >= 10:   # v10 (5 Kas)
+        nw = (v.get("now_why") or "").strip()
+        if not nw:
+            add("UYARI", "v10_now_why", "now_why yok (Quick catch-up'taki \"neden şimdi\" cümlesi)")
+        elif len(nw) > 110:
+            add("UYARI", "v10_now_why_len", f"now_why {len(nw)} karakter (en çok 110)")
+        car = [c[3] for c in (((cx or {}).get("history") or {}).get("career") or [])[:3] if len(c) > 3 and isinstance(c[3], int)]
+        ros = v.get("ros")
+        if car and ros in TR.ORDER and TR.ORDER.index(ros) <= TR.ORDER.index("Top 120") and min(car) > 120 \
+                and not re.search(r"role|start|minutes|usage|rotation", last_text or "", re.I):
+            add("UYARI", "v10_low_ceiling", f"ROS {ros} ama son üç sezonun en iyisi #{min(car)}; rol büyüdüyse yorumda söyle (v10-2)")
+        rs = ((cx or {}).get("rank") or {}).get("season")
+        if rs and tr in TR.ORDER and (cx or {}).get("gp", 0) >= 7 and v.get("role") == "own" \
+                and TR.ORDER.index(tr) - TR.ORDER.index(TR.band(rs)) >= 2:
+            add("UYARI", "v10_suppress", f"7+ maç gerçek rolde #{rs} ({TR.band(rs)}) ama Şimdi {tr}: sürdürülemez sayıyı adıyla söyle (v10-1)")
     ra = ((cx or {}).get("rank") or {}).get("adjusted")
     if ra and tr in O and tg not in ("Stash", "Fade") and abs(O.index(tr) - bd(ra)) >= 2:
         add("UYARI", "tier_vs_adjusted", f"kademe {tr} ama düzeltilmiş sıra #{ra} ({O[bd(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")
@@ -362,7 +378,7 @@ def context():
     return E, T, out_names
 
 
-LOG_KINDS = {"injury", "return", "role", "minutes", "trade", "blowout", "foul", "hot", "cold", "news", "rest", "milestone", "ejection", "personal"}
+LOG_KINDS = {"injury", "return", "role", "minutes", "trade", "blowout", "foul", "hot", "cold", "news", "rest", "milestone", "ejection", "personal", "lesson"}
 
 
 def check_dossier(v, facts):

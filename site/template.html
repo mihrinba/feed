@@ -6201,7 +6201,7 @@ function gamesView(me){
     return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
   // K135 (Serhat 5 Kas): "Quick catch-up" (folds) — only what can move a fantasy decision tonight:
   // (1) injuries: tonight's headlines that sound serious (left the game, won't return, sprain, MRI…) for players who matter (rostered or 20+ min);
-  // (2) free agents worth a move in a 14-team league: Claude sees him Top 120 now or rest of season, a high upside, or a short-term role
+  // (2) free agents worth a move in a 14-team league: Claude sees him Top 120 now or rest of season, a mid / high-odds upside, or a short-term role lasting a week+
   //     (his window: "until X returns"), or rotation teammates are out and his minutes jumped — best first; a "160+, stays there" view never shows.
   const HL = (() => { const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
     const nbaOf = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || (((T.players || {})[nm(n)]) || {}).team || '';
@@ -6220,15 +6220,18 @@ function gamesView(me){
       const t = (D.tags || {})[n] || {}, now = TN(t.tier), ros = TN(t.ros), up = TN(t.upside), l = lineOf(n), a = avgMin(n), jump = l && a != null ? l.min - a : 0, om = outMates(n);
       const wd = /~?([A-Z][a-z]{2}) (\d{1,2})/.exec(t.window || ''), MO = {Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11};
       const wEnd = wd && MO[wd[1]] != null ? new Date(Date.UTC(MO[wd[1]] < 7 ? +gDay.slice(0, 4) + (+gDay.slice(5, 7) >= 8 ? 1 : 0) : +gDay.slice(0, 4) - (+gDay.slice(5, 7) < 8 ? 1 : 0), MO[wd[1]], +wd[2])).toISOString().slice(0, 10) : null;
-      const short = !!t.window && now <= 120 && !(wEnd && wEnd < gDay), opp1 = om.length && jump >= 6;
-      const score = Math.min(now, ros) <= 120 ? Math.min(now, ros) : up <= 80 ? 120 + up / 2 : short ? 150 : opp1 ? 170 - Math.min(jump, 15) : 999;
-      return {n, t, now, ros, up, l, a, jump, om, short, opp1, score}; }).filter(c => c.score < 999).sort((a, b) => a.score - b.score).slice(0, 4);
+      // v10 (Serhat 5 Kas): a borrowed role that ends within a week is not a move (weekly lock); upside counts only at mid / high odds
+      const wk = new Date(Date.parse(gDay + 'T12:00:00Z') + 7 * 864e5).toISOString().slice(0, 10), brief = t.role === 'borrowed' && wEnd && wEnd < wk;
+      const short = !!t.window && now <= 120 && !(wEnd && wEnd < wk), opp1 = om.length && jump >= 6, upOk = up <= 120 && /^(mid|high)$/.test(t.upside_p || '');
+      const best = brief ? ros : Math.min(now, ros);
+      const score = best <= 120 ? best : upOk ? 120 + up / 2 : short ? 150 : opp1 && !brief ? 170 - Math.min(jump, 15) : 999;
+      return {n, t, now, ros, up, l, a, jump, om, short, opp1, upOk, score}; }).filter(c => c.score < 999).sort((a, b) => a.score - b.score).slice(0, 4);
     const faH = cand.map(c => { const ro = RO(c.n), bits = [];
-      const what = c.short ? `short term: ${c.t.window}` : Math.min(c.now, c.ros) <= 120 ? (c.now <= c.ros ? `Top ${c.now} now` : `Top ${c.ros} rest of season`) : c.up <= 80 ? `upside Top ${c.up}` : `role: ${c.om.join(', ')} out`;
+      const what = c.short ? `short term: ${c.t.window}` : Math.min(c.now, c.ros) <= 120 ? (c.now <= c.ros ? `Top ${c.now} now` : `Top ${c.ros} rest of season`) : c.upOk ? `upside Top ${c.up} (${c.t.upside_p})` : `role: ${c.om.join(', ')} out`;
       if (c.om.length && !c.short) bits.push(`${c.om.join(', ')} out`);
       if (c.l) bits.push(`tonight ${c.l.pts} pts · ${Math.round(c.l.min)} min${c.a != null ? ` (avg ${Math.round(c.a)})` : ''}`);
       if (ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ' ↑' + ro[1].toFixed(1) : ''}`);
-      const tk = ((D.advice || {})[c.n] || []).filter(x => x.src !== 'a').sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0], s1 = tk ? (tk.text.match(/^.*?[.!?](\s|$)/) || [tk.text])[0].trim() : '';
+      const s1 = (c.t.now_why || '').trim();   // v10: Claude's one-line "why now" from the view (not the last game note)
       return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
     const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']];
     const op = st.get('qc') ? st.get('qc') === '1' : WIDE.matches;   // K155: closed by default below 1080 px (the games come first)
