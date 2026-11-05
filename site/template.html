@@ -4008,8 +4008,8 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 .cpadd{border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);background:none;color:var(--muted);border-radius:10px;padding:8px 14px;font:700 12px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .cpadd span{font:600 18px/1 Inter,sans-serif}
 @media (min-width:700px){ .cpg{max-width:680px;padding:0 18px} .cpr{height:44px} .cpv{font-size:20px} }
-/* wide: a centred popup */
-@media (min-width:1080px){
+/* wide: a centred popup (K154: iPad portrait too) */
+@media (min-width:700px){
   #cmp{background:rgba(5,8,14,.45);padding:5vh 24px !important}
   :root[data-theme="dark"] #cmp{background:rgba(0,0,0,.74)}
   #cmp>.cpg{max-width:680px;background:var(--bg);border-radius:20px;padding:12px 18px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -4248,7 +4248,7 @@ html body .tps.tn1s>.tpk{padding-left:16px !important}
 .pc1 .n1band .n1tg.fa,.pc1 .n1band .n1tg.ro{background:rgba(255,255,255,.18);color:#fff}
 .pc1 .n1band .n1tg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 .pc1 .n1z{display:inline-flex !important;align-items:baseline;gap:3px}
-@media (min-width:900px){ .pcd.pc1 .n1band{padding-left:18px !important} .pcd.pc1 .n1band .pph{width:150px !important;height:110px !important;margin-right:64px !important} .pcd.pc1 .n1band .pch{padding:20px 0 14px !important;min-width:0} .pcd.pc1 .n1band .pch>b.n1nm{font-size:30px !important} }
+@media (min-width:700px){ .pcd.pc1 .n1band{padding-left:18px !important} .pcd.pc1 .n1band .pph{width:150px !important;height:110px !important;margin-right:64px !important} .pcd.pc1 .n1band .pch{padding:20px 0 14px !important;min-width:0} .pcd.pc1 .n1band .pch>b.n1nm{font-size:30px !important} }
 /* F28 wide: the header keeps its height (no overflow clip → its row can't collapse); the waiver card takes the spare height and its list scrolls inside (R23) */
 html body .tph3.tn1{overflow:visible !important}
 @media (min-width:1080px){
@@ -4566,7 +4566,7 @@ html body[data-tab="lg"] #out#out .bud tr.me td.t,html body[data-tab="lg"] #out#
 
 /* player card, wide (Serhat 3 Nov): the per-game rank right of the name; on phones it stays on its own line under the team */
 .pcd .n1nl{display:flex;align-items:baseline;gap:18px;min-width:0} .pcd .n1nl .n1rkw{display:none}
-@media (min-width:900px){
+@media (min-width:700px){
   .pcd.pc1 .n1nl .n1rkw{display:inline-flex;align-items:baseline;gap:8px;flex:none;font:600 30px/1 Oswald,sans-serif;font-style:normal;color:#fff}
   .pcd.pc1 .n1nl .n1rkw small{font:700 9.5px/1.15 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75);white-space:nowrap}
   .pcd.pc1 .n1nl .n1nm{flex:0 1 auto;min-width:0}
@@ -4765,7 +4765,7 @@ html body .cps small .cpo{display:inline-block !important;margin:0 0 0 7px !impo
 
 /* K74 A (Serhat 3 Nov, PC): thin one-line card band — small round photo left; name with the per-game rank right; under it team · position
    and the owner chip; ~96 px instead of ~250 */
-@media (min-width:900px){
+@media (min-width:700px){
   html body :is(#help,.pslg) .pcd.pc1 .n1band{display:flex !important;flex-direction:row !important;align-items:center !important;gap:16px;min-height:0 !important;height:auto !important;padding:14px 76px 14px 22px !important}
   html body :is(#help,.pslg) .pcd.pc1 .n1band .pph{order:-1;flex:none;width:64px !important;height:64px !important;margin:0 !important;border-radius:50% !important;overflow:hidden;position:relative !important;inset:auto !important;background:rgba(255,255,255,.14) !important;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
   html body :is(#help,.pslg) .pcd.pc1 .n1band .pph img{width:100% !important;height:100% !important;object-fit:cover;object-position:50% 20%;position:static !important}
@@ -4913,7 +4913,7 @@ html body #out > .wslot.gws > .wbx{background:var(--card) !important;box-shadow:
 /* K94 (Serhat 4 Nov, second try): like the phone — rank in its own box on the left, name and team · position right of it, a big photo on the
    right standing on the band's bottom edge; the band keeps its height (K74 A) */
 .n1rkb{display:none}
-@media (min-width:900px){
+@media (min-width:700px){
   html body :is(#help,.pslg) .pcd.pc1 .n1band{position:relative;align-items:center !important;padding:14px 76px 14px 22px !important;overflow:hidden}
   html body :is(#help,.pslg) .pcd.pc1 .n1band .n1rkb{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;order:-2;min-width:76px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.24);color:#fff}
   html body :is(#help,.pslg) .pcd.pc1 .n1band .n1rkb b{font:600 32px/1 Oswald,sans-serif} html body :is(#help,.pslg) .pcd.pc1 .n1band .n1rkb small{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:5px}
@@ -5134,6 +5134,40 @@ html body .hrank2 .hgh{white-space:nowrap;overflow:hidden} html body .hrank2 .hg
 @media (min-width:1080px){ html body #out .wslot .wbx.wchips{background:var(--soft) !important;border-radius:16px !important;padding:4px 4px !important;margin:10px 8px !important;width:auto !important;max-width:none !important;box-sizing:border-box !important;box-shadow:none !important;justify-content:space-between !important}
   html body #out .wslot .wbx.wchips .wch:not(.on){background:transparent !important}
   html body #out .wslot .wbx.wchips .wcar{background:var(--card) !important;box-shadow:none !important} }
+/* K149: iPad / phones — the page behind an open player card does not scroll */
+html:has(#sheet.on),body:has(#sheet.on){overflow:hidden !important;overscroll-behavior:none}
+/* K150 (Serhat 5 Kas): Roster switch — Season as big as the day part; in day mode a calendar mark says "tap the date for a calendar" (‹ › = a day back / on) */
+@media (min-width:700px){ html body .tpkh .tpsw > [data-tps="season"]{min-width:84px;justify-content:center;text-align:center} }
+html body .tpkh .tpsw .tpcal{margin-left:6px;vertical-align:-2px;opacity:.75}
+/* K151: iPad portrait — My team week cards no wider than they need */
+@media (min-width:700px) and (max-width:1079px){ html body #out .tn1 .tn1w > .tn1c,html body #tpage .tn1 .tn1w > .tn1c{flex:0 0 190px !important;max-width:190px !important;min-width:0 !important} }
+/* K152 (Serhat 5 Kas, iPad portrait 700–1079): NBA game rows — the two teams face each other across the score ("PHI 8-1  112 – 106  6-2 DET"),
+   status and YOU / OPP on the right; a long press no longer moves the orange bar (the button doesn't shift on :active) */
+@media (min-width:700px) and (max-width:1079px){
+  html body #out .gms .gh2{grid-template-columns:minmax(0,1fr) 150px !important;min-height:62px}
+  html body #out .gms .gh2 .g2rs{display:grid !important;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;column-gap:14px}
+  html body #out .gms .gh2 .g2rs .g2t{display:contents !important}
+  html body #out .gms .gh2 .g2rs .g2t:first-child > i,html body #out .gms .gh2 .g2rs .g2t:first-child > *{grid-row:1}
+  html body #out .gms .gh2 .g2rs .g2t:first-child > b{grid-column:1;justify-self:end;font-size:19px !important}
+  html body #out .gms .gh2 .g2rs .g2t:first-child > small{grid-column:1;justify-self:end;margin-right:62px}
+  html body #out .gms .gh2 .g2rs .g2t:first-child > :not(b):not(small):not(em){grid-column:1;justify-self:end;margin-right:110px}
+  html body #out .gms .gh2 .g2rs .g2t:first-child > em{grid-column:2;font:600 24px/1 Oswald,sans-serif !important;text-align:right;min-width:44px}
+  html body #out .gms .gh2 .g2rs::after{content:"–";grid-column:3;grid-row:1;color:var(--muted);font:500 18px Oswald,sans-serif}
+  html body #out .gms .gh2 .g2rs .g2t:last-child > *{grid-row:1}
+  html body #out .gms .gh2 .g2rs .g2t:last-child > em{grid-column:4;font:600 24px/1 Oswald,sans-serif !important;text-align:left;min-width:44px}
+  html body #out .gms .gh2 .g2rs .g2t:last-child > b{grid-column:5;justify-self:start;margin-left:28px;font-size:19px !important}
+  html body #out .gms .gh2 .g2rs .g2t:last-child > :not(b):not(small):not(em){grid-column:5;justify-self:start}
+  html body #out .gms .gh2 .g2rs .g2t:last-child > small{grid-column:5;justify-self:start;margin-left:82px}
+  html body #out .gms .gh2 .g2s{justify-self:end}
+}
+html body .gh2,html body .gh2:active{transform:none !important}
+/* box score (iPad portrait): team name and player names readable, names centred in their row */
+@media (min-width:700px) and (max-width:1079px){
+  html body #out .gtt b{font-size:17px !important} html body #out .gbx td.gn b{font-size:15px !important}
+  html body #out .gbx td.gn{vertical-align:middle !important}
+}
+/* K153: iPad portrait — Matchups list rows fill the screen */
+@media (min-width:700px) and (max-width:1079px){ html body #out .list.mu2 .mi:not(.open) > .mh,html body #out .card.mlst .mi > .mh{min-height:clamp(64px, calc((100svh - 300px) / 7), 120px)} }
 </style>
 </head>
 <body>
@@ -6194,7 +6228,7 @@ function gamesView(me){
       const tk = ((D.advice || {})[c.n] || []).filter(x => x.src !== 'a').sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0], s1 = tk ? (tk.text.match(/^.*?[.!?](\s|$)/) || [tk.text])[0].trim() : '';
       return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
     const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']];
-    const op = st.get('qc') !== '0';
+    const op = st.get('qc') ? st.get('qc') === '1' : WIDE.matches;   // K155: closed by default below 1080 px (the games come first)
     return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'} · ${cand.length} free agent${cand.length === 1 ? '' : 's'}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
   if (!wide) return `${bar}${HL}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
@@ -6247,7 +6281,8 @@ function pcard(name){
   // F19 (Serhat 4 Nov): draft history as one chart — bars = the draft price that season (owner's colour), dashed bar "W $3" = not drafted but picked up
   // on waivers (this season), dashed box = nobody drafted him; green line = his per-game rank that season (#1 on top). No games → no dot, the line
   // breaks, "0 g"; under 25 games → hollow dot + games (shaky rank); this season → orange ring "now". Ownership above still lists this season's stretches.
-  const DCH = (() => { const S = [...new Set([...DH.map(h => h[0]), SZ])].filter(Boolean).sort().slice(-4); if (S.length < 2) return '';
+  const DCH = false && (() => {   // K147 (Serhat 5 Kas): the draft chart is off — Ownership shows the list again
+ const S = [...new Set([...DH.map(h => h[0]), SZ])].filter(Boolean).sort().slice(-4); if (S.length < 2) return '';
     const CRk = (D.crank || {})[nm(name)] || {}, CAR = (D.career || {})[nm(name)] || [];
     const col = S.map(z => { const y = String(+z.slice(0, 4) + 1), d = DH.find(h => h[0] === z), cur = z === SZ;
       const w = cur && !d ? ST_.find(x => x.k === 'waiver') : null;
@@ -6337,7 +6372,7 @@ function pcard(name){
     .concat([['3PT', g.tpm], ['PTS', g.pts], ['REB', g.reb], ['AST', g.ast], ['ST', g.stl], ['BLK', g.blk], ['TO', g.tov]]).map(([h, v]) => `<div><small>${h}</small><b>${v}</b></div>`).join('')}</div>`;
   const gc = (d, tm, cls, opp, sub, z, body) => `<div class="n1g${cls}" data-gogame="${d}||${esc(tm)}"><div class="n1g1"><div class="n1d">${blk(d)}</div><div class="n1o">${opp}<span>${sub}</span></div>${z != null ? `<span class="n1z ${z >= 0 ? 'p' : 'n'}" title="Game value: z-score, same scale as the Players page">${VF(z)}<small>v</small></span>` : ''}</div>${body || ''}</div>`;
   const res = (d, tm) => { const r = (D.nres || {})[d + '|' + tm]; return r ? `<i class="n1wl">${r[0] > r[1] ? 'W' : 'L'}</i>${r[0]}–${r[1]} · ` : ''; };
-  const RV = [...ROWS].reverse(), GL3 = nextG ? 2 : 3;   // K45 (Serhat 3 Nov): three boxes in all — the next game + two played   // Serhat 2 Nov: three games by default everywhere, the rest behind All games
+  const RV = [...ROWS].reverse(), GL3 = (nextG ? 2 : 3) + (matchMedia('(min-width:900px)').matches ? 2 : 0);   /* K146: wide card has room — two more games open */   // K45 (Serhat 3 Nov): three boxes in all — the next game + two played   // Serhat 2 Nov: three games by default everywhere, the rest behind All games
   // Serhat 3 Nov: which fantasy week a game belongs to — a thin label where the week changes, nothing more
   const wkOf = d => { const w = W.find(w => w.start <= d && d <= w.end); if (w) return w.week; const c = W.at(-1); return c && d > c.end ? c.week + Math.ceil((Date.parse(d) - Date.parse(c.end)) / 6048e5) : null; };
   let wkP = null; const wkL = (d, x) => { const k = wkOf(d); if (k == null || k === wkP) return ''; wkP = k; return `<div class="n1wk${x}">Week ${k}</div>`; };
@@ -6394,8 +6429,7 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
     if (!got.length) return;
     const old = (D.news || {})[name] || [], seen = new Set(got.map(x => x.t));
     D.news = D.news || {}; D.news[name] = [...got, ...old.filter(x => !seen.has(x.t))].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-    if ((D.news[name][0] || {}).t === (old[0] || {}).t) return;   // K137: no newer headline → leave the card alone (a redraw made it jump)
-    document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = feedBlock(name); });
+    // K148 (Serhat 5 Kas): never redraw an open card (the sudden update on a player's first open) — the fresh headlines show from the next open on
   } catch (e) {} finally { clearTimeout(t); } }
 // F39 (Serhat 3 Nov): what a take is based on, on top as plain facts (built by build.py, never by Claude): the game line, the injury note,
 // the stats at a weekly review, the newest headline; the team note (K42: same ink, with its team) — Claude's take under it says only the view
@@ -6670,7 +6704,7 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}${TDY ? '<svg class="tpcal" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' : ''}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
 }
