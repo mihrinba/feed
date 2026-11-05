@@ -19,6 +19,7 @@ jobs:
       - run: pip install requests
       - run: python collectors/history.py 2025-26
       - name: Kaydet
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

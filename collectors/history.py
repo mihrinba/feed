@@ -47,12 +47,16 @@ def game_rows(g):
         lab = [x.upper() for x in (st.get("labels") or [])]
         col = lambda s, n: s[lab.index(n)] if n in lab and lab.index(n) < len(s) else "0"
         for ath in st.get("athletes", []):
+            a_ = ath.get("athlete") or {}
+            nm = a_.get("displayName") or a_.get("fullName") or a_.get("shortName")
+            if not nm:
+                continue
             s = ath.get("stats") or []
             fgm, fga = pair(col(s, "FG")); tpm, tpa = pair(col(s, "3PT")); ftm, fta = pair(col(s, "FT"))
             mins = num(col(s, "MIN"))
             played = bool(s) and not ath.get("didNotPlay") and mins > 0
             out.append({"gid": g["id"], "date": g["date"], "team": team, "opp": opp, "home": team == g["home"],
-                        "name": ath["athlete"]["displayName"], "starter": bool(ath.get("starter")), "played": played,
+                        "name": nm, "starter": bool(ath.get("starter")), "played": played,
                         "dnp": "" if played else (ath.get("reason") or "DNP"), "min": mins, "pf": num(col(s, "PF")),
                         "pts": num(col(s, "PTS")), "reb": num(col(s, "REB")), "ast": num(col(s, "AST")), "stl": num(col(s, "STL")),
                         "blk": num(col(s, "BLK")), "tpm": tpm, "tpa": tpa, "fgm": fgm, "fga": fga, "ftm": ftm, "fta": fta,
@@ -89,7 +93,11 @@ def main(season):
             if time.time() - t0 > MAX_MIN * 60:
                 print("süre doldu; kalan bir sonraki koşuda")
                 break
-            r = game_rows(g)
+            try:
+                r = game_rows(g)
+            except Exception as e:   # tek bozuk maç bütün koşuyu düşürmesin
+                print(f"{g['id']} {g['date']}: {type(e).__name__} {e}")
+                r = None
             if r:
                 buf += r
                 n += 1
