@@ -8,7 +8,7 @@ _Son maç günü: 2026-11-04_
   - Gerekçe: Jared McCain yerine alırsak kazandırdığı: FG%, blok, daha az top kaybı; kaybettirdiği: üçlük, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Jalen Slawson: son 4 maç: 21dk 5.2p 4.5r 1.0s 1.0b FG %31 · gelecek hafta 4 maç | Jared McCain: son 3 maç: 27dk 8.7p 4.7r FG %31
 - **AL: Kenrich Williams (OKC) al, Andrew Wiggins bırak** — teklif $3
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 29dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Chet Holmgren, Jalen Williams, Josh Dix oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 29dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor (o maçta Josh Dix, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Kenrich Williams: son 3 maç: 27dk 12.0p 4.7r 2.7 3PM FG %57 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 26dk 7.3p 2.0r 1.0s 1.7 3PM FG %38
 - Bırakma sırası (en zayıftan): Jared McCain, Andrew Wiggins, Bilal Coulibaly
@@ -23,7 +23,7 @@ _Son maç günü: 2026-11-04_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 29dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Josh Dix oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 29dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Josh Dix, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 27dk 12.0p 4.7r 2.7 3PM FG %57 · gelecek hafta 4 maç
 - **Jalen Slawson (IND) → AL (hamlede)** (kısa vade)
@@ -43,7 +43,7 @@ _Son maç günü: 2026-11-04_
   - Karar gerekçesi: son maçlardaki dakika artışı Ivica Zubac, Obi Toppin, Kelly Oubre Jr. yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 4 maç: 22dk 10.2p 3.8r 1.0b 1.2 3PM FG %58 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 22dk (beklenen ~15); normalinin çok üstünde üretti (üçlük, top çalma, FG%); dakikası arttı: son 3 maç 20dk (önceki maçlar 13); hücumda daha fazla top alıyor; Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Josh Dix oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 22dk (beklenen ~15); normalinin çok üstünde üretti (üçlük, top çalma, FG%); dakikası arttı: son 3 maç 20dk (önceki maçlar 13); hücumda daha fazla top alıyor; Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Josh Dix, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 20dk 12.0p 1.3r 3.3 3PM FG %62 · gelecek hafta 4 maç
 - **Aaron Nesmith (IND) → AL** (kısa vade)
@@ -67,7 +67,7 @@ _Son maç günü: 2026-11-04_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, 3PM, FG%, FT%, TO · geride REB, AST, STL, BLK · oynanan maç 20–17 · kalan maç 17–18
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Norman Powell 3, Lauri Markkanen 4, Jaxson Hayes 4, Grayson Allen 3, Bilal Coulibaly 4, Karl-Anthony Towns 4, Austin Reaves 3, Obi Toppin 4, Tyler Herro 4, Kel'el Ware 4 · yedek: Jared McCain 4, Andrew Wiggins 3
+- H4 önerilen ilk 10: Tyler Herro 4, Norman Powell 3, Bilal Coulibaly 4, Kel'el Ware 4, Jaxson Hayes 4, Grayson Allen 3, Karl-Anthony Towns 4, Lauri Markkanen 4, Obi Toppin 4, Austin Reaves 3 · yedek: Andrew Wiggins 3, Jared McCain 4
 - UC'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli PTS, REB, BLK, 3PM, FT%, TO · geride STL · punt: AST (4%)
 - En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -17%, STL -4%, BLK +6%, 3PM -5%, FG% +3%, TO +3%)
 
