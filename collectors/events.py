@@ -280,7 +280,7 @@ def expert_due(PST, by, today):
         if not n or d < since or not by.get(n):
             continue
         v = PST.get(n) or {}
-        if v.get("at", "")[:10] > d:
+        if v.get("at", "")[:10] >= d:     # 5 Kas (Ware: 3 yorum 24 saatte): aynı gün yazılmış görüş kaynağı zaten görmüştür
             continue
         if not v:
             out[n] = f"outside sources ({d}) cover him and we have no view yet"
