@@ -216,4 +216,11 @@ görüntülerden bakar.
 - **Telefonda Team stats (K157, Serhat 5 Kas):** takım adı yerine 3 harfli kod (WKI, ROO…), istatistik sütunlarına yer kalsın; Standings'te ad aynı.
 - **Claude & news, seçenek 1 (K162, Serhat 5 Kas; K138'in yerine; `docs/yorum_sunum.md`):** en üstte bir kez "Claude's view" kutusu: Now (sakatsa Out + Claude'un dönüş tarihi), ROS, Upside (ihtimaliyle), `now_why`, "Changes if"; görüş son 7 günde değiştiyse "▲/▼ was Top N". Altında gün başlıklı (Today / Yesterday / Nov 3) tek zaman çizgisi: renkli nokta (yeşil / kırmızı maç, turuncu sakatlık, gri haber, mor haftalık), tür + kaynak, saat; maç satırı ya da başlık; Claude'un cümlesi hemen altında mor çizgiyle, başında görüş işareti ("Top 50 → Top 25" ya da "= Top 80"; build.py takes arşivinden). Rozet balonlarda tekrar etmez; NEW, "rules v9", "17h ago" yok. Telefon / iPad dikey 1 öğe, geniş 2 öğe açık; kalanı "Older". Yazılar sola yaslı.
 - **iPad yatay sol menü A (K163, Serhat 5 Kas; K140'ın yerine):** 150 px; ikon ve ad yan yana, sola yaslı; alt maddeler içeriden, solda ince çizgi, seçili turuncu çizgi.
+- **Quick catch-up (K165):** oynanmamış günde "Free agents worth a move" bölümü yok.
+- **Oyuncu kartı maç listesi (K166):** her ekranda 3 kutu (sonraki maç + 2), kalanı "All games".
+- **Ownership sadece bu sezon (K167, Serhat 5 Kas):** kim, nasıl (draft / waiver), kaça, hangi tarihler arasında; eski sezonların draft'ı Averages → More seasons'ta o sezonun satırında ("· UC $63", takım renginde nokta).
+- **iPad dikey takım adı (K168):** 38 px (uzun adlar 34 / 30).
+- **Kart penceresi üst boşluğu (K169):** ≥ 900 px'te pencere durum çubuğundan / başlıktan en az 24 px aşağıda.
+- **Maç altı notlar (K170):** kişi başı: isim, sahibi (yours turuncu), görüş işareti ("Top 80 → Top 50" / "= Top 80"), Claude'un cümlesi; görüşü değişenler üstte.
+- **25-26 satırı tek başına da görünür (K164);** haftalık dosyalarda olmayan boştaki oyuncunun sezonu maç günlüğünden.
 

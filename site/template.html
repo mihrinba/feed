@@ -5206,6 +5206,17 @@ html body .pfeed1 .pnmore{margin-top:4px} html body .pfeed1 .pnmore summary{colo
   html body #rail .rsub button{text-align:left !important;padding:6px 8px 6px 18px !important;font:600 12.5px/1.2 Inter,sans-serif !important;margin-left:-2px;border-left:2px solid transparent !important;white-space:nowrap}
   html body #rail .rsub button[aria-pressed="true"]{border-left-color:var(--acc) !important}
 }
+/* K167: older seasons' draft (team colour dot + price) on the season row */
+html body .n1dr{white-space:nowrap} html body .n1dr::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc);margin-right:4px;vertical-align:1px}
+/* K168 (Serhat 5 Kas): iPad portrait — the team name bigger */
+@media (min-width:700px) and (max-width:1079px){ html body #out .tn1n h2{font-size:38px !important} html body #out .tn1n h2.tl2{font-size:34px !important} html body #out .tn1n h2.tl3{font-size:30px !important} }
+/* K169: iPad landscape — the card window stays clear of the status bar / header */
+@media (min-width:900px){ html body .sheet.pcs .box{height:min(880px, calc(100svh - 2 * max(24px, env(safe-area-inset-top) + 16px))) !important;margin-top:max(24px, env(safe-area-inset-top) + 16px) !important} }
+/* K170: game notes in the comments' language */
+html body .gnt.gnt1{padding:8px 0;border-top:1px solid var(--line)} html body .gnt.gnt1:first-of-type{border-top:0}
+html body .gnt1 .gnn{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px} html body .gnt1 .gnn b{font:700 13.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+html body .gnt1 .gnn small{font:600 11.5px Inter,sans-serif;color:var(--muted)} html body .gnt1 .gnn small.me{color:var(--acc)} html body .gnt1 .gnn .fmk{margin:0}
+html body .gnt1 p{margin:3px 0 0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink);text-align:left}
 </style>
 </head>
 <body>
@@ -6227,12 +6238,15 @@ function gamesView(me){
   // Serhat 2 Nov: phones show both teams' box scores one under the other, then Claude's notes on this game's players
   const gNotes = (g, d) => { const ns = new Set(Object.entries(T.players || {}).filter(([, l]) => g.teams.includes(l.team)).map(([k, l]) => byN[k] || l.name || k));
     Object.entries(own).forEach(([n, o]) => { if (g.teams.includes(o.nba)) ns.add(n); });
-    const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || ''))   /* K17 (Serhat 4 Kas): only notes this game / day triggered (game, injury, status, news, watch, trade); weekly reviews stay on the player card */.map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (b.x.at || '').localeCompare(a.x.at || ''));
+    const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || ''))   /* K17 (Serhat 4 Kas): only notes this game / day triggered (game, injury, status, news, watch, trade); weekly reviews stay on the player card */.map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (!!(b.x.pv && b.x.pv !== b.x.vt)) - (!!(a.x.pv && a.x.pv !== a.x.vt)) || (b.x.at || '').localeCompare(a.x.at || ''));
     if (!xs.length) return '';
     // K131 (Serhat 5 Kas): under the game the takes fold into one line ("Claude's takes · 4: James, Embiid, Brown +1"); tap opens them
     const who = [...new Set(xs.map(({n}) => pshort(n)))], lab = xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes';
     return `<details class="gnotes gnfold"><summary class="gnh"><span>${lab} · ${xs.length}</span><em>${esc(who.slice(0, 3).join(', '))}${who.length > 3 ? ' +' + (who.length - 3) : ''}</em></summary>${xs.map(nt).join('')}</details>`; };
-  const nt = ({n, x}) => `<div class="gnt${x.src === 'a' ? ' pta' : ''}"><b data-pc="${esc(n)}">${esc(pshort(n))}${own[n] ? ` <small>${esc(SN(own[n].team))}</small>` : ''}</b>${BASIS(x)}<p>${esc(x.text)}</p></div>`;
+  // K170 (Serhat 5 Kas, comments option 1 under the game): one line per player — name, owner, what the night did to Claude's view, his sentence; changed views first
+  const VMK = x => { const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
+    return !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(x.pv)} → ${esc(x.vt)}</i>` : `<i class="fmk eq">= ${esc(x.vt)}</i>`; };
+  const nt = ({n, x}) => `<div class="gnt gnt1"><div class="gnn"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${own[n] ? `<small class="${own[n].team === me ? 'me' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}${VMK(x)}</div><p>${esc(x.text)}</p></div>`;
   const both = (g, d) => { const a = tbox(g, d.aw), h = tbox(g, d.hm), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b></div>`;
     return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
   // K135 (Serhat 5 Kas): "Quick catch-up" (folds) — only what can move a fantasy decision tonight:
@@ -6269,9 +6283,10 @@ function gamesView(me){
       if (ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ' ↑' + ro[1].toFixed(1) : ''}`);
       const s1 = (c.t.now_why || '').trim();   // v10: Claude's one-line "why now" from the view (not the last game note)
       return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
-    const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']];
+    const played = Object.values(T.players || {}).some(l => (l.min || 0) > 0);   // K165 (Serhat 5 Kas): a day not played yet has no free-agent section
+    const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ...(played ? [['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']] : [])];
     const op = st.get('qc') ? st.get('qc') === '1' : WIDE.matches;   // K155: closed by default below 1080 px (the games come first)
-    return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'} · ${cand.length} free agent${cand.length === 1 ? '' : 's'}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
+    return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'}${played ? ` · ${cand.length} free agent${cand.length === 1 ? '' : 's'}` : ''}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
   if (!wide) return `${bar}${HL}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
@@ -6354,7 +6369,7 @@ function pcard(name){
       o += `<circle cx="${p.cx}" cy="${y}" r="4.5" class="${c.cur ? 'dnow' : hol ? 'dhol' : 'ddot'}"/><text x="${p.cx}" y="${below ? y + 16 : y - 8}" class="${c.cur ? 'drn' : 'drk'}">#${c.rk}${c.cur ? ' now' : c.g < 25 ? ' · ' + c.g + 'g' : ''}</text>`; });
     return `<div class="dchw"><div class="dchh"><b>Draft $ · season rank</b><span>last ${S.length} seasons</span></div>${o}</svg><div class="dchl"><i class="b"></i>draft $ <i class="w"></i>waiver <i class="r"></i>per-game rank <i class="h"></i>&lt; 25 games</div></div>`; })();
   if (DCH) OLD.length = 0;   // the chart shows the older drafts
-  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season${OLD.length ? '' : ' · never drafted'}</div>`}${OLD.length || (ST_.length && !dNow) ? `<div class="pq">${[...(ST_.length && !dNow ? [SZ.slice(0, 4) + ' undrafted'] : []), ...OLD].join(' · ')}</div>` : ''}${DCH}</div>`;
+  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season</div>`}${ST_.length && !dNow ? `<div class="pq">Undrafted this season</div>` : ''}</div>`;   // K167 (Serhat 5 Kas): this season only; older drafts sit on their season rows under Averages
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const ro = RO(name);
   const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
@@ -6386,7 +6401,7 @@ function pcard(name){
   const older = () => { const rows = ((D.career || {})[nm(name)] || []).map(r => Object.fromEntries([['y', r[0]], ...CKS.map((k, i) => [k, r[i + 1]])]));
     const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY || (!q && r.y === pvY)).sort((a, b) => b.y - a.y);   // K139: not in BBM's list but he played → his ESPN line
     const dnp = !q && pvY && !rows.some(r => r.y === pvY) ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
-    if (!old.length) return dnp;
+    if (!old.length && !QROW && !dnp) return '';   // K164: last season alone (a rookie of 2025-26) still shows
     // z-scores on last season's scale (the BBM pool's per-game means / spreads; FG / FT as made above the pool's average) → the same box colours
     const pool = Object.values(PV.players || {}).filter(x => x.rank && x.rank <= (PV.pool || 168) && x.g);
     const sF = a => a.reduce((n, x) => n + x, 0), lgF = sF(pool.map(x => x.fgm)) / (sF(pool.map(x => x.fga)) || 1), lgT = sF(pool.map(x => x.ftm)) / (sF(pool.map(x => x.fta)) || 1);
@@ -6395,14 +6410,16 @@ function pcard(name){
     const zOf = r => pool.length > 20 ? Object.fromEntries(CK.map(k => [k, (val(r, k) - NZ[k][0]) / NZ[k][1]])) : null;
     // K52 (Serhat 3 Nov): each older season on its own pool (collectors/career.py → career_ranks.json): rank, v and box colours of that year
     const CRK = (D.crank || {})[nm(name)] || {};
-    const row = r => { const c = CRK[String(r.y)], z = c ? c[2] : zOf(r); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min</i></b><span>${c ? 'rank #' + c[0] : ''}${VPILL(z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(r, z, null, true, ' pv')}`; };
+    const row = r => { const c = CRK[String(r.y)], z = c ? c[2] : zOf(r); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${Math.round(r.g)} GP · ${Math.round(r.min)} min${DRAFTOF(`${r.y - 1}-${String(r.y).slice(2)}`)}</i></b><span>${c ? 'rank #' + c[0] : ''}${VPILL(z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(r, z, null, true, ' pv')}`; };
     const all = (QROW || '') + dnp + old.map(row).join('');   // K45 (Serhat 3 Nov): only this season open; last season and older behind More seasons
     return all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
     return `<span><em class="n1sv ${v >= 0 ? 'p' : 'n'}">${VF(v)}<small>v</small></em></span>`; }
+  // K167: who drafted him that season and for how much, on the season's row ("· UC $63")
+  function DRAFTOF(sid){ const h = ((((D.draft || {}).hist) || {})[name] || []).find(x => x[0] === sid); return h ? ` · <span class="n1dr" style="--tc:${TCOL(h[1])}">${esc(SN(h[1]))}${h[2] != null ? ' $' + h[2] : ''}</span>` : ''; }
   const QRK = q && (q.rank || (((D.crank || {})[nm(name)] || {})[String(+String(PV.season || '').slice(0, 4) + 1)] || [])[0]);   // K139 (Serhat 5 Kas): last season's rank — BBM's list ranks only its pool; outside it, our own season rank (career_ranks)
   const QZ = q && (q.z || (((D.crank || {})[nm(name)] || {})[String(+String(PV.season || '').slice(0, 4) + 1)] || [])[2]);   // K158: outside BBM's list → colours (and v) from our own season z
-  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${QRK ? 'rank #' + QRK : ''}${VPILL(QZ).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, QZ, null, true, ' pv')}` : '';
+  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}${DRAFTOF(PV.season)}</i></b><span>${QRK ? 'rank #' + QRK : ''}${VPILL(QZ).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, QZ, null, true, ' pv')}` : '';
   const cats = `<div class="n1s">Averages</div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
     <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
@@ -6415,7 +6432,7 @@ function pcard(name){
     .concat([['3PT', g.tpm], ['PTS', g.pts], ['REB', g.reb], ['AST', g.ast], ['ST', g.stl], ['BLK', g.blk], ['TO', g.tov]]).map(([h, v]) => `<div><small>${h}</small><b>${v}</b></div>`).join('')}</div>`;
   const gc = (d, tm, cls, opp, sub, z, body) => `<div class="n1g${cls}" data-gogame="${d}||${esc(tm)}"><div class="n1g1"><div class="n1d">${blk(d)}</div><div class="n1o">${opp}<span>${sub}</span></div>${z != null ? `<span class="n1z ${z >= 0 ? 'p' : 'n'}" title="Game value: z-score, same scale as the Players page">${VF(z)}<small>v</small></span>` : ''}</div>${body || ''}</div>`;
   const res = (d, tm) => { const r = (D.nres || {})[d + '|' + tm]; return r ? `<i class="n1wl">${r[0] > r[1] ? 'W' : 'L'}</i>${r[0]}–${r[1]} · ` : ''; };
-  const RV = [...ROWS].reverse(), GL3 = (nextG ? 2 : 3) + (matchMedia('(min-width:900px)').matches ? 2 : 0);   /* K146: wide card has room — two more games open */   // K45 (Serhat 3 Nov): three boxes in all — the next game + two played   // Serhat 2 Nov: three games by default everywhere, the rest behind All games
+  const RV = [...ROWS].reverse(), GL3 = nextG ? 2 : 3;   /* K166 (Serhat 5 Kas): three again on every screen */   /* K146: wide card has room — two more games open */   // K45 (Serhat 3 Nov): three boxes in all — the next game + two played   // Serhat 2 Nov: three games by default everywhere, the rest behind All games
   // Serhat 3 Nov: which fantasy week a game belongs to — a thin label where the week changes, nothing more
   const wkOf = d => { const w = W.find(w => w.start <= d && d <= w.end); if (w) return w.week; const c = W.at(-1); return c && d > c.end ? c.week + Math.ceil((Date.parse(d) - Date.parse(c.end)) / 6048e5) : null; };
   let wkP = null; const wkL = (d, x) => { const k = wkOf(d); if (k == null || k === wkP) return ''; wkP = k; return `<div class="n1wk${x}">Week ${k}</div>`; };
@@ -6454,7 +6471,7 @@ function pcard(name){
     <div class="n1pjw" title="${esc(PJ.why || '')}">per game · ${PJ.src === 'claude' ? "Claude's weights" : 'default weights'}: season ${Math.round((PJ.w.season || 0) * 100)} · 14 d ${Math.round((PJ.w.l14 || 0) * 100)} · 7 d ${Math.round((PJ.w.l7 || 0) * 100)}${PJ.w.prev ? ' · last season ' + Math.round(PJ.w.prev * 100) : ''}${PJ.why ? ' · ' + esc(PJ.why) : ''}</div></div>`;
   // ownership: one folded line (closed by default — Serhat), tap → the stretches per team and older drafts
   const nsz = new Set(DH.map(h => h[0])).size;
-  const ownF = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}${nsz > 1 ? ' · ' + nsz + ' seasons' : ''}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
+  const ownF = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
   return `<div class="pcd pc1"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span><button class="pmx" aria-label="Close">✕</button></div>
     ${head}<div class="n1"><div class="n1L">${krow}<div class="pnwrap" data-nw="${esc(name)}">${feedBlock(name)}</div>${ownF}</div>
     <div class="n1R"><div class="n1cat">${cats}</div>${projB}<div class="n1gw"><div class="n1s n1gs">Games</div>${games}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
@@ -6790,7 +6807,11 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 function pickDay(anchor, min, max, val, cb){ const i = document.createElement('input'), r = anchor.getBoundingClientRect(); i.type = 'date'; i.min = min; i.max = max; i.value = val;
   Object.assign(i.style, {position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', opacity: 0, border: 0, padding: 0, zIndex: 1});
   document.body.appendChild(i); i.addEventListener('change', () => { if (i.value) cb(i.value); i.remove(); }); i.addEventListener('blur', () => setTimeout(() => i.remove(), 800));
-  try { i.showPicker(); } catch (x) { i.focus(); i.click(); } }
+  try { i.showPicker(); i.style.pointerEvents = 'none'; } catch (x) { i.focus(); i.click(); }
+  // K171 (Serhat 5 Kas: "a calendar popped up on Today's stats"): the invisible date field stayed where it was opened when the picker closed
+  // without a blur (showPicker never focuses it) and caught later taps there — now it goes on the next tap anywhere, or after a minute
+  const gone = () => { i.remove(); document.removeEventListener('pointerdown', off, true); }, off = e => { if (e.target !== i) setTimeout(gone, 0); };
+  setTimeout(() => document.addEventListener('pointerdown', off, true), 0); setTimeout(gone, 60000); }
 // F5: Season | Today switch on the team page (popup or My team tab); the popup keeps its scroll
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tps]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   if (b.dataset.tps === 'day' && tpScope === 'day') { const t0 = D.demoLive ? D.demoLive.date : nbaDay();   // Serhat 2 Nov: a tap on the day (Today / a date) opens a calendar
@@ -7142,6 +7163,7 @@ function playerPool(w, season){
   const weeks = season ? W.filter(x => x.week <= w.week) : [w], out = [];
   info.forEach((i, name) => { const t = {...zero(), gp: 0};
     weeks.forEach(x => { const l = lineOf(x, name, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(k => t[k] += l[k]); } });
+    if (!t.gp && season) (D.glog || {})[name] && D.glog[name].forEach(r => { if ((r[2] || 0) > 0 && (!W[0] || r[0] >= W[0].start)) { t.gp++; KEYS.forEach((k, j) => t[k] += r[j + 2] || 0); } });   // K164: a free agent missing from the week files (Kalkbrenner) — his season from the game log
     if (t.gp > 0) out.push({name, owner: i.owner, nba: i.nba, t}); });
   return out;
 }
