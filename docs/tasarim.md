@@ -177,7 +177,7 @@ görüntülerden bakar.
 - **NBA maç listesi (K107):** geniş ekranda liste 310 px (takım adıyla skor arası boşluk az).
 - **Standings bu hafta sütunu (K108):** geniş ekranda skor ve rakip tek satırda: "5–3 vs MON".
 - **Team stats adları (K109'dan sonra, Serhat 4 Kas):** "Week N totals | Season totals | Category wins" (telefonda hafta düğmesi "‹ Week N ›", dar telefonda "Cat. wins"; düğme yazısı iki satıra bölünmez).
-- **Oyuncu kartı Out etiketi (K109):** dönüş tahmini varsa (Claude'unki, yoksa ESPN) etikette "Out · back ~Nov 20 · 3 games" (takımının o tarihe kadarki maç sayısı).
+- **Oyuncu kartı Out etiketi (K109):** dönüş tahmini varsa (Claude'unki, yoksa ESPN) etikette "Out · back ~Nov 20 · 3 games" (takımının o tarihe kadarki maç sayısı); telefonda kısa: "Out · ~Nov 20" (K123, Serhat 5 Kas: sığmıyordu).
 - **Takım sayfası Roster başlığı (K110):** Season / Today anahtarının üstünde ve altında 14 px boşluk.
 - **Kart kaydırma (K111):** yana kayarken görünen sonraki kart, yerine oturan kartla aynı stilde (kartın `#help` kuralları kayan kopyaya da uygulanır).
 - **Sol menü (K112, Serhat 4 Kas):** NBA ve League'in alt menüleri hep açık; açık sekmenin adına yeniden basınca o katlanır, başka sekmeye geçince diğerleri olduğu gibi kalır; alt menüden bir öğeye basmak o sekmeye geçirir.
