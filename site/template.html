@@ -4897,7 +4897,7 @@ html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor
   html body #tpage > .tpg{height:auto !important;flex:0 0 auto !important;max-height:none !important;align-self:flex-start !important;overflow:visible !important}
   html body .tpg > .tps.tn1s{overflow:visible !important;align-self:start !important;min-height:auto !important}
   html body .tpg > .tps.tn1s .tn1mv{flex:none !important;overflow:visible !important;max-height:none !important}
-  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+4){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
+  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+5){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
   html body .tpg > .tprs .tpkh .tpsw{margin-left:auto !important}
   html body .tpg > .tprs > table > thead th{padding-top:10px !important;padding-bottom:10px !important}
   html body .tpg > .tprs > .tpkh{padding-bottom:12px !important}
@@ -5007,6 +5007,28 @@ html body .lsub .psm button{white-space:nowrap} .lsub .lgcs{display:none} @media
 html body .tgb.tg-v9{background:color-mix(in srgb,var(--muted) 10%,transparent);color:var(--txt,inherit)}
 html body .tgb.tg-v9 .v9l{font:800 9px Inter,sans-serif;letter-spacing:.06em;opacity:.7} html body .tgb.tg-v9 .v9a{opacity:.6;font-weight:600}
 html body .tgb small.tr.tr-10{background:#08502a !important;color:#fff !important}
+/* K117–K121 (Serhat 5 Kas) */
+/* team band: the week cards keep the same air below as above (they sat on the box's bottom edge) */
+html body .tn1 .tn1w{padding-top:12px !important;padding-bottom:14px !important}
+/* own team page too: the Roster title row's air (K110 only reached the team window) */
+html body #out .tpg > .tprs > .tpkh{padding-top:14px !important;padding-bottom:14px !important;align-items:center !important}
+/* wide team page: Category rank at its natural height (shorter); the waiver card takes up the slack so the columns still end together (R23) */
+@media (min-width:1080px){
+  html body #tpage .tpg{grid-template-rows:auto auto auto 1fr !important}
+  html body #out .tpg{grid-template-rows:auto auto 1fr !important}
+  html body .tpg > .tpcc{align-self:start !important}
+  html body .tpg > .tps.tn1s{align-self:stretch !important}
+}
+/* wide NBA standings: taller rows that fill the screen, roomier number columns */
+@media (min-width:1080px){
+  html body .nbst .nbt col:nth-child(n+3){width:74px !important}
+  html body .nbst .nbt td{height:clamp(38px, calc((100vh - 215px) / 15), 54px);font-size:15px !important}
+  html body .nbst .nbt td.tn b{font-size:15px !important}
+  html body .nbst .nbt th{font-size:10.5px !important}
+  html body .nbst .nbt td.tn > *{vertical-align:middle}
+}
+html body #tpage .tpg > .tph1.tn1{padding-bottom:0 !important}   /* the window's band box: the cards' own 14 px is the air below (was 16 + 14) */
+@media (min-width:1080px){ html body #tpage > .tpg{overflow:clip !important} html body #tpage>.tpg>.card.tph1{background:linear-gradient(var(--tc),var(--tc)) 0 0 / 100% 40px no-repeat,var(--card) !important} }   /* K120: the window's rounded corner clips what is inside (a square team-colour corner showed behind the band) */
 </style>
 </head>
 <body>
@@ -6440,7 +6462,7 @@ function teamPage(team, inline){
   const budget = RU.faab != null ? `<div class="tn1bud"><div><small>FAAB left</small><b>$${RU.faab - spent}<i>of $${RU.faab}</i></b><span class="tn1pb"><i style="width:${Math.max(0, Math.min(100, (RU.faab - spent) / RU.faab * 100)).toFixed(0)}%"></i></span>${unk ? `<em>${unk} pick-up${unk > 1 ? 's' : ''} with unknown $</em>` : ''}</div>${RU.adds && NW_ ? `<div><small>Adds · week ${NW_.week}</small><b>${wkAdds}<i>/ ${RU.adds} · ${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</i></b><span class="tn1dots">${Array.from({length: RU.adds}, (_, k) => `<i class="${k < wkAdds ? 'on' : ''}"></i>`).join('')}</span></div>` : ''}</div>` : '';
   const budget0 = RU.faab != null ? `<div class="tpbud"><div><small>FAAB left</small><b>$${RU.faab - spent}</b><span>of $${RU.faab}${unk ? ` · ${unk} pick-up${unk > 1 ? 's' : ''} with unknown $` : ''}</span></div>${RU.adds && CUR ? `<div><small>Adds this week</small><b>${wkAdds}<i>/${RU.adds}</i></b><span>${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</span></div>` : ''}</div>` : '';
   const MVN = 3;
-  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 3 : 5) ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
+  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 4 : 5) ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
       return `<div class="tn1m${m.type === 'add' ? '' : ' dr'}" data-pc="${esc(m.player)}"><small>${dl(m.date)}</small><span class="s ${m.type === 'add' ? 'a' : 'd'}">${m.type === 'add' ? '+' : '−'}</span><b>${esc(m.player)}</b><em>${m.type === 'add' && m.faab != null ? '$' + m.faab : ''}${nb ? `<span>${nb} other bid${nb > 1 ? 's' : ''}</span>` : ''}</em></div>`; }).join('')}${mv.length > (WIDE.matches ? 3 : 5) ? `<button class="tpmore" onclick="this.parentNode.classList.remove('lim');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const moves0 = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > MVN ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > MVN ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
@@ -6882,7 +6904,8 @@ function playerView(w, me, season){
     if (!T0 && !GD['_' + now]) { GD['_' + now] = 1; fetchDay(now).then(x => { GD[now] = x; if (tab === 'pl') paint(); }).catch(() => { GD[now] = {err: 1, games: [], players: {}}; if (tab === 'pl') paint(); }); }
     const td = pDay; TD = td === now ? T0 : GD[td];
     if (!TD) { if (!GD['_' + td]) { GD['_' + td] = 1; fetchDay(td).then(x => { GD[td] = x; if (tab === 'pl') paint(); }).catch(() => { GD[td] = {err: 1, games: [], players: {}}; if (tab === 'pl') paint(); }); } } }
-  const pool = !pTd ? pool0 : pool0.map(r => { const l = TD && (TD.players || {})[nm(r.name)]; return l && (l.min || 0) > 0 ? {...r, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}} : null; }).filter(Boolean);   // tonight: only who played, his line tonight
+  const pool = !pTd ? pool0 : pool0.map(r => { const l = TD && (TD.players || {})[nm(r.name)]; return l && (l.min || 0) > 0 ? {...r, z: null, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}} : null; }).filter(Boolean);   // tonight: only who played, his line tonight
+  if (pTd && pool.length) zScores(pool, w, true);   // K122 (Serhat 5 Kas): Today = tonight's line valued on its own (per-game spread), and ranked / sorted by it
   const pg = true, zm = false, wide = WIDE.matches, VV = pShow === 'val';      // per game only; two views: stats / value      // stats only (z-score view removed); Value still ranks
   const stat = (r, k) => { const t = r.t, d = pg ? t.gp : 1;
     const pc = (m, a) => !a ? '–' : m === a ? (wide ? '1.00' : '1.0') : pct(m, a, 2);      // phone: two digits so the narrow columns fit

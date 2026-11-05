@@ -29,7 +29,7 @@ görüntülerden bakar.
 | R20 | Haram ızgarasında her hücre kare (en = boy). | "grid olmamış, kare olmalı". |
 | R21 | League → Team stats sekmesine basınca her cihazda Team stats açılır (en son Points açık kalmış olsa da). | iPad yatayda Team stats tıklanmıyordu (Points geniş ekranda Standings'e gidiyordu). |
 | R22 | Haram ızgarası gerçek ızgara: yan yana iki kare arasındaki boşluk alt alta iki kare arasındakine eşit (telefon, iPad, masaüstü). Bir daha bozulmasın: kare boyu, sütun ve satır boyu birlikte ayarlanır. | "satırlar arasındaki boşlukla kolonlar arasındaki boşluk aynı olmalı". |
-| R23 | Geniş ekranda takım sayfası simetrik: soldaki üç kart (başlık, Category rank, FAAB / waiver) sağdaki kadroyla aynı hizada biter; fark Category rank'ın büyümesiyle kapanır. | "solda üç grup var, sağdaki takımla alttan hizalanmalı". |
+| R23 | Geniş ekranda takım sayfası simetrik: soldaki kartlar (başlık + haftalar, Category rank, waiver) sağdaki kadroyla aynı hizada biter; fark waiver kartının uzamasıyla kapanır (Serhat 5 Kas: Category rank kendi boyunda kalsın, K118; geniş ekranda waiver 4 hamle gösterir). | "solda üç grup var, sağdaki takımla alttan hizalanmalı". |
 | R24 | Hiçbir ekranda iki düğme / anahtar / arama kutusu üst üste binmez; ekran testi anahtarların her durumunu da açar (ör. Players'ta bir gece seçili). | Players'ta tarih anahtarı All / Mine / FA'nın üstüne bindi. |
 | R25 | Geniş ekranda (≥1080) oyuncu adı yer varken kısaltılmaz: tam ad sığıyorsa tam ad (Games, Matchups, takım sayfası, Players). | "Davion yazmışız, deli gibi yer var". |
 | R26 | Üst menüdeki her düğme / kutu barın ve ekranın içinde kalır (Players: arama önce küçülür, filtreler kısa ad). | "search ekranın dışına taştı". |
@@ -183,3 +183,9 @@ görüntülerden bakar.
 - **Sol menü (K112, Serhat 4 Kas):** NBA ve League'in alt menüleri hep açık; açık sekmenin adına yeniden basınca o katlanır, başka sekmeye geçince diğerleri olduğu gibi kalır; alt menüden bir öğeye basmak o sekmeye geçirir.
 - **Seçili / şimdiki hafta ve gün (K113, Serhat 4 Kas, seçenek B):** Matchups / Haram hafta çipleri ve NBA gün şeritleri aynı: seçili çip beyaz kart + ince çerçeve + altında turuncu çizgi; canlı hafta / bugün sağ üstte yeşil nokta (yeşil çerçeve, siyah dolgu yok).
 - **Hafta çipleri okların yanında (K116, Serhat 4 Kas):** geniş ekranda (iPad yatay dahil) oklu hafta satırında seçili olmayan çipler hafif dolgulu (B'nin düz çipleri oklardan kopuk duruyordu); telefonda düz kalır.
+- **Takım bandının hafta kartları (K117, Serhat 5 Kas):** kartların altında da üstteki kadar boşluk (14 px); takım penceresinde kutunun kendi alt boşluğu yok (çift boşluk olmasın).
+- **Geniş NBA Standings (K119):** satırlar ekran boyuna göre uzar (38–54 px), W-L / GB / Strk sütunları 74 px, yazılar 15 px.
+- **Takım penceresi köşesi (K120):** pencerenin yuvarlak köşesi içindekileri de keser (bandın arkasında köşeli takım rengi görünmez).
+- **Roster başlığı boşluğu kendi takım sayfanda da (K121).**
+- **Players → Today (K122, Serhat 5 Kas):** Today'de değer (#, Value, sıralama) o geceki maçın kendisinden hesaplanır (maç başı dağılıma göre z), sezon değerinden değil.
+
