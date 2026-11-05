@@ -6,7 +6,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 |---|---|---|---|---|---|---|---|
 | v7 | 213 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 | v8 | 288 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
-| v9 | 290 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v9 | 336 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
