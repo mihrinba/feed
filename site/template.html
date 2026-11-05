@@ -5082,6 +5082,17 @@ html body .hlr .hlw p{flex:1 1 100%;margin:0;font:500 12.5px/1.4 Inter,sans-seri
 html body .pcd .pfeed .pfn .ptk.ptnest,html body #help .pcd.pc1 .pfeed .pfn .ptk.ptnest{margin:8px 0 0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;padding:8px 0 0 !important;border-top:1px solid var(--line) !important;border-radius:0 !important}
 html body .pfeed .pfn{background:var(--n1c,var(--soft));border-radius:14px;padding:11px 12px} html body .pfeed .pfn > .pnw{background:transparent !important;padding:0 !important;border:0 !important}
 html body .pfeed .ptkt{display:block;margin:6px 0 2px}
+/* K135: Quick catch-up — folds (state remembered), injuries + free agents worth a move */
+html body details.ghl>summary{list-style:none;cursor:pointer} html body details.ghl>summary::-webkit-details-marker{display:none} html body details.ghl>summary::after{content:"▾";margin-left:auto;color:var(--acc);font-size:13px} html body details.ghl[open]>summary::after{content:"▴"}
+html body details.ghl:not([open])>summary{margin-bottom:0} html body .ghlh{display:flex}
+html body .hlr.hlw2>p{grid-column:1 / -1;margin:2px 0 0;font:500 12.5px/1.4 Inter,sans-serif;color:var(--ink);white-space:normal}
+html body .hle{font:500 13px Inter,sans-serif;color:var(--muted);padding:4px 0}
+@media (min-width:1080px){ html body .ghls{grid-template-columns:1fr 1fr !important} }
+/* K136 (Serhat 5 Kas): no green dot (it did not say which day it marked on frameless chips) — the word itself is green: "live" on the week chip, "today" on the day chip */
+html body #out .wchips .wch.lv::before,html body #nav .wchips .wch.lv::before,html body #out .gstrip .gsd.td::before,html body #nav .gstrip .gsd.td::before,html body #out .gwk .gwd.td::before,html body #nav .gwk .gwd.td::before{content:none !important;display:none !important}
+html body #out .wchips .wch.lv small,html body #nav .wchips .wch.lv small,html body #out .gstrip .gsd.td em,html body #nav .gstrip .gsd.td em,html body #out .gwk .gwd.td small,html body #nav .gwk .gwd.td small,html body #out .wchips .wch.lv.on small,html body #nav .wchips .wch.lv.on small,html body #out .gstrip .gsd.td.on em,html body #nav .gstrip .gsd.td.on em,html body #out .gwk .gwd.td.on small,html body #nav .gwk .gwd.td.on small{color:var(--live) !important;font-weight:800 !important}
+/* K137: the card window keeps room for its scrollbar, so the content width (and the middle line) never changes as the content grows */
+html body .sheet.pcs .box{scrollbar-gutter:stable}
 </style>
 </head>
 <body>
@@ -6110,38 +6121,40 @@ function gamesView(me){
   const nt = ({n, x}) => `<div class="gnt${x.src === 'a' ? ' pta' : ''}"><b data-pc="${esc(n)}">${esc(pshort(n))}${own[n] ? ` <small>${esc(SN(own[n].team))}</small>` : ''}</b>${BASIS(x)}<p>${esc(x.text)}</p></div>`;
   const both = (g, d) => { const a = tbox(g, d.aw), h = tbox(g, d.hm), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b></div>`;
     return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
-  // K132 (Serhat 5 Kas): "Today" — the day in two minutes, above the games: monster lines, your nights, free agents worth a look, who is out.
-  // Data only (no AI): each line valued like Players → Today (z of the line vs the per-game spread); Claude's one-liner comes later (comment pipeline)
-  const HL = (() => { const lines = Object.entries(T.players || {}).filter(([, l]) => (l.min || 0) > 0).map(([k, l]) => ({name: byN[k] || l.name || k, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}}));
-    const wk = CUR || W[W.length - 1]; if (lines.length && wk) zScores(lines, wk, true); lines.sort((a, b) => b.zt - a.zt);
-    const stl = r => { const t = r.t, z = r.z || {}, cat = [['pts', 'pts'], ['reb', 'reb'], ['ast', 'ast'], ['stl', 'stl'], ['blk', 'blk'], ['tpm', '3s']];
-      const top = cat.filter(([k]) => (z[k] || 0) > 0.8 || k === 'pts').map(([k, l]) => `${t[k]} ${l}`).slice(0, 4);
-      return top.join(' · ') + (t.fga >= 10 && t.fgm / t.fga >= .6 ? ` · ${t.fgm}/${t.fga} FG` : ''); };
-    const who = n => own[n] ? (own[n].team === me ? 'yours' : own[n].team === opp ? 'opponent' : SN(own[n].team)) : 'free agent';
-    const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
-    // K133 (Serhat 5 Kas: "only numbers — I can't say I'll take him"): under the line, why it matters — Claude's view (now → rest of season),
-    // the role reason (rotation teammates out), how fast he is being picked up, games left, and Claude's newest sentence on him (last 3 days)
+  // K135 (Serhat 5 Kas): "Quick catch-up" (folds) — only what can move a fantasy decision tonight:
+  // (1) injuries: tonight's headlines that sound serious (left the game, won't return, sprain, MRI…) for players who matter (rostered or 20+ min);
+  // (2) free agents worth a move in a 14-team league: Claude sees him Top 120 now or rest of season, a high upside, or a short-term role
+  //     (his window: "until X returns"), or rotation teammates are out and his minutes jumped — best first; a "160+, stays there" view never shows.
+  const HL = (() => { const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
     const nbaOf = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || (((T.players || {})[nm(n)]) || {}).team || '';
+    const lineOf = n => (T.players || {})[nm(n)];
+    const lo = Date.parse(gDay + 'T12:00:00Z') - 6 * 36e5, hi = lo + 36 * 36e5;   // the NBA night: noon-ish that day to the next afternoon
+    const BAD = /(won't return|will not return|did not return|exited|left (the|tuesday|wednesday|thursday|friday|saturday|sunday|monday)|left .{0,30}(game|contest)|carted|helped off|sprain|strain|fracture|torn|tear\b|mri|x-rays?|concussion|undergo|surgery|hyperextend|dislocat)/i;
+    const own1 = n => own[n] ? own[n].team : '';
+    const inj = Object.entries(D.news || {}).flatMap(([n, xs]) => xs.filter(x => { const t = Date.parse(x.at || ''); return t >= lo && t <= hi && BAD.test(x.t || ''); }).slice(0, 1).map(x => ({n, x})))
+      .filter(({n}) => own1(n) || (avgMin(n) || 0) >= 20).sort((a, b) => (own1(b.n) === me) - (own1(a.n) === me) || (own1(b.n) === opp) - (own1(a.n) === opp) || (b.x.at || '').localeCompare(a.x.at || ''));
+    const injH = inj.slice(0, 4).map(({n, x}) => { const o = own1(n), l = lineOf(n), a = avgMin(n);
+      const mn = l && a && l.min < a * .7 ? ` · ${Math.round(l.min)} min (avg ${Math.round(a)})` : '';
+      return `<div class="hlr hlw2" data-pc="${esc(n)}"><b>${esc(pshort(n))}</b><span>${esc(nbaOf(n))}${mn}</span><em class="${o === me ? 'me' : o === opp ? 'op' : o ? '' : 'fa'}">${o === me ? 'yours' : o === opp ? 'opponent' : o ? esc(SN(o)) : 'free agent'}</em><p>${esc(x.t)}</p></div>`; }).join('');
+    const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : 999; };
     const outMates = n => { const t = nbaOf(n); return (D.inj0 || []).filter(i => i.t === t && i.n !== n && /out/i.test(i.s) && (avgMin(i.n) || 0) >= 22).map(i => pshort(i.n)).slice(0, 2); };
-    const left = n => { const t = nbaOf(n), e = (CUR || {}).end; return t && e ? Object.keys(D.nsched || {}).filter(d => d > gDay && d <= e && (D.nsched[d] || []).some(g => g.includes(t))).length : null; };
-    const why = (r, fa) => { const n = r.name, bits = [], om = outMates(n), ro = RO(n), lf = left(n), tk = ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && (Date.now() - Date.parse(x.at)) < 3 * 864e5).sort((a, b) => b.at.localeCompare(a.at))[0];
-      if (om.length) bits.push(`with ${om.join(', ')} out`);
-      if (fa && ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ` · ↑${ro[1].toFixed(1)}` : ''}`);
-      if (fa && lf != null) bits.push(`${lf} game${lf === 1 ? '' : 's'} left this week`);
-      const s1 = tk ? (tk.text.match(/^.*?[.!?](\s|$)/) || [tk.text])[0].trim() : '';
-      return `<div class="hlw">${TAGB(n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div>`; };
-    const row = (r, note, w) => `<div class="hlr" data-pc="${esc(r.name)}"><b>${esc(pshort(r.name))}</b><span>${esc(stl(r))}</span><em class="${own[r.name] ? (own[r.name].team === me ? 'me' : own[r.name].team === opp ? 'op' : '') : 'fa'}">${esc(note || who(r.name))}</em>${w ? why(r, !own[r.name]) : ''}</div>`;
-    const sec = [];
-    if (lines.length) sec.push(['Monster lines', lines.slice(0, 3).map(r => row(r, '', !own[r.name])).join('')]);
-    const mine = lines.filter(r => own[r.name] && own[r.name].team === me);
-    if (mine.length) { const best = mine[0], worst = mine[mine.length - 1];
-      sec.push(['Your night', row(best, `best · #${lines.indexOf(best) + 1} tonight`) + (mine.length > 1 && worst.zt < -0.4 ? row(worst, 'worst') : '')]); }
-    const fa = lines.filter((r, i) => !own[r.name] && (i < 25 || (avgMin(r.name) != null && r.t.min - avgMin(r.name) >= 8))).slice(0, 3);
-    if (fa.length) sec.push(['Free agents', fa.map(r => { const a = avgMin(r.name), j = a != null && r.t.min - a >= 8 ? `${Math.round(r.t.min)} min (avg ${Math.round(a)})` : `#${lines.indexOf(r) + 1} tonight`; return row(r, j, true); }).join('')]);
-    const plays = new Set(gs.flatMap(g => g.teams)), out = Object.entries(own).filter(([n, o]) => (o.team === me || o.team === opp) && start[n] && plays.has(o.nba) && /^(O|Out|SUSP)$/i.test((D.inj || {})[n] || ''));
-    if (out.length) sec.push(['Out', out.map(([n, o]) => `<div class="hlr" data-pc="${esc(n)}"><b>${esc(pshort(n))}</b><span>${esc(o.nba)}${(D.injRet || {})[n] ? ' · back ~' + new Date((D.injRet || {})[n] + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : ''}</span><em class="${o.team === me ? 'me' : 'op'}">${o.team === me ? 'yours' : 'opponent'}</em></div>`).join('')]);
-    if (!sec.length) return '';
-    return `<div class="card ghl"><div class="ghlh"><b>Today</b><span>${gDay === today ? 'tonight so far' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})}</span></div><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></div>`; })();
+    const cand = Object.keys({...(D.fa || {}), ...(D.tags || {})}).filter(n => !own[n] && !(D.out || []).includes(n) && !/^(O|Out|SUSP)$/i.test((D.inj || {})[n] || '')).map(n => {
+      const t = (D.tags || {})[n] || {}, now = TN(t.tier), ros = TN(t.ros), up = TN(t.upside), l = lineOf(n), a = avgMin(n), jump = l && a != null ? l.min - a : 0, om = outMates(n);
+      const wd = /~?([A-Z][a-z]{2}) (\d{1,2})/.exec(t.window || ''), MO = {Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11};
+      const wEnd = wd && MO[wd[1]] != null ? new Date(Date.UTC(MO[wd[1]] < 7 ? +gDay.slice(0, 4) + (+gDay.slice(5, 7) >= 8 ? 1 : 0) : +gDay.slice(0, 4) - (+gDay.slice(5, 7) < 8 ? 1 : 0), MO[wd[1]], +wd[2])).toISOString().slice(0, 10) : null;
+      const short = !!t.window && now <= 120 && !(wEnd && wEnd < gDay), opp1 = om.length && jump >= 6;
+      const score = Math.min(now, ros) <= 120 ? Math.min(now, ros) : up <= 80 ? 120 + up / 2 : short ? 150 : opp1 ? 170 - Math.min(jump, 15) : 999;
+      return {n, t, now, ros, up, l, a, jump, om, short, opp1, score}; }).filter(c => c.score < 999).sort((a, b) => a.score - b.score).slice(0, 4);
+    const faH = cand.map(c => { const ro = RO(c.n), bits = [];
+      const what = c.short ? `short term: ${c.t.window}` : Math.min(c.now, c.ros) <= 120 ? (c.now <= c.ros ? `Top ${c.now} now` : `Top ${c.ros} rest of season`) : c.up <= 80 ? `upside Top ${c.up}` : `role: ${c.om.join(', ')} out`;
+      if (c.om.length && !c.short) bits.push(`${c.om.join(', ')} out`);
+      if (c.l) bits.push(`tonight ${c.l.pts} pts · ${Math.round(c.l.min)} min${c.a != null ? ` (avg ${Math.round(c.a)})` : ''}`);
+      if (ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ' ↑' + ro[1].toFixed(1) : ''}`);
+      const tk = ((D.advice || {})[c.n] || []).filter(x => x.src !== 'a').sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0], s1 = tk ? (tk.text.match(/^.*?[.!?](\s|$)/) || [tk.text])[0].trim() : '';
+      return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
+    const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']];
+    const op = st.get('qc') !== '0';
+    return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'} · ${cand.length} free agent${cand.length === 1 ? '' : 's'}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
   if (!wide) return `${bar}${HL}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
   return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
@@ -6339,6 +6352,7 @@ async function freshNews(name){ const id = (D.espnId || {})[name]; if (!id || D.
     if (!got.length) return;
     const old = (D.news || {})[name] || [], seen = new Set(got.map(x => x.t));
     D.news = D.news || {}; D.news[name] = [...got, ...old.filter(x => !seen.has(x.t))].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+    if ((D.news[name][0] || {}).t === (old[0] || {}).t) return;   // K137: no newer headline → leave the card alone (a redraw made it jump)
     document.querySelectorAll('.pnwrap').forEach(el => { if (el.dataset.nw === name) el.innerHTML = feedBlock(name); });
   } catch (e) {} finally { clearTimeout(t); } }
 // F39 (Serhat 3 Nov): what a take is based on, on top as plain facts (built by build.py, never by Claude): the game line, the injury note,
@@ -6402,7 +6416,7 @@ function feedBlock(name){ const tk = (D.advice || {})[name] || [], tg = TAGB(nam
     return `<div class="pfn pfg"><div class="pnw pgl"><span><b class="pgk">${esc(lab)}</b> ${esc(bx)}</span></div>${card(x, true, true)}</div>`; };
   const items = [...nw.map(x => ({at: latest(x.at, under[key(x.t)] || []), h: news(x)})), ...Object.entries(games).map(([g, xs]) => ({at: latest('', xs), h: gframe(g, xs)})), ...solo.map(x => ({at: x.at || '', h: solo1(x)}))].sort((a, b) => b.at.localeCompare(a.at));
   if (!items.length && !tg) return '';
-  const N = 4;
+  const N = 1;   // K137 (Serhat 5 Kas): one item open (the newest), the rest under More — fewer lines that move while the card settles
   return `<div class="pcl">Claude &amp; news</div>${tg && !newest ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>More (${items.length - N})</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
@@ -6458,6 +6472,7 @@ function closeTeamNews(){ const el = $('#tnews'); if (!el || !el.classList.conta
   if (TNPOP) TNPOP = false; else if ((history.state || {}).tn) { SKIPPOP = true; history.back(); } }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnews]'); if (!b) return; e.stopPropagation(); e.preventDefault(); openTeamNews(b.dataset.tnews); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamNews(); });
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details[data-qc]')) st.set('qc', d.open ? '1' : '0'); }, true);   // K135: Quick catch-up remembers open / closed
 function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i;   // box-score recaps add nothing to the game log below
