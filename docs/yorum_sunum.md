@@ -147,3 +147,19 @@ arşiv (`takes/`) hepsini. Yani karttaki "Older" sadece haberlerden ve bu 2 yoru
   Claude'un dönüş tarihi (`return`) ile ESPN'inki, oyuncu dosyası ve geçmiş.
 - Örnek veri (5 Kas akşamı, v10): Austin Reaves → `player_state.json` / `advice.json` / `player_notes.json` içinde; Kel'el Ware, Daniel
   Gafford (ödünç rol), Paolo Banchero (uzun yokluk, Claude dönüşü ≠ ESPN), Kon Knueppel (maç içi sakatlık) iyi test oyuncuları.
+
+## 9. Önceki öneri: Claude'un maketleri (5 Kas 21:20)
+
+Serhat'ın beğenmediği ilk deneme; başlangıç noktası olarak, aynen kopyalanmak için değil. Statik HTML, telefon genişliği (390 px);
+tarayıcıda açılır (yazı tipleri `site/fonts/`'tan). Kart sayıları ve görüşler 5 Kas v10 verisinden; bazı maç notu cümleleri
+("Nothing changes: …") yeni biçimi göstermek için yazılmış örneklerdir. Görüntüler repoya konmadı (CLAUDE.md: repoda ekran görüntüsü yok);
+HTML'i açmak ya da `qa/run.py`'nin Playwright'ıyla çekmek yeterli.
+
+| Dosya | Fikir |
+|---|---|
+| [`tasarim_ornekleri/A_gorus_basta_akis_altta.html`](tasarim_ornekleri/A_gorus_basta_akis_altta.html) | Görüş bir kez, en üstte (Now / ROS / Upside kutuları, `now_why`, kısa gerekçe, izleme maddeleri ilerleme çubuğuyla, "Open player file"); altında akış: her olay bir satır (simge, başlık, tarih, box satırı, tek cümle CLAUDE hükmü); görüş değişince "Top 80 → Top 50" satırı; normal gece notsuz; "Show 6 earlier". |
+| [`tasarim_ornekleri/B1_mac_notu_turleri.html`](tasarim_ornekleri/B1_mac_notu_turleri.html) | Maç notunun türlerine göre kart: normal gece ("= Top 80" çipi + tek cümle), görüşü değiştiren gece (vurgulu kart, VIEW UP, eski → yeni başlıkta), sebebi olan kötü gece (sebep önce, görüş aynı), blowout / dinlenme (soluk, tek satır), sakin seri tek satıra katlı; çip anahtarı. |
+| [`tasarim_ornekleri/B2_haber_sakatlik_kartlari.html`](tasarim_ornekleri/B2_haber_sakatlik_kartlari.html) | Haber türlerine göre kart: maç içi sakatlık (kırmızı, ESPN ve Claude dönüş tarihi yan yana), uzun yokluk (zaman çizgisi: sakatlandı / bugün / ESPN / Claude, dönüş rampası), ödünç rol (Now / After / Upside), başlık + tek satır CLAUDE anlamı, izleme maddesi (maç maç ilerleme, sonuçlanınca yeşil / turuncu). |
+
+Çizilmeyen üçüncü fikir: oyuncu kartında sekmeler (Now / Feed / File); File sekmesi `player_notes.json` + `player_history.json`'dan
+(hikâye, sezonlar, sakatlıklar ve dönüş rampası, "X yokken" tablosu, izleme maddeleri, eski görüşlerimiz).
