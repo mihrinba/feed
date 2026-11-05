@@ -699,15 +699,44 @@ def advice():
     inj = {i["name"]: i for i in load_json(os.path.join(RAW, "espn_injuries.json"), [])}
     nw = news()
     tn = {x["id"]: x["text"] for v in (d.get("teams") or {}).values() for x in v if x.get("id")}
+    TV = take_views()
     out = {}
     for n in set(d.get("players") or {}) | set(au.get("players") or {}):
         cs = [dict(x, src="c", **({"team_text": tn[x["group"]], "team_of": x["group"].split(":")[1]} if x.get("group") in tn else {}),
                    **({"basis": b} if (b := _basis(x.get("id"), n, rows_by, inj, nw)) else {})) for x in (d.get("players") or {}).get(n, [])]
         ids = {x.get("id") for x in cs}
         as_ = []   # Serhat 3 Nov: no template notes ("Quick note") on the site; only Claude's takes (auto_takes.json stays as a log)
-        xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:2]
+        xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:4]
+        for x in xs:   # K162 (Serhat 5 Kas, comments option 1): the view (Now tier) when the take was written and the one before it
+            v = TV.get(x.get("id"))
+            if v:
+                x["vt"], x["pv"] = v
         if xs:
             out[n] = xs
+    return out
+
+
+def take_views():
+    """K162: take id → [view tier then, tier of the previous take] from the takes archive (data/nba/<season>/takes/*.jsonl)."""
+    d, by = os.path.join(NBA_SEASON, "takes"), {}
+    for f in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
+        for l in open(f, encoding="utf-8"):
+            try:
+                x = json.loads(l)
+            except Exception:
+                continue
+            if x.get("player") and x.get("id"):
+                by.setdefault(x["player"], []).append(x)
+    tv = lambda v: (v or {}).get("tier") or ("Out" if (v or {}).get("role") == "out" else None)
+    out = {}
+    for xs in by.values():
+        xs.sort(key=lambda x: x.get("at") or "")
+        prev = None
+        for x in xs:
+            t = tv(x.get("view"))
+            if t:
+                out[x["id"]] = [t, prev]
+                prev = t
     return out
 
 
@@ -822,7 +851,7 @@ def main():
                  load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
-        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why")
+        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return")
                                  if v.get(k) is not None} for n, v in st.items()
                              if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)

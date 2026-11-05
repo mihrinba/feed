@@ -5170,6 +5170,42 @@ html body .gh2,html body .gh2:active{transform:none !important}
 @media (min-width:700px) and (max-width:1079px){ html body #out .list.mu2 .mi:not(.open) > .mh,html body #out .card.mlst .mi > .mh{min-height:clamp(64px, calc((100svh - 300px) / 7), 120px)} }
 /* K157 (Serhat 5 Kas): phones — Team stats (week / season) shows the 3-letter team code, the stats get the room */
 @media (max-width:699px){ html body #out .card.lg:not(.plc) .lgt td.t{width:48px !important;max-width:48px !important;font-weight:700} html body #out .card.lg:not(.plc) .lgt col.c-t,html body #out .card.lg:not(.plc) .lgt col:nth-child(2){width:48px !important} }
+/* K162 (Serhat 5 Kas, comments option 1): view box once, a day-by-day timeline under it */
+html body .pcd .fvb{margin:0 16px 4px;border-radius:16px;background:color-mix(in srgb,#7c6cf0 10%,var(--card));padding:12px 14px} html body .pcd.pc1 .fvb{margin:0 18px 4px}
+html body .fvh{display:flex;align-items:center;gap:8px;margin-bottom:9px} html body .fvh>b{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b4bd1}
+html body .fvh>span{margin-left:auto;font:600 11px Inter,sans-serif;color:var(--muted)}
+html body .fvc{font:800 10px Inter,sans-serif;font-style:normal;color:#fff;border-radius:6px;padding:2px 6px;background:var(--g)} html body .fvc.dn{background:var(--m)}
+html body .fvt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+html body .fvt>div{background:var(--card);border-radius:10px;padding:7px 9px;min-width:0}
+html body .fvt small{display:block;font:800 9.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .fvt b{display:block;font:600 20px/1.15 Oswald,sans-serif;color:var(--g)} html body .fvt b.lo{color:var(--ink)} html body .fvt b.out{color:var(--m)}
+html body .fvt em{display:block;font:600 11px/1.25 Inter,sans-serif;font-style:normal;color:var(--muted);margin-top:1px}
+html body .fvw{margin:10px 0 0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink)}
+html body .fvx{margin:6px 0 0;font:500 12.5px/1.4 Inter,sans-serif;color:var(--muted)} html body .fvx b{font-weight:700;color:var(--ink);margin-right:4px}
+:root[data-theme="dark"] body .fvh>b{color:#b3a9ff} @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body .fvh>b{color:#b3a9ff} }
+html body .pfeed.pfeed1{display:block;padding:0 16px 6px} html body .pcd.pc1 .pfeed.pfeed1{padding:0 18px 6px}
+html body .fday{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+html body .ftl{margin-left:6px;border-left:2px solid var(--line);padding-left:16px}
+html body .fev{position:relative;padding-bottom:12px;text-align:left} html body .ftl .fev:last-child{padding-bottom:4px}
+html body .fev::before{content:"";position:absolute;left:-23px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid #9aa1ad}
+html body .fev.g::before{border-color:var(--g)} html body .fev.l::before{border-color:var(--m)} html body .fev.i::before{border-color:var(--acc)} html body .fev.r::before{background:#7c6cf0;border-color:#7c6cf0}
+html body .fet{display:flex;align-items:baseline;gap:8px} html body .fet>b{font:800 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)} html body .fet>span{margin-left:auto;font:600 11px Inter,sans-serif;color:var(--muted)}
+html body .fhl{display:block;margin-top:3px;font:500 13.5px/1.42 Inter,sans-serif;color:var(--ink);text-decoration:none}
+html body .fbx{margin-top:3px;font:600 13px/1.4 Inter,sans-serif;color:var(--ink)} html body .fbx em{font-style:normal;font-weight:800} html body .fbx em.w{color:var(--g)} html body .fbx em.l{color:var(--m)}
+html body .fcl{margin-top:7px;padding:0 0 0 10px;border-left:3px solid #7c6cf0;text-align:left !important}
+html body .fcl p{text-align:left !important;margin:0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink)}
+html body .fmk{display:inline-block;margin:0 0 3px;font:800 10px Inter,sans-serif;font-style:normal;border-radius:6px;padding:2px 6px;background:var(--soft);color:var(--muted)}
+html body .fmk.up{background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--g)} html body .fmk.dn{background:color-mix(in srgb,var(--m) 14%,var(--card));color:var(--m)}
+html body .pfeed1 .pnmore{margin-top:4px} html body .pfeed1 .pnmore summary{color:var(--acc)}
+/* K163 (Serhat 5 Kas, menu A): iPad landscape — icon and name side by side, left aligned; sub-items start further in */
+@media (min-width:1080px) and (max-width:1279px){
+  html body #rail{width:150px !important;left:6px !important} html body .wrap{padding-left:166px !important}
+  html body #rail .rti{flex-direction:row !important;justify-content:flex-start !important;align-items:center !important;gap:10px !important;padding:10px 12px !important;font-size:13px !important;text-align:left !important}
+  html body #rail .rti svg.tic{width:19px !important;height:19px !important}
+  html body #rail .rsub,html body #rail .rsl{margin:0 8px 6px 21px !important;border-left:2px solid var(--line) !important;padding:0 !important}
+  html body #rail .rsub button{text-align:left !important;padding:6px 8px 6px 18px !important;font:600 12.5px/1.2 Inter,sans-serif !important;margin-left:-2px;border-left:2px solid transparent !important;white-space:nowrap}
+  html body #rail .rsub button[aria-pressed="true"]{border-left-color:var(--acc) !important}
+}
 </style>
 </head>
 <body>
@@ -6475,38 +6511,54 @@ const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''
 // a take written on a headline sits under that headline, a take with no headline (weekly review, game note) stands on its own
 // K138 (Serhat 5 Kas, option A): "Claude & news" as titled cards — each card: an icon, a type + short title, the date on the right;
 // a game's box line and the headlines about that game in one card; Claude's advice under it in a purple bubble (his current NOW → ROS view on the newest)
-function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => x.src !== 'a').filter((x, i, A) => x.kind !== 'review' || !A.some(y => y !== x && y.kind === 'review' && y.date === x.date && (y.at || '') > (x.at || ''))),   // one weekly review per date (the newest rules)
-    tg = TAGB(name, true), nw = ((D.news || {})[name] || []).slice(0, 20);
-  const isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;
+// K162 (Serhat 5 Kas, comments option 1): Claude's view once on top (Now / Rest of season / Upside, why, what would change it);
+// under it one timeline by day — games, headlines, injuries, weekly reviews; Claude's sentence right under the item it is about,
+// with what it did to the view ("Top 50 → Top 25" / "= Top 50"). No rosette on every take, no bubble in a bubble, no NEW.
+function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => x.src !== 'a').filter((x, i, A) => x.kind !== 'review' || !A.some(y => y !== x && y.kind === 'review' && y.date === x.date && (y.at || '') > (x.at || ''))),
+    T = (D.tags || {})[name], nw = ((D.news || {})[name] || []).slice(0, 20);
   const key = t => (t || '').slice(0, 200), byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
-  const day = at => at ? new Date(at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '';
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' || x.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
-  const newest = [...tk].sort(byAt)[0];
-  const bubble = x => `<div class="pfb2"><div class="pfbh"><b>Claude</b>${x === newest && tg ? `<span class="pfbt">${tg}</span>` : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}<span class="pfbd" title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span></div><p>${esc(x.text)}</p></div>`;
-  const cardH = (ic, cls, title, at, body, takes) => ({at: [at || '', ...takes.map(t => t.at || '')].sort().pop(), h: `<div class="pfa"><div class="pfah"><i class="pfai ${cls}">${ic}</i><b>${title}</b><span>${esc(day(at))}</span></div>${body ? `<div class="pfab">${body}</div>` : ''}${[...takes].sort(byAt).map(bubble).join('')}</div>`});
-  // takes on a headline sit under it; game takes go to their game; the rest stand alone (weekly review, notes)
+  const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
+  const TS = t => !t ? '' : t === 'Out' ? 'Out' : t;
+  const mark = x => !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(TS(x.pv))} → ${esc(TS(x.vt))}</i>` : `<i class="fmk eq">= ${esc(TS(x.vt))}</i>`;
+  const say = x => `<div class="fcl">${mark(x)}<p>${esc(x.text)}</p></div>`;
+  // the view box
+  const last = [...tk].sort(byAt)[0];
+  const box = !T ? '' : (() => { const out = T.role === 'out', ch = last && last.pv && last.vt && last.pv !== last.vt && (Date.now() - Date.parse(last.at)) < 7 * 864e5 ? last : null;
+    const back = out && (T.return || (D.injRet || {})[name]) ? 'back ~' + fd(T.return || (D.injRet || {})[name]) : '';
+    const cell = (k, v, sub, lo) => v ? `<div><small>${k}</small><b class="${lo ? 'lo' : TN(v) <= 120 || v === 'Out' ? '' : 'lo'}${v === 'Out' ? ' out' : ''}">${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>` : '';
+    return `<div class="fvb"><div class="fvh"><b>Claude's view</b>${ch ? `<i class="fvc ${TN(ch.vt) < TN(ch.pv) ? 'up' : 'dn'}">${TN(ch.vt) < TN(ch.pv) ? '▲' : '▼'} was ${esc(TS(ch.pv))}</i>` : ''}${last ? `<span>${esc(fd(last.at.slice(0, 10)))}</span>` : ''}</div>
+      <div class="fvt">${cell('Now', out ? 'Out' : T.tier, out ? back : T.window)}${cell('ROS', T.ros)}${T.upside ? cell('Upside' + (T.upside_p ? ' · ' + T.upside_p : ''), T.upside, '', true) : ''}</div>
+      ${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}${T.changes ? `<p class="fvx"><b>Changes if</b> ${esc(T.changes)}</p>` : ''}</div>`; })();
+  // takes: on a headline → under it; game → its game; the rest stand alone
   const NK = ['news', 'injury', 'status', 'trade', 'watch'], under = {}, games = {}, solo = [];
   tk.forEach(x => { const b = x.basis || {}, k = key(b.n);
     if (k && NK.includes(x.kind) && nw.some(n => key(n.t) === k)) (under[k] = under[k] || []).push(x);
     else if (x.kind === 'game' && b.x) (games[b.x] = games[b.x] || []).push(x); else solo.push(x); });
-  // a game line "Nov 4 @ BOS · 33 min · 25 pts, … · 8/17 FG, 5/5 FT · L by 7" → title "@ BOS · L by 7", body the numbers; the headlines about that game join it
-  const NICK = t => ((NBAN[t] || '').split(' ').pop() || '').toLowerCase();
-  const used = new Set(), items = [];
+  const NICK = t => ((NBAN[t] || '').split(' ').pop() || '').toLowerCase(), used = new Set(), items = [];
+  const ev = (cls, label, at, right, body, takes) => ({at: [at || '', ...takes.map(t => t.at || '')].sort().pop(), day: (at || takes.map(t => t.at).sort().pop() || '').slice(0, 10),
+    h: `<div class="fev ${cls}"><div class="fet"><b>${label}</b>${right ? `<span>${right}</span>` : ''}</div>${body}${[...takes].sort(byAt).map(say).join('')}</div>`});
   Object.entries(games).forEach(([g, xs]) => { const p = g.split(' · '), hd = p[0] || '', res = /^(W|L) /.test(p[p.length - 1]) ? p.pop() : '', m = hd.match(/^([A-Z][a-z]{2} \d+) (vs|@) ([A-Z]{2,4})/), opp = m ? m[3] : '';
-    const t0 = xs.map(x => x.at || '').sort()[0] || '', gd = m ? Date.parse(`${m[1]} ${(t0 || '2026').slice(0, 4)} 12:00 UTC`) : 0;
+    const t0 = xs.map(x => x.at || '').sort()[0] || '', gd = m ? new Date(`${m[1]} ${(t0 || '2026').slice(0, 4)} 12:00 UTC`) : null;
     const hs = nw.filter(n => !used.has(n.t) && gd && Math.abs(Date.parse(n.at) - gd) < 40 * 36e5 && opp && NICK(opp) && n.t.toLowerCase().includes(NICK(opp)) && /\bpoints?\b|\brebounds?\b|\bassists?\b|\bscored\b/i.test(n.t));
     hs.forEach(n => used.add(n.t));
-    const ic = res ? res[0] : 'G', body = `<span class="pfst">${esc(p.slice(1).join(' · '))}</span>${hs.map(n => `<a class="pfsub"${(n.url || pg) ? ` href="${esc(n.url || pg)}" target="_blank" rel="noopener"` : ''}>${esc(src(n))}: ${esc(n.t)}</a>`).join('')}`;
-    items.push(cardH(ic, ic === 'W' ? 'w' : ic === 'L' ? 'l' : 'g', `Game · ${esc(m ? `${m[2]} ${opp}` : hd)}${res ? ' · ' + esc(res) : ''}`, gd ? new Date(gd).toISOString() : t0, body, [...xs, ...hs.flatMap(n => under[key(n.t)] || [])])); });
-  nw.filter(n => !used.has(n.t)).forEach(n => { const inj = /\b(out|injur|questionable|doubtful|probable|available|sprain|strain|surgery|mri|ruled|return)/i.test(n.t), u = n.url || pg;
-    items.push(cardH(inj ? '+' : 'N', inj ? 'i' : 'n', `${inj ? 'Injury' : 'News'} · ${esc(src(n))}`, n.at, `${u ? `<a class="pfnl" href="${esc(u)}" target="_blank" rel="noopener">${esc(n.t)}</a>` : esc(n.t)}`, under[key(n.t)] || [])); });
+    const box = `<div class="fbx">${res ? `<em class="${res[0] === 'W' ? 'w' : 'l'}">${esc(res)}</em> · ` : ''}${esc(p.slice(1).join(' · '))}</div>`;
+    const it = ev(res[0] === 'L' ? 'l' : 'g', `Game · ${esc(m ? m[2] + ' ' + opp : hd)}`, gd ? gd.toISOString() : t0, '', box, [...xs, ...hs.flatMap(n => under[key(n.t)] || [])]);
+    if (gd) it.day = gd.toISOString().slice(0, 10); items.push(it); });
+  nw.filter(n => !used.has(n.t)).forEach(n => { const inj = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled)/i.test(n.t), u = n.url || pg;
+    items.push(ev(inj ? 'i' : 'n', `${inj ? 'Injury' : 'News'} · ${esc(src(n))}`, n.at, esc(new Date(n.at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})),
+      `<a class="fhl"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}>${esc(n.t)}</a>`, under[key(n.t)] || [])); });
   solo.forEach(x => { const b = x.basis || {}, rv = x.kind === 'review';
-    items.push(cardH(rv ? 'R' : 'C', rv ? 'r' : 'c', rv ? 'Weekly review' : ({injury: 'Injury note', status: 'Injury note', trade: 'Trade', watch: 'Watch', news: 'Note'}[x.kind] || 'Note'), x.at, b.x ? `<span class="pfst">${esc(b.x.replace(/^Season to [A-Z][a-z]{2} \d+: /, 'Season: '))}</span>` : '', [x])); });
+    items.push(ev('r', rv ? 'Weekly review' : ({injury: 'Injury note', status: 'Injury note', trade: 'Trade', watch: 'Watch', news: 'Note', game: 'Game'}[x.kind] || 'Note'), x.at, '',
+      b.x && !rv ? `<div class="fbx">${esc(b.x)}</div>` : '', [x])); });
   items.sort(byAt);
-  if (!items.length && !tg) return '';
-  const N = matchMedia('(min-width:900px)').matches ? 2 : 1;   // K160 (Serhat 5 Kas): phones / iPad portrait — one card open
-  return `<div class="pcl">Claude &amp; news</div>${tg && !newest ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed pfeedA">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>Older (${items.length - N}) ▾</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
+  if (!items.length && !box) return '';
+  const td = new Date().toISOString().slice(0, 10), yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const dl = d => d === td ? 'Today' : d === yd ? 'Yesterday' : fd(d);
+  const group = xs => { let out = '', cur = null; xs.forEach(i => { if (i.day !== cur) { if (cur !== null) out += '</div>'; cur = i.day; out += `<div class="fday">${esc(dl(i.day))}</div><div class="ftl">`; } out += i.h; }); return out + (cur !== null ? '</div>' : ''); };
+  const N = matchMedia('(min-width:900px)').matches ? 2 : 1;
+  return `<div class="pcl">Claude &amp; news</div>${box}<div class="pfeed pfeed1">${group(items.slice(0, N))}${items.length > N ? `<details class="pnmore"><summary>Older (${items.length - N}) ▾</summary>${group(items.slice(N))}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
