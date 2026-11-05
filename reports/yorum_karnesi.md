@@ -1,4 +1,4 @@
-# Claude görüş karnesi: 2026-11-02
+# Claude görüş karnesi: 2026-11-04
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
@@ -6,9 +6,10 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 |---|---|---|---|---|---|---|---|
 | v7 | 213 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 | v8 | 288 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
-| v9 | 271 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v9 | 387 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
 - **info** No call has 4+ games in its window yet; accuracy numbers start about a week after a take. → Nothing to do; ratings and lint still guide the rules meanwhile.
-- **mid** Lint 'num_not_in_data' fired 9 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'num_not_in_data' fired 40 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'ruled_out' fired 15 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
