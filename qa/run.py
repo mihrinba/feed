@@ -251,6 +251,10 @@ PROBE = r"""
   if (W < 900) { const sh = document.querySelector('#sheet.on .pc1 .n1'); if (sh) { const ord = ['.n1k', '.n1nx', '.n1cat', '.n1pj', '.n1tk', '.pnwrap', '.n1gw', '.n1own'];
     let prev = null; ord.forEach(q => { const e = sh.querySelector(q); if (!e || !vis(e)) return; const t = e.getBoundingClientRect().top;
       if (prev && t < prev[1] - 1) add('R53', `${q} ${prev[0]} bölümünün üstünde (sıra: ${ord.join(' → ')})`); prev = [q, t]; }); } }
+  // R54 (Serhat 5 Kas): sayfada "false" / "undefined" / "NaN" / "null" yazısı görünmez (Ownership'te "false" çıktı)
+  { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
+  // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
+  if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');

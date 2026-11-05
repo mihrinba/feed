@@ -56,6 +56,8 @@ görüntülerden bakar.
 | R51 | Geniş ekranda Standings ve Team stats aynı görünüm: kart sayfa genişliğinde, tablo kartın iki kenarına kadar (F42). | Serhat 3 Kas. |
 | R52 | Ana başlık metni (oyuncu kartında isim, takım sayfası adı, Matchups takım düğmesi, Players satırında isim) görünür: üstünü başka öğe örtmez, yazı rengi zemin rengiyle aynı olamaz. | Serhat 3 Kas: Players'ın yeni .pch çip CSS'i kartın .pch'ına uydu, isim beyaz ovalin altında kaldı. |
 | R53 | Telefonda (< 900 px) oyuncu kartının bölümleri bu sırada: kutular (This week / Next week / Draft) → sonraki maç → Averages → Projection → Claude's take → haberler → Games → Ownership. | Serhat 4 Kas (K99): Projection'a sıra verilmemişti, en üste çıktı; ekran testi sadece "değişti" dedi, sırayı denetleyen kural yoktu. |
+| R54 | Sayfada "false", "undefined", "NaN", "null" yazısı görünmez. | Serhat 5 Kas: Ownership'te "false" çıktı (draft grafiği kapatılırken). |
+| R55 | Geniş ekranda sol menünün üstü başlığın en çok 80 px altında. | Serhat 5 Kas: iPad yatayda NBA Standings'te menü sayfanın ortasına düştü. |
 | R12 | Standings (≥700, tablo karttan darsa): hafta anahtarı tablonun sol kenarında, Haram anahtarı tablonun sağ kenarında. | "en solda olması saçma". |
 | R31 | Compare hizası: head to head satırları eşit yükseklikte, iki taraftaki değerler ve kategori adları kendi sütununda hizalı; hiçbir değer / etiket kesilmez, ekran yatay taşmaz. | Yeni ekran (Serhat: "alignment vs de testlere eklensin şimdiden"). |
 | R32 | "Compare … with" seçicisi: satırlar eşit, arama kutusu tam boy (≥ 36 px), filtreler pencerenin içinde. | Yeni ekran. |
@@ -210,4 +212,6 @@ görüntülerden bakar.
 - **Geniş ekranda hafta şeridi (K144):** oklar ve haftalar tek yumuşak zemin içinde; seçili beyaz + turuncu çizgi; aradaki boşluk kalmaz, okların gerçek genişliğine göre 3 hafta.
 - **Geniş takım sayfası boyu (K145):** sayfa kutusu en az kadro kartı kadar uzun (iPad Safari'de kadro kutudan taşıyordu).
 - **iPad dikey (Serhat 5 Kas, K146–K155):** oyuncu kartı bandı ≥ 700 px'te ince (solda sıra kutusu, isim + takım, sağda foto); kart açıkken arkadaki sayfa kaymaz; geniş kartta 2 maç daha açık; Ownership'te draft grafiği kapalı (eski liste); kart açıkken tazelenen haber kartı yeniden çizmez (sonraki açılışta). My team hafta kartları 190 px. Roster anahtarında Season gün kısmı kadar geniş; gün modunda tarihin yanında takvim simgesi (tarihe basınca takvim, ‹ › bir gün). NBA maç satırı ortada skor, iki yanda takımlar ("PHI 112 – 106 DET"); basılı tutunca satır kaymaz; box score'da takım adı 17 px, oyuncu adı 15 px, ortalı. Matchups listesi satırları ekranı doldurur. Compare 700 px'ten itibaren × ile pencere. Quick catch-up 1080 px altında varsayılan kapalı.
+- **Matchups H2H kartı (K156, Serhat 5 Kas):** FG / FT üç haneli (.463); sadece bu kartta.
+- **Telefonda Team stats (K157, Serhat 5 Kas):** takım adı yerine 3 harfli kod (WKI, ROO…), istatistik sütunlarına yer kalsın; Standings'te ad aynı.
 

@@ -5168,6 +5168,8 @@ html body .gh2,html body .gh2:active{transform:none !important}
 }
 /* K153: iPad portrait — Matchups list rows fill the screen */
 @media (min-width:700px) and (max-width:1079px){ html body #out .list.mu2 .mi:not(.open) > .mh,html body #out .card.mlst .mi > .mh{min-height:clamp(64px, calc((100svh - 300px) / 7), 120px)} }
+/* K157 (Serhat 5 Kas): phones — Team stats (week / season) shows the 3-letter team code, the stats get the room */
+@media (max-width:699px){ html body #out .card.lg:not(.plc) .lgt td.t{width:48px !important;max-width:48px !important;font-weight:700} html body #out .card.lg:not(.plc) .lgt col.c-t,html body #out .card.lg:not(.plc) .lgt col:nth-child(2){width:48px !important} }
 </style>
 </head>
 <body>
@@ -5384,6 +5386,7 @@ let cardSlide = () => {}, teamSlide = () => {};
 const fd = s => new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const dd = s => new Date(s+'T12:00:00').getDate();
 const res = s => s[0] > s[1] ? 'G' : s[0] < s[1] ? 'M' : 'B';
+const fv3 = (c, v) => (c === 'fg' || c === 'ft') ? (v ? (v >= 1 ? '1.000' : v.toFixed(3).replace(/^0/, '')) : '–') : fv(c, v);   // K156 (Serhat 5 Kas): the H2H card shows FG / FT with three digits (two often tie)
 const fv = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(2).replace(/^0/, '') : '–') : Number(v).toLocaleString('en-US');
 const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFractionDigits:1});
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -5713,8 +5716,8 @@ function detailCat(w, A, B){
       if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
         const pp = mine ? `<b class="pp ${tn}">${pctTxt(p)}</b>` : `<b class="pp">${q.p >= .5 ? '◂' + pctTxt(q.p) : pctTxt(1 - q.p) + '▸'}</b>`;
         // one line: now | projected | CAT + chance | projected | now
-        return `<div class="cr hp"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><em class="pv">${fv2(c.key, q.pa)}</em><i>${c.short}${pp}</i><em class="pv">${fv2(c.key, q.pb)}</em><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }
-      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv(c.key, b)}</span></div>`; }).join('');
+        return `<div class="cr hp"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}</span><em class="pv">${fv2(c.key, q.pa)}</em><i>${c.short}${pp}</i><em class="pv">${fv2(c.key, q.pb)}</em><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}</span></div>`; }
+      return `<div class="cr"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}</span></div>`; }).join('');
     const hd = PJ ? `<div class="cr hp hh"><span>Now</span><em class="pv">Proj.</em><i>Win %</i><em class="pv">Proj.</em><span>Now</span></div>` : '';
     return `<div class="md"><div class="cmp${PJ ? ' pjx' : ''}${mine ? '' : ' ot'}" style="--ta:${TCOL(A.team)};--tb:${TCOL(B.team)}">${hd}${cr}</div></div>`;
   }
@@ -5843,7 +5846,7 @@ function statView(w, me, season){
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}" title="${esc(TTIP[k === 'gp' && pts ? 'tot' : k] || '')}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
   const kf = (k, x) => pts ? (Number.isInteger(x) ? String(x) : n1(x)) : season && k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);   // totals: 4702 → 4.7K so the table always fits
   const OPW = oppIn(season ? CUR : w, me);
-  const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${SN(r.team)}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${pts ? '' : `<td class="mu gmc${r.gm ? '' : ' z'}">${r.gm || 0}</td>`}${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
+  const body = sorted.map(r => `<tr data-tm="${esc(r.team)}" class="${r.team===me?'me':''}${r.team === OPW ? ' opw' : ''}"><td class="rk mu">${r.rk}</td><td class="t">${WIDE.matches || matchMedia('(min-width:700px)').matches ? SN(r.team) : `<span title="${esc(r.team)}">${esc(((D.abbr || {})[r.team] || SN(r.team)).slice(0, 3).toUpperCase())}</span>`}</td><td class="${pts ? 'tot' : 'mu'}">${pts ? (Number.isInteger(r.gp) ? r.gp : n1(r.gp)) : kf('gp', r.gp)}</td>${pts ? '' : `<td class="mu gmc${r.gm ? '' : ' z'}">${r.gm || 0}</td>`}${D.cats.map(c => `<td style="${heatOn ? shade[r.team + c.key] : ''}">${kf(c.key, r.vals[c.key])}</td>${!pts && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${r.mk && r.mk.fga ? kn(r.mk[k]) : '–'}</td>`).join('') : ''}`).join('')}</tr>`).join('');
   const sw = [['tot','Totals'],['pts','Points']].map(([k,l]) => `<button data-sa="${k}" aria-pressed="${(k==='pts')===sPts}">${l}</button>`).join('');
   const NL = NW(), wi = NL.indexOf(w), CH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M';
   // phones: Week / Season / Points tabs; the active Week tab carries its own ‹ › to change the week
@@ -6281,7 +6284,7 @@ function pcard(name){
   // F19 (Serhat 4 Nov): draft history as one chart — bars = the draft price that season (owner's colour), dashed bar "W $3" = not drafted but picked up
   // on waivers (this season), dashed box = nobody drafted him; green line = his per-game rank that season (#1 on top). No games → no dot, the line
   // breaks, "0 g"; under 25 games → hollow dot + games (shaky rank); this season → orange ring "now". Ownership above still lists this season's stretches.
-  const DCH = false && (() => {   // K147 (Serhat 5 Kas): the draft chart is off — Ownership shows the list again
+  const DCH = "" && (() => {   // K147 (Serhat 5 Kas): the draft chart is off — Ownership shows the list again
  const S = [...new Set([...DH.map(h => h[0]), SZ])].filter(Boolean).sort().slice(-4); if (S.length < 2) return '';
     const CRk = (D.crank || {})[nm(name)] || {}, CAR = (D.career || {})[nm(name)] || [];
     const col = S.map(z => { const y = String(+z.slice(0, 4) + 1), d = DH.find(h => h[0] === z), cur = z === SZ;
@@ -6359,7 +6362,8 @@ function pcard(name){
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
     return `<span><em class="n1sv ${v >= 0 ? 'p' : 'n'}">${VF(v)}<small>v</small></em></span>`; }
   const QRK = q && (q.rank || (((D.crank || {})[nm(name)] || {})[String(+String(PV.season || '').slice(0, 4) + 1)] || [])[0]);   // K139 (Serhat 5 Kas): last season's rank — BBM's list ranks only its pool; outside it, our own season rank (career_ranks)
-  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${QRK ? 'rank #' + QRK : ''}${VPILL(q.z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, q.z, null, true, ' pv')}` : '';
+  const QZ = q && (q.z || (((D.crank || {})[nm(name)] || {})[String(+String(PV.season || '').slice(0, 4) + 1)] || [])[2]);   // K158: outside BBM's list → colours (and v) from our own season z
+  var QROW = q ? `<div class="n1ch pv"><b>${yy(PV.season)}<i>${q.g} GP${q.min != null ? ' · ' + Math.round(q.min) + ' min' : ''}</i></b><span>${QRK ? 'rank #' + QRK : ''}${VPILL(QZ).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(q, QZ, null, true, ' pv')}` : '';
   const cats = `<div class="n1s">Averages</div>
     <div class="n1seg">${[['season', 'Season'], ['l7', 'Last 7 days'], ['l14', 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${pcPer === k}">${l}</button>`).join('')}</div>
     <div class="n1ch"><b>${pcPer === 'season' ? yy(SEASON_ID) : pcPer === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}
@@ -6498,7 +6502,7 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
     items.push(cardH(rv ? 'R' : 'C', rv ? 'r' : 'c', rv ? 'Weekly review' : ({injury: 'Injury note', status: 'Injury note', trade: 'Trade', watch: 'Watch', news: 'Note'}[x.kind] || 'Note'), x.at, b.x ? `<span class="pfst">${esc(b.x.replace(/^Season to [A-Z][a-z]{2} \d+: /, 'Season: '))}</span>` : '', [x])); });
   items.sort(byAt);
   if (!items.length && !tg) return '';
-  const N = 2;
+  const N = matchMedia('(min-width:900px)').matches ? 2 : 1;   // K160 (Serhat 5 Kas): phones / iPad portrait — one card open
   return `<div class="pcl">Claude &amp; news</div>${tg && !newest ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed pfeedA">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>Older (${items.length - N}) ▾</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
@@ -7185,12 +7189,13 @@ function playerView(w, me, season){
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList()}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
-function injList(){ const xs = (D.inj0 || []), own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t)); if (!xs.length) return '';
+function injList(){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
+  const me = sel.value, xs = (D.inj0 || []).filter(x => pFA ? !own[x.n] : pMine ? own[x.n] === me : true); if (!xs.length) return '';   // K161 (Serhat 5 Kas): the Show filter applies here too
   const PV = D.prev || {}, yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2'), rk = n => { const q = PV.players ? PV.players[nm(n)] : null; return q && q.rank ? q.rank : 999; };
   const rows = [...xs].sort((a, b) => rk(a.n) - rk(b.n)).map(x => { const r = rk(x.n), o = own[x.n];
     return `<tr data-pc="${esc(x.n)}" data-q="${esc((x.n + ' ' + x.t + ' ' + (o || 'free agent')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="ij1"><b>${esc(pshort(x.n))}</b><small>${esc(x.t)}${x.p ? ' · ' + esc(x.p) : ''} · ${o ? esc(SN(o)) : 'Free agent'}</small></td>
       <td class="ij2"><i class="itag">${x.s === 'Out' ? 'O' : 'DTD'}</i>${x.r ? `<span>back ~${fd(x.r)}</span>` : ''}</td><td class="ij3">${r < 999 ? `#${r}<small>${yy(PV.season)}</small>` : (c => c ? `<em>${c}</em><small>${yy(PV.season)}</small>` : '<em>–</em>')(lastLine(x.n))}</td></tr>`; }).join('');
-  return `<div class="card lg pinj"><div class="pinjh"><b>Not played yet</b><span>injured · ESPN return estimate · last season</span></div><table class="ijt"><tbody>${rows}</tbody></table></div>`; }
+  return `<div class="card lg pinj"><div class="pinjh"><b>Not played yet</b><span>injured, no games this season (so not in the list above) · ESPN return estimate · last season</span></div><table class="ijt"><tbody>${rows}</tbody></table></div>`; }
 // K40: last season in a few numbers when he has no rank (outside the ranked pool)
 function lastLine(n){ const r = ((D.career || {})[nm(n)] || []).slice(-1)[0]; if (!r) return ''; const K = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], o = Object.fromEntries(K.map((k, i) => [k, r[i + 1]]));
   return o.pts != null ? `${(+o.pts).toFixed(1)} pts · ${(+o.reb).toFixed(1)} reb` : ''; }
@@ -7385,8 +7390,8 @@ const lgSub = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="
   const wk = `${arr(-1, i <= 0, '15 6l-6 6 6 6')}<b class="lwk">Week ${wN}${dd}</b>${arr(1, i >= L.length - 1, '9 6l6 6-6 6')}`;   // same width in every mode, so nothing jumps
   return `<div class="lsub"><span class="mini psm">${[['week', wk], ['season', 'Season totals'], ['pts', '<span class="lgcl">Category</span><span class="lgcs">Cat.</span> wins']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k}">${l}</button>`).join('')}</span></div>`; };
 // the left menu follows the header out of view (the header scrolls away on wide screens)
-function railTop(){ const h = document.querySelector('header'); if (!h) return; requestAnimationFrame(() => { const nv = $('#nav'), o = $('#out'), f0 = [nv && nv.offsetHeight > 4 ? nv : null, o && o.firstElementChild].find(Boolean), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;   // iPad 2 Nov: the rail's top lines up with the page's first card; K47 (3 Nov): on My team that is the team band, not the page grid
-    const hb = h.getBoundingClientRect().bottom + scrollY + 12, t = Math.max(hb, f ? f.getBoundingClientRect().top + scrollY : hb); document.documentElement.style.setProperty('--railtop', Math.round(t) + 'px'); }); }
+function railTop(){ const h = document.querySelector('header'); if (!h) return; requestAnimationFrame(() => { const nv = $('#nav'), o = $('#out'), f0 = [nv && nv.offsetHeight > 4 ? nv : null, o && [...o.children].find(c => c.offsetHeight > 4)].find(Boolean), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;   // iPad 2 Nov: the rail's top lines up with the page's first card; K47 (3 Nov): on My team that is the team band, not the page grid
+    const hb = h.getBoundingClientRect().bottom + scrollY + 12, t = Math.min(hb + 60, Math.max(hb, f ? f.getBoundingClientRect().top + scrollY : hb));   /* K159: never far below the header */ document.documentElement.style.setProperty('--railtop', Math.round(t) + 'px'); }); }
 addEventListener('resize', railTop);
 // K66 (Serhat 3 Nov, PC: window ↔ full screen settled late): a resize that stays on the same side of 1080 px never re-rendered, so name fitting,
 // whole-chip week strips and the Haram board kept the old width until the next tap. Redo only those, once the resize has stopped (no full render).
