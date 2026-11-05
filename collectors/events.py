@@ -358,6 +358,7 @@ def main():
     CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
     NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
     FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
+    HIST = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}).get("players") or {}   # 5 Kas: geçen sezon maç maç + görüş geçmişi (player_history.py)
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
@@ -444,7 +445,8 @@ def main():
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name),
-                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")}}
+                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")},
+                "history": HIST.get(name)}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})
@@ -595,7 +597,8 @@ def main():
     xmen = set()
     try:
         import takestore
-        xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
+        if EXPERT_TRIGGER:   # 5 Kas: dış kaynakların andığı oyuncu da kendiliğinden takibe girmez
+            xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
     except Exception:
         pass
     fa_pool = set(fa_rank[:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))])
@@ -627,6 +630,30 @@ def main():
                                          "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
                                                  f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
                                          "ctx": ctx(n)}))
+        have.add(n)
+    # 5 Kas (Serhat, Davis'in ayak bileği): a player hurt during a game (left, did not return, sprain, MRI) gets a status event the
+    # same night / next morning, before the injury report catches up; same words as the site's Quick catch-up "Injuries tonight"
+    import re as _re
+    HURT = _re.compile(r"(won't return|will not return|did not return|exited|left (the|tuesday|wednesday|thursday|friday|saturday|sunday|monday)"
+                       r"|left .{0,30}(game|contest)|carted|helped off|sprain|strain|fracture|torn|tear\b|mri|x-rays?|concussion|undergo|surgery"
+                       r"|hyperextend|dislocat)", _re.I)
+    seen0 = st.get("news_seen") or {}
+    for n, L in (news.items() if isinstance(news, dict) else []):
+        if n in have or not (follow(n) or n in owner):
+            continue
+        hurt = [x for x in L if (x.get("at") or "") > seen0.get(n, since1) and HURT.search(x.get("t") or "")]
+        if not hurt:
+            continue
+        eid = f"status:{n}:ingame:{hurt[0].get('at', '')[:16]}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        cand.append((96, {"id": eid, "kind": "status", "must": True, "date": today.isoformat(), "player": n, "team": team,
+                          "why": ["hurt in a game: " + (x.get("t") or "")[:200] for x in hurt[:2]]
+                                 + ["no injury report yet: say what is known, how long similar injuries kept him out (ctx.history absences), who gains"],
+                          "ctx": ctx(n)}))
         have.add(n)
     # pre-game lineup notes ("will start Monday") are covered by the game note after the game; these are the role news between games
     ROLE = ("out of the rotation", "minutes restriction", "minutes limit", "traded", "acquired", "waived", "signed", "suspended",

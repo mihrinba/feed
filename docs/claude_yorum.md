@@ -1,12 +1,48 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 9** (4 Kas 2026, 22:30 UTC: görüş kurgusu Şimdi / ROS / Upside, etiketler kalktı, basamaklar 10-25-50-80-120-160-160+; önceki v8 09:45 UTC: oyuncu dosyası uzun ve yapılı — profil, sakatlık geçmişi, fırsat notları, tarihli olay günlüğü, sezon seyri, draft notu; `ctx.facts`; önceki v7 3 Kas 20:00). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 10** (5 Kas 2026, 20:30 UTC: v9.2 dersleri — gerçek rolde üreteni bastırma, düşük tavanlıya ROS şişirme, ödünç rolün sonu kesin değil, sell-high ölçütü, kısa maç notu, aynı gün tekrar yok; oyuncu dosyasında hesaplanmış geçmiş `ctx.history` ve görüş geçmişi; genel fantezi bilgisi `docs/fantezi_bilgi.md`; dış kaynaklar girdi değil. Önceki v9 4 Kas 22:30: görüş kurgusu Şimdi / ROS / Upside, etiketler kalktı). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
 Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: 2–4 cümle.
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
+
+## v10 — önce bunlar (5 Kas, Serhat: BBM 2 / 4 Kas ve Dan 3 / 4 Kas karşılaştırmasından çıkan sistematik hatalar)
+Yorum yazmadan önce iki dosya: **`docs/fantezi_bilgi.md`** (genel fantezi bilgisi: hangi kategori döner, hangisi döner gibi görünüp
+dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun verisinden hesaplanmış sayılarla) ve oyuncunun **`ctx.history`**'si
+(aşağıda). Kural çakışırsa v10 kazanır.
+1. **Gerçek rolde üreteni bastırma.** 7+ maçtır gerçek bir rolde (dakika, ilk 5, kullanım; ödünç değil ya da ödüncün sonu görünmüyor)
+   üreten oyuncunun **Şimdi**'si şimdiki sırasının kademesinden aşağı olamaz; ROS da ancak **adıyla söylenmiş sürdürülemez bir sayı**
+   varsa aşağı ("FT 92% vs career 78%", "2.1 steals vs 1.1 last season"). "Ortalamaya döner" tek başına gerekçe değil (Holiday, Caruso,
+   Gafford, Matković'te fazla kötümserdik).
+2. **Düşük tavanlıya ROS şişirme.** Son üç sezonunun en iyisi 120'nin dışındaysa ROS Top 120 ya da üstü verilmez; ancak rolü büyüdüyse
+   (dakika +5, ilk 5'e girdi, kullanım +2) ve bunu söylüyorsan (Toppin, Vassell, Champagnie, Poeltl, Thybulle, Collins'te fazla iyimserdik).
+   `ctx.history.career` ve `seasons.<geçen>.rank`'e bak.
+3. **Ödünç rolün sonu kesin değil.** Dönen oyuncunun sakatlık geçmişi (`ctx.history` → onun `absences`, `missed`, `career` maç sayıları)
+   ROS'a ve upside ihtimaline girer: sık sakatlanan birinin yerine oynayanın ROS'u "o dönünce biter" diye 160+'ya inmez; upside
+   (`upside_if`: "X misses time again") en az `mid` olur (Gafford / Lively).
+4. **Sell-high = ROS düşer ve sebep sayıyla söylenir.** Şimdi iyi, ROS kötüyse yorumda **hangi sayının** döneceği yazılır (isabet, steal,
+   blok, 3'lük; kariyerle). Söyleyemiyorsan ROS'u Şimdi'den aşağı koyma (Jabari Smith, Kyshawn George'da tutarsızdık).
+5. **Maç notu en çok 2 cümle, önce hüküm.** "Nothing changes: Top 50." / "Now Top 80: the starting job is real." İkinci cümle tek kanıt.
+   O gecenin haberini oku (`ctx.news`, `news_log`): maç içinde sakatlanan (Davis'in ayak bileği) ya da erken çıkan varsa not onunla başlar.
+6. **Aynı gün tekrar yok.** Oyuncuya bugün zaten bir yorum yazıldıysa (`ctx.view.at` bugünse ya da advice'ta bugünün yorumu varsa) ve
+   görüş değişmiyorsa yeni yorum yazma; değişiyorsa eski bugünkü yorumu sil, yenisini yaz.
+7. **Görüş geçmişi oyuncu dosyasında** (`ctx.history.views`: [tarih, Şimdi, ROS, rol, upside_p, o günkü sıra] ve `views_now` bugünkü sıra).
+   Görüşü değiştirirken eskisine bak: tutmadıysa neden tutmadığını dosyanın `log`'una bir satır yaz (kind `lesson`) ve aynı hatayı yapma.
+8. **Dış kaynaklar girdi değil** (Serhat 5 Kas: "BBM ve Dan hep kontrol için; input olamaz"). BBM, Dan, Yahoo görüşleri ctx'te yok,
+   yorumda anılmaz, görüşü değiştirmez; sadece sonradan karşılaştırma ve karne için saklanır.
+
+**`ctx.history` (v10, `collectors/player_history.py`, yapay zekâsız; yeniden hesaplama, yorumla):**
+- `career`: [sezon, maç, dakika, o sezonki sıra], 4 sezon. Maç sayısı = sakatlık geçmişi.
+- `seasons.<sezon>` (geçen sezon maç maç ve bu sezon): `gp` / `gs` / `team_games` / `missed`, `rank` (9 kategori maç başı), `line`
+  (maç başı + `usage36`), `halves` (sezonun ilk / ikinci yarısı: neyin kaldığı), `roles` (ilk 5 / yedek ve dakika bandına göre değer:
+  "yedekken 160+, 30+ dakikada Top 80"), `role_changes` (tarihli: ilk 5'e girdi / çıktı, 5 maçlık dakikada 6+ kayma), `absences`
+  (her yokluk: tarih, maç, sebep, dönüşte ilk 3 maçın dakikası, kaçıncı maçta eski dakikasına döndü), `rest` (arka arkaya ikinci günde
+  kaç kez oturdu), `blowouts`, `cats` (kategori başına [ort, sd, cv]: maçtan maça oynaklık) + `zero` (steal / blok / 3'lük olmayan maç
+  oranı), `with_without` (24+ dk oynayan takım arkadaşı varken / yokken dakika, kullanım, sayılar, değer; en etkili 5).
+- `views` / `views_now`: yukarıda (kural 7).
+Bunları dosyaya yeniden yazma; dosyada (player_notes) sadece **yorumunu** tut: ne anlama geldiği, ne zaman yine olur.
 
 ## Pilot set (F41, Serhat 3 Kas)
 Günlük çalıştırma **geniş** kalır: ligdeki kadroların maçları, sakatlıklar, takaslar, haftalık taramada kadrolar + en iyi 40 boştaki;
@@ -298,8 +334,8 @@ Her girdiye `"rv"` (kural sürümü) koy; `player_notes.json`'ı da güncelle.
 (veride olmayan sayı → düzelt ya da çıkar). Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"),
 push (site ~2 dk içinde güncellenir).
 
-## Dan'in bölümleri: sadece karşılaştırma (Serhat 3 Kas)
-Dan'in podcast görüşleri bizim görüşlerimize ve tavsiyeye **girdi değildir**; sadece karşılaştırma içindir. Serhat ara sıra bir bölümün
+## Dış kaynaklar (Dan, BBM, Yahoo): sadece karşılaştırma (Serhat 3 Kas; 5 Kas: hepsi için)
+Dan'in podcast görüşleri, BBM yorumları ve Yahoo tavsiyeleri bizim görüşlerimize ve tavsiyeye **girdi değildir**; sadece karşılaştırma içindir. Serhat ara sıra bir bölümün
 dökümünü sohbete atar. O zaman: Dan'in oyuncu görüşlerini çıkar, `player_state.json`'daki bizim görüşümüzle yan yana koy
 (aynı / ters / bizde yok) ve `reports/dan_karsilastirma.md`'ye tarihli bir bölüm olarak ekle. Ters gittiğimiz oyuncularda kimin haklı
 çıktığı karnede (2 hafta sonra) görülür. Döküm metni repoya konmaz. Zamanlanmış görev bu adımı yapmaz.
@@ -328,6 +364,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v10 (5 Kas 20:30 UTC, Serhat): bütün eski yorumlar temizlendi (arşivde), herkes v10 ile yeniden yazılır (bu seferlik Opus). Yeni: `ctx.history` (geçen sezon maç maç: rol / yokluk / dönüş rampası / with-without / kategori oynaklığı; görüş geçmişi), `docs/fantezi_bilgi.md`, yukarıdaki 8 kural. Gerekçe: BBM / Dan karşılaştırmasında orta bölgeyi sıkıştırma (üreteni aşağı, düşük tavanlıyı yukarı), ödünç rolün sonunu kesin sayma, tutarsız sell-high, kaçan maç içi sakatlık, uzun notlar.
 - v9.1 (4 Kas 22:50 UTC, Serhat): ROS = oynadığı maçlarda maç başı (sakatlık ROS'u düşürmez, Holmgren); somut senaryolu upside düşük ihtimalle de yazılır (Ware).
 - v9 (4 Kas 22:30 UTC, Serhat'ın kararı, laboratuvarsız canlıya: "bu gece deneyelim"): etiketler kalktı; görüş = Şimdi (`tier` + `role` + `window`) / ROS (`ros`) / Upside (`upside` + `upside_p` + `upside_if`); basamaklar Top 10 / 25 / 50 / 80 / 120 / 160 / 160+; ödünç rolde Şimdi dönem içi üretim. Gerekçe: Lock 120 oyuncuda (Top 150'dekiler dahil), Stream 0, "X yokken" oyuncular sezonluk sırayla aşağı itiliyordu (BBM 2 Kas notları, Dan 3 Kas).
 - v8 (4 Kas 09:45 UTC): Serhat (F40: "daha uzun, daha çok bilgi; 15 dk oynayan biri sakatlık olunca 30'a çıkıyorsa not al; sezon sonu draft için kritik; blowout'larda ne oldu") → oyuncu dosyası yapılı: profile, injuries, opportunity (+ `again`), tarihli `log`, ay ay `arc`, `draft`; veriden `ctx.facts` (player_facts.py). check_takes: dosya kontrolleri.
