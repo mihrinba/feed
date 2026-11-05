@@ -262,6 +262,7 @@ def watch_status(w, rs, today):
 
 TIERS = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
 EXPERT_DAYS = 4
+EXPERT_TRIGGER = False   # 5 Kas (Serhat): dış kaynaklar sadece kontrol (Take Tracker karşılaştırması); yeniden bakış tetiklemez
 
 
 def expert_due(PST, by, today):
@@ -280,7 +281,7 @@ def expert_due(PST, by, today):
         if not n or d < since or not by.get(n):
             continue
         v = PST.get(n) or {}
-        if v.get("at", "")[:10] > d:
+        if v.get("at", "")[:10] >= d:     # 5 Kas (Ware: 3 yorum 24 saatte): aynı gün yazılmış görüş kaynağı zaten görmüştür
             continue
         if not v:
             out[n] = f"outside sources ({d}) cover him and we have no view yet"
@@ -357,6 +358,8 @@ def main():
     CR = load(os.path.join(os.path.dirname(NBA_SEASON), "career_ranks.json"), {})       # K52
     NOTES = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}   # F40
     FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
+    HJ = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}) or {}
+    HIST, HTIERS = HJ.get("players") or {}, HJ.get("tiers") or {}   # 5 Kas: geçen sezon maç maç + görüş geçmişi (player_history.py)
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
@@ -443,7 +446,8 @@ def main():
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name),
-                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")}}
+                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")},
+                "history": HIST.get(name)}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})
@@ -594,7 +598,8 @@ def main():
     xmen = set()
     try:
         import takestore
-        xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
+        if EXPERT_TRIGGER:   # 5 Kas: dış kaynakların andığı oyuncu da kendiliğinden takibe girmez
+            xmen = {x.get("player") for x in takestore.load_experts() if (x.get("date") or "") >= (today - dt.timedelta(days=14)).isoformat()}
     except Exception:
         pass
     fa_pool = set(fa_rank[:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))])
@@ -626,6 +631,30 @@ def main():
                                          "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
                                                  f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
                                          "ctx": ctx(n)}))
+        have.add(n)
+    # 5 Kas (Serhat, Davis'in ayak bileği): a player hurt during a game (left, did not return, sprain, MRI) gets a status event the
+    # same night / next morning, before the injury report catches up; same words as the site's Quick catch-up "Injuries tonight"
+    import re as _re
+    HURT = _re.compile(r"(won't return|will not return|did not return|exited|left (the|tuesday|wednesday|thursday|friday|saturday|sunday|monday)"
+                       r"|left .{0,30}(game|contest)|carted|helped off|sprain|strain|fracture|torn|tear\b|mri|x-rays?|concussion|undergo|surgery"
+                       r"|hyperextend|dislocat)", _re.I)
+    seen0 = st.get("news_seen") or {}
+    for n, L in (news.items() if isinstance(news, dict) else []):
+        if n in have or not (follow(n) or n in owner):
+            continue
+        hurt = [x for x in L if (x.get("at") or "") > seen0.get(n, since1) and HURT.search(x.get("t") or "")]
+        if not hurt:
+            continue
+        eid = f"status:{n}:ingame:{hurt[0].get('at', '')[:16]}"
+        if eid in done:
+            continue
+        team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
+        if team:
+            team_ctx(team)
+        cand.append((96, {"id": eid, "kind": "status", "must": True, "date": today.isoformat(), "player": n, "team": team,
+                          "why": ["hurt in a game: " + (x.get("t") or "")[:200] for x in hurt[:2]]
+                                 + ["no injury report yet: say what is known, how long similar injuries kept him out (ctx.history absences), who gains"],
+                          "ctx": ctx(n)}))
         have.add(n)
     # pre-game lineup notes ("will start Monday") are covered by the game note after the game; these are the role news between games
     ROLE = ("out of the rotation", "minutes restriction", "minutes limit", "traded", "acquired", "waived", "signed", "suspended",
@@ -694,7 +723,7 @@ def main():
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
-    for n, why_ in expert_due(PST, by, today).items():
+    for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
         DUE.setdefault(n, why_)
         pool.add(n)
     prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
@@ -703,11 +732,11 @@ def main():
         ev = []
         in_ev = set()
     for n in sorted(pool, key=prio):
-        if REFRESH:
-            if not by.get(n) or not (not PST.get(n) or old_rules(n)):
+        if REFRESH:   # 5 Kas: kadrodaki ama bu sezon hiç oynamamış (sakat) oyuncu da yazılır
+            if not (by.get(n) or n in owner) or not (not PST.get(n) or old_rules(n)):
                 continue
             rev.append({"id": f"review:{n}:{today.isoformat()}:v{RV}", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
-                        "team": by[n][-1]["team"], "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
+                        "team": by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", ""), "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
                         "ctx": ctx(n)})
             continue
         if BASELINE:
@@ -748,8 +777,8 @@ def main():
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tms = {t: teams[t] for t in sorted({e["team"] for e in ev}) if t in teams}
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
-            J(now), RV, J(sorted(PILOT)), J(last), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
+        f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,"value_tiers":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
+            J(now), RV, J(sorted(PILOT)), J(last), J(HTIERS), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
             ",\n".join(J(g) for g in grp), ",\n".join(J(e) for e in ev)))
 
     # lab (F: değerlendirme laboratuvarı): one frozen context per ISO week for a fixed, stratified player set
