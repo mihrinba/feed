@@ -93,9 +93,9 @@ PROBE = r"""
     if (rows.length === 2) { const cs = r => [...r.querySelectorAll('td.v span, .c')].filter(vis).map(e => e.getBoundingClientRect());
       const a = cs(rows[0]), b = cs(rows[1]); if (a.length > 2 && b.length) { const gx = a[1].left - a[0].right, gy = b[0].top - a[0].bottom;
         if (Math.abs(gx - gy) > 1.5) add('R22', `yatay boşluk ${gx.toFixed(1)} ≠ dikey ${gy.toFixed(1)}`); } } }
-  // R23 geniş takım sayfası: sol sütunun son kartı (waiver) ile sağdaki kadro aynı hizada biter
+  // R23 geniş takım sayfası: sol sütun sağdaki kadrodan aşağı inmez (K129: kısa kalabilir)
   if ((view === 'tpage' || view === 'team') && W >= 1080) { const g = document.querySelector(view === 'tpage' ? '#tpage .tpg' : '#out .tpg'); if (g && vis(g)) { const l = g.querySelector(':scope > .tps'), r = g.querySelector(':scope > .tprs');
-    if (l && r && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R23', `sol alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ kadro alt ${Math.round(r.getBoundingClientRect().bottom)}`); } }
+    if (l && r && l.getBoundingClientRect().bottom > r.getBoundingClientRect().bottom + 2) add('R23', `sol alt ${Math.round(l.getBoundingClientRect().bottom)} kadronun altına iniyor (${Math.round(r.getBoundingClientRect().bottom)})`); } }   // K129 (Serhat 5 Kas): the left column may end higher, never lower
   // scrolling rows (week chips, NBA days; Serhat 2 Nov: they scroll freely): an item scrolled out of the row's view is hidden, not overflowing; the sticky arrows sit over the chips by design
   const SCR = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if ((o === 'auto' || o === 'scroll') && a.scrollWidth > a.clientWidth + 1) return a; } return null; };
   const scrHid = e => { const a = SCR(e); if (!a) return false; const r = e.getBoundingClientRect(), b = a.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1; };
@@ -306,10 +306,13 @@ def open_view(p, url, view, phone):
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
     pfb = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('[data-pfb]')].find(x => x.offsetParent); if (b) b.click(); return !!b; }")   # F54: phones keep period / scope / tags in the Filters panel
     if view == "pl_day":
-        o = pfb(); p.wait_for_timeout(300); tap('[data-pper="today"]')   # a night open (Season | ‹ date ›)
+        o = pfb(); p.wait_for_timeout(300)   # a night open; K130: Stats is a dropdown now (old builds: buttons)
+        p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselper]')].find(e => e.offsetParent); if (x) { x.value = 'today'; x.dispatchEvent(new Event('change')); } else { const b = [...document.querySelectorAll('[data-pper=\"today\"]')].find(e => e.offsetParent); if (b) b.click(); } }")
+        p.wait_for_timeout(400)
         if o: p.wait_for_timeout(300); pfb()
     if view == "pl_flt":   # F53 / F54: free agents, Claude's Rental tag, sorted by Adds; phones: the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
+        p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
         for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-psort="adds"]'):
             p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player

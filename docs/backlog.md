@@ -185,6 +185,15 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K121 | P2 | **Roster başlık boşluğu kendi takımında yoktu** (K110 sadece pencereye uymuştu). | dev'de (5 Kas) | – | dev |
 | K122 | P1 | **Players → Today bugünün değeriyle sıralansın** (Serhat 5 Kas). | dev'de (5 Kas) | – | dev |
 | K123 | P2 | **Telefonda Out etiketindeki dönüş tarihi sığmıyor** (Serhat 5 Kas): telefonda "Out · ~Dec 21"; PC'de "back" ve maç sayısı da (oradaki soluk yazı da düzeldi). | dev'de (5 Kas) | – | dev |
+| K124 | P1 | **Kart haber akışı: yorumlar eski bir haberin altına düşüyordu, sıra yanlıştı** (Serhat 5 Kas, Green kartı). | dev'de (5 Kas) | – | dev |
+| K125 | P3 | **Hover turuncu Team stats / Moves'ta yoktu.** | dev'de (5 Kas) | – | dev |
+| K126 | P3 | **Standings: Incl. Wn seçiliyken W–L–T yanında canlı işareti.** | dev'de (5 Kas) | – | dev |
+| K127 | P2 | **PC oyuncu kartı sabit boy** (‹ › ile geçerken zıplıyordu). | dev'de (5 Kas) | – | dev |
+| K128 | P2 | **Takım sayfası: başlık ve Matchups ayrı gruplar** (Serhat 5 Kas). | dev'de (5 Kas) | – | dev |
+| K129 | P2 | **Waiver kartı kısa, Show all açar** (R23 gevşedi). | dev'de (5 Kas) | – | dev |
+| K130 | P2 | **Players: Stats ve Show açılır liste; Last month ve Yesterday eklendi.** | dev'de (5 Kas) | – | dev |
+| K131 | P2 | **Maç altındaki yorum kalabalığı: tek satıra katlandı.** | dev'de (5 Kas) | – | dev |
+| F60 | P1 | **NBA → Games "Today" kartı** (Serhat 5 Kas: "2 dakikada günün en önemli bilgileri"): veriden 4 bölüm dev'de; sonra Claude'un günlük cümlesi ve waiver alarmında Claude etiketi (yorum hattı / yan chat). | kısmen dev'de (5 Kas) | F22 | dev |
 
 | K17 | P1 | **Games sekmesi: maçın altındaki "Claude's takes" maçla ilgisiz.** Kart o günün tarihli bütün yorumlarını gösteriyor (`gNotes`: `x.date === gDay`); 4 Kas'ın haftalık bakışları (kind `review`) Bucks–Celtics'in altına düştü. Serhat 4 Kas: waiver kararını maçtan sonra bu notlara bakarak verecek; hızlı okunmalı (sakatlık, dakika artışı, takip edilen boştaki oyuncu alma seviyesine geldi mi). **Karar: statik / deterministik satır yok, içerik Claude'un yazdığı olmalı.** Yapılacaklar: (1) maçın altında sadece o maçın tetiklediği yorumlar (kind game / team / watch / injury, olay tarihi = maç), review'lar çıkar; (2) maç notuna kısa başlık satırı (Claude yazar, ifade ekseni → kural sürümü + lab); (3) ~~seçim önceliği~~ yapıldı 4 Kas: herkese not, üç kademe (görüşe dokunan / olağandışı → ilk 100 dışı 20+ dk → ilk 100), dinlendirme gecesi (yorum_sistemi §3b). 2 Kas denemesi: prototip `/tmp` (deterministik, reddedildi; sadece seçim önceliği için fikir). | dev'de 4 Kas (maçın altında review yok; status / news / watch etiketleri) — proda aktarılınca Bitti | — | dev |
 

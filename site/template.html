@@ -4897,7 +4897,7 @@ html body .gpx{text-decoration:underline dotted;text-underline-offset:2px;cursor
   html body #tpage > .tpg{height:auto !important;flex:0 0 auto !important;max-height:none !important;align-self:flex-start !important;overflow:visible !important}
   html body .tpg > .tps.tn1s{overflow:visible !important;align-self:start !important;min-height:auto !important}
   html body .tpg > .tps.tn1s .tn1mv{flex:none !important;overflow:visible !important;max-height:none !important}
-  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+5){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
+  html body .tpg > .tps.tn1s .tn1mv.lim .tn1m:nth-child(n+4){display:none !important} html body .tpg > .tps.tn1s .tn1mv .tpmore{display:block !important}
   html body .tpg > .tprs .tpkh .tpsw{margin-left:auto !important}
   html body .tpg > .tprs > table > thead th{padding-top:10px !important;padding-bottom:10px !important}
   html body .tpg > .tprs > .tpkh{padding-bottom:12px !important}
@@ -5036,6 +5036,45 @@ html body .pinj .oe1,html body .pinj .oe2{color:inherit !important;font:inherit 
 html body .pcd .pfeed{display:flex;flex-direction:column;gap:10px;padding:0 16px 6px} html body .pcd.pc1 .pfeed{padding:0 18px} @media (min-width:700px){ html body .pcd:not(.pc1) .pfeed{padding:0 20px 6px} } html body .pfeed .pfn{display:flex;flex-direction:column;gap:6px}
 html body .pfeed .ptk.ptnest{margin-left:14px;border-left:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
 html body .pfeed .pnmore{display:flex;flex-direction:column;gap:10px} html body .pfeed .pnmore[open]>summary{margin-bottom:10px}
+/* K124: the game frame in the player card's feed (the box line is the item, Claude's takes on it inside) */
+html body .pfeed .pgl{cursor:default} html body .pfeed .pgl span{font-weight:500} html body .pfeed .pgk{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+/* K125 (Serhat 5 Kas): every clickable team / player name turns orange on hover, like Standings (Team stats, Moves, Budgets, waiver lists, news) */
+@media (hover:hover){ html body tr[data-tm]:hover td.t,html body tr[data-tm]:hover td.t *,html body .mlt[data-tm]:hover,html body .mv5 .mll b:hover,html body .mvs [data-pc]:hover,html body .mvs1 b:hover,
+  html body .tn1m[data-pc]:hover b,html body .tnch[data-pc]:hover b,html body .gprel .gpi b[data-pc]:hover,html body tr[data-pc]:hover td.n b,html body tr[data-pc]:hover td.n span{color:var(--acc) !important;transition:color .12s} }
+/* K126 (Serhat 5 Kas): Incl. Wn picked → a green live dot beside W–L–T (the totals include the live week) */
+html body .stand thead th .ld{display:inline-block;width:6px;height:6px;margin-left:5px;vertical-align:middle;border-radius:50%;background:var(--live)}
+/* K127 (Serhat 5 Kas): wide screens — the player card window has one fixed height, so ‹ › between players doesn't make it jump (short cards keep empty room below) */
+@media (min-width:900px){ html body .sheet.pcs .box{height:min(880px, 92vh) !important;max-height:none !important} }
+/* K128 / K129 (Serhat 5 Kas): wide team page — the band is only the title; the weeks are their own card "Matchups" under it;
+   the waiver card is as long as its content (Show all opens the rest), the left column may end above the roster (R23) */
+@media (min-width:1080px){
+  html body #tpage .tpg{grid-template-areas:"bk bk" "hd ro" "mk ro" "ca ro" "wv ro" ". ro" !important;grid-template-rows:auto auto auto auto auto 1fr !important}
+  html body #out .tpg{grid-template-areas:"hd ro" "mk ro" "ca ro" "wv ro" ". ro" !important;grid-template-rows:auto auto auto auto 1fr !important}
+  html body .tpg > .tpmk{grid-area:mk !important;align-self:start;padding:0 !important;margin:0 !important;min-width:0}
+  html body .tpg > .tpmk .tpkh{padding:14px 16px 0 !important;margin:0 !important}
+  html body .tpg > .tpmk .tpkh b{font:800 11.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+  html body .tpg > .tph1.tn1{padding-bottom:0 !important}
+  html body .tpg > .tps.tn1s{align-self:start !important}
+  html body #out .tpg > .tpmk .tn1w,html body #tpage .tpg > .tpmk .tn1w{--wcn:3 !important}
+}
+/* K130: Players — Stats and Show as dropdowns (pill-shaped, the same height as the search box) */
+html body .ptop .psel{position:relative;display:inline-flex;align-items:center}
+html body .ptop .psel select{appearance:none;-webkit-appearance:none;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:700 13px Inter,sans-serif;padding:9px 34px 9px 14px;cursor:pointer;min-width:150px}
+html body .ptop .psel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+html body .ptop .pfp .psel{display:flex} html body .ptop .pfp .psel select{width:100%;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+/* K131: the game's takes folded into one line */
+html body .gnotes.gnfold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px} html body .gnotes.gnfold>summary::-webkit-details-marker{display:none}
+html body .gnotes.gnfold>summary em{font:600 12px Inter,sans-serif;font-style:normal;color:var(--muted);text-transform:none;letter-spacing:0} html body .gnotes.gnfold>summary::after{content:"▾";margin-left:auto;color:var(--acc);font-size:12px} html body .gnotes.gnfold[open]>summary::after{content:"▴"}
+/* K132: Today card above the NBA games */
+html body .ghl{padding:14px 16px 10px;margin-bottom:12px} html body .ghlh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px} html body .ghlh b{font:800 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)} html body .ghlh span{font:600 12px Inter,sans-serif;color:var(--muted)}
+html body .ghls{display:grid;gap:10px} @media (min-width:1080px){ html body .ghls{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 22px} }
+html body .ghlk{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0 2px}
+html body .hlr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer}
+html body .ghlsec .hlr:last-child{border-bottom:0}
+html body .hlr b{font:700 14px Inter,sans-serif;color:var(--ink);white-space:nowrap} html body .hlr span{font:500 13px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .hlr em{font:700 11px Inter,sans-serif;font-style:normal;color:var(--muted);white-space:nowrap} html body .hlr em.me{color:var(--acc)} html body .hlr em.op{color:#1b2740} html body .hlr em.fa{color:var(--g)}
+:root[data-theme="dark"] body .hlr em.op{color:#9db4ff} @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) body .hlr em.op{color:#9db4ff} }
+@media (hover:hover){ html body .hlr:hover b{color:var(--acc)} }
 </style>
 </head>
 <body>
@@ -6058,13 +6097,36 @@ function gamesView(me){
     Object.entries(own).forEach(([n, o]) => { if (g.teams.includes(o.nba)) ns.add(n); });
     const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || ''))   /* K17 (Serhat 4 Kas): only notes this game / day triggered (game, injury, status, news, watch, trade); weekly reviews stay on the player card */.map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (b.x.at || '').localeCompare(a.x.at || ''));
     if (!xs.length) return '';
-    return `<div class="gnotes"><div class="gnh">${xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes'}</div>${xs.slice(0, 3).map(nt).join('')}${xs.length > 3 ? `<details class="gnmore"><summary>${xs.length - 3} more</summary>${xs.slice(3).map(nt).join('')}</details>` : ''}</div>`; };   // three open, the rest behind "N more"
+    // K131 (Serhat 5 Kas): under the game the takes fold into one line ("Claude's takes · 4: James, Embiid, Brown +1"); tap opens them
+    const who = [...new Set(xs.map(({n}) => pshort(n)))], lab = xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes';
+    return `<details class="gnotes gnfold"><summary class="gnh"><span>${lab} · ${xs.length}</span><em>${esc(who.slice(0, 3).join(', '))}${who.length > 3 ? ' +' + (who.length - 3) : ''}</em></summary>${xs.map(nt).join('')}</details>`; };
   const nt = ({n, x}) => `<div class="gnt${x.src === 'a' ? ' pta' : ''}"><b data-pc="${esc(n)}">${esc(pshort(n))}${own[n] ? ` <small>${esc(SN(own[n].team))}</small>` : ''}</b>${BASIS(x)}<p>${esc(x.text)}</p></div>`;
   const both = (g, d) => { const a = tbox(g, d.aw), h = tbox(g, d.hm), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b></div>`;
     return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
-  if (!wide) return `${bar}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
+  // K132 (Serhat 5 Kas): "Today" — the day in two minutes, above the games: monster lines, your nights, free agents worth a look, who is out.
+  // Data only (no AI): each line valued like Players → Today (z of the line vs the per-game spread); Claude's one-liner comes later (comment pipeline)
+  const HL = (() => { const lines = Object.entries(T.players || {}).filter(([, l]) => (l.min || 0) > 0).map(([k, l]) => ({name: byN[k] || l.name || k, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}}));
+    const wk = CUR || W[W.length - 1]; if (lines.length && wk) zScores(lines, wk, true); lines.sort((a, b) => b.zt - a.zt);
+    const stl = r => { const t = r.t, z = r.z || {}, cat = [['pts', 'pts'], ['reb', 'reb'], ['ast', 'ast'], ['stl', 'stl'], ['blk', 'blk'], ['tpm', '3s']];
+      const top = cat.filter(([k]) => (z[k] || 0) > 0.8 || k === 'pts').map(([k, l]) => `${t[k]} ${l}`).slice(0, 4);
+      return top.join(' · ') + (t.fga >= 10 && t.fgm / t.fga >= .6 ? ` · ${t.fgm}/${t.fga} FG` : ''); };
+    const who = n => own[n] ? (own[n].team === me ? 'yours' : own[n].team === opp ? 'opponent' : SN(own[n].team)) : 'free agent';
+    const row = (r, note) => `<div class="hlr" data-pc="${esc(r.name)}"><b>${esc(pshort(r.name))}</b><span>${esc(stl(r))}</span><em class="${own[r.name] ? (own[r.name].team === me ? 'me' : own[r.name].team === opp ? 'op' : '') : 'fa'}">${esc(note || who(r.name))}</em></div>`;
+    const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
+    const sec = [];
+    if (lines.length) sec.push(['Monster lines', lines.slice(0, 3).map(r => row(r)).join('')]);
+    const mine = lines.filter(r => own[r.name] && own[r.name].team === me);
+    if (mine.length) { const best = mine[0], worst = mine[mine.length - 1];
+      sec.push(['Your night', row(best, `best · #${lines.indexOf(best) + 1} tonight`) + (mine.length > 1 && worst.zt < -0.4 ? row(worst, 'worst') : '')]); }
+    const fa = lines.filter((r, i) => !own[r.name] && (i < 25 || (avgMin(r.name) != null && r.t.min - avgMin(r.name) >= 8))).slice(0, 3);
+    if (fa.length) sec.push(['Free agents', fa.map(r => { const a = avgMin(r.name), j = a != null && r.t.min - a >= 8 ? `${Math.round(r.t.min)} min (avg ${Math.round(a)})` : `#${lines.indexOf(r) + 1} tonight`; return row(r, j); }).join('')]);
+    const plays = new Set(gs.flatMap(g => g.teams)), out = Object.entries(own).filter(([n, o]) => (o.team === me || o.team === opp) && start[n] && plays.has(o.nba) && /^(O|Out|SUSP)$/i.test((D.inj || {})[n] || ''));
+    if (out.length) sec.push(['Out', out.map(([n, o]) => `<div class="hlr" data-pc="${esc(n)}"><b>${esc(pshort(n))}</b><span>${esc(o.nba)}${(D.injRet || {})[n] ? ' · back ~' + new Date((D.injRet || {})[n] + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : ''}</span><em class="${o.team === me ? 'me' : 'op'}">${o.team === me ? 'yours' : 'opponent'}</em></div>`).join('')]);
+    if (!sec.length) return '';
+    return `<div class="card ghl"><div class="ghlh"><b>Today</b><span>${gDay === today ? 'tonight so far' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})}</span></div><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></div>`; })();
+  if (!wide) return `${bar}${HL}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
   const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
-  return `${bar}<div class="wslot gws"></div><div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
+  return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
     <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}${gNotes(sel, ds)}</div></div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
@@ -6302,13 +6364,20 @@ function feedBlock(name){ const tk = (D.advice || {})[name] || [], tg = TAGB(nam
   const KD = x => { const b = x.basis || {}, m = x.kind === 'game' && (b.x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/);
     return m ? `after ${team ? team + ' ' : ''}${m[1]} ${m[2]}` : {game: 'after the game', injury: 'after injury news', status: 'after injury news', news: 'after the news', watch: 'watch result', trade: 'after the trade', review: 'weekly review'}[x.kind] || ''; };
   const key = t => (t || '').slice(0, 200), under = {};
-  const loose = tk.filter(x => { const k = key((x.basis || {}).n); if (k && nw.some(n => key(n.t) === k)) { (under[k] = under[k] || []).push(x); return false; } return true; });
-  const card = (x, nested) => { const b = x.basis, bx = BASIS(nested && b ? {...x, basis: {...b, n: '', na: ''}} : x, name);
+  // K124 (Serhat 5 Kas): only a take written on a headline (news / injury / trade) sits under it — a game or weekly take that merely carried an
+  // old headline in its basis no longer hangs under that old item; a game take sits in its own "The game" frame (the box line is the item)
+  const NK = ['news', 'injury', 'status', 'trade', 'watch'];
+  const loose = tk.filter(x => { const k = key((x.basis || {}).n); if (k && NK.includes(x.kind) && nw.some(n => key(n.t) === k)) { (under[k] = under[k] || []).push(x); return false; } return true; });
+  const games = {}, solo = loose.filter(x => { const g = x.kind === 'game' && (x.basis || {}).x; if (!g) return true; (games[g] = games[g] || []).push(x); return false; });
+  const card = (x, nested, gm) => { const b = x.basis, bx = BASIS(nested && b ? {...x, basis: {...b, n: '', na: '', ...(gm ? {x: ''} : {})}} : x, name);
     return `<div class="ptk${nested ? ' ptnest' : ''}"><div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>${bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : ''}</div>`; };
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
-  const news = x => { const u = x.url || pg; return `<div class="pfn"><a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(WHEN(x.at))} · ${esc(ago(x.at))} · ${esc(src(x))}</small></a>${(under[key(x.t)] || []).map(t => card(t, true)).join('')}</div>`; };
-  const items = [...nw.map(x => ({at: x.at || '', h: news(x)})), ...loose.map(x => ({at: x.at || '', h: card(x, false)}))].sort((a, b) => b.at.localeCompare(a.at));
+  const news = x => { const u = x.url || pg; return `<div class="pfn"><a class="pnw"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><span>${esc(x.t)}</span><small>${esc(WHEN(x.at))} · ${esc(ago(x.at))} · ${esc(src(x))}</small></a>${[...(under[key(x.t)] || [])].sort((a, b) => (b.at || '').localeCompare(a.at || '')).map(t => card(t, true)).join('')}</div>`; };
+  const latest = (a, xs) => xs.reduce((m, t) => (t.at || '') > m ? t.at : m, a || '');   // a frame sorts by its newest part (a fresh take on an older headline comes up)
+  const gframe = (g, xs) => { xs = [...xs].sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+    return `<div class="pfn pfg"><div class="pnw pgl"><span><b class="pgk">The game</b> ${esc(g)}</span></div>${xs.map(t => card(t, true, true)).join('')}</div>`; };
+  const items = [...nw.map(x => ({at: latest(x.at, under[key(x.t)] || []), h: news(x)})), ...Object.entries(games).map(([g, xs]) => ({at: latest('', xs), h: gframe(g, xs)})), ...solo.map(x => ({at: x.at || '', h: card(x, false)}))].sort((a, b) => b.at.localeCompare(a.at));
   if (!items.length && !tg) return '';
   const N = 4;
   return `<div class="pcl">Claude &amp; news</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="pfeed">${items.slice(0, N).map(i => i.h).join('')}${items.length > N ? `<details class="pnmore"><summary>More (${items.length - N})</summary>${items.slice(N).map(i => i.h).join('')}</details>` : ''}</div>`; }
@@ -6489,7 +6558,7 @@ function teamPage(team, inline){
   const budget = RU.faab != null ? `<div class="tn1bud"><div><small>FAAB left</small><b>$${RU.faab - spent}<i>of $${RU.faab}</i></b><span class="tn1pb"><i style="width:${Math.max(0, Math.min(100, (RU.faab - spent) / RU.faab * 100)).toFixed(0)}%"></i></span>${unk ? `<em>${unk} pick-up${unk > 1 ? 's' : ''} with unknown $</em>` : ''}</div>${RU.adds && NW_ ? `<div><small>Adds · week ${NW_.week}</small><b>${wkAdds}<i>/ ${RU.adds} · ${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</i></b><span class="tn1dots">${Array.from({length: RU.adds}, (_, k) => `<i class="${k < wkAdds ? 'on' : ''}"></i>`).join('')}</span></div>` : ''}</div>` : '';
   const budget0 = RU.faab != null ? `<div class="tpbud"><div><small>FAAB left</small><b>$${RU.faab - spent}</b><span>of $${RU.faab}${unk ? ` · ${unk} pick-up${unk > 1 ? 's' : ''} with unknown $` : ''}</span></div>${RU.adds && CUR ? `<div><small>Adds this week</small><b>${wkAdds}<i>/${RU.adds}</i></b><span>${RU.adds - wkAdds > 0 ? `${RU.adds - wkAdds} left` : 'none left'}</span></div>` : ''}</div>` : '';
   const MVN = 3;
-  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 4 : 5) ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
+  const moves = mv.length ? `<div class="tpk tpkh"><b>Waiver moves</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 3 : 5) ? ' lim' : ''}">${mv.map(m => { const nb = (m.bids || []).length;
       return `<div class="tn1m${m.type === 'add' ? '' : ' dr'}" data-pc="${esc(m.player)}"><small>${dl(m.date)}</small><span class="s ${m.type === 'add' ? 'a' : 'd'}">${m.type === 'add' ? '+' : '−'}</span><b>${esc(m.player)}</b><em>${m.type === 'add' && m.faab != null ? '$' + m.faab : ''}${nb ? `<span>${nb} other bid${nb > 1 ? 's' : ''}</span>` : ''}</em></div>`; }).join('')}${mv.length > (WIDE.matches ? 3 : 5) ? `<button class="tpmore" onclick="this.parentNode.classList.remove('lim');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const moves0 = mv.length ? `<div class="tpk">Waiver moves</div><div class="tpm${mv.length > MVN ? ' tpm3' : ''}">${mv.map(m => `<div data-pc="${esc(m.player)}"><span>${dl(m.date)}</span><i class="${m.type === 'add' ? 'ad' : 'dr'}">${m.type === 'add' ? '+' : '−'}</i><b class="${m.type}">${esc(m.player)}</b>${m.type === 'add' && m.faab != null ? `<em>$${m.faab}</em>` : ''}</div>`).join('')}${mv.length > MVN ? `<button class="tpmore" onclick="this.parentNode.classList.remove('tpm3');this.remove()">Show all ${mv.length}</button>` : ''}</div>` : '';
   const oppT = act && act.opp;
@@ -6513,7 +6582,7 @@ function teamPage(team, inline){
   const WKS = FORM ? `<div class="tpstrip"><small>Matchups</small>${FORM}${NXO ? `<button class="fs nx" data-gomu="${NXW.week}|${esc(team)}" title="Week ${NXW.week} vs ${esc(SN(NXO))}" aria-label="Week ${NXW.week} next">${NXW.week}</button>` : ''}</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
-      <div class="tn1w">${WCARDS}</div></div>
+      ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button><span class="tpsw" role="group"><button data-tps="season" aria-pressed="${!TDY}">Season</button><span class="tpdy${TDY ? ' on' : ''}"><button data-tpd="-1" aria-label="Previous day"${TDY && TDD <= (W[0] || {}).start ? ' disabled' : ''}>‹</button><button data-tps="day" aria-pressed="${TDY}">${!TDY || TDD === TD0 ? 'Today' : TDD === addDay(TD0, -1) ? 'Yesterday' : TDD === addDay(TD0, 1) ? 'Tomorrow' : new Date(TDD + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '')}</button><button data-tpd="1" aria-label="Next day"${!TDY || TDD >= addDay(TD0, 13) ? ' disabled' : ''}>›</button></span></span></div>
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
@@ -6885,7 +6954,7 @@ function muWide(w, me){
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean));   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
-let pPer = ['season', 'l14', 'l7', 'today'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
+let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
 let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
@@ -6914,10 +6983,10 @@ function zScores(pool, w, season){
 }
 function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
-  const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
+  const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : per === 'l30' ? -30 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0 && i) out.push({name, owner: i.owner, nba: i.nba, t}); }); return out; };
-  const pool0 = pPer === 'l7' || pPer === 'l14' ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season);
+  const pool0 = ['l7', 'l14', 'l30'].includes(pPer) ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season);
   let TD = null;
   const PINJ = r => { const x = (D.inj || {})[r.name]; return x ? `<i class="ijs pli">${esc(x)}</i>` : ''; };   // K20: injury tag first on the player's small line
   // Players → Today: the player's game ("vs LAL · 112–95 · Q3 5:21"); not a link (Serhat removed it, the row opens the card)
@@ -6926,7 +6995,7 @@ function playerView(w, me, season){
     return `<span class="plg">${g.home === r.nba ? 'vs' : '@'} ${esc(op)}${g.state === 'pre' ? '' : ` · ${a}–${b}`} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}</span>`; };
   if (pTd) { const now = D.demoLive ? D.demoLive.date : nbaDay(), played = T => T && Object.values(T.players || {}).some(l => (l.min || 0) > 0);
     const T0 = LV.today && LV.today.date === now ? LV.today : GD[now];
-    pDay = now;   // K26: no 'last night' fallback — the day switches at 13:00 Amsterdam   // Today = tonight once games are on; until then last night's games stay (into the afternoon)
+    pDay = pPer === 'yest' ? addDay(now, -1) : now;   // K130: Yesterday = last night's box scores   // K26: no 'last night' fallback — the day switches at 13:00 Amsterdam   // Today = tonight once games are on; until then last night's games stay (into the afternoon)
     if (pDay !== now && !GD[pDay] && !GD['_' + pDay]) { GD['_' + pDay] = 1; fetchDay(pDay).then(x => { GD[pDay] = x; if (tab === 'pl') paint(); }).catch(() => {}); }
     if (!T0 && !GD['_' + now]) { GD['_' + now] = 1; fetchDay(now).then(x => { GD[now] = x; if (tab === 'pl') paint(); }).catch(() => { GD[now] = {err: 1, games: [], players: {}}; if (tab === 'pl') paint(); }); }
     const td = pDay; TD = td === now ? T0 : GD[td];
@@ -6980,15 +7049,15 @@ function playerView(w, me, season){
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  const PERS = [['season', 'Season', 'Season'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['today', 'Today', 'Today']];
-  const segPer = `<span class="pseg">${PERS.map(([k, a, b]) => `<button data-pper="${k}" aria-pressed="${pPer === k}">${L2(a, b)}</button>`).join('')}</span>`;
-  const segShow = `<span class="pseg"><button data-pall2="1" aria-pressed="${!pMine && !pFA}">${L2('All players','All')}</button>${me ? `<button data-pm="1" aria-pressed="${pMine}">${L2('My players','Mine')}</button>` : ''}<button data-pfa="1" aria-pressed="${pFA}">${L2('Free agents','FA')}</button></span>`;
+  // K130 (Serhat 5 Kas): six periods → a dropdown (Season, Last month, Last 2 weeks, Last week, Yesterday, Today); Show is a dropdown too
+  const PERS = [['season', 'Season'], ['l30', 'Last month'], ['l14', 'Last 2 weeks'], ['l7', 'Last week'], ['yest', 'Yesterday'], ['today', 'Today']];
+  const segPer = `<label class="psel"><select data-pselper aria-label="Stats period">${PERS.map(([k, a]) => `<option value="${k}"${pPer === k ? ' selected' : ''}>${a}</option>`).join('')}</select></label>`;
+  const segShow = `<label class="psel"><select data-pselshow aria-label="Show">${[['all', 'All players'], ...(me ? [['mine', 'My players']] : []), ['fa', 'Free agents']].map(([k, l]) => `<option value="${k}"${(k === 'mine' ? pMine : k === 'fa' ? pFA : !pMine && !pFA) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const V9ON = Object.values(D.tags || {}).some(t => t.role), TAGL = V9ON ? ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160', '160+', 'Out', 'Upside'] : [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pfc tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pfc pclr" data-ptag="">Clear</button>' : ''}</div>`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}">`;
   const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
   const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button></span>`;
-  const topW = `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="ptb2"><div class="prow"><span class="plab">Stats</span>${segPer}</div>
-      <div class="prow"><span class="plab">Show</span>${segShow}${srch}</div><div class="prow ptags"><span class="plab">Tags</span>${chips}</div></div></div>`;
+  const topW = `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="ptb2"><div class="prow"><span class="plab">Stats</span>${segPer}<span class="plab">Show</span>${segShow}${srch}</div><div class="prow ptags"><span class="plab">Tags</span>${chips}</div></div></div>`;
   // F54 B (Serhat 3 Nov): phones / iPad portrait — one row: search + "Filters (n)"; the panel holds period, scope, Claude's tags and the sort
   const topN = `<div class="card lg plc ptop pfx${pQ ? ' sopen' : ''}"><div class="pfr">${srch}<button class="pfb" data-pfb aria-expanded="${pFOpen}">Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
       ${pFOpen ? `<div class="pfp"><div class="pft">Period</div>${segPer}<div class="pft">Show</div>${segShow}<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chips}<div class="pft">Sort</div>${segSort}</div>` : ''}</div>`;
@@ -7145,7 +7214,7 @@ function tableView(w, me){
   const Lw = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0);   // left block width (%), same as the colgroup below
   const sgl = wide && ck.length ? `<span class="sgl" style="left:${Lw}%">Season points per category</span>` : '';
   const ctl = `<div class="stc3">${sgl}${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}<button class="tgl" data-sth role="switch" aria-checked="${showH}" aria-pressed="${showH}"><span>Haram</span><i></i></button></div>`;   // F36: no empty strip when there is no switch
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0), o = 13; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T</th><th>GB</th>${lwCol ? `<th class="lwh" title="This week's score (category wins) and opponent">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${nxCol ? `<th class="nxh" title="Next week's opponent">W${NX.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0), o = 13; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T${incl ? '<i class="ld" title="Includes this week\'s live score"></i>' : ''}</th><th>GB</th>${lwCol ? `<th class="lwh" title="This week's score (category wins) and opponent">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${nxCol ? `<th class="nxh" title="Next week's opponent">W${NX.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
@@ -7402,7 +7471,9 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('[data-pfb]').forEach(b => b.onclick = e => { e.stopPropagation(); pFOpen = !pFOpen; paint(); });   // F54
   document.querySelectorAll('[data-ptag]').forEach(b => b.onclick = e => { e.stopPropagation(); const t = b.dataset.ptag; if (!t) pTags.clear(); else if (pTags.has(t)) pTags.delete(t); else pTags.add(t); st.set('ptags', [...pTags].join(',')); paint(); });   // F53
   document.querySelectorAll('[data-psort]').forEach(b => b.onclick = e => { e.stopPropagation(); pK = b.dataset.psort; pD = -1; paint(); });   // F55: Rank / Adds
-  document.querySelectorAll('[data-pper]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = b.dataset.pper; pTd = pPer === 'today'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pper]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = b.dataset.pper; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pfa]').forEach(b => b.onclick = e => { e.stopPropagation(); pFA = true; pMine = false; st.set('pfa', pFA ? '1' : '0'); st.set('pmine', pMine ? '1' : '0'); paint(); });
   { const q = $('.plc .pq'), card = $('.plt');
     const run = () => { const v = pQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); card.classList.toggle('srch', !!v);

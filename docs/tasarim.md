@@ -29,7 +29,7 @@ görüntülerden bakar.
 | R20 | Haram ızgarasında her hücre kare (en = boy). | "grid olmamış, kare olmalı". |
 | R21 | League → Team stats sekmesine basınca her cihazda Team stats açılır (en son Points açık kalmış olsa da). | iPad yatayda Team stats tıklanmıyordu (Points geniş ekranda Standings'e gidiyordu). |
 | R22 | Haram ızgarası gerçek ızgara: yan yana iki kare arasındaki boşluk alt alta iki kare arasındakine eşit (telefon, iPad, masaüstü). Bir daha bozulmasın: kare boyu, sütun ve satır boyu birlikte ayarlanır. | "satırlar arasındaki boşlukla kolonlar arasındaki boşluk aynı olmalı". |
-| R23 | Geniş ekranda takım sayfası simetrik: soldaki kartlar (başlık + haftalar, Category rank, waiver) sağdaki kadroyla aynı hizada biter; fark waiver kartının uzamasıyla kapanır (Serhat 5 Kas: Category rank kendi boyunda kalsın, K118; geniş ekranda waiver 4 hamle gösterir). | "solda üç grup var, sağdaki takımla alttan hizalanmalı". |
+| R23 | Geniş ekranda takım sayfasının sol sütunu (başlık, Matchups, Category rank, waiver) sağdaki kadronun altına inmez; kısa kalabilir (Serhat 5 Kas, K129: waiver kartı içeriği kadar, Show all açar). | "solda üç grup var, sağdaki takımla alttan hizalanmalı" (3 Kas) → 5 Kas: "grubu kısalt". |
 | R24 | Hiçbir ekranda iki düğme / anahtar / arama kutusu üst üste binmez; ekran testi anahtarların her durumunu da açar (ör. Players'ta bir gece seçili). | Players'ta tarih anahtarı All / Mine / FA'nın üstüne bindi. |
 | R25 | Geniş ekranda (≥1080) oyuncu adı yer varken kısaltılmaz: tam ad sığıyorsa tam ad (Games, Matchups, takım sayfası, Players). | "Davion yazmışız, deli gibi yer var". |
 | R26 | Üst menüdeki her düğme / kutu barın ve ekranın içinde kalır (Players: arama önce küçülür, filtreler kısa ad). | "search ekranın dışına taştı". |
@@ -188,4 +188,12 @@ görüntülerden bakar.
 - **Takım penceresi köşesi (K120):** pencerenin yuvarlak köşesi içindekileri de keser (bandın arkasında köşeli takım rengi görünmez).
 - **Roster başlığı boşluğu kendi takım sayfanda da (K121).**
 - **Players → Today (K122, Serhat 5 Kas):** Today'de değer (#, Value, sıralama) o geceki maçın kendisinden hesaplanır (maç başı dağılıma göre z), sezon değerinden değil.
+- **Kart akışı (K124, Serhat 5 Kas):** en yeni üstte; bir yorum sadece habere yazıldıysa (haber / sakatlık / takas) o haberin çerçevesinde; maç yorumu kendi "The game" çerçevesinde (maç satırı haber gibi), haftalık yorum tek başına. Çerçeve en yeni parçasının tarihine göre sıralanır.
+- **Hover (K125):** Team stats, Moves, Budgets, waiver listeleri, haberler dahil her tıklanabilir takım / oyuncu adı turuncu olur.
+- **Standings canlı işareti (K126):** "Incl. Wn" seçiliyken W–L–T başlığının yanında yeşil nokta.
+- **Oyuncu kartı penceresi (K127):** ≥ 900 px'te sabit boy (min(880 px, %92 ekran)); oyuncular arası geçişte zıplamaz.
+- **Geniş takım sayfası (K128):** bant sadece başlık; haftalar altında ayrı "MATCHUPS" kartında (3 kart, kayar).
+- **Players filtreleri (K130):** Stats açılır liste: Season / Last month / Last 2 weeks / Last week / Yesterday / Today; Show açılır liste: All players / My players / Free agents. Geniş ekranda ikisi ve arama tek satırda.
+- **Maç altındaki yorumlar (K131):** tek satıra katlı: "Claude's takes · 4 — James, Embiid, Brown +1", basınca açılır.
+- **NBA → Games "Today" kartı (K132, Serhat 5 Kas):** maçların üstünde, günün özeti: Monster lines (gecenin en değerli 3 satırı), Your night (en iyi / en kötü), Free agents (gecenin ilk 25'i ya da ortalamasından 8+ dk fazla oynayan boştakiler), Out (senin ve rakibinin bu haftaki starter'larından çıkanlar). Veriden; Claude'un günlük cümlesi sonra (yorum hattı).
 
