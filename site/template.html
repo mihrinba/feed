@@ -6348,10 +6348,9 @@ function newsBlock(name){
   const GDAY = /\b(won'?t|will|to) (start|play|suit up)|\b(available|questionable|probable|doubtful|out|game-time decision|starting|start)\b.*\b(for|against|vs\.?|at)\b.*\b(game|matchup|contest|tonight)|\b(mon|tues|wednes|thurs|fri|satur|sun)day'?s (game|matchup|contest)\b|\b(out|available|questionable|doubtful|probable|active|inactive)\b[^.]*\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btonight\b/i;   // Serhat 2 Nov: "won't start Monday's game" means nothing after that game
   const live = x => !GDAY.test(x.t) || Date.now() - Date.parse(x.at) < 20 * 36e5;   // a game-day note lives ~20 hours
   const shown = new Set(((D.advice || {})[name] || []).map(x => (x.basis || {}).n).filter(Boolean));   // K58: a headline already above a take is not repeated
-  // Serhat 5 Nov (Coulibaly: "questionable" under the card while the take above already said "available"): of the game-day notes
-  // only the newest one counts; an older one is superseded even when the newest is shown above a take and not repeated here
-  const gNew = NEWSF(name).filter(x => GDAY.test(x.t)).reduce((m, x) => x.at > m ? x.at : m, '');
-  const xs = NEWSF(name).filter(x => !shown.has(x.t.slice(0, 200)) && !(GDAY.test(x.t) && x.at < gNew)).slice(0, 6);   // K77: the newest open, the rest behind "More news (N)"
+  // Serhat 5 Nov (Coulibaly; test period): every headline is listed, newest open, the rest behind "More news (N)", even the one already
+  // shown under a take (K58 no-repeat dropped) and superseded game-day notes, so the order of events can be followed
+  const xs = NEWSF(name).slice(0, 15);   // K77: the newest open, the rest behind "More news (N)"
   if (!xs.length) return '';
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const src = x => x.src === 'rw' ? 'RotoWire' : x.ty === 'Rotowire' ? 'RotoWire via ESPN' : 'ESPN';
