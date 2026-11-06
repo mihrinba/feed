@@ -169,7 +169,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -288,6 +288,8 @@ def check_view(pn, v, cx, last_text, team_inj=None):
             ref = v.get("ros") or tr
             if v["upside"] in TR.ORDER and ref in TR.ORDER and TR.ORDER.index(v["upside"]) >= TR.ORDER.index(ref):
                 add("HATA", "v9_upside_low", f"upside {v['upside']}, ROS {ref}'tan iyi değil")
+    if re.search(r"\bTop \d+( player)? (right )?now\b", last_text or ""):   # 6 Kas: dönem söylenir
+        add("UYARI", "v10_now_word", "\"Top N now\": dönemi söyle (\"until X returns (~tarih)\" / \"for the next two weeks\")")
     if re.search(r"now and (for )?the rest of the season|\bExpect (an? (Top|player)|him outside)", last_text or ""):   # 6 Kas (Serhat): Şimdi = ROS ise tek ifade
         add("UYARI", "v10_same_twice", "\"now and for the rest of the season\" / \"Expect a … player\": aynıysa tek ifade (\"A Top 50 player.\", \"Outside the Top 160.\")")
     if (v.get("rv") or 0) >= 10:   # v10 (5 Kas)
