@@ -224,3 +224,4 @@ görüntülerden bakar.
 - **Maç altı notlar (K170):** kişi başı: isim, sahibi (yours turuncu), görüş işareti ("Top 80 → Top 50" / "= Top 80"), Claude'un cümlesi; görüşü değişenler üstte.
 - **25-26 satırı tek başına da görünür (K164);** haftalık dosyalarda olmayan boştaki oyuncunun sezonu maç günlüğünden.
 - **Quick catch-up boştakiler (K172, Serhat 6 Kas):** sadece o gece oynamış boştakiler; satırda o geceki maç (dk, sayı, rib, asist, 3, top çalma, blok), Claude'un o maça yazdığı not varsa o (maçlar bitince ~07:00); görüşün genel "neden şimdi"si burada yok.
+- **Akış zaman çizgisi (K173, Serhat 6 Kas):** gün başlıkları dahil tek kesintisiz çizgi; eski öğeler aynı çizginin içinde gizli, "Older (n)" düğmesi en sonda, açınca "Show less".

@@ -5217,6 +5217,13 @@ html body .gnt.gnt1{padding:8px 0;border-top:1px solid var(--line)} html body .g
 html body .gnt1 .gnn{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px} html body .gnt1 .gnn b{font:700 13.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
 html body .gnt1 .gnn small{font:600 11.5px Inter,sans-serif;color:var(--muted)} html body .gnt1 .gnn small.me{color:var(--acc)} html body .gnt1 .gnn .fmk{margin:0}
 html body .gnt1 p{margin:3px 0 0;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink);text-align:left}
+/* K173: older items hidden inside the same timeline; "Older" at the end */
+html body .pfeed1:not(.open) .fold{display:none !important}
+html body .pfeed1 .fmore{display:block;border:0;background:none;padding:6px 0 2px;margin:2px 0 0;color:var(--acc);font:700 13px Inter,sans-serif;cursor:pointer}
+/* K173: the line runs through the day headings too — one unbroken timeline */
+html body .pfeed1 .fdg{margin-left:6px;border-left:2px solid var(--line);padding:0 0 0 16px} html body .pfeed1 .fdg .ftl{margin-left:0;border-left:0;padding-left:0}
+html body .pfeed1 .fdg .fday{margin:0;padding:12px 0 6px} html body .pfeed1 .fdg:first-child .fday{padding-top:4px}
+html body .pfeed1 .fdg:not(.fold) + .fdg.fold,html body .pfeed1:not(.open) .fdg:has(+ .fdg.fold),html body .pfeed1:not(.open) .fdg:last-of-type{padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -6574,9 +6581,12 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
   if (!items.length && !box) return '';
   const td = new Date().toISOString().slice(0, 10), yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   const dl = d => d === td ? 'Today' : d === yd ? 'Yesterday' : fd(d);
-  const group = xs => { let out = '', cur = null; xs.forEach(i => { if (i.day !== cur) { if (cur !== null) out += '</div>'; cur = i.day; out += `<div class="fday">${esc(dl(i.day))}</div><div class="ftl">`; } out += i.h; }); return out + (cur !== null ? '</div>' : ''); };
+  // K173 (Serhat 6 Kas): one unbroken timeline — the older items are in it too (hidden), the "Older" button at the very end opens them in place
   const N = matchMedia('(min-width:900px)').matches ? 2 : 1;
-  return `<div class="pcl">Claude &amp; news</div>${box}<div class="pfeed pfeed1">${group(items.slice(0, N))}${items.length > N ? `<details class="pnmore"><summary>Older (${items.length - N}) ▾</summary>${group(items.slice(N))}</details>` : ''}</div>`; }
+  const days = []; items.forEach((it, k) => { let d = days[days.length - 1]; if (!d || d.day !== it.day) days.push(d = {day: it.day, xs: []}); d.xs.push({h: it.h, old: k >= N}); });
+  const tl = days.map(d => `<div class="fdg${d.xs.every(x => x.old) ? ' fold' : ''}"><div class="fday">${esc(dl(d.day))}</div><div class="ftl">${d.xs.map(x => x.old ? x.h.replace('<div class="fev ', '<div class="fold fev ') : x.h).join('')}</div></div>`).join('');
+  const nOld = Math.max(0, items.length - N);
+  return `<div class="pcl">Claude &amp; news</div>${box}<div class="pfeed pfeed1">${tl}${nOld ? `<button class="fmore" data-fmore="${nOld}">Older (${nOld}) ▾</button>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
@@ -6631,6 +6641,7 @@ function closeTeamNews(){ const el = $('#tnews'); if (!el || !el.classList.conta
   if (TNPOP) TNPOP = false; else if ((history.state || {}).tn) { SKIPPOP = true; history.back(); } }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnews]'); if (!b) return; e.stopPropagation(); e.preventDefault(); openTeamNews(b.dataset.tnews); }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamNews(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fmore]'); if (!b) return; e.stopPropagation(); const f = b.closest('.pfeed1'), on = f.classList.toggle('open'); b.textContent = on ? 'Show less ▴' : `Older (${b.dataset.fmore}) ▾`; }, true);   // K173
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details[data-qc]')) st.set('qc', d.open ? '1' : '0'); }, true);   // K135: Quick catch-up remembers open / closed
 function newsBlock(name){
   const last = nm(pshort(name).replace(/^[A-Z]\. /, '')), ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
