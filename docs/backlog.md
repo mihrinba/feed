@@ -52,6 +52,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K177 | P2 | **Bilinen sınır, haberler 60 dk'dan sık güncellenmez** (Serhat 6 Kas): Actions dakikası için hat, haberler son 60 dk içinde çekildiyse haber adımını atlıyor (`NEWS_MIN_AGE_MIN=60`, `hat.yml`; `collectors/news.py` `fresh()`). Sonuç: yorum push'uyla ya da veri isteğiyle gelen ekstra hat çalışmasında yeni haber gelmez; sitede bir saat önceki başlıklar görünebilir. Elle çalıştırılan hat (workflow_dispatch) her zaman çeker. **Geri al:** dakika sınırı kalkınca (ücretli plan / Cloudflare vb.) ya da aylık kullanım rahatça ~1.500 dk altına inince `hat.yml`'de `NEWS_MIN_AGE_MIN` 0 yapılır (ya da env satırı silinir). Aynı gün: dev sitesi yorum push'larından sonra yeniden kurulmuyor (`hat.yml` dev adımı `if: github.event_name != 'push'`); o da birlikte geri alınabilir. | bilinen sınır | Actions kotası | main |
 |---|---|---|---|---|---|
 | K2 | P2 | iPad dikey oyuncu kartı: sezon ortalaması ve maç günlüğü tabloları kartın %70'inde bitiyor, sağ boş (FGM/FGA sütunları gizli kalıyordu). Kural R33 eklendi. | dev'de | — | — |
 | K3 | P2 | iPad dikey Players: alt satır iki kez yazılıyor ("SAS · Wonderkid C · SAS · Wonderkid"). Kural R34 eklendi. | dev'de | — | — |

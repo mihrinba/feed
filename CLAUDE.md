@@ -36,6 +36,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 - Testler (`pytest`, `qa/run.py`) yerelde koşar; GitHub'da `tests.yml` / `qa.yml` sadece elle (workflow_dispatch) ya da PR'da.
 - `hat.yml` sadece zamanlanmış saatlerde, elle, ya da `data/run_request.txt` push'unda çalışır. Kadro / kod push'u hattı çalıştırmaz;
   sitede hemen görünmesi gerekiyorsa aynı commit'te `data/run_request.txt`'e zaman yazılır.
+- **Kod / kural / tavsiye düzeltmeleri `run_request` yazmaz** (Serhat 6 Kas: 15 dk'da 5 düzeltme = 5 hat). Düzeltme bir sonraki zamanlanmış çalışmada devreye girer; hemen görünmesi şartsa iş grubu bitince tek push'ta bir kez yazılır. Yorumlar: `docs/claude_yorum.md` (oturum başına tek push).
 - Her iş akışında `timeout-minutes` var; yeni iş akışı eklenirse o da konur.
 - Ekran testi: her değişiklikte `--scope` ile sadece dokunulan ekranlar (tüm cihaz × tema); tam koşu gün sonunda ve "proda aktar"dan önce.
 
