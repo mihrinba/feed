@@ -155,7 +155,7 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         if ab and all(r is not None and r <= end for r in rets):
             return "ALMA", (f"dakikaları {', '.join(ab[:3])} yokluğundan geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; "
                             "haftalık lineup'ta ancak gelecek hafta oynatabiliriz.")
-    if "role" in kinds0 and not kinds0 & {"rolechange", "expert", "established", "fill"}:
+    if "role" in kinds0 and fa["rows"] and not kinds0 & {"rolechange", "expert", "established", "fill"}:   # K19: 0 maçlık dönen oyuncuda "son maçlar" yok
         # dakika artışı son birkaç maça yayılmış: o maçlarda kim eksikti, gelecek haftadan önce dönüyorlar mı?
         recent = fa["rows"][-3:]
         cnt = {}
@@ -171,7 +171,7 @@ def verdict(ctx, fa, worst, evs, why, context, report_weekday):
         known = [(n, ctx.today if n not in inj_names else _ret(ctx, n)) for n in ab]
         known = [(n, r) for n, r in known if r is not None]
         # eksik sahadayken de dakikası yüksekse artış ondan değil (28 Eki: Eason, Smart oynarken de 27 dk aldı → yanlışlıkla ALMA)
-        hi = sum(r["min"] for r in recent) / len(recent)
+        hi = sum(r["min"] for r in recent) / len(recent) if recent else 0   # K19: 0 maçlık dönen oyuncu
         known = [(n, r) for n, r in known if _explains(ctx, fa, n, hi)]
         ab = [n for n, _ in known]
         if known and all(r <= end for _, r in known):
