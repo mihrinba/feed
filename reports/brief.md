@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-05_
   - Gerekçe: Jared McCain yerine alırsak kazandırdığı: FG%, blok, daha az top kaybı; kaybettirdiği: üçlük, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Jalen Slawson: son 4 maç: 21dk 5.2p 4.5r 1.0s 1.0b FG %31 · gelecek hafta 4 maç | Jared McCain: son 3 maç: 27dk 8.7p 4.7r FG %31
 - **AL: Kenrich Williams (OKC) al, Andrew Wiggins bırak** — teklif $3
-  - Neden dikkat çekti: dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden dikkat çekti: dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: blok, top çalma. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Kenrich Williams: son 3 maç: 27dk 12.0p 4.7r 2.7 3PM FG %57 · gelecek hafta 4 maç | Andrew Wiggins: son 4 maç: 24dk 6.0p 3.0r 1.2 3PM FG %33
 - Bırakma sırası (en zayıftan): Jared McCain, Andrew Wiggins, Bilal Coulibaly
@@ -25,13 +25,14 @@ _Son maç günü: 2026-11-05_
 - Board'dan çıkanlar: Jay Huff, Jonthan Kuminga
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Nic Claxton** (CHI, UC — lineup haftasının rakibi) Out: Head coach Tiago Splittler said Friday that Claxton (hamstring) is expected to make his season debut Sunday against the 76ers, per Joel Lorenzi of The Athletic. → dakika açılabilir: Patrick Williams, Isaac Okoro, Leonard Miller
 - 🆕 **Moussa Diabate** (CHA, Emekli) Out: Diabate (quadriceps) has been ruled out for Friday's game against Boston, according to the Hornets' official injury report. → dakika açılabilir: Royce O'Neale, Ryan Kalkbrenner, Tidjane Salaun
 - 🆕 **Dennis Schroder** (CHA, FA) Out: Schroder (thigh) is out for Friday's game versus Boston. → dakika açılabilir: Sion James, Royce O'Neale, Tidjane Salaun
 - Sakatlık listesinden çıkanlar (sahipli): Payton Pritchard, Jayson Tatum, Trey Murphy III
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 12); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: blok, top çalma. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 27dk 12.0p 4.7r 2.7 3PM FG %57 · gelecek hafta 4 maç
 - **Jalen Slawson (IND) → AL (hamlede)** (kısa vade)
@@ -74,7 +75,7 @@ _Son maç günü: 2026-11-05_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, 3PM, FT%, TO · geride REB, AST, STL, BLK, FG% · oynanan maç 21–20 · kalan maç 16–15
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Lauri Markkanen 4, Karl-Anthony Towns 4, Kel'el Ware 4, Bilal Coulibaly 4, Norman Powell 3, Austin Reaves 3, Tyler Herro 4, Grayson Allen 3, Obi Toppin 4, Jaxson Hayes 4 · yedek: Jared McCain 4, Andrew Wiggins 3
+- H4 önerilen ilk 10: Tyler Herro 4, Norman Powell 3, Bilal Coulibaly 4, Karl-Anthony Towns 4, Obi Toppin 4, Lauri Markkanen 4, Austin Reaves 3, Grayson Allen 3, Kel'el Ware 4, Jaxson Hayes 4 · yedek: Jared McCain 4, Andrew Wiggins 3
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, FT%, TO · geride — · punt: AST (5%)
 - En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -20%, STL -4%, BLK +7%, 3PM -6%, TO +3%)
 
