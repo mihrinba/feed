@@ -19,6 +19,8 @@ concurrency: hat
 jobs:
   hat:
     runs-on: ubuntu-latest
+    env:
+      CF_ON: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}   # Cloudflare'e yayın sadece secret eklenince
     timeout-minutes: 10      # takılan bir iş kotayı yemesin
     steps:
       - uses: actions/checkout@v4
@@ -101,6 +103,15 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
           git push -q
+      - name: Siteyi yayınla → Cloudflare Pages (secret varsa; https://<proje>.pages.dev, giriş Cloudflare Access ile)
+        if: env.CF_ON == 'true' && hashFiles('.prod-paused') == ''
+        timeout-minutes: 4
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          preCommands: npx wrangler pages project create ${{ vars.PAGES_PROJECT || 'mihrinba' }} --production-branch=main || true
+          command: pages deploy site/out --project-name=${{ vars.PAGES_PROJECT || 'mihrinba' }} --branch=main --commit-dirty=true
       - name: Dev sitesini güncel veriyle yeniden kur
         continue-on-error: true
         env:

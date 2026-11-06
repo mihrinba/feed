@@ -562,7 +562,8 @@ def main():
     if dev:                                                             # test sitesi: açık zeminli DEV simgesi, ana ekranda ayrı uygulama
         for f in os.listdir(os.path.join(HERE, "static-dev")):
             shutil.copy(os.path.join(HERE, "static-dev", f), out)
-    json.dump({"name": data["league"] + (" DEV" if dev else ""), "short_name": "Mihri DEV" if dev else data["league"], "start_url": "/mihrinba-dev/" if dev else "/", "scope": "/mihrinba-dev/" if dev else "/", "display": "standalone",
+    json.dump({"name": data["league"] + (" DEV" if dev else ""), "short_name": "Mihri DEV" if dev else data["league"], "start_url": "./", "scope": "./",   # göreli: GitHub Pages (/mihrinba-dev/) ve Cloudflare Pages (kök) aynı dosyayla çalışır
+               "display": "standalone",
                "id": "./?app=" + ("mihrinba-dev" if dev else "mihrinba"),   # sabit uygulama kimliği: eski kurulumların kalıntısıyla karışmasın
                "background_color": "#0f1b33", "theme_color": "#15803d" if dev else "#0f1b33",
                "icons": [{"src": f"icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]},
