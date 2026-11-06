@@ -169,7 +169,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_late_trend": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -307,6 +307,23 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         if rs and tr in TR.ORDER and (cx or {}).get("gp", 0) >= 7 and v.get("role") == "own" \
                 and TR.ORDER.index(tr) - TR.ORDER.index(TR.band(rs)) >= 2:
             add("UYARI", "v10_suppress", f"7+ maç gerçek rolde #{rs} ({TR.band(rs)}) ama Şimdi {tr}: sürdürülemez sayıyı adıyla söyle (v10-1)")
+    if (v.get("rv") or 0) >= 10 and cx:   # 6 Kas (podcast karşılaştırması)
+        # kural 10 (OD10): 14 gün içinde dönen, aynı mevkide rotasyon oyuncusu (18+ dk) yorumda adıyla geçer
+        mypos = set((cx.get("pos") or "").replace("-", "")) or None
+        for x in (((cx.get("team_ctx") or {}).get("returns_14d")) or []):
+            nm, pos_, mp = x[0], (x[3] if len(x) > 3 else "") or "", (x[4] if len(x) > 4 else None) or 0
+            if mp < 18 or (mypos and pos_ and not (set(pos_) & mypos)):
+                continue
+            q = nm.split(); l2 = q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
+            if not re.search(r"\b" + re.escape(l2) + r"\b", (last_text or "") + " " + (v.get("window") or "") + " " + (v.get("changes") or "")):
+                add("UYARI", "v10_returning_mate", f"{nm} ({pos_}, {mp} dk) {x[2]} dönüyor; yorumda ya da dönemde yok (kural 10)")
+        # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
+        late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
+        if late and re.search(r"career", last_text or "", re.I) and re.search(r"(come|bounce|climb|return|revert|regress)s? back|should (rise|return)|back (up|toward)", last_text or "", re.I):
+            fg = late.get("fg") or [None, None]
+            tp = late.get("tp") or [None, None]
+            if (fg[0] and fg[1] and fg[0] - fg[1] >= .03) or (tp[0] and tp[1] and tp[0] - tp[1] >= .04):
+                add("UYARI", "v10_late_trend", f"geçen sezonun son 3 ayı düşük (FG {fg}, 3P {tp}); dönüş hedefi kariyer değil o seviye (kural 11)")
     ra = ((cx or {}).get("rank") or {}).get("adjusted")
     if ra and tr in O and tg not in ("Stash", "Fade") and abs(O.index(tr) - bd(ra)) >= 2:
         add("UYARI", "tier_vs_adjusted", f"kademe {tr} ama düzeltilmiş sıra #{ra} ({O[bd(ra)]}); nedenini yorumda söyle ya da kademeyi düzelt")

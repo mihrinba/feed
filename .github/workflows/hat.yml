@@ -48,6 +48,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python collectors/player_history.py
+      - name: Takım dosyası + takvim kalıbı (OD4 / OD5; yapay zekâ yok)
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python collectors/team_context.py
       - name: Haftalık projeksiyon (F32; ağırlıklar Claude'un görüş kaydından, hesap yapay zekâsız)
         continue-on-error: true
         timeout-minutes: 2

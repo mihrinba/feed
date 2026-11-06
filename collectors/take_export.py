@@ -67,7 +67,9 @@ def view_at(st, at):
     vs = sorted([st] + list(st.get("history") or []), key=lambda v: v.get("at", ""))
     ok = [v for v in vs if v.get("at", "") <= lim]
     v = ok[-1] if ok else None
-    return {k: v.get(k) for k in ("tag", "tier", "window", "rank_now", "changes", "rv", "upside", "at") if v and v.get(k) is not None} if v else None
+    # 6 Kas: arşivde ROS / rol / upside ihtimali / dönem sonu da tutulur (görüş geçmişi ve karne ROS'u da ölçebilsin)
+    return {k: v.get(k) for k in ("tag", "tier", "role", "window", "window_end", "ros", "upside", "upside_p", "rank_now", "changes", "rv", "at")
+            if v and v.get(k) is not None} if v else None
 
 
 def rules_info():
