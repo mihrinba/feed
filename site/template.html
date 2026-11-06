@@ -6275,13 +6275,14 @@ function gamesView(me){
       const short = !!t.window && now <= 120 && !(wEnd && wEnd < wk), opp1 = om.length && jump >= 6, upOk = up <= 120 && /^(mid|high)$/.test(t.upside_p || '');
       const best = brief ? ros : Math.min(now, ros);
       const score = best <= 120 ? best : upOk ? 120 + up / 2 : short ? 150 : opp1 && !brief ? 170 - Math.min(jump, 15) : 999;
-      return {n, t, now, ros, up, l, a, jump, om, short, opp1, upOk, score}; }).filter(c => c.score < 999).sort((a, b) => a.score - b.score).slice(0, 4);
+      return {n, t, now, ros, up, l, a, jump, om, short, opp1, upOk, score}; }).filter(c => c.score < 999 && c.l && (c.l.min || 0) > 0).sort((a, b) => a.score - b.score).slice(0, 4);   // K172 (Serhat 6 Kas): only free agents who played tonight
     const faH = cand.map(c => { const ro = RO(c.n), bits = [];
       const what = c.short ? `short term: ${c.t.window}` : Math.min(c.now, c.ros) <= 120 ? (c.now <= c.ros ? `Top ${c.now} now` : `Top ${c.ros} rest of season`) : c.upOk ? `upside Top ${c.up} (${c.t.upside_p})` : `role: ${c.om.join(', ')} out`;
       if (c.om.length && !c.short) bits.push(`${c.om.join(', ')} out`);
-      if (c.l) bits.push(`tonight ${c.l.pts} pts · ${Math.round(c.l.min)} min${c.a != null ? ` (avg ${Math.round(c.a)})` : ''}`);
+      if (c.l) bits.push(`tonight ${Math.round(c.l.min)} min${c.a != null ? ` (avg ${Math.round(c.a)})` : ''} · ${c.l.pts} pts · ${c.l.reb} reb · ${c.l.ast} ast${c.l.tpm ? ` · ${c.l.tpm} 3s` : ''}${c.l.stl ? ` · ${c.l.stl} stl` : ''}${c.l.blk ? ` · ${c.l.blk} blk` : ''}`);
       if (ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ' ↑' + ro[1].toFixed(1) : ''}`);
-      const s1 = (c.t.now_why || '').trim();   // v10: Claude's one-line "why now" from the view (not the last game note)
+      // K172: Claude's note on tonight's game when it is written (after the games, ~07:00); until then no sentence (the view's "why now" is not about tonight)
+      const gt = ((D.advice || {})[c.n] || []).filter(x => x.kind === 'game' && x.date === gDay).sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0], s1 = gt ? gt.text : '';
       return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
     const played = Object.values(T.players || {}).some(l => (l.min || 0) > 0);   // K165 (Serhat 5 Kas): a day not played yet has no free-agent section
     const sec = [['Injuries tonight', injH || '<div class="hle">Nothing serious in tonight\'s news.</div>'], ...(played ? [['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']] : [])];
