@@ -27,7 +27,7 @@ def compute(ctx):
     old = f" (board {age} gün önce)" if age is not None and age > 3 else ""
     board = NameIndex({b["name"]: b for b in dan.get("board", []) if not b.get("struck")})
     green = set((dan.get("calendar", {}).get(str(ctx.cur_week + 1)) or {}).get("green", []))
-    for k, p in ctx.players.items():
+    for pk, p in ctx.players.items():   # K18 (6 Kas): döngü değişkeni eskiden k'ydı ve decay ağırlığını (k) eziyordu → TypeError, sinyal hiç çalışmadı
         evs = []
         b = board.get(p["name"])
         if b:
@@ -41,5 +41,5 @@ def compute(ctx):
         if p["team"] in green and p["owner"] == "FA":
             evs.append(Evidence("expert", 0.4, "Dan'in takviminde gelecek hafta yeşil takım"))
         if evs:
-            out[k] = evs
+            out[pk] = evs
     return out

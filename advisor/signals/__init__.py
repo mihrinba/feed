@@ -2,7 +2,10 @@
 fonksiyonu olan bir modül yaz ve aşağıdaki listeye ekle. Karar motoru tüm sinyallerin skorlarını toplar."""
 from . import form, role, opportunity, injury, schedule, market, expert, night
 
-REGISTRY = [form, role, opportunity, injury, schedule, market, expert, night]
+# 6 Kas (Serhat 5 Kas: "BBM ve Dan hep kontrol için; input olamaz"): Dan'in board'u karar puanına girmez; 2 Kas'tan beri zaten
+# çöküyordu (K18). Tekrar girdi olsun denirse EXPERT_INPUT = True.
+EXPERT_INPUT = False
+REGISTRY = [form, role, opportunity, injury, schedule, market] + ([expert] if EXPERT_INPUT else []) + [night]
 
 
 def run_all(ctx):

@@ -12,6 +12,32 @@ def tr_date(d):
     return f"{d.day} {AY[d.month]} {GUN[d.weekday()]}"
 
 
+def adds_left(team, day):
+    """K24 (6 Kas): bu haftanın (Pzt–Paz; Yahoo: ekleme yapıldığı haftaya sayılır) kullanılan / kalan ekleme hakkı ve kalan FAAB,
+    transactions.json → moves'tan (Yahoo API olmadan; dosyaya işlenmemiş hamleler sayılmaz)."""
+    import json, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lib"))
+    from seasons import LEAGUE
+    try:
+        st = json.load(open(os.path.join(LEAGUE, "settings.json"), encoding="utf-8"))
+        mv = json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") or []
+    except (OSError, ValueError):
+        return None
+    w1 = dt.date.fromisoformat(st["week1_end"])
+    if day <= w1:
+        wk, a, b = 1, None, w1
+    else:
+        wk = 2 + (day - w1 - dt.timedelta(days=1)).days // 7
+        a = w1 + dt.timedelta(days=1 + 7 * (wk - 2)); b = a + dt.timedelta(days=6)
+    adds = [m for m in mv if m.get("team") == team and m.get("type") == "add"]
+    used = sum(1 for m in adds if (a is None or m["date"] >= a.isoformat()) and m["date"] <= b.isoformat())
+    lim, faab = st.get("adds_per_week"), st.get("faab_total")
+    upd = max((m.get("date", "") for m in mv), default="")
+    return {"week": wk, "start": a.isoformat() if a else None, "end": b.isoformat(), "used": used, "limit": lim,
+            "left": (lim - used) if lim is not None else None, "faab_left": (faab - sum(m.get("faab") or 0 for m in adds)) if faab is not None else None,
+            "faab_unknown": sum(1 for m in adds if m.get("faab") is None), "moves_through": upd}
+
+
 def who(p):
     return f"{p['name']} ({p['team'] or '?'})"
 
@@ -20,6 +46,12 @@ def brief_md(ctx, D, now):
     report_day = (now + dt.timedelta(hours=2)).date()
     me = ctx.cfg["my_team"]
     L = [f"# Sabah raporu — {tr_date(report_day)}", f"_Son maç günü: {ctx.last_game_date or '-'}_", ""]
+    ad = adds_left(me, report_day)
+    if ad:
+        D["adds"] = ad
+        L += [f"**Ekleme hakkı:** H{ad['week']} ({ad['start'] or '…'} – {ad['end']}): {ad['used']}/{ad['limit']} kullanıldı, **{ad['left']} kaldı**"
+              + (f" · FAAB kalan ${ad['faab_left']}" + (f" (en çok; {ad['faab_unknown']} alımın tutarı bilinmiyor)" if ad['faab_unknown'] else "") if ad['faab_left'] is not None else "")
+              + f" · hamle kaydı {ad['moves_through']} tarihine kadar (sonrası dosyada yoksa sayılmadı)", ""]
 
     # 1) Karar
     mv, worst = D["moves"], D["worst"]
@@ -60,7 +92,7 @@ def brief_md(ctx, D, now):
 
     # 2) Dan'in burger board'u — sadece boştakiler ve yeniler ayrıntılı
     dan = ctx.dan or {}
-    L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')}")
+    L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')} (sadece kontrol: karar puanına girmez)")
     try:
         from signals.expert import board_age
         _age = board_age(dan, dt.date.today())
@@ -213,7 +245,7 @@ def to_json(D):
                    "drop_reasons": m["drop_reasons"], "drop_form": m["drop_form"]} for m in D["moves"]],
         "alerts": [{"player": pj(a["p"]), "texts": a["texts"]} for a in D["alerts"]],
         "watch": [{"player": pj(w["p"]), "why": w["why"], "trigger": w["trigger"], "schedule": w["sched"]} for w in D["watch"]],
-        "matchup": D["matchup"], "next": D["next"], "checks": D.get("checks", []),
+        "matchup": D["matchup"], "next": D["next"], "checks": D.get("checks", []), "adds": D.get("adds"),
         "lineup": {"start": [p["name"] for p in D["lineup"]["start"]], "bench": [p["name"] for p in D["lineup"]["bench"]]} if D["lineup"] else None,
         "my_roster": [{"name": p["name"], "keep": p["keep"]} for p in D["mine"]],
         "top_candidates": [{"name": p["name"], "team": p["team"], "pickup": p["pickup"]} for p in D["cands"][:10]],
