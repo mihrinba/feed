@@ -398,6 +398,10 @@ Her girdiye `"rv"` (kural sürümü) koy; `player_notes.json`'ı da güncelle; t
 **Push'tan önce kontrol:** `python3 collectors/check_takes.py` — HATA varsa ilgili yorumu düzelt ve tekrar çalıştır; UYARI'lara bak
 (veride olmayan sayı → düzelt ya da çıkar). Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"),
 push (site ~2 dk içinde güncellenir).
+**Actions dakikası (Serhat 6 Kas; ayda 2.000 dk sınırı, Kasım başında aşılmak üzereydi):** her `run_request` push'u bütün hattı çalıştırır.
+- Bir oturumda **bütün** oyuncuları yaz, kontrol et, **tek push**; `run_request.txt`'e sadece o son push'ta zaman yaz. Ara kayıt gerekiyorsa `run_request`'siz push et (hattı başlatmaz).
+- Oturumdan önce "yorum için veri isteği" sadece veri gerçekten eskiyse: son hat çalışması 3 saatten yeniyse (`gh run list -L1`) ve o zamandan beri maç bitmediyse isteme. Hat günde 6 kez kendi çalışır (`docs/hat.md`).
+- Hat haberleri 60 dk'dan sık çekmez (K177): ekstra çalışmada haber başlıkları bir saat öncesinden olabilir.
 
 ## Dış kaynaklar (Dan, BBM, Yahoo): sadece karşılaştırma (Serhat 3 Kas; 5 Kas: hepsi için)
 Dan'in podcast görüşleri, BBM yorumları ve Yahoo tavsiyeleri bizim görüşlerimize ve tavsiyeye **girdi değildir**; sadece karşılaştırma içindir. Serhat ara sıra bir bölümün
