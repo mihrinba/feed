@@ -73,7 +73,7 @@ _Son maç günü: 2026-11-05_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, 3PM, FT%, TO · geride REB, AST, STL, BLK, FG% · oynanan maç 21–20 · kalan maç 16–15
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Kel'el Ware 4, Lauri Markkanen 4, Karl-Anthony Towns 4, Tyler Herro 4, Obi Toppin 4, Austin Reaves 3, Bilal Coulibaly 4, Grayson Allen 3, Norman Powell 3, Jaxson Hayes 4 · yedek: Andrew Wiggins 3, Jared McCain 4
+- H4 önerilen ilk 10: Jaxson Hayes 4, Norman Powell 3, Kel'el Ware 4, Karl-Anthony Towns 4, Bilal Coulibaly 4, Obi Toppin 4, Tyler Herro 4, Austin Reaves 3, Lauri Markkanen 4, Grayson Allen 3 · yedek: Jared McCain 4, Andrew Wiggins 3
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, FT%, TO · geride — · punt: AST (5%)
 - En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -20%, STL -4%, BLK +7%, 3PM -6%, TO +3%)
 
