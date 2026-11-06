@@ -253,6 +253,8 @@ PROBE = r"""
       if (prev && t < prev[1] - 1) add('R53', `${q} ${prev[0]} bölümünün üstünde (sıra: ${ord.join(' → ')})`); prev = [q, t]; }); } }
   // R54 (Serhat 5 Kas): sayfada "false" / "undefined" / "NaN" / "null" yazısı görünmez (Ownership'te "false" çıktı)
   { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
+  // R56 (Serhat 6 Kas): kart penceresi kaydırma çubuğuna yer ayırmaz / çubuk çizmez (masaüstünde başlık bandının yanında beyaz şerit kaldı; QA tarayıcısı çubukları gizlediği için görüntüden yakalanmaz)
+  { const bx = document.querySelector('.sheet.pcs .box'); if (bx && vis(bx)) { const cs = getComputedStyle(bx); if (cs.scrollbarGutter.includes('stable') || cs.scrollbarWidth !== 'none') add('R56', `kart penceresi kaydırma çubuğu ayırıyor (gutter ${cs.scrollbarGutter}, width ${cs.scrollbarWidth})`); } }
   // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
   if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
   // ölçüler (ekranlar arası karşılaştırma için)

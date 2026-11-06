@@ -5091,8 +5091,8 @@ html body .hle{font:500 13px Inter,sans-serif;color:var(--muted);padding:4px 0}
 /* K136 (Serhat 5 Kas): no green dot (it did not say which day it marked on frameless chips) — the word itself is green: "live" on the week chip, "today" on the day chip */
 html body #out .wchips .wch.lv::before,html body #nav .wchips .wch.lv::before,html body #out .gstrip .gsd.td::before,html body #nav .gstrip .gsd.td::before,html body #out .gwk .gwd.td::before,html body #nav .gwk .gwd.td::before{content:none !important;display:none !important}
 html body #out .wchips .wch.lv small,html body #nav .wchips .wch.lv small,html body #out .gstrip .gsd.td em,html body #nav .gstrip .gsd.td em,html body #out .gwk .gwd.td small,html body #nav .gwk .gwd.td small,html body #out .wchips .wch.lv.on small,html body #nav .wchips .wch.lv.on small,html body #out .gstrip .gsd.td.on em,html body #nav .gstrip .gsd.td.on em,html body #out .gwk .gwd.td.on small,html body #nav .gwk .gwd.td.on small{color:var(--live) !important;font-weight:800 !important}
-/* K137: the card window keeps room for its scrollbar, so the content width (and the middle line) never changes as the content grows */
-html body .sheet.pcs .box{scrollbar-gutter:stable}
+/* K137 → K176 (Serhat 6 Kas): the card window draws no scrollbar (wheel / touch still scroll), so the content width never changes and the coloured header reaches the right edge (a kept scrollbar room left a white strip beside it on desktop) */
+html body .sheet.pcs .box{scrollbar-gutter:auto;scrollbar-width:none} html body .sheet.pcs .box::-webkit-scrollbar{display:none;width:0}
 /* K138: Claude & news, option A — titled cards, Claude in a purple bubble */
 html body .pfeed.pfeedA{display:flex;flex-direction:column;gap:10px}
 html body .pfa{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
