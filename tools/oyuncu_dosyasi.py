@@ -41,7 +41,7 @@ def num(x):
     if x is None:
         return "–"
     if isinstance(x, float):
-        return pct(x) if 0 < x < 1 and x not in (0.5,) and False else (f"{x:.3f}".lstrip("0") if 0 < abs(x) < 1 else f"{x:g}")
+        return pct(x) if 0 < x < 1 and x not in (0.5,) and False else (f"{x:.3f}".rstrip("0").lstrip("0") if 0 < abs(x) < 1 else f"{x:g}")
     if isinstance(x, list):
         return " / ".join(num(v) for v in x)
     if isinstance(x, dict):
@@ -241,8 +241,8 @@ main{max-width:980px;margin:0 auto;padding:12px}h1{font-size:20px;margin:8px 0}h
 .tk{background:#fff;border-left:4px solid #bbb;padding:6px 10px;margin:6px 0;border-radius:4px}.tk.new{border-color:#2e7d32}.tk.old{border-color:#b0864a;opacity:.85}
 .lint{font-size:12px;background:#fff6e0;padding:6px;border-radius:4px}
 details{background:#fff;border:1px solid #e3e1dc;border-radius:6px;margin:6px 0}summary{cursor:pointer;padding:7px 10px;font-weight:600}
-.src{float:right;font-weight:400;font-size:11px;color:#999}.n{font-weight:400;color:#999;font-size:12px}.b{padding:0 10px 10px}
-.tw{overflow-x:auto}table{border-collapse:collapse;font-size:12px;margin:4px 0}td,th{padding:3px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.src{display:block;font-weight:400;font-size:11px;color:#999}.n{font-weight:400;color:#999;font-size:12px}.b{padding:0 10px 10px}
+.tw{overflow-x:auto;max-width:100%}.tw table{width:max-content;max-width:none}td{max-width:420px}table{border-collapse:collapse;font-size:12px;margin:4px 0}td,th{padding:3px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 th{color:#777;font-weight:500}table.wide td:last-child{min-width:320px}.s{font-weight:600;margin:10px 0 2px;font-size:12px;color:#555}.e{color:#aaa}.nw{font-size:12px;margin:2px 0}"""
 
 
