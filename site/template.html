@@ -5224,6 +5224,8 @@ html body .pfeed1 .fmore{display:block;border:0;background:none;padding:6px 0 2p
 html body .pfeed1 .fdg{margin-left:6px;border-left:2px solid var(--line);padding:0 0 0 16px} html body .pfeed1 .fdg .ftl{margin-left:0;border-left:0;padding-left:0}
 html body .pfeed1 .fdg .fday{margin:0;padding:12px 0 6px} html body .pfeed1 .fdg:first-child .fday{padding-top:4px}
 html body .pfeed1 .fdg:not(.fold) + .fdg.fold,html body .pfeed1:not(.open) .fdg:has(+ .fdg.fold),html body .pfeed1:not(.open) .fdg:last-of-type{padding-bottom:2px}
+/* K175: the take's own date and time on its first line */
+html body .fcl .fch{display:flex;align-items:center;gap:8px;margin-bottom:3px} html body .fcl .fch .fmk{margin:0} html body .fcl .fch span{font:600 11px Inter,sans-serif;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -6519,7 +6521,7 @@ const V9T = t => (t || '').replace('Top ', 'T');
 const V9C = t => ({'Top 10': 'tr-10', 'Top 25': 'tr-25', 'Top 50': 'tr-50', 'Top 80': 'tr-75', 'Top 120': 'tr-100'})[t] || '';
 const TAGB9 = (t, full) => { const out = t.role === 'out', now = out ? 'OUT' : V9T(t.tier), ros = t.ros && (out || t.ros !== t.tier) ? t.ros : '';
   const P = {low: 'low', mid: 'mid', high: 'high'}, up = t.upside ? `<b class="tup">↑${esc(t.upside.replace('Top ', ''))}${full && t.upside_p ? ' ' + P[t.upside_p] : ''}</b>` : '';
-  const win = full && t.window ? `<small>${esc(t.window.replace(/^out until /, ''))}</small>` : '';
+  const win = full && t.window && !/^(160\+|Below)/.test(t.tier || '') ? `<small>${esc(t.window.replace(/^out until /, ''))}</small>` : '';   // K174 (Serhat 6 Kas): at 160+ the period means nothing
   const ttl = `Claude's view: now ${out ? 'out' : t.tier}${t.window ? ' (' + t.window + ')' : ''}${t.ros ? ' · rest of season ' + t.ros : ''}${t.upside ? ' · upside ' + t.upside + ' (' + (t.upside_p || '?') + (t.upside_if ? ': ' + t.upside_if : '') + ')' : ''}`;
   const lo = !out && !V9C(t.tier) && !V9C(t.ros) ? ' tg-low' : '';
   return `<i class="tgb tg-v9${lo}" title="${esc(ttl)}">${full ? '<span class="v9l">NOW</span>' : ''}${out ? `<small class="tr">${now}</small>` : `<small class="tr ${V9C(t.tier)}">${esc(now)}</small>`}${win}${ros ? `<span class="v9a">→</span>${full ? '<span class="v9l">ROS</span>' : ''}<small class="tr ${V9C(ros)}">${esc(V9T(ros))}</small>` : ''}${up}</i>`; };
@@ -6547,14 +6549,15 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
   const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
   const TS = t => !t ? '' : t === 'Out' ? 'Out' : t;
   const mark = x => !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(TS(x.pv))} → ${esc(TS(x.vt))}</i>` : `<i class="fmk eq">= ${esc(TS(x.vt))}</i>`;
-  const say = x => `<div class="fcl">${mark(x)}<p>${esc(x.text)}</p></div>`;
+  const HM = at => at ? new Date(at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : '';   // K175 (Serhat 6 Kas): every take shows its time
+  const say = x => `<div class="fcl"><div class="fch">${mark(x)}<span>Claude · ${esc(fd(x.at.slice(0, 10)))} ${esc(HM(x.at))}</span></div><p>${esc(x.text)}</p></div>`;
   // the view box
   const last = [...tk].sort(byAt)[0];
   const box = !T ? '' : (() => { const out = T.role === 'out', ch = last && last.pv && last.vt && last.pv !== last.vt && (Date.now() - Date.parse(last.at)) < 7 * 864e5 ? last : null;
     const back = out && (T.return || (D.injRet || {})[name]) ? 'back ~' + fd(T.return || (D.injRet || {})[name]) : '';
     const cell = (k, v, sub, lo) => v ? `<div><small>${k}</small><b class="${lo ? 'lo' : TN(v) <= 120 || v === 'Out' ? '' : 'lo'}${v === 'Out' ? ' out' : ''}">${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>` : '';
-    return `<div class="fvb"><div class="fvh"><b>Claude's view</b>${ch ? `<i class="fvc ${TN(ch.vt) < TN(ch.pv) ? 'up' : 'dn'}">${TN(ch.vt) < TN(ch.pv) ? '▲' : '▼'} was ${esc(TS(ch.pv))}</i>` : ''}${last ? `<span>${esc(fd(last.at.slice(0, 10)))}</span>` : ''}</div>
-      <div class="fvt">${cell('Now', out ? 'Out' : T.tier, out ? back : T.window)}${cell('ROS', T.ros)}${T.upside ? cell('Upside' + (T.upside_p ? ' · ' + T.upside_p : ''), T.upside, '', true) : ''}</div>
+    return `<div class="fvb"><div class="fvh"><b>Claude's view</b>${ch ? `<i class="fvc ${TN(ch.vt) < TN(ch.pv) ? 'up' : 'dn'}">${TN(ch.vt) < TN(ch.pv) ? '▲' : '▼'} was ${esc(TS(ch.pv))}</i>` : ''}${last ? `<span>${esc(fd(last.at.slice(0, 10)))}, ${esc(HM(last.at))}</span>` : ''}</div>
+      <div class="fvt">${cell('Now', out ? 'Out' : T.tier, out ? back : /^(160\+|Below)/.test(T.tier || '') ? '' : T.window)}${cell('ROS', T.ros)}${T.upside ? cell('Upside' + (T.upside_p ? ' · ' + T.upside_p : ''), T.upside, '', true) : ''}</div>
       ${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}${T.changes ? `<p class="fvx"><b>Changes if</b> ${esc(T.changes)}</p>` : ''}</div>`; })();
   // takes: on a headline → under it; game → its game; the rest stand alone
   const NK = ['news', 'injury', 'status', 'trade', 'watch'], under = {}, games = {}, solo = [];

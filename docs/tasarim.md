@@ -225,3 +225,5 @@ görüntülerden bakar.
 - **25-26 satırı tek başına da görünür (K164);** haftalık dosyalarda olmayan boştaki oyuncunun sezonu maç günlüğünden.
 - **Quick catch-up boştakiler (K172, Serhat 6 Kas):** sadece o gece oynamış boştakiler; satırda o geceki maç (dk, sayı, rib, asist, 3, top çalma, blok), Claude'un o maça yazdığı not varsa o (maçlar bitince ~07:00); görüşün genel "neden şimdi"si burada yok.
 - **Akış zaman çizgisi (K173, Serhat 6 Kas):** gün başlıkları dahil tek kesintisiz çizgi; eski öğeler aynı çizginin içinde gizli, "Older (n)" düğmesi en sonda, açınca "Show less".
+- **160+ görüşte dönem yazılmaz (K174, Serhat 6 Kas):** Now 160+ ise "until J. Williams ~Mar 2" gibi dönem ne görüş kutusunda ne rozette gösterilir (en alt kademede kimin döneceği fark etmez).
+- **Yorum saati (K175, Serhat 6 Kas):** görüş kutusunda ve akıştaki her Claude yorumunda tarih ve saat ("Claude · Nov 5 20:40").
