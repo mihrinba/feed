@@ -37,6 +37,8 @@ LAB_DIR = os.path.join(NBA_SEASON, "lab")   # weekly frozen context of a fixed p
 LAB_N = 30
 REFRESH = "--refresh" in sys.argv     # 4 Kas: every covered player whose view is missing or under older rules, no cap (one-off, parallel agents)
 BASELINE = "--baseline" in sys.argv   # every covered player gets a fresh review (3 Kas başlangıç noktası)
+# 6 Kas: --rewrite "A,B,C" (ya da --rewrite all) → sadece bu oyuncular için review olayı (kural eki sonrası yeniden yazım; önce 10 oyuncu)
+REWRITE = sys.argv[sys.argv.index("--rewrite") + 1] if "--rewrite" in sys.argv else None
 REVIEW_DAYS = 7
 SHORT_DAYS = 3       # an absence with an ESPN return within this many days is short: template note only, no Claude take (F37 2.4)
 STATE_F = os.path.join(NBA_SEASON, "player_state.json")
@@ -773,6 +775,13 @@ def main():
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
         in_ev = set()
+    if REWRITE:
+        names = sorted(pool, key=prio) if REWRITE == "all" else [x.strip() for x in REWRITE.split(",") if x.strip()]
+        ev = [{"id": f"review:{n}:{today.isoformat()}:v{RV}od", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
+               "team": team_of(n), "why": ["rewrite: rules 10–12 + new player-file data (6 Kas)"], "ctx": ctx(n)}
+              for n in names if by.get(n) or n in owner or n in RET or n in ros]
+        rev, in_ev = [], set()
+        pool = set()
     for n in sorted(pool, key=prio):
         if REFRESH:   # 5 Kas: kadrodaki ama bu sezon hiç oynamamış (sakat) oyuncu da yazılır
             if not (by.get(n) or n in owner or n in RET) or not (not PST.get(n) or old_rules(n)):
@@ -801,6 +810,9 @@ def main():
     ev += rev
     if BASELINE or REFRESH:
         ev = rev
+    if REWRITE:
+        for e in ev:
+            team_ctx(e["team"])
 
     # groups: players of the same team whose minutes rose with the same teammate(s) out (one shared team note)
     groups = {}
@@ -818,11 +830,18 @@ def main():
     # compact (Claude reads this file: fewer tokens); one team / group / event per line
     J = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     tms = {t: teams[t] for t in sorted({e["team"] for e in ev}) if t in teams}
-    with open(OUT, "w", encoding="utf-8") as f:
+    out_p = OUT
+    if REWRITE:   # yeniden yazım girdisi canlı events.json'u ve durum dosyasını bozmaz
+        out_p = os.path.join(LAB_DIR, "rewrite_od", "events.json")
+        os.makedirs(os.path.dirname(out_p), exist_ok=True)
+    with open(out_p, "w", encoding="utf-8") as f:
         f.write('{"updated":%s,"rules":%d,"pilot":%s,"last_night":%s,"value_tiers":%s,\n"teams":{%s},\n"groups":[%s],\n"events":[%s]}\n' % (
             J(now), RV, J(sorted(PILOT)), J(last), J(HTIERS), ",\n".join(J(t) + ":" + J(v) for t, v in tms.items()),
             ",\n".join(J(g) for g in grp), ",\n".join(J(e) for e in ev)))
 
+    if REWRITE:
+        print("yeniden yazım olayları:", len(ev), "→", out_p)
+        return
     # lab (F: değerlendirme laboratuvarı): one frozen context per ISO week for a fixed, stratified player set
     if "--snapshot" in sys.argv or not any(f.startswith("snap_" + today.isocalendar()[0].__str__() + "W" + f"{today.isocalendar()[1]:02d}")
                                            for f in (os.listdir(LAB_DIR) if os.path.isdir(LAB_DIR) else [])):
