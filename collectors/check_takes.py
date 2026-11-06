@@ -169,7 +169,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_late_trend": "logic",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -307,6 +307,9 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         if rs and tr in TR.ORDER and (cx or {}).get("gp", 0) >= 7 and v.get("role") == "own" \
                 and TR.ORDER.index(tr) - TR.ORDER.index(TR.band(rs)) >= 2:
             add("UYARI", "v10_suppress", f"7+ maç gerçek rolde #{rs} ({TR.band(rs)}) ama Şimdi {tr}: sürdürülemez sayıyı adıyla söyle (v10-1)")
+    if (v.get("rv") or 0) >= 10 and v.get("role") == "own" and tr in TR.ORDER and v.get("ros") in TR.ORDER and tr != v.get("ros") \
+            and not (v.get("window") or v.get("window_end")):   # kural 13 (Serhat 6 Kas): ayrımı sadece tarihli olay yapar
+        add("UYARI", "v10_split_no_date", f"kısa vade {tr} ≠ ROS {v.get('ros')} ama dönem / tarih yok: sadece şans farkıysa tek kademe (kural 13)")
     if (v.get("rv") or 0) >= 10 and cx:   # 6 Kas (podcast karşılaştırması)
         # kural 10 (OD10): 14 gün içinde dönen, aynı mevkide rotasyon oyuncusu (18+ dk) yorumda adıyla geçer
         mypos = set((cx.get("pos") or "").replace("-", "")) or None

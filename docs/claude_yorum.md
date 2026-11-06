@@ -11,7 +11,7 @@ geceler sadece görüşü değiştiriyorsa yazılır.
 ## v10 — önce bunlar (5 Kas, Serhat: BBM 2 / 4 Kas ve Dan 3 / 4 Kas karşılaştırmasından çıkan sistematik hatalar)
 Yorum yazmadan önce iki dosya: **`docs/fantezi_bilgi.md`** (genel fantezi bilgisi: hangi kategori döner, hangisi döner gibi görünüp
 dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun verisinden hesaplanmış sayılarla) ve oyuncunun **`ctx.history`**'si
-(aşağıda). Kural çakışırsa v10 kazanır. (9. kural 6 Kas'ta, 10–12. kurallar 6 Kas akşamı eklendi; sürüm 10 kaldı.)
+(aşağıda). Kural çakışırsa v10 kazanır. (9. kural 6 Kas'ta, 10–13. kurallar 6 Kas akşamı eklendi; sürüm 10 kaldı. 13, 1'in önüne geçer: kısa vade / ROS ayrımı sadece tarihle.)
 1. **Gerçek rolde üreteni bastırma.** 7+ maçtır gerçek bir rolde (dakika, ilk 5, kullanım; ödünç değil ya da ödüncün sonu görünmüyor)
    üreten oyuncunun **Şimdi**'si şimdiki sırasının kademesinden aşağı olamaz; ROS da ancak **adıyla söylenmiş sürdürülemez bir sayı**
    varsa aşağı ("FT 92% vs career 78%", "2.1 steals vs 1.1 last season"). "Ortalamaya döner" tek başına gerekçe değil (Holiday, Caruso,
@@ -38,6 +38,13 @@ dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun 
    ROS geçen sezonun kademesinin **en çok bir altı**; düşüşü taşıyan dönen sayılar (FG%, steal, blok, FT%) adıyla yazılır. Dakika ya da
    kullanım bundan çok düştüyse rol değişmiştir (yeni takım arkadaşı, şut payı): ROS'u yeni role göre kur ve yorumda bunu söyle.
    Geçen sezonun değeri büyük ölçüde bir yıldız yokken geldiyse (`with_without`) karşılaştırma o yıldızla oynadığı maçlarla yapılır.
+13. **Kısa vade ile ROS'u sadece tarihli bir olay ayırır** (Serhat 6 Kas 20:26, Coulibaly "2 hafta Top 120, sonra Top 160" ve Powell
+   "2 hafta Top 120, sonra Top 80": "2 hafta sonra ne olacak?"). Ayıran olay tarihli olmalı: takım arkadaşının dönüşü / yokluğu,
+   kendi sakatlığı / dönüşü, takas, sonu belli ilk 5 değişikliği; `window` / `window_end` onu söyler. Fark sadece sürmeyecek bir sayıdan
+   geliyorsa (FG%, 3P%, FT%, steal, blok, pota isabeti) düzelme / düşüş bugünden başlar ve yavaş yavaş olur: iki ufuk da ROS kademesi,
+   tek ifade ("A Top 160 player."), yorum hangi sayının düşeceğini / döneceğini söyler. İki yönde de geçerli (sıcak isabet düşer, soğuk
+   isabet döner). Kural 1'in tabanı (şimdiki sıranın kademesi) sadece böyle bir sayı adıyla söylenemiyorsa geçerli. check_takes:
+   dönem yokken kısa vade ≠ ROS → UYARI `v10_split_no_date`.
 10. **Yakında dönen takım arkadaşı yorumda adıyla** (6 Kas, podcast karşılaştırması: Lopez'in yorumu Niederhauser'in 8 Kas dönüşünü
    anmadı, veri ctx'teydi). `ctx.team_ctx.returns_14d` = [ad, durum, dönüş, mevki, dakikası]: aynı mevkide (ya da aynı rotasyon
    dakikalarında) 18+ dakikalık bir oyuncu 14 gün içinde dönüyorsa yorum onu tarihiyle anar ve Şimdi'nin dönemi (`window`, `window_end`)
@@ -433,6 +440,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v10 eki 4 (6 Kas 20:26, Serhat): kural 13, kısa vade / ROS ayrımı sadece tarihli olayla; sadece şans farkıysa tek kademe. check_takes `v10_split_no_date`.
 - v10 eki 3 (6 Kas akşamı, Serhat: podcast karşılaştırması; sürüm değişmedi, önce 10 oyuncuda denendi): kural 10 (yakında dönen takım arkadaşı), 11 (dönüş hedefi son seviye), 12 (takım bağlamı); ctx'e takım dosyası (`team_ctx`, `team_notes`), ay ay seyir ve son 3 ay (`months`, `late`), 3PA / şut bölgeleri / faul, yaş, kurgu değeri (`punt`), piyasa (`market`); sıra kaynağı tek (box). check_takes: `v10_returning_mate`, `v10_late_trend`.
 - v10 ifade eki 2 (6 Kas, Serhat; sürüm değişmedi): yorumda "now" yok, dönem söylenir ("until X returns (~tarih)", "for the next two weeks"); görüş kaydına `window_end`; mevcut 74 yorum ve 44 görüş mekanik olarak güncellendi.
 - v10 ifade eki (6 Kas, Serhat; kural sürümü değişmedi, yeniden yazım yok): Şimdi = ROS ise tek ifade ("Outside the Top 160."), "now and for the rest of the season" / "Expect a … player" yok; mevcut 176 yorum mekanik olarak sadeleştirildi.
