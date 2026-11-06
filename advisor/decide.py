@@ -114,7 +114,7 @@ def returning_boost(ctx, signals):
         pr = p.get("proj") or {}
         if p.get("owner") != "FA" or p.get("rows") or not b or b > lim or pr.get("min", 0) < 16:
             continue
-        evs = [e for e in signals.get(k, []) if not (e.signal == "injury" and "injury" in e.tags and "injury_long" not in e.tags)]
+        evs = [e for e in signals.get(k, []) if e.signal != "injury"]   # uzun sakatlıktan dönüyor olsa da (Aldama: Mart'taki diz ameliyatı) dönüş 2 gün içinde
         vp = p.get("val_proj")
         sc = max(0.0, min(2.5, ((vp if vp is not None else -1.5) + 1.5) / 1.5))
         evs.append(Evidence("role", round(sc, 2), f"sakatlıktan dönüyor (~{b[5:]}), sezonun ilk maçı; projeksiyon {pr.get('min', 0):.0f} dk (ilk maçlarda dakika sınırı olabilir)", ["returning"]))

@@ -89,3 +89,14 @@ def test_returning_boost_soon_back_player():
     sig = {"sa": [Evidence("injury", -1.5, "Out: knee", ["injury"])]}
     returning_boost(ctx, sig)
     assert [e.signal for e in sig["sa"]] == ["role"] and sig["sa"][0].score == 1.0 and "returning" in sig["sa"][0].tags
+
+
+def test_returning_boost_clears_long_injury_tag():
+    import datetime as dt, types
+    from core import Evidence
+    from decide import returning_boost
+    ctx = types.SimpleNamespace(today=dt.date(2026, 11, 6), injuries=[{"name": "Santi Aldama", "return": "2026-11-06", "status": "Out"}],
+                                players={"sa": {"name": "Santi Aldama", "owner": "FA", "rows": [], "proj": {"min": 21}, "val_proj": -0.5}})
+    sig = {"sa": [Evidence("injury", -4.0, "uzun süre yok", ["injury", "injury_long"])]}
+    returning_boost(ctx, sig)
+    assert all(e.signal != "injury" for e in sig["sa"])
