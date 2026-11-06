@@ -145,12 +145,16 @@ def decide(ctx, signals):
     # ---- boştaki adaylar ----
     mn = cfg["decision"]["min_minutes_candidate"]
     INJ_NAMES = {_n(i.get("name", "")) for i in (getattr(ctx, "injuries", None) or [])}
+    INJ_BACK = {_n(i.get("name", "")): i.get("return") for i in (getattr(ctx, "injuries", None) or []) if i.get("return")}
+    import datetime as _dt
     cands = []
     for k, p in P.items():
         if p["owner"] != "FA" or not p["team"]:
             continue
         evs = signals.get(k, [])
-        if has_tag(evs, "injury_long") or has_tag(evs, "injury"):
+        back = INJ_BACK.get(_n(p["name"]))
+        soon = bool(back) and back <= (ctx.today + _dt.timedelta(days=2)).isoformat()   # K19: ESPN hâlâ Out ama dönüş yarın / öbür gün (Aldama: "probable")
+        if has_tag(evs, "injury_long") or (has_tag(evs, "injury") and not soon):
             continue
         recent_min = (p["l3"] or {}).get("min", 0)
         if not p["rows"]:
