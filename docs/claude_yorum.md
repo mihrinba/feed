@@ -248,10 +248,14 @@ Box score'u cümleye çevirmek yorum değildir ("Brown scored 25 points with 11 
 Her yorumda şu üçü olmalı (en çok 4 cümle):
 1. **Neden:** gecenin sebebi tek cümlede (kim yoktu, fark açıldı ve erken oturdu, faul, ilk 5'ten çıktı; ya da "no clear reason in the data").
 2. **Görüş (v9):** önce düz beklenti, Şimdi ve ROS aynı cümlede; dönem ve upside varsa onlar da:
-   "Expect a Top 50 player for the rest of the season." / "A Top 120 player until Claxton returns (~Nov 6), then back outside the
+   "A Top 50 player." / "A Top 120 player until Claxton returns (~Nov 6), then back outside the
    Top 160." / "Out until about Jan 2; a Top 25 player when back, Top 50 for the rest of the season after the missed games." /
    "Top 160 now; Top 80 if Turner misses time, which looks unlikely while he plays 31 minutes."
    "around / near the Top N" yok: kademe zaten bir aralık. Eylem kelimesi yok (Lock, hold, add, drop, sell, buy).
+   **Şimdi ve ROS aynıysa tek ifade** (Serhat 6 Kas: "hep 'now and for the rest of the season' diyoruz; fark yoksa neden söylüyoruz,
+   sadeleştir"): "A Top 50 player." / "Outside the Top 160." / "Top 120 as a 24-minute starter." — "now and for the rest of the
+   season", "Expect a … player" yazma. İkisi farklıysa ikisi: "Top 80 now, Top 50 for the rest of the season." Kart görüşü zaten
+   kutularda gösteriyor; cümle sadece hükmü söyler, asıl yer sebebe kalsın.
 `check_takes.py` görüş cümlesi (etiket ya da Below 150, ve kademe) olmayan yorumu HATA sayar.
 
 ## Sade yazım (v7, Serhat 3 Kas: Reaves "bilgiler güzel ama çok karışık", Ware "ilk cümleyi anlamadım", Bey "net değil")
@@ -367,6 +371,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v10 ifade eki (6 Kas, Serhat; kural sürümü değişmedi, yeniden yazım yok): Şimdi = ROS ise tek ifade ("Outside the Top 160."), "now and for the rest of the season" / "Expect a … player" yok; mevcut 176 yorum mekanik olarak sadeleştirildi.
 - v10 (5 Kas 20:30 UTC, Serhat): bütün eski yorumlar temizlendi (arşivde), herkes v10 ile yeniden yazılır (bu seferlik Opus). Yeni: `ctx.history` (geçen sezon maç maç: rol / yokluk / dönüş rampası / with-without / kategori oynaklığı; görüş geçmişi), `docs/fantezi_bilgi.md`, yukarıdaki 8 kural. Gerekçe: BBM / Dan karşılaştırmasında orta bölgeyi sıkıştırma (üreteni aşağı, düşük tavanlıyı yukarı), ödünç rolün sonunu kesin sayma, tutarsız sell-high, kaçan maç içi sakatlık, uzun notlar.
 - v9.1 (4 Kas 22:50 UTC, Serhat): ROS = oynadığı maçlarda maç başı (sakatlık ROS'u düşürmez, Holmgren); somut senaryolu upside düşük ihtimalle de yazılır (Ware).
 - v9 (4 Kas 22:30 UTC, Serhat'ın kararı, laboratuvarsız canlıya: "bu gece deneyelim"): etiketler kalktı; görüş = Şimdi (`tier` + `role` + `window`) / ROS (`ros`) / Upside (`upside` + `upside_p` + `upside_if`); basamaklar Top 10 / 25 / 50 / 80 / 120 / 160 / 160+; ödünç rolde Şimdi dönem içi üretim. Gerekçe: Lock 120 oyuncuda (Top 150'dekiler dahil), Stream 0, "X yokken" oyuncular sezonluk sırayla aşağı itiliyordu (BBM 2 Kas notları, Dan 3 Kas).
