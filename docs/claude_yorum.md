@@ -11,7 +11,7 @@ geceler sadece görüşü değiştiriyorsa yazılır.
 ## v10 — önce bunlar (5 Kas, Serhat: BBM 2 / 4 Kas ve Dan 3 / 4 Kas karşılaştırmasından çıkan sistematik hatalar)
 Yorum yazmadan önce iki dosya: **`docs/fantezi_bilgi.md`** (genel fantezi bilgisi: hangi kategori döner, hangisi döner gibi görünüp
 dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun verisinden hesaplanmış sayılarla) ve oyuncunun **`ctx.history`**'si
-(aşağıda). Kural çakışırsa v10 kazanır.
+(aşağıda). Kural çakışırsa v10 kazanır. (9. kural 6 Kas'ta eklendi; sürüm 10 kaldı.)
 1. **Gerçek rolde üreteni bastırma.** 7+ maçtır gerçek bir rolde (dakika, ilk 5, kullanım; ödünç değil ya da ödüncün sonu görünmüyor)
    üreten oyuncunun **Şimdi**'si şimdiki sırasının kademesinden aşağı olamaz; ROS da ancak **adıyla söylenmiş sürdürülemez bir sayı**
    varsa aşağı ("FT 92% vs career 78%", "2.1 steals vs 1.1 last season"). "Ortalamaya döner" tek başına gerekçe değil (Holiday, Caruso,
@@ -32,6 +32,12 @@ dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun 
    Görüşü değiştirirken eskisine bak: tutmadıysa neden tutmadığını dosyanın `log`'una bir satır yaz (kind `lesson`) ve aynı hatayı yapma.
 8. **Dış kaynaklar girdi değil** (Serhat 5 Kas: "BBM ve Dan hep kontrol için; input olamaz"). BBM, Dan, Yahoo görüşleri ctx'te yok,
    yorumda anılmaz, görüşü değiştirmez; sadece sonradan karşılaştırma ve karne için saklanır.
+9. **Kötü başlangıç, güçlü geçmiş** (6 Kas, Dan karşılaştırması: Buzelis / Giddey'de fazla kötümserdik; kural 1'in aynası). Geçen sezon
+   (40+ maç) Top 80 ya da üstü olan, bu sezon hâlâ ilk 5'te başlayan oyuncuda **rol aynı** sayılır: yakın maçlardaki dakikası
+   (`history.seasons.<bu sezon>.blowouts.min_close`) geçen sezondan en çok 4, kullanımı (`usage36`) en çok 3 düşükse. Rol aynıysa
+   ROS geçen sezonun kademesinin **en çok bir altı**; düşüşü taşıyan dönen sayılar (FG%, steal, blok, FT%) adıyla yazılır. Dakika ya da
+   kullanım bundan çok düştüyse rol değişmiştir (yeni takım arkadaşı, şut payı): ROS'u yeni role göre kur ve yorumda bunu söyle.
+   Geçen sezonun değeri büyük ölçüde bir yıldız yokken geldiyse (`with_without`) karşılaştırma o yıldızla oynadığı maçlarla yapılır.
 
 **`ctx.history` (v10, `collectors/player_history.py`, yapay zekâsız; yeniden hesaplama, yorumla):**
 - `career`: [sezon, maç, dakika, o sezonki sıra], 4 sezon. Maç sayısı = sakatlık geçmişi.
