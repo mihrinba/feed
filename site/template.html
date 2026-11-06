@@ -6555,9 +6555,14 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
   const last = [...tk].sort(byAt)[0];
   const box = !T ? '' : (() => { const out = T.role === 'out', ch = last && last.pv && last.vt && last.pv !== last.vt && (Date.now() - Date.parse(last.at)) < 7 * 864e5 ? last : null;
     const back = out && (T.return || (D.injRet || {})[name]) ? 'back ~' + fd(T.return || (D.injRet || {})[name]) : '';
+    // K177 (Serhat 6 Kas): "Now" read like the current rank; the box is titled by its period instead: "Through ~Nov 12" (window_end),
+    // "Next 2 weeks" (own role, no period), "Out" (back ~date); when it equals the rest of season, one box "Rest of season"
+    const wl = T.window_end ? 'Through ~' + fd(T.window_end) : 'Next 2 weeks', same = !out && !T.window_end && T.tier && T.tier === T.ros;
+    const sub0 = T.role === 'borrowed' && T.window ? T.window.replace(/\s*~\w{3} \d{1,2}$/, '').replace(/^until /, 'while ').replace(/ (returns|back)$/, '').replace(/$/, ' is out') : '';
     const cell = (k, v, sub, lo) => v ? `<div><small>${k}</small><b class="${lo ? 'lo' : TN(v) <= 120 || v === 'Out' ? '' : 'lo'}${v === 'Out' ? ' out' : ''}">${esc(v)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</div>` : '';
+    const shortCell = out ? cell('Out', 'Out', back) : same ? cell('Rest of season', T.ros) : cell(wl, T.tier, sub0);
     return `<div class="fvb"><div class="fvh"><b>Claude's view</b>${ch ? `<i class="fvc ${TN(ch.vt) < TN(ch.pv) ? 'up' : 'dn'}">${TN(ch.vt) < TN(ch.pv) ? '▲' : '▼'} was ${esc(TS(ch.pv))}</i>` : ''}${last ? `<span>${esc(fd(last.at.slice(0, 10)))}, ${esc(HM(last.at))}</span>` : ''}</div>
-      <div class="fvt">${cell('Now', out ? 'Out' : T.tier, out ? back : /^(160\+|Below)/.test(T.tier || '') ? '' : T.window)}${cell('ROS', T.ros)}${T.upside ? cell('Upside' + (T.upside_p ? ' · ' + T.upside_p : ''), T.upside, '', true) : ''}</div>
+      <div class="fvt">${shortCell}${same ? '' : cell('Rest of season', T.ros)}${T.upside ? cell('Upside' + (T.upside_p ? ' · ' + T.upside_p : ''), T.upside, '', true) : ''}</div>
       ${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}${T.changes ? `<p class="fvx"><b>Changes if</b> ${esc(T.changes)}</p>` : ''}</div>`; })();
   // takes: on a headline → under it; game → its game; the rest stand alone
   const NK = ['news', 'injury', 'status', 'trade', 'watch'], under = {}, games = {}, solo = [];

@@ -216,6 +216,10 @@ görüntülerden bakar.
 - **Matchups H2H kartı (K156, Serhat 5 Kas):** FG / FT üç haneli (.463); sadece bu kartta.
 - **Telefonda Team stats (K157, Serhat 5 Kas):** takım adı yerine 3 harfli kod (WKI, ROO…), istatistik sütunlarına yer kalsın; Standings'te ad aynı.
 - **Claude & news, seçenek 1 (K162, Serhat 5 Kas; K138'in yerine; `docs/yorum_sunum.md`):** en üstte bir kez "Claude's view" kutusu: Now (sakatsa Out + Claude'un dönüş tarihi), ROS, Upside (ihtimaliyle), `now_why`, "Changes if"; görüş son 7 günde değiştiyse "▲/▼ was Top N". Altında gün başlıklı (Today / Yesterday / Nov 3) tek zaman çizgisi: renkli nokta (yeşil / kırmızı maç, turuncu sakatlık, gri haber, mor haftalık), tür + kaynak, saat; maç satırı ya da başlık; Claude'un cümlesi hemen altında mor çizgiyle, başında görüş işareti ("Top 50 → Top 25" ya da "= Top 80"; build.py takes arşivinden). Rozet balonlarda tekrar etmez; NEW, "rules v9", "17h ago" yok. Telefon / iPad dikey 1 öğe, geniş 2 öğe açık; kalanı "Older". Yazılar sola yaslı.
+- **Görüş kutusunun başlıkları (K177, Serhat 6 Kas: "now deyince şu anki ranking gibi geliyor"):** "Now" yazmaz; kısa vadeli kutunun başlığı
+  dönemidir: "Through ~Nov 12" (`window_end`; ödünç rolde altında "while Lively is out"), dönem yoksa "Next 2 weeks", sakatsa "Out"
+  (back ~tarih). Kısa vade ROS'a eşitse tek kutu: "Rest of season". "ROS" yerine "Rest of season". Şu anki sıra başlıktaki "#48"'de
+  kalır, kutuda tekrar edilmez.
 - **iPad yatay sol menü A (K163, Serhat 5 Kas; K140'ın yerine):** 150 px; ikon ve ad yan yana, sola yaslı; alt maddeler içeriden, solda ince çizgi, seçili turuncu çizgi.
 - **Quick catch-up (K165):** oynanmamış günde "Free agents worth a move" bölümü yok.
 - **Oyuncu kartı maç listesi (K166):** her ekranda 3 kutu (sonraki maç + 2), kalanı "All games".
