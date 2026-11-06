@@ -302,3 +302,4 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K22 | Kart: canlı satırda maç saati, MIN kalın | 1 Kas 2026 (dev) | — |
 | K23 | Matchups Today: süren maç öne, biten soluk | 1 Kas 2026 (dev) | — |
 | F21 | Games: tarihe basınca gün listesi | 1 Kas 2026 (dev) | `0bab8c7` |
+| F61 | P2 | **Kart → Averages: sezon satırında oyuncunun NBA takımı** (Serhat 6 Kas). Her sezon satırına o sezon oynadığı NBA takımı (ör. "25-26 LAL · 5 GP · 31 min"; sezonda takım değiştirdiyse son takım ya da "2TM"). Sığması için fantazi sahibi adı kısalır: "Roosters $15" yerine 3 harfli kısaltma ("ROO $15", Team stats'teki kodlar). Telefonda tek satıra sığmalı; tüm cihazlarda R testi. | açık | — | dev |
