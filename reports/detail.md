@@ -31,7 +31,7 @@
 - -0.4 Meleek Thomas (CLE) · son 3 maç: 22dk 13.0p 2.3r 1.0s 3.0 3PM FG %41 · gelecek hafta 4 maç
 - -0.5 Larry Nance Jr. (IND) · son 3 maç: 19dk 4.7p 4.0r 1.7s 1.0 3PM FG %42 · dakikası arttı: son 3 maç 19dk (önceki maçlar 14) · Tyrese Haliburton yokken 20dk (normalde 12); Tyrese Haliburton dönüşü ~13.11 bekleniyor · gelecek hafta 4 maç
 - -0.6 Yanic Konan Niederhauser (LAC) · henüz maç yok; projeksiyon 19dk 8.6p 5.5r 1.4b FG %66 · gelecek hafta 3 maç · sakatlıktan dönüyor (~11-08), sezonun ilk maçı; projeksiyon 19 dk (ilk maçlarda dakika sınırı olabilir)
-- -0.7 Jaylen Wells (MEM) · son 3 maç: 26dk 6.7p 2.0r 1.0 3PM FG %42 · gelecek hafta 4 maç
+- -0.6 Jaylen Wells (MEM) · son 3 maç: 26dk 6.7p 2.0r 1.0 3PM FG %42 · gelecek hafta 4 maç
 - -0.7 Brooks Barnhizer (OKC) · son 1 maç: 6dk 5.0p 2.0r 1.0s · dakikası arttı: son 3 maç 8dk (önceki maçlar 1) · Jalen Williams yokken 8dk (normalde 1); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 8dk (normalde 1); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
 - -0.8 Jordan Goodwin (PHX) · son 1 maç: 25dk 11.0p 5.0r 2.0s 3.0 3PM FG %40 · gün gün: Goodwin (calf) is out for Thursday's game against Orlando. · gelecek hafta 4 maç
 - -0.8 Jake LaRavia (LAL) · son 4 maç: 25dk 8.5p 2.5r 1.0s 1.2b 1.8 3PM FG %60 · hücumda daha fazla top alıyor · gelecek hafta 3 maç
