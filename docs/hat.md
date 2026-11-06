@@ -19,6 +19,8 @@ Secret'lar sohbete yazılmaz; doğrudan GitHub ayarlarına girilir.
 Hata: `gh api repos/mihrinba/feed/check-runs/<job_id>/annotations`.
 
 ## Maliyet
+**6 Kas 2026 (Serhat):** Kasım'ın ilk 6 gününde ~570 dk (ayda ~2.800, hak 2.000): yorum push'larıyla günde ~12 hat; her birinde haber adımı ~100 sn ve ardından dev sitesi yeniden kuruluyordu. Şimdi: haberler son 60 dk'da çekildiyse atlanır (`NEWS_MIN_AGE_MIN`, elle çalıştırmada 0), dev sitesi sadece zamanlanmış / elle çalışmalarda yeniden kurulur. Hedef ayda ~1.700 dk.
+
 Özel repo Actions dakikası harcar (ücretsiz: ayda ~2.000 dk; her iş en az 1 dk sayılır). Bir hat çalışması ~1–2 dk, günde 6 + yorum push'larındaki `run_request` → ayda ~250 dk; dev sitesi her hattan sonra +1 dk → toplam ~400 dk/ay. Ekim 2026'da kota doldu (ekran testi push başına 10 dk, main'e her push hat + test): bu yüzden push tetikleyicileri kaldırıldı. ESPN istekleri ücretsiz; maç başına
 özet bir kez + ertesi gün bir kez. Canlı veriyi ziyaretçinin tarayıcısı çeker (Actions harcamaz).
 

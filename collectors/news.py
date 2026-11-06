@@ -109,7 +109,22 @@ def rotowire(names):
     return out, {"ok": n > 0, "n": n, "err": ""}
 
 
+def fresh(minutes):
+    """Actions dakikası (Serhat 6 Kas): haberler son `minutes` dakikada çekildiyse tekrar çekilmez (adım ~100 sn; yorum push'larıyla günde ~12 hat çalışıyor)."""
+    try:
+        up = dt.datetime.fromisoformat(json.load(open(OUT, encoding="utf-8")).get("updated", "").replace("Z", "+00:00"))
+    except (OSError, ValueError, AttributeError):
+        return None
+    if up.tzinfo is None:
+        up = up.replace(tzinfo=dt.timezone.utc)
+    return up if (dt.datetime.now(dt.timezone.utc) - up).total_seconds() < minutes * 60 else None
+
+
 def main():
+    gap = int(os.environ.get("NEWS_MIN_AGE_MIN", "0") or 0)
+    if gap and fresh(gap):
+        print(f"haberler son {gap} dk içinde çekilmiş ({fresh(gap).isoformat()}); atlandı")
+        return
     names = rostered()
     p = os.path.join(RAW, "espn_rosters.json")
     nba = json.load(open(p)) if os.path.exists(p) else {}
