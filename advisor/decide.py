@@ -101,10 +101,37 @@ def mu_weights(cfg):
     return {c: (0.0 if cfg["category_weights"].get(c, 1) == 0 else 1.0) for c in CATS}
 
 
+def punt_damp(ctx, signals):
+    """K20 (6 Kas, Tre Jones): rol / piyasa / fırsat sinyalleri bir artışı ödüllendirir ama artışın hangi kategoriden geldiğine bakmaz;
+    punt edilen kategoriden (ağırlığı 0, bizde AST) gelen üretim bize bir şey katmaz. Oyuncunun son maçlardaki (yoksa sezon)
+    pozitif z'sinin ne kadarı punt kategorilerinden geliyorsa bu sinyallerin pozitif puanı o oranda küçülür."""
+    from core import cat_z, avg
+    w = ctx.cfg["category_weights"]
+    punt = {c for c, x in w.items() if x == 0}
+    if not punt:
+        return
+    for k, evs in signals.items():
+        p = ctx.players.get(k)
+        if not p or not any(e.signal in ("role", "market", "opportunity") and e.score > 0 for e in evs):
+            continue
+        line = p.get("l3") or (avg(p["rows"]) if p.get("rows") else None)
+        if not line:
+            continue
+        z = cat_z(line)
+        pos = sum(max(0.0, v) for v in z.values())
+        share = sum(max(0.0, z.get(c, 0)) for c in punt) / pos if pos > 0 else 0
+        if share < .15:
+            continue
+        for i, e in enumerate(evs):
+            if e.signal in ("role", "market", "opportunity") and e.score > 0:
+                evs[i] = type(e)(e.signal, round(e.score * (1 - share), 2), e.text + f" (değerinin %{share * 100:.0f}'i punt kategoriden)", e.tags + ["punt_heavy"])
+
+
 def decide(ctx, signals):
     cfg = ctx.cfg
     me = cfg["my_team"]
     P = ctx.players
+    punt_damp(ctx, signals)
     score = {k: total(v) for k, v in signals.items()}
     mine_all = [P[k] for k in P if P[k]["owner"] == me]
     from core import norm as _n
@@ -117,6 +144,7 @@ def decide(ctx, signals):
 
     # ---- boştaki adaylar ----
     mn = cfg["decision"]["min_minutes_candidate"]
+    INJ_NAMES = {_n(i.get("name", "")) for i in (getattr(ctx, "injuries", None) or [])}
     cands = []
     for k, p in P.items():
         if p["owner"] != "FA" or not p["team"]:
@@ -125,10 +153,15 @@ def decide(ctx, signals):
         if has_tag(evs, "injury_long") or has_tag(evs, "injury"):
             continue
         recent_min = (p["l3"] or {}).get("min", 0)
-        if recent_min < mn and not has_tag(evs, "opportunity") and not ((p["proj"] or {}).get("min", 0) >= 26 and not p["rows"]):
+        if not p["rows"]:
+            # K19 (6 Kas, Santi Aldama): bu sezon henüz oynamamış, sakatlıktan dönen oyuncu (raporda Probable / Questionable / DTD;
+            # Out ve Doubtful yukarıda elendi) gerçek bir rotasyon dakikası projeksiyonuyla (16+) aday. Eskiden 26+ dk ya da Dan'in
+            # board'u şarttı; Dan girdi değil (EXPERT_INPUT) ve 26 dk eşiği mütevazı rotasyon oyuncularını hiç göstermiyordu.
+            returning = has_tag(evs, "injury_minor") or _n(p["name"]) in INJ_NAMES or has_tag(evs, "opportunity")
+            if not returning or (p["proj"] or {}).get("min", 0) < 16:
+                continue
+        elif recent_min < mn and not has_tag(evs, "opportunity"):
             continue
-        if not p["rows"] and not any(e.signal == "expert" and e.text.startswith("Dan:") for e in evs):
-            continue            # hiç oynamamış ve uzman sinyali yok → aday değil
         p["pickup"] = score.get(k, -5)
         cands.append(p)
     cands.sort(key=lambda p: -p["pickup"])

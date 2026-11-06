@@ -81,6 +81,8 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | "A, B" gibi çok isimli satırlar isimlere bölünüp ayrı eşleşir. | "PJ Washington, Zaccharie Risacher" satırı ikisi de sahipliyken "FA" görünüyordu. |
 | Board başlığındaki tarih ("Updated 08/17") güvenilmez; Dan içeriği güncelliyor ama başlığa dokunmuyor. | 25 Eki: içerik güncelken "eski" sanıldı. |
 
+| **6 Kas: board karar puanına girmez** (`signals/__init__.py` → `EXPERT_INPUT = False`); taslakta "sadece kontrol" başlığıyla görünür. | Serhat 5 Kas: "BBM ve Dan hep kontrol için; input olamaz". Ayrıca 2 Kas'tan beri `expert.py` çöküyordu (K18: döngü değişkeni decay ağırlığını eziyordu), yani fiilen zaten girmiyordu. |
+
 ### Eşleşme durumu (decide.py)
 | Kural | Neden / vaka |
 |---|---|
@@ -137,7 +139,14 @@ Her rapor üretildiğinde iki kontrol yapılır:
 - **McCain (2 Kas).** Yorum "büyük rol haftalarca sürer" derken rapor "bırak" dedi. Rapor ile site yorumu çelişirse raporda nedenini yaz
   (takıma özel: kadro dengesi, punt; ya da yorum yanlış).
 
+- **Santi Aldama (6 Kas raporu: taslakta yoktu).** Bu sezon henüz oynamamış, o akşam dönüşüne Probable bir rotasyon oyuncusu; aday
+  filtresi 0 maçlık oyuncuyu ancak 26+ dk projeksiyonla ya da Dan'in board'uyla alıyordu. **Ders (K19):** sakatlık raporunda olan (Out /
+  Doubtful değil) ya da fırsatı olan 0 maçlık oyuncu, projeksiyonu 16+ dk ise aday.
+- **Tre Jones (6 Kas).** Dakikası artan saf asist oyuncusu rol / piyasa bonusuyla öne çıktı; AST punt'ta bize bir şey katmaz. **Ders (K20):**
+  rol / piyasa / fırsat sinyallerinin pozitif puanı, oyuncunun pozitif z'sinin punt kategoriden gelen payı kadar küçülür (`decide.punt_damp`).
+
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
 - Rakibin sakatlıkları lineup tahmininde maç sayısından düşülmüyor.
-- Kalan ekleme hakkı ve FAAB algoritmada yok; Claude raporda elle kısar.
+- Kalan ekleme hakkı ve FAAB 6 Kas'tan beri taslağın başında (K24, `render.adds_left`, transactions.json'dan); dosyaya işlenmemiş
+  hamleler sayılmaz (Yahoo API yok), o yüzden "hamle kaydı … tarihine kadar" yazar.

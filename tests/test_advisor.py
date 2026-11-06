@@ -44,3 +44,36 @@ def test_dan_board_age_decay():
     assert board_age({}, dt.date(2026, 11, 3)) is None
     assert decay(2) == 1.0 and abs(decay(5) - .7) < 1e-9 and decay(30) == .25
 
+
+
+def test_expert_compute_no_crash_with_board_match():
+    """K18 (6 Kas): döngü değişkeni decay ağırlığını eziyordu; eşleşen oyuncuda TypeError."""
+    import datetime as dt, types
+    from signals import expert
+    ctx = types.SimpleNamespace(dan={"board_updated": "(Updated 11/5/26 @ 11am PT)",
+                                     "board": [{"name": "Santi Aldama", "category": "Graduates", "burgers": 0, "fries": 0, "note": ""}]},
+                                today=dt.date(2026, 11, 6), cur_week=4,
+                                players={"aldama": {"name": "Santi Aldama", "team": "DAL", "owner": "FA"}})
+    out = expert.compute(ctx)
+    assert "aldama" in out and out["aldama"][0].score == 2.0
+
+
+def test_punt_damp_shrinks_assist_only_role_bonus():
+    """K20 (6 Kas, Tre Jones): punt kategoriden (AST) gelen artışın rol bonusu küçülür."""
+    import types
+    from core import Evidence
+    from decide import punt_damp
+    W = {c: 1.0 for c in ("fg", "ft", "pts", "reb", "ast", "stl", "blk", "tpm", "tov")}; W["ast"] = 0.0
+    line = {"min": 24, "pts": 6, "reb": 2, "ast": 7, "stl": .8, "blk": .1, "tpm": .5, "tov": 2, "fgm": 2.5, "fga": 6, "ftm": .5, "fta": .6}
+    ctx = types.SimpleNamespace(cfg={"category_weights": W}, players={"tj": {"name": "Tre Jones", "l3": line, "rows": [1]}})
+    sig = {"tj": [Evidence("role", 2.0, "dakikası arttı"), Evidence("injury", -0.3, "x", ["injury_minor"])]}
+    punt_damp(ctx, sig)
+    assert sig["tj"][0].score < 2.0 and "punt_heavy" in sig["tj"][0].tags and sig["tj"][1].score == -0.3
+
+
+def test_adds_left_counts_this_week():
+    """K24 (6 Kas): bu haftanın eklemeleri transactions.json'dan."""
+    import datetime as dt
+    from render import adds_left
+    a = adds_left("Underwood", dt.date(2026, 11, 6))
+    assert a and a["limit"] == 3 and 0 <= a["used"] <= 3 and a["start"] == "2026-11-02" and a["end"] == "2026-11-08"
