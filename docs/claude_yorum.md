@@ -103,6 +103,8 @@ Her oyuncu için tek, kalıcı görüş:
   `window`'da kim + ne zaman) · `out` (sakat / oynamıyor; `window`'da dönüş, `return` alanı).
 - `window`: Şimdi'nin dönemi, **en çok 28 karakter**: `own` → `""` ya da `this week` / `next 2 weeks` (yakında değişecekse);
   `borrowed` → `until Claxton returns ~Nov 6` (kim + ne zaman; çok kişiyse en geç dönen); `out` → `out until ~Jan 2`. Kendi adı geçmez.
+- `window_end` (6 Kas): dönemin bitiş günü `YYYY-MM-DD` (dönenin beklenen dönüşü, rampanın bitişi, sakatın dönüşü); kendi rolünde özel
+  dönem yoksa `null` (= önümüzdeki iki hafta). Kart başlığı bundan: "THROUGH ~NOV 12" / "NEXT 2 WEEKS".
 - `ros`: **sezonun kalanı** için beklenen kademe, **oynadığı maçlarda maç başı** (aynı basamaklar; Serhat 4 Kas, Holmgren: "Top 25 / Top 50
   olayını anlamadım"): sakat oyuncunun ROS'u döndüğündeki maç başı değeridir, kaçırdığı maçlar ROS'u düşürmez (o bilgi `window`'da:
   "out until ~Jan 2"). Şimdi ile aynıysa yine yaz (site tek gösterir). Fark varsa yorum nedenini söyler: ödünç rol biter; isabet
@@ -252,6 +254,12 @@ Her yorumda şu üçü olmalı (en çok 4 cümle):
    Top 160." / "Out until about Jan 2; a Top 25 player when back, Top 50 for the rest of the season after the missed games." /
    "Top 160 now; Top 80 if Turner misses time, which looks unlikely while he plays 31 minutes."
    "around / near the Top N" yok: kademe zaten bir aralık. Eylem kelimesi yok (Lock, hold, add, drop, sell, buy).
+   **"Now" demiyoruz, dönemi söylüyoruz** (Serhat 6 Kas: "top 50 now diyoruz ama kastettiğimiz tam da now değil"). Şimdi kademesi
+   şu anki sıra değil, `window` dönemindeki beklenen maç başı seviyedir; dönem yoksa **önümüzdeki iki hafta**. Yorumda: "Top 80 until
+   Lively returns (~Nov 12), then Top 120 for the rest of the season." / "Top 120 for the next two weeks, Top 80 for the rest of the
+   season." "Top N now", "right now" yazma. Görüş kaydında `window_end` (YYYY-MM-DD): dönemin bitişi (ödünç rol: dönenin beklenen
+   dönüşü; dönüş rampası: tam dakikaya dönüş; sakat: dönüş günü); kendi rolünde özel dönem yoksa `null` (= önümüzdeki iki hafta).
+   Sitede kutunun başlığı bundan kurulur: "THROUGH ~NOV 12" / "NEXT 2 WEEKS" / "REST OF SEASON".
    **Şimdi ve ROS aynıysa tek ifade** (Serhat 6 Kas: "hep 'now and for the rest of the season' diyoruz; fark yoksa neden söylüyoruz,
    sadeleştir"): "A Top 50 player." / "Outside the Top 160." / "Top 120 as a 24-minute starter." — "now and for the rest of the
    season", "Expect a … player" yazma. İkisi farklıysa ikisi: "Top 80 now, Top 50 for the rest of the season." Kart görüşü zaten
@@ -371,6 +379,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v10 ifade eki 2 (6 Kas, Serhat; sürüm değişmedi): yorumda "now" yok, dönem söylenir ("until X returns (~tarih)", "for the next two weeks"); görüş kaydına `window_end`; mevcut 74 yorum ve 44 görüş mekanik olarak güncellendi.
 - v10 ifade eki (6 Kas, Serhat; kural sürümü değişmedi, yeniden yazım yok): Şimdi = ROS ise tek ifade ("Outside the Top 160."), "now and for the rest of the season" / "Expect a … player" yok; mevcut 176 yorum mekanik olarak sadeleştirildi.
 - v10 (5 Kas 20:30 UTC, Serhat): bütün eski yorumlar temizlendi (arşivde), herkes v10 ile yeniden yazılır (bu seferlik Opus). Yeni: `ctx.history` (geçen sezon maç maç: rol / yokluk / dönüş rampası / with-without / kategori oynaklığı; görüş geçmişi), `docs/fantezi_bilgi.md`, yukarıdaki 8 kural. Gerekçe: BBM / Dan karşılaştırmasında orta bölgeyi sıkıştırma (üreteni aşağı, düşük tavanlıyı yukarı), ödünç rolün sonunu kesin sayma, tutarsız sell-high, kaçan maç içi sakatlık, uzun notlar.
 - v9.1 (4 Kas 22:50 UTC, Serhat): ROS = oynadığı maçlarda maç başı (sakatlık ROS'u düşürmez, Holmgren); somut senaryolu upside düşük ihtimalle de yazılır (Ware).
