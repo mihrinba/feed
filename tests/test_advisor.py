@@ -77,3 +77,15 @@ def test_adds_left_counts_this_week():
     from render import adds_left
     a = adds_left("Underwood", dt.date(2026, 11, 6))
     assert a and a["limit"] == 3 and 0 <= a["used"] <= 3 and a["start"] == "2026-11-02" and a["end"] == "2026-11-08"
+
+
+def test_returning_boost_soon_back_player():
+    """K19 (6 Kas, Aldama): 0 maç, dönüşü yarın, projeksiyonu 21 dk → Out cezası kalkar, 'dönüyor' kanıtı gelir."""
+    import datetime as dt, types
+    from core import Evidence
+    from decide import returning_boost
+    ctx = types.SimpleNamespace(today=dt.date(2026, 11, 6), injuries=[{"name": "Santi Aldama", "return": "2026-11-06", "status": "Out"}],
+                                players={"sa": {"name": "Santi Aldama", "owner": "FA", "rows": [], "proj": {"min": 21}, "val_proj": 0.0}})
+    sig = {"sa": [Evidence("injury", -1.5, "Out: knee", ["injury"])]}
+    returning_boost(ctx, sig)
+    assert [e.signal for e in sig["sa"]] == ["role"] and sig["sa"][0].score == 1.0 and "returning" in sig["sa"][0].tags

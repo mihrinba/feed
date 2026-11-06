@@ -2,7 +2,7 @@
 hamleleri, takip listesini, kadro uyarılarını, haftalık lineup önerisini ve eşleşme durumunu üretir."""
 import itertools
 
-from core import STATS, cat_z
+from core import STATS, cat_z, Evidence
 from model import games_in
 
 CATS = ["pts", "reb", "ast", "stl", "blk", "tpm", "fg", "ft", "tov"]
@@ -101,6 +101,26 @@ def mu_weights(cfg):
     return {c: (0.0 if cfg["category_weights"].get(c, 1) == 0 else 1.0) for c in CATS}
 
 
+def returning_boost(ctx, signals):
+    """K19 (6 Kas, Aldama): bu sezon hiç oynamamış, 2 gün içinde dönen boştaki oyuncunun sinyali yoktu (form / rol satırdan gelir)
+    ve Out cezası (-1.5) onu adaylar listesinin dibine itiyordu. Dönüşü yakınsa Out cezası kalkar; projeksiyonu waiver seviyesinin
+    (değer -1.5) üstündeyse bu fark kadar (en çok 2.5) "dönüyor" kanıtı eklenir."""
+    import datetime as _d
+    from core import norm as _n
+    back = {_n(i.get("name", "")): i.get("return") for i in (getattr(ctx, "injuries", None) or []) if i.get("return")}
+    lim = (ctx.today + _d.timedelta(days=2)).isoformat()
+    for k, p in ctx.players.items():
+        b = back.get(_n(p["name"]))
+        pr = p.get("proj") or {}
+        if p.get("owner") != "FA" or p.get("rows") or not b or b > lim or pr.get("min", 0) < 16:
+            continue
+        evs = [e for e in signals.get(k, []) if not (e.signal == "injury" and "injury" in e.tags and "injury_long" not in e.tags)]
+        vp = p.get("val_proj")
+        sc = max(0.0, min(2.5, ((vp if vp is not None else -1.5) + 1.5) / 1.5))
+        evs.append(Evidence("role", round(sc, 2), f"sakatlıktan dönüyor (~{b[5:]}), sezonun ilk maçı; projeksiyon {pr.get('min', 0):.0f} dk (ilk maçlarda dakika sınırı olabilir)", ["returning"]))
+        signals[k] = evs
+
+
 def punt_damp(ctx, signals):
     """K20 (6 Kas, Tre Jones): rol / piyasa / fırsat sinyalleri bir artışı ödüllendirir ama artışın hangi kategoriden geldiğine bakmaz;
     punt edilen kategoriden (ağırlığı 0, bizde AST) gelen üretim bize bir şey katmaz. Oyuncunun son maçlardaki (yoksa sezon)
@@ -131,6 +151,7 @@ def decide(ctx, signals):
     cfg = ctx.cfg
     me = cfg["my_team"]
     P = ctx.players
+    returning_boost(ctx, signals)
     punt_damp(ctx, signals)
     score = {k: total(v) for k, v in signals.items()}
     mine_all = [P[k] for k in P if P[k]["owner"] == me]
