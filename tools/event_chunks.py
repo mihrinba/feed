@@ -2,13 +2,14 @@
 (4 Kas, Serhat: maç sonrası herkese not → bir gecede 150–300 olay; tek oturum bunu okuyamaz.)
 
   python3 tools/event_chunks.py split /tmp/ev 30     → /tmp/ev/in_<k>.json (olaylar + ilgili takım / grup bilgisi), sayıyı yazar
-  python3 tools/event_chunks.py merge /tmp/ev        → /tmp/ev/out_<k>.json → advice.json, player_state.json, player_notes.json
+  python3 tools/event_chunks.py merge /tmp/ev        → /tmp/ev/out_<k>.json → advice.json, player_state.json, player_notes.json, team_notes.json
 
 Alt ajanın çıktısı (out_<k>.json):
   {"rules": 8, "at": "ISO",
    "players": {"<ad>": {"take": {"id": "<olay id>", "kind": "...", "date": "...", "text": "...", "group"?: "..."},
                         "view"?: {player_state alanları}, "note"?: {player_notes dosyasının tamamı}}},
-   "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]}}
+   "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]},
+   "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, log}}}   # OD4, docs/claude_yorum.md kural 12
 view / note yoksa eskisi kalır. Aynı id'li yorum varsa yerine yazılır; oyuncu başına en yeni 5, takım başına 3.
 Eksik kalan olayları listeler (çıkış 1)."""
 import datetime as dt, glob, json, os, sys
@@ -54,6 +55,7 @@ def merge(out):
         for e in json.load(open(f, encoding="utf-8"))["events"]:
             want[e["id"]] = e
     adv, st, nt = rd("advice.json"), rd("player_state.json"), rd("player_notes.json")
+    tn = rd("team_notes.json") if os.path.exists(os.path.join(D, "team_notes.json")) else {"teams": {}}
     got = set()
     for f in sorted(glob.glob(os.path.join(out, "out_*.json"))):
         o = json.load(open(f, encoding="utf-8"))
@@ -67,16 +69,20 @@ def merge(out):
                 adv["players"][n] = ([t] + L)[:5]
             if p.get("view"):
                 old = st["players"].get(n) or {}
-                hist = ([{"at": old["at"], "tier": old.get("tier"), "tag": old.get("tag"), "rank_now": old.get("rank_now")}] if old.get("at") else []) + (old.get("history") or [])
+                # 6 Kas: geçmişte ROS / rol / upside da tutulur (arşiv ve görüş geçmişi ROS'u da görsün)
+                hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "ros", "upside", "upside_p", "rank_now", "rv") if old.get(k) is not None}]
+                        if old.get("at") else []) + (old.get("history") or [])
                 st["players"][n] = {**p["view"], "at": at, "rv": rv, "history": hist[:6]}
             if p.get("note"):
                 nt["players"][n] = {**p["note"], "at": at, "rv": rv}
+        for tm, note in (o.get("team_notes") or {}).items():   # OD4 (6 Kas): takım dosyası, notun tamamı
+            tn.setdefault("teams", {})[tm] = {**note, "at": at, "rv": rv}
         for tm, L in (o.get("teams") or {}).items():
             for x in L:
                 got.add(x.get("id"))
                 cur = [y for y in adv.setdefault("teams", {}).get(tm, []) if y.get("id") != x.get("id")]
                 adv["teams"][tm] = ([{**x, "at": x.get("at") or at, "rv": rv}] + cur)[:3]
-    for name, obj in (("advice.json", adv), ("player_state.json", st), ("player_notes.json", nt)):
+    for name, obj in (("advice.json", adv), ("player_state.json", st), ("player_notes.json", nt), ("team_notes.json", tn)):
         obj["updated"] = now
         json.dump(obj, open(os.path.join(D, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     miss = sorted(i for i, e in want.items() if e.get("must") and i not in got)

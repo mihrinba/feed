@@ -19,7 +19,7 @@ import datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
-from seasons import LEAGUE, NBA_SEASON, RAW, BOX  # noqa: E402
+from seasons import LEAGUE, NBA_SEASON, RAW, BOX, SEASON as SEASON_  # noqa: E402
 import tiers as TR  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "events.json")
@@ -360,11 +360,39 @@ def main():
     FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}   # F40 v8: months, opportunity, blowouts, DNP (player_facts.py)
     HJ = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}) or {}
     HIST, HTIERS = HJ.get("players") or {}, HJ.get("tiers") or {}   # 5 Kas: geçen sezon maç maç + görüş geçmişi (player_history.py)
+    # OD4 / OD5 (6 Kas): takım dosyası (team_context.py, veriden) + Claude'un takım notları (team_notes.json, yorum görevi yazar)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from team_context import player_view  # noqa: E402
+    TC = load(os.path.join(NBA_SEASON, "team_context.json"), {}).get("teams") or {}
+    TNOTES = load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}
+    MPG = {}
+    for n_, h_ in HIST.items():                     # dönen oyuncunun rolü: bu sezon (3+ maç) yoksa geçen sezon dakikası
+        ss_ = h_.get("seasons") or {}
+        cur_, prv_ = ss_.get(SEASON_) or {}, ss_.get("2025-26") or {}
+        MPG[n_] = cur_.get("min") if (cur_.get("gp") or 0) >= 3 else prv_.get("min")
+
+    def hist_ctx(n):
+        """ctx.history: 2024-25'in ay ay satırları çıkarılır (token); geçen sezon ve bu sezon tam."""
+        h = HIST.get(n)
+        if not h:
+            return None
+        ss = {k: ({kk: vv for kk, vv in v.items() if kk not in ("months", "cats")} if k < "2025-26" else v) for k, v in (h.get("seasons") or {}).items()}
+        return {**h, "seasons": ss}
+
+    # 6 Kas (sıra kaynağı tek): box'ı olan sezonlarda sıra = box'tan, bu sezonun ctx.rank.season'ıyla aynı yöntem (9 kategori maç başı);
+    # BBM'in sırası (season.json / career_ranks) sadece box'ı olmayan eski sezonlarda ve "rank_bbm" olarak bilgi için
+    BOXRK = lambda n, s: (((HIST.get(n) or {}).get("seasons") or {}).get(s) or {}).get("rank")
 
     def seasons_of(n):
         c, r = CAR.get(n) or {}, CR.get(n) or {}
-        return [[f"{int(y) - 1}-{y[2:]}", int(v.get("g") or 0), round(v.get("min") or 0, 1), (r.get(y) or {}).get("rank")]
-                for y, v in sorted(c.items(), reverse=True) if v.get("g")]
+        out = []
+        for y, v in sorted(c.items(), reverse=True):
+            if not v.get("g"):
+                continue
+            s_ = f"{int(y) - 1}-{y[2:]}"
+            b = BOXRK(n, s_)
+            out.append([s_, int(v.get("g") or 0), round(v.get("min") or 0, 1), b if b else (r.get(y) or {}).get("rank")])
+        return out
 
     def last_season(n):
         q = PREV.get(n)
@@ -372,7 +400,8 @@ def main():
             return None
         g = q.get("g") or 0
         use = lambda x: round((x["fga"] + .44 * x["fta"] + x["tov"]) / x["min"] * 36, 1) if x.get("min") else None   # shots + trips + turnovers per 36: a usage proxy
-        return {"gp": g, "min": round(q["min"], 1), "rank": q.get("rank"), "usage36": use(q), **shooting(q["fgm"], q["fga"], q["ftm"], q["fta"]),
+        b = BOXRK(n, "2025-26")
+        return {"gp": g, "min": round(q["min"], 1), "rank": b or q.get("rank"), **({"rank_bbm": q.get("rank")} if b and q.get("rank") else {}), "usage36": use(q), **shooting(q["fgm"], q["fga"], q["ftm"], q["fta"]),
                 "stl": round(q["stl"], 1), "blk": round(q["blk"], 1), "tov": round(q["tov"], 1)}
 
     def career_shoot(n):
@@ -435,7 +464,7 @@ def main():
         wo = [w for w in with_without(name, team, rs) if abs(w["without"] - w["with"]) >= WO_DELTA]
         tt = {k: sum(r[k] for r in rs) for k in ("fgm", "fga", "ftm", "fta")}
         use = round(sum(r["fga"] + .44 * r["fta"] + r["tov"] for r in rs) / max(1, sum(r["min"] for r in rs)) * 36, 1) if rs else None
-        return {"team": team, "fantasy_team": owner.get(name, "FA"), "gp": len(rs), "season": avg(rs), "last3": avg(rs[-3:]),
+        return {"team": team, "pos": (ros.get(name) or {}).get("pos", ""), "fantasy_team": owner.get(name, "FA"), "gp": len(rs), "season": avg(rs), "last3": avg(rs[-3:]),
                 "rank": {"season": (RK.get(name) or {}).get("rank"), "last14": (RK14.get(name) or {}).get("rank"),
                          "v": (RK.get(name) or {}).get("v"), "of": len(RK),
                          **({"adjusted": (RKA.get(name) or {}).get("rank"), "luck": RKA[name]["moves"]} if (RKA.get(name) or {}).get("moves") else {})},
@@ -446,8 +475,9 @@ def main():
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name),
-                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp")},
-                "history": HIST.get(name)}
+                "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp", "shots", "zones", "fouls")},
+                "history": hist_ctx(name),
+                "team_ctx": player_view(TC, team, name, MPG), "team_notes": TNOTES.get(team)}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})
@@ -720,20 +750,32 @@ def main():
     stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
     fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
     pool = {n for n in owner} | set(fa_top) | PILOT
+    # OD3 (6 Kas, podcast karşılaştırması: Monk, Strus, Niederhauser, Okogie görüşsüzdü): 14 gün içinde dönen rotasyon oyuncusu
+    # (bu sezon ya da geçen sezon 18+ dk) ve son 3 günde 25+ dk oynayan herkes havuza girer
+    soon = (today + dt.timedelta(days=14)).isoformat()
+    RET = {i["name"] for i in inj if i.get("return") and i["return"] <= soon and (MPG.get(i["name"]) or 0) >= 18}
+    d3 = (today - dt.timedelta(days=3)).isoformat()
+    BIG = {r["name"] for r in rows if r["date"] >= d3 and (r.get("min") or 0) >= 25}
+    # sakatlıktan yeni dönen (bu sezon 3 maçtan az, son 3 günde oynadı, geçen sezon 18+ dk: Strus)
+    BIG |= {r["name"] for r in rows if r["date"] >= d3 and len(by.get(r["name"], [])) < 3
+            and ((((HIST.get(r["name"]) or {}).get("seasons") or {}).get("2025-26") or {}).get("min") or 0) >= 18}
+    pool |= RET | BIG
+    team_of = lambda n: by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", "")
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
     for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
         DUE.setdefault(n, why_)
         pool.add(n)
-    prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
+    # OD3: görüşü hiç olmayan (dönen / rolü sıçrayan) bayatlamış görüşten önce gelir
+    prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2 if not PST.get(n) else 3, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
         in_ev = set()
     for n in sorted(pool, key=prio):
         if REFRESH:   # 5 Kas: kadrodaki ama bu sezon hiç oynamamış (sakat) oyuncu da yazılır
-            if not (by.get(n) or n in owner) or not (not PST.get(n) or old_rules(n)):
+            if not (by.get(n) or n in owner or n in RET) or not (not PST.get(n) or old_rules(n)):
                 continue
             rev.append({"id": f"review:{n}:{today.isoformat()}:v{RV}", "kind": "review", "must": True, "date": today.isoformat(), "player": n,
                         "team": by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", ""), "why": ["no view yet" if not PST.get(n) else f"rules v{RV} (view written under v{PST[n].get('rv') or 0})"],
@@ -747,12 +789,12 @@ def main():
             continue
         reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
                                 "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
-        if not reason or n in in_ev or not by.get(n):
+        if not reason or n in in_ev or not (by.get(n) or n in RET):
             continue
         eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if eid in done:
             continue
-        rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
+        rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": team_of(n),
                     **({"must": True} if n in DUE else {}), "why": [reason], "ctx": ctx(n)})
         if len(rev) >= rmax:
             break

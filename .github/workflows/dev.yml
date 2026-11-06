@@ -13,6 +13,8 @@ jobs:
   dev:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      CF_ON: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: dev, fetch-depth: 0 }
@@ -38,3 +40,12 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "dev: $(date -u +%F' '%H:%M) UTC"
           git pull --rebase -q origin main && git push -q
+      - name: Yayınla → Cloudflare Pages, dev dalı (https://dev.<proje>.pages.dev)
+        if: env.CF_ON == 'true'
+        timeout-minutes: 4
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          preCommands: npx wrangler pages project create ${{ vars.PAGES_PROJECT || 'mihrinba' }} --production-branch=main || true
+          command: pages deploy site/out --project-name=${{ vars.PAGES_PROJECT || 'mihrinba' }} --branch=dev --commit-dirty=true

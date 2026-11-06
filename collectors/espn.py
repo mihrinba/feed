@@ -54,6 +54,46 @@ def schedule(cal, today_et, through, far=None):
 # İstatistik düzeltmeleri: her maç, oynandığı günden en az 1 gün sonra BİR KEZ daha çekilir (ESPN de sonradan düzeltiyor).
 
 
+BACKFILL = 60      # OD1: run başına en çok bu kadar eski maç yeniden çekilir
+
+
+def shot_zones(plays):
+    """OD1 (6 Kas, podcast karşılaştırması: "8 ft içinde %91, sürmez"): ESPN play-by-play'den oyuncu başına şut bölgeleri.
+    Dönen: {athlete_id: {"rim": [isabet, deneme], "mid": [..], "three": [..]}}. rim = 0–4 ft (turnike / smaç / tip dahil),
+    mid = 5 ft – üçlük çizgisi. Mesafe metinden ("makes 18-foot jumper"); yoksa şut türünden (layup / dunk / tip → rim).
+    Serbest atış sayılmaz. Bilinmeyen 2'lik (mesafe ve tür yok) hiçbir bölgeye yazılmaz."""
+    import re
+    out = {}
+    for p in plays:
+        if not p.get("shootingPlay"):
+            continue
+        typ = ((p.get("type") or {}).get("text") or "").lower()
+        txt = (p.get("text") or "").lower()
+        if "free throw" in typ or "free throw" in txt:
+            continue
+        parts = p.get("participants") or []
+        if not parts:
+            continue
+        aid = str(((parts[0] or {}).get("athlete") or {}).get("id") or "")
+        if not aid:
+            continue
+        made = bool(p.get("scoringPlay")) or " makes " in f" {txt} "
+        if "three point" in txt or "three point" in typ or p.get("scoreValue") == 3:
+            z = "three"
+        else:
+            m = re.search(r"(\d+)-foot", txt)
+            if m:
+                z = "rim" if int(m.group(1)) <= 4 else "mid"
+            elif any(w in typ or w in txt for w in ("layup", "dunk", "tip", "alley oop", "putback", "finger roll")):
+                z = "rim"
+            else:
+                continue
+        a = out.setdefault(aid, {"rim": [0, 0], "mid": [0, 0], "three": [0, 0]})
+        a[z][1] += 1
+        a[z][0] += 1 if made else 0
+    return out
+
+
 def boxscores(games):
     """Tamamlanmış maçların oyuncu satırlarını history'ye yazar; son RECHECK_DAYS günün maçlarını yeniden çekip günceller."""
     rows = []
@@ -64,6 +104,9 @@ def boxscores(games):
     yday = (dt.date.today() - dt.timedelta(days=1)).isoformat()
     checked = {r["gid"] for r in rows if r.get("rechecked")}
     redo = {g["id"] for g in games if g["done"] and g["id"] in have and g["id"] not in checked and g["date"] <= yday}
+    # OD1 (6 Kas): 3PA + şut bölgeleri sonradan eklendi; eski satırları olan maçlar parça parça yeniden çekilir (hat 10 dk sınırı)
+    old = sorted({r["gid"] for r in rows if r.get("played") and "tpa" not in r} - redo)
+    redo |= set(old[:BACKFILL])
     new = []
     for g in games:
         if not g["done"] or (g["id"] in have and g["id"] not in redo):
@@ -71,6 +114,10 @@ def boxscores(games):
         b = http_json(f"{SITE}/summary?event={g['id']}")
         if not b:
             continue
+        try:
+            zones = shot_zones(b.get("plays") or [])
+        except Exception:      # play-by-play biçimi değişirse box satırları yine yazılır
+            zones = {}
         for tb in b.get("boxscore", {}).get("players", []):
             team = tri(tb["team"]["abbreviation"])
             opp = g["away"] if team == g["home"] else g["home"]
@@ -95,7 +142,7 @@ def boxscores(games):
 
             for ath in st.get("athletes", []):
                 s = ath.get("stats") or []
-                fgm, fga = pair(col(s, "FG")); tpm, _ = pair(col(s, "3PT")); ftm, fta = pair(col(s, "FT"))
+                fgm, fga = pair(col(s, "FG")); tpm, tpa = pair(col(s, "3PT")); ftm, fta = pair(col(s, "FT"))
                 mins = num(col(s, "MIN"))
                 played = bool(s) and not ath.get("didNotPlay") and mins > 0
                 new.append({"gid": g["id"], "date": g["date"], "team": team, "opp": opp,
@@ -104,8 +151,10 @@ def boxscores(games):
                             "dnp": "" if played else (ath.get("reason") or "DNP"), "min": mins,
                             "pf": num(col(s, "PF")), "ejected": bool(ath.get("ejected")),
                             "pts": num(col(s, "PTS")), "reb": num(col(s, "REB")), "ast": num(col(s, "AST")),
-                            "stl": num(col(s, "STL")), "blk": num(col(s, "BLK")), "tpm": tpm,
-                            "fgm": fgm, "fga": fga, "ftm": ftm, "fta": fta, "tov": num(col(s, "TO"))})
+                            "stl": num(col(s, "STL")), "blk": num(col(s, "BLK")), "tpm": tpm, "tpa": tpa,
+                            "fgm": fgm, "fga": fga, "ftm": ftm, "fta": fta, "tov": num(col(s, "TO")),
+                            "home": team == g["home"], "pm": num(col(s, "+/-")),
+                            **({"zones": zones[str(ath["athlete"].get("id"))]} if str(ath["athlete"].get("id")) in zones else {})})
         time.sleep(0.25)
     for r in new:
         if r["gid"] in redo:
@@ -146,7 +195,11 @@ def team_rosters():
         for a in (rj or {}).get("athletes", []):
             out[a.get("displayName")] = {"team": tri(t["abbreviation"]),
                                          "pos": (a.get("position") or {}).get("abbreviation", ""),
-                                         "id": a.get("id", "")}   # ESPN athlete id → headshot on the player card
+                                         "id": a.get("id", ""),   # ESPN athlete id → headshot on the player card
+                                         # OD7 (6 Kas): yaş ve NBA deneyimi (çaylak duvarı, veteran düşüşü)
+                                         **({"age": a["age"]} if a.get("age") else {}),
+                                         **({"born": a["dateOfBirth"][:10]} if a.get("dateOfBirth") else {}),
+                                         "exp": (a.get("experience") or {}).get("years")}
         time.sleep(0.1)
     save_json(os.path.join(RAW, "espn_rosters.json"), out)
     return out

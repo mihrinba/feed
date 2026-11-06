@@ -11,7 +11,7 @@ geceler sadece görüşü değiştiriyorsa yazılır.
 ## v10 — önce bunlar (5 Kas, Serhat: BBM 2 / 4 Kas ve Dan 3 / 4 Kas karşılaştırmasından çıkan sistematik hatalar)
 Yorum yazmadan önce iki dosya: **`docs/fantezi_bilgi.md`** (genel fantezi bilgisi: hangi kategori döner, hangisi döner gibi görünüp
 dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun verisinden hesaplanmış sayılarla) ve oyuncunun **`ctx.history`**'si
-(aşağıda). Kural çakışırsa v10 kazanır. (9. kural 6 Kas'ta eklendi; sürüm 10 kaldı.)
+(aşağıda). Kural çakışırsa v10 kazanır. (9. kural 6 Kas'ta, 10–12. kurallar 6 Kas akşamı eklendi; sürüm 10 kaldı.)
 1. **Gerçek rolde üreteni bastırma.** 7+ maçtır gerçek bir rolde (dakika, ilk 5, kullanım; ödünç değil ya da ödüncün sonu görünmüyor)
    üreten oyuncunun **Şimdi**'si şimdiki sırasının kademesinden aşağı olamaz; ROS da ancak **adıyla söylenmiş sürdürülemez bir sayı**
    varsa aşağı ("FT 92% vs career 78%", "2.1 steals vs 1.1 last season"). "Ortalamaya döner" tek başına gerekçe değil (Holiday, Caruso,
@@ -38,6 +38,18 @@ dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun 
    ROS geçen sezonun kademesinin **en çok bir altı**; düşüşü taşıyan dönen sayılar (FG%, steal, blok, FT%) adıyla yazılır. Dakika ya da
    kullanım bundan çok düştüyse rol değişmiştir (yeni takım arkadaşı, şut payı): ROS'u yeni role göre kur ve yorumda bunu söyle.
    Geçen sezonun değeri büyük ölçüde bir yıldız yokken geldiyse (`with_without`) karşılaştırma o yıldızla oynadığı maçlarla yapılır.
+10. **Yakında dönen takım arkadaşı yorumda adıyla** (6 Kas, podcast karşılaştırması: Lopez'in yorumu Niederhauser'in 8 Kas dönüşünü
+   anmadı, veri ctx'teydi). `ctx.team_ctx.returns_14d` = [ad, durum, dönüş, mevki, dakikası]: aynı mevkide (ya da aynı rotasyon
+   dakikalarında) 18+ dakikalık bir oyuncu 14 gün içinde dönüyorsa yorum onu tarihiyle anar ve Şimdi'nin dönemi (`window`, `window_end`)
+   o tarihe göre kurulur ("until Niederhauser returns (~Nov 8)"). Dönüşü rolü değiştirmiyorsa bunu da tek cümleyle söyle (check_takes UYARI).
+11. **Dönüş hedefi: son seviye, kariyer değil** (6 Kas: Gillespie'de "kariyer %42'sine döner" dedik; geçen sezon Şubat'tan beri FG %38,
+   3P% %36). "İsabet / sayı döner" demeden önce `history.seasons.<geçen>.late` (son 3 ay) ve `months`'a bak: son 3 ay kariyerden
+   3+ puan (3P%'de 4+) aşağıdaysa hedef o seviye ya da ikisinin arası; sakatlık / rol değişikliği açıklıyorsa onu yaz. Bu sezonun
+   `facts.months`'ı da aynı yönü gösteriyorsa düşüş kalıcı sayılır (check_takes UYARI).
+12. **Takım bağlamıyla oku** (6 Kas, OD4: Franz Wagner'in asistlerini sakatlıklara bağladık; sezon öncesinden beri top onda).
+   Bir rolün kalıcı mı ödünç mü olduğunu söylemeden önce `ctx.team_ctx` (kullanım ve yaratıcı sırası, ilk 5 sayısı, rotasyon) ve
+   `ctx.team_notes`'a (takımın kimliği, sezon öncesi rol tasarımı, koç alışkanlıkları) bak: yaratıcı sırası dönenlerle birlikte de
+   aynı kalacaksa rol kalıcıdır. Takımla ilgili yeni bir şey öğrendiysen `team_notes.json`'a yaz (aşağıda).
 
 **`ctx.history` (v10, `collectors/player_history.py`, yapay zekâsız; yeniden hesaplama, yorumla):**
 - `career`: [sezon, maç, dakika, o sezonki sıra], 4 sezon. Maç sayısı = sakatlık geçmişi.
@@ -47,7 +59,39 @@ dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun 
   (her yokluk: tarih, maç, sebep, dönüşte ilk 3 maçın dakikası, kaçıncı maçta eski dakikasına döndü), `rest` (arka arkaya ikinci günde
   kaç kez oturdu), `blowouts`, `cats` (kategori başına [ort, sd, cv]: maçtan maça oynaklık) + `zero` (steal / blok / 3'lük olmayan maç
   oranı), `with_without` (24+ dk oynayan takım arkadaşı varken / yokken dakika, kullanım, sayılar, değer; en etkili 5).
+- `months` (geçen sezon ve bu sezon; 2024-25'te yok): ay ay {gp, min, pts, fg, fga, ft, tp, tpa, tpm, ast, reb, stl, blk, tov, value};
+  `late` (son 3 ay: `fg` / `ft` / `tp` / `min` = [önceki aylar, son 3 ay], `value` / `value_before`) → kural 11.
+- `line`'da `tpa` (maç başı üçlük denemesi), `tp` (3P%), `tpa_share` (şutların üçlük payı: FG% bununla okunur; pay arttıysa FG% düşüşü
+  şans değil), `pf`. Bu sezonun eski satırlarında 3PA yoktu; hat parça parça tamamlıyor (`facts.shots` 3PA olan maçlardan).
+- `fouls` {pf, pf36, fouled_out, limited}: faul sorunu dakikayı kesiyor mu (limited = 5+ faul ve dakika ortalamanın 6+ altında).
+- `zones` (bu sezon, ESPN play-by-play; ilk maçlar yok): `rim` / `mid` / `three` = [isabet, deneme, maç başı], `rim_share`, `rim_pct`,
+  `mid_pct`. Pota dibi %70+ ya da orta mesafe %50+ küçük örnekte sürmez (`fantezi_bilgi.md`).
+- Üst düzey: `age`, `born`, `exp` (NBA'deki sezon; ESPN kadro), `punt` (bu sezon 9 kategori z ve bir kategori punt edilince sıra:
+  `rank9`, `punt.{pts, fg, ft, tov, ast, reb, tpm}`, `best`; **görüşü değiştirmez**, Herkese aynı yorum, G12), `market` (sezon öncesi sıra
+  `preseason_rank`: BBM sezon öncesi projeksiyonunun bizim 9 kategori değerimizle sırası; ESPN sahiplik `own`, `own_7d`, `own_14d`;
+  **görüşe girmez**, sadece zamanlama bağlamı: "herkes alıyor" görüşü değiştirmez).
+- **Sıra kaynağı tek** (6 Kas): `history.career`, `ctx.seasons` ve `last_season.rank`'teki sıra, box'ı olan sezonlarda (2024-25, 2025-26)
+  bu sezonun `rank.season`'ıyla aynı yöntemdir (9 kategori maç başı, 20+ maç). BBM'in sırası `last_season.rank_bbm`'de, sadece bilgi.
+  Yorumda "ranked Nth last season" bu sıradır.
 - `views` / `views_now`: yukarıda (kural 7).
+
+**`ctx.team_ctx` (OD4 / OD5, `collectors/team_context.py`, yapay zekâsız):** `record`, `margin`, `poss` (maç başı tahmini top: tempo),
+`blowout_share`, `usage_order` / `creator_order` (oyuncunun takımdaki kullanım ve asist payı sırası: 1. opsiyon mu 4. mü), `top_usage`,
+`top_creators`, `rotation` (son 5 maçta 15+ dk oynayan), `lineups` (farklı ilk 5 sayısı), `next14` (önümüzdeki 14 günün maçları ve
+arka arkaya günleri), `rest_boost` ([yıldız, bu oyuncu, dk var, dk yok, maç, sezon]: yıldız yokken dakikası artıyor; geçen sezonunki
+karışık olabilir), `rests_on_b2b` (kendisi B2B'de dinlenir mi), `returns_14d` (kural 10). Takımın tamamı `team_context.json`'da.
+Haftalık kilit var: tek gecelik dinlenme fırsatı başlatılamaz, ama bir haftada 2 B2B + yıldızın dinlendiği geçmiş, haftanın maç sayısını
+ve dakikasını değiştirir; kademe değil, yorumdaki dönem cümlesi için.
+
+**`ctx.team_notes` — takım dosyası (`data/nba/<sezon>/team_notes.json`, sen yazarsın):**
+```json
+{"updated": "ISO", "teams": {"ORL": {"at": "ISO", "rv": 10, "identity": "…", "creators": "…", "rotation": "…", "outlook": "…",
+  "log": [{"date": "YYYY-MM-DD", "text": "…"}]}}}
+```
+İngilizce, kısa. `identity`: oyun kimliği (tempo, şut dağılımı, kim yaratıyor, spacing sorunu); `creators`: top kimde, dönenlerle değişir mi;
+`rotation`: koçun alışkanlıkları (kaç kişi, faulda kenara alma, B2B dinlenmesi, genç oyuncuya dakika); `outlook`: sezonun gidişi (tank,
+play-in, takas sinyali). Kaynak: `team_ctx` + haberler (`news`, `news_log`) + kendi maç notların; **dış yorumcular girdi değil** (kural 8).
+Bir takımın oyuncusunu yorumlarken o takımın notu yoksa ya da 14 günden eskiyse güncelle; `log`'a tarihli tek satır (en çok 12).
 Bunları dosyaya yeniden yazma; dosyada (player_notes) sadece **yorumunu** tut: ne anlama geldiği, ne zaman yine olur.
 
 ## Pilot set (F41, Serhat 3 Kas)
@@ -350,7 +394,7 @@ Dinlenme ya da 1–3 günlük yokluk (ESPN dönüşü yakın, `Day-To-Day`): ayr
 `group` sadece gruptaki oyuncularda. Oyuncu başına en yeni 5 yorum, takım başına en yeni 3 not tutulur (eskiler silinir).
 `id` events.json'daki olay / grup id'si — events.py yazılanları bir daha listelemez.
 `player_state.json`'ı da güncelle (yukarıdaki şema; `updated`).
-Her girdiye `"rv"` (kural sürümü) koy; `player_notes.json`'ı da güncelle.
+Her girdiye `"rv"` (kural sürümü) koy; `player_notes.json`'ı da güncelle; takım bağlamı değiştiyse `team_notes.json`'ı da (kural 12).
 **Push'tan önce kontrol:** `python3 collectors/check_takes.py` — HATA varsa ilgili yorumu düzelt ve tekrar çalıştır; UYARI'lara bak
 (veride olmayan sayı → düzelt ya da çıkar). Sonra: `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu"),
 push (site ~2 dk içinde güncellenir).
@@ -385,6 +429,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v10 eki 3 (6 Kas akşamı, Serhat: podcast karşılaştırması; sürüm değişmedi, önce 10 oyuncuda denendi): kural 10 (yakında dönen takım arkadaşı), 11 (dönüş hedefi son seviye), 12 (takım bağlamı); ctx'e takım dosyası (`team_ctx`, `team_notes`), ay ay seyir ve son 3 ay (`months`, `late`), 3PA / şut bölgeleri / faul, yaş, kurgu değeri (`punt`), piyasa (`market`); sıra kaynağı tek (box). check_takes: `v10_returning_mate`, `v10_late_trend`.
 - v10 ifade eki 2 (6 Kas, Serhat; sürüm değişmedi): yorumda "now" yok, dönem söylenir ("until X returns (~tarih)", "for the next two weeks"); görüş kaydına `window_end`; mevcut 74 yorum ve 44 görüş mekanik olarak güncellendi.
 - v10 ifade eki (6 Kas, Serhat; kural sürümü değişmedi, yeniden yazım yok): Şimdi = ROS ise tek ifade ("Outside the Top 160."), "now and for the rest of the season" / "Expect a … player" yok; mevcut 176 yorum mekanik olarak sadeleştirildi.
 - v10 (5 Kas 20:30 UTC, Serhat): bütün eski yorumlar temizlendi (arşivde), herkes v10 ile yeniden yazılır (bu seferlik Opus). Yeni: `ctx.history` (geçen sezon maç maç: rol / yokluk / dönüş rampası / with-without / kategori oynaklığı; görüş geçmişi), `docs/fantezi_bilgi.md`, yukarıdaki 8 kural. Gerekçe: BBM / Dan karşılaştırmasında orta bölgeyi sıkıştırma (üreteni aşağı, düşük tavanlıyı yukarı), ödünç rolün sonunu kesin sayma, tutarsız sell-high, kaçan maç içi sakatlık, uzun notlar.

@@ -5,7 +5,7 @@ geleceği tahmin etmek için geçmişte ne olduğunu kapsamlı tutmalıyız"). Y
 kademeye denk gelir (o sezonun havuzunda o sıradaki oyuncunun değeri).
 Girdi: data/nba/<sezon>/box.jsonl (geçen sezon: collectors/history.py ile bir kez; bu sezon: hat), career.json, career_ranks.json,
 takes arşivi (Claude'un eski görüşleri). Çıktı: data/nba/player_history.json = {"updated", "players": {isim: {
-  "career":   [[sezon, maç, dk, sıra]]                       # 4 sezon (career.json + career_ranks.json)
+  "career":   [[sezon, maç, dk, sıra]]                       # 4 sezon (career.json; sıra box'ı olan sezonda box'tan, yoksa career_ranks)
   "seasons":  {"2024-25": S, "2025-26": S, "2026-27": S}     # maç maç veriden (box'ı olan sezonlar); S aşağıda
   "views":    [[tarih, tier, ros, role, upside_p, o günkü sıra]]   # Claude'un görüş geçmişi (takes/), en çok 12
   "views_now": bugünkü sezon sırası (görüşlerle karşılaştırmak için)
@@ -22,7 +22,13 @@ S = {
   "blowouts": {"n", "min_blow", "min_close"}
   "cats": {k: [ortalama, sd, cv]}  + "zero": {"stl": oran, "blk": oran, "tpm": oran}   # kategori oynaklığı (maçtan maça)
   "with_without": [{"mate", "games_without", "min": [var, yok], "usage36": [..], "pts": [..], "ast": [..], "reb": [..]}]   # en etkili 5
+  "months": {"2026-01": {gp, min, pts, fg, fga, ft, tp, tpa, tpm, ast, reb, stl, blk, tov, value}}   # OD2: ay ay (3+ maçlık aylar)
+  "late": {"from": ilk ay, "gp", "line", "value", "value_before", "fg": [önce, son 3 ay], "ft", "min", "tp"}   # OD2: son 3 ayın seviyesi
+  "fouls": {"pf", "pf36", "fouled_out", "limited"}           # OD6: faul sorunu (limited = 5+ faul ve dk ortalamanın 6+ altında)
+  "zones": {"rim": [isabet, deneme, maç başı], "mid": [..], "three": [..], "rim_share", "rim_pct", "mid_pct", "games"}   # OD1 (bu sezon, ESPN pbp)
+  line'da ayrıca: tpa, tp (3P%), tpa_share (şutların üçlük payı), pf
 }
+Üst düzey (oyuncu): "age", "born", "exp" (OD7, ESPN kadro), "punt" (OD8, bu sezon kurgu değeri), "market" (OD9).
   python collectors/player_history.py                 # hepsini üretir
   python collectors/player_history.py --show "Name"   # tek oyuncunun dosyası"""
 import collections, datetime as dt, json, os, statistics as stt, sys
@@ -63,10 +69,17 @@ def line(xs):
     if not xs:
         return None
     n = len(xs)
-    s = {k: sum((x.get(k) or 0) for x in xs) for k in CATS + ["min", "fgm", "fga", "ftm", "fta"]}
-    out = {k: r1(s[k] / n) for k in CATS + ["min", "fga", "fta"]}
+    s = {k: sum((x.get(k) or 0) for x in xs) for k in CATS + ["min", "fgm", "fga", "ftm", "fta", "pf"]}
+    out = {k: r1(s[k] / n) for k in CATS + ["min", "fga", "fta", "pf"]}
     out["fg"] = r1(s["fgm"] / s["fga"], 3) if s["fga"] else None
     out["ft"] = r1(s["ftm"] / s["fta"], 3) if s["fta"] else None
+    t = [x for x in xs if "tpa" in x]          # OD1: 3PA (bu sezonun eski satırlarında yok; olan satırlardan)
+    if t and len(t) * 2 >= n:
+        a, m = sum(x["tpa"] or 0 for x in t), sum(x.get("tpm") or 0 for x in t)
+        out["tpa"] = r1(a / len(t))
+        out["tp"] = r1(m / a, 3) if a else None
+        fa = sum(x.get("fga") or 0 for x in t)
+        out["tpa_share"] = r1(a / fa, 2) if fa else None      # şutlarının ne kadarı üçlük (FG% bununla birlikte okunur)
     out["usage36"] = r1((s["fga"] + .44 * s["fta"] + s["tov"]) / s["min"] * 36) if s["min"] else None
     return out
 
@@ -78,6 +91,59 @@ def val(xs):
     n = len(xs)
     a = {k: sum((x.get(k) or 0) for x in xs) / n for k in CATS + ["fgm", "fga", "ftm", "fta"]}
     return round(sum(cat_z(a).values()), 2)
+
+
+def zones(xs):
+    """OD1: şut bölgeleri (ESPN play-by-play; satırda "zones" varsa): {"rim": [isabet, deneme, maç başı deneme], ...}."""
+    z = [x["zones"] for x in xs if x.get("zones")]
+    if len(z) < 3:
+        return None
+    out = {}
+    for k in ("rim", "mid", "three"):
+        m, a = sum(q[k][0] for q in z), sum(q[k][1] for q in z)
+        out[k] = [m, a, r1(a / len(z))]
+    tot = sum(v[1] for v in out.values())
+    out["games"] = len(z)
+    out["rim_share"] = r1(out["rim"][1] / tot, 2) if tot else None
+    out["rim_pct"] = r1(out["rim"][0] / out["rim"][1], 3) if out["rim"][1] else None
+    out["mid_pct"] = r1(out["mid"][0] / out["mid"][1], 3) if out["mid"][1] else None
+    return out
+
+
+def extras(xs, mpg):
+    """OD2 / OD6 / OD1 (6 Kas, podcast karşılaştırması): ay ay seyir, son 3 ayın seviyesi, faul, şut bölgeleri."""
+    e = {}
+    mon = {}
+    for m in sorted({x["date"][:7] for x in xs}):
+        ys = [x for x in xs if x["date"][:7] == m]
+        if len(ys) < 3:
+            continue
+        L = line(ys)
+        mon[m] = {"gp": len(ys), "min": L["min"], "pts": L["pts"], "fg": L["fg"], "fga": L["fga"], "ft": L["ft"],
+                  **({"tp": L["tp"], "tpa": L["tpa"]} if "tpa" in L else {}), "tpm": L["tpm"], "ast": L["ast"], "reb": L["reb"],
+                  "stl": L["stl"], "blk": L["blk"], "tov": L["tov"], "value": val(ys)}
+    if len(mon) >= 2:
+        e["months"] = mon
+    ms = sorted({x["date"][:7] for x in xs})
+    if len(ms) >= 5:
+        # OD2 kuralı: "dönüş" kariyer ortalamasına değil son 3 ayın seviyesine göre tartılır (Gillespie: FG Şub–Nis'te düştü)
+        late = [x for x in xs if x["date"][:7] in ms[-3:]]
+        early = [x for x in xs if x["date"][:7] not in ms[-3:]]
+        if len(late) >= 10 and len(early) >= 10:
+            Ll, Le = line(late), line(early)
+            e["late"] = {"from": ms[-3], "gp": len(late), "line": Ll, "value": val(late), "value_before": val(early),
+                         "fg": [Le["fg"], Ll["fg"]], "ft": [Le["ft"], Ll["ft"]], "min": [Le["min"], Ll["min"]],
+                         **({"tp": [Le.get("tp"), Ll.get("tp")]} if "tp" in Ll else {})}
+    # OD6: faul — 36 dk'da faul, 6 faulla atılma, faul sorunuyla kısalan maç (5+ faul ve dk ortalamanın 6+ altında)
+    pf = [x.get("pf") or 0 for x in xs]
+    mins = sum(x["min"] for x in xs)
+    if xs and mins:
+        e["fouls"] = {"pf": r1(sum(pf) / len(xs)), "pf36": r1(sum(pf) / mins * 36), "fouled_out": sum(1 for v in pf if v >= 6),
+                      "limited": sum(1 for x in xs if (x.get("pf") or 0) >= 5 and x["min"] <= (mpg or 0) - 6)}
+    z = zones(xs)
+    if z:
+        e["zones"] = z
+    return e
 
 
 def season_profile(R, min_gp):
@@ -160,6 +226,7 @@ def season_profile(R, min_gp):
                 ch.append([xs[i - 5]["date"], f"min {round(base)}→{round(m)}", r1(m)])
             base = m if base is None or abs(m - base) >= 6 else base
         S["role_changes"] = sorted(ch)[:12]
+        S.update(extras(xs, S["min"]))
         # yokluklar: takımın oynadığı, onun oynamadığı arka arkaya maçlar
         ab, cur = [], None
         for d, g, t in tg:
@@ -262,6 +329,68 @@ def views(cur_rank):
     return out
 
 
+PUNTS = ("pts", "fg", "ft", "tov", "ast", "reb", "tpm")
+
+
+def punt_values(R, min_gp=3):
+    """OD8 (6 Kas): bu sezonun kurgu değeri. 9 kategori z (maç başı) + bir kategori punt edilince sıra.
+    {isim: {"z": {kat: z}, "rank9": sıra, "punt": {kat: o kategori yokken sıra}, "best": en çok kazandıran punt}}.
+    Görüşü değiştirmez (Underwood AST punt: bağlam)."""
+    by = collections.defaultdict(list)
+    for r in R:
+        if played(r):
+            by[r["name"]].append(r)
+    Z = {}
+    for n, xs in by.items():
+        if len(xs) < min_gp:
+            continue
+        a = {k: sum((x.get(k) or 0) for x in xs) / len(xs) for k in CATS + ["fgm", "fga", "ftm", "fta"]}
+        Z[n] = {k: round(v, 2) for k, v in cat_z(a).items()}
+    tot = {n: sum(z.values()) for n, z in Z.items()}
+    rk = lambda f: {n: i + 1 for i, n in enumerate(sorted(Z, key=lambda n: -f(n)))}
+    R9 = rk(lambda n: tot[n])
+    RP = {k: rk(lambda n, k=k: tot[n] - Z[n][k]) for k in PUNTS}
+    out = {}
+    for n in Z:
+        pr = {k: RP[k][n] for k in PUNTS}
+        b = min(pr, key=pr.get)
+        out[n] = {"z": Z[n], "rank9": R9[n], "punt": pr, **({"best": b} if R9[n] - pr[b] >= 15 else {})}
+    return out
+
+
+def market():
+    """OD9 (6 Kas): piyasa bağlamı — sezon öncesi sıra (BBM sezon öncesi projeksiyonu, bizim 9 kategori değerimizle sıralı) ve
+    ESPN genel lig sahiplik % ile 7 / 14 günlük değişim. Görüşe girmez; takas / satış zamanı için."""
+    import csv
+    out = collections.defaultdict(dict)
+    p = os.path.join(NBA_SEASON, "projections", "bbm_preseason_2026.csv")
+    if os.path.exists(p):
+        V = {}
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            try:
+                f = {k: float(r[k]) for k in ("pts", "tpm", "reb", "ast", "stl", "blk", "fgp", "fga", "ftp", "fta", "tov")}
+            except (KeyError, ValueError):
+                continue
+            a = {**{k: f[k] for k in ("pts", "tpm", "reb", "ast", "stl", "blk", "tov")}, "fga": f["fga"], "fgm": f["fga"] * f["fgp"],
+                 "fta": f["fta"], "ftm": f["fta"] * f["ftp"]}
+            V[r["name"]] = sum(cat_z(a).values())
+        for i, n in enumerate(sorted(V, key=lambda n: -V[n])):
+            out[n]["preseason_rank"] = i + 1
+    H = load(os.path.join(NBA_SEASON, "raw", "espn_ownership_hist.json"), {}) or {}
+    ds = sorted(H)
+    if ds:
+        now = H[ds[-1]]
+        ago = lambda k: H[max([d for d in ds if d <= (dt.date.fromisoformat(ds[-1]) - dt.timedelta(days=k)).isoformat()] or [ds[0]])]
+        a7, a14 = ago(7), ago(14)
+        for n, v in now.items():
+            out[n]["own"] = v
+            if n in a7:
+                out[n]["own_7d"] = round(v - a7[n], 1)
+            if n in a14:
+                out[n]["own_14d"] = round(v - a14[n], 1)
+    return dict(out)
+
+
 def build():
     CAR = load(os.path.join(NBA, "career.json"), {}) or {}
     CR = load(os.path.join(NBA, "career_ranks.json"), {}) or {}
@@ -275,11 +404,25 @@ def build():
     TIERS = {k: X.pop("_tiers") for k, X in list(OLD.items()) + [(SEASON, C)]}
     V = views(RC)
     names = set(C) | set(V) | set(CAR) | {n for X in OLD.values() for n in X}
+    ROS = load(os.path.join(NBA_SEASON, "raw", "espn_rosters.json"), {}) or {}
+    PUNT = punt_values(box(SEASON))
+    MK = market()
     out = {}
     for n in sorted(names):
         e = {}
+        r_ = ROS.get(n) or {}
+        for k in ("age", "born", "exp"):            # OD7
+            if r_.get(k) is not None:
+                e[k] = r_[k]
+        if n in PUNT:
+            e["punt"] = PUNT[n]
+        if n in MK:
+            e["market"] = MK[n]
         c, r = CAR.get(n) or {}, CR.get(n) or {}
-        car = [[f"{int(y) - 1}-{y[2:]}", int(v.get("g") or 0), r1(v.get("min") or 0), (r.get(y) or {}).get("rank")]
+        # 6 Kas (sıra kaynağı tek): box'ı olan sezonda sıra box'tan (bu sezonla aynı yöntem); yoksa BBM (career_ranks)
+        boxr = lambda s_: ((OLD.get(s_) or {}).get(n) or {}).get("rank")
+        car = [[f"{int(y) - 1}-{y[2:]}", int(v.get("g") or 0), r1(v.get("min") or 0),
+                boxr(f"{int(y) - 1}-{y[2:]}") or (r.get(y) or {}).get("rank")]
                for y, v in sorted(c.items(), reverse=True) if v.get("g")]
         if car:
             e["career"] = car

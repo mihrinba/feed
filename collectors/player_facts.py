@@ -9,12 +9,17 @@ Claude bunları yeniden hesaplamaz; okur, yorumlar ve önemli olanı player_note
                  # "15 dk oynayan adam X yokken 30'a çıkıyor": takımın rotasyon oyuncusu (24+ dk) oynamadığı maçlarda dakika farkı 4+
   "blowouts": {"n", "min_blow", "min_close", "games": [[tarih, fark, dk]]}   # 20+ sayı farklı maçlar
   "dnp": {"counts": {sebep: n}, "last": [[tarih, sebep]]}
+  "shots": {"games", "tpa", "tp", "fga", "tpa_share"}       # OD1: 3PA (satırlarda tpa olan maçlardan)
+  "zones": {"rim": [isabet, deneme, maç başı], "mid", "three", "rim_share", "rim_pct", "mid_pct", "games"}   # OD1: ESPN pbp
+  "fouls": {"pf", "pf36", "fouled_out", "limited": [[tarih, faul, dk]]}    # OD6
 }}}"""
 import collections, datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import BOX, NBA_SEASON  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "collectors"))
+from player_history import zones  # noqa: E402  OD1: aynı bölge hesabı
 
 OUT = os.path.join(NBA_SEASON, "player_facts.json")
 ROT_MIN, OPP_MIN, BLOW = 24.0, 4.0, 20
@@ -77,8 +82,10 @@ def facts(R):
         mon = {}
         for m in sorted({x["date"][:7] for x in xs}):
             ys = [x for x in xs if x["date"][:7] == m]
+            t3 = [y for y in ys if "tpa" in y]
             mon[m] = {"gp": len(ys), "gs": sum(1 for y in ys if y.get("starter")), "min": avg(ys, "min"),
-                      **{k: avg(ys, k) for k in CATS}, "fg": pct(ys, "fgm", "fga"), "ft": pct(ys, "ftm", "fta")}
+                      **{k: avg(ys, k) for k in CATS}, "fg": pct(ys, "fgm", "fga"), "ft": pct(ys, "ftm", "fta"),
+                      **({"tpa": avg(t3, "tpa"), "tp": pct(t3, "tpm", "tpa")} if len(t3) * 2 >= len(ys) else {})}
         opp = []
         for t in {x["team"] for x in xs}:
             mine = [x for x in xs if x["team"] == t]
@@ -103,6 +110,18 @@ def facts(R):
         if bl:
             f["blowouts"] = {"n": len(bl), "min_blow": avg(bl, "min"), "min_close": avg(cl, "min"),
                              "games": [[x["date"], margin.get((x["gid"], x["team"]), 0), x["min"]] for x in bl][-5:]}
+        # OD1 / OD6 (6 Kas): 3PA payı, şut bölgeleri, faul
+        t3 = [x for x in xs if "tpa" in x]
+        if len(t3) * 2 >= len(xs):
+            f["shots"] = {"games": len(t3), "tpa": avg(t3, "tpa"), "tp": pct(t3, "tpm", "tpa"), "fga": avg(t3, "fga"),
+                          "tpa_share": round(sum(x["tpa"] for x in t3) / max(1, sum(x["fga"] for x in t3)), 2)}
+        z = zones(xs)
+        if z:
+            f["zones"] = z
+        mins = sum(x["min"] for x in xs)
+        f["fouls"] = {"pf": round(sum(x.get("pf") or 0 for x in xs) / len(xs), 1), "pf36": round(sum(x.get("pf") or 0 for x in xs) / max(1, mins) * 36, 1),
+                      "fouled_out": sum(1 for x in xs if (x.get("pf") or 0) >= 6),
+                      "limited": [[x["date"], int(x["pf"]), int(x["min"])] for x in xs if (x.get("pf") or 0) >= 5 and x["min"] <= f["min"] - 6][-5:]}
         if dn:
             f["dnp"] = {"counts": dict(collections.Counter(reason(r) for r in dn)),
                         "last": [[r["date"], reason(r)] for r in dn][-5:]}
