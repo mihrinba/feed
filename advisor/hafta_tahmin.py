@@ -133,7 +133,7 @@ def main():
     over = {}
     for s in a.set:
         n, v = s.split("=", 1)
-        over[n.strip()] = v.strip()
+        over[n.strip()] = (over[n.strip()] + "," if n.strip() in over else "") + v.strip()   # same player twice → both apply
 
     def player(s):
         n = s["player"]
@@ -154,14 +154,15 @@ def main():
             p = .75
         o = over.get(n, "")
         mult = 1.0
-        if o == "out":
-            g = []
-        elif o.startswith("games:"):          # exactly N games: after his return date if ESPN gave one, else the first N
-            k = int(o.split(":")[1]); allg = tg.get(team, []); src = g if len(g) >= k else allg; g = src[:k]; p = 1.0
-        elif o.startswith("p:"):              # chance per game, on the games left after the injury filter above
-            p = float(o.split(":")[1])
-        elif o.startswith("x:"):
-            mult = float(o.split(":")[1])
+        for oo in sorted(filter(None, o.split(",")), key=lambda x: not x.startswith("games:")):   # games: first, then p:/x:
+            if oo == "out":
+                g = []
+            elif oo.startswith("games:"):     # exactly N games: after his return date if ESPN gave one, else the first N
+                k = int(oo.split(":")[1]); allg = tg.get(team, []); src = g if len(g) >= k else allg; g = src[:k]; p = 1.0
+            elif oo.startswith("p:"):         # chance per game, on the games left after the injury filter above
+                p = float(oo.split(":")[1])
+            elif oo.startswith("x:"):
+                mult *= float(oo.split(":")[1])
         rate = {c: v * mult for c, v in rate.items()}
         now = {c: 0.0 for c in ST}; gp = 0
         for r in inwk:
