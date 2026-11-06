@@ -54,6 +54,7 @@ def schedule(cal, today_et, through, far=None):
 # İstatistik düzeltmeleri: her maç, oynandığı günden en az 1 gün sonra BİR KEZ daha çekilir (ESPN de sonradan düzeltiyor).
 
 
+FROZEN = ("played", "dnp", "min", "pts", "reb", "ast", "stl", "blk", "tov", "tpm", "fgm", "fga", "ftm", "fta", "starter")
 BACKFILL = 60      # OD1: run başına en çok bu kadar eski maç yeniden çekilir
 
 
@@ -106,7 +107,8 @@ def boxscores(games):
     redo = {g["id"] for g in games if g["done"] and g["id"] in have and g["id"] not in checked and g["date"] <= yday}
     # OD1 (6 Kas): 3PA + şut bölgeleri sonradan eklendi; eski satırları olan maçlar parça parça yeniden çekilir (hat 10 dk sınırı)
     old = sorted({r["gid"] for r in rows if r.get("played") and "tpa" not in r} - redo)
-    redo |= set(old[:BACKFILL])
+    backfill = set(old[:BACKFILL])
+    redo |= backfill
     new = []
     for g in games:
         if not g["done"] or (g["id"] in have and g["id"] not in redo):
@@ -159,6 +161,16 @@ def boxscores(games):
     for r in new:
         if r["gid"] in redo:
             r["rechecked"] = True
+    # OD1 geri doldurması sadece yeni alanları (3PA, bölgeler, +/-) ekler; sayıları DEĞİŞTİRMEZ (Serhat 6 Kas): ESPN'in sonradan
+    # yaptığı istatistik düzeltmeleri eski haftalara yazılınca Yahoo hafta toplamlarıyla 32 fark çıktı (checks.json). Sayılar
+    # maçın ertesi günkü tek yeniden kontrolde (rechecked) kesinleşir; sonra dokunulmaz.
+    keep = {(r["gid"], r["name"]): r for r in rows if r["gid"] in backfill}
+    for r in new:
+        o = keep.get((r["gid"], r["name"]))
+        if o:
+            for k in FROZEN:
+                if k in o:
+                    r[k] = o[k]
     fetched = {r["gid"] for r in new}
     rows = [r for r in rows if r["gid"] not in fetched]          # yeniden çekilen maçların eski satırları atılır
     if new:
