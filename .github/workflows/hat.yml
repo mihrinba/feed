@@ -30,6 +30,8 @@ jobs:
         run: python collectors/nba_pos.py
       - name: Oyuncu haberleri (başlık + link; deneme)
         continue-on-error: true
+        env:
+          NEWS_MIN_AGE_MIN: ${{ github.event_name == 'workflow_dispatch' && '0' || '60' }}   # Actions dakikası: son 60 dk'da çekildiyse atla (elle çalıştırma her zaman çeker)
         run: python collectors/news.py
       - name: Geçen sezon ortalamaları (eksik oyuncular, bir kez)
         continue-on-error: true
@@ -101,7 +103,8 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
           git push -q
-      - name: Dev sitesini güncel veriyle yeniden kur
+      - name: Dev sitesini güncel veriyle yeniden kur (sadece zamanlanmış / elle çalışmalarda; yorum push'larında değil, Actions dakikası)
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
