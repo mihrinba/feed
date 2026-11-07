@@ -6,11 +6,11 @@ _Son maç günü: 2026-11-06_
 ## 1. Karar
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Andrew Wiggins).
 - **AL: Alijah Martin (TOR) al, Andrew Wiggins bırak** — teklif $3
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 31dk (beklenen ~7); normalinin çok üstünde üretti (üçlük, FG%, top çalma); dakikası arttı: son 3 maç 15dk (önceki maçlar 7); Immanuel Quickley yokken 31dk (normalde 7) ama o maçlarda Scottie Barnes da yoktu ve yakında dönüyor; Scottie Barnes yokken 31dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor; Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor (o maçta Immanuel Quickley, Scottie Barnes, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 31dk (beklenen ~7); normalinin çok üstünde üretti (üçlük, FG%, top çalma); dakikası arttı: son 3 maç 15dk (önceki maçlar 7); Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor; Scottie Barnes yokken 31dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor; Immanuel Quickley yokken 31dk (normalde 7) ama o maçlarda Scottie Barnes da yoktu ve yakında dönüyor (o maçta Kawhi Leonard, Scottie Barnes, Immanuel Quickley oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: FG%; kaybettirdiği: blok, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Alijah Martin: son 4 maç: 16dk 10.0p 2.2r 1.8 3PM FG %74 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 23dk 4.0p 3.3r 1.0 3PM FG %22
 - **AL: Kenrich Williams (OKC) al, Bilal Coulibaly bırak** — teklif $3
-  - Neden dikkat çekti: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor (o maçta Jaylin Williams, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Jaylin Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Kenrich Williams: son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · gelecek hafta 4 maç | Bilal Coulibaly: son 3 maç: 27dk 7.3p 2.7r 1.0s 1.3b FG %60
 - Bırakma sırası (en zayıftan): Andrew Wiggins, Bilal Coulibaly, Jared McCain
@@ -29,20 +29,20 @@ _Son maç günü: 2026-11-06_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jaylin Williams, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Jaylin Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · gelecek hafta 4 maç
 - **Alijah Martin (TOR) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~7); normalinin çok üstünde üretti (üçlük, FG%, top çalma); dakikası arttı: son 3 maç 15dk (önceki maçlar 7); Immanuel Quickley yokken 31dk (normalde 7) ama o maçlarda Scottie Barnes da yoktu ve yakında dönüyor; Scottie Barnes yokken 31dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor; Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor — o maçta Immanuel Quickley, Scottie Barnes, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 31dk (beklenen ~7); normalinin çok üstünde üretti (üçlük, FG%, top çalma); dakikası arttı: son 3 maç 15dk (önceki maçlar 7); Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor; Scottie Barnes yokken 31dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor; Immanuel Quickley yokken 31dk (normalde 7) ama o maçlarda Scottie Barnes da yoktu ve yakında dönüyor — o maçta Kawhi Leonard, Scottie Barnes, Immanuel Quickley oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Andrew Wiggins yerine alırsak kazandırdığı: FG%; kaybettirdiği: blok, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 16dk 10.0p 2.2r 1.8 3PM FG %74 · gelecek hafta 4 maç
 - **Quenton Jackson (IND) → ALMA** (kısa vade)
   - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 19); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor
-  - Karar gerekçesi: son maçlardaki dakika artışı Obi Toppin, Ivica Zubac yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Karar gerekçesi: son maçlardaki dakika artışı Ivica Zubac, Obi Toppin yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 27dk 15.0p 5.7r 2.0s 2.3 3PM FG %45 · gelecek hafta 4 maç
 - **Jay Huff (IND) → ALMA** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 24dk (önceki maçlar 17)
-  - Karar gerekçesi: son maçlardaki dakika artışı Obi Toppin, Ivica Zubac, Kelly Oubre Jr. yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Karar gerekçesi: son maçlardaki dakika artışı Ivica Zubac, Obi Toppin, Kelly Oubre Jr. yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 24dk 9.3p 4.7r 1.3b FG %50 · gelecek hafta 4 maç
 - **Aaron Nesmith (IND) → AL** (kısa vade)
   - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 22); Tyrese Haliburton yokken 27dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor
@@ -73,7 +73,7 @@ _Son maç günü: 2026-11-06_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, 3PM, FT%, TO · geride REB, AST, STL, BLK, FG% · oynanan maç 27–26 · kalan maç 10–9
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Lauri Markkanen 4, Karl-Anthony Towns 4, Jaxson Hayes 4, Kel'el Ware 4, Norman Powell 3, Austin Reaves 3, Obi Toppin 4, Bilal Coulibaly 4, Tyler Herro 4, Grayson Allen 3 · yedek: Andrew Wiggins 3, Jared McCain 4
+- H4 önerilen ilk 10: Tyler Herro 4, Lauri Markkanen 4, Obi Toppin 4, Jaxson Hayes 4, Austin Reaves 3, Bilal Coulibaly 4, Karl-Anthony Towns 4, Kel'el Ware 4, Norman Powell 3, Grayson Allen 3 · yedek: Andrew Wiggins 3, Jared McCain 4
 - UC'a karşı tahmin (bu lineup'la): rahat önde 3PM · çekişmeli PTS, REB, STL, BLK, FG%, FT%, TO · geride — · punt: AST (5%)
 - En yakın alternatif: Andrew Wiggins ↔ Norman Powell (PTS -20%, STL -4%, BLK +7%, 3PM -5%, FG% +3%, TO +3%)
 
