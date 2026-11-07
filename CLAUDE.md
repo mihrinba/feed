@@ -16,6 +16,9 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
   `.prod-paused`'ı sil, push et: hat.yml kökü yeniden yayınlar (rsync --delete, dev/ hariç).
 
 ## Gereksinimler (git-gel olmasın)
+- **Varsayılan akış (Serhat 7 Kas):** Serhat bir hata / sorun söylediğinde varsayılan `docs/backlog.md`'ye yazmaktır, hemen düzeltilmez (açıkça "düzelt / yap / fixle" demedikçe).
+  "Düzelt" dediğinde varsayılan hattı çalıştırmamaktır: `data/run_request.txt` yazılmaz, `dev.yml` elle başlatılmaz; mesajın sonunda tek satır "Hattı çalıştırmadım (değişiklik bir sonraki çalışmada görünür)." denir.
+  Hat yalnızca Serhat "hattı çalıştır" (ya da açıkça hemen görünsün) dediğinde çalıştırılır. Kadro / veri güncellemeleri de bu kurala uyar.
 - Serhat "known issues'a ekle" derse iş hemen yapılmaz: `docs/backlog.md`'ye yazılır (özellik → F, sorun → K/B; öncelik, bağımlılık, dal). Dev'e alınmamış bir özelliğin dalındaki hata o özelliğin altına; düzeltme bir daldaysa dal adı yazılır. Toplu halledilince "Bitti"ye taşınır.
 - Serhat'ın her site isteği `docs/tasarim.md`'ye kural olarak yazılır (genel → G, ekran → S, ölçülebilir → R + `qa/run.py`), aynı commit'te.
 - Yeni istek mevcut bir kuralı bozuyorsa **değiştirmeden önce** söyle: "bu, S6'yı bozar (…); kuralı şöyle değiştirelim mi?" — onay gelince kural da değişir.
