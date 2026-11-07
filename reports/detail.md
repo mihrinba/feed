@@ -10,16 +10,16 @@
 - -0.6 Obi Toppin (IND) · son 1 maç: 19dk 11.0p 5.0r 1.0 3PM FG %50 · gelecek hafta 4 maç
 - -0.7 Grayson Allen (CHA) · son 4 maç: 24dk 15.0p 2.2r 3.8 3PM FG %51 · gelecek hafta 3 maç · dün gece kötü: 22dk 0.0p 2.0r 1.0s FG %0
 - -1.3 Kel'el Ware (MIL) · son 4 maç: 18dk 6.8p 6.8r 1.5b FG %29 · gelecek hafta 4 maç · dün gece kötü: 13dk 4.0p 3.0r 1.0b FG %29
-- -1.4 Jared McCain (OKC) · son 4 maç: 27dk 11.8p 4.8r 1.5s 1.0 3PM FG %40 · Chet Holmgren yokken 28dk (normalde 20); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 28dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 29dk 21.0p 5.0r 4.0s 1.0b 3.0 3PM FG %64 (maç değeri +11.5)
+- -1.4 Jared McCain (OKC) · son 4 maç: 27dk 11.8p 4.8r 1.5s 1.0 3PM FG %40 · Jalen Williams yokken 28dk (normalde 20); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 28dk (normalde 20); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 29dk 21.0p 5.0r 4.0s 1.0b 3.0 3PM FG %64 (maç değeri +11.5)
 - -1.8 Bilal Coulibaly (WAS) · son 3 maç: 27dk 7.3p 2.7r 1.0s 1.3b FG %60 · ilk beşten çıktı · gelecek hafta 4 maç
 - -2.0 Andrew Wiggins (MIA) · son 3 maç: 23dk 4.0p 3.3r 1.0 3PM FG %22 · gelecek hafta 3 maç
 
 ## Boştaki en iyi 25 aday (alma skoruna göre)
 - +2.6 Quenton Jackson (IND) · son 3 maç: 27dk 15.0p 5.7r 2.0s 2.3 3PM FG %45 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · hücumda daha fazla top alıyor · Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor · gelecek hafta 4 maç
 - +1.6 Jalen Slawson (IND) · son 3 maç: 22dk 5.7p 4.7r 1.0s 1.3b FG %29 · dakikası arttı: son 3 maç 22dk (önceki maçlar 11) · hücumda daha fazla top alıyor · Tyrese Haliburton yokken 19dk (normalde 9); Tyrese Haliburton dönüşü ~13.11 bekleniyor · gelecek hafta 4 maç
-- +1.0 Jay Huff (IND) · son 3 maç: 24dk 9.3p 4.7r 1.3b FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · gelecek hafta 4 maç
 - +1.0 Alijah Martin (TOR) · son 4 maç: 16dk 10.0p 2.2r 1.8 3PM FG %74 · dakikası arttı: son 3 maç 15dk (önceki maçlar 7) · Immanuel Quickley yokken 31dk (normalde 7) ama o maçlarda Scottie Barnes da yoktu ve yakında dönüyor · Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · Scottie Barnes yokken 31dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor · gelecek hafta 4 maç · dün gece yedekten: 31dk 27.0p 4.0r 2.0s 1.0b 6.0 3PM FG %82 (maç değeri +11.1)
-- +0.9 Kenrich Williams (OKC) · son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · dakikası arttı: son 3 maç 26dk (önceki maçlar 14) · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
+- +1.0 Jay Huff (IND) · son 3 maç: 24dk 9.3p 4.7r 1.3b FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · gelecek hafta 4 maç
+- +0.9 Kenrich Williams (OKC) · son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · dakikası arttı: son 3 maç 26dk (önceki maçlar 14) · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
 - +0.9 Aaron Nesmith (IND) · son 2 maç: 30dk 13.5p 2.5r 2.0s 1.0 3PM FG %42 · dakikası arttı: son 3 maç 27dk (önceki maçlar 22) · Tyrese Haliburton yokken 27dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor · gelecek hafta 4 maç
 - +0.7 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~11-09), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
 - +0.7 Nolan Traore (BKN) · son 3 maç: 27dk 16.3p 3.0r 1.7s 3.7 3PM FG %58 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · gelecek hafta 2 maç · diğer liglerde hızla ekleniyor (+%5, %11 sahipli)
