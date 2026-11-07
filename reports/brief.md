@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-06_
   - Gerekçe: Andrew Wiggins yerine alırsak kazandırdığı: FG%; kaybettirdiği: blok, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Alijah Martin: son 4 maç: 16dk 10.0p 2.2r 1.8 3PM FG %74 · gelecek hafta 4 maç | Andrew Wiggins: son 3 maç: 23dk 4.0p 3.3r 1.0 3PM FG %22
 - **AL: Kenrich Williams (OKC) al, Bilal Coulibaly bırak** — teklif $3
-  - Neden dikkat çekti: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor (o maçta Jalen Williams, Jaylin Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Cason Wallace, Chet Holmgren, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Kenrich Williams: son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · gelecek hafta 4 maç | Bilal Coulibaly: son 3 maç: 27dk 7.3p 2.7r 1.0s 1.3b FG %60
 - Bırakma sırası (en zayıftan): Andrew Wiggins, Bilal Coulibaly, Jared McCain
@@ -22,14 +22,14 @@ _Son maç günü: 2026-11-06_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Nic Claxton** (CHI, UC — lineup haftasının rakibi) Out: Head coach Tiago Splittler said Friday that Claxton (hamstring) is expected to make his season debut Sunday against the 76ers, per Joel Lorenzi of The Athletic. → dakika açılabilir: Patrick Williams, Isaac Okoro, Leonard Miller
-- 🆕 **Immanuel Quickley** (TOR, Wonderkid) Out: Quickley (hamstring) won't play Friday in Milwaukee, Michael Grange of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
 - 🆕 **Joan Beringer** (MIN, skynet) Out: Beringer was ruled out for the second half of Friday's game against the Pelicans due to a nasal fracture, Dane Moore of 'The Dane Moore NBA Podcast' reports.
+- 🆕 **Immanuel Quickley** (TOR, Wonderkid) Out: Quickley (hamstring) won't play Friday in Milwaukee, Michael Grange of Sportsnet.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
 - 🆕 **De'Andre Hunter** (SAC, FA) Out: Hunter (illness) is listed as out for Friday's game against San Antonio. → dakika açılabilir: Leaky Black, Jonathan Mogbo, Emanuel Sharp
 - Sakatlık listesinden çıkanlar (sahipli): Payton Pritchard, Peyton Watson, Sandro Mamukelashvili, Trey Murphy III
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Kenrich Williams (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jalen Williams, Jaylin Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 14); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Chet Holmgren, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 25dk 10.0p 5.0r 2.2 3PM FG %52 · gelecek hafta 4 maç
 - **Alijah Martin (TOR) → AL (hamlede)** (kısa vade)
@@ -38,11 +38,11 @@ _Son maç günü: 2026-11-06_
   - son 4 maç: 16dk 10.0p 2.2r 1.8 3PM FG %74 · gelecek hafta 4 maç
 - **Quenton Jackson (IND) → ALMA** (kısa vade)
   - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 19); hücumda daha fazla top alıyor; Tyrese Haliburton yokken 24dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor
-  - Karar gerekçesi: son maçlardaki dakika artışı Ivica Zubac, Obi Toppin yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Karar gerekçesi: son maçlardaki dakika artışı Obi Toppin, Ivica Zubac yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 27dk 15.0p 5.7r 2.0s 2.3 3PM FG %45 · gelecek hafta 4 maç
 - **Jay Huff (IND) → ALMA** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 24dk (önceki maçlar 17)
-  - Karar gerekçesi: son maçlardaki dakika artışı Ivica Zubac, Obi Toppin, Kelly Oubre Jr. yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
+  - Karar gerekçesi: son maçlardaki dakika artışı Obi Toppin, Ivica Zubac, Kelly Oubre Jr. yokluğuna denk geliyor ve hepsinin gelecek hafta başlamadan dönmesi bekleniyor; haftalık lineup'ta ancak gelecek hafta oynatabiliriz.
   - son 3 maç: 24dk 9.3p 4.7r 1.3b FG %50 · gelecek hafta 4 maç
 - **Aaron Nesmith (IND) → AL** (kısa vade)
   - Neden radarda: dakikası arttı: son 3 maç 27dk (önceki maçlar 22); Tyrese Haliburton yokken 27dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor
@@ -53,29 +53,29 @@ _Son maç günü: 2026-11-06_
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: FG%, ribaund, daha az top kaybı; kaybettirdiği: üçlük; ama tek maç verisi ve hafta sonuna geldik — alırsak pazartesi kilidinden önce yeterince görmeden oynatmak zorunda kalabiliriz. Ufuk: uzun vade (rol kalıcıysa).
   - henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç
 - **Walter Clayton Jr. (DAL) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~15); dakikası arttı: son 3 maç 23dk (önceki maçlar 11) — o maçta Marcus Sasser, Dereck Lively II oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~15); dakikası arttı: son 3 maç 23dk (önceki maçlar 11) — o maçta Dereck Lively II, Marcus Sasser oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: top çalma, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 23dk 13.3p 3.7r 1.0s 2.3 3PM FG %50 · gelecek hafta 4 maç
+- **Robert Williams III (POR) → BEKLE** (uzun vade)
+  - Neden radarda: normalinin çok üstünde üretti (blok, top çalma, FG%) — dakikası normal; isabet/şans kaynaklı olabilir
+  - Karar gerekçesi: öne çıkaran şey son maçtaki isabet; o maçta dakikası normaldi. Dakika artışı tek maça dayanıyor — normal dakikasında 2–3 maç daha aynı üretimi görürsek al.
+  - son 4 maç: 15dk 5.8p 5.5r 1.2s 1.5b FG %53 · gelecek hafta 3 maç
 - **Braden Smith (IND) → AL** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 22dk (önceki maçlar 8) (değerinin %17'i punt kategoriden)
   - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: FG%, blok, top çalma; kaybettirdiği: üçlük, sayı. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - son 3 maç: 22dk 9.7p 1.7r 1.7s 1.0b FG %59 · gelecek hafta 4 maç
-- **Tyrese Proctor (CLE) → AL** (uzun vade (rol kalıcıysa))
-  - Neden radarda: dakikası arttı: son 3 maç 20dk (önceki maçlar 12)
-  - Karar gerekçesi: Jared McCain yerine alırsak kazandırdığı: FG%, daha az top kaybı; kaybettirdiği: sayı, top çalma. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
-  - son 4 maç: 20dk 8.2p 3.8r 1.0s 1.8 3PM FG %46 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Bilal Coulibaly: ilk beşten çıktı
-- Dün gece iyi: Lauri Markkanen 34dk 24.0p 8.0r 8.0 3PM FG %40 · Jared McCain 29dk 21.0p 5.0r 4.0s 1.0b 3.0 3PM FG %64
+- Dün gece iyi: Lauri Markkanen 34dk 24.0p 8.0r 8.0 3PM FG %40 · Austin Reaves 38dk 25.0p 3.0r 4.0s 1.0 3PM FG %36 · Jared McCain 29dk 21.0p 5.0r 4.0s 1.0b 3.0 3PM FG %64
 - Dün gece kötü: Grayson Allen 22dk 0.0p 2.0r 1.0s FG %0 · Kel'el Ware 13dk 4.0p 3.0r 1.0b FG %29 · Bilal Coulibaly 24dk 9.0p 5.0r 1.0 3PM FG %60
 
 ## 6. Hafta
-- Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde 3PM, TO · geride PTS, REB, AST, STL, BLK, FG%, FT% · oynanan maç 26–25 · kalan maç 10–9
+- Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde PTS, 3PM, FT%, TO · geride REB, AST, STL, BLK, FG% · oynanan maç 27–26 · kalan maç 10–9
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Norman Powell 3, Jaxson Hayes 4, Austin Reaves 3, Kel'el Ware 4, Tyler Herro 4, Karl-Anthony Towns 4, Grayson Allen 3, Bilal Coulibaly 4, Lauri Markkanen 4, Obi Toppin 4 · yedek: Andrew Wiggins 3, Jared McCain 4
-- UC'a karşı tahmin (bu lineup'la): rahat önde 3PM · çekişmeli PTS, REB, BLK, FG%, FT%, TO · geride STL · punt: AST (6%)
-- En yakın alternatif: Jared McCain ↔ Norman Powell (PTS -10%, REB +6%, FG% -10%, FT% +4%, TO -4%)
+- H4 önerilen ilk 10: Austin Reaves 3, Kel'el Ware 4, Obi Toppin 4, Bilal Coulibaly 4, Lauri Markkanen 4, Karl-Anthony Towns 4, Grayson Allen 3, Tyler Herro 4, Norman Powell 3, Jaxson Hayes 4 · yedek: Jared McCain 4, Andrew Wiggins 3
+- UC'a karşı tahmin (bu lineup'la): rahat önde 3PM · çekişmeli PTS, REB, STL, BLK, FG%, FT%, TO · geride — · punt: AST (5%)
+- En yakın alternatif: Jared McCain ↔ Grayson Allen (PTS +3%, REB +5%, STL +4%, 3PM -3%, FG% -14%, FT% -5%)
 
 ## Kontrol (docs/tavsiye.md)
 - ❌ Boştaki en yüksek skorlu 5 aday radarda değerlendirildi: Jalen Slawson
