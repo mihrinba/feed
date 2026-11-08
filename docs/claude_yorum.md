@@ -257,6 +257,7 @@ Kural sürümü değişmedi (11): bunlar yazım kuralı, görüşleri yeniden ya
    eşik ve ROS için beklenen değer: Kötü (Powell): `"if blowouts keep him under 26 minutes"` + yorumda yalnız "29 minutes" başka cümlede →
    İyi: `"if minutes fall below 26"` + "Expect 29 to 30 minutes as the starter; under 26, as in the blowouts, he falls outside the Top 150."
    (`q_scen_expect` UYARI: koşulda dakika eşiği var, yorumda eşik ile farklı bir dakika ya da "expect" aynı cümlede yok.)
+   **Beklenen değer uydurulmaz** (8 Kas gece düzeltme yazımında görüldü: "Expect about 28 minutes" ctx'te karşılığı olmadan yazıldı): beklenen sayı ctx'ten gelir (bu sezonun ortalaması, son 14 gün, `proj`, geçen sezon, ilk beşken / yedekken ortalaması) ve kaynağıyla söylenir ("29 minutes this season", "31 as a starter last season"). ctx'te yoksa sayı yazılmaz; eşiği sayısız bir koşula çevir ("if he loses the start") ya da senaryoyu yazma.
 **Q13. Kıyas her zaman açık** (OD31, Markkanen). Neden: "against 25" neyin 25'i, ne zamanki? Okuyan tahmin etmek zorunda kalmamalı.
    Her karşılaştırma ölçütü ve zamanı söyler: "against 25 last season", "up from 22 before the trade", "against 36% for his career",
    "17.4 when Bane plays". Kötü: "His usage is 20 per 36 minutes against 25." → İyi: "His usage is 20 per 36 minutes, against 25 last season."
