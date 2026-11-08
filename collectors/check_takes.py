@@ -29,6 +29,7 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  (v7) dönen cümle: "even though" / "although" (Ware); önce sonuç, neden ayrı cümlede.
   UYARI  (v7) elenen bağlantı: "too few to separate", "than with …" (Bey–Missi); elediğin oyuncuyu anma.
   UYARI  (v7) Radar'da upside yok (Ware): yüksek tavan kayda yazılır ve yorumda net söylenir.
+  UYARI  (v11, OD23, toplu) aynı çalışmadaki v11 görüşlerin %90+'ı (en az 10) aynı aralık genişliğinde: aralık oyuncuya göre (check_range_spread).
 v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
 Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
 Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
@@ -169,7 +170,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -312,14 +313,40 @@ def check_v11(pn, v, cx, last_text):
         if OWN_MISS.search(c_):
             add("HATA", "v11_scen_own_miss", f"\"{c_}\": maç kaçırmak maç başı değeri değiştirmez; koşul dakika / rol / isabet / kullanım olmalı")
     # etiket koddan hesaplanır; yazdıysa tutarlı olmalı
-    rs, gp = ((cx or {}).get("rank") or {}).get("season"), (cx or {}).get("gp", 0)
-    lb = TR.label(v, rs, gp)
+    rk = (cx or {}).get("rank") or {}
+    rs, gp = rk.get("season"), (cx or {}).get("gp", 0)
+    lb = TR.label(v, rs, gp, rk.get("last14"))
     if v.get("label") and v["label"] != lb:
         add("UYARI", "v11_label", f"label {v['label']} ama veriden {lb}: etiketi yazma ya da aralığı düzelt")
     for k in ("upside", "upside_p", "upside_if"):
         if v.get(k):
             add("HATA", "v11_old_field", f"v11'de {k} yok: senaryolara taşı")
     return out
+
+
+RANGE_SAME_SHARE, RANGE_SAME_MIN = 0.9, 10   # OD23: toplu kontrol eşiği (en az 10 v11 görüş, %90+ aynı genişlik)
+
+
+def check_range_spread(views):
+    """OD23 (8 Kas review): görüş aralığı oyuncuya göre (yıldız / rolü sabit 1 kademe, normal 2, dönüş / rol belirsiz / çaylak 3).
+    Tek görüşte değil, aynı çalışmada yazılanların toplamında bakılır: `views` = {oyuncu: görüş}; v11 görüşlerin RANGE_SAME_SHARE+'ı
+    aynı genişlikteyse [("UYARI", "v11_range_same", mesaj)] (317 görüşün 317'si 2 kademeydi: mor bant belirsizlik farkı göstermiyordu)."""
+    from collections import Counter
+    w = Counter()
+    for v in (views or {}).values():
+        if (v or {}).get("rv", 0) >= TR.V11:
+            lo, hi = TR.rng(v)
+            if lo is not None and v.get("ros_range"):
+                w[hi - lo + 1] += 1
+    n = sum(w.values())
+    if n < RANGE_SAME_MIN:
+        return []
+    k, c = w.most_common(1)[0]
+    if c / n < RANGE_SAME_SHARE:
+        return []
+    dist = " · ".join(f"{x} kademe {w[x]}" for x in sorted(w))
+    return [("UYARI", "v11_range_same", f"{n} görüşün {c}'i (%{round(100 * c / n)}) {k} kademe genişliğinde ({dist}): aralık oyuncuya göre "
+             "(yıldız / rolü sabit 1, normal 2, dönüş / rol belirsiz / çaylak 3)")]
 
 
 def check_view(pn, v, cx, last_text, team_inj=None):
@@ -545,16 +572,19 @@ def main():
             if bad_top_n(v.get(k)):
                 warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
         warn.extend(f"{pn} dosya: {m}" for m in check_dossier(v, FACTS.get(pn)))
-    views = []
+    views, seen = [], {}
     for pn, v in (load(STATE, {}).get("players") or {}).items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
+        seen[pn] = v
         lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
         tm = (E_ctx.get(pn) or {}).get("team")
         res = check_view(pn, v, E_ctx.get(pn), lt, (T.get(tm) or {}).get("injuries") if tm else None)
         views.append({"player": pn, "rv": v.get("rv"), "issues": [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in res]})
         for lv, code, msg in res:
             (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")
+    batch = [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in check_range_spread(seen)]   # OD23: toplu kontrol
+    warn.extend(f"görüşler (toplu): {m}" for _, _, m, _ in batch)
     for x in err:
         print("HATA ", x)
     for x in warn:
@@ -562,7 +592,7 @@ def main():
     print(f"{n} yorum kontrol edildi · {len(err)} hata · {len(warn)} uyarı")
     if jpath:
         os.makedirs(os.path.dirname(jpath) or ".", exist_ok=True)
-        json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "takes": per, "views": views,
+        json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "takes": per, "views": views, "batch": batch,
                    "errors": len(err), "warnings": len(warn)}, open(jpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     sys.exit(1 if err and "--report" not in sys.argv else 0)
 

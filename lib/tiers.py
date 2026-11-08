@@ -88,33 +88,56 @@ def rng(v, key="ros_range"):
     return (i, i) if i is not None else (None, None)
 
 
-def label(v, rank_now=None, gp=0):
-    """v11 action label, from the view alone (Serhat 8 Kas, P8). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
-    STASH (out, worth holding) > SELL HIGH / BUY LOW (today's rank a full tier outside the band, 7+ games) > STREAM (dated window
-    only) > CORE (ROS Top 60) > BUBBLE (range across 150) > ROSTER (61–150) > WATCH (150+ with a path up) > None."""
+LABEL_MIN_GP = 8         # OD22 (8 Kas): SELL HIGH / BUY LOW için sezon maç sayısı eşiği (7 sezon toplamı için azdı)
+
+
+def label(v, rank_now=None, gp=0, rank_l14=None):
+    """v11 action label (Serhat 8 Kas, P8; kurallar OD21, 8 Kas review). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
+
+    rank_now = bugünkü sezon sırası (maç başı), gp = sezon maç sayısı, rank_l14 = son 14 günün sırası. Site her derlemede güncel
+    sırayı verir (OD22); görüş yazılırken kaydedilen rank_now eskir. Eski çağrı `label(v, r, gp)` çalışır (rank_l14 yoksa o şart atlanır).
+    Kademe indeksi: 0 Top 10 · 1 Top 20 · 2 Top 35 · 3 Top 60 · 4 Top 100 · 5 Top 150 · 6 150+. Sıra (ilk tutan kazanır):
+
+      STASH      role out ve aralığın iyi ucu Top 150 içinde (sakat, tutmaya değer). Out + 150+ → yukarı senaryo varsa WATCH.
+      SELL HIGH  bugünkü sıra Top 60 içinde (alıcısı olan, satılabilir oyuncu) ve bandın (ros_range) en az bir kademe üstünde;
+                 son 14 gün de bandın üstünde (tek bir sıcak hafta değil); LABEL_MIN_GP+ maç. Caruso #99 / Reed #63 gibi
+                 ~100. sıradakiler artık çıkmaz: kimse onlara "yüksek" fiyat ödemez.
+      BUY LOW    simetrik: ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında
+                 (toparlanmaya başladıysa fırsat kapanmıştır); LABEL_MIN_GP+ maç.
+      STREAM     tarihli dönem (now_range + window_end) ROS'tan en az bir kademe iyi ve dönemde en az Top 150; ROS Top 150 ya da
+                 aşağı (ROS Top 100 ve üstü zaten tutulur: CORE / ROSTER). Hayes: ROS Top 150, dönem Top 100 → STREAM.
+      CORE       ROS Top 60 ve üstü.
+      BUBBLE     gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya
+                 iniyor. Eskiden "aralık 150'yi kesiyor" idi: 317 görüşün 98'i (%31) BUBBLE'dı, 69'u ROS 150+ / [Top 150, 150+].
+      ROSTER     ROS Top 100 (#61–100).
+      WATCH      ROS 150+ ve yukarı senaryo (ok) var.
+      None       ROS 150+ ve senaryo yok: kadroluk değil (sitede ayrı bir durum adı Serhat'ın kararı; OD21 raporu)."""
     if not v:
         return None
     lo, hi = rng(v)
     if lo is None:
         return None
+    O = ORDER.index
     ros_i = idx(v.get("ros"), v.get("rv")) if is_tier(v.get("ros")) else lo
+    up = any((s or {}).get("dir") == "up" for s in (v.get("scenarios") or []))
     if v.get("role") == "out":
-        return "STASH" if lo <= ORDER.index("Top 150") else ("WATCH" if v.get("scenarios") else None)
-    if rank_now and gp >= 7:
-        ri = ORDER.index(band(rank_now))
-        if ri < lo and lo - ri >= 1 and ri <= ORDER.index("Top 100"):
+        return "STASH" if lo <= O("Top 150") else ("WATCH" if up else None)
+    if rank_now and gp >= LABEL_MIN_GP:
+        ri = O(band(rank_now))
+        r14 = O(band(rank_l14)) if rank_l14 else None
+        if ri < lo and rank_now <= BOUNDS["Top 60"][1] and (r14 is None or r14 < lo):
             return "SELL HIGH"
-        if ri > hi and ri - hi >= 1 and lo <= ORDER.index("Top 100"):
+        if ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
             return "BUY LOW"
-    n_lo, _ = rng(v, "now_range") if v.get("now_range") else (None, None)
-    if n_lo is not None and v.get("window_end") and n_lo <= ORDER.index("Top 150") and lo > ORDER.index("Top 150") - (1 if hi >= 6 else 0):
-        return "STREAM"
-    if ros_i is not None and ros_i <= ORDER.index("Top 60"):
+    if v.get("now_range") and v.get("window_end"):
+        n_lo, _ = rng(v, "now_range")
+        now_i = O(v["tier"]) if v.get("tier") in ORDER else n_lo
+        if now_i is not None and ros_i >= O("Top 150") and now_i < ros_i and now_i <= O("Top 150"):
+            return "STREAM"
+    if ros_i <= O("Top 60"):
         return "CORE"
-    if lo <= ORDER.index("Top 150") and hi >= ORDER.index("150+"):
+    if ros_i == O("Top 150") or (ros_i == O("Top 100") and hi >= O("150+")):
         return "BUBBLE"
-    if ros_i is not None and ros_i <= ORDER.index("Top 150"):
+    if ros_i == O("Top 100"):
         return "ROSTER"
-    if any((s or {}).get("dir") == "up" for s in (v.get("scenarios") or [])):
-        return "WATCH"
-    return None
+    return "WATCH" if up else None

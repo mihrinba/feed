@@ -29,6 +29,8 @@ def main(d, k):
             lt = tk[0]["text"] if tk else ""
             for lv, code, msg in C.check_view(n, {**p["view"], "rv": rv}, cx, lt, ((T.get(tm) or {}).get("injuries") if isinstance(T, dict) and tm else None)):
                 (err if lv == "HATA" else warn).append(f"{n} görüş {code}: {msg}")
+    for lv, code, msg in C.check_range_spread({n: {**p["view"], "rv": rv} for n, p in (o.get("players") or {}).items() if p.get("view")}):
+        warn.append(f"görüşler (toplu) {code}: {msg}")   # OD23: parçadaki görüşlerin %90+'ı aynı genişlikte
     for e in i["events"]:
         if e["id"] not in got:
             err.append(f"{e['player']} [{e['id']}]: olay yazılmadı")
