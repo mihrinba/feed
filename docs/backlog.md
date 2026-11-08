@@ -96,6 +96,24 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | F73 | P2 | **My team → Roster gün seçici ("‹ Tomorrow 📅 ›") küçük ve sıkışık** (telefon, Serhat 8 Kas): News · Season · gün seçici aynı satırda; gün düğmesi daha büyük olmalı, gerekirse ikinci satıra geçsin; takvim ikonu ayrı ve belirgin. Tasarım. | pkg-t3'de (8 Kas akşam): C — Season · Today · Tmrw · sonraki günler çipleri ("N play") + takvim düğmesi (S40, R81) | — | dev |
 | K212 | P1 | **My team → Tomorrow (gelecek hafta) kadrosunda Util'lerin arasına F girmiş** (Serhat 8 Kas, telefon: G, G, G, F, F, C, Util, Util, **F Coulibaly**, Util Burries, BN…). Gelecek haftanın (W4) Yahoo kadrosu henüz yok; site tahmin ediyor (geçen haftanın kilitli kadrosu, bırakılan başlangıç oyuncusunun yerine benchteki en iyi). Bırakılan Wiggins'in (F) yerine gelen Coulibaly kendi yuvasında (F'ler arasında) değil sona eklenmiş. Düzeltme: yerine geçen oyuncu bırakılanın yuvasına; ayrıca ekranda bu kadronun **tahmin** olduğu açıkça yazılsın (Matchups'taki "lineups estimated" gibi; My team'de görünmüyor). | pkg-t3'de (8 Kas akşam): build.py yerine geçeni bırakılanın yuvasına koyar (test eklendi); My team'de "Estimated lineup · Yahoo lineup not in yet" (S42) | — | dev |
 
+### Serhat'ın dev turu — 8 Kas gece (telefon, toplu yapılacak)
+
+| # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K227 | P2 | **P8 sıra geçmişinin ilk noktası gürültülü** (Reaves ▲#4): rank_history ilk haftanın sonundan (≥3 maç) başlıyor; 2. haftadan başlasın. | açık | — | dev |
+| F74 | P2 | **Senaryo koşul metni grafikte çok uzun** ("if Doncic sits and his usage jumps"): kısaltma (≤ 24 karakter) ya da grafikte işaret (*1) + altta açıklama. Konuşulacak / tasarım. | tartışılacak | OD26 | dev+main |
+| OD30 | P2 | **Senaryo eşiği ile beklenen arasındaki fark yazılmıyor** (N. Powell: "if blowouts keep him under 26 minutes → 150+", ama ROS Top 100 için beklenen dakika yazmıyor). Görüş / yorum beklenen dakikayı (ya da eşiğin karşılığını) söylesin. | açık | OD26 | main |
+| K228 | P2 | **P8: sezon çizgisi ile bugünün sıra etiketi üst üste** (Wiggins #220). | açık | — | dev |
+| OD31 | P2 | **Karşılaştırma açık yazılmıyor** (Markkanen: "usage is 20 per 36 minutes against 25" — 25'in geçen sezon olduğu belli değil). Kıyas her zaman açıkça ("against 25 last season"). | açık | — | main |
+| K229 | P1 | **Matchups maç sayısı (F71) istenen gibi olmamış**: telefonda "29 done" + içi boş noktalar; kalan sayı yok, okunmuyor. Tekrar bakılacak (sayı + nokta + "8 left"?). Ayrıca Haram'da noktalar skorla çakışıyor ve ekran testi yakalamadı → R kuralı. | açık | F71 | dev |
+| K230 | P1 | **Matchups → Today's stats: oyuncu satırında sadece saat ("00:00") yazıyor**, rakip / maç yok (ör. "LAL @ ATL 00:00" olmalı); sığmıyorsa kısa hali. | açık | — | dev |
+| OD32 | P1 | **Hezonja "WATCH ↑ Top 150" saçma**: 150+ oyuncuya tek kademe yukarı senaryo WATCH vermemeli (OD28 kuralı yazana uyarı veriyor ama mevcut görüşler eski; etiket kuralı da: WATCH yalnız hedef ≤ Top 100 ise). Etiket kuralı + mevcut görüşlerin bir sonraki yazımda temizlenmesi. | açık | OD28 | main |
+| K231 | P3 | **Players → Filters → Sort "Target" ne?** Anlaşılmıyor: WATCH hedefine göre sıralama (OD29). Adı / açıklaması ("Watch target") ya da sadece WATCH seçiliyken görünsün. | açık | OD29 | dev |
+| F75 | P2 | **Players: Total seçilince sıra (#) ve Value de toplamlara göre** (z-score toplamlardan; şu an maç başı kalıyor, S45 / G24). | açık | F65 | dev |
+| OD33 | P2 | **SELL HIGH / BUY LOW ile CORE / ROSTER aynı anda**: oyuncu SELL HIGH ise aynı zamanda CORE ya da ROSTER da olabilir; iki etiket birlikte gösterilsin (ör. "CORE · SELL HIGH"). | açık | OD21 | main+dev |
+| F76 | P2 | **Telefonda takım sayfası da oyuncu kartı gibi açılır pencere**: Back yerine × düğmesi; aşağı kaydırınca üstte takım renginde ince şerit + takım adı kalsın (oyuncu kartındaki gibi). | açık | — | dev |
+| OD34 | P1 | **Yorumlar bazen dolambaçlı** (LaVine: oynadığı / kaçırdığı maç sayısı ayrıca anılmış, akış dağınık). Yazım kuralı: önce hüküm, sonra 2–3 neden, gereksiz sayı yok; örnekli. | açık | — | main |
+
 ## 3. Hatırlatmalar
 
 - `SITE_TOKEN` (mihrinba org, 60 gün) ~28 Aralık 2026'da bitiyor; 21 Aralık'ta hatırlatma kurulu. Bitince canlı ve dev yayını durur.
