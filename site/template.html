@@ -6595,7 +6595,7 @@ function P8VIEW(name, T){
   const hist = (D.rhist || {})[name] || [], p0 = hist.length ? dd(hist[0][0]) : new Date(today - 21 * 864e5);
   const span = Math.max(7, (today - p0) / 864e5), XT = L + 78;
   const x = d => d <= today ? L + (XT - L) * Math.max(0, (d - p0) / 864e5) / span : XT + (W - R - XT) * Math.min(1, ((d - today) / 864e5) / ((end - today) / 864e5)) ** .5;
-  const yr = i => TOP + i * RH, ti = t => P8T.indexOf(t), o = [];
+  const yr = i => TOP + i * RH, ti = t => P8T.indexOf(t), o = [], rys = [];   // rys: right-edge label rows (no overlap)
   P8L.forEach((t, i) => o.push(`<line x1="${L}" x2="${W - R}" y1="${yr(i) + RH / 2}" y2="${yr(i) + RH / 2}" class="p8g"/><text x="${L - 6}" y="${yr(i) + RH / 2 + 3.5}" class="p8y" text-anchor="end">${t}</text>`));
   o.push(`<text x="${x(p0).toFixed(1)}" y="${yb + 13}" class="p8x">${esc(fd(hist.length ? hist[0][0] : nbaDay()))}</text><text x="${XT}" y="${yb + 13}" class="p8x b" text-anchor="middle">Today</text><text x="${W - R}" y="${yb + 13}" class="p8x" text-anchor="end">Apr</text>`);
   const out = T.role === 'out', back = T.return || (D.injRet || {})[name];
@@ -6616,15 +6616,15 @@ function P8VIEW(name, T){
   (T.scenarios || []).slice(0, 2).forEach(sc => { const tg = ti(sc.tier); if (!last || tg < 0) return; const up = sc.dir === 'up', r = last[2];
     const ax = x(last[0]) + (W - R - x(last[0])) * .62, y0 = up ? yr(r[0]) + 1 : yr(r[1] + 1) - 1, y1 = yr(tg) + RH / 2, c = up ? 'up' : 'dn';
     const tri = up ? `${ax - 4},${y1 + 6} ${ax + 4},${y1 + 6} ${ax},${y1 - 1}` : `${ax - 4},${y1 - 6} ${ax + 4},${y1 - 6} ${ax},${y1 + 1}`;
-    o.push(`<line x1="${ax.toFixed(1)}" x2="${ax.toFixed(1)}" y1="${y0}" y2="${(y1 + (up ? 5 : -5)).toFixed(1)}" class="p8a ${c}"/><polygon points="${tri}" class="p8p ${c}"/><text x="${(ax - 7).toFixed(1)}" y="${(y1 + 3.5).toFixed(1)}" class="p8c ${c}" text-anchor="end">${esc(sc.if || '')}</text><line x1="${(ax + 5).toFixed(1)}" x2="${W - R}" y1="${y1}" y2="${y1}" class="p8t ${c}"/><text x="${W - R + 5}" y="${(y1 + 3.5).toFixed(1)}" class="p8r ${c}">${esc(sc.tier)}</text>`); });
+    o.push(`<line x1="${ax.toFixed(1)}" x2="${ax.toFixed(1)}" y1="${y0}" y2="${(y1 + (up ? 5 : -5)).toFixed(1)}" class="p8a ${c}"/><polygon points="${tri}" class="p8p ${c}"/><text x="${(ax - 7).toFixed(1)}" y="${(y1 + 3.5).toFixed(1)}" class="p8c ${c}" text-anchor="end">${esc(sc.if || '')}</text><line x1="${(ax + 5).toFixed(1)}" x2="${W - R}" y1="${y1}" y2="${y1}" class="p8t ${c}"/><text x="${W - R + 5}" y="${(y1 + 3.5).toFixed(1)}" class="p8r ${c}">${esc(sc.tier)}</text>`); rys.push(y1); });
   o.push(`<line x1="${XT}" x2="${XT}" y1="${TOP - 4}" y2="${yb}" class="p8td"/>`);
   if (hist.length) { o.push(`<polyline points="${hist.map(([d, r]) => `${x(dd(d)).toFixed(1)},${(TOP + P8RY(r) * RH).toFixed(1)}`).join(' ')}" class="p8l"/>`);
-    const [d, r] = hist[hist.length - 1], cx = x(dd(d)), cy = TOP + P8RY(r) * RH;
-    o.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" class="p8n"/><line x1="${(cx + 6).toFixed(1)}" x2="${W - R}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}" class="p8nl"/><text x="${W - R + 5}" y="${(cy + 3.5).toFixed(1)}" class="p8nr">#${r}</text>`); }
+    const [d, r] = hist[hist.length - 1], cx = x(dd(d)), cy = TOP + P8RY(r) * RH; let ly = cy; for (const s of [11, -11, 22, -22]) { if (!rys.some(y => Math.abs(y - ly) < 11)) break; ly = cy + s; }
+    o.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" class="p8n"/><line x1="${(cx + 6).toFixed(1)}" x2="${W - R}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}" class="p8nl"/><text x="${W - R + 5}" y="${(ly + 3.5).toFixed(1)}" class="p8nr">#${r}</text>`); }
   else o.push(`<text x="${(L + XT) / 2}" y="${TOP + 3.5 * RH + 4}" class="p8x" text-anchor="middle">no games</text>`);
   const at = T.at ? `${fd(T.at.slice(0, 10))}, ${new Date(T.at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}` : '';
-  const pv = T.prev && T.prev.range ? (() => { const a = rr(T.prev.range), b = ros; if (!a || !b) return ''; const up = (b[0] + b[1]) < (a[0] + a[1]);
-    return ` <b class="p8ch ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} from ${esc(T.prev.range[0] === T.prev.range[1] ? T.prev.range[0] : T.prev.range[0] + '–' + P8L[a[1]])}</b>`; })() : '';
+  const pv = T.prev && T.prev.range ? (() => { const a = rr(T.prev.range), b = ros; if (!a || !b) return ''; const up = (b[0] + b[1]) < (a[0] + a[1]), same = (b[0] + b[1]) === (a[0] + a[1]);
+    return same ? ` <b class="p8ch">was ${esc(T.prev.range[0] === T.prev.range[1] ? T.prev.range[0] : T.prev.range[0] + '–' + P8L[a[1]])}</b>` : ` <b class="p8ch ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} from ${esc(T.prev.range[0] === T.prev.range[1] ? T.prev.range[0] : T.prev.range[0] + '–' + P8L[a[1]])}</b>`; })() : '';
   const lab = T.label ? `<span class="p8lb p8-${T.label.toLowerCase().replace(' ', '')}">${esc(T.label)}</span>` : '';
   return `<div class="fvb p8v"><div class="fvh"><b>Claude's view</b>${lab}</div><div class="p8ts">${esc(at)}${pv}${T.prev && T.prev.range ? '<button class="p8pv" data-p8prev>Last view</button>' : ''}</div>
     <svg viewBox="0 0 ${W} ${H}" class="p8svg" role="img" aria-label="Claude's view chart">${o.join('')}</svg>${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}</div>`;
