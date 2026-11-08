@@ -59,7 +59,7 @@ def merge(out):
     got = set()
     for f in sorted(glob.glob(os.path.join(out, "out_*.json"))):
         o = json.load(open(f, encoding="utf-8"))
-        rv, at = o.get("rules"), o.get("at") or now
+        rv, at = o.get("rules"), now   # 8 Kas: ajanın "at"ı yok sayılır (ajanlar 12:00 gibi uydurma saatler yazdı)
         for n, p in (o.get("players") or {}).items():
             for t in ([p["take"]] if p.get("take") else []) + list(p.get("takes") or []):   # 8 Kas: bir oyuncuya iki olay (gece maçı + review) → "takes"
                 if t.get("text") and t.get("id"):
