@@ -5530,7 +5530,7 @@ html.zoomed body .sheet.pcs .box{touch-action:auto}
 .gl-all .gtag{margin:0;flex:0 0 auto}
 .gm.gl-ao{border-top:6px solid var(--bg)}
 .gm.gl-ao .gh2{background:var(--soft)}
-/* the takes bar: "Claude's takes" · All / Interesting / None · Inline / Below */
+/* the takes segments (F77: in Settings): All / Relevant / None · Inline / Below */
 .gl-tk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .gl-tkh{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:auto}
 .gl-seg{display:flex;gap:2px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,var(--card))}
@@ -5588,6 +5588,25 @@ html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important
 .gl-fl .gl-fb{justify-content:center;margin-top:auto}
 @media (max-width:699px){ #out .gbx td.gn small.gsm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #out .gbx td.gn small.gsm .gl-lb{margin:0 5px 0 0;vertical-align:0} }   /* phones: the label first on the small line, the rest cut with … (R49) */
 #out .gbx td.gn b .gl-lb{margin-left:2px}
+/* F77 (Serhat 8 Kas gece): Settings — Claude's takes filter / place (segments next to the label; narrow sheets: under it) */
+.set.setk{cursor:default;flex-wrap:wrap;row-gap:8px} .set.setk>span{flex:1 1 170px;min-width:0} .set.setk .gl-seg{flex:0 0 auto;margin-left:auto}
+/* F76 (Serhat 8 Kas gece): phones — the team page opens like the player card: a sheet over the dimmed page, × instead of Back,
+   a thin team-colour strip on top once the header scrolls away. iPad / PC unchanged (Back on iPad, the popup's × on wide) */
+.tpmini{display:none}
+@media (max-width:699px){
+  #tpage{background:rgba(5,8,14,.45) !important;padding:calc(36px + env(safe-area-inset-top)) 0 0 !important}
+  :root[data-theme="dark"] #tpage{background:rgba(0,0,0,.74) !important}
+  #tpage>.tpg{position:relative;background:var(--bg);border-radius:18px 18px 0 0;box-sizing:border-box;min-height:calc(100dvh - 36px - env(safe-area-inset-top));padding:44px 12px calc(24px + env(safe-area-inset-bottom)) !important}
+  #tpage>.tpg::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent)}
+  #tpage .tpback{display:none !important}
+  #tpage .tpcl{display:grid;place-items:center;position:absolute;top:8px;right:12px;z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink);cursor:pointer}
+  #tpage .tpcl svg{width:16px;height:16px}
+  #tpage .tpmini{display:flex;grid-column:1 / -1;position:sticky;top:calc(-36px - env(safe-area-inset-top));z-index:5;height:46px;margin:-44px -12px -2px;align-items:center;gap:10px;padding:0 10px 0 16px;background:var(--tc);color:#fff;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  #tpage .tpg.tpmon .tpmini{opacity:1;transform:none;pointer-events:auto}
+  #tpage .tpmini b{font:700 19px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  #tpage .tpmini span{font:700 12px Inter,sans-serif;opacity:.85;white-space:nowrap;margin-right:auto}
+  #tpage .tpmini .tpmx{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;font-size:13px;cursor:pointer}
+}
 </style>
 </head>
 <body>
@@ -5674,7 +5693,7 @@ const HELP = {
   ${TAKEH}`,
  games: `<h3>NBA</h3>
   <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>All</b> at the top of the list opens every game of the day, one under the other. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: the <b>Team</b> totals and who <b>did not play</b> and why. Wide screens: the panel icon at the bottom of the list folds it into a narrow strip. <b>Standings</b>: the NBA standings.</p>
-  <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. <b>All</b> = every note, <b>Interesting</b> = only players whose situation moved (view ▲▼, starter ↔ bench, back from an injury), <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> under the game's tables.</p>`,
+  <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
   <p>Wide screens: the open matchup has an orange edge and ›. The ‹ at the top left of the matchup hides the list and the weeks (both teams side by side); › brings them back. The ‹ Collapse at the bottom of the left menu folds it into icons.</p>
@@ -5705,11 +5724,20 @@ function openSettings(){
   $('#help').innerHTML = `<h3>Settings</h3>
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
     <label class="set"><span>Colors in League Stats<small>shade each column from best (green) to worst (red)</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
+    ${tkSet()}
     <details class="dbgd"><summary>How to read this page</summary><div class="hlp">${HELP[helpKey()] || ''}</div></details>
     <details class="dbgd"><summary>Data status</summary>${debugInfo()}</details>`;
-  $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); };
-  $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); paint(); };
+  $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); drawIcons(); };
+  $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); };
+  $('#help').querySelectorAll('[data-stk],[data-stp]').forEach(b => b.onclick = e => { e.stopPropagation();
+    if (b.dataset.stk) { glTkF = b.dataset.stk; st.set('tkf', glTkF); } else { glTkP = b.dataset.stp; st.set('tkp', glTkP); }
+    $('#help').querySelectorAll('[data-stk]').forEach(x => x.setAttribute('aria-pressed', x.dataset.stk === glTkF)); $('#help').querySelectorAll('[data-stp]').forEach(x => x.setAttribute('aria-pressed', x.dataset.stp === glTkP));
+    paint(); });
   $('#sheet').classList.add('on'); }
+// F77 (Serhat 8 Kas gece): Claude's takes on Games — which notes (All / Relevant / None) and where (Inline / Below), remembered in the browser
+function tkSet(){ const sg = (k, cur, xs) => `<div class="gl-seg">${xs.map(([v, t]) => `<button data-${k}="${v}" aria-pressed="${cur === v}">${t}</button>`).join('')}</div>`;
+  return `<div class="set setk"><span>Claude's takes on Games<small>Relevant = your players + free agents worth a look</small></span>${sg('stk', glTkF, [['all', 'All'], ['rel', 'Relevant'], ['none', 'None']])}</div>
+    <div class="set setk"><span>Takes placement<small>Inline under the player · Below the game</small></span>${sg('stp', glTkP, [['in', 'Inline'], ['below', 'Below']])}</div>`; }
 $('#dbg').onclick = openSettings;
 // wide screens: the settings as small icons in the header (the phone keeps them behind the gear)
 const IC = {
@@ -5718,17 +5746,19 @@ const IC = {
   heat: '<rect x="3" y="3" width="7" height="7" rx="1.5" fill="#3fb66b" stroke="none"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="#f0703c" stroke="none"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="#f0703c" stroke="none"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="#3fb66b" stroke="none"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 3.9"/><path d="M12 17.2h.01"/>',
   info: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
-  reload: '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'};
+  reload: '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 function drawIcons(){
   const dark = document.documentElement.dataset.theme === 'dark';
   const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
   $('#hic').innerHTML = b('reload', IC.reload, 'Refresh') + b('theme', dark ? IC.sun : IC.moon, dark ? 'Light mode' : 'Dark mode') + b('heat', IC.heat, 'Table colors (best green → worst red)', heatOn)
-    + b('help', IC.help, 'How to read this page') + b('data', IC.info, (D.checks || []).length ? `Data status · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Data status');
+    + b('help', IC.help, 'How to read this page') + b('data', IC.info, (D.checks || []).length ? `Data status · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Data status') + b('set', IC.gear, 'Settings');   // F77: Settings (dark mode, colors, Claude's takes)
   { const d = document.querySelector('#hic [data-ic="data"]'); if (d && (D.checks || []).length) d.insertAdjacentHTML('beforeend', `<i class="cbadge">${D.checks.length}</i>`); }
   document.querySelectorAll('#hic [data-ic]').forEach(x => x.onclick = () => { const k = x.dataset.ic;
     if (k === 'reload') { x.classList.add('spin'); fetch(location.href.split('#')[0], {cache: 'reload'}).catch(() => {}).finally(() => location.reload()); }   // the installed app has no pull-to-refresh: fetch the page past the cache, then reload
     else if (k === 'theme') { const t = dark ? 'light' : 'dark'; st.set('theme', t); applyTheme(t); drawIcons(); }
     else if (k === 'heat') { heatOn = !heatOn; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); }
+    else if (k === 'set') openSettings();
     else { $('#help').innerHTML = k === 'help' ? `<div class="hlp">${HELP[helpKey()] || '<p>No notes for this page.</p>'}</div>` : `<h3>Data status</h3>${debugInfo()}`; $('#sheet').classList.add('on'); } });
 }
 // Yahoo vs ESPN: every open difference stays listed until it's corrected (it then drops off by itself) or you ignore it
@@ -6541,10 +6571,8 @@ function gWeekStrip(){ const today = D.demoLive ? D.demoLive.date : nbaDay(), NS
 // F64: wide screens — the Box scores view is a switch on the day strip (the left menu keeps Games / Standings; every other screen stays as it was)
 const DVB = () => `<button class="gdvb" data-nbv="${nbV === 'd' ? 'g' : 'd'}" aria-pressed="${nbV === 'd'}" title="Every game of the day on one page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg><span>Box scores</span></button>`;
 // F70: All (every game of the day), the takes filter / place and the folding game list — remembered in the browser
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gall],[data-gltk],[data-glpl],[data-glf]'); if (!b || tab !== 'games') return; e.stopPropagation();
-  if (b.dataset.gltk) { glTkF = b.dataset.gltk; st.set('gltk', glTkF); }
-  else if (b.dataset.glpl) { glTkP = b.dataset.glpl; st.set('glpl', glTkP); }
-  else if (b.hasAttribute('data-glf')) { glFold = !glFold; st.set('glf', glFold ? '1' : '0'); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gall],[data-glf]'); if (!b || tab !== 'games') return; e.stopPropagation();
+  if (b.hasAttribute('data-glf')) { glFold = !glFold; st.set('glf', glFold ? '1' : '0'); }
   else { gOpen = gOpen === 'all' && !WIDE.matches ? '-' : 'all'; gTm = ''; }
   paint(); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gwk]'); if (!b) return; e.stopPropagation(); SOON(b, () => { gSet(addDay(gDay, 7 * +b.dataset.gwk)); gOpen = ''; gTm = ''; render(); }); }, true);
@@ -6567,7 +6595,11 @@ function gDayBar(){
   return bar; }
 /* F11 (A): the NBA tab — Games | Standings; standings from our box scores (East / West, play-in lines) */
 // F70: Claude's takes filter (all / int / none) and place (in / below), the folded game list (wide)
-let glTkF = st.get('gltk') || 'all', glTkP = st.get('glpl') || 'in', glFold = st.get('glf') === '1';
+// F77 (Serhat 8 Kas gece): the takes filter / place live in Settings now (gear in the header); default Relevant + Below. New keys: the old All / Inline default does not carry over
+var glTkF = ['all', 'rel', 'none'].includes(st.get('tkf')) ? st.get('tkf') : 'rel', glTkP = st.get('tkp') === 'in' ? 'in' : 'below';
+let glFold = st.get('glf') === '1';
+const TKW = new Set(['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'STASH', 'BUY LOW']);   // F77: a free agent's label that is a move by itself (plain WATCH, ~70 players, needs a move or a good night: else every night lists dozens)
+const tkGood = l => !!l && (l.min || 0) >= 20 && (l.pts || 0) + 1.2 * (l.reb || 0) + 1.5 * (l.ast || 0) + 3 * ((l.stl || 0) + (l.blk || 0)) + 0.5 * (l.tpm || 0) - (l.tov || 0) >= 35;   // F77: "clearly good night" (fantasy-points line ≥ 35 in 20+ min)
 let nbV = (() => { try { const v = st.get('nbv') || 'g'; return v === 'd' ? 'g' : v; } catch (e) { return 'g'; } })()   // F70: Box scores (d) is gone → Games, nbOpen = '';
 // F36 (Serhat chose A, 2 Nov): phones / iPad — Games | Standings are the header card's own tabs; under Games the day strip, under Standings
 // East / West (jump to the table); the card never disappears, the page doesn't jump
@@ -6743,7 +6775,7 @@ function gamesView(me){
   // ---- F70 (Serhat 8 Nov, drawing B): Claude's takes inside the box score + "All" (every game of the day, one under the other).
   // Each player: his label (CORE / WATCH …) next to the name; under the row (Inline) or under the game's tables (Below) the chips of what moved
   // tonight (view ▲▼ from the note / the view written that night, starter ↔ bench, back from an injury) and Claude's note on the game.
-  // Filter: All (every note) · Interesting (only players whose situation moved) · None (no labels, no notes). Both remembered in the browser.
+  // Filter: All (every note) · Relevant (F77: mine + choosy free agents, tkRel) · None (no labels, no notes). Set in Settings, remembered in the browser.
   const TKF = glTkF, TKP = glTkP, GTD = ((D.gturn || {}).days || {})[gDay] || {}, GTN = (D.gturn || {}).now || {};
   const turnOf = (k, l) => { if (GTD[k]) return GTD[k]; const x = GTN[k]; if (!x || !l || x[0] >= gDay) return [];   // a night not in our box scores yet (tonight): same rule on ESPN's live line
     const out = [], s1 = !!l.st; if (x[2] && [...x[2]].every(c => (c === 'S') !== s1)) out.push(s1 ? 'st' : 'bn');
@@ -6759,10 +6791,17 @@ function gamesView(me){
     const a = P8X(t.prev.range), b = P8X(t.ros_range) || (P8T.indexOf(t.ros) >= 0 ? [P8T.indexOf(t.ros), P8T.indexOf(t.ros)] : null); if (!a || !b || a[0] + a[1] === b[0] + b[1]) return '';
     const up = b[0] + b[1] < a[0] + a[1]; return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Claude's view moved">${up ? '▲' : '▼'} ${esc(P8R(a))} → ${esc(P8R(b).replace(/^Top /, ''))}</i>`; };
   const dayNotes = n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || '')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));   // K17: only what this night triggered
-  const tkOf = (n, k, l) => { const x = dayNotes(n)[0], tu = l ? turnOf(k || nm(n), l) : [];
-    const ch = [vwChip(n, x), ...tu.map(u => u === 'st' ? '<i class="gl-ch rl">Bench → starter</i>' : u === 'bn' ? '<i class="gl-ch rl">Starter → bench</i>' : `<i class="gl-ch bk" title="Missed ${u[1]} games">Back</i>`)].filter(Boolean).join('');
-    return {ch, tx: x ? x.text : '', int: !!ch}; };
-  const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'int' && tk.int;
+  const tkOf = (n, k, l) => { const x = dayNotes(n)[0], tu = l ? turnOf(k || nm(n), l) : [], vw = vwChip(n, x);
+    const ch = [vw, ...tu.map(u => u === 'st' ? '<i class="gl-ch rl">Bench → starter</i>' : u === 'bn' ? '<i class="gl-ch rl">Starter → bench</i>' : `<i class="gl-ch bk" title="Missed ${u[1]} games">Back</i>`)].filter(Boolean).join('');
+    return {ch, tx: x ? x.text : '', int: !!ch, rel: tkRel(n, l, !!vw || tu.some(u => u !== 'bn'), tu.includes('bn'), !!x)}; };
+  // F77 Relevant: my players (this week's opponent and other teams do not count) + free agents, choosy: one whose situation moved up or sideways
+  // (view ▲▼, bench → starter, back), one we follow (label / note) who lost his starting spot, or one with a note that night and either an actionable
+  // label (CORE / ROSTER / BUBBLE / STREAM / STASH / BUY LOW; OD33 "X · BUY LOW" by parts) or a clearly good game. Unfollowed + quiet / bad night = out
+  const tkRel = (n, l, mv, dn, tx) => { if (own[n]) return own[n].team === me; if (mv) return true;
+    const t = (D.tags || {})[n], lb = t && t.label && (t.rv || 0) >= 11 ? String(t.label).split(' · ').map(x => x.trim().toUpperCase()) : [];
+    if (dn && (lb.length || tx)) return true; if (!tx) return false;
+    return lb.some(x => TKW.has(x)) || tkGood(l); };
+  const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'rel' && !!(tk.ch || tk.tx) && tk.rel;
   const tkLab = n => { if (TKF === 'none') return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? `<span class="gl-lb p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''; };
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
@@ -6780,7 +6819,7 @@ function gamesView(me){
       .sort((a, b) => b.tk.int - a.tk.int || W2(a.n) - W2(b.n) || a.n.localeCompare(b.n));
     if (!xs.length) return '';
     return `<div class="gl-tb"><div class="gl-tbh">Claude's takes</div>${xs.map(({n, tk}) => `<div class="gl-ti"><div class="gl-tin"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${tkLab(n)}${own[n] ? `<small class="${own[n].team === me ? 'me' : own[n].team === opp ? 'op' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}</div><div class="gl-ntx">${tkTx(tk)}</div></div>`).join('')}</div>`; };
-  const tkBar = () => `<div class="gl-tk"><span class="gl-tkh">Claude's takes</span><div class="gl-seg">${[['all', 'All'], ['int', 'Interesting'], ['none', 'None']].map(([v, t]) => `<button data-gltk="${v}" aria-pressed="${TKF === v}">${t}</button>`).join('')}</div><div class="gl-seg gl-pl">${[['in', 'Inline'], ['below', 'Below']].map(([v, t]) => `<button data-glpl="${v}" aria-pressed="${TKP === v}">${t}</button>`).join('')}</div></div>`;
+  // F77: the takes bar (All / Relevant / None · Inline / Below) moved to Settings (tkSet)
   // the "All" item on top of the list: the day in one line (finals / live / to come · games with your players), YOU n
   const GRD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
   const PNL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></svg>';
@@ -6863,8 +6902,9 @@ function gamesView(me){
     if (!sec.length) sec.push(['Tonight', '<div class="hle">No injury opens a spot and the games haven\'t started.</div>']);
     const op = st.get('qc') ? st.get('qc') === '1' : WIDE.matches;   // K155: closed by default below 1080 px (the games come first)
     return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} ${inj.length ? ` · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'}` : ''}${played ? ` · ${cand.length} free agent${cand.length === 1 ? '' : 's'}` : ''}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
+  if (wide && !gOpen) gOpen = 'all';   // F77: wide screens (iPad landscape, PC) open on All; a game picked / a player's game keeps its id
   const ALL = gOpen === 'all';
-  if (!wide) return `${bar}${HL}<div class="card gms"><div class="gl-allw">${allRow()}</div>${ALL ? tkBar() : ''}${gs.map(g => { const d = info(g), on = ALL || gOpen === g.id, bx = on ? (ALL ? '' : tkBar()) + both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}${ALL ? ' gl-ao' : ''}">${head2(g, d, on && !ALL)}${bx}</div>`; }).join('')}</div>`;   // F70 phones: the list stays; All = every game open, one under the other
+  if (!wide) return `${bar}${HL}<div class="card gms"><div class="gl-allw">${allRow()}</div>${gs.map(g => { const d = info(g), on = ALL || gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}${ALL ? ' gl-ao' : ''}">${head2(g, d, on && !ALL)}${bx}</div>`; }).join('')}</div>`;   // F70 phones: the list stays; All = every game open, one under the other
   // F70 wide: the list folds into a ~140 px strip (short names, "DEN 114 · IND 102" on two lines), remembered; All = every game in the right column
   const FD = glFold, fb = `<button class="gl-fb" data-glf aria-label="${FD ? 'Show the game list' : 'Hide the game list'}" title="${FD ? 'Show the game list' : 'Hide the game list'}"><i class="gl-fbi">${PNL}</i>${FD ? '' : '<span>Hide list</span>'}</button>`;
   const sel = ALL ? null : gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = sel && info(sel); if (sel && gOpen !== sel.id) { gOpen = sel.id; gTm = ''; }
@@ -6874,8 +6914,8 @@ function gamesView(me){
   const list = FD ? `<div class="card gms gl-fl"><button class="gl-all gl-allf${ALL ? ' on' : ''}" data-gall><i class="gl-ai">${GRD}</i><b>All</b></button>${gs.map(fItem).join('')}${fb}</div>`
     : `<div class="card gms"><div class="gl-allw">${allRow()}</div>${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}${fb}</div>`;
   const fmD = new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
-  const right = ALL ? `<div class="gl-pn"><div class="card gl-hd"><span class="gl-hdt"><b>${fmD}</b><small>${gs.length} game${gs.length === 1 ? '' : 's'} · ${dayLine()}</small></span>${tkBar()}</div>${gs.map(g => glGame(g, info(g))).join('')}</div>`
-    : (() => { const seen = new Set(), bx2 = box(sel, ds, seen); return `<div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${tkBar()}${bx2}${tkBlock(sel, [gTm], seen)}</div>`; })();
+  const right = ALL ? `<div class="gl-pn"><div class="card gl-hd"><span class="gl-hdt"><b>${fmD}</b><small>${gs.length} game${gs.length === 1 ? '' : 's'} · ${dayLine()}</small></span></div>${gs.map(g => glGame(g, info(g))).join('')}</div>`
+    : (() => { const seen = new Set(), bx2 = box(sel, ds, seen); return `<div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${bx2}${tkBlock(sel, [gTm], seen)}</div>`; })();
   return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide${FD ? ' gl-fd' : ''}">${list}${right}</div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
@@ -7537,7 +7577,7 @@ function teamPage(team, inline){
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = estW && (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
-  return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
+  return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : `<div class="tpmini" aria-hidden="true"><b>${esc(SN(team))}</b><span>${ST ? `${ST.W}-${ST.L}-${ST.T} · #${ST.rk}` : ''}</span><button class="tpmx" aria-label="Close" tabindex="-1">✕</button></div>`}${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
@@ -7545,6 +7585,10 @@ function teamPage(team, inline){
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
 }
+// F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
+function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySelector('.tpg:not(.slgh)'), h = g && g.querySelector('.tph1'); if (!g || !h) return;
+  g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + h.offsetHeight - 40); }
+document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 let tpScope = 'season', tpDay = null;
 // F26: who was on a fantasy team on a day: today's roster with later moves undone (pick-ups after the day removed, drops after the day put back; a 09:00 waiver counts that day)
@@ -7598,7 +7642,8 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
       go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }}); }
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
-  tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = () => history.back();
+  tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = tp.querySelector('.tpmx').onclick = () => history.back();
+  tpMini();
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
   tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });

@@ -186,11 +186,17 @@ PROBE = r"""
     const C = t && t.closest('.card').getBoundingClientRect();
     if (t && sg && tg && t.getBoundingClientRect().width < C.width - 8) { const T = t.getBoundingClientRect(), a = sg.getBoundingClientRect(), b = tg.getBoundingClientRect();   // only when the table is narrower than its card
       if (Math.abs(a.left - T.left) > 3 || Math.abs(b.right - T.right) > 3) add('R12', `kontroller ${Math.round(a.left)}–${Math.round(b.right)}, tablo ${Math.round(T.left)}–${Math.round(T.right)}`); } }
-  // R75 Games → All (F70): listedeki her maç açık (geniş: sağda maç kartı, telefon: listede açık), takes çubuğu (All / Interesting / None · Inline / Below) bir kez görünür
+  // R75 Games → All (F70): listedeki her maç açık (geniş: sağda maç kartı, telefon: listede açık); F77: takes çubuğu Games'te yok (Settings'te)
   if (view === 'games_day') { const n = [...document.querySelectorAll('#out .gms .gm, #out .gms .gl-fi')].filter(vis).length, k = W >= 1080 ? document.querySelectorAll('#out .gl-pn .gl-gm').length : document.querySelectorAll('#out .gms .gm.gl-ao').length;
     const tk = [...document.querySelectorAll('#out .gl-tk')].filter(vis);
     if (!document.querySelector('#out .gl-all.on')) add('R75', 'All seçili değil');
-    else { if (n && k !== n) add('R75', `açık maç ${k} ≠ listedeki ${n}`); if (tk.length !== 1 || tk[0].querySelectorAll('button').length !== 5) add('R75', `takes çubuğu ${tk.length}`); } }
+    else { if (n && k !== n) add('R75', `açık maç ${k} ≠ listedeki ${n}`); if (tk.length) add('R75', `takes çubuğu Games'te ${tk.length} (F77: Settings'te olmalı)`); } }
+  // R105 (F77): geniş ekranda (≥1080) Games açılışta All seçili (sağda bütün maçlar); telefon / iPad dikeyde açılışta All seçili değil
+  if (view === 'games') { const on = !!document.querySelector('#out .gl-all.on'); if (W >= 1080 && !on) add('R105', 'geniş ekranda Games All ile açılmadı'); if (W < 1080 && on) add('R105', 'dar ekranda Games All ile açıldı'); }
+  // R106 (F76): telefonda (<700) takım sayfası açılır pencere: Back yok, × görünür, ince şerit (.tpmini) var; ≥700'de şerit görünmez
+  if (view === 'tpage') { const bk = document.querySelector('#tpage .tpback'), x = document.querySelector('#tpage .tpcl'), mi = document.querySelector('#tpage .tpmini');
+    if (W < 700) { if (bk && vis(bk)) add('R106', 'telefonda Back görünüyor'); if (!x || !vis(x)) add('R106', 'telefonda × yok'); if (!mi) add('R106', 'ince şerit yok'); }
+    else if (mi && getComputedStyle(mi).display !== 'none') add('R106', '≥700 ince şerit görünüyor'); }
   // R13 seçilen öğe büyümez: geniş Games listesinde seçili maç diğerleriyle aynı boyda
   if (view === 'games' && W >= 1080) { const hs = [...document.querySelectorAll('#out .gwide .gms .gm')].filter(vis).map(e => e.getBoundingClientRect().height);
     if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 3) add('R13', `maç satırları ${Math.round(Math.min(...hs))}–${Math.round(Math.max(...hs))}px`); }
