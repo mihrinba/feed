@@ -269,6 +269,21 @@ PROBE = r"""
       if (prev && t < prev[1] - 1) add('R53', `${q} ${prev[0]} bölümünün üstünde (sıra: ${ord.join(' → ')})`); prev = [q, t]; }); } }
   // R54 (Serhat 5 Kas): sayfada "false" / "undefined" / "NaN" / "null" yazısı görünmez (Ownership'te "false" çıktı)
   { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
+  // R90 (K228, Wiggins #220) / R91 (F74): her oyuncunun P8 grafiği (window.__p8) gizli bir kutuda çizilir: bugünün "#sıra" etiketi
+  // grafiğin çizgilerine (sezon çizgisi, geçen sezondan gelen noktalı çizgi) ve başka bir yazıya değmez; senaryo koşulu grafikte ≤ 25 karakter (… dahil)
+  if (view === 'pl_card' && window.__p8) { const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:0;top:0;width:340px;visibility:hidden;pointer-events:none'; document.body.appendChild(box); let n90 = 0, n91 = 0;
+    const segX = (x1, y1, x2, y2, b) => { let u0 = 0, u1 = 1; const dx = x2 - x1, dy = y2 - y1;
+      for (const [p, q] of [[-dx, x1 - b.x], [dx, b.x + b.width - x1], [-dy, y1 - b.y], [dy, b.y + b.height - y1]]) { if (p === 0) { if (q < 0) return false; } else { const u = q / p; if (p < 0) { if (u > u1) return false; if (u > u0) u0 = u; } else { if (u < u0) return false; if (u < u1) u1 = u; } } } return true; };
+    Object.keys(D9.tags || {}).forEach(nm => { const h = window.__p8(nm); if (!h) return; box.innerHTML = h; const sv = box.querySelector('svg'); if (!sv) return;
+      const lb = sv.querySelector('.p8nr'), segs = [];
+      sv.querySelectorAll('polyline.p8l').forEach(pl => { const P = pl.getAttribute('points').trim().split(/\s+/).map(q => q.split(',').map(Number)); for (let i = 1; i < P.length; i++) segs.push([...P[i - 1], ...P[i]]); });
+      sv.querySelectorAll('line.p8ly').forEach(l => segs.push(['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k))));
+      if (lb) { const b0 = lb.getBBox(), b = {x: b0.x + 1, y: b0.y + 2, width: b0.width - 2, height: b0.height - 4};   // the glyphs, not the line box
+        const hit = segs.some(sg => segX(...sg, b)) || [...sv.querySelectorAll('text')].some(o => { if (o === lb) return false; const c = o.getBBox(); return c.x < b.x + b.width && b.x < c.x + c.width && c.y + 2 < b.y + b.height && b.y < c.y + c.height - 2; });
+        if (hit && n90++ < 3) add('R90', `${nm}: bugünün etiketi "${lb.textContent}" çizgiye / yazıya değiyor`); }
+      sv.querySelectorAll('.p8c').forEach(c => { const s = [...c.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join(''); if (s.length > 25 && n91++ < 3) add('R91', `${nm}: senaryo koşulu ${s.length} karakter "${s.slice(0, 30)}"`); }); });
+    box.remove(); }
   // R85 (Serhat 8 Kas akşam, F65 / F66): Players üstü: "N players" listedeki satır sayısı; Filters rozetindeki sayı × çip sayısı (gizli / eski filtre yok — K205)
   { const pc = document.querySelector('#out #pcnt'), tb = document.querySelector('#out .plt'); if (pc && vis(pc) && tb) { const n = +(pc.querySelector('b') || {}).textContent, m = [...tb.querySelectorAll('tbody tr[data-q]')].filter(t => t.style.display !== 'none').length;
     if (n !== m && !(n === 0 && !tb.querySelector('tbody tr'))) add('R85', `sayaç ${n}, listede ${m} oyuncu`);
