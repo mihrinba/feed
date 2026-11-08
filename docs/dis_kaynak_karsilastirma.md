@@ -13,7 +13,7 @@ Dış kaynaklar **kontroldür, girdi değildir**: görüşü onlara göre deği�
 - Kendi cümlemizle, kısa (≤ 15 kelime alıntı yok): `python3 collectors/experts.py add --source <kaynak> --file F.json`.
   - Kaynak adları: `bbm_box` (BM maç kutusu yorumları), `dan_youtube`, `dan_x`, `bbm` (sıralama), `dan_board`, `yahoo`.
   - Satır: `{player, action?, rank?, basis?, note, confidence}`; `action` ∈ must_add / add / maybe_add / hold / buy_low / sell_high / stream / watch / droppable.
-  - Dan bir sıra ya da aralık söylediyse `rank` (sayı, aralığın ortası) + `basis: "rest of season"`; **`tier` yazma** (experts.py eski ölçekte, K193).
+  - Dan bir sıra ya da aralık söylediyse `rank` (sayı, aralığın ortası) + `basis: "rest of season"`; **`tier` yazma** (experts.py eski ölçekte, K196).
   - Bulunamayan ad (görüşümüz olmayan oyuncu) çıktıda listelenir: bunlar kapsam açığıdır (§3).
 
 ## 2. Karşılaştırma tablosu (oyuncu başına bir satır)
