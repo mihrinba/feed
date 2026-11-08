@@ -5248,9 +5248,6 @@ html body .p8t{stroke-width:1;stroke-dasharray:1 3;opacity:.85} html body .p8t.u
 html body .fvh>span.p8lb{margin-left:auto;font:800 10.5px Inter,sans-serif;letter-spacing:1.1px;padding:3px 9px;border-radius:999px;white-space:nowrap}
 html body .tg-v11{display:inline-flex;align-items:center;gap:5px;background:none;padding:0;font-style:normal;border:0}
 html body .tg-v11 span.p8tl{font:800 8.5px Inter,sans-serif;letter-spacing:.06em;padding:2px 5px;border-radius:4px;white-space:nowrap}
-html body .p8m{display:inline-flex;gap:1.5px} html body .p8m span{width:5px;height:9px;border-radius:1.5px;background:var(--line)}
-html body .p8m span.on{background:#8b6cf0} html body .p8m span.nw{box-shadow:inset 0 -3px 0 #ff9b54}
-:root[data-theme="dark"] body .p8m span.on{background:#b79cff} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body .p8m span.on{background:#b79cff}}
 html body .tg-v11 small{font:700 10px Inter,sans-serif;color:var(--muted)} html body .tg-v11 span.p8mv{font-size:9px} html body .p8mv.up{color:var(--g)} html body .p8mv.dn{color:var(--m)}
 html body .fvh>span.p8-core,html body .tg-v11 span.p8-core{background:#0f5b8f;color:#e0f1ff}html body .fvh>span.p8-roster,html body .tg-v11 span.p8-roster{background:#1f6f43;color:#dff8e9}html body .fvh>span.p8-bubble,html body .tg-v11 span.p8-bubble{background:#5a4a12;color:#ffefc2}html body .fvh>span.p8-stream,html body .tg-v11 span.p8-stream{background:#7a5a12;color:#fff1cf}
 html body .fvh>span.p8-watch,html body .tg-v11 span.p8-watch{background:#3b3f5a;color:#d7dbef}html body .fvh>span.p8-stash,html body .tg-v11 span.p8-stash{background:#3d2f6b;color:#e5dcff}html body .fvh>span.p8-sellhigh,html body .tg-v11 span.p8-sellhigh{background:#8a3b14;color:#ffe3d3}html body .fvh>span.p8-buylow,html body .tg-v11 span.p8-buylow{background:#0e6b73;color:#d9fbff}
@@ -5495,6 +5492,33 @@ html body .tn1s .tn1m .tn1dh{grid-column:1/-1;margin:2px 0 -1px;font:700 10.5px 
 html body .tn1s .tn1m+.tn1m{border-top:0}
 html body .tn1s .tn1m.nd+.tn1m:not(.nd),html body .tn1s .tn1m:not(.nd)+.tn1m:not(.nd){border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
 html body .tn1s .tn1m.nd{padding-top:9px} html body .tn1s .tn1m.nd:not(:first-child){border-top:1px solid var(--line)}
+/* ---- t1 (8 Kas akşam): F67 / K209 / F68 / OD29 — Claude's view chart "B" ---- */
+html body .p8v2 .p8svg{--p8h:color-mix(in srgb,#7c6cf0 10%,var(--card))}
+html body .p8v2 .fvh>b em{font-style:normal;color:var(--muted);font-weight:700;white-space:nowrap}
+html body .p8v2 .fvh>span.p8lb em{font-style:normal;font-weight:800;letter-spacing:.02em;opacity:.95}
+html body .p8v2 .p8ts .fmk{margin:0}
+html body .p8v2 .p8y.b{fill:var(--p8b);font-weight:800}
+html body .p8v2 .p8bl{font:800 10px Inter,sans-serif;fill:var(--p8b)} html body .p8v2 text.p8bl{stroke-width:0}
+html body .p8v2 .p8hd{fill:var(--muted)} html body .p8v2 .p8l{stroke-linecap:round}
+html body .p8v2 .p8ly{opacity:.9;stroke-width:1.3} html body .p8v2 .p8lyd{fill:var(--p8h);stroke:var(--muted);stroke-width:1.6}
+html body .p8v2 .p8sg{stroke-width:1;stroke-dasharray:3 2} html body .p8v2 .p8sg.up{fill:color-mix(in srgb,var(--p8u) 11%,transparent);stroke:var(--p8u)} html body .p8v2 .p8sg.dn{fill:color-mix(in srgb,var(--p8r) 10%,transparent);stroke:var(--p8r)}
+html body .p8v2 text{paint-order:stroke;stroke:var(--p8h);stroke-width:3px;stroke-linejoin:round}
+html body .p8v2 .p8lyt{font:700 9px Inter,sans-serif;stroke:var(--p8h)}
+html body .p8v2 .p8nr{font:800 10px Inter,sans-serif}
+html body .p8v2 .p8x{opacity:1}
+/* K206 (Serhat 8 Kas, iPad landscape): the card window sits in the middle of what is on screen now, whole — sized and placed from the
+   visible viewport (--vvh / --vvt, set when the card opens and when the visible area changes), not from the page */
+@media (min-width:900px){ html body .sheet.pcs{align-items:flex-start !important;padding:0 16px !important}
+  html body .sheet.pcs .box{height:min(880px, calc(var(--vvh, 100svh) - 2 * max(24px, env(safe-area-inset-top) + 16px))) !important;
+    margin-top:calc(var(--vvt, 0px) + (var(--vvh, 100svh) - min(880px, calc(var(--vvh, 100svh) - 2 * max(24px, env(safe-area-inset-top) + 16px)))) / 2) !important} }
+/* K208 (Serhat 8 Kas): sideways swipe between players on the card — the browser only pans the card vertically (and pinch-zooms),
+   so a sideways move is always ours (iOS otherwise starts its own pan and the swipe is lost); vertical scrolling is unchanged */
+html body .sheet.pcs .box{touch-action:pan-y pinch-zoom}
+html.zoomed body .sheet.pcs .box{touch-action:auto}
+/* F72 (Serhat 8 Kas, option A; G30): on touch screens every team / player name that opens a team page or a card has a thin solid
+   underline in a quiet line colour (mouse: today's orange hover, K103 / K125); a tap lights the name orange for a moment (.tapf) */
+@media (hover:none){ html body #out tr[data-tm] td.t > span:first-child,html body #tpage tr[data-tm] td.t > span:first-child,html body #out [data-pc] [data-full],html body #tpage [data-pc] [data-full],html body #out tr[data-pc] td.n b > span:first-child,html body #tpage tr[data-pc] td.n b > span:first-child,html body #out b[data-pc],html body #tpage b[data-pc],html body #out b[data-tm],html body #tpage b[data-tm],html body #out .mlt[data-tm],html body #tpage .mlt[data-tm],html body #out .tn1m[data-pc] > b,html body #tpage .tn1m[data-pc] > b,html body #out .tnch[data-pc] b,html body #tpage .tnch[data-pc] b,html body #out .hlr[data-pc] > b,html body #tpage .hlr[data-pc] > b,html body #out tr[data-pc] td.ij1 > b,html body #tpage tr[data-pc] td.ij1 > b,html body #out .mvs [data-pc],html body #tpage .mvs [data-pc]{text-decoration:underline !important;text-decoration-thickness:1px !important;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent) !important;text-decoration-skip-ink:auto}
+  html body .tapf,html body .tapf *{color:var(--acc) !important;text-decoration-color:var(--acc) !important} }
 </style>
 </head>
 <body>
@@ -5574,7 +5598,7 @@ const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'ss
 // "How to read this page" (Serhat 3 Nov: one round of docs — every tab and League section has its note)
 const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writes from our data after games, injuries and trades, plus a weekly review. On top, the facts it is based on, each with its source and time (e.g. RotoWire · Nov 3 ↗ opens the news). The line under them: when it was written, how long ago, what it followed (after BKN @ NYK) and the rules version; <b>NEW</b> = written under the current rules. "N games since the newest take" means he has played since. "No take yet": Claude writes for a small test set first. The same for every team, never advice for one team.</p>
   <p><b>Tag + tier</b>, e.g. <b>LOCK · Top 50</b>: the tier is the per-game rank expected for the tag's period (Top 25 / 50 / 75 / 100 / 125 / 150). <b>Lock</b> steady role, keeps his tier all season · <b>Rental</b> bigger role until someone returns · <b>Stream</b> worth it for one week's games · <b>Stash</b> out now, valuable when back · <b>Radar</b> role may be changing, little proof yet · <b>Fade</b> value going down. <b>upside 50</b> (↑50 in lists): a realistic higher ceiling. <b>BELOW 150</b> (150+ in lists): not expected in the top 150, so no tag (a grey Radar or Fade can still show).</p>
-  <p><b>Claude's view chart</b> (newer views): grey line = his per-game rank this season week by week, orange dot = today (#N = the rank on the card), faint dashed line on the left = last season's rank, purple band = the range Claude expects, arrows = what would move him and where. The label on top is worked out from today's rank every time the site is built. "▲ from …" = the view changed in the last week (date of the old view); <b>Last view</b> draws the old range.</p>`;
+  <p><b>Claude's view chart</b> (newer views): rows = only the tiers that matter for him; grey line = his per-game rank this season week by week (▲#4 / ▼#120 = off the rows), orange dot = today (#N = the rank on the card), the circle on the left = last season's rank. The purple box = Claude's call: <b>ROS · Top 60</b> for the rest of the season; a dated period reads <b>Now · until Nov 20</b>, then the ROS box (the dashed line says why it changes). A dashed green (or red) box with an arrow = what would move him and to which tier. The mark beside the date (<b>Top 80 → Top 60</b>, <b>= 150+</b>) is what the take under the chart changed; that take is the chart's text and is not repeated below. <b>WATCH ↑ Top 60</b> = the best tier a scenario reaches. The label is worked out from today's rank every time the site is built; <b>Last view</b> draws the previous view.</p>`;
 const HELP = {
  team: `<h3>My team</h3>
   <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (‹ Today ›) with the games; <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top.</p>
@@ -5906,6 +5930,11 @@ function liveFlash(prev){
     if (who && who === opp) good = !good;
     fl(el, good ? 'lvup' : 'lvdn'); }); }
 window.__live = {snap: liveSnap, flash: liveFlash};   // for the screen test
+window.__card = n => openCard(n);   // screen test / local checks: open a player's card by name
+// F72 (G30): a tap on a team / player name lights it orange for a moment (touch screens; the mouse has its hover)
+const TAPNM = 'tr[data-tm] td.t > span:first-child,[data-pc] [data-full],tr[data-pc] td.n b > span:first-child,b[data-pc],b[data-tm],.mlt[data-tm],.tn1m[data-pc] > b,.tnch[data-pc] b,.hlr[data-pc] > b,tr[data-pc] td.ij1 > b,.mvs [data-pc]';
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const tg = e.target.closest && e.target.closest('[data-pc],[data-tm]'); if (!tg || !tg.closest('#out, #tpage')) return;
+  const el = tg.matches(TAPNM) ? tg : tg.querySelector(TAPNM) || tg; el.classList.add('tapf'); setTimeout(() => el.classList.remove('tapf'), 380); }, {passive: true});
 // oyuncunun süren haftadaki satırı: 'week' = gün gün toplam (bugün dahil), 'today' = sadece bugün
 function curLine(name, scope){
   const k = nm(name), T = LV.today, out = {...zero(), gp: 0, team: ''};
@@ -6933,16 +6962,15 @@ const TAGB9 = (t, full) => { const out = t.role === 'out', now = out ? 'OUT' : V
   const ttl = `Claude's view: now ${out ? 'out' : t.tier}${t.window ? ' (' + t.window + ')' : ''}${t.ros ? ' · rest of season ' + t.ros : ''}${t.upside ? ' · upside ' + t.upside + ' (' + (t.upside_p || '?') + (t.upside_if ? ': ' + t.upside_if : '') + ')' : ''}`;
   const lo = !out && !V9C(t.tier) && !V9C(t.ros) ? ' tg-low' : '';
   return `<i class="tgb tg-v9${lo}" title="${esc(ttl)}">${full ? '<span class="v9l">NOW</span>' : ''}${out ? `<small class="tr">${now}</small>` : `<small class="tr ${V9C(t.tier)}">${esc(now)}</small>`}${win}${ros ? `<span class="v9a">→</span>${full ? '<span class="v9l">ROS</span>' : ''}<small class="tr ${V9C(ros)}">${esc(V9T(ros))}</small>` : ''}${up}</i>`; };
-// v11 (Serhat 8 Nov, P8): the list row shows the label + a 7-box gauge (Top 10 … 150+, filled = Claude's rest-of-season range,
-// orange underline = the dated short-term range) and ▲ / ▼ when the view moved in the last week
+// v11 (Serhat 8 Nov, P8): the list row shows the label and ▲ / ▼ when the view moved in the last week
+// (K207, Serhat 8 Kas: the 7-box gauge is gone for now — not readable at a glance; to be redesigned)
 const P8RG = (t, k) => { const r = t[k]; if (!r || r.length !== 2) return null; const a = P8T.indexOf(r[0]), b = P8T.indexOf(r[1]); return a < 0 || b < 0 ? null : [Math.min(a, b), Math.max(a, b)]; };
 const TAGB11 = (t, full) => { const ros = P8RG(t, 'ros_range') || (P8T.indexOf(t.ros) >= 0 ? [P8T.indexOf(t.ros), P8T.indexOf(t.ros)] : null), now = t.window_end ? P8RG(t, 'now_range') : null;
   const pr = t.prev && (t.prev.rv || 0) >= 11 ? P8RG({r: t.prev.range}, 'r') : null;   // a view from the old scale is not a move
   const mv = pr && ros ? ((ros[0] + ros[1]) < (pr[0] + pr[1]) ? '<span class="p8mv up">▲</span>' : (ros[0] + ros[1]) > (pr[0] + pr[1]) ? '<span class="p8mv dn">▼</span>' : '') : '';
-  const box = P8T.map((x, i) => `<span class="${ros && i >= ros[0] && i <= ros[1] ? 'on' : ''}${now && i >= now[0] && i <= now[1] ? ' nw' : ''}"></span>`).join('');
   const rs = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`;
   const ttl = `Claude's view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
-  return `<i class="tgb tg-v11" title="${esc(ttl)}">${t.label ? `<span class="p8tl p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''}<span class="p8m">${box}</span>${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
+  return `<i class="tgb tg-v11" title="${esc(ttl)}">${t.label ? `<span class="p8tl p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''}${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
 const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''; if ((t.rv || 0) >= 11) return TAGB11(t, full); if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
   if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
@@ -6969,51 +6997,109 @@ const P8RY = r => { r = Math.max(1, Math.min(r, 260)); for (let i = 0; i < 7; i+
 const P8TI = r => { for (let i = 0; i < 6; i++) if (r <= P8E[i + 1]) return i; return 6; };
 let P8PREV = (() => { try { return localStorage.getItem('p8prev') === '1'; } catch (e) { return false; } })();
 const yy2 = y => `${String(+y - 1).slice(2)}-${String(y).slice(2)}`;   // ESPN year 2026 → "25-26"
-function P8VIEW(name, T){
-  const W = 348, L = 46, R = 44, TOP = 20, RH = 18, yb = TOP + 7 * RH, H = yb + 20;
+// F67 / K209 / F68 / OD29 (Serhat 8 Kas, chart "B" + layout L1): only the tiers in play get a row (the call, today, last season, scenarios;
+// at least 4, ~30 px each), one box per period (no range box): "ROS · Top 60", a dated period "Now · until Nov 20" then "ROS · …" with
+// "Nov 20 · Nurkic back" on its step; past points outside the rows sit on the edge as ▲#4 / ▼#120; last season has its own column
+// ("25-26" · #30); a scenario = dashed box on its tier + arrow + condition, its tier on the right. Every label is drawn last on a halo of the
+// box colour, so no line runs over a word. Under the chart: the full text of the take the view came from (F68), shown once (not again in the timeline).
+const P8N = t => { if (!t) return null; if (/\+$|^Below|^Out/i.test(t)) return 999; const m = /Top (\d+)/.exec(t); return m ? +m[1] : null; };
+const P8MK = (pv, vt) => { const a = P8N(pv), b = P8N(vt); if (b == null || a == null) return '';   // the header's change mark: the take's own "before → after" (old-scale 160+ = 150+)
+  const show = t => P8N(t) === 999 ? '150+' : t;
+  return a === b ? `<i class="fmk eq">= ${esc(show(vt))}</i>` : `<i class="fmk ${b < a ? 'up' : 'dn'}">${esc(show(pv))} → ${esc(show(vt))}</i>`; };
+// OD29 (card): the best tier an "up" scenario reaches — "WATCH ↑ Top 60"
+const labelTarget = T => (T.scenarios || []).filter(s => s.dir === 'up' && P8T.indexOf(s.tier) >= 0).map(s => s.tier).sort((a, b) => P8T.indexOf(a) - P8T.indexOf(b))[0] || '';
+// F68: the take the view was written with (same time as the view; a weekly review before a game / injury note)
+const P8KP = {review: 0, status: 1, injury: 1, trade: 2, news: 2, watch: 3, game: 4};
+const P8SRC = (name, T) => !T || !T.at ? null : ((D.advice || {})[name] || []).filter(x => x.src !== 'a' && x.at === T.at && x.text).sort((a, b) => (P8KP[a.kind] ?? 5) - (P8KP[b.kind] ?? 5))[0] || null;
+const P8KL = {review: 'weekly review', game: 'after the game', injury: 'injury note', status: 'injury note', trade: 'trade', news: 'news', watch: 'watch'};
+function P8VIEW(name, T, src){
+  const W = 340, L = 50, R = 50, TOP = 26, f = v => (+v).toFixed(1);
   const dd = s => new Date(s + 'T12:00:00'), today = new Date(nbaDay() + 'T12:00:00');
   const end = new Date(`${+SEASON_ID.slice(0, 4) + 1}-04-12T12:00:00`);
-  const hist = (D.rhist || {})[name] || [], p0 = hist.length ? dd(hist[0][0]) : new Date(today - 21 * 864e5);
-  const span = Math.max(7, (today - p0) / 864e5), XT = L + 78;
-  const x = d => d <= today ? L + (XT - L) * Math.max(0, (d - p0) / 864e5) / span : XT + (W - R - XT) * Math.min(1, ((d - today) / 864e5) / ((end - today) / 864e5)) ** .5;
-  const yr = i => TOP + i * RH, ti = t => P8T.indexOf(t), o = [], rys = [];   // rys: right-edge label rows (no overlap)
-  P8L.forEach((t, i) => o.push(`<line x1="${L}" x2="${W - R}" y1="${yr(i) + RH / 2}" y2="${yr(i) + RH / 2}" class="p8g"/><text x="${L - 6}" y="${yr(i) + RH / 2 + 3.5}" class="p8y" text-anchor="end">${t}</text>`));
-  o.push(`<text x="${x(p0).toFixed(1)}" y="${yb + 13}" class="p8x">${esc(fd(hist.length ? hist[0][0] : nbaDay()))}</text><text x="${XT}" y="${yb + 13}" class="p8x b" text-anchor="middle">Today</text><text x="${W - R}" y="${yb + 13}" class="p8x" text-anchor="end">Apr</text>`);
-  const out = T.role === 'out', back = T.return || (D.injRet || {})[name];
-  const segs = [], rr = r => r && r.length === 2 ? [ti(r[0]), ti(r[1])].sort((a, b) => a - b) : null;
-  const ros = rr(T.ros_range) || (ti(T.ros) >= 0 ? [ti(T.ros), ti(T.ros)] : null), now = rr(T.now_range);
-  const wEnd = T.window_end ? dd(T.window_end) : null;
+  const hist = (D.rhist || {})[name] || [];
+  const LY = String(+SEASON_ID.slice(0, 4)), lyr = (((D.sfx || {})[nm(name)] || {})[LY] || [])[0];   // OD24 (1): last season's rank (our box rank, K178)
+  const xLY = L + 10, xH0 = lyr ? L + 46 : L + 8, XT = L + 104, XE = W - R;
+  const p0 = hist.length > 1 ? dd(hist[0][0]) : new Date(today - 21 * 864e5), span = Math.max(7, (today - p0) / 864e5);
+  const x = d => d <= today ? xH0 + (XT - xH0) * Math.max(0, (d - p0) / 864e5) / span : XT + (XE - XT) * Math.min(1, ((d - today) / 864e5) / ((end - today) / 864e5)) ** .5;
+  const ti = t => P8T.indexOf(t), out = T.role === 'out', back = T.return || (D.injRet || {})[name];
+  const rr = r => r && r.length === 2 && ti(r[0]) >= 0 && ti(r[1]) >= 0 ? [ti(r[0]), ti(r[1])].sort((a, b) => a - b) : null;
+  const callOf = (t, r) => ti(t) >= 0 ? ti(t) : r ? Math.round((r[0] + r[1]) / 2) : -1;
+  const ros = rr(T.ros_range), rc = callOf(T.ros, ros), wEnd = T.window_end ? dd(T.window_end) : null;
+  const segs = [];   // [from, to, call tier, kind] — kind: 'now' (dated period) | 'ros'
+  if (out && back && dd(back) > today) { if (rc >= 0) segs.push([dd(back), end, rc, 'ros']); }
+  else if (wEnd && wEnd > today && callOf(T.tier, rr(T.now_range)) >= 0) { segs.push([today, wEnd, callOf(T.tier, rr(T.now_range)), 'now']); if (rc >= 0) segs.push([wEnd, end, rc, 'ros']); }
+  else if (rc >= 0) segs.push([today, end, rc, 'ros']);
+  const scen = (T.scenarios || []).filter(s => ti(s.tier) >= 0).slice(0, 2);
+  // the rows: the tiers in play, at least 4
+  const rkNow = hist.length ? hist[hist.length - 1][1] : T.rk;
+  const set = [...segs.map(s => s[2]), ...scen.map(s => ti(s.tier))]; if (hist.length && rkNow) set.push(P8TI(rkNow));   // no line yet ("no games"): his rank gets no row if (lyr) set.push(P8TI(lyr)); if (!set.length) set.push(6);
+  let a = Math.min(...set), b = Math.max(...set); while (b - a + 1 < 4) { if (b < 6) b++; else a--; }
+  const n = b - a + 1, RH = Math.min(30, Math.max(21, 150 / n)), yb = TOP + n * RH, H = yb + 18;
+  const yT = i => TOP + (i - a) * RH, yM = i => yT(i) + RH / 2;
+  const E = [0.5, 10.5, 20.5, 35.5, 60.5, 100.5, 150.5, 260];
+  const above = r => P8TI(r) < a, below = r => P8TI(r) > b;
+  const Yr = r => { if (above(r)) return TOP; if (below(r)) return yb; const i = P8TI(r), fr = Math.max(0, Math.min(1, (Math.min(r, 259) - E[i]) / (E[i + 1] - E[i]))); return TOP + (i - a + fr) * RH; };
+  const mk = r => above(r) ? '▲' : below(r) ? '▼' : '';
+  const g = [], t = [], calls = new Set(segs.map(s => s[2]));   // g: shapes, t: labels (drawn last, on a halo)
+  for (let i = a; i <= b; i++) { g.push(`<line x1="${L}" x2="${XE}" y1="${f(yT(i))}" y2="${f(yT(i))}" class="p8g"/>`); t.push(`<text x="${L - 6}" y="${f(yM(i) + 3.4)}" class="p8y${calls.has(i) ? ' b' : ''}" text-anchor="end">${P8T[i]}</text>`); }
+  g.push(`<line x1="${L}" x2="${XE}" y1="${f(yb)}" y2="${f(yb)}" class="p8g"/>`);
+  if (a > 0) t.push(`<text x="${L - 6}" y="${TOP - 11}" class="p8y" text-anchor="end">▲ ${P8T[a - 1]}</text>`);
+  // the x axis
+  const xl = [[XT, 'Today', 'p8x b', 'middle'], [XE, 'Apr', 'p8x', 'end']];
+  if (lyr) xl.push([xLY, yy2(LY), 'p8x', 'middle']);
+  if (hist.length > 1) xl.push([xH0 + 2, fd(hist[0][0]), 'p8x', 'start']);
+  // OUT: a red dashed area to his return
   if (out && back && dd(back) > today) { const x0 = x(today), x1 = x(dd(back));
-    o.push(`<rect x="${x0.toFixed(1)}" y="${TOP}" width="${(x1 - x0).toFixed(1)}" height="${7 * RH}" class="p8out"/><text x="${((x0 + x1) / 2).toFixed(1)}" y="${yr(5) + RH / 2 + 4}" class="p8ol" text-anchor="middle">OUT</text><text x="${(x1 - 3).toFixed(1)}" y="${TOP - 3}" class="p8w r" text-anchor="end">back ${esc(fd(back))} →</text>`);
-    if (ros) segs.push([dd(back), end, ros]);
-  } else if (now && wEnd && wEnd > today) { segs.push([today, wEnd, now, T.window || '']); if (ros) segs.push([wEnd, end, ros]); }
-  else if (ros) segs.push([today, end, ros]);
-  if (T.prev && T.prev.range) { const pr = rr(T.prev.range), s0 = segs[0]; if (pr && s0) { const x0 = x(s0[0]), x1 = x(s0[1]);
-    o.push(`<rect x="${(x0 + 1).toFixed(1)}" y="${yr(pr[0]) + 1}" width="${(x1 - x0 - 2).toFixed(1)}" height="${(pr[1] - pr[0] + 1) * RH - 2}" rx="4" class="p8gh"/>`); } }
-  segs.forEach(([a, b, r, why], k) => { const x0 = x(a), x1 = x(b);
-    o.push(`<rect x="${x0.toFixed(1)}" y="${yr(r[0]) + 1}" width="${(x1 - x0).toFixed(1)}" height="${(r[1] - r[0] + 1) * RH - 2}" rx="4" class="p8b"/>`);
-    if (why !== undefined && k === 0) o.push(`<line x1="${x1.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${TOP - 12}" y2="${yb}" class="p8s"/><text x="${(x1 + 3).toFixed(1)}" y="${TOP - 3}" class="p8w"${x1 > W - R - 110 ? ' text-anchor="end"' : ''}>${esc(fd(T.window_end))}${why ? ' · ' + esc(why.replace(/^until /, '').replace(/\s*~\w{3} \d{1,2}$/, '')) : ''}</text>`); });
+    g.push(`<rect x="${f(x0)}" y="${TOP}" width="${f(x1 - x0)}" height="${f(n * RH)}" class="p8out"/>`);
+    t.push(`<text x="${f((x0 + x1) / 2)}" y="${f(TOP + n * RH / 2 + 4)}" class="p8ol" text-anchor="middle">OUT</text><text x="${f(Math.min(x1 + 3, XE))}" y="${TOP - 7}" class="p8w r"${x1 > XE - 70 ? ' text-anchor="end"' : ''}>back ${esc(fd(back))}</text>`);
+    if (x1 - XT > 34) xl.push([x1, fd(back), 'p8x', 'middle']); }
+  // "Last view" (test switch): the view before its last change as a dashed box on the first period
+  const pr = T.prev && rr(T.prev.range), s0 = segs[0];
+  if (pr && s0) { const p1 = Math.max(a, pr[0]), p2 = Math.min(b, pr[1]); if (p1 <= p2) g.push(`<rect x="${f(x(s0[0]) + 1)}" y="${f(yT(p1) + 1)}" width="${f(x(s0[1]) - x(s0[0]) - 2)}" height="${f((p2 - p1 + 1) * RH - 2)}" rx="4" class="p8gh"/>`); }
+  // the boxes
+  const multi = segs.length > 1 && segs[0][3] === 'now';
+  segs.forEach(([d0, d1, c, kind], k) => { const x0 = x(d0), x1 = x(d1), w = x1 - x0;
+    g.push(`<rect x="${f(x0 + .5)}" y="${f(yT(c) + 1.5)}" width="${f(w - 1)}" height="${f(RH - 3)}" rx="4" class="p8b"/>`);
+    const lab = kind === 'now' ? `Now · until ${fd(T.window_end)}` : `ROS · ${P8T[c]}`;
+    if (w >= lab.length * 5.6 + 12) t.push(`<text x="${f(x0 + 6)}" y="${f(yM(c) + 3.5)}" class="p8bl">${esc(lab)}</text>`);
+    else t.push(`<text x="${f(x0 + 2)}" y="${f(scen.some(sc => ti(sc.tier) === c - 1) && c < b ? yT(c) + RH + 11 : yT(c) - 4)}" class="p8bl">${esc(lab)}</text>`);   // above the box, or under it when a scenario's words sit in the row above
+    if (kind === 'now' && multi) { const why = (T.window || '').replace(/\s*~\w{3} \d{1,2}$/, '').replace(/\s*\(.*\)$/, '').replace(/^until /, '').replace(/ (returns|comes back|is back)$/, ' back');
+      g.push(`<line x1="${f(x1)}" x2="${f(x1)}" y1="${TOP - 16}" y2="${f(yb)}" class="p8s"/>`);
+      const st = fd(T.window_end) + (why ? ' · ' + why : '');
+      t.push(`<text x="${f(x1 + 4)}" y="${TOP - 7}" class="p8w"${x1 + 4 + st.length * 5 > W ? ` text-anchor="end"` : ''}>${esc(st)}</text>`);
+      if (x1 - XT > 34) xl.push([x1, fd(T.window_end), 'p8x', 'middle']); } });
+  // scenarios on the last period: dashed box on the target tier, arrow from Claude's box, the condition on its left, the tier on the right
   const last = segs[segs.length - 1];
-  (T.scenarios || []).slice(0, 2).forEach(sc => { const tg = ti(sc.tier); if (!last || tg < 0) return; const up = sc.dir === 'up', r = last[2];
-    const ax = x(last[0]) + (W - R - x(last[0])) * .62, y0 = up ? yr(r[0]) + 1 : yr(r[1] + 1) - 1, y1 = yr(tg) + RH / 2, c = up ? 'up' : 'dn';
-    const tri = up ? `${ax - 4},${y1 + 6} ${ax + 4},${y1 + 6} ${ax},${y1 - 1}` : `${ax - 4},${y1 - 6} ${ax + 4},${y1 - 6} ${ax},${y1 + 1}`;
-    o.push(`<line x1="${ax.toFixed(1)}" x2="${ax.toFixed(1)}" y1="${y0}" y2="${(y1 + (up ? 5 : -5)).toFixed(1)}" class="p8a ${c}"/><polygon points="${tri}" class="p8p ${c}"/><text x="${(ax - 7).toFixed(1)}" y="${(y1 + 3.5).toFixed(1)}" class="p8c ${c}" text-anchor="end">${esc(sc.if || '')}</text><line x1="${(ax + 5).toFixed(1)}" x2="${W - R}" y1="${y1}" y2="${y1}" class="p8t ${c}"/><text x="${W - R + 5}" y="${(y1 + 3.5).toFixed(1)}" class="p8r ${c}">${esc(sc.tier)}</text>`); rys.push(y1); });
-  o.push(`<line x1="${XT}" x2="${XT}" y1="${TOP - 4}" y2="${yb}" class="p8td"/>`);
-  // OD24 (1) (8 Kas review): early in the season the grey line is 2–3 points — last season's level (our box rank, K178) as a faint dashed line on the past side
-  const LY = String(+SEASON_ID.slice(0, 4)), lyr = (((D.sfx || {})[nm(name)] || {})[LY] || [])[0];
-  if (lyr) { const y = (TOP + P8RY(lyr) * RH).toFixed(1); o.push(`<line x1="${L}" x2="${XT - 3}" y1="${y}" y2="${y}" class="p8ly"/><text x="${L + 3}" y="${(+y - 3).toFixed(1)}" class="p8lyt">${esc(yy2(LY))} #${lyr}</text>`); }
-  if (hist.length) { o.push(`<polyline points="${hist.map(([d, r]) => `${x(dd(d)).toFixed(1)},${(TOP + P8RY(r) * RH).toFixed(1)}`).join(' ')}" class="p8l"/>`);
-    const [d, r] = hist[hist.length - 1], cx = x(dd(d)), cy = TOP + P8RY(r) * RH; let ly = cy; for (const s of [11, -11, 22, -22]) { if (!rys.some(y => Math.abs(y - ly) < 11)) break; ly = cy + s; }
-    o.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" class="p8n"/><line x1="${(cx + 6).toFixed(1)}" x2="${W - R}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}" class="p8nl"/><text x="${W - R + 5}" y="${(ly + 3.5).toFixed(1)}" class="p8nr">#${r}</text>`); }
-  else o.push(`<text x="${(L + XT) / 2}" y="${TOP + 3.5 * RH + 4}" class="p8x" text-anchor="middle">no games</text>`);
-  const at = T.at ? `${fd(T.at.slice(0, 10))}, ${new Date(T.at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}` : '';
-  const pv = T.prev && T.prev.range ? (() => { const a = rr(T.prev.range), b = ros; if (!a || !b) return ''; const up = (b[0] + b[1]) < (a[0] + a[1]), same = (b[0] + b[1]) === (a[0] + a[1]);
-    const pd = T.prev.at ? ' · ' + esc(fd(T.prev.at.slice(0, 10))) : '', c0 = (T.prev.rv || 0) >= 11 ? ' p8c0' : '';   // OD24 (3): the mark stays (no switch needed), with the date of the old view; an old-scale view (rv < 11) is not a move (like the list's ▲ / ▼): only under Last view
-    return same ? ` <b class="p8ch${c0}">was ${esc(T.prev.range[0] === T.prev.range[1] ? T.prev.range[0] : T.prev.range[0] + '–' + P8L[a[1]])}${pd}</b>` : ` <b class="p8ch${c0} ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} from ${esc(T.prev.range[0] === T.prev.range[1] ? T.prev.range[0] : T.prev.range[0] + '–' + P8L[a[1]])}${pd}</b>`; })() : '';
-  // OD24 (2): no label (150+ with no way up, or out and not worth holding) → a grey state instead of nothing
-  const lab = T.label ? `<span class="p8lb p8-${T.label.toLowerCase().replace(' ', '')}">${esc(T.label)}</span>` : `<span class="p8lb p8-none" title="Claude doesn't see him in the top 150 this season">${ros && ros[0] >= 6 ? (out ? 'OUT · 150+' : 'BELOW 150') : 'NO LABEL'}</span>`;
-  return `<div class="fvb p8v"><div class="fvh"><b>Claude's view</b>${lab}</div><div class="p8ts">${esc(at)}${pv}${T.prev && T.prev.range ? '<button class="p8pv" data-p8prev>Last view</button>' : ''}</div>
-    <svg viewBox="0 0 ${W} ${H}" class="p8svg" role="img" aria-label="Claude's view chart">${o.join('')}</svg>${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}</div>`;
+  scen.forEach((sc, k) => { if (!last) return; const i = ti(sc.tier), up = sc.dir !== 'dn' && sc.dir !== 'down', cl = up ? 'up' : 'dn';
+    const x0 = x(last[0]), ax = x0 + (XE - x0) * (k ? .45 : .75), c = last[2], tm = yM(i);
+    const ys = up ? yT(c) + 1.5 : yT(c) + RH - 1.5, ye = up ? tm + 6 : tm - 6;
+    g.push(`<rect x="${f(ax - 22)}" y="${f(yT(i) + 1.5)}" width="${f(XE - ax + 22)}" height="${f(RH - 3)}" rx="4" class="p8sg ${cl}"/>`);
+    g.push(`<line x1="${f(ax)}" x2="${f(ax)}" y1="${f(ys)}" y2="${f(ye)}" class="p8a ${cl}"/><polygon points="${up ? `${f(ax - 4)},${f(tm + 6)} ${f(ax + 4)},${f(tm + 6)} ${f(ax)},${f(tm - 1)}` : `${f(ax - 4)},${f(tm - 6)} ${f(ax + 4)},${f(tm - 6)} ${f(ax)},${f(tm + 1)}`}" class="p8p ${cl}"/>`);
+    const room = Math.max(60, ax - 27 - L), txt = sc.if || '', cw = 4.8;   // the condition: one line if it fits, else two
+    let ls = [txt]; if (txt.length * cw > room) { const ws = txt.split(' '); let l1 = ''; while (ws.length && (l1 + ' ' + ws[0]).trim().length * cw <= room) l1 = (l1 + ' ' + ws.shift()).trim(); ls = [l1 || ws.shift(), ws.join(' ')].filter(Boolean); }
+    ls.forEach((s, j) => t.push(`<text x="${f(ax - 27)}" y="${f(tm + 3.5 + (ls.length > 1 ? (j ? 5.5 : -5.5) : 0))}" class="p8c ${cl}" text-anchor="end">${esc(s)}</text>`));
+    t.push(`<text x="${XE + 5}" y="${f(tm + 3.5)}" class="p8r ${cl}">${esc(sc.tier)}</text>`); });
+  g.push(`<line x1="${XT}" x2="${XT}" y1="${TOP - 6}" y2="${f(yb)}" class="p8td"/>`);
+  // last season (own column) → this season's line → today
+  const pts = hist.map(([d, r]) => [x(dd(d)), Yr(r), r]);
+  if (lyr) { const ly = Yr(lyr); if (pts.length) g.push(`<line x1="${xLY}" x2="${f(pts[0][0])}" y1="${f(ly)}" y2="${f(pts[0][1])}" class="p8ly"/>`);
+    g.push(`<circle cx="${xLY}" cy="${f(ly)}" r="3.5" class="p8lyd"/>`);
+    t.push(`<text x="${xLY}" y="${f(ly - 7 < TOP - 2 ? ly + 14 : ly - 7)}" class="p8lyt" text-anchor="middle">${mk(lyr)}#${lyr}</text>`); }
+  if (pts.length) { g.push(`<polyline points="${pts.map(q => f(q[0]) + ',' + f(q[1])).join(' ')}" class="p8l"/>`);
+    pts.slice(0, -1).forEach(q => { g.push(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.3" class="p8hd"/>`); if (mk(q[2])) t.push(`<text x="${f(q[0])}" y="${f(above(q[2]) ? q[1] - 5 : q[1] - 5)}" class="p8lyt" text-anchor="middle">${mk(q[2])}#${q[2]}</text>`); });
+    const q = pts[pts.length - 1], tx = Math.min(q[0], XT) - 9;   // Reaves: the "#43" clear of the Today line
+    g.push(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4.6" class="p8n"/>`);
+    t.push(`<text x="${f(tx)}" y="${f(q[1] - 6 < TOP - 1 ? q[1] + 14 : q[1] - 6)}" class="p8nr" text-anchor="end">${mk(q[2])}#${q[2]}</text>`); }
+  else t.push(`<text x="${f((xH0 + XT) / 2)}" y="${f(TOP + n * RH / 2 + 4)}" class="p8x" text-anchor="middle">no games</text>`);
+  xl.forEach(([xx, s, c, an]) => t.push(`<text x="${f(xx)}" y="${f(yb + 13)}" class="${c}" text-anchor="${an}">${esc(s)}</text>`));
+  const at0 = src ? src.at : T.at, at = at0 ? `${fd(at0.slice(0, 10))}, ${new Date(at0).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}` : '';
+  const mv = src ? P8MK(src.pv, src.vt) : '';   // F68: the change mark is the take's own (no second "▲ from …")
+  // OD24 (2): no label (150+ with no way up, or out and not worth holding) → a grey state instead of nothing; OD29: WATCH with its target
+  const tg = T.label === 'WATCH' ? labelTarget(T) : '';
+  const lab = T.label ? `<span class="p8lb p8-${T.label.toLowerCase().replace(' ', '')}">${esc(T.label)}${tg ? `<em> ↑ ${esc(tg)}</em>` : ''}</span>` : `<span class="p8lb p8-none" title="Claude doesn't see him in the top 150 this season">${rc >= 6 ? (out ? 'OUT · 150+' : 'BELOW 150') : 'NO LABEL'}</span>`;
+  const txt = src ? src.text : T.now_why;
+  return `<div class="fvb p8v p8v2"><div class="fvh"><b>Claude's view${src && P8KL[src.kind] ? ` <em>· ${P8KL[src.kind]}</em>` : ''}</b>${lab}</div><div class="p8ts">${esc(at)}${mv ? ' ' + mv : ''}${T.prev && T.prev.range ? '<button class="p8pv" data-p8prev>Last view</button>' : ''}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="p8svg" role="img" aria-label="Claude's view chart">${g.join('')}${t.join('')}</svg>${txt ? `<p class="fvw">${esc(txt)}</p>` : ''}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-p8prev]'); if (!b) return; e.stopPropagation(); P8PREV = !P8PREV;
   try { localStorage.setItem('p8prev', P8PREV ? '1' : '0'); } catch (x) {} document.documentElement.classList.toggle('p8on', P8PREV); }, true);
@@ -7031,7 +7117,8 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
   const say = x => `<div class="fcl"><div class="fch">${mark(x)}<span>Claude · ${esc(fd(x.at.slice(0, 10)))} ${esc(HM(x.at))}</span></div><p>${esc(x.text)}</p></div>`;
   // the view box
   const last = [...tk].sort(byAt)[0];
-  const box = !T ? '' : (T.rv || 0) >= 11 ? P8VIEW(name, T) : (() => { const out = T.role === 'out', ch = last && last.pv && last.vt && last.pv !== last.vt && (Date.now() - Date.parse(last.at)) < 7 * 864e5 ? last : null;
+  const p8s = T && (T.rv || 0) >= 11 ? P8SRC(name, T) : null;   // F68: the take behind the view is the chart's text, not again in the timeline
+  const box = !T ? '' : (T.rv || 0) >= 11 ? P8VIEW(name, T, p8s) : (() => { const out = T.role === 'out', ch = last && last.pv && last.vt && last.pv !== last.vt && (Date.now() - Date.parse(last.at)) < 7 * 864e5 ? last : null;
     const back = out && (T.return || (D.injRet || {})[name]) ? 'back ~' + fd(T.return || (D.injRet || {})[name]) : '';
     // K177 (Serhat 6 Kas): "Now" read like the current rank; the box is titled by its period instead: "Through ~Nov 12" (window_end),
     // "Next 2 weeks" (own role, no period), "Out" (back ~date); when it equals the rest of season, one box "Rest of season"
@@ -7044,7 +7131,7 @@ function feedBlock(name){ const tk = ((D.advice || {})[name] || []).filter(x => 
       ${T.now_why ? `<p class="fvw">${esc(T.now_why)}</p>` : ''}${T.changes ? `<p class="fvx"><b>Changes if</b> ${esc(T.changes)}</p>` : ''}</div>`; })();
   // takes: on a headline → under it; game → its game; the rest stand alone
   const NK = ['news', 'injury', 'status', 'trade', 'watch'], under = {}, games = {}, solo = [];
-  tk.forEach(x => { const b = x.basis || {}, k = key(b.n);
+  tk.filter(x => x !== p8s).forEach(x => { const b = x.basis || {}, k = key(b.n);
     if (k && NK.includes(x.kind) && nw.some(n => key(n.t) === k)) (under[k] = under[k] || []).push(x);
     else if (x.kind === 'game' && b.x) (games[b.x] = games[b.x] || []).push(x); else solo.push(x); });
   const NBAT = cpNba(name) || '';
@@ -7485,10 +7572,13 @@ let pcPer = 'season';   // card: Season | Last 7 days | Last 14 days (stays whil
 function cardLive(){ try { const sh = $('#sheet'), h = $('#help'); if (!sh || !sh.classList.contains('on') || !CNAME || !h || !h.querySelector('.n1band') || !LV.today) return;
   const tmp = document.createElement('div'); tmp.innerHTML = pcard(CNAME); const nw = new Map([...tmp.querySelectorAll('.n1g[data-gogame]')].map(x => [x.dataset.gogame, x]));
   h.querySelectorAll('.n1g[data-gogame]').forEach(el => { const k = el.dataset.gogame; if (!k.startsWith(LV.today.date + '|') || !nw.has(k)) return; const x = nw.get(k); x.className = x.className.replace(/\bglx\b/, '') + (el.classList.contains('glx') ? ' glx' : ''); el.replaceWith(x); }); } catch (e) {} }
-function openCard(name, el){ if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
+// K206: the visible area (iPad Safari's bars come and go) → the card window's place; the page keeps its scroll under the card
+const vvSync = () => { const v = window.visualViewport, sh = $('#sheet'); if (!sh) return; sh.style.setProperty('--vvh', (v ? v.height : innerHeight) + 'px'); sh.style.setProperty('--vvt', (v ? Math.max(0, v.offsetTop) : 0) + 'px'); };
+if (window.visualViewport) { visualViewport.addEventListener('resize', () => { if ($('#sheet').classList.contains('pcs')) vvSync(); }); visualViewport.addEventListener('scroll', () => { if ($('#sheet').classList.contains('pcs')) vvSync(); }); }
+function openCard(name, el){ const y0 = scrollY; vvSync(); if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
   $('#sheet').classList.toggle('pnl', CLIST.length > 1); const ci = CLIST.indexOf(name); $('#sheet').dataset.pfirst = ci <= 0 ? 1 : ''; $('#sheet').dataset.plast = ci < 0 || ci >= CLIST.length - 1 ? 1 : '';
   $('#help').innerHTML = pcard(name); freshNews(name); cardWire(name);
-  $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; }
+  $('#sheet').classList.add('on', 'pcs'); $('#sheet .box').scrollTop = 0; if (Math.abs(scrollY - y0) > 2) scrollTo(0, y0); }
 function cardWire(name){
   requestAnimationFrame(() => { const nb = $('#help .n1nm'), w = name.split(' ');   // in the band: uppercase, one line   // a name too long for the line: first name as an initial ("L. Markkanen"), never cut
     const fit = () => { if (!nb || !nb.clientWidth) return; nb.style.fontSize = ''; nb.textContent = name;
