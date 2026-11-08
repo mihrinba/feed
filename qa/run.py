@@ -272,6 +272,15 @@ PROBE = r"""
   // R58 (Serhat 8 Kas, F63): geniş ekranda Matchups listesi kapalıyken iki takımın oyuncu tablosu yan yana görünür (1080–1439 dahil)
   if (view === 'mu_cl' && W >= 1080) { const ts = [...document.querySelectorAll('#out .mwt .wt')].filter(vis).map(t => t.getBoundingClientRect());
     if (ts.length !== 2 || Math.abs(ts[0].top - ts[1].top) > 2 || ts[0].right > ts[1].left) add('R58', `liste kapalı: ${ts.length} takım tablosu, yan yana değil`); }
+  // R80 (Serhat 8 Kas, F69): geniş ekranda Matchups listesi kapalıyken ~140 px şerit: her maç tek satır (kısa adlar) görünür, açık maç tek ve turuncu zeminli
+  if (view === 'mu_cl' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), it = [...document.querySelectorAll('#out .mw > .mwl > .mwi')].filter(vis);
+    if (!l || !vis(l) || Math.abs(l.getBoundingClientRect().width - 140) > 2) add('R80', `kapalı liste şeridi ${l && vis(l) ? Math.round(l.getBoundingClientRect().width) : 0} px ≠ 140`);
+    else { if (!it.length || it.some(e => e.getBoundingClientRect().bottom > H + 1 || e.getBoundingClientRect().height > 80)) add('R80', `şeritte ${it.length} maç, hepsi tek satır ve ekranda değil`);
+      if (it.filter(e => e.classList.contains('on')).length !== 1) add('R80', 'şeritte seçili maç tek değil'); } }
+  // R81 (Serhat 8 Kas, F73): My team / takım sayfası Roster gün çipleri en az 44 px yüksek, takvim düğmesi görünür, çipler birbirine binmez
+  if (view === 'team' || view === 'tpage') { const cs = [...document.querySelectorAll('.rd-strip .rd-c, .rd-strip .rd-cal')].filter(vis);
+    if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
+    cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
   // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
   if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
   // ölçüler (ekranlar arası karşılaştırma için)

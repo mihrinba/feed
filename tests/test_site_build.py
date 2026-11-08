@@ -52,3 +52,18 @@ def test_draft_fallback_and_norms():
     assert dp["prices"].get("Austin Reaves") is not None
     n = build.league_norms([{"week": 1, "start": "2026-10-20", "end": "2026-10-25"}])[1]["week"]["pg"]
     assert n["n"] == 168 and n["pts"][1] > 0
+
+def test_preview_standin_takes_the_dropped_slot():
+    """K212 (Serhat 8 Kas): next week's estimated lineup — a dropped starter's stand-in sits in his slot (F among the F's), not after the Util's."""
+    sys.path.insert(0, os.path.join(ROOT, "site"))
+    import build
+    weeks, _ = build.load_weeks()
+    up = build.upcoming_weeks(weeks)
+    if not up:
+        pytest.skip("no upcoming week")
+    lu = weeks[-1].get("lineups") or {}
+    for t, slots in up[0]["lineups"].items():
+        want = [s["pos"] for s in lu.get(t, []) if s.get("starter") and s.get("pos") != "IL"]
+        got = [s["pos"] for s in slots if s.get("starter") and s.get("pos") != "IL"]
+        it = iter(want)
+        assert all(p in it for p in got), (t, got, want)   # same slot order as the last lineup (a subsequence: a slot nobody could fill drops out)
