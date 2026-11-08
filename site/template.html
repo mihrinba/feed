@@ -5588,6 +5588,9 @@ html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important
 .gl-fl .gl-fb{justify-content:center;margin-top:auto}
 @media (max-width:699px){ #out .gbx td.gn small.gsm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #out .gbx td.gn small.gsm .gl-lb{margin:0 5px 0 0;vertical-align:0} }   /* phones: the label first on the small line, the rest cut with … (R49) */
 #out .gbx td.gn b .gl-lb{margin-left:2px}
+/* OD33 (8 Kas gece): a joined label "CORE · SELL HIGH" = two chips side by side (card, Players list, Games takes) */
+html body .fvh>span.p8lb+span.p8lb{margin-left:-4px} html body .tg-v11 span.p8tl+span.p8tl{margin-left:3px} .gl-lb+.gl-lb{margin-left:3px}
+@media (max-width:699px){ #out .gbx td.gn small.gsm .gl-lb+.gl-lb{margin-left:-2px} }
 </style>
 </head>
 <body>
@@ -6000,6 +6003,7 @@ function liveFlash(prev){
     fl(el, good ? 'lvup' : 'lvdn'); }); }
 window.__live = {snap: liveSnap, flash: liveFlash};   // for the screen test
 window.__card = n => openCard(n);   // screen test / local checks: open a player's card by name
+window.__p8 = n => { const T = (D.tags || {})[n]; return T && (T.rv || 0) >= 11 ? P8VIEW(n, T, P8SRC(n, T)) : ''; };   // R90 / R91 (K228, F74): the screen test draws every P8 chart
 // F72 (G30): a tap on a team / player name lights it orange for a moment (touch screens; the mouse has its hover)
 const TAPNM = 'tr[data-tm] td.t > span:first-child,[data-pc] [data-full],tr[data-pc] td.n b > span:first-child,b[data-pc],b[data-tm],.mlt[data-tm],.tn1m[data-pc] > b,.tnch[data-pc] b,.hlr[data-pc] > b,tr[data-pc] td.ij1 > b,.mvs [data-pc]';
 document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const tg = e.target.closest && e.target.closest('[data-pc],[data-tm]'); if (!tg || !tg.closest('#out, #tpage')) return;
@@ -6763,7 +6767,7 @@ function gamesView(me){
     const ch = [vwChip(n, x), ...tu.map(u => u === 'st' ? '<i class="gl-ch rl">Bench → starter</i>' : u === 'bn' ? '<i class="gl-ch rl">Starter → bench</i>' : `<i class="gl-ch bk" title="Missed ${u[1]} games">Back</i>`)].filter(Boolean).join('');
     return {ch, tx: x ? x.text : '', int: !!ch}; };
   const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'int' && tk.int;
-  const tkLab = n => { if (TKF === 'none') return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? `<span class="gl-lb p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''; };
+  const tkLab = n => { if (TKF === 'none') return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
   const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
@@ -7112,7 +7116,7 @@ const TAGB11 = (t, full) => { const ros = P8RG(t, 'ros_range') || (P8T.indexOf(t
   const mv = pr && ros ? ((ros[0] + ros[1]) < (pr[0] + pr[1]) ? '<span class="p8mv up">▲</span>' : (ros[0] + ros[1]) > (pr[0] + pr[1]) ? '<span class="p8mv dn">▼</span>' : '') : '';
   const rs = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`;
   const ttl = `Claude's view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
-  return `<i class="tgb tg-v11" title="${esc(ttl)}">${t.label ? `<span class="p8tl p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''}${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
+  return `<i class="tgb tg-v11" title="${esc(ttl)}">${P8LP(t.label).map(x => `<span class="p8tl ${P8LC(x)}">${esc(x)}</span>`).join('')}${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
 const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''; if ((t.rv || 0) >= 11) return TAGB11(t, full); if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
   if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
@@ -7135,6 +7139,9 @@ const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''
 // "Last view" (test switch, localStorage p8prev) shows the view before its last change as a dashed box.
 const P8T = ['Top 10', 'Top 20', 'Top 35', 'Top 60', 'Top 100', 'Top 150', '150+'], P8L = ['Top 10', '20', '35', '60', '100', '150', '150+'];
 const P8E = [1, 10, 20, 35, 60, 100, 150, 260], P8LBL = ['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'WATCH', 'STASH', 'SELL HIGH', 'BUY LOW'];
+// OD33 (8 Kas gece): a label can be two joined with " · " ("CORE · SELL HIGH", "ROSTER · BUY LOW"): shown as two chips, filters match either part
+const P8LP = l => String(l || '').split(' · ').map(x => x.trim()).filter(Boolean), P8LC = x => 'p8-' + x.toLowerCase().replace(/\s+/g, '');
+const P8HAS = (t, l) => P8LP(t && t.label).includes(l);
 const P8RY = r => { r = Math.max(1, Math.min(r, 260)); for (let i = 0; i < 7; i++) { const a = P8E[i], b = P8E[i + 1]; if (r <= b) return i + (r - a) / (b - a); } return 7; };
 const P8TI = r => { for (let i = 0; i < 6; i++) if (r <= P8E[i + 1]) return i; return 6; };
 let P8PREV = (() => { try { return localStorage.getItem('p8prev') === '1'; } catch (e) { return false; } })();
@@ -7154,6 +7161,16 @@ const labelTarget = T => (T.scenarios || []).filter(s => s.dir === 'up' && P8T.i
 const P8KP = {review: 0, status: 1, injury: 1, trade: 2, news: 2, watch: 3, game: 4};
 const P8SRC = (name, T) => !T || !T.at ? null : ((D.advice || {})[name] || []).filter(x => x.src !== 'a' && x.at === T.at && x.text).sort((a, b) => (P8KP[a.kind] ?? 5) - (P8KP[b.kind] ?? 5))[0] || null;
 const P8KL = {review: 'weekly review', game: 'after the game', injury: 'injury note', status: 'injury note', trade: 'trade', news: 'news', watch: 'watch'};
+// F74 (Serhat 8 Kas gece): the scenario's condition on the chart is at most ~24 characters — cut at a word, without a dangling
+// "and / his / is …", with "…"; the whole sentence is the title (hover) and is in the take under the chart
+const P8IF = s => { s = String(s || '').trim(); if (s.length <= 24) return s; const w = s.split(/\s+/), o = [];
+  for (const x of w) { if ((o.join(' ') + ' ' + x).trim().length > 23) break; o.push(x); }
+  while (o.length > 2 && /^(and|or|but|his|her|their|the|a|an|to|of|in|on|for|with|is|are|gets|if)$/i.test(o[o.length - 1])) o.pop();
+  return (o.join(' ') || s.slice(0, 23)).replace(/[,;:]$/, '') + '…'; };
+// K228: does the segment [x1, y1, x2, y2] cross the box [l, t, r, b]? (Liang–Barsky)
+const P8SX = ([x1, y1, x2, y2], [l, tp, r, b]) => { let u0 = 0, u1 = 1; const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - l], [dx, r - x1], [-dy, y1 - tp], [dy, b - y1]]) { if (p === 0) { if (q < 0) return false; } else { const u = q / p; if (p < 0) { if (u > u1) return false; if (u > u0) u0 = u; } else { if (u < u0) return false; if (u < u1) u1 = u; } } }
+  return true; };
 function P8VIEW(name, T, src){
   const W = 340, L = 50, R = 50, TOP = 26, f = v => (+v).toFixed(1);
   const dd = s => new Date(s + 'T12:00:00'), today = new Date(nbaDay() + 'T12:00:00');
@@ -7182,7 +7199,7 @@ function P8VIEW(name, T, src){
   const above = r => P8TI(r) < a, below = r => P8TI(r) > b;
   const Yr = r => { if (above(r)) return TOP; if (below(r)) return yb; const i = P8TI(r), fr = Math.max(0, Math.min(1, (Math.min(r, 259) - E[i]) / (E[i + 1] - E[i]))); return TOP + (i - a + fr) * RH; };
   const mk = r => above(r) ? '▲' : below(r) ? '▼' : '';
-  const g = [], t = [], calls = new Set(segs.map(s => s[2]));   // g: shapes, t: labels (drawn last, on a halo)
+  const g = [], t = [], tb = [], calls = new Set(segs.map(s => s[2]));   // g: shapes, t: labels (drawn last, on a halo); tb: boxes of words already placed (K228)
   for (let i = a; i <= b; i++) { g.push(`<line x1="${L}" x2="${XE}" y1="${f(yT(i))}" y2="${f(yT(i))}" class="p8g"/>`); t.push(`<text x="${L - 6}" y="${f(yM(i) + 3.4)}" class="p8y${calls.has(i) ? ' b' : ''}" text-anchor="end">${P8T[i]}</text>`); }
   g.push(`<line x1="${L}" x2="${XE}" y1="${f(yb)}" y2="${f(yb)}" class="p8g"/>`);
   if (a > 0) t.push(`<text x="${L - 6}" y="${TOP - 11}" class="p8y" text-anchor="end">▲ ${P8T[a - 1]}</text>`);
@@ -7194,6 +7211,7 @@ function P8VIEW(name, T, src){
   if (out && back && dd(back) > today) { const x0 = x(today), x1 = x(dd(back));
     g.push(`<rect x="${f(x0)}" y="${TOP}" width="${f(x1 - x0)}" height="${f(n * RH)}" class="p8out"/>`);
     t.push(`<text x="${f((x0 + x1) / 2)}" y="${f(TOP + n * RH / 2 + 4)}" class="p8ol" text-anchor="middle">OUT</text><text x="${f(Math.min(x1 + 3, XE))}" y="${TOP - 7}" class="p8w r"${x1 > XE - 70 ? ' text-anchor="end"' : ''}>back ${esc(fd(back))}</text>`);
+    { const bx = Math.min(x1 + 3, XE), bw = ('back ' + fd(back)).length * 5.6; tb.push(x1 > XE - 70 ? [bx - bw, TOP - 16, bx, TOP - 5] : [bx, TOP - 16, bx + bw, TOP - 5]); }   // K228
     if (x1 - XT > 34) xl.push([x1, fd(back), 'p8x', 'middle']); }
   // "Last view" (test switch): the view before its last change as a dashed box on the first period
   const pr = T.prev && rr(T.prev.range), s0 = segs[0];
@@ -7209,6 +7227,7 @@ function P8VIEW(name, T, src){
       g.push(`<line x1="${f(x1)}" x2="${f(x1)}" y1="${TOP - 16}" y2="${f(yb)}" class="p8s"/>`);
       const st = fd(T.window_end) + (why ? ' · ' + why : '');
       t.push(`<text x="${f(x1 + 4)}" y="${TOP - 7}" class="p8w"${x1 + 4 + st.length * 5 > W ? ` text-anchor="end"` : ''}>${esc(st)}</text>`);
+      tb.push(x1 + 4 + st.length * 5 > W ? [x1 + 4 - st.length * 5.6, TOP - 16, x1 + 4, TOP - 5] : [x1 + 4, TOP - 16, x1 + 4 + st.length * 5.6, TOP - 5]);   // K228
       if (x1 - XT > 34) xl.push([x1, fd(T.window_end), 'p8x', 'middle']); } });
   // scenarios on the last period: dashed box on the target tier, arrow from Claude's box, the condition on its left, the tier on the right
   const last = segs[segs.length - 1];
@@ -7217,28 +7236,39 @@ function P8VIEW(name, T, src){
     const ys = up ? yT(c) + 1.5 : yT(c) + RH - 1.5, ye = up ? tm + 6 : tm - 6;
     g.push(`<rect x="${f(ax - 22)}" y="${f(yT(i) + 1.5)}" width="${f(XE - ax + 22)}" height="${f(RH - 3)}" rx="4" class="p8sg ${cl}"/>`);
     g.push(`<line x1="${f(ax)}" x2="${f(ax)}" y1="${f(ys)}" y2="${f(ye)}" class="p8a ${cl}"/><polygon points="${up ? `${f(ax - 4)},${f(tm + 6)} ${f(ax + 4)},${f(tm + 6)} ${f(ax)},${f(tm - 1)}` : `${f(ax - 4)},${f(tm - 6)} ${f(ax + 4)},${f(tm - 6)} ${f(ax)},${f(tm + 1)}`}" class="p8p ${cl}"/>`);
-    const room = Math.max(60, ax - 27 - L), txt = sc.if || '', cw = 4.8;   // the condition: one line if it fits, else two
+    // the condition: one line if it fits, else two; F74: ≤ 24 characters on the chart, the whole of it on hover. K228: it stays right of the
+    // Today line (off the grey line and today's dot) — on the arrow's left, or inside its dashed box right of the arrow when there is more room there
+    const lr = ax - 27 - (hist.length ? XT + 4 : L), rr = XE - ax - 8, rt = hist.length > 0 && rr > lr, room = Math.max(rt ? 40 : 60, rt ? rr : lr), full = sc.if || '', txt = P8IF(full), cw = 5.3, cx = rt ? ax + 7 : ax - 27;
     let ls = [txt]; if (txt.length * cw > room) { const ws = txt.split(' '); let l1 = ''; while (ws.length && (l1 + ' ' + ws[0]).trim().length * cw <= room) l1 = (l1 + ' ' + ws.shift()).trim(); ls = [l1 || ws.shift(), ws.join(' ')].filter(Boolean); }
-    ls.forEach((s, j) => t.push(`<text x="${f(ax - 27)}" y="${f(tm + 3.5 + (ls.length > 1 ? (j ? 5.5 : -5.5) : 0))}" class="p8c ${cl}" text-anchor="end">${esc(s)}</text>`));
+    ls.forEach((s, j) => { const yy = tm + 3.5 + (ls.length > 1 ? (j ? 5.5 : -5.5) : 0); t.push(`<text x="${f(cx)}" y="${f(yy)}" class="p8c ${cl}" text-anchor="${rt ? 'start' : 'end'}">${txt !== full ? `<title>${esc(full)}</title>` : ''}${esc(s)}</text>`);
+      tb.push(rt ? [cx, yy - 8, cx + s.length * 5.9, yy + 2] : [cx - s.length * 5.9, yy - 8, cx, yy + 2]); });
     t.push(`<text x="${XE + 5}" y="${f(tm + 3.5)}" class="p8r ${cl}">${esc(sc.tier)}</text>`); });
   g.push(`<line x1="${XT}" x2="${XT}" y1="${TOP - 6}" y2="${f(yb)}" class="p8td"/>`);
   // last season (own column) → this season's line → today
   const pts = hist.map(([d, r]) => [x(dd(d)), Yr(r), r]);
   if (lyr) { const ly = Yr(lyr); if (pts.length) g.push(`<line x1="${xLY}" x2="${f(pts[0][0])}" y1="${f(ly)}" y2="${f(pts[0][1])}" class="p8ly"/>`);
     g.push(`<circle cx="${xLY}" cy="${f(ly)}" r="3.5" class="p8lyd"/>`);
-    t.push(`<text x="${xLY}" y="${f(ly - 7 < TOP - 2 ? ly + 14 : ly - 7)}" class="p8lyt" text-anchor="middle">${mk(lyr)}#${lyr}</text>`); }
+    const lyy = ly - 7 < TOP - 2 ? ly + 14 : ly - 7, lys = `${mk(lyr)}#${lyr}`; tb.push([xLY - lys.length * 2.8, lyy - 8, xLY + lys.length * 2.8, lyy + 2]);
+    t.push(`<text x="${xLY}" y="${f(lyy)}" class="p8lyt" text-anchor="middle">${lys}</text>`); }
   if (pts.length) { g.push(`<polyline points="${pts.map(q => f(q[0]) + ',' + f(q[1])).join(' ')}" class="p8l"/>`);
-    pts.slice(0, -1).forEach(q => { g.push(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.3" class="p8hd"/>`); if (mk(q[2])) t.push(`<text x="${f(q[0])}" y="${f(above(q[2]) ? q[1] - 5 : q[1] - 5)}" class="p8lyt" text-anchor="middle">${mk(q[2])}#${q[2]}</text>`); });
+    pts.slice(0, -1).forEach(q => { g.push(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.3" class="p8hd"/>`); if (mk(q[2])) { const ms = `${mk(q[2])}#${q[2]}`; tb.push([q[0] - ms.length * 2.8, q[1] - 13, q[0] + ms.length * 2.8, q[1] - 3]); t.push(`<text x="${f(q[0])}" y="${f(q[1] - 5)}" class="p8lyt" text-anchor="middle">${ms}</text>`); } });
     const q = pts[pts.length - 1], tx = Math.min(q[0], XT) - 9;   // Reaves: the "#43" clear of the Today line
     g.push(`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4.6" class="p8n"/>`);
-    t.push(`<text x="${f(tx)}" y="${f(q[1] - 6 < TOP - 1 ? q[1] + 14 : q[1] - 6)}" class="p8nr" text-anchor="end">${mk(q[2])}#${q[2]}</text>`); }
+    // K228 (Wiggins #220): the label goes where no line of the chart and no other word is — above-left, below-left, higher, lower
+    const s0 = `${mk(q[2])}#${q[2]}`, lw = s0.length * 6.4 + 2, segs2 = [];
+    for (let k = 1; k < pts.length; k++) segs2.push([pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1]]);
+    if (lyr && pts.length) segs2.push([xLY, Yr(lyr), pts[0][0], pts[0][1]]);
+    const cand = [-6, 14, 4, -17, 25, -28, -39].map(dy => q[1] + dy).filter(y => y - 9 >= 1 && y + 2 <= yb - 1);   // above the chart's top line is free room (no box, no line)
+    const cost = y => { const bx = [tx - lw, y - 9, tx + 1, y + 2]; return 10 * segs2.filter(sg => P8SX(sg, bx)).length + tb.filter(o => o[0] < bx[2] && bx[0] < o[2] && o[1] < bx[3] && bx[1] < o[3]).length; };
+    const ny = cand.length ? cand.reduce((m, y) => cost(y) < cost(m) ? y : m, cand[0]) : q[1] - 6;   // the first clear place; none clear → the least crowded
+    t.push(`<text x="${f(tx)}" y="${f(ny)}" class="p8nr" text-anchor="end">${s0}</text>`); }
   else t.push(`<text x="${f((xH0 + XT) / 2)}" y="${f(TOP + n * RH / 2 + 4)}" class="p8x" text-anchor="middle">no games</text>`);
   xl.forEach(([xx, s, c, an]) => t.push(`<text x="${f(xx)}" y="${f(yb + 13)}" class="${c}" text-anchor="${an}">${esc(s)}</text>`));
   const at0 = src ? src.at : T.at, at = at0 ? `${fd(at0.slice(0, 10))}, ${new Date(at0).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}` : '';
   const mv = src ? P8MK(src.pv, src.vt) : '';   // F68: the change mark is the take's own (no second "▲ from …")
   // OD24 (2): no label (150+ with no way up, or out and not worth holding) → a grey state instead of nothing; OD29: WATCH with its target
-  const tg = T.label === 'WATCH' ? labelTarget(T) : '';
-  const lab = T.label ? `<span class="p8lb p8-${T.label.toLowerCase().replace(' ', '')}">${esc(T.label)}${tg ? `<em> ↑ ${esc(tg)}</em>` : ''}</span>` : `<span class="p8lb p8-none" title="Claude doesn't see him in the top 150 this season">${rc >= 6 ? (out ? 'OUT · 150+' : 'BELOW 150') : 'NO LABEL'}</span>`;
+  const tg = P8HAS(T, 'WATCH') ? labelTarget(T) : '';   // OD33: "CORE · SELL HIGH" → two pills side by side
+  const lab = T.label ? P8LP(T.label).map(x => `<span class="p8lb ${P8LC(x)}">${esc(x)}${tg && x === 'WATCH' ? `<em> ↑ ${esc(tg)}</em>` : ''}</span>`).join('') : `<span class="p8lb p8-none" title="Claude doesn't see him in the top 150 this season">${rc >= 6 ? (out ? 'OUT · 150+' : 'BELOW 150') : 'NO LABEL'}</span>`;
   const txt = src ? src.text : T.now_why;
   return `<div class="fvb p8v p8v2"><div class="fvh"><b>Claude's view${src && P8KL[src.kind] ? ` <em>· ${P8KL[src.kind]}</em>` : ''}</b>${lab}</div><div class="p8ts">${esc(at)}${mv ? ' ' + mv : ''}${T.prev && T.prev.range ? '<button class="p8pv" data-p8prev>Last view</button>' : ''}</div>
     <svg viewBox="0 0 ${W} ${H}" class="p8svg" role="img" aria-label="Claude's view chart">${g.join('')}${t.join('')}</svg>${txt ? `<p class="fvw">${esc(txt)}</p>` : ''}</div>`;
@@ -7974,7 +8004,7 @@ function tierIdx11(t){ if (!t) return -1; const rv = t.rv || 0, sc = rv >= 11 ? 
 // the tag chips the current data offers (v11 tiers + labels; older data: v9 tiers; oldest: tags)
 function PTAGL(){ const T = Object.values(D.tags || {}); return T.some(t => (t.rv || 0) >= 11) ? [...P8T, ...P8LBL, 'Out'] : T.some(t => t.role) ? ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160', '160+', 'Out', 'Upside'] : [...Object.keys(TGC), '150+']; }
 // OD29 (list side): a WATCH view's target = its best upward scenario ("WATCH ↑60"); i = v11 tier index (98: no target, 99: not WATCH)
-function listWatchTarget(n){ const t = (D.tags || {})[n]; if (!t || t.label !== 'WATCH') return {i: 99, s: ''};
+function listWatchTarget(n){ const t = (D.tags || {})[n]; if (!t || !P8HAS(t, 'WATCH')) return {i: 99, s: ''};
   const xs = (t.scenarios || []).filter(x => x && x.dir === 'up').map(x => P8T.indexOf(x.tier)).filter(i => i >= 0 && i < 6); if (!xs.length) return {i: 98, s: ''};
   const i = Math.min(...xs); return {i, s: i === 0 ? '10' : P8L[i]}; }
 function playerView(w, me, season){
@@ -8028,7 +8058,7 @@ function playerView(w, me, season){
   const pMatch = n => { const t = (D.tags || {})[n] || {}, g = tagOf(n);
     if (V11ON) { const out = t.role === 'out', ti = out ? -1 : tierIdx11(t);
       const tierOk = (!V11T.length && !pTags.has('Out')) || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6))) || (pTags.has('Out') && out);
-      return tierOk && (!V11L.length || V11L.includes(t.label)); }
+      return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x))); }   // OD33: either part of "CORE · SELL HIGH"
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
   if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside

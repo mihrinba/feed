@@ -813,9 +813,14 @@ def take_views():
     return out
 
 
+RH_MIN_G = 5   # K227: P8 sıra geçmişinde haftalık nokta için en az maç
+
+
 def rank_history(names):
     """P8 (Serhat 8 Kas): oyuncunun sezon başından o güne maç başı sırası, haftalık noktalarda (Pazar) + bugün → görüş grafiğinin gri çizgisi.
-    Sıra 9 kategori, havuz ilk 168 (iki tur), en az 3 maç (ilk hafta gürültüsü). names: görüşü olan oyuncular (veri küçük kalsın)."""
+    Sıra 9 kategori, havuz ilk 168 (iki tur), havuzda en az 3 maç. names: görüşü olan oyuncular (veri küçük kalsın).
+    K227 (Serhat 8 Kas): oyuncunun haftalık noktası ancak o güne kadar en az 5 maçı varsa çizilir (ilk nokta 5. maçından sonraki ilk
+    Pazar; sabit "2. hafta" sezona sakat başlayanda işe yaramaz); bugünün noktası (son nokta) her zaman."""
     import statistics as st
     rows = [r for r in _box() if r.get("played")]
     if not rows:
@@ -852,7 +857,7 @@ def rank_history(names):
             top = sorted(P, key=lambda n: -V[n])[:168]
         order = sorted(P, key=lambda n: -V[n])
         for i, n in enumerate(order):
-            if n in names:
+            if n in names and (tot[n]["g"] >= RH_MIN_G or cp == cps[-1]):
                 out.setdefault(n, []).append([cp, i + 1])
     return out
 
