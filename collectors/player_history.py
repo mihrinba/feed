@@ -175,7 +175,7 @@ def season_profile(R, min_gp):
     V = {n: val(xs) for n, xs in play_of.items() if len(xs) >= min_gp}
     order = sorted(V, key=lambda n: -V[n])
     RANK = {n: i + 1 for i, n in enumerate(order)}
-    out = {"_tiers": {f"Top {k}": V[order[k - 1]] for k in (10, 25, 50, 80, 120, 160) if len(order) >= k}}
+    out = {"_tiers": {f"Top {k}": V[order[k - 1]] for k in (10, 20, 35, 60, 100, 150) if len(order) >= k}}   # v11 kademeleri (8 Kas)
     for n, xs in play_of.items():
         if len(xs) < 2:
             continue

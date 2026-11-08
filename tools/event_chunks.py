@@ -70,7 +70,7 @@ def merge(out):
             if p.get("view"):
                 old = st["players"].get(n) or {}
                 # 6 Kas: geçmişte ROS / rol / upside da tutulur (arşiv ve görüş geçmişi ROS'u da görsün)
-                hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "ros", "upside", "upside_p", "rank_now", "rv") if old.get(k) is not None}]
+                hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "ros", "ros_range", "now_range", "scenarios", "upside", "upside_p", "rank_now", "rv") if old.get(k) is not None}]
                         if old.get("at") else []) + (old.get("history") or [])
                 st["players"][n] = {**p["view"], "at": at, "rv": rv, "history": hist[:6]}
             if p.get("note"):

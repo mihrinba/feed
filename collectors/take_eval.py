@@ -37,13 +37,13 @@ MIN_GP, FINAL_GP = 4, 10
 
 
 def rng(tier, rv):
-    if (rv or 0) >= 9:                         # v9 (4 Kas): Top 10 / 25 / 50 / 80 / 120 / 160 / 160+
-        return tiers.bounds(tier, 9)
+    if (rv or 0) >= 9:                         # v9 (4 Kas) / v11 (8 Kas): kademe yazıldığı ölçekle okunur
+        return tiers.bounds(tier, rv)
     return (TIER if (rv or 0) >= 2 else TIER_V1).get(tier)
 
 
 def band(r, rv=8):
-    return tiers.band(r) if (rv or 0) >= 9 else ORDER[min(6, (r - 1) // 25)]
+    return tiers.band(r, rv) if (rv or 0) >= 9 else ORDER[min(6, (r - 1) // 25)]
 
 
 def dist(rank, r):
