@@ -22,6 +22,7 @@ ROLES = ("own", "borrowed", "out")
 UPSIDE_P = ("low", "mid", "high")
 LABELS = ("CORE", "ROSTER", "BUBBLE", "STREAM", "WATCH", "STASH", "SELL HIGH", "BUY LOW")
 V11 = 11
+STASH_CEIL = "Top 60"    # OD27 / OD28 (8 Kas review): "çok büyük tavan" = yukarı senaryo Top 60 ve üstü → STASH; düşük ihtimalli senaryo ancak böyleyse yazılır
 WINDOW_MIN_DAYS = 7      # v11: tarihli kısa dönem en az bir hafta (Serhat 8 Kas: bir iki maçlık yokluk grafiğe girmez)
 
 
@@ -98,7 +99,8 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
     sırayı verir (OD22); görüş yazılırken kaydedilen rank_now eskir. Eski çağrı `label(v, r, gp)` çalışır (rank_l14 yoksa o şart atlanır).
     Kademe indeksi: 0 Top 10 · 1 Top 20 · 2 Top 35 · 3 Top 60 · 4 Top 100 · 5 Top 150 · 6 150+. Sıra (ilk tutan kazanır):
 
-      STASH      role out ve aralığın iyi ucu Top 150 içinde (sakat, tutmaya değer). Out + 150+ → yukarı senaryo varsa WATCH.
+      STASH      role out ve aralığın iyi ucu Top 150 içinde (sakat, tutmaya değer). Out + 150+ → yukarı senaryo varsa WATCH
+                 (senaryo Top 60 ve üstüyse STASH, aşağıda).
       SELL HIGH  bugünkü sıra Top 60 içinde (alıcısı olan, satılabilir oyuncu) ve bandın (ros_range) en az bir kademe üstünde;
                  son 14 gün de bandın üstünde (tek bir sıcak hafta değil); LABEL_MIN_GP+ maç. Caruso #99 / Reed #63 gibi
                  ~100. sıradakiler artık çıkmaz: kimse onlara "yüksek" fiyat ödemez.
@@ -106,6 +108,8 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
                  (toparlanmaya başladıysa fırsat kapanmıştır); LABEL_MIN_GP+ maç.
       STREAM     tarihli dönem (now_range + window_end) ROS'tan en az bir kademe iyi ve dönemde en az Top 150; ROS Top 150 ya da
                  aşağı (ROS Top 100 ve üstü zaten tutulur: CORE / ROSTER). Hayes: ROS Top 150, dönem Top 100 → STREAM.
+      STASH      (OD27, 8 Kas review; Kel'el Ware) şimdi değeri yok ama elde tutmaya değer: ROS Top 150 ya da 150+ ve en iyi yukarı
+                 senaryo Top 60 ve üstü (genç / rolü açılabilir / tavanı büyük). WATCH ve BUBBLE'ın yerine; STREAM önce gelir.
       CORE       ROS Top 60 ve üstü.
       BUBBLE     gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya
                  iniyor. Eskiden "aralık 150'yi kesiyor" idi: 317 görüşün 98'i (%31) BUBBLE'dı, 69'u ROS 150+ / [Top 150, 150+].
@@ -120,8 +124,10 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
     O = ORDER.index
     ros_i = idx(v.get("ros"), v.get("rv")) if is_tier(v.get("ros")) else lo
     up = any((s or {}).get("dir") == "up" for s in (v.get("scenarios") or []))
+    tgt = label_target(v)
+    big = tgt is not None and O(tgt) <= O(STASH_CEIL)        # OD27: tavanı Top 60 ve üstü
     if v.get("role") == "out":
-        return "STASH" if lo <= O("Top 150") else ("WATCH" if up else None)
+        return "STASH" if lo <= O("Top 150") or big else ("WATCH" if up else None)
     if rank_now and gp >= LABEL_MIN_GP:
         ri = O(band(rank_now))
         r14 = O(band(rank_l14)) if rank_l14 else None
@@ -134,6 +140,8 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
         now_i = O(v["tier"]) if v.get("tier") in ORDER else n_lo
         if now_i is not None and ros_i >= O("Top 150") and now_i < ros_i and now_i <= O("Top 150"):
             return "STREAM"
+    if ros_i >= O("Top 150") and big:
+        return "STASH"
     if ros_i <= O("Top 60"):
         return "CORE"
     if ros_i == O("Top 150") or (ros_i == O("Top 100") and hi >= O("150+")):
@@ -141,6 +149,21 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
     if ros_i == O("Top 100"):
         return "ROSTER"
     return "WATCH" if up else None
+
+
+def label_target(v):
+    """OD29 (8 Kas review): etiketin yanında gösterilecek hedef = en iyi yukarı senaryonun v11 kademesi ("Top 60"); yoksa None.
+    Site WATCH / STASH'ın yanında gösterir ("WATCH → Top 60"): çok sayıda WATCH arasında hangisinin daha kıymetli olduğu buradan okunur.
+    Bandın içinde ya da altında kalan (geçersiz) yukarı senaryo sayılmaz."""
+    if not v:
+        return None
+    lo, _ = rng(v)
+    best = None
+    for s in v.get("scenarios") or []:
+        t = (s or {}).get("tier")
+        if (s or {}).get("dir") == "up" and t in ORDER and (lo is None or ORDER.index(t) < lo):
+            best = t if best is None or ORDER.index(t) < ORDER.index(best) else best
+    return best
 
 
 V11_KEYS = ("ros_range", "now_range", "window_end", "scenarios", "return")

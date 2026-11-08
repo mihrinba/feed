@@ -29,6 +29,9 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  (v7) dönen cümle: "even though" / "although" (Ware); önce sonuç, neden ayrı cümlede.
   UYARI  (v7) elenen bağlantı: "too few to separate", "than with …" (Bey–Missi); elediğin oyuncuyu anma.
   UYARI  (v7) Radar'da upside yok (Ware): yüksek tavan kayda yazılır ve yorumda net söylenir.
+  UYARI  (v11, OD26) v11_scen_mate: senaryo koşulu bir takım arkadaşının yokluğuna bağlı ama veride (with_without, bu + geçen sezon) o yokken
+         +4 dk ya da +3 kullanım yok · v11_why_mate: now_why'da aynı sahte neden · q_last_reason: geçen sezon 2+ kademe iyi, anılıyor ama neden yok.
+  UYARI  (v11, OD28) v11_scen_unlikely: senaryo koşulunda "unlikely" (hedef Top 60'tan aşağıysa) · v11_scen_small: 150+ oyuncuda hedef bandın tek kademe üstü.
   UYARI  (v11, OD23, toplu) aynı çalışmadaki v11 görüşlerin %90+'ı (en az 10) aynı aralık genişliğinde: aralık oyuncuya göre (check_range_spread).
   v11.1 (8 Kas, yorum kalitesi; claude_yorum.md "v11.1"): q_opener (OD19 / K192 "Nothing changes" / "Still" açılışı, UYARI) ·
          q_streak (K183 "third straight start" / "minutes fall every game" ctx.minutes'a karşı, HATA) · q_normal_min (K185 "his normal 24"
@@ -116,7 +119,7 @@ def names_out_without_date(t, out_names, player="", team=None):
         last = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") or len(p_) < 2 else p_[-2]
         if m == player or last in me or len(last) < 4 or (team and out_names[m] and out_names[m] != team):
             continue
-        if m not in t and not out_names[m]:
+        if m not in t and not (out_names[m] and (team is None or out_names[m] == team) and team is not None):
             continue          # K191 (main, 8 Kas): takımı bilinmeyen Out oyuncusu sadece soyadla eşleşmez (LaRavia "Williams" ≠ Grant Williams)
         if m not in t and re.search(r"\b[A-Z][a-z'’.]+ " + re.escape(last) + r"\b", t or ""):
             continue          # another player with the same surname is named in full ("Ziaire Williams" is not "Grant Williams")
@@ -178,7 +181,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
     "q_opener": "style", "q_streak": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -209,6 +212,8 @@ MIN_EXPECT = re.compile(r"\bexpect\w*\b|\b(?:plays|averag\w+|is at|stays at|back
 REASON = re.compile(r"\b(role|start\w*|bench|minutes|usage|shots?|rotation|age|\d{2}-year-old|injur\w*|surgery|return\w*|luck\w*|shoot\w*|"
                     r"FG|3P|FT|rookie|trade\w*|career|last season|last year|ranked|percent)\b|%", re.I)
 LAST_SEASON_TXT = re.compile(r"\blast (?:season|year)\b|\b2025-26\b|\branked \d+(?:st|nd|rd|th)\b|\b\d+(?:st|nd|rd|th) last\b", re.I)
+HELD_REASON = re.compile(r"\b(role|start\w*|bench|minutes|usage|shots?|rotation|age|\d{2}-year-old|injur\w*|surgery|luck\w*|shoot\w*|"
+                         r"FG|3P|FT|trade\w*|percent|touches|ball|crowded|behind|next to|alongside|fell|dropped|down from)\b|%", re.I)   # OD26
 COMMON_START = {"a", "an", "the", "he", "his", "it", "that", "this", "still", "nothing", "outside", "with", "without", "back", "overtime",
                 "blocks", "steals", "minutes", "threes", "one", "two", "three", "after", "since", "both", "so", "for", "at", "in", "on", "only"}
 NAME_STOP = {"Top", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Oct", "ESPN", "FG", "FT", "NBA", "He", "His", "The", "A", "An", "It", "That",
@@ -372,6 +377,9 @@ def check_view_quality(pn, v, cx, last_text):
         c0 = max(car, key=lambda c: str(c[0]))
         if (c0[1] or 0) >= 40 and O.index(TR.band(c0[3])) < lo and not LAST_SEASON_TXT.search(lt):
             add("UYARI", "q_last_season", f"geçen sezon #{c0[3]} ({c0[1]} maç) = {TR.band(c0[3])}, aralığın en iyisi {O[lo]}: yorum geçen sezonu anmıyor (OD16)")
+        elif (c0[1] or 0) >= 40 and lo - O.index(TR.band(c0[3])) >= 2 and not HELD_REASON.search(lt):   # OD26: anıyor ama nedeni yok
+            add("UYARI", "q_last_reason", f"geçen sezon #{c0[3]} ({TR.band(c0[3])}), aralığın en iyisi {O[lo]}: bu sezon onu neyin aşağıda "
+                "tuttuğu yazmıyor (dakika, kullanım, rol, şut, sakatlık, yaş; OD26)")
     # OD18: dönem kademesi = ROS ise dönem anlamsız
     if v.get("now_range") and list(v.get("now_range")) == list(v.get("ros_range") or []) and v.get("tier") == ros:
         add("UYARI", "q_window_same", f"now_range {v['now_range']} = ros_range: dönem bir şey değiştirmiyor, now_range / window yazma (OD18)")
@@ -531,6 +539,104 @@ def check_v11(pn, v, cx, last_text):
     for k in ("upside", "upside_p", "upside_if"):
         if v.get(k):
             add("HATA", "v11_old_field", f"v11'de {k} yok: senaryolara taşı")
+    return out
+
+
+# ---- OD26 / OD28 (8 Kas review): senaryo koşulu gerçek mekanizma, düşük ihtimalli senaryo yazılmaz ----------------------------
+MATE_MIN_GAIN, MATE_USE_GAIN = 4, 3      # OD26: takım arkadaşı yokken en az +4 dk ya da +3 kullanım (36 dk'da) = bağlantının kanıtı
+ABSENT = re.compile(r"\b(out|sits?|sitting|miss(?:es|ing)?|injur\w*|hurt|returns?|back|stays? out|keeps? him out|is out|rests?)\b|'s (?:return|hamstring|injury)", re.I)
+MATE_NAME = re.compile(r"(?<![\w'’])([A-Z][a-z]+(?:['’][A-Za-z]+)?(?:-[A-Z][a-z]+)?)\b")
+NAME_SKIP = NAME_STOP | {"Jr", "Sr", "III", "II", "IV", "Dec", "Sep", "Warriors", "Celtics", "Lakers", "Knicks", "Heat", "Bucks", "Nets", "Bulls",
+                         "Cavs", "Cavaliers", "Pistons", "Pacers", "Hawks", "Hornets", "Magic", "Wizards", "Raptors", "Sixers", "Thunder",
+                         "Nuggets", "Jazz", "Suns", "Kings", "Clippers", "Spurs", "Rockets", "Grizzlies", "Pelicans", "Mavericks", "Mavs",
+                         "Blazers", "Timberwolves", "Wolves", "Two", "When", "Once", "Or", "Both"}
+UNLIKELY = re.compile(r"\b(unlikely|long shot|remote|doubtful|improbable)\b", re.I)
+STASH_CEIL = TR.STASH_CEIL                # OD27 / OD28: "çok büyük tavan" = Top 60 ve üstü
+
+
+def mate_evidence(cx, season=None):
+    """OD26: {ad parçası: (dk farkı, kullanım farkı)} — takım arkadaşı yokken oyuncunun kazancı; bu sezon (ctx.with_without ve
+    history) ve bir önceki sezon (history.seasons.<sezon>.with_without). Ad parçası = soyadı ve ilk ad (Jr. / III hariç)."""
+    cx = cx or {}
+    ev = {}
+
+    def put(name, dm, du):
+        for tok in re.split(r"\s+", (name or "").replace(".", "")):
+            if tok and tok not in ("Jr", "Sr", "II", "III", "IV"):
+                a, b = ev.get(tok, (None, None))
+                hi = lambda p, q: q if p is None else p if q is None else max(p, q)
+                ev[tok] = (hi(a, dm), hi(b, du))
+    for w in cx.get("with_without") or []:
+        if w.get("with") is not None and w.get("without") is not None:
+            put(w.get("teammate"), w["without"] - w["with"], None)
+    ss = ((cx.get("history") or {}).get("seasons") or {})
+    for s in sorted(ss, reverse=True)[:2]:     # bu sezon + geçen sezon (eski sezonların arkadaşları çoğu zaman başka takımda)
+        for w in (ss[s] or {}).get("with_without") or []:
+            m, u = w.get("min") or [None, None], w.get("usage36") or [None, None]
+            put(w.get("mate"), (m[1] - m[0]) if None not in m[:2] else None, (u[1] - u[0]) if None not in u[:2] else None)
+    return ev
+
+
+DAYS = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "January", "February", "March", "April",
+        "October", "November", "December", "Sept"}
+WHY_MATES = re.compile(r"\b(?:with|while)\s+((?:[A-Z][\w'’.-]+\s*(?:,\s*|\s+and\s+)?)+?)\s+(?:is\s+|are\s+)?(?:out|sidelined|injured|hurt)\b")
+
+
+def mate_names(text, player=""):
+    """Bir koşul / cümlede adı geçen başka oyuncular (büyük harfli ad parçaları, iyelik eki atılır; kademe, gün, ay, takım adları hariç)."""
+    me = set(re.split(r"[\s.]+", player))
+    out = []
+    for t in MATE_NAME.findall(text or ""):
+        t = re.sub(r"['’]s$", "", t)
+        if t not in NAME_SKIP and t not in DAYS and t not in me and t not in out:
+            out.append(t)
+    return out
+
+
+def unproven_mates(text, player, cx, need_data=False):
+    """OD26: metin bir takım arkadaşının yokluğuna bağlıyor ama veride o yokken anlamlı kazanç yok → o adlar.
+    need_data=True: yalnız veride ölçülmüş (with_without'ta olan) ve kazancı küçük adlar; False: veride hiç olmayanlar da."""
+    if not ABSENT.search(text or ""):
+        return []
+    ev = mate_evidence(cx)
+    out = []
+    for n in mate_names(text, player):
+        if n not in ev and need_data:
+            continue
+        dm, du = ev.get(n, (None, None))
+        if not ((dm is not None and dm >= MATE_MIN_GAIN) or (du is not None and du >= MATE_USE_GAIN)):
+            out.append(n)
+    return out
+
+
+def check_scenario_logic(pn, v, cx):
+    """OD26 / OD28 (rv ≥ 11): senaryo koşulu takım arkadaşına bağlıysa veride kanıt; düşük ihtimalli senaryo; now_why'da sahte neden."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    O = TR.ORDER
+    lo, _ = TR.rng(v)
+    ros_i = O.index(v["ros"]) if v.get("ros") in O else lo
+    have_cx = bool(cx) and ("with_without" in cx or "history" in cx)
+    for x in v.get("scenarios") or []:
+        d_, t_, c_ = (x or {}).get("dir"), (x or {}).get("tier"), ((x or {}).get("if") or "").strip()
+        if t_ not in O or not c_:
+            continue
+        big = d_ == "up" and O.index(t_) <= O.index(STASH_CEIL)
+        if have_cx:
+            bad = unproven_mates(c_, pn, cx)
+            if bad:
+                add("UYARI", "v11_scen_mate", f"\"{c_}\": {', '.join(bad)} yokken veride dakika / kullanım kazancı yok (+{MATE_MIN_GAIN} dk ya da "
+                    f"+{MATE_USE_GAIN} kullanım): koşulu mekanizmayla yaz (\"if his minutes rise to 32+\", \"if his usage climbs\"), kişi ancak tek nedense (OD26)")
+        if d_ == "up" and not big:
+            if UNLIKELY.search(c_):
+                add("UYARI", "v11_scen_unlikely", f"\"{c_}\": düşük ihtimalli senaryo yazılmaz; ancak hedef {STASH_CEIL} ya da üstüyse (OD28)")
+            elif lo is not None and ros_i == O.index("150+") and O.index(t_) == lo - 1:
+                add("UYARI", "v11_scen_small", f"150+ oyuncuda senaryo {t_}: bandın tek kademe üstü; oturma / rol ihtimali gerçek değilse yazma (OD28)")
+    nw = v.get("now_why") or ""
+    if have_cx:   # "with X out" / "while X is out": X veride ölçülmüş ve yokken kazancı küçükse sahte neden
+        bad = [n for m in WHY_MATES.finditer(nw) for n in unproven_mates(m.group(1) + " out", pn, cx, need_data=True)]
+        if bad:
+            add("UYARI", "v11_why_mate", f"now_why \"{nw[:60]}\": {', '.join(bad)} yokken veride kazanç yok; neden o değilse adını neden gibi yazma (OD26)")
     return out
 
 
@@ -700,6 +806,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
         add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     if (v.get("rv") or 0) >= TR.V11:   # v11 (Serhat 8 Kas, görüş kartı P8)
         out.extend(check_v11(pn, v, cx, last_text))
+        out.extend(check_scenario_logic(pn, v, cx))
         out.extend(check_view_quality(pn, v, cx, view_text or last_text))
     return out
 

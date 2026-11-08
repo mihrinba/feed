@@ -15,4 +15,4 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **info** No call has 4+ games in its window yet; accuracy numbers start about a week after a take. → Nothing to do; ratings and lint still guide the rules meanwhile.
 - **mid** Lint 'q_opener' fired 96 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'dash' fired 56 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'num_not_in_data' fired 29 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'num_not_in_data' fired 28 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.

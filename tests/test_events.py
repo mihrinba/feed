@@ -90,7 +90,7 @@ def test_check_takes_v6_rules():
     assert len(C.rote_not_tiers("Top 75 because the shooting should cool, not Top 50 yet.")) == 1
     out = {"Alex Caruso": "OKC", "Ousmane Dieng": "OKC"}
     mc = "McCain is starting with Caruso and Topic out. He's a Radar."
-    assert C.names_out_without_date(mc, out, "Jared McCain") == ["Alex Caruso"]
+    assert C.names_out_without_date(mc, out, "Jared McCain", "OKC") == ["Alex Caruso"]
     assert C.names_out_without_date(mc, {"Grant Williams": "CHA"}, "Jared McCain", "OKC") == []
     assert C.names_out_without_date("With Caruso out (ESPN ~Nov 12), he's a Radar.", out, "Jared McCain") == []
     assert C.names_out_without_date("Caruso has no return date yet.", out, "Jared McCain") == []
