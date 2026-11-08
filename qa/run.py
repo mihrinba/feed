@@ -285,6 +285,11 @@ PROBE = r"""
     if (!l || !vis(l) || Math.abs(l.getBoundingClientRect().width - 140) > 2) add('R80', `kapalı liste şeridi ${l && vis(l) ? Math.round(l.getBoundingClientRect().width) : 0} px ≠ 140`);
     else { if (!it.length || it.some(e => e.getBoundingClientRect().bottom > H + 1 || e.getBoundingClientRect().height > 80)) add('R80', `şeritte ${it.length} maç, hepsi tek satır ve ekranda değil`);
       if (it.filter(e => e.classList.contains('on')).length !== 1) add('R80', 'şeritte seçili maç tek değil'); } }
+  // R95 (Serhat 8 Kas gece, K229): maç sayısı ("29⁺² /37") ile skor kutuları kesişmez (Matchups listesi / başlığı, telefon satırları, Haram) — F71'in noktaları Haram'da skorun üstüne biniyordu
+  if (['mu', 'mu_cl', 'mu_team', 'mu_today', 'haram'].includes(view)) document.querySelectorAll('#out .mu-gp').forEach(g => { if (!vis(g)) return; const row = g.closest('.mwi, .mwh, .mh2, .mr, .hvs'); if (!row) return;
+    const rs = [g, ...g.querySelectorAll('*')].filter(vis).map(e => e.getBoundingClientRect()), a = {left: Math.min(...rs.map(r => r.left)), right: Math.max(...rs.map(r => r.right)), top: Math.min(...rs.map(r => r.top)), bottom: Math.max(...rs.map(r => r.bottom))};   // the box and everything spilling out of it
+    row.querySelectorAll('.sc, .ms').forEach(x => { if (!vis(x) || x.contains(g)) return; const b = x.getBoundingClientRect();
+      if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) add('R95', `maç sayısı "${g.textContent.trim()}" skorla kesişiyor (${row.className.split(' ')[0]})`); }); });
   // R81 (Serhat 8 Kas, F73): My team / takım sayfası Roster gün çipleri en az 44 px yüksek, takvim düğmesi görünür, çipler birbirine binmez
   if (view === 'team' || view === 'tpage') { const cs = [...document.querySelectorAll('.rd-strip .rd-c, .rd-strip .rd-cal')].filter(vis);
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
