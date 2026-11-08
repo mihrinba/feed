@@ -267,7 +267,7 @@ th.sub{text-align:left;color:var(--ink);padding-top:14px}
   function v11txt(v){ if (!v) return ''; const ros = rgOf(v, 'ros_range'), now = v.window_end ? rgOf(v, 'now_range') : null;
     return [ros ? 'ROS ' + rgTxt(ros) : '', v.role === 'out' ? 'out' + (v.return ? ' until ' + fd(v.return) : v.window ? ' (' + v.window + ')' : '') : '',
       now ? `now ${rgTxt(now)} until ${fd(v.window_end)}` : ''].filter(Boolean).join(' · '); }
-  const lbB = l => l ? `<span class="lb lb-${esc(l.toLowerCase().replace(/ /g, ''))}">${esc(l)}</span>` : '';
+  const lbB = l => l ? String(l).split(' · ').map(x => `<span class="lb lb-${esc(x.toLowerCase().replace(/ /g, ''))}">${esc(x)}</span>`).join(' ') : '';   // OD33: "CORE · SELL HIGH" → two badges
   const scTxt = v => (v.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier || ''}${x.if ? ' ' + x.if : ''}`).join('');
   const vPlain = v => isV11(v) ? [v.label, v11txt(v)].filter(Boolean).join(' · ') : isV9(v) ? v9txt(v) : v && (v.tag || v.tier) ? `${v.tag || ''}${v.tier ? ' · ' + v.tier : ''}` : '–';
   const tagOf = v => v ? (isV11(v) ? v.label : v.tag) : null;
@@ -355,7 +355,7 @@ th.sub{text-align:left;color:var(--ink);padding-top:14px}
   function filtered(){
     const q = $('#q').value.trim().toLowerCase(), tg = $('#ftag').value, ow = $('#fown').value, un = $('#funr').checked, so = $('#fsort').value, rv = $('#frv').value, fs = $('#fst').value;
     let xs = T.filter(t => (!q || (t.player + ' ' + t.text + ' ' + (t.nba || '') + ' ' + (t.owner || '')).toLowerCase().includes(q))
-      && (!tg || (tg === '-' ? !tagOf(t.view) : tagOf(t.view) === tg))
+      && (!tg || (tg === '-' ? !tagOf(t.view) : String(tagOf(t.view) || '').split(' · ').includes(tg)))
       && (!rv || String(t.rv || 1) === rv) && (!fs || (t.eval && t.eval.status) === fs)
       && (!ow || (ow === 'other' ? t.owner !== 'FA' && t.owner !== 'Underwood' : t.owner === ow))
       && (!un || !(rOf(t).w || rOf(t).l || rOf(t).score)));

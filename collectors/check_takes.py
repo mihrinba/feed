@@ -533,7 +533,7 @@ def check_v11(pn, v, cx, last_text):
     # etiket koddan hesaplanır; yazdıysa tutarlı olmalı
     rk = (cx or {}).get("rank") or {}
     rs, gp = rk.get("season"), (cx or {}).get("gp", 0)
-    lb = TR.label(v, rs, gp, rk.get("last14"))
+    lb = TR.label(v, rs, gp, rk.get("last14"), age=((cx or {}).get("history") or {}).get("age"))   # OD27: genç (≤ 24) şartı
     if v.get("label") and v["label"] != lb:
         add("UYARI", "v11_label", f"label {v['label']} ama veriden {lb}: etiketi yazma ya da aralığı düzelt")
     for k in ("upside", "upside_p", "upside_if"):

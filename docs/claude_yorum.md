@@ -50,28 +50,36 @@ söylemediğini söyler: **neden**.
    dakikası" ancak veriyle (son 5 maç ortalaması) söylenir; "--" ve uzun çizgi yok, cümleyi böl.
 **7. SELL HIGH / BUY LOW tutarlılığı:** yorum "satılmalı / bu seviye sürmez" diyorsa bant bugünkü sıranın belirgin altında olmalı (ve
    tersi); bant bugünkü sırayı içine alıyorsa yorum "bu seviye sürmez" diyemez.
-**8. Etiketler (OD21, 8 Kas review; `lib/tiers.label(v, rank_now, gp, rank_l14)`):** site etiketi her derlemede güncel sırayla
-   hesaplar (sezon sırası, sezon maç sayısı, son 14 günün sırası; OD22), görüşe kaydedilen `rank_now` ile değil. İlk tutan kazanır:
-   - **STASH**: Out ve aralığın iyi ucu Top 150 içinde. Out + 150+ → yukarı senaryo varsa WATCH (senaryo Top 60 ve üstüyse STASH),
-     yoksa etiket yok. STASH "sakat" demek değildir: "şimdi değeri yok ama elde tutmaya değer" (aşağıda, OD27).
-   - **SELL HIGH**: bugünkü sıra **Top 60 içinde** ve bandın en az bir kademe üstünde, **son 14 gün de** bandın üstünde, 8+ maç.
-     Neden: SELL HIGH ancak alıcısı olan oyuncuda anlamlı; #99 Caruso, #63 Reed "yüksek" satılmaz. Son 14 gün şartı tek sıcak haftayı eler.
-   - **BUY LOW**: simetrik. ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında, 8+ maç.
-     Son 14 günde toparlandıysa (Brunson #95 sezon, #49 son 14 gün) fırsat kapanmıştır.
+**8. Etiketler (OD21, 8 Kas review; OD27 / OD32 / OD33, 8 Kas gece; `lib/tiers.label(v, rank_now, gp, rank_l14, age)`):** site
+   etiketi her derlemede güncel sırayla hesaplar (sezon sırası, sezon maç sayısı, son 14 günün sırası; OD22), görüşe kaydedilen
+   `rank_now` ile değil; yaş `player_history` "age" (ESPN kadro). **Hedef** = en iyi geçerli yukarı senaryonun kademesi
+   (`label_target`, aşağıda). Etiket iki parçalı olabilir (OD33): asıl etiket + piyasa etiketi, " · " ile: **"CORE · SELL HIGH"**,
+   "ROSTER · BUY LOW", "STREAM · SELL HIGH"; asıl etiket yoksa tek başına "SELL HIGH". Asıl etiket (ilk tutan kazanır):
+   - **STASH (sakat)**: Out ve aralığın iyi ucu Top 150 içinde ya da hedef Top 60 ve üstü. Out + 150+ ve küçük hedef → hedef
+     Top 100 ve üstüyse WATCH, yoksa etiket yok. STASH "sakat" demek değildir: "şimdi değeri yok ama elde tutmaya değer" (aşağıda).
    - **STREAM**: tarihli dönem (`now_range` + `window_end`) ROS'tan en az bir kademe iyi ve dönemde en az Top 150; ROS Top 150 ya da
      aşağı (ROS Top 100 ve üstü zaten tutulur). Hayes: ROS Top 150, dönem Top 100 → STREAM.
-   - **STASH (tavan, OD27, 8 Kas review; Kel'el Ware)**: ROS Top 150 ya da 150+ ve en iyi yukarı senaryo **Top 60 ve üstü** (genç,
-     rolü açılabilir, tavanı büyük). WATCH ve BUBBLE'ın yerine geçer; STREAM ondan önce gelir. Yazan için: oyuncuyu STASH yapmak
-     istiyorsan senaryonun hedefi Top 60 ve üstü olmalı ve koşulu gerçek (10); küçük tavanlı izleme WATCH'tır.
+   - **STASH (tavan; OD27 seçenek 2, Serhat 8 Kas gece; Kel'el Ware)**: ROS Top 150 ya da 150+ ve hedef **Top 35 ve üstü**, ya da
+     oyuncu **genç (≤ 24)** ve hedef **Top 60 ve üstü**. Hedefi Top 60 olan 25+ yaş (ya da yaşı bilinmeyen) oyuncu STASH değil:
+     ROS Top 150 → BUBBLE, ROS 150+ → WATCH (Saddiq Bey, Paul Reed). WATCH ve BUBBLE'ın yerine geçer; STREAM ondan önce gelir. Yazan
+     için: STASH ancak gerçekten büyük tavanda (ya da gençte Top 60) ve koşul gerçekse (10); küçük tavanlı izleme WATCH'tır.
    - **CORE**: ROS Top 60 ve üstü. **ROSTER**: ROS Top 100.
    - **BUBBLE**: yalnız gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya iniyor.
      Eski kural ("aralık 150'yi kesiyor") 317 görüşün 98'ini BUBBLE yapıyordu, 69'u ROS 150+ idi.
-   - **WATCH**: ROS 150+ ve yukarı senaryo var (hedef Top 100 ya da Top 150). ROS 150+ ve senaryo yok → etiket yok (kadroluk değil;
+   - **WATCH**: ROS 150+ ve hedef **Top 100 ve üstü** (OD32, 8 Kas gece). 150+ oyuncuya tek kademe yukarı ("↑ Top 150") senaryo
+     WATCH vermez (Hezonja): o senaryo izlemeye değmez, yazma (OD28). ROS 150+ ve hedef yok ya da Top 150 → etiket yok (kadroluk değil;
      sitede nasıl görüneceği OD24).
    - **Hedef (OD29, 8 Kas review: "WATCH çok fazla, hangisi kıymetli belli değil")**: `lib/tiers.label_target(v)` = en iyi yukarı
      senaryonun kademesi (bandın dışında olanlar; yoksa None). Site etiketin yanında gösterir ("WATCH → Top 100"): WATCH'lar arasında
      öncelik hedeften okunur. Yazana kural: WATCH / STASH'ta senaryonun hedefi ve koşulu net olsun ("if his minutes rise to 28+" →
      Top 100); belirsiz koşul ("if things break right") hedefi anlamsız kılar.
+   Piyasa etiketi (sakat olmayana, 8+ maç; asıl etiketin yanına eklenir, OD33):
+   - **SELL HIGH**: bugünkü sıra **Top 60 içinde** ve bandın en az bir kademe üstünde, **son 14 gün de** bandın üstünde.
+     Neden: SELL HIGH ancak alıcısı olan oyuncuda anlamlı; #99 Caruso, #63 Reed "yüksek" satılmaz. Son 14 gün şartı tek sıcak haftayı eler.
+     Asıl etiketle birlikte okunur: "CORE · SELL HIGH" = tutulacak oyuncu ama şu an değerinin üstünde, iyi teklif gelirse sat.
+   - **BUY LOW**: simetrik. ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında.
+     Son 14 günde toparlandıysa (Brunson #95 sezon, #49 son 14 gün) fırsat kapanmıştır.
+   Kod için: etiketi parçalarıyla karşılaştır (`"SELL HIGH" in tiers.label_parts(lb)`), `lb == "SELL HIGH"` değil.
 **9. Aralık genişliği oyuncuya göre (OD23, 8 Kas review):** `ros_range` belirsizliği gösterir, hep aynı genişlik bandı anlamsız kılar.
    - **1 kademe**: değişmeyen yıldız ya da rolü sabit oyuncu (son sezonlar aynı kademede, dakika / rol oturmuş): `["Top 20", "Top 20"]`.
    - **2 kademe**: normal oyuncu.

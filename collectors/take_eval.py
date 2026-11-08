@@ -80,14 +80,25 @@ def gp_before(by, player, d0):
     return sum(1 for r in by.get(player) or [] if r["date"] < d0)
 
 
-def view_label(v, gp):
+_AGE = {}
+
+
+def _age(name):
+    """OD27 (8 Kas gece): player age from player_history (ESPN roster); None if unknown."""
+    if not _AGE:
+        _AGE.update({n: p.get("age") for n, p in ((load(os.path.join(ROOT, "data", "nba", "player_history.json"), {}) or {}).get("players") or {}).items()})
+        _AGE.setdefault("", None)
+    return _AGE.get(name) if name else None
+
+
+def view_label(v, gp, name=None):
     """v11 action label of a view (lib/tiers.label): stored at write time, else computed from the view + games played before it."""
     if not v or (v.get("rv") or 0) < tiers.V11:
         return None
     if v.get("label"):
         return v["label"]
     try:
-        return tiers.label(v, v.get("rank_now"), gp)
+        return tiers.label(v, v.get("rank_now"), gp, age=_age(name))   # OD27: genç (≤ 24) STASH şartı
     except Exception:
         return None
 
@@ -109,7 +120,7 @@ def calls_from_log(log, VS=None, by=None):
                                    "at": t.get("first_at") or t.get("at"), "takes": [],
                                    **({k: v[k] for k in tiers.V11_KEYS if v.get(k)} if rv >= tiers.V11 else {})})
         if rv >= tiers.V11 and "label" not in c:
-            c["label"] = view_label(v, gp_before(by, t["player"], (c["at"] or "")[:10]))
+            c["label"] = view_label(v, gp_before(by, t["player"], (c["at"] or "")[:10]), t["player"])
         c["takes"].append(t["id"])
         t["call"] = cid
     return calls
@@ -260,7 +271,7 @@ def main():
     mine = {k: c for k, c in calls.items() if c["source"] == "claude"}
     old_v = {k: c for k, c in mine.items() if (c["rv"] or 0) < tiers.V11}
     summ = {"by_rv": summarize(mine, lambda c: str(c["rv"] or 1)), "by_tag": summarize(old_v, lambda c: c.get("tag") or "-"),
-            "by_label": summarize({k: c for k, c in mine.items() if k not in old_v}, lambda c: c.get("label") or "-"),
+            "by_label": summarize({k: c for k, c in mine.items() if k not in old_v}, lambda c: (tiers.label_parts(c.get("label")) or ["-"])[-1]),   # OD33: "CORE · SELL HIGH" → SELL HIGH grubunda
             "by_source": summarize(calls, lambda c: c["source"]), "head_to_head": head_to_head(calls)}
     lint = load(LINT, {})
     sugg = suggestions(mine, summ, lint)
