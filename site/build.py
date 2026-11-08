@@ -302,6 +302,30 @@ def career():
     return out
 
 
+def season_facts():
+    """K178 / F61: per player and season (ESPN year: 2026 = 2025-26) → [box rank, NBA team]: the rank the takes and views use
+    (player_history career: our own box-score rank where we have the box, else career_ranks) and his team that season (the last one if he
+    moved). The card's More seasons rows use these instead of BBM's rank (Powell: BBM 78, ours 83)."""
+    if _SF:
+        return _SF
+    d = (load_json(os.path.join(NBA, "player_history.json"), {}) or {}).get("players") or {}
+    for n, v in d.items():
+        e = {}
+        for c in v.get("career") or []:
+            if len(c) >= 4 and c[3]:
+                e.setdefault(str(int(c[0][:4]) + 1), [None, ""])[0] = c[3]
+        for sz, x in (v.get("seasons") or {}).items():
+            tm = (x.get("teams") or [[""]])[-1][0] if x.get("teams") else ""
+            if tm:
+                e.setdefault(str(int(sz[:4]) + 1), [None, ""])[1] = tm
+        if e:
+            _SF[_jsn(n)] = e
+    return _SF
+
+
+_SF = {}
+
+
 def day_files(out):
     """Games tab, past days: one small file per NBA day (site/out/days/<date>.json) from our own box scores, so the browser
     reads finished days from the site instead of asking ESPN again. Today stays live from ESPN."""
@@ -624,11 +648,17 @@ def _vs(g):
 
 
 def _last_rank():
-    """Last season's per-game rank by player name (season.json; BBM names)."""
+    """Last season's per-game rank by player name. K178: our own box rank (player_history career — the one the views use); BBM's (season.json) only if missing."""
     if not _LR:
         p = os.path.join(PREV_NBA, "season.json")
         d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-        _LR.update({n: v["rank"] for n, v in (d.get("players") or {}).items() if v.get("rank")} or {"": 0})
+        _LR.update({n: v["rank"] for n, v in (d.get("players") or {}).items() if v.get("rank")})
+        y, sf = (str(int(str(d["season"])[:4]) + 1) if d.get("season") else ""), season_facts()   # K178: our box rank (player_history), BBM's only as a fallback
+        for n in set(_LR) | set(((load_json(os.path.join(NBA, "player_history.json"), {}) or {}).get("players") or {})):
+            r = (sf.get(_jsn(n)) or {}).get(y)
+            if r and r[0]:
+                _LR[n] = r[0]
+        _LR.setdefault("", 0)
     return _LR
 
 
@@ -796,13 +826,67 @@ def _gp():
     return _GPC
 
 
-def view_extra(v, gp=0):
-    """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box)."""
+_CR = {}
+
+
+def card_ranks(weeks, norms):
+    """OD22 (8 Kas review): the card's own per-game rank, computed the way the page does it (template pcard / cpData: playerPool +
+    zScores, season) so the label and the card's "#N" say the same number. Season = every box game from Week 1 to the last week with
+    games; z per game against that week's season norms (league_norms → season.pg), average over the 9 categories; everyone who has
+    played is ranked. l14 = the same over the last 14 site days (G20: the day turns at 13:00 Amsterdam), like the card's Last 14 days.
+    → {"season": {name: [rank, gp]}, "l14": {name: rank}}. The browser adds tonight's live games, so the card can be one game ahead."""
+    if _CR:
+        return _CR
+    from zoneinfo import ZoneInfo
+    box = [r for r in _box() if r.get("played")]
+    _CR.update({"season": {}, "l14": {}})
+    if not weeks or not box:
+        return _CR
+    lp = next((w for w in reversed(weeks) if any(w["start"] <= r["date"] <= w["end"] for r in box)), None)
+    N = (((norms or {}).get(lp["week"]) or {}).get("season") or {}).get("pg") if lp else None
+    if not N or not N.get("lg"):
+        return _CR
+    K = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+
+    def rank(rows):
+        tot = {}
+        for r in rows:
+            t = tot.setdefault(r["name"], {"gp": 0, **{c: 0.0 for c in STATS}})
+            t["gp"] += 1
+            for c in STATS:
+                t[c] += r.get(c) or 0
+        def z(t):
+            g = t["gp"]
+            raw = {"fg": (t["fgm"] - N["lg"]["fg"] * t["fga"]) / g, "ft": (t["ftm"] - N["lg"]["ft"] * t["fta"]) / g, "tov": -t["tov"] / g,
+                   **{c: t[c] / g for c in ("tpm", "pts", "reb", "ast", "stl", "blk")}}
+            return sum((raw[k] - N[k][0]) / (N[k][1] or 1) for k in K) / len(K)
+        zs = {n: z(t) for n, t in tot.items()}
+        return {n: [i + 1, tot[n]["gp"]] for i, n in enumerate(sorted(zs, key=lambda n: -zs[n]))}
+
+    _CR["season"] = rank([r for r in box if weeks[0]["start"] <= r["date"] <= lp["end"]])
+    day = max(r["date"] for r in box) if os.environ.get("DEMO_LIVE") else (dt.datetime.now(ZoneInfo("Europe/Amsterdam")) - dt.timedelta(hours=13)).date().isoformat()
+    lo = (dt.date.fromisoformat(day) - dt.timedelta(days=14)).isoformat()
+    _CR["l14"] = {n: v[0] for n, v in rank([r for r in box if lo < r["date"] <= lp["end"]]).items()}
+    return _CR
+
+
+def view_extra(v, gp=0, name=None, cr=None):
+    """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
+    OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
+    rank), not from the rank saved when the view was written (Murray-Boyles: #130 in the view, #139 today)."""
     import tiers as TR
     out = {}
     if (v.get("rv") or 0) < TR.V11:
         return out
-    lb = TR.label(v, v.get("rank_now"), gp)
+    cur, l14 = v.get("rank_now"), None
+    if cr and name:
+        s = (cr.get("season") or {}).get(name)
+        cur, gp, l14 = (s[0], s[1], (cr.get("l14") or {}).get(name)) if s else (None, 0, None)
+        out["rk"] = cur   # the rank the label was worked out from (= the card's "#N")
+    try:
+        lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14)
+    except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)
+        lb = TR.label(v, cur, gp)
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]
@@ -886,6 +970,8 @@ def main():
     if ew:
         weeks = weeks + [ew]
     sample = source == "mock"
+    norms = league_norms(weeks)
+    cr = card_ranks(weeks, norms)   # OD22: today's card rank → the view label
     settings = json.load(open(os.path.join(LEAGUE, "settings.json")))
     names = sorted(weeks[-1]["teams"]) if weeks else []
     data = {
@@ -910,6 +996,7 @@ def main():
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "prev": prev_season(),
+        "sfx": season_facts(),   # K178 / F61: season → [our box rank, NBA team] (card → More seasons)
         "career": career(),   # F2: older seasons (card → More seasons)
         "crank": {_jsn(n): {y: [q["rank"], q["of"], {k: q["z"][k] for k in q["z"]}] for y, q in ys.items()}   # K52: each older season ranked on its own pool
                   for n, ys in (load_json(os.path.join(NBA, "career_ranks.json"), {}) or {}).items()},
@@ -932,10 +1019,11 @@ def main():
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
         "tags": (lambda st: {n: {**{k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return", "window_end",
                                                        "ros_range", "now_range", "scenarios", "at")
-                                    if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0))} for n, v in st.items()
+                                    if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0), n, cr)} for n, v in st.items()
                              if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside; v11 (8 Nov, P8): ranges, scenarios, label, previous view
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
-        "rhist": rank_history(set(((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}))),   # P8: season-to-date rank at weekly points
+        "rhist": (lambda H: {n: xs[:-1] + [[xs[-1][0], cr["season"][n][0]]] if n in cr["season"] else xs for n, xs in H.items()})(   # OD22: today's point = the card's "#N"
+            rank_history(set(((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {})))),   # P8: season-to-date rank at weekly points
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
@@ -948,7 +1036,7 @@ def main():
         "tx": (roster_check(), transactions())[1],
         "moves": (json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") if os.path.exists(os.path.join(LEAGUE, "transactions.json")) else []),   # League → Moves
         "upcoming": upcoming_weeks(weeks),
-        "norms": league_norms(weeks),
+        "norms": norms,
     }
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()

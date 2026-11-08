@@ -62,6 +62,14 @@ PROBE = r"""
       if (!n || !c || !vis(n)) return; const d = Math.abs(lineMid(n) - lineMid(c)); if (d > 4) add('R4', `${rs.split(' ')[0]} "${n.textContent.trim().slice(0, 14)}" ${d.toFixed(0)}px`); }));
   }
   // R37 kart kutuları (This week, Next week, Draft…): yazı kutudan taşmaz, kesilmez
+  // R60 (Serhat 6 Kas, F61): kartta Averages'ın sezon satırları ("25-26 MIA · 58 GP · 30 min · THN $6 … rank #83 −0.04v") tek satır, taşmaz; More seasons da açılıp ölçülür
+  { const ds = [...document.querySelectorAll('.pc1 details.n1old')].filter(d => !d.open); ds.forEach(d => d.open = true);
+    document.querySelectorAll('.pc1 .n1ch').forEach(r => { if (!vis(r)) return; const b = r.querySelector(':scope>b'), s = r.querySelector(':scope>span'), fs = b ? parseFloat(getComputedStyle(b).fontSize) : 13;
+      const two = [b, s].some(x => x && x.textContent.trim() && x.getBoundingClientRect().height > fs * 1.75), ov = r.scrollWidth > r.clientWidth + 1 || (b && s && s.textContent.trim() && b.getBoundingClientRect().right > s.getBoundingClientRect().left + 1);
+      if (two || ov) add('R60', `sezon satırı "${r.textContent.trim().slice(0, 30)}" ${two ? 'iki satıra bölündü' : 'taşıyor'}`); });
+    ds.forEach(d => d.open = false); }
+  // R61 (Serhat 6 + 7 Kas, K179): kartın görüş kutusundaki dönem etiketi ("THROUGH ~NOV 20", "REST OF SEASON") kesilmez
+  document.querySelectorAll('.fvt small, .fvh>span, .p8ts').forEach(e => { if (vis(e) && e.scrollWidth > e.clientWidth + 1) add('R61', `görüş etiketi "${e.textContent.trim().slice(0, 24)}" kesik`); });
   document.querySelectorAll('.pc1 .n1k>div').forEach(b => { if (!vis(b)) return; [...b.querySelectorAll('small, b')].forEach(e => { const g = document.createRange(); g.selectNodeContents(e); if (e.scrollWidth > e.clientWidth + 1 || g.getBoundingClientRect().right > b.getBoundingClientRect().right - 6) add('R37', `kart kutusu "${e.textContent.trim().slice(0, 24)}" taşıyor`); }); });
   // R5 ekrana sığması gereken listeler
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
