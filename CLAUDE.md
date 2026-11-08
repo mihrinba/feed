@@ -11,6 +11,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 - Serhat **"proda aktar"** derse: `git checkout main && git pull -q && git merge --no-edit dev && python3 -m pytest -q && git push -q`,
   sonra `git checkout dev && git merge -q main && git push -q origin dev`. Kısa not: ne canlıya çıktı (dev'deki commit başlıkları).
   Canlı site bir sonraki hat çalışmasında güncellenir; hemen istenirse `data/run_request.txt`'e UTC zamanı yazılıp aynı push'la gönderilir.
+  Aynı push'ta `docs/backlog.md`'deki "Dev'de, canlıyı bekliyor" bölümünün bütün satırları "Bitti"ye taşınır (8 Kas: dev 9 gün canlıya çıkmadı, "dev'de" satırları birikti).
 - Kökte `.prod-paused` varsa canlı yayın duraklatılmıştır (hat.yml yayın adımını atlar; veri ve tavsiye çalışır, dev güncellenir).
   Canlı açık (30 Eki 2026, mihrinba.github.io). Duraklatmak için `.prod-paused` geri konur. Serhat "produ aç" derse
   `.prod-paused`'ı sil, push et: hat.yml kökü yeniden yayınlar (rsync --delete, dev/ hariç).
@@ -19,6 +20,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 - **Varsayılan akış (Serhat 7 Kas):** Serhat bir hata / sorun söylediğinde varsayılan `docs/backlog.md`'ye yazmaktır, hemen düzeltilmez (açıkça "düzelt / yap / fixle" demedikçe).
   "Düzelt" dediğinde varsayılan hattı çalıştırmamaktır: `data/run_request.txt` yazılmaz, `dev.yml` elle başlatılmaz; mesajın sonunda tek satır "Hattı çalıştırmadım (değişiklik bir sonraki çalışmada görünür)." denir.
   Hat yalnızca Serhat "hattı çalıştır" (ya da açıkça hemen görünsün) dediğinde çalıştırılır. Kadro / veri güncellemeleri de bu kurala uyar.
+- Backlog tek liste: asıl kopya **dev**'deki `docs/backlog.md` (main'e yazılan satırlar main → dev merge'üyle gelir). Yeni numara vermeden önce iki daldaki dosyaya da bak (8 Kas: K183 / K188 / K189–K192 iki dalda farklı işlere verilmişti). Durum: açık → dev'de yapılınca "Dev'de, canlıyı bekliyor" bölümüne, main'de (yorum / veri / hat) yapılınca ve proda aktarınca "Bitti"ye.
 - Serhat "known issues'a ekle" derse iş hemen yapılmaz: `docs/backlog.md`'ye yazılır (özellik → F, sorun → K/B; öncelik, bağımlılık, dal). Dev'e alınmamış bir özelliğin dalındaki hata o özelliğin altına; düzeltme bir daldaysa dal adı yazılır. Toplu halledilince "Bitti"ye taşınır.
 - Serhat'ın her site isteği `docs/tasarim.md`'ye kural olarak yazılır (genel → G, ekran → S, ölçülebilir → R + `qa/run.py`), aynı commit'te.
 - Yeni istek mevcut bir kuralı bozuyorsa **değiştirmeden önce** söyle: "bu, S6'yı bozar (…); kuralı şöyle değiştirelim mi?" — onay gelince kural da değişir.
