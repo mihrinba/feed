@@ -18,10 +18,9 @@
     ]
    },
    "bid": 6,
-   "margin": 4.6,
+   "margin": 4.3,
    "add_reasons": [
-    "dakikası arttı: son 3 maç 22dk (önceki maçlar 12)",
-    "dün gece yedekten: 23dk 8.0p 5.0r 3.0s 2.0 3PM FG %60 (maç değeri +3.6)"
+    "dakikası arttı: son 3 maç 22dk (önceki maçlar 12)"
    ],
    "add_form": "son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52",
    "add_schedule": "gelecek hafta 4 maç",
@@ -104,16 +103,16 @@
  "watch": [
   {
    "player": {
-    "name": "De'Andre Hunter",
-    "team": "SAC",
+    "name": "Tobias Harris",
+    "team": "SAS",
     "owner": "FA",
     "pos": [
      "F"
     ]
    },
-   "why": "dakikası arttı: son 3 maç 36dk (önceki maçlar 29)",
-   "trigger": "rolü sürerse",
-   "schedule": "gelecek hafta 3 maç"
+   "why": "sakatlıktan dönüyor (~11-09), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)",
+   "trigger": "bir maç daha bu dakikayı alırsa",
+   "schedule": "gelecek hafta 4 maç"
   },
   {
    "player": {
@@ -130,22 +129,22 @@
   },
   {
    "player": {
-    "name": "Tobias Harris",
-    "team": "SAS",
+    "name": "Aaron Nesmith",
+    "team": "IND",
     "owner": "FA",
     "pos": [
-     "F"
+     "F",
+     "G"
     ]
    },
-   "why": "sakatlıktan dönüyor (~11-09), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)",
-   "trigger": "bir maç daha bu dakikayı alırsa",
+   "why": "dakikası arttı: son 3 maç 27dk (önceki maçlar 22)",
+   "trigger": "rolü sürerse",
    "schedule": "gelecek hafta 4 maç"
   }
  ],
  "matchup": {
   "opp": "TEKGERÇEK",
   "lead": [
-   "3PM",
    "FT%",
    "TO"
   ],
@@ -155,22 +154,23 @@
    "AST",
    "STL",
    "BLK",
+   "3PM",
    "FG%"
   ],
   "gp": [
    29,
-   30
+   31
   ],
   "left": [
-   8,
-   5
+   0,
+   0
   ]
  },
  "next": {
   "week": 4,
   "opp": "UC",
   "mine": 38,
-  "theirs": 37,
+  "theirs": 38,
   "this_week": false
  },
  "checks": [
@@ -202,7 +202,9 @@
   {
    "code": "lineup_haftasi",
    "text": "Pazartesi sabahı önerilen lineup o haftanın",
-   "bad": []
+   "bad": [
+    "Pazartesi ama lineup H4 için"
+   ]
   },
   {
    "code": "onemli_sakatlik",
@@ -218,8 +220,8 @@
    "code": "ust_aday_radarda",
    "text": "Boştaki en yüksek skorlu 5 aday radarda değerlendirildi",
    "bad": [
-    "De'Andre Hunter",
-    "Tobias Harris"
+    "Braden Smith",
+    "Aaron Nesmith"
    ]
   },
   {
@@ -234,38 +236,38 @@
   }
  ],
  "adds": {
-  "week": 3,
-  "start": "2026-11-02",
-  "end": "2026-11-08",
-  "used": 3,
+  "week": 4,
+  "start": "2026-11-09",
+  "end": "2026-11-15",
+  "used": 0,
   "limit": 3,
-  "left": 0,
+  "left": 3,
   "faab_left": 30,
   "faab_unknown": 0,
   "moves_through": "2026-11-07"
  },
  "lineup": {
   "start": [
-   "Santi Aldama",
-   "Tyler Herro",
    "Lauri Markkanen",
-   "Austin Reaves",
-   "Jaxson Hayes",
+   "Tyler Herro",
    "Obi Toppin",
-   "Kel'el Ware",
-   "Bilal Coulibaly",
+   "Jaxson Hayes",
+   "Grayson Allen",
+   "Santi Aldama",
+   "Austin Reaves",
    "Karl-Anthony Towns",
-   "Grayson Allen"
+   "Kel'el Ware",
+   "Bilal Coulibaly"
   ],
   "bench": [
-   "Brayden Burries",
-   "Norman Powell"
+   "Norman Powell",
+   "Brayden Burries"
   ]
  },
  "my_roster": [
   {
    "name": "Karl-Anthony Towns",
-   "keep": 4.06
+   "keep": 3.76
   },
   {
    "name": "Lauri Markkanen",
@@ -296,12 +298,12 @@
    "keep": -1.14
   },
   {
-   "name": "Norman Powell",
-   "keep": -1.45
+   "name": "Bilal Coulibaly",
+   "keep": -1.34
   },
   {
-   "name": "Bilal Coulibaly",
-   "keep": -1.54
+   "name": "Norman Powell",
+   "keep": -1.45
   },
   {
    "name": "Brayden Burries",
@@ -316,7 +318,7 @@
   {
    "name": "Ryan Dunn",
    "team": "PHX",
-   "pickup": 1.43
+   "pickup": 1.13
   },
   {
    "name": "Bennett Stirtz",
@@ -324,9 +326,9 @@
    "pickup": 1.06
   },
   {
-   "name": "De'Andre Hunter",
-   "team": "SAC",
-   "pickup": 0.83
+   "name": "Tobias Harris",
+   "team": "SAS",
+   "pickup": 0.69
   },
   {
    "name": "Braden Smith",
@@ -334,14 +336,14 @@
    "pickup": 0.69
   },
   {
-   "name": "Tobias Harris",
-   "team": "SAS",
-   "pickup": 0.69
-  },
-  {
    "name": "Aaron Nesmith",
    "team": "IND",
    "pickup": 0.62
+  },
+  {
+   "name": "De'Andre Hunter",
+   "team": "SAC",
+   "pickup": 0.53
   },
   {
    "name": "Meleek Thomas",
@@ -354,17 +356,17 @@
    "pickup": 0.39
   },
   {
-   "name": "Walter Clayton Jr.",
-   "team": "DAL",
-   "pickup": 0.33
-  },
-  {
    "name": "Jalen Slawson",
    "team": "IND",
    "pickup": 0.33
+  },
+  {
+   "name": "Walter Clayton Jr.",
+   "team": "DAL",
+   "pickup": 0.33
   }
  ],
- "generated_utc": "2026-11-08T20:38:27+00:00",
- "last_game_date": "2026-11-07",
+ "generated_utc": "2026-11-08T23:14:17+00:00",
+ "last_game_date": "2026-11-08",
  "notes": []
 }
