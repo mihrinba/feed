@@ -22,7 +22,8 @@ ROLES = ("own", "borrowed", "out")
 UPSIDE_P = ("low", "mid", "high")
 LABELS = ("CORE", "ROSTER", "BUBBLE", "STREAM", "WATCH", "STASH", "SELL HIGH", "BUY LOW")
 V11 = 11
-STASH_CEIL = "Top 60"    # OD27 / OD28 (8 Kas review): "çok büyük tavan" = yukarı senaryo Top 60 ve üstü → STASH; düşük ihtimalli senaryo ancak böyleyse yazılır
+STASH_CEIL = "Top 60"    # OD27 / OD28 (8 Kas review): "çok büyük tavan" = yukarı senaryo Top 60 ve üstü; düşük ihtimalli senaryo ancak böyleyse yazılır.
+                         # OD27 seçenek 2 (8 Kas gece): sakat olmayana STASH için Top 60 yalnız gençte (≤ 24) yeter, diğerine STASH_TOP (Top 35)
 WINDOW_MIN_DAYS = 7      # v11: tarihli kısa dönem en az bir hafta (Serhat 8 Kas: bir iki maçlık yokluk grafiğe girmez)
 
 
@@ -92,30 +93,49 @@ def rng(v, key="ros_range"):
 LABEL_MIN_GP = 8         # OD22 (8 Kas): SELL HIGH / BUY LOW için sezon maç sayısı eşiği (7 sezon toplamı için azdı)
 
 
-def label(v, rank_now=None, gp=0, rank_l14=None):
-    """v11 action label (Serhat 8 Kas, P8; kurallar OD21, 8 Kas review). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
+STASH_TOP = "Top 35"     # OD27 seçenek 2 (Serhat 8 Kas gece): sakat olmayana STASH yalnız hedef Top 35 ve üstüyse …
+YOUNG_AGE = 24           # … ya da oyuncu genç (≤ 24) ve hedef STASH_CEIL (Top 60) ve üstüyse
+WATCH_CEIL = "Top 100"   # OD32 (Hezonja "WATCH ↑ Top 150"): WATCH yalnız hedef Top 100 ve üstüyse
+MARKET = ("SELL HIGH", "BUY LOW")
+SEP = " · "              # OD33: birleşik etiket "CORE · SELL HIGH"
 
-    rank_now = bugünkü sezon sırası (maç başı), gp = sezon maç sayısı, rank_l14 = son 14 günün sırası. Site her derlemede güncel
-    sırayı verir (OD22); görüş yazılırken kaydedilen rank_now eskir. Eski çağrı `label(v, r, gp)` çalışır (rank_l14 yoksa o şart atlanır).
-    Kademe indeksi: 0 Top 10 · 1 Top 20 · 2 Top 35 · 3 Top 60 · 4 Top 100 · 5 Top 150 · 6 150+. Sıra (ilk tutan kazanır):
 
-      STASH      role out ve aralığın iyi ucu Top 150 içinde (sakat, tutmaya değer). Out + 150+ → yukarı senaryo varsa WATCH
-                 (senaryo Top 60 ve üstüyse STASH, aşağıda).
-      SELL HIGH  bugünkü sıra Top 60 içinde (alıcısı olan, satılabilir oyuncu) ve bandın (ros_range) en az bir kademe üstünde;
-                 son 14 gün de bandın üstünde (tek bir sıcak hafta değil); LABEL_MIN_GP+ maç. Caruso #99 / Reed #63 gibi
-                 ~100. sıradakiler artık çıkmaz: kimse onlara "yüksek" fiyat ödemez.
-      BUY LOW    simetrik: ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında
-                 (toparlanmaya başladıysa fırsat kapanmıştır); LABEL_MIN_GP+ maç.
+def label_parts(lb):
+    """OD33: birleşik etiket → parçalar ("CORE · SELL HIGH" → ["CORE", "SELL HIGH"]; None → [])."""
+    return [x for x in (lb or "").split(SEP) if x]
+
+
+def label(v, rank_now=None, gp=0, rank_l14=None, age=None):
+    """v11 action label (Serhat 8 Kas, P8; kurallar OD21, OD27, OD32, OD33). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
+
+    rank_now = bugünkü sezon sırası (maç başı), gp = sezon maç sayısı, rank_l14 = son 14 günün sırası, age = yaş (player_history
+    "age", ESPN kadro; yoksa genç şartı atlanır). Site her derlemede güncel sırayı verir (OD22); görüş yazılırken kaydedilen rank_now
+    eskir. Eski çağrı `label(v, r, gp)` çalışır (rank_l14 yoksa o şart atlanır).
+    Hedef = label_target(v) (en iyi geçerli yukarı senaryonun kademesi). Kademe indeksi: 0 Top 10 · 1 Top 20 · 2 Top 35 · 3 Top 60 ·
+    4 Top 100 · 5 Top 150 · 6 150+.
+
+    Dönen dize: asıl etiket (CORE / ROSTER / BUBBLE / STREAM / STASH / WATCH ya da yok) ve piyasa etiketi (SELL HIGH / BUY LOW) varsa
+    birleşik: "CORE · SELL HIGH" (OD33). Asıl etiket yoksa tek başına "SELL HIGH". Parçalar için label_parts(); karşılaştırmada
+    `lb == "SELL HIGH"` değil `"SELL HIGH" in label_parts(lb)`.
+
+    Asıl etiket (ilk tutan kazanır):
+      STASH      role out ve aralığın iyi ucu Top 150 içinde (sakat, tutmaya değer) ya da hedef Top 60 ve üstü. Out + 150+ ve
+                 küçük hedef → WATCH (hedef Top 100 ve üstüyse), yoksa yok.
       STREAM     tarihli dönem (now_range + window_end) ROS'tan en az bir kademe iyi ve dönemde en az Top 150; ROS Top 150 ya da
                  aşağı (ROS Top 100 ve üstü zaten tutulur: CORE / ROSTER). Hayes: ROS Top 150, dönem Top 100 → STREAM.
-      STASH      (OD27, 8 Kas review; Kel'el Ware) şimdi değeri yok ama elde tutmaya değer: ROS Top 150 ya da 150+ ve en iyi yukarı
-                 senaryo Top 60 ve üstü (genç / rolü açılabilir / tavanı büyük). WATCH ve BUBBLE'ın yerine; STREAM önce gelir.
+      STASH      (OD27 seçenek 2, Serhat 8 Kas gece; Kel'el Ware) şimdi değeri yok ama elde tutmaya değer: ROS Top 150 ya da 150+ ve
+                 hedef Top 35 ve üstü, ya da oyuncu genç (≤ 24) ve hedef Top 60 ve üstü. Hedefi Top 60 olan yaşlı / yaşı bilinmeyen
+                 oyuncu STASH değil: aşağıdaki sıraya düşer (ROS Top 150 → BUBBLE, ROS 150+ → WATCH).
       CORE       ROS Top 60 ve üstü.
-      BUBBLE     gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya
-                 iniyor. Eskiden "aralık 150'yi kesiyor" idi: 317 görüşün 98'i (%31) BUBBLE'dı, 69'u ROS 150+ / [Top 150, 150+].
+      BUBBLE     gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya iniyor.
       ROSTER     ROS Top 100 (#61–100).
-      WATCH      ROS 150+ ve yukarı senaryo (ok) var.
-      None       ROS 150+ ve senaryo yok: kadroluk değil (sitede ayrı bir durum adı Serhat'ın kararı; OD21 raporu)."""
+      WATCH      ROS 150+ ve hedef Top 100 ve üstü (OD32: 150+ oyuncuya tek kademe yukarı "↑ Top 150" WATCH vermez; Hezonja).
+      None       ROS 150+ ve hedef yok ya da Top 150: kadroluk değil.
+    Piyasa etiketi (sakat olmayana, LABEL_MIN_GP+ maç):
+      SELL HIGH  bugünkü sıra Top 60 içinde (alıcısı olan, satılabilir oyuncu) ve bandın (ros_range) en az bir kademe üstünde;
+                 son 14 gün de bandın üstünde (tek bir sıcak hafta değil). Caruso #99 / Reed #63 gibi ~100. sıradakiler çıkmaz.
+      BUY LOW    simetrik: ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında
+                 (toparlanmaya başladıysa fırsat kapanmıştır)."""
     if not v:
         return None
     lo, hi = rng(v)
@@ -123,24 +143,33 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
         return None
     O = ORDER.index
     ros_i = idx(v.get("ros"), v.get("rv")) if is_tier(v.get("ros")) else lo
-    up = any((s or {}).get("dir") == "up" for s in (v.get("scenarios") or []))
     tgt = label_target(v)
-    big = tgt is not None and O(tgt) <= O(STASH_CEIL)        # OD27: tavanı Top 60 ve üstü
+    ti = O(tgt) if tgt is not None else None
+    watch = ti is not None and ti <= O(WATCH_CEIL)                      # OD32
     if v.get("role") == "out":
-        return "STASH" if lo <= O("Top 150") or big else ("WATCH" if up else None)
+        return "STASH" if lo <= O("Top 150") or (ti is not None and ti <= O(STASH_CEIL)) else ("WATCH" if watch else None)
+    mk = None
     if rank_now and gp >= LABEL_MIN_GP:
         ri = O(band(rank_now))
         r14 = O(band(rank_l14)) if rank_l14 else None
         if ri < lo and rank_now <= BOUNDS["Top 60"][1] and (r14 is None or r14 < lo):
-            return "SELL HIGH"
-        if ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
-            return "BUY LOW"
+            mk = "SELL HIGH"
+        elif ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
+            mk = "BUY LOW"
+    base = _base(v, lo, hi, ros_i, ti, watch, age)
+    return SEP.join(x for x in (base, mk) if x) or None
+
+
+def _base(v, lo, hi, ros_i, ti, watch, age):
+    """label()'ın asıl etiketi (sakat olmayan oyuncu; SELL HIGH / BUY LOW'dan bağımsız)."""
+    O = ORDER.index
     if v.get("now_range") and v.get("window_end"):
         n_lo, _ = rng(v, "now_range")
         now_i = O(v["tier"]) if v.get("tier") in ORDER else n_lo
         if now_i is not None and ros_i >= O("Top 150") and now_i < ros_i and now_i <= O("Top 150"):
             return "STREAM"
-    if ros_i >= O("Top 150") and big:
+    young = age is not None and age <= YOUNG_AGE
+    if ros_i >= O("Top 150") and ti is not None and (ti <= O(STASH_TOP) or (young and ti <= O(STASH_CEIL))):
         return "STASH"
     if ros_i <= O("Top 60"):
         return "CORE"
@@ -148,7 +177,7 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
         return "BUBBLE"
     if ros_i == O("Top 100"):
         return "ROSTER"
-    return "WATCH" if up else None
+    return "WATCH" if watch else None
 
 
 def label_target(v):

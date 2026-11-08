@@ -38,6 +38,9 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
          ortalamadan 3+ uzak, UYARI) · q_min_range (OD17 olağandışı dakika ±8, beklenen dakika yok, UYARI) · q_tier_text (K187 hüküm
          cümlesindeki kademe görüşle çelişiyor, HATA) · görüş: q_merge_down (OD14) · q_expected / q_rank_gap (OD15) · q_last_season
          (OD16) · q_window_same (OD18) · q_capacity (OD15 ek, rapor) — hepsi UYARI. "--" de uzun çizgi gibi (K185).
+  v11.1 eki (8 Kas gece): v11_scen_len ≤ 24 karakter / 4 kelime (F74) · v11_scen_mech (OD26: kişiye bağlı senaryoda mekanizma yok) ·
+         v11_scen_unlikely metinde de (OD28) · q_scen_expect (OD30: dakika eşiği var, beklenen dakika yok) · q_compare (OD31: çıplak
+         "against 25") · q_verdict_first / q_games_twice / q_reasons (OD34) — hepsi UYARI.
 v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
 Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
 Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
@@ -184,6 +187,7 @@ AXIS = {
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
     "q_opener": "style", "q_streak": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
+    "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_verdict_first": "style", "q_games_twice": "style", "q_reasons": "style",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -402,6 +406,95 @@ def capacity(views, slack=10):
     return out
 
 
+# ---- v11.1 eki (8 Kas gece; OD26 / OD28 / OD30 / OD31 / OD34 / F74 yazım tarafı) -------------------------------------------------
+SCEN_IF_MAX, SCEN_IF_WORDS = 24, 4      # F74 (Serhat 8 Kas gece, karar a): grafikte en çok 3–4 kelime (baştaki if / when sayılmaz), ≤ 24 karakter
+MECH = re.compile(r"\b(minutes?|usage|shots?|attempts?|touches|the ball|ball[- ]handl\w*|creator|creat\w+|play[- ]?mak\w*|rebound\w*|assists?|"
+                  r"possessions?|looks?)\b", re.I)
+UNLIKELY_TXT = re.compile(r"\b(unlikely|long shot|remote|doubtful|improbable|no sign|slim chance|small chance|not expected)\b", re.I)
+THRESH = re.compile(r"(?:\b(?:under|below|over|above|past|to|at|reach\w*|of)\s+)?(?<![\w.])(\d{2})\+?(?=\s*(?:\+|min\b|minutes?\b|mpg\b|$))", re.I)
+MIN_NUM = re.compile(r"(?<![\w.#])(\d{2})(?:\+)?(?=\s*(?:minutes?\b|min\b|mpg\b|-minute\b|a night\b|a game\b))", re.I)
+EXPECT = re.compile(r"\b(expect\w*|should (?:play|get|stay|settle)|projects? (?:to|for)|likely (?:to )?(?:play|stay|get)|settles? (?:at|near|around))\b", re.I)
+COMPARE = re.compile(r"\b(?P<w>against|versus|vs\.?|compared (?:with|to)|up from|down from)\s+(?P<pre>(?:his |a |the |about |around |roughly |nearly |only |just )*)"
+                     r"(?P<n>\d+(?:\.\d+)?%?)(?P<post>[^.;:]{0,40})", re.I)
+WHEN = re.compile(r"\b(last (?:season|year|spring|month|week|\w+ games?|\w+ seasons|\w+ years)|usual|normal|typical|today|now|so far|expected|projected|when|if|in (?:the )?games|on (?:his|the)|for (?:his|the)|in [A-Z]\w+|this season|(?:in|over|for|during) (?:the |his )?(?:last|first|previous|past) |"
+                  r"20\d\d(?:-\d\d)?|a (?:year|season) (?:ago|earlier)|career|before|earlier|previous|prior|since|in (?:Oct\w*|Nov\w*|Dec\w*|Jan\w*|Feb\w*|Mar\w*|Apr\w*)|"
+                  r"(?:with|without|beside|next to|as a (?:starter|reserve)|off the bench|as the starter|in (?:Boston|\w+ games))\b|at [A-Z]\w+|league average|average)", re.I)
+GAMES_CT = re.compile(r"\b(?:missed|sat out|sat|played|appeared in|in(?: only| just)?|over|across|of)\s+(?:only |just )?(\d{1,2}|" + "|".join(_W) + r")\s+(?:\w+\s+)?games?\b", re.I)
+
+
+def scen_if_issue(c):
+    """F74: senaryo `if` metni grafikte okunur: ≤ SCEN_IF_MAX karakter ve baştaki if / when hariç ≤ SCEN_IF_WORDS kelime. Sorun yoksa None."""
+    c = (c or "").strip()
+    w = len(re.sub(r"^(if|when|once)\s+", "", c, flags=re.I).split())
+    if len(c) > SCEN_IF_MAX or w > SCEN_IF_WORDS:
+        return f"{len(c)} karakter, {w} kelime (en çok {SCEN_IF_MAX} karakter / {SCEN_IF_WORDS} kelime; ayrıntı yorumda)"
+    return None
+
+
+def check_scenario_text(pn, v, text):
+    """v11.1 eki (rv ≥ 11), görüş + o görüşle yazılan yorum metni:
+    OD26 v11_scen_mech: senaryo bir takım arkadaşının yokluğu / dönüşüne bağlıysa mekanizma (dakika, kullanım, şut, top) ya koşulda ya da
+         yorumda o adın geçtiği cümlede · OD28 v11_scen_unlikely (metin): "unlikely" / "no sign" denen senaryo, hedef Top 60'tan aşağıysa
+         · OD30 q_scen_expect: koşulda dakika eşiği varsa yorumda eşik ile beklenen dakika (eşikten farklı bir sayı) aynı cümlede."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    O, t = TR.ORDER, text or ""
+    ss = sentences(t)
+    for x in v.get("scenarios") or []:
+        d_, t_, c_ = (x or {}).get("dir"), (x or {}).get("tier"), ((x or {}).get("if") or "").strip()
+        if t_ not in O or not c_:
+            continue
+        mates = mate_names(c_, pn) if ABSENT.search(c_) else []
+        if mates and not MECH.search(c_):
+            ok = any(MECH.search(s) and (ABSENT.search(s) or re.search(r"\b(absence|without)\b", s, re.I)) and
+                     any(re.search(r"(?<![\w'’])" + re.escape(m) + r"(?![\w])", s) for m in mates) for s in ss)
+            if not ok:
+                add("UYARI", "v11_scen_mech", f"\"{c_}\": {', '.join(mates)} yokluğu / dönüşü neyi değiştiriyor? Yorumda o adla aynı cümlede "
+                    "dakika / kullanım / şut yaz (\"with Giannis out last season he played 34 minutes\") ya da koşulu mekanizmayla yaz (OD26)")
+        big = d_ == "up" and O.index(t_) <= O.index(STASH_CEIL)
+        if d_ == "up" and not big and not UNLIKELY.search(c_):
+            if any(UNLIKELY_TXT.search(s) and re.search(r"\b" + re.escape(t_) + r"\b", s) for s in ss):
+                add("UYARI", "v11_scen_unlikely", f"yorum {t_} senaryosunu düşük ihtimalli diyor: hedef {STASH_CEIL}'tan aşağıysa senaryo yazılmaz (OD28)")
+        th = {int(m.group(1)) for m in THRESH.finditer(c_) if 10 <= int(m.group(1)) <= 48}
+        if th and re.search(r"\bmin", c_, re.I):
+            good = False
+            for s in ss:
+                nums = {int(n) for n in MIN_NUM.findall(s)} | {int(n) for n in re.findall(r"(?<![\w.#])(\d{2})\b", s) if 10 <= int(n) <= 48 and re.search(r"\bmin", s, re.I)}
+                if (nums & th) and ((nums - th) or EXPECT.search(s)):
+                    good = True
+                    break
+            if not good:
+                add("UYARI", "q_scen_expect", f"\"{c_}\": eşik {', '.join(map(str, sorted(th)))} dk; yorumda eşik ile beklenen dakika aynı cümlede yok "
+                    "(\"Expect 29 minutes as the starter; under 26 he falls outside the Top 150.\") (OD30)")
+    return out
+
+
+def check_style(player, x):
+    """v11.1 eki (rv ≥ 11), yorum metni: OD31 q_compare (çıplak kıyas "against 25") · OD34 q_verdict_first (ilk cümlede kademe yok, sonra var)
+    · q_games_twice (aynı yorumda iki ayrı maç sayısı: "in only 39 games … missed 41 games") · q_reasons (yorumda 6+ cümle)."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    t = x.get("text") or ""
+    for m in COMPARE.finditer(t):
+        pre_ctx = t[max(0, m.start() - 60):m.start()]
+        if WHEN.search(m.group("pre") or "") or WHEN.search(m.group("post") or ""):
+            continue
+        if re.search(r"\b(?:last season|20\d\d-\d\d|career)\b[^.;]{0,25}$", pre_ctx, re.I) and m.group("w").lower().startswith(("up", "down")):
+            continue
+        add("UYARI", "q_compare", f"\"{m.group(0).strip()[:50]}\": kıyas neyle? \"against 25 last season\", \"up from 22 before the trade\" (OD31)")
+    ss = sentences(t)
+    TIER_TXT = r"\bTop (?:10|20|35|60|100|150)\b|150\+|outside the Top 150"
+    if x.get("kind") in ("review", "game") and len(ss) > 1 and \
+            not re.search(TIER_TXT, ss[0], re.I) and any(re.search(TIER_TXT, s, re.I) for s in ss[1:]):
+        add("UYARI", "q_verdict_first", f"ilk cümlede hüküm (kademe) yok: \"{ss[0][:60]}\"; önce hüküm, sonra 2–3 neden (OD34)")
+    g = [m.group(0) for m in GAMES_CT.finditer(t)]
+    if len(g) >= 2 and re.search(r"\b(missed|sat out|sat)\b", " ".join(g), re.I):
+        add("UYARI", "q_games_twice", f"maç sayısı iki kez ({' / '.join(g[:3])}): oynadığı ve kaçırdığı maçı ayrı ayrı sayma, birini yaz (OD34)")
+    if x.get("kind") == "review" and len(ss) >= 6:
+        add("UYARI", "q_reasons", f"{len(ss)} cümle: hüküm + 2–3 neden (+ senaryo / dönüş) yeter; en zayıf nedeni at (OD34)")
+    return out
+
+
 def check_take(player, x, E, T, out_names, strict=None, view=None):
     """One take → [(level, code, message)]. level: "HATA" / "UYARI". Used by main(), collectors/lab.py and tests.
     E: events by id (for the data behind the take), T: team context, out_names: {name: team} of Out / Suspension players."""
@@ -471,6 +564,7 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("UYARI", "num_not_in_data", f"{v} veride yok")
     if rv >= TR.V11:   # v11.1 yorum kalitesi
         out.extend(check_quality(player, x, ev6.get("ctx") or {}, view_at(view, x.get("at")) if view else None, ev6))
+        out.extend(check_style(player, x))   # v11.1 eki: OD31 / OD34
     return out
 
 
@@ -526,14 +620,14 @@ def check_v11(pn, v, cx, last_text):
             continue
         if lo is not None and ((d_ == "up" and O.index(t_) >= lo) or (d_ == "down" and O.index(t_) <= hi)):
             add("HATA", "v11_scen_side", f"senaryo {d_} → {t_} bandın ({v.get('ros_range')}) dışında ve yönünde değil")
-        if len(c_) > 40:
-            add("UYARI", "v11_scen_len", f"senaryo koşulu {len(c_)} karakter (en çok 40): \"{c_}\"")
+        if scen_if_issue(c_):   # F74 (8 Kas gece): ≤ 24 karakter / 3–4 kelime (eski sınır 40)
+            add("UYARI", "v11_scen_len", f"senaryo koşulu {scen_if_issue(c_)}: \"{c_}\"")
         if OWN_MISS.search(c_):
             add("HATA", "v11_scen_own_miss", f"\"{c_}\": maç kaçırmak maç başı değeri değiştirmez; koşul dakika / rol / isabet / kullanım olmalı")
     # etiket koddan hesaplanır; yazdıysa tutarlı olmalı
     rk = (cx or {}).get("rank") or {}
     rs, gp = rk.get("season"), (cx or {}).get("gp", 0)
-    lb = TR.label(v, rs, gp, rk.get("last14"))
+    lb = TR.label(v, rs, gp, rk.get("last14"), age=((cx or {}).get("history") or {}).get("age"))   # OD27: genç (≤ 24) şartı
     if v.get("label") and v["label"] != lb:
         add("UYARI", "v11_label", f"label {v['label']} ama veriden {lb}: etiketi yazma ya da aralığı düzelt")
     for k in ("upside", "upside_p", "upside_if"):
@@ -808,6 +902,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
         out.extend(check_v11(pn, v, cx, last_text))
         out.extend(check_scenario_logic(pn, v, cx))
         out.extend(check_view_quality(pn, v, cx, view_text or last_text))
+        out.extend(check_scenario_text(pn, v, view_text or last_text))   # v11.1 eki: OD26 / OD28 / OD30
     return out
 
 

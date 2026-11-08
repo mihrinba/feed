@@ -8,7 +8,7 @@ def V(rng, ros=None, **k):
 
 
 UP = [{"dir": "up", "tier": "Top 100", "if": "starts at center"}]          # küçük tavan → WATCH
-BIG = [{"dir": "up", "tier": "Top 60", "if": "his minutes rise to 30+"}]       # OD27: Top 60 ve üstü → STASH
+BIG = [{"dir": "up", "tier": "Top 60", "if": "his minutes rise to 30+"}]       # OD27: Top 60 → STASH yalnız ≤ 24 yaşta
 
 
 def test_bubble_only_on_the_edge():
@@ -24,7 +24,7 @@ def test_sell_high_needs_top60_and_l14():
     v = V(("Top 150", "150+"), "Top 150")
     assert TR.label(v, 99, 9, 98) == "BUBBLE"                                  # Caruso #99: alıcısı yok
     v = V(("Top 60", "Top 100"), "Top 60")
-    assert TR.label(v, 23, 8, 18) == "SELL HIGH"                               # Duncan Robinson
+    assert TR.label(v, 23, 8, 18) == "CORE · SELL HIGH"                        # Duncan Robinson (OD33: birleşik)
     assert TR.label(v, 23, 8, 70) == "CORE"                                    # son 14 gün bandın içinde
     assert TR.label(v, 23, 7, 18) == "CORE"                                    # 8 maç eşiği (OD22)
     assert TR.label(V(("Top 100", "Top 150"), "Top 150"), 52, 9, 108) == "BUBBLE"   # Carter: son 14 gün #108
@@ -32,7 +32,7 @@ def test_sell_high_needs_top60_and_l14():
 
 def test_buy_low_symmetric():
     v = V(("Top 35", "Top 60"), "Top 60")
-    assert TR.label(v, 96, 9, 85) == "BUY LOW"                                 # Anunoby
+    assert TR.label(v, 96, 9, 85) == "CORE · BUY LOW"                          # Anunoby (OD33: birleşik)
     assert TR.label(v, 95, 9, 49) == "CORE"                                    # Brunson: son 14 günde toparlandı
     assert TR.label(V(("Top 100", "Top 150"), "Top 150"), 200, 9, 210) == "BUBBLE"  # ROS Top 100'ün altı: BUY LOW değil
 
@@ -49,7 +49,7 @@ def test_stream_one_tier_better_than_ros():
 def test_out_and_old_signature():
     assert TR.label(V(("Top 20", "Top 60"), "Top 35", role="out")) == "STASH"
     assert TR.label(V(("150+", "150+"), "150+", role="out", scenarios=UP)) == "WATCH"
-    assert TR.label(V(("Top 60", "Top 100"), "Top 60"), 23, 8) == "SELL HIGH"   # eski çağrı (rank_l14 yok): şart atlanır
+    assert TR.label(V(("Top 60", "Top 100"), "Top 60"), 23, 8) == "CORE · SELL HIGH"   # eski çağrı (rank_l14 yok): şart atlanır
     assert TR.label({}) is None
 
 
@@ -66,7 +66,8 @@ def test_range_spread_batch():
 def test_stash_for_big_ceiling():
     """OD27 (Kel'el Ware): şimdi değeri yok ama tavanı Top 60 ve üstü → STASH (WATCH / BUBBLE yerine)."""
     assert TR.label(V(("150+", "150+"), "150+", scenarios=UP)) == "WATCH"
-    assert TR.label(V(("Top 150", "150+"), "150+", scenarios=BIG)) == "STASH"
+    assert TR.label(V(("Top 150", "150+"), "150+", scenarios=BIG)) == "WATCH"           # OD27 seçenek 2: Top 60 yalnız gence STASH
+    assert TR.label(V(("Top 150", "150+"), "150+", scenarios=BIG), age=22) == "STASH"
     ware = V(("Top 100", "150+"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "his minutes rise to 28+"}])
     assert TR.label(ware) == "STASH"
     assert TR.label(V(("Top 100", "150+"), "Top 150", scenarios=UP[:0])) == "BUBBLE"
@@ -133,3 +134,43 @@ def test_scenario_unlikely_and_small():
     assert codes(ok, {}) == []
     for c in ("v11_scen_mate", "v11_scen_unlikely", "v11_scen_small", "v11_why_mate", "q_last_reason"):
         assert C.AXIS[c] == "logic"
+
+
+def test_watch_needs_top100_target():
+    """OD32 (Hezonja "WATCH ↑ Top 150"): 150+ oyuncuya tek kademe yukarı senaryo WATCH vermez."""
+    small = [{"dir": "up", "tier": "Top 150", "if": "x"}]
+    assert TR.label(V(("150+", "150+"), "150+", scenarios=small)) is None
+    assert TR.label(V(("150+", "150+"), "150+", scenarios=small), age=21) is None
+    assert TR.label(V(("150+", "150+"), "150+", scenarios=UP)) == "WATCH"          # hedef Top 100
+    assert TR.label(V(("150+", "150+"), "150+", role="out", scenarios=small)) is None
+    assert TR.label(V(("150+", "150+"), "150+", role="out", scenarios=UP)) == "WATCH"
+
+
+def test_stash_option2_top35_or_young():
+    """OD27 seçenek 2 (Serhat 8 Kas gece): sakat olmayana STASH = hedef Top 35 ve üstü, ya da ≤ 24 yaş ve hedef Top 60 ve üstü."""
+    t35 = [{"dir": "up", "tier": "Top 35", "if": "x"}]
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=t35)) == "STASH"
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=t35), age=33) == "STASH"
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=BIG)) == "BUBBLE"            # yaş yok: genç şartı atlanır
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=BIG), age=27) == "BUBBLE"    # Saddiq Bey
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=BIG), age=24) == "STASH"     # sınır dahil
+    assert TR.label(V(("Top 100", "Top 150"), "Top 150", scenarios=BIG), age=25) == "BUBBLE"
+    assert TR.label(V(("Top 150", "150+"), "150+", scenarios=BIG), age=27) == "WATCH"           # Paul Reed
+    assert TR.label(V(("150+", "150+"), "150+", scenarios=UP), age=20) == "WATCH"               # genç ama hedef Top 100
+    assert TR.label(V(("Top 60", "Top 100"), "Top 100", scenarios=t35), age=20) == "ROSTER"     # ROS Top 100: STASH olmaz
+    # sakat kuralı aynı: out + hedef Top 60 → STASH (yaştan bağımsız)
+    assert TR.label(V(("150+", "150+"), "150+", role="out", scenarios=BIG), age=33) == "STASH"
+
+
+def test_combined_market_label():
+    """OD33: SELL HIGH / BUY LOW asıl etiketle birleşik ("CORE · SELL HIGH"); asıl yoksa tek başına."""
+    assert TR.label(V(("Top 60", "Top 100"), "Top 100"), 23, 9, 20) == "ROSTER · SELL HIGH"
+    assert TR.label(V(("Top 60", "Top 150"), "Top 100"), 226, 9, 230) == "ROSTER · BUY LOW"      # Buzelis
+    dos = V(("Top 100", "Top 150"), "Top 150", tier="Top 100", now_range=["Top 60", "Top 100"], window_end="2026-11-20")
+    assert TR.label(dos, 40, 9, 30) == "STREAM · SELL HIGH"                                      # Dosunmu: asıl STREAM, piyasa SELL HIGH
+    assert TR.label(V(("150+", "150+"), "150+"), 40, 9, 30) == "SELL HIGH"                       # asıl yok
+    assert TR.label(V(("150+", "150+"), "150+", role="out"), 40, 9, 30) is None                 # sakata piyasa etiketi yok
+    assert TR.label_parts("CORE · SELL HIGH") == ["CORE", "SELL HIGH"]
+    assert TR.label_parts("SELL HIGH") == ["SELL HIGH"] and TR.label_parts(None) == []
+    for lb in ("CORE · SELL HIGH", "ROSTER · BUY LOW", "SELL HIGH"):
+        assert all(p in TR.LABELS for p in TR.label_parts(lb))

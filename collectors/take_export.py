@@ -64,7 +64,7 @@ VIEW_KEYS = ("tag", "tier", "role", "window", "window_end", "ros", "upside", "up
              "ros_range", "now_range", "scenarios", "return")     # K195 (8 Kas): + the v11 fields (ranges, scenarios, return date)
 
 
-def view_at(st, at, gp=0):
+def view_at(st, at, gp=0, name=None):
     """The view the take was written with: the newest of (current + history) not later than the take (+2 h).
     v11: the action label (lib/tiers.label, from the view + games played before it) is frozen with it."""
     if not st:
@@ -77,18 +77,29 @@ def view_at(st, at, gp=0):
     if not v:
         return None
     out = {k: v.get(k) for k in VIEW_KEYS if v.get(k) not in (None, [], "")}
-    lb = label_of(out, gp)
+    lb = label_of(out, gp, name)
     return {**out, "label": lb} if lb else out
 
 
-def label_of(v, gp=0):
-    """v11 action label of a view: the stored one, else lib/tiers.label (rank_now counts only with 7+ games)."""
+_AGE = {}
+
+
+def age_of(name):
+    """OD27 (8 Kas gece): player age (player_history "age", ESPN roster) for the label's young (≤ 24) STASH rule; None if unknown."""
+    if not _AGE:
+        _AGE.update({n: p.get("age") for n, p in ((load(os.path.join(ROOT, "data", "nba", "player_history.json"), {}) or {}).get("players") or {}).items()})
+        _AGE.setdefault("", None)
+    return _AGE.get(name) if name else None
+
+
+def label_of(v, gp=0, name=None):
+    """v11 action label of a view: the stored one, else lib/tiers.label (rank_now counts only with 8+ games; `name` → age, OD27)."""
     if not v or (v.get("rv") or 0) < tiers.V11:
         return None
     if v.get("label"):
         return v["label"]
     try:
-        return tiers.label(v, v.get("rank_now"), gp)
+        return tiers.label(v, v.get("rank_now"), gp, age=age_of(name))
     except Exception:
         return None
 
@@ -153,7 +164,7 @@ def sync_store():
         if o and o.get("text") == e.get("text") and o.get("at") == e.get("at"):
             continue
         e["view"] = (o or {}).get("view") if o and not e.get("at", "") > o.get("at", "") else \
-            view_at(st.get(e["player"]), e.get("at", ""), games_before(e["player"], (e.get("date") or e.get("at", ""))[:10]))
+            view_at(st.get(e["player"]), e.get("at", ""), games_before(e["player"], (e.get("date") or e.get("at", ""))[:10]), e["player"])
         nt = notes.get(e["player"]) or {}
         if nt.get("question") and not (o or {}).get("question"):    # the player's question when the take was written (notes get overwritten)
             e["question"] = nt["question"]
@@ -244,7 +255,7 @@ def main():
         nvs = [v for v in NV.get(e["player"], []) if v["at"] <= lim2(e.get("at"))]
         vw = tiers.fill_v11(e.get("view") or None, VS.get(e["player"]))       # K195: v11 views frozen before the ranges were archived
         if vw and (vw.get("rv") or 0) >= tiers.V11 and not vw.get("label"):
-            lb = label_of(vw, gp_to(e["player"], d0))
+            lb = label_of(vw, gp_to(e["player"], d0), e["player"])
             vw = {**vw, "label": lb} if lb else vw
         takes.append({**{k: e.get(k) for k in ("id", "player", "kind", "date", "at", "first_at", "text", "team_text", "rv", "call")},
                       "nba": (ros.get(e["player"]) or {}).get("team", ""), "owner": owner.get(e["player"], "FA"),
@@ -302,7 +313,7 @@ def players_view(st, owner, ros, takes, by=None):
     by = by or {}
 
     def cur(v, n):
-        lb = label_of(v, len(by.get(n) or []))
+        lb = label_of(v, len(by.get(n) or []), n)
         return {**v, "label": lb} if lb else v
     return {n: {"view": cur(v, n), "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, []),
                 "news": (nl.get(n) or [])[-15:][::-1], "proj": pj.get(n)}
@@ -332,7 +343,7 @@ def sources_view(calls, st, by):
         sv = st.get(p) or {}
         ours = {k: sv.get(k) for k in ("tag", "tier", "window", "rv", "role", "ros", "ros_range", "now_range", "window_end", "scenarios", "return")
                 if sv.get(k) not in (None, [], "")}
-        lb = label_of(ours, len(by.get(p) or []))
+        lb = label_of(ours, len(by.get(p) or []), p)
         r = rows.setdefault(p, {"player": p, "ours": {**ours, **({"label": lb} if lb else {})}, "them": {}})
         r["them"][src] = {"tag": c.get("tag"), "tier": c.get("tier"), "window": c.get("window"), "date": c["at"][:10], "note": c.get("note"),
                           "eval": c.get("latest")}
