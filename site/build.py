@@ -918,6 +918,14 @@ def card_ranks(weeks, norms):
     return _CR
 
 
+_AGES = {}
+def _ages():
+    """OD27: player age (player_history "age", ESPN roster) → lib/tiers.label's young (≤ 24) STASH rule."""
+    if not _AGES:
+        _AGES.update({n: p.get("age") for n, p in ((load_json(os.path.join(NBA, "player_history.json"), {}) or {}).get("players") or {}).items()})
+    return _AGES
+
+
 def view_extra(v, gp=0, name=None, cr=None):
     """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
     OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
@@ -932,7 +940,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         cur, gp, l14 = (s[0], s[1], (cr.get("l14") or {}).get(name)) if s else (None, 0, None)
         out["rk"] = cur   # the rank the label was worked out from (= the card's "#N")
     try:
-        lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14)
+        lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name))   # OD27: young (≤ 24) STASH rule
     except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)
         lb = TR.label(v, cur, gp)
     if lb:
