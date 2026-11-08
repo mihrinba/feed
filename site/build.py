@@ -740,6 +740,85 @@ def take_views():
     return out
 
 
+def rank_history(names):
+    """P8 (Serhat 8 Kas): oyuncunun sezon başından o güne maç başı sırası, haftalık noktalarda (Pazar) + bugün → görüş grafiğinin gri çizgisi.
+    Sıra 9 kategori, havuz ilk 168 (iki tur), en az 3 maç (ilk hafta gürültüsü). names: görüşü olan oyuncular (veri küçük kalsın)."""
+    import statistics as st
+    rows = [r for r in _box() if r.get("played")]
+    if not rows:
+        return {}
+    K = ("pts", "reb", "ast", "stl", "blk", "tov", "tpm", "fgm", "fga", "ftm", "fta")
+    days = sorted({r["date"] for r in rows})
+    d0, d1 = dt.date.fromisoformat(days[0]), dt.date.fromisoformat(days[-1])
+    cps, d = [], d0 + dt.timedelta(days=(6 - d0.weekday()) % 7)
+    while d < d1:
+        cps.append(d.isoformat()); d += dt.timedelta(days=7)
+    cps.append(d1.isoformat())
+    cps = cps[-6:]
+    out = {}
+    for cp in cps:
+        tot = {}
+        for r in rows:
+            if r["date"] <= cp:
+                t = tot.setdefault(r["name"], {k: 0.0 for k in K + ("g",)})
+                t["g"] += 1
+                for k in K:
+                    t[k] += r.get(k) or 0
+        P = {n: {k: t[k] / t["g"] for k in K} for n, t in tot.items() if t["g"] >= 3}
+        if len(P) < 50:
+            continue
+        top = sorted(P, key=lambda n: -(P[n]["pts"] + P[n]["reb"] + P[n]["ast"]))[:168]
+        cats = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+        for _ in range(2):
+            S = [P[n] for n in top]
+            lgF = sum(x["fgm"] for x in S) / (sum(x["fga"] for x in S) or 1)
+            lgT = sum(x["ftm"] for x in S) / (sum(x["fta"] for x in S) or 1)
+            val = lambda x, k: x["fgm"] - lgF * x["fga"] if k == "fg" else x["ftm"] - lgT * x["fta"] if k == "ft" else -x["tov"] if k == "tov" else x[k]
+            NZ = {k: (st.mean([val(x, k) for x in S]), st.pstdev([val(x, k) for x in S]) or 1) for k in cats}
+            V = {n: sum((val(P[n], k) - NZ[k][0]) / NZ[k][1] for k in cats) / 9 for n in P}
+            top = sorted(P, key=lambda n: -V[n])[:168]
+        order = sorted(P, key=lambda n: -V[n])
+        for i, n in enumerate(order):
+            if n in names:
+                out.setdefault(n, []).append([cp, i + 1])
+    return out
+
+
+_GPC = {}
+
+
+def _gp():
+    """Games played this season, by name (box score)."""
+    if not _GPC:
+        for r in _box():
+            if r.get("played"):
+                _GPC[r["name"]] = _GPC.get(r["name"], 0) + 1
+    return _GPC
+
+
+def view_extra(v, gp=0):
+    """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box)."""
+    import tiers as TR
+    out = {}
+    if (v.get("rv") or 0) < TR.V11:
+        return out
+    lb = TR.label(v, v.get("rank_now"), gp)
+    if lb:
+        out["label"] = lb
+    h = (v.get("history") or [None])[0]
+    if h and h.get("at") and v.get("at"):
+        try:
+            age = (dt.datetime.fromisoformat(v["at"].replace("Z", "+00:00")) - dt.datetime.fromisoformat(h["at"].replace("Z", "+00:00"))).days
+        except ValueError:
+            age = 99
+        rr = h.get("ros_range") or ([h.get("ros"), h.get("ros")] if h.get("ros") else None)
+        if age <= 7 and rr:
+            o, n = TR.rng({"ros_range": rr, "ros": h.get("ros"), "rv": h.get("rv")}), TR.rng(v)
+            if o != n and o[0] is not None:
+                out["prev"] = {"range": [TR.ORDER[o[0]], TR.ORDER[o[1]]], "at": h["at"][:10]}
+    return out
+
+
 def news():
     """Son haber başlıkları (collectors/news.py): sadece başlık + tarih + kaynak; metin yok."""
     p = os.path.join(RAW, "news.json")
@@ -851,10 +930,12 @@ def main():
                  load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
-        "tags": (lambda st: {n: {k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return", "window_end")
-                                 if v.get(k) is not None} for n, v in st.items()
-                             if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside
+        "tags": (lambda st: {n: {**{k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return", "window_end",
+                                                       "ros_range", "now_range", "scenarios", "at")
+                                    if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0))} for n, v in st.items()
+                             if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside; v11 (8 Nov, P8): ranges, scenarios, label, previous view
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
+        "rhist": rank_history(set(((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}))),   # P8: season-to-date rank at weekly points
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
