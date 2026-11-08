@@ -119,7 +119,7 @@ def names_out_without_date(t, out_names, player="", team=None):
         last = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") or len(p_) < 2 else p_[-2]
         if m == player or last in me or len(last) < 4 or (team and out_names[m] and out_names[m] != team):
             continue
-        if m not in t and not out_names[m]:
+        if m not in t and not (out_names[m] and (team is None or out_names[m] == team) and team is not None):
             continue          # K191 (main, 8 Kas): takımı bilinmeyen Out oyuncusu sadece soyadla eşleşmez (LaRavia "Williams" ≠ Grant Williams)
         if m not in t and re.search(r"\b[A-Z][a-z'’.]+ " + re.escape(last) + r"\b", t or ""):
             continue          # another player with the same surname is named in full ("Ziaire Williams" is not "Grant Williams")
