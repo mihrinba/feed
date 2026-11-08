@@ -912,6 +912,25 @@ def news():
         return {}
 
 
+def injury_openings():
+    """K196 (Serhat 8 Kas): Quick catch-up names an injury only when it opens something. Two small maps for the browser:
+    "ww": absent player → teammates whose minutes rose without him this season (player_history with_without: [name, +min, min without, games]);
+    "injx": ESPN's report → [status, short note, date, expected return] (the note says which game: "out for Sunday's game")."""
+    ww = {}
+    ph = load_json(os.path.join(NBA, "player_history.json"), {}) or {}
+    for n, v in (ph.get("players") or {}).items():
+        for x in ((v.get("seasons") or {}).get(SEASON) or {}).get("with_without") or []:   # this season only
+            m = x.get("min") or [0, 0]
+            if x.get("mate") and (x.get("games_without") or 0) >= 2 and m[1] - m[0] >= 4:
+                ww.setdefault(x["mate"], []).append([n, round(m[1] - m[0], 1), round(m[1], 1), x["games_without"]])
+    for k in ww:
+        ww[k].sort(key=lambda r: -r[1])
+        ww[k] = ww[k][:3]
+    injx = {i["name"]: [i.get("status", ""), (i.get("short") or "")[:220], i.get("date") or "", (i.get("return") or "")[:10]]
+            for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("name")}
+    return {"ww": ww, "injx": injx}
+
+
 def espn_ids():
     """Oyuncu → ESPN athlete id (oyuncu kartındaki fotoğraf ESPN'den doğrudan gösterilir; kopyası tutulmaz)."""
     p = os.path.join(RAW, "espn_rosters.json")
@@ -1005,6 +1024,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
         "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},
                    **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()

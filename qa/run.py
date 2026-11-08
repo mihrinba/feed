@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -263,6 +263,11 @@ PROBE = r"""
   { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
   // R56 (Serhat 6 Kas): kart penceresi kaydırma çubuğuna yer ayırmaz / çubuk çizmez (masaüstünde başlık bandının yanında beyaz şerit kaldı; QA tarayıcısı çubukları gizlediği için görüntüden yakalanmaz)
   { const bx = document.querySelector('.sheet.pcs .box'); if (bx && vis(bx)) { const cs = getComputedStyle(bx); if (cs.scrollbarGutter.includes('stable') || cs.scrollbarWidth !== 'none') add('R56', `kart penceresi kaydırma çubuğu ayırıyor (gutter ${cs.scrollbarGutter}, width ${cs.scrollbarWidth})`); } }
+  // R57 (Serhat 8 Kas, K192): geniş ekranda sol menüdeki her tıklanabilir öğe (sekme, alt öğe, daralt düğmesi) en az 44 px yüksek (tablette parmakla basılır)
+  if (W >= 1080) document.querySelectorAll('#rail button').forEach(b => { if (vis(b) && b.getBoundingClientRect().height < 43.5) add('R57', `${name(b)} ${Math.round(b.getBoundingClientRect().height)} px < 44`); });
+  // R58 (Serhat 8 Kas, F63): geniş ekranda Matchups listesi kapalıyken iki takımın oyuncu tablosu yan yana görünür (1080–1439 dahil)
+  if (view === 'mu_cl' && W >= 1080) { const ts = [...document.querySelectorAll('#out .mwt .wt')].filter(vis).map(t => t.getBoundingClientRect());
+    if (ts.length !== 2 || Math.abs(ts[0].top - ts[1].top) > 2 || ts[0].right > ts[1].left) add('R58', `liste kapalı: ${ts.length} takım tablosu, yan yana değil`); }
   // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
   if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
   // ölçüler (ekranlar arası karşılaştırma için)
@@ -296,13 +301,16 @@ def serve(path):
 
 
 def applies(dev, v):
-    """Geniş ekranda (≥1080) eşleşme tek panelde iki kadroyu birlikte gösterir: takım / Today görünümü yok."""
+    """Geniş ekranda (≥1080) eşleşme tek panelde iki kadroyu birlikte gösterir: takım / Today görünümü yok. mu_cl (F62 / F63: menü ikon şeridi,
+    Matchups listesi kapalı) sadece geniş ekranda."""
+    if v == "mu_cl": return DEVICES[dev][0] >= 1080
     return not (DEVICES[dev][0] >= 1080 and v in ("mu_team", "mu_today"))
 
 
 def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
+    if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
