@@ -6,7 +6,7 @@
 
 Alt ajanın çıktısı (out_<k>.json):
   {"rules": 8, "at": "ISO",
-   "players": {"<ad>": {"take": {"id": "<olay id>", "kind": "...", "date": "...", "text": "...", "group"?: "..."},
+   "players": {"<ad>": {"take": {"id": "<olay id>", "kind": "...", "date": "...", "text": "...", "group"?: "..."},   # iki olay varsa "takes": [ … ]
                         "view"?: {player_state alanları}, "note"?: {player_notes dosyasının tamamı}}},
    "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]},
    "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, log}}}   # OD4, docs/claude_yorum.md kural 12
@@ -61,12 +61,12 @@ def merge(out):
         o = json.load(open(f, encoding="utf-8"))
         rv, at = o.get("rules"), o.get("at") or now
         for n, p in (o.get("players") or {}).items():
-            t = p.get("take") or {}
-            if t.get("text") and t.get("id"):
-                got.add(t["id"])
-                t = {**t, "at": t.get("at") or at, "rv": rv}
-                L = [x for x in adv["players"].get(n, []) if x.get("id") != t["id"]]
-                adv["players"][n] = ([t] + L)[:5]
+            for t in ([p["take"]] if p.get("take") else []) + list(p.get("takes") or []):   # 8 Kas: bir oyuncuya iki olay (gece maçı + review) → "takes"
+                if t.get("text") and t.get("id"):
+                    got.add(t["id"])
+                    t = {**t, "at": t.get("at") or at, "rv": rv}
+                    L = [x for x in adv["players"].get(n, []) if x.get("id") != t["id"]]
+                    adv["players"][n] = ([t] + L)[:5]
             if p.get("view"):
                 old = st["players"].get(n) or {}
                 # 6 Kas: geçmişte ROS / rol / upside da tutulur (arşiv ve görüş geçmişi ROS'u da görsün)

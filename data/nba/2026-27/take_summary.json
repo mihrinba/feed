@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-07T20:21:07Z",
- "through": "2026-11-06",
+ "updated": "2026-11-08T07:04:33Z",
+ "through": "2026-11-07",
  "summary": {
   "by_rv": {
    "7": {
@@ -94,11 +94,34 @@
     "last": "2026-11-07T14:00:00Z",
     "grade": null,
     "hit_pct": null
+   },
+   "11": {
+    "calls": 317,
+    "measured": 0,
+    "final": 0,
+    "grade_sum": 0,
+    "hit": 0,
+    "optimistic": 0,
+    "pessimistic": 0,
+    "vs_naive": {
+     "better": 0,
+     "same": 0,
+     "worse": 0
+    },
+    "vs_adjusted": {
+     "better": 0,
+     "same": 0,
+     "worse": 0
+    },
+    "first": "2026-11-08T06:58:00Z",
+    "last": "2026-11-08T12:00:00Z",
+    "grade": null,
+    "hit_pct": null
    }
   },
   "by_tag": {
    "Lock": {
-    "calls": 541,
+    "calls": 823,
     "measured": 0,
     "final": 0,
     "grade_sum": 0,
@@ -116,7 +139,7 @@
      "worse": 0
     },
     "first": "2026-11-03T21:00:00Z",
-    "last": "2026-11-07T14:00:00Z",
+    "last": "2026-11-08T12:00:00Z",
     "grade": null,
     "hit_pct": null
    },
@@ -190,7 +213,7 @@
     "hit_pct": null
    },
    "Stash": {
-    "calls": 37,
+    "calls": 62,
     "measured": 0,
     "final": 0,
     "grade_sum": 0,
@@ -208,12 +231,12 @@
      "worse": 0
     },
     "first": "2026-11-03T21:00:00Z",
-    "last": "2026-11-06T21:10:00Z",
+    "last": "2026-11-08T12:00:00Z",
     "grade": null,
     "hit_pct": null
    },
    "Rental": {
-    "calls": 50,
+    "calls": 60,
     "measured": 0,
     "final": 0,
     "grade_sum": 0,
@@ -231,14 +254,14 @@
      "worse": 0
     },
     "first": "2026-11-03T21:00:00Z",
-    "last": "2026-11-07T07:55:00Z",
+    "last": "2026-11-08T12:00:00Z",
     "grade": null,
     "hit_pct": null
    }
   },
   "by_source": {
    "claude": {
-    "calls": 1554,
+    "calls": 1871,
     "measured": 0,
     "final": 0,
     "grade_sum": 0,
@@ -256,7 +279,7 @@
      "worse": 0
     },
     "first": "2026-11-03T21:00:00Z",
-    "last": "2026-11-07T14:00:00Z",
+    "last": "2026-11-08T12:00:00Z",
     "grade": null,
     "hit_pct": null
    },
@@ -264,10 +287,10 @@
     "calls": 3,
     "measured": 1,
     "final": 0,
-    "grade_sum": 5,
-    "hit": 1,
+    "grade_sum": 4,
+    "hit": 0,
     "optimistic": 0,
-    "pessimistic": 0,
+    "pessimistic": 1,
     "vs_naive": {
      "better": 1,
      "same": 0,
@@ -280,8 +303,8 @@
     },
     "first": "2026-10-29T12:00:00Z",
     "last": "2026-11-03T12:00:00Z",
-    "grade": 5.0,
-    "hit_pct": 100
+    "grade": 4.0,
+    "hit_pct": 0
    },
    "dan_board": {
     "calls": 20,
@@ -389,6 +412,12 @@
    "id": "lint:num_not_in_data",
    "severity": "mid",
    "text": "Lint 'num_not_in_data' fired 46 times in the last 7 days.",
+   "action": "Add a worked example of the right sentence to the rules, or make the check an error."
+  },
+  {
+   "id": "lint:no_return_date",
+   "severity": "mid",
+   "text": "Lint 'no_return_date' fired 19 times in the last 7 days.",
    "action": "Add a worked example of the right sentence to the rules, or make the check an error."
   },
   {
