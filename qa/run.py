@@ -174,7 +174,7 @@ PROBE = r"""
   // R25 geniş ekranda oyuncu adı yer varken kısaltılmaz (tam ad sığıyorsa tam ad yazar)
   if (W >= 1080) { const cv = document.createElement('canvas').getContext('2d'); let n = 0;
     document.querySelectorAll('[data-full]').forEach(e => { if (n > 2 || !vis(e) || e.textContent === e.dataset.full) return; const box = e.tagName === 'B' ? e : e.parentElement, cs = getComputedStyle(e);
-      cv.font = cs.font; const need = cv.measureText(e.dataset.full).width, have = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) - (box === e ? 0 : [...box.children].filter(c => c !== e).reduce((a, c) => { const m = getComputedStyle(c); return a + c.getBoundingClientRect().width + parseFloat(m.marginLeft) + parseFloat(m.marginRight); }, 0));   // margins count (the tag beside the name: K107 false alarm)
+      cv.font = cs.font; const need = cv.measureText(e.dataset.full).width, have = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight) - (box === e ? 0 : [...box.children].filter(c => c !== e).reduce((a, c) => { const m = getComputedStyle(c); return a + c.getBoundingClientRect().width + parseFloat(m.marginLeft) + parseFloat(m.marginRight) + (parseFloat(getComputedStyle(box).columnGap) || 0); }, 0));   // margins count (the tag beside the name: K107 false alarm); so does a flex gap (F70: the label beside the name)
       if (need <= have - 2) { add('R25', `"${e.textContent}" yerine "${e.dataset.full}" sığıyor`); n++; } }); }
   // R26 üst menüdeki her şey ekranın / barın içinde (sağdan taşmaz)
   { const nv = document.querySelector('#nav'); if (nv && vis(nv)) { const nr = nv.getBoundingClientRect(); nv.querySelectorAll('button, input, .mini').forEach(e => { if (!vis(e) || scrHid(e)) return; const r = e.getBoundingClientRect(), fx = e.closest('.ntabs') && getComputedStyle(e.closest('.ntabs')).position === 'fixed'; if (r.right > (fx ? W : Math.min(W, nr.right)) + 1) add('R26', `${name(e)} menünün dışına taşıyor`); }); } }
@@ -183,6 +183,11 @@ PROBE = r"""
     const C = t && t.closest('.card').getBoundingClientRect();
     if (t && sg && tg && t.getBoundingClientRect().width < C.width - 8) { const T = t.getBoundingClientRect(), a = sg.getBoundingClientRect(), b = tg.getBoundingClientRect();   // only when the table is narrower than its card
       if (Math.abs(a.left - T.left) > 3 || Math.abs(b.right - T.right) > 3) add('R12', `kontroller ${Math.round(a.left)}–${Math.round(b.right)}, tablo ${Math.round(T.left)}–${Math.round(T.right)}`); } }
+  // R75 Games → All (F70): listedeki her maç açık (geniş: sağda maç kartı, telefon: listede açık), takes çubuğu (All / Interesting / None · Inline / Below) bir kez görünür
+  if (view === 'games_day') { const n = [...document.querySelectorAll('#out .gms .gm, #out .gms .gl-fi')].filter(vis).length, k = W >= 1080 ? document.querySelectorAll('#out .gl-pn .gl-gm').length : document.querySelectorAll('#out .gms .gm.gl-ao').length;
+    const tk = [...document.querySelectorAll('#out .gl-tk')].filter(vis);
+    if (!document.querySelector('#out .gl-all.on')) add('R75', 'All seçili değil');
+    else { if (n && k !== n) add('R75', `açık maç ${k} ≠ listedeki ${n}`); if (tk.length !== 1 || tk[0].querySelectorAll('button').length !== 5) add('R75', `takes çubuğu ${tk.length}`); } }
   // R13 seçilen öğe büyümez: geniş Games listesinde seçili maç diğerleriyle aynı boyda
   if (view === 'games' && W >= 1080) { const hs = [...document.querySelectorAll('#out .gwide .gms .gm')].filter(vis).map(e => e.getBoundingClientRect().height);
     if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > 3) add('R13', `maç satırları ${Math.round(Math.min(...hs))}–${Math.round(Math.max(...hs))}px`); }
@@ -322,7 +327,6 @@ def open_view(p, url, view, phone):
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
-    if view == "games_day": p.evaluate("() => localStorage.setItem('nbv', 'd')")   # F64: NBA → Box scores (the whole day on one page)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
@@ -331,6 +335,7 @@ def open_view(p, url, view, phone):
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
+    if view == "games_day": p.evaluate("() => { const b = document.querySelector('#out [data-gall]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F70: Games → All (every game of the day; replaced F64's Box scores)
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
     tapv = lambda n: p.evaluate("n => { const b = [...document.querySelectorAll(`#rail .rsl button:nth-child(${n}), #out .lgpills button:nth-child(${n}), #out .lgs button:nth-child(${n})`)].find(x => x.offsetParent); if (b) b.click(); }", n)   # 4A: wide = League's sections in the left menu; iPad / phones = the tabs on the page
     if view in ("lg_stats", "lg_wk"): tapv(2)

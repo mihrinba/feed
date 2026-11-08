@@ -268,6 +268,43 @@ def starter_pos():
     return {"by": by, "last": last, "depth": depth}
 
 
+def game_turns():
+    """F70 (Serhat 8 Kas, Games → Claude's takes "Interesting"): bir oyuncunun maçında durumu değişti mi — rolü (ilk 5 ↔ yedek: son iki
+    oynadığı maçın ikisi de öteki roldeyse) ya da sakatlıktan dönüş (son oynadığı maçtan beri takımının 2+ maçını kaçırdı; koç kararları sayılmaz,
+    takas sonrası sayılmaz). days: gün → {oyuncu anahtarı (_jsn): ["st" | "bn" | ["back", N], …]} (son 21 gün);
+    now: oyuncu anahtarı → [son oynadığı gün, takım, son iki maçtaki rol "SB"] — bugünün canlı maçı için sitede aynı hesap."""
+    rows = sorted(_box(), key=lambda r: r["date"])
+    if not rows:
+        return {}
+    tg, by = {}, {}
+    for r in rows:
+        tg.setdefault(r["team"], set()).add(r["date"])
+        by.setdefault(r["name"], []).append(r)
+    tg = {t: sorted(v) for t, v in tg.items()}
+    lo = (dt.date.fromisoformat(rows[-1]["date"]) - dt.timedelta(days=21)).isoformat()
+    days, now = {}, {}
+    for n, rs in by.items():
+        k, seq = _jsn(n), []
+        coach = {r["date"] for r in rs if not r.get("played") and "coach" in (r.get("dnp") or "").lower()}
+        for r in rs:
+            if not r.get("played"):
+                continue
+            st, d, t = bool(r.get("starter")), r["date"], r["team"]
+            out = []
+            if seq and all(s != st for _, s, _ in seq[-2:]):
+                out.append("st" if st else "bn")
+            if seq and seq[-1][2] == t:
+                miss = [x for x in tg.get(t, []) if seq[-1][0] < x < d and x not in coach]
+                if len(miss) >= 2:
+                    out.append(["back", len(miss)])
+            if out and d >= lo:
+                days.setdefault(d, {})[k] = out
+            seq.append((d, st, t))
+        if seq and seq[-1][0] >= lo:
+            now[k] = [seq[-1][0], seq[-1][2], "".join("S" if s else "B" for _, s, _ in seq[-2:])]
+    return {"days": days, "now": now}
+
+
 def prev_season():
     """Player cards: last season's per-game line, z-scores and our per-game rank (data/nba/<prev>/season.json).
     Keyed like the site's nm() so names match across sources (BBM writes 'Nikola Jokic')."""
@@ -1015,6 +1052,7 @@ def main():
         "glog": (_gl := game_logs(weeks)), "dnpr": dnp_reasons(set(_gl)), "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
+        "gturn": game_turns(),   # F70: role changes / returns per game (Games → Claude's takes "Interesting")
         "prev": prev_season(),
         "sfx": season_facts(),   # K178 / F61: season → [our box rank, NBA team] (card → More seasons)
         "career": career(),   # F2: older seasons (card → More seasons)
