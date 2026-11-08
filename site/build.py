@@ -435,13 +435,18 @@ def upcoming_weeks(weeks):
                         games[t] = games.get(t, 0) + 1
         lineups = {}
         for t, pl in ros.items():
-            slots = [dict(sl) for sl in lu.get(t, []) if sl["player"] in pl or sl["player"] in il.get(t, [])]
-            have = {sl["player"] for sl in slots}
+            kept = lambda sl: sl["player"] in pl or sl["player"] in il.get(t, [])
+            have = {sl["player"] for sl in lu.get(t, []) if kept(sl)}
             bench = [n for n in pl if n not in have]
             # K12: a starter dropped since the last lineup leaves his slot open — fill it like a manager would:
-            # the best eligible bench player (season per-game value), so the preview doesn't show a false EMPTY
+            # the best eligible bench player (season per-game value), so the preview doesn't show a false EMPTY.
+            # K212 (Serhat 8 Kas): the stand-in takes the dropped player's place in the lineup (F among the F's), not the end of the starters
+            slots = []
             for sl in lu.get(t, []):
-                if not sl.get("starter") or sl.get("pos") == "IL" or sl["player"] in pl or sl["player"] in il.get(t, []):
+                if kept(sl):
+                    slots.append(dict(sl))
+                    continue
+                if not sl.get("starter") or sl.get("pos") == "IL":
                     continue
                 ok = [n for n in bench if _fits(sl["pos"], elig.get(n) or ppos.get(n, ""))]
                 if not ok:
