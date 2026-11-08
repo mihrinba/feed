@@ -100,7 +100,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
-| K227 | P2 | **P8 sıra geçmişinin ilk noktası gürültülü** (Reaves ▲#4): rank_history ilk haftanın sonundan (≥3 maç) başlıyor; 2. haftadan başlasın. | açık | — | dev |
+| K227 | P3 | **P8 sıra geçmişinin ilk noktası gürültülü** (Reaves ▲#4, minor): ilk nokta bugün en az 3 maçla ilk hafta sonu. Sabit "2. haftadan" sınırı sezona sakat başlayanlarda işe yaramaz (onların ilk maçları da gürültülü); bunun yerine oyuncu başına **en az maç sayısı** (ör. ≥ 5 maç) — ilk nokta oyuncunun 5. maçından sonraki ilk hafta sonu. | açık | — | dev |
 | F74 | P2 | **Senaryo koşul metni grafikte çok uzun** ("if Doncic sits and his usage jumps"): kısaltma (≤ 24 karakter) ya da grafikte işaret (*1) + altta açıklama. Konuşulacak / tasarım. | tartışılacak | OD26 | dev+main |
 | OD30 | P2 | **Senaryo eşiği ile beklenen arasındaki fark yazılmıyor** (N. Powell: "if blowouts keep him under 26 minutes → 150+", ama ROS Top 100 için beklenen dakika yazmıyor). Görüş / yorum beklenen dakikayı (ya da eşiğin karşılığını) söylesin. | açık | OD26 | main |
 | K228 | P2 | **P8: sezon çizgisi ile bugünün sıra etiketi üst üste** (Wiggins #220). | açık | — | dev |
