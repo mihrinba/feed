@@ -6,11 +6,11 @@ _Son maç günü: 2026-11-07_
 ## 1. Karar
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Santi Aldama).
 - **AL: Ryan Dunn (PHX) al, Santi Aldama bırak** — teklif $6
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 23dk (beklenen ~15); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 22dk (önceki maçlar 12) (o maçta Jordan Goodwin, Mark Williams oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 23dk (beklenen ~15); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 22dk (önceki maçlar 12) (o maçta Mark Williams, Jordan Goodwin oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Santi Aldama yerine alırsak kazandırdığı: blok, daha az top kaybı; kaybettirdiği: sayı, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Ryan Dunn: son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52 · gelecek hafta 4 maç | Santi Aldama: son 1 maç: 13dk 8.0p 9.0r FG %50
 - **AL: Bennett Stirtz (OKC) al, Brayden Burries bırak** — teklif $3
-  - Neden dikkat çekti: beklenenden çok dakika aldı: 29dk (beklenen ~17); dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Jaylin Williams, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası)
+  - Neden dikkat çekti: beklenenden çok dakika aldı: 29dk (beklenen ~17); dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor (o maçta Chet Holmgren, Jalen Williams, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası)
   - Gerekçe: Brayden Burries yerine alırsak kazandırdığı: üçlük, FT%, daha az top kaybı; kaybettirdiği: ribaund, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Bennett Stirtz: son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53 · gelecek hafta 4 maç | Brayden Burries: son 3 maç: 29dk 13.0p 8.3r FG %42
 - Bırakma sırası (en zayıftan): Santi Aldama, Brayden Burries, Bilal Coulibaly
@@ -23,17 +23,17 @@ _Son maç günü: 2026-11-07_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen is questionable for Sunday's game against the Timberwolves due to a right wrist sprain. → dakika açılabilir: Josh Okogie, Josh Green, Svi Mykhailiuk
 - 🆕 **Ja Morant** (POR, Adi) Out: Head coach Micah Nori said Morant met with a doctor in Los Angeles, who gave him a positive outlook on his recovery from the hamstring injury. While Nori declin → dakika açılabilir: Scoot Henderson, Sidy Cissoko, Chris Youngblood
-- 🆕 **Desmond Bane** (ORL, Nevermind) Out: Bane (illness) has been ruled out for Saturday's game against the Warriors. → dakika açılabilir: Tristan da Silva, Jase Richardson, Jamal Cain
 - 🆕 **Isaiah Jackson** (LAC, Adi) Out: Jackson (groin) won't suit up for Sunday's game against the Pelicans, Law Murray of The Athletic reports.
+- 🆕 **Desmond Bane** (ORL, Nevermind) Out: Bane (illness) has been ruled out for Saturday's game against the Warriors. → dakika açılabilir: Tristan da Silva, Jase Richardson, Jamal Cain
 - Sakatlık listesinden çıkanlar (sahipli): Jalen Johnson, Day'Ron Sharpe
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Bennett Stirtz (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 29dk (beklenen ~17); dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Jaylin Williams, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 29dk (beklenen ~17); dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Jalen Williams, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Brayden Burries yerine alırsak kazandırdığı: üçlük, FT%, daha az top kaybı; kaybettirdiği: ribaund, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53 · gelecek hafta 4 maç
 - **Ryan Dunn (PHX) → AL (hamlede)** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~15); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 22dk (önceki maçlar 12) — o maçta Jordan Goodwin, Mark Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~15); normalinin çok üstünde üretti (top çalma); dakikası arttı: son 3 maç 22dk (önceki maçlar 12) — o maçta Mark Williams, Jordan Goodwin oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Santi Aldama yerine alırsak kazandırdığı: blok, daha az top kaybı; kaybettirdiği: sayı, ribaund. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52 · gelecek hafta 4 maç
 - **Braden Smith (IND) → BEKLE** (kısa vade)
@@ -49,11 +49,11 @@ _Son maç günü: 2026-11-07_
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: belirgin bir kategori yok; kaybettirdiği: sayı, top çalma; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 19dk 5.2p 3.8r 1.0s 1.0b FG %35 · gelecek hafta 4 maç
 - **Tristan da Silva (ORL) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 39dk (beklenen ~29); hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Desmond Bane yokken 39dk (normalde 29) ama o maçlarda Jalen Suggs da yoktu ve yakında dönüyor — o maçta Paolo Banchero, Desmond Bane, Jalen Suggs oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 39dk (beklenen ~29); hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Desmond Bane yokken 39dk (normalde 29) ama o maçlarda Jalen Suggs da yoktu ve yakında dönüyor — o maçta Desmond Bane, Paolo Banchero, Jalen Suggs oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: üçlük, sayı; kaybettirdiği: top çalma, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 34dk 17.5p 5.8r 4.0 3PM FG %41 · gelecek hafta 3 maç
 - **Micah Peavy (OKC) → BEKLE** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~16); dakikası arttı: son 3 maç 19dk (önceki maçlar 12) — o maçta Jaylin Williams, Chet Holmgren, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 23dk (beklenen ~16); dakikası arttı: son 3 maç 19dk (önceki maçlar 12) — o maçta Chet Holmgren, Jalen Williams, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Bilal Coulibaly yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: blok, top çalma; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: kısa vade.
   - son 4 maç: 21dk 6.0p 5.2r 1.0s 1.0 3PM FG %38 · gelecek hafta 4 maç
 - **Charles Bassey (GSW) → AL** (uzun vade (rol kalıcıysa))
@@ -74,7 +74,7 @@ _Son maç günü: 2026-11-07_
 ## 6. Hafta
 - Bu hafta vs TEKGERÇEK (şimdiye kadar, kilitli ilk 10'larla): önde 3PM, FT%, TO · geride PTS, REB, AST, STL, BLK, FG% · oynanan maç 29–30 · kalan maç 8–5
 - Gelecek hafta (H4, UC): benim ilk 10 37 maç vs UC 38
-- H4 önerilen ilk 10: Santi Aldama 4, Jaxson Hayes 4, Grayson Allen 3, Lauri Markkanen 4, Obi Toppin 4, Tyler Herro 4, Austin Reaves 3, Norman Powell 3, Kel'el Ware 4, Karl-Anthony Towns 4 · yedek: Bilal Coulibaly 4, Brayden Burries 4
+- H4 önerilen ilk 10: Obi Toppin 4, Jaxson Hayes 4, Kel'el Ware 4, Tyler Herro 4, Lauri Markkanen 4, Karl-Anthony Towns 4, Norman Powell 3, Santi Aldama 4, Austin Reaves 3, Grayson Allen 3 · yedek: Brayden Burries 4, Bilal Coulibaly 4
 - UC'a karşı tahmin (bu lineup'la): rahat önde 3PM, FT% · çekişmeli PTS, REB, FG%, TO · geride STL, BLK · punt: AST (15%)
 - En yakın alternatif: Bilal Coulibaly ↔ Grayson Allen (PTS -7%, REB +8%, STL +5%, BLK +6%, 3PM -9%, FT% -8%, TO +5%)
 
