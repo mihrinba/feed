@@ -7,7 +7,8 @@ def V(rng, ros=None, **k):
     return {"rv": 11, "role": "own", "ros_range": list(rng), "ros": ros or rng[0], "tier": ros or rng[0], **k}
 
 
-UP = [{"dir": "up", "tier": "Top 60", "if": "starts at center"}]
+UP = [{"dir": "up", "tier": "Top 100", "if": "starts at center"}]          # küçük tavan → WATCH
+BIG = [{"dir": "up", "tier": "Top 60", "if": "his minutes rise to 30+"}]       # OD27: Top 60 ve üstü → STASH
 
 
 def test_bubble_only_on_the_edge():
@@ -60,3 +61,75 @@ def test_range_spread_batch():
     assert C.check_range_spread(mixed) == []                                   # 12/14 = %86
     assert C.check_range_spread({f"p{i}": V(("Top 60", "Top 100")) for i in range(5)}) == []   # az görüş
     assert C.AXIS["v11_range_same"] == "logic"
+
+
+def test_stash_for_big_ceiling():
+    """OD27 (Kel'el Ware): şimdi değeri yok ama tavanı Top 60 ve üstü → STASH (WATCH / BUBBLE yerine)."""
+    assert TR.label(V(("150+", "150+"), "150+", scenarios=UP)) == "WATCH"
+    assert TR.label(V(("Top 150", "150+"), "150+", scenarios=BIG)) == "STASH"
+    ware = V(("Top 100", "150+"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "his minutes rise to 28+"}])
+    assert TR.label(ware) == "STASH"
+    assert TR.label(V(("Top 100", "150+"), "Top 150", scenarios=UP[:0])) == "BUBBLE"
+    assert TR.label(V(("150+", "150+"), "150+", role="out", scenarios=BIG)) == "STASH"
+    assert TR.label(V(("Top 60", "Top 100"), "Top 100", scenarios=[{"dir": "up", "tier": "Top 35", "if": "x"}])) == "ROSTER"   # ROS Top 100: değişmez
+    hayes = V(("Top 100", "150+"), "Top 150", tier="Top 100", now_range=["Top 60", "Top 100"], window_end="2026-11-20", scenarios=BIG)
+    assert TR.label(hayes) == "STREAM"                                          # dönem önce gelir
+
+
+def test_label_target():
+    """OD29: etiketin yanındaki hedef = en iyi yukarı senaryonun kademesi."""
+    two = V(("150+", "150+"), "150+", scenarios=UP + [{"dir": "up", "tier": "Top 60", "if": "y"}, {"dir": "down", "tier": "150+", "if": "z"}])
+    assert TR.label_target(two) == "Top 60"
+    assert TR.label_target(V(("Top 150", "150+"), "150+")) is None
+    assert TR.label_target(V(("Top 60", "Top 100"), "Top 60", scenarios=[{"dir": "up", "tier": "Top 60", "if": "x"}])) is None   # bandın içinde
+    assert TR.label_target({}) is None
+
+
+def CX(**k):
+    return {"with_without": [], "history": {"seasons": {"2025-26": {"with_without": [
+        {"mate": "Bam Adebayo", "min": [29.9, 33.9], "usage36": [17.1, 19.0]},
+        {"mate": "Keyonte George", "min": [35.7, 28.0], "usage36": [24.3, 26.5]}]}}}, **k}
+
+
+def codes(v, cx):
+    return [c for _, c, _ in C.check_scenario_logic("Andrew Wiggins", v, cx)]
+
+
+def test_scenario_mate_needs_evidence():
+    """OD26: senaryo koşulu takım arkadaşına bağlıysa veride o yokken kazanç olmalı; yoksa mekanizmayı yaz."""
+    v = V(("Top 150", "150+"), "150+", scenarios=[{"dir": "up", "tier": "Top 100", "if": "if Giannis or Adebayo is out"}])
+    r = C.check_scenario_logic("Andrew Wiggins", v, CX())
+    assert [c for _, c, _ in r if c == "v11_scen_mate"] == ["v11_scen_mate"] and ": Giannis yokken" in r[0][2]
+    v["scenarios"] = [{"dir": "up", "tier": "Top 100", "if": "if Adebayo is out"}]
+    assert "v11_scen_mate" not in codes(v, CX())                                # +4.0 dk: kanıt var
+    v["scenarios"] = [{"dir": "up", "tier": "Top 100", "if": "if his minutes rise to 32+"}]
+    assert "v11_scen_mate" not in codes(v, CX())                                # mekanizma
+    v["scenarios"] = [{"dir": "up", "tier": "Top 20", "if": "if George misses time"}]
+    assert "v11_scen_mate" in codes(v, CX())                                    # Markkanen: George yokken −7.7 dk, +2.2 kullanım
+    assert codes(v, None) == []                                                 # ctx yoksa bakılmaz
+
+
+def test_now_why_mate():
+    """OD26: now_why'da "with X out" ancak veride X yokken kazanç varsa; ölçülmemiş ad uyarı vermez."""
+    v = V(("Top 150", "150+"), "150+", now_why="Starting forward at 33 minutes with George out")
+    assert "v11_why_mate" in codes(v, CX())
+    v["now_why"] = "Starting forward at 33 minutes with Adebayo out"
+    assert "v11_why_mate" not in codes(v, CX())
+    v["now_why"] = "Starting forward with Jackson out on Sunday"
+    assert "v11_why_mate" not in codes(v, CX())                                 # Jackson veride yok: ölçülemez
+
+
+def test_scenario_unlikely_and_small():
+    """OD28: düşük ihtimalli senaryo ve 150+ oyuncuda tek kademelik hedef yazılmaz; tavan Top 60 ve üstüyse yazılır."""
+    mc = V(("150+", "150+"), "150+", scenarios=[{"dir": "up", "tier": "Top 100", "if": "if he starts at 30+ (unlikely)"}])
+    assert codes(mc, {}) == ["v11_scen_unlikely"]
+    mc["scenarios"][0]["tier"] = "Top 60"
+    assert codes(mc, {}) == []
+    wag = V(("150+", "150+"), "150+", scenarios=[{"dir": "up", "tier": "Top 150", "if": "if he starts 25+ min"}])
+    assert codes(wag, {}) == ["v11_scen_small"]
+    wag["scenarios"][0]["tier"] = "Top 100"
+    assert codes(wag, {}) == []                                                 # iki kademe
+    ok = V(("Top 100", "Top 150"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 60", "if": "if his usage climbs"}])
+    assert codes(ok, {}) == []
+    for c in ("v11_scen_mate", "v11_scen_unlikely", "v11_scen_small", "v11_why_mate", "q_last_reason"):
+        assert C.AXIS[c] == "logic"

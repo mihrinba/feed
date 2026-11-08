@@ -9,9 +9,10 @@ F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dai
 geceler sadece görüşü değiştiriyorsa yazılır.
 
 ## v11 — görüş kartı (8 Kas, Serhat; P8 tasarımı: Project `claude/08_GORUS_KARTI_TASARIM.md`) — v10'un üstünde, çakışırsa v11 kazanır
-Sitede görüş artık bir grafik: x = zaman (son 3 hafta | bugün | Nisan), y = kademe; gri çizgi oyuncunun oynadığı sıra, **mor bant
-senin görüşün (olası aralık)**, tarihli değişim bantta basamak, koşullu senaryo bandın dışına giden ok (ucunda koşul ve hedef kademe).
-"Best guess" çizgisi yok; okuyan aralığı ve okları görür. Yorum metni bu grafiğin söylemediğini söyler: **neden**.
+Sitede görüş artık bir grafik: x = zaman (son 3 hafta | bugün | Nisan), y = kademe; gri çizgi oyuncunun oynadığı sıra, **mor kutu
+senin görüşün (ROS kademesi, `ros`)**, tarihli değişim kutuda basamak, koşullu senaryo kutudan çıkan ok (ucunda koşul ve hedef kademe).
+Aralık (`ros_range`) çizilmez (OD25, 8 Kas: yeni kart grafiği tek kutu); okuyan kademeyi ve okları görür. Yorum metni bu grafiğin
+söylemediğini söyler: **neden**.
 
 **1. Kademeler (sadece bunlar):** `Top 10` · `Top 20` · `Top 35` · `Top 60` · `Top 100` · `Top 150` · `150+`.
    Eşit aralıklı (kademe başına ~0.15 maç başı değer; üç sezonda ölçüldü). Eski adlar (Top 25 / 50 / 80 / 120 / 160 / 160+) yok
@@ -19,7 +20,10 @@ senin görüşün (olası aralık)**, tarihli değişim bantta basamak, koşullu
 **2. Görüş kaydı (v11 alanları):**
    - `ros_range`: `["Top 60", "Top 100"]` — sezonun kalanı için **olası aralık** [en iyi, en kötü], oynadığı maçlarda maç başı. En çok 3
      kademe; genişlik oyuncuya göre (aşağıda 9, OD23). Senaryolarının en kötüsü ile en iyisi arası; uç senaryo aralığa girmez, ok olur.
-   - `ros`: aralığın içindeki **en olası** kademe (sitede çizilmez; sıralama ve etiket için).
+     **Sitede çizilmez** (OD25, 8 Kas): kartta tek kutu `ros`'tur. `ros_range` etiket (SELL HIGH / BUY LOW / BUBBLE sınırları, senaryonun
+     "bandın dışında" şartı) ve ölçüm (Take Tracker: sıra aralığın içinde mi, `off_tiers`) içindir; belirsizliği oradan okuruz. Aralığı
+     geniş yazmak etiketleri susturur (SELL HIGH / BUY LOW çıkmaz), dar yazmak her hafta "aralık dışı" ölçer: genişliği 9'a göre seç.
+   - `ros`: aralığın içindeki **en olası** kademe (sitede çizilen kutu; sıralama ve etiket için).
    - `now_range` + `tier` + `window` + `window_end`: **yalnız en az bir hafta (`window_end` ≥ bugün + 7 gün) süren tarihli bir dönem**
      varsa (takım arkadaşının uzun yokluğu / dönüşü, kendi dönüş rampası, sonu belli ilk 5). Bir iki maçlık yokluk, "yarına kadar
      böyle oynar" dönem **değildir** (Serhat 8 Kas): `now_range` yazma, `tier` = `ros`, kısa yokluk yorumda / maç notunda kalır
@@ -29,13 +33,15 @@ senin görüşün (olası aralık)**, tarihli değişim bantta basamak, koşullu
      **Koşul maç başı değeri değiştirebilecek bir şey olmalı:** dakika, rol (ilk 5, takım arkadaşının yokluğu / dönüşü), isabet,
      kullanım. "If he misses games" / "if he sits" koşul değildir: maç kaçırmak maç başı değeri düşürmez (Zion örneği, 8 Kas;
      `v11_scen_own_miss` HATA). Somut senaryo yoksa yazma. Yüzde / ihtimal yazılmaz. Eski `upside` / `upside_p` / `upside_if` /
-     `changes` yazılmaz (`changes`'in yerini senaryolar alır; `v11_old_field` HATA).
+     `changes` yazılmaz (`changes`'in yerini senaryolar alır; `v11_old_field` HATA). Koşul **mekanizmayı** söyler, hangi senaryonun
+     yazılacağı ihtimale bağlıdır: aşağıda 10.
    - `label`: **yazma**, kod hesaplar (`lib/tiers.py` → `label`; kurallar aşağıda 8). Etiketin istediğin gibi çıkmıyorsa aralığı
      düşün: SELL HIGH ancak oyuncu bugün Top 60 içinde ve bandın belirgin üstünde oynuyorsa çıkar.
    - `role`, `return`, `now_why`, `rank_now`, `proj`, `history`: v10'daki gibi. `history`'ye eski `ros_range` / `scenarios` da girer.
 **3. Yorum metni (en çok 600 karakter; maç notu en çok 2 cümle):** önce hüküm, kademe adıyla ("A Top 60 player." / "Outside the Top 150;
    Top 35 if Turner misses time." / "Top 100 until Nurkic returns (~Nov 20), then Top 150."), sonra **neden**. Grafiği kelimeyle tekrar etme
-   (aralığın iki ucunu saymak gerekmez); senaryonun koşulunu ve ne kadar olası olduğunu sözle söyleyebilirsin ("unlikely while he plays 31 minutes").
+   (aralığın iki ucunu saymak gerekmez); senaryonun koşulunu ve ne kadar olası olduğunu sözle söyleyebilirsin ("likely once Turner's
+   minutes settle"). Düşük ihtimalli ("unlikely") senaryo ise ancak tavanı Top 60 ve üstüyse yazılır (10, OD28).
 **4. Geçmiş önce bütün olarak (OD16, Serhat 6 Kas, Ware):** oyuncunun geçen sezonu ve kariyeri **bütün olarak** önce gelir ("ranked 58th last
    season in 77 games"); dar kesit (9 maç, bir yıldızın yokluğu) ancak destek olarak ve maç sayısıyla anılır, tam sezonun önüne geçmez.
 **5. Olağandışı dakika (OD17, Serhat 7 Kas, Burries 38 dk):** maç notunda dakika sezon ortalamasından ±8 sapıyorsa **neden** (fark açıldı,
@@ -46,23 +52,52 @@ senin görüşün (olası aralık)**, tarihli değişim bantta basamak, koşullu
    tersi); bant bugünkü sırayı içine alıyorsa yorum "bu seviye sürmez" diyemez.
 **8. Etiketler (OD21, 8 Kas review; `lib/tiers.label(v, rank_now, gp, rank_l14)`):** site etiketi her derlemede güncel sırayla
    hesaplar (sezon sırası, sezon maç sayısı, son 14 günün sırası; OD22), görüşe kaydedilen `rank_now` ile değil. İlk tutan kazanır:
-   - **STASH**: Out ve aralığın iyi ucu Top 150 içinde. Out + 150+ → yukarı senaryo varsa WATCH, yoksa etiket yok.
+   - **STASH**: Out ve aralığın iyi ucu Top 150 içinde. Out + 150+ → yukarı senaryo varsa WATCH (senaryo Top 60 ve üstüyse STASH),
+     yoksa etiket yok. STASH "sakat" demek değildir: "şimdi değeri yok ama elde tutmaya değer" (aşağıda, OD27).
    - **SELL HIGH**: bugünkü sıra **Top 60 içinde** ve bandın en az bir kademe üstünde, **son 14 gün de** bandın üstünde, 8+ maç.
      Neden: SELL HIGH ancak alıcısı olan oyuncuda anlamlı; #99 Caruso, #63 Reed "yüksek" satılmaz. Son 14 gün şartı tek sıcak haftayı eler.
    - **BUY LOW**: simetrik. ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında, 8+ maç.
      Son 14 günde toparlandıysa (Brunson #95 sezon, #49 son 14 gün) fırsat kapanmıştır.
    - **STREAM**: tarihli dönem (`now_range` + `window_end`) ROS'tan en az bir kademe iyi ve dönemde en az Top 150; ROS Top 150 ya da
      aşağı (ROS Top 100 ve üstü zaten tutulur). Hayes: ROS Top 150, dönem Top 100 → STREAM.
+   - **STASH (tavan, OD27, 8 Kas review; Kel'el Ware)**: ROS Top 150 ya da 150+ ve en iyi yukarı senaryo **Top 60 ve üstü** (genç,
+     rolü açılabilir, tavanı büyük). WATCH ve BUBBLE'ın yerine geçer; STREAM ondan önce gelir. Yazan için: oyuncuyu STASH yapmak
+     istiyorsan senaryonun hedefi Top 60 ve üstü olmalı ve koşulu gerçek (10); küçük tavanlı izleme WATCH'tır.
    - **CORE**: ROS Top 60 ve üstü. **ROSTER**: ROS Top 100.
    - **BUBBLE**: yalnız gerçekten sınırda: ROS Top 150 (#101–150; 14 takımın kadro sınırı ~168) ya da ROS Top 100 ama aralık 150+'ya iniyor.
      Eski kural ("aralık 150'yi kesiyor") 317 görüşün 98'ini BUBBLE yapıyordu, 69'u ROS 150+ idi.
-   - **WATCH**: ROS 150+ ve yukarı senaryo var. ROS 150+ ve senaryo yok → etiket yok (kadroluk değil; sitede nasıl görüneceği OD24).
+   - **WATCH**: ROS 150+ ve yukarı senaryo var (hedef Top 100 ya da Top 150). ROS 150+ ve senaryo yok → etiket yok (kadroluk değil;
+     sitede nasıl görüneceği OD24).
+   - **Hedef (OD29, 8 Kas review: "WATCH çok fazla, hangisi kıymetli belli değil")**: `lib/tiers.label_target(v)` = en iyi yukarı
+     senaryonun kademesi (bandın dışında olanlar; yoksa None). Site etiketin yanında gösterir ("WATCH → Top 100"): WATCH'lar arasında
+     öncelik hedeften okunur. Yazana kural: WATCH / STASH'ta senaryonun hedefi ve koşulu net olsun ("if his minutes rise to 28+" →
+     Top 100); belirsiz koşul ("if things break right") hedefi anlamsız kılar.
 **9. Aralık genişliği oyuncuya göre (OD23, 8 Kas review):** `ros_range` belirsizliği gösterir, hep aynı genişlik bandı anlamsız kılar.
    - **1 kademe**: değişmeyen yıldız ya da rolü sabit oyuncu (son sezonlar aynı kademede, dakika / rol oturmuş): `["Top 20", "Top 20"]`.
    - **2 kademe**: normal oyuncu.
    - **3 kademe**: sakatlıktan dönen, rolü oynayan (ilk 5 / dakika belirsiz, takas, yeni takım) ya da çaylak.
    check_takes toplu kontrol (`v11_range_same`, UYARI): aynı çalışmada yazılan v11 görüşlerin (en az 10) %90+'ı aynı genişlikteyse;
    `tools/check_chunk.py` aynı kontrolü parçanın görüşlerinde yapar. Tek görüşe uyarı yok: genişlik oyuncuya göre değişir, toplamda dağılmalı.
+   Sitede aralık çizilmez (OD25): genişlik okuyana kutu olarak değil, etiketin ve ölçümün davranışı olarak yansır (yukarıda 2).
+**10. Senaryo: gerçek mekanizma, gerçek ihtimal (OD26 / OD28, 8 Kas review).**
+   - **Mekanizma, kişi değil (OD26).** Koşul oyuncunun maç başı değerini neyin değiştireceğini söyler: dakika ("if his minutes rise to
+     32+"), kullanım ("if his usage climbs"), rol ("if he starts"), isabet. Belirli bir takım arkadaşı ancak **gerçekten tek neden**
+     oysa yazılır ve veride kanıtı olmalı: `ctx.with_without` (bu sezon) ya da `ctx.history.seasons.<bu / geçen sezon>.with_without`'ta o
+     yokken en az +4 dk ya da +3 kullanım (36 dk'da). Wiggins "if Giannis or Adebayo out": asıl mesele dakika ve başka yokluklar da
+     dakika getirir → "if his minutes rise to 30+". Markkanen "if George misses time → Top 20": George yokken Markkanen'in dakikası
+     düşmüş, kullanımı +2 → bağlantı yok. (check_takes `v11_scen_mate` UYARI.)
+   - **now_why ve maç notunda sahte neden yok (OD26).** "Starting forward at 33 min with Jackson out" ancak o dakika Jackson'ın yokluğundan
+     geliyorsa (veride o yokken kazanç). Değilse yokluğu neden gibi bağlama: "Starting forward at 33 minutes; Jackson is also out" ya da
+     hiç anma. (`v11_why_mate` UYARI: ad veride ölçülmüş ve yokken kazancı küçükse.)
+   - **Geçen sezon çok yüksekse neyin aşağıda tuttuğu (OD26, Q8'in devamı).** Geçen sezon (40+ maç) aralığın en iyi ucundan 2+ kademe
+     iyiyse (ör. geçen sezon #9, bugün Top 35–60) yorum geçen sezonu anmakla kalmaz, bu sezon onu **neyin** aşağıda tuttuğunu söyler:
+     dakika, kullanım, rol, şut, sakatlık, yaş. Senaryo da o nedeni geri çeviren şey olur ("if his usage returns to 28"), alakasız bir
+     takım arkadaşının yokluğu değil. (`q_last_reason` UYARI.)
+   - **Sadece gerçek ihtimal (OD28).** "If X sits" ancak oturma ihtimali gerçekse: pozisyon savaşı, süresi belirsiz sakatlık, yük
+     yönetimi bilinen yıldız. Düşük ihtimalli senaryo (yazarken "unlikely" diyorsan) görüşe yazılmaz; yorumda da anılmaz. **İstisna:**
+     tavanı çok büyükse (hedef Top 60 ve üstü) yazılır ve etiket STASH olur (8). 150+ oyuncuda tek kademelik hedef (150+ → Top 150,
+     Top 150–150+ → Top 100) ancak ihtimali gerçekse yazılır; Moritz Wagner "if Sharpe sits → Top 150" izlemeye değmez. Gerçekleşirse
+     görüş yeniden yazılır ("if it repeats" diye sürdürülür). (`v11_scen_unlikely`, `v11_scen_small` UYARI.)
 
 ## v10 — önce bunlar (5 Kas, Serhat: BBM 2 / 4 Kas ve Dan 3 / 4 Kas karşılaştırmasından çıkan sistematik hatalar)
 Yorum yazmadan önce iki dosya: **`docs/fantezi_bilgi.md`** (genel fantezi bilgisi: hangi kategori döner, hangisi döner gibi görünüp
@@ -534,7 +569,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
-- v11 (8 Kas, Serhat; görüş kartı P8): kademeler Top 10 / 20 / 35 / 60 / 100 / 150 / 150+; görüş = `ros_range` (+ `ros`), tarihli dönemde `now_range` (en az 7 gün), `scenarios` (en çok 2, hedef bandın dışında, koşul maç başı değeri değiştirir); `upside*` / `changes` yok; `label` koddan; OD16 (önce tam sezon), OD17 (olağandışı dakikanın sebebi ve sonrası), K185 (açık zamir, "--" yok), OD13 (600 karakter). check_takes: v11_* kontrolleri. Herkes v11 ile yeniden yazıldı (8 Kas sabahı, gece maçları dahil). 8 Kas öğleden sonra eklendi (sürüm 11 kaldı): 8. etiket kuralları (OD21, OD22'nin kural kısmı: son 14 gün, 8 maç, SELL HIGH yalnız Top 60), 9. aralık genişliği oyuncuya göre (OD23, check_takes `v11_range_same` toplu).
+- v11 (8 Kas, Serhat; görüş kartı P8): kademeler Top 10 / 20 / 35 / 60 / 100 / 150 / 150+; görüş = `ros_range` (+ `ros`), tarihli dönemde `now_range` (en az 7 gün), `scenarios` (en çok 2, hedef bandın dışında, koşul maç başı değeri değiştirir); `upside*` / `changes` yok; `label` koddan; OD16 (önce tam sezon), OD17 (olağandışı dakikanın sebebi ve sonrası), K185 (açık zamir, "--" yok), OD13 (600 karakter). check_takes: v11_* kontrolleri. Herkes v11 ile yeniden yazıldı (8 Kas sabahı, gece maçları dahil). 8 Kas öğleden sonra eklendi (sürüm 11 kaldı): 8. etiket kuralları (OD21, OD22'nin kural kısmı: son 14 gün, 8 maç, SELL HIGH yalnız Top 60), 9. aralık genişliği oyuncuya göre (OD23, check_takes `v11_range_same` toplu). 8 Kas akşamı (sürüm 11 kaldı): 10. senaryo mekanizma ve ihtimal (OD26 / OD28; `v11_scen_mate`, `v11_why_mate`, `q_last_reason`, `v11_scen_unlikely`, `v11_scen_small`), STASH = tavanı Top 60 ve üstü (OD27), `label_target` (OD29), `ros_range` sitede çizilmez (OD25).
 - v10 eki 4 (6 Kas 20:26, Serhat): kural 13, kısa vade / ROS ayrımı sadece tarihli olayla; sadece şans farkıysa tek kademe. check_takes `v10_split_no_date`.
 - v10 eki 3 (6 Kas akşamı, Serhat: podcast karşılaştırması; sürüm değişmedi, önce 10 oyuncuda denendi): kural 10 (yakında dönen takım arkadaşı), 11 (dönüş hedefi son seviye), 12 (takım bağlamı); ctx'e takım dosyası (`team_ctx`, `team_notes`), ay ay seyir ve son 3 ay (`months`, `late`), 3PA / şut bölgeleri / faul, yaş, kurgu değeri (`punt`), piyasa (`market`); sıra kaynağı tek (box). check_takes: `v10_returning_mate`, `v10_late_trend`.
 - v10 ifade eki 2 (6 Kas, Serhat; sürüm değişmedi): yorumda "now" yok, dönem söylenir ("until X returns (~tarih)", "for the next two weeks"); görüş kaydına `window_end`; mevcut 74 yorum ve 44 görüş mekanik olarak güncellendi.
