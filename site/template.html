@@ -5519,6 +5519,75 @@ html.zoomed body .sheet.pcs .box{touch-action:auto}
    underline in a quiet line colour (mouse: today's orange hover, K103 / K125); a tap lights the name orange for a moment (.tapf) */
 @media (hover:none){ html body #out tr[data-tm] td.t > span:first-child,html body #tpage tr[data-tm] td.t > span:first-child,html body #out [data-pc] [data-full],html body #tpage [data-pc] [data-full],html body #out tr[data-pc] td.n b > span:first-child,html body #tpage tr[data-pc] td.n b > span:first-child,html body #out b[data-pc],html body #tpage b[data-pc],html body #out b[data-tm],html body #tpage b[data-tm],html body #out .mlt[data-tm],html body #tpage .mlt[data-tm],html body #out .tn1m[data-pc] > b,html body #tpage .tn1m[data-pc] > b,html body #out .tnch[data-pc] b,html body #tpage .tnch[data-pc] b,html body #out .hlr[data-pc] > b,html body #tpage .hlr[data-pc] > b,html body #out tr[data-pc] td.ij1 > b,html body #tpage tr[data-pc] td.ij1 > b,html body #out .mvs [data-pc],html body #tpage .mvs [data-pc]{text-decoration:underline !important;text-decoration-thickness:1px !important;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent) !important;text-decoration-skip-ink:auto}
   html body .tapf,html body .tapf *{color:var(--acc) !important;text-decoration-color:var(--acc) !important} }
+/* F70 (Serhat 8 Nov, drawing B): Games → All (every game of the day), Claude's takes in the box score, the folding game list (gl-) */
+.gl-allw{border-bottom:1px solid var(--line)}
+.gl-all{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;cursor:pointer;color:var(--ink);font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
+.gl-all.on{background:var(--sel)}
+.gl-ai{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--ink);font-style:normal}
+.gl-ai svg{width:19px;height:19px} .gl-all.on .gl-ai{background:var(--ink);color:var(--card)}
+.gl-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .gl-at b{font:800 15px Inter,sans-serif}
+.gl-at small{font:600 11.5px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-all .gtag{margin:0;flex:0 0 auto}
+.gm.gl-ao{border-top:6px solid var(--bg)}
+.gm.gl-ao .gh2{background:var(--soft)}
+/* the takes bar: "Claude's takes" · All / Interesting / None · Inline / Below */
+.gl-tk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.gl-tkh{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.gl-seg{display:flex;gap:2px;padding:3px;border-radius:9px;background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.gl-seg button{all:unset;cursor:pointer;min-height:30px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 11px;border-radius:7px;font:800 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gl-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+:root[data-theme="dark"] .gl-seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 18%,var(--card))}
+@media (max-width:699px){ .gl-tkh{flex-basis:100%} .gl-seg button{padding:0 9px} }
+/* the label next to the name, the chips and the note */
+.gl-lb{display:inline-block;flex:0 0 auto;margin-left:6px;padding:2px 5px;border-radius:4px;font:800 8.5px/1.25 Inter,sans-serif;letter-spacing:.06em;white-space:nowrap;vertical-align:2px;font-style:normal;text-transform:uppercase}
+.gl-lb.p8-core{background:#0f5b8f;color:#e0f1ff} .gl-lb.p8-roster{background:#1f6f43;color:#dff8e9} .gl-lb.p8-bubble{background:#5a4a12;color:#ffefc2} .gl-lb.p8-stream{background:#7a5a12;color:#fff1cf}
+.gl-lb.p8-watch{background:#3b3f5a;color:#d7dbef} .gl-lb.p8-stash{background:#3d2f6b;color:#e5dcff} .gl-lb.p8-buylow{background:#0e6b73;color:#d9fbff} .gl-lb.p8-sellhigh{background:#8a3b14;color:#ffe3d3}
+.gl-ch{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:5px;font:800 11px/1.5 Inter,sans-serif;font-style:normal;white-space:nowrap;vertical-align:1px}
+.gl-ch.up{background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--g)} .gl-ch.dn{background:color-mix(in srgb,var(--m) 14%,var(--card));color:var(--m)}
+.gl-ch.bk{box-shadow:inset 0 0 0 1.5px var(--g);color:var(--g)} .gl-ch.rl{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.gl-ntx{font:500 13px/1.5 Inter,sans-serif;color:var(--ink);white-space:normal;text-align:left}
+.gl-tx{white-space:normal}
+#out .gbx tr.gl-nt td{padding:0 14px 10px !important;height:auto !important;border-top:0 !important;text-align:left !important}
+#out .gbx tr.gl-nt td .gl-ntx{font-size:13px}
+#out .gbx tr:has(+ tr.gl-nt) td{border-bottom:0 !important}
+#out .gbx tr.gl-tot td{font-weight:800 !important;background:var(--soft);border-top:1px solid var(--line)}
+#out .gbx tr.gl-tot td.gn b{font:800 13.5px Inter,sans-serif}
+@media (min-width:1080px){ html body #out .gwide .gpane .gbx .gn{width:30% !important} }
+.gl-tb{padding:6px 14px 12px;border-top:1px solid var(--line)}
+.gl-tbh{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0 2px}
+.gl-ti{padding:8px 0;border-top:1px solid var(--line)} .gl-ti:first-of-type{border-top:0}
+.gl-tin{display:flex;align-items:center;gap:6px;margin-bottom:4px} .gl-tin b{font:700 13.5px Inter,sans-serif;color:var(--ink);cursor:pointer} .gl-tin .gl-lb{margin-left:0}
+.gl-tin small{font:600 11.5px Inter,sans-serif;color:var(--muted)} .gl-tin small.me{color:var(--acc)} .gl-tin small.op{color:var(--you)}
+/* wide: All in the right column, each game its own card */
+.gl-pn{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gl-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px}
+.gl-hd .gl-tk{padding:0;border:0;flex:1 1 auto;justify-content:flex-end} .gl-hd .gl-tkh{margin-right:4px}
+.gl-hdt{display:flex;align-items:baseline;gap:8px;white-space:nowrap} .gl-hdt b{font:700 20px Oswald,Inter,sans-serif} .gl-hdt small{font:600 13px Inter,sans-serif;color:var(--muted)}
+.gl-gh{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;width:100%;padding:14px 16px;border-bottom:1px solid var(--line);font-family:Inter,sans-serif;color:var(--ink)}
+.gl-gh b{font:700 22px Oswald,Inter,sans-serif;letter-spacing:.01em} .gl-gh b.lo{color:var(--muted)} .gl-gh>i{font-style:normal;color:var(--muted);font:600 18px Inter,sans-serif}
+.gl-gh .tdot{width:15px;height:15px} .gl-gh>em{font:800 10.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.gl-gh>em.lv{color:var(--live);display:inline-flex;align-items:center;gap:5px}
+.gl-gt{margin-left:auto;display:flex;gap:5px} .gl-gt .gtag{margin:0}
+.gl-gm .gtt{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font:800 13px Inter,sans-serif;letter-spacing:.02em;color:var(--ink)}
+.gm .gtt small,.gl-gm .gtt small{font:600 11.5px Inter,sans-serif;color:var(--muted)}
+.gpane .gl-tk{border-bottom:1px solid var(--line)}
+/* the fold button at the bottom of the list; folded = a ~140 px strip */
+.gl-fb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-top:1px solid var(--line);font:600 14px Inter,sans-serif;color:var(--muted)}
+.gl-fbi{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;font-style:normal;color:var(--muted)} .gl-fbi svg{width:20px;height:20px}
+.gl-fb:hover .gl-fbi{background:var(--sel);color:var(--ink)}
+html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important}
+.gl-fl{display:flex;flex-direction:column;padding:8px 0 0}
+.gl-fl .gl-allf{flex-direction:column;gap:4px;margin:0 8px 6px;width:auto;padding:10px 0;border-radius:12px;background:var(--soft)} .gl-fl .gl-allf b{font:700 13px Inter,sans-serif}
+.gl-fl .gl-allf .gl-ai{background:transparent;width:24px;height:24px;flex-basis:auto} .gl-fl .gl-allf.on{background:var(--sel)} .gl-fl .gl-allf.on .gl-ai{background:transparent;color:var(--ink)}
+.gl-fi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 16px 10px 18px;min-height:64px;justify-content:center;position:relative;font-family:Inter,sans-serif;color:var(--ink)}
+.gl-fi.mine::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--acc)}
+.gl-fi.on{background:var(--sel)}
+.gl-fr{display:flex;justify-content:space-between;gap:8px} .gl-fr b{font:800 14.5px Inter,sans-serif} .gl-fr em{font:800 14.5px Inter,sans-serif;font-style:normal}
+.gl-fr.lo b,.gl-fr.lo em{color:var(--muted);font-weight:600}
+.gl-fi small{font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-fl .gl-fb{justify-content:center;margin-top:auto}
+@media (max-width:699px){ #out .gbx td.gn small.gsm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #out .gbx td.gn small.gsm .gl-lb{margin:0 5px 0 0;vertical-align:0} }   /* phones: the label first on the small line, the rest cut with … (R49) */
+#out .gbx td.gn b .gl-lb{margin-left:2px}
 </style>
 </head>
 <body>
@@ -5604,8 +5673,8 @@ const HELP = {
   <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (‹ Today ›) with the games; <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top.</p>
   ${TAKEH}`,
  games: `<h3>NBA</h3>
-  <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too; Claude's takes on that game's players under it. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: who <b>did not play</b> and why. <b>Box scores</b>: the whole day on one page — the games on top (tap one to jump to it; <b>Blowout</b> = 20+ points), then every game's two box scores: # = season per-game rank, <b>V</b> = that game's value (same scale as Players), Own = fantasy team; the winner outlined green. <b>Standings</b>: the NBA standings.</p>
-  <p><b>Quick catch-up</b>: an injury is listed only when it opens something: a free agent who gets the minutes (→), or your own player out for a week or more. Then the free agents worth a move tonight.</p>`,
+  <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>All</b> at the top of the list opens every game of the day, one under the other. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: the <b>Team</b> totals and who <b>did not play</b> and why. Wide screens: the panel icon at the bottom of the list folds it into a narrow strip. <b>Standings</b>: the NBA standings.</p>
+  <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. <b>All</b> = every note, <b>Interesting</b> = only players whose situation moved (view ▲▼, starter ↔ bench, back from an injury), <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> under the game's tables.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
   <p>Wide screens: the open matchup has an orange edge and ›. The ‹ at the top left of the matchup hides the list and the weeks (both teams side by side); › brings them back. The ‹ Collapse at the bottom of the left menu folds it into icons.</p>
@@ -6468,9 +6537,16 @@ function gWeekStrip(){ const today = D.demoLive ? D.demoLive.date : nbaDay(), NS
     days.push(`<button class="gwd${d === gDay ? ' on' : ''}${d === today ? ' td' : ''}" data-gday="${d}"><small>${WD[x.getUTCDay()]}${d === today ? ' · today' : ''}</small><b>${x.getUTCDate()}</b><em>${k ? k + (k > 1 ? ' games' : ' game') + (d < today ? ' · final' : '') : 'no games'}</em></button>`); }
   const fm = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
   const cal = `<label class="gcal" title="Pick a date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" class="gdate" value="${gDay}"></label>`;
-  return `<div class="wbx gwb gwk"><button class="gwa" data-gwk="-1" aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button><div class="gwl"><b>${wk ? 'Week ' + wk.week : 'Week'}</b><span>${fm(mon)} – ${fm(end)}</span></div><div class="gwds" style="--n:${nD + 1}">${days.join('')}</div><button class="gwa" data-gwk="1" aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button>${DVB()}${cal}</div>`; }
+  return `<div class="wbx gwb gwk"><button class="gwa" data-gwk="-1" aria-label="Previous week">${ARR('M15 6l-6 6 6 6')}</button><div class="gwl"><b>${wk ? 'Week ' + wk.week : 'Week'}</b><span>${fm(mon)} – ${fm(end)}</span></div><div class="gwds" style="--n:${nD + 1}">${days.join('')}</div><button class="gwa" data-gwk="1" aria-label="Next week">${ARR('M9 6l6 6-6 6')}</button>${cal}</div>`; }
 // F64: wide screens — the Box scores view is a switch on the day strip (the left menu keeps Games / Standings; every other screen stays as it was)
 const DVB = () => `<button class="gdvb" data-nbv="${nbV === 'd' ? 'g' : 'd'}" aria-pressed="${nbV === 'd'}" title="Every game of the day on one page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></svg><span>Box scores</span></button>`;
+// F70: All (every game of the day), the takes filter / place and the folding game list — remembered in the browser
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gall],[data-gltk],[data-glpl],[data-glf]'); if (!b || tab !== 'games') return; e.stopPropagation();
+  if (b.dataset.gltk) { glTkF = b.dataset.gltk; st.set('gltk', glTkF); }
+  else if (b.dataset.glpl) { glTkP = b.dataset.glpl; st.set('glpl', glTkP); }
+  else if (b.hasAttribute('data-glf')) { glFold = !glFold; st.set('glf', glFold ? '1' : '0'); }
+  else { gOpen = gOpen === 'all' && !WIDE.matches ? '-' : 'all'; gTm = ''; }
+  paint(); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gwk]'); if (!b) return; e.stopPropagation(); SOON(b, () => { gSet(addDay(gDay, 7 * +b.dataset.gwk)); gOpen = ''; gTm = ''; render(); }); }, true);
 function gStrip(){ gSync(); if (WIDE.matches) return gWeekStrip();
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync(); const NS = D.nsched || {}, n = matchMedia('(min-width:1080px)').matches ? 1 : 2;   // Serhat 2 Nov: fewer days (wide 3, phones 5), ‹ › one day at a time, a calendar for any date
@@ -6490,13 +6566,15 @@ function gDayBar(){
   const bar = `<div class="gday"><button class="cst" data-gd="-1" aria-label="Previous day">${CHV('15 6l-6 6 6 6')}</button><span><b>${lab}</b>${lab !== fmtD(gDay) ? `<small>${fmtD(gDay)}</small>` : ''}</span><button class="cst" data-gd="1" aria-label="Next day">${CHV('9 6l6 6-6 6')}</button></div>`;
   return bar; }
 /* F11 (A): the NBA tab — Games | Standings; standings from our box scores (East / West, play-in lines) */
-let nbV = (() => { try { return st.get('nbv') || 'g'; } catch (e) { return 'g'; } })(), nbOpen = '';
+// F70: Claude's takes filter (all / int / none) and place (in / below), the folded game list (wide)
+let glTkF = st.get('gltk') || 'all', glTkP = st.get('glpl') || 'in', glFold = st.get('glf') === '1';
+let nbV = (() => { try { const v = st.get('nbv') || 'g'; return v === 'd' ? 'g' : v; } catch (e) { return 'g'; } })()   // F70: Box scores (d) is gone → Games, nbOpen = '';
 // F36 (Serhat chose A, 2 Nov): phones / iPad — Games | Standings are the header card's own tabs; under Games the day strip, under Standings
 // East / West (jump to the table); the card never disappears, the page doesn't jump
-const nbHead = () => WIDE.matches ? (nbV === 's' ? '' : gStrip()) : `<div class="wbx nbhd"><div class="nbtabs">${[['g', 'Games'], ['d', 'Box scores'], ['s', 'Standings']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${nbV === v}">${t}</button>`).join('')}</div>${nbV === 's' ? `<div class="nbjump"><button data-nbj="nbE">East</button><button data-nbj="nbW">West</button></div>` : gStrip()}</div>`;
+const nbHead = () => WIDE.matches ? (nbV === 's' ? '' : gStrip()) : `<div class="wbx nbhd"><div class="nbtabs">${[['g', 'Games'], ['s', 'Standings']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${nbV === v}">${t}</button>`).join('')}</div>${nbV === 's' ? `<div class="nbjump"><button data-nbj="nbE">East</button><button data-nbj="nbW">West</button></div>` : gStrip()}</div>`;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nbj]'); if (!b) return; const t = document.getElementById(b.dataset.nbj); if (!t) return;
   const y = t.getBoundingClientRect().top + scrollY - (($('#nav') || {}).offsetHeight || 0) - 8; scrollTo({top: Math.max(0, y), behavior: 'smooth'}); });
-const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV === 'g'}">Games</button><button data-nbv="d" aria-pressed="${nbV === 'd'}">Box scores</button><button data-nbv="s" aria-pressed="${nbV === 's'}">Standings</button></div>`;   // F64: Box scores = the whole day on one page
+const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV === 'g'}">Games</button><button data-nbv="s" aria-pressed="${nbV === 's'}">Standings</button></div>`;   // F64: Box scores = the whole day on one page
 function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(min-width:700px)').matches, LX = Object.values(S).flat().some(x => x && x.w + x.l > 10);   // Serhat 3 Nov: L10 only once some team has played more than 10 (before that it repeats W-L)
   Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) (own[t] = own[t] || []).push([p.name, tm]); }));
   const pc = x => { const n = x.w + x.l; return !n ? '–' : (x.w / n).toFixed(3).replace(/^0/, ''); };
@@ -6568,9 +6646,11 @@ function dnpLine(T, tm, me, opp){ const xs = ((T && T.dnp) || {})[tm] || []; if 
   const rk = n => { const o = ownOf(n); return o === me ? 0 : o === opp ? 1 : o ? 2 : 3; };
   const out = L.filter(x => x[1] === 'o').sort((a, b) => rk(a[0]) - rk(b[0])), cd = L.filter(x => x[1] === 'c').sort((a, b) => rk(a[0]) - rk(b[0]));
   return `<div class="gdnp"><span class="gdh">Did not play</span>${out.map(([n, , w]) => `<span class="gdi">${who(n)}<em>${esc(w)}</em></span>`).join('')}${cd.length ? `<span class="gdi gdc">${cd.map(([n]) => who(n)).join('<i>,</i> ')}<em>coach's decision</em></span>` : ''}</div>`; }
+// K210 (Serhat 8 Nov): Quick catch-up is shelved — the code stays, the section is not shown
+const QC_ON = false;
 function gamesView(me){
   if (nbV === 's') return nbaStand(me);
-  if (nbV === 'd') return dayView(me);
+  // F70 (8 Nov): no Box scores view any more (dayView stays, unused); the whole day is Games → All
   const today = D.demoLive ? D.demoLive.date : nbaDay(); gSync();
   const bar = '';                                  // the day box sits in the top bar, where the week box is on the other tabs
   let T = gDay === today && LV.today && LV.today.date === gDay ? LV.today : GD[gDay];
@@ -6622,7 +6702,7 @@ function gamesView(me){
   const injT = (n, k) => { const x = (T.inj || {})[k || nm(n)] || (D.inj || {})[n]; return x ? `<i class="itag">${esc(x)}</i>` : ''; };   // ESPN's game-day injury report, else the pipeline's status
   const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5};
   const SP = D.spos || {}, sPos = (k, l) => ((SP.by || {})[gDay] || {})[k] || (SP.last || {})[k] || (SP.depth || {})[k] || l.pos || 'ST';   // NBA.com's position that day if we have it, else ESPN's depth chart (PG/SG/SF/PF/C), else ESPN's G/F/C
-  const tbox = (g, tm) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
+  const tbox = (g, tm, seen) => { const ps = Object.entries(T.players).filter(([, l]) => l.team === tm).map(([k, l]) => { const n = byN[k] || l.name || k, o = own[n];
       return {n, k, o, l, st: start[n]}; })
       .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[sPos(a.k, a.l)] ?? 9) - (PR[sPos(b.k, b.l)] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));   // starters by position (PG → C), then the bench by minutes
     if (!ps.length && g.state === 'pre') {   // before tip-off: who plays in this game for you, your opponent and the rest of the league
@@ -6636,12 +6716,12 @@ function gamesView(me){
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
     const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
-    return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn"></th><th class="go">Team</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
-      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };
-  const box = (g, d) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
+    return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn"></th><th class="go">Own</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l}, i) =>
+      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${LBS ? '' : tkLab(n)}</b><small class="gsm">${LBS ? tkLab(n) : ''}${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}${glTot(ps)}</tbody></table>${dnpLine(T, tm, me, opp)}`; };
+  const box = (g, d, seen) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
-    return tbox(g, gTm); };
+    return tbox(g, gTm, seen); };
   const lbox = (g, d) => !d.ps.length ? '' : `<table class="gbx"><thead><tr><th class="gn"></th><th class="go">Team</th>${HD}</tr></thead><tbody>${d.ps.map(({n, o, l, st}) =>
     `<tr class="${o.team === me ? 'me' : ''}${o.team === opp ? ' opw' : ''}${st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gn"><b>${NMS(n)}${injT(n)}</b><small>${esc(o.nba)}${st === false ? ' · bench' : ''}</small></td><td class="go"><span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}</span></td>${l
       ? cells(l) : `<td colspan="10" class="gd">${g.state === 'pre' ? '' : 'did not play'}</td>`}</tr>`).join('')}</tbody></table>`;
@@ -6658,13 +6738,65 @@ function gamesView(me){
   const VMK = x => { const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
     return !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(x.pv)} → ${esc(x.vt)}</i>` : `<i class="fmk eq">= ${esc(x.vt)}</i>`; };
   const nt = ({n, x}) => `<div class="gnt gnt1"><div class="gnn"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${own[n] ? `<small class="${own[n].team === me ? 'me' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}${VMK(x)}</div><p>${esc(x.text)}</p></div>`;
-  const both = (g, d) => { const a = tbox(g, d.aw), h = tbox(g, d.hm), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b></div>`;
-    return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + gNotes(g, d); };
+  const both = (g, d) => { const seen = new Set(), a = tbox(g, d.aw, seen), h = tbox(g, d.hm, seen), th = t => `<div class="gtt">${tdot(t)}<b>${esc(NBAN[t] || t)}</b>${REC[t] ? `<small>${REC[t]}</small>` : ''}</div>`;
+    return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + tkBlock(g, g.teams, seen); };
+  // ---- F70 (Serhat 8 Nov, drawing B): Claude's takes inside the box score + "All" (every game of the day, one under the other).
+  // Each player: his label (CORE / WATCH …) next to the name; under the row (Inline) or under the game's tables (Below) the chips of what moved
+  // tonight (view ▲▼ from the note / the view written that night, starter ↔ bench, back from an injury) and Claude's note on the game.
+  // Filter: All (every note) · Interesting (only players whose situation moved) · None (no labels, no notes). Both remembered in the browser.
+  const TKF = glTkF, TKP = glTkP, GTD = ((D.gturn || {}).days || {})[gDay] || {}, GTN = (D.gturn || {}).now || {};
+  const turnOf = (k, l) => { if (GTD[k]) return GTD[k]; const x = GTN[k]; if (!x || !l || x[0] >= gDay) return [];   // a night not in our box scores yet (tonight): same rule on ESPN's live line
+    const out = [], s1 = !!l.st; if (x[2] && [...x[2]].every(c => (c === 'S') !== s1)) out.push(s1 ? 'st' : 'bn');
+    if (x[1] === l.team) { const m = Object.entries(D.nsched || {}).filter(([d, ts]) => d > x[0] && d < gDay && (ts || []).some(z => String(z).includes(l.team))).length; if (m >= 2) out.push(['back', m]); }
+    return out; };
+  const TNr = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : /^out$/i.test(t || '') ? 999 : 500; };
+  const P8R = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`, P8X = r => { if (!r || r.length !== 2) return null; const a = P8T.indexOf(r[0]), b = P8T.indexOf(r[1]); return a < 0 || b < 0 ? null : [Math.min(a, b), Math.max(a, b)]; };
+  // a take's view "then" and the one before can be on the old scale (Top 25 / 50 / 80 / 120 / 160): both go to the P8 tiers first, so "Top 160 → 150" is no move
+  const P8N = t => { if (!t) return ''; if (/^(160\+|below 150|150\+)$/i.test(t)) return '150+'; if (/^out$/i.test(t)) return 'Out'; const m = /Top (\d+)/.exec(t); if (!m) return t;
+    const r = +m[1], E = [10, 20, 35, 60, 100, 150]; let bi = 0; E.forEach((e, i) => { if (Math.abs(e - r) <= Math.abs(E[bi] - r)) bi = i; }); return P8T[bi]; };
+  const vwChip = (n, x) => { const pv = P8N(x && x.pv), vt = P8N(x && x.vt); if (pv && vt && pv !== vt) { const up = TNr(vt) < TNr(pv); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Claude's view moved: ${esc(x.pv)} → ${esc(x.vt)}">${up ? '▲' : '▼'} ${esc(pv)} → ${esc(vt.replace(/^Top /, ''))}</i>`; }
+    const t = (D.tags || {})[n]; if (!t || !t.prev || (t.prev.rv || 0) < 11 || !t.at) return ''; const d = t.at.slice(0, 10); if (d < gDay || d > addDay(gDay, 1)) return '';   // the view written that night
+    const a = P8X(t.prev.range), b = P8X(t.ros_range) || (P8T.indexOf(t.ros) >= 0 ? [P8T.indexOf(t.ros), P8T.indexOf(t.ros)] : null); if (!a || !b || a[0] + a[1] === b[0] + b[1]) return '';
+    const up = b[0] + b[1] < a[0] + a[1]; return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Claude's view moved">${up ? '▲' : '▼'} ${esc(P8R(a))} → ${esc(P8R(b).replace(/^Top /, ''))}</i>`; };
+  const dayNotes = n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || '')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));   // K17: only what this night triggered
+  const tkOf = (n, k, l) => { const x = dayNotes(n)[0], tu = l ? turnOf(k || nm(n), l) : [];
+    const ch = [vwChip(n, x), ...tu.map(u => u === 'st' ? '<i class="gl-ch rl">Bench → starter</i>' : u === 'bn' ? '<i class="gl-ch rl">Starter → bench</i>' : `<i class="gl-ch bk" title="Missed ${u[1]} games">Back</i>`)].filter(Boolean).join('');
+    return {ch, tx: x ? x.text : '', int: !!ch}; };
+  const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'int' && tk.int;
+  const tkLab = n => { if (TKF === 'none') return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? `<span class="gl-lb p8-${t.label.toLowerCase().replace(' ', '')}">${esc(t.label)}</span>` : ''; };
+  const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
+  const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
+  const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
+    return `<tr class="gl-nt"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}"><div class="gl-ntx">${tkTx(tk)}</div></td></tr>`; };
+  const glTot = ps => { if (!ps.length) return ''; const t = {...zero()}; ps.forEach(({l}) => KEYS.forEach(c => t[c] += l[c] || 0));
+    const w3 = WIDE.matches, pc_ = (m, a) => !a ? '–' : m === a ? (w3 ? '1.00' : '1.0') : pct(m, a, w3 ? 3 : 2);   // the team line: percentages (.458), made / attempted would not fit
+    return `<tr class="gl-tot"><td class="gp"></td><td class="gn"><b>Team</b></td><td class="go"></td><td class="mn"></td><td>${pc_(t.fgm, t.fga)}</td><td>${pc_(t.ftm, t.fta)}</td><td>${t.tpm}</td><td>${t.pts}</td><td>${t.reb}</td><td>${t.ast}</td><td>${t.stl}</td><td>${t.blk}</td><td>${t.tov}</td></tr>`; };
+  // Below (and, Inline, whoever has no row: not played yet, did not play): one block under the game's tables
+  const tkBlock = (g, teams, seen) => { if (TKF === 'none') return '';
+    const ns = new Map(); Object.entries(T.players || {}).filter(([, l]) => teams.includes(l.team)).forEach(([k, l]) => ns.set(byN[k] || l.name || k, [k, l]));
+    Object.entries(own).forEach(([n, o]) => { if (teams.includes(o.nba) && !ns.has(n)) ns.set(n, [nm(n), null]); });
+    const W2 = n => own[n] ? (own[n].team === me ? 0 : own[n].team === opp ? 1 : 2) : 3;
+    const xs = [...ns].filter(([n]) => !(seen && seen.has(n))).map(([n, [k, l]]) => ({n, tk: tkOf(n, k, l)})).filter(x => tkOn(x.tk))
+      .sort((a, b) => b.tk.int - a.tk.int || W2(a.n) - W2(b.n) || a.n.localeCompare(b.n));
+    if (!xs.length) return '';
+    return `<div class="gl-tb"><div class="gl-tbh">Claude's takes</div>${xs.map(({n, tk}) => `<div class="gl-ti"><div class="gl-tin"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${tkLab(n)}${own[n] ? `<small class="${own[n].team === me ? 'me' : own[n].team === opp ? 'op' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}</div><div class="gl-ntx">${tkTx(tk)}</div></div>`).join('')}</div>`; };
+  const tkBar = () => `<div class="gl-tk"><span class="gl-tkh">Claude's takes</span><div class="gl-seg">${[['all', 'All'], ['int', 'Interesting'], ['none', 'None']].map(([v, t]) => `<button data-gltk="${v}" aria-pressed="${TKF === v}">${t}</button>`).join('')}</div><div class="gl-seg gl-pl">${[['in', 'Inline'], ['below', 'Below']].map(([v, t]) => `<button data-glpl="${v}" aria-pressed="${TKP === v}">${t}</button>`).join('')}</div></div>`;
+  // the "All" item on top of the list: the day in one line (finals / live / to come · games with your players), YOU n
+  const GRD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+  const PNL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></svg>';
+  const dayLine = sh => { const c = s_ => gs.filter(g => g.state === s_).length, a = [];
+    if (c('in')) a.push(`${c('in')} live`); if (c('post')) a.push(c('post') === gs.length && !sh ? 'all final' : `${c('post')} final`); if (c('pre')) a.push(`${c('pre')} to come`); return a.join(' · '); };
+  const allRow = () => { const I = gs.map(info), nM = I.reduce((a, d) => a + d.ps.filter(x => x.o.team === me).length, 0), gM = I.filter(d => d.ps.some(x => x.o.team === me)).length;
+    return `<button class="gl-all${gOpen === 'all' ? ' on' : ''}" data-gall><i class="gl-ai">${GRD}</i><span class="gl-at"><b>All games</b><small>${dayLine(1)}${gM ? ` · ${gM} with your players` : ''}</small></span>${nM ? `<span class="gtag me">You ${nM}</span>` : ''}</button>`; };
+  const glGame = (g, d) => { const pre = g.state === 'pre', sa = (g.score || {})[d.aw], sh = (g.score || {})[d.hm], nM = d.ps.filter(x => x.o.team === me).length, nO = d.ps.filter(x => x.o.team === opp).length;
+    const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : g.detail || 'Final')}</em>`;
+    const hd = `<button class="gl-gh" data-g="${esc(g.id)}">${tdot(d.aw)}<b class="${!pre && sa < sh ? 'lo' : ''}">${d.aw}${pre ? '' : ' ' + sa}</b><i>${pre ? '@' : '–'}</i><b class="${!pre && sh < sa ? 'lo' : ''}">${pre ? '' : sh + ' '}${d.hm}</b>${tdot(d.hm)}${stt}<span class="gl-gt">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></button>`;
+    return `<div class="card gpane gl-gm">${hd}${both(g, d)}</div>`; };
   // K135 (Serhat 5 Kas): "Quick catch-up" (folds) — only what can move a fantasy decision tonight:
   // (1) injuries: tonight's headlines that sound serious (left the game, won't return, sprain, MRI…) for players who matter (rostered or 20+ min);
   // (2) free agents worth a move in a 14-team league: Claude sees him Top 120 now or rest of season, a mid / high-odds upside, or a short-term role lasting a week+
   //     (his window: "until X returns"), or rotation teammates are out and his minutes jumped — best first; a "160+, stays there" view never shows.
-  const HL = (() => { const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
+  const HL = !QC_ON ? '' : (() => { const avgMin = n => { const xs = ((D.glog || {})[n] || []).filter(r => r[0] < gDay && (r[2] || 0) > 0); return xs.length >= 3 ? xs.reduce((a, r) => a + r[2], 0) / xs.length : null; };
     const nbaOf = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || (((T.players || {})[nm(n)]) || {}).team || '';
     const lineOf = n => (T.players || {})[nm(n)];
     const lo = Date.parse(gDay + 'T12:00:00Z') - 6 * 36e5, hi = lo + 36 * 36e5;   // the NBA night: noon-ish that day to the next afternoon
@@ -6731,10 +6863,20 @@ function gamesView(me){
     if (!sec.length) sec.push(['Tonight', '<div class="hle">No injury opens a spot and the games haven\'t started.</div>']);
     const op = st.get('qc') ? st.get('qc') === '1' : WIDE.matches;   // K155: closed by default below 1080 px (the games come first)
     return `<details class="card ghl"${op ? ' open' : ''} data-qc><summary class="ghlh"><b>Quick catch-up</b><span>${gDay === today ? 'tonight' : new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'})} ${inj.length ? ` · ${inj.length} injur${inj.length === 1 ? 'y' : 'ies'}` : ''}${played ? ` · ${cand.length} free agent${cand.length === 1 ? '' : 's'}` : ''}</span></summary><div class="ghls">${sec.map(([h, b]) => `<div class="ghlsec"><div class="ghlk">${h}</div>${b}</div>`).join('')}</div></details>`; })();
-  if (!wide) return `${bar}${HL}<div class="card gms">${gs.map(g => { const d = info(g), on = gOpen === g.id, bx = on ? both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}">${head2(g, d, on)}${bx}</div>`; }).join('')}</div>`;
-  const sel = gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = info(sel); if (gOpen !== sel.id) { gOpen = sel.id; gTm = ''; } const sbx = box(sel, ds);
-  return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide"><div class="card gms">${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}</div>
-    <div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${sbx}${gNotes(sel, ds)}</div></div>`;
+  const ALL = gOpen === 'all';
+  if (!wide) return `${bar}${HL}<div class="card gms"><div class="gl-allw">${allRow()}</div>${ALL ? tkBar() : ''}${gs.map(g => { const d = info(g), on = ALL || gOpen === g.id, bx = on ? (ALL ? '' : tkBar()) + both(g, d) : ''; return `<div class="gm g2m${on ? ' on' : ''}${ALL ? ' gl-ao' : ''}">${head2(g, d, on && !ALL)}${bx}</div>`; }).join('')}</div>`;   // F70 phones: the list stays; All = every game open, one under the other
+  // F70 wide: the list folds into a ~140 px strip (short names, "DEN 114 · IND 102" on two lines), remembered; All = every game in the right column
+  const FD = glFold, fb = `<button class="gl-fb" data-glf aria-label="${FD ? 'Show the game list' : 'Hide the game list'}" title="${FD ? 'Show the game list' : 'Hide the game list'}"><i class="gl-fbi">${PNL}</i>${FD ? '' : '<span>Hide list</span>'}</button>`;
+  const sel = ALL ? null : gs.find(g => g.id === gOpen) || gs.find(g => g.state === 'in') || gs[0], ds = sel && info(sel); if (sel && gOpen !== sel.id) { gOpen = sel.id; gTm = ''; }
+  const fItem = g => { const d = info(g), pre = g.state === 'pre', sa = (g.score || {})[d.aw], sh = (g.score || {})[d.hm], mine = d.ps.some(x => x.o.team === me);
+    const r = (t, sc, lo) => `<span class="gl-fr${lo ? ' lo' : ''}"><b>${t}</b><em>${pre ? '' : sc}</em></span>`;
+    return `<button class="gl-fi${mine ? ' mine' : ''}${g === sel ? ' on' : ''}" data-g="${esc(g.id)}">${r(d.aw, sa, !pre && sa < sh)}${r(d.hm, sh, !pre && sh < sa)}${pre ? `<small>${esc(g.detail || '')}</small>` : ''}</button>`; };
+  const list = FD ? `<div class="card gms gl-fl"><button class="gl-all gl-allf${ALL ? ' on' : ''}" data-gall><i class="gl-ai">${GRD}</i><b>All</b></button>${gs.map(fItem).join('')}${fb}</div>`
+    : `<div class="card gms"><div class="gl-allw">${allRow()}</div>${gs.map(g => `<div class="gm g2m${g === sel ? ' on' : ''}">${head2(g, info(g), g === sel)}</div>`).join('')}${fb}</div>`;
+  const fmD = new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
+  const right = ALL ? `<div class="gl-pn"><div class="card gl-hd"><span class="gl-hdt"><b>${fmD}</b><small>${gs.length} game${gs.length === 1 ? '' : 's'} · ${dayLine()}</small></span>${tkBar()}</div>${gs.map(g => glGame(g, info(g))).join('')}</div>`
+    : (() => { const seen = new Set(), bx2 = box(sel, ds, seen); return `<div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${tkBar()}${bx2}${tkBlock(sel, [gTm], seen)}</div>`; })();
+  return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide${FD ? ' gl-fd' : ''}">${list}${right}</div>`;
 }
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
 const HSU = n => { const id = (D.espnId || {})[n]; return id ? `https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${id}.png&w=240&h=175&scale=crop&cquality=60` : ''; };   // ESPN headshot, hotlinked
@@ -8408,9 +8550,9 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   // matchup tables: zeros and dashes go quiet so the real numbers stand out (less spreadsheet)
   document.querySelectorAll('#out .ptb tbody td:not(.n), #out .wt tbody td:not(.ps):not(.pn), #out .gbx tbody td:not(.gn):not(.gp):not(.go):not(.mn)').forEach(td => { if (/^(0|–|-|\.00|0\.0)$/.test(td.textContent.trim())) td.classList.add('z'); });
   document.querySelectorAll('[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation();
-    if (!WIDE.matches && tab === 'games' && el.closest('.gm.on') && !e.target.closest('td.gn') && !el.closest('.gprel')) return gClose();   // pre-game player names open the card too
+    if (!WIDE.matches && tab === 'games' && gOpen !== 'all' && el.closest('.gm.on') && !e.target.closest('td.gn') && !el.closest('.gprel') && !el.closest('.gl-tb')) return gClose();   // pre-game player names open the card too
     openCard(el.dataset.pc, el); });
-  if (!WIDE.matches && tab === 'games') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { if (e.target.closest('[data-pc]')) return; e.stopPropagation(); gClose(); });
+  if (!WIDE.matches && tab === 'games' && gOpen !== 'all') document.querySelectorAll('.gm.on .gbx, .gm.on .gmempty').forEach(t => t.onclick = e => { if (e.target.closest('[data-pc]')) return; e.stopPropagation(); gClose(); });
   document.querySelectorAll('[data-gt]').forEach(el => el.onclick = e => { e.stopPropagation(); const [g, t] = el.dataset.gt.split('|');
     if (!WIDE.matches && gOpen === g) return gClose();   // phones: both teams are open, a tap on the open game closes it   // phones / iPad: tapping the selected team again closes the game (S9)
     if (gOpen !== g) { gOpen = g; gTm = t; } else gTm = t; paint(); });
