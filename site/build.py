@@ -314,13 +314,14 @@ def day_files(out):
     sched = json.load(open(sp)) if os.path.exists(sp) else {}
     idx = []
     for day, rows in sorted(by.items()):
-        games, players = {}, {}
+        games, players, dnp = {}, {}, {}
         for r in rows:
             g = games.setdefault(r["gid"], {"id": r["gid"], "state": "post", "detail": "Final", "start": "", "teams": [], "home": "", "score": {}})
             for t in (r["team"], r.get("opp", "")):
                 if t and t not in g["teams"]:
                     g["teams"].append(t)
             if not r.get("played"):
+                dnp.setdefault(r["team"], []).append([r["name"], r.get("dnp") or "DNP"])     # K188: Games → "Did not play" under each team
                 continue
             g["score"][r["team"]] = g["score"].get(r["team"], 0) + int(r["pts"])
             players[_jsn(r["name"])] = {"name": r["name"], "st": bool(r.get("starter")), "team": r["team"], "ej": bool(r.get("ejected")),
@@ -330,7 +331,7 @@ def day_files(out):
             e = ha.get(g["id"])
             g["teams"] = [e["away"], e["home"]] if e else g["teams"][:2]     # away first, like ESPN
             g["home"] = e["home"] if e else ""
-        json.dump({"date": day, "games": list(games.values()), "players": players, "inj": {}}, open(os.path.join(d, f"{day}.json"), "w"), ensure_ascii=False)
+        json.dump({"date": day, "games": list(games.values()), "players": players, "inj": {}, "dnp": dnp}, open(os.path.join(d, f"{day}.json"), "w"), ensure_ascii=False)
         want = {e["id"] for e in sched.get(day.replace("-", ""), [])}
         if want and want <= set(games):                       # only a complete day (every scheduled game saved) is served from the site
             idx.append(day)
@@ -856,7 +857,7 @@ def demo_live():
                       "teams": teams, "score": {t: int(sum(r["pts"] for r in g if r["team"] == t)) for t in teams}}
         for r in g:
             k = 0.7 if st == "in" else 0 if st == "pre" else 1
-            players[r["name"]] = {"team": r["team"], "gid": gid, "st": bool(r.get("starter")), "played": r["played"] and st != "pre",
+            players[r["name"]] = {"team": r["team"], "gid": gid, "st": bool(r.get("starter")), "played": r["played"] and st != "pre", "dnp": "" if r["played"] else r.get("dnp", ""),
                                   "line": {c: round(r[c] * k) for c in ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov")}}
     return {"date": last, "games": list(games.values()), "players": players}
 

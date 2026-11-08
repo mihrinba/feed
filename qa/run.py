@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "games_day"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "games_day": "games"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -267,6 +267,16 @@ PROBE = r"""
 """
 
 
+# R57: simulate a live refresh with window.__live (every number different before) → which kinds of numbers did not flash
+LIVEFLASH = r"""
+() => { const L = window.__live; if (!L || !L.snap) return null;   // older builds: nothing to check
+  const s = L.snap(), prev = new Map(); s.forEach((v, k) => prev.set(k, /^\d+\s*[–-]\s*\d+$/.test(v) ? '0–0' : '-1')); L.flash(prev);
+  const on = [...document.querySelectorAll('#out .lvup, #out .lvdn, #out .lvnu')].filter(e => e.getBoundingClientRect().width > 0);
+  const pc = on.some(e => e.closest('tr[data-pc]')), tot = on.some(e => e.closest('tr.tot, tfoot')), ls = on.some(e => e.matches('.mwi .sc, .ms[data-mm]'));
+  return [pc ? '' : 'oyuncu hücresi', tot ? '' : 'toplam satırı', ls ? '' : 'maç listesi skoru'].filter(Boolean); }
+"""
+
+
 def build(src_root, dest):
     """src_root'taki site/build.py'yi sahte canlı veriyle çalıştırır, çıktıyı dest'e kopyalar."""
     env = dict(os.environ, DEMO_LIVE="1")
@@ -296,6 +306,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
+    if view == "games_day": p.evaluate("() => localStorage.setItem('nbv', 'd')")   # F64: NBA → Box scores (the whole day on one page)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
@@ -387,6 +398,12 @@ def shoot(url, tag, devices, views, themes):
                         if again != m["cards"] and v == "haram": m["bad"].append(["R7", f"kart boyları {m['cards']} → {again}"])
                         open_view(p, url, v, phone)
                     p.screenshot(path=os.path.join(OUT, tag, key + ".png"), timeout=20000)
+                    if v in ("mu", "mu_today"):   # R57 (K191): a live change lights a player cell, the total row and the list score on every device (after the shot: no effect on R0)
+                        try:
+                            miss = p.evaluate(LIVEFLASH)
+                            if miss is not None and miss: m["bad"].append(["R57", "canlı değişim işareti yok: " + ", ".join(miss)])
+                        except Exception as e:
+                            m["bad"].append(["R57", f"denenemedi: {str(e).splitlines()[0][:80]}"])
                     m["errs"] = errs[:]; errs.clear(); res[key] = m
                 ctx.close()
         br.close()
