@@ -6557,7 +6557,7 @@ const TAGB9 = (t, full) => { const out = t.role === 'out', now = out ? 'OUT' : V
 // orange underline = the dated short-term range) and ▲ / ▼ when the view moved in the last week
 const P8RG = (t, k) => { const r = t[k]; if (!r || r.length !== 2) return null; const a = P8T.indexOf(r[0]), b = P8T.indexOf(r[1]); return a < 0 || b < 0 ? null : [Math.min(a, b), Math.max(a, b)]; };
 const TAGB11 = (t, full) => { const ros = P8RG(t, 'ros_range') || (P8T.indexOf(t.ros) >= 0 ? [P8T.indexOf(t.ros), P8T.indexOf(t.ros)] : null), now = t.window_end ? P8RG(t, 'now_range') : null;
-  const pr = t.prev ? P8RG({r: t.prev.range}, 'r') : null;
+  const pr = t.prev && (t.prev.rv || 0) >= 11 ? P8RG({r: t.prev.range}, 'r') : null;   // a view from the old scale is not a move
   const mv = pr && ros ? ((ros[0] + ros[1]) < (pr[0] + pr[1]) ? '<span class="p8mv up">▲</span>' : (ros[0] + ros[1]) > (pr[0] + pr[1]) ? '<span class="p8mv dn">▼</span>' : '') : '';
   const box = P8T.map((x, i) => `<span class="${ros && i >= ros[0] && i <= ros[1] ? 'on' : ''}${now && i >= now[0] && i <= now[1] ? ' nw' : ''}"></span>`).join('');
   const rs = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`;

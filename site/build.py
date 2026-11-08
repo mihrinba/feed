@@ -815,7 +815,7 @@ def view_extra(v, gp=0):
         if age <= 7 and rr:
             o, n = TR.rng({"ros_range": rr, "ros": h.get("ros"), "rv": h.get("rv")}), TR.rng(v)
             if o != n and o[0] is not None:
-                out["prev"] = {"range": [TR.ORDER[o[0]], TR.ORDER[o[1]]], "at": h["at"][:10]}
+                out["prev"] = {"range": [TR.ORDER[o[0]], TR.ORDER[o[1]]], "at": h["at"][:10], "rv": h.get("rv") or 0}   # rv < 11: eski ölçekten eşlendi (liste oku göstermez)
     return out
 
 
