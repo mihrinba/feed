@@ -181,6 +181,7 @@ AXIS = {
     "upside_unrecorded": "logic", "fade_no_last_season": "logic", "radar_no_upside": "logic", "short_upside": "logic",
     "rental_window": "logic", "below150_tag": "logic", "role_from_returning": "logic", "flip_no_new_data": "logic",
 }
+MAX_CHARS = 600   # OD13 (Serhat 8 Kas): 2280 yorumda p99 = 489 karakter (en uzun 666) → güvenli sınır 500 + 100
 STRICT_V = 8   # v8: the most frequent v7 warnings become errors (vague view, turning sentence, long sentence, Out name without return)
 
 
@@ -192,8 +193,8 @@ def check_take(player, x, E, T, out_names, strict=None):
     t, rv = x.get("text", ""), x.get("rv") or 0
     hard = (strict if strict is not None else rv) >= STRICT_V
     ss = sentences(t)
-    if len(ss) > 4:
-        add("HATA", "sentences", f"{len(ss)} cümle (en çok 4)")
+    if len(t) > MAX_CHARS:   # OD13 (Serhat 8 Kas): cümle sayısı yerine karakter sınırı
+        add("HATA", "sentences", f"{len(t)} karakter (en çok {MAX_CHARS})")
     if bad_top_n(t):
         add("HATA", "top_n", f"kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de)")
     if x.get("at", "9") >= "2026-11-03T17" and OPENER.search(t):

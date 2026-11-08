@@ -4,7 +4,7 @@
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
-Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: 2–4 cümle.
+Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: **en çok 600 karakter** (OD13, Serhat 8 Kas: cümle sayısı yerine karakter; 2280 yorumda p99 489, sınır 500 + 100 pay; check_takes `sentences` HATA). Maç notunda "en çok 2 cümle" (kural 5) ayrıca geçerli.
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
 
