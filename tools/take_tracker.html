@@ -111,6 +111,12 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
 .srcb table td,.srcb table th{padding:2px 6px;font-size:12px;border:0} .srcb ul{margin:2px 0;padding-left:16px}
 .kv b{font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+/* K195 (8 Kas): v11 view — label badge + "ROS Top 35–60 · now Top 20 until Nov 20 · ↑ Top 10 if …" */
+.lb{font:800 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:var(--card);background:var(--muted);white-space:nowrap}
+.lb-core{background:var(--good)} .lb-roster{background:var(--w)} .lb-bubble{background:var(--warn)} .lb-stream{background:var(--acc)}
+.lb-watch{background:var(--take)} .lb-stash{background:var(--l)} .lb-sellhigh{background:var(--bad)} .lb-buylow{background:#0f8a8a}
+.view .sc{font-weight:500;color:var(--ink);opacity:.8}
+th.sub{text-align:left;color:var(--ink);padding-top:14px}
 </style>
 </head>
 <body>
@@ -139,17 +145,17 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     <div class="sum" id="ksum"></div>
     <h2>By rules version: writing vs logic vs outcome</h2>
     <div class="box"><table id="vertab"></table></div>
-    <p class="note2"><b style="color:var(--w)">Writing</b>: style checks per take (cumbersome sentences, vague view, repeats) and your Writing score. <b style="color:var(--l)">Logic</b>: logic checks per take (injured teammate gets minutes, unproven link, wrong tag for the period) and your Logic score. <b>Outcome</b>: once 4+ games are played in the period a view is about, its tier is compared with how the player actually ranked, next to the no-AI guess (the luck-adjusted rank's tier the same day). Outcome is final after 10 games or when the period ends.</p>
+    <p class="note2"><b style="color:var(--w)">Writing</b>: style checks per take (cumbersome sentences, vague view, repeats) and your Writing score. <b style="color:var(--l)">Logic</b>: logic checks per take (injured teammate gets minutes, unproven link, wrong tag for the period) and your Logic score. <b>Outcome</b>: once 4+ games are played in the period a view is about, its tier is compared with how the player actually ranked, next to the no-AI guess (the luck-adjusted rank's tier the same day). From rules v11 the view is a range: the rest-of-season range (or the short-term range until its end date), and "in tier" means inside the range. Outcome is final after 10 games or when the period ends.</p>
     <h2>Improvement suggestions</h2>
     <div class="sug" id="sug"></div>
-    <h2>Outcome by tag</h2>
+    <h2>Outcome by label (v11) and tag (older rules)</h2>
     <div class="box"><table id="tagtab"></table></div>
   </section>
 
   <section id="v-takes" class="list" hidden>
     <div class="filters">
       <input type="search" id="q" placeholder="Player, team or word" aria-label="Search">
-      <select id="ftag" aria-label="Tag"><option value="">All tags</option><option>Lock</option><option>Rental</option><option>Stream</option><option>Stash</option><option>Radar</option><option>Fade</option><option value="-">No tag</option></select>
+      <select id="ftag" aria-label="Label or tag"><option value="">All labels / tags</option><optgroup label="Label (rules v11)"><option>CORE</option><option>ROSTER</option><option>BUBBLE</option><option>STREAM</option><option>WATCH</option><option>STASH</option><option>SELL HIGH</option><option>BUY LOW</option></optgroup><optgroup label="Tag (rules v1–v10)"><option>Lock</option><option>Rental</option><option>Stream</option><option>Stash</option><option>Radar</option><option>Fade</option></optgroup><option value="-">No label / tag</option></select>
       <select id="frv" aria-label="Rules version"><option value="">All versions</option></select>
       <select id="fst" aria-label="Evaluation"><option value="">Any result</option><option value="final">Final</option><option value="provisional">Provisional</option><option value="waiting">Waiting</option></select>
       <select id="fown" aria-label="Owner"><option value="">All players</option><option value="Underwood">Underwood</option><option value="FA">Free agents</option><option value="other">Other teams</option></select>
@@ -236,7 +242,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
 <script>
 (() => {
   const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-  const TAGS = ['Lock','Rental','Stream','Stash','Radar','Fade'];
+  const TAGS = ['Lock','Rental','Stream','Stash','Radar','Fade'], LABELS = ['CORE','ROSTER','BUBBLE','STREAM','WATCH','STASH','SELL HIGH','BUY LOW'];
   const FB_TRIGGER = 'trig_01Lurzfd7utmP4wA4qfa6i8U', TAKES_TRIGGER = 'trig_019rNzphaJDvz3KGSY7uJt99';
   let D = {}, T = [], R = {}, db = null, shown = 40;
   const key = id => String(id).replace(/[^A-Za-z0-9_\-.~:@+]/g, '_').slice(0, 190);
@@ -252,13 +258,28 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     const ros = v.ros && v.ros !== v.tier ? ` → ROS ${v.ros}` : (v.ros && v.role !== 'out' ? '' : v.ros ? ` → ROS ${v.ros}` : '');
     return `Now ${now}${ros}${v.upside ? ` · upside ${v.upside} (${v.upside_p || '?'}${v.upside_if ? ': ' + v.upside_if : ''})` : ''}`; }
   function isV9(v){ return v && (v.rv >= 9 || v.role || v.ros); }
-  function viewTxt(v){ if (isV9(v)) return `<span class="view">${esc(v9txt(v))}</span>`; if (!v || !(v.tag || v.tier)) return ''; return `<span class="view">${esc(v.tag || 'No tag')}${v.tier ? ' · ' + esc(v.tier) : ''}${v.upside ? ' · upside ' + esc(String(v.upside).replace('Top ', '')) : ''}${v.window ? `<em>${esc(v.window)}</em>` : ''}</span>`; }
+  // v11 (K195, 8 Kas): label + "ROS Top 35–60 · now Top 20 until Nov 20 · ↑ Top 10 if …" (scale Top 10/20/35/60/100/150/150+)
+  const V11T = ['Top 10','Top 20','Top 35','Top 60','Top 100','Top 150','150+'];
+  const isV11 = v => !!v && (v.rv || 0) >= 11;
+  const rgOf = (v, k) => { const r = v[k]; if (r && r.length === 2 && V11T.includes(r[0]) && V11T.includes(r[1])) { const a = V11T.indexOf(r[0]), b = V11T.indexOf(r[1]); return [Math.min(a, b), Math.max(a, b)]; }
+    const t = k === 'ros_range' ? v.ros : null; return V11T.includes(t) ? [V11T.indexOf(t), V11T.indexOf(t)] : null; };
+  const rgTxt = r => !r ? '' : r[0] === r[1] ? V11T[r[0]] : `${V11T[r[0]]}–${V11T[r[1]].replace('Top ', '')}`;
+  function v11txt(v){ if (!v) return ''; const ros = rgOf(v, 'ros_range'), now = v.window_end ? rgOf(v, 'now_range') : null;
+    return [ros ? 'ROS ' + rgTxt(ros) : '', v.role === 'out' ? 'out' + (v.return ? ' until ' + fd(v.return) : v.window ? ' (' + v.window + ')' : '') : '',
+      now ? `now ${rgTxt(now)} until ${fd(v.window_end)}` : ''].filter(Boolean).join(' · '); }
+  const lbB = l => l ? `<span class="lb lb-${esc(l.toLowerCase().replace(/ /g, ''))}">${esc(l)}</span>` : '';
+  const scTxt = v => (v.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier || ''}${x.if ? ' ' + x.if : ''}`).join('');
+  const vPlain = v => isV11(v) ? [v.label, v11txt(v)].filter(Boolean).join(' · ') : isV9(v) ? v9txt(v) : v && (v.tag || v.tier) ? `${v.tag || ''}${v.tier ? ' · ' + v.tier : ''}` : '–';
+  const tagOf = v => v ? (isV11(v) ? v.label : v.tag) : null;
+  function viewTxt(v){ if (isV11(v)) return `<span class="view">${lbB(v.label)}<span>${esc(v11txt(v))}${v.scenarios && v.scenarios.length ? `<span class="sc">${esc(scTxt(v))}</span>` : ''}</span></span>`;
+    if (isV9(v)) return `<span class="view">${esc(v9txt(v))}</span>`; if (!v || !(v.tag || v.tier)) return ''; return `<span class="view">${esc(v.tag || 'No tag')}${v.tier ? ' · ' + esc(v.tier) : ''}${v.upside ? ' · upside ' + esc(String(v.upside).replace('Top ', '')) : ''}${v.window ? `<em>${esc(v.window)}</em>` : ''}</span>`; }
   function lintTxt(t){ const L = t.lint || []; if (!L.length) return ''; return `<div class="lint">${L.map(i => `<span class="lc ${esc(i[3] || 'style')}${i[0] === 'HATA' ? ' err' : ''}" title="${esc(i[2])}">${esc(i[1])}</span>`).join('')}</div>`; }
   function evalTxt(t){
     // Plain words: is the take graded yet, on how many games, how close was the call, and would the no-AI guess have done better.
     const e = t.eval;
     if (!e) return '<div class="verdict">No tier to grade (Radar or no view).</div>';
-    const then = t.rank_then ? `<div class="hist">Rank when written: #${t.rank_then} on the season so far${t.adjusted_then ? ` · #${t.adjusted_then} after luck adjustment (the no-AI guess: ${esc(rankTier(t.adjusted_then))})` : ''}.</div>` : '';
+    const rv = (t.view || {}).rv || t.rv || 1;
+    const then = t.rank_then ? `<div class="hist">Rank when written: #${t.rank_then} on the season so far${t.adjusted_then ? ` · #${t.adjusted_then} after luck adjustment (the no-AI guess: ${esc(rankTier(t.adjusted_then, rv))})` : ''}.</div>` : '';
     const hist = (t.evals || []).length > 1 ? `<details class="hist"><summary>History: ${t.evals.length} checks</summary>${t.evals.map(x => `${esc(ft(x.evaluated_at))} UTC · games through ${esc(fd(x.through))} · ${esc(x.status)} · ${x.gp || 0} games${x.rank ? ' · played like #' + x.rank : ''}${x.grade ? ' · ' + x.grade + '/5' : ''}`).join('<br>')}</details>` : '';
     if (e.status === 'waiting' || !e.grade) {
       const n = e.gp || 0;
@@ -268,10 +289,21 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     const nb = e.adjusted || e.naive;
     const vs = nb ? ` The no-AI guess said ${esc(nb.tier)}: <b class="${nb.vs === 'better' ? 'ok' : nb.vs === 'worse' ? 'no' : 'na'}">${nb.vs === 'better' ? 'we were closer' : nb.vs === 'worse' ? 'it was closer' : 'same distance'}</b>.` : '';
     const lab = e.status === 'final' ? 'Graded' : 'Graded so far';
+    if (e.range) {      // v11: measured against the range (rest of season, or the short-term range until its end date)
+      const r = rgOf({r: e.range}, 'r'), o = e.off || 0, kind = e.range_kind === 'now' ? 'now' : 'ROS';
+      const pos = o ? `<b class="no">${Math.abs(o)} tier${Math.abs(o) > 1 ? 's' : ''} ${o > 0 ? 'below' : 'above'} the range</b>` : '<b class="ok">inside the range</b>';
+      const ros = e.ros ? ` Rest of season so far: #${e.ros.rank}, ${e.ros.off ? Math.abs(e.ros.off) + ' tier' + (Math.abs(e.ros.off) > 1 ? 's ' : ' ') + (e.ros.off > 0 ? 'below' : 'above') + ' ' : 'inside '}ROS ${esc(rgTxt(rgOf(t.view || {}, 'ros_range')))}.` : '';
+      const up = 'up_reached' in e ? ` Upside scenario ${e.up_reached ? 'reached' : 'not reached'}.` : '';
+      return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${esc(e.status)}">${lab}</span><b class="g${e.grade}">${e.grade}/5</b>${lbB((t.view || {}).label)}</div>
+        <div class="verdict">Called ${kind} ${esc(rgTxt(r))}; over ${e.gp} games (${esc(e.window || '')}) he played like #${e.rank} (${esc(e.tier_actual)}): ${pos}.${ros}${up}${vs}${e.status !== 'final' ? ' Final after 10 games or when the period ends.' : ''}</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC. 5 = inside the range, 4 = within 12 places, 3 = within 25, 2 = within 50, 1 = further.</div>`;
+    }
     return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="st ${esc(e.status)}">${lab}</span><b class="g${e.grade}">${e.grade}/5</b></div>
       <div class="verdict">Called ${esc((t.view || {}).tier || '')}; over ${e.gp} games (${esc(e.window || '')}) he played like #${e.rank} (${esc(e.tier_actual)}).${vs}${e.status !== 'final' ? ' Final after 10 games or when the period ends.' : ''}</div>${then}${hist}<div class="hist">Last checked ${esc(ft(e.evaluated_at))} UTC. 5 = inside the tier, 4 = within 12 places, 3 = within 25, 2 = within 50, 1 = further.</div>`;
   }
-  const rankTier = r => ['Top 25','Top 50','Top 75','Top 100','Top 125','Top 150','Below 150'][Math.min(6, Math.floor((r - 1) / 25))];
+  // rank → tier on the scale the view was written in (lib/tiers.py): v11 10/20/35/60/100/150/150+, v9–v10 10/25/50/80/120/160/160+, older 25-wide
+  const SCALES = [[11, V11T, [10, 20, 35, 60, 100, 150]], [9, ['Top 10','Top 25','Top 50','Top 80','Top 120','Top 160','160+'], [10, 25, 50, 80, 120, 160]],
+    [0, ['Top 25','Top 50','Top 75','Top 100','Top 125','Top 150','Below 150'], [25, 50, 75, 100, 125, 150]]];
+  const rankTier = (r, rv) => { const [, O, E] = SCALES.find(x => (rv || 0) >= x[0]); const i = E.findIndex(e => r <= e); return O[i < 0 ? 6 : i]; };
   function stars(axis, cur){ return `<div class="stars" role="group" aria-label="${axis} rating">${[1,2,3,4,5].map(n => `<button data-a="${axis}" data-s="${n}" aria-pressed="${cur === n}" aria-label="${n} of 5">${n}</button>`).join('')}</div>`; }
   // What the take was based on: the data Claude saw (frozen when it was written) and the player file at that moment.
   function srcTxt(t){
@@ -288,7 +320,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       const ww = (c.with_without || []).map(w => `${esc(w.teammate)}: ${w.with} min with (${w.games_with} g), ${w.without} without (${w.games_without} g)`);
       const op = (f.opportunity || []).map(o => `without ${esc(o.without)} (${o.games} g): ${o.min[0]} → ${o.min[1]} min${o.also_out && o.also_out.length ? ' · also out: ' + esc(o.also_out.join(', ')) : ''}`);
       box.push(`<div class="srcb"><h4>Teammates and minutes</h4>${ww.length ? ww.join('<br>') : 'No with / without split of 3+ minutes.'}${op.length ? '<br><b>Opportunity log:</b><br>' + op.join('<br>') : ''}${(I.team_injuries || []).length ? `<div class="hist">Team injuries then: ${I.team_injuries.map(i => `${esc(i.name)} (${esc(i.status)}${i.return ? ', back ~' + esc(i.return.slice(5)) : ''})`).join(', ')}</div>` : ''}</div>`);
-      if ((c.news || []).length || c.view) box.push(`<div class="srcb"><h4>News and the previous view</h4>${(c.news || []).map(n => esc(n)).join('<br>') || 'No news.'}${c.view ? `<div class="hist">Previous view: ${esc(c.view.tag || 'No tag')} · ${esc(c.view.tier || '')} (${esc(fd(c.view.at))}, rules v${esc(c.view.rv || '?')})</div>` : '<div class="hist">No previous view (written from scratch).</div>'}</div>`);
+      if ((c.news || []).length || c.view) box.push(`<div class="srcb"><h4>News and the previous view</h4>${(c.news || []).map(n => esc(n)).join('<br>') || 'No news.'}${c.view ? `<div class="hist">Previous view: ${isV11(c.view) || isV9(c.view) ? esc(vPlain(c.view)) : esc(c.view.tag || 'No tag') + ' · ' + esc(c.view.tier || '')} (${esc(fd(c.view.at))}, rules v${esc(c.view.rv || '?')})</div>` : '<div class="hist">No previous view (written from scratch).</div>'}</div>`);
     }
     if (N) {
       const pr = N.profile || {};
@@ -323,7 +355,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
   function filtered(){
     const q = $('#q').value.trim().toLowerCase(), tg = $('#ftag').value, ow = $('#fown').value, un = $('#funr').checked, so = $('#fsort').value, rv = $('#frv').value, fs = $('#fst').value;
     let xs = T.filter(t => (!q || (t.player + ' ' + t.text + ' ' + (t.nba || '') + ' ' + (t.owner || '')).toLowerCase().includes(q))
-      && (!tg || (tg === '-' ? !(t.view && t.view.tag) : t.view && t.view.tag === tg))
+      && (!tg || (tg === '-' ? !tagOf(t.view) : tagOf(t.view) === tg))
       && (!rv || String(t.rv || 1) === rv) && (!fs || (t.eval && t.eval.status) === fs)
       && (!ow || (ow === 'other' ? t.owner !== 'FA' && t.owner !== 'Underwood' : t.owner === ow))
       && (!un || !(rOf(t).w || rOf(t).l || rOf(t).score)));
@@ -353,7 +385,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     const lr = D.lint_by_rv || {};
     const vers = [...new Set([...Object.keys(bv), ...Object.keys(lr)])].sort((a, b) => b - a);
     $('#vertab').innerHTML = `<thead><tr><th></th><th></th><th class="grp gw" colspan="3">Writing</th><th class="grp gl" colspan="3">Logic</th><th class="grp" colspan="4">Outcome</th></tr>
-      <tr><th>Rules</th><th>Takes</th><th class="gw">Errors</th><th class="gw">Warn / take</th><th class="gw">Your score</th><th class="gl">Errors</th><th class="gl">Warn / take</th><th class="gl">Your score</th><th>Measured</th><th>Avg grade</th><th>In tier</th><th>Vs no-AI</th></tr></thead><tbody>${
+      <tr><th>Rules</th><th>Takes</th><th class="gw">Errors</th><th class="gw">Warn / take</th><th class="gw">Your score</th><th class="gl">Errors</th><th class="gl">Warn / take</th><th class="gl">Your score</th><th>Measured</th><th>Avg grade</th><th title="v11: inside the range; older rules: inside the tier">In range / tier</th><th>Vs no-AI</th></tr></thead><tbody>${
       vers.map(v => { const o = bv[v] || {vs_adjusted: {}}, l = lr[v] || {style: {}, logic: {}}, tk = T.filter(t => String(t.rv || 1) === v);
         const w = avg(tk.map(t => rOf(t).w).filter(Boolean)), lg = avg(tk.map(t => rOf(t).l).filter(Boolean));
         return `<tr><td><b>v${esc(v)}</b>${String(ru.active) === v ? ' <span class="ax i">live</span>' : ''}</td><td>${l.takes ?? tk.length}</td>
@@ -363,9 +395,14 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
           <td>${o.measured ? `${o.vs_adjusted.better}/${o.vs_adjusted.same}/${o.vs_adjusted.worse}` : '–'}</td></tr>`; }).join('')}</tbody>`;
     const S = D.suggestions || [];
     $('#sug').innerHTML = S.length ? S.map(s => `<div class="sg"><span class="sev ${esc(s.severity || 'info')}">${esc(s.severity || 'info')}</span><p>${esc(s.text)} <span class="hist">${esc(s.source === 'claude' ? 'from the improvement round' + (s.at ? ' · ' + fd(s.at) : '') : 'automatic')}${s.status ? ' · ' + esc(s.status) : ''}</span></p>${s.action ? `<p class="a">${esc(s.action)}</p>` : ''}</div>`).join('') : '<div class="empty">No suggestions yet.</div>';
-    const bt = sm.by_tag || {};
-    $('#tagtab').innerHTML = `<thead><tr><th>Tag</th><th>Calls</th><th>Measured</th><th>Avg grade</th><th>In tier</th><th>Played worse</th><th>Played better</th><th>Vs no-AI (closer/same/further)</th></tr></thead><tbody>${
-      [...TAGS, '-'].filter(g => bt[g]).map(g => { const o = bt[g]; return `<tr><td>${g === '-' ? 'No tag' : g}</td><td>${o.calls}</td><td>${o.measured}</td><td>${o.grade ?? '–'}</td><td>${o.hit_pct != null ? o.hit_pct + '%' : '–'}</td><td>${o.optimistic}</td><td>${o.pessimistic}</td><td>${o.measured ? `${o.vs_adjusted.better}/${o.vs_adjusted.same}/${o.vs_adjusted.worse}` : '–'}</td></tr>`; }).join('')}</tbody>`;
+    // K195: v11 calls by their label (measured against the range), older calls by their tag (measured against the tier)
+    const bt = sm.by_tag || {}, bl = sm.by_label || {};
+    const trow = (name, o) => `<tr><td>${name}</td><td>${o.calls}</td><td>${o.measured}</td><td>${o.grade ?? '–'}</td><td>${o.hit_pct != null ? o.hit_pct + '%' : '–'}</td><td>${o.optimistic}</td><td>${o.pessimistic}</td><td>${o.measured ? `${o.vs_adjusted.better}/${o.vs_adjusted.same}/${o.vs_adjusted.worse}` : '–'}</td></tr>`;
+    const lrows = [...LABELS, '-'].filter(g => bl[g]).map(g => trow(g === '-' ? 'No label' : lbB(g), bl[g]));
+    const grows = [...TAGS, '-'].filter(g => bt[g]).map(g => trow(g === '-' ? 'No tag' : g, bt[g]));
+    $('#tagtab').innerHTML = `<thead><tr><th>Label / tag</th><th>Calls</th><th>Measured</th><th>Avg grade</th><th>In range / tier</th><th>Played worse</th><th>Played better</th><th>Vs no-AI (closer/same/further)</th></tr></thead><tbody>${
+      lrows.length ? `<tr><th class="sub" colspan="8">Rules v11: label · measured against the range</th></tr>${lrows.join('')}` : ''}${
+      grows.length ? `<tr><th class="sub" colspan="8">Rules v1–v10: tag · measured against the tier</th></tr>${grows.join('')}` : ''}</tbody>`;
   }
 
   function renderSrc(){
@@ -378,7 +415,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
       : '<tr><td colspan="6" class="wrap">No pair measured yet: both views need 4+ games in their period.</td></tr>'}</tbody>`;
     const srcs = [...new Set(rows.flatMap(r => Object.keys(r.them)))];
     const q = $('#sq').value.trim().toLowerCase(), only = $('#sdiff').checked;
-    const vt = v => isV9(v) ? esc(v9txt(v)) : v && (v.tag || v.tier) ? `${esc(v.tag || '')}${v.tier ? ' · ' + esc(v.tier) : ''}` : '–';
+    const vt = v => isV11(v) ? `${lbB(v.label)} ${esc(v11txt(v))}` : isV9(v) ? esc(v9txt(v)) : v && (v.tag || v.tier) ? `${esc(v.tag || '')}${v.tier ? ' · ' + esc(v.tier) : ''}` : '–';
     const xs = rows.filter(r => (!q || r.player.toLowerCase().includes(q)) && (!only || Object.values(r.them).some(v => v.tier !== r.ours.tier)));
     $('#srctab').innerHTML = `<thead><tr><th>Player</th><th>Ours</th>${srcs.map(s => `<th>${esc(names[s] || s)}</th>`).join('')}</tr></thead><tbody>${
       xs.map(r => `<tr><td>${esc(r.player)}</td><td>${vt(r.ours)}</td>${srcs.map(s => { const v = r.them[s]; return `<td title="${esc(v ? (v.note || '') + ' · ' + v.date : '')}" class="${v && v.tier && r.ours.tier && v.tier !== r.ours.tier ? 'no' : ''}">${vt(v)}</td>`; }).join('')}</tr>`).join('') || `<tr><td colspan="${2 + srcs.length}">No outside views yet.</td></tr>`}</tbody>`;
@@ -416,7 +453,7 @@ td.wrap{white-space:normal;text-align:left;min-width:260px}
     const sel = $('#tsel'); if (!sel.options.length) sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
     const t = sel.value || A.my_team || names[0], o = T_[t]; $('#tupd').textContent = A.date ? `for ${fd(A.date)} · from the views of that morning` : '';
     if (!o) { $('#tadv').innerHTML = '<div class="empty">No team advice yet.</div>'; return; }
-    const vt = r => isV9(r) ? esc(v9txt(r)) : `${esc(r.tag || 'No tag')}${r.tier ? ' · ' + esc(r.tier) : ''}${r.window ? ' · ' + esc(r.window) : ''}`;
+    const vt = r => isV11(r) ? esc(vPlain(r)) : isV9(r) ? esc(v9txt(r)) : `${esc(r.tag || 'No tag')}${r.tier ? ' · ' + esc(r.tier) : ''}${r.window ? ' · ' + esc(r.window) : ''}`;
     $('#tadv').innerHTML = (o.suggestions.length ? o.suggestions.map(s => `<div class="sg"><span class="sev ${s.speculative ? 'mid' : 'high'}">${s.speculative ? 'speculative' : '+' + s.gain + ' tier' + (s.gain > 1 ? 's' : '')}</span>
       <p><b>Add ${esc(s.add.player)}</b> (${vt(s.add)}${s.add.upside ? ' · upside ' + esc(s.add.upside) : ''}) · <b>drop ${esc(s.drop.player)}</b> (${vt(s.drop)})</p>
       <p class="a">${esc([s.add.why, s.drop.why].filter(Boolean).join(' · ') || 'Next-week value from the tiers above.')}</p></div>`).join('') : '<div class="empty">No add beats anyone on this roster by a full tier.</div>')
