@@ -261,6 +261,10 @@ PROBE = r"""
       if (prev && t < prev[1] - 1) add('R53', `${q} ${prev[0]} bölümünün üstünde (sıra: ${ord.join(' → ')})`); prev = [q, t]; }); } }
   // R54 (Serhat 5 Kas): sayfada "false" / "undefined" / "NaN" / "null" yazısı görünmez (Ownership'te "false" çıktı)
   { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
+  // R85 (Serhat 8 Kas akşam, F65 / F66): Players üstü: "N players" listedeki satır sayısı; Filters rozetindeki sayı × çip sayısı (gizli / eski filtre yok — K205)
+  { const pc = document.querySelector('#out #pcnt'), tb = document.querySelector('#out .plt'); if (pc && vis(pc) && tb) { const n = +(pc.querySelector('b') || {}).textContent, m = [...tb.querySelectorAll('tbody tr[data-q]')].filter(t => t.style.display !== 'none').length;
+    if (n !== m && !(n === 0 && !tb.querySelector('tbody tr'))) add('R85', `sayaç ${n}, listede ${m} oyuncu`);
+    const bd = document.querySelector('#out .pf2 [data-pfb] em'), k = document.querySelectorAll('#out .pf2 .pach').length; if ((bd ? +bd.textContent : 0) !== k) add('R85', `Filters rozeti ${bd ? bd.textContent : 0}, çip ${k}`); } }
   // R56 (Serhat 6 Kas): kart penceresi kaydırma çubuğuna yer ayırmaz / çubuk çizmez (masaüstünde başlık bandının yanında beyaz şerit kaldı; QA tarayıcısı çubukları gizlediği için görüntüden yakalanmaz)
   { const bx = document.querySelector('.sheet.pcs .box'); if (bx && vis(bx)) { const cs = getComputedStyle(bx); if (cs.scrollbarGutter.includes('stable') || cs.scrollbarWidth !== 'none') add('R56', `kart penceresi kaydırma çubuğu ayırıyor (gutter ${cs.scrollbarGutter}, width ${cs.scrollbarWidth})`); } }
   // R57 (Serhat 8 Kas, K192): geniş ekranda sol menüdeki her tıklanabilir öğe (sekme, alt öğe, daralt düğmesi) en az 44 px yüksek (tablette parmakla basılır)
@@ -343,10 +347,10 @@ def open_view(p, url, view, phone):
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselper]')].find(e => e.offsetParent); if (x) { x.value = 'today'; x.dispatchEvent(new Event('change')); } else { const b = [...document.querySelectorAll('[data-pper=\"today\"]')].find(e => e.offsetParent); if (b) b.click(); } }")
         p.wait_for_timeout(400)
         if o: p.wait_for_timeout(300); pfb()
-    if view == "pl_flt":   # F53 / F54: free agents, Claude's Rental tag, sorted by Adds; phones: the Filters panel open
+    if view == "pl_flt":   # F53 / F54 / F65: free agents, Claude's tag (v11: WATCH, sorted by target), Total; the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
-        for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-psort="adds"]'):
+        for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-ptag="WATCH"]', '[data-psort="wt"]', '[data-pavg="tot"]'):   # F65 / OD29: v11 WATCH sorted by target, Total mode (panel open on every device)
             p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
