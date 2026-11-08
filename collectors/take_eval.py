@@ -34,6 +34,7 @@ TIER = {"Top 25": (1, 25), "Top 50": (26, 50), "Top 75": (51, 75), "Top 100": (7
         "Top 150": (126, 150), "Below 150": (151, 9999)}
 TIER_V1 = {"Top 50": (1, 50), "Top 100": (51, 100), "Top 150": (101, 150), "Below 150": (151, 9999)}   # v1 (3 Kas sabahı): 4 kademe
 MIN_GP, FINAL_GP = 4, 10
+STATE = os.path.join(NBA_SEASON, "player_state.json")
 
 
 def rng(tier, rv):
@@ -70,11 +71,34 @@ def window_ranks(rows, start, end):
     return {n: {**W[n], "rank": i + 1} for i, n in enumerate(ok)}
 
 
-def calls_from_log(log):
-    """{call_id: call} from the frozen views of the takes (takes/*.jsonl). call_id = player|view at (or the view's content)."""
+def versions_of(st):
+    """{player: [current view, *history]} of player_state (to fill v11 fields an archived view was frozen without, tiers.fill_v11)."""
+    return {n: [v] + list(v.get("history") or []) for n, v in (st or {}).items()}
+
+
+def gp_before(by, player, d0):
+    return sum(1 for r in by.get(player) or [] if r["date"] < d0)
+
+
+def view_label(v, gp):
+    """v11 action label of a view (lib/tiers.label): stored at write time, else computed from the view + games played before it."""
+    if not v or (v.get("rv") or 0) < tiers.V11:
+        return None
+    if v.get("label"):
+        return v["label"]
+    try:
+        return tiers.label(v, v.get("rank_now"), gp)
+    except Exception:
+        return None
+
+
+def calls_from_log(log, VS=None, by=None):
+    """{call_id: call} from the frozen views of the takes (takes/*.jsonl). call_id = player|view at (or the view's content).
+    v11 (K195): the call carries the ranges (ros_range / now_range + window_end), scenarios and the label."""
     calls = {}
+    VS, by = VS or {}, by or {}
     for t in sorted(log.values(), key=lambda x: x.get("first_at") or x.get("at") or ""):
-        v = t.get("view") or {}
+        v = tiers.fill_v11(t.get("view") or {}, VS.get(t["player"]))
         if not v.get("tag") and not v.get("tier") and not v.get("role"):
             continue
         rv = v.get("rv") or t.get("rv") or 0
@@ -82,7 +106,10 @@ def calls_from_log(log):
         c = calls.setdefault(cid, {"id": cid, "source": "claude", "player": t["player"], "tag": v.get("tag") or tiers.legacy_tag(v), "tier": v.get("tier"), "window": v.get("window"),
                                    "ros": v.get("ros"), "role": v.get("role"), "upside_p": v.get("upside_p"),
                                    "upside": v.get("upside"), "rank_now": v.get("rank_now"), "rv": rv,
-                                   "at": t.get("first_at") or t.get("at"), "takes": []})
+                                   "at": t.get("first_at") or t.get("at"), "takes": [],
+                                   **({k: v[k] for k in tiers.V11_KEYS if v.get(k)} if rv >= tiers.V11 else {})})
+        if rv >= tiers.V11 and "label" not in c:
+            c["label"] = view_label(v, gp_before(by, t["player"], (c["at"] or "")[:10]))
         c["takes"].append(t["id"])
         t["call"] = cid
     return calls
@@ -92,6 +119,16 @@ def window_of(c, by, through):
     """(start, end, note) of the period the call is about, or (None, None, why) when it cannot be measured yet."""
     d0 = c["at"][:10]
     tag, w = c.get("tag"), c.get("window") or ""
+    if (c.get("rv") or 0) >= tiers.V11:
+        # v11: a dated short-term range is measured until its end date; otherwise the rest-of-season range since it was written
+        # (an "out" view: since his return)
+        if c.get("now_range") and c.get("window_end"):
+            end = min(through, (dt.date.fromisoformat(c["window_end"][:10]) - dt.timedelta(days=1)).isoformat())
+            return d0, end, f"short-term range, until {dt.date.fromisoformat(c['window_end'][:10]):%b %d}"
+        if c.get("role") == "out":
+            back = [r["date"] for r in by.get(c["player"], []) if r["date"] >= d0]
+            return (back[0], through, "since his return") if back else (None, None, "not back yet")
+        return d0, through, "since it was written"
     if tag == "Stash":
         back = [r["date"] for r in by.get(c["player"], []) if r["date"] >= d0]
         return (back[0], through, "since his return") if back else (None, None, "not back yet")
@@ -144,7 +181,7 @@ def main():
     for v in by.values():
         v.sort(key=lambda r: r["date"])
     car = load(CAR, {})
-    calls = calls_from_log(log)
+    calls = calls_from_log(log, versions_of(load(STATE, {}).get("players")), by)
     calls.update(expert_calls())
     old = takestore.load_evals()
     new_evals = []
@@ -166,6 +203,12 @@ def main():
         start, end, note = window_of(c, by, through)
         e = {"call": cid, "evaluated_at": now, "through": through, "window": note}
         rr = rng(c.get("tier"), c["rv"])
+        rkey = None
+        if (c["rv"] or 0) >= tiers.V11:          # K195: a v11 view is measured against its range, not a single tier
+            rkey = "now_range" if c.get("now_range") and c.get("window_end") else "ros_range"
+            rr = tiers.range_bounds(c, rkey) or rr
+            if rr:
+                e.update(range=c.get(rkey) or [c.get("ros")] * 2, range_kind=rkey.split("_")[0])
         if not start or end < start:
             e.update(status="waiting", gp=0)
         else:
@@ -183,6 +226,17 @@ def main():
                 ub = rng(c.get("upside"), c["rv"]) if c.get("upside") else None
                 if ub:
                     e["upside_reached"] = q["rank"] <= ub[1]
+                if rkey:
+                    e["off"] = tiers.off_tiers(q["rank"], c, rkey)
+                    up = [s for s in c.get("scenarios") or [] if (s or {}).get("dir") == "up" and tiers.is_tier(s.get("tier"))]
+                    if up:
+                        e["up_reached"] = any(q["rank"] <= tiers.bounds(s["tier"], tiers.V11)[1] for s in up)
+                    if rkey == "now_range" and closed:      # the short-term period is over: also how the rest-of-season range holds so far
+                        W2 = RW.setdefault((start, through), window_ranks(rows, start, through))
+                        q2 = W2.get(c["player"])
+                        rb = tiers.range_bounds(c, "ros_range")
+                        if q2 and rb:
+                            e["ros"] = {"rank": q2["rank"], "dist": dist(q2["rank"], rb), "off": tiers.off_tiers(q2["rank"], c, "ros_range")}
                 if rr:
                     dc = dist(q["rank"], rr)
                     e.update(dist=dc, grade=grade(dc))
@@ -204,7 +258,9 @@ def main():
     takestore.append_evals(new_evals)
 
     mine = {k: c for k, c in calls.items() if c["source"] == "claude"}
-    summ = {"by_rv": summarize(mine, lambda c: str(c["rv"] or 1)), "by_tag": summarize(mine, lambda c: c.get("tag") or "-"),
+    old_v = {k: c for k, c in mine.items() if (c["rv"] or 0) < tiers.V11}
+    summ = {"by_rv": summarize(mine, lambda c: str(c["rv"] or 1)), "by_tag": summarize(old_v, lambda c: c.get("tag") or "-"),
+            "by_label": summarize({k: c for k, c in mine.items() if k not in old_v}, lambda c: c.get("label") or "-"),
             "by_source": summarize(calls, lambda c: c["source"]), "head_to_head": head_to_head(calls)}
     lint = load(LINT, {})
     sugg = suggestions(mine, summ, lint)
@@ -245,6 +301,19 @@ def verdict(c, e):
     if "rank" not in e:
         return ""
     s = f"Played like #{e['rank']} ({e['tier_actual']}) over {e['gp']} games, {e['window']}."
+    if e.get("range") and "grade" in e:          # v11: the range, inside or how many tiers off
+        k = e.get("range_kind") or "ros"
+        rt = tiers.range_text(c, k + "_range") or c.get("ros") or ""
+        o = e.get("off") or 0
+        s = (f"Called {'ROS' if k == 'ros' else 'now'} {rt}{' (' + c['label'] + ')' if c.get('label') else ''}. " + s
+             + (" Inside the range." if not o else f" {abs(o)} tier{'s' if abs(o) > 1 else ''} {'below' if o > 0 else 'above'} the range."))
+        nb = e.get("adjusted") or e.get("naive")
+        if nb:
+            s += {"better": f" Closer than the no-AI guess ({nb['tier']}).", "worse": f" The no-AI guess ({nb['tier']}) was closer.",
+                  "same": " Same as the no-AI guess."}[nb["vs"]]
+        if "up_reached" in e:
+            s += f" Upside scenario {'reached' if e['up_reached'] else 'not reached'}."
+        return s
     if c.get("tier") and "grade" in e:
         s = f"Called {c['tier']}. " + s
         nb = e.get("adjusted") or e.get("naive")
@@ -285,7 +354,7 @@ def summarize(calls, keyf):
 def suggestions(calls, summ, lint):
     """Deterministic improvement hints for the dashboard (the weekly improvement round adds its own, written ones)."""
     S = []
-    for tag, o in summ["by_tag"].items():
+    for tag, o in list(summ["by_tag"].items()) + [(k, o) for k, o in (summ.get("by_label") or {}).items() if k != "-"]:
         m = o["measured"]
         if m >= 5:
             if o["optimistic"] / m >= .5:
@@ -325,7 +394,7 @@ def write_md(calls, summ, sugg, through):
     L += ["", "## Öneriler (otomatik)", ""] + [f"- **{s['severity']}** {s['text']} → {s['action']}" for s in sugg]
     worst = sorted([c for c in calls.values() if c["latest"].get("grade")], key=lambda c: c["latest"]["grade"])[:5]
     if worst:
-        L += ["", "## En uzak 5 çağrı", ""] + [f"- {c['player']} (v{c['rv']}, {c['tag']} · {c['tier']}): {c['latest']['verdict']}" for c in worst]
+        L += ["", "## En uzak 5 çağrı", ""] + [f"- {c['player']} (v{c['rv']}, {c.get('label') or c['tag']} · {tiers.range_text(c) if (c['rv'] or 0) >= tiers.V11 else c['tier']}): {c['latest']['verdict']}" for c in worst]
     open(MD, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 

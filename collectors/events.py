@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, NBA_SEASON, RAW, BOX, SEASON as SEASON_  # noqa: E402
 import tiers as TR  # noqa: E402
+import expected as EXP  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "events.json")
 STATE = os.path.join(NBA_SEASON, "events_state.json")
@@ -422,6 +423,9 @@ def main():
     team_dates = {}
     for r in rows:
         team_dates.setdefault(r["team"], set()).add(r["date"])
+    by_game = {}
+    for r in rows:
+        by_game.setdefault((r["team"], r["date"]), []).append(r)
     I = {i["name"]: i for i in inj}
 
     def week_games(team, start):
@@ -478,7 +482,7 @@ def main():
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name),
                 "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp", "shots", "zones", "fouls")},
-                "history": hist_ctx(name),
+                "history": hist_ctx(name), "expected": EXP.expected(HIST.get(name), SEASON_),   # OD15: üç sezon + yaş eğrisi
                 "team_ctx": player_view(TC, team, name, MPG), "team_notes": TNOTES.get(team)}
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
@@ -571,7 +575,16 @@ def main():
         if missed >= 1:
             why = [w if "missing games" not in w else f"{w} ({missed} team game{'s' if missed > 1 else ''} missed)" for w in why]
         prv = [r for r in prev if r.get("played", True)]
-        game = {"margin": margin(g), "blowout": abs(margin(g)) >= BLOWOUT, "usage36": usage(g),
+        # OD17 / K185 (7 Kas, Ware–Turner): aynı maçın takım arkadaşları: [ad, dk, önceki ort. dk, faul, top kaybı, ilk 5];
+        # olağandışı dakikanın sebebi (faul, fark, eksik) ve "normal dakikası" iddiası bununla okunur
+        game_box = []
+        for r in sorted((r for r in by_game.get((g["team"], g["date"]), []) if r["name"] != name), key=lambda r: -r["min"]):
+            pm = [x["min"] for x in by.get(r["name"], []) if x["date"] < g["date"]]
+            avg_m = round(sum(pm) / len(pm), 1) if pm else None
+            if r["min"] >= 10 or (avg_m or 0) >= 15:
+                game_box.append([r["name"], int(r["min"]), avg_m, int(r.get("pf") or 0), int(r.get("tov") or 0), "S" if r["starter"] else "B"])
+        game = {"team_box": game_box,
+                "min_avg_before": round(sum(r["min"] for r in prv) / len(prv), 1) if prv else None, "margin": margin(g), "blowout": abs(margin(g)) >= BLOWOUT, "usage36": usage(g),
                 "season_usage36": round(sum(usage(r) * r["min"] for r in prv) / max(1, sum(r["min"] for r in prv)), 1) if prv else None,
                 "ts": tsp([g]), "season_ts": tsp(prv), "rest_night": rest}
         cand.append((score, dict(e, why=why, must=tier == 1, game=game,

@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "collectors"))
 import takestore  # noqa: E402
+import tiers  # noqa: E402
 from seasons import NBA_SEASON, BOX, RAW, LEAGUE  # noqa: E402
 from events import ranks, load, KEYS  # noqa: E402
 
@@ -59,8 +60,13 @@ def backfill(log):
             pass
 
 
-def view_at(st, at):
-    """The view the take was written with: the newest of (current + history) not later than the take (+2 h)."""
+VIEW_KEYS = ("tag", "tier", "role", "window", "window_end", "ros", "upside", "upside_p", "rank_now", "changes", "rv", "at",
+             "ros_range", "now_range", "scenarios", "return")     # K195 (8 Kas): + the v11 fields (ranges, scenarios, return date)
+
+
+def view_at(st, at, gp=0):
+    """The view the take was written with: the newest of (current + history) not later than the take (+2 h).
+    v11: the action label (lib/tiers.label, from the view + games played before it) is frozen with it."""
     if not st:
         return None
     lim = (dt.datetime.fromisoformat(at.replace("Z", "+00:00")) + dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ") if at else "9"
@@ -68,8 +74,40 @@ def view_at(st, at):
     ok = [v for v in vs if v.get("at", "") <= lim]
     v = ok[-1] if ok else None
     # 6 Kas: arşivde ROS / rol / upside ihtimali / dönem sonu da tutulur (görüş geçmişi ve karne ROS'u da ölçebilsin)
-    return {k: v.get(k) for k in ("tag", "tier", "role", "window", "window_end", "ros", "upside", "upside_p", "rank_now", "changes", "rv", "at")
-            if v and v.get(k) is not None} if v else None
+    if not v:
+        return None
+    out = {k: v.get(k) for k in VIEW_KEYS if v.get(k) not in (None, [], "")}
+    lb = label_of(out, gp)
+    return {**out, "label": lb} if lb else out
+
+
+def label_of(v, gp=0):
+    """v11 action label of a view: the stored one, else lib/tiers.label (rank_now counts only with 7+ games)."""
+    if not v or (v.get("rv") or 0) < tiers.V11:
+        return None
+    if v.get("label"):
+        return v["label"]
+    try:
+        return tiers.label(v, v.get("rank_now"), gp)
+    except Exception:
+        return None
+
+
+_GP = {}
+
+
+def games_before(player, d0):
+    """Games the player played before day d0 (box score; loaded once)."""
+    if not _GP:
+        _GP["_"] = 1
+        for l in open(BOX, encoding="utf-8") if os.path.exists(BOX) else []:
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            if r.get("played"):
+                _GP.setdefault(r["name"], []).append(r["date"])
+    return sum(1 for d in _GP.get(player) or [] if d < d0)
 
 
 def rules_info():
@@ -114,7 +152,8 @@ def sync_store():
         o = have.get(k)
         if o and o.get("text") == e.get("text") and o.get("at") == e.get("at"):
             continue
-        e["view"] = (o or {}).get("view") if o and not e.get("at", "") > o.get("at", "") else view_at(st.get(e["player"]), e.get("at", ""))
+        e["view"] = (o or {}).get("view") if o and not e.get("at", "") > o.get("at", "") else \
+            view_at(st.get(e["player"]), e.get("at", ""), games_before(e["player"], (e.get("date") or e.get("at", ""))[:10]))
         nt = notes.get(e["player"]) or {}
         if nt.get("question") and not (o or {}).get("question"):    # the player's question when the take was written (notes get overwritten)
             e["question"] = nt["question"]
@@ -128,7 +167,7 @@ def sync_store():
     for t in new:
         e = E.get(t["id"])
         if e and t["id"] not in have_in:
-            ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"),
+            ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "game": e.get("game"),
                         "ctx": e.get("ctx"), "team_injuries": ((ev.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
     # events.json may already have been regenerated (hat ran in between, rebase): look back through its recent git versions
     left = [t for t in new if t["id"] not in have_in and t["id"] not in {x["id"] for x in ins}]
@@ -145,7 +184,7 @@ def sync_store():
             E2 = {e["id"]: e for e in ev2.get("events") or []}
             for t in [t for t in left if t["id"] in E2]:
                 e = E2[t["id"]]
-                ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "ctx": e.get("ctx"),
+                ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "game": e.get("game"), "ctx": e.get("ctx"),
                             "team_injuries": ((ev2.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
             left = [t for t in left if t["id"] not in E2]
     takestore.append_inputs(ins)
@@ -188,6 +227,8 @@ def main():
     ros = load(os.path.join(RAW, "espn_rosters.json"), {})
     lint = {(x.get("id"), x.get("player")): x.get("issues") or [] for x in (load(LINT, {}).get("takes") or [])}   # [level, code, msg, axis]
     INP, NV = takestore.load_inputs(), takestore.load_notes()
+    VS = {n: [v] + list(v.get("history") or []) for n, v in st.items()}
+    gp_to = lambda p, d: sum(1 for r in by.get(p, []) if r["date"] < d)
     lim2 = lambda at: (dt.datetime.fromisoformat(at.replace("Z", "+00:00")) + dt.timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ") if at else "9"
     takes = []
     for e in sorted(log.values(), key=lambda x: x.get("at", ""), reverse=True):
@@ -201,9 +242,13 @@ def main():
         c = calls.get(e.get("call") or "") or {}
         inp = INP.get(e["id"]) or {}
         nvs = [v for v in NV.get(e["player"], []) if v["at"] <= lim2(e.get("at"))]
+        vw = tiers.fill_v11(e.get("view") or None, VS.get(e["player"]))       # K195: v11 views frozen before the ranges were archived
+        if vw and (vw.get("rv") or 0) >= tiers.V11 and not vw.get("label"):
+            lb = label_of(vw, gp_to(e["player"], d0))
+            vw = {**vw, "label": lb} if lb else vw
         takes.append({**{k: e.get(k) for k in ("id", "player", "kind", "date", "at", "first_at", "text", "team_text", "rv", "call")},
                       "nba": (ros.get(e["player"]) or {}).get("team", ""), "owner": owner.get(e["player"], "FA"),
-                      "view": e.get("view") or None, "since": since, "lint": lint.get((e.get("id"), e["player"]), []),
+                      "view": vw or None, "since": since, "lint": lint.get((e.get("id"), e["player"]), []),
                       "eval": c.get("latest"), "evals": c.get("evals") or [], "rank_then": c.get("rank_then"), "adjusted_then": c.get("adjusted_then"),
                       "inputs": slim(inp) if inp else None, "notes": (nvs[-1]["notes"] if nvs else None),
                       "notes_at": (nvs[-1]["at"] if nvs else None), "notes_versions": len(NV.get(e["player"], []))})
@@ -233,13 +278,14 @@ def main():
                "lab": load(LAB_RES, {}).get("runs") or [],
                "sources": sources_view(calls, st, by),
                "team_advice": load(os.path.join(ROOT, "reports", "team_advice.json"), {}),
-               "players": players_view(st, owner, ros, takes),
+               "players": players_view(st, owner, ros, takes, by),
                "runs": (load(RUNS, {}).get("runs") or [])[-120:]}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("yorum dışa aktarım:", len(log), "yorum arşivde ·", n_new, "yeni ·", len(takes), "son", DAYS, "gün")
 
 
-def players_view(st, owner, ros, takes):
-    """Every covered player's current state: view + the full player file (Serhat 4 Kas: "oyuncuların status notları da görünsün")."""
+def players_view(st, owner, ros, takes, by=None):
+    """Every covered player's current state: view + the full player file (Serhat 4 Kas: "oyuncuların status notları da görünsün").
+    v11 (K195): + the action label (lib/tiers.label with the games played so far)."""
     notes = load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}
     tk = {}
     for t in takes:
@@ -253,7 +299,12 @@ def players_view(st, owner, ros, takes):
             except ValueError:
                 pass
     pj = load(os.path.join(NBA_SEASON, "proj_week.json"), {}).get("players") or {}   # F32: the week projection, its weights and why
-    return {n: {"view": v, "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, []),
+    by = by or {}
+
+    def cur(v, n):
+        lb = label_of(v, len(by.get(n) or []))
+        return {**v, "label": lb} if lb else v
+    return {n: {"view": cur(v, n), "notes": notes.get(n), "owner": owner.get(n, "FA"), "nba": (ros.get(n) or {}).get("team", ""), "takes": tk.get(n, []),
                 "news": (nl.get(n) or [])[-15:][::-1], "proj": pj.get(n)}
             for n, v in st.items()}
 
@@ -278,7 +329,11 @@ def sources_view(calls, st, by):
             latest[k] = c
     rows = {}
     for (p, src), c in latest.items():
-        r = rows.setdefault(p, {"player": p, "ours": {k: (st.get(p) or {}).get(k) for k in ("tag", "tier", "window", "rv")}, "them": {}})
+        sv = st.get(p) or {}
+        ours = {k: sv.get(k) for k in ("tag", "tier", "window", "rv", "role", "ros", "ros_range", "now_range", "window_end", "scenarios", "return")
+                if sv.get(k) not in (None, [], "")}
+        lb = label_of(ours, len(by.get(p) or []))
+        r = rows.setdefault(p, {"player": p, "ours": {**ours, **({"label": lb} if lb else {})}, "them": {}})
         r["them"][src] = {"tag": c.get("tag"), "tier": c.get("tier"), "window": c.get("window"), "date": c["at"][:10], "note": c.get("note"),
                           "eval": c.get("latest")}
     return sorted(rows.values(), key=lambda r: r["player"])

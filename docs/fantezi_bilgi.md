@@ -61,6 +61,25 @@ Okunuşu:
 - **Yaş:** 32+ oyuncuda steal / blok / dakika düşüşü genelde kalıcıdır (geri dönmesini bekleme); 20–23 yaşta asist / üçlük artışı
   çoğu zaman gerçektir.
 
+## 2b. Yaş eğrisi: beklenen seviye (OD15, 8 Kas; `lib/expected.py`, ctx.expected)
+Ölçüm: `career_ranks.json`'ta art arda iki sezonu olan oyuncular (2022-23 → 2025-26, en az birinde ilk 250, doğum tarihi ESPN kadrodan; 786 çift).
+Aynı oyuncunun maç başı değer farkı (`v`, kademe başına ≈ 0.15 v) ve sıra farkı, ikinci sezondaki yaşa göre medyan:
+
+| yaş | çift | medyan Δv | ≈ kademe | 15+ sıra yükselen | 15+ sıra düşen |
+|---|---|---|---|---|---|
+| 19–22 | 124 | +0.11 | +0.7 yukarı | %48 | %28 |
+| 23–25 | 239 | +0.04 | +0.3 yukarı | %38 | %39 |
+| 26–28 | 212 | −0.01 | 0 | %27 | %44 |
+| 29–30 | 90 | −0.01 | 0 | %28 | %48 |
+| 31–32 | 61 | −0.05 | −0.3 aşağı | %26 | %48 |
+| 33+ | 60 | −0.11 | −0.7 aşağı | %10 | %52 |
+
+(Sıra farkı havuz büyüdüğü için biraz şişkin: 2023'te 260, 2026'da 444 oyuncu sıralı; değer farkı daha güvenilir. Düşenler arasında
+sakatlık / maç kaybı da var: yaşlıda maç kaçırma payı ayrıca artar.)
+**Beklenen seviye** (`ctx.expected`): son üç tamamlanmış sezonun (20+ maç) kademeleri ağırlıklı (yeni 3, sonra 2, 1) + yukarıdaki yaş
+kayması → bir kademe (`tier`) ve eğri (`rising` ≤25 / `peak` 26–30 / `declining` 31+). Tek bir geçen sezon değil: Powell 74 → 83'te
+(33 yaş) beklenen bir alt kademedir; genç oyuncuda geçen sezondan bir kademe yukarısı "sürpriz" değildir.
+
 ## 3. Oynaklık: hangi kategori maçtan maça / haftadan haftaya sallanır (§3)
 | kategori | maç cv | hafta cv | hiç üretmediği maç |
 |---|---|---|---|
