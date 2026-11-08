@@ -5393,6 +5393,47 @@ html body .hlr .hlgo b{font:700 13px Inter,sans-serif;color:var(--ink)} html bod
 /* F64: the Box scores switch on the wide day strip (same height as the calendar button) */
 html body .gwk .gdvb{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:12px;border:0;background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 html body .gwk .gdvb svg{width:17px;height:17px} html body .gwk .gdvb[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+/* F65 + F66 (Serhat 8 Kas akşam, b2 option B): Players top — one row on every device: search · Avg | Total · Filters (n); the chips of the
+   active filters with ×, "N players" and Clear all after them (phone: on a second line); the panel opens under the row (S45) */
+#out .card.pf2{padding:10px 12px;overflow:visible}
+#out .pf2 .pfr2{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0}
+#out .pf2 .pq2r{display:flex;align-items:stretch;gap:8px;flex:0 1 auto;min-width:0}
+#out .pf2 .pq{flex:0 1 260px;width:260px;min-width:0;height:auto;min-height:36px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 11px 50%/14px;color:var(--ink);font:500 13.5px Inter,sans-serif;padding:0 10px 0 32px;outline:none;margin:0;display:block;position:static;opacity:1}
+#out .pf2 .pq:focus{border-color:var(--you)}
+#out .pf2 .pseg{margin:0;flex:none;max-width:none;border:1px solid var(--line);background:var(--soft);border-radius:12px}
+#out .pf2 .pavg button{flex:none;padding:0 12px}
+#out .pf2 .pfbtn{flex:none;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#out .pf2 .pfbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#out .pf2 .pfbtn em{font-style:normal;background:var(--acc);color:#fff;border-radius:99px;min-width:18px;height:18px;box-sizing:border-box;font:700 11px/18px Inter,sans-serif;text-align:center;padding:0 5px}
+#out .pf2 .pfbtn[aria-expanded="true"]{border-color:var(--ink)}
+#out .pf2 .pfz{display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1 1 300px;min-width:0}
+#out .pf2 .pach{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 5px 0 11px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--accbg,color-mix(in srgb,var(--acc) 14%,var(--card)));color:var(--ink);font:600 12.5px Inter,sans-serif;white-space:nowrap;cursor:pointer;flex:none}
+#out .pf2 .pach.tg{background:transparent}
+#out .pf2 .pach i{font-style:normal;width:18px;height:18px;display:grid;place-items:center;color:var(--acc);font-weight:700;font-size:14px;line-height:1}
+#out .pf2 .pfs{display:none}
+#out .pf2 .pfe{margin-left:auto;display:inline-flex;align-items:baseline;gap:10px;white-space:nowrap;flex:none}
+#out .pf2 .pfcnt{font:500 13px Inter,sans-serif;color:var(--muted)}
+#out .pf2 .pfcnt b{font:600 15px Oswald,Inter,sans-serif;color:var(--ink)}
+#out .pf2 .pfclr,#out .pf2 .pfrst{border:0;background:none;color:var(--acc);font:700 13px Inter,sans-serif;padding:4px 2px;cursor:pointer;white-space:nowrap}
+#out .pf2 .pfrst[disabled]{color:var(--muted);opacity:.5;cursor:default}
+#out .pf2 .pfp2{margin-top:10px;background:var(--soft);border-radius:14px;padding:4px 12px 12px;display:grid;gap:6px;max-width:640px}
+#out .pf2 .pfp2 .pft{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+#out .pf2 .pfp2 .pseg{width:100%;max-width:360px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:0}
+#out .pf2 .pfp2 .pseg button{flex:1 1 0;min-width:0}
+#out .pf2 .pfp2 .pseg button[disabled]{opacity:.4;cursor:default}
+#out .pf2 .pff{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+#out .pf2 .pfgo{margin-left:auto;border:0;background:var(--ink);color:var(--card);border-radius:10px;padding:8px 12px;font:700 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body .tg-v11 span.p8tl .p8wt{font:inherit;letter-spacing:.02em;margin-left:3px;padding:0;display:inline}
+@media (max-width:699px){
+  #out .card.pf2{padding:10px}
+  #out .pf2 .pfr2{display:block}
+  #out .pf2 .pq2r{width:100%}
+  #out .pf2 .pq{flex:1 1 0;width:0}
+  #out .pf2 .pavg button{padding:0 10px}
+  #out .pf2 .pfz{margin-top:8px}
+  #out .pf2:not(.pfon) .pfz{margin-top:6px}
+  #out .pf2 .pfl{display:none} #out .pf2 .pfs{display:inline}
+}
 </style>
 </head>
 <body>
@@ -7563,6 +7604,7 @@ function muWide(w, me){
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean));   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
 let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
+let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed (Value and # stay per game)
 let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
@@ -7590,8 +7632,21 @@ function zScores(pool, w, season){
   pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + r.z[c.key], 0) / D.cats.length);      // average z over the 9 categories (like Basketball Monster's Value)
   return nb ? nb.n : 0;
 }
+// K205: a view's tier on the v11 scale, whatever scale it was written in (same as lib/tiers.idx: the middle of its range → v11 band)
+const TIERB = {11: {'Top 10': [1, 10], 'Top 20': [11, 20], 'Top 35': [21, 35], 'Top 60': [36, 60], 'Top 100': [61, 100], 'Top 150': [101, 150], '150+': [151, 9999]},
+  9: {'Top 10': [1, 10], 'Top 25': [11, 25], 'Top 50': [26, 50], 'Top 80': [51, 80], 'Top 120': [81, 120], 'Top 160': [121, 160], '160+': [161, 9999]},
+  0: {'Top 25': [1, 25], 'Top 50': [26, 50], 'Top 75': [51, 75], 'Top 100': [76, 100], 'Top 125': [101, 125], 'Top 150': [126, 150], 'Below 150': [151, 9999]}};
+function tierIdx11(t){ if (!t) return -1; const rv = t.rv || 0, sc = rv >= 11 ? 11 : rv >= 9 ? 9 : 0, x = (t.window_end && t.tier) || t.ros || t.tier;
+  const b = TIERB[sc][x] || TIERB[11][x] || TIERB[9][x] || TIERB[0][x]; return b ? P8TI(Math.floor((b[0] + Math.min(b[1], 200)) / 2)) : -1; }
+// the tag chips the current data offers (v11 tiers + labels; older data: v9 tiers; oldest: tags)
+function PTAGL(){ const T = Object.values(D.tags || {}); return T.some(t => (t.rv || 0) >= 11) ? [...P8T, ...P8LBL, 'Out'] : T.some(t => t.role) ? ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160', '160+', 'Out', 'Upside'] : [...Object.keys(TGC), '150+']; }
+// OD29 (list side): a WATCH view's target = its best upward scenario ("WATCH ↑60"); i = v11 tier index (98: no target, 99: not WATCH)
+function listWatchTarget(n){ const t = (D.tags || {})[n]; if (!t || t.label !== 'WATCH') return {i: 99, s: ''};
+  const xs = (t.scenarios || []).filter(x => x && x.dir === 'up').map(x => P8T.indexOf(x.tier)).filter(i => i >= 0 && i < 6); if (!xs.length) return {i: 98, s: ''};
+  const i = Math.min(...xs); return {i, s: i === 0 ? '10' : P8L[i]}; }
 function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
+  if (Object.keys(D.tags || {}).length) { const L = PTAGL(), n0 = pTags.size; [...pTags].forEach(x => { if (!L.includes(x)) pTags.delete(x); }); if (pTags.size !== n0) st.set('ptags', [...pTags].join(',')); }   // K205: tags remembered from an older scale
   const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : per === 'l30' ? -30 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0 && i) out.push({name, owner: i.owner, nba: i.nba, t}); }); return out; };
@@ -7611,7 +7666,7 @@ function playerView(w, me, season){
     if (!TD) { if (!GD['_' + td]) { GD['_' + td] = 1; fetchDay(td).then(x => { GD[td] = x; if (tab === 'pl') paint(); }).catch(() => { GD[td] = {err: 1, games: [], players: {}}; if (tab === 'pl') paint(); }); } } }
   const pool = !pTd ? pool0 : pool0.map(r => { const l = TD && (TD.players || {})[nm(r.name)]; return l && (l.min || 0) > 0 ? {...r, z: null, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}} : null; }).filter(Boolean);   // tonight: only who played, his line tonight
   if (pTd && pool.length) zScores(pool, w, true);   // K122 (Serhat 5 Kas): Today = tonight's line valued on its own (per-game spread), and ranked / sorted by it
-  const pg = true, zm = false, wide = WIDE.matches, VV = pShow === 'val';      // per game only; two views: stats / value      // stats only (z-score view removed); Value still ranks
+  const pg = !pTot || pTd, zm = false, wide = WIDE.matches, VV = pShow === 'val';      // per game only; two views: stats / value      // stats only (z-score view removed); Value still ranks
   const stat = (r, k) => { const t = r.t, d = pg ? t.gp : 1;
     const pc = (m, a) => !a ? '–' : m === a ? (wide ? '1.00' : '1.0') : pct(m, a, 2);      // phone: two digits so the narrow columns fit
     if (k === 'fg') return pc(t.fgm, t.fga); if (k === 'ft') return pc(t.ftm, t.fta);
@@ -7631,16 +7686,24 @@ function playerView(w, me, season){
   // v9 (Serhat 4 Nov): a tier chip is "this good or better" — Top 160 includes Top 120, Top 80 …; 160+ / Out / Upside add their own groups
   const V9O = ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160'], tMax = Math.max(-1, ...[...pTags].map(x => V9O.indexOf(x)));
   // v11 (Serhat 8 Nov): tier chips = "this good or better" by Claude's short-term tier (ROS when no dated window); 150+ and Out are their own groups;
-  // label chips = that label; tier and label chosen together → both must hold
+  // label chips = that label; tier and label chosen together → both must hold.
+  // K205 (Serhat 8 Kas akşam: Top 10'da Monk / Strus): every view is mapped from its own scale (v9/v10 Top 25 … 160+, the old Top 125 …)
+  // onto the v11 tier (lib/tiers.idx: the middle of its range) — before, an older view fell back to the v9 chips, and a tag remembered
+  // from an older scale (Top 160, Upside: no chip any more, still in localStorage) kept matching. Such stale tags are dropped (PTAGL).
   const V11T = [...pTags].filter(x => P8T.includes(x)), V11L = [...pTags].filter(x => P8LBL.includes(x)), t11 = Math.max(-1, ...V11T.map(x => P8T.indexOf(x)).filter(i => i < 6));
+  const V11ON = Object.values(D.tags || {}).some(t => (t.rv || 0) >= 11);
   const pMatch = n => { const t = (D.tags || {})[n] || {}, g = tagOf(n);
-    if ((t.rv || 0) >= 11) { const out = t.role === 'out', ti = out ? -1 : P8T.indexOf((t.window_end && t.tier) || t.ros);
+    if (V11ON) { const out = t.role === 'out', ti = out ? -1 : tierIdx11(t);
       const tierOk = (!V11T.length && !pTags.has('Out')) || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6))) || (pTags.has('Out') && out);
       return tierOk && (!V11L.length || V11L.includes(t.label)); }
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
   if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
+  // OD29 (list side): with the WATCH chip on, the list can be sorted by the target (best first); no target last
+  if (pK === 'wt' && !pTags.has('WATCH')) { pK = 'z'; pD = -1; }
+  if (pK === 'wt') rows.sort((a, b) => listWatchTarget(a.name).i - listWatchTarget(b.name).i || b.zt - a.zt);
   const showTag = pFA || pTags.size > 0;
+  const TAGBL = n => { const h = TAGB(n), x = listWatchTarget(n); return x.s ? h.replace('>WATCH</span>', `>WATCH<span class="p8wt">↑${x.s}</span></span>`) : h; };   // OD29: "WATCH ↑60"
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
     return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
@@ -7649,7 +7712,7 @@ function playerView(w, me, season){
   const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${th('gp','GP')}${wide && hasDp ? (pFA ? th('adds', 'Adds', 'dpc adc') : th('dp', dfb ? "'25 $" : 'Draft $', 'dpc')) : ''}${D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('')}${th('z','Value','zt')}</tr>`;
   const EL = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';   // Yahoo eligibility
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}</td>
-    <td class="t pn">${PLPH(r.name)}<span class="pnl"><b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b>${showTag ? TAGB(r.name) : ''}${!wide && pK === 'adds' ? `<span class="adp">${ADV(r)}</span>` : ''}</span><small>${PINJ(r)}<span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `${pFA ? `<td class="dpc adc" title="Change in ESPN % rostered">${ADV(r)}</td>` : `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>`}` : ''}
+    <td class="t pn">${PLPH(r.name)}<span class="pnl"><b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b>${showTag ? TAGBL(r.name) : ''}${!wide && pK === 'adds' ? `<span class="adp">${ADV(r)}</span>` : ''}</span><small>${PINJ(r)}<span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}</span></small></td><td class="mu">${r.t.gp}</td>${wide && hasDp ? `${pFA ? `<td class="dpc adc" title="Change in ESPN % rostered">${ADV(r)}</td>` : `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>`}` : ''}
     ${D.cats.map(c => `<td style="${heatOn && !pTd ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pTd ? r.t[k] : pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
@@ -7664,19 +7727,32 @@ function playerView(w, me, season){
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
-  // K130 (Serhat 5 Kas): six periods → a dropdown (Season, Last month, Last 2 weeks, Last week, Yesterday, Today); Show is a dropdown too
-  const PERS = [['season', 'Season'], ['l30', 'Last month'], ['l14', 'Last 2 weeks'], ['l7', 'Last week'], ['yest', 'Yesterday'], ['today', 'Today']];
-  const segPer = `<label class="psel"><select data-pselper aria-label="Stats period">${PERS.map(([k, a]) => `<option value="${k}"${pPer === k ? ' selected' : ''}>${a}</option>`).join('')}</select></label>`;
-  const segShow = `<label class="psel"><select data-pselshow aria-label="Show">${[['all', 'All players'], ...(me ? [['mine', 'My players']] : []), ['fa', 'Free agents']].map(([k, l]) => `<option value="${k}"${(k === 'mine' ? pMine : k === 'fa' ? pFA : !pMine && !pFA) ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
-  const V11ON = Object.values(D.tags || {}).some(t => (t.rv || 0) >= 11), V9ON = Object.values(D.tags || {}).some(t => t.role), TAGL = V11ON ? [...P8T, ...P8LBL, 'Out'] : V9ON ? ['Top 10', 'Top 25', 'Top 50', 'Top 80', 'Top 120', 'Top 160', '160+', 'Out', 'Upside'] : [...Object.keys(TGC), '150+'], chips = `<div class="pchips">${TAGL.map(t => `<button class="pfc tc-${TGC[t] || 'none'}" data-ptag="${esc(t)}" aria-pressed="${pTags.has(t)}">${esc(t)}</button>`).join('')}${pTags.size ? '<button class="pfc pclr" data-ptag="">Clear</button>' : ''}</div>`;
-  const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search players'}" aria-label="Search players" value="${esc(pQ)}">`;
-  const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
-  const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button></span>`;
-  const topW = `<div class="card lg plc ptop${pQ ? ' sopen' : ''}"><div class="ptb2"><div class="prow"><span class="plab">Stats</span>${segPer}<span class="plab">Show</span>${segShow}${srch}</div><div class="prow ptags"><span class="plab">Tags</span>${chips}</div></div></div>`;
-  // F54 B (Serhat 3 Nov): phones / iPad portrait — one row: search + "Filters (n)"; the panel holds period, scope, Claude's tags and the sort
-  const topN = `<div class="card lg plc ptop pfx${pQ ? ' sopen' : ''}"><div class="pfr">${srch}<button class="pfb" data-pfb aria-expanded="${pFOpen}">Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
-      ${pFOpen ? `<div class="pfp"><div class="pft">Period</div>${segPer}<div class="pft">Show</div>${segShow}<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chips}<div class="pft">Sort</div>${segSort}</div>` : ''}</div>`;
-  return `${wide ? topW : topN}
+  // F65 + F66 (Serhat 8 Kas akşam, b2 option B; same on every device): one row — search · Avg | Total · "Filters (n)"; every choice that differs
+  // from the default is a chip with × (period, show, Claude's tiers / labels, sort); "23 players" and "Clear all" after the chips.
+  // The panel under the row holds every option (K130's six periods, Show, tiers, labels, sort). No total / average row (Serhat: not wanted).
+  const PERS = [['season', 'Season', 'Season'], ['l30', 'Last month', 'Month'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['yest', 'Yesterday', 'Yest.'], ['today', 'Today', 'Today']];
+  const LS = (a, b) => a === b ? esc(a) : `<span class="pfl">${esc(a)}</span><span class="pfs">${esc(b)}</span>`;   // full / phone label
+  const TAGL = PTAGL(), V9ON = !V11ON && TAGL.includes('Upside');
+  const pill = (attr, on, l, x = '') => `<button class="pfc" ${attr} aria-pressed="${on}"${x}>${l}</button>`;
+  const chipsOf = L => `<div class="pchips">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
+  const grpTags = V11ON ? `<div class="pft">Tier · this good or better</div>${chipsOf([...P8T, 'Out'])}<div class="pft">Claude's view</div>${chipsOf(P8LBL)}`
+    : `<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chipsOf(TAGL)}`;
+  const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
+  const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds' || pK === 'wt');   // how many filters differ from the default
+  const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds' && pK !== 'wt'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button>${V11ON ? `<button data-psort="wt" aria-pressed="${pK === 'wt'}"${pTags.has('WATCH') ? '' : ' disabled title="With the WATCH filter"'}>Target</button>` : ''}</span>`;
+  const segAvg = `<span class="pseg pavg" title="${pTd ? 'One game: average = total' : 'Stats per game or summed over the period (Value and # stay per game)'}"><button data-pavg="avg" aria-pressed="${!pTot}">Avg</button><button data-pavg="tot" aria-pressed="${pTot}">Total</button></span>`;
+  const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
+  const per = PERS.find(x => x[0] === pPer) || PERS[0];
+  const achips = [pPer !== 'season' ? X('per', '', LS(per[1], per[2])) : '', pFA ? X('show', '', LS('Free agents', 'FA')) : pMine ? X('show', '', LS('My players', 'Mine')) : '',
+    ...TAGL.filter(t => pTags.has(t)).map(t => X('tag', t, esc(t))), pK === 'adds' ? X('sort', '', 'Sort: Adds') : pK === 'wt' ? X('sort', '', 'Sort: target') : ''].join('');
+  const cnt = `<span class="pfcnt" id="pcnt"><b>${pTd && !pool.length ? 0 : rows.length}</b> ${rows.length === 1 ? 'player' : 'players'}</span>`;
+  const panel = !pFOpen ? '' : `<div class="pfp2"><div class="pft">Stats</div><div class="pchips">${PERS.map(([k, l]) => pill(`data-pper="${k}"`, pPer === k, esc(l))).join('')}</div>
+      <div class="pft">Show</div><div class="pchips">${pill('data-pall2', !pMine && !pFA, 'All players')}${me ? pill('data-pm', pMine, 'My players') : ''}${pill('data-pfa', pFA, 'Free agents')}</div>
+      ${grpTags}<div class="pft">Sort</div>${segSort}
+      <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
+  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}${segAvg}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
+      <div class="pfz">${achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
+  return `${top}
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList()}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
@@ -8088,17 +8164,28 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   document.querySelectorAll('[data-pfb]').forEach(b => b.onclick = e => { e.stopPropagation(); pFOpen = !pFOpen; paint(); });   // F54
   document.querySelectorAll('[data-ptag]').forEach(b => b.onclick = e => { e.stopPropagation(); const t = b.dataset.ptag; if (!t) pTags.clear(); else if (pTags.has(t)) pTags.delete(t); else pTags.add(t); st.set('ptags', [...pTags].join(',')); paint(); });   // F53
   document.querySelectorAll('[data-psort]').forEach(b => b.onclick = e => { e.stopPropagation(); pK = b.dataset.psort; pD = -1; paint(); });   // F55: Rank / Adds
+  document.querySelectorAll('[data-pavg]').forEach(b => b.onclick = e => { e.stopPropagation(); pTot = b.dataset.pavg === 'tot'; st.set('ptot', pTot ? '1' : '0'); paint(); });   // F65: Avg | Total
+  document.querySelectorAll('[data-pfx]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.pfx;   // F65: a chip's × removes that one filter
+    if (k === 'per') { pPer = 'season'; pTd = false; st.set('pper', pPer); st.set('ptd', '0'); }
+    else if (k === 'show') { pMine = pFA = false; st.set('pmine', '0'); st.set('pfa', '0'); }
+    else if (k === 'sort') { pK = 'z'; pD = -1; }
+    else if (k === 'tag') { pTags.delete(b.dataset.pfv); st.set('ptags', [...pTags].join(',')); }
+    paint(); });
+  document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = 'season'; pTd = false; pMine = pFA = false; pTags.clear(); pK = 'z'; pD = -1;   // F66: Clear all / Reset
+    st.set('pper', 'season'); st.set('ptd', '0'); st.set('pmine', '0'); st.set('pfa', '0'); st.set('ptags', ''); paint(); });
   document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pper]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = b.dataset.pper; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pfa]').forEach(b => b.onclick = e => { e.stopPropagation(); pFA = true; pMine = false; st.set('pfa', pFA ? '1' : '0'); st.set('pmine', pMine ? '1' : '0'); paint(); });
-  { const q = $('.plc .pq'), card = $('.plt');
+  { const q = $('#out .pf2 .pq') || $('.plc .pq'), card = $('.plt');
     const run = () => { const v = pQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); card.classList.toggle('srch', !!v);
       [card, $('.pinj')].filter(Boolean).forEach(c => c.querySelectorAll('tbody tr[data-q]').forEach(tr => tr.style.display = !v || tr.dataset.q.includes(v) ? '' : 'none'));
       const hit = c => c && [...c.querySelectorAll('tbody tr[data-q]')].some(tr => tr.style.display !== 'none');   // K40: a card with no match hides (no empty table header); none anywhere → one line
       if (card) card.classList.toggle('nohit', !!v && !hit(card)); if ($('.pinj')) $('.pinj').classList.toggle('nohit', !!v && !hit($('.pinj')));
       let nm_ = $('#pnone'); if (!nm_ && card) { nm_ = document.createElement('div'); nm_.id = 'pnone'; nm_.className = 'card pnone'; card.after(nm_); }
-      if (nm_) { nm_.hidden = !(v && !hit(card) && !hit($('.pinj'))); nm_.textContent = `No player matches "${pQ.trim()}".`; } fitAll(); };
+      if (nm_) { nm_.hidden = !(v && !hit(card) && !hit($('.pinj'))); nm_.textContent = `No player matches "${pQ.trim()}".`; }
+      const pc = $('#pcnt'); if (pc && card) { const n = [...card.querySelectorAll('tbody tr[data-q]')].filter(tr => tr.style.display !== 'none').length; pc.innerHTML = `<b>${n}</b> ${n === 1 ? 'player' : 'players'}`; }   // F66: the count follows the search
+      fitAll(); };
     if (q) { q.oninput = () => { pQ = q.value; run(); }; q.onclick = e => { e.stopPropagation(); const r = q.getBoundingClientRect(); if (q.value && e.clientX > r.right - 32) { q.value = ''; pQ = ''; run(); } }; if (pQ) run(); } }   // K24: a tap on the × clears
   document.querySelectorAll('[data-goweek]').forEach(b => b.onclick = e => { e.stopPropagation(); tab = 'mu'; st.set('tab', tab); sel_ = +b.dataset.goweek; render(); });
   document.querySelectorAll('[data-psb]').forEach(b => b.onclick = e => { e.stopPropagation(); const c = b.closest('.plc'), q = c.querySelector('.pq');
