@@ -113,6 +113,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | OD33 | P2 | **SELL HIGH / BUY LOW ile CORE / ROSTER aynı anda**: oyuncu SELL HIGH ise aynı zamanda CORE ya da ROSTER da olabilir; iki etiket birlikte gösterilsin (ör. "CORE · SELL HIGH"). | açık | OD21 | main+dev |
 | F76 | P2 | **Telefonda takım sayfası da oyuncu kartı gibi açılır pencere**: Back yerine × düğmesi; aşağı kaydırınca üstte takım renginde ince şerit + takım adı kalsın (oyuncu kartındaki gibi). | açık | — | dev |
 | OD34 | P1 | **Yorumlar bazen dolambaçlı** (LaVine: oynadığı / kaçırdığı maç sayısı ayrıca anılmış, akış dağınık). Yazım kuralı: önce hüküm, sonra 2–3 neden, gereksiz sayı yok; örnekli. | açık | — | main |
+| F77 | P1 | **Games açılışı ve Claude's takes ayarları** (Serhat 8 Kas gece): (1) geniş ekranda (iPad yatay, PC) Games varsayılan **All** açılsın; telefonda ve dar ekranda hayır (bugünkü gibi tek maç / liste). (2) takes süzgeci (All / Interesting / None) ve yerleşim (Inline / Below) Games çubuğundan **ayarlara** taşınsın; varsayılan **Relevant + Below**. (3) "Interesting" yerine **"Relevant"**: benim takımımla ilgili oyuncular + boştaki (FA) oyuncular, ama FA'lar seçici: izlemediğimiz (görüşü / etiketi olmayan) ve o gece kötü oynamış FA yazılmaz; FA ancak durumu değişmişse (rol / görüş / dönüş) ya da iyi oynayıp izlemeye değerse. | açık | F70 | dev |
 
 ## 3. Hatırlatmalar
 
