@@ -141,3 +141,51 @@ def label(v, rank_now=None, gp=0, rank_l14=None):
     if ros_i == O("Top 100"):
         return "ROSTER"
     return "WATCH" if up else None
+
+
+V11_KEYS = ("ros_range", "now_range", "window_end", "scenarios", "return")
+
+
+def fill_v11(v, versions, hours=2):
+    """K195: an archived v11 view (frozen before take_export kept the v11 fields) → the missing range fields from the matching
+    saved view (current + history of player_state): newest v11 version not later than the view (+`hours`) with the same ros / tier.
+    Returns a new dict; never invents a range (no match → unchanged)."""
+    if not v or (v.get("rv") or 0) < V11 or v.get("ros_range"):
+        return v
+    import datetime as _dt
+    at = v.get("at") or ""
+    try:
+        lim = (_dt.datetime.fromisoformat(at.replace("Z", "+00:00")) + _dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        lim = "9"
+    ok = [x for x in versions or [] if (x.get("rv") or 0) >= V11 and x.get("ros_range") and x.get("at", "") <= lim
+          and all(x.get(k) == v.get(k) for k in ("ros", "tier", "role") if v.get(k) is not None)]
+    if not ok:
+        return v
+    src = max(ok, key=lambda x: x.get("at", ""))
+    return {**v, **{k: src[k] for k in V11_KEYS if src.get(k) not in (None, "", []) and v.get(k) in (None, "", [])}}
+
+
+def range_bounds(v, key="ros_range"):
+    """(best_rank, worst_rank) a v11 range field covers, e.g. ["Top 20", "Top 60"] → (11, 60); None when the view has no range."""
+    lo, hi = rng(v, key)
+    if lo is None:
+        return None
+    return BOUNDS[ORDER[lo]][0], BOUNDS[ORDER[hi]][1]
+
+
+def range_text(v, key="ros_range"):
+    """"Top 20–60" / "Top 150–150+" / "Top 10" for a v11 range field (single tier when both ends are the same)."""
+    lo, hi = rng(v, key)
+    if lo is None:
+        return ""
+    return ORDER[lo] if lo == hi else f"{ORDER[lo]}–{ORDER[hi].replace('Top ', '')}"
+
+
+def off_tiers(rank, v, key="ros_range"):
+    """How many v11 tiers a rank is outside a range: 0 inside, + worse than the range, − better."""
+    lo, hi = rng(v, key)
+    if lo is None or not rank:
+        return None
+    i = ORDER.index(band(rank))
+    return i - hi if i > hi else i - lo if i < lo else 0
