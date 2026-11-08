@@ -87,6 +87,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | F71 | P2 | **Matchups "29 done · 8 left" daha güzel gösterilsin** (K193'ün ardından). Tasarım. | tasarım bekliyor (8 Kas akşam: çizimler gönderildi) | — | dev |
 | F72 | P2 | **Dokunmatikte basılabilir olanlar belli değil** (ör. Moves ekranında "Underwood", "Santi Aldama" basılabilir ama anlaşılmıyor). Tasarım: dokunulabilirlik işareti. | tasarım bekliyor (8 Kas akşam: çizimler gönderildi) | — | dev |
 | OD29 | P2 | **WATCH çok fazla, hangisi daha kıymetli belli değil**: WATCH içinde öncelik (ör. senaryonun hedefi / olasılığı / zamanı; "watch closely" vs "far watch") ya da başka etiket. Tartışılacak. | tartışılacak | OD21 | main |
+| F73 | P2 | **My team → Roster gün seçici ("‹ Tomorrow 📅 ›") küçük ve sıkışık** (telefon, Serhat 8 Kas): News · Season · gün seçici aynı satırda; gün düğmesi daha büyük olmalı, gerekirse ikinci satıra geçsin; takvim ikonu ayrı ve belirgin. Tasarım. | tasarım bekliyor (8 Kas akşam) | — | dev |
 
 ## 3. Hatırlatmalar
 
