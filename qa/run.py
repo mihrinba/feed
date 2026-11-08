@@ -50,6 +50,9 @@ PROBE = r"""
   // R3 sekme menüsü her ekranda görünür
   const tabs = [...document.querySelectorAll('.ntabs button, .ntabs a, #rail .rti')].filter(vis);   // wide: the left menu (F31)
   if (view !== 'tpage' && view !== 'pl_card' && tabs.length < 6) add('R3', `görünen sekme ${tabs.length}/6`);
+  // R70 (K206) geniş ekranda oyuncu kartı penceresi görünen alanın ortasında ve tamamı görünür
+  if (view === 'pl_card' && W >= 900) { const b = document.querySelector('#sheet.on .box'); if (b) { const r = b.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : H;
+    if (r.top < -1 || r.bottom > vh + 1 || Math.abs(r.top - (vh - r.bottom)) > 3) add('R70', `kart penceresi ${Math.round(r.top)}–${Math.round(r.bottom)} / ${Math.round(vh)}`); } }
   // R4 satırlarda isim ile sayılar aynı hizada (telefon)
   if (phone) {
     const T = [['.ptb tbody tr:not(.sec)', 'td.n b span, td.n b', 'td.kc, td.sh'], ['.gbx tbody tr:not(.gsec)', 'td.gn b span, td.gn b', 'td:not(.gn):not(.gp):not(.go)'],
