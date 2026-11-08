@@ -88,6 +88,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | F72 | P2 | **Dokunmatikte basılabilir olanlar belli değil** (ör. Moves ekranında "Underwood", "Santi Aldama" basılabilir ama anlaşılmıyor). Tasarım: dokunulabilirlik işareti. | tasarım bekliyor (8 Kas akşam: çizimler gönderildi) | — | dev |
 | OD29 | P2 | **WATCH çok fazla, hangisi daha kıymetli belli değil**: WATCH içinde öncelik (ör. senaryonun hedefi / olasılığı / zamanı; "watch closely" vs "far watch") ya da başka etiket. Tartışılacak. | tartışılacak | OD21 | main |
 | F73 | P2 | **My team → Roster gün seçici ("‹ Tomorrow 📅 ›") küçük ve sıkışık** (telefon, Serhat 8 Kas): News · Season · gün seçici aynı satırda; gün düğmesi daha büyük olmalı, gerekirse ikinci satıra geçsin; takvim ikonu ayrı ve belirgin. Tasarım. | tasarım bekliyor (8 Kas akşam) | — | dev |
+| K212 | P1 | **My team → Tomorrow (gelecek hafta) kadrosunda Util'lerin arasına F girmiş** (Serhat 8 Kas, telefon: G, G, G, F, F, C, Util, Util, **F Coulibaly**, Util Burries, BN…). Gelecek haftanın (W4) Yahoo kadrosu henüz yok; site tahmin ediyor (geçen haftanın kilitli kadrosu, bırakılan başlangıç oyuncusunun yerine benchteki en iyi). Bırakılan Wiggins'in (F) yerine gelen Coulibaly kendi yuvasında (F'ler arasında) değil sona eklenmiş. Düzeltme: yerine geçen oyuncu bırakılanın yuvasına; ayrıca ekranda bu kadronun **tahmin** olduğu açıkça yazılsın (Matchups'taki "lineups estimated" gibi; My team'de görünmüyor). | açık | — | dev |
 
 ## 3. Hatırlatmalar
 
