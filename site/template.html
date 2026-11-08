@@ -5588,6 +5588,23 @@ html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important
 .gl-fl .gl-fb{justify-content:center;margin-top:auto}
 @media (max-width:699px){ #out .gbx td.gn small.gsm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #out .gbx td.gn small.gsm .gl-lb{margin:0 5px 0 0;vertical-align:0} }   /* phones: the label first on the small line, the rest cut with … (R49) */
 #out .gbx td.gn b .gl-lb{margin-left:2px}
+/* ==== u3 (8 Kas gece): K231 — Players Filters panel on one grid (S60): every chip group on the same columns (phone 12, ≥700 px 24),
+   chips of a group equal width and height, the same 6 px gaps everywhere; Sort is chips like the rest; Reset / Show on the grid's edges ==== */
+#out .pf2 .pfp2{gap:0;padding:2px 12px 12px}
+#out .pf2 .pfp2 .pft{margin:12px 0 6px;line-height:12px}
+#out .pf2 .pfp2 .pchips{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+#out .pf2 .pfp2 .pchips .pfc{grid-column:span 3;height:34px;padding:0 4px;box-sizing:border-box;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#out .pf2 .pfp2 .pg-per .pfc,#out .pf2 .pfp2 .pg-show .pfc,#out .pf2 .pfp2 .pg-sort .pfc{grid-column:span 4}
+#out .pf2 .pfp2 .pfc[disabled]{opacity:.4;cursor:default}
+#out .pf2 .pff{margin-top:12px;padding-top:12px;gap:8px}
+#out .pf2 .pfrst{padding:0;height:34px}
+#out .pf2 .pfgo{height:34px;padding:0 14px;box-sizing:border-box}
+@media (min-width:700px){
+  #out .pf2 .pfp2{max-width:760px}
+  #out .pf2 .pfp2 .pchips{grid-template-columns:repeat(24,minmax(0,1fr))}
+  #out .pf2 .pfp2 .pg-tag .pfc{grid-column:span 6}   /* tiers / labels 4 a row while 8 do not fit ("SELL HIGH", iPad portrait) */
+}
+@media (min-width:900px){ #out .pf2 .pfp2 .pg-tag .pfc{grid-column:span 3} }
 </style>
 </head>
 <body>
@@ -5695,7 +5712,7 @@ const HELP = {
  bud: `<h3>League · Budgets</h3>
   <p>Each team's FAAB left (budget minus the winning bids logged), the bar, pick-ups this season and adds used this week, in standings order. <b>?</b> = a pick-up with unknown $, so at most this much is left.</p>`,
  pl: `<h3>Players</h3>
-  <p><b>Stats</b>: Season, last 2 weeks, last week or Today, per game. <b>Show</b>: all players, yours or free agents (FA); search by player or team. # = per-game rank in 9-cat; <b>Value</b> = average z-score (v on the card); colors per column from best (green) to worst (red). Under the name: injury, Claude's tag + tier, games played. Tap a player for his card: averages, <b>More seasons</b> (older seasons, each with its rank that year), games, news, Claude's take, ownership, ⇄ Compare.</p>
+  <p><b>Stats</b>: Season, last 2 weeks, last week or Today, per game. <b>Show</b>: all players, yours or free agents (FA); search by player or team. <b>Avg | Total</b>: stats per game or summed over the period; # and <b>Value</b> follow (Total: games played count). # = rank in 9-cat; <b>Value</b> = average z-score (v on the card); colors per column from best (green) to worst (red). Under the name: injury, Claude's tag + tier, games played. Tap a player for his card: averages, <b>More seasons</b> (older seasons, each with its rank that year), games, news, Claude's take, ownership, ⇄ Compare.</p>
   ${TAKEH}`
 };
 
@@ -7937,7 +7954,7 @@ function muWide(w, me){
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean));   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
 let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
-let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed (Value and # stay per game)
+let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed; F75: Value and # too (z from the totals)
 let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1';
 function playerPool(w, season){
   const info = new Map();
@@ -7951,9 +7968,19 @@ function playerPool(w, season){
   return out;
 }
 // z-scores over the pool. FG% / FT% are volume-weighted: z of (makes − league% × attempts), so a 9/10 shooter outranks a 2/2 one.
-function zScores(pool, w, season){
+// F75 (Serhat 8 Kas gece): Players → Total ranks by the period's totals. Norms on totals like build.py league_norms: the top-N pool
+// (N = the league's z pool, 168) picked by total value in two passes, mean / sd over it; FG% / FT% = makes − league% × attempts.
+function totNorms(pool, topN){
+  const K = D.cats.map(c => c.key), raw = (t, lg, c) => c === 'fg' ? t.fgm - lg.fg * t.fga : c === 'ft' ? t.ftm - lg.ft * t.fta : c === 'tov' ? -t.tov : t[c];
+  const nrm = P => { const sm = k => P.reduce((n, r) => n + r.t[k], 0), lg = {fg: sm('fgm') / (sm('fga') || 1), ft: sm('ftm') / (sm('fta') || 1)}, e = {lg, n: P.length};
+    K.forEach(c => { const v = P.map(r => raw(r.t, lg, c)), m = v.reduce((a, b) => a + b, 0) / (v.length || 1); e[c] = [m, Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1]; }); return e; };
+  const value = (t, e) => K.reduce((n, c) => n + (raw(t, e.lg, c) - e[c][0]) / e[c][1], 0);
+  let P = pool; for (let i = 0; i < 2 && P.length; i++) { const e = nrm(P); P = [...pool].sort((a, b) => value(b.t, e) - value(a.t, e)).slice(0, topN); }
+  return nrm(P); }
+function zScores(pool, w, season, tot){
   // Mean / sd come from every NBA player with >= 15 min per game in the period (build.py: norms); without them, from the rostered pool.
-  const N = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], nb = N && (N.pg || N.tot), PG = !!(N && N.pg);      // per game: z of each player's per-game line vs the pool's per-game spread      // like Basketball Monster: z always from the period's totals (games played count); Per game only changes the shown stats
+  // tot (F75): 1 = z of the period's totals against build.py's total norms; 2 = totals of a game-log window (Last week / 2 weeks / month), norms from the pool (totNorms)
+  const N0 = ((D.norms || {})[w.week] || {})[season ? 'season' : 'week'], N = tot === 2 ? {tot: totNorms(pool, (N0 && N0.tot && N0.tot.n) || 168)} : tot ? (N0 && N0.tot ? {tot: N0.tot} : null) : N0, nb = N && (N.pg || N.tot), PG = !!(N && N.pg);      // per game: z of each player's per-game line vs the pool's per-game spread      // like Basketball Monster: z always from the period's totals (games played count); Per game only changes the shown stats
   const sum = k => pool.reduce((n, r) => n + r.t[k], 0), lg = nb ? nb.lg : {fg: sum('fgm') / (sum('fga') || 1), ft: sum('ftm') / (sum('fta') || 1)};
   const raw = (r, c) => { const t = r.t, k = PG && t.gp ? 1 / t.gp : 1;
     return c === 'fg' ? (t.fgm - lg.fg * t.fga) * k : c === 'ft' ? (t.ftm - lg.ft * t.fta) * k : (c === 'tov' ? -t.tov : t[c]) * k; };
@@ -7983,7 +8010,7 @@ function playerView(w, me, season){
   const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : per === 'l30' ? -30 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0 && i) out.push({name, owner: i.owner, nba: i.nba, t}); }); return out; };
-  const pool0 = ['l7', 'l14', 'l30'].includes(pPer) ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season);
+  const pool0 = ['l7', 'l14', 'l30'].includes(pPer) ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season, pTot && !pTd ? (['l7', 'l14', 'l30'].includes(pPer) ? 2 : 1) : 0);   // F75: Total → z (Value, #) from the totals
   let TD = null;
   const PINJ = r => { const x = (D.inj || {})[r.name]; return x ? `<i class="ijs pli">${esc(x)}</i>` : ''; };   // K20: injury tag first on the player's small line
   // Players → Today: the player's game ("vs LAL · 112–95 · Q3 5:21"); not a link (Serhat removed it, the row opens the card)
@@ -8032,9 +8059,10 @@ function playerView(w, me, season){
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
   if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
-  // OD29 (list side): with the WATCH chip on, the list can be sorted by the target (best first); no target last
-  if (pK === 'wt' && !pTags.has('WATCH')) { pK = 'z'; pD = -1; }
-  if (pK === 'wt') rows.sort((a, b) => listWatchTarget(a.name).i - listWatchTarget(b.name).i || b.zt - a.zt);
+  // OD29 (list side) → K231 (Serhat 8 Kas gece: "Target" sort not understood, removed): with the WATCH chip on, the default order
+  // (Rank) is by the target by itself — best target first, no target last, ties by Value; a column sort still wins
+  if (pK === 'wt') { pK = 'z'; pD = -1; }
+  if (pTags.has('WATCH') && pK === 'z' && pD === -1) rows.sort((a, b) => listWatchTarget(a.name).i - listWatchTarget(b.name).i || b.zt - a.zt);
   const showTag = pFA || pTags.size > 0;
   const TAGBL = n => { const h = TAGB(n), x = listWatchTarget(n); return x.s ? h.replace('>WATCH</span>', `>WATCH<span class="p8wt">↑${x.s}</span></span>`) : h; };   // OD29: "WATCH ↑60"
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
@@ -8067,20 +8095,20 @@ function playerView(w, me, season){
   const LS = (a, b) => a === b ? esc(a) : `<span class="pfl">${esc(a)}</span><span class="pfs">${esc(b)}</span>`;   // full / phone label
   const TAGL = PTAGL(), V9ON = !V11ON && TAGL.includes('Upside');
   const pill = (attr, on, l, x = '') => `<button class="pfc" ${attr} aria-pressed="${on}"${x}>${l}</button>`;
-  const chipsOf = L => `<div class="pchips">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
+  const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   const grpTags = V11ON ? `<div class="pft">Tier · this good or better</div>${chipsOf([...P8T, 'Out'])}<div class="pft">Claude's view</div>${chipsOf(P8LBL)}`
     : `<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
-  const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds' || pK === 'wt');   // how many filters differ from the default
-  const segSort = `<span class="pseg"><button data-psort="z" aria-pressed="${pK !== 'adds' && pK !== 'wt'}">Rank</button><button data-psort="adds" aria-pressed="${pK === 'adds'}"${pFA ? '' : ' disabled title="Free agents only"'}>Adds</button>${V11ON ? `<button data-psort="wt" aria-pressed="${pK === 'wt'}"${pTags.has('WATCH') ? '' : ' disabled title="With the WATCH filter"'}>Target</button>` : ''}</span>`;
-  const segAvg = `<span class="pseg pavg" title="${pTd ? 'One game: average = total' : 'Stats per game or summed over the period (Value and # stay per game)'}"><button data-pavg="avg" aria-pressed="${!pTot}">Avg</button><button data-pavg="tot" aria-pressed="${pTot}">Total</button></span>`;
+  const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
+  const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
+  const segAvg = `<span class="pseg pavg" title="${pTd ? 'One game: average = total' : 'Stats per game or summed over the period (Value and # follow: per game or from the totals)'}"><button data-pavg="avg" aria-pressed="${!pTot}">Avg</button><button data-pavg="tot" aria-pressed="${pTot}">Total</button></span>`;
   const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
   const per = PERS.find(x => x[0] === pPer) || PERS[0];
   const achips = [pPer !== 'season' ? X('per', '', LS(per[1], per[2])) : '', pFA ? X('show', '', LS('Free agents', 'FA')) : pMine ? X('show', '', LS('My players', 'Mine')) : '',
-    ...TAGL.filter(t => pTags.has(t)).map(t => X('tag', t, esc(t))), pK === 'adds' ? X('sort', '', 'Sort: Adds') : pK === 'wt' ? X('sort', '', 'Sort: target') : ''].join('');
+    ...TAGL.filter(t => pTags.has(t)).map(t => X('tag', t, esc(t))), pK === 'adds' ? X('sort', '', 'Sort: Adds') : ''].join('');
   const cnt = `<span class="pfcnt" id="pcnt"><b>${pTd && !pool.length ? 0 : rows.length}</b> ${rows.length === 1 ? 'player' : 'players'}</span>`;
-  const panel = !pFOpen ? '' : `<div class="pfp2"><div class="pft">Stats</div><div class="pchips">${PERS.map(([k, l]) => pill(`data-pper="${k}"`, pPer === k, esc(l))).join('')}</div>
-      <div class="pft">Show</div><div class="pchips">${pill('data-pall2', !pMine && !pFA, 'All players')}${me ? pill('data-pm', pMine, 'My players') : ''}${pill('data-pfa', pFA, 'Free agents')}</div>
+  const panel = !pFOpen ? '' : `<div class="pfp2"><div class="pft">Stats</div><div class="pchips pg-per">${PERS.map(([k, l]) => pill(`data-pper="${k}"`, pPer === k, esc(l))).join('')}</div>
+      <div class="pft">Show</div><div class="pchips pg-show">${pill('data-pall2', !pMine && !pFA, 'All players')}${me ? pill('data-pm', pMine, 'My players') : ''}${pill('data-pfa', pFA, 'Free agents')}</div>
       ${grpTags}<div class="pft">Sort</div>${segSort}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}${segAvg}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
