@@ -5421,24 +5421,21 @@ html body .tg-v11 span.p8tl .p8wt{font:inherit;letter-spacing:.02em;margin-left:
   #out .pf2 .pfl{display:none} #out .pf2 .pfs{display:inline}
 }
 /* ==== t3 (8 Kas akşam): F69 · F71 ==== */
-/* F71 (Serhat chose B): finished count + one dot per game not finished (live = green blinking, left = hollow); right-hand team mirrors */
-.mu-gp{display:inline-flex !important;align-items:center;gap:6px;flex-wrap:nowrap;vertical-align:middle;max-width:100%}
+/* K229 (Serhat chose option 3; replaces F71's dots): "29⁺² /37" — big finished count, small green blinking +live, faint /total */
+.mu-gp{display:inline-flex !important;align-items:baseline;gap:0;flex-wrap:nowrap;white-space:nowrap;vertical-align:baseline;max-width:100%}
 .mu-gp.gpx{text-decoration:none}
-.mu-gp.gpx .mu-dn{text-decoration:underline dotted;text-underline-offset:2px}
-.mu-gp .mu-n{font-weight:700;color:var(--ink)}
-.mu-dots{display:inline-flex;gap:2px;align-items:center;flex-wrap:nowrap}
-.mu-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;box-sizing:border-box}
-.mu-dot.lf{border:1.4px solid color-mix(in srgb,var(--muted) 75%,transparent)}
-.mu-dot.lv{background:var(--live);animation:mublink 1.4s ease-in-out infinite}
-.mu-dots em{font:600 10.5px Inter,sans-serif;font-style:normal;color:var(--muted);margin-left:2px}
+.mu-gp.gpx .mu-n{text-decoration:underline dotted;text-underline-offset:2px;text-decoration-thickness:1px}
+.mu-gp .mu-n{font:600 1.45em/1 Oswald,Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mu-gp .mu-lv{align-self:flex-start;font:800 .85em/1 Inter,sans-serif;color:var(--live);margin-left:1px;animation:mublink 1.4s ease-in-out infinite}
+.mu-gp .mu-of{font:500 1em/1 Oswald,Inter,sans-serif;color:var(--muted);margin-left:3px;font-variant-numeric:tabular-nums}
+/* the open matchup's header (wide pane, phone's open matchup): the count big, like the mockup */
+#out .mwh .mu-gp .mu-n,#out .mt2 .mu-gp .mu-n{font-size:24px} #out .mwh .mu-gp .mu-of,#out .mt2 .mu-gp .mu-of{font-size:15px} #out .mwh .mu-gp .mu-lv,#out .mt2 .mu-gp .mu-lv{font-size:12px}
+.mu-gp .mu-ld{display:none;flex:none;width:6px;height:6px;border-radius:50%;background:var(--live);margin-left:4px;align-self:center;animation:mublink 1.4s ease-in-out infinite}
 @keyframes mublink{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){ .mu-dot.lv{animation:none} }
-#out .tB .mu-gp,#out .mt.r .mu-gp{flex-direction:row-reverse}
-#out .mt2 .mu-gp{flex-direction:column;gap:4px}
-.mu-gp .mu-dn{white-space:nowrap}
-#out .mwi .mu-gp{flex-direction:column !important;align-items:flex-start;gap:3px} #out .mwi .tB .mu-gp{align-items:flex-end}
-#out .mwi .mu-dots{flex-wrap:wrap;row-gap:2px} #out .mwi .tB .mu-dots{justify-content:flex-end}
-#out .mt2 .mu-dots{flex-wrap:wrap;justify-content:center;max-width:64px;row-gap:3px}
+@media (prefers-reduced-motion:reduce){ .mu-gp .mu-lv,.mu-gp .mu-ld{animation:none} }
+/* narrow: the wide screen's open list rows → "29/37" + the dot */
+#out .mwi .mu-gp .mu-lv{display:none} #out .mwi .mu-gp .mu-ld{display:inline-block;order:3}
+#out .mwi .mu-gp .mu-n{font-size:1.25em} #out .mwi .mu-gp .mu-of{margin-left:0}
 /* F71: who has more games left ("+3 games UND"; your edge green, theirs red) */
 .mu-edge{font-style:normal;font-weight:700;color:var(--muted)} .mu-edge.g{color:var(--g)} .mu-edge.r{color:var(--m)}
 #out .mc2 .mu-edge{display:inline-block;margin:3px auto 0;padding:2px 8px;border-radius:99px;font:700 11px Inter,sans-serif;white-space:nowrap;background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -5591,6 +5588,8 @@ html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important
 /* OD33 (8 Kas gece): a joined label "CORE · SELL HIGH" = two chips side by side (card, Players list, Games takes) */
 html body .fvh>span.p8lb+span.p8lb{margin-left:-4px} html body .tg-v11 span.p8tl+span.p8tl{margin-left:3px} .gl-lb+.gl-lb{margin-left:3px}
 @media (max-width:699px){ #out .gbx td.gn small.gsm .gl-lb+.gl-lb{margin-left:-2px} }
+/* K230: Today's player line "LAL @ ATL 00:00" stays one line on the wide table (fitNames shortens it to "@ATL 00:00") */
+.wt td.pn small:has(.gm){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -5820,6 +5819,9 @@ const fv3 = (c, v) => (c === 'fg' || c === 'ft') ? (v ? (v >= 1 ? '1.000' : v.to
 const fv = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(2).replace(/^0/, '') : '–') : Number(v).toLocaleString('en-US');
 const n1 = v => v.toLocaleString('en-US',{minimumFractionDigits:1, maximumFractionDigits:1});
 const hm = d => d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+// K230 (Serhat 8 Kas gece): Today's player line names the game — "LAL @ ATL 00:00"; where it doesn't fit, the short "@ATL 00:00" / "vs LAL 00:00" (fitNames)
+const GMTAG = (g, tm) => { const away = g.teams.find(x => x !== g.home) || '', opp = g.teams.find(x => x !== tm) || '', sh = `${g.home === tm ? 'vs ' : '@'}${opp}`;
+  return `<span class="gm" data-s="${esc(sh)}">${esc(away)} @ ${esc(g.home)}</span> `; };
 const nm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 /* F23: ESPN % rostered and its change (our own snapshots: over `days`; days 0 = ESPN's own change number) */
 let ROSTN = null; const RO = n => { if (!ROSTN) ROSTN = Object.fromEntries(Object.entries(D.rost || {}).map(([k, v]) => [nm(k), v])); return ROSTN[nm(n)] || null; };
@@ -6085,10 +6087,10 @@ const outNote = (w, t) => { if (!(w === CUR && LIVEOK)) return []; return roster
 const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t), d = gp - n;     // done (finished games) · going on now · still to play
   if (!L && !n) return `${gp} GP`;
   const ti = `${d + n + L} games in all: ${d} done${n ? `, ${n} live` : ''}, ${L} left${on.length ? '. Games left exclude: ' + on.join('; ') : ''}`;
-  // F71 (Serhat chose B, 8 Kas): the finished count + one dot per game not finished — live = green blinking dot, left = hollow dot; past 12 the hollow ones fold to "○×14"
-  if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span></span>`;   // nothing played yet: no dots to compare
-  const dt = c => `<i class="mu-dot ${c}"></i>`, dots = n + L > 12 ? dt('lv').repeat(n) + (L ? dt('lf') + `<em>×${L}</em>` : '') : dt('lv').repeat(n) + dt('lf').repeat(L);
-  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><span class="mu-dn"><span class="mu-n">${d}</span> done</span><span class="mu-dots">${dots}</span></span>`; };
+  // K229 (Serhat chose option 3, 8 Kas gece; replaces F71's dots): one line "29⁺² /37" — big = finished games (live NOT inside), small green blinking "+2" = on court now (only when live), "/37" = all games (small, faint); left only in the tooltip.
+  // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
+  if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span></span>`;   // nothing played yet
+  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<sup class="mu-lv">+${n}</sup><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span></span>`; };
 // F71: who has more games left in a matchup ("+3 games UND"); in your own matchup your edge is green, theirs red (G1)
 const gpEdge = (w, a, b, me) => { if (w.final) return ''; const la = teamLeft(w, a) + liveCount(w, a), lb = teamLeft(w, b) + liveCount(w, b), x = la - lb;
   if (!x) return la ? '<em class="mu-edge">even games</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
@@ -6231,7 +6233,7 @@ function ptable(w, team, compact){
     if (today) { const g = gameOf(s);
       const tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
       const stx = !g ? '' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
-      sub = !g ? `${esc(tm)} · no game` : `<span class="vs">${g.home === tm ? 'vs' : '@'} ${esc(opp)} · </span>${stx}`;   // today: opponent and game status (opponent dropped if it doesn't fit)
+      sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${stx}`;   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
@@ -7916,7 +7918,7 @@ function wtable(w, team){
     if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row;
     if (today) { const g = gameOf(s), tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
-      sub = !g ? `${esc(tm)} · no game` : `${g.home === tm ? 'vs' : '@'} ${esc(opp)} · ${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;
+      sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${g.state === 'in' ? `<em>${esc(g.detail)}</em>` : esc(g.detail || 'Final')}`;   // K230
       soon = !!(g && g.state === 'pre');   // plays later tonight: not greyed like the ones without a game (S8)
       row = l ? cells(l) : (!g || (g.state === 'pre' && !(D.inj || {})[s.player])) ? dash : cells({...zero(), gp: 0}); }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
@@ -8420,8 +8422,9 @@ function paint(){
   bind();
 }
 // a player name that doesn't fit its cell (e.g. with the on-court dot) switches to the short form from players.json
-function fitNames(){ document.querySelectorAll('.ptb.td').forEach(t => { const sm = [...t.querySelectorAll('td.n small')];   // opponent dropped in every row if one row doesn't fit
-    if (sm.some(x => x.querySelector('.vs') && x.scrollWidth > x.clientWidth)) t.querySelectorAll('.vs').forEach(v => v.remove()); });
+function fitNames(){ document.querySelectorAll('.ptb.td, table.wt').forEach(t => { const sm = [...t.querySelectorAll('td.n small, td.pn small')].filter(x => x.querySelector('.gm')), ov = x => x.scrollWidth > x.clientWidth + 0.5;
+    // K230: "LAL @ ATL 00:00" in every row; if one row doesn't fit, the short "@ATL 00:00" in every row (same form down the table); a row that still doesn't fit drops the game
+    if (sm.some(ov)) { sm.forEach(x => { const g = x.querySelector('.gm'); g.textContent = g.dataset.s; }); sm.filter(ov).forEach(x => x.querySelector('.gm').remove()); } });
   document.querySelectorAll('.ptb td.n b span[data-s]').forEach(sp => { const b = sp.parentElement;
   const over = () => b.scrollWidth > b.clientWidth || sp.scrollWidth > sp.clientWidth;
   // too long: first drop the initial ("L. Markkanen" → "Markkanen"), then the short name from players.json
