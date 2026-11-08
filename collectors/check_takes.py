@@ -29,6 +29,11 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   UYARI  (v7) dönen cümle: "even though" / "although" (Ware); önce sonuç, neden ayrı cümlede.
   UYARI  (v7) elenen bağlantı: "too few to separate", "than with …" (Bey–Missi); elediğin oyuncuyu anma.
   UYARI  (v7) Radar'da upside yok (Ware): yüksek tavan kayda yazılır ve yorumda net söylenir.
+  v11.1 (8 Kas, yorum kalitesi; claude_yorum.md "v11.1"): q_opener (OD19 / K192 "Nothing changes" / "Still" açılışı, UYARI) ·
+         q_streak (K183 "third straight start" / "minutes fall every game" ctx.minutes'a karşı, HATA) · q_normal_min (K185 "his normal 24"
+         ortalamadan 3+ uzak, UYARI) · q_min_range (OD17 olağandışı dakika ±8, beklenen dakika yok, UYARI) · q_tier_text (K187 hüküm
+         cümlesindeki kademe görüşle çelişiyor, HATA) · görüş: q_merge_down (OD14) · q_expected / q_rank_gap (OD15) · q_last_season
+         (OD16) · q_window_same (OD18) · q_capacity (OD15 ek, rapor) — hepsi UYARI. "--" de uzun çizgi gibi (K185).
 v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
 Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
 Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
@@ -38,6 +43,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import NBA_SEASON, RAW  # noqa: E402
 import tiers as TR  # noqa: E402
+import expected as EXP  # noqa: E402
 
 ADV = os.path.join(NBA_SEASON, "advice.json")
 STATE = os.path.join(NBA_SEASON, "player_state.json")
@@ -170,6 +176,8 @@ AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style",
+    "q_opener": "style", "q_streak": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
+    "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -185,7 +193,205 @@ MAX_CHARS = 600   # OD13 (Serhat 8 Kas): 2280 yorumda p99 = 489 karakter (en uzu
 STRICT_V = 8   # v8: the most frequent v7 warnings become errors (vague view, turning sentence, long sentence, Out name without return)
 
 
-def check_take(player, x, E, T, out_names, strict=None):
+# ---- v11.1 — yorum kalitesi (8 Kas; OD14–OD19, K183, K185, K187) ------------------------------------------------------------
+Q_OPENER = re.compile(r"^\s*(?:Nothing (?:has )?changes?|No change|Still)\b")
+_W = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+      "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+_NW = r"(?P<n>\d+(?:st|nd|rd|th)?|" + "|".join(_W) + r")"
+STREAK = re.compile(r"(?P<pre>\bstart(?:ed|s)? (?:for the |(?:the|his) last |each of the last )?)?\b" + _NW + r"\s+(?:straight|consecutive)\s+"
+                    r"(?P<what>starts?|games?(?: (?:off the bench|off it|as a starter|in the starting (?:five|lineup)|as a reserve|on the bench))?)", re.I)
+MIN_EVERY = re.compile(r"\b(?:minutes|playing time)\b[^.;]{0,40}\b(?:every|each) (?:game|night|outing)\b|\bminutes (?:keep|kept|have kept) (?:falling|dropping|shrinking|rising|climbing|growing)", re.I)
+NORMAL_MIN = re.compile(r"\b(?:normal|usual|typical|regular)\s+(\d{1,2})(?:-minute\b|\s+minutes?\b|\s+min\b|(?=\s*(?:--|[.,;)]|$)))", re.I)
+MIN_EXPECT = re.compile(r"\bexpect\w*\b|\b(?:plays|averag\w+|is at|stays at|back to|returns? to)\s+(?:about |around |near )?\d{1,2}\b|\b\d{1,2}-minute (?:season )?(?:average|load|role|workload)|\b\d{1,2}(?: minutes)? in close games|\b\d{1,2} to \d{1,2}\b|\b\d{1,2}\s*(?:to|–|-)\s*\d{1,2}\s+minutes|\b(?:about|around|near|roughly|back to|closer to|toward|under|over)\s+\d{1,2}\s+(?:minutes|a night|a game)|\b\d{1,2}\+? minutes (?:a night|a game|going forward|from here)", re.I)
+REASON = re.compile(r"\b(role|start\w*|bench|minutes|usage|shots?|rotation|age|\d{2}-year-old|injur\w*|surgery|return\w*|luck\w*|shoot\w*|"
+                    r"FG|3P|FT|rookie|trade\w*|career|last season|last year|ranked|percent)\b|%", re.I)
+LAST_SEASON_TXT = re.compile(r"\blast (?:season|year)\b|\b2025-26\b|\branked \d+(?:st|nd|rd|th)\b|\b\d+(?:st|nd|rd|th) last\b", re.I)
+COMMON_START = {"a", "an", "the", "he", "his", "it", "that", "this", "still", "nothing", "outside", "with", "without", "back", "overtime",
+                "blocks", "steals", "minutes", "threes", "one", "two", "three", "after", "since", "both", "so", "for", "at", "in", "on", "only"}
+NAME_STOP = {"Top", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "Oct", "ESPN", "FG", "FT", "NBA", "He", "His", "The", "A", "An", "It", "That",
+             "This", "Expect", "Outside", "Still", "Nothing", "With", "Without", "If", "Until", "Then", "Up", "Down", "And", "But", "In", "On", "At"}
+
+
+def _others_before(snt, end, player):
+    """Is another (capitalized) name in the sentence before position `end`? Then the claim may be about him, not `player`."""
+    me = set(player.replace("-", " ").split())
+    toks = re.findall(r"(?<=\s)[A-Z][a-z'’.]+", " " + snt[:end])
+    if toks and re.match(r"[A-Z][a-z]+$", toks[0]) and toks[0].lower() in COMMON_START:
+        toks = toks[1:]
+    return any(t_.rstrip(".") not in me and t_.rstrip(".") not in NAME_STOP and not re.match(r"(Twenty|Thirty|Forty|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)", t_)
+               for t_ in toks if t_)
+
+
+def view_at(v, at):
+    """The view (current or from its history) that stood when a take was written: latest one dated on or before the take's day."""
+    if not v:
+        return None
+    cands = [v] + [h for h in (v.get("history") or []) if isinstance(h, dict)]
+    day = (at or "9")[:10]
+    ok = [c for c in cands if (c.get("at") or "")[:10] <= day]
+    return max(ok, key=lambda c: c.get("at") or "") if ok else None
+
+
+def _tier_claims(t):
+    """Hüküm cümlesindeki kademe iddiaları (K187): [("in" | "out", "Top N")]; senaryo cümlecikleri (if / unless / would) hariç."""
+    ss = sentences(t or "")
+    if not ss:
+        return []
+    out = []
+    for cl in re.split(r"[;,:]|\bbut\b|\band\b", ss[0]):
+        if re.search(r"\b(if|unless|would|could|when|once|possible|chance|risk|upside|ceiling|case|from|was|were|last|needs?)\b", cl, re.I):
+            continue
+        for m in re.finditer(r"\b(outside(?: of)? the|not (?:a |the |even )?)?\s*Top (\d+)\b|\b(1[56]0)\+", cl, re.I):
+            if m.group(3):
+                out.append(("out", "Top " + m.group(3)))
+            elif m.group(1):
+                out.append(("out", "Top " + m.group(2)))
+            else:
+                out.append(("in", "Top " + m.group(2)))
+    return out
+
+
+def check_quality(player, x, cx, view, ev=None):
+    """v11.1 yorum metni kontrolleri (rv ≥ 11). cx: olayın ctx'i (yazıldığı an), view: o anki görüş (view_at), ev: olay (game / line)."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    t = x.get("text") or ""
+    ev, cx = ev or {}, cx or {}
+    # OD19 / K192: maç notu (ve yorum) "Nothing changes" / "Still" ile açılmaz: hüküm + tek neden
+    if Q_OPENER.search(t):
+        add("UYARI", "q_opener", f"kalıp açılış \"{Q_OPENER.search(t).group(0).strip()}\": önce hüküm (\"A Top 60 player: …\"), sonra tek neden")
+    mins = [m for m in (cx.get("minutes") or []) if isinstance(m, list) and len(m) > 3]
+    # K183: seri iddiaları ctx.minutes'a karşı ([tarih, dk, rakip, S/B, fark, faul], son 6 maç)
+    for snt in sentences(t):
+        for m in STREAK.finditer(snt):
+            if not mins or _others_before(snt, m.start(), player):
+                continue
+            w = m.group("what").lower()
+            bench = "bench" in w or "reserve" in w or ("off it" in w and "bench" in snt.lower())
+            start = w.startswith("start") or "starter" in w or "starting" in w or bool(m.group("pre"))
+            if not (bench or start):
+                continue
+            n_raw = m.group("n").lower()
+            n = _W.get(n_raw) or int(re.sub(r"\D", "", n_raw) or 0)
+            want = "B" if bench else "S"
+            k = 0
+            for r in reversed(mins):
+                if r[3] != want:
+                    break
+                k += 1
+            if (k < len(mins) and n != k) or (k == len(mins) and n < k):
+                add("HATA", "q_streak", f"\"{m.group(0).strip()}\" ama veride son {k} maç {'yedek' if bench else 'ilk 5'} ({', '.join(r[0] + r[3] for r in mins)})")
+        for m in MIN_EVERY.finditer(snt):
+            cl0 = max(snt.rfind(c_, 0, m.start()) for c_ in (",", ";", ":", "--"))   # dakika serisi: sadece aynı cümlecikteki özne
+            if len(mins) < 3 or _others_before(snt[cl0 + 1:], m.start() - cl0 - 1, player):
+                continue
+            seq = [r[1] for r in mins[-4:]]
+            down = re.search(r"fall|drop|shrink|lost|los|down|fewer|cut", snt, re.I)
+            up = re.search(r"ris|climb|grow|gain|more|up\b", snt, re.I)
+            ok_down = all(b < a for a, b in zip(seq, seq[1:]))
+            ok_up = all(b > a for a, b in zip(seq, seq[1:]))
+            if (down and not up and not ok_down) or (up and not down and not ok_up):
+                add("HATA", "q_streak", f"\"{m.group(0).strip()}\" ama son maçların dakikası {seq}")
+    # K185: "his normal / usual N minutes" ortalamayla (±3) uyuşmalı; başka oyuncunun dakikasıysa o maçın takım kutusuyla
+    gm, line = ev.get("game") or {}, ev.get("line") or {}
+    for snt in sentences(t):
+        for m in NORMAL_MIN.finditer(snt):
+            n = int(m.group(1))
+            refs = []
+            if _others_before(snt, m.start(), player):
+                for b in gm.get("team_box") or []:
+                    if re.search(r"\b" + re.escape(b[0].split()[-1]) + r"\b", snt[:m.start()]) and b[2]:
+                        refs = [b[2]]
+                        who = b[0]
+                if not refs:
+                    continue
+            else:
+                who = player
+                refs = [r_ for r_ in ((cx.get("season") or {}).get("min"), gm.get("min_avg_before"),
+                                     (sum(r[1] for r in mins[-5:]) / len(mins[-5:]) if mins else None)) if r_]
+            if refs and all(abs(n - r_) > 3 for r_ in refs):
+                add("UYARI", "q_normal_min", f"\"{m.group(0)}\": {who} ortalaması {', '.join(f'{r_:.1f}' for r_ in refs)} (±3 değil)")
+    # OD17: olağandışı dakika (önceki ortalamadan ±8) → sebep + bundan sonra beklenen dakika
+    if x.get("kind") == "game" and line.get("min") is not None:
+        avg_b = gm.get("min_avg_before")
+        if avg_b is None and (cx.get("gp") or 0) >= 4 and (cx.get("season") or {}).get("min"):
+            avg_b = (cx["season"]["min"] * cx["gp"] - line["min"]) / (cx["gp"] - 1)
+        exit_ = line["min"] < (avg_b or 0) and re.search(r"\b(left|exited|ended his night|injur\w*|hurt|ejected)\b", t, re.I)   # erken çıkış: sebep yeter
+        if avg_b is not None and (cx.get("gp") or 0) >= 4 and abs(line["min"] - avg_b) >= 8 and not MIN_EXPECT.search(t) and not exit_:
+            add("UYARI", "q_min_range", f"{int(line['min'])} dk (ortalama {avg_b:.1f}): sebep ve bundan sonra beklenen dakika (\"expect 26 to 30 minutes\") yok")
+    # K187: hüküm cümlesindeki kademe, o anki görüşle çelişmesin
+    if view and (view.get("rv") or 0) >= TR.V11:
+        O = TR.ORDER
+        names = [view.get(k) for k in ("tier", "ros")] + list(view.get("ros_range") or []) + list(view.get("now_range") or [])
+        have = {n_ for n_ in names if n_ in O}
+        cur = [O.index(n_) for n_ in (view.get("tier"), view.get("ros")) if n_ in O]
+        for kind_, tn in _tier_claims(t):
+            if tn not in O and tn != "Top 150":
+                continue
+            if kind_ == "in" and tn not in have:
+                add("HATA", "q_tier_text", f"metin \"{tn}\" diyor ama görüş {view.get('tier')} / ROS {view.get('ros')} {view.get('ros_range') or ''}")
+            elif kind_ == "out" and cur and all(i <= O.index(tn) for i in cur):
+                add("HATA", "q_tier_text", f"metin \"outside the {tn}\" diyor ama görüş {view.get('tier')} / ROS {view.get('ros')}")
+    return out
+
+
+def check_view_quality(pn, v, cx, last_text):
+    """v11.1 görüş kontrolleri (rv ≥ 11): OD14 birleşme yönü, OD15 beklenen seviye ve bugünkü sıra, OD16 geçen sezon, OD18 boş dönem."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    O, cx, lt = TR.ORDER, cx or {}, last_text or ""
+    ros = v.get("ros")
+    if ros not in O:
+        return out
+    ri = O.index(ros)
+    # OD14: önceki görüş ayrıksa (Şimdi ≠ ROS) ve yeni görüş tek kademeyse, varsayılan ROS; ROS'tan aşağı inmek veri ister
+    pv = cx.get("view") or {}
+    if pv.get("tier") and pv.get("ros") and pv["tier"] != pv["ros"] and not v.get("now_range") and (pv.get("rv") or 0) < TR.V11:
+        pb = TR.bounds(pv["ros"], pv.get("rv"))     # yeni kademe önceki ROS'un sıra aralığının tamamen altındaysa iniş (Top 120 → Top 150 değil)
+        if pb and TR.BOUNDS[ros][0] > pb[1] and not re.search(r"\b(role|minutes|usage|start\w*|bench|rotation|shots?)\b", lt, re.I):
+            add("UYARI", "q_merge_down", f"önceki görüş {pv['tier']} / ROS {pv['ros']} ayrıktı; birleşince {ros} (ROS'un altı): ROS'u düşüren rol / dakika / kullanım yorumda yok (OD14)")
+    if v.get("role") == "out":
+        return out
+    # OD15: beklenen seviye (üç sezon + yaş) ile 2+ kademe fark → yorumda neden
+    ex = cx.get("expected") or EXP.expected(cx.get("history"))
+    if ex and abs(ri - ex["idx"]) >= 2 and not REASON.search(lt):
+        add("UYARI", "q_expected", f"ROS {ros}, beklenen {ex['tier']} (sezonlar {ex['seasons']}, yaş {ex['age']}, {ex['curve']}): neden yok (OD15)")
+    rs, gp = ((cx.get("rank") or {}).get("season")), cx.get("gp", 0)
+    lo, hi = TR.rng(v)
+    if rs and gp >= 7 and lo is not None:
+        bi = O.index(TR.band(rs))
+        gap = lo - bi if bi < lo else (bi - hi if bi > hi else 0)
+        if gap >= 2 and not REASON.search(lt):
+            add("UYARI", "q_rank_gap", f"bugün #{rs} ({O[bi]}) ama aralık {v.get('ros_range')}: 2+ kademe fark, yorumda neden yok (OD15)")
+    # OD16: geçen tam sezon (40+ maç) tavanımızdan iyiyse yorum onu anar
+    car = [c for c in ((cx.get("history") or {}).get("career") or []) if len(c) > 3 and isinstance(c[3], int) and str(c[0]) < "2026-27"]
+    if car and lo is not None:
+        c0 = max(car, key=lambda c: str(c[0]))
+        if (c0[1] or 0) >= 40 and O.index(TR.band(c0[3])) < lo and not LAST_SEASON_TXT.search(lt):
+            add("UYARI", "q_last_season", f"geçen sezon #{c0[3]} ({c0[1]} maç) = {TR.band(c0[3])}, aralığın en iyisi {O[lo]}: yorum geçen sezonu anmıyor (OD16)")
+    # OD18: dönem kademesi = ROS ise dönem anlamsız
+    if v.get("now_range") and list(v.get("now_range")) == list(v.get("ros_range") or []) and v.get("tier") == ros:
+        add("UYARI", "q_window_same", f"now_range {v['now_range']} = ros_range: dönem bir şey değiştirmiyor, now_range / window yazma (OD18)")
+    return out
+
+
+def capacity(views, slack=10):
+    """OD15 ek (7 Kas: Top 160'a kadar 175 oyuncu): kümülatif kademe sayısı kademe sınırını slack'ten fazla aşarsa UYARI."""
+    out = []
+    n = [0] * len(TR.ORDER)
+    for v in views:
+        if (v.get("rv") or 0) >= TR.V11 and v.get("ros") in TR.ORDER and v.get("role") != "out":
+            n[TR.ORDER.index(v["ros"])] += 1
+    c = 0
+    for i, tn in enumerate(TR.ORDER[:-1]):
+        c += n[i]
+        cap = TR.BOUNDS[tn][1]
+        if c > cap + slack:
+            out.append(("UYARI", "q_capacity", f"ROS {tn} ve üstü {c} oyuncu (sınır {cap} + {slack})"))
+    return out
+
+
+def check_take(player, x, E, T, out_names, strict=None, view=None):
     """One take → [(level, code, message)]. level: "HATA" / "UYARI". Used by main(), collectors/lab.py and tests.
     E: events by id (for the data behind the take), T: team context, out_names: {name: team} of Out / Suspension players."""
     out = []
@@ -233,8 +439,8 @@ def check_take(player, x, E, T, out_names, strict=None):
         rep_ = [v for v in NUM.findall(t) if v in sv]
         if len(rep_) >= 3:
             add("UYARI", "repeat_basis", f"dayanak tekrarı (ortalamalar üstte yazıyor): {', '.join(rep_)}")
-    if "—" in t:
-        add("UYARI", "dash", "uzun çizgi (—)")
+    if "—" in t or re.search(r"\s--\s|\w--\w", t):   # K185: ASCII "--" de uzun çizgi gibi
+        add("UYARI", "dash", "uzun çizgi (— / --)")
     me = set(player.replace("-", " ").split())
     for snt in ss:
         for m in out_names:
@@ -252,6 +458,8 @@ def check_take(player, x, E, T, out_names, strict=None):
         for v in NUM.findall(t):
             if v not in ok and v not in tiers_in_text and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                 add("UYARI", "num_not_in_data", f"{v} veride yok")
+    if rv >= TR.V11:   # v11.1 yorum kalitesi
+        out.extend(check_quality(player, x, ev6.get("ctx") or {}, view_at(view, x.get("at")) if view else None, ev6))
     return out
 
 
@@ -322,7 +530,7 @@ def check_v11(pn, v, cx, last_text):
     return out
 
 
-def check_view(pn, v, cx, last_text, team_inj=None):
+def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
@@ -463,6 +671,7 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     if (v.get("rv") or 0) >= TR.V11:   # v11 (Serhat 8 Kas, görüş kartı P8)
         out.extend(check_v11(pn, v, cx, last_text))
+        out.extend(check_view_quality(pn, v, cx, view_text or last_text))
     return out
 
 
@@ -522,8 +731,10 @@ def main():
         for i in takestore.load_inputs().values():
             if i["id"] not in E and i.get("ctx"):
                 tm = i["ctx"].get("team")
-                E[i["id"]] = {"id": i["id"], "kind": i["id"].split(":")[0], "player": i["player"], "team": tm, "ctx": i["ctx"]}
+                E[i["id"]] = {"id": i["id"], "kind": i["id"].split(":")[0], "player": i["player"], "team": tm, "ctx": i["ctx"],
+                              "line": i.get("line"), "game": i.get("game")}
                 T.setdefault(tm, {"injuries": i.get("team_injuries") or []})
+    PS = load(STATE, {}).get("players") or {}
     since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     err, warn, n, per = [], [], 0, []
     for player, L in src.items():
@@ -531,7 +742,7 @@ def main():
             if not allx and x.get("at", "") < since:
                 continue
             n += 1
-            res = check_take(player, x, E, T, out_names)
+            res = check_take(player, x, E, T, out_names, view=PS.get(player))
             per.append({"id": x.get("id"), "player": player, "rv": x.get("rv"), "at": x.get("at"),
                         "issues": [[lv, code, msg, AXIS.get(code, "style")] for lv, code, msg in res]})
             for lv, code, msg in res:
@@ -546,12 +757,15 @@ def main():
                 warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
         warn.extend(f"{pn} dosya: {m}" for m in check_dossier(v, FACTS.get(pn)))
     views = []
-    for pn, v in (load(STATE, {}).get("players") or {}).items():
+    for lv, code, msg in capacity(PS.values()):
+        warn.append(f"kademe kapasitesi: {msg}")
+    for pn, v in PS.items():
         if (v.get("rv") or 0) < 2 or (not allx and v.get("at", "") < since):
             continue
         lt = max((y for y in adv.get(pn) or []), key=lambda y: y.get("at", ""), default={}).get("text", "")
         tm = (E_ctx.get(pn) or {}).get("team")
-        res = check_view(pn, v, E_ctx.get(pn), lt, (T.get(tm) or {}).get("injuries") if tm else None)
+        vt = " ".join(y.get("text", "") for y in adv.get(pn) or [] if y.get("at", "")[:10] >= (v.get("at") or "")[:10])   # v11.1: görüşle yazılan yorumlar
+        res = check_view(pn, v, E_ctx.get(pn), lt, (T.get(tm) or {}).get("injuries") if tm else None, view_text=vt)
         views.append({"player": pn, "rv": v.get("rv"), "issues": [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in res]})
         for lv, code, msg in res:
             (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")

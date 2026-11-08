@@ -1,0 +1,99 @@
+"""v11.1 yorum kalitesi (8 Kas): OD14–OD19, K183, K185, K187 kontrolleri (collectors/check_takes.py) ve lib/expected.py."""
+import check_takes as C
+import expected as EXP
+
+V = {"rv": 11, "at": "2026-11-08T07:00:00Z", "role": "own", "tier": "Top 150", "ros": "Top 150", "ros_range": ["Top 100", "Top 150"]}
+MINS = [["10-31", 20, "X", "B", 3, 1], ["11-02", 28, "X", "S", 5, 2], ["11-04", 30, "X", "S", -4, 3], ["11-06", 38, "X", "S", 2, 1]]
+
+
+def codes(text, kind="game", cx=None, view=None, ev=None, player="Walter Burries"):
+    x = {"id": f"{kind}:{player}:2026-11-07", "kind": kind, "rv": 11, "at": "2026-11-08T07:00:00Z", "text": text}
+    return {c: lv for lv, c, _ in C.check_quality(player, x, cx or {}, view, ev)}
+
+
+def test_opener_nothing_changes_or_still():   # OD19 / K192
+    assert codes("Nothing changes, a Top 150 player.")["q_opener"] == "UYARI"
+    assert "q_opener" in codes("Still Top 60 until Holmgren returns (~Jan 2).")
+    assert "q_opener" not in codes("A Top 150 player: the starting job is real.")
+
+
+def test_streak_vs_box():   # K183 (Burries: "fourth straight start", box 3)
+    cx = {"minutes": MINS}
+    assert codes("A Top 150 player. It was his fourth straight start.", cx=cx)["q_streak"] == "HATA"
+    assert "q_streak" not in codes("A Top 150 player. It was his third straight start.", cx=cx)
+    assert "q_streak" not in codes("A Top 150 player. He started for the third straight game.", cx=cx)
+    # başka oyuncunun serisi bu oyuncunun kutusuyla ölçülmez
+    assert "q_streak" not in codes("A Top 150 player. Rollins came off the bench for the fourth straight game.", cx=cx)
+    falling = {"minutes": [["11-01", 30, "X", "S", 0, 0], ["11-02", 17, "X", "B", 0, 0], ["11-04", 24, "X", "B", 0, 0], ["11-06", 14, "X", "B", 0, 0]]}
+    assert "q_streak" in codes("A Top 150 player. His minutes have dropped every game since he lost the job.", cx=falling)
+
+
+def test_normal_minutes_teammate_and_own():   # K185 (Ware: "Turner played his normal 24"; Turner averages 27.4)
+    ev = {"game": {"team_box": [["Myles Turner", 24, 27.4, 5, 1, "S"]], "min_avg_before": 20.0}, "line": {"min": 13}}
+    assert codes("Top 150. Turner played his normal 24 minutes.", ev=ev, player="Kel'el Ware")["q_normal_min"] == "UYARI"
+    assert "q_normal_min" not in codes("Top 150. Turner played 24 minutes with five fouls.", ev=ev, player="Kel'el Ware")
+    cx = {"season": {"min": 22.3}, "minutes": [["11-07", 22, "X", "B", 0, 0]]}
+    assert "q_normal_min" not in codes("A Top 150 player. The night came with his normal 22 minutes.", cx=cx, player="Obi Toppin")
+    assert "q_normal_min" in codes("A Top 150 player. The night came with his normal 30 minutes.", cx=cx, player="Obi Toppin")
+
+
+def test_dash_ascii():   # K185 (3)
+    x = {"id": "game:P:2026-11-07", "kind": "game", "rv": 11, "at": "2026-11-08T07:00:00Z", "text": "A Top 150 player. Six threes -- a hot night."}
+    assert "dash" in {c for _, c, _ in C.check_take("P", x, {}, {}, {})}
+
+
+def test_unusual_minutes_need_expectation():   # OD17 (Burries 38 dk)
+    ev = {"game": {"min_avg_before": 26.0}, "line": {"min": 38}}
+    cx = {"gp": 6, "season": {"min": 28.0}}
+    assert codes("A Top 150 player. The 38 minutes came in overtime.", cx=cx, ev=ev)["q_min_range"] == "UYARI"
+    assert "q_min_range" not in codes("A Top 150 player. The 38 minutes came in overtime; expect 28 to 32 as the starter.", cx=cx, ev=ev)
+    low = {"game": {"min_avg_before": 26.0}, "line": {"min": 9}}
+    assert "q_min_range" not in codes("A Top 150 player. He left with an ankle injury after 9 minutes.", cx=cx, ev=low)
+
+
+def test_tier_text_vs_view():   # K187 (Edey: görüş Top 160, not "Still outside the Top 160")
+    assert codes("Still outside the Top 150. He blocked four shots.", view=V)["q_tier_text"] == "HATA"
+    assert codes("A Top 60 player. He blocked four shots.", view=V)["q_tier_text"] == "HATA"
+    assert "q_tier_text" not in codes("A Top 150 player; Top 60 if Turner misses time.", view=V)
+    out = dict(V, tier="150+", ros="150+", ros_range=["Top 150", "150+"])
+    assert "q_tier_text" not in codes("Outside the Top 150, with Top 100 possible while he starts.", view=out)
+    assert "q_tier_text" not in codes("A Top 150 player, down from the Top 60 he was last season.", view=V)
+
+
+def test_view_at_picks_the_view_of_the_day():
+    v = dict(V, history=[{"at": "2026-11-06T07:00:00Z", "tier": "Top 80", "ros": "Top 80", "rv": 10}])
+    assert C.view_at(v, "2026-11-08T08:00:00Z")["rv"] == 11
+    assert C.view_at(v, "2026-11-07T08:00:00Z")["rv"] == 10
+
+
+def test_merge_down_needs_reason():   # OD14 (Collins 160 / 120 → 160)
+    cx = {"view": {"tier": "Top 80", "ros": "Top 50", "rv": 10}}
+    v = dict(V, ros="Top 100", tier="Top 100", ros_range=["Top 100", "Top 150"])
+    hit = {c for _, c, _ in C.check_view_quality("P Q", v, cx, "A Top 100 player. The FG will improve.")}
+    assert "q_merge_down" in hit
+    assert "q_merge_down" not in {c for _, c, _ in C.check_view_quality("P Q", v, cx, "A Top 100 player: his minutes fell to 24 as a reserve.")}
+    # Top 120 (81–120) → Top 150 (101–150) bir iniş değil: aralıklar örtüşüyor
+    cx2 = {"view": {"tier": "Top 160", "ros": "Top 120", "rv": 9}}
+    assert "q_merge_down" not in {c for _, c, _ in C.check_view_quality("P Q", V, cx2, "A Top 150 player.")}
+
+
+def test_expected_and_last_season():   # OD15 / OD16
+    hist = {"age": 34, "career": [["2026-27", 8, 30, 140], ["2025-26", 70, 34, 19], ["2024-25", 79, 35, 23], ["2023-24", 72, 34, 26]]}
+    ex = EXP.expected(hist)
+    assert ex["curve"] == "declining" and ex["tier"] == "Top 35" and ex["seasons"][0][0] == "2025-26"
+    v = dict(V, ros="Top 100", tier="Top 100", ros_range=["Top 60", "Top 100"])
+    got = {c for _, c, _ in C.check_view_quality("P Q", v, {"history": hist}, "A Top 100 player.")}
+    assert {"q_expected", "q_last_season"} <= got
+    ok = {c for _, c, _ in C.check_view_quality("P Q", v, {"history": hist}, "A Top 100 player. He ranked 19th last season; at 37 the usage fell.")}
+    assert not ({"q_expected", "q_last_season"} & ok)
+    assert EXP.expected({"age": 21, "career": [["2026-27", 8, 30, 40]]}) is None   # çaylak: geçmiş yok
+    young = EXP.expected({"age": 21, "career": [["2025-26", 70, 30, 70], ["2024-25", 70, 25, 120]]})
+    assert young["curve"] == "rising" and young["shift"] < 0
+
+
+def test_window_same_and_capacity():   # OD18, OD15 ek
+    v = dict(V, tier="150+", ros="150+", ros_range=["Top 150", "150+"], now_range=["Top 150", "150+"], window_end="2026-12-01")
+    assert "q_window_same" in {c for _, c, _ in C.check_view_quality("P Q", v, {}, "Outside the Top 150.")}
+    vs = [dict(V, ros="Top 10")] * 21
+    assert C.capacity(vs) and C.capacity(vs)[0][1] == "q_capacity"
+    assert not C.capacity([dict(V, ros="Top 10")] * 20)

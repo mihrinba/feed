@@ -140,6 +140,44 @@ play-in, takas sinyali). Kaynak: `team_ctx` + haberler (`news`, `news_log`) + ke
 Bir takımın oyuncusunu yorumlarken o takımın notu yoksa ya da 14 günden eskiyse güncelle; `log`'a tarihli tek satır (en çok 12).
 Bunları dosyaya yeniden yazma; dosyada (player_notes) sadece **yorumunu** tut: ne anlama geldiği, ne zaman yine olur.
 
+## v11.1 — yorum kalitesi (8 Kas; v11'in eki, birlikte uygulanır; OD14–OD19, K183, K185, K187)
+Kural sürümü değişmedi (11): bunlar yazım kuralı, görüşleri yeniden yazdırmaz. Her kuralın denetimi `check_takes.py`'de (`q_…`).
+**Q1. İlk cümle hüküm, kalıp değil** (OD19 / K192, 7 Kas: 134 maç notunun 96'sı "Nothing changes" / "Still" ile açıldı). Neden: okuyan ilk
+   cümlede kademeyi ve gecenin anlamını görmek ister; "Nothing changes" ikisini de söylemez. Notu kademe + o gecenin tek nedeniyle aç.
+   Örnek: ~~"Nothing changes, a Top 150 player. Thirteen minutes…"~~ → "A Top 150 player: 13 minutes in a 39-point win is a blowout cut."
+   (`q_opener` UYARI.) Eylem etiketi (CORE / ROSTER / STREAM …) koddan gelir, kartta ve notta görünür; metne "add / drop / hold" yazma.
+**Q2. Metindeki kademe = görüşün kademesi** (K187, Edey: görüş Top 160, not "Still outside the Top 160"). Neden: aynı kartta iki ayrı
+   hüküm okuyanı şaşırtır. İlk cümlede adı geçen kademe `tier`, `ros`, `ros_range` ya da `now_range`'den biri olmalı; "outside the Top N"
+   ancak görüş N'nin altındaysa. Senaryo kademesi (if / possible / risk) serbest. Örnek: görüş Top 150 → "A Top 150 player." (`q_tier_text` HATA.)
+**Q3. Seri iddiası kutuyla sayılır** (K183, Burries "fourth straight start" = 3; Rollins "lost minutes every game" = 17, 24, 14). Neden: tek
+   yanlış sayı bütün notu şüpheli yapar. "Nth straight start / game off the bench", "minutes fell every game" yazmadan önce `ctx.minutes`'ı
+   (son 6 maç: tarih, dk, rakip, S / B, fark, faul) say; emin değilsen sayıyı yaz, seriyi değil ("24, then 14"). (`q_streak` HATA.)
+**Q4. Başka oyuncunun dakikası adıyla ve doğru "normal"le** (K185, Ware: "not Turner missing time -- he played his normal 24"; Turner'ın
+   ortalaması 27,9, o gece 5 faul). Neden: "he" Ware'i de gösterebilir ve 24 normal değildi. Başka oyuncunun dakikasını söyleyen cümlede
+   adı yaz, zamir kullanma; "normal / usual N" ancak N ortalamanın ±3'ü içindeyse (kendi için `ctx.season.min` / son 5 maç, takım arkadaşı
+   için `game.team_box`). "--" ve "—" yok. Örnek: "Turner played 24 minutes with five fouls, below his 28." (`q_normal_min`, `dash` UYARI.)
+**Q5. Olağandışı dakika: o gecenin nedeni + bundan sonrası** (OD17, Burries 38 dk). Neden: okuyan "bu dakika sürer mi?" diye sorar.
+   Dakika önceki ortalamadan ±8 saptıysa nedeni `game.team_box`'tan bul ([ad, dk, önceki ort., faul, top kaybı, S / B]: takım arkadaşının
+   faulu / yokluğu, uzatma, fark `game.margin`) ve beklenen dakikayı yaz. Ertesi gün arka arkaya maç varsa (`team_ctx.next14.b2b`) dinlenme
+   riskini an. Aynı maçın notları aynı `team_box`'ı okur, birbiriyle çelişmez. Erken çıkışta (sakatlık, ihraç) neden yeter.
+   Örnek: "38 minutes in overtime with Rollins in foul trouble; expect 28 to 32 as the starter." (`q_min_range` UYARI.)
+**Q6. Birleşirken varsayılan ROS** (OD14, 6 Kas: ayrık 60 görüşün 23'ü gerekçesiz aşağı birleşti; Collins 160 / 120 → 160). Neden: tarihli
+   olay yoksa kısa vade ile ROS arasındaki fark şanstır (v10-13) ve şans düzelir, ROS'u düşürmez. Önceki görüş ayrıksa (`ctx.view`: tier ≠ ros)
+   ve yeni görüşte dönem yoksa `ros` önceki ROS'un aralığından aşağı inmez; inecekse ROS'u düşüren rol / dakika / kullanım yorumda adıyla
+   yazılır. Örnek: önceki Top 80 / ROS Top 50 → "A Top 60 player." ya da "A Top 100 player: he lost the start and plays 24 minutes." (`q_merge_down` UYARI.)
+**Q7. Beklenen seviyeden sapma tek cümleyle açıklanır** (OD15, Powell 74 → 83, Collins 75 → 53 → 116). Neden: kademe geçmişten ve yaştan
+   farklıysa okuyan "neden?" diye sorar. `ctx.expected` = son üç sezon (ağırlıklı) + yaş eğrisi (`fantezi_bilgi.md` §2b: ≤22 yükselir, 26–30
+   zirve, 33+ düşer). ROS bundan 2+ kademe ya da bugünkü sıra (`rank.season`, 7+ maç) aralıktan 2+ kademe uzaksa yorum nedeni söyler: rol,
+   dakika, kullanım, yaş, sakatlık ya da hangi isabet / sayı döner. Örnek: "A Top 100 player. He ranked 19th last season, but at 37 the
+   usage fell from 23.6 to 18.8 next to Mitchell." (`q_expected`, `q_rank_gap` UYARI; bütün görüşlerde ROS kümülatif sayısı kademe sınırını
+   10'dan fazla aşarsa `q_capacity`.)
+**Q8. Geçen sezon tavanımızdan iyiyse anılır** (OD16, v11-4'ün denetimi). Neden: 9 maçlık kesit 77 maçlık sezonun önüne geçmez; okuyan
+   kartta #58'i görür. Geçen sezon (40+ maç) aralığın en iyi ucundan iyiyse, görüşle yazılan yorum geçen sezonu sırasıyla anar
+   ("ranked 58th last season in 77 games") ve neden daha aşağı olduğunu söyler. (`q_last_season` UYARI.)
+**Q9. Dönem bir şey değiştirmiyorsa yazılmaz** (OD18, McCain / Henderson 150+ / 150+ "while Jalen is out"). Neden: bant ve kademe aynıysa
+   dönem kutusu boş bilgi. `now_range` = `ros_range` ve `tier` = `ros` ise `now_range` / `window` yazma. Senaryolar zaten iki yönlü (v11-2):
+   en üst kademede yukarı, en alt kademede (150+) aşağı senaryo olmaz; koşul kademeyi gerçekten oynatmalı. (`q_window_same` UYARI.)
+
 ## Pilot set (F41, Serhat 3 Kas)
 Günlük çalıştırma **geniş** kalır: ligdeki kadroların maçları, sakatlıklar, takaslar, haftalık taramada kadrolar + en iyi 40 boştaki;
 hepsi o anki kurallarla yazılır. **Pilot set** (Underwood kadrosu + IL + sezon sırasına göre en iyi 10 boştaki + `pilot.json` → `extra`;

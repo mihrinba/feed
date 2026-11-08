@@ -128,7 +128,7 @@ def sync_store():
     for t in new:
         e = E.get(t["id"])
         if e and t["id"] not in have_in:
-            ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"),
+            ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "game": e.get("game"),
                         "ctx": e.get("ctx"), "team_injuries": ((ev.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
     # events.json may already have been regenerated (hat ran in between, rebase): look back through its recent git versions
     left = [t for t in new if t["id"] not in have_in and t["id"] not in {x["id"] for x in ins}]
@@ -145,7 +145,7 @@ def sync_store():
             E2 = {e["id"]: e for e in ev2.get("events") or []}
             for t in [t for t in left if t["id"] in E2]:
                 e = E2[t["id"]]
-                ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "ctx": e.get("ctx"),
+                ins.append({"id": t["id"], "at": t.get("at"), "player": t["player"], "why": e.get("why"), "line": e.get("line"), "game": e.get("game"), "ctx": e.get("ctx"),
                             "team_injuries": ((ev2.get("teams") or {}).get(e.get("team")) or {}).get("injuries")})
             left = [t for t in left if t["id"] not in E2]
     takestore.append_inputs(ins)
