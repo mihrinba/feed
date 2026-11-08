@@ -658,7 +658,7 @@ def main():
         team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
         if team:
             team_ctx(team)
-        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+") or last_rank(n) <= 150 or n in fa_pool
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+", "150+") or last_rank(n) <= 150 or n in fa_pool
         cand.append((95 if big else 70, {"id": eid, "kind": "status", "must": big, "date": today.isoformat(), "player": n, "team": team,
                                          "why": [f"injury report: {txt[:200]}", (i.get("long") or "")[:300], f"ESPN return estimate {i.get('return', '')}",
                                                  f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
@@ -708,7 +708,7 @@ def main():
         team = (ros.get(n) or {}).get("team", "") or (by[n][-1]["team"] if by.get(n) else "")
         if team:
             team_ctx(team)
-        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+") or n in fa_pool
+        big = n in owner or (PST.get(n) or {}).get("tier") not in (None, "Below 150", "160+", "150+") or n in fa_pool
         cand.append((80 if big else 60, {"id": eid, "kind": "news", "must": big, "date": today.isoformat(), "player": n, "team": team,
                                          "why": ["news: " + (x.get("t") or "")[:200] for x in fresh[:3]], "ctx": ctx(n)}))
         have.add(n)

@@ -56,10 +56,10 @@ OPENER = re.compile(r"^\s*[A-Z][\w.'’ -]{0,40}?['’]s? (?:main |big |real )?q
 
 def bad_top_n(t):
     """v5 (Ware "Top 51", Bey "Top 88"): "Top N" sadece kademe sayılarıyla; başka sayı sıra olarak yazılır ("51st", "#51")."""
-    return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (10, 25, 50, 75, 80, 100, 120, 125, 150, 160)]   # v9 adds 10 / 80 / 120 / 160
+    return [m.group(0) for m in TOP_N.finditer(t or "") if int(m.group(1)) not in (10, 20, 25, 35, 50, 60, 75, 80, 100, 120, 125, 150, 160)]   # v9 adds 10 / 80 / 120 / 160; v11 20 / 35 / 60
 
 
-NOT_TIER = re.compile(r"\bnot (?:a |the |even )?Top[- ](?:10|25|50|75|80|100|120|125|150|160)\b(?:,? (?:or|nor) (?:the )?Top[- ](?:10|25|50|75|80|100|120|125|150|160)\b)?", re.I)
+NOT_TIER = re.compile(r"\bnot (?:a |the |even )?Top[- ](?:10|20|25|35|50|60|75|80|100|120|125|150|160)\b(?:,? (?:or|nor) (?:the )?Top[- ](?:10|20|25|35|50|60|75|80|100|120|125|150|160)\b)?", re.I)
 DATE_HINT = re.compile(r"\b(Nov|Dec|Jan|Feb|Mar|Apr|May|October|November|December|January|February|March|April)\.?\s*\d+|~\s*\w|"
                        r"\bESPN\b|no return date|without a (?:return )?date|out for the season|season-ending|indefinitely|day-to-day|"
                        r"(?:this|next) week|tomorrow|tonight|in \w+ weeks?", re.I)
@@ -169,7 +169,7 @@ def nums_in(obj):
 AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
-    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_late_trend": "logic",
+    "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -181,6 +181,7 @@ AXIS = {
     "upside_unrecorded": "logic", "fade_no_last_season": "logic", "radar_no_upside": "logic", "short_upside": "logic",
     "rental_window": "logic", "below150_tag": "logic", "role_from_returning": "logic", "flip_no_new_data": "logic",
 }
+MAX_CHARS = 600   # OD13 (Serhat 8 Kas): 2280 yorumda p99 = 489 karakter (en uzun 666) → güvenli sınır 500 + 100
 STRICT_V = 8   # v8: the most frequent v7 warnings become errors (vague view, turning sentence, long sentence, Out name without return)
 
 
@@ -192,8 +193,12 @@ def check_take(player, x, E, T, out_names, strict=None):
     t, rv = x.get("text", ""), x.get("rv") or 0
     hard = (strict if strict is not None else rv) >= STRICT_V
     ss = sentences(t)
-    if len(ss) > 4:
-        add("HATA", "sentences", f"{len(ss)} cümle (en çok 4)")
+    if len(t) > MAX_CHARS:   # OD13 (Serhat 8 Kas): cümle sayısı yerine karakter sınırı
+        add("HATA", "sentences", f"{len(t)} karakter (en çok {MAX_CHARS})")
+    if (x.get("rv") or 0) >= TR.V11:   # v11 (8 Kas): kademe adları 10 / 20 / 35 / 60 / 100 / 150 / 150+
+        old = [m.group(0) for m in TOP_N.finditer(t) if int(m.group(1)) in (25, 50, 75, 80, 120, 125, 160)] + re.findall(r"\b160\+|outside the Top 160", t)
+        if old:
+            add("HATA", "v11_old_tier", f"eski kademe adı {', '.join(old[:3])} (v11: Top 10 / 20 / 35 / 60 / 100 / 150 / 150+)")
     if bad_top_n(t):
         add("HATA", "top_n", f"kademe olmayan sıra ifadesi {', '.join(bad_top_n(t))} (\"ranked 51st\" / \"#51\" de)")
     if x.get("at", "9") >= "2026-11-03T17" and OPENER.search(t):
@@ -213,7 +218,7 @@ def check_take(player, x, E, T, out_names, strict=None):
     if (x.get("rv") or 0) >= 9 and re.search(r"\((Lock|Rental|Stream|Stash|Radar|Fade)\)|\b(Lock|Rental|Stash|Radar)\b", t):
         add("HATA", "v9_tag_word", "v9'da etiket kelimesi yok (Lock / Rental / Stash / Radar / Fade)")
     if (x.get("rv") or 0) >= 9 and x.get("kind") in ("game", "injury", "trade", "review", "status", None) and \
-            not re.search(r"\bTop (10|25|50|80|120|160)\b|160\+|outside the Top 160", t):
+            not re.search(r"\bTop (10|20|25|35|50|60|80|100|120|150|160)\b|1[56]0\+|outside the Top 1[56]0", t):
         add("HATA", "no_view", "görüş cümlesi yok (v9: \"Expect a Top 50 player for the rest of the season.\")")
     elif (x.get("rv") or 0) < 9 and x.get("kind") in ("game", "injury", "trade", "review", None) and x.get("at", "9") >= "2026-11-03T10" and \
             not re.search(r"\b(Lock|Rental|Stream|Stash|Radar|Fade|Below 150|Below the Top 150)\b", t):
@@ -243,10 +248,77 @@ def check_take(player, x, E, T, out_names, strict=None):
                     break
     if ev6:
         ok = nums_in(ev6) | nums_in(T.get(ev6.get("team", ""), {}))
-        tiers_in_text = {m.group(1) for m in TOP_N.finditer(t)} | ({"150"} if re.search(r"\bBelow (?:the )?(?:Top )?150\b", t) else set()) | ({"160"} if re.search(r"\b160\+|outside the Top 160", t) else set())   # tiers are not data claims
+        tiers_in_text = {m.group(1) for m in TOP_N.finditer(t)} | ({"150"} if re.search(r"\bBelow (?:the )?(?:Top )?150\b", t) else set()) | ({"160", "150"} if re.search(r"\b1[56]0\+|outside the Top 1[56]0", t) else set())   # tiers are not data claims
         for v in NUM.findall(t):
             if v not in ok and v not in tiers_in_text and float(v) > 3 and not re.fullmatch(r"20\d\d", v):
                 add("UYARI", "num_not_in_data", f"{v} veride yok")
+    return out
+
+
+OWN_MISS = re.compile(r"^\s*(if|when)?\s*(he|his)\b[^,;]*\b(miss(es|ing)?|sits?|rests?|injur\w*|out)\b", re.I)
+
+
+def check_v11(pn, v, cx, last_text):
+    """v11 görüş kaydı: aralık, senaryolar, kısa dönem, etiket (claude_yorum.md "v11 — görüş kartı")."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    O = TR.ORDER
+    for key in ("ros_range", "now_range"):
+        r = v.get(key)
+        if key == "ros_range" and not r:
+            add("HATA", "v11_range", "ros_range yok ([en iyi, en kötü] kademe)")
+            continue
+        if r is None:
+            continue
+        if not (isinstance(r, list) and len(r) == 2 and all(x in O for x in r)):
+            add("HATA", "v11_range", f"{key} iki v11 kademesi olmalı: {r}")
+            continue
+        a, b = O.index(r[0]), O.index(r[1])
+        if a > b:
+            add("HATA", "v11_range_order", f"{key} önce iyi kademe: {r}")
+        if abs(b - a) > 2:
+            add("HATA", "v11_range_wide", f"{key} en çok 3 kademe: {r}")
+    lo, hi = TR.rng(v)
+    if v.get("ros") in O and lo is not None and not (lo <= O.index(v["ros"]) <= hi):
+        add("HATA", "v11_ros_in_range", f"ros {v['ros']} ros_range {v.get('ros_range')} içinde değil")
+    if v.get("tier") in O and v.get("now_range"):
+        nlo, nhi = TR.rng(v, "now_range")
+        if nlo is not None and not (nlo <= O.index(v["tier"]) <= nhi):
+            add("HATA", "v11_tier_in_range", f"tier {v['tier']} now_range {v.get('now_range')} içinde değil")
+    # kısa dönem en az bir hafta (Serhat 8 Kas)
+    we = v.get("window_end")
+    if v.get("now_range") and v.get("role") != "out":
+        try:
+            d = (dt.date.fromisoformat(we) - dt.date.fromisoformat((v.get("at") or "")[:10])).days if we else None
+        except ValueError:
+            d = None
+        if d is None:
+            add("HATA", "v11_window_date", "now_range var ama window_end yok: kısa dönem sadece tarihli olayla")
+        elif d < TR.WINDOW_MIN_DAYS:
+            add("HATA", "v11_window_short", f"kısa dönem {d} gün (en az {TR.WINDOW_MIN_DAYS}): bir iki maçlık yokluk grafiğe girmez, now_range yazma")
+    # senaryolar: en çok 2, hedef bandın dışında ve yönüne uygun, koşul maç başı değeri değiştirebilecek bir şey
+    sc = v.get("scenarios") or []
+    if len(sc) > 2:
+        add("HATA", "v11_scen_n", f"{len(sc)} senaryo (en çok 2)")
+    for x in sc:
+        d_, t_, c_ = (x or {}).get("dir"), (x or {}).get("tier"), ((x or {}).get("if") or "").strip()
+        if d_ not in ("up", "down") or t_ not in O or not c_:
+            add("HATA", "v11_scen", f"senaryo dir (up / down), tier (v11) ve if gerekli: {x}")
+            continue
+        if lo is not None and ((d_ == "up" and O.index(t_) >= lo) or (d_ == "down" and O.index(t_) <= hi)):
+            add("HATA", "v11_scen_side", f"senaryo {d_} → {t_} bandın ({v.get('ros_range')}) dışında ve yönünde değil")
+        if len(c_) > 40:
+            add("UYARI", "v11_scen_len", f"senaryo koşulu {len(c_)} karakter (en çok 40): \"{c_}\"")
+        if OWN_MISS.search(c_):
+            add("HATA", "v11_scen_own_miss", f"\"{c_}\": maç kaçırmak maç başı değeri değiştirmez; koşul dakika / rol / isabet / kullanım olmalı")
+    # etiket koddan hesaplanır; yazdıysa tutarlı olmalı
+    rs, gp = ((cx or {}).get("rank") or {}).get("season"), (cx or {}).get("gp", 0)
+    lb = TR.label(v, rs, gp)
+    if v.get("label") and v["label"] != lb:
+        add("UYARI", "v11_label", f"label {v['label']} ama veriden {lb}: etiketi yazma ya da aralığı düzelt")
+    for k in ("upside", "upside_p", "upside_if"):
+        if v.get(k):
+            add("HATA", "v11_old_field", f"v11'de {k} yok: senaryolara taşı")
     return out
 
 
@@ -256,8 +328,10 @@ def check_view(pn, v, cx, last_text, team_inj=None):
     add = lambda lv, code, msg: out.append((lv, code, msg))
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
     v9 = (v.get("rv") or 0) >= 9
+    OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
-        O, bd, tg = TR.ORDER, (lambda r: TR.ORDER.index(TR.band(r))), TR.legacy_tag(v)
+        OR = TR.order(v.get("rv"))
+        O, bd, tg = OR, (lambda r: OR.index(TR.band(r, v.get("rv")))), TR.legacy_tag(v)
     else:
         O, bd = ORDER, band
     p_ = pn.split(); ln = p_[-1] if p_[-1] not in ("Jr.", "Sr.", "II", "III") else p_[-2]
@@ -265,14 +339,14 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         add("HATA", "window_len", f"window {len(w)} karakter (en çok 28): \"{w}\"")
     if re.search(r"(?<![\w-])" + re.escape(ln) + r"(?![\w-])", w):
         add("HATA", "window_self", f"window'da kendi adı: \"{w}\"")
-    if tr and (tr not in TR.ORDER if v9 else tr not in TIERS):
+    if tr and (tr not in OR if v9 else tr not in TIERS):
         add("HATA", "tier_unknown", f"tanımsız kademe {tr}")
     if v9:
         if v.get("tag"):
             add("HATA", "v9_tag", f"v9'da etiket yok (tag: {v['tag']})")
         if v.get("role") not in TR.ROLES:
             add("HATA", "v9_role", f"role own / borrowed / out olmalı: {v.get('role')}")
-        if v.get("ros") not in TR.ORDER:
+        if v.get("ros") not in OR:
             add("HATA", "v9_ros", f"ros kademesi yok ya da tanımsız: {v.get('ros')}")
         if not tr and v.get("role") != "out":
             add("HATA", "v9_now", "Şimdi (tier) yok; sadece role out'ta boş olur")
@@ -281,12 +355,12 @@ def check_view(pn, v, cx, last_text, team_inj=None):
         if v.get("role") == "out" and not (w or v.get("return")):
             add("HATA", "v9_out_window", "sakat ama dönüş (window / return) yok")
         if v.get("upside"):
-            if v["upside"] not in TR.ORDER:
+            if v["upside"] not in OR:
                 add("HATA", "v9_upside", f"upside kademesi tanımsız: {v['upside']}")
             if v.get("upside_p") not in TR.UPSIDE_P or not (v.get("upside_if") or "").strip():
                 add("HATA", "v9_upside_p", "upside için upside_p (low / mid / high) ve upside_if (ne olursa) gerekli")
             ref = v.get("ros") or tr
-            if v["upside"] in TR.ORDER and ref in TR.ORDER and TR.ORDER.index(v["upside"]) >= TR.ORDER.index(ref):
+            if v["upside"] in OR and ref in OR and OR.index(v["upside"]) >= OR.index(ref):
                 add("HATA", "v9_upside_low", f"upside {v['upside']}, ROS {ref}'tan iyi değil")
     if re.search(r"\bTop \d+( player)? (right )?now\b", last_text or ""):   # 6 Kas: dönem söylenir
         add("UYARI", "v10_now_word", "\"Top N now\": dönemi söyle (\"until X returns (~tarih)\" / \"for the next two weeks\")")
@@ -300,13 +374,16 @@ def check_view(pn, v, cx, last_text, team_inj=None):
             add("UYARI", "v10_now_why_len", f"now_why {len(nw)} karakter (en çok 110)")
         car = [c[3] for c in (((cx or {}).get("history") or {}).get("career") or [])[:3] if len(c) > 3 and isinstance(c[3], int)]
         ros = v.get("ros")
-        if car and ros in TR.ORDER and TR.ORDER.index(ros) <= TR.ORDER.index("Top 120") and min(car) > 120 \
+        if car and ros in OR and OR.index(ros) <= OR.index(OR[4]) and min(car) > TR.scale(v.get("rv"))[1][OR[4]][1] \
                 and not re.search(r"role|start|minutes|usage|rotation", last_text or "", re.I):
             add("UYARI", "v10_low_ceiling", f"ROS {ros} ama son üç sezonun en iyisi #{min(car)}; rol büyüdüyse yorumda söyle (v10-2)")
         rs = ((cx or {}).get("rank") or {}).get("season")
-        if rs and tr in TR.ORDER and (cx or {}).get("gp", 0) >= 7 and v.get("role") == "own" \
-                and TR.ORDER.index(tr) - TR.ORDER.index(TR.band(rs)) >= 2:
-            add("UYARI", "v10_suppress", f"7+ maç gerçek rolde #{rs} ({TR.band(rs)}) ama Şimdi {tr}: sürdürülemez sayıyı adıyla söyle (v10-1)")
+        if rs and tr in OR and (cx or {}).get("gp", 0) >= 7 and v.get("role") == "own" \
+                and OR.index(tr) - OR.index(TR.band(rs, v.get("rv"))) >= 2:
+            add("UYARI", "v10_suppress", f"7+ maç gerçek rolde #{rs} ({TR.band(rs, v.get("rv"))}) ama Şimdi {tr}: sürdürülemez sayıyı adıyla söyle (v10-1)")
+    if (v.get("rv") or 0) >= 10 and v.get("role") == "own" and tr in OR and v.get("ros") in OR and tr != v.get("ros") \
+            and not (v.get("window") or v.get("window_end")):   # kural 13 (Serhat 6 Kas): ayrımı sadece tarihli olay yapar
+        add("UYARI", "v10_split_no_date", f"kısa vade {tr} ≠ ROS {v.get('ros')} ama dönem / tarih yok: sadece şans farkıysa tek kademe (kural 13)")
     if (v.get("rv") or 0) >= 10 and cx:   # 6 Kas (podcast karşılaştırması)
         # kural 10 (OD10): 14 gün içinde dönen, aynı mevkide rotasyon oyuncusu (18+ dk) yorumda adıyla geçer
         mypos = set((cx.get("pos") or "").replace("-", "")) or None
@@ -384,6 +461,8 @@ def check_view(pn, v, cx, last_text, team_inj=None):
             add("UYARI", "flip_no_new_data", f"{pv['tier']} → {tr} ama önceki görüşten beri maç yok: neyin değiştiğini yorumda söyle (yeni haber, düzeltme) ya da önceki görüşte kal")
     if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
         add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
+    if (v.get("rv") or 0) >= TR.V11:   # v11 (Serhat 8 Kas, görüş kartı P8)
+        out.extend(check_v11(pn, v, cx, last_text))
     return out
 
 

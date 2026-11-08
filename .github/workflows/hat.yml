@@ -103,8 +103,8 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
           git push -q
-      - name: Dev sitesini güncel veriyle yeniden kur (sadece zamanlanmış / elle çalışmalarda; yorum push'larında değil, Actions dakikası)
-        if: github.event_name != 'push'
+      - name: Dev sitesini güncel veriyle yeniden kur (zamanlanmış / elle çalışmalarda ve advice.json'u değiştiren push'larda; Serhat 7 Kas)
+        if: github.event_name != 'push' || contains(toJSON(github.event.commits), 'advice.json')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
