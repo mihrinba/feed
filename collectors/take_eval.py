@@ -163,7 +163,7 @@ def expert_calls():
             continue
         cid = f"{x['source']}|{x['player']}|{x['date']}"
         calls[cid] = {"id": cid, "source": x["source"], "player": x["player"], "tag": x.get("tag"), "tier": x.get("tier"),
-                      "window": x.get("window"), "upside": None, "rank_now": x.get("rank"), "rv": 2, "at": x["date"] + "T12:00:00Z",
+                      "window": x.get("window"), "upside": None, "rank_now": x.get("rank"), "rv": x.get("rv") or 2, "at": x["date"] + "T12:00:00Z",
                       "note": x.get("note"), "takes": []}
     return calls
 

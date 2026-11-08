@@ -22,14 +22,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import RAW, BOX  # noqa: E402
 import takestore  # noqa: E402
+import tiers as TR  # noqa: E402
 
-ORDER = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
+# K203 (8 Kas): v11 kademeleri (Top 10 / 20 / 35 / 60 / 100 / 150 / 150+); yeni girdiler "rv": 11 ile yazılır, eskileri kendi ölçeğinde okunur
+ORDER = TR.ORDER
 # Dan's board is a pickup board, not a ranking: an approximate translation (edit here if it reads wrong).
-DAN_MAP = {"Graduates": ("Lock", "Top 100"), 3: ("Rental", "Top 100"), 2: ("Rental", "Top 125"), 1: ("Rental", "Top 150"), "fries": ("Stream", "Top 150")}
+DAN_MAP = {"Graduates": ("Lock", "Top 100"), 3: ("Rental", "Top 100"), 2: ("Rental", "Top 150"), 1: ("Rental", "Top 150"), "fries": ("Stream", "150+")}
 
 
 def band(r):
-    return ORDER[min(6, (int(r) - 1) // 25)]
+    return TR.band(int(r))
 
 
 def arg(k, d=None):
@@ -94,7 +96,7 @@ def dan_board():
         repl = re.match(r"(.+?) yerine", b.get("note") or "")
         window = "this week" if tag == "Stream" else (f"until {repl.group(1).split(',')[0].strip()} returns" if repl and tag == "Rental" else
                                                       "rest of season" if tag == "Lock" else None)
-        x = {"date": date, "player": b["name"], "tag": tag, "tier": tier, "window": window, "basis": "board",
+        x = {"date": date, "player": b["name"], "tag": tag, "tier": tier, "window": window, "basis": "board", "rv": TR.V11,
              "note": f"{b.get('category')}{'; ' + b['note'] if b.get('note') else ''}"}
         o = last.get(b["name"])
         if not o or (o.get("tag"), o.get("tier"), o.get("window")) != (tag, tier, window):
@@ -116,7 +118,8 @@ def add():
         if x.get("rank") and not x.get("tier"):
             x["tier"] = band(x["rank"])
         if x.get("tier") and x["tier"] not in ORDER:
-            sys.exit(f"tanımsız kademe: {x}")
+            sys.exit(f"tanımsız kademe (v11: {', '.join(ORDER)}): {x}")
+        x.setdefault("rv", TR.V11)
         out.append(x)
     miss = fix_names(out)
     takestore.append_experts(src, out)
@@ -140,7 +143,7 @@ def bbm():
         sys.exit(f"Rank / Name sütunu bulunamadı: {list(df.columns)[:12]}")
     basis = arg("--basis", "season")
     date = arg("--date", dt.date.today().isoformat())
-    out = [{"date": date, "player": str(r[nc]).strip(), "rank": int(r[rc]), "tier": band(int(r[rc])), "basis": basis}
+    out = [{"date": date, "player": str(r[nc]).strip(), "rank": int(r[rc]), "tier": band(int(r[rc])), "basis": basis, "rv": TR.V11}
            for _, r in df.iterrows() if str(r[rc]).strip().isdigit() and int(r[rc]) <= 250]
     miss = fix_names(out)
     takestore.append_experts("bbm", out)
