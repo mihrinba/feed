@@ -5392,11 +5392,11 @@ html body .gwk .gdvb{flex:0 0 auto;display:inline-flex;align-items:center;gap:6p
 html body .gwk .gdvb svg{width:17px;height:17px} html body .gwk .gdvb[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 /* ---- t1 (8 Kas akşam): F67 / K209 / F68 / OD29 — Claude's view chart "B" ---- */
 html body .p8v2 .p8svg{--p8h:color-mix(in srgb,#7c6cf0 10%,var(--card))}
-html body .p8v2 .fvh>b em{font-style:normal;color:var(--muted);font-weight:700}
+html body .p8v2 .fvh>b em{font-style:normal;color:var(--muted);font-weight:700;white-space:nowrap}
 html body .p8v2 .fvh>span.p8lb em{font-style:normal;font-weight:800;letter-spacing:.02em;opacity:.95}
 html body .p8v2 .p8ts .fmk{margin:0}
 html body .p8v2 .p8y.b{fill:var(--p8b);font-weight:800}
-html body .p8v2 .p8bl{font:800 10px Inter,sans-serif;fill:var(--p8b)}
+html body .p8v2 .p8bl{font:800 10px Inter,sans-serif;fill:var(--p8b)} html body .p8v2 text.p8bl{stroke-width:0}
 html body .p8v2 .p8hd{fill:var(--muted)} html body .p8v2 .p8l{stroke-linecap:round}
 html body .p8v2 .p8ly{opacity:.9;stroke-width:1.3} html body .p8v2 .p8lyd{fill:var(--p8h);stroke:var(--muted);stroke-width:1.6}
 html body .p8v2 .p8sg{stroke-width:1;stroke-dasharray:3 2} html body .p8v2 .p8sg.up{fill:color-mix(in srgb,var(--p8u) 11%,transparent);stroke:var(--p8u)} html body .p8v2 .p8sg.dn{fill:color-mix(in srgb,var(--p8r) 10%,transparent);stroke:var(--p8r)}
@@ -6921,7 +6921,7 @@ function P8VIEW(name, T, src){
   const scen = (T.scenarios || []).filter(s => ti(s.tier) >= 0).slice(0, 2);
   // the rows: the tiers in play, at least 4
   const rkNow = hist.length ? hist[hist.length - 1][1] : T.rk;
-  const set = [...segs.map(s => s[2]), ...scen.map(s => ti(s.tier))]; if (rkNow) set.push(P8TI(rkNow)); if (lyr) set.push(P8TI(lyr)); if (!set.length) set.push(6);
+  const set = [...segs.map(s => s[2]), ...scen.map(s => ti(s.tier))]; if (hist.length && rkNow) set.push(P8TI(rkNow));   // no line yet ("no games"): his rank gets no row if (lyr) set.push(P8TI(lyr)); if (!set.length) set.push(6);
   let a = Math.min(...set), b = Math.max(...set); while (b - a + 1 < 4) { if (b < 6) b++; else a--; }
   const n = b - a + 1, RH = Math.min(30, Math.max(21, 150 / n)), yb = TOP + n * RH, H = yb + 18;
   const yT = i => TOP + (i - a) * RH, yM = i => yT(i) + RH / 2;
