@@ -64,15 +64,21 @@ def league_weeks(weeks):
     return out
 
 
+def first_sentence(v):
+    """H3: the view's reason — change_why, else the first sentence of now_why (whole)."""
+    s = (v or {}).get("change_why") or ""
+    return s or re.split(r"(?<=[.!?])\s+(?=[A-Z])", ((v or {}).get("now_why") or "").strip())[0].strip()
+
+
 def short_why(v):
     """The reason in a few words: change_why (≤ 40 characters by the x1 rule), else the first clause of now_why."""
     s = (v or {}).get("change_why") or ""
     if not s:
         s = re.split(r"(?<!~)[.;:—](?:\s|$)|, (?:then|and|but|so) ", ((v or {}).get("now_why") or "").strip())[0].strip()
-    if len(s) > 40:
+    if len(s) > 60:
         w, o = s.split(), ""
         for x in w:
-            if len((o + " " + x).strip()) > 38:
+            if len((o + " " + x).strip()) > 58:
                 break
             o = (o + " " + x).strip()
         s = o.rstrip(",;") + "…"
@@ -243,7 +249,7 @@ def build(weeks, norms, players, today=None):
             d0 = at[:10]
             d1 = runs[j + 1][0][:10] if j + 1 < len(runs) else ""
             inrun = [x[2] for x in vs if x[0] >= at and (j + 1 == len(runs) or x[0] < runs[j + 1][0]) and x[1] == i]
-            why = next((x["change_why"] for x in inrun if x.get("change_why")), "") or next((short_why(x) for x in reversed(inrun) if x.get("now_why")), "")
+            why = next((x["change_why"] for x in inrun if x.get("change_why")), "") or next((first_sentence(x) for x in reversed(inrun) if x.get("now_why")), "")
             pl = [r for kk in [x[0] for x in lw] for r in rows.get((n, kk), []) if r.get("played") and r["date"] >= d0 and (not d1 or r["date"] < d1)]
             pp.append([d0, d1, i, why, len(pl), round(sum(r["min"] for r in pl) / len(pl)) if pl else 0])
         if pp:

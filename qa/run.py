@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -49,9 +49,9 @@ PROBE = r"""
     if (hs.length && Math.max(...hs) - Math.min(...hs) > 1) add('R16', `satır boyları ${[...new Set(hs)].join('/')}`); }
   // R3 sekme menüsü her ekranda görünür
   const tabs = [...document.querySelectorAll('.ntabs button, .ntabs a, #rail .rti')].filter(vis);   // wide: the left menu (F31)
-  if (view !== 'tpage' && view !== 'pl_card' && tabs.length < 6) add('R3', `görünen sekme ${tabs.length}/6`);
+  if (view !== 'tpage' && !view.startsWith('pl_c') && tabs.length < 6) add('R3', `görünen sekme ${tabs.length}/6`);
   // R70 (K206) geniş ekranda oyuncu kartı penceresi görünen alanın ortasında ve tamamı görünür
-  if (view === 'pl_card' && W >= 900) { const b = document.querySelector('#sheet.on .box'); if (b) { const r = b.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : H;
+  if (['pl_card', 'pl_cv', 'pl_co'].includes(view) && W >= 900) { const b = document.querySelector('#sheet.on .box'); if (b) { const r = b.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : H;
     if (r.top < -1 || r.bottom > vh + 1 || Math.abs(r.top - (vh - r.bottom)) > 3) add('R70', `kart penceresi ${Math.round(r.top)}–${Math.round(r.bottom)} / ${Math.round(vh)}`); } }
   // R4 satırlarda isim ile sayılar aynı hizada (telefon)
   if (phone) {
@@ -217,7 +217,7 @@ PROBE = r"""
   // R43 geniş ekran: Matchups / Haram hafta kutuları ve NBA gün kutuları aynı boy (64×51)
   if (W >= 1080 && ['mu', 'haram', 'games'].includes(view)) document.querySelectorAll('.wchips .wch, .gstrip .gsd').forEach((e, i) => { if (i > 40 || !vis(e)) return; const r = e.getBoundingClientRect(); if (Math.abs(r.width - 64) > 1 || Math.abs(r.height - 51) > 1) add('R43', `${e.className} ${Math.round(r.width)}×${Math.round(r.height)} ≠ 64×51`); });
   // R46 geniş ekran: sol menünün üstü sayfanın ilk kartının üstüyle aynı hizada (±2 px)
-  if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view)) { const rl = document.querySelector('#rail .rtl') || document.querySelector('#rail'), o = document.querySelector('#out');
+  if (W >= 1080 && !['tpage', 'pl_card', 'pl_cv', 'pl_co', 'cmp2', 'cmp_pick'].includes(view)) { const rl = document.querySelector('#rail .rtl') || document.querySelector('#rail'), o = document.querySelector('#out');
     if (rl && vis(rl) && o && window.scrollY < 5) { const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : o.firstElementChild, f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
       const hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12, exp = f ? Math.max(hb, f.getBoundingClientRect().top) : hb;   // like railTop(): never above the header gap
       if (f && Math.abs(rl.getBoundingClientRect().top - exp) > 2) add('R46', `sol menü üstü ${Math.round(rl.getBoundingClientRect().top)} ≠ ilk kart ${Math.round(exp)}`); } }
@@ -254,7 +254,7 @@ PROBE = r"""
       td.querySelectorAll('i, b, span, em, small').forEach(e => { if (n49 > 5 || !vis(e) || e.children.length > 3 || !e.textContent.trim() || clip(e)) return; const r = e.getBoundingClientRect(); if (!r.width) return;
         if (r.right > T.right + 2 || r.left < T.left - 2) { add('R49', `${name(e)} "${e.textContent.trim().slice(0, 16)}" hücresinin dışına taşıyor (${name(td)})`); n49++; } }); }); }
   // R50 (Serhat 3 Kas, K71): geniş ekranda sekmeler arası geçişte sayfa zıplamaz: ilk kartın üstü her sekmede başlığın 12 px altında (±2)
-  if (W >= 1080 && !['tpage', 'pl_card', 'cmp2', 'cmp_pick'].includes(view) && window.scrollY < 5) { const o = document.querySelector('#out'), hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12;
+  if (W >= 1080 && !['tpage', 'pl_card', 'pl_cv', 'pl_co', 'cmp2', 'cmp_pick'].includes(view) && window.scrollY < 5) { const o = document.querySelector('#out'), hb = (document.querySelector('header') || {getBoundingClientRect: () => ({bottom: 0})}).getBoundingClientRect().bottom + 12;
     const nv = document.querySelector('#nav'), f0 = nv && nv.offsetHeight > 4 ? nv : [...(o ? o.children : [])].find(c => c.offsetHeight > 4), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;
     if (f && Math.abs(f.getBoundingClientRect().top - hb) > 2) add('R50', `ilk kart üstü ${Math.round(f.getBoundingClientRect().top)} ≠ ${Math.round(hb)} (sekme geçişinde zıplar)`); }
   // R52 (Serhat 3 Kas: oyuncu kartında isim beyaz bir oval altında kaldı — Players'ın yeni .pch çipinin CSS'i kartın .pch'ına uydu): ana başlık metni görünür, üstünü başka bir şey örtmez
@@ -290,6 +290,43 @@ PROBE = r"""
         if (hit && n90++ < 3) add('R90', `${nm}: bugünün etiketi "${lb.textContent}" çizgiye / yazıya değiyor`); }
       sv.querySelectorAll('.p8c').forEach(c => { const s = [...c.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join(''); if (s.length > 25 && n91++ < 3) add('R91', `${nm}: senaryo koşulu ${s.length} karakter "${s.slice(0, 30)}"`); }); });
     box.remove(); }
+
+  // F84 / K239 (Serhat 9 Kas, KR-10: D1 + V1 + H2 + H3) — every view's V1 chart is drawn in a hidden box and measured:
+  // R110 ≤ 4 element types (played, view, scenario, out); R111 one colour one meaning (grey = played, purple = view, red only OUT,
+  // orange only Today); R112 out: no Today dot, no view line over the OUT column; R113 no word on the shade; R116 every word inside the chart
+  if (view === 'pl_card' && window.__p8) { const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:0;top:0;width:340px;visibility:hidden;pointer-events:none'; box.className = 'pcd'; document.body.appendChild(box); const n = {}; const once = (id, m) => { n[id] = (n[id] || 0) + 1; if (n[id] <= 3) add(id, m); };
+    const col = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c || ''); return m && (m[4] === undefined || +m[4] > 0) ? [+m[1], +m[2], +m[3]] : null; };
+    const red = c => c[0] > 190 && c[1] < 120 && c[2] < 130, orange = c => c[0] > 220 && c[1] > 120 && c[1] < 200 && c[2] < 140;
+    const pip = (x, y, P) => { let o = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) o = !o; } return o; };
+    Object.keys(D9.tags || {}).forEach(nm => { const h = window.__p8(nm); if (!h) return; box.innerHTML = h; const sv = box.querySelector('svg'); if (!sv) return;
+      const types = new Set([...sv.querySelectorAll('[data-t]')].map(e => e.dataset.t)); if (types.size > 4) once('R110', `${nm}: ${types.size} öğe türü (${[...types].join(', ')})`);
+      const byC = {}; sv.querySelectorAll('[data-k]').forEach(e => { const cs = getComputedStyle(e), halo = e.tagName === 'text' || e.matches('.p8n, .p8lg');   // a word's / dot's halo is the card colour, not a meaning
+        [e.matches('.p8lyd') ? '' : cs.fill, halo ? '' : cs.stroke].forEach(v => { const c = col(v); if (!c) return; const k = c.map(Math.round).join(',');
+        (byC[k] = byC[k] || new Set()).add(e.dataset.k); if (red(c) && e.dataset.k !== 'out') once('R111', `${nm}: kırmızı OUT dışında (${e.dataset.k})`); if (orange(c)) once('R111', `${nm}: turuncu Today dışında (${e.dataset.k})`); }); });
+      Object.entries(byC).forEach(([c, ks]) => { if (ks.size > 1) once('R111', `${nm}: rgb(${c}) iki anlamda (${[...ks].join(' / ')})`); });
+      const T = D9.tags[nm], oc = sv.querySelector('.p8out');
+      if (T.role === 'out') { if (sv.querySelector('.p8n')) once('R112', `${nm}: sakatken Today noktası var`);
+        if (oc) { const x1 = +oc.getAttribute('x') + +oc.getAttribute('width') - 1, vl = sv.querySelector('.p8vl'); if (vl && vl.getAttribute('points').trim().split(/\s+/).some(q => +q.split(',')[0] < x1)) once('R112', `${nm}: OUT sütununda görüş çizgisi`); } }
+      const shades = [...sv.querySelectorAll('.p8band, .p8scn')].map(pg => pg.getAttribute('points').trim().split(/\s+/).map(q => q.split(',').map(Number)));
+      const vb = sv.viewBox.baseVal;
+      sv.querySelectorAll('text').forEach(tx => { const b = tx.getBBox(); if (!b.width) return; const ins = [[b.x + b.width / 2, b.y + b.height / 2], [b.x + 3, b.y + b.height / 2], [b.x + b.width - 3, b.y + b.height / 2]];
+        if (shades.some(P => ins.some(([x, y]) => pip(x, y, P)))) once('R113', `${nm}: "${tx.textContent.slice(0, 24)}" gölgenin içinde`);
+        if (b.x < vb.x - 1 || b.x + b.width > vb.x + vb.width + 1 || b.y < vb.y - 1 || b.y + b.height > vb.y + vb.height + 1) once('R116', `${nm}: "${tx.textContent.slice(0, 24)}" grafiğin dışında (kesik)`); }); });
+    box.remove(); }
+  // R114 (D1): one flow — one chart, no separate view box; what sits above the view entry is newer than it; no "= Top 35" chip (K239: "unchanged")
+  // R115 (H2): one square per league week; a tapped square opens its summary. R116: nothing in the flow / season is cut
+  { const pw = document.querySelector('#sheet.on .pnwrap'); if (pw && vis(pw)) {
+    if (pw.querySelectorAll('svg.p8svg').length > 1) add('R114', `kartta ${pw.querySelectorAll('svg.p8svg').length} grafik`);
+    if (pw.querySelector(':scope > .fvb')) add('R114', 'ayrı görüş kutusu var');
+    const fl = pw.querySelector('.f84'), v = fl && fl.querySelector(':scope > .f84v');
+    if (v) { let e = v.previousElementSibling; while (e) { if ((e.dataset.at || '') <= (v.dataset.at || '')) add('R114', `görüşün üstündeki girdi daha eski (${(e.dataset.at || '').slice(0, 16)})`); e = e.previousElementSibling; } }
+    pw.querySelectorAll('.fmk').forEach(e => { if (/^=\s*\S/.test(e.textContent.trim())) add('R114', `belirsiz işaret "${e.textContent.trim()}"`); });
+    const D9 = JSON.parse(document.getElementById('data').textContent), qs = pw.querySelector('.f84qs');
+    if (qs && qs.children.length !== (D9.lwk || []).length) add('R115', `${qs.children.length} kare, ${(D9.lwk || []).length} hafta`);
+    if (qs && qs.querySelector('.f84q.on')) { const sm = pw.querySelector('.f84sum'); if (!sm || sm.hidden || !/^Week \d/.test(sm.textContent.trim())) add('R115', 'kareye basınca hafta özeti açılmadı'); }
+    pw.querySelectorAll('.f84 *, .f84h2 *').forEach(e => { if (!vis(e) || e.closest('svg')) return; const cs = getComputedStyle(e); if ((cs.overflowX === 'hidden' || cs.whiteSpace === 'nowrap') && e.scrollWidth > e.clientWidth + 1 && e.children.length === 0) add('R116', `kesik yazı "${e.textContent.trim().slice(0, 30)}"`);
+      const r = e.getBoundingClientRect(), pr = pw.getBoundingClientRect(); if (e.children.length === 0 && e.textContent.trim() && (r.right > pr.right + 1 || r.left < pr.left - 1)) add('R116', `"${e.textContent.trim().slice(0, 30)}" kartın dışına taşıyor`); }); } }
   // R85 (Serhat 8 Kas akşam, F65 / F66): Players üstü: "N players" listedeki satır sayısı; Filters rozetindeki sayı × çip sayısı (gizli / eski filtre yok — K205)
   { const pc = document.querySelector('#out #pcnt'), tb = document.querySelector('#out .plt'); if (pc && vis(pc) && tb) { const n = +(pc.querySelector('b') || {}).textContent, m = [...tb.querySelectorAll('tbody tr[data-q]')].filter(t => t.style.display !== 'none').length;
     if (n !== m && !(n === 0 && !tb.querySelector('tbody tr'))) add('R85', `sayaç ${n}, listede ${m} oyuncu`);
@@ -406,6 +443,13 @@ def open_view(p, url, view, phone):
             p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
+    if view in ("pl_cv", "pl_co"):   # F84: a dated period + scenario (Reed-like) / out with a return date (Holmgren-like); the flow in view, a week opened, a square tapped
+        p.evaluate("""v => { const D = JSON.parse(document.getElementById('data').textContent), T = D.tags || {}, td = (D.lwk || []).length ? null : null;
+          const ok = n => { const t = T[n]; return t && (t.rv || 0) >= 11 && (v === 'pl_co' ? t.role === 'out' && (t.return || (D.injRet || {})[n]) : t.window_end && (t.scenarios || []).length && t.role !== 'out'); };
+          const pref = v === 'pl_co' ? 'Chet Holmgren' : 'Paul Reed', n = ok(pref) ? pref : Object.keys(T).sort().find(ok); if (n) window.__card(n); }""", view)
+        p.wait_for_timeout(500)
+        p.evaluate("""() => { const w = document.querySelector('#sheet .pnwrap'); if (!w) return; const d = w.querySelector('details.f84wk'); if (d) d.open = true;
+          const q = [...w.querySelectorAll('.f84q:not(.fu):not(.na)')].pop(); if (q) q.click(); const t = w.querySelector('.f84v') || w; t.scrollIntoView({block: 'start'}); }""")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
         tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
@@ -488,7 +532,7 @@ def cross_checks(res, devices, themes):
     for dev in devices:
         for th in themes:
             ks = [k for k in res if k.startswith(f"{dev}_{th}_")]
-            navs = {k: res[k]["nav"] for k in ks if res[k]["nav"] is not None and not k.endswith(("pl_card", "tpage"))}
+            navs = {k: res[k]["nav"] for k in ks if res[k]["nav"] is not None and not k.endswith(("pl_card", "pl_cv", "pl_co", "tpage"))}
             if navs and max(navs.values()) - min(navs.values()) > 1: bad.append((f"{dev}_{th}", "R8", f"üst menü yüksekliği ekrana göre değişiyor: {sorted(set(navs.values()))}"))
             lgs = {k: res[k].get("lgT") for k in ks if res[k].get("lgT")}   # R41 League sekmeleri aynı görünür: başlık satırı ve satır boyu aynı (Serhat 2 Kas)
             if len(lgs) > 1 and (len({v[0] for v in lgs.values()}) > 1 or max(v[1] for v in lgs.values()) - min(v[1] for v in lgs.values()) > 2):
