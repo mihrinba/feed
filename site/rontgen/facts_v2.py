@@ -12,7 +12,8 @@ Kurallar (Serhat 9 Kas):
 - Rekorlar: tek haftada en iyi değer (toplam değil), 8 kategori (TO hariç: kısa haftada "az TO" anlamsız), bu hafta kırıldıysa new=1.
   Hafta başına maç sayısı değişir (mac_basina_ort): rekorların çoğu uzun haftadan geliyorsa notta söyle.
 - Uzun sakatlık: ESPN dönüş tarihi bugünden 14+ gün sonra olanlar (tarih tahmindir, "~" ile yaz); bırakılan sakat oyuncular
-  (transactions drop + ESPN Out) ayrıca "dropped_injured".
+  (transactions drop + ESPN Out) "dropped_injured" — yalnız önemliyse: draft'ta $5+ verilmiş ya da waiver'dan alınıp ilk-10'da en az
+  bir hafta oynamış ve maç başı ilk 150'de (Serhat 9 Kas: FA'dan alınıp hiç oynamamış Ben Simmons haber değil).
 """
 import contextlib, io, json, os, sys, collections, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -69,12 +70,15 @@ for t, pl in ros['teams'].items():
             long = {'return': i['return'], 'why': i['short'][:160]}
         rows.append({'player': n, **src(t, p), 'rank': rank.get(n), 'gp': tt.get('gp', 0), 'long_injury': long})
     teams[sh(t)] = sorted(rows, key=lambda x: x['rank'] or 999)
-dropped_injured = []
+dropped_injured = []   # Serhat 9 Kas: sadece önemli olan sakat bırakılanlar — draft'ta $5+ verilmiş ya da waiver'dan alınıp ilk-10'da oynamış ve iyi (ilk 150)
+def started(t, pn): return sum(1 for w in W for x in w.get('lineups', {}).get(t, []) if norm(x['player']) == pn and x['starter'])
 for m in moves:
-    i = inj.get(norm(m['player']))
-    if m['type'] == 'drop' and i and i.get('status') == 'Out':
-        dropped_injured.append({'team': sh(m['team']), 'player': m['player'], 'date': m['date'], 'return': i.get('return'),
-                                'draft_price': dprice.get(norm(m['player'])), 'why': i['short'][:160]})
+    pn = norm(m['player']); i = inj.get(pn)
+    if m['type'] != 'drop' or not i or i.get('status') != 'Out': continue
+    dp = dprice.get(pn); n = dv.bynorm.get(pn, m['player'])
+    if not ((dp or 0) >= 5 or (pn not in dprice and started(m['team'], pn) >= 1 and (rank.get(n) or 999) <= 150)): continue
+    dropped_injured.append({'team': sh(m['team']), 'player': m['player'], 'date': m['date'], 'return': i.get('return'),
+                            'draft_price': dp, 'rank': rank.get(n), 'why': i['short'][:160]})
 
 # waiver adayları
 waiver = []
