@@ -176,7 +176,7 @@ th.sub{text-align:left;color:var(--ink);padding-top:14px}
   <section id="v-teams" class="list" hidden>
     <div class="filters"><select id="tsel" aria-label="Team"></select><span class="hist" id="tupd"></span></div>
     <div id="tadv" class="list"></div>
-    <p class="note2">Built from the takes, no extra AI: each roster player's value for next week (his tier; a Stash still out next week counts as Below 150, a Rental ending before next week drops one tier) is compared with the free agents'. A suggestion needs at least one tier of gain; a Radar only qualifies if its upside is two tiers better ("speculative"). Weekly lock: an add plays from next Monday. Not considered yet: FAAB, adds left this week, positions. Every suggestion is logged and will be graded like the takes (did the add outplay the drop?).</p>
+    <p class="note2">Built from the takes, no extra AI (same rule as the morning draft, lib/view_value.py, 9 Nov): each player's value for the week an add made today plays is his ROS tier; a dated window counts only if it covers the first three days of that week; an injured player whose return is later counts as 150+. CORE and STASH are held. A suggestion needs at least one tier of gain; "speculative" = an up scenario two tiers better than his ROS and than a 150+ drop. Weekly lock: an add plays from next Monday. Not considered here: FAAB, adds left, positions (the morning draft does). Every suggestion is logged and will be graded like the takes (did the add outplay the drop?).</p>
   </section>
 
   <section id="v-src" class="list" hidden>
