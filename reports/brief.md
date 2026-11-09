@@ -33,10 +33,6 @@ _Son maç günü: 2026-11-08_
   - Neden radarda: dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
   - Karar gerekçesi: Kel'el Ware yerine alırsak kazandırdığı: üçlük, daha az top kaybı; kaybettirdiği: ribaund, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53 · gelecek hafta 3 maç
-- **Trey Lyles (MIN) → AL** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 23dk (önceki maçlar 17); Anthony Edwards yokken 21dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor
-  - Karar gerekçesi: Norman Powell yerine alırsak kazandırdığı: daha az top kaybı, FG%, ribaund; kaybettirdiği: sayı, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
-  - son 4 maç: 23dk 7.8p 6.2r 1.0s 1.0 3PM FG %44 · gelecek hafta 4 maç
 - **Ryan Dunn (PHX) → AL (hamlede)** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 22dk (önceki maçlar 12)
   - Karar gerekçesi: Santi Aldama yerine alırsak kazandırdığı: blok, daha az top kaybı, top çalma; kaybettirdiği: sayı. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
@@ -49,6 +45,10 @@ _Son maç günü: 2026-11-08_
   - Neden radarda: sakatlıktan dönüyor (~11-11), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
   - Karar gerekçesi: Norman Powell yerine alırsak kazandırdığı: ribaund, blok, FG%; kaybettirdiği: üçlük, sayı; ama tek maç verisi. Bir maç daha benzer dakika alırsa al. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 3 maç
+- **Trey Lyles (MIN) → AL** (kısa vade)
+  - Neden radarda: dakikası arttı: son 3 maç 23dk (önceki maçlar 17); Anthony Edwards yokken 21dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor
+  - Karar gerekçesi: Norman Powell yerine alırsak kazandırdığı: daha az top kaybı, FG%, ribaund; kaybettirdiği: sayı, üçlük. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
+  - son 4 maç: 23dk 7.8p 6.2r 1.0s 1.0 3PM FG %44 · gelecek hafta 4 maç
 - **Will Riley (WAS) → BEKLE** (uzun vade (rol kalıcıysa))
   - Neden radarda: dakikası arttı: son 3 maç 14dk (önceki maçlar 3)
   - Karar gerekçesi: Santi Aldama yerine alırsak kazandırdığı: daha az top kaybı; kaybettirdiği: ribaund, üçlük; genel skoru yüksek ama bize somut bir kategori kazandırmıyor. Ufuk: uzun vade (rol kalıcıysa).
@@ -76,7 +76,7 @@ _Son maç günü: 2026-11-08_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H4, UC): benim ilk 10 38 maç vs UC 37
-- H4 önerilen ilk 10: Bilal Coulibaly 4, Karl-Anthony Towns 4, Jaxson Hayes 4, Austin Reaves 3, Lauri Markkanen 4, Kel'el Ware 4, Grayson Allen 3, Tyler Herro 4, Brayden Burries 4, Obi Toppin 4 · yedek: Norman Powell 3, Santi Aldama 4
+- H4 önerilen ilk 10: Karl-Anthony Towns 4, Kel'el Ware 4, Obi Toppin 4, Grayson Allen 3, Tyler Herro 4, Lauri Markkanen 4, Austin Reaves 3, Jaxson Hayes 4, Brayden Burries 4, Bilal Coulibaly 4 · yedek: Santi Aldama 4, Norman Powell 3
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, BLK, 3PM, FG%, FT%, TO · geride STL · punt: AST (4%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (PTS -6%, REB -7%, FG% +7%, FT% +3%)
 
