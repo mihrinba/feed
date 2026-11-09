@@ -121,6 +121,12 @@ def main(argv=None):
     ctx.now = now                                      # rapor anı (kuru çalıştırmada --now)
     ctx.report_day = report_day
     ctx.il = ros.get("il", {})
+    # F15: Claude'un görüş arşivi (tavsiye motorunun ana girdisi) + yaş (etiketteki genç STASH şartı, OD27)
+    from core import NBA_SEASON
+    ctx.views = (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}
+    ctx.ages = {n: v.get("age") for n, v in (rost or {}).items() if isinstance(v, dict) and v.get("age")}
+    if not ctx.views:
+        notes.append("görüş arşivi (player_state.json) okunamadı: aday havuzu boş")
     # haftanın KİLİTLİ lineup'ları (skor sadece ilk 10'dan): eşleşme durumu bunlarla hesaplanır
     try:
         from league_source import weeks as _weeks

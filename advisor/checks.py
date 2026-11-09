@@ -106,10 +106,22 @@ def run(ctx, D, signals):
                 bad.append(p["name"]); break
     add("uzun_firsat_radarda", "Uzun süreli açığı olan boştaki oyuncu radarda", bad[:5])
 
-    # 8b) boştaki en yüksek skorlu adaylar radarda değerlendirildi (28 Eki: Eason 4. sıradaydı, radara girmedi)
-    radn = {r["p"]["name"] for r in D["radar"]} | {m["add"]["name"] for m in D["moves"]}     # raporda GÖRÜNEN
-    bad = [p["name"] for p in D.get("cands", [])[:5] if p["name"] not in radn]
-    add("ust_aday_radarda", "Boştaki en yüksek skorlu 5 aday radarda değerlendirildi", bad)
+    # 8b) K235 (9 Kas, da Silva): görüşe göre en iyi 5 boştaki aday taslakta (hamle ya da havuz satırı) ve hamle değilse nedeni yazılı
+    shown = {m["add"]["name"] for m in D["moves"]} | {p["name"] for p in D.get("pool", [])} | {p["name"] for p in D.get("stash", [])}
+    bad = [p["name"] for p in D.get("all_pool", [])[:5]
+           if p["name"] not in shown and not (p.get("vw") or {}).get("role") == "out"]
+    bad += [f"{p['name']} (neden yok)" for p in D.get("pool", [])[:5] if not p.get("pool_note")]
+    add("ust_aday_taslakta", "Görüşe göre en iyi 5 boştaki aday taslakta, hamle değilse nedeniyle", bad)
+
+    # 8c) K222: hamle sayısı bu haftanın kalan ekleme hakkını aşmaz
+    left = (D.get("adds") or {}).get("left")
+    bad = [f"{len(D['moves'])} hamle, kalan hak {left}"] if left is not None and len(D["moves"]) > left else []
+    add("hak_siniri", "Hamle sayısı kalan ekleme hakkını aşmıyor", bad)
+
+    # 8d) F15: bırakılan oyuncu CORE (ROS Top 60 ve üstü) değil; alınan oyuncunun güncel görüşü var
+    bad = [m["drop"]["name"] for m in D["moves"] if m["drop"] and (m["drop"].get("vw") or {}).get("ros", 9) <= 3]
+    bad += [f"{m['add']['name']} (görüş yok)" for m in D["moves"] if not m["add"].get("vw")]
+    add("gorus_uyumu", "Bırakılan CORE değil, alınanın görüşü var", bad)
 
     # 9) lineup'ta IL'deki oyuncu yok
     bad = [p["name"] for p in ((D.get("lineup") or {}).get("start", []) + (D.get("lineup") or {}).get("bench", []))

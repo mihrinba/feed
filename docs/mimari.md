@@ -86,20 +86,23 @@ model.py    Context: tek oyuncu tablosu — maç satırları, sezon/son 7/son 3 
   │         harmanlanmış maç başı çizgi ve değer, sahip (NameIndex ile isim eşleştirme), haftalık maç takvimi, IL, lig ayarları
   ▼
 signals/    her biri compute(ctx) → {oyuncu: [Evidence(signal, score, text, tags)]}; birbirinden bağımsız
+            (F15, 9 Kas: yalnız OLGU — taslakta "veride" satırları ve lineup / rakip sırası; al / bırak kararına girmez)
             form · role (dakika/ilk 5) · opportunity (sakat takım arkadaşı) · injury · schedule (maç sayısı)
             market (ESPN sahiplik trendi) · expert (Dan) · night (dünkü maç)
   ▼
-decide.py   skorları toplar → tutma/alma skoru; IL fırsatı ve boş yer; hamleler (bırak/al, teklif);
-            radar; sakatlık haberleri (önemli olanlar her zaman); Dan'in board'u; lineup (rakibe karşı
-            kategori kazanma olasılığı + sakatlık yastığı); eşleşme durumu
-explain.py  kararı cümleye çevirir: neden dikkat çekti, geçici mi kalıcı mı, hangi kategoriyi kazandırır/kaybettirir,
-            AL / SPEKÜLATİF AL / BEKLE / ALMA
+pool.py     F15: aday havuzu, bırakma sırası, hamle taslağı → Claude'un görüş arşivinden (player_state.json;
+            lib/view_value.py: oynayacağı haftanın kademesi). Hamle sayısı = kalan ekleme hakkı; teklif = rekabet işaretine göre aralık
+decide.py   IL fırsatı ve boş yer; pool.build; radar (olgu); sakatlık haberleri (önemli olanlar her zaman); Dan'in board'u;
+            lineup (rakibe karşı kategori kazanma olasılığı + sakatlık yastığı); eşleşme durumu
+explain.py  olguyu cümleye çevirir: neden dikkat çekti, geçici mi kalıcı mı (o maçta kim yoktu, fark açık maç),
+            hangi kategoriyi kazandırır / kaybettirir (eski AL / BEKLE / ALMA kararı 9 Kas'ta kaldırıldı)
 checks.py   rapor kontrolü: docs/tavsiye.md'deki denetlenebilir kurallar → "Kontrol" bölümü + Actions uyarısı
 render.py   reports/brief.md (taslak), detail.md (ham tablo), brief.json (makine-okur)
-strategy.json  sadece Underwood: kategori ağırlıkları (AST punt), eşikler, rakipler
+strategy.json  sadece Underwood: kategori ağırlıkları (AST punt), lineup ayarları, rakipler (F15: aday / hamle eşikleri kaldırıldı)
 hafta_tahmin.py  ayrı araç: bu haftanın eşleşme tahmini / kilit öncesi en iyi 10
 ```
-Genişletme: yeni sinyal = `signals/<ad>.py` + `REGISTRY`; yeni kural = kod + `docs/tavsiye.md` (vaka) + mümkünse `checks.py`.
+Genişletme: yeni sinyal = `signals/<ad>.py` + `REGISTRY` (olgu); yeni kural = kod + `docs/tavsiye.md` (vaka) + mümkünse `checks.py`.
+Kuru çalıştırma: `python3 advisor/run.py --offline [--now <UTC>] [--out <klasör>]` — ağ yok, veri dosyalarına yazmaz.
 
 ### 3.4 Lig sitesi — `site/`
 `haram.py` (haram kontrol, şans endeksi, sıralar, rekorlar) + `build.py` (veriyi tek HTML'e gömer; Claude yorumlarının dayanak satırını
@@ -172,5 +175,6 @@ Waiver raporu zamanlanmış değildir: Serhat'ın sohbetinde üretilir.
 ## 7. Bilinen sınırlar
 - Kadrolar elle güncellenir; `updated` sonrası hamleler dosyada yoktur (Yahoo API onayı bekleniyor).
 - Rakibin gerçek lineup'ı bilinmiyor; tahminlerde skora göre en iyi 10 varsayılır.
-- Kalan ekleme hakkı ve FAAB tavsiye algoritmasında yok (Claude raporda elle uygular); site bunları `transactions.json`'dan gösterir.
-- ESPN pozisyonları kaba (G/F/C); Yahoo uygunluğu `rosters.json → positions`'ta elle tutulur.
+- Kalan ekleme hakkı ve FAAB `transactions.json`'dan (dosyaya işlenmemiş hamleler sayılmaz); 9 Kas'tan beri hamle sayısı kalan hakla sınırlı (K222).
+- ESPN pozisyonları kaba (G/F/C); Yahoo uygunluğu `rosters.json → positions`'ta elle tutulur. Yoksa BBM / ESPN tahmini kullanılır
+  ve taslakta "†  doğrulanmadı" diye işaretlenir (K226).

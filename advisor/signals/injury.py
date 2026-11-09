@@ -3,6 +3,13 @@ from core import Evidence, NameIndex
 from signals.opportunity import _is_long
 
 
+def is_rest(i):
+    """ESPN kaydı sakatlık değil dinlenme mi: kısa notta "(rest)" / "resting" / "load management" (uzun metindeki "rest of the season" sayılmaz)."""
+    import re
+    t = (i.get("short") or "").lower()
+    return bool(re.search(r"\(rest\)|\bresting\b|load management|\brest day\b", t))
+
+
 def compute(ctx):
     out = {}
     ix = NameIndex({i["name"]: i for i in ctx.injuries})
@@ -13,6 +20,9 @@ def compute(ctx):
             continue
         st = i["status"].lower()
         note = (i["short"] or i["long"])[:110]
+        if is_rest(i):     # K223 (8 Kas, RWIII): dinlenme sakatlık değildir; ne eleme ne IL sebebi
+            out[k] = [Evidence("injury", 0.0, f"dinlenme (sakatlık değil): {note}", ["rest"])]
+            continue
         if st == "out":
             if _is_long(i, horizon):
                 out[k] = [Evidence("injury", -4.0, f"uzun süre yok: {note}", ["injury", "injury_long"])]
