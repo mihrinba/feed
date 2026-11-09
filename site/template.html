@@ -7354,7 +7354,7 @@ function P8SVG(name, T){
   let a = Math.min(...set), b = Math.max(...set); while (b - a + 1 < 4) { if (b < 6) b++; else a--; }
   const n = b - a + 1, RH = Math.min(28, Math.max(20, 140 / n)), yb = TOP + n * RH, H = yb + 17, yR = v => TOP + (v - a) * RH;
   const xLY = L + 9, xH0 = lyr ? L + 30 : L + 6, XT = L + 84, XE = W - 4;
-  const p0 = hist.length ? dd(hist[0][0]) : new Date(+today - 21 * DAY), span = Math.max(7, (today - p0) / DAY);
+  const p0 = hist.length > 1 ? dd(hist[0][0]) : new Date(Math.min(+today - 21 * DAY, hist.length ? +dd(hist[0][0]) - 14 * DAY : Infinity)), span = Math.max(7, (today - p0) / DAY);
   const x = d => d <= today ? xH0 + (XT - xH0 - 6) * Math.max(0, (d - p0) / DAY) / span : XT + (XE - XT) * Math.min(1, ((d - today) / DAY) / ((end - today) / DAY)) ** .5;
   const tx = px => new Date(+today + ((px - XT) / (XE - XT)) ** 2 * (end - today));
   const E = [0.5, 10.5, 20.5, 35.5, 60.5, 100.5, 150.5, 260];
