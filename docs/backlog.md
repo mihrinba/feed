@@ -26,6 +26,8 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 
 | # | Öncelik | Sorun | Durum | Dal |
 |---|---|---|---|---|
+| K232 | P2 | **Yorum oyuncu dosyasındaki düzeltilmiş sayıyı kullanmıyor** (Serhat 9 Kas): Burries'in 9 Kas sabahki maç notu "after a fourth straight start" diyor; 8 Kas gece düzeltme yazımında oyuncu dosyası ve MIL takım notu "üç başlama" (4 değil) diye düzeltilmişti, maç notu eski sayıyı tekrarladı. Kontrol: maç notundaki "N straight / Nth start" ctx'teki ilk-5 serisiyle (box.jsonl starter) karşılaştırılsın (check_takes UYARI); yorum yazarken sayı dosyadan değil ctx'ten. | açık | — | main |
+| K233 | P2 | **Aynı gün eski review yorumu silinmedi** (Serhat 9 Kas): 8 Kas gece hedefli yeniden yazımda (`review:<ad>:2026-11-08:v11od`) aynı günkü `:v11` review'ları yerinde kaldı (ör. Burries'te 8 Kas'a ait iki review + 9 Kas maç notu); kural "o oyuncunun aynı günkü eski review yorumunu sil". 207 oyuncuda temizlik: aynı gün iki review varsa eskisini advice.json'dan kaldır; `tools/event_chunks.py merge` aynı oyuncu + aynı gün review gelince eskisini otomatik silsin. | açık | — | main |
 
 ## 2. Bilinen sorunlar
 
