@@ -185,7 +185,7 @@ AXIS = {
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
-    "q_opener": "style", "q_streak": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
+    "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_verdict_first": "style", "q_games_twice": "style", "q_reasons": "style",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -211,6 +211,7 @@ _NW = r"(?P<n>\d+(?:st|nd|rd|th)?|" + "|".join(_W) + r")"
 STREAK = re.compile(r"(?P<pre>\bstart(?:ed|s)? (?:for the |(?:the|his) last |each of the last )?)?\b" + _NW + r"\s+(?:straight|consecutive)\s+"
                     r"(?P<what>starts?|games?(?: (?:off the bench|off it|as a starter|in the starting (?:five|lineup)|as a reserve|on the bench))?)", re.I)
 MIN_EVERY = re.compile(r"\b(?:minutes|playing time)\b[^.;]{0,40}\b(?:every|each) (?:game|night|outing)\b|\bminutes (?:keep|kept|have kept) (?:falling|dropping|shrinking|rising|climbing|growing)", re.I)
+ONEOFF_MIN = re.compile(r"\b(?:blowout (?:cut|minutes|night|loss|win)|garbage time|not a benching|one-off|one-night|back (?:near|to|up to) his (?:usual|normal|regular|typical))\b", re.I)   # v12 / K236 (Ware)
 NORMAL_MIN = re.compile(r"\b(?:normal|usual|typical|regular)\s+(\d{1,2})(?:-minute\b|\s+minutes?\b|\s+min\b|(?=\s*(?:--|[.,;)]|$)))", re.I)
 MIN_EXPECT = re.compile(r"\bexpect\w*\b|\b(?:plays|averag\w+|is at|stays at|back to|returns? to)\s+(?:about |around |near )?\d{1,2}\b|\b\d{1,2}-minute (?:season )?(?:average|load|role|workload)|\b\d{1,2}(?: minutes)? in close games|\b\d{1,2} to \d{1,2}\b|\b\d{1,2}\s*(?:to|–|-)\s*\d{1,2}\s+minutes|\b(?:about|around|near|roughly|back to|closer to|toward|under|over)\s+\d{1,2}\s+(?:minutes|a night|a game)|\b\d{1,2}\+? minutes (?:a night|a game|going forward|from here)", re.I)
 REASON = re.compile(r"\b(role|start\w*|bench|minutes|usage|shots?|rotation|age|\d{2}-year-old|injur\w*|surgery|return\w*|luck\w*|shoot\w*|"
@@ -323,6 +324,15 @@ def check_quality(player, x, cx, view, ev=None):
                                      (sum(r[1] for r in mins[-5:]) / len(mins[-5:]) if mins else None)) if r_]
             if refs and all(abs(n - r_) > 3 for r_ in refs):
                 add("UYARI", "q_normal_min", f"\"{m.group(0)}\": {who} ortalaması {', '.join(f'{r_:.1f}' for r_ in refs)} (±3 değil)")
+    # v12 / K236 (Ware 8 Kas: "blowout cut, not a benching … back near his usual 18"; dakika 24/17/16/13/9): düşüşü tek seferlik
+    # sebebe bağlamadan önce son maçlar: son 4 maç (bu gece dahil) sürekli düşüyorsa trend adıyla söylenir
+    if x.get("kind") == "game" and len(mins) >= 4:
+        seq = [r[1] for r in mins[-4:]]
+        own = [snt for snt in sentences(t) if ONEOFF_MIN.search(snt) and not _others_before(snt, ONEOFF_MIN.search(snt).start(), player)]
+        if own and all(b < a for a, b in zip(seq, seq[1:])) and seq[0] - seq[-1] >= 6 \
+                and not re.search(r"\b(?:trend|slide|sliding|falling|fallen|dropping|shrinking|straight game|fourth|four games|each game|every game)\b", t, re.I):
+            add("HATA" if (x.get("rv") or 0) >= 12 else "UYARI", "q_oneoff_trend",
+                f"dakika düşüşü tek seferlik sebebe bağlanmış ama son 4 maç sürekli düşüyor ({seq}): trendi adıyla söyle (v12)")
     # OD17: olağandışı dakika (önceki ortalamadan ±8) → sebep + bundan sonra beklenen dakika
     if x.get("kind") == "game" and line.get("min") is not None:
         avg_b = gm.get("min_avg_before")
@@ -830,7 +840,8 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
                 continue
             q = nm.split(); l2 = q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
             if not re.search(r"\b" + re.escape(l2) + r"\b", (last_text or "") + " " + (v.get("window") or "") + " " + (v.get("changes") or "")):
-                add("UYARI", "v10_returning_mate", f"{nm} ({pos_}, {mp} dk) {x[2]} dönüyor; yorumda ya da dönemde yok (kural 10)")
+                lv = "HATA" if (v.get("rv") or 0) >= 12 and v.get("ros") in ("Top 100", "Top 150", "150+") else "UYARI"   # v12: rolü hassas kademeler
+                add(lv, "v10_returning_mate", f"{nm} ({pos_}, {mp} dk) {x[2]} dönüyor; yorumda ya da dönemde yok (kural 10)")
         # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
         late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
         if late and re.search(r"career", last_text or "", re.I) and re.search(r"(come|bounce|climb|return|revert|regress)s? back|should (rise|return)|back (up|toward)", last_text or "", re.I):

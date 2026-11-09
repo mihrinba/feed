@@ -97,3 +97,27 @@ def test_window_same_and_capacity():   # OD18, OD15 ek
     vs = [dict(V, ros="Top 10")] * 21
     assert C.capacity(vs) and C.capacity(vs)[0][1] == "q_capacity"
     assert not C.capacity([dict(V, ros="Top 10")] * 20)
+
+
+def test_oneoff_vs_trend():   # v12 / K236 (Ware 8 Kas: "blowout cut … back near his usual 18", dakika 24/17/16/13/9)
+    cx = {"minutes": [["10-31", 24, "CLE", "B", -25, 2], ["11-02", 17, "MIN", "B", -12, 3], ["11-04", 16, "BOS", "B", -7, 2],
+                      ["11-06", 13, "TOR", "B", -14, 2], ["11-08", 9, "BOS", "B", -20, 0]]}
+    t = "A Top 150 player. Nine minutes in a 20-point loss is a blowout cut, not a benching. Expect him back near his usual 18 minutes behind Turner."
+    assert codes(t, cx=cx, player="Kel'el Ware")["q_oneoff_trend"] == "UYARI"   # rv 11: uyarı, rv 12: HATA
+    x = {"id": "game:Kel'el Ware:2026-11-08", "kind": "game", "rv": 12, "at": "2026-11-09T07:00:00Z", "text": t}
+    assert {c: lv for lv, c, _ in C.check_quality("Kel'el Ware", x, cx, None, None)}["q_oneoff_trend"] == "HATA"
+    ok = "A Top 150 player. Nine minutes in a blowout, but his minutes have been falling for four games (17, 16, 13, 9) behind Turner."
+    assert "q_oneoff_trend" not in codes(ok, cx=cx, player="Kel'el Ware")
+    flat = {"minutes": [["11-02", 18, "X", "B", 0, 0], ["11-04", 19, "X", "B", 0, 0], ["11-06", 18, "X", "B", 0, 0], ["11-08", 9, "X", "B", -25, 0]]}
+    assert "q_oneoff_trend" not in codes(t, cx=flat, player="Kel'el Ware")
+
+
+def test_returning_mate_error_v12():   # v12 kural 10: ROS Top 100 / Top 150 / 150+ oyuncuda dönen takım arkadaşı adıyla, yoksa HATA
+    cx = {"pos": "G", "team_ctx": {"returns_14d": [["Gary Trent Jr.", "Out", "2026-11-10", "G", 21.2]]}}
+    def lv(rv, ros, text):
+        v = {"rv": rv, "at": "2026-11-09T07:00:00Z", "role": "own", "tier": ros, "ros": ros, "ros_range": [ros, ros]}
+        return {c: l for l, c, _ in C.check_view("Ryan Rollins", v, cx, text)}.get("v10_returning_mate")
+    assert lv(12, "Top 150", "A Top 150 player on 24 minutes.") == "HATA"
+    assert lv(11, "Top 150", "A Top 150 player on 24 minutes.") == "UYARI"
+    assert lv(12, "Top 35", "A Top 35 player.") == "UYARI"
+    assert lv(12, "Top 150", "A Top 150 player; Trent returns ~Nov 10 and takes six of his minutes.") is None

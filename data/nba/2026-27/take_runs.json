@@ -329,6 +329,19 @@
    "out_tokens": 5000,
    "minutes": 11,
    "note": "Tek review olayı (Max Strus, rv10'dan v11'e taşıma; events.json 1 olay). Hat tazeydi (16 dk), run_request ile tetiklendi, 06:56 çalışması bekledi. v11 görüş kaydı (ros_range, scenarios boş: normal varyans bandın içinde, uç senaryo yok), player_notes arc/log güncellendi. check_takes --all: 0 hata, 398 uyarı (hepsi önceki oturumlardan)."
+  },
+  {
+   "at": "2026-11-09T18:21:20Z",
+   "kind": "scheduled",
+   "model": "claude-sonnet-5",
+   "events": 20,
+   "comments": 20,
+   "views": 20,
+   "rv": 12,
+   "in_tokens": 650000,
+   "out_tokens": 45000,
+   "minutes": 35,
+   "note": "v12 kural sürümüne geçiş: pilot set (Underwood kadrosu + IL + top-10 best available) 20 oyuncu, hepsi review:<ad>:2026-11-09:v12 olayıyla yeniden yazıldı (görüş + yorum + player_notes log). rank_now tamamı ctx.rank.season ile tazelendi (bazıları 10+ sıra kaymıştı). v12 Rule A (OD10 HATA Top100/150/150+): Hayes, Burries, Black, Champagnie, Jackson icin 14 gun donus kontrol edildi, Black'e Sabonis eklendi. v12 Rule B (OD17 trend): Kel'el Ware 4 maclik surekli dakika dususu nedeniyle Top150 -> 150+ indirildi (yeni mac yok, ayni veriye kural duzeltmesi; flip_no_new_data UYARI kacinilmaz, yorumda sebep acik). check_takes (son yorum, 378 kayit): 4 HATA bulundu, hepsi duzeltildi (0 HATA): 2x karisik cumle (Markkanen, Black), Ware'in eski game-note'u (Nov 8, 'Top 150') guncel gorusle (150+) celisiyordu -> duzeltildi, Aldama'nin now_range'i 6 gunluk kisa donem (en az 7 gerekir) -> kaldirildi. check_takes --all (2803 kayit): 3 HATA kaldi ama ucu de bu çalışmanın dışında: GG Jackson'ın 4 Kas game-notu (Isaiah Stewart Out, dönüş tahmini yok) ve Grayson Allen'in 8 Kas v11/v11od görüşleri (Knueppel/Schroder donus tarihi artik guncel takim baglamiyla uyusmuyor, muhtemelen events.json ile canli takim verisi arasinda bir tutarsizlik) - ikisi de bugunun 20 olayinin disinda, duzeltilmedi (allowed-file listesi collectors/*.py'yi kapsamiyor, kok neden incelenmedi). take_export.py ve lint.json calistirildi, yorum_karnesi.md guncellendi."
   }
  ]
 }
