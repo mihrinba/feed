@@ -66,10 +66,10 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 .foot{{margin:24px 6px 0;font-size:18px;color:#8a909b;white-space:normal;line-height:1.45}} .foot b{{color:#4d5360}}
 /* güç sıralaması */
 .pw{{padding:6px 0}}
-.p{{display:grid;grid-template-columns:70px 56px minmax(0,1fr) 128px;align-items:center;gap:0 14px;padding:14px 26px 14px 18px;position:relative}}
+.p{{display:grid;grid-template-columns:70px 64px minmax(0,1fr) 128px;align-items:center;gap:0 14px;padding:14px 26px 14px 18px;position:relative}}
 .p+.p{{border-top:1px solid #edf0f5}}
 .p .n{{font-family:Oswald;font-size:46px;font-weight:700;text-align:center;color:{NAVY}}}
-.p .mv{{font-size:20px;font-weight:800;text-align:center}} .up{{color:{GREEN}}} .dn{{color:{RED}}} .eq{{color:#b3bac7}}
+.p .mv{{font-size:20px;font-weight:800;text-align:center}} .p .mv span{{display:block;font-family:Oswald;font-size:30px;font-weight:700;line-height:1}} .p .mv small{{display:block;font-size:13px;font-weight:800;letter-spacing:.1em;color:#9aa0ab;margin-top:4px}} .eq2{{color:{NAVY}}} .up{{color:{GREEN}}} .dn{{color:{RED}}} .eq{{color:#b3bac7}}
 .p .tm{{font-family:Oswald;font-size:34px;font-weight:700;line-height:1.1;overflow:hidden;text-overflow:ellipsis}}
 .p .tm small{{font-family:Inter;font-size:19px;font-weight:700;color:#8a909b;margin-left:10px}}
 .p .ln{{font-size:21px;color:#3d4350;margin-top:3px;white-space:normal;line-height:1.3}}
@@ -145,14 +145,18 @@ def guc(c):
         for st, nm in tiers:
             if p["rank"] == st:
                 rows += f'<div class="tier {cls[st]}">{nm}</div>'
-        m = p.get("move", 0)
-        mv = f'<span class="up">▲{m}</span>' if m > 0 else (f'<span class="dn">▼{-m}</span>' if m < 0 else '<span class="eq">—</span>')
+        if "lig" in p:   # 9 Kas: ok yerine lig (puan tablosu) sırası; güç sırasından farkı renkle
+            d = p["lig"] - p["rank"]
+            mv = f'<span class="{"up" if d < 0 else "dn" if d > 0 else "eq2"}">{p["lig"]}.</span><small>LİG</small>'
+        else:
+            m = p.get("move", 0)
+            mv = f'<span class="up">▲{m}</span>' if m > 0 else (f'<span class="dn">▼{-m}</span>' if m < 0 else '<span class="eq">—</span>')
         rows += (f'<div class="p {"top3" if p["rank"] <= 3 else ""}"><div class="n">{p["rank"]}</div><div class="mv">{mv}</div>'
                  f'<div style="min-width:0"><div class="tm">{E(p["team"])}<small>{E(p["rec"])}</small></div><div class="ln">{E(p["line"])}</div></div>'
                  f'<div class="ap">{E(p["ap"])}<small>{E(p.get("aps", "HERKESLE"))}</small></div></div>')
     big = '<div class="ttl">GÜÇ SIRALAMASI</div>'
     foot = ('<div class="foot"><b>Sıra:</b> sezon boyunca her hafta 13 takımın hepsiyle oynasaydı kazanacağı maçların oranı (altında G–M). '
-            'Takım adının yanındaki skor gerçek eşleşme rekoru; ok geçen haftaya göre. <b>#</b> = oyuncunun maç başı sırası (12+ dk), <b>$</b> = draft fiyatı (waiver alımında FAAB diye yazılı; ikisi ayrı bütçe), <b>~</b> = tahmini dönüş.</div>')
+            'Takım adının yanındaki skor gerçek eşleşme rekoru. <b>LİG</b> = puan tablosundaki sıra (yeşil: tablo güç sırasından iyi, kırmızı: kötü). <b>#</b> = oyuncunun maç başı sırası (12+ dk), <b>$</b> = draft fiyatı (waiver alımında FAAB diye yazılı; ikisi ayrı bütçe), <b>~</b> = tahmini dönüş.</div>')
     return doc(head(c, big) + f'<div class="wrap"><div class="card pw" style="overflow:hidden">{rows}</div>{foot}</div>')
 
 
