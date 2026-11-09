@@ -10,12 +10,16 @@ def compute(ctx):
     out = {}
     for k, p in ctx.players.items():
         # faulle kısalan maçları dakika trendinden çıkar (rol değişikliği sanılmasın)
-        clean = [r for r in p["rows"] if r.get("pf", 0) < 5]
+        # K225 (8 Kas, Stirtz: 29 dk'sı 39 farkla biten maçtan): fark açık maçlar da trendden çıkar (çöp dakika rol değil)
+        from model import blowout
+        clean = [r for r in p["rows"] if r.get("pf", 0) < 5 and not blowout(r)]
         from core import avg as _avg
         l3 = _avg(clean[-3:]) if clean else None
         if not l3:
             continue
         ref = p["prior"]
+        if ref and len(clean) > 3:
+            ref = _avg(clean[:-3])
         if l3["gp"] < 2:
             exp = (p["proj"] or {}).get("min")
             if exp and l3["min"] <= exp - 8:

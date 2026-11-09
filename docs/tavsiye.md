@@ -15,6 +15,36 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 - **Kadro kaynağı elle güncelleniyor** (Yahoo API onayı bekleniyor): `rosters.json` sadece Transactions ekranı
   işlenince `updated` alır. Yahoo'da add/drop gelecek haftadan geçerli; takım ekranları bu haftayı gösterir.
 
+## Görüşe dayalı karar (F15, Serhat 8 Kas; 9 Kas akşam ilk paket)
+
+Al / bırak taslağı artık **Claude'un görüş arşivinden** (`player_state.json`: `ros` / `ros_range`, `now_range` / `tier` + `window_end`,
+`scenarios`, `role`, `return`; etiket `lib/tiers.label`) çıkar; eski sinyal puanları ve sabit eşikler (20 dk aday eşiği, ESPN Out elemesi,
+`max_moves: 2`, marj → $1/3/6, `explain.verdict`) kaldırıldı. Sinyaller ve hesaplar (maç sayısı, kategori karşılaştırması, pozisyon, kalan hak,
+FAAB, lineup) sadece olgu ve Underwood'a uygulama. Taslak karar değil, Claude'un sabah raporunda vereceği kararın girdisidir.
+Kod: `lib/view_value.py` (oynayacağı haftanın değeri; `collectors/team_advice.py` de aynısını kullanır), `advisor/pool.py`.
+
+| Kural | Neden / vaka |
+|---|---|
+| **Oynayacağı hafta:** bugün (Amsterdam) yapılan ekleme bir sonraki Pazartesi'nin haftasında oynar (Pazartesi eklenen bir sonraki Pazartesi). Değer o haftaya göre. | Haftalık kilit. |
+| Değer = ROS (en olası). Tarihli dönem o haftanın ilk 3 gününü kapsıyorsa ve ROS'tan iyiyse dönem kademesi. | STREAM / borrowed oyuncu (da Silva ~22 Kas) o hafta işe yarar. |
+| **Dönem kilitten önce ya da hemen sonra bitiyorsa değer ROS** (K234). | 7 Kas: Alijah Martin `until Barnes returns ~Nov 9` iken AL denmişti. |
+| **Planlı dakika sınırı / geçici düşüş (dönem ROS'tan kötü) rol küçülmesi değildir:** değer ROS; Kadrom'da "planlı dakika sınırı" notu, "dakikası düştü" uyarısı yerine (K224). Son görüş dönemi bırakmış ama ≤ 4 gün önceki görüşte süren dönem okunur. | 8–9 Kas: Aldama ameliyat dönüşü ~13 dk sınırla bırakma sırasının başındaydı (görüş ROS Top 150). |
+| role out: dönüş (görüşün `return`'ü, yoksa ESPN) oynayacağı haftanın 3. gününden sonraysa o hafta 150+; yoksa ROS. Sakat ama ROS Top 100+ boştakiler "IL yeri gerekir" satırında, hamle değil. | Holmgren / Jalen Williams tipi. |
+| **ESPN "(rest)" kaydı sakatlık değildir** (`signals/injury.is_rest`): ne eleme ne IL sebebi (K223). Dakika eşiği yok: görüşü olan her boştaki aday. | 8–9 Kas: RWIII (görüş Top 150, 16 dk) hem "Out (rest)" hem 20 dk eşiğiyle elendi. |
+| **Fark açık maç (20+, `team_context` ile aynı) dakikası rol değişimi sayılmaz**: rol trendinden çıkar, radarda "çöp dakika olabilir" (K225). | 8 Kas: Stirtz'in 29 dk'sı 39 farkla biten maçtan; $3 AL almıştı. |
+| Havuz sırası: oynayacağı hafta değeri → ROS → aralığın kötü ucu → Underwood'a uyum (AST punt ağırlıklı maç başı değer). | Kademe içinde bizim kategorilerimize uyan önce. |
+| Bırakma sırası: en kötü hafta değeri önce (sonra ROS, aralığın iyi ucu, yukarı senaryo yokluğu, uyum). **CORE (ROS Top 60+) ve STASH bırakılmaz.** Görüşü olmayan sıranın sonunda. | Skill: CORE bırakma adayı yapılmaz. |
+| Hamle: aday bırakılandan en az bir kademe iyi (o hafta), ya da eşit ama ROS'u iyi ("uzun vade"), ya da bırakılan 150+ iken adayın yukarı senaryosu ROS'undan ve bırakılandan 2+ kademe iyi (SPEKÜLATİF; Cuma–Pazar yok). | K237: v11'de spekülatif öneri sessizce hiç çıkmıyordu. |
+| Güçlü kategorilerimizden (PTS, REB, 3PM, FT%, BLK, FG%) hiçbirinde kazanç yoksa hamle değil, havuzda nedeniyle kalır. Pozisyon dengesini bozan da. | 26–27 Eki kuralı (Traore / Stirtz) korunur. |
+| **Hamle sayısı = bu haftanın kalan ekleme hakkı** (`transactions.json`, haftada 3). 0 ise "bugün hamle yok" ve sonraki eklemenin hangi hafta oynayacağı yazılır (K222). | 8 Kas: 3/3 kullanılmışken 2 AL önerildi. |
+| Teklif: rekabet işareti (Dan'in board'u ya da ESPN sahiplik artışı) yoksa $1–3, varsa $6–8; kalan FAAB'ı aşmaz. Son tutar Claude'un (lig geçmişi `transactions.json → bids`). | Skill kuralı; marj → $ kaldırıldı. |
+| Görüşe göre ilk 5 boştaki aday taslakta görünür; hamle olmayanın nedeni satırında yazılı (K235). | 9 Kas: da Silva en yüksek skorlu aday ama yalnız "izle"de. |
+| Pozisyon: Yahoo uygunluğu (`rosters.json → positions`) yoksa BBM, yoksa ESPN tahmini; lineup satırında "†" ve "doğrulanmadı" (K226). | Towns, Allen, Powell, Coulibaly. |
+
+Aşağıdaki "Bırakma sırası ve tutma skoru" ile "Boştaki oyuncu kararı (explain.verdict)" bölümleri **9 Kas'tan beri geçersiz** (tarih için
+duruyor): tutma skoru yalnız lineup'ta beraberlik bozar ve rakibin muhtemel ilk 10'unu sıralar; verdict kodu silindi. "Fırsat" kuralları
+olgu olarak (radar "Veride" satırı) yaşıyor.
+
 ## Karar kuralları
 
 ### Değer (model.py)
@@ -36,13 +66,13 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 | **Kadro donması:** IL'deki oyuncu IL-uygun olmaktan çıktığı an (Out → oynuyor/DTD) Yahoo başka hiçbir işleme (waiver, add/drop) izin vermez; önce onu aktif etmek, yani birini bırakmak gerekir. Rapor bunu ESPN dönüş tarihiyle birlikte söyler: "ek hamleleri X tarihinden önce yap". Ayrıca Pazar'a kadar aktif edilmezse gelecek hafta IL'de kalır, oynamaz. | Holmgren'in dönüşü 28 Eki: o günden sonra Bamba/Portis gibi bir hamle için önce Holmgren'i aktif edip birini bırakmak gerekecek. |
 | IL'deki oyuncu artık Out değilse uyarı: kadro donuk; aktif etmek için birini bırak (aday: bırakma sırasının başı). | Erteleme bitince kararı zamanında vermek için. |
 
-### Bırakma sırası ve tutma skoru (decide.py)
+### Bırakma sırası ve tutma skoru (decide.py) — 9 Kas: geçersiz (F15, yukarıda)
 | Kural | Neden / vaka |
 |---|---|
 | Tutma skoruna **gelecek haftanın maç sayısı girmez**; maç sayısı sadece lineup seçiminde, bir kez sayılır. | 26 Eki: maç sayısı hem tutma skorunda hem lineup'ta sayılıyordu; 4 maçlı Ellis 3 maçlı Toppin'in önüne geçti. |
 | Day-To-Day küçük eksi (−0.3); bırakma sebebi değildir. | Kısa süreli sakatlık yıldız oyuncuyu bıraktırmamalı. |
 
-### Boştaki oyuncu kararı (explain.verdict)
+### Boştaki oyuncu kararı (explain.verdict) — 9 Kas: kaldırıldı (F15, yukarıda)
 | Kural | Neden / vaka |
 |---|---|
 | Açılan dakikalar, gelecek hafta başlamadan dönen bir eksikten geliyorsa → **ALMA**. | Haftalık lineup: dolguyu ancak eksik döndükten sonra oynatabiliriz. |
@@ -113,7 +143,9 @@ Her rapor üretildiğinde iki kontrol yapılır:
 | `lineup_haftasi` | Pazartesi sabahı önerilen lineup o haftanın. |
 | `onemli_sakatlik` | Önemli sakatlık haberleri (26+ dk, uzun süre yok) yeni/değiştiyse raporda. |
 | `uzun_firsat_radarda` | Uzun süreli açıkta 20+ dk alan boştaki oyuncu radarda değerlendirildi. |
-| `ust_aday_radarda` | Boştaki en yüksek skorlu 5 aday raporun radarında görünüyor (ALMA olsa bile, "ALMA en fazla 2" sınırına takılmaz) (radara girmeyen yüksek skorlu aday = bir kural onu yanlışlıkla eliyor olabilir). |
+| `ust_aday_taslakta` | (9 Kas, K235; eski `ust_aday_radarda`) Görüşe göre en iyi 5 boştaki aday taslakta (hamle ya da aday havuzu) ve hamle değilse nedeni yazılı. |
+| `hak_siniri` | (K222) Hamle sayısı bu haftanın kalan ekleme hakkını aşmıyor. |
+| `gorus_uyumu` | (F15) Bırakılan oyuncu CORE değil; alınanın görüşü var. |
 | `lineup_il` | Lineup'ta IL'deki oyuncu yok. |
 | `lineup_musait` | İlk 10'da haftayı tamamen kaçırması beklenen oyuncu yok (yedekte maçı olan varken). |
 
@@ -148,5 +180,6 @@ Her rapor üretildiğinde iki kontrol yapılır:
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
 - Rakibin sakatlıkları lineup tahmininde maç sayısından düşülmüyor.
-- Kalan ekleme hakkı ve FAAB 6 Kas'tan beri taslağın başında (K24, `render.adds_left`, transactions.json'dan); dosyaya işlenmemiş
-  hamleler sayılmaz (Yahoo API yok), o yüzden "hamle kaydı … tarihine kadar" yazar.
+- Kalan ekleme hakkı ve FAAB 6 Kas'tan beri taslağın başında (K24, `render.adds_left`, transactions.json'dan); 9 Kas'tan beri hamle sayısını
+  da sınırlar (K222). Dosyaya işlenmemiş hamleler sayılmaz (Yahoo API yok), o yüzden "hamle kaydı … tarihine kadar" yazar.
+- Görüşü olmayan boştaki aday değildir (radarda "görüş yok" diye görünür); görüş eskiyse (tarih satırda) Claude haberle doğrular.

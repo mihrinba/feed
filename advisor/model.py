@@ -5,6 +5,12 @@ from dataclasses import dataclass, field
 
 from core import ROOT, NameIndex, avg, norm, pos_set, value
 
+BLOWOUT = 20             # team_context.py ile aynı tanım: 20+ farkla biten maç
+
+
+def blowout(r):
+    return abs(r.get("margin") or 0) >= BLOWOUT
+
 
 @dataclass
 class Context:
@@ -73,6 +79,14 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         w = cal.week_of(d)
         week_games[w][g["home"]].append(d); week_games[w][g["away"]].append(d)
 
+    # K225 (8 Kas, Stirtz): maçın son farkı (takım sayısı − rakip); fark açık (|fark| ≥ BLOWOUT) maç dakikası rol değişimi sayılmaz
+    _pts = defaultdict(lambda: defaultdict(float))
+    for r in box:
+        _pts[r["gid"]][r["team"]] += r.get("pts") or 0
+    for r in box:
+        g = _pts.get(r["gid"]) or {}
+        if len(g) == 2 and r["team"] in g:
+            r["margin"] = g[r["team"]] - sum(v for t, v in g.items() if t != r["team"])
     by = defaultdict(list)
     for r in box:
         by[norm(r["name"])].append(r)
@@ -155,6 +169,8 @@ def build(cfg, cal, today, rosters, games, box, inj, rost_espn, own, dan, positi
         players[k] = {
             "key": k, "name": name, "team": team,
             "pos": pos_set(pos_over.get(k) or (pr or {}).get("pos") or er.get("pos")),
+            # K226: Yahoo uygunluğu (rosters.json positions, elle) yoksa BBM / ESPN tahmini → taslakta "doğrulanmadı"
+            "pos_src": "yahoo" if pos_over.get(k) else ("bbm" if (pr or {}).get("pos") else ("espn" if er.get("pos") else None)),
             "owner": owner_of.get(k, "FA"),
             "rows": pl, "all_rows": rows, "inj_exit": inj_exit, "missed_team_dates": missed,
             "season": season, "l7": avg(l7), "l14": avg(l14), "l3": avg(pl[-3:]),

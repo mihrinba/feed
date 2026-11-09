@@ -41,6 +41,12 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   v11.1 eki (8 Kas gece): v11_scen_len ≤ 24 karakter / 4 kelime (F74) · v11_scen_mech (OD26: kişiye bağlı senaryoda mekanizma yok) ·
          v11_scen_unlikely metinde de (OD28) · q_scen_expect (OD30: dakika eşiği var, beklenen dakika yok) · q_compare (OD31: çıplak
          "against 25") · q_verdict_first / q_games_twice / q_reasons (OD34) — hepsi UYARI.
+  v12.1 (9 Kas akşam; claude_yorum.md "v12.1"; görüşte V121_AT sonrası): v12_scen_p (OD35: senaryo p likely / possible / long shot;
+         yok UYARI, geçersiz HATA) · q_scen_p_text (olasılık yorumda yok) · q_usage_who (kullanım senaryosunda team_ctx.usage'dan ad yok) ·
+         q_one_game_flip (önceki senaryo tek maçla gerçekleşmiş sayılmış) · q_trigger_window (maç notu eşiği son 5 ortalamasıyla söylemiyor) ·
+         q_recover_view (düzelme bekleniyor ama ROS bugünkü sıradan iyi değil) · v12_change_why (değişen görüşte sebep yok / > 40 karakter) ·
+         v11_rookie_range (K238: çaylakta < 3 kademe) · q_dense (K240) · q_start_count (K232: "N straight starts" box.jsonl ilk-5 serisine
+         karşı; v12+ HATA) — diğerleri UYARI.
 v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
 Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
 Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
@@ -188,6 +194,8 @@ AXIS = {
     "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_verdict_first": "style", "q_games_twice": "style", "q_reasons": "style",
+    "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -305,6 +313,8 @@ def check_quality(player, x, cx, view, ev=None):
             ok_up = all(b > a for a, b in zip(seq, seq[1:]))
             if (down and not up and not ok_down) or (up and not down and not ok_up):
                 add("HATA", "q_streak", f"\"{m.group(0).strip()}\" ama son maçların dakikası {seq}")
+    out.extend(check_start_count(player, x, cx, skip=any(c == "q_streak" for _, c, _ in out)))   # K232
+    out.extend(check_trigger_window(player, x, cx, view, ev))   # v12.1 / OD35 #3
     # K185: "his normal / usual N minutes" ortalamayla (±3) uyuşmalı; başka oyuncunun dakikasıysa o maçın takım kutusuyla
     gm, line = ev.get("game") or {}, ev.get("line") or {}
     for snt in sentences(t):
@@ -468,7 +478,8 @@ def check_scenario_text(pn, v, text):
         th = {int(m.group(1)) for m in THRESH.finditer(c_) if 10 <= int(m.group(1)) <= 48}
         if th and re.search(r"\bmin", c_, re.I):
             good = False
-            for s in ss:
+            # K240 (9 Kas): beklenti ve eşik aynı cümlede ya da art arda iki cümlede ("Expect 26 to 28 minutes. Under 24 he falls …")
+            for s in ss + [a + " " + b for a, b in zip(ss, ss[1:])]:
                 nums = {int(n) for n in MIN_NUM.findall(s)} | {int(n) for n in re.findall(r"(?<![\w.#])(\d{2})\b", s) if 10 <= int(n) <= 48 and re.search(r"\bmin", s, re.I)}
                 if (nums & th) and ((nums - th) or EXPECT.search(s)):
                     good = True
@@ -575,6 +586,8 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
     if rv >= TR.V11:   # v11.1 yorum kalitesi
         out.extend(check_quality(player, x, ev6.get("ctx") or {}, view_at(view, x.get("at")) if view else None, ev6))
         out.extend(check_style(player, x))   # v11.1 eki: OD31 / OD34
+        if (x.get("at") or "9") >= V121_AT:   # v12.1: K240
+            out.extend(check_dense(x))
     return out
 
 
@@ -910,10 +923,215 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     if tr == "Below 150" and tg in ("Lock", "Rental", "Stream", "Stash"):
         add("HATA", "below150_tag", f"{tg} + Below 150 olmaz (etiket yok, Radar ya da Fade)")
     if (v.get("rv") or 0) >= TR.V11:   # v11 (Serhat 8 Kas, görüş kartı P8)
+        out.extend(check_v121(pn, v, cx, view_text or last_text))   # v12.1 (9 Kas akşam): OD35, change_why, K238
         out.extend(check_v11(pn, v, cx, last_text))
         out.extend(check_scenario_logic(pn, v, cx))
         out.extend(check_view_quality(pn, v, cx, view_text or last_text))
         out.extend(check_scenario_text(pn, v, view_text or last_text))   # v11.1 eki: OD26 / OD28 / OD30
+    return out
+
+
+# ---- v12.1 (9 Kas akşam; OD35, change_why, K232, K238, K240) --------------------------------------------------------------
+# Kural sürümü 12 kaldı (yeniden yazım tetiklenmesin): görüş kontrolleri bu andan sonra yazılan görüşlere (ya da "at"ı olmayan,
+# henüz birleşmemiş parça görüşlerine, tools/check_chunk.py) uygulanır.
+V121_AT = "2026-11-09T20:00:00Z"
+SCEN_P = ("likely", "possible", "long shot")          # OD35 #1, ortak sözleşme (x1 ↔ w1): scenarios[i].p
+CHANGE_WHY_MAX = 40                                   # ortak sözleşme: change_why ≤ 40 karakter, İngilizce, sıfatsız
+CHANGE_KEYS = ("tier", "ros", "ros_range", "now_range")
+P_TXT = re.compile(r"\b(likely|unlikely|possible|possibly|long shot|probabl\w*|chance|real path|odds)\b", re.I)
+RECOVER = re.compile(r"\b(bounce[sd]? back|should (?:recover|rebound|improve|rise|climb|come back|return|normali[sz]e|regress)|"
+                     r"will (?:recover|improve|come back|rise|normali[sz]e)|due for|regress(?:ion)? (?:up|upward|toward)|"
+                     r"expect(?:ed|s)? (?:a |him to )?(?:recover|rebound|bounce|improve)|(?:shooting|percentages?|luck) (?:should|will) (?:turn|return|recover|normali[sz]e))\b", re.I)
+WINDOW_TXT = re.compile(r"\b(average|averag\w+|5-game|five-game|last five|over five|past five|across five|5 games)\b", re.I)
+_NU = _NW.replace("?P<n>", "")
+START_N = re.compile(r"\b(" + _NU + r")\s+(?:straight |consecutive )?starts? in a row\b|\b(" + _NU + r")\s+(?:straight|consecutive)\s+starts?\b|"
+                     r"\bstarted (?:the|his) (?:last|past) (" + _NU + r")\s+games\b|\b(" + _NU + r")\s+starts? (?:of|this) (?:the )?season\b", re.I)
+_BOX = {}
+BOX_FALLBACK = False   # main() açar: ctx'te start_streak yoksa (eski olay) seri box.jsonl'dan, yorumun tarihine göre sayılır
+
+
+def _box_rows(player):
+    if not _BOX:
+        _BOX[""] = []
+        try:
+            for l in open(os.path.join(NBA_SEASON, "box.jsonl"), encoding="utf-8"):
+                if l.strip():
+                    r = json.loads(l)
+                    if r.get("played"):
+                        _BOX.setdefault(r["name"], []).append(r)
+            for L in _BOX.values():
+                L.sort(key=lambda r: r["date"])
+        except OSError:
+            pass
+    return _BOX.get(player) or []
+
+
+def start_facts(player, x, cx):
+    """K232: (seri ["S" | "B", n], sezonda ilk 5 sayısı) yorumun yazıldığı ana göre: ctx.start_streak (events.py, box.jsonl starter);
+    yoksa ve BOX_FALLBACK açıksa box.jsonl'dan (maç notu: o maç dahil; diğerleri: yazıldığı günden önceki maçlar). Bilinmiyorsa (None, None)."""
+    cx = cx or {}
+    if cx.get("start_streak"):
+        return cx["start_streak"][:2], cx.get("starts")
+    if not BOX_FALLBACK:
+        return None, None
+    if x.get("kind") == "game":   # maç notu: o maç dahil
+        d = (x.get("date") or "")[:10]
+        rs = [r for r in _box_rows(player) if r["date"] <= d] if d else []
+    else:                          # review / haber: yazıldığı günden önceki maçlar (ABD gecesi maçı UTC ertesi gün biter)
+        d = (x.get("at") or x.get("date") or "")[:10]
+        rs = [r for r in _box_rows(player) if r["date"] < d] if d else []
+    if not rs:
+        return None, None
+    want, n = bool(rs[-1].get("starter")), 0
+    for r in reversed(rs):
+        if bool(r.get("starter")) != want:
+            break
+        n += 1
+    return ["S" if want else "B", n], sum(1 for r in rs if r.get("starter"))
+
+
+def check_start_count(player, x, cx, skip=False):
+    """K232 (Burries, 9 Kas): yorumdaki "N straight starts" / "Nth start in a row" / "started the last N games" / "Nth start of the
+    season" sayısı ctx'teki ilk-5 serisiyle (box.jsonl starter) aynı olmalı. v12+ HATA, öncesi UYARI. skip: q_streak zaten yakaladı."""
+    out = []
+    if skip:
+        return out
+    t = x.get("text") or ""
+    st, season_n = start_facts(player, x, cx)
+    if not st:
+        return out
+    lv = "HATA" if (x.get("rv") or 0) >= 12 else "UYARI"
+    for snt in sentences(t):
+        for m in START_N.finditer(snt):
+            if _others_before(snt, m.start(), player) or re.search(r"\b(bench|reserve)\b", snt[max(0, m.start() - 20):m.end() + 20], re.I):
+                continue
+            raw = next(g for g in m.groups() if g)
+            n = _W.get(raw.lower()) or int(re.sub(r"\D", "", raw) or 0)
+            if not n:
+                continue
+            if "season" in m.group(0).lower():
+                if season_n is not None and n != season_n:
+                    out.append((lv, "q_start_count", f"\"{m.group(0).strip()}\" ama veride sezonda {season_n} kez ilk 5 (box.jsonl)"))
+                continue
+            k = st[1] if st[0] == "S" else 0
+            if n != k:
+                out.append((lv, "q_start_count", f"\"{m.group(0).strip()}\" ama veride ilk-5 serisi {k} maç (box.jsonl starter; sayı ctx'ten, dosyadan değil)"))
+    return out
+
+
+def check_trigger_window(player, x, cx, view, ev):
+    """OD35 #3 (Collins): senaryo eşiği (dakika / kullanım) tek maçla değil son 5 maçın ortalamasıyla ölçülür. Maç notu, gecenin
+    değeri eşiği geçtiyse ama son 5 ortalaması geçmediyse ilerlemeyi ortalamayla söyler ("usage 17 tonight, 5-game average 14.1 of
+    the 16 needed"). q_trigger_window UYARI: not ortalamayı anmıyor."""
+    out = []
+    if x.get("kind") != "game" or not view or (x.get("at") or "9") < V121_AT:
+        return out
+    l5 = (cx or {}).get("last5") or {}
+    gm, line = (ev or {}).get("game") or {}, (ev or {}).get("line") or {}
+    t = x.get("text") or ""
+    for s in view.get("scenarios") or []:
+        if (s or {}).get("dir") != "up":
+            continue
+        c_ = (s.get("if") or "")
+        th = [int(m.group(1)) for m in THRESH.finditer(c_) if 10 <= int(m.group(1)) <= 48]
+        if not th:
+            continue
+        metric = "usage36" if re.search(r"usage", c_, re.I) else "min" if re.search(r"\bmin", c_, re.I) else None
+        tonight = gm.get("usage36") if metric == "usage36" else line.get("min")
+        avg5 = l5.get(metric) if metric else None
+        if metric and tonight is not None and avg5 is not None and tonight >= th[0] > avg5 and not WINDOW_TXT.search(t):
+            out.append(("UYARI", "q_trigger_window", f"senaryo \"{c_}\": bu gece {tonight}, son 5 ortalaması {avg5} (eşik {th[0]}): "
+                        "tek maç tetik değil; ilerlemeyi ortalamayla söyle (\"5-game average 14.1 of the 16 needed\"), görüş değişmez (OD35)"))
+    return out
+
+
+def _prev_view(v, cx):
+    h = [x for x in (v.get("history") or []) if isinstance(x, dict)]
+    return h[0] if h else ((cx or {}).get("view") or None)
+
+
+def view_changed(v, prev):
+    """change_why için: görüş bir öncekinden farklı mı (kademe, ROS, aralık, dönem). Önceki eski ölçekteyse (v11 öncesi) her zaman farklı."""
+    if not prev:
+        return False
+    if (prev.get("rv") or 0) < TR.V11:
+        return True
+    return any((v.get(k) or None) != (prev.get(k) or None) for k in CHANGE_KEYS)
+
+
+def check_v121(pn, v, cx, text):
+    """v12.1 görüş kontrolleri (claude_yorum.md "v12.1"): OD35 senaryo olasılığı (p), kim alıyor (usage), tek maçla değişim,
+    düzelme beklentisi görüşte; change_why; K238 çaylak aralığı. Hepsi UYARI (geçersiz p HATA)."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    if (v.get("rv") or 0) < TR.V11 or (v.get("at") or "9") < V121_AT:
+        return out
+    O, t, cx = TR.ORDER, text or "", cx or {}
+    sc = [s for s in v.get("scenarios") or [] if isinstance(s, dict)]
+    # OD35 #1: olasılık kelimesi
+    for s in sc:
+        p = s.get("p")
+        if p is None:
+            add("UYARI", "v12_scen_p", f"senaryo \"{s.get('if')}\": p (likely / possible / long shot) yok (OD35)")
+        elif p not in SCEN_P:
+            add("HATA", "v12_scen_p", f"senaryo p \"{p}\": yalnız likely / possible / long shot")
+        elif p == "long shot" and s.get("dir") == "up" and s.get("tier") in O and O.index(s["tier"]) > O.index(STASH_CEIL):
+            add("UYARI", "v11_scen_unlikely", f"\"{s.get('if')}\" long shot ve hedef {s['tier']}: düşük ihtimalli senaryo ancak hedef {STASH_CEIL} ya da üstüyse yazılır (OD28)")
+    if sc and t and not P_TXT.search(t):
+        add("UYARI", "q_scen_p_text", "senaryonun olasılığı yorumda gerekçesiyle yok (\"possible: his usage was 15.8 last season\") (OD35)")
+    # OD35 #2: kullanım sebepse kim alıyor
+    tu = [u for u in ((cx.get("team_ctx") or {}).get("usage") or []) if u and u[0] != pn]
+    if tu and any(re.search(r"usage", s.get("if") or "", re.I) for s in sc):
+        lasts = [u[0].split()[-1] if u[0].split()[-1] not in ("Jr.", "Sr.", "II", "III") else u[0].split()[-2] for u in tu]
+        if not any(re.search(r"(?<![\w'’])" + re.escape(l_) + r"(?![\w])", t) for l_ in lasts):
+            add("UYARI", "q_usage_who", f"kullanım senaryosu ama yorum kimin aldığını söylemiyor (team_ctx.usage: "
+                f"{', '.join(f'{u[0]} {u[1]}' for u in tu[:3])}) (OD35)")
+    # change_why
+    prev = _prev_view(v, cx)
+    cw = (v.get("change_why") or "").strip()
+    if view_changed(v, prev):
+        if not cw:
+            add("UYARI", "v12_change_why", f"görüş değişti ({prev.get('tier')} / ROS {prev.get('ros')} → {v.get('tier')} / ROS {v.get('ros')}) ama change_why yok "
+                "(≤ 40 karakter, İngilizce, sıfatsız: \"Duren hurt\", \"starting since Nov 2\")")
+    elif cw and prev:
+        add("UYARI", "v12_change_why", "görüş değişmedi ama change_why var: yalnız değişen görüşe yazılır")
+    if cw and (len(cw) > CHANGE_WHY_MAX or re.search(r"[çğıöşüÇĞİÖŞÜ]", cw)):
+        add("UYARI", "v12_change_why", f"change_why \"{cw}\": en çok {CHANGE_WHY_MAX} karakter, İngilizce")
+    # OD35 #3: tek maçla senaryo gerçekleşmiş sayılmaz
+    if prev and (prev.get("rv") or 0) >= TR.V11 and v.get("ros") in O and prev.get("ros") in O and O.index(v["ros"]) < O.index(prev["ros"]) \
+            and not v.get("now_range"):
+        hit = [s for s in prev.get("scenarios") or [] if isinstance(s, dict) and s.get("dir") == "up" and s.get("tier") == v["ros"]]
+        pat = (prev.get("at") or "")[:10]
+        new_g = [m for m in cx.get("minutes") or [] if m and pat and f"{pat[:4]}-{m[0]}" > pat]
+        if hit and len(new_g) <= 1:
+            add("UYARI", "q_one_game_flip", f"önceki senaryo \"{hit[0].get('if')}\" → ROS {v['ros']}, ama önceki görüşten beri {len(new_g)} maç: "
+                "tetik son 5 maçın ortalamasıyla ölçülür, tek iyi maçta görüş değişmez (OD35)")
+    # OD35 #4: "düzelme bekleniyor" görüşe yazılır
+    rk = cx.get("rank") or {}
+    rs = rk.get("season")
+    if rs and cx.get("gp", 0) >= TR.LABEL_MIN_GP and v.get("ros") in O and v.get("role") != "out":
+        rec = [s for s in sentences(t) if RECOVER.search(s) and not re.search(r"\b(if|unless)\b", s, re.I)]
+        if rec and O.index(v["ros"]) >= O.index(TR.band(rs)):
+            add("UYARI", "q_recover_view", f"yorum düzelme bekliyor (\"{RECOVER.search(rec[0]).group(0)}\") ama ROS {v['ros']} bugünkü #{rs}'den "
+                "iyi değil: beklenen düzelme görüşe yazılır (ROS bugünkü sıranın üstünde → etiket BUY LOW), etikete değil (OD35)")
+    # K238 (v11-9): çaylak en az 3 kademe
+    h = cx.get("history") or {}
+    rookie = h.get("exp") == 0 or (h.get("exp") is None and "history" in cx and not h.get("career"))
+    lo, hi = TR.rng(v)
+    if rookie and lo is not None and hi - lo < 2 and v.get("role") != "out":
+        add("UYARI", "v11_rookie_range", f"çaylak (NBA'de ilk sezonu) ama ros_range {v.get('ros_range')} {hi - lo + 1} kademe: en az 3 kademe; "
+            "belirsizlik bandla anlatılır, küçük tavan için ok değil (v11-9, K238)")
+    return out
+
+
+def check_dense(x):
+    """K240 (Holmgren, 9 Kas): Q8 / Q12 / Q13 üst üste binince tek cümle ağırlaşıyor. Bir cümle tek iş yapar: beklenti + eşik (Q12) bir
+    cümle, kıyas (Q8 / Q13) ayrı cümle. q_dense UYARI: kademe dışı 4+ sayı ve aynı cümlede hem kıyas hem eşik / senaryo."""
+    out = []
+    for s in sentences(x.get("text") or ""):
+        nums = [n for n in re.findall(r"(?<![\w.#])(\d+(?:\.\d+)?)", re.sub(r"\bTop \d+\b|\b1[56]0\+", "", s))]
+        if len(nums) >= 4 and COMPARE.search(s) and re.search(r"\b(if|under|below|unless|falls? to|drops? to)\b", s, re.I):
+            out.append(("UYARI", "q_dense", f"tek cümlede beklenti, kıyas ve eşik ({len(nums)} sayı): \"{s[:70]}…\"; kıyası ayrı cümleye al ya da at (K240)"))
     return out
 
 
@@ -959,6 +1177,8 @@ def check_dossier(v, facts):
 
 def main():
     """--all: every take (default: last 24 h) · --store: the whole archive instead of advice.json · --json PATH: write a summary for the dashboard · --report: never exit 1 (hat)."""
+    global BOX_FALLBACK
+    BOX_FALLBACK = True   # K232: eski olayların ctx'inde start_streak yok → seri box.jsonl'dan
     allx = "--all" in sys.argv
     jpath = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
     adv = load(ADV, {}).get("players") or {}

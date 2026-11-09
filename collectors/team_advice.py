@@ -3,7 +3,11 @@
 Kişisel katmanın ilk denemesi (docs/yorum_sistemi.md §10). Tarafsız görüşlerin (player_state.json: etiket / kademe / dönem / upside)
 üstüne kurulur; görüşleri değiştirmez. Sadece Take Tracker'da (özel) görünür; site okumaz (G12).
 
-Kural (açık ve ölçülebilir):
+Kural (F15 / K237, 9 Kas: lib/view_value.week_value; advisor ile aynı):
+  - Değer = oynayacağı haftanın kademesi (v11): ROS; tarihli dönem o haftayı kapsıyorsa dönem; sakat ve dönüşü o haftadan sonra → 150+.
+  - Bırakılabilecekler: CORE (ROS Top 60+) ve STASH hariç en zayıflar. Alınabilecekler: en az bir kademe iyi; spekülatif = bırakılan 150+
+    iken yukarı senaryosu ROS'undan ve bırakılandan 2+ kademe iyi.
+Eski kural (v10 ve öncesi, tarih için):
   - Bir oyuncunun "gelecek hafta değeri" = kademe sırası (Top 25 = 0 … Below 150 = 6); Stash / Rental dönemine göre:
     Stash dönüşü gelecek haftadan sonraysa o hafta Below 150 sayılır; Rental dönemi gelecek hafta bitmeden sona eriyorsa bir kademe aşağı.
   - Bırakılabilecekler: kadrodaki en zayıf gelecek-hafta değerleri (Stash'te yüksek kademe hariç: o tutulur).
@@ -19,9 +23,8 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "collectors"))
 from seasons import NBA_SEASON, LEAGUE  # noqa: E402
 import tiers as TR  # noqa: E402
-from events import window_date  # noqa: E402
+import view_value as VV  # noqa: E402
 
-ORDER = ["Top 25", "Top 50", "Top 75", "Top 100", "Top 125", "Top 150", "Below 150"]
 OUT = os.path.join(ROOT, "reports", "team_advice.json")
 LOG = os.path.join(NBA_SEASON, "team_advice")
 MAX_PER_TEAM = 3
@@ -34,69 +37,57 @@ def load(p, d):
         return d
 
 
+VIEW_KEYS = ("rv", "ros", "ros_range", "tier", "now_range", "window", "window_end", "role", "scenarios", "return", "at", "tag", "upside", "upside_p")
+
+
 def week_value(v, today, side="add"):
-    """Tier index for next fantasy week (lower = better) and a short reason."""
-    if not v:
-        return 6, "no view"
-    t = v.get("tier")
-    rv = v.get("rv") or 8
-    if v.get("role") == "out" and not t:
-        t = v.get("ros")                # v9: an injured player has no "now"; his value is from the return on
-    i = TR.idx(t, rv) if TR.is_tier(t) else 6
-    tag, w = TR.legacy_tag(v), v.get("window") or ""
-    if rv >= 9 and v.get("role") == "own" and v.get("upside_p") in ("mid", "high") and side == "add" and TR.is_tier(v.get("upside")):
-        return min(i, TR.idx(v["upside"], 9) + 1), f"upside {v['upside']} ({v['upside_p']}): {v.get('upside_if') or ''}"[:80]
-    nm = today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
-    d = window_date(w, today)
-    if tag == "Stash":
-        if d and d > nm + dt.timedelta(days=3):
-            return 6, f"out until {d:%b %d}"
-        return i, "back for next week" if d else "return unclear"
-    if tag == "Rental" and d and d < nm + dt.timedelta(days=4):
-        return min(6, i + 1), f"role ends ~{d:%b %d}"
-    if tag == "Radar":                 # Radar = evidence still thin: as an add only the upside counts (speculative);
-        return (6, "radar") if side == "add" else (min(i, 5), "radar: hold while it plays out")   # on a roster it is not a drop by default
-    if tag is None and t is None:
-        return 6, "no tier"
-    return i, ""
+    """Tier index (v11 scale, lower = better) for the week an add made today plays, and a short reason.
+    F15 / K237 (9 Kas): lib/view_value.week_value (ros_range, dated window, role out + return, scenarios) — the same rule the advisor uses.
+    Before: legacy tag / upside fields that v11 views never write, so the speculative add was silently never produced."""
+    w = VV.week_value(v, today)
+    if not w:
+        return 6, "no view", None
+    return w["wv"], w["why"], w
+
+
+def _row(n, v, today, side):
+    wv, why, w = week_value(v, today, side)
+    v = v or {}
+    r = {"player": n, "wv": wv, "why": why, **{k: v[k] for k in VIEW_KEYS if v.get(k) not in (None, "", [])},
+         "up": (w or {}).get("up"), "ros_i": (w or {}).get("ros", 6)}
+    try:
+        r["label"] = TR.label(v, v.get("rank_now"), 10) if (v.get("rv") or 0) >= TR.V11 else None
+    except Exception:
+        r["label"] = None
+    return r
 
 
 def main():
     st = load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
     lg = load(os.path.join(LEAGUE, "rosters.json"), {})
     teams = lg.get("teams") or {}
-    il = lg.get("il") or {}
-    owned = {n for pl in teams.values() for n in pl} | {n for pl in il.values() for n in pl}
+    owned = {n for pl in teams.values() for n in pl} | {n for pl in (lg.get("il") or {}).values() for n in pl}
     today = dt.date.today()
-    fa = []
-    for n, v in st.items():
-        if n in owned:
-            continue
-        wv, why = week_value(v, today)
-        up = TR.idx(v["upside"], v.get("rv") or 8) if TR.is_tier(v.get("upside")) else None
-        fa.append({"player": n, "wv": wv, "why": why, "tag": TR.legacy_tag(v) if v.get("rv", 0) < 9 else None, "tier": v.get("tier"), "ros": v.get("ros"),
-                   "role": v.get("role"), "window": v.get("window"), "upside": v.get("upside"), "upside_p": v.get("upside_p"), "up": up})
+    fa = [_row(n, v, today, "add") for n, v in st.items() if n not in owned]
     out = {}
     for team, pl in teams.items():
         roster = []
         for n in pl:
-            v = st.get(n)
-            wv, why = week_value(v, today, "drop")
-            vt = (v or {}).get("tier") or (v or {}).get("ros")
-            keep = TR.legacy_tag(v) == "Stash" and (TR.idx(vt, (v or {}).get("rv") or 8) if TR.is_tier(vt) else 6) <= 3   # injured good player: hold
-            roster.append({"player": n, "wv": wv, "why": why, "tag": (v or {}).get("tag"), "tier": (v or {}).get("tier"), "ros": (v or {}).get("ros"),
-                           "role": (v or {}).get("role"), "window": (v or {}).get("window"), "keep": keep})
-        drops = sorted([r for r in roster if not r["keep"]], key=lambda r: -r["wv"])[:4]
+            r = _row(n, st.get(n), today, "drop")
+            r["keep"] = r["ros_i"] <= TR.ORDER.index("Top 60") or "STASH" in TR.label_parts(r.get("label"))   # CORE / STASH: hold
+            roster.append(r)
+        drops = sorted([r for r in roster if not r["keep"]], key=lambda r: (-r["wv"], -r["ros_i"]))[:4]
         sug, used = [], set()
         for d in drops:
             best = None
             for f in fa:
-                if f["player"] in used:
+                if f["player"] in used or (f.get("role") == "out" and f["wv"] == 6):
                     continue
                 gain = d["wv"] - f["wv"]
-                spec = (f["tag"] == "Radar" or f.get("upside_p") in ("mid", "high")) and f["up"] is not None and d["wv"] == 6 and d["wv"] - f["up"] >= 2   # only for a real drop (Below 150)
+                # K237: speculative = an up scenario 2+ tiers better than his own ROS and than the (150+) drop
+                spec = f["up"] is not None and d["wv"] == 6 and f["ros_i"] - f["up"] >= 2 and d["wv"] - f["up"] >= 2
                 if gain >= 1 or spec:
-                    score = (gain if gain >= 1 else .5) + {"Lock": .2, "Fade": -.3}.get(f["tag"], 0)   # same gain: a held role beats a fading one
+                    score = (gain if gain >= 1 else .5) - .1 * f["ros_i"]      # same gain: the better rest of season first
                     if not best or score > best[0]:
                         best = (score, f, spec and gain < 1)
             if best:
@@ -124,7 +115,7 @@ def main():
             for s in o["suggestions"]:
                 k = (today.isoformat(), team, s["add"]["player"], s["drop"]["player"])
                 if k not in seen:
-                    fh.write(json.dumps({"date": k[0], "team": team, "add": k[2], "drop": k[3], "add_tier": s["add"]["tier"], "drop_tier": s["drop"]["tier"],
+                    fh.write(json.dumps({"date": k[0], "team": team, "add": k[2], "drop": k[3], "add_tier": s["add"].get("tier"), "drop_tier": s["drop"].get("tier"),
                                          "gain": s["gain"], "speculative": s["speculative"]}, ensure_ascii=False) + "\n")
     print("takım önerileri:", sum(len(o["suggestions"]) for o in out.values()), "öneri,", len(out), "takım")
 
