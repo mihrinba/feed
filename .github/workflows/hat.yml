@@ -89,22 +89,8 @@ jobs:
           git add data reports
           git diff --cached --quiet || git commit -m "hat: $(date -u +%F' '%H:%M) UTC"
           git pull --rebase -q origin main && git push
-      - name: Siteyi yayınla (açık repo mihrinba/mihrinba.github.io)
-        env:
-          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
-        run: |
-          if [ -z "$SITE_TOKEN" ]; then echo "SITE_TOKEN yok, yayın atlandı"; exit 0; fi
-          if [ -f .prod-paused ]; then echo "Canlı yayın duraklatıldı (.prod-paused); sadece dev güncelleniyor"; exit 0; fi
-          git clone -q "https://x-access-token:${SITE_TOKEN}@github.com/mihrinba/mihrinba.github.io.git" pub
-          rsync -a --delete --exclude .git --exclude README.md --exclude dev site/out/ pub/   # dev/ = test sitesi (dev.yml), dokunma
-          cd pub
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "site: $(date -u +%F' '%H:%M) UTC"
-          git push -q
-      - name: Siteyi Cloudflare'e yayınla (F78; Worker "app" → app.mihrinba.workers.dev, Access arkasında, sadece lig üyeleri)
-        continue-on-error: true   # Cloudflare hatası GitHub yayınını / veriyi bozmasın (geçiş döneminde iki site birlikte)
+      - name: Siteyi Cloudflare'e yayınla (F78; Worker "app" → app.mihrinba.workers.dev, Access arkasında, sadece lig üyeleri; 9 Kas'tan beri tek canlı site)
+        continue-on-error: true   # Cloudflare hatası veriyi bozmasın; dev kurulumu yine başlasın
         timeout-minutes: 3
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
