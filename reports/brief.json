@@ -18,16 +18,16 @@
     ]
    },
    "bid": 6,
-   "margin": 4.3,
+   "margin": 5.4,
    "add_reasons": [
     "dakikası arttı: son 3 maç 22dk (önceki maçlar 12)"
    ],
    "add_form": "son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52",
-   "add_schedule": "gelecek hafta 4 maç",
+   "add_schedule": "gelecek hafta 3 maç",
    "drop_reasons": [
-    "faulsüz maçta sadece 13dk (beklenen 21); rol küçülmüş olabilir — bir maç daha izle"
+    "dakikası düştü: son 2 maç 14dk (beklenen 21)"
    ],
-   "drop_form": "son 1 maç: 13dk 8.0p 9.0r FG %50"
+   "drop_form": "son 2 maç: 14dk 10.0p 5.5r 1.0 3PM FG %64"
   },
   {
    "add": {
@@ -39,23 +39,26 @@
     ]
    },
    "drop": {
-    "name": "Brayden Burries",
+    "name": "Kel'el Ware",
     "team": "MIL",
     "owner": "Underwood",
     "pos": [
-     "G"
+     "C"
     ]
    },
    "bid": 3,
-   "margin": 2.7,
+   "margin": 3.8,
    "add_reasons": [
     "dakikası arttı: son 3 maç 25dk (önceki maçlar 15)",
-    "Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor"
+    "Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor"
    ],
    "add_form": "son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53",
-   "add_schedule": "gelecek hafta 4 maç",
-   "drop_reasons": [],
-   "drop_form": "son 3 maç: 29dk 13.0p 8.3r FG %42"
+   "add_schedule": "gelecek hafta 3 maç",
+   "drop_reasons": [
+    "dakikası düştü: son 3 maç 13dk (önceki maçlar 19)",
+    "dün gece kötü: 9dk 0.0p 0.0r 1.0s"
+   ],
+   "drop_form": "son 4 maç: 14dk 2.0p 4.2r 1.0b FG %19"
   }
  ],
  "alerts": [
@@ -69,7 +72,20 @@
     ]
    },
    "texts": [
-    "faulsüz maçta sadece 13dk (beklenen 21); rol küçülmüş olabilir — bir maç daha izle"
+    "dakikası düştü: son 2 maç 14dk (beklenen 21)"
+   ]
+  },
+  {
+   "player": {
+    "name": "Kel'el Ware",
+    "team": "MIL",
+    "owner": "Underwood",
+    "pos": [
+     "C"
+    ]
+   },
+   "texts": [
+    "dakikası düştü: son 3 maç 13dk (önceki maçlar 19)"
    ]
   },
   {
@@ -96,82 +112,59 @@
     ]
    },
    "texts": [
-    "gün gün: Markkanen is questionable for Sunday's game against the Timberwolves due to a right wrist sprain."
+    "Out: Markkanen (wrist) is out for Sunday's game against the Timberwolves, Shreyas Laddha of The Salt Lake Tribune r"
    ]
   }
  ],
  "watch": [
   {
    "player": {
-    "name": "Tobias Harris",
-    "team": "SAS",
+    "name": "Tristan da Silva",
+    "team": "ORL",
     "owner": "FA",
     "pos": [
      "F"
     ]
    },
-   "why": "sakatlıktan dönüyor (~11-09), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)",
-   "trigger": "bir maç daha bu dakikayı alırsa",
-   "schedule": "gelecek hafta 4 maç"
-  },
-  {
-   "player": {
-    "name": "Braden Smith",
-    "team": "IND",
-    "owner": "FA",
-    "pos": [
-     "G"
-    ]
-   },
-   "why": "dakikası arttı: son 3 maç 26dk (önceki maçlar 6) (değerinin %23'i punt kategoriden)",
+   "why": "hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf)",
    "trigger": "rolü sürerse",
    "schedule": "gelecek hafta 4 maç"
   },
   {
    "player": {
-    "name": "Aaron Nesmith",
-    "team": "IND",
+    "name": "John Collins",
+    "team": "DET",
     "owner": "FA",
     "pos": [
-     "F",
-     "G"
+     "C",
+     "F"
     ]
    },
-   "why": "dakikası arttı: son 3 maç 27dk (önceki maçlar 22)",
+   "why": "dün gece ilk 5: 32dk 8.0p 4.0r 1.0s 2.0b 1.0 3PM FG %43 (maç değeri -0.2)",
+   "trigger": "rolü sürerse",
+   "schedule": "gelecek hafta 4 maç"
+  },
+  {
+   "player": {
+    "name": "Trey Lyles",
+    "team": "MIN",
+    "owner": "FA",
+    "pos": [
+     "F"
+    ]
+   },
+   "why": "dakikası arttı: son 3 maç 23dk (önceki maçlar 17)",
    "trigger": "rolü sürerse",
    "schedule": "gelecek hafta 4 maç"
   }
  ],
- "matchup": {
-  "opp": "TEKGERÇEK",
-  "lead": [
-   "FT%",
-   "TO"
-  ],
-  "trail": [
-   "PTS",
-   "REB",
-   "AST",
-   "STL",
-   "BLK",
-   "3PM",
-   "FG%"
-  ],
-  "gp": [
-   29,
-   31
-  ],
-  "left": [
-   0,
-   0
-  ]
- },
+ "matchup": null,
  "next": {
   "week": 4,
   "opp": "UC",
   "mine": 38,
-  "theirs": 38,
-  "this_week": false
+  "theirs": 37,
+  "this_week": true
  },
  "checks": [
   {
@@ -202,9 +195,7 @@
   {
    "code": "lineup_haftasi",
    "text": "Pazartesi sabahı önerilen lineup o haftanın",
-   "bad": [
-    "Pazartesi ama lineup H4 için"
-   ]
+   "bad": []
   },
   {
    "code": "onemli_sakatlik",
@@ -220,8 +211,7 @@
    "code": "ust_aday_radarda",
    "text": "Boştaki en yüksek skorlu 5 aday radarda değerlendirildi",
    "bad": [
-    "Braden Smith",
-    "Aaron Nesmith"
+    "Tristan da Silva"
    ]
   },
   {
@@ -248,20 +238,20 @@
  },
  "lineup": {
   "start": [
-   "Lauri Markkanen",
-   "Tyler Herro",
-   "Obi Toppin",
-   "Jaxson Hayes",
-   "Grayson Allen",
-   "Santi Aldama",
-   "Austin Reaves",
+   "Bilal Coulibaly",
    "Karl-Anthony Towns",
+   "Jaxson Hayes",
+   "Austin Reaves",
+   "Lauri Markkanen",
    "Kel'el Ware",
-   "Bilal Coulibaly"
+   "Grayson Allen",
+   "Tyler Herro",
+   "Brayden Burries",
+   "Obi Toppin"
   ],
   "bench": [
    "Norman Powell",
-   "Brayden Burries"
+   "Santi Aldama"
   ]
  },
  "my_roster": [
@@ -270,20 +260,24 @@
    "keep": 3.76
   },
   {
-   "name": "Lauri Markkanen",
-   "keep": 2.86
+   "name": "Austin Reaves",
+   "keep": 2.32
   },
   {
-   "name": "Austin Reaves",
-   "keep": 1.57
+   "name": "Lauri Markkanen",
+   "keep": 1.66
   },
   {
    "name": "Tyler Herro",
-   "keep": 1.03
+   "keep": 0.41
   },
   {
    "name": "Jaxson Hayes",
-   "keep": 0.61
+   "keep": 0.3
+  },
+  {
+   "name": "Brayden Burries",
+   "keep": 0.22
   },
   {
    "name": "Grayson Allen",
@@ -294,10 +288,6 @@
    "keep": -0.84
   },
   {
-   "name": "Kel'el Ware",
-   "keep": -1.14
-  },
-  {
    "name": "Bilal Coulibaly",
    "keep": -1.34
   },
@@ -306,67 +296,67 @@
    "keep": -1.45
   },
   {
-   "name": "Brayden Burries",
-   "keep": -1.62
+   "name": "Kel'el Ware",
+   "keep": -3.5
   },
   {
    "name": "Santi Aldama",
-   "keep": -3.15
+   "keep": -5.06
   }
  ],
  "top_candidates": [
   {
+   "name": "Tristan da Silva",
+   "team": "ORL",
+   "pickup": 0.44
+  },
+  {
    "name": "Ryan Dunn",
    "team": "PHX",
-   "pickup": 1.13
+   "pickup": 0.33
   },
   {
    "name": "Bennett Stirtz",
    "team": "OKC",
-   "pickup": 1.06
+   "pickup": 0.26
   },
   {
-   "name": "Tobias Harris",
-   "team": "SAS",
-   "pickup": 0.69
+   "name": "John Collins",
+   "team": "DET",
+   "pickup": 0.01
+  },
+  {
+   "name": "Trey Lyles",
+   "team": "MIN",
+   "pickup": -0.11
   },
   {
    "name": "Braden Smith",
    "team": "IND",
-   "pickup": 0.69
+   "pickup": -0.11
+  },
+  {
+   "name": "Tobias Harris",
+   "team": "SAS",
+   "pickup": -0.11
   },
   {
    "name": "Aaron Nesmith",
    "team": "IND",
-   "pickup": 0.62
+   "pickup": -0.18
   },
   {
-   "name": "De'Andre Hunter",
-   "team": "SAC",
-   "pickup": 0.53
+   "name": "Kevin Huerter",
+   "team": "DET",
+   "pickup": -0.33
   },
   {
    "name": "Meleek Thomas",
    "team": "CLE",
-   "pickup": 0.42
-  },
-  {
-   "name": "Kobe Sanders",
-   "team": "LAC",
-   "pickup": 0.39
-  },
-  {
-   "name": "Jalen Slawson",
-   "team": "IND",
-   "pickup": 0.33
-  },
-  {
-   "name": "Walter Clayton Jr.",
-   "team": "DAL",
-   "pickup": 0.33
+   "pickup": -0.38
   }
  ],
- "generated_utc": "2026-11-08T23:14:17+00:00",
+ "generated_utc": "2026-11-09T05:53:36+00:00",
  "last_game_date": "2026-11-08",
  "notes": []
 }
