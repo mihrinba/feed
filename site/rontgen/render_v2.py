@@ -93,9 +93,9 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 .bad{background:#fff;border-radius:26px;padding:20px 28px;margin-top:14px;font-size:22px;color:#3d4350;white-space:normal;line-height:1.4;border:2px dashed #f0c4bb}
 .bad b{color:#d64531}
 .rv{background:#fff;border-radius:26px;padding:8px 28px}
-.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:62px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0}
 .rr+.rr{border-top:1px solid #edf0f5}
-.rr .pn{font-size:25px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .rr .pn small{font-size:19px;font-weight:600;color:#8a909b;margin-left:10px}
+.rr .pn{font-size:25px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .rr .pn small{display:block;font-size:19px;font-weight:600;color:#8a909b;margin-top:2px}
 .rr b{font-family:Oswald;font-size:38px;font-weight:700;color:#d64531} .rr b small{font-family:Inter;font-size:15px;font-weight:800;color:#9aa0ab;margin-left:6px;letter-spacing:.08em}
 .big{background:#d64531;color:#fff;border-radius:26px;padding:24px 30px;margin-bottom:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}
 .big .n{grid-row:1/3;font-family:Oswald;font-size:86px;font-weight:700;line-height:1}
@@ -149,7 +149,7 @@ def guc(c):
                  f'<div class="ap">{E(p["ap"])}<small>{E(p.get("aps", "HERKESLE"))}</small></div></div>')
     big = '<div class="ttl">GÜÇ SIRALAMASI</div>'
     foot = ('<div class="foot"><b>Sıra:</b> sezon boyunca her hafta 13 takımın hepsiyle oynasaydı kazanacağı maçların oranı (altında G–M). '
-            'Takım adının yanındaki skor gerçek eşleşme rekoru; ok geçen haftaya göre.</div>')
+            'Takım adının yanındaki skor gerçek eşleşme rekoru; ok geçen haftaya göre. <b>#</b> = oyuncunun maç başı sırası (12+ dk), <b>$</b> = draft / FAAB fiyatı, <b>~</b> = tahmini dönüş.</div>')
     return doc(head(c, big) + f'<div class="wrap"><div class="card pw" style="overflow:hidden">{rows}</div>{foot}</div>')
 
 
@@ -167,7 +167,7 @@ def kulis(c):
     rv = "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{m}<small>MAÇ</small></b></div>' for n, t, m in k["revir"])
     ties = f'<div class="foot" style="margin-top:12px">{E(k["revir_more"])}</div>' if k.get("revir_more") else ""
     body = (f'<div class="wrap"><h3>WAIVER\'IN ALTINLARI</h3><div class="wv">{wv}</div>{bad}'
-            f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">SEZONUN EN ÇOK KAÇIRANLARI</div><div class="rv">{rv}</div>{ties}'
+            f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">SEZON · EN ÇOK MAÇ KAÇIRAN TAKIMLAR</div><div class="rv">{rv}</div>{ties}'
             f'<div class="foot">{k["foot"]}</div></div>')
     return doc(head(c, '<div class="ttl">KULİS</div>') + body)
 
