@@ -27,6 +27,49 @@ his usual 18 minutes behind Turner."~~ İyi: "A Top 150 player for now, at risk:
 while Turner starts and Sims takes the backup minutes; the blowout only cut the last few. Under 15 minutes he is a 150+ player."
 check_takes: `q_oneoff_trend` (v12 HATA, v11 UYARI).
 
+### v12.1 (9 Kas akşam) — v12'nin eki; kural sürümü 12 kaldı (görüşler yeniden yazılmaz), yeni yazılan her görüşe uygulanır
+Kaynak: OD35 (Serhat 9 Kas, John Collins; Serhat'ın reddettiği kısımlar hariç: **KR-1** iki çip kalır, **KR-2** STASH tanımı kalır), ortak
+sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Denetim `check_takes.py` (v12.1 kodları; görüşte `V121_AT` sonrası).
+**C. Senaryonun olasılık kelimesi (OD35 #1).** Her senaryoya `"p"`: `"likely"` · `"possible"` · `"long shot"` (yalnız bu üçü; yüzde
+   yok). v11-2'deki "Yüzde / ihtimal yazılmaz" bununla değişir: ihtimal **kelimeyle** ve `p` alanında. Yorum aynı kelimeyi **gerekçesiyle**
+   söyler: "Top 100 if his usage returns to 16: possible, he was at 15.8 last season." `long shot` ancak hedef Top 60 ve üstüyse (Q11 /
+   OD28 değişmedi). Okuyanın sorusu "bekleyelim mi?": cevap kelimede. Şema: `{"dir": "up", "tier": "Top 100", "if": "if usage returns to 16",
+   "p": "possible"}`. (`v12_scen_p`: yok UYARI, başka değer HATA; `q_scen_p_text` UYARI.)
+**D. Kullanım sebepse kim alıyor (OD35 #2).** Senaryo ya da neden kullanımsa yorum topu kimin aldığını **adıyla** söyler: `ctx.team_ctx.usage`
+   = [[oyuncu, usage36, dk]] (takımın kullanım sırası, ilk 5) ve tarihli değişimi bağlar (kim dönünce / gidince sıra değişir, `returns_14d`).
+   Kötü (Collins): "Top 100 if usage returns to 16." İyi: "Cade (25.3) and Robinson (17.3) take the ball first, and Reed (16.0) starts at
+   center until Duren returns (~Nov 24); 16 again is possible once Reed goes back to the bench." (`q_usage_who` UYARI.)
+**E. Tetik tek maçla değil pencereyle (OD35 #3).** Senaryo eşiği (dakika, kullanım) **son 5 maçın ortalamasıyla** ölçülür: `ctx.last5` =
+   {games, min, usage36}. Tek iyi maçta görüş ve etiket değişmez; maç notu ilerlemeyi söyler: "usage 17 tonight, a 5-game average of 14.1
+   of the 16 needed". Önceki görüşün yukarı senaryosu tek maçla "gerçekleşti" sayılıp ROS o kademeye çıkarılmaz (en az 3 maç, ortalama
+   eşiğin üstünde). (`q_trigger_window`: maç notu eşiği geçen geceyi ortalamasız anıyor; `q_one_game_flip`: senaryo bir maçla ROS oldu. UYARI.)
+**F. "Düzelme bekliyoruz" görüşe yazılır, etikete değil (OD35 #4).** İsabet / dakika / kullanımın düzelmesini bekliyorsan bu görüşündür:
+   ROS bugünkü sıranın üstünde yazılır; etiket koddan **BUY LOW** çıkar (`lib/tiers.label`). Beklemiyorsan ROS bugünkü seviyededir
+   (Collins: düzelme yoksa Top 150 / BUBBLE doğru). Yorumda "should bounce back" deyip ROS'u bugünkü sırada bırakma. (`q_recover_view` UYARI.)
+   Etiketin kendisi (kod, bilgi için): **SELL HIGH** tarihli dönemi olan görüşte bandla değil **sezon toplamı değeriyle** karşılaştırılır
+   (OD35 düzeltmesi, McDaniels): dönem kademesi dönemin günleriyle, sonrası ROS kalan günlerle ağırlıklı (`tiers.season_value`; ~6 hafta
+   Top 60 + ~16 hafta Top 100 ≈ Top 100); bugünkü sıra (ve son 14 gün) bundan en az bir kademe iyiyse SELL HIGH, dönem bandının içinde
+   olsa bile. Dönemsiz görüşte eski kural. KR-1 değişmedi: "ROSTER · SELL HIGH" iki çip. Yorum satış zamanını ("before Edwards's return
+   news") ve riski ("the return date can slip") söyler.
+**G. Değişimin sebebi: `change_why` (ortak sözleşme).** Görüş bir öncekinden farklıysa (`tier`, `ros`, `ros_range` ya da `now_range`
+   değişti; önceki eski ölçekteyse her zaman) görüş kaydına `"change_why"`: **İngilizce, en çok 40 karakter, sıfatsız**, olgu: "Duren hurt",
+   "starting since Nov 2", "usage up to 18 over 5 games". Değişmediyse yazma. Birleştirme (`tools/event_chunks.py merge`) eski görüşü
+   history'ye indirirken `change_why`'ı (ve `now_why`'ı) taşır: site katlanmış eski girdide ve dönem cümlesinde bunu gösterir (F84).
+   (`v12_change_why` UYARI.)
+**H. Seri sayısı ctx'ten (K232).** "N straight starts", "Nth start in a row", "started the last N games", "Nth start of the season" sayısı
+   `ctx.start_streak` (["S" | "B", n, ilk tarih]; box.jsonl starter) ve `ctx.starts`'tan alınır, oyuncu dosyasından ya da önceki yorumdan
+   değil (dosya düzeltilmiş olabilir, gece maçı eklenmiş olabilir). (`q_start_count`: v12+ HATA; Q3 / `q_streak` ayrıca geçerli.)
+**I. Aynı gün tek review (K233).** Aynı oyuncuya aynı gün ikinci review yazılırsa ilki silinir (`event_chunks merge` kendisi yapar);
+   hedefli yeniden yazımda (`:v12od`) eski günün review'unu ayrıca silmen gerekmez.
+**J. Çaylak en az 3 kademe (K238, v11-9'un denetimi).** NBA'deki ilk sezonundaki oyuncu (`ctx.history.exp` = 0) `ros_range`'de en az 3
+   kademe alır; belirsizlik bandla anlatılır, küçük tavanlı bir okla değil. Burries (ilk 4 maç yedek, sonra 4 maçtır ilk 5):
+   ~~`["Top 150", "150+"]` + "↑ Top 100 if usage climbs"~~ → `["Top 100", "150+"]`, senaryo yok. (`v11_rookie_range` UYARI.)
+**K. Bir cümle bir iş (K240; Q8 / Q12 / Q13'ün dengesi).** Q12 (eşik + beklenen), Q13 (açık kıyas) ve Q8 (geçen sezon) aynı cümlede üst üste
+   binince cümle okunmaz. Beklenen + eşik **aynı ya da art arda iki cümlede** olabilir (Q12 gevşedi); kıyas ayrı cümleye gider ya da hükmü
+   değiştirmiyorsa atılır (Q14). Kötü (Holmgren): "Expect 26 to 28 minutes once he is fully back, against 29 last season; if they stay near 24
+   he falls to the Top 100." → İyi: "Expect 26 to 28 minutes once he is fully back. Near 24 he falls to the Top 100." (29 gerekmiyor; gerekiyorsa
+   ayrı cümle: "He played 29 last season.") Eşik: kademe dışı 4+ sayı ve aynı cümlede hem kıyas hem eşik. (`q_dense` UYARI.)
+
 ## v11 — görüş kartı (8 Kas, Serhat; P8 tasarımı: Project `claude/08_GORUS_KARTI_TASARIM.md`) — v10'un üstünde, çakışırsa v11 kazanır
 Sitede görüş artık bir grafik: x = zaman (son 3 hafta | bugün | Nisan), y = kademe; gri çizgi oyuncunun oynadığı sıra, **mor kutu
 senin görüşün (ROS kademesi, `ros`)**, tarihli değişim kutuda basamak, koşullu senaryo kutudan çıkan ok (ucunda koşul ve hedef kademe).
@@ -51,7 +94,7 @@ söylemediğini söyler: **neden**.
      Hedef kademe bandın **dışında** ve yönünde (up → bandın üstü, down → altı). `if` **en çok 24 karakter / 3–4 kelime** (baştaki "if" sayılmaz; F74, 8 Kas gece: grafikte okunur, ayrıntı yorumda; Q14), İngilizce, somut.
      **Koşul maç başı değeri değiştirebilecek bir şey olmalı:** dakika, rol (ilk 5, takım arkadaşının yokluğu / dönüşü), isabet,
      kullanım. "If he misses games" / "if he sits" koşul değildir: maç kaçırmak maç başı değeri düşürmez (Zion örneği, 8 Kas;
-     `v11_scen_own_miss` HATA). Somut senaryo yoksa yazma. Yüzde / ihtimal yazılmaz. Eski `upside` / `upside_p` / `upside_if` /
+     `v11_scen_own_miss` HATA). Somut senaryo yoksa yazma. Yüzde yazılmaz; ihtimal kelimesi `p` alanında (v12.1 C). Eski `upside` / `upside_p` / `upside_if` /
      `changes` yazılmaz (`changes`'in yerini senaryolar alır; `v11_old_field` HATA). Koşul **mekanizmayı** söyler, hangi senaryonun
      yazılacağı ihtimale bağlıdır: aşağıda 10.
    - `label`: **yazma**, kod hesaplar (`lib/tiers.py` → `label`; kurallar aşağıda 8). Etiketin istediğin gibi çıkmıyorsa aralığı
@@ -634,6 +677,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v12.1 (9 Kas akşam; sürüm 12 kaldı, yeniden yazım yok): OD35 (senaryo `p` likely / possible / long shot, kim alıyor `team_ctx.usage`, tetik son 5 maç `ctx.last5`, düzelme beklentisi görüşe; SELL HIGH dönemli görüşte sezon toplamı değeriyle; KR-1 / KR-2 korundu), `change_why` (≤ 40 karakter, history'ye taşınır), K232 (`ctx.start_streak`, `q_start_count`), K233 (aynı gün tek review), K238 (`v11_rookie_range`), K240 (`q_dense`, Q12 art arda iki cümle). events.py: review sırası görüşsüz → eski ölçek → eski kural (K197 / K200); ilk beş de havuzda.
 - v12 (9 Kas haftalık iyileştirme turu; kapı geçti W46: mantık denetçisi 4.27 / kontrol 3.83, mantık uyarısı 0.13 / 0.40 yorum başı): [mantık] A: kural 10, ROS Top 100 / Top 150 / 150+ oyuncuda dönen takım arkadaşı adıyla + tarihiyle zorunlu (`v10_returning_mate` HATA); [mantık] B: maç notunda tek seferlik sebepten (blowout, "usual N") önce son 4 maçın dakika trendi (`q_oneoff_trend`, K236).
 - v11 (8 Kas, Serhat; görüş kartı P8): kademeler Top 10 / 20 / 35 / 60 / 100 / 150 / 150+; görüş = `ros_range` (+ `ros`), tarihli dönemde `now_range` (en az 7 gün), `scenarios` (en çok 2, hedef bandın dışında, koşul maç başı değeri değiştirir); `upside*` / `changes` yok; `label` koddan; OD16 (önce tam sezon), OD17 (olağandışı dakikanın sebebi ve sonrası), K185 (açık zamir, "--" yok), OD13 (600 karakter). check_takes: v11_* kontrolleri. Herkes v11 ile yeniden yazıldı (8 Kas sabahı, gece maçları dahil). 8 Kas öğleden sonra eklendi (sürüm 11 kaldı): 8. etiket kuralları (OD21, OD22'nin kural kısmı: son 14 gün, 8 maç, SELL HIGH yalnız Top 60), 9. aralık genişliği oyuncuya göre (OD23, check_takes `v11_range_same` toplu). 8 Kas akşamı (sürüm 11 kaldı): 10. senaryo mekanizma ve ihtimal (OD26 / OD28; `v11_scen_mate`, `v11_why_mate`, `q_last_reason`, `v11_scen_unlikely`, `v11_scen_small`), STASH = tavanı Top 60 ve üstü (OD27), `label_target` (OD29), `ros_range` sitede çizilmez (OD25). 8 Kas gece (sürüm 11 kaldı, yeniden yazım yok; hedefli düzeltme ayrı): v11.1 Q10–Q14 (OD26 / OD28 yazım tarafı, OD30 eşik + beklenen, OD31 açık kıyas, OD34 önce hüküm + 2–3 neden, F74 senaryo `if` ≤ 24 karakter / 3–4 kelime; eski sınır 40). check_takes: `v11_scen_mech`, `q_scen_expect`, `q_compare`, `q_verdict_first`, `q_games_twice`, `q_reasons`; `v11_scen_unlikely` yorum metninde de; `v11_scen_len` 24.
 - v10 eki 4 (6 Kas 20:26, Serhat): kural 13, kısa vade / ROS ayrımı sadece tarihli olayla; sadece şans farkıysa tek kademe. check_takes `v10_split_no_date`.

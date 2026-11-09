@@ -13,6 +13,9 @@ Her çalışmada her çağrı yeniden ölçülür ve sonuç değiştiyse `evals`
   - Durum: waiting (< 4 maç) · provisional (4–9 maç, pencere sürüyor) · final (10+ maç ya da pencere kapandı, 4+ maç).
 İki eksen (Serhat 3 Kas): ifade (nasıl yazdık; lint + Writing puanı) ve doğruluk (ne dedik; mantık lint'i + Logic puanı + burada ölçülen sonuç).
 Dış kaynaklar (experts/: Dan'in board'u, BBM, Yahoo, Dan'in YouTube görüşleri) aynı yöntemle ölçülür: kim daha yakın çıktı.
+OD20 (9 Kas): BBM gece yorumlarının (bbm_box) ve Dan'in X notlarının (dan_x) eylemi (action + teams) ölçülebilir hükme çevrilir
+(action_eval): sonraki 3 haftanın sırası hükmü tuttu mu, bizim aynı günkü görüşümüz aynı ölçüde ne diyordu → take_summary.json
+summary.actions + karnede tablo.
 Çıktı: data/nba/<sezon>/evals/YYYY-MM.jsonl (değerlendirme geçmişi, sadece eklenir), take_summary.json (özetler + öneriler),
        reports/yorum_karnesi.md. Hata olursa hattı durdurmaz."""
 import datetime as dt, json, os, re, sys
@@ -179,6 +182,101 @@ def expert_calls():
     return calls
 
 
+# OD20 (Serhat 7 Kas: "birkaç hafta sonra kim haklı çıktı görebilecek miyiz"): BBM gece yorumlarının ve Dan'in X notlarının
+# eylemi (action + teams) ölçülebilir hükme çevrilir ve bizim aynı günkü görüşümüz aynı ölçüye çevrilir.
+ACTION_SOURCES = ("bbm_box", "dan_x")
+ACTION_DAYS = 21           # sonraki 3 hafta
+ACTION_TEAMS = 12          # teams yazılmamışsa: BBM'in varsayılan ligi (12 takım ≈ ilk 144)
+HOLD_TEAMS = 14            # hold → 14 takım sınırı (ilk 168; bizim lig)
+ACTION_RULE = {            # eylem → (hüküm, açıklama); "in" = sıra ≤ sınır, "out" = sıra > sınır, "up" / "down" = o günkü sıraya göre
+    "droppable": "out", "must_add": "in", "maybe_add": "in", "add": "in", "hold": "in", "buy_low": "up", "sell_high": "down",
+}
+
+
+def action_claim(x):
+    """Bir eylem → {"kind": in | out | up | down, "cut": sıra sınırı} ya da None (stream / watch / stash ölçülmez)."""
+    k = ACTION_RULE.get(x.get("action") or "")
+    if not k:
+        return None
+    teams = HOLD_TEAMS if x["action"] == "hold" else int(x.get("teams") or ACTION_TEAMS)
+    return {"kind": k, "cut": teams * 12}
+
+
+def our_claim(v, claim, rank_then):
+    """Bizim o günkü görüşümüz aynı ölçüye: ROS (en olası kademe; dönem varsa dönem kademesi de) sıra aralığının ortası sınırın
+    içinde mi; up / down için ROS kademesi o günkü sıranın kademesinden iyi / kötü mü. Görüş yoksa None."""
+    if not v or not (v.get("ros") or v.get("tier")):
+        return None
+    t = v.get("ros") or v.get("tier")
+    b = tiers.bounds(t, v.get("rv"))
+    if not b:
+        return None
+    mid = (b[0] + min(b[1], 250)) / 2
+    if claim["kind"] in ("in", "out"):
+        inside = mid <= claim["cut"]
+        return inside if claim["kind"] == "in" else not inside
+    if not rank_then:
+        return None
+    i, j = tiers.idx(t, v.get("rv")), tiers.ORDER.index(tiers.band(rank_then))
+    return i < j if claim["kind"] == "up" else i > j
+
+
+def our_view_on(VS, player, day):
+    """Bizim o gün geçerli görüşümüz (player_state + history; o gün ya da en çok 7 gün önce yazılmış, en yenisi)."""
+    ok = [x for x in VS.get(player) or [] if (x.get("at") or "")[:10] <= day and (x.get("at") or "")[:10] >= (dt.date.fromisoformat(day) - dt.timedelta(days=7)).isoformat()]
+    return max(ok, key=lambda x: x.get("at") or "") if ok else None
+
+
+def action_eval(rows, by, through, VS, R=None):
+    """OD20: her ölçülebilir eylem için sonraki 3 haftanın maç başı sırası → kaynak haklı mı, biz haklı mıyız.
+    Dönen: {"rows": [...], "by_source": {kaynak: {n, measured, them, us, both, split_them, split_us}}}."""
+    R = R if R is not None else {}
+    out, summ = [], {}
+    for x in takestore.load_experts():
+        if x.get("source") not in ACTION_SOURCES:
+            continue
+        cl = action_claim(x)
+        if not cl:
+            continue
+        d0 = x["date"]
+        start = (dt.date.fromisoformat(d0) + dt.timedelta(days=1)).isoformat()
+        end = min(through, (dt.date.fromisoformat(d0) + dt.timedelta(days=ACTION_DAYS)).isoformat())
+        o = summ.setdefault(x["source"], {"n": 0, "measured": 0, "final": 0, "them": 0, "us": 0, "both_views": 0, "split": 0, "split_them": 0, "split_us": 0})
+        o["n"] += 1
+        row = {"source": x["source"], "player": x["player"], "date": d0, "action": x["action"], "teams": x.get("teams"), **cl}
+        lo = (dt.date.fromisoformat(d0) - dt.timedelta(days=1)).isoformat()
+        if ("then", lo) not in R:
+            R[("then", lo)] = ranks(rows, "0000", lo)
+        row["rank_then"] = (R[("then", lo)].get(x["player"]) or {}).get("rank")
+        gp = sum(1 for r in by.get(x["player"], []) if start <= r["date"] <= end) if end >= start else 0
+        row.update(gp=gp, status="waiting")
+        if gp >= MIN_GP:
+            if (start, end) not in R:
+                R[(start, end)] = window_ranks(rows, start, end)
+            q = R[(start, end)].get(x["player"])
+            if q:
+                rk = q["rank"]
+                k = cl["kind"]
+                ok = rk <= cl["cut"] if k == "in" else rk > cl["cut"] if k == "out" else \
+                    (row["rank_then"] and (rk < row["rank_then"] if k == "up" else rk > row["rank_then"]))
+                row.update(rank=rk, them=bool(ok), status="final" if end >= (dt.date.fromisoformat(d0) + dt.timedelta(days=ACTION_DAYS)).isoformat() else "provisional")
+                o["measured"] += 1
+                o["final"] += row["status"] == "final"
+                o["them"] += row["them"]
+                mine = our_claim(our_view_on(VS, x["player"], d0), cl, row["rank_then"])
+                if mine is not None:
+                    row["us_agree"] = mine           # bizim görüşümüz aynı hükmü mü veriyordu
+                    row["us"] = mine == row["them"]  # biz haklı mıydık (hüküm ile sonucun uyumu)
+                    o["both_views"] += 1
+                    o["us"] += row["us"]
+                    if not mine:                     # ayrışma: kaynak X dedi, biz tersini
+                        o["split"] += 1
+                        o["split_them"] += row["them"]
+                        o["split_us"] += not row["them"]
+        out.append(row)
+    return {"rows": out, "by_source": summ, "days": ACTION_DAYS}
+
+
 def main():
     log = takestore.load_takes()
     rows = [json.loads(l) for l in open(BOX, encoding="utf-8") if l.strip()]
@@ -273,6 +371,10 @@ def main():
     summ = {"by_rv": summarize(mine, lambda c: str(c["rv"] or 1)), "by_tag": summarize(old_v, lambda c: c.get("tag") or "-"),
             "by_label": summarize({k: c for k, c in mine.items() if k not in old_v}, lambda c: (tiers.label_parts(c.get("label")) or ["-"])[-1]),   # OD33: "CORE · SELL HIGH" → SELL HIGH grubunda
             "by_source": summarize(calls, lambda c: c["source"]), "head_to_head": head_to_head(calls)}
+    try:   # OD20: dış kaynakların eylemleri (BBM gece, Dan X) — hata hattı durdurmaz
+        summ["actions"] = action_eval(rows, by, through, versions_of(load(STATE, {}).get("players")))
+    except Exception as ex:   # noqa: BLE001
+        summ["actions"] = {"error": str(ex)}
     lint = load(LINT, {})
     sugg = suggestions(mine, summ, lint)
     json.dump({"updated": now, "through": through, "summary": summ, "suggestions": sugg, "new_evals": len(new_evals)},
@@ -403,6 +505,14 @@ def write_md(calls, summ, sugg, through):
         L.append(f"| v{k} | {o['calls']} | {o['measured']} | {o['final']} | {o['grade'] or '–'} | {str(o['hit_pct']) + '%' if o['hit_pct'] is not None else '–'} | "
                  f"{o['vs_naive']['better']}/{o['vs_naive']['same']}/{o['vs_naive']['worse']} | {o['vs_adjusted']['better']}/{o['vs_adjusted']['same']}/{o['vs_adjusted']['worse']} |")
     L += ["", "## Öneriler (otomatik)", ""] + [f"- **{s['severity']}** {s['text']} → {s['action']}" for s in sugg]
+    act = (summ.get("actions") or {}).get("by_source") or {}
+    if act:
+        L += ["", f"## Dış kaynak eylemleri (OD20; sonraki {ACTION_DAYS} gün)", "",
+              "droppable → ilk N×12 dışında · add / must / maybe → içinde · hold → ilk 168 · buy low / sell high → o günkü sıranın üstü / altı.",
+              "Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.", "",
+              "| Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |", "|---|---|---|---|---|---|---|---|"]
+        for k, o in sorted(act.items()):
+            L.append(f"| {k} | {o['n']} | {o['measured']} | {o['them']} | {o['both_views']} | {o['us']} | {o['split']} | {o['split_them']} / {o['split_us']} |")
     worst = sorted([c for c in calls.values() if c["latest"].get("grade")], key=lambda c: c["latest"]["grade"])[:5]
     if worst:
         L += ["", "## En uzak 5 çağrı", ""] + [f"- {c['player']} (v{c['rv']}, {c.get('label') or c['tag']} · {tiers.range_text(c) if (c['rv'] or 0) >= tiers.V11 else c['tier']}): {c['latest']['verdict']}" for c in worst]

@@ -105,7 +105,31 @@ def label_parts(lb):
     return [x for x in (lb or "").split(SEP) if x]
 
 
-def label(v, rank_now=None, gp=0, rank_l14=None, age=None):
+SEASON_END = "2027-04-11"   # OD35 (McDaniels): sezon toplamı değeri için normal sezonun son günü (dönem sonrası payı)
+
+
+def season_value(v, today=None):
+    """OD35 düzeltmesi (9 Kas, McDaniels): görüşün sezonun kalanı için **değeri** (v11 kademe indeksi, ondalıklı).
+    Tarihli dönem (now_range + window_end, bugünden sonra) varsa dönem kademesi (`tier`) dönemin günleriyle, sonrası `ros` kalan
+    günlerle ağırlıklı (gün ≈ maç sayısı): McDaniels ~6 hafta Top 60 + ~16 hafta Top 100 → 3.7 ≈ Top 100. Dönem yoksa None
+    (karşılaştırma bandın iyi ucuyla yapılır, eskisi gibi)."""
+    import datetime as _dt
+    if not v or not (v.get("now_range") and v.get("window_end")) or v.get("tier") not in ORDER or not is_tier(v.get("ros")):
+        return None
+    t0 = today or _dt.date.today()
+    try:
+        we = _dt.date.fromisoformat(str(v["window_end"])[:10])
+        end = _dt.date.fromisoformat(SEASON_END)
+    except ValueError:
+        return None
+    dp = max(0, (min(we, end) - t0).days)
+    dr = max(0, (end - max(we, t0)).days)
+    if dp <= 0 or dp + dr <= 0:
+        return None
+    return (ORDER.index(v["tier"]) * dp + idx(v["ros"], v.get("rv")) * dr) / (dp + dr)
+
+
+def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
     """v11 action label (Serhat 8 Kas, P8; kurallar OD21, OD27, OD32, OD33). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
 
     rank_now = bugünkü sezon sırası (maç başı), gp = sezon maç sayısı, rank_l14 = son 14 günün sırası, age = yaş (player_history
@@ -134,6 +158,9 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None):
     Piyasa etiketi (sakat olmayana, LABEL_MIN_GP+ maç):
       SELL HIGH  bugünkü sıra Top 60 içinde (alıcısı olan, satılabilir oyuncu) ve bandın (ros_range) en az bir kademe üstünde;
                  son 14 gün de bandın üstünde (tek bir sıcak hafta değil). Caruso #99 / Reed #63 gibi ~100. sıradakiler çıkmaz.
+                 OD35 (9 Kas, McDaniels): tarihli dönem varsa karşılaştırma bandla değil sezon toplamı değeriyle (season_value:
+                 dönem + sonrası, gün sayısıyla ağırlıklı, en yakın kademeye yuvarlanır): bugünkü sıra (ve son 14 gün) ondan en az bir
+                 kademe iyiyse SELL HIGH, dönem bandının içinde olsa bile. KR-1: asıl etiketle birlikte ("ROSTER · SELL HIGH").
       BUY LOW    simetrik: ROS (en olası) en az Top 100, bugünkü sıra bandın en az bir kademe altında, son 14 gün de altında
                  (toparlanmaya başladıysa fırsat kapanmıştır)."""
     if not v:
@@ -152,7 +179,9 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None):
     if rank_now and gp >= LABEL_MIN_GP:
         ri = O(band(rank_now))
         r14 = O(band(rank_l14)) if rank_l14 else None
-        if ri < lo and rank_now <= BOUNDS["Top 60"][1] and (r14 is None or r14 < lo):
+        sv = season_value(v, today)                                     # OD35: dönem + sonrası, ağırlıklı
+        ref = int(sv + .5) if sv is not None else lo
+        if ri < ref and rank_now <= BOUNDS["Top 60"][1] and (r14 is None or r14 < ref):
             mk = "SELL HIGH"
         elif ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
             mk = "BUY LOW"
