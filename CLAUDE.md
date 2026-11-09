@@ -3,7 +3,7 @@
 Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kalır. Büyük resim: `docs/mimari.md`.
 
 ## Dev / prod
-- **prod** = `main` dalı → https://mihrinba.github.io (hat.yml yayınlar). **dev** = `dev` dalı → https://dev.mihrinba.workers.dev (Cloudflare, giriş korumalı; 9 Kas'a kadar ssolak.github.io/mihrinba-dev)
+- **prod** = `main` dalı → https://app.mihrinba.workers.dev (Cloudflare, giriş korumalı; hat.yml yayınlar; 9 Kas'a kadar mihrinba.github.io, repo arşivlendi). **dev** = `dev` dalı → https://dev.mihrinba.workers.dev (Cloudflare, giriş korumalı; 9 Kas'a kadar ssolak.github.io/mihrinba-dev)
   (dev.yml; site kodu dev'den, veri main'den; üstte turuncu DEV etiketi).
 - Site / tasarım değişiklikleri **dev**'e: `git checkout dev && git pull -q && git merge -q main` (güncel veri ve hat düzeltmeleri),
   değiştir, test et, `git push -q origin dev`. Serhat dev sitesinde bakar.
@@ -13,8 +13,8 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
   Canlı site bir sonraki hat çalışmasında güncellenir; hemen istenirse `data/run_request.txt`'e UTC zamanı yazılıp aynı push'la gönderilir.
   Aynı push'ta `docs/backlog.md`'deki "Dev'de, canlıyı bekliyor" bölümünün bütün satırları "Bitti"ye taşınır (8 Kas: dev 9 gün canlıya çıkmadı, "dev'de" satırları birikti).
 - Kökte `.prod-paused` varsa canlı yayın duraklatılmıştır (hat.yml yayın adımını atlar; veri ve tavsiye çalışır, dev güncellenir).
-  Canlı açık (30 Eki 2026, mihrinba.github.io). Duraklatmak için `.prod-paused` geri konur. Serhat "produ aç" derse
-  `.prod-paused`'ı sil, push et: hat.yml kökü yeniden yayınlar (rsync --delete, dev/ hariç).
+  Canlı açık (30 Eki 2026; 9 Kas'tan beri Cloudflare). Duraklatmak için `.prod-paused` geri konur. Serhat "produ aç" derse
+  `.prod-paused`'ı sil, push et: hat.yml Cloudflare'e yeniden yayınlar.
 
 ## Gereksinimler (git-gel olmasın)
 - **Varsayılan akış (Serhat 7 Kas):** Serhat bir hata / sorun söylediğinde varsayılan `docs/backlog.md`'ye yazmaktır, hemen düzeltilmez (açıkça "düzelt / yap / fixle" demedikçe).
@@ -55,4 +55,4 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 - Commit mesajlarının sonunda oturumun verdiği Co-Authored-By / Claude-Session satırları.
 
 ## Sürüm
-Etiket `vX.Y` (bu repo `mihrinba/feed` + açık site reposu `mihrinba/mihrinba.github.io`). Bu oturumun bağlantısı etiket atamaz; Serhat GitHub'da Releases'tan atar.
+Etiket `vX.Y` (bu repo `mihrinba/feed`; eski site reposu `mihrinba/mihrinba.github.io` 9 Kas'ta arşivlendi). Bu oturumun bağlantısı etiket atamaz; Serhat GitHub'da Releases'tan atar.
