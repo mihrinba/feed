@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-08_
   - Gerekçe: Santi Aldama yerine alırsak kazandırdığı: blok, daha az top kaybı, top çalma; kaybettirdiği: sayı. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - Ryan Dunn: son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52 · gelecek hafta 3 maç | Santi Aldama: son 2 maç: 14dk 10.0p 5.5r 1.0 3PM FG %64
 - **AL: Bennett Stirtz (OKC) al, Kel'el Ware bırak** — teklif $3
-  - Neden dikkat çekti: dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden dikkat çekti: dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - Gerekçe: Kel'el Ware yerine alırsak kazandırdığı: üçlük, daha az top kaybı; kaybettirdiği: ribaund, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - Bennett Stirtz: son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53 · gelecek hafta 3 maç | Kel'el Ware: son 4 maç: 14dk 2.0p 4.2r 1.0b FG %19
 - Bırakma sırası (en zayıftan): Santi Aldama, Kel'el Ware, Bilal Coulibaly
@@ -19,6 +19,7 @@ _Son maç günü: 2026-11-08_
 ⚠️ Board 6 gün önce güncellenmiş: bölümlerde fikir değişmiş olabilir (ör. Claxton döndü → Jalen Smith). Ağırlığı azaltıldı; podcast'te güncel görüşe bak.
 - **Mario Hezonja, Sam Merrill** — Assessing Value · sahibi: Mario Hezonja: FA; Sam Merrill: FA · karar: Mario Hezonja: veri yok; Sam Merrill: veri yok
 - **Tristan da Silva** — French Fries (H2H Schedule Plays) (Paolo, Suggs yerine) · sahibi: FA · karar: veri yok · son 3 maç: 34dk 15.7p 4.3r 3.7 3PM FG %34
+- **Dylan Cardwell** — 2 Burgers 🍔🍔 (Sabonis yerine) · sahibi: FA · karar: Santi Aldama yerine alırsak kazandırdığı: blok, ribaund; kaybettirdiği: üçlük, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı). · son 3 maç: 15dk 5.7p 5.7r 1.0b FG %58
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Norman Powell** (CHI, BENİM) Day-To-Day: Powell (shoulder) has been ruled out for Sunday's game against the 76ers, Adam Aaronson of PhillyVoice.com reports. → dakika açılabilir: Patrick Williams, Isaac Okoro, Tre Jones
@@ -29,7 +30,7 @@ _Son maç günü: 2026-11-08_
 
 ## 4. Radar — boştakilerde ilginç gelişmeler
 - **Bennett Stirtz (OKC) → AL (hamlede)** (kısa vade)
-  - Neden radarda: dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Neden radarda: dakikası arttı: son 3 maç 25dk (önceki maçlar 15); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - Karar gerekçesi: Kel'el Ware yerine alırsak kazandırdığı: üçlük, daha az top kaybı; kaybettirdiği: ribaund, blok. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 4 maç: 22dk 12.0p 2.2r 1.0s 2.8 3PM FG %53 · gelecek hafta 3 maç
 - **Trey Lyles (MIN) → AL** (kısa vade)
@@ -75,7 +76,7 @@ _Son maç günü: 2026-11-08_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H4, UC): benim ilk 10 38 maç vs UC 37
-- H4 önerilen ilk 10: Obi Toppin 4, Brayden Burries 4, Lauri Markkanen 4, Austin Reaves 3, Tyler Herro 4, Bilal Coulibaly 4, Jaxson Hayes 4, Karl-Anthony Towns 4, Grayson Allen 3, Kel'el Ware 4 · yedek: Santi Aldama 4, Norman Powell 3
+- H4 önerilen ilk 10: Kel'el Ware 4, Lauri Markkanen 4, Karl-Anthony Towns 4, Tyler Herro 4, Austin Reaves 3, Obi Toppin 4, Jaxson Hayes 4, Grayson Allen 3, Brayden Burries 4, Bilal Coulibaly 4 · yedek: Santi Aldama 4, Norman Powell 3
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, BLK, 3PM, FG%, FT%, TO · geride STL · punt: AST (4%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (PTS -6%, REB -7%, FG% +7%, FT% +3%)
 
