@@ -316,6 +316,19 @@
    "out_tokens": 90000,
    "minutes": 70,
    "note": "8 Kas gecesi 142 olay (10 maç + Grimes/George enjeksiyon durumu): tools/event_chunks.py ile 8 parçaya bölündü, sırayla yazıldı (paralel alt-ajan denemesi nesting limitiyle düştü). Her parça tools/check_chunk.py ile öz-kontrolden geçti; merge sonrası check_takes.py --all --store: başlangıçta 10 hata (Keegan Murray görüş eksik, VJ Edgecombe/Austin Reaves/Joel Embiid/Ryan Dunn/Quentin Grimes/Brice Sensabaugh/Tre Jones eski kayıtlarda dönüş tarihi ya da 'sakat oyuncuya rol' sorunu, Rudy Gobert/Will Richard 600 karakter sınırı), hepsi düzeltildi → 0 hata, 394 uyarı (çoğu önceki oturumlardan, bu çalıştırmanın parçaları 0-1 uyarı ile geçti). DAL/BKN/BOS/LAL/SAC/UTA/MIN/CHI/DET/PHI takım notları güncellendi (BOS, PHI, MIN rv10'dan v11'e taşındı)."
+  },
+  {
+   "at": "2026-11-09T07:03:00Z",
+   "kind": "scheduled",
+   "model": "claude-sonnet-5",
+   "events": 1,
+   "comments": 1,
+   "views": 1,
+   "rv": 11,
+   "in_tokens": 125000,
+   "out_tokens": 5000,
+   "minutes": 11,
+   "note": "Tek review olayı (Max Strus, rv10'dan v11'e taşıma; events.json 1 olay). Hat tazeydi (16 dk), run_request ile tetiklendi, 06:56 çalışması bekledi. v11 görüş kaydı (ros_range, scenarios boş: normal varyans bandın içinde, uç senaryo yok), player_notes arc/log güncellendi. check_takes --all: 0 hata, 398 uyarı (hepsi önceki oturumlardan)."
   }
  ]
 }
