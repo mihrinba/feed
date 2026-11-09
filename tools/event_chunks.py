@@ -11,6 +11,8 @@ Alt ajanın çıktısı (out_<k>.json):
    "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]},
    "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, log}}}   # OD4, docs/claude_yorum.md kural 12
 view / note yoksa eskisi kalır. Aynı id'li yorum varsa yerine yazılır; oyuncu başına en yeni 5, takım başına 3.
+K233 (9 Kas): aynı oyuncuya aynı gün yeni bir review gelirse o günün eski review'u silinir (tek review / gün).
+v12.1 (9 Kas akşam): görüşteki `change_why` (görüş değiştiyse sebep, ≤ 40 karakter) ve `now_why`, eski görüş history'ye inerken taşınır.
 Eksik kalan olayları listeler (çıkış 1)."""
 import datetime as dt, glob, json, os, sys
 
@@ -48,6 +50,20 @@ def split(out, n):
     return len(chunks)
 
 
+def review_day(x):
+    """K233: bir review'un günü: "date" alanı, yoksa id'deki tarih (review:<ad>:YYYY-MM-DD[:ek])."""
+    if x.get("date"):
+        return str(x["date"])[:10]
+    p = (x.get("id") or "").split(":")
+    return p[2][:10] if len(p) > 2 else ""
+
+
+def same_day_review(x, t):
+    """K233: x, t ile aynı günün başka bir review'u mu (aynı oyuncunun listesinde)."""
+    return (x.get("kind") == "review" or (x.get("id") or "").startswith("review:")) and x.get("id") != t.get("id") \
+        and review_day(x) and review_day(x) == review_day(t)
+
+
 def merge(out):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     want = {}
@@ -66,11 +82,13 @@ def merge(out):
                     got.add(t["id"])
                     t = {**t, "at": t.get("at") or at, "rv": rv}
                     L = [x for x in adv["players"].get(n, []) if x.get("id") != t["id"]]
+                    if t.get("kind") == "review":   # K233 (9 Kas, Burries): aynı gün yeni review gelince o günün eski review'u silinir
+                        L = [x for x in L if not same_day_review(x, t)]
                     adv["players"][n] = ([t] + L)[:5]
             if p.get("view"):
                 old = st["players"].get(n) or {}
                 # 6 Kas: geçmişte ROS / rol / upside da tutulur (arşiv ve görüş geçmişi ROS'u da görsün)
-                hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "ros", "ros_range", "now_range", "scenarios", "upside", "upside_p", "rank_now", "rv") if old.get(k) is not None}]
+                hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "window_end", "ros", "ros_range", "now_range", "scenarios", "upside", "upside_p", "rank_now", "rv", "change_why", "now_why") if old.get(k) is not None}]
                         if old.get("at") else []) + (old.get("history") or [])
                 st["players"][n] = {**p["view"], "at": at, "rv": rv, "history": hist[:6]}
             if p.get("note"):

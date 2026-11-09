@@ -197,6 +197,8 @@ def player_view(TC, team, name, mpg=None):
     return {"record": f"{t['w']}-{t['l']}", "margin": t["margin"], "poss": t["poss"], "blowout_share": t["blowouts"]["share"],
             "usage_order": u.index(name) + 1 if name in u else None, "creator_order": [x[0] for x in a].index(name) + 1 if name in u else None,
             "top_usage": [x[0] for x in t["usage"][:3]], "top_creators": [x[0] for x in a[:2]], "rotation": t["rotation"],
+            # OD35 #2 (9 Kas, Collins): kullanım sebepse yorum "kim alıyor"u adıyla söyler: [[oyuncu, usage36, dk]] (kullanım sırası, ilk 5)
+            "usage": [[x[0], x[3], x[2]] for x in t["usage"][:5]],
             "lineups": t["lineups"], "next14": t["next14"],
             "rest_boost": [x for x in t["rest_boost"] if x[1] == name], "rests_on_b2b": [x for x in t["rest"] if x[0] == name],
             # OD10: 14 gün içinde dönen takım arkadaşları (mevkiyle; aynı mevki yorumda adıyla geçmeli)

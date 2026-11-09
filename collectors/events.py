@@ -187,6 +187,28 @@ def shooting(fgm, fga, ftm, fta):
 MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
 
 
+def start_streak(rs):
+    """K232: son maçlardan geriye ilk 5 / yedek serisi: ["S" | "B", n, ilk maçın tarihi] (oynanan maçlar, box.jsonl starter)."""
+    if not rs:
+        return None
+    want, n = rs[-1].get("starter"), 0
+    for r in reversed(rs):
+        if bool(r.get("starter")) != bool(want):
+            break
+        n += 1
+    return ["S" if want else "B", n, rs[-n]["date"]]
+
+
+def last5(rs):
+    """OD35 #3: son 5 maçın ortalama dakikası ve kullanımı (36 dakikada; FGA + .44 FTA + TOV); senaryo eşiği bununla ölçülür."""
+    x = rs[-5:]
+    if not x:
+        return None
+    m = sum(r["min"] for r in x)
+    return {"games": len(x), "min": round(m / len(x), 1),
+            "usage36": round(sum(r["fga"] + .44 * r["fta"] + r["tov"] for r in x) / max(1, m) * 36, 1)}
+
+
 def window_date(w, ref):
     """"until Poeltl returns (ESPN ~Nov 4)" / "from his return ~Jan 2" → date (season-aware year), else None."""
     import re
@@ -477,6 +499,10 @@ def main():
                 "shooting": shooting(**tt), "usage36": use, "last_season": last_season(name), "career": career_shoot(name),
                 "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),
+                # K232 (9 Kas): seri sayısı ctx'ten (box.jsonl starter), oyuncu dosyasından değil: ["S" | "B", kaç maç, ilk tarihi]
+                "start_streak": start_streak(rs),
+                # OD35 #3 (9 Kas, Collins): senaryo tetiği tek maçla değil son 5 maçın ortalamasıyla ölçülür
+                "last5": last5(rs),
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
@@ -770,11 +796,14 @@ def main():
     soon = (today + dt.timedelta(days=14)).isoformat()
     RET = {i["name"] for i in inj if i.get("return") and i["return"] <= soon and (MPG.get(i["name"]) or 0) >= 18}
     d3 = (today - dt.timedelta(days=3)).isoformat()
-    BIG = {r["name"] for r in rows if r["date"] >= d3 and (r.get("min") or 0) >= 25}
+    BIG = {r["name"] for r in rows if r["date"] >= d3 and ((r.get("min") or 0) >= 25 or r.get("starter"))}   # K197: ilk beş de
     # sakatlıktan yeni dönen (bu sezon 3 maçtan az, son 3 günde oynadı, geçen sezon 18+ dk: Strus)
     BIG |= {r["name"] for r in rows if r["date"] >= d3 and len(by.get(r["name"], [])) < 3
             and ((((HIST.get(r["name"]) or {}).get("seasons") or {}).get("2025-26") or {}).get("min") or 0) >= 18}
-    pool |= RET | BIG
+    # K200 (8 Kas: 26 görüş eski ölçekte, v10): eski ölçekle (v11 öncesi kademe adları) yazılmış her görüş havuza girer,
+    # bu sezon maçı olmasa da (Porzingis, Devin Carter); yoksa kadroda / ilk 100 boştakinde olmayanlar hiç yeniden yazılmıyordu
+    OLD_SCALE = {n for n, v in PST.items() if (v.get("rv") or 0) < TR.V11}
+    pool |= RET | BIG | OLD_SCALE
     team_of = lambda n: by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", "")
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
@@ -783,7 +812,10 @@ def main():
         DUE.setdefault(n, why_)
         pool.add(n)
     # OD3: görüşü hiç olmayan (dönen / rolü sıçrayan) bayatlamış görüşten önce gelir
-    prio = lambda n: (0 if n in DUE else 1 if old_rules(n) else 2 if not PST.get(n) else 3, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
+    # K197 / K200 (9 Kas): sıra = dönemi biten → görüşü hiç olmayan → eski ölçek (v10) → eski kural (en eski rv önce) → bayat.
+    # Eskiden eski kural görüşü olmayandan önce geliyordu: v12'de 335 görüş eski kuraldaydı, günde 20 review ile görüşsüz oyuncu sıra bulamıyordu.
+    prio = lambda n: (0 if n in DUE else 1 if not PST.get(n) else 2 if n in OLD_SCALE else 3 if old_rules(n) else 4,
+                      (PST.get(n) or {}).get("rv") or 0, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
@@ -811,7 +843,7 @@ def main():
             continue
         reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
                                 "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
-        if not reason or n in in_ev or not (by.get(n) or n in RET):
+        if not reason or n in in_ev or not (by.get(n) or n in RET or n in OLD_SCALE):
             continue
         eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if eid in done:
