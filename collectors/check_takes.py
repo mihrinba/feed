@@ -211,7 +211,7 @@ _NW = r"(?P<n>\d+(?:st|nd|rd|th)?|" + "|".join(_W) + r")"
 STREAK = re.compile(r"(?P<pre>\bstart(?:ed|s)? (?:for the |(?:the|his) last |each of the last )?)?\b" + _NW + r"\s+(?:straight|consecutive)\s+"
                     r"(?P<what>starts?|games?(?: (?:off the bench|off it|as a starter|in the starting (?:five|lineup)|as a reserve|on the bench))?)", re.I)
 MIN_EVERY = re.compile(r"\b(?:minutes|playing time)\b[^.;]{0,40}\b(?:every|each) (?:game|night|outing)\b|\bminutes (?:keep|kept|have kept) (?:falling|dropping|shrinking|rising|climbing|growing)", re.I)
-ONEOFF_MIN = re.compile(r"\b(?:blowout (?:cut|minutes|night|loss|win)|garbage time|not a benching|one-off|one-night|back (?:near|to|up to) his (?:usual|normal|regular|typical))\b", re.I)   # v12 / K205 (Ware)
+ONEOFF_MIN = re.compile(r"\b(?:blowout (?:cut|minutes|night|loss|win)|garbage time|not a benching|one-off|one-night|back (?:near|to|up to) his (?:usual|normal|regular|typical))\b", re.I)   # v12 / K236 (Ware)
 NORMAL_MIN = re.compile(r"\b(?:normal|usual|typical|regular)\s+(\d{1,2})(?:-minute\b|\s+minutes?\b|\s+min\b|(?=\s*(?:--|[.,;)]|$)))", re.I)
 MIN_EXPECT = re.compile(r"\bexpect\w*\b|\b(?:plays|averag\w+|is at|stays at|back to|returns? to)\s+(?:about |around |near )?\d{1,2}\b|\b\d{1,2}-minute (?:season )?(?:average|load|role|workload)|\b\d{1,2}(?: minutes)? in close games|\b\d{1,2} to \d{1,2}\b|\b\d{1,2}\s*(?:to|–|-)\s*\d{1,2}\s+minutes|\b(?:about|around|near|roughly|back to|closer to|toward|under|over)\s+\d{1,2}\s+(?:minutes|a night|a game)|\b\d{1,2}\+? minutes (?:a night|a game|going forward|from here)", re.I)
 REASON = re.compile(r"\b(role|start\w*|bench|minutes|usage|shots?|rotation|age|\d{2}-year-old|injur\w*|surgery|return\w*|luck\w*|shoot\w*|"
@@ -324,7 +324,7 @@ def check_quality(player, x, cx, view, ev=None):
                                      (sum(r[1] for r in mins[-5:]) / len(mins[-5:]) if mins else None)) if r_]
             if refs and all(abs(n - r_) > 3 for r_ in refs):
                 add("UYARI", "q_normal_min", f"\"{m.group(0)}\": {who} ortalaması {', '.join(f'{r_:.1f}' for r_ in refs)} (±3 değil)")
-    # v12 / K205 (Ware 8 Kas: "blowout cut, not a benching … back near his usual 18"; dakika 24/17/16/13/9): düşüşü tek seferlik
+    # v12 / K236 (Ware 8 Kas: "blowout cut, not a benching … back near his usual 18"; dakika 24/17/16/13/9): düşüşü tek seferlik
     # sebebe bağlamadan önce son maçlar: son 4 maç (bu gece dahil) sürekli düşüyorsa trend adıyla söylenir
     if x.get("kind") == "game" and len(mins) >= 4:
         seq = [r[1] for r in mins[-4:]]

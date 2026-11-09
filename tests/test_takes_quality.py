@@ -99,7 +99,7 @@ def test_window_same_and_capacity():   # OD18, OD15 ek
     assert not C.capacity([dict(V, ros="Top 10")] * 20)
 
 
-def test_oneoff_vs_trend():   # v12 / K205 (Ware 8 Kas: "blowout cut … back near his usual 18", dakika 24/17/16/13/9)
+def test_oneoff_vs_trend():   # v12 / K236 (Ware 8 Kas: "blowout cut … back near his usual 18", dakika 24/17/16/13/9)
     cx = {"minutes": [["10-31", 24, "CLE", "B", -25, 2], ["11-02", 17, "MIN", "B", -12, 3], ["11-04", 16, "BOS", "B", -7, 2],
                       ["11-06", 13, "TOR", "B", -14, 2], ["11-08", 9, "BOS", "B", -20, 0]]}
     t = "A Top 150 player. Nine minutes in a 20-point loss is a blowout cut, not a benching. Expect him back near his usual 18 minutes behind Turner."
