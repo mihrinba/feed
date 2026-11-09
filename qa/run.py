@@ -324,6 +324,14 @@ PROBE = r"""
   if (view === 'team' || view === 'tpage') { const cs = [...document.querySelectorAll('.rd-strip .rd-c, .rd-strip .rd-cal')].filter(vis);
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
     cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
+  // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
+  if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const wk = sc.querySelector('.rd-wk');
+    if (wk) { let n = 0; for (let e = wk.nextElementSibling; e; e = e.nextElementSibling) if (e.matches('.rd-c[data-tpday]')) n++; if (n < 7) add('R120', `ayraçtan sonra ${n} gün (gelecek hafta 7 gün olmalı)`); }
+    if (W >= 1080 && sc.scrollWidth <= sc.clientWidth + 1) { const l = [...sc.children].at(-1), g = sc.getBoundingClientRect().right - l.getBoundingClientRect().right; if (g > 8) add('R120', `gün çiplerinin sağında ${Math.round(g)} px boşluk`); } });
+  // R121 (Serhat 6 Kas, K180): Players'ta Claude etiketi çipi seçiliyken (Out hariç) "Not played yet" listesindeki her oyuncu o etiketlerden birini taşır
+  if (view.startsWith('pl')) { const tg = String(localStorage.getItem('ptags') || '').split(',').filter(Boolean), LB = ['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'WATCH', 'STASH', 'SELL HIGH', 'BUY LOW'], sl = tg.filter(x => LB.includes(x));
+    if (sl.length && !tg.includes('Out')) { let DT = null; try { DT = JSON.parse(document.getElementById('data').textContent).tags || {}; } catch (x) {}
+      if (DT) document.querySelectorAll('#out .pinj tr[data-pc]').forEach(r => { const l = String((DT[r.dataset.pc] || {}).label || '').split(' · ').map(x => x.trim()); if (!l.some(x => sl.includes(x))) add('R121', `"Not played yet" filtreye uymuyor: ${r.dataset.pc}`); }); } }
   // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
   if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
   // ölçüler (ekranlar arası karşılaştırma için)
