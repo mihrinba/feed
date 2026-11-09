@@ -95,7 +95,7 @@ def brief_md(ctx, D, now):
     L.append(f"## 2. Dan'in Injury Replacement Board'u {dan.get('board_updated', '')} (sadece kontrol: karar puanına girmez)")
     try:
         from signals.expert import board_age
-        _age = board_age(dan, dt.date.today())
+        _age = board_age(dan, now.date())
         if _age is not None and _age > 3:
             L.append(f"⚠️ Board {_age} gün önce güncellenmiş: bölümlerde fikir değişmiş olabilir (ör. Claxton döndü → Jalen Smith). Ağırlığı azaltıldı; podcast'te güncel görüşe bak.")
     except Exception:
@@ -252,13 +252,14 @@ def to_json(D):
     }
 
 
-def write(ctx, D, signals, now):
+def write(ctx, D, signals, now, out_dir=None):
     b = brief_md(ctx, D, now)
-    os.makedirs(REPORTS, exist_ok=True)
-    with open(os.path.join(REPORTS, "brief.md"), "w") as f:
+    out_dir = out_dir or REPORTS
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "brief.md"), "w") as f:
         f.write(b)
-    with open(os.path.join(REPORTS, "detail.md"), "w") as f:
+    with open(os.path.join(out_dir, "detail.md"), "w") as f:
         f.write(detail_md(ctx, D, signals))
-    save_json(os.path.join(REPORTS, "brief.json"), dict(to_json(D), generated_utc=now.isoformat(timespec="seconds"),
+    save_json(os.path.join(out_dir, "brief.json"), dict(to_json(D), generated_utc=now.isoformat(timespec="seconds"),
                                                      last_game_date=ctx.last_game_date, notes=ctx.notes))
     return b

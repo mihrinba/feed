@@ -195,7 +195,7 @@ def decide(ctx, signals):
     import datetime as _dt
     import explain
     explain._SIG = signals
-    report_wd = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=2)).weekday()
+    report_wd = ((getattr(ctx, "now", None) or _dt.datetime.now(_dt.timezone.utc)) + _dt.timedelta(hours=2)).weekday()
     moves, used = [], set()
     # ---- IL: boş IL yeri + Out oyuncu → IL'e koy, kimseyi bırakmadan ekleme yap (bırakma kararı ertelenir) ----
     lg = getattr(ctx, "league", {}) or {}

@@ -69,7 +69,7 @@ def run(ctx, D, signals):
 
     # 6) Pazartesi sabahı lineup bu haftanın
     bad = []
-    ams = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).date()
+    ams = ((getattr(ctx, "now", None) or dt.datetime.now(dt.timezone.utc)) + dt.timedelta(hours=1)).date()
     if ams.weekday() == 0 and D["next"]["week"] != ctx.cur_week:
         bad = [f"Pazartesi ama lineup H{D['next']['week']} için"]
     add("lineup_haftasi", "Pazartesi sabahı önerilen lineup o haftanın", bad)

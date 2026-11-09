@@ -21,8 +21,9 @@ from collectors import espn, dan         # noqa: E402
 import signals                           # noqa: E402
 
 
-def snapshot_diff(today, inj, dn):
-    """Bugünkü sakatlık listesi ve Dan board'unu kaydet; bir önceki günle karşılaştır → yeni/değişen kayıtlar."""
+def snapshot_diff(today, inj, dn, write=True):
+    """Bugünkü sakatlık listesi ve Dan board'unu kaydet; bir önceki günle karşılaştır → yeni/değişen kayıtlar.
+    write=False (kuru çalıştırma): kayıt dosyasına yazmaz."""
     import glob
     snap_dir = os.path.join(HIST, "snapshots")
     os.makedirs(snap_dir, exist_ok=True)
@@ -36,7 +37,8 @@ def snapshot_diff(today, inj, dn):
     old = load_json(tf, {}) if os.path.exists(tf) else {}
     if old.get("injuries") is not None:
         cur = {**cur, "injuries": old["injuries"], "dan": old.get("dan", cur["dan"]), "radar": old.get("radar", [])}
-    save_json(tf, cur)
+    if write:
+        save_json(tf, cur)
     live = {i["name"]: i["status"] + " | " + (i["short"] or "")[:80] for i in inj}
     pi, pd = prev.get("injuries", {}), prev.get("dan", {})
     today_file = os.path.join(snap_dir, f"{today}.json")
@@ -58,38 +60,66 @@ def lineup_week(cal, ams_day):
     return w if ams_day.weekday() == 0 else w + 1
 
 
-def main():
+def offline_inputs(cal, today, far):
+    """Kuru çalıştırma (--offline): ağ yok, hiçbir veri dosyasına yazılmaz; son hat çalışmasının önbellekleri okunur
+    (takvim önbelleği, box.jsonl, raw/ altındaki ESPN ve Dan dosyaları)."""
+    import json
+    from core import BOX, RAW
+    cache = load_json(os.path.join(RAW, "espn_schedule_cache.json"), {})
+    games, d = [], cal.season_start
+    while d <= far:
+        games += [dict(e, date=d.isoformat()) for e in cache.get(d.strftime("%Y%m%d"), [])]
+        d += dt.timedelta(days=1)
+    box = [json.loads(l) for l in open(BOX, encoding="utf-8") if l.strip()] if os.path.exists(BOX) else []
+    return (games, box, load_json(os.path.join(RAW, "espn_injuries.json"), []), load_json(os.path.join(RAW, "espn_rosters.json"), {}),
+            load_json(os.path.join(RAW, "espn_ownership.json"), {}), load_json(os.path.join(RAW, "dan.json"), {}))
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="MihriNBA sabah taslağı")
+    ap.add_argument("--offline", action="store_true", help="kuru çalıştırma: ağ yok, veri dosyalarına yazmaz (önbellekleri okur)")
+    ap.add_argument("--now", help="rapor anı (UTC, ISO; ör. 2026-11-09T07:00:00Z) — kuru çalıştırmada eski bir sabahı yeniden üretmek için")
+    ap.add_argument("--out", help="çıktı klasörü (varsayılan reports/)")
+    args = ap.parse_args(argv)
     # lig ayarları (Yahoo'dan gelecek) + kaynaklar + sadece bana özel strateji → tek sözlük
     cfg = {**load_json(os.path.join(LEAGUE, "settings.json")), "sources": load_json("collectors/sources.json"),
            **load_json("advisor/strategy.json")}
     ros = load_json(os.path.join(LEAGUE, "rosters.json"))
     cal = Calendar(dt.date.fromisoformat(cfg["season_start"]), dt.date.fromisoformat(cfg["week1_end"]))
-    now = dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else dt.datetime.now(dt.timezone.utc)
     today = (now - dt.timedelta(hours=5)).date()          # ABD doğu tarihi
     cur_w = max(1, cal.week_of(today))
     notes = []
 
     _sch = load_json(os.path.join(LEAGUE, "schedule.json")).get("weeks") or {}
     _last = max([int(k) for k in _sch] + [cur_w + 2])
-    games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1], far=cal.week_range(_last)[1])   # the whole season's games per team (Matchups' later weeks)
-    box, n_new = espn.boxscores(games)
-    inj = espn.injuries()
-    rost = espn.team_rosters()
-    own = espn.ownership(cal.season_start.year + 1)
-    if not own:
-        notes.append("ESPN sahiplik trendi alınamadı")
-    try:
-        dn = dan.fetch(cfg)
-    except Exception as e:
-        dn = {}; notes.append(f"Dan'in tablosu okunamadı: {e}")
+    if args.offline:
+        games, box, inj, rost, own, dn = offline_inputs(cal, today, cal.week_range(_last)[1])
+        n_new = 0
+        notes.append("kuru çalıştırma (önbellekten, veri dosyalarına yazılmadı)")
+    else:
+        games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1], far=cal.week_range(_last)[1])   # the whole season's games per team (Matchups' later weeks)
+        box, n_new = espn.boxscores(games)
+        inj = espn.injuries()
+        rost = espn.team_rosters()
+        own = espn.ownership(cal.season_start.year + 1)
+        if not own:
+            notes.append("ESPN sahiplik trendi alınamadı")
+        try:
+            dn = dan.fetch(cfg)
+        except Exception as e:
+            dn = {}; notes.append(f"Dan'in tablosu okunamadı: {e}")
 
     # sahiplik = aktif kadro + IL (29 Eki: IL'deki Holmgren "boşta" sanılıp aday listesine girdi)
     owned = {t: list(ps) + [p for p in (ros.get("il") or {}).get(t, []) if p not in ps] for t, ps in ros["teams"].items()}
     ctx = model.build(cfg, cal, today, owned, games, box, inj, rost, own, dn, ros.get("positions"))
     from zoneinfo import ZoneInfo
     report_day = now.astimezone(ZoneInfo("Europe/Amsterdam")).date()   # rapor günü: dünkü RAPORLA karşılaştır
-    ctx.diff = snapshot_diff(report_day, inj, dn)
+    ctx.diff = snapshot_diff(report_day, inj, dn, write=not args.offline)
     ctx.lineup_week = lineup_week(cal, report_day)
+    ctx.now = now                                      # rapor anı (kuru çalıştırmada --now)
+    ctx.report_day = report_day
     ctx.il = ros.get("il", {})
     # haftanın KİLİTLİ lineup'ları (skor sadece ilk 10'dan): eşleşme durumu bunlarla hesaplanır
     try:
@@ -101,7 +131,7 @@ def main():
         ctx.week_lineups = {}; ctx.notes.append(f"kilitli lineup okunamadı: {e}")
     ctx.league = load_json(os.path.join(LEAGUE, "settings.json"))
     ctx.notes += notes
-    stale = (dt.date.today() - dt.date.fromisoformat(ros["updated"])).days
+    stale = (now.date() - dt.date.fromisoformat(ros["updated"])).days
     if stale > 4:
         ctx.notes.append(f"kadro listesi {stale} gün önce güncellendi")
     sig = signals.run_all(ctx)
@@ -114,10 +144,11 @@ def main():
     for c in D["checks"]:
         if c["bad"]:
             print(f"::warning title=Rapor kontrolü ({c['code']})::{c['text']}: {', '.join(c['bad'])}")
-    out = render.write(ctx, D, sig, now)
-    snap = load_json(ctx.diff["today_file"], {})
-    snap["radar"] = {r["p"]["name"]: (r["p"]["rows"][-1]["date"] if r["p"]["rows"] else None) for r in D["radar"]}
-    save_json(ctx.diff["today_file"], snap)
+    out = render.write(ctx, D, sig, now, out_dir=args.out)
+    if not args.offline:
+        snap = load_json(ctx.diff["today_file"], {})
+        snap["radar"] = {r["p"]["name"]: (r["p"]["rows"][-1]["date"] if r["p"]["rows"] else None) for r in D["radar"]}
+        save_json(ctx.diff["today_file"], snap)
     print(out)
     print(f"[{n_new} yeni box satırı, {len(ctx.players)} oyuncu, {len(own)} sahiplik kaydı, "
           f"Dan board {len(dn.get('board', []))}]")
