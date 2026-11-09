@@ -2,6 +2,7 @@
 
     python3 site/rontgen/render_v2.py kapak content.json cikti.png   # manşet + sonuçlar + 4 ödül + rekorlar + haftanın maçı
     python3 site/rontgen/render_v2.py guc   content.json cikti.png   # güç sıralaması (herkesle oynasa), takım başına tek satır
+    python3 site/rontgen/render_v2.py kulis content.json cikti.png   # waiver'ın altınları + revir (kaçan maçlar)
 
 content.json (Claude yazar; her sayı facts.py / haram.season'dan):
 {
@@ -75,6 +76,30 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 .tier{{font-size:17px;font-weight:800;letter-spacing:.14em;color:#fff;padding:8px 26px;}}
 .t1{{background:{GREEN}}} .t2{{background:{BLUE}}} .t3{{background:#8a909b}} .t4{{background:{RED}}}
 .p.top3 .n{{color:{ORANGE}}}
+""" + """
+/* kulis: waiver + revir */
+.wv{display:grid;grid-template-columns:1fr;gap:14px}
+.w1{background:#fff;border-radius:26px;padding:22px 28px;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 22px;align-items:center;position:relative;overflow:hidden}
+.w1::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+.w1 .rk{grid-row:1/3;font-family:Oswald;font-size:64px;font-weight:700;color:var(--c);text-align:center;line-height:1}
+.w1 .rk small{display:block;font-family:Inter;font-size:14px;font-weight:800;letter-spacing:.08em;color:#9aa0ab;margin-top:6px}
+.w1 .pn{font-family:Oswald;font-size:40px;font-weight:700;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.w1 .ow{font-size:20px;font-weight:700;color:#8a909b}
+.w1 .ow b{color:#15171d}
+.w1 .st{font-size:22px;font-weight:600;color:#3d4350;grid-column:2/4;white-space:normal}
+.w1 .pr{grid-row:1/2;grid-column:3;font-family:Oswald;font-size:46px;font-weight:700;color:#15171d;text-align:right}
+.w1 .pr small{display:block;font-family:Inter;font-size:14px;font-weight:800;letter-spacing:.08em;color:#9aa0ab;text-align:right}
+.tag{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--c);border-radius:999px;padding:4px 12px;margin-left:10px;vertical-align:4px}
+.bad{background:#fff;border-radius:26px;padding:20px 28px;margin-top:14px;font-size:22px;color:#3d4350;white-space:normal;line-height:1.4;border:2px dashed #f0c4bb}
+.bad b{color:#d64531}
+.rv{background:#fff;border-radius:26px;padding:8px 28px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:62px}
+.rr+.rr{border-top:1px solid #edf0f5}
+.rr .pn{font-size:25px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .rr .pn small{font-size:19px;font-weight:600;color:#8a909b;margin-left:10px}
+.rr b{font-family:Oswald;font-size:38px;font-weight:700;color:#d64531} .rr b small{font-family:Inter;font-size:15px;font-weight:800;color:#9aa0ab;margin-left:6px;letter-spacing:.08em}
+.big{background:#d64531;color:#fff;border-radius:26px;padding:24px 30px;margin-bottom:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}
+.big .n{grid-row:1/3;font-family:Oswald;font-size:86px;font-weight:700;line-height:1}
+.big .t{font-family:Oswald;font-size:36px;font-weight:700} .big .l{font-size:22px;color:#ffe1db;white-space:normal}
 """
 
 
@@ -128,7 +153,26 @@ def guc(c):
     return doc(head(c, big) + f'<div class="wrap"><div class="card pw" style="overflow:hidden">{rows}</div>{foot}</div>')
 
 
+def kulis(c):
+    k = c["kulis"]
+    wv = "".join(
+        f'<div class="w1 {E(w.get("tone", "g"))}"><div class="rk">#{w["rank"]}<small>MAÇ BAŞI</small></div>'
+        f'<div style="min-width:0"><div class="pn">{E(w["player"])}{f"<span class=tag>{E(w['tag'])}</span>" if w.get("tag") else ""}</div>'
+        f'<div class="ow"><b>{E(w["team"])}</b> · {E(w["when"])}</div></div>'
+        f'<div class="pr">${w["faab"]}<small>FAAB</small></div><div class="st">{E(w["stats"])}</div></div>'
+        for w in k["waiver"])
+    bad = f'<div class="bad">{k["flop"]}</div>' if k.get("flop") else ""
+    bg = k["revir_week"]
+    big = f'<div class="big"><div class="n">{bg["n"]}</div><div class="t">{E(bg["team"])}</div><div class="l">{E(bg["line"])}</div></div>'
+    rv = "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{m}<small>MAÇ</small></b></div>' for n, t, m in k["revir"])
+    ties = f'<div class="foot" style="margin-top:12px">{E(k["revir_more"])}</div>' if k.get("revir_more") else ""
+    body = (f'<div class="wrap"><h3>WAIVER\'IN ALTINLARI</h3><div class="wv">{wv}</div>{bad}'
+            f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">SEZONUN EN ÇOK KAÇIRANLARI</div><div class="rv">{rv}</div>{ties}'
+            f'<div class="foot">{k["foot"]}</div></div>')
+    return doc(head(c, '<div class="ttl">KULİS</div>') + body)
+
+
 if __name__ == "__main__":
     mode, src, out = sys.argv[1:4]
     c = json.load(open(src))
-    shot({"kapak": kapak, "guc": guc}[mode](c), out)
+    shot({"kapak": kapak, "guc": guc, "kulis": kulis}[mode](c), out)
