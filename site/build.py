@@ -1095,7 +1095,7 @@ def main():
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
         "tags": (lambda st: {n: {**{k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return", "window_end",
-                                                       "ros_range", "now_range", "scenarios", "at")
+                                                       "ros_range", "now_range", "scenarios", "at", "change_why")
                                     if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0), n, cr)} for n, v in st.items()
                              if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside; v11 (8 Nov, P8): ranges, scenarios, label, previous view
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
@@ -1115,6 +1115,16 @@ def main():
         "upcoming": upcoming_weeks(weeks),
         "norms": norms,
     }
+    # F84 (Serhat 9 Kas, D1 + V1 + H2 + H3): the card's history, built here (no AI): league weeks, week rows, view periods;
+    # the reason of a view change goes on the take written with it (folded line "▸ Claude · Nov 5 · 150+ → Top 60 (Duren hurt)")
+    import player_hist
+    _ph = player_hist.build(weeks, norms, (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {},
+                            today=max(r["date"] for r in _box()) if os.environ.get("DEMO_LIVE") and _box() else None)
+    data.update({"lwk": _ph["lwk"], "wk": _ph["wk"], "vper": _ph["vper"]})
+    for n, xs in data["advice"].items():
+        for x in xs:
+            if x.get("at") and f"{n}|{x['at']}" in _ph["cw"]:
+                x["cw"] = _ph["cw"][f"{n}|{x['at']}"]
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()
     data["days"] = day_files(os.path.join(HERE, "out"))        # finished NBA days served by the site itself (Games tab)
