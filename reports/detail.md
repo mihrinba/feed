@@ -27,7 +27,7 @@
 - -0.4 Meleek Thomas (CLE) · son 4 maç: 24dk 11.8p 2.8r 1.0s 2.8 3PM FG %40 · ilk beşe girdi · gelecek hafta 3 maç
 - -0.4 Leaky Black (SAC) · son 4 maç: 27dk 8.2p 4.2r 2.0s 2.5 3PM FG %50 · gelecek hafta 3 maç
 - -0.5 Jalen Slawson (IND) · son 3 maç: 20dk 6.0p 3.3r 1.3s 1.3b FG %31 · dakikası arttı: son 3 maç 20dk (önceki maçlar 12) · Tyrese Haliburton yokken 18dk (normalde 9); Tyrese Haliburton dönüşü ~13.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
-- -0.5 Jamal Cain (ORL) · son 3 maç: 29dk 11.0p 6.7r 1.7 3PM FG %43 · dakikası arttı: son 3 maç 29dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf) · Jalen Suggs yokken 22dk (normalde 13); Jalen Suggs dönüşü ~10.11 bekleniyor (gelecek haftadan önce) · Paolo Banchero yokken 21dk (normalde 12); Paolo Banchero dönüşü ~22.11 bekleniyor · gelecek hafta 4 maç
+- -0.5 Jamal Cain (ORL) · son 3 maç: 29dk 11.0p 6.7r 1.7 3PM FG %43 · dakikası arttı: son 3 maç 29dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf) · Paolo Banchero yokken 21dk (normalde 12); Paolo Banchero dönüşü ~22.11 bekleniyor · Jalen Suggs yokken 22dk (normalde 13); Jalen Suggs dönüşü ~10.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -0.6 Yanic Konan Niederhauser (LAC) · henüz maç yok; projeksiyon 19dk 8.6p 5.5r 1.4b FG %66 · gelecek hafta 3 maç · sakatlıktan dönüyor (~11-10), sezonun ilk maçı; projeksiyon 19 dk (ilk maçlarda dakika sınırı olabilir)
 - -0.7 Alijah Martin (TOR) · son 3 maç: 15dk 11.7p 2.3r 2.0 3PM FG %80 · dakikası arttı: son 3 maç 15dk (önceki maçlar 7) · Kawhi Leonard yokken 12dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - -0.7 Jarace Walker (IND) · son 3 maç: 27dk 8.7p 6.7r 1.0b FG %38 · dakikası arttı: son 3 maç 27dk (önceki maçlar 22) · Tyrese Haliburton yokken 25dk (normalde 21); Tyrese Haliburton dönüşü ~13.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
@@ -38,8 +38,8 @@
 - -1.1 Quenton Jackson (IND) · son 3 maç: 25dk 13.0p 6.0r 2.0s 1.3 3PM FG %48 · hücumda daha fazla top alıyor · gelecek hafta 3 maç
 - -1.1 Landry Shamet (NYK) · son 3 maç: 28dk 12.7p 1.3r 2.7 3PM FG %52 · ilk beşe girdi · gelecek hafta 4 maç
 - -1.1 Patrick Williams (CHI) · son 2 maç: 22dk 5.5p 1.5r FG %31 · Norman Powell yokken 25dk (normalde 20); Norman Powell dönüşü ~11.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
-- -1.2 Jase Richardson (ORL) · son 3 maç: 28dk 7.0p 2.3r 1.0s FG %27 · dakikası arttı: son 3 maç 28dk (önceki maçlar 20) (ama bu dakikada üretimi zayıf) (değerinin %19'i punt kategoriden) · Jalen Suggs yokken 26dk (normalde 15); Jalen Suggs dönüşü ~10.11 bekleniyor (gelecek haftadan önce) (değerinin %19'i punt kategoriden) · Paolo Banchero yokken 25dk (normalde 14); Paolo Banchero dönüşü ~22.11 bekleniyor (değerinin %19'i punt kategoriden) · gelecek hafta 4 maç
-- -1.2 Ziaire Williams (LAL) · son 4 maç: 20dk 11.0p 2.8r 1.2s 2.5 3PM FG %54 · ilk beşten çıktı · hücumda daha fazla top alıyor · gelecek hafta 3 maç
+- -1.2 Jase Richardson (ORL) · son 3 maç: 28dk 7.0p 2.3r 1.0s FG %27 · dakikası arttı: son 3 maç 28dk (önceki maçlar 20) (ama bu dakikada üretimi zayıf) (değerinin %19'i punt kategoriden) · Paolo Banchero yokken 25dk (normalde 14); Paolo Banchero dönüşü ~22.11 bekleniyor (değerinin %19'i punt kategoriden) · Jalen Suggs yokken 26dk (normalde 15); Jalen Suggs dönüşü ~10.11 bekleniyor (gelecek haftadan önce) (değerinin %19'i punt kategoriden) · gelecek hafta 4 maç
+- -1.2 Kyle Kuzma (MIL) · son 4 maç: 28dk 12.0p 3.8r 1.2s 2.0 3PM FG %51 · gelecek hafta 3 maç · dün gece ilk 5: 31dk 27.0p 4.0r 1.0s 2.0b 6.0 3PM FG %59 (maç değeri +10.5)
 
 ## 2026-11-08 gecesi boştakilerden öne çıkanlar
 - Kevin Huerter (DET) yedek: 35dk 24.0p 5.0r 2.0s 5.0b 4.0 3PM FG %64
