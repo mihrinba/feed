@@ -149,7 +149,7 @@ def guc(c):
                  f'<div class="ap">{E(p["ap"])}<small>{E(p.get("aps", "HERKESLE"))}</small></div></div>')
     big = '<div class="ttl">GÜÇ SIRALAMASI</div>'
     foot = ('<div class="foot"><b>Sıra:</b> sezon boyunca her hafta 13 takımın hepsiyle oynasaydı kazanacağı maçların oranı (altında G–M). '
-            'Takım adının yanındaki skor gerçek eşleşme rekoru; ok geçen haftaya göre. <b>#</b> = oyuncunun maç başı sırası (12+ dk), <b>$</b> = draft / FAAB fiyatı, <b>~</b> = tahmini dönüş.</div>')
+            'Takım adının yanındaki skor gerçek eşleşme rekoru; ok geçen haftaya göre. <b>#</b> = oyuncunun maç başı sırası (12+ dk), <b>$</b> = draft fiyatı (waiver alımında FAAB diye yazılı; ikisi ayrı bütçe), <b>~</b> = tahmini dönüş.</div>')
     return doc(head(c, big) + f'<div class="wrap"><div class="card pw" style="overflow:hidden">{rows}</div>{foot}</div>')
 
 
