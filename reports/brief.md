@@ -42,7 +42,7 @@ _Son maç günü: 2026-11-08_
   - Karar gerekçesi: Santi Aldama yerine alırsak kazandırdığı: blok, daha az top kaybı, top çalma; kaybettirdiği: sayı. Ufuk: uzun vade (rol kalıcıysa) (rol kalıcıysa sezonluk; maç sayısı ikinci planda).
   - son 4 maç: 19dk 6.5p 4.2r 1.0s 1.0 3PM FG %52 · gelecek hafta 3 maç
 - **John Collins (DET) → AL** (kısa vade)
-  - Neden radarda: beklenenden çok dakika aldı: 32dk (beklenen ~26) — o maçta Jalen Duren, Isaiah Joe oynamadı → büyük ihtimalle onların dakikası
+  - Neden radarda: beklenenden çok dakika aldı: 32dk (beklenen ~26) — o maçta Isaiah Joe, Jalen Duren oynamadı → büyük ihtimalle onların dakikası
   - Karar gerekçesi: Norman Powell yerine alırsak kazandırdığı: blok, ribaund, FG%; kaybettirdiği: üçlük, sayı. Ufuk: kısa vade (sakat oyuncunun yerini dolduruyor; değeri gelecek haftanın maç sayısına ve sakatlığın süresine bağlı).
   - son 3 maç: 26dk 9.3p 2.7r 1.0b FG %55 · gelecek hafta 4 maç
 - **Tobias Harris (SAS) → BEKLE** (uzun vade (rol kalıcıysa))
@@ -76,7 +76,7 @@ _Son maç günü: 2026-11-08_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H4, UC): benim ilk 10 38 maç vs UC 37
-- H4 önerilen ilk 10: Brayden Burries 4, Austin Reaves 3, Grayson Allen 3, Lauri Markkanen 4, Jaxson Hayes 4, Obi Toppin 4, Tyler Herro 4, Kel'el Ware 4, Karl-Anthony Towns 4, Bilal Coulibaly 4 · yedek: Santi Aldama 4, Norman Powell 3
+- H4 önerilen ilk 10: Tyler Herro 4, Bilal Coulibaly 4, Austin Reaves 3, Jaxson Hayes 4, Lauri Markkanen 4, Karl-Anthony Towns 4, Obi Toppin 4, Kel'el Ware 4, Grayson Allen 3, Brayden Burries 4 · yedek: Santi Aldama 4, Norman Powell 3
 - UC'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, BLK, 3PM, FG%, FT%, TO · geride STL · punt: AST (4%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (PTS -6%, REB -7%, FG% +7%, FT% +3%)
 
