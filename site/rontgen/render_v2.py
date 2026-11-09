@@ -11,7 +11,8 @@ content.json (Claude yazar; her sayı facts.py / haram.season'dan):
   "results": [["Roosters", 6, 2, "THNC"], ...],                       # kazanan solda (kısa adlar)
   "awards": [{"k": "HAFTANIN TAKIMI", "icon": "★", "tone": "o|g|r|b", "team": "Wonderkid",
               "big": "7,0", "unit": "/ 9", "line": "tek cümle, hikâye"}, ... 4 tane],
-  "records": [["Wonderkid", "707", "PTS"], ...],                      # sezon rekorları (isteğe bağlı)
+  "records": [["Wonderkid", "707", "PTS", 1], ...],                   # tek hafta rekorları; 4. alan 1 = bu hafta kırıldı (YENİ)
+  "records_note": "…",
   "next": {"a": "Nevermind", "b": "Roosters", "line": "Lider Roosters, sayı ve asist kralına karşı"},
   "power": [{"rank": 1, "move": 0, "team": "Wonderkid", "rec": "3–0", "ap": "33–6", "line": "…"}, ...]
 }
@@ -57,7 +58,7 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 .o{{--c:{ORANGE}}} .g{{--c:{GREEN}}} .r{{--c:{RED}}} .b{{--c:{BLUE}}}
 .rec{{display:flex;flex-wrap:wrap;gap:10px;padding:20px 22px}}
 .chip{{display:flex;align-items:baseline;gap:10px;background:#fff4ee;border:2px solid #ffd9c7;border-radius:999px;padding:10px 18px;font-size:21px;font-weight:700}}
-.chip b{{font-family:Oswald;font-size:28px;color:{ORANGE}}} .chip em{{font-style:normal;color:#8a909b;font-size:18px;font-weight:800;letter-spacing:.06em}}
+.chip b{{font-family:Oswald;font-size:28px;color:{ORANGE}}} .chip i{{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.08em;color:#fff;background:{ORANGE};border-radius:999px;padding:3px 8px;align-self:center}} .chip.old{{background:#f4f6fa;border-color:#e3e7ee}} .chip.old b{{color:{NAVY}}} .chip em{{font-style:normal;color:#8a909b;font-size:18px;font-weight:800;letter-spacing:.06em}}
 .nx{{background:{NAVY};color:#fff;border-radius:26px;padding:26px 30px;margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center}}
 .nx .q{{grid-row:1/3;font-family:Oswald;font-size:30px;font-weight:700;color:{NAVY};background:{ORANGE};border-radius:18px;padding:12px 18px;line-height:1.1;text-align:center}}
 .nx .vs{{font-family:Oswald;font-size:46px;font-weight:700}} .nx .vs i{{font-style:normal;color:{ORANGE};margin:0 14px;font-size:34px}}
@@ -122,8 +123,10 @@ def kapak(c):
         for a in c["awards"])
     rec = ""
     if c.get("records"):
-        rec = ('<div style="margin-top:30px"><h3>SEZON REKORLARI</h3><div class="card rec">'
-               + "".join(f'<span class="chip">{E(t)} <b>{E(v)}</b><em>{E(k)}</em></span>' for t, v, k in c["records"]) + '</div></div>')
+        rec = ('<div style="margin-top:30px"><h3>TEK HAFTA REKORLARI</h3><div class="card rec">'
+               + "".join(f'<span class="chip{" old" if len(r) > 3 and not r[3] else ""}">{E(r[0])} <b>{E(r[1])}</b><em>{E(r[2])}</em>'
+                         + ('<i>YENİ</i>' if len(r) > 3 and r[3] else '') + '</span>' for r in c["records"]) + '</div>'
+               + (f'<div class="foot" style="margin-top:10px">{E(c["records_note"])}</div>' if c.get("records_note") else "") + '</div>')
     nx = ""
     if c.get("next"):
         n = c["next"]
