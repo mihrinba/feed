@@ -5705,6 +5705,11 @@ html body .f84ps{display:flex;flex-direction:column}
 html body .f84p{padding:7px 0;border-top:1px solid var(--line)} html body .f84p:first-child{border-top:0}
 html body .f84pa{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px} html body .f84pa span{font:600 12px Inter,sans-serif;color:var(--muted);white-space:nowrap} html body .f84pa b{font:800 13px Inter,sans-serif;color:#7c6cf0;white-space:nowrap} html body .f84pa em{font:500 12px Inter,sans-serif;font-style:normal;color:var(--muted);margin-left:auto;white-space:nowrap}
 html body .f84p p{margin:2px 0 0;font:500 13px/1.4 Inter,sans-serif;color:var(--ink)}
+/* ---- w2 (9 Kas akşam): F83 — roster day strip: this week's remaining days, a thin "Week N+1" divider, next week; wide screens fill the row ---- */
+.rd-wk{flex:0 0 auto;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0 2px;padding:2px 6px 2px 8px;border-left:1.5px solid var(--line);min-height:40px;color:var(--muted)}
+.rd-wk small{font:700 9px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap} .rd-wk b{font:800 13px/1 Inter,sans-serif;color:var(--ink)}
+@media (min-width:1080px){ .rd-sc>.rd-c{flex:1 0 64px} .rd-sc>.rd-c.rd-sea{flex:1 0 62px} }
+@media (hover:hover) and (pointer:fine){ .rd-sc{cursor:grab} .rd-sc.drag{cursor:grabbing;user-select:none;scroll-snap-type:none} .rd-sc.drag *{pointer-events:none} }
 </style>
 </head>
 <body>
@@ -5777,7 +5782,20 @@ function teamMenu(open){ let m = $('#tmenu'); if (!open) { if (m) m.remove(); do
   (m.querySelector('[aria-selected="true"]') || m.querySelector('button')).focus({preventScroll: true});
   setTimeout(() => document.addEventListener('click', tmOut, true)); }
 function tmOut(e){ if (!e.target.closest('#tmenu') && !e.target.closest('.tp')) teamMenu(false); }
-$('.tp').addEventListener('click', e => { e.preventDefault(); teamMenu(true); });
+// K114 (Serhat 4 Kas: the team menu sometimes opens ~2 s late on PC Chrome): measure it. Every opening logs one console line
+// "[K114] team menu …": press → our handler (time the click waited in the queue: something else was running), handler → menu on screen,
+// and what ran in between (long tasks, our repaints: live refresh / render). DevTools → Performance shows the same as "K114 …" measures.
+var K114 = {lt: [], jobs: [], press: 0};   // var: render() may run before this line
+try { new PerformanceObserver(l => l.getEntries().forEach(x => { K114.lt.push([x.startTime, x.duration]); if (K114.lt.length > 30) K114.lt.shift(); })).observe({type: 'longtask', buffered: true}); } catch (x) {}
+function k114job(name, f){ const t0 = performance.now(); try { return f(); } finally { const t1 = performance.now(); K114.jobs.push([name, t0, t1 - t0]); if (K114.jobs.length > 30) K114.jobs.shift(); try { performance.measure('K114 ' + name, {start: t0, end: t1}); } catch (x) {} } }
+window.__k114 = {log: K114, repaint: () => k114job('render', render0)};   // console: __k114.log.jobs = our last repaints [name, start, ms]; __k114.repaint() times one
+$('.tp').addEventListener('pointerdown', e => { K114.press = e.timeStamp; }, true);
+$('.tp').addEventListener('click', e => { e.preventDefault(); const t0 = K114.press && e.timeStamp - K114.press < 5000 ? K114.press : e.timeStamp, t1 = performance.now(); K114.press = 0;
+  const was = !!$('#tmenu'); teamMenu(true); if (was) return;
+  requestAnimationFrame(() => setTimeout(() => { const t2 = performance.now(), f = v => Math.round(v);
+    try { performance.measure('K114 team menu', {start: t0, end: t2}); } catch (x) {}
+    const lt = K114.lt.filter(([s, d]) => s + d > t0 - 50 && s < t2).map(([s, d]) => `${f(d)} ms at +${f(s - t0)}`), jb = K114.jobs.filter(([, s, d]) => s + d > t0 - 50 && s < t2).map(([n, s, d]) => `${n} ${f(d)} ms at +${f(s - t0)}`);
+    console[t2 - t0 > 300 ? 'warn' : 'info'](`[K114] team menu: ${f(t2 - t0)} ms from press to screen (waited ${f(t1 - t0)} ms before our click handler ran, ${f(t2 - t1)} ms to draw)` + (jb.length ? ` · our work meanwhile: ${jb.join(', ')}` : '') + (lt.length ? ` · long tasks: ${lt.join(', ')}` : '')); }, 0)); });
 $('.tp').tabIndex = 0; $('.tp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); teamMenu(true); } });
 
 const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'sstat', pts: 'sstat', moves: 'moves', bud: 'bud'})[lgV] : tab;
@@ -6080,8 +6098,19 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
       inj[n] = ITAG[x] || x.slice(0, 4).toUpperCase(); if (x === 'Out' && LNAMES.has(n)) out.add(n); }   // tags for everyone (Players, K20); 'out' only counts lineup players
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}); D.inj = inj; D.out = [...out].sort(); D.injAt = new Date(); return ch;
   } catch (e) { return false; } finally { clearTimeout(t); } }
+// K114: the live repaint waits while the mouse is on the team menu (or the menu is open), so a click there isn't stuck behind a whole-page
+// redraw; it runs once the pointer leaves / the menu closes (checked every 0.4 s, at most ~10 s late)
+const lvHold = () => !!$('#tmenu') || !!document.querySelector('.tp:hover');
+function lvFree(f, n = 0){ if (lvHold() && n < 25) { setTimeout(() => lvFree(f, n + 1), 400); return; } f(); }
+function lvRepaint(){ lvFree(lvRepaint0); }
+function lvRepaint0(){
+  k114job('live repaint', () => { if (sel_ === CUR.week) { const snap = LV.shown ? liveSnap() : null, ps = pScope; autoScope(); strip(); paint(); liveFlash(ps === pScope ? snap : null); } });   // view switched by F3: nothing to compare
+  LV.shown = LV.shown || !LV.err;   // the first live load only fills the page in; flashes start from the next refresh   // numbers that changed flash (S21)
+  cardLive();   // K189: an open player card follows the same live data as the NBA tab (its live game box was left on the old score)
+  if (tab === 'games' && gSync()) { gOpen = ''; gTm = ''; render(); }     // a game of tonight started early → Games moves to tonight
+}
 async function refreshLive(){
-  if (!LIVEOK) { if (await refreshInj()) { cache = {}; render(); } return; }
+  if (!LIVEOK) { if (await refreshInj()) { cache = {}; lvFree(render); } return; }   // K114: not under the team menu
   clearTimeout(LV.timer);
   const today = D.demoLive ? D.demoLive.date : nbaDay();
   try {
@@ -6095,10 +6124,7 @@ async function refreshLive(){
   } catch (e) { LV.err = e.message || String(e); }
   document.body.classList.remove('lvwait');
   cache = {};
-  if (sel_ === CUR.week) { const snap = LV.shown ? liveSnap() : null, ps = pScope; autoScope(); strip(); paint(); liveFlash(ps === pScope ? snap : null); }   // view switched by F3: nothing to compare
-  LV.shown = LV.shown || !LV.err;   // the first live load only fills the page in; flashes start from the next refresh   // numbers that changed flash (S21)
-  cardLive();   // K189: an open player card follows the same live data as the NBA tab (its live game box was left on the old score)
-  if (tab === 'games' && gSync()) { gOpen = ''; gTm = ''; render(); }     // a game of tonight started early → Games moves to tonight
+  lvRepaint();
   // süren maç varsa dakikada bir; sadece başlamamış maç varsa 5 dakikada bir; hepsi bittiyse dur. Sekme arka plandaysa çekme.
   const G = (LV.today && LV.today.games) || [];
   const wait = LV.err || G.some(g => g.state === 'in') ? 60000 : G.some(g => g.state === 'pre') ? 300000 : 0;
@@ -7742,11 +7768,17 @@ function teamPage(team, inline){
   const playN = d => { const wk = W.find(x => x.start <= d && d <= x.end) || (UP || []).find(x => x.start <= d && d <= x.end), ns = (D.nsched || {})[d] || [], on = new Set(ns.flat());
     const ln = wk ? roster(wk, team).filter(s => s.starter && s.player && s.pos !== 'IL').map(s => s.player) : [], ps = ln.length ? ln : [...rosterOn(team, d)].filter(n => !(RO[n] || {}).il);
     return ps.filter(n => on.has((D.nbaTeam || {})[n] || (RO[n] || {}).nba || '')).length; };
-  const RDD = [...Array(7).keys()].map(k => addDay(TD0, k)); if (TDY && !RDD.includes(TDD)) { if (TDD < TD0) RDD.unshift(TDD); else RDD.push(TDD); }
+  // F83 (Serhat 9 Kas): the rest of this week (today … Sunday; earlier days stay off the strip), a thin "Week N+1" divider, then next week Monday … Sunday —
+  // a pick-up counts from next Monday, so next week's days show next week's lineup (UP preview: today's roster in the last lineup's slots, K212) and its "N play"
+  const AW = [...W, ...(UP || [])], RWK = AW.find(x => x.start <= TD0 && TD0 <= x.end), RNX = RWK ? AW.find(x => x.start === addDay(RWK.end, 1)) : null;
+  const RDD = []; if (RWK) { for (let d = TD0; d <= RWK.end; d = addDay(d, 1)) RDD.push(d); if (RNX) for (let d = RNX.start; d <= RNX.end; d = addDay(d, 1)) RDD.push(d); }
+  while (RDD.length < 7) RDD.push(addDay(RDD.length ? RDD.at(-1) : addDay(TD0, -1), 1));   // no week data (or the season's last week): the next 7 days as before
+  if (TDY && !RDD.includes(TDD)) { if (TDD < TD0) RDD.unshift(TDD); else RDD.push(TDD); }
+  const rdWk = d => RNX && d === RNX.start ? `<span class="rd-wk" aria-hidden="true"><small>Week</small><b>${RNX.week}</b></span>` : '';
   const rdLab = d => d === TD0 ? 'Today' : d === addDay(TD0, 1) ? 'Tmrw' : d === addDay(TD0, -1) ? 'Yday' : '';
   const rdDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', timeZone: 'UTC'}).replace(',', '');
   const RDS = `<div class="rd-strip" role="group" aria-label="Roster day"><div class="rd-sc"><button class="rd-c rd-sea${TDY ? '' : ' on'}" data-tps="season" aria-pressed="${!TDY}"><b>Season</b><small>avg</small></button>${RDD.map(d => { const n = playN(d);
-      return `<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${rdDay(d)}</b><small>${rdLab(d) || '&nbsp;'}</small><em${n ? '' : ' class="z"'}>${n} play</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
+      return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${rdDay(d)}</b><small>${rdLab(d) || '&nbsp;'}</small><em${n ? '' : ' class="z"'}>${n} play</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = estW && (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
@@ -7798,6 +7830,7 @@ function pickDay(anchor, min, max, val, cb){ const i = document.createElement('i
 // F5: Season | Today switch on the team page (popup or My team tab); the popup keeps its scroll
 // F73: a day chip opens that day; the calendar picks any day (season start … two weeks ahead)
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpday], [data-tpcal]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  const dsc = b.closest('.rd-sc'); if (dsc && dsc._dragged && Date.now() - dsc._dragged < 300) return;   // F83 / F46: a drag along the strip is not a tap on a day
   const t0 = D.demoLive ? D.demoLive.date : nbaDay();
   if (b.dataset.tpcal) return pickDay(b, (W[0] || {}).start || addDay(t0, -60), addDay(t0, 13), tpDay || t0, d => { tpScope = 'day'; tpDay = d; tpRe(); });
   tpScope = 'day'; tpDay = b.dataset.tpday; tpRe(); }, true);
@@ -8260,6 +8293,12 @@ function playerView(w, me, season){
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
   if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
+  // K180 (Serhat 6 Kas): the "Not played yet" list under the table follows the same tier / label chips (it only followed the search and Show):
+  // tier = his ROS tier (an Out player: the tier after his return); the Out chip keeps them all (all of them are out); label chips as above
+  const injKeep = n => { if (!pTags.size) return true; const t = (D.tags || {})[n] || {};
+    if (!V11ON) return pTags.has('Out') || pMatch(n);
+    const ti = tierIdx11({...t, window_end: ''}), tierOk = (!V11T.length && !pTags.has('Out')) || pTags.has('Out') || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6)));
+    return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x))); };
   // OD29 (list side) → K231 (Serhat 8 Kas gece: "Target" sort not understood, removed): with the WATCH chip on, the default order
   // (Rank) is by the target by itself — best target first, no target last, ties by Value; a column sort still wins
   if (pK === 'wt') { pK = 'z'; pD = -1; }
@@ -8315,11 +8354,11 @@ function playerView(w, me, season){
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}${segAvg}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
       <div class="pfz">${achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
   return `${top}
-    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList()}`;
+    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
-function injList(){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
-  const me = sel.value, xs = (D.inj0 || []).filter(x => pFA ? !own[x.n] : pMine ? own[x.n] === me : true); if (!xs.length) return '';   // K161 (Serhat 5 Kas): the Show filter applies here too
+function injList(keep = () => true){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
+  const me = sel.value, xs = (D.inj0 || []).filter(x => (pFA ? !own[x.n] : pMine ? own[x.n] === me : true) && keep(x.n)); if (!xs.length) return '';   // K180: no row left → no card   // K161 (Serhat 5 Kas): the Show filter applies here too
   const PV = D.prev || {}, yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2'), rk = n => { const q = PV.players ? PV.players[nm(n)] : null; return q && q.rank ? q.rank : 999; };
   const rows = [...xs].sort((a, b) => rk(a.n) - rk(b.n)).map(x => { const r = rk(x.n), o = own[x.n];
     return `<tr data-pc="${esc(x.n)}" data-q="${esc((x.n + ' ' + x.t + ' ' + (o || 'free agent')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="ij1"><b>${esc(pshort(x.n))}</b><small>${esc(x.t)}${x.p ? ' · ' + esc(x.p) : ''} · ${o ? esc(SN(o)) : 'Free agent'}</small></td>
@@ -8849,7 +8888,7 @@ function SOON(btn, fn){ const row = btn.parentElement; if (row) row.querySelecto
   document.body.classList.add('busy'); requestAnimationFrame(() => setTimeout(() => { try { fn(); } finally { document.body.classList.remove('busy'); } }, 0)); }
 // F46 (Serhat 3 Nov, PC): week / day strips can be grabbed with the mouse and dragged sideways; letting go settles on a whole box; a drag is not a click
 (() => { let el = null, x0 = 0, s0 = 0, moved = false;
-  const STRIPS = '.tn1w, .wcs, .gsc';
+  const STRIPS = '.tn1w, .wcs, .gsc, .rd-sc';   // F83: the roster's day strip too (two weeks of days on a wide screen)
   document.addEventListener('mousedown', e => { if (e.button !== 0) return; const t = e.target.closest && e.target.closest(STRIPS); if (!t || t.scrollWidth <= t.clientWidth + 2) return;
     el = t; x0 = e.clientX; s0 = t.scrollLeft; moved = false; t.style.scrollBehavior = 'auto'; t.style.scrollSnapType = 'none'; });
   document.addEventListener('mousemove', e => { if (!el) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; el.classList.add('drag'); } if (moved) { el.scrollLeft = s0 - dx; e.preventDefault(); } });
@@ -8857,7 +8896,7 @@ function SOON(btn, fn){ const row = btn.parentElement; if (row) row.querySelecto
     if (moved) { const kids = [...t.children], L = t.getBoundingClientRect().left; let best = null, bd = 1e9; kids.forEach(k => { const d = Math.abs(k.getBoundingClientRect().left - L - 4); if (d < bd) { bd = d; best = k; } });
       if (best) t.scrollTo({left: t.scrollLeft + best.getBoundingClientRect().left - L, behavior: 'smooth'}); t._dragged = Date.now(); } });
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest(STRIPS); if (t && t._dragged && Date.now() - t._dragged < 300) { e.stopPropagation(); e.preventDefault(); } }, true); })();
-function render(){ try { render0(); } catch (e) { console.error(e); const o = $('#out'); if (o) o.innerHTML = `<div class="card empty gmempty">This page failed to draw: ${esc(String(e && e.message || e))}<br><small>${esc(String(e && e.stack || '').split('\n').slice(1, 3).join(' · '))}</small></div>`; } }
+function render(){ try { k114job('render', render0); } catch (e) { console.error(e); const o = $('#out'); if (o) o.innerHTML = `<div class="card empty gmempty">This page failed to draw: ${esc(String(e && e.message || e))}<br><small>${esc(String(e && e.stack || '').split('\n').slice(1, 3).join(' · '))}</small></div>`; } }
 function render0(){ autoScope(); document.body.dataset.tab = tab; strip(); if (lastTab && tab !== lastTab && !tabDir) tabDir = 1; lastTab = tab; paint(); drawIcons(); tabSlide();
   if (JUMP) { JUMP = false; const t = document.querySelector('#out .gm.on, #out .mi.open'); if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('jflash'); void t.offsetWidth; t.classList.add('jflash'); } } }
 // phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
