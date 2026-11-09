@@ -3,7 +3,7 @@
 Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kalır. Büyük resim: `docs/mimari.md`.
 
 ## Dev / prod
-- **prod** = `main` dalı → https://mihrinba.github.io (hat.yml yayınlar). **dev** = `dev` dalı → https://ssolak.github.io/mihrinba-dev/
+- **prod** = `main` dalı → https://mihrinba.github.io (hat.yml yayınlar). **dev** = `dev` dalı → https://dev.mihrinba.workers.dev (Cloudflare, giriş korumalı; 9 Kas'a kadar ssolak.github.io/mihrinba-dev)
   (dev.yml; site kodu dev'den, veri main'den; üstte turuncu DEV etiketi).
 - Site / tasarım değişiklikleri **dev**'e: `git checkout dev && git pull -q && git merge -q main` (güncel veri ve hat düzeltmeleri),
   değiştir, test et, `git push -q origin dev`. Serhat dev sitesinde bakar.

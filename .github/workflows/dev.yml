@@ -1,5 +1,5 @@
 name: Test sitesi (dev)
-# dev dalındaki site kodu + main'deki güncel veri → https://ssolak.github.io/mihrinba-dev/ (ayrı site: canlıyla uygulama / kayıtlı ayar karışmaz) (ayrı açık repo: canlı uygulamayla çakışmaz)
+# dev dalındaki site kodu + main'deki güncel veri → https://dev.mihrinba.workers.dev (Cloudflare Worker "dev", Access arkasında; 9 Kas'tan beri GitHub Pages'e yayın yok)
 # Canlıya alma: dev → main birleştirilir (tek komut) (Claude'a "proda aktar"); main'e gelen push hat.yml ile canlı siteyi yayınlar.
 on:
   push:
@@ -24,20 +24,6 @@ jobs:
       - name: Site (dev)
         env: { SITE_ENV: dev }
         run: python site/build.py
-      - name: Yayınla → ssolak/mihrinba-dev
-        env:
-          SITE_TOKEN: ${{ secrets.DEV_TOKEN || secrets.SITE_TOKEN }}   # DEV_TOKEN: ssolak/mihrinba-dev'e yazabilen token
-        run: |
-          if [ -z "$SITE_TOKEN" ]; then echo "SITE_TOKEN yok, yayın atlandı"; exit 0; fi
-          git clone -q "https://x-access-token:${SITE_TOKEN}@github.com/ssolak/mihrinba-dev.git" pub
-          rsync -a --delete --exclude .git --exclude README.md site/out/ pub/
-          touch pub/.nojekyll
-          cd pub
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "dev: $(date -u +%F' '%H:%M) UTC"
-          git pull --rebase -q origin main && git push -q
       - name: Dev'i Cloudflare'e yayınla (F78; Worker "dev" → dev.mihrinba.workers.dev, Access arkasında)
         continue-on-error: true   # Cloudflare hatası GitHub'daki dev yayınını bozmasın
         timeout-minutes: 3
