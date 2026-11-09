@@ -10,7 +10,57 @@
    "evidence": [
     "review:Matas Buzelis:2026-11-06:v10r9"
    ],
-   "status": "applied-untested"
+   "status": "applied-untested",
+   "note": "9 Kas: sonuç ölçüsü henüz yok (0 ölçülen); 14 gün dolunca (~20 Kas) sınanacak"
+  },
+  {
+   "id": "o-2026-11-09-r10",
+   "at": "2026-11-09T12:40:00Z",
+   "axis": "mantık",
+   "severity": "orta",
+   "text": "v11 görüşlerinin 339'unda 38 v10_returning_mate (16'sı ROS 150+, 13'ü Top 150): rolü en hassas oyuncularda dönen takım arkadaşı anılmıyor. Kural 10 bu kademelerde zorunlu, check_takes HATA.",
+   "action": "v12 A (kural 10 sıkılaştırma)",
+   "evidence": [
+    "review:Sion James:2026-11-08:v11",
+    "review:Tyler Herro:2026-11-08:v11",
+    "review:Keon Ellis:2026-11-08:v11"
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "o-2026-11-09-oneoff",
+   "at": "2026-11-09T12:40:00Z",
+   "axis": "mantık",
+   "severity": "orta",
+   "text": "Maç notu dakika düşüşünü tek seferlik sebebe (blowout) bağlıyor, 4–5 maçlık trendi görmüyor (Ware 24/17/16/13/9, K205).",
+   "action": "v12 B + check_takes q_oneoff_trend",
+   "evidence": [
+    "game:Kel'el Ware:2026-11-08"
+   ],
+   "status": "applied"
+  },
+  {
+   "id": "o-2026-11-09-wwmates",
+   "at": "2026-11-09T12:40:00Z",
+   "axis": "mantık",
+   "severity": "düşük",
+   "text": "Laboratuvar denetçisi: dönüşün dakika etkisi with_without'ta açıkça görünürken (Hayes ↔ Markkanen 23.1 / 33.0; Jenkins, Huerter ↔ Duren; Sheppard ↔ Capela) iki sürüm de kullanmıyor; kural 10 sadece aynı mevkiye bakıyor, ön saha / farklı mevki dönüşü kaçıyor.",
+   "action": "sonraki tur: kural 10'u with_without farkı ≥ 6 dk olan her dönen oyuncuya genişlet (mevkiden bağımsız) + check_takes",
+   "evidence": [
+    "lab:W46:Jaxson Hayes",
+    "lab:W46:Daniss Jenkins"
+   ],
+   "status": "open"
+  },
+  {
+   "id": "o-2026-11-09-outcome",
+   "at": "2026-11-09T12:40:00Z",
+   "axis": "mantık",
+   "severity": "info",
+   "text": "Sonuç ölçüsü henüz yok: 2138 çağrının hiçbiri dönemi içinde 4 maça ulaşmadı; no-AI referansıyla ilk karşılaştırma ~16 Kas turunda.",
+   "action": "bekle; W45 anlık görüntüsü ~17 Kas'ta olgun",
+   "evidence": [],
+   "status": "open"
   }
  ]
 }

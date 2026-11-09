@@ -1,12 +1,31 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 11** (8 Kas 2026: görüş kartı P8 — yeni kademeler, görüş aralık + senaryo olarak, kısa dönem en az bir hafta, etiketler koddan; aşağıda "v11". Önceki v10 5 Kas 20:30 UTC). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 12** (9 Kas 2026, haftalık iyileştirme turu, laboratuvar kapısından geçti; önceki v11 8 Kas, `docs/kurallar/v11.md`). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
 Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: **en çok 600 karakter** (OD13, Serhat 8 Kas: cümle sayısı yerine karakter; 2280 yorumda p99 489, sınır 500 + 100 pay; check_takes `sentences` HATA). Maç notunda "en çok 2 cümle" (kural 5) ayrıca geçerli.
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
+
+## v12 (9 Kas, haftalık iyileştirme turu) — v11 / v11.1'in üstünde, çakışırsa v12 kazanır
+İki [mantık] değişikliği; ifade kuralı yok. Kanıt: v11 görüşlerinin 339'unda 38 `v10_returning_mate` uyarısı (16'sı ROS 150+, 13'ü
+Top 150: rolü en hassas oyuncular), sabah raporu hata kaydı K205 (Ware).
+
+**A. [mantık] Dönen takım arkadaşı: rolü hassas oyuncuda zorunlu (kural 10'un sıkılaşması).** ROS'u `Top 100`, `Top 150` ya da `150+`
+olan oyuncuda `ctx.team_ctx.returns_14d`'deki aynı mevkiden 18+ dakikalık takım arkadaşı yorumda **adıyla ve tarihiyle** geçer
+("Trent returns ~Nov 10"). Ardından iki yoldan biri: (1) dönüş rolü değiştiriyorsa Şimdi'nin dönemi o tarihe kurulur (`now_range`,
+`window_end`) ve ROS dönüşten sonraki rolü tartar; (2) değiştirmiyorsa tek cümlecik neden ("Trent returns ~Nov 10 but plays off the ball;
+the starting job stays"). Top 60 ve üstünde kural 10 eskisi gibi (UYARI). check_takes: v12'de bu kademelerde `v10_returning_mate` HATA.
+
+**B. [mantık] Maç notu: tek seferlik sebep yazmadan önce son maçlar.** Düşük dakikalı bir geceyi "blowout cut", "garbage time",
+"not a benching", "back near his usual N" diye tek seferlik sebebe bağlamadan önce `ctx.minutes`'a (son 6 maç) bak. Son 4 maç (bu gece
+dahil) sürekli düşüyorsa sebep gecenin kendisi değil trenddir: trendi adıyla ve dizisiyle söyle ("his minutes have fallen four games
+running: 17, 16, 13, 9"), kimin aldığını söyle (aynı kutuda kim arttı), "usual N"e döneceğini söyleme; görüşü trende göre tart.
+Kötü (Ware 8 Kas, dakika 24 / 17 / 16 / 13 / 9): ~~"Nine minutes in a 20-point loss is a blowout cut, not a benching. Expect him back near
+his usual 18 minutes behind Turner."~~ İyi: "A Top 150 player for now, at risk: his minutes have fallen four games running (17, 16, 13, 9)
+while Turner starts and Sims takes the backup minutes; the blowout only cut the last few. Under 15 minutes he is a 150+ player."
+check_takes: `q_oneoff_trend` (v12 HATA, v11 UYARI).
 
 ## v11 — görüş kartı (8 Kas, Serhat; P8 tasarımı: Project `claude/08_GORUS_KARTI_TASARIM.md`) — v10'un üstünde, çakışırsa v11 kazanır
 Sitede görüş artık bir grafik: x = zaman (son 3 hafta | bugün | Nisan), y = kademe; gri çizgi oyuncunun oynadığı sıra, **mor kutu
@@ -615,6 +634,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v12 (9 Kas haftalık iyileştirme turu; kapı geçti W46: mantık denetçisi 4.27 / kontrol 3.83, mantık uyarısı 0.13 / 0.40 yorum başı): [mantık] A: kural 10, ROS Top 100 / Top 150 / 150+ oyuncuda dönen takım arkadaşı adıyla + tarihiyle zorunlu (`v10_returning_mate` HATA); [mantık] B: maç notunda tek seferlik sebepten (blowout, "usual N") önce son 4 maçın dakika trendi (`q_oneoff_trend`, K205).
 - v11 (8 Kas, Serhat; görüş kartı P8): kademeler Top 10 / 20 / 35 / 60 / 100 / 150 / 150+; görüş = `ros_range` (+ `ros`), tarihli dönemde `now_range` (en az 7 gün), `scenarios` (en çok 2, hedef bandın dışında, koşul maç başı değeri değiştirir); `upside*` / `changes` yok; `label` koddan; OD16 (önce tam sezon), OD17 (olağandışı dakikanın sebebi ve sonrası), K185 (açık zamir, "--" yok), OD13 (600 karakter). check_takes: v11_* kontrolleri. Herkes v11 ile yeniden yazıldı (8 Kas sabahı, gece maçları dahil). 8 Kas öğleden sonra eklendi (sürüm 11 kaldı): 8. etiket kuralları (OD21, OD22'nin kural kısmı: son 14 gün, 8 maç, SELL HIGH yalnız Top 60), 9. aralık genişliği oyuncuya göre (OD23, check_takes `v11_range_same` toplu). 8 Kas akşamı (sürüm 11 kaldı): 10. senaryo mekanizma ve ihtimal (OD26 / OD28; `v11_scen_mate`, `v11_why_mate`, `q_last_reason`, `v11_scen_unlikely`, `v11_scen_small`), STASH = tavanı Top 60 ve üstü (OD27), `label_target` (OD29), `ros_range` sitede çizilmez (OD25). 8 Kas gece (sürüm 11 kaldı, yeniden yazım yok; hedefli düzeltme ayrı): v11.1 Q10–Q14 (OD26 / OD28 yazım tarafı, OD30 eşik + beklenen, OD31 açık kıyas, OD34 önce hüküm + 2–3 neden, F74 senaryo `if` ≤ 24 karakter / 3–4 kelime; eski sınır 40). check_takes: `v11_scen_mech`, `q_scen_expect`, `q_compare`, `q_verdict_first`, `q_games_twice`, `q_reasons`; `v11_scen_unlikely` yorum metninde de; `v11_scen_len` 24.
 - v10 eki 4 (6 Kas 20:26, Serhat): kural 13, kısa vade / ROS ayrımı sadece tarihli olayla; sadece şans farkıysa tek kademe. check_takes `v10_split_no_date`.
 - v10 eki 3 (6 Kas akşamı, Serhat: podcast karşılaştırması; sürüm değişmedi, önce 10 oyuncuda denendi): kural 10 (yakında dönen takım arkadaşı), 11 (dönüş hedefi son seviye), 12 (takım bağlamı); ctx'e takım dosyası (`team_ctx`, `team_notes`), ay ay seyir ve son 3 ay (`months`, `late`), 3PA / şut bölgeleri / faul, yaş, kurgu değeri (`punt`), piyasa (`market`); sıra kaynağı tek (box). check_takes: `v10_returning_mate`, `v10_late_trend`.
@@ -634,6 +654,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
 - v1 (3 Kas sabah): etiket + kademe + dönem, asgari içerik, Dersler.
 
 ## Dersler (haftalık öz değerlendirmeden; en yeni üstte)
+- **9 Kas (haftalık tur):** *Gecenin sebebi trendi örtmesin* (Ware: 5 maçtır düşen dakikası "blowout" diye geçiştirildi; K205) ve *dönen takım arkadaşı fringe oyuncunun görüşünün yarısıdır* (v11 görüşlerinin %11'inde ad yok, çoğu Top 150 / 150+).
 - **3 Kas 20:00 UTC (Serhat'ın v6 puanları, Take Tracker; v7 kuralları):**
   - *Bilgi doğru, yazı karışık* (Austin Reaves, 3/5: "bilgiler güzel ama çok karışık yazmış"): ilk cümle 52 kelime ve 11 sayıydı (isabet, kariyer, şimdiki sıra, düzeltilmiş sıra, dakika, kullanım, TO, hepsi bir arada); ikinci cümle "Top 75 … geçen sezon #27" diye kendiyle çelişti. Kural: bir cümle bir fikir, ≤ 50 kelime ve < 8 sayı (check_takes UYARI); kademe ile anılan geçen sezon sırası farklı kademedeyse farkı söyleyen ayrı cümle.
   - *Elenen bağlantıyı anma* (Saddiq Bey, 2/5: "Yves Missi ile ilgili değilse niye bahsediyoruz?"): v5 dersini uygularken yorum Missi'yi eledi ama adını yine yazdı. Sadece asıl sebep (Murray / Poole, dönüş ~Nov 4) yazılır. "too few to separate" gibi iç muhakeme okura gitmez (check_takes UYARI).
