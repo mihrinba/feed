@@ -67,3 +67,18 @@ def test_preview_standin_takes_the_dropped_slot():
         got = [s["pos"] for s in slots if s.get("starter") and s.get("pos") != "IL"]
         it = iter(want)
         assert all(p in it for p in got), (t, got, want)   # same slot order as the last lineup (a subsequence: a slot nobody could fill drops out)
+
+
+@pytest.mark.parametrize("env", ["dev", "prod"])   # prod last: site/out stays the normal build
+def test_manifest_root_scope_and_fixed_id(env, tmp_path):
+    """K260 (Serhat 10 Kas): the installed dev app opened /mihrinba-dev/ (GitHub Pages leftover) → 404 on Cloudflare.
+    Both sites live at the root: start_url and scope "/", each with its own fixed id."""
+    e = dict(os.environ, LEAGUE_SOURCE="mock")
+    if env == "dev":
+        e["SITE_ENV"] = "dev"
+    else:
+        e.pop("SITE_ENV", None)
+    subprocess.run([sys.executable, "site/build.py"], cwd=ROOT, env=e, check=True, capture_output=True)
+    m = json.load(open(os.path.join(ROOT, "site", "out", "manifest.webmanifest")))
+    assert m["start_url"] == "/" and m["scope"] == "/"
+    assert m["id"] == ("/?app=mihrinba-dev" if env == "dev" else "/?app=mihrinba")
