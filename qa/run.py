@@ -520,6 +520,8 @@ async () => { const t = [...document.querySelectorAll('#out [data-pc], #out [dat
   if (row.classList.contains('pressed')) return 'bırakınca gri kalmadı mı: .pressed duruyor';
   ev('pointerdown'); await w(30); ev('pointermove', 0, 30); await w(150); const mv = row.classList.contains('pressed'); ev('pointerup'); await w(150);
   if (mv) return 'kaydırırken satır gri oldu'; if (document.querySelector('.tapf')) return 'turuncu parlama (.tapf) var'; return ''; }
+"""
+
 # t3 · R145 (F95): phones / iPad portrait, Games → All — scrolled into a game, its score header stays at the top of the screen (sticky);
 # R143 (K269): a game in a player's card game log → NBA › Games, that game open at the top of the screen, his row in view and lit for a moment
 T3POST = r"""
