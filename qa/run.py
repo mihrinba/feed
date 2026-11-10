@@ -92,9 +92,11 @@ PROBE = r"""
   document.querySelectorAll('.pc1 .n1k>div').forEach(b => { if (!vis(b)) return; [...b.querySelectorAll('small, b')].forEach(e => { const g = document.createRange(); g.selectNodeContents(e); if (e.scrollWidth > e.clientWidth + 1 || g.getBoundingClientRect().right > b.getBoundingClientRect().right - 6) add('R37', `kart kutusu "${e.textContent.trim().slice(0, 24)}" taşıyor`); }); });
   // R5 ekrana sığması gereken listeler
   const navTop = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : H; })();
-  const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb', lg_bud: '#out .card.bud table'};
+  const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb, #out #mus .ptb', lg_bud: '#out .card.bud table'};
   if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
-    if (view === 'mu_team') { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
+    const ms = document.querySelector('#out #mus .box');   // F93 (phones): the players are in the bottom sheet — its table up to Total fits the sheet without scrolling
+    if (view === 'mu_team' && ms) { const b = ms.getBoundingClientRect(); if (r.bottom > b.bottom + 1) add('R5', `pencerede Total görünmüyor (${Math.round(r.bottom)} > ${Math.round(b.bottom)})`); }
+    else if (view === 'mu_team') { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
       if (r.bottom - top > navTop - 70) add('R5', `Players → Total ${Math.round(r.bottom - top)}px > ekran ${Math.round(navTop - 70)}px`); }
     else if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
   // R17 iPad dikey: Standings / Team stats ekranı doldurur (tablonun altı ile alt menü arasında en çok 90 px boşluk)
@@ -437,6 +439,30 @@ PROBE = r"""
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const wk = sc.querySelector('.rd-wk');
     if (wk) { let n = 0; for (let e = wk.nextElementSibling; e; e = e.nextElementSibling) if (e.matches('.rd-c[data-tpday]')) n++; if (n < 7) add('R120', `ayraçtan sonra ${n} gün (gelecek hafta 7 gün olmalı)`); }
     if (W >= 1080 && sc.scrollWidth <= sc.clientWidth + 1) { const l = [...sc.children].at(-1), g = sc.getBoundingClientRect().right - l.getBoundingClientRect().right; if (g > 8) add('R120', `gün çiplerinin sağında ${Math.round(g)} px boşluk`); } });
+  // R134 (F92, Serhat 10 Kas): Roster gün şeridi açılışta Today seçili ve şeritte tam görünür; şerit bu haftanın Pazartesi'sinden başlar; "Week N" ayracı çip değil (zemin yok, yazı "Week N")
+  if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const td = sc.querySelector('.rd-c.td');
+    if (!td || td.getAttribute('aria-pressed') !== 'true') add('R134', 'açılışta Today seçili değil');
+    else { const a = td.getBoundingClientRect(), b = sc.getBoundingClientRect(); if (a.left < b.left - 1 || a.right > b.right + 1) add('R134', `Today şeritte görünmüyor (${Math.round(a.left)}–${Math.round(a.right)} / ${Math.round(b.left)}–${Math.round(b.right)})`); }
+    const d0 = (sc.querySelector('.rd-c[data-tpday]') || {dataset: {}}).dataset.tpday; if (d0 && sc.querySelector('.rd-wk') && new Date(d0 + 'T12:00:00Z').getUTCDay() !== 1) add('R134', `şerit Pazartesi'den başlamıyor (${d0})`);
+    sc.querySelectorAll('.rd-wk').forEach(k => { const bg = getComputedStyle(k).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) add('R134', 'Week ayracı çip gibi (zemin var)'); if (!/^week \d+$/i.test(k.textContent.trim())) add('R134', `Week ayracı yazısı "${k.textContent.trim()}"`); }); });
+  // R135 (F93, Serhat 10 Kas): telefonda (<700) Matchups sayfasında oyuncu tablosu / takım sekmesi yok; üstteki iki takım alanı alttan açılan pencereyi açar; pencerede ✕, "Team page ›", tablo
+  if (['mu', 'mu_team', 'mu_today'].includes(view)) { const ms = document.querySelector('#out #mus');
+    if (W < 700) { const op = document.querySelector('#out .mi.open'); if (op) { if (op.querySelector('.ptb, .mtabs')) add('R135', 'telefonda sayfada oyuncu tablosu / sekme var'); if (op.querySelectorAll('[data-mus]').length !== 2) add('R135', 'iki takım alanı pencere açmıyor'); }
+      if (view !== 'mu') { if (!vis(ms)) add('R135', 'takım penceresi açılmadı'); else { if (!ms.querySelector('[data-musx]') || !ms.querySelector('.musp[data-tm]')) add('R135', 'pencerede ✕ / Team page yok'); if (!ms.querySelector('.ptb')) add('R135', 'pencerede tablo yok');
+        const b = ms.querySelector('.box').getBoundingClientRect(); if (b.bottom > H + 1 || b.top < 0) add('R135', 'pencere ekrandan taşıyor'); } } }
+    else if (ms || document.querySelector('#out [data-mus]')) add('R135', 'geniş ekranda alttan pencere var'); }
+  // R136 (K265): maç sayısında alt çizgi yok (noktalı dahil); telefonda dışarıda sayılan oyuncu varsa sayının yanında "N out" görünür
+  document.querySelectorAll('#out .mu-gp, #out .mu-gp .mu-n').forEach(e => { if (!vis(e)) return; if (/underline/.test(getComputedStyle(e).textDecorationLine)) add('R136', `maç sayısı "${e.textContent.trim().slice(0, 12)}" altı çizili`); });
+  if (W < 700) document.querySelectorAll('#out .mu-gp.gpx').forEach(e => { if (vis(e) && !vis(e.querySelector('.mu-ox'))) add('R136', `"${e.textContent.trim()}" yanında "N out" yok`); });
+  // R137 (K264): skor altındaki maç farkı rozeti "UC +1 game left" biçiminde (kalan maç farkı açıkça)
+  document.querySelectorAll('#out .mu-edge').forEach(e => { if (vis(e) && !/^(\S+ \+\d+ games? left|even games left)$/.test(e.textContent.trim())) add('R137', `rozet "${e.textContent.trim()}"`); });
+  // R138 (K266): Haram "Avg vs the league": sol "2 GP · 30 left", sağ "All 13 teams"; alt çizgi yok
+  if (view === 'haram') { const l = document.querySelector('#out .hero .hme small'), r = document.querySelector('#out .hero .mt.r.hv1 b');
+    if (vis(l) && !/^\d+ GP( · \d+ left)?$/.test(l.textContent.trim())) add('R138', `sol alt yazı "${l.textContent.trim()}"`);
+    if (vis(l) && [l, ...l.querySelectorAll('*')].some(x => /underline/.test(getComputedStyle(x).textDecorationLine))) add('R138', 'sol alt yazı altı çizili');
+    if (vis(r) && !/^All \d+ teams$/.test(r.textContent.trim())) add('R138', `sağ başlık "${r.textContent.trim()}"`); }
+  // R139 (K263): kadro satırının alt satırında "missed Mon" / "miss Mon" varsa satır kesilmez (sığmazsa kısalır; Today'de sığmazsa düşer)
+  if (view === 'team' || view === 'tpage') document.querySelectorAll('.tpml').forEach(x => { if (!vis(x)) return; const sm = x.closest('small'); if (sm.scrollWidth > sm.clientWidth + 1) add('R139', `"${sm.textContent.trim()}" kesik`); });
   // R121 (Serhat 6 Kas, K180): Players'ta Claude etiketi çipi seçiliyken (Out hariç) "Not played yet" listesindeki her oyuncu o etiketlerden birini taşır
   if (view.startsWith('pl')) { const tg = String(localStorage.getItem('ptags') || '').split(',').filter(Boolean), LB = ['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'WATCH', 'STASH', 'SELL HIGH', 'BUY LOW'], sl = tg.filter(x => LB.includes(x));
     if (sl.length && !tg.includes('Out')) { let DT = null; try { DT = JSON.parse(document.getElementById('data').textContent).tags || {}; } catch (x) {}
@@ -524,7 +550,8 @@ LIVEFLASH = r"""
   const s = L.snap(), prev = new Map(); s.forEach((v, k) => prev.set(k, /^\d+\s*[–-]\s*\d+$/.test(v) ? '0–0' : '-1')); L.flash(prev);
   const on = [...document.querySelectorAll('#out .lvup, #out .lvdn, #out .lvnu')].filter(e => e.getBoundingClientRect().width > 0);
   const pc = on.some(e => e.closest('tr[data-pc]')), tot = on.some(e => e.closest('tr.tot, tfoot')), ls = on.some(e => e.matches('.mwi .sc, .ms[data-mm]'));
-  return [pc ? '' : 'oyuncu hücresi', tot ? '' : 'toplam satırı', ls ? '' : 'maç listesi skoru'].filter(Boolean); }
+  const hasP = [...document.querySelectorAll('#out tr[data-pc]')].some(e => e.getBoundingClientRect().width > 0);   // F93: phone Matchups has no player table on the page (it is in the team's sheet)
+  return [pc || !hasP ? '' : 'oyuncu hücresi', tot || !hasP ? '' : 'toplam satırı', ls ? '' : 'maç listesi skoru'].filter(Boolean); }
 """
 
 
@@ -565,10 +592,12 @@ def open_view(p, url, view, phone):
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
     tap = (lambda s: p.tap(s)) if phone else (lambda s: p.click(s))
-    if view == "mu_team": tap('#out .mi.open [data-v="Z"]')
+    narrow = p.viewport_size["width"] < 700   # F93: phones open a team's players in a bottom sheet (tap the team at the top)
+    musZ = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('#out .mi.open [data-mus]')][1]; if (b) b.click(); }")
+    if view == "mu_team": musZ() if narrow else tap('#out .mi.open [data-v="Z"]')
     if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
-    if view == "mu_today": tap('#out .mi.open [data-v="Z"]'); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
+    if view == "mu_today": (musZ() if narrow else tap('#out .mi.open [data-v="Z"]')); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
     if view == "games_day": p.evaluate("() => { const b = document.querySelector('#out [data-gall]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F70: Games → All (every game of the day; replaced F64's Box scores)
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
