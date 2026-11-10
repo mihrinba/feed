@@ -2,9 +2,9 @@
 
 ## Kadrom (görüş + sinyal olguları)
 - Karl-Anthony Towns (NYK) · ROS Top 20–35 · CORE · ↑ Top 10 (if usage climbs to 27+) · görüş 2026-11-09 · son 2 maç: 30dk 23.0p 12.5r 1.5s 2.0 3PM FG %62 · dakikası arttı: son 3 maç 35dk (önceki maçlar 28) · gelecek hafta 4 maç
-- Lauri Markkanen (UTA) · ROS Top 35–100 · CORE · ↑ Top 20 (if usage returns to 25) · görüş 2026-11-09 · son 2 maç: 36dk 22.5p 9.0r 1.0b 6.5 3PM FG %40 · gün gün: Markkanen (wrist) is questionable for Tuesday's game against Miami. · gelecek hafta 4 maç
 - Jaxson Hayes (UTA) · ROS Top 100–150+ · STREAM · dönem Top 100 ~20.11'e kadar · görüş 2026-11-09 · son 3 maç: 26dk 9.3p 6.3r 1.0b FG %83 · dakikası arttı: son 3 maç 31dk (önceki maçlar 22) · gelecek hafta 4 maç
 - Austin Reaves (LAL) · ROS Top 35–100 · CORE · ↑ Top 20 (if usage reaches 28) · görüş 2026-11-09 · son 3 maç: 37dk 29.7p 3.7r 1.3s 2.0 3PM FG %45 · gün gün: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Reg · gelecek hafta 3 maç
+- Lauri Markkanen (UTA) · ROS Top 35–100 · CORE · ↑ Top 20 (if usage returns to 25) · görüş 2026-11-09 · son 2 maç: 36dk 22.5p 9.0r 1.0b 6.5 3PM FG %40 · Out: Markkanen is out for Tuesday's game versus the Heat with a right wrist sprain. · gelecek hafta 4 maç
 - Grayson Allen (CHA) · ROS Top 100–150+ · BUBBLE · ↑ Top 60 (if minutes reach 30+) · görüş 2026-11-09 · son 3 maç: 28dk 16.3p 2.7r 1.3s 3.7 3PM FG %47 · gelecek hafta 2 maç · dün gece ilk 5: 34dk 27.0p 4.0r 2.0s 6.0 3PM FG %57 (maç değeri +7.9)
 - Tyler Herro (MIL) · ROS Top 35–60 · CORE · BUY LOW · görüş 2026-11-09 · son 3 maç: 32dk 20.3p 3.7r 2.0 3PM FG %44 · gün gün: Herro (contusion) is listed as questionable for Tuesday's game against the Knicks. · gelecek hafta 3 maç
 - John Collins (DET) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if usage returns to 16) · görüş 2026-11-10 · son 3 maç: 29dk 16.0p 5.0r 1.0s 1.0b 1.0 3PM FG %66 · gelecek hafta 4 maç · dün gece ilk 5: 28dk 24.0p 10.0r 2.0s 1.0b 2.0 3PM FG %69 (maç değeri +11.6)
@@ -47,16 +47,16 @@
 - +1.2 Meleek Thomas (CLE) · son 4 maç: 24dk 12.0p 2.2r 1.2s 3.0 3PM FG %45 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) · gelecek hafta 3 maç · dün gece yedekten: 27dk 18.0p 3.0r 2.0s 2.0b 4.0 3PM FG %58 (maç değeri +9.2)
 - +1.2 Aaron Nesmith (IND) · son 3 maç: 30dk 14.0p 3.0r 1.3s 2.7 3PM FG %37 · dakikası arttı: son 3 maç 31dk (önceki maçlar 23) · Tyrese Haliburton yokken 28dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç · dün gece ilk 5: 34dk 18.0p 2.0r 1.0s 1.0b 4.0 3PM FG %36 (maç değeri -0.4)
 - +1.1 Charles Bassey (GSW) · son 3 maç: 14dk 9.3p 7.0r 1.7b FG %69 · dakikası arttı: son 3 maç 18dk (önceki maçlar 8) · gelecek hafta 4 maç
-- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
-- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
+- +0.6 Jaron Pierre Jr. (NOP) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Trey Alexander (UTA) · gelecek hafta 4 maç
 - +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
-- +0.6 Jaron Pierre Jr. (NOP) · gelecek hafta 4 maç
-- +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
+- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
+- +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
 - +0.4 Ryan Dunn (PHX) · son 4 maç: 22dk 6.0p 4.0r 1.0s 1.0b 1.0 3PM FG %45 · dakikası arttı: son 3 maç 22dk (önceki maçlar 12) · gelecek hafta 3 maç
 - +0.4 Luka Garza (BOS) · son 3 maç: 15dk 7.0p 5.7r 1.0b 1.7 3PM FG %44 · dakikası arttı: son 3 maç 19dk (önceki maçlar 8) · gelecek hafta 4 maç
 - +0.3 De'Andre Hunter (SAC) · son 2 maç: 34dk 14.0p 2.5r 1.5 3PM FG %38 · dakikası arttı: son 3 maç 35dk (önceki maçlar 27) · Ben Simmons yokken 31dk (normalde 27) ama o maçlarda Maxime Raynaud da yoktu ve yakında dönüyor · gelecek hafta 3 maç
@@ -64,9 +64,9 @@
 - -0.0 Alijah Martin (TOR) · son 3 maç: 20dk 11.7p 2.7r 1.0s 2.0 3PM FG %67 · dakikası arttı: son 3 maç 20dk (önceki maçlar 8) · hücumda daha fazla top alıyor · Kawhi Leonard yokken 14dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - -0.1 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 3 maç · sakatlıktan dönüyor (~11-11), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
 - -0.2 Isaiah Stewart (MEM) · son 6 maç: 20dk 12.8p 3.8r 0.8b 1.3 3PM FG %66 · gün gün: Stewart (knee) has been ruled out for Monday's game against Toronto. · gelecek hafta 4 maç
-- -0.2 Quadir Copeland (HOU) · gelecek hafta 3 maç
-- -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
-- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
+- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
+- -0.2 Nikola Topic (OKC) · gelecek hafta 3 maç
+- -0.2 Cormac Ryan (MIL) · gelecek hafta 3 maç
 
 ## 2026-11-09 gecesi boştakilerden öne çıkanlar
 - Meleek Thomas (CLE) yedek: 27dk 18.0p 3.0r 2.0s 2.0b 4.0 3PM FG %58
@@ -96,7 +96,6 @@
 - John Collins — 2 Burgers 🍔🍔 — sahibi: Underwood
 - Isaiah Collier — French Fries (H2H Schedule Plays) — sahibi: FA
 - Jonathan Kuminga — 1 Burger 🍔 — sahibi: SRTKLR
-- Ajay Mitchell — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
 - Jared McCain — French Fries (H2H Schedule Plays) — sahibi: Young Bloods
 - Ace Bailey — 1 Burger 🍔 — sahibi: skynet
 - Jrue Holiday — 2 Burgers 🍔🍔 — sahibi: Nevermind
@@ -111,3 +110,4 @@
 - Paul Reed — 1 Burger 🍔 — sahibi: Wonderkid
 - Jamal Shead — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
 - Ryan Kalkbrenner — 1 Burger 🍔 — sahibi: FA
+- Ajay Mitchell — Graduates — sahibi: TheHouseNegroCollective
