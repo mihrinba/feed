@@ -3,7 +3,7 @@
 Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kalır. Büyük resim: `docs/mimari.md`.
 
 ## Dev / prod
-- **prod** = `main` dalı → https://app.mihrinba.workers.dev (Cloudflare, giriş korumalı; hat.yml yayınlar; 9 Kas'a kadar mihrinba.github.io, repo arşivlendi). **dev** = `dev` dalı → https://dev.mihrinba.workers.dev (Cloudflare, giriş korumalı; 9 Kas'a kadar ssolak.github.io/mihrinba-dev)
+- **prod** = `main` dalı → https://mihrinba.homebrew.workers.dev (Cloudflare, giriş korumalı; hat.yml yayınlar; 9 Kas'a kadar mihrinba.github.io, repo arşivlendi). **dev** = `dev` dalı → https://mihrinba-dev.homebrew.workers.dev (Cloudflare, giriş korumalı; 9 Kas'a kadar ssolak.github.io/mihrinba-dev)
   (dev.yml; site kodu dev'den, veri main'den; üstte turuncu DEV etiketi).
 - Site / tasarım değişiklikleri **dev**'e: `git checkout dev && git pull -q && git merge -q main` (güncel veri ve hat düzeltmeleri),
   değiştir, test et, `git push -q origin dev`. **Dev kendiliğinden kurulmaz (KR-14, Serhat 10 Kas):** her iş bitince Serhat'a "dev'i kurayım mı?" diye sor; "kur" derse `gh workflow run dev.yml --ref dev -R mihrinba/feed`. Push ya da hat dev'i kurmaz.
