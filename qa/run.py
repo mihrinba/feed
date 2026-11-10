@@ -28,8 +28,24 @@ TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "
        "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
+R126JS = r"""
+() => { const bad = [], add = (id, m) => bad.push([id, m]), vis = e => e && e.getBoundingClientRect().height > 0 && getComputedStyle(e).display !== 'none';
+  const cs = [...document.querySelectorAll('#out > .hw > .card')].filter(vis); if (!cs.length) return bad;
+  document.querySelectorAll('#out .hrank2 .hgh, #out .hrank2 .hgr, #out .hw .hero .bar').forEach(e => { if (!vis(e)) return; const h = e.getBoundingClientRect().height;
+    let need = 0; [...e.children].forEach(c => { const r = c.getBoundingClientRect(); if (r.height) need = Math.max(need, r.height); });
+    if (h + 1 < Math.max(need, e.scrollHeight - 1)) add('R126', `"${e.textContent.trim().slice(0, 24)}" ${Math.round(h)} px < içerik ${Math.round(Math.max(need, e.scrollHeight))} px (sıkışmış)`); });
+  document.querySelectorAll('#out .hrank2 .hg').forEach(g => { const k = [...g.children].filter(vis); for (let i = 1; i < k.length; i++) { const a = k[i - 1].getBoundingClientRect(), b = k[i].getBoundingClientRect();
+    if (a.bottom > b.top + 1) { add('R126', `"${k[i - 1].textContent.trim().slice(0, 24)}" ↔ "${k[i].textContent.trim().slice(0, 18)}" üst üste`); break; } } });
+  cs.forEach(c => { const r = c.getBoundingClientRect(); if (c.scrollHeight > c.clientHeight + 2) add('R126', `${c.className} içeriği kesik (${c.scrollHeight} > ${c.clientHeight})`);
+    c.querySelectorAll('.bar, .hgr').forEach(x => { const q = x.getBoundingClientRect(); if (q.height && q.bottom > r.bottom + 1) add('R126', `${c.className}: "${x.textContent.trim().slice(0, 12)}" kartın dışında`); }); });
+  const bs = cs.map(c => c.getBoundingClientRect().bottom); if (Math.max(...bs) - Math.min(...bs) > 2) add('R126', `kartlar farklı yerde bitiyor (${bs.map(Math.round).join('/')}) (G4)`);
+  const gap = innerHeight - Math.max(...bs); if (document.documentElement.scrollHeight <= innerHeight + 2 && gap > 24) add('R126', `kartların altında ${Math.round(gap)} px boşluk`);
+  return bad; }
+"""
+
 PROBE = r"""
 (args) => {
+  const R126 = """ + R126JS.strip() + r""";
   const {phone, device} = args, view = args.view === 'lg_wk' ? 'lg_stats' : args.view,   // lg_wk = Team stats Week (GM, F47): same checks
         W = document.documentElement.clientWidth, H = innerHeight, bad = [];
   const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
@@ -133,9 +149,12 @@ PROBE = r"""
     const txt = [...bx.querySelectorAll('.wsel b, .wsel span, :scope > span')].filter(e => vis(e) && e.textContent.trim()).map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); });   // the text itself, not its (maybe full-width) box
     for (const r of txt) { if (r.right > b.right + 1 || r.left < b.left - 1) { add('R28', `${name(bx)} yazısı kutudan taşıyor`); return; }
       if (arrows.some(a => Math.min(a.right, r.right) - Math.max(a.left, r.left) > 1 && Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 1)) { add('R28', `${name(bx)} yazısı okla çakışıyor`); return; } } });
-  // R29 geniş ekranda League tabloları ekranın altına kadar iner (satırlar boşluk bırakmadan büyür)
+  // R29 geniş ekranda League tabloları ekranın altına kadar iner (satırlar boşluk bırakmadan büyür; K241: 70 → 40 px, menü katlıyken de)
   if (W >= 1080 && document.body.dataset.tab === 'lg') { const t = document.querySelector('#out > .card.stand, #out .lgt.heat:not(.pl2)'); if (t && vis(t)) { const b = (t.closest('.card') || t).getBoundingClientRect().bottom;
-    if (innerHeight - b > 70) add('R29', `League tablosu ${Math.round(innerHeight - b)} px boşluk bırakıyor`); } }
+    if (innerHeight - b > 40) add('R29', `League tablosu ${Math.round(innerHeight - b)} px boşluk bırakıyor`); } }
+  // R126 (K254 / K258) geniş Haram: hiçbir satır / başlık içeriğinden kısa çizilmez (sıkışıp alttakine binmez), kartlar içeriğini kesmez
+  //   (9 "teams beaten" çubuğu da), üç kart birlikte biter (G4) ve ekranın altına kadar iner (≤ 24 px). Kısa iPad yatayda (740) da ölçülür.
+  if (view === 'haram' && W >= 1080) bad.push(...R126());
   // R35 oyuncu kartının bandındaki etiketler (takım, sakatlık) tek satır: bir etiket iki satıra bölünmez (Castle: "ROOSTERS this week's opponent" + "DAY-TO-DAY" bozuldu)
   { document.querySelectorAll('.pcd .ptg > *, .pc1 .ptg > *').forEach(e => { if (!vis(e)) return; const h = e.getBoundingClientRect().height; const lh = parseFloat(getComputedStyle(e).fontSize) * 1.6 + 12;
       if (h > lh) add('R35', `kart etiketi iki satıra bölündü: "${e.textContent.trim().slice(0, 30)}" (${Math.round(h)}px)`); }); }
@@ -327,7 +346,14 @@ PROBE = r"""
     { const v1 = pw.querySelector('.v1f'); if (v1) {   // R117 (KR-13, Serhat 10 Kas): v1 card — no chart, the notes newest first, every note headline + "date | source" + text
       if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
-        if (!n.querySelector('.v1hd b') || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik'); }); } }
+        if (!n.querySelector('.v1hd b') || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik'); });
+      // R127 (K253, S93): the newest Claude note's headline says the rest-of-season tier (ros) like its text; a dated period with its end; out → "Out until ~…, then …"
+      const DD = JSON.parse(document.getElementById('data').textContent), cn = (document.querySelector('#sheet [data-cmp]') || {}).dataset, T = cn && (DD.tags || {})[cn.cmp], c1 = v1.querySelector('.v1c');
+      const VN = t => ({'Top 25': 'Top 20', 'Top 50': 'Top 60', 'Top 75': 'Top 100', 'Top 80': 'Top 100', 'Top 120': 'Top 100', 'Top 125': 'Top 150', 'Top 160': 'Top 150', '160+': '150+', 'Below 150': '150+'})[t] || t;
+      if (T && c1 && T.ros && (T.rv || 0) >= 11 && c1.dataset.at === T.at) { const h = c1.querySelector('.v1hd b').textContent;
+        if (!h.includes(VN(T.ros))) add('R127', `başlık "${h}" ros ${T.ros} demiyor`);
+        if (T.role === 'out' && !/· Out/.test(h)) add('R127', `sakat oyuncunun başlığı "${h}" Out ile başlamıyor`);
+        if (T.role !== 'out' && T.tier && VN(T.tier) !== VN(T.ros) && !h.includes(VN(T.tier))) add('R127', `başlık "${h}" şimdiki kademeyi (${T.tier}) söylemiyor`); } } }
     pw.querySelectorAll('.fmk').forEach(e => { if (/^=\s*\S/.test(e.textContent.trim())) add('R114', `belirsiz işaret "${e.textContent.trim()}"`); });
     const D9 = JSON.parse(document.getElementById('data').textContent), qs = pw.querySelector('.f84qs');
     if (qs && qs.children.length !== (D9.lwk || []).length) add('R115', `${qs.children.length} kare, ${(D9.lwk || []).length} hafta`);
@@ -504,6 +530,10 @@ def shoot(url, tag, devices, views, themes):
                     try:
                         open_view(p, url, v, phone)
                         m = p.evaluate(PROBE, {"view": v, "phone": phone, "device": dev})
+                        if v == "haram" and W >= 1080 and H > 740:   # R126: Serhat's iPad (Safari bars) is shorter than 820 — K254 only showed there
+                            p.set_viewport_size({"width": W, "height": 740}); p.wait_for_timeout(700)
+                            m["bad"] += [[r, "740 px yükseklikte: " + s] for r, s in p.evaluate(R126JS)]
+                            p.set_viewport_size({"width": W, "height": H}); p.wait_for_timeout(700)
                     except Exception as e:
                         m = {"bad": [["R0", f"ekran açılamadı: {str(e).splitlines()[0]}"]], "segH": [], "nav": None, "cards": []}
                     if phone and v in ("games", "mu", "haram"):   # R39 şeridi parmakla kaydırmak seçimi değiştirmez, hata vermez (Serhat 2 Kas: kaydırınca gün değişti, sonra sayfa çöktü)

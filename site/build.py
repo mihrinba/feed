@@ -167,6 +167,34 @@ def dnp_reasons(names):
         if r["name"] in names and not r.get("played") and r.get("dnp") and r["dnp"] != "DNP":
             t = r["dnp"].strip().replace("/", " / ")
             out.setdefault(r["name"], {})[r["date"]] = t[:1].upper() + t[1:].lower()
+    # K259 (Serhat 10 Kas, Reaves): an inactive player has no box row at all — his team played, he did not. The reason comes from
+    # the injury news of that game ("Reaves (illness) has been ruled out for Monday's game", RotoWire / ESPN report) dated around the game.
+    import datetime as _dt, re as _re
+    box = _box(); tdays, pdays, pteam = {}, {}, {}
+    for r in sorted(box, key=lambda r: r["date"]):
+        tdays.setdefault(r["team"], set()).add(r["date"])
+        if r["name"] in names:
+            pdays.setdefault(r["name"], set()).add(r["date"]); pteam.setdefault(r["name"], []).append((r["date"], r["team"]))
+    notes = {}
+    nw = load_json(os.path.join(RAW, "news.json"), {}).get("players") or {}
+    for n, xs in nw.items():
+        for x in xs or []:
+            if x.get("t") and x.get("at"): notes.setdefault(n, []).append((x["at"][:16], x["t"]))
+    for i in load_json(os.path.join(RAW, "espn_injuries.json"), []):
+        if i.get("name") and i.get("short") and i.get("date"): notes.setdefault(i["name"], []).append((i["date"] + "T00:00", i["short"]))
+    OUTW = _re.compile(r"\b(ruled out|(?:is|was|will be) out|won't play|will not play|not play|sidelined|inactive|out for)\b", _re.I)
+    for n, ns in notes.items():
+        if n not in pteam:
+            continue
+        for d, tm in [(d, t) for (d0, t) in pteam[n][-1:] for d in sorted(tdays.get(t, ())) if d > pteam[n][0][0] and d not in pdays[n]]:
+            lo = (_dt.date.fromisoformat(d) - _dt.timedelta(days=1)).isoformat() + "T12:00"
+            hi = (_dt.date.fromisoformat(d) + _dt.timedelta(days=1)).isoformat() + "T12:00"
+            day = _dt.date.fromisoformat(d).strftime("%A")
+            for at, t in sorted(ns, reverse=True):
+                m = _re.search(r"\(([^)]{2,40})\)", t)
+                wd = _re.findall(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", t)
+                if lo <= at <= hi and m and OUTW.search(t) and (not wd or day in wd):
+                    out.setdefault(n, {}).setdefault(d, m.group(1).strip().capitalize()); break
     return out
 
 
@@ -783,7 +811,9 @@ def advice():
         for x in xs:   # K162 (Serhat 5 Kas, comments option 1): the view (Now tier) when the take was written and the one before it
             v = TV.get(x.get("id"))
             if v:
-                x["vt"], x["pv"] = v
+                x["vt"], x["pv"] = v[:2]
+                if len(v) > 2 and v[2]:   # K253 (S93): the rest-of-season tier, the dated period's end / return, the role — the headline says what the text says
+                    x["vw"] = v[2]
         if xs:
             out[n] = xs
     return out
@@ -804,12 +834,17 @@ def take_views():
     out = {}
     for xs in by.values():
         xs.sort(key=lambda x: x.get("at") or "")
-        prev = None
+        prev = pm = None
         for x in xs:
-            t = tv(x.get("view"))
+            v = x.get("view") or {}
+            t = tv(v)
             if t:
-                out[x["id"]] = [t, prev]
-                prev = t
+                m = v.get("ros") or t   # the headline tier: rest of season (what the text says), else the view tier
+                w = {k: v[k] for k in ("ros", "tier", "role") if v.get(k)}
+                if v.get("window_end"): w["we"] = v["window_end"][:10]
+                if w.get("ros") and pm: w["pm"] = pm
+                out[x["id"]] = [t, prev, w if w.get("ros") else None]
+                prev, pm = t, m
     return out
 
 
