@@ -17,7 +17,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **mid** Fade calls are too cautious: 4 of 8 played above the tier. → Check whether Fade tiers lean on old seasons too much.
 - **mid** Lint 'q_opener' fired 91 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'dash' fired 56 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_compare' fired 55 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_compare' fired 54 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
