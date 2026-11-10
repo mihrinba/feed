@@ -89,7 +89,7 @@ jobs:
           git add data reports
           git diff --cached --quiet || git commit -m "hat: $(date -u +%F' '%H:%M) UTC"
           git pull --rebase -q origin main && git push
-      - name: Siteyi Cloudflare'e yayınla (F78; Worker "app" → app.mihrinba.workers.dev, Access arkasında, sadece lig üyeleri; 9 Kas'tan beri tek canlı site)
+      - name: Siteyi Cloudflare'e yayınla (F78; Worker "mihrinba" → mihrinba.homebrew.workers.dev, Access arkasında, sadece lig üyeleri; 9 Kas'tan beri tek canlı site)
         continue-on-error: true   # Cloudflare hatası veriyi bozmasın; dev kurulumu yine başlasın
         timeout-minutes: 3
         env:
@@ -98,7 +98,7 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secret'ları yok, atlandı"; exit 0; fi
           if [ -f .prod-paused ]; then echo "Canlı yayın duraklatıldı (.prod-paused)"; exit 0; fi
-          npx -y wrangler@4.20.0 deploy --name app --assets site/out --compatibility-date 2026-11-01
+          npx -y wrangler@4.20.0 deploy --name mihrinba --assets site/out --compatibility-date 2026-11-01
       - name: Dev sitesini güncel veriyle yeniden kur (zamanlanmış / elle çalışmalarda ve advice.json'u değiştiren push'larda; Serhat 7 Kas)
         if: github.event_name != 'push' || contains(toJSON(github.event.commits), 'advice.json')
         continue-on-error: true

@@ -1,5 +1,5 @@
 name: Test sitesi (dev)
-# dev dalındaki site kodu + main'deki güncel veri → https://dev.mihrinba.workers.dev (Cloudflare Worker "dev", Access arkasında; 9 Kas'tan beri GitHub Pages'e yayın yok)
+# dev dalındaki site kodu + main'deki güncel veri → https://mihrinba-dev.homebrew.workers.dev (Cloudflare Worker "mihrinba-dev", Access arkasında; 9 Kas'tan beri GitHub Pages'e yayın yok)
 # Canlıya alma: dev → main birleştirilir (tek komut) (Claude'a "proda aktar"); main'e gelen push hat.yml ile canlı siteyi yayınlar.
 on:
   # KR-14 (Serhat 10 Kas): dev yalnız Serhat "kur" deyince kurulur (elle: gh workflow run dev.yml --ref dev). Push ya da hat dev'i kurmaz.
@@ -22,7 +22,7 @@ jobs:
       - name: Site (dev)
         env: { SITE_ENV: dev }
         run: python site/build.py
-      - name: Dev'i Cloudflare'e yayınla (F78; Worker "dev" → dev.mihrinba.workers.dev, Access arkasında)
+      - name: Dev'i Cloudflare'e yayınla (F78; Worker "mihrinba-dev" → mihrinba-dev.homebrew.workers.dev, Access arkasında)
         continue-on-error: true   # Cloudflare hatası GitHub'daki dev yayınını bozmasın
         timeout-minutes: 3
         env:
@@ -30,4 +30,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secret'ları yok, atlandı"; exit 0; fi
-          npx -y wrangler@4.20.0 deploy --name dev --assets site/out --compatibility-date 2026-11-01
+          npx -y wrangler@4.20.0 deploy --name mihrinba-dev --assets site/out --compatibility-date 2026-11-01
