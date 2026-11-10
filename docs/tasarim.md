@@ -90,6 +90,7 @@ görüntülerden bakar.
 | R120 | My team / takım sayfası Roster gün şeridi (S81): "Week N+1" ayracından sonra gelecek haftanın 7 günü var; geniş ekranda (≥1080) şerit kaymıyorsa son çip ile şeridin sağı arası ≤ 8 px (sağ yarı boş kalmaz). Ekran testi `team`, `tpage`. | Serhat 9 Kas (F83): PC'de çipler sola yığılıyordu, sağ yarı boş. |
 | R121 | Players'ta Claude etiketi çipi seçiliyken (Out hariç) "Not played yet" listesindeki her oyuncu seçili etiketlerden birini taşır (S80). Ekran testi `pl_flt`. | Serhat 6 Kas (K180): Top 160 seçiliyken alttaki sakatlar listesi olduğu gibi kalıyordu. |
 | R117 | v1 oyuncu kartında (S83) grafik yok (`.pnwrap` içinde svg yok); notlar en yeni üstte (`data-at` azalan); her notta başlık, "tarih \| kaynak" ve metin. Ekran testi `pl_card`, `pl_cv`, `pl_co`. | KR-13 |
+| R122 | Hiçbir ekranda ve pencerede (takım sayfası, oyuncu kartı dahil) "failed to draw" yazısı yok (R38'i bütün sayfaya genişletir; script metni sayılmaz). NBA › Standings de ekran testinde açılır (`nba_st`) ve tablosu çizilir. | K257 (Serhat 10 Kas, iPad yatay): Standings "Can't find variable: nbOpen" ile açılmıyordu; ekran testinde Standings ekranı yoktu. |
 
 ## Görsel (Claude görüntülere bakar)
 | Kimlik | Kural |

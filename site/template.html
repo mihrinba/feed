@@ -6742,7 +6742,8 @@ var glTkF = ['all', 'rel', 'none'].includes(st.get('tkf')) ? st.get('tkf') : 're
 let glFold = st.get('glf') === '1';
 const TKW = new Set(['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'STASH', 'BUY LOW']);   // F77: a free agent's label that is a move by itself (plain WATCH, ~70 players, needs a move or a good night: else every night lists dozens)
 const tkGood = l => !!l && (l.min || 0) >= 20 && (l.pts || 0) + 1.2 * (l.reb || 0) + 1.5 * (l.ast || 0) + 3 * ((l.stl || 0) + (l.blk || 0)) + 0.5 * (l.tpm || 0) - (l.tov || 0) >= 35;   // F77: "clearly good night" (fantasy-points line ≥ 35 in 20+ min)
-let nbV = (() => { try { const v = st.get('nbv') || 'g'; return v === 'd' ? 'g' : v; } catch (e) { return 'g'; } })()   // F70: Box scores (d) is gone → Games, nbOpen = '';
+let nbV = (() => { try { const v = st.get('nbv') || 'g'; return v === 'd' ? 'g' : v; } catch (e) { return 'g'; } })();   // F70: Box scores (d) is gone → Games
+let nbOpen = '';   // K257: was inside the comment above (Standings: "Can't find variable: nbOpen")
 // F36 (Serhat chose A, 2 Nov): phones / iPad — Games | Standings are the header card's own tabs; under Games the day strip, under Standings
 // East / West (jump to the table); the card never disappears, the page doesn't jump
 const nbHead = () => WIDE.matches ? (nbV === 's' ? '' : gStrip()) : `<div class="wbx nbhd"><div class="nbtabs">${[['g', 'Games'], ['s', 'Standings']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${nbV === v}">${t}</button>`).join('')}</div>${nbV === 's' ? `<div class="nbjump"><button data-nbj="nbE">East</button><button data-nbj="nbW">West</button></div>` : gStrip()}</div>`;

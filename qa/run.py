@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -210,6 +210,9 @@ PROBE = r"""
     if (T.right - right > 6) add('R14', `${name(t)}: son hücre ${Math.round(right)} < tablo ${Math.round(T.right)}`); });
   // R38 sayfa çizildi: "This page failed to draw" yok (render() hatası)
   { const o = document.querySelector('#out'); if (o && /failed to draw/i.test(o.textContent)) add('R38', 'sayfa çizilemedi: ' + o.textContent.trim().slice(0, 80)); }
+  // R122 (K257, Serhat 10 Kas: NBA › Standings "Can't find variable: nbOpen"): hiçbir yerde (sayfa, takım sayfası, oyuncu kartı) "failed to draw" yok; NBA › Standings de test edilir (nba_st)
+  { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1}); let t = ''; while (tw.nextNode()) t += tw.currentNode.textContent; if (/failed to draw/i.test(t)) add('R122', 'çizilemedi: ' + t.slice(t.search(/failed to draw/i), t.search(/failed to draw/i) + 80)); }
+  if (view === 'nba_st' && !document.querySelector('#out tr[data-nbt]')) add('R122', 'NBA › Standings tablosu yok');
   // R40 tablo başlıkları: bir başlık satırındaki görünen hücreler aynı üst / alt kenarda (Players başlığı iki kat oldu, Serhat 2 Kas)
   document.querySelectorAll('#out thead tr, #tpage thead tr').forEach(tr => { const cs = [...tr.children].filter(vis).map(c => c.getBoundingClientRect()); if (cs.length < 3) return;
     const G = {}; cs.forEach(r => { const k = Math.round(r.top / 3); (G[k] = G[k] || []).push(r); });   // phones may put the header on two lines (# Player / the stats): each line on its own
@@ -429,6 +432,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
+    if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")   # K257: NBA › Standings (it failed to draw and no screen opened it)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
