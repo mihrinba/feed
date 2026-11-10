@@ -324,11 +324,15 @@ PROBE = r"""
     if (pw.querySelector(':scope > .fvb')) add('R114', 'ayrı görüş kutusu var');
     const fl = pw.querySelector('.f84'), v = fl && fl.querySelector(':scope > .f84v');
     if (v) { let e = v.previousElementSibling; while (e) { if ((e.dataset.at || '') <= (v.dataset.at || '')) add('R114', `görüşün üstündeki girdi daha eski (${(e.dataset.at || '').slice(0, 16)})`); e = e.previousElementSibling; } }
+    { const v1 = pw.querySelector('.v1f'); if (v1) {   // R117 (KR-13, Serhat 10 Kas): v1 card — no chart, the notes newest first, every note headline + "date | source" + text
+      if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
+      const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
+        if (!n.querySelector('.v1hd b') || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik'); }); } }
     pw.querySelectorAll('.fmk').forEach(e => { if (/^=\s*\S/.test(e.textContent.trim())) add('R114', `belirsiz işaret "${e.textContent.trim()}"`); });
     const D9 = JSON.parse(document.getElementById('data').textContent), qs = pw.querySelector('.f84qs');
     if (qs && qs.children.length !== (D9.lwk || []).length) add('R115', `${qs.children.length} kare, ${(D9.lwk || []).length} hafta`);
     if (qs && qs.querySelector('.f84q.on')) { const sm = pw.querySelector('.f84sum'); if (!sm || sm.hidden || !/^Week \d/.test(sm.textContent.trim())) add('R115', 'kareye basınca hafta özeti açılmadı'); }
-    pw.querySelectorAll('.f84 *, .f84h2 *').forEach(e => { if (!vis(e) || e.closest('svg')) return; const cs = getComputedStyle(e); if ((cs.overflowX === 'hidden' || cs.whiteSpace === 'nowrap') && e.scrollWidth > e.clientWidth + 1 && e.children.length === 0) add('R116', `kesik yazı "${e.textContent.trim().slice(0, 30)}"`);
+    pw.querySelectorAll('.f84 *, .f84h2 *, .v1f *').forEach(e => { if (!vis(e) || e.closest('svg')) return; const cs = getComputedStyle(e); if ((cs.overflowX === 'hidden' || cs.whiteSpace === 'nowrap') && e.scrollWidth > e.clientWidth + 1 && e.children.length === 0) add('R116', `kesik yazı "${e.textContent.trim().slice(0, 30)}"`);
       const r = e.getBoundingClientRect(), pr = pw.getBoundingClientRect(); if (e.children.length === 0 && e.textContent.trim() && (r.right > pr.right + 1 || r.left < pr.left - 1)) add('R116', `"${e.textContent.trim().slice(0, 30)}" kartın dışına taşıyor`); }); } }
   // R85 (Serhat 8 Kas akşam, F65 / F66): Players üstü: "N players" listedeki satır sayısı; Filters rozetindeki sayı × çip sayısı (gizli / eski filtre yok — K205)
   { const pc = document.querySelector('#out #pcnt'), tb = document.querySelector('#out .plt'); if (pc && vis(pc) && tb) { const n = +(pc.querySelector('b') || {}).textContent, m = [...tb.querySelectorAll('tbody tr[data-q]')].filter(t => t.style.display !== 'none').length;

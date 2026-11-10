@@ -5710,6 +5710,18 @@ html body .f84p p{margin:2px 0 0;font:500 13px/1.4 Inter,sans-serif;color:var(--
 .rd-wk small{font:700 9px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap} .rd-wk b{font:800 13px/1 Inter,sans-serif;color:var(--ink)}
 @media (min-width:1080px){ .rd-sc>.rd-c{flex:1 0 64px} .rd-sc>.rd-c.rd-sea{flex:1 0 62px} }
 @media (hover:hover) and (pointer:fine){ .rd-sc{cursor:grab} .rd-sc.drag{cursor:grabbing;user-select:none;scroll-snap-type:none} .rd-sc.drag *{pointer-events:none} }
+
+/* KR-13 (Serhat 10 Kas): v1 player feed, Yahoo-style notes — headline, "date | source", full text; no chart */
+html body .v1f{display:flex;flex-direction:column;padding:0 18px}
+.v1n{padding:14px 0;border-top:1px solid var(--line)} .v1n:first-child{border-top:none;padding-top:4px}
+.v1hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px} .v1hd b{font-family:Oswald,Inter,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.01em}
+.v1hd b{color:var(--ink)} .v1cl{color:#7c5ce6} .v1n.i .v1hd b{color:var(--acc)}
+html[data-theme="dark"] body .v1cl,html.dark body .v1cl{color:#b79cff} @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body .v1cl{color:#b79cff}}
+.v1why{font-size:13px;color:var(--muted)} .v1lb{display:inline-flex;gap:4px;margin-left:auto}
+.v1m{font-size:13px;color:var(--muted);margin:2px 0 6px} .v1m a{color:inherit}
+.v1bx{font-size:13px;color:var(--muted);margin-bottom:4px}
+.v1n p{margin:0;font-size:15px;line-height:1.5}
+.v1more summary{cursor:pointer;color:var(--muted);font-size:14px;padding:10px 0;font-weight:600}
 </style>
 </head>
 <body>
@@ -5802,7 +5814,7 @@ const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'ss
 // "How to read this page" (Serhat 3 Nov: one round of docs — every tab and League section has its note)
 const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writes from our data after games, injuries and trades, plus a weekly review. On top, the facts it is based on, each with its source and time (e.g. RotoWire · Nov 3 ↗ opens the news). The line under them: when it was written, how long ago, what it followed (after BKN @ NYK) and the rules version; <b>NEW</b> = written under the current rules. "N games since the newest take" means he has played since. "No take yet": Claude writes for a small test set first. The same for every team, never advice for one team.</p>
   <p><b>Tag + tier</b>, e.g. <b>LOCK · Top 50</b>: the tier is the per-game rank expected for the tag's period (Top 25 / 50 / 75 / 100 / 125 / 150). <b>Lock</b> steady role, keeps his tier all season · <b>Rental</b> bigger role until someone returns · <b>Stream</b> worth it for one week's games · <b>Stash</b> out now, valuable when back · <b>Radar</b> role may be changing, little proof yet · <b>Fade</b> value going down. <b>upside 50</b> (↑50 in lists): a realistic higher ceiling. <b>BELOW 150</b> (150+ in lists): not expected in the top 150, so no tag (a grey Radar or Fade can still show).</p>
-  <p><b>Claude &amp; news</b> (player card): one flow, newest on top. The newest Claude entry (<b>Claude's view</b>) carries the chart; news that came after it sits above it, marked <b>newer than the view</b> until Claude has seen it. Older Claude entries are one line (<b>▸ Claude · Nov 5 · ▲ 150+ → Top 60 (reason)</b>; tap for the text); <b>unchanged</b> = the view did not move. A game note is the box line, one sentence and <b>=</b> (view unchanged). A newer headline on the same injury replaces the older one on its row (the old struck through). On Monday a finished week folds into one line: games played / team games · minutes · <b>played like #N</b> (his per-game rank that week) · the view at the week's end; tap to open.</p>
+  <p><b>Claude &amp; news</b> (player card): Claude's comments and the news in one list, newest first. Each note: a headline (<b>Claude · Top 60, unchanged</b>, <b>Claude · Down to 150+</b>, <b>Injury</b>, <b>News</b>), the date and where it came from, then the full text. The first six are open; <b>Older</b> shows the rest.</p>
   <p><b>The chart</b>: grey = how he played (last season's circle, then his season-to-date rank week by week, the dark dot = today's #N; while out a small grey dot on his last game). Purple = Claude's view: the line is the best guess at each date, the shade how far it can move; a dated change bends the line over the uncertain dates (<b>Duren back ~Nov 24, could slip</b>). Hatched column = out (no line), after it the line starts low and rises. A scenario widens the shade toward its tier, with one note at the end (<b>↑ Top 100 if usage returns to 16 · possible</b>; likely / possible / long shot). <b>WATCH ↑ Top 60</b> = the best tier a scenario reaches; the label is worked out from today's rank at every build.</p>
   <p><b>Season</b>: one square per league week — colour = how he played that week (darker green = better, grey = outside the top 150), ▲ / ▼ = Claude's view moved that week, ✕ = out all week; tap a square for that week's line. <b>View periods</b>: only the stretches between view changes (dates, tier, the reason; games and minutes counted by the site).</p>`;
 const HELP = {
@@ -7511,7 +7523,7 @@ function F84VIEW(name, T, src){ const at = src ? src.at : T.at || '';
 // ("newer than the view" until Claude has seen it); an older Claude entry folds to one line ("▸ Claude · Nov 5 · ▲ 150+ → Top 60 (Duren hurt)",
 // a tap opens its text); a game note that kept the view = the box line + one sentence + "="; the same injury story in a newer headline
 // replaces the older one on its row (the old struck through); a closed week (Monday) folds into one week line, a tap opens it.
-function feedBlock(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
+function feedBlockF84(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const all = ((D.advice || {})[name] || []).filter(x => x.src !== 'a' && x.text).filter((x, i, A) => x.kind !== 'review' || !A.some(y => y !== x && y.kind === 'review' && y.date === x.date && (y.at || '') > (x.at || '')));
   const src = T ? P8SRC(name, T) : null, vAt = T ? (T.at || '') : '';
   const seen = [vAt, ...all.map(x => x.at || '')].sort().pop() || '';
@@ -7546,6 +7558,29 @@ function feedBlock(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b.at
     return xs.length ? `<details class="f84e f84wk"><summary>${head}</summary><div class="f84wi">${xs.map(i => i.h).join('')}</div></details>` : `<div class="f84e f84wk">${head}</div>`; }).join('');
   if (!view && !items.length && !wrows) return '';
   return `<div class="pcl">Claude &amp; news</div><div class="f84">${topI.map(i => i.h).join('')}${view}${midI.map(i => i.h).join('')}${wrows}</div>${F84HIST(name)}`; }
+// KR-13 (Serhat 10 Kas, "Yahoo gibi; grafik yok, haber ve yorum"): the card's v1 feed — Claude's comments and the news in one list, newest first,
+// each a Yahoo-style note: a bold headline, "date time | source", the full text. No chart, no week rows, no season squares, no view periods (for now).
+function feedBlock(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
+  const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
+  const items = [];
+  const adv = ((D.advice || {})[name] || []).filter(x => x.src !== 'a' && x.text)
+    .filter((x, i, A) => x.kind !== 'review' || !A.some(y => y !== x && y.kind === 'review' && y.date === x.date && (y.at || '') > (x.at || '')));
+  const newest = adv.slice().sort(byAt)[0];
+  adv.forEach(x => { const a = V11N(x.pv), b = V11N(x.vt), moved = a && b && a !== b, bx = (x.basis || {}).x || '';
+    const lab = x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';
+    const hd = moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
+    const why = moved && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
+    items.push({at: x.at, h: `<div class="v1n v1c" data-at="${esc(x.at)}"><div class="v1hd"><b><span class="v1cl">Claude</span> · ${esc(hd)}</b>${why}${lab ? `<span class="f84lb v1lb">${lab}</span>` : ''}</div>
+      <div class="v1m">${day(x.at)} | ${esc(P8KL[x.kind] || 'note')}</div>${bx && x.kind === 'game' ? `<div class="v1bx">${esc(bx)}</div>` : ''}<p>${esc(x.text)}</p></div>`}); });
+  const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
+  const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
+  ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story').forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
+    items.push({at: n.at, h: `<div class="v1n${INJ.test(n.t) ? ' i' : ''}" data-at="${esc(n.at)}"><div class="v1hd"><b>${INJ.test(n.t) ? 'Injury' : 'News'}</b></div>
+      <div class="v1m">${day(n.at)} | ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_}</div><p>${esc(n.t)}</p></div>`}); });
+  if (!items.length) return '';
+  items.sort(byAt);
+  const N = 6, head = items.slice(0, N).map(i => i.h).join(''), more = items.slice(N);
+  return `<div class="pcl">Claude &amp; news</div><div class="v1f">${head}${more.length ? `<details class="v1more"><summary>Older (${more.length})</summary>${more.map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
