@@ -342,6 +342,19 @@
    "out_tokens": 45000,
    "minutes": 35,
    "note": "v12 kural sürümüne geçiş: pilot set (Underwood kadrosu + IL + top-10 best available) 20 oyuncu, hepsi review:<ad>:2026-11-09:v12 olayıyla yeniden yazıldı (görüş + yorum + player_notes log). rank_now tamamı ctx.rank.season ile tazelendi (bazıları 10+ sıra kaymıştı). v12 Rule A (OD10 HATA Top100/150/150+): Hayes, Burries, Black, Champagnie, Jackson icin 14 gun donus kontrol edildi, Black'e Sabonis eklendi. v12 Rule B (OD17 trend): Kel'el Ware 4 maclik surekli dakika dususu nedeniyle Top150 -> 150+ indirildi (yeni mac yok, ayni veriye kural duzeltmesi; flip_no_new_data UYARI kacinilmaz, yorumda sebep acik). check_takes (son yorum, 378 kayit): 4 HATA bulundu, hepsi duzeltildi (0 HATA): 2x karisik cumle (Markkanen, Black), Ware'in eski game-note'u (Nov 8, 'Top 150') guncel gorusle (150+) celisiyordu -> duzeltildi, Aldama'nin now_range'i 6 gunluk kisa donem (en az 7 gerekir) -> kaldirildi. check_takes --all (2803 kayit): 3 HATA kaldi ama ucu de bu çalışmanın dışında: GG Jackson'ın 4 Kas game-notu (Isaiah Stewart Out, dönüş tahmini yok) ve Grayson Allen'in 8 Kas v11/v11od görüşleri (Knueppel/Schroder donus tarihi artik guncel takim baglamiyla uyusmuyor, muhtemelen events.json ile canli takim verisi arasinda bir tutarsizlik) - ikisi de bugunun 20 olayinin disinda, duzeltilmedi (allowed-file listesi collectors/*.py'yi kapsamiyor, kok neden incelenmedi). take_export.py ve lint.json calistirildi, yorum_karnesi.md guncellendi."
+  },
+  {
+   "at": "2026-11-10T06:40:00Z",
+   "kind": "scheduled",
+   "model": "claude-sonnet-5 (koordinatör) + claude-sonnet-5 (10 paralel alt ajan)",
+   "events": 174,
+   "comments": 174,
+   "views": 43,
+   "rv": 12,
+   "in_tokens": 2500000,
+   "out_tokens": 450000,
+   "minutes": 50,
+   "note": "9 Kas gecesi 174 olay (90 tier1 + 20 tier2 + 39 tier3 maç notu + 20 review, ikisi :due biri :v12 pilot zorunlu + 2 status + 2 news + 1 watch): tools/event_chunks.py ile 10 parçaya bölündü, 10 paralel sonnet alt ajanı (ölçülen toplam ~2.94M token). Her parça tools/check_chunk.py ile öz-kontrolden geçip 0 hata ile bitirdi, merge 174/174. Birleşik check_takes.py ilk koşuda 3 HATA: q_tier_text yanlış tetik (Melton'ın \"for a jump to Top 100\" ifadesi hüküm cümlesi sayıldı, metin yeniden bölündü) ve 2× v10_returning_mate (Quenton Jackson'da Haliburton, Keldon Johnson'da Harris; en son yazılan take'e isim+tarih eklendi) — hepsi düzeltildi, 0 HATA. UYARI temizliği: Daniss Jenkins / Ryan Kalkbrenner'in tek-gece eşik geçişleri 5 maçlık ortalamayla yeniden yazıldı (OD35 #3), Austin Reaves'in çıplak kıyasları \"last season\" ile netleştirildi, Jordan Goodwin'deki yanlış \"ruled out\" false-positive'i yeniden ifade edildi, Keldon Johnson dosyasındaki eski \"Top 200\" ifadesi \"Top 150\"ye çevrildi, 3 oyuncunun (Kyle Anderson, Malachi Smith, Bennedict Mathurin) kısa story'si 3. cümleyle tamamlandı, Santi Aldama'nın kısa vadeli kademesi (150+) artık 7 günden az kalan kapak dönemiyle desteklenmediği için ROS'a (Top 150) eşitlendi (kural 13). Kalan 7 UYARI (Isaiah Jackson, Ziaire Williams, Kyshawn George × 3, Santi Aldama flip_no_new_data, Maxime Raynaud) incelendi; hepsinde yorum metninde gerekçe zaten var. Gözetimsiz (scheduled) çalıştırma: Serhat'a soru sorulmadı. check_takes --all (2803 kayıt): 0 hata; check_takes --all --store (arşivin tamamı) 6 hata verdi ama hepsi canlı ctx ile stale 'inputs' anlık görüntüsü arasındaki fark (Santi Aldama'nın 8-9 Kas eski metinleri + AJ Dybantsa/Sion James/Ron Harper Jr./Alex Karaban'ın dönen takım arkadaşı artık canlı veride dönmüş/kadro bağlamı değişmiş): --all (store'suz, canlı ctx) 0 hata veriyor, kök neden incelenmedi (önceki çalıştırmanın notundaki aynı kalıp)."
   }
  ]
 }
