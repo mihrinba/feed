@@ -689,7 +689,10 @@ def main():
         r = i.get("return", "")
         long_ = bool(r) and (dt.date.fromisoformat(r[:10]) - today).days > SHORT_DAYS or not by.get(n)
         moving = any(w in (txt + " " + (i.get("long") or "")).lower() for w in LONG_WORDS)
-        if not ((not PST.get(n) and last_rank(n) <= LAST_TOP) or (long_ and moving)):
+        # K253 (Serhat 10 Kas, Knueppel): a player WITH a view whose report brings a new timeline ("re-evaluated in four
+        # weeks", "out at least a month", surgery) is news even when ESPN has no return date yet: the view is out of date
+        timeline = PST.get(n) and any(w in txt.lower() for w in ("re-evaluat", "weeks", "month", "surgery", "indefinitely", "season-ending", "at least"))
+        if not ((not PST.get(n) and last_rank(n) <= LAST_TOP) or (long_ and moving) or timeline):
             continue
         eid = f"status:{n}:{i.get('date', '')}:{abs(hash(txt)) % 10**6}"
         if eid in done:
