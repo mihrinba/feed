@@ -5722,6 +5722,8 @@ html[data-theme="dark"] body .v1cl,html.dark body .v1cl{color:#b79cff} @media (p
 .v1bx{font-size:13px;color:var(--muted);margin-bottom:4px}
 .v1n p{margin:0;font-size:15px;line-height:1.5}
 .v1more summary{cursor:pointer;color:var(--muted);font-size:14px;padding:10px 0;font-weight:600}
+/* K252 (Serhat 10 Kas): roster day chips two lines ("Wed 11" / "8 games"); only today green (its "Today" and its count), other counts neutral */
+.rd-c em{color:var(--muted);font-weight:600} .rd-c.td b,.rd-c.td em{color:var(--g)} .rd-c.td em{font-weight:800}
 </style>
 </head>
 <body>
@@ -7800,6 +7802,7 @@ function teamPage(team, inline){
     ...(UP || []).slice(1).map(u => { const pr = (u.matchups || []).find(p => p.includes(team)), o = pr ? pr.find(x => x !== team) : ''; return o ? `<button class="tn1c nx fut" data-gomu="${u.week}|${esc(team)}"><small>Week ${u.week}</small><b>${esc(SN(o))}</b><span>${u.start ? fd(u.start) : ''} ›</span></button>` : ''; })].filter(Boolean);   // iPad 2 Nov: the whole season, the rest scrolls
   const WCARDS = WCARDS0.join('');   // K87 (Serhat 3 Nov): phones too get every week; the row opens with the live + next week at its right edge   // phones as before (played + now + next); wide: all weeks in a scrolling row   // wide: the latest weeks side by side, no half card at the edge (Serhat 2 Nov); phones scroll
   const WKS = FORM ? `<div class="tpstrip"><small>Matchups</small>${FORM}${NXO ? `<button class="fs nx" data-gomu="${NXW.week}|${esc(team)}" title="Week ${NXW.week} vs ${esc(SN(NXO))}" aria-label="Week ${NXW.week} next">${NXW.week}</button>` : ''}</div>` : '';
+  // K252 (Serhat 10 Kas): two lines per chip, "Wed 11" / "8 games"; today = "Today" (green, its count green too), tomorrow "Tmrw 11"; no empty middle line
   // F73 (Serhat chose C, 8 Kas): the roster's day picker is a row of chips like NBA → Games (S9): Season · Today · Tmrw · next days (each "N play" = starters with a game that day), calendar at the end
   const playN = d => { const wk = W.find(x => x.start <= d && d <= x.end) || (UP || []).find(x => x.start <= d && d <= x.end), ns = (D.nsched || {})[d] || [], on = new Set(ns.flat());
     const ln = wk ? roster(wk, team).filter(s => s.starter && s.player && s.pos !== 'IL').map(s => s.player) : [], ps = ln.length ? ln : [...rosterOn(team, d)].filter(n => !(RO[n] || {}).il);
@@ -7814,7 +7817,7 @@ function teamPage(team, inline){
   const rdLab = d => d === TD0 ? 'Today' : d === addDay(TD0, 1) ? 'Tmrw' : d === addDay(TD0, -1) ? 'Yday' : '';
   const rdDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', timeZone: 'UTC'}).replace(',', '');
   const RDS = `<div class="rd-strip" role="group" aria-label="Roster day"><div class="rd-sc"><button class="rd-c rd-sea${TDY ? '' : ' on'}" data-tps="season" aria-pressed="${!TDY}"><b>Season</b><small>avg</small></button>${RDD.map(d => { const n = playN(d);
-      return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${rdDay(d)}</b><small>${rdLab(d) || '&nbsp;'}</small><em${n ? '' : ' class="z"'}>${n} play</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
+      return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${d === TD0 ? 'Today' : rdLab(d) ? rdLab(d) + ' ' + +d.slice(8) : rdDay(d)}</b><em>${n} ${n === 1 ? 'game' : 'games'}</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = estW && (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';

@@ -372,6 +372,11 @@ PROBE = r"""
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
     cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
   // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
+  // R123 (K252, Serhat 10 Kas): gün çipi iki satır ("Wed 11" / "8 games"), boş satır yok, "play" yok; yeşil sayı yalnız bugünün çipinde
+  if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc .rd-c[data-tpday]').forEach(c => { if (!vis(c)) return; const ls = [...c.children].filter(vis);
+    if (ls.length !== 2 || ls.some(x => !x.textContent.replace(/\u00a0/g, '').trim())) add('R123', `gün çipi ${ls.length} satır / boş satır: "${c.textContent.trim()}"`);
+    const em = c.querySelector('em'); if (em && !/^\d+ games?$/.test(em.textContent.trim())) add('R123', `sayı satırı "${em.textContent.trim()}" (N games olmalı)`);
+    if (em && !c.classList.contains('td')) { const [r, g, b] = (getComputedStyle(em).color.match(/[\d.]+/g) || []).map(Number); if (g > r + 40 && g > b + 20) add('R123', `bugün olmayan çipte yeşil sayı: "${c.textContent.trim()}"`); } });
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const wk = sc.querySelector('.rd-wk');
     if (wk) { let n = 0; for (let e = wk.nextElementSibling; e; e = e.nextElementSibling) if (e.matches('.rd-c[data-tpday]')) n++; if (n < 7) add('R120', `ayraçtan sonra ${n} gün (gelecek hafta 7 gün olmalı)`); }
     if (W >= 1080 && sc.scrollWidth <= sc.clientWidth + 1) { const l = [...sc.children].at(-1), g = sc.getBoundingClientRect().right - l.getBoundingClientRect().right; if (g > 8) add('R120', `gün çiplerinin sağında ${Math.round(g)} px boşluk`); } });
