@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -425,6 +425,37 @@ PROBE = r"""
       if (DT) document.querySelectorAll('#out .pinj tr[data-pc]').forEach(r => { const l = String((DT[r.dataset.pc] || {}).label || '').split(' · ').map(x => x.trim()); if (!l.some(x => sl.includes(x))) add('R121', `"Not played yet" filtreye uymuyor: ${r.dataset.pc}`); }); } }
   // R55 (Serhat 5 Kas): geniş ekranda sol menünün üstü başlığın en çok 80 px altında (iPad yatayda menü sayfanın ortasına düştü)
   if (W >= 1080) { const rl = document.querySelector('#rail'), h = document.querySelector('header'); if (rl && h && vis(rl)) { const d = rl.getBoundingClientRect().top - h.getBoundingClientRect().bottom; if (d > 80) add('R55', `sol menü başlığın ${Math.round(d)} px altında`); } }
+  // R128 (F96, Serhat 10 Kas): kullanıcıya görünen hiçbir metinde (görünen yazı, title, aria-label, alt) "Claude" yok — sayfa, takım sayfası, oyuncu kartı, ayarlar
+  { const seen = new Set(), hit = (e, w) => { const k = (e.className && typeof e.className === 'string' ? e.className.trim().split(/\s+/)[0] : e.tagName) + ' ' + w; if (seen.has(k)) return; seen.add(k);
+      add('R128', `"Claude" ${w}: ${name(e)}${e.closest('.pnwrap') ? ' (kart notları, feedBlock)' : ''}`); };
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1});
+    while (tw.nextNode()) { const n = tw.currentNode, e = n.parentElement; if (/claude/i.test(n.textContent) && vis(e)) hit(e, 'yazıda'); }
+    document.querySelectorAll('[title], [aria-label], [alt], [placeholder]').forEach(e => { for (const a of ['title', 'aria-label', 'alt', 'placeholder']) if (/claude/i.test(e.getAttribute(a) || '')) hit(e, a); }); }
+  // R129 (F97, Serhat 10 Kas): Experimental features kapalıyken (varsayılan) görüş etiketi çipi (CORE / WATCH …) hiçbir yerde görünmez, Players filtresinde
+  // Tier / Our view grupları yok; açıkken (pl_xp) gruplar var. Ayarlarda anahtar var (set).
+  { const xp = document.documentElement.classList.contains('xp');
+    if (!xp) { const ch = [...document.querySelectorAll('.tgb, .gl-lb, .p8lb, .p8tl, .f84lb, .xpo')].filter(vis); if (ch.length) add('R129', `${ch.length} etiket çipi görünüyor (${name(ch[0])})`);
+      const g = [...document.querySelectorAll('#out .pfp2 .pft')].filter(vis).map(e => e.textContent.trim().toLowerCase()); if (g.some(t => /tier|view|tags/.test(t))) add('R129', `filtre grubu görünüyor: ${g.join(' / ')}`);
+      if (localStorage.getItem('ptags')) add('R129', `gizli etiket filtresi uygulanıyor: ${localStorage.getItem('ptags')}`); }
+    if (view === 'pl_xp' && !xp) add('R129', 'pl_xp: Experimental açılamadı');
+    if (view === 'pl_xp' && xp && !document.querySelector('#out .pfp2 [data-ptag]')) add('R129', 'Experimental açıkken Tier / Our view grupları yok');
+    if (view === 'set' && !document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı yok'); }
+  // R130 (F88, Serhat 10 Kas): üst çubukta yalnız Yenile + Ayarlar; tema, renk, yardım, durum ayarların içinde; takım adı kesilmez; başlıktaki öğeler birbirine binmez
+  { const hb = [...document.querySelectorAll('header button, header .ib')].filter(vis).filter(e => !e.closest('#hmode')), ks = hb.map(e => e.dataset.ic || e.id);
+    if (hb.length !== 2 || !ks.includes('reload') || !ks.includes('set')) add('R130', `üst çubukta ${hb.length} düğme: ${ks.join(', ')}`);
+    const t2 = document.querySelector('header #mepick'); if (t2 && vis(t2) && t2.scrollWidth > t2.clientWidth + 1) add('R130', `takım adı kesik: "${t2.textContent}"`);
+    const hs = [...document.querySelectorAll('header .ttl .t1 > span, header .ttl .t2, header .logo')].filter(vis).concat(hb);
+    for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) { const a = hs[i].getBoundingClientRect(), b = hs[j].getBoundingClientRect();
+      if (!hs[i].contains(hs[j]) && !hs[j].contains(hs[i]) && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) add('R130', `başlıkta üst üste: ${name(hs[i])} ↔ ${name(hs[j])}`); }
+    if (view === 'set') { const h = document.querySelector('#help'); ['#setDark', '#setHeat'].forEach(q => { if (!h.querySelector(q)) add('R130', `Ayarlarda ${q} yok`); });
+      if (![...h.querySelectorAll('summary')].some(e => /How to read/.test(e.textContent)) || ![...h.querySelectorAll('summary')].some(e => /Data status/.test(e.textContent))) add('R130', 'Ayarlarda yardım / veri durumu yok'); } }
+  // R131 (K268, Serhat 10 Kas): dokunmatikte hiçbir şey renk değiştirmez — :hover kuralları yalnız @media (hover:hover) içinde; turuncu dokunma parlaması (.tapf) yok
+  if (view === 'team') { const out = []; const walk = (rules, hov) => { for (const r of rules) { if (r.media) walk(r.cssRules, hov || /hover:\s*hover/.test(r.media.mediaText)); else if (r.selectorText && /:hover/.test(r.selectorText) && !hov) out.push(r.selectorText.slice(0, 50)); else if (r.cssRules && r.cssRules.length) walk(r.cssRules, hov); } };
+    for (const sh of document.styleSheets) { try { walk(sh.cssRules, false); } catch (x) {} }
+    if (out.length) add('R131', `${out.length} :hover kuralı (hover:hover) dışında: ${out.slice(0, 3).join(' | ')}`);
+    if (document.querySelector('.tapf')) add('R131', '.tapf (turuncu parlama) var'); }
+  // R132 (K270, Serhat 10 Kas): takım ekranı açıkken aşağı çekme sayfayı yenilemez: #tpage overscroll-behavior-y contain (kendi kaydırması dışarı taşmaz)
+  if (view === 'tpage') { const tp = document.querySelector('#tpage.on'); if (tp && getComputedStyle(tp).overscrollBehaviorY !== 'contain') add('R132', `#tpage overscroll-behavior-y ${getComputedStyle(tp).overscrollBehaviorY}`); }
   // ölçüler (ekranlar arası karşılaştırma için)
   const segH = [...document.querySelectorAll('.pseg button, .lsub .psm button')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height));
   const navEl = phone ? null : document.querySelector('#nav');
@@ -432,6 +463,19 @@ PROBE = r"""
   return {bad, segH, lgT, nav: navEl && vis(navEl) ? Math.round(navEl.getBoundingClientRect().top + scrollY) : null,
           cards: [...document.querySelectorAll('#out > *')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height))};
 }
+"""
+
+
+# R131 (K268): touch press on a row → .pressed on the whole row after ~100 ms (not before), gone after lifting; a move (scroll) cancels it
+PRESS = r"""
+async () => { const t = [...document.querySelectorAll('#out [data-pc], #out [data-tm]')].find(e => e.getBoundingClientRect().height > 0 && e.closest('tr, .mlr')); if (!t) return '';
+  const row = t.closest('tr, .mlr'), r = t.getBoundingClientRect(), x = r.left + 4, y = r.top + r.height / 2, w = ms => new Promise(f => setTimeout(f, ms));
+  const ev = (k, dx = 0, dy = 0) => t.dispatchEvent(new PointerEvent(k, {bubbles: true, pointerType: 'touch', clientX: x + dx, clientY: y + dy, isPrimary: true}));
+  ev('pointerdown'); await w(40); if (row.classList.contains('pressed')) { ev('pointerup'); return '40 ms\'de satır gri (kaydırma başında renk değişir)'; }
+  await w(110); const on = row.classList.contains('pressed'); ev('pointerup'); await w(200); if (!on) return 'basılı tutunca satır gri olmadı (.pressed yok)';
+  if (row.classList.contains('pressed')) return 'bırakınca gri kalmadı mı: .pressed duruyor';
+  ev('pointerdown'); await w(30); ev('pointermove', 0, 30); await w(150); const mv = row.classList.contains('pressed'); ev('pointerup'); await w(150);
+  if (mv) return 'kaydırırken satır gri oldu'; if (document.querySelector('.tapf')) return 'turuncu parlama (.tapf) var'; return ''; }
 """
 
 
@@ -476,6 +520,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
+    if view == "pl_xp": p.evaluate("() => localStorage.setItem('xp', '1')")   # F97: Experimental features on — the Tier / Our view filters and the label chips (R121 still tested)
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")   # K257: NBA › Standings (it failed to draw and no screen opened it)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
@@ -499,7 +544,9 @@ def open_view(p, url, view, phone):
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselper]')].find(e => e.offsetParent); if (x) { x.value = 'today'; x.dispatchEvent(new Event('change')); } else { const b = [...document.querySelectorAll('[data-pper=\"today\"]')].find(e => e.offsetParent); if (b) b.click(); } }")
         p.wait_for_timeout(400)
         if o: p.wait_for_timeout(300); pfb()
-    if view == "pl_flt":   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
+    if view == "set":   # F88: Settings (theme, colors, analysis, Experimental features, how to read, data status), opened from the gear
+        p.evaluate("() => { const b = [...document.querySelectorAll('#hic [data-ic=\"set\"], #dbg')].find(x => x.offsetParent); if (b) b.click(); }")
+    if view in ("pl_flt", "pl_xp"):   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
         for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-ptag="WATCH"]', '[data-pavg="tot"]'):   # F65 / OD29 / K231: v11 WATCH (sorted by target by itself), Total mode (panel open on every device)
@@ -581,6 +628,12 @@ def shoot(url, tag, devices, views, themes):
                         if again != m["cards"] and v == "haram": m["bad"].append(["R7", f"kart boyları {m['cards']} → {again}"])
                         open_view(p, url, v, phone)
                     p.screenshot(path=os.path.join(OUT, tag, key + ".png"), timeout=20000)
+                    if phone and v in ("team", "lg", "pl", "lg_moves"):   # R131 (K268): a touch held still ~100 ms greys the whole row; a moving finger (scroll) never does (after the shot: no effect on R0)
+                        try:
+                            r = p.evaluate(PRESS)
+                            if r: m["bad"].append(["R131", r])
+                        except Exception as e:
+                            m["bad"].append(["R131", f"denenemedi: {str(e).splitlines()[0][:80]}"])
                     if v in ("mu", "mu_today"):   # R59 (K191): a live change lights a player cell, the total row and the list score on every device (after the shot: no effect on R0)
                         try:
                             miss = p.evaluate(LIVEFLASH)

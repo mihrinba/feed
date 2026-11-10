@@ -759,7 +759,7 @@ header{position:static}
 .lgt.heat td{padding-top:5px !important;padding-bottom:5px !important}
 .bar .t{height:36px !important} .bars{margin-bottom:4px}
 .clb{padding:9px 0 10px !important;background:var(--soft) !important} .clb .chev{color:var(--ink) !important;width:22px !important;height:22px !important;opacity:.75}
-.clb:hover .chev{opacity:1}
+@media (hover:hover){.clb:hover .chev{opacity:1}}
 /* players view fits one screen with its close button */
 .ptb td{padding-top:4px !important;padding-bottom:4px !important;line-height:1.15}
 .ptb td.n b{font-size:13px} .ptb td.n small{font-size:9.5px;margin-top:0}
@@ -781,7 +781,7 @@ header{position:static}
 /* kapama düğmesi: skor sütununun tam altında küçük yuvarlak düğme; şerit yok */
 .clb{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 16px;gap:10px;padding:4px 12px 12px 14px !important;background:transparent !important;border-top:0 !important}
 .clb .chev{grid-column:2;justify-self:center;box-sizing:content-box;width:16px !important;height:16px !important;padding:7px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted) !important;opacity:1 !important}
-.clb:hover .chev{color:var(--ink) !important;border-color:var(--muted)}
+@media (hover:hover){.clb:hover .chev{color:var(--ink) !important;border-color:var(--muted)}}
 .psw.sav{margin:10px 12px 6px}
 .stand tr.pol td{height:14px !important;padding:0 !important;border:0 !important;position:relative;background:transparent !important}
 .stand tr.pol td::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:1.5px;margin-top:-.75px;background:color-mix(in srgb,var(--acc) 75%,transparent);border-radius:1px}
@@ -815,7 +815,7 @@ header{position:static}
 .mh .cl .chev,.clb .chev{box-sizing:border-box !important;width:28px !important;height:28px !important;padding:6px !important;border:1px solid var(--line) !important;border-radius:999px !important;background:var(--card) !important;color:var(--muted) !important;opacity:1 !important}
 .clb{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 28px !important}
 .clb .chev{grid-column:4 !important}
-.mh .cl:hover .chev,.clb:hover .chev{color:var(--ink) !important}
+@media (hover:hover){.mh .cl:hover .chev,.clb:hover .chev{color:var(--ink) !important}}
 /* standings: green line under the last playoff spot */
 .stand tr.pocut td{border-bottom:2px solid color-mix(in srgb,var(--g) 70%,transparent) !important}
 /* team stats: Avg/Total switch sits in the TEAM header */
@@ -975,7 +975,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 /* open matchup: same chevron as closed rows (pointing up) in the same slot; everything below stays clear of that column */
 .mh .cl{align-self:center !important;padding:0 !important;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
 .mh .cl .chev{box-sizing:content-box !important;width:16px !important;height:16px !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;color:var(--muted) !important;transform:rotate(180deg) !important}
-.mh .cl:hover .chev{color:var(--ink) !important}
+@media (hover:hover){.mh .cl:hover .chev{color:var(--ink) !important}}
 
 
 .mini.psm{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--soft);border:1px solid var(--line);vertical-align:middle}
@@ -1157,7 +1157,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .mx thead th:last-child{text-align:center !important}
   /* Haram (wide): colour-only grid like the phone; calmer left panel */
   .mx td.v span{height:30px;padding:0 !important;border-radius:6px} .mx td.v{padding:3px 3px !important}
-  .mx tr.rG td,.mx tr.rM td{background:transparent !important} .mx tbody tr:hover td{background:var(--soft) !important}
+  .mx tr.rG td,.mx tr.rM td{background:transparent !important} @media (hover:hover){.mx tbody tr:hover td{background:var(--soft) !important}}
   .mx tbody td:first-child{font-weight:600 !important} .mx td.scr{font-weight:600 !important;font-size:18px !important}
   .hw .hero .bar .n{font-size:15px !important;font-weight:600 !important;color:var(--ink) !important;left:10px !important}
   .hw .hero .bar .k{font:600 11px Inter,sans-serif !important;color:var(--muted) !important;letter-spacing:.04em}
@@ -1319,7 +1319,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 .hic{display:none}
 @media (min-width:1080px){
   .hic{display:flex;gap:8px;margin-left:auto} #dbg{display:none !important}
-  .ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} .ib.hi:hover{opacity:1}
+  .ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} @media (hover:hover){.ib.hi:hover{opacity:1}}
   .ib.hi[aria-pressed="false"]{opacity:.4}
 }
 @media (max-width:1079px){ #dbg{margin-left:auto} }
@@ -1342,7 +1342,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
   .mwl{margin:0 !important;padding:6px;position:sticky;top:76px}
   .mwi{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center;gap:8px;width:100%;border:0;background:transparent;font:inherit;color:var(--ink);
     padding:12px 12px;border-radius:10px;cursor:pointer;text-align:left}
-  .mwi+.mwi{margin-top:2px} .mwi:hover{background:var(--soft)}
+  .mwi+.mwi{margin-top:2px} @media (hover:hover){.mwi:hover{background:var(--soft)}}
   .mwi.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--you)}
   .mwi b{display:block;font:600 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mwi small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);margin-top:2px;white-space:nowrap}
@@ -1619,7 +1619,7 @@ th.sv{overflow:visible !important;text-overflow:clip !important}
 @media (max-width:699px){ .vr2 col.c2{width:30%} .vr2 col.cb{width:46%} .vr2 col.cr{width:18%} }
 @media (max-width:699px){ .vt.vr2 td.xh,.vt.vr2 th.xh,.vt.vr2 col.xh{display:none !important} .vr2 th small{display:none} .vr2 col.c2{width:32%} .vr2 col.cb{width:44%} .vr2 col.cr{width:16%} }
 @media (max-width:699px){ .vr2 col.c2{width:30% !important} .vr2 col.cb{width:44% !important} .vr2 col.cr{width:20% !important} .vr2 td.rt{font-size:16px} }
-/* header icons on every screen (the gear is gone) */
+/* header icons on every screen (#hic: Refresh + Settings since F88; the old #dbg gear stays hidden) */
 .hic{display:flex !important;gap:6px;margin-left:auto} #dbg{display:none !important}
 .ib.hi{color:var(--brand-ink,#fff);opacity:.75;cursor:pointer} .ib.hi[aria-pressed="false"]{opacity:.4}
 @media (max-width:699px){ .hic .ib{width:32px;height:32px} .hic{gap:5px} }
@@ -2229,7 +2229,7 @@ th .pgh{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.04em;tex
 .gbx .gp + .gn{padding-left:4px !important}
 /* tap feedback: no blue flash */
 [data-pc],[data-g],[data-gt],button,.gh{-webkit-tap-highlight-color:transparent}
-[data-pc]:active td{background-color:color-mix(in srgb,var(--soft) 70%,transparent)}
+@media (hover:hover){[data-pc]:active td{background-color:color-mix(in srgb,var(--soft) 70%,transparent)}}   /* K268: touch uses .pressed (held ~100 ms), never :active */
 .gbx td.gn small.gsm{display:none}
 @media (max-width:699px){
   .gbx th.gp,.gbx td.gp,.gbx th.go,.gbx td.go{display:none}
@@ -2335,13 +2335,13 @@ table.mx thead th > span > i{position:absolute;left:100%;top:50%;transform:trans
 .mwct td.cv.g span,.mwct td.cv.r span,.mwct td.cv.w span{font-weight:600 !important}
 /* Haram grid: your opponent's row lights up too, with a small note */
 @media (min-width:1080px){
-  #out .mx tbody tr.real:hover td{background:var(--soft) !important}
+  @media (hover:hover){#out .mx tbody tr.real:hover td{background:var(--soft) !important}}
   #out .mx tbody tr.real td:first-child{position:relative}
-  #out .mx tbody tr.real:hover td:first-child::after{content:"this week's opponent";display:block;margin:1px 0 0 22px;font:700 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  @media (hover:hover){#out .mx tbody tr.real:hover td:first-child::after{content:"this week's opponent";display:block;margin:1px 0 0 22px;font:700 8.5px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}}
 }
 #nav .wsel .nb.nlv{color:var(--g) !important}
 .cbadge{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--m);color:#fff;font:800 10px/16px Inter,sans-serif;font-style:normal;text-align:center}
-#hic [data-ic="data"]{position:relative}
+#hic [data-ic="data"],#hic [data-ic="set"]{position:relative}
 .chh{margin-top:16px !important} .chn{color:var(--muted);font-size:12.5px}
 .dbg.chk th{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 8px 4px 0}
 .dbg.chk td{padding:5px 8px 5px 0} .dbg.chk a{color:var(--acc);font-weight:700;text-decoration:none}
@@ -3327,7 +3327,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 .tpfm{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;height:auto !important;padding:1px} .tpfm::-webkit-scrollbar{display:none}
 .tpfm .fm{position:relative;border:0;cursor:pointer;padding:0;width:24px !important;height:30px !important;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
 .tpfm .fm small{font:600 8px Inter,sans-serif;opacity:.8;margin-top:1px}
-.tpfm .fm:hover{filter:brightness(1.1)} .tpfm .fm:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (hover:hover){.tpfm .fm:hover{filter:brightness(1.1)}} .tpfm .fm:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 /* Moves: the timeline dot stays on the first line when the outbids open under it (S5) */
 @media (max-width:699px){ .mv4 .mvg5.on::before{top:20px !important;margin-top:-4px} }
 @media (min-width:700px) and (max-width:1079px){ .mv4 .mvg5:has(.mvbd:not(:empty))::before{top:20px !important;margin-top:-4px} }
@@ -3697,13 +3697,13 @@ html,body,*{-webkit-tap-highlight-color:transparent}
   #out .lgvm{position:sticky;top:12px;margin:0 !important;padding:8px !important;display:flex;flex-direction:column;gap:2px}
   #out .lgvm .lgvi{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border:0;background:none;text-align:left;cursor:pointer;
     font:700 14px Inter,sans-serif;color:var(--muted);padding:11px 12px;border-radius:10px;position:relative}
-  #out .lgvm .lgvi:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+  @media (hover:hover){#out .lgvm .lgvi:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}}
   #out .lgvm .lgvi:not(.sub)[aria-pressed="true"]{color:var(--ink)}
   #out .lgvm .lgvi:not(.sub)[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--acc)}
   #out .lgvm .lgvs{display:flex;flex-direction:column;gap:1px;margin:0 0 4px 12px;padding-left:8px;border-left:1px solid var(--line)}
   #out .lgvm .lgvi.sub{font:600 13px Inter,sans-serif;padding:8px 10px}
   #out .lgvm .lgvi.sub[aria-pressed="true"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
-  #out .lgvm .lgva{display:flex;gap:2px;font-style:normal;margin:-4px -4px -4px 0} #out .lgvm .lgva .tst{display:grid;place-items:center;width:32px;height:30px;color:var(--ink);border-radius:8px} #out .lgvm .lgva .tst svg{width:18px;height:18px} #out .lgvm .lgva.off .tst{opacity:.18} #out .lgvm .lgva .tst:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)} #out .lgvm .lgva .tst.dis{opacity:.22;pointer-events:none}
+  #out .lgvm .lgva{display:flex;gap:2px;font-style:normal;margin:-4px -4px -4px 0} #out .lgvm .lgva .tst{display:grid;place-items:center;width:32px;height:30px;color:var(--ink);border-radius:8px} #out .lgvm .lgva .tst svg{width:18px;height:18px} #out .lgvm .lgva.off .tst{opacity:.18} @media (hover:hover){#out .lgvm .lgva .tst:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}} #out .lgvm .lgva .tst.dis{opacity:.22;pointer-events:none}
 }
 /* wide Players: the controls in the top bar get more room, the search box is wider (S14) */
 @media (min-width:1080px){
@@ -3794,7 +3794,7 @@ body.lvwait #out .sc{opacity:.35;transition:opacity .3s}
 @media (min-width:1080px){ :root[data-theme="dark"] html body #tpage>.tpg.tcdk,:root[data-theme="dark"] body #tpage>.tpg.tcdk{box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 45%,#cbd5e1),0 0 0 4px rgba(255,255,255,.12),0 24px 80px rgba(0,0,0,.7) !important}
   :root[data-theme="dark"] body #tpage>.tpg.tcdk>.tprs{border-left-color:color-mix(in srgb,var(--tc) 45%,#cbd5e1) !important} }
 /* F7: team page "This week" opens this week's matchup */
-.tph2g>.tpthis{cursor:pointer} .tph2g>.tpthis:hover>b{color:var(--acc) !important} .tph2g>.tpthis:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tph2g>.tpthis{cursor:pointer} @media (hover:hover){.tph2g>.tpthis:hover>b{color:var(--acc) !important}} .tph2g>.tpthis:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* F4: the place change sits small under the rank number (the rank column is narrow on phones; never over the team name) */
 html body .stand td.rk i.mv{display:block;margin:1px 0 0 !important;font:800 8.5px/1 Inter,sans-serif !important;font-style:normal;letter-spacing:-.02em;white-space:nowrap}
 html body .stand td.rk i.mv.up{color:var(--g) !important} html body .stand td.rk i.mv.dn{color:var(--m) !important}
@@ -3825,7 +3825,7 @@ html body .al-eo{height:auto !important} html body .al-eo b,html body .al-eo i{h
 /* F13: no Spent column (Serhat: not needed) — the bar takes the room */
 .bud td.bb{width:38%;padding-right:14px} .bud td.t{width:30%}
 /* F6: next week's opponent in the band's context line (no extra height under This week) */
-.tpctx .tpnx{cursor:pointer;opacity:.85;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:2px;white-space:nowrap} .tpctx .tpnx:hover{opacity:1}
+.tpctx .tpnx{cursor:pointer;opacity:.85;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:2px;white-space:nowrap} @media (hover:hover){.tpctx .tpnx:hover{opacity:1}}
 /* phone matchups: EMPTY / OUT tags always on their own line under GP (the joined pill didn't fit next to GP, single ones did → mixed) */
 @media (max-width:699px){ #out .mt small .al{display:flex !important;width:max-content;margin:4px auto 0 0 !important} #out .mt.r small .al{margin:4px 0 0 auto !important} }
 /* FAAB bar: shorter and thinner (Serhat) */
@@ -3974,7 +3974,7 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 /* ===== Compare (S22, F1: two players) ===== */
 /* ===== Compare (S22) ===== */
 .pcmp{display:inline-flex;align-items:center;margin-left:12px;border:0;border-radius:7px;padding:4px 8px;font:700 10.5px Inter,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;align-self:center;white-space:nowrap}
-.pcmp:hover{background:rgba(255,255,255,.28)}
+@media (hover:hover){.pcmp:hover{background:rgba(255,255,255,.28)}}
 #cmp{display:none;position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(6px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}
 #cmp.on{display:block} body.cpon{overflow:hidden}
 .cpg{max-width:640px;margin:0 auto;padding:0 10px}
@@ -4026,7 +4026,7 @@ html body .pct2.p2l tr.gnx .pgd,html body .pct2.p2l tr.gdnp .pgd{color:var(--mut
 .cpkc{flex:none;display:flex !important;gap:0;margin:0 16px 8px;width:max-content;max-width:calc(100% - 32px);overflow-x:auto}
 .cpkl{overflow-y:auto;flex:1 1 auto;border-top:1px solid var(--line);overscroll-behavior:contain}
 .cpkr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;height:54px;padding:0 16px;border:0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:none;text-align:left;cursor:pointer;color:var(--ink)}
-.cpkr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+@media (hover:hover){.cpkr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}}
 .cpkr .plph{position:static !important;transform:none !important;width:32px !important;height:32px !important}
 .cpkn{min-width:0;display:flex;flex-direction:column;gap:2px} .cpkn b{font:700 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .cpkn small{font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cpkk{font:600 15px Oswald,sans-serif;color:var(--muted)}
@@ -4606,7 +4606,7 @@ html body #out .wbx.wchips,html body #nav .wbx.wchips{overflow:visible !importan
 @media (min-width:1080px){
   html body #out .wbx.wchips,html body #nav .wbx.wchips{justify-content:center !important;align-items:center !important;gap:8px !important}
   html body .wchips .wcar{position:static !important;flex:0 0 32px !important;width:32px !important;height:32px !important;border-radius:50% !important;background:var(--card) !important;border:1px solid var(--line) !important;box-shadow:none !important;color:var(--ink) !important;align-self:center !important}
-  html body .wchips .wcar:hover:not(:disabled){border-color:var(--ink) !important} html body .wchips .wcar svg{width:16px;height:16px}
+  @media (hover:hover){html body .wchips .wcar:hover:not(:disabled){border-color:var(--ink) !important}} html body .wchips .wcar svg{width:16px;height:16px}
   :root[data-theme="dark"] body .wchips .wcar{background:color-mix(in srgb,#fff 6%,var(--card)) !important}
 }
 
@@ -4621,7 +4621,7 @@ html body #out .card.stand tr.po td.rk .rkb{background:color-mix(in srgb,var(--g
 .tp select{pointer-events:none}
 #tmenu{position:fixed;z-index:120;min-width:250px;max-height:min(70vh,560px);overflow:auto;background:var(--card);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.22),0 0 0 1px var(--line);padding:6px;display:grid;gap:1px}
 #tmenu button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left}
-#tmenu button:hover,#tmenu button:focus-visible{background:var(--soft);outline:none} #tmenu button[aria-selected="true"]{background:var(--soft);font-weight:800}
+#tmenu button:focus-visible{background:var(--soft);outline:none}@media (hover:hover){#tmenu button:hover{background:var(--soft);outline:none}} #tmenu button[aria-selected="true"]{background:var(--soft);font-weight:800}
 #tmenu i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#fff;font:800 9px Inter,sans-serif;font-style:normal;letter-spacing:.02em}
 #tmenu em{margin-left:auto;font-style:normal;color:var(--acc);font-weight:800}
 @media (max-width:699px){ #tmenu{left:8px !important;right:8px;min-width:0} }
@@ -4671,7 +4671,7 @@ html body #out .ptop .prow .pq{flex:1 1 200px;min-width:0;max-width:none !import
   #rail .rsub{margin:0 8px 6px 30px !important;padding:2px 0 4px !important;border-left:2px solid var(--line) !important}
   #rail .rsub button{font:600 14px Inter,sans-serif !important;padding:8px 12px !important;margin-left:-2px;color:var(--muted) !important}
   #rail .rsub button[aria-pressed="true"]{color:var(--acc) !important;font-weight:800 !important;border-left-color:var(--acc) !important}
-  #rail .rsub button:hover{color:var(--ink) !important}
+  @media (hover:hover){#rail .rsub button:hover{color:var(--ink) !important}}
 }
 
 /* F34 tag badge */
@@ -4731,7 +4731,7 @@ html body #out .card.stand td.nxw{font:700 13px Inter,sans-serif !important;colo
   html body .lsub .psm>button{flex:0 0 156px !important;width:156px !important;min-width:0 !important;height:36px !important;display:inline-flex;align-items:center;justify-content:center}
   html body .lsub .psm>button[data-lv="week"]{justify-content:space-between !important;padding:0 4px !important}
   html body .lsub .tst{width:28px !important;height:28px !important;display:inline-grid !important;place-items:center;border-radius:8px;cursor:pointer}
-  html body .lsub .tst svg{width:17px;height:17px} html body .lsub .tst:not(.dis):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  html body .lsub .tst svg{width:17px;height:17px} @media (hover:hover){html body .lsub .tst:not(.dis):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}}
 }
 
 /* K76: a Below 150 view is grey whatever its tag (Fade · Below 150 must not look like a Rental worth a look) */
@@ -5513,9 +5513,7 @@ html body .p8v2 .p8x{opacity:1}
 html body .sheet.pcs .box{touch-action:pan-y pinch-zoom}
 html.zoomed body .sheet.pcs .box{touch-action:auto}
 /* F72 → F91 (Serhat 10 Kas, G30): tappable team / player names are not underlined any more (only links inside running text are);
-   a tap still lights the name orange for a moment (.tapf) */
-@media (hover:none){
-  html body .tapf,html body .tapf *{color:var(--acc) !important;text-decoration-color:var(--acc) !important} }
+   K268 (10 Kas): the orange tap flash (.tapf) is gone — a held press greys the row instead (.pressed, G47) */
 /* F70 (Serhat 8 Nov, drawing B): Games → All (every game of the day), Claude's takes in the box score, the folding game list (gl-) */
 .gl-allw{border-bottom:1px solid var(--line)}
 .gl-all{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;cursor:pointer;color:var(--ink);font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -5571,7 +5569,7 @@ html.zoomed body .sheet.pcs .box{touch-action:auto}
 /* the fold button at the bottom of the list; folded = a ~140 px strip */
 .gl-fb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-top:1px solid var(--line);font:600 14px Inter,sans-serif;color:var(--muted)}
 .gl-fbi{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;font-style:normal;color:var(--muted)} .gl-fbi svg{width:20px;height:20px}
-.gl-fb:hover .gl-fbi{background:var(--sel);color:var(--ink)}
+@media (hover:hover){.gl-fb:hover .gl-fbi{background:var(--sel);color:var(--ink)}}
 html body #out .gwide.gl-fd{grid-template-columns:140px minmax(0,1fr) !important}
 .gl-fl{display:flex;flex-direction:column;padding:8px 0 0}
 .gl-fl .gl-allf{flex-direction:column;gap:4px;margin:0 8px 6px;width:auto;padding:10px 0;border-radius:12px;background:var(--soft)} .gl-fl .gl-allf b{font:700 13px Inter,sans-serif}
@@ -5748,6 +5746,15 @@ html[data-theme="dark"] body .v1cl,html.dark body .v1cl{color:#b79cff} @media (p
 /* s2 · K259 (S92): a missed game — the roster's day line and the card's counters say so */
 html body .tpdnp{color:var(--m);font-weight:700} html body .n1ms{color:var(--m);font-weight:700}
 html body .pinj .n1msd{color:inherit !important;font:inherit !important;opacity:1 !important;margin:0 !important;padding:0 !important;background:none !important;letter-spacing:inherit !important;text-transform:inherit !important}
+/* ---- t1 (paket 6, 10 Kas): F88 / F97 / K268 / K270 ---- */
+/* F88: the data status count rides on the gear; inside Settings next to "Data status" */
+.cbadge.cbin{position:static;display:inline-block;vertical-align:1px;margin-left:6px}
+/* F97: Experimental features off (default) → no view-label chips anywhere; .xpo = any other experimental-only bit */
+html:not(.xp) body .xpo,html:not(.xp) body .tgb,html:not(.xp) body .gl-lb,html:not(.xp) body .p8lb,html:not(.xp) body .p8tl,html:not(.xp) body .f84lb{display:none !important}
+/* K268 (G47): touch — a finger held still ~100 ms greys the whole row (a grey veil over its own colours), nothing turns orange */
+html body tr.pressed>td,html body tr.pressed>th,html body .pressed:not(tr){box-shadow:inset 0 0 0 999px rgba(128,128,128,.16) !important}
+/* K270: the team page keeps its pull to itself (no browser pull-to-refresh behind it) */
+#tpage{overscroll-behavior-y:contain} html:has(#tpage.on),body.tpon{overscroll-behavior-y:none}
 </style>
 </head>
 <body>
@@ -5784,6 +5791,11 @@ const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const sysDark = () => window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
 function applyTheme(t){ document.documentElement.dataset.theme = t; }
 applyTheme(st.get('theme') || (sysDark() ? 'dark' : 'light'));
+// F97 (Serhat 10 Kas): "Experimental features" in Settings — off by default, per browser (localStorage 'xp', try/catch via st).
+// Off: no view-label chips anywhere (CORE / ROSTER / … — CSS: html:not(.xp) hides .xpo and the label classes) and no Tier / Our view
+// filters in Players. XP() is the one switch every renderer asks (t3: the card's notes use it too); new experimental bits get class "xpo".
+const XP = () => document.documentElement.classList.contains('xp');
+document.documentElement.classList.toggle('xp', st.get('xp') === '1');
 
 if (D.sample) $('#sample').hidden = false;
 
@@ -5838,18 +5850,18 @@ $('.tp').tabIndex = 0; $('.tp').addEventListener('keydown', e => { if (e.key ===
 
 const helpKey = () => tab === 'lg' ? ({stand: 'table', week: 'stat', season: 'sstat', pts: 'sstat', moves: 'moves', bud: 'bud'})[lgV] : tab;
 // "How to read this page" (Serhat 3 Nov: one round of docs — every tab and League section has its note)
-const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writes from our data after games, injuries and trades, plus a weekly review. On top, the facts it is based on, each with its source and time (e.g. RotoWire · Nov 3 ↗ opens the news). The line under them: when it was written, how long ago, what it followed (after BKN @ NYK) and the rules version; <b>NEW</b> = written under the current rules. "N games since the newest take" means he has played since. "No take yet": Claude writes for a small test set first. The same for every team, never advice for one team. A note's headline gives his rest-of-season tier, as the text does; a shorter period in brackets (<b>Top 60 (Top 100 until ~Nov 20)</b>); out: <b>Out until ~Dec 6, then Top 60</b>; <b>Up to / Down to</b> = the rest-of-season tier moved since the previous note.</p>
+const TAKEH = `<p><b>Analysis</b> (player card): short comments written from our data after games, injuries and trades, plus a weekly review. On top, the facts it is based on, each with its source and time (e.g. RotoWire · Nov 3 ↗ opens the news). The line under them: when it was written, how long ago, what it followed (after BKN @ NYK) and the rules version; <b>NEW</b> = written under the current rules. "N games since the newest take" means he has played since. "No take yet": the analysis covers a small test set first. The same for every team, never advice for one team. A note's headline gives his rest-of-season tier, as the text does; a shorter period in brackets (<b>Top 60 (Top 100 until ~Nov 20)</b>); out: <b>Out until ~Dec 6, then Top 60</b>; <b>Up to / Down to</b> = the rest-of-season tier moved since the previous note.</p>
   <p><b>Tag + tier</b>, e.g. <b>LOCK · Top 50</b>: the tier is the per-game rank expected for the tag's period (Top 25 / 50 / 75 / 100 / 125 / 150). <b>Lock</b> steady role, keeps his tier all season · <b>Rental</b> bigger role until someone returns · <b>Stream</b> worth it for one week's games · <b>Stash</b> out now, valuable when back · <b>Radar</b> role may be changing, little proof yet · <b>Fade</b> value going down. <b>upside 50</b> (↑50 in lists): a realistic higher ceiling. <b>BELOW 150</b> (150+ in lists): not expected in the top 150, so no tag (a grey Radar or Fade can still show).</p>
-  <p><b>Claude &amp; news</b> (player card): Claude's comments and the news in one list, newest first. Each note: a headline (<b>Claude · Top 60, unchanged</b>, <b>Claude · Down to 150+</b>, <b>Injury</b>, <b>News</b>), the date and where it came from, then the full text. The first six are open; <b>Older</b> shows the rest.</p>
-  <p><b>The chart</b>: grey = how he played (last season's circle, then his season-to-date rank week by week, the dark dot = today's #N; while out a small grey dot on his last game). Purple = Claude's view: the line is the best guess at each date, the shade how far it can move; a dated change bends the line over the uncertain dates (<b>Duren back ~Nov 24, could slip</b>). Hatched column = out (no line), after it the line starts low and rises. A scenario widens the shade toward its tier, with one note at the end (<b>↑ Top 100 if usage returns to 16 · possible</b>; likely / possible / long shot). <b>WATCH ↑ Top 60</b> = the best tier a scenario reaches; the label is worked out from today's rank at every build.</p>
-  <p><b>Season</b>: one square per league week — colour = how he played that week (darker green = better, grey = outside the top 150), ▲ / ▼ = Claude's view moved that week, ✕ = out all week; tap a square for that week's line. <b>View periods</b>: only the stretches between view changes (dates, tier, the reason; games and minutes counted by the site).</p>`;
+  <p><b>Analysis &amp; news</b> (player card): the analysis and the news in one list, newest first. The analysis is written from our data, the same for every team. Each note: a headline (<b>Analysis · Top 60, unchanged</b>, <b>Analysis · Down to 150+</b>, <b>Injury</b>, <b>News</b>), the date and where it came from, then the full text. The first six are open; <b>Older</b> shows the rest.</p>
+  <p><b>The chart</b>: grey = how he played (last season's circle, then his season-to-date rank week by week, the dark dot = today's #N; while out a small grey dot on his last game). Purple = our view: the line is the best guess at each date, the shade how far it can move; a dated change bends the line over the uncertain dates (<b>Duren back ~Nov 24, could slip</b>). Hatched column = out (no line), after it the line starts low and rises. A scenario widens the shade toward its tier, with one note at the end (<b>↑ Top 100 if usage returns to 16 · possible</b>; likely / possible / long shot). <b>WATCH ↑ Top 60</b> = the best tier a scenario reaches; the label is worked out from today's rank at every build.</p>
+  <p><b>Season</b>: one square per league week — colour = how he played that week (darker green = better, grey = outside the top 150), ▲ / ▼ = our view moved that week, ✕ = out all week; tap a square for that week's line. <b>View periods</b>: only the stretches between view changes (dates, tier, the reason; games and minutes counted by the site).</p>`;
 const HELP = {
  team: `<h3>My team</h3>
-  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (the day chips: <b>Today</b> in green, then the next days; "8 games" = your starters with a game that day); <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top. A game a player missed while his NBA team played: on that day his tag says <b>OUT</b> with <b>DNP · reason</b> (illness, ankle … from that day's injury news); after it, his tag adds <b>missed Mon</b> until he plays again, and his card counts it (This week <b>0/3 GP · 1 missed</b>).</p>
+  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (the day chips: <b>Today</b> in green, then the next days; "8 games" = your starters with a game that day); <b>News</b> = the latest headlines and the analysis for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top. A game a player missed while his NBA team played: on that day his tag says <b>OUT</b> with <b>DNP · reason</b> (illness, ankle … from that day's injury news); after it, his tag adds <b>missed Mon</b> until he plays again, and his card counts it (This week <b>0/3 GP · 1 missed</b>).</p>
   ${TAKEH}`,
  games: `<h3>NBA</h3>
   <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>All</b> at the top of the list opens every game of the day, one under the other. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: who <b>did not play</b> and why. Wide screens: the game list starts folded into a narrow strip; the panel icon at its bottom opens it (and folds it again), and the page remembers your choice. <b>Standings</b>: the NBA standings.</p>
-  <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
+  <p><b>Analysis</b>: the label next to the name (CORE, WATCH …; only with <b>Experimental features</b> on in Settings) and the note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
   <p>Wide screens: the open matchup is shaded in the list. With the list open on an iPad-wide screen, one team's players show at a time: the two tabs above the table (your team | the opponent) switch it. <b>Hide list</b> at the list's foot folds it (both teams' tables side by side). The small <b>›</b> next to a team's name opens its team page.</p>
@@ -5857,7 +5869,7 @@ const HELP = {
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>League · Team stats · Season / Points</h3><p><b>Season totals</b>: season stat totals, the live week included (4.7K = 4,700). <b>Category wins</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
- stat: `<h3>League · Team stats · Week</h3><p>All teams' totals for the selected week (‹ Week › ; tap the week for the list). Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in settings (the grid icon at the top on wide screens).</p>
+ stat: `<h3>League · Team stats · Week</h3><p>All teams' totals for the selected week (‹ Week › ; tap the week for the list). Tap a header to sort. Colors: each column from best (green) to worst (red); can be turned off in Settings (the gear at the top).</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
  haram: `<h3>Haram</h3>
   <p><b>Top</b>: your average result if you'd played all ${N} teams this week, next to their average games played. <b>Bars</b>: how many teams you beat per category. <b>Grid</b>: the result vs each team (green won, red lost); # = league rank. Tap # or W–L to sort.</p>
@@ -5870,7 +5882,7 @@ const HELP = {
  bud: `<h3>League · Budgets</h3>
   <p>Each team's FAAB left (budget minus the winning bids logged), the bar, pick-ups this season and adds used this week, in standings order. <b>?</b> = a pick-up with unknown $, so at most this much is left.</p>`,
  pl: `<h3>Players</h3>
-  <p><b>Stats</b>: Season, last 2 weeks, last week or Today, per game. <b>Show</b>: all players, yours or free agents (FA); search by player or team. <b>Avg | Total</b>: stats per game or summed over the period; # and <b>Value</b> follow (Total: games played count). # = rank in 9-cat; <b>Value</b> = average z-score (v on the card); colors per column from best (green) to worst (red). Under the name: injury, Claude's tag + tier, games played. Tap a player for his card: averages, <b>More seasons</b> (older seasons, each with its rank that year), games, news, Claude's take, ownership, ⇄ Compare.</p>
+  <p><b>Stats</b>: Season, last 2 weeks, last week or Today, per game. <b>Show</b>: all players, yours or free agents (FA); search by player or team. <b>Avg | Total</b>: stats per game or summed over the period; # and <b>Value</b> follow (Total: games played count). # = rank in 9-cat; <b>Value</b> = average z-score (v on the card); colors per column from best (green) to worst (red). Under the name: injury, the view label + tier (Experimental features), games played. Tap a player for his card: averages, <b>More seasons</b> (older seasons, each with its rank that year), games, analysis &amp; news, ownership, ⇄ Compare.</p>
   ${TAKEH}`
 };
 
@@ -5881,9 +5893,11 @@ function openSettings(){
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
     <label class="set"><span>Colors in League Stats<small>shade each column from best (green) to worst (red)</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
     ${tkSet()}
+    <label class="set"><span>Experimental features<small>view labels (CORE, WATCH …) and the Tier / Our view filters in Players</small></span><input type="checkbox" id="setXp" ${XP() ? 'checked' : ''}><i></i></label>
     <details class="dbgd"><summary>How to read this page</summary><div class="hlp">${HELP[helpKey()] || ''}</div></details>
-    <details class="dbgd"><summary>Data status</summary>${debugInfo()}</details>`;
+    <details class="dbgd"><summary>Data status${(D.checks || []).length ? ` <i class="cbadge cbin">${D.checks.length}</i>` : ''}</summary>${debugInfo()}</details>`;
   $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); drawIcons(); };
+  $('#setXp').onchange = e => { st.set('xp', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('xp', e.target.checked); paint(); };
   $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); };
   $('#help').querySelectorAll('[data-stk],[data-stp]').forEach(b => b.onclick = e => { e.stopPropagation();
     if (b.dataset.stk) { glTkF = b.dataset.stk; st.set('tkf', glTkF); } else { glTkP = b.dataset.stp; st.set('tkp', glTkP); }
@@ -5892,10 +5906,10 @@ function openSettings(){
   $('#sheet').classList.add('on'); }
 // F77 (Serhat 8 Kas gece): Claude's takes on Games — which notes (All / Relevant / None) and where (Inline / Below), remembered in the browser
 function tkSet(){ const sg = (k, cur, xs) => `<div class="gl-seg">${xs.map(([v, t]) => `<button data-${k}="${v}" aria-pressed="${cur === v}">${t}</button>`).join('')}</div>`;
-  return `<div class="set setk"><span>Claude's takes on Games<small>Relevant = your players + free agents worth a look</small></span>${sg('stk', glTkF, [['all', 'All'], ['rel', 'Relevant'], ['none', 'None']])}</div>
+  return `<div class="set setk"><span>Analysis on Games<small>Relevant = your players + free agents worth a look</small></span>${sg('stk', glTkF, [['all', 'All'], ['rel', 'Relevant'], ['none', 'None']])}</div>
     <div class="set setk"><span>Takes placement<small>Inline under the player · Below the game</small></span>${sg('stp', glTkP, [['in', 'Inline'], ['below', 'Below']])}</div>`; }
 $('#dbg').onclick = openSettings;
-// wide screens: the settings as small icons in the header (the phone keeps them behind the gear)
+// the header icons: Refresh + Settings (F88; the other icons moved into Settings)
 const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
@@ -5907,9 +5921,9 @@ const IC = {
 function drawIcons(){
   const dark = document.documentElement.dataset.theme === 'dark';
   const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
-  $('#hic').innerHTML = b('reload', IC.reload, 'Refresh') + b('theme', dark ? IC.sun : IC.moon, dark ? 'Light mode' : 'Dark mode') + b('heat', IC.heat, 'Table colors (best green → worst red)', heatOn)
-    + b('help', IC.help, 'How to read this page') + b('data', IC.info, (D.checks || []).length ? `Data status · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Data status') + b('set', IC.gear, 'Settings');   // F77: Settings (dark mode, colors, Claude's takes)
-  { const d = document.querySelector('#hic [data-ic="data"]'); if (d && (D.checks || []).length) d.insertAdjacentHTML('beforeend', `<i class="cbadge">${D.checks.length}</i>`); }
+  // F88 (Serhat 10 Kas): only Refresh + Settings in the header; dark mode, table colors, how to read and data status live in Settings (same functions)
+  $('#hic').innerHTML = b('reload', IC.reload, 'Refresh') + b('set', IC.gear, (D.checks || []).length ? `Settings · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Settings');
+  { const d = document.querySelector('#hic [data-ic="set"]'); if (d && (D.checks || []).length) d.insertAdjacentHTML('beforeend', `<i class="cbadge">${D.checks.length}</i>`); }   // the data status count rides on the gear
   document.querySelectorAll('#hic [data-ic]').forEach(x => x.onclick = () => { const k = x.dataset.ic;
     if (k === 'reload') { x.classList.add('spin'); fetch(location.href.split('#')[0], {cache: 'reload'}).catch(() => {}).finally(() => location.reload()); }   // the installed app has no pull-to-refresh: fetch the page past the cache, then reload
     else if (k === 'theme') { const t = dark ? 'light' : 'dark'; st.set('theme', t); applyTheme(t); drawIcons(); }
@@ -5984,17 +5998,20 @@ let cardSlide = () => {}, teamSlide = () => {};
     if (sh.classList.contains('on') && sh.classList.contains('pcs')) cardSlide(k); else if ($('#tpage') && $('#tpage').classList.contains('on')) teamSlide(k); });
 })();
 // phones: drag the sheet down from its top to close it (like any bottom sheet); a grab handle shows it can be done
-(() => { const sh = $('#sheet'), bx = sh.querySelector('.box'); let y0 = null, dy = 0, t0 = 0, drag = false;
-  bx.addEventListener('touchstart', e => { if (bx.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; bx._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
-  bx.addEventListener('touchmove', e => { if (y0 == null) return; if (bx._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0;
-    if (!drag && Math.abs(e.touches[0].clientX - bx._xs) > Math.abs(dy)) { y0 = null; return; }   /* sideways: the player slide's, not a close */
-    if (!drag && (dy < 6 || bx.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
-    drag = true; e.preventDefault(); bx.style.transition = 'none'; bx.style.transform = `translateY(${Math.max(0, dy)}px)`; sh.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
-  bx.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
-    const fast = dy / Math.max(1, Date.now() - t0) > 0.6; bx.style.transition = 'transform .2s ease-out';
-    if (dy > 110 || (fast && dy > 40)) { bx.style.transform = 'translateY(100%)'; setTimeout(() => { sh.classList.remove('on', 'pcs'); bx.style.transform = bx.style.transition = sh.style.background = ''; }, 200); }
-    else { bx.style.transform = ''; sh.style.background = ''; setTimeout(() => bx.style.transition = '', 220); } });
-})();
+// K270 (Serhat 10 Kas): the team page (F76 sheet) closes the same way — before, the pull reached the page and reloaded it
+function dragClose(host, opt){ let y0 = null, dy = 0, t0 = 0, drag = false; const el = () => opt.el() || host;
+  host.addEventListener('touchstart', e => { if (!opt.on() || host.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; host._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
+  host.addEventListener('touchmove', e => { if (y0 == null) return; if (host._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0;
+    if (!drag && Math.abs(e.touches[0].clientX - host._xs) > Math.abs(dy)) { y0 = null; return; }   /* sideways: the player / team slide's, not a close */
+    if (!drag && (dy < 6 || host.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
+    drag = true; e.preventDefault(); const b = el(); b.style.transition = 'none'; b.style.transform = `translateY(${Math.max(0, dy)}px)`; opt.bg.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
+  host.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
+    const fast = dy / Math.max(1, Date.now() - t0) > 0.6, b = el(); b.style.transition = 'transform .2s ease-out';
+    if (dy > 110 || (fast && dy > 40)) { b.style.transform = 'translateY(100%)'; setTimeout(() => { opt.close(); b.style.transform = b.style.transition = opt.bg.style.background = ''; }, 200); }
+    else { b.style.transform = ''; opt.bg.style.background = ''; setTimeout(() => b.style.transition = '', 220); } });
+}
+(() => { const sh = $('#sheet'), bx = sh.querySelector('.box');
+  dragClose(bx, {on: () => true, el: () => bx, bg: sh, close: () => sh.classList.remove('on', 'pcs')}); })();
 
 const fd = s => new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const dd = s => new Date(s+'T12:00:00').getDate();
@@ -6198,10 +6215,16 @@ function liveFlash(prev){
 window.__live = {snap: liveSnap, flash: liveFlash};   // for the screen test
 window.__card = n => openCard(n);   // screen test / local checks: open a player's card by name
 window.__p8 = n => { const T = (D.tags || {})[n]; return T && (T.rv || 0) >= 11 ? P8SVG(n, T) : ''; };   // R90 / R91 (K228, F74): the screen test draws every P8 chart
-// F72 (G30): a tap on a team / player name lights it orange for a moment (touch screens; the mouse has its hover)
-const TAPNM = 'tr[data-tm] td.t > span:first-child,[data-pc] [data-full],tr[data-pc] td.n b > span:first-child,b[data-pc],b[data-tm],.mlt[data-tm],.tn1m[data-pc] > b,.tnch[data-pc] b,.hlr[data-pc] > b,tr[data-pc] td.ij1 > b,.mvs [data-pc]';
-document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const tg = e.target.closest && e.target.closest('[data-pc],[data-tm]'); if (!tg || !tg.closest('#out, #tpage')) return;
-  const el = tg.matches(TAPNM) ? tg : tg.querySelector(TAPNM) || tg; el.classList.add('tapf'); setTimeout(() => el.classList.remove('tapf'), 380); }, {passive: true});
+// F72 → K268 (Serhat 10 Kas, G47): touch feedback like Yahoo — nothing changes colour while scrolling (the old orange flash on pointerdown
+// lit names and numbers at the start of every scroll); a finger held still ~100 ms greys the whole row (.pressed), lifting / moving clears it
+(() => { const ROW = 'tr, .mlr, .hlr, .gl-ti, .tn1m, .tnch, .cpkr, .mwi'; let tm = 0, on = null, x0 = 0, y0 = 0;
+  const off = () => { clearTimeout(tm); tm = 0; if (on) { const r = on; on = null; setTimeout(() => r.classList.remove('pressed'), 120); } };
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; off(); const tg = e.target.closest && e.target.closest('[data-pc],[data-tm],[data-nbt]');
+    if (!tg || !tg.closest('#out, #tpage, #sheet, #tnews')) return; const row = tg.closest(ROW) || tg; x0 = e.clientX; y0 = e.clientY;
+    tm = setTimeout(() => { tm = 0; on = row; row.classList.add('pressed'); }, 100); }, {passive: true});
+  document.addEventListener('pointermove', e => { if ((tm || on) && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) off(); }, {passive: true});
+  ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, off, {passive: true}));
+  document.addEventListener('scroll', off, {capture: true, passive: true}); })();
 // oyuncunun süren haftadaki satırı: 'week' = gün gün toplam (bugün dahil), 'today' = sadece bugün
 function curLine(name, scope){
   const k = nm(name), T = LV.today, out = {...zero(), gp: 0, team: ''};
@@ -6931,7 +6954,7 @@ function gamesView(me){
     const xs = [...ns].flatMap(n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || ''))   /* K17 (Serhat 4 Kas): only notes this game / day triggered (game, injury, status, news, watch, trade); weekly reviews stay on the player card */.map(x => ({n, x}))).sort((a, b) => (a.x.src === 'a') - (b.x.src === 'a') || (!!(b.x.pv && b.x.pv !== b.x.vt)) - (!!(a.x.pv && a.x.pv !== a.x.vt)) || (b.x.at || '').localeCompare(a.x.at || ''));
     if (!xs.length) return '';
     // K131 (Serhat 5 Kas): under the game the takes fold into one line ("Claude's takes · 4: James, Embiid, Brown +1"); tap opens them
-    const who = [...new Set(xs.map(({n}) => pshort(n)))], lab = xs.some(({x}) => x.src !== 'a') ? "Claude's takes" : 'Quick notes';
+    const who = [...new Set(xs.map(({n}) => pshort(n)))], lab = xs.some(({x}) => x.src !== 'a') ? 'Analysis' : 'Quick notes';
     return `<details class="gnotes gnfold"><summary class="gnh"><span>${lab} · ${xs.length}</span><em>${esc(who.slice(0, 3).join(', '))}${who.length > 3 ? ' +' + (who.length - 3) : ''}</em></summary>${xs.map(nt).join('')}</details>`; };
   // K170 (Serhat 5 Kas, comments option 1 under the game): one line per player — name, owner, what the night did to Claude's view, his sentence; changed views first
   const VMK = x => { const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
@@ -6953,10 +6976,10 @@ function gamesView(me){
   // a take's view "then" and the one before can be on the old scale (Top 25 / 50 / 80 / 120 / 160): both go to the P8 tiers first, so "Top 160 → 150" is no move
   const P8N = t => { if (!t) return ''; if (/^(160\+|below 150|150\+)$/i.test(t)) return '150+'; if (/^out$/i.test(t)) return 'Out'; const m = /Top (\d+)/.exec(t); if (!m) return t;
     const r = +m[1], E = [10, 20, 35, 60, 100, 150]; let bi = 0; E.forEach((e, i) => { if (Math.abs(e - r) <= Math.abs(E[bi] - r)) bi = i; }); return P8T[bi]; };
-  const vwChip = (n, x) => { const pv = P8N(x && x.pv), vt = P8N(x && x.vt); if (pv && vt && pv !== vt) { const up = TNr(vt) < TNr(pv); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Claude's view moved: ${esc(x.pv)} → ${esc(x.vt)}">${up ? '▲' : '▼'} ${esc(pv)} → ${esc(vt.replace(/^Top /, ''))}</i>`; }
+  const vwChip = (n, x) => { const pv = P8N(x && x.pv), vt = P8N(x && x.vt); if (pv && vt && pv !== vt) { const up = TNr(vt) < TNr(pv); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Our view moved: ${esc(x.pv)} → ${esc(x.vt)}">${up ? '▲' : '▼'} ${esc(pv)} → ${esc(vt.replace(/^Top /, ''))}</i>`; }
     const t = (D.tags || {})[n]; if (!t || !t.prev || (t.prev.rv || 0) < 11 || !t.at) return ''; const d = t.at.slice(0, 10); if (d < gDay || d > addDay(gDay, 1)) return '';   // the view written that night
     const a = P8X(t.prev.range), b = P8X(t.ros_range) || (P8T.indexOf(t.ros) >= 0 ? [P8T.indexOf(t.ros), P8T.indexOf(t.ros)] : null); if (!a || !b || a[0] + a[1] === b[0] + b[1]) return '';
-    const up = b[0] + b[1] < a[0] + a[1]; return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Claude's view moved">${up ? '▲' : '▼'} ${esc(P8R(a))} → ${esc(P8R(b).replace(/^Top /, ''))}</i>`; };
+    const up = b[0] + b[1] < a[0] + a[1]; return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Our view moved">${up ? '▲' : '▼'} ${esc(P8R(a))} → ${esc(P8R(b).replace(/^Top /, ''))}</i>`; };
   const dayNotes = n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || '')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));   // K17: only what this night triggered
   const tkOf = (n, k, l) => { const x = dayNotes(n)[0], tu = l ? turnOf(k || nm(n), l) : [], vw = vwChip(n, x);
     const ch = [vw, ...tu.map(u => u === 'st' ? '<i class="gl-ch rl">Bench → starter</i>' : u === 'bn' ? '<i class="gl-ch rl">Starter → bench</i>' : `<i class="gl-ch bk" title="Missed ${u[1]} games">Back</i>`)].filter(Boolean).join('');
@@ -6969,7 +6992,7 @@ function gamesView(me){
     if (dn && (lb.length || tx)) return true; if (!tx) return false;
     return lb.some(x => TKW.has(x)) || tkGood(l); };
   const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'rel' && !!(tk.ch || tk.tx) && tk.rel;
-  const tkLab = n => { if (TKF === 'none') return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
+  const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
   const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
@@ -6982,7 +7005,7 @@ function gamesView(me){
     const xs = [...ns].filter(([n]) => !(seen && seen.has(n))).map(([n, [k, l]]) => ({n, tk: tkOf(n, k, l)})).filter(x => tkOn(x.tk))
       .sort((a, b) => b.tk.int - a.tk.int || W2(a.n) - W2(b.n) || a.n.localeCompare(b.n));
     if (!xs.length) return '';
-    return `<div class="gl-tb"><div class="gl-tbh">Claude's takes</div>${xs.map(({n, tk}) => `<div class="gl-ti"><div class="gl-tin"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${tkLab(n)}${own[n] ? `<small class="${own[n].team === me ? 'me' : own[n].team === opp ? 'op' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}</div><div class="gl-ntx">${tkTx(tk)}</div></div>`).join('')}</div>`; };
+    return `<div class="gl-tb"><div class="gl-tbh">Analysis</div>${xs.map(({n, tk}) => `<div class="gl-ti"><div class="gl-tin"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${tkLab(n)}${own[n] ? `<small class="${own[n].team === me ? 'me' : own[n].team === opp ? 'op' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}</div><div class="gl-ntx">${tkTx(tk)}</div></div>`).join('')}</div>`; };
   // F77: the takes bar (All / Relevant / None · Inline / Below) moved to Settings (tkSet)
   // the "All" item on top of the list: the day in one line (finals / live / to come · games with your players), YOU n
   const GRD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
@@ -7026,7 +7049,7 @@ function gamesView(me){
       else if (st && tm && playsN.has(tm)) X0.set(n, {why: st === 'out' ? 'out tonight' : st}); });
     const lnOf = n => n.replace(/ (Jr\.|Sr\.|II|III|IV)$/, '').split(' ').slice(-1)[0];
     const gains = n => { const tm = tmOf(n), ln = lnOf(n), G = new Map(), add = (y, txt, k) => { if (y === n || isOut(y) || (tm && tmOf(y) && tmOf(y) !== tm)) return; if (!G.has(y) || G.get(y).k > k) G.set(y, {txt, k}); };
-      if (ln.length >= 3) Object.entries(D.tags || {}).forEach(([y, t]) => { if (t.window && /Top/.test(t.tier || '') && new RegExp(`\\b${ln}\\b`).test(t.window)) add(y, `${t.tier && /Top/.test(t.tier) ? t.tier + ' ' : ''}${t.window} (Claude)`, 0); });
+      if (ln.length >= 3) Object.entries(D.tags || {}).forEach(([y, t]) => { if (t.window && /Top/.test(t.tier || '') && new RegExp(`\\b${ln}\\b`).test(t.window)) add(y, `${t.tier && /Top/.test(t.tier) ? t.tier + ' ' : ''}${t.window} (analysis)`, 0); });
       ((D.ww || {})[n] || []).filter(r => r[2] >= 22).forEach(([y, dm, mw, g]) => add(y, `+${Math.round(dm)} min without him (${Math.round(mw)} min, ${g} games)`, 1));
       const l0 = lineOf(n); if (tm && !(l0 && l0.min >= 12)) Object.entries(T.players || {}).forEach(([k, l]) => { const y = byN[k] || l.name || k, a = avgMin(y); if (l.team === tm && a != null && l.min - a >= 6 && l.min >= 24) add(y, `${Math.round(l.min)} min tonight (avg ${Math.round(a)})`, 2); });
       return [...G].map(([y, v]) => ({y, ...v})).sort((p, q) => p.k - q.k); };
@@ -7060,7 +7083,7 @@ function gamesView(me){
       if (ro) bits.push(`${Math.round(ro[0])}% rostered${ro[1] >= 0.5 ? ' ↑' + ro[1].toFixed(1) : ''}`);
       // K172: Claude's note on tonight's game when it is written (after the games, ~07:00); until then no sentence (the view's "why now" is not about tonight)
       const gt = ((D.advice || {})[c.n] || []).filter(x => x.kind === 'game' && x.date === gDay).sort((a, b) => (b.at || '').localeCompare(a.at || ''))[0], s1 = gt ? gt.text : '';
-      return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Claude: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
+      return `<div class="hlr hlw2" data-pc="${esc(c.n)}"><b>${esc(pshort(c.n))}</b><span>${esc(nbaOf(c.n))}</span><em class="fa">${esc(what)}</em><div class="hlw">${TAGB(c.n, false)}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}${s1 ? `<p>Analysis: ${esc(s1)}</p>` : ''}</div></div>`; }).join('');
     const played = Object.values(T.players || {}).some(l => (l.min || 0) > 0);   // K165 (Serhat 5 Kas): a day not played yet has no free-agent section
     const sec = [...(injH ? [['Injuries that open a spot', injH]] : []), ...(played ? [['Free agents worth a move', faH || '<div class="hle">No free agent worth a move right now.</div>']] : [])];   // K196: no opening → no injury section at all
     if (!sec.length) sec.push(['Tonight', '<div class="hle">No injury opens a spot and the games haven\'t started.</div>']);
@@ -7272,7 +7295,7 @@ function pcard(name){
   const projB = !pjx ? '' : `<div class="n1pj"><div class="n1pjh"><span class="n1s">Projection</span><div class="n1seg n1pjs">${[['cur', `Week ${PJ.cur ? PJ.cur.week : ''} · rest`], ['next', `Week ${PJ.next ? PJ.next.week : ''}`]].filter(([k]) => PJ[k]).map(([k, l]) => `<button data-pjw="${k}" aria-pressed="${(PJ[pjWk] ? pjWk : 'cur') === k}">${l}</button>`).join('')}</div></div>
     <div class="n1pjm"><b>${pjx.g}</b> game${pjx.g === 1 ? '' : 's'}${pjx.g_sched !== pjx.g ? ` <span>of ${pjx.g_sched} · ${[pjx.drop.some(d => d[1] === 'out') ? `out ${pjx.drop.filter(d => d[1] === 'out').length}${(D.injRet || {})[name] ? ', back ~' + pjd((D.injRet || {})[name]) : ''}` : '', ...pjx.drop.filter(d => d[1] === 'b2b').map(d => 'B2B rest ' + pjd(d[0]))].filter(Boolean).join(' · ')}</span>` : ''} · ${PJ.min} min</div>
     <div class="n1c pj">${CK.map(k => `<div><small>${CL[k]}</small><b>${pjv(k, pjx.pg[k === 'tov' ? 'tov' : k])}</b></div>`).join('')}</div>
-    <div class="n1pjw" title="${esc(PJ.why || '')}">per game · ${PJ.src === 'claude' ? "Claude's weights" : 'default weights'}: season ${Math.round((PJ.w.season || 0) * 100)} · 14 d ${Math.round((PJ.w.l14 || 0) * 100)} · 7 d ${Math.round((PJ.w.l7 || 0) * 100)}${PJ.w.prev ? ' · last season ' + Math.round(PJ.w.prev * 100) : ''}${PJ.why ? ' · ' + esc(PJ.why) : ''}</div></div>`;
+    <div class="n1pjw" title="${esc(PJ.why || '')}">per game · ${PJ.src === 'claude' ? "analysis weights" : 'default weights'}: season ${Math.round((PJ.w.season || 0) * 100)} · 14 d ${Math.round((PJ.w.l14 || 0) * 100)} · 7 d ${Math.round((PJ.w.l7 || 0) * 100)}${PJ.w.prev ? ' · last season ' + Math.round(PJ.w.prev * 100) : ''}${PJ.why ? ' · ' + esc(PJ.why) : ''}</div></div>`;
   // ownership: one folded line (closed by default — Serhat), tap → the stretches per team and older drafts
   const nsz = new Set(DH.map(h => h[0])).size;
   const ownF = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
@@ -7316,7 +7339,7 @@ const V9C = t => ({'Top 10': 'tr-10', 'Top 25': 'tr-25', 'Top 50': 'tr-50', 'Top
 const TAGB9 = (t, full) => { const out = t.role === 'out', now = out ? 'OUT' : V9T(t.tier), ros = t.ros && (out || t.ros !== t.tier) ? t.ros : '';
   const P = {low: 'low', mid: 'mid', high: 'high'}, up = t.upside ? `<b class="tup">↑${esc(t.upside.replace('Top ', ''))}${full && t.upside_p ? ' ' + P[t.upside_p] : ''}</b>` : '';
   const win = full && t.window && !/^(160\+|Below)/.test(t.tier || '') ? `<small>${esc(t.window.replace(/^out until /, ''))}</small>` : '';   // K174 (Serhat 6 Kas): at 160+ the period means nothing
-  const ttl = `Claude's view: now ${out ? 'out' : t.tier}${t.window ? ' (' + t.window + ')' : ''}${t.ros ? ' · rest of season ' + t.ros : ''}${t.upside ? ' · upside ' + t.upside + ' (' + (t.upside_p || '?') + (t.upside_if ? ': ' + t.upside_if : '') + ')' : ''}`;
+  const ttl = `Our view: now ${out ? 'out' : t.tier}${t.window ? ' (' + t.window + ')' : ''}${t.ros ? ' · rest of season ' + t.ros : ''}${t.upside ? ' · upside ' + t.upside + ' (' + (t.upside_p || '?') + (t.upside_if ? ': ' + t.upside_if : '') + ')' : ''}`;
   const lo = !out && !V9C(t.tier) && !V9C(t.ros) ? ' tg-low' : '';
   return `<i class="tgb tg-v9${lo}" title="${esc(ttl)}">${full ? '<span class="v9l">NOW</span>' : ''}${out ? `<small class="tr">${now}</small>` : `<small class="tr ${V9C(t.tier)}">${esc(now)}</small>`}${win}${ros ? `<span class="v9a">→</span>${full ? '<span class="v9l">ROS</span>' : ''}<small class="tr ${V9C(ros)}">${esc(V9T(ros))}</small>` : ''}${up}</i>`; };
 // v11 (Serhat 8 Nov, P8): the list row shows the label and ▲ / ▼ when the view moved in the last week
@@ -7326,16 +7349,16 @@ const TAGB11 = (t, full) => { const ros = P8RG(t, 'ros_range') || (P8T.indexOf(t
   const pr = t.prev && (t.prev.rv || 0) >= 11 ? P8RG({r: t.prev.range}, 'r') : null;   // a view from the old scale is not a move
   const mv = pr && ros ? ((ros[0] + ros[1]) < (pr[0] + pr[1]) ? '<span class="p8mv up">▲</span>' : (ros[0] + ros[1]) > (pr[0] + pr[1]) ? '<span class="p8mv dn">▼</span>' : '') : '';
   const rs = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`;
-  const ttl = `Claude's view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
+  const ttl = `Our view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
   return `<i class="tgb tg-v11" title="${esc(ttl)}">${P8LP(t.label).map(x => `<span class="p8tl ${P8LC(x)}">${esc(x)}</span>`).join('')}${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
-const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t) return ''; if ((t.rv || 0) >= 11) return TAGB11(t, full); if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
-  if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Claude's view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
+const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t || !XP()) return ''; /* F97: labels only with Experimental features on */ if ((t.rv || 0) >= 11) return TAGB11(t, full); if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
+  if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Our view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag
   const tier = t.tier ? (full ? t.tier : t.tier.replace('Top ', 'T').replace('Below 150', '150+')) : '', win = full && t.window ? t.window.replace(/^rest of season$/, 'season') : '';
   // K76 / F48 (Serhat 3 Nov, Take Tracker notes): colour says the value — a Below 150 view is grey whatever its tag; "upside 50" when Claude sees a higher ceiling
   const up = t.upside && t.upside !== t.tier ? (full ? ' · upside ' : ' ↑') + t.upside.replace('Top ', '') : '', low = t.tier === 'Below 150' ? ' tg-low' : '';
   // Serhat 3 Nov: Top 125 and better get a coloured tier (darker = higher) so the levels read at a glance; upside its own bold orange mark
   const tn = (t.tier || '').match(/Top (\d+)/), tc = tn && +tn[1] <= 125 ? ' tr-' + tn[1] : '', upB = up ? `<b class="tup">${esc(up.replace(' · upside ', '↑ ').trim())}</b>` : '';
-  return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Claude's view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small class="tr${tc}">${esc(tier)}</small>${upB}${win ? `<small>${esc(win)}</small>` : ''}` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
+  return `<i class="tgb tg-${TGC[t.tag]}${low}" title="Our view: ${esc(t.tag)}${t.tier ? ' · ' + esc(t.tier) : ''}${t.upside ? ' · upside ' + esc(t.upside) : ''}${t.window ? ' · ' + esc(t.window) : ''}">${esc(t.tag.toUpperCase())}${tier ? `<small class="tr${tc}">${esc(tier)}</small>${upB}${win ? `<small>${esc(win)}</small>` : ''}` : win ? `<small>${esc(win)}</small>` : ''}</i>`; };
 // F22: Claude's take — short comments written from our data after games / injuries / trades (newest 2)
 // Serhat 5 Nov: one timeline per player instead of "Claude's take" + "Latest": every headline and every take by time, newest first;
 // a take written on a headline sits under that headline, a take with no headline (weekly review, game note) stands on its own
@@ -7500,7 +7523,7 @@ function P8SVG(name, T){
   else if (!out && !gl.length) t.push(`<text x="${f((xH0 + XT) / 2)}" y="${f(TOP + n * RH / 2 + 4)}" class="p8x" text-anchor="middle">no games</text>`);
   xl.forEach(([xx, s, c, an]) => t.push(`<text x="${f(xx)}" y="${f(yb + 13)}" class="${c}" text-anchor="${an}">${esc(s)}</text>`));
   const y0 = Math.min(0, ...tb.map(o => o[1] - 3)), y1 = Math.max(H, ...tb.map(o => o[3] + 3));   // a word pushed over or under the chart widens the box
-  return `<svg viewBox="0 ${f(y0)} ${W} ${f(y1 - y0)}" class="p8svg v1" role="img" aria-label="Claude's view over time">${defs}${g.join('')}${t.join('')}</svg>`;
+  return `<svg viewBox="0 ${f(y0)} ${W} ${f(y1 - y0)}" class="p8svg v1" role="img" aria-label="Our view over time">${defs}${g.join('')}${t.join('')}</svg>`;
 }
 // the change a take made to the view (K239: "unchanged", not "= Top 35"; old scale read as v11)
 const F84CH = (pv, vt) => { const a = V11N(pv), b = V11N(vt); if (!b || !a) return ''; if (a === b) return '<i class="fmk eq">unchanged</i>';
@@ -7547,10 +7570,10 @@ function F84OLD(name, T){ const out = T.role === 'out', TN = t => { const m = /T
 function F84VIEW(name, T, src){ const at = src ? src.at : T.at || '';
   const when = at ? (F84HM(at) ? `${F84LD(at)}, ${F84HM(at)}` : fd(at.slice(0, 10))) : '';
   const tg = P8HAS(T, 'WATCH') ? labelTarget(T) : '', v11 = (T.rv || 0) >= 11;
-  const lab = !v11 ? '' : T.label ? P8LP(T.label).map(x => `<span class="p8lb ${P8LC(x)}">${esc(x)}${tg && x === 'WATCH' ? `<em> ↑ ${esc(tg)}</em>` : ''}</span>`).join('') : `<span class="p8lb p8-none" title="Claude doesn't see him in the top 150 this season">${T.role === 'out' ? 'OUT · 150+' : 'BELOW 150'}</span>`;
+  const lab = !v11 ? '' : T.label ? P8LP(T.label).map(x => `<span class="p8lb ${P8LC(x)}">${esc(x)}${tg && x === 'WATCH' ? `<em> ↑ ${esc(tg)}</em>` : ''}</span>`).join('') : `<span class="p8lb p8-none" title="Our view: not in the top 150 this season">${T.role === 'out' ? 'OUT · 150+' : 'BELOW 150'}</span>`;
   const ch = src ? F84CH(src.pv, src.vt) : '', moved = ch && !/eq/.test(ch), why = moved ? T.change_why || src.cw || '' : '';
   const txt = src ? src.text : T.now_why;
-  return `<div class="f84e f84v" data-at="${esc(at)}"><div class="f84vh"><b>Claude's view</b><span class="f84w0">${esc(when)}${src && P8KL[src.kind] ? ' · ' + P8KL[src.kind] : ''}</span><span class="f84lb">${lab}</span></div>
+  return `<div class="f84e f84v" data-at="${esc(at)}"><div class="f84vh"><b>Our view</b><span class="f84w0">${esc(when)}${src && P8KL[src.kind] ? ' · ' + P8KL[src.kind] : ''}</span><span class="f84lb">${lab}</span></div>
     ${ch ? `<div class="f84vc">${ch}${why ? `<span>${esc(why)}</span>` : ''}</div>` : ''}${v11 ? P8SVG(name, T) : F84OLD(name, T)}${txt ? `<p class="f84t">${esc(txt)}</p>` : ''}</div>`; }
 // D1: one flow, newest on top — Claude's entries and the news; the newest Claude entry carries the chart, news newer than it stays above it
 // ("newer than the view" until Claude has seen it); an older Claude entry folds to one line ("▸ Claude · Nov 5 · ▲ 150+ → Top 60 (Duren hurt)",
@@ -7574,7 +7597,7 @@ function feedBlockF84(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b
         <div class="f84s"><i class="fmk eq" title="view unchanged">=</i> ${rest ? `<details class="f84m"><summary>${esc(s1)}</summary><p>${esc(rest)}</p></details>` : `<span>${esc(s1)}</span>`}</div></div>`}); }
     else {   // an older view: one line, the text on tap
       const ch = F84CH(x.pv, x.vt), why = moved && x.cw ? ` <span class="f84cw">(${esc(x.cw)})</span>` : '';
-      items.push({at: x.at, wk: F84WK(F84SD(x.at)), h: `<details class="f84e f84c" data-at="${esc(x.at)}"><summary><span class="f84cl">Claude · ${day(x.at)}</span>${ch ? ch.replace('>unchanged<', '>checked, unchanged<') : `<i class="fmk eq">${esc(P8KL[x.kind] || 'note')}</i>`}${why}</summary><p>${esc(x.text)}</p></details>`}); } });
+      items.push({at: x.at, wk: F84WK(F84SD(x.at)), h: `<details class="f84e f84c" data-at="${esc(x.at)}"><summary><span class="f84cl">Analysis · ${day(x.at)}</span>${ch ? ch.replace('>unchanged<', '>checked, unchanged<') : `<i class="fmk eq">${esc(P8KL[x.kind] || 'note')}</i>`}${why}</summary><p>${esc(x.text)}</p></details>`}); } });
   // headlines: an injury story's newer headline replaces the older on the same row (≤ 4 days apart)
   const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
   const nw = ((D.news || {})[name] || []).slice(0, 20).filter(n => n.t && n.at).sort(byAt), grp = [];
@@ -7590,7 +7613,7 @@ function feedBlockF84(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b
   const wrows = wks.map(k => { const xs = items.filter(i => i.wk === k), r = F84WR(name, k), head = `<span class="f84wh"><b>Week ${k}</b><span>${esc(F84WD(k))}</span></span>${F84WL(r) || '<div class="f84sl">no games</div>'}`;
     return xs.length ? `<details class="f84e f84wk"><summary>${head}</summary><div class="f84wi">${xs.map(i => i.h).join('')}</div></details>` : `<div class="f84e f84wk">${head}</div>`; }).join('');
   if (!view && !items.length && !wrows) return '';
-  return `<div class="pcl">Claude &amp; news</div><div class="f84">${topI.map(i => i.h).join('')}${view}${midI.map(i => i.h).join('')}${wrows}</div>${F84HIST(name)}`; }
+  return `<div class="pcl">Analysis &amp; news</div><div class="f84">${topI.map(i => i.h).join('')}${view}${midI.map(i => i.h).join('')}${wrows}</div>${F84HIST(name)}`; }
 // KR-13 (Serhat 10 Kas, "Yahoo gibi; grafik yok, haber ve yorum"): the card's v1 feed — Claude's comments and the news in one list, newest first,
 // each a Yahoo-style note: a bold headline, "date time | source", the full text. No chart, no week rows, no season squares, no view periods (for now).
 // K253 (Serhat 10 Kas, Knueppel; S93): the Claude note's headline says what its text says — the rest-of-season tier (ros) first; a dated period
@@ -7624,7 +7647,7 @@ function feedBlock(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b.at
   return `<div class="pcl">Claude &amp; news</div><div class="v1f">${head}${more.length ? `<details class="v1more"><summary>Older (${more.length})</summary>${more.map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
-  if (!xs.length) return tg || owned ? `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. Claude writes for a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
+  if (!xs.length) return tg || owned ? `<div class="pcl">Analysis</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. The analysis covers a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const team = cpNba(name) || '';
   // K56: "after BKN @ NYK" instead of "after the game"; the matchup comes from the game line ("Nov 2 @ NYK · …")
@@ -7637,7 +7660,7 @@ function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(nam
   const isNew = x => D.take_rules >= 2 && (x.rv || 0) >= D.take_rules;   // F41: written under the current comment rules
   // K57: games played after the newest take (a quiet night gets no take; say the take is older than his last games)
   const gl = (D.glog || {})[name] || [], d0 = (xs[0].date || (xs[0].at || '').slice(0, 10)), since = gl.filter(r => r[0] > d0 && (r[2] || 0) > 0).length;
-  return `<div class="pcl">Claude's take</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => { const bx = BASIS(dd(x), name); return `<div class="ptk">`.concat(`<div class="ptby"><b>Claude</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>`, bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : '', '</div>'); }).join('')}</div>`; }
+  return `<div class="pcl">Analysis</div>${tg ? `<div class="ptag">${tg}</div>` : ''}<div class="ptake">${since ? `<div class="ptsince">${since} game${since > 1 ? 's' : ''} since the newest take</div>` : ''}${xs.map(x => { const bx = BASIS(dd(x), name); return `<div class="ptk">`.concat(`<div class="ptby"><b>Analysis</b><span title="${esc(x.at || '')}">${esc(WHEN(x.at))}</span>${x.at ? ' · ' + esc(ago(x.at)) : ''}${KD(x) ? ' · ' + esc(KD(x)) : ''}${x.rv ? ' · rules v' + x.rv : ''}${isNew(x) ? '<i class="ptnew">NEW</i>' : ''}</div><p class="ptx">${esc(x.text)}</p>`, bx ? `<div class="pbon"><span class="pbonl">Based on</span>${bx}</div>` : '', '</div>'); }).join('')}</div>`; }
 // the news a person would want for a player: fresh (a week), not a box-score recap, game-day notes only ~20 h, stories only when they name him
 function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i, fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;
@@ -7665,7 +7688,7 @@ function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.crea
   const G = []; xs.forEach(x => { const k = x.n + '|' + dayL(x.at), L = G[G.length - 1]; let g = L && L.k === k ? L : null; if (!g) G.push(g = {k, n: x.n, at: x.at, nw: [], cl: [], all: []}); (x.k === 'c' ? g.cl : g.nw).push(x); g.all.push(x); if (x.at > g.at) g.at = x.at; });
   const body = G.map(g => { const u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.all[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
     return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
-      ${g.all.map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Claude's take · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
+      ${g.all.map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${nNew ? nNew + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div><div class="tnb">${body || '<div class="tne">No news this week.</div>'}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
   el.classList.add('on'); document.body.classList.add('tnon');
@@ -7926,7 +7949,8 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
     const nb = d => { const i = TLIST.indexOf(tp.dataset.tm); return i >= 0 && TLIST[i + d] ? TLIST[i + d] : ''; };
     teamSlide = slider(tp, {on: () => tp.classList.contains('on'), cur: () => tp.querySelector('.tpg:not(.slgh)'), html: d => nb(d) ? teamPage(nb(d), false) : '',
       ghost: h => { const w = document.createElement('div'); w.innerHTML = h; const g = w.firstElementChild; const c = tp.querySelector('.tpg'); g.style.position = 'absolute'; g.style.top = (tp.scrollTop + c.offsetTop) + 'px'; g.style.left = c.offsetLeft + 'px'; g.style.width = c.offsetWidth + 'px'; g.style.margin = '0'; tp.appendChild(g); return g; },
-      go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }}); }
+      go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }});
+    dragClose(tp, {on: () => tp.classList.contains('on'), el: () => tp.querySelector('.tpg:not(.slgh)'), bg: tp, close: () => history.back()}); }   // K270
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = tp.querySelector('.tpmx').onclick = () => history.back();
@@ -8323,6 +8347,7 @@ function listWatchTarget(n){ const t = (D.tags || {})[n]; if (!t || !P8HAS(t, 'W
   const i = Math.min(...xs); return {i, s: i === 0 ? '10' : P8L[i]}; }
 function playerView(w, me, season){
   if (['paid','cv','vo','av','df'].includes(pK)) { pK = 'z'; pD = -1; }
+  if (!XP() && pTags.size) { pTags.clear(); st.set('ptags', ''); }   // F97: hidden filters are not applied (a remembered choice is cleared)
   if (Object.keys(D.tags || {}).length) { const L = PTAGL(), n0 = pTags.size; [...pTags].forEach(x => { if (!L.includes(x)) pTags.delete(x); }); if (pTags.size !== n0) st.set('ptags', [...pTags].join(',')); }   // K205: tags remembered from an older scale
   const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : per === 'l30' ? -30 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
@@ -8419,8 +8444,8 @@ function playerView(w, me, season){
   const TAGL = PTAGL(), V9ON = !V11ON && TAGL.includes('Upside');
   const pill = (attr, on, l, x = '') => `<button class="pfc" ${attr} aria-pressed="${on}"${x}>${l}</button>`;
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
-  const grpTags = V11ON ? `<div class="pft">Tier · this good or better</div>${chipsOf([...P8T, 'Out'])}<div class="pft">Claude's view</div>${chipsOf(P8LBL)}`
-    : `<div class="pft">${V9ON ? "Claude's view (now)" : "Claude's tags"}</div>${chipsOf(TAGL)}`;
+  const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Tier · this good or better</div>${chipsOf([...P8T, 'Out'])}<div class="pft">Our view</div>${chipsOf(P8LBL)}`
+    : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
   const nF = (pPer !== 'season') + (pMine || pFA) + pTags.size + (pK === 'adds');   // how many filters differ from the default
   const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
