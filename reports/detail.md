@@ -52,15 +52,15 @@
 - +0.8 John Collins (DET) · son 3 maç: 29dk 16.0p 5.0r 1.0s 1.0b 1.0 3PM FG %66 · gelecek hafta 4 maç · dün gece ilk 5: 28dk 24.0p 10.0r 2.0s 1.0b 2.0 3PM FG %69 (maç değeri +11.6)
 - +0.6 Robert Williams III (POR) · son 2 maç: 16dk 9.0p 6.5r 2.0s 2.5b FG %62 · gelecek hafta 4 maç
 - +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
-- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
 - +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Trey Alexander (UTA) · gelecek hafta 4 maç
-- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
 - +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
+- +0.6 Trey Alexander (UTA) · gelecek hafta 4 maç
 - +0.6 Jaron Pierre Jr. (NOP) · gelecek hafta 4 maç
+- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.4 Ryan Dunn (PHX) · son 4 maç: 22dk 6.0p 4.0r 1.0s 1.0b 1.0 3PM FG %45 · dakikası arttı: son 3 maç 22dk (önceki maçlar 12) · gelecek hafta 3 maç
 - +0.4 Luka Garza (BOS) · son 3 maç: 15dk 7.0p 5.7r 1.0b 1.7 3PM FG %44 · dakikası arttı: son 3 maç 19dk (önceki maçlar 8) · gelecek hafta 4 maç
 - +0.4 Yves Missi (NOP) · son 1 maç: 30dk 13.0p 14.0r 2.0s 3.0b FG %83 · Out: Missi (knee) is out for Friday's game against Minnesota. · gelecek hafta 4 maç
