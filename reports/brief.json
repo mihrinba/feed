@@ -70,26 +70,27 @@
   {
    "kind": "AL",
    "add": {
-    "name": "Tobias Harris",
-    "team": "SAS",
+    "name": "John Collins",
+    "team": "DET",
     "owner": "FA",
     "pos": [
+     "C",
      "F"
     ],
-    "pos_verified": false,
+    "pos_verified": true,
     "view": {
      "week": "Top 150",
      "ros": "Top 150",
      "range": [
-      "Top 100",
+      "Top 150",
       "150+"
      ],
-     "up": null,
-     "up_if": null,
-     "why": "sakat ama ~11.11 dönüyor",
-     "label": "STASH",
-     "role": "out",
-     "at": "2026-11-09",
+     "up": "Top 100",
+     "up_if": "if usage returns to 16",
+     "why": "",
+     "label": "BUBBLE",
+     "role": "own",
+     "at": "2026-11-08",
      "window": null
     }
    },
@@ -118,16 +119,16 @@
     }
    },
    "compared_with": "Kel'el Ware",
-   "bid": 1,
+   "bid": 6,
    "bid_range": [
-    1,
-    3
+    6,
+    8
    ],
-   "bid_why": "rekabet işareti yok",
+   "bid_why": "rekabet işareti var (Dan'in board'u / ESPN sahiplik artışı)",
    "gain_tiers": 1,
    "ros_gain_tiers": 1,
-   "text": "Kel'el Ware yerine alırsak kazandırdığı: top çalma, sayı, FT%; kaybettirdiği: blok, ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.",
-   "games": 3,
+   "text": "Kel'el Ware yerine alırsak kazandırdığı: FG%, sayı. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.",
+   "games": 4,
    "drop_games": 3
   }
  ],
@@ -158,27 +159,26 @@
    "note": "Kel'el Ware yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: top çalma)"
   },
   {
-   "name": "John Collins",
-   "team": "DET",
+   "name": "Tobias Harris",
+   "team": "SAS",
    "owner": "FA",
    "pos": [
-    "C",
     "F"
    ],
-   "pos_verified": true,
+   "pos_verified": false,
    "view": {
     "week": "Top 150",
     "ros": "Top 150",
     "range": [
-     "Top 150",
+     "Top 100",
      "150+"
     ],
-    "up": "Top 100",
-    "up_if": "if usage returns to 16",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-08",
+    "up": null,
+    "up_if": null,
+    "why": "sakat ama ~11.11 dönüyor",
+    "label": "STASH",
+    "role": "out",
+    "at": "2026-11-09",
     "window": null
    },
    "note": "Brayden Burries'den iyi değil (görüşe göre)"
@@ -315,23 +315,22 @@
    "note": "Brayden Burries'den iyi değil (görüşe göre)"
   },
   {
-   "name": "Andrew Wiggins",
-   "team": "MIA",
+   "name": "Ryan Kalkbrenner",
+   "team": "CHA",
    "owner": "FA",
    "pos": [
-    "F",
-    "G"
+    "C"
    ],
    "pos_verified": false,
    "view": {
     "week": "150+",
     "ros": "150+",
     "range": [
-     "Top 150",
+     "150+",
      "150+"
     ],
     "up": "Top 100",
-    "up_if": "if minutes reach 30+",
+    "up_if": "if minutes reach 26+",
     "why": "",
     "label": "WATCH",
     "role": "own",
@@ -619,22 +618,6 @@
   },
   {
    "player": {
-    "name": "Bilal Coulibaly",
-    "team": "WAS",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": false
-   },
-   "texts": [
-    "Out: Coulibaly (hand) is out for Monday's game against the Pistons.",
-    "ilk beşten çıktı"
-   ]
-  },
-  {
-   "player": {
     "name": "Kel'el Ware",
     "team": "MIL",
     "owner": "Underwood",
@@ -645,6 +628,22 @@
    },
    "texts": [
     "dakikası düştü: son 3 maç 15dk (önceki maçlar 21)"
+   ]
+  },
+  {
+   "player": {
+    "name": "Bilal Coulibaly",
+    "team": "WAS",
+    "owner": "Underwood",
+    "pos": [
+     "F",
+     "G"
+    ],
+    "pos_verified": false
+   },
+   "texts": [
+    "ilk beşten çıktı",
+    "gün gün: Coulibaly (hand) is out for Monday's game against the Pistons."
    ]
   },
   {
@@ -687,7 +686,7 @@
     "pos_verified": true
    },
    "texts": [
-    "Out: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Reg"
+    "gün gün: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Reg"
    ]
   },
   {
@@ -701,15 +700,38 @@
     "pos_verified": true
    },
    "texts": [
-    "gün gün: Markkanen (wrist) is out for Sunday's game against the Timberwolves, Shreyas Laddha of The Salt Lake Tribune r"
+    "gün gün: Markkanen (wrist) is questionable for Tuesday's game against Miami."
    ]
   }
  ],
- "matchup": null,
+ "matchup": {
+  "opp": "UC",
+  "lead": [
+   "FT%",
+   "TO"
+  ],
+  "trail": [
+   "PTS",
+   "REB",
+   "AST",
+   "STL",
+   "BLK",
+   "3PM",
+   "FG%"
+  ],
+  "gp": [
+   3,
+   6
+  ],
+  "left": [
+   44,
+   40
+  ]
+ },
  "next": {
   "week": 5,
   "opp": null,
-  "mine": 33,
+  "mine": 34,
   "theirs": null,
   "this_week": false
  },
@@ -793,20 +815,20 @@
  },
  "lineup": {
   "start": [
-   "Grayson Allen",
-   "Obi Toppin",
-   "Brayden Burries",
-   "Tyler Herro",
-   "Jaxson Hayes",
-   "Lauri Markkanen",
+   "Bilal Coulibaly",
    "Norman Powell",
+   "Tyler Herro",
+   "Lauri Markkanen",
+   "Jaxson Hayes",
+   "Grayson Allen",
    "Austin Reaves",
-   "Kel'el Ware",
+   "Brayden Burries",
+   "Obi Toppin",
    "Karl-Anthony Towns"
   ],
   "bench": [
    "Santi Aldama",
-   "Bilal Coulibaly"
+   "Kel'el Ware"
   ]
  },
  "my_roster": [
@@ -887,6 +909,24 @@
    }
   },
   {
+   "name": "Grayson Allen",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "150+"
+    ],
+    "up": "Top 60",
+    "up_if": "if minutes reach 30+",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
    "name": "Tyler Herro",
    "view": {
     "week": "Top 60",
@@ -917,24 +957,6 @@
     "up_if": null,
     "why": "",
     "label": "ROSTER",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
-   "name": "Grayson Allen",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "150+"
-    ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 30+",
-    "why": "",
-    "label": "BUBBLE",
     "role": "own",
     "at": "2026-11-09",
     "window": null
@@ -977,12 +999,12 @@
    }
   },
   {
-   "name": "Kel'el Ware",
+   "name": "Bilal Coulibaly",
    "view": {
     "week": "150+",
     "ros": "150+",
     "range": [
-     "Top 100",
+     "Top 150",
      "150+"
     ],
     "up": null,
@@ -995,12 +1017,12 @@
    }
   },
   {
-   "name": "Bilal Coulibaly",
+   "name": "Kel'el Ware",
    "view": {
     "week": "150+",
     "ros": "150+",
     "range": [
-     "Top 150",
+     "Top 100",
      "150+"
     ],
     "up": null,
@@ -1075,25 +1097,6 @@
    }
   },
   {
-   "name": "Tobias Harris",
-   "team": "SAS",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "sakat ama ~11.11 dönüyor",
-    "label": "STASH",
-    "role": "out",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
    "name": "John Collins",
    "team": "DET",
    "view": {
@@ -1109,6 +1112,25 @@
     "label": "BUBBLE",
     "role": "own",
     "at": "2026-11-08",
+    "window": null
+   }
+  },
+  {
+   "name": "Tobias Harris",
+   "team": "SAS",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "sakat ama ~11.11 dönüyor",
+    "label": "STASH",
+    "role": "out",
+    "at": "2026-11-09",
     "window": null
    }
   },
@@ -1231,7 +1253,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-10T00:20:34+00:00",
- "last_game_date": "2026-11-08",
+ "generated_utc": "2026-11-10T05:53:49+00:00",
+ "last_game_date": "2026-11-09",
  "notes": []
 }
