@@ -84,7 +84,7 @@ def merge(out):
                     L = [x for x in adv["players"].get(n, []) if x.get("id") != t["id"]]
                     if t.get("kind") == "review":   # K233 (9 Kas, Burries): aynı gün yeni review gelince o günün eski review'u silinir
                         L = [x for x in L if not same_day_review(x, t)]
-                    adv["players"][n] = ([t] + L)[:5]
+                    adv["players"][n] = ([t] + L)[:3]   # Serhat 10 Kas: oyuncu başına en yeni 3 yorum (eskiden 5)
             if p.get("view"):
                 old = st["players"].get(n) or {}
                 # 6 Kas: geçmişte ROS / rol / upside da tutulur (arşiv ve görüş geçmişi ROS'u da görsün)
