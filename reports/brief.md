@@ -11,7 +11,7 @@ _Son maç günü: 2026-11-09_
   - Veride: sakatlıktan dönüyor (~11-11), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
   - Tobias Harris: henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · H5 3 maç | Kel'el Ware: H5 3 maç
 - Bırakma sırası (görüşe göre, en zayıftan): Kel'el Ware (ROS Top 100–150+ · görüş 2026-11-09); Brayden Burries (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes hold near 30) · görüş 2026-11-09); John Collins (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if usage returns to 16) · görüş 2026-11-10)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro, Lauri Markkanen
+- Bırakılmaz (CORE / STASH): Austin Reaves, Lauri Markkanen, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Obi Toppin (IND)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-09 · H5 3 maç · son 3 maç: 20dk 10.3p 4.7r 1.0 3PM FG %48 — Brayden Burries'den iyi değil (görüşe göre)
@@ -39,21 +39,21 @@ _Son maç günü: 2026-11-09_
 - Board'dan çıkanlar: Mario Hezonja, Sam Merrill, Jeremiah Fears, Saddiq Bey
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Register reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Collin Sexton
-- 🆕 **Tyler Herro** (MIL, BENİM) Day-To-Day: Herro (contusion) is listed as questionable for Tuesday's game against the Knicks. → dakika açılabilir: Kyle Kuzma, AJ Green, Kasparas Jakucionis
 - 🆕 **Norman Powell** (CHI, BENİM) Day-To-Day: Powell (shoulder) has been ruled out for Sunday's game against the 76ers, Adam Aaronson of PhillyVoice.com reports. → dakika açılabilir: Patrick Williams, Isaac Okoro, Tre Jones
+- 🆕 **Tyler Herro** (MIL, BENİM) Day-To-Day: Herro (contusion) is listed as questionable for Tuesday's game against the Knicks. → dakika açılabilir: Kyle Kuzma, AJ Green, Kasparas Jakucionis
+- 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Register reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Collin Sexton
 - 🆕 **Lauri Markkanen** (UTA, BENİM) Day-To-Day: Markkanen (wrist) is questionable for Tuesday's game against Miami. → dakika açılabilir: Josh Okogie, Josh Green, Isaiah Collier
 - Sakatlık listesinden çıkanlar (sahipli): Mitchell Robinson, Jarrett Allen, Cameron Johnson, Christian Braun, Jamal Murray, Aaron Gordon, Nikola Jokic, Isaiah Jackson
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Ryan Kalkbrenner (CHA)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes stay near 30) · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 35dk (beklenen ~17); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (blok, ribaund); dakikası arttı: son 3 maç 24dk (önceki maçlar 16) — o maçta Brandon Miller, Moussa Diabate, Kon Knueppel oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 35dk (beklenen ~17); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (blok, ribaund); dakikası arttı: son 3 maç 24dk (önceki maçlar 16) — o maçta Dennis Schroder, Moussa Diabate, Brandon Miller oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 25dk 6.0p 8.0r 1.3b · gelecek hafta 2 maç
 - **Herbert Jones (NOP)** — ROS Top 100–150+ · BUBBLE · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Yves Missi yokken 24dk (normalde 18); Yves Missi dönüşü ~16.11 bekleniyor (gelecek haftadan önce) — o maçta Zion Williamson, Trey Murphy III, Trendon Watford oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Yves Missi yokken 24dk (normalde 18); Yves Missi dönüşü ~16.11 bekleniyor (gelecek haftadan önce) — o maçta Zion Williamson, Trendon Watford, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 24dk 4.0p 3.8r FG %28 · gelecek hafta 4 maç
 - **Sion James (CHA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~25.11'e kadar · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 33dk (beklenen ~25) — o maçta Brandon Miller, Moussa Diabate, Kon Knueppel oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 33dk (beklenen ~25) — o maçta Dennis Schroder, Moussa Diabate, Brandon Miller oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 28dk 10.7p 3.0r 1.7s 2.0 3PM FG %46 · gelecek hafta 2 maç
 - **Kevin Huerter (DET)** — ROS 150+ · görüş 2026-11-08
   - Veride: beklenenden çok dakika aldı: 33dk (beklenen ~22); dakikası arttı: son 3 maç 29dk (önceki maçlar 21); hücumda daha fazla top alıyor — o maçta Jalen Duren, Isaiah Joe oynamadı → büyük ihtimalle onların dakikası
@@ -71,7 +71,7 @@ _Son maç günü: 2026-11-09_
   - Veride: 23dk (beklenen ~16) ama maç 26 farkla bitti: çöp dakika olabilir; dakikası arttı: son 3 maç 22dk (önceki maçlar 12)
   - son 4 maç: 22dk 6.0p 4.0r 1.0s 1.0b 1.0 3PM FG %45 · gelecek hafta 3 maç
 - **Bennett Stirtz (OKC)** — ROS 150+ · görüş 2026-11-08
-  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 5); Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 5); Chet Holmgren yokken 24dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 3 maç: 25dk 13.0p 2.3r 1.3s 2.7 3PM FG %50 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -86,8 +86,8 @@ _Son maç günü: 2026-11-09_
 
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde FT%, TO · geride PTS, REB, AST, STL, BLK, 3PM, FG% · oynanan maç 2–5 · kalan maç 34–32
-- H5 önerilen ilk 10: Norman Powell† 4, Austin Reaves 3, Karl-Anthony Towns† 4, Brayden Burries 3, Tyler Herro 3, Jaxson Hayes 4, Robert Williams III 4, John Collins 4, Lauri Markkanen 4, Grayson Allen† 2 · yedek: Santi Aldama 3, Kel'el Ware 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Brayden Burries 3, Robert Williams III 4, Grayson Allen† 2, Jaxson Hayes 4, Austin Reaves 3, John Collins 4, Norman Powell† 4, Lauri Markkanen 4, Tyler Herro 3, Karl-Anthony Towns† 4 · yedek: Santi Aldama 3, Kel'el Ware 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
