@@ -350,6 +350,11 @@ PROBE = r"""
       if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
         if (!n.querySelector('.v1hd b') || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik'); });
+      // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
+      if (ns.length > 3) add('R144', `${ns.length} açık not (en çok 3)`);
+      { const nc = v1.querySelectorAll('.v1c').length; if (nc > 3) add('R144', `${nc} analiz notu (Older dahil en çok 3)`); }
+      const old7 = [...v1.querySelectorAll('.v1n')].filter(n => n.dataset.at && Date.now() - Date.parse(n.dataset.at) > 7 * 864e5 + 6e4); if (old7.length) add('R144', `${old7.length} not 7 günden eski (${old7[0].dataset.at.slice(0, 10)})`);
+      const pcl = v1.previousElementSibling; if (/Claude/.test((pcl ? pcl.textContent : '') + [...v1.querySelectorAll('.v1hd')].map(x => x.textContent).join(' '))) add('R144', 'akışta "Claude" adı var');
       // R127 (K253, S93): the newest Claude note's headline says the rest-of-season tier (ros) like its text; a dated period with its end; out → "Out until ~…, then …"
       const DD = JSON.parse(document.getElementById('data').textContent), cn = (document.querySelector('#sheet [data-cmp]') || {}).dataset, T = cn && (DD.tags || {})[cn.cmp], c1 = v1.querySelector('.v1c');
       const VN = t => ({'Top 25': 'Top 20', 'Top 50': 'Top 60', 'Top 75': 'Top 100', 'Top 80': 'Top 100', 'Top 120': 'Top 100', 'Top 125': 'Top 150', 'Top 160': 'Top 150', '160+': '150+', 'Below 150': '150+'})[t] || t;
@@ -404,6 +409,19 @@ PROBE = r"""
       const t = [...document.querySelectorAll('#out .mwt > div')].filter(vis).length, sw = document.querySelector('#out .mwsw');
       if (t < 2) { if (!vis(sw) || sw.querySelectorAll('[data-wsd]').length !== 2 || sw.querySelectorAll('[aria-pressed="true"]').length !== 1) add('R124', 'tek tablo var ama benim | rakip sekmeleri yok'); }
       else if (vis(sw)) add('R124', 'iki tablo yan yana iken sekmeler görünüyor'); } }
+  // t3 · R140 (F94, Serhat 10 Kas): NBA › Standings'te L10 yok; "Owned" = o NBA takımının lig kadrolarındaki (IL dahil) oyuncu sayısı
+  if (view === 'nba_st') { const DD = JSON.parse(document.getElementById('data').textContent), own = {};
+    Object.values(DD.rosters || {}).forEach(pl => pl.forEach(p => { const t = (DD.nbaTeam || {})[p.name] || p.nba; if (t) own[t] = (own[t] || 0) + 1; }));
+    const ths = [...document.querySelectorAll('#out .nbt th')].map(e => e.textContent.trim().toUpperCase());
+    if (ths.includes('L10')) add('R140', 'L10 sütunu var'); if (!ths.includes('OWNED')) add('R140', 'Owned sütunu yok');
+    let n = 0; document.querySelectorAll('#out tr[data-nbt]').forEach(r => { const c = r.querySelector('td.nbown'); if ((!c || +c.textContent !== (own[r.dataset.nbt] || 0)) && n++ < 2) add('R140', `${r.dataset.nbt}: Owned ${c ? c.textContent : 'yok'} ≠ ${own[r.dataset.nbt] || 0}`); }); }
+  // t3 · R141 (F95): box score'da uzun adlar takma adla değil ("NAW" / "Mamu" yerine "N. Alexander-W." / "S. Mamukelashvili"; sığmazsa soyadı)
+  if (['games', 'games_day'].includes(view)) { const PN = (JSON.parse(document.getElementById('data').textContent).pnames) || {}; let n = 0;
+    document.querySelectorAll('#out .gbx tr[data-pc] td.gn [data-fit]').forEach(e => { const k = PN[e.closest('tr').dataset.pc]; const t = (e.dataset.orig || e.textContent).trim(); if (vis(e) && k && k[0].length > 14 && k[1] !== k[0] && t === k[1] && n++ < 3) add('R141', `"${t}" takma ad (${k[0]})`); }); }   // the first form (pshort); the fit chain may still end on the nickname when nothing else fits (G8)
+  // t3 · R142 (F98): telefonda / iPad dikeyde "All games" satırında açık bir düğme: kapalıyken "Show all box scores ▾", açıkken "Hide box scores ▴"; YOU rozeti düğmenin dışında
+  if (['games', 'games_day'].includes(view) && W < 1080) { const b = document.querySelector('#out .gl-allw [data-gall]'), on = view === 'games_day';
+    if (!b || !vis(b) || b.tagName !== 'BUTTON') add('R142', '"Show all box scores" düğmesi yok');
+    else { const t = b.textContent.trim(); if (on ? !/^Hide box scores/.test(t) : !/^Show all box scores/.test(t)) add('R142', `düğme yazısı "${t}"`); if (b.querySelector('.gtag')) add('R142', 'YOU rozeti düğmenin içinde'); } }
   // R125 (F89 / F90, Serhat 10 Kas): NBA › Games geniş ekranda liste açılışta katlı; box score'larda "Team" toplam satırı yok
   if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
     const tt = [...document.querySelectorAll('#out tr.gl-tot, #out tr.dvtot')].filter(vis).length; if (tt) add('R125', `${tt} "Team" toplam satırı var`); }
@@ -476,6 +494,27 @@ async () => { const t = [...document.querySelectorAll('#out [data-pc], #out [dat
   if (row.classList.contains('pressed')) return 'bırakınca gri kalmadı mı: .pressed duruyor';
   ev('pointerdown'); await w(30); ev('pointermove', 0, 30); await w(150); const mv = row.classList.contains('pressed'); ev('pointerup'); await w(150);
   if (mv) return 'kaydırırken satır gri oldu'; if (document.querySelector('.tapf')) return 'turuncu parlama (.tapf) var'; return ''; }
+# t3 · R145 (F95): phones / iPad portrait, Games → All — scrolled into a game, its score header stays at the top of the screen (sticky);
+# R143 (K269): a game in a player's card game log → NBA › Games, that game open at the top of the screen, his row in view and lit for a moment
+T3POST = r"""
+async ({view}) => { const bad = [], W = document.documentElement.clientWidth, wait = t => new Promise(r => setTimeout(r, t));
+  if (view === 'games_day' && W < 1080) { const g = document.querySelectorAll('#out .gms .gm.gl-ao')[1];
+    if (g) { scrollTo(0, g.getBoundingClientRect().top + scrollY + 300); await wait(80); const h = g.querySelector(':scope > .gh2'), t = h ? h.getBoundingClientRect().top : 999;
+      if (Math.abs(t) > 2) bad.push(['R145', `maçın içindeyken skor başlığı yapışık değil (üst ${Math.round(t)} px)`]); } }
+  if (view === 'games') { const D = JSON.parse(document.getElementById('data').textContent), td = (D.demoLive || {}).date || '';
+    const teams = new Set(((D.demoLive || {}).games || []).flatMap(g => g.teams)), pl = Object.entries((D.demoLive || {}).players || {}).filter(([n, x]) => x.played && teams.has(x.team) && ((D.glog || {})[n] || []).some(r => r[0] < td)).map(([n]) => n)[0];
+    if (!pl || !window.__card) return bad; window.__card(pl); await wait(500);
+    const b = [...document.querySelectorAll('#sheet [data-gogame]')].find(x => x.dataset.gogame.split('|')[3] === pl && x.dataset.gogame < td);
+    if (!b) { bad.push(['R143', `${pl}: kartta maç satırı yok`]); return bad; }
+    b.click(); await wait(250);
+    const g = document.querySelector(W >= 1080 ? '#out .gwide .gpane' : '#out .gms .gm.on'), r = g && [...g.querySelectorAll('tr[data-pc]')].find(x => x.dataset.pc === pl);
+    const nb = W < 1080 ? ((document.querySelector('.ntabs') || {}).offsetHeight || 0) : 0;
+    if (!g) bad.push(['R143', 'karttan gelince maç açık değil']);
+    else if (!r) bad.push(['R143', `${pl} satırı maçta yok`]);
+    else { const q = r.getBoundingClientRect(); if (q.top < 0 || q.bottom > innerHeight - nb) bad.push(['R143', `${pl} satırı ekranda değil (${Math.round(q.top)} px)`]);
+      if (!r.classList.contains('k269')) bad.push(['R143', 'oyuncunun satırı vurgulanmadı']);
+      const gt = g.getBoundingClientRect().top; if (gt > 40 && document.documentElement.scrollHeight - innerHeight - scrollY > 40 && q.bottom < innerHeight * .7) bad.push(['R143', `maç kartı ekranın üstünde değil (${Math.round(gt)} px)`]); } }
+  return bad; }
 """
 
 
@@ -634,6 +673,11 @@ def shoot(url, tag, devices, views, themes):
                             if r: m["bad"].append(["R131", r])
                         except Exception as e:
                             m["bad"].append(["R131", f"denenemedi: {str(e).splitlines()[0][:80]}"])
+                    if v in ("games", "games_day"):   # t3 · R143 (K269) / R145 (F95): after the shot (scrolls; no effect on R0)
+                        try:
+                            for r_, msg in p.evaluate(T3POST, {"view": v}): m["bad"].append([r_, msg])
+                        except Exception as e:
+                            m["bad"].append(["R143", f"denenemedi: {str(e).splitlines()[0][:80]}"])
                     if v in ("mu", "mu_today"):   # R59 (K191): a live change lights a player cell, the total row and the list score on every device (after the shot: no effect on R0)
                         try:
                             miss = p.evaluate(LIVEFLASH)
