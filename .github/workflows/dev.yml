@@ -2,20 +2,14 @@ name: Test sitesi (dev)
 # dev dalındaki site kodu + main'deki güncel veri → https://dev.mihrinba.workers.dev (Cloudflare Worker "dev", Access arkasında; 9 Kas'tan beri GitHub Pages'e yayın yok)
 # Canlıya alma: dev → main birleştirilir (tek komut) (Claude'a "proda aktar"); main'e gelen push hat.yml ile canlı siteyi yayınlar.
 on:
-  push:
-    branches: [dev]
-    paths: ["site/**", "lib/**", ".github/workflows/dev.yml"]
+  # KR-14 (Serhat 10 Kas): dev yalnız Serhat "kur" deyince kurulur (elle: gh workflow run dev.yml --ref dev). Push ya da hat dev'i kurmaz.
   workflow_dispatch: {}
-  workflow_run:   # K251 (10 Kas): hat main'deki veriyi güncelleyince dev de yeniden kurulsun (bu tetikleyici main'deki kopyadan okunur)
-    workflows: ["Günlük hat (NBA + lig → tavsiye + site)"]
-    types: [completed]
 permissions:
   contents: read
 concurrency: { group: dev-site, cancel-in-progress: true }   # arka arkaya push: sadece sonuncusu kurulur
 jobs:
   dev:
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
