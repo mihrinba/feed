@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 PROBE = r"""
@@ -210,6 +210,9 @@ PROBE = r"""
     if (T.right - right > 6) add('R14', `${name(t)}: son hücre ${Math.round(right)} < tablo ${Math.round(T.right)}`); });
   // R38 sayfa çizildi: "This page failed to draw" yok (render() hatası)
   { const o = document.querySelector('#out'); if (o && /failed to draw/i.test(o.textContent)) add('R38', 'sayfa çizilemedi: ' + o.textContent.trim().slice(0, 80)); }
+  // R122 (K257, Serhat 10 Kas: NBA › Standings "Can't find variable: nbOpen"): hiçbir yerde (sayfa, takım sayfası, oyuncu kartı) "failed to draw" yok; NBA › Standings de test edilir (nba_st)
+  { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1}); let t = ''; while (tw.nextNode()) t += tw.currentNode.textContent; if (/failed to draw/i.test(t)) add('R122', 'çizilemedi: ' + t.slice(t.search(/failed to draw/i), t.search(/failed to draw/i) + 80)); }
+  if (view === 'nba_st' && !document.querySelector('#out tr[data-nbt]')) add('R122', 'NBA › Standings tablosu yok');
   // R40 tablo başlıkları: bir başlık satırındaki görünen hücreler aynı üst / alt kenarda (Players başlığı iki kat oldu, Serhat 2 Kas)
   document.querySelectorAll('#out thead tr, #tpage thead tr').forEach(tr => { const cs = [...tr.children].filter(vis).map(c => c.getBoundingClientRect()); if (cs.length < 3) return;
     const G = {}; cs.forEach(r => { const k = Math.round(r.top / 3); (G[k] = G[k] || []).push(r); });   // phones may put the header on two lines (# Player / the stats): each line on its own
@@ -369,6 +372,24 @@ PROBE = r"""
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
     cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
   // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
+  // R124 (K256, Serhat 10 Kas): Matchups geniş ekranda iki takımın oyuncu tablosu da görülebilir: 1080–1439 liste açıkken "benim | rakip" sekmeleri (2 düğme, biri seçili); başlıktaki her takım adının yanında ayrı takım sayfası bağlantısı (›), adın kendisi takım sayfası açmaz
+  if (['mu', 'mu_cl'].includes(view) && W >= 1080) { const h = document.querySelector('#out .mwh'), mw = document.querySelector('#out .mw');
+    if (h) { if (h.querySelectorAll('.mwtp[data-tm]').length !== 2) add('R124', 'başlıkta takım sayfası bağlantısı (›) 2 değil'); if (h.querySelector('b[data-tm]')) add('R124', 'takım adı hâlâ takım sayfası açıyor');
+      const t = [...document.querySelectorAll('#out .mwt > div')].filter(vis).length, sw = document.querySelector('#out .mwsw');
+      if (t < 2) { if (!vis(sw) || sw.querySelectorAll('[data-wsd]').length !== 2 || sw.querySelectorAll('[aria-pressed="true"]').length !== 1) add('R124', 'tek tablo var ama benim | rakip sekmeleri yok'); }
+      else if (vis(sw)) add('R124', 'iki tablo yan yana iken sekmeler görünüyor'); } }
+  // R125 (F89 / F90, Serhat 10 Kas): NBA › Games geniş ekranda liste açılışta katlı; box score'larda "Team" toplam satırı yok
+  if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
+    const tt = [...document.querySelectorAll('#out tr.gl-tot, #out tr.dvtot')].filter(vis).length; if (tt) add('R125', `${tt} "Team" toplam satırı var`); }
+  // G30 (F91, Serhat 10 Kas: "sadece metin içi linkler çizgili"): basılabilir takım / oyuncu adlarında alt çizgi yok (metin içindeki <a> linkleri hariç)
+  { let n = 0, ex = ''; document.querySelectorAll('#out [data-tm], #out [data-pc], #tpage [data-tm], #tpage [data-pc], #sheet [data-tm], #sheet [data-pc]').forEach(e => { if (n > 3 || !vis(e)) return;
+      [e, ...e.querySelectorAll('*')].forEach(x => { if (x.closest('a[href]') || x.closest('.gpx, .tapf')) return; const t = [...x.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()); if (t && /underline/.test(getComputedStyle(x).textDecorationLine) && !/dotted/.test(getComputedStyle(x).textDecorationStyle)) { n++; ex = ex || name(x); } }); });
+    if (n) add('G30', `basılabilir adın altında çizgi: ${ex}`); }
+  // R123 (K252, Serhat 10 Kas): gün çipi iki satır ("Wed 11" / "8 games"), boş satır yok, "play" yok; yeşil sayı yalnız bugünün çipinde
+  if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc .rd-c[data-tpday]').forEach(c => { if (!vis(c)) return; const ls = [...c.children].filter(vis);
+    if (ls.length !== 2 || ls.some(x => !x.textContent.replace(/\u00a0/g, '').trim())) add('R123', `gün çipi ${ls.length} satır / boş satır: "${c.textContent.trim()}"`);
+    const em = c.querySelector('em'); if (em && !/^\d+ games?$/.test(em.textContent.trim())) add('R123', `sayı satırı "${em.textContent.trim()}" (N games olmalı)`);
+    if (em && !c.classList.contains('td')) { const [r, g, b] = (getComputedStyle(em).color.match(/[\d.]+/g) || []).map(Number); if (g > r + 40 && g > b + 20) add('R123', `bugün olmayan çipte yeşil sayı: "${c.textContent.trim()}"`); } });
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const wk = sc.querySelector('.rd-wk');
     if (wk) { let n = 0; for (let e = wk.nextElementSibling; e; e = e.nextElementSibling) if (e.matches('.rd-c[data-tpday]')) n++; if (n < 7) add('R120', `ayraçtan sonra ${n} gün (gelecek hafta 7 gün olmalı)`); }
     if (W >= 1080 && sc.scrollWidth <= sc.clientWidth + 1) { const l = [...sc.children].at(-1), g = sc.getBoundingClientRect().right - l.getBoundingClientRect().right; if (g > 8) add('R120', `gün çiplerinin sağında ${Math.round(g)} px boşluk`); } });
@@ -429,6 +450,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
+    if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")   # K257: NBA › Standings (it failed to draw and no screen opened it)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
