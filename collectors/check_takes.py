@@ -195,7 +195,7 @@ AXIS = {
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_verdict_first": "style", "q_games_twice": "style", "q_reasons": "style",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -272,12 +272,61 @@ def _tier_claims(t):
     return out
 
 
+
+# K273 / K274 yardımcıları
+FUT_LIST = re.compile(r"\b(?:not |isn't |is not )?(?:listed|projected|expected) (?:to start|as (?:a |the )?starter|starting|in the starting (?:five|lineup))\b|\bnot listed\b", re.I)
+NEXT_OPP = re.compile(r"\bnext game (?:against|vs\.?|at|versus) (?:the )?([A-Z][A-Za-z.]+(?: [A-Z][A-Za-z]+)?)")
+TEAM_ALIAS = {"ATL": ["Hawks", "Atlanta"], "BOS": ["Celtics", "Boston"], "BKN": ["Nets", "Brooklyn"], "CHA": ["Hornets", "Charlotte"], "CHI": ["Bulls", "Chicago"],
+              "CLE": ["Cavaliers", "Cavs", "Cleveland"], "DAL": ["Mavericks", "Mavs", "Dallas"], "DEN": ["Nuggets", "Denver"], "DET": ["Pistons", "Detroit"],
+              "GS": ["Warriors", "Golden State"], "GSW": ["Warriors", "Golden State"], "HOU": ["Rockets", "Houston"], "IND": ["Pacers", "Indiana"],
+              "LAC": ["Clippers"], "LAL": ["Lakers"], "MEM": ["Grizzlies", "Memphis"], "MIA": ["Heat", "Miami"], "MIL": ["Bucks", "Milwaukee"],
+              "MIN": ["Timberwolves", "Wolves", "Minnesota"], "NO": ["Pelicans", "New Orleans"], "NOP": ["Pelicans", "New Orleans"], "NY": ["Knicks", "New York"],
+              "NYK": ["Knicks", "New York"], "OKC": ["Thunder", "Oklahoma"], "ORL": ["Magic", "Orlando"], "PHI": ["76ers", "Sixers", "Philadelphia"],
+              "PHX": ["Suns", "Phoenix"], "POR": ["Trail Blazers", "Blazers", "Portland"], "SAC": ["Kings", "Sacramento"], "SA": ["Spurs", "San Antonio"],
+              "SAS": ["Spurs", "San Antonio"], "TOR": ["Raptors", "Toronto"], "UTA": ["Jazz", "Utah"], "UTAH": ["Jazz", "Utah"], "WAS": ["Wizards", "Washington"],
+              "WSH": ["Wizards", "Washington"]}
+_SCHED = None
+def next_opponent(team, day):
+    """ESPN programından (raw/espn_schedule_cache.json) takımın `day` ya da sonrasındaki ilk oynanmamış maçının rakibi."""
+    global _SCHED
+    if _SCHED is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "nba", "2026-27", "raw", "espn_schedule_cache.json")
+        try:
+            _SCHED = json.load(open(p))
+        except Exception:
+            _SCHED = {}
+    d0 = (day or "").replace("-", "")
+    for d in sorted(_SCHED):
+        if d < d0:
+            continue
+        for g in _SCHED[d] or []:
+            if team in (g.get("home"), g.get("away")) and not g.get("done"):
+                return g["away"] if g.get("home") == team else g.get("home")
+    return None
+def _last(n):
+    q = n.split(); return q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
+
 def check_quality(player, x, cx, view, ev=None):
     """v11.1 yorum metni kontrolleri (rv ≥ 11). cx: olayın ctx'i (yazıldığı an), view: o anki görüş (view_at), ev: olay (game / line)."""
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
     t = x.get("text") or ""
     ev, cx = ev or {}, cx or {}
+    # K273 (v12-M, 10 Kas, Jenkins "not listed starting the next game against the Knicks"): ilk beş listesi verimizde yok;
+    # sıradaki maçın rakibi ESPN programından denetlenir.
+    if FUT_LIST.search(t):
+        add("UYARI", "q_future_claim", f"\"{FUT_LIST.search(t).group(0)}\": ilk beş / kadro listesi verimizde yok; gelecekteki ilk beş iddiası yazma (K273)")
+    m_ = NEXT_OPP.search(t)
+    if m_ and cx.get("team"):
+        nx = next_opponent(cx["team"], (x.get("at") or "")[:10])
+        said = m_.group(1).lower()
+        if nx and not any(said in a.lower() or a.lower() in said for a in TEAM_ALIAS.get(nx, [nx])):
+            add("UYARI", "q_future_claim", f"\"{m_.group(0)}\": programda sıradaki rakip {nx} (K273)")
+    # K274 (v12-N, 10 Kas, Detroit Jenkins / Collins): takım dosyasındaki rotasyon sorusunda adı geçen oyuncunun yorumu rakibini adıyla anar
+    for rq in ((cx.get("team_notes") or {}).get("rotation_questions") or []):
+        pl = [p for p in (rq.get("players") or []) if p != player]
+        if player in (rq.get("players") or []) and pl and not any(re.search(r"\b" + re.escape(_last(p)) + r"\b", t) for p in pl):
+            add("UYARI", "q_rotation_link", f"rotasyon sorusu \"{(rq.get('q') or '')[:60]}\": yorum {', '.join(pl)} adını anmıyor (K274)")
     # OD19 / K192: maç notu (ve yorum) "Nothing changes" / "Still" ile açılmaz: hüküm + tek neden
     if Q_OPENER.search(t):
         add("UYARI", "q_opener", f"kalıp açılış \"{Q_OPENER.search(t).group(0).strip()}\": önce hüküm (\"A Top 60 player: …\"), sonra tek neden")
@@ -855,6 +904,16 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
             if not re.search(r"\b" + re.escape(l2) + r"\b", (last_text or "") + " " + (v.get("window") or "") + " " + (v.get("changes") or "")):
                 lv = "HATA" if (v.get("rv") or 0) >= 12 and v.get("ros") in ("Top 100", "Top 150", "150+") else "UYARI"   # v12: rolü hassas kademeler
                 add(lv, "v10_returning_mate", f"{nm} ({pos_}, {mp} dk) {x[2]} dönüyor; yorumda ya da dönemde yok (kural 10)")
+        # K272 (v12-L, 10 Kas, Allen / Knueppel): 18+ dk'lık takım arkadaşı 2+ hafta out ve oyuncunun son 3 maç dakikası sezon
+        # ortalamasından 6+ fazla → görüşte tarihli dönem (now_range + window_end) olmalı; yoksa yokluk görüşe girmemiş.
+        m3 = ((cx.get("last3") or {}).get("min") or 0) - ((cx.get("season") or {}).get("min") or 0)
+        if m3 >= 6 and not (v.get("now_range") and v.get("window_end")):
+            for x in (((cx.get("team_ctx") or {}).get("out_long")) or []):
+                mp = (x[4] if len(x) > 4 else None) or 0
+                if mp >= 18:
+                    add("UYARI", "v12_mate_out_long", f"{x[0]} ({mp} dk) uzun süre out (dönüş {x[2] or 'yok'}), son 3 maçta dakika +{m3:.0f}: "
+                        f"görüşte tarihli dönem (now_range + window_end) yok (K272)")
+                    break
         # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
         late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
         if late and re.search(r"career", last_text or "", re.I) and re.search(r"(come|bounce|climb|return|revert|regress)s? back|should (rise|return)|back (up|toward)", last_text or "", re.I):

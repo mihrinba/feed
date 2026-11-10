@@ -70,6 +70,19 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
    he falls to the Top 100." → İyi: "Expect 26 to 28 minutes once he is fully back. Near 24 he falls to the Top 100." (29 gerekmiyor; gerekiyorsa
    ayrı cümle: "He played 29 last season.") Eşik: kademe dışı 4+ sayı ve aynı cümlede hem kıyas hem eşik. (`q_dense` UYARI.)
 
+**L. Uzun yokluk görüşe girer (K272, 10 Kas, Dan karşılaştırması: Allen / Knueppel).** Takım arkadaşı 18+ dakikalık bir oyuncu 2+ hafta
+   out (`ctx.team_ctx.out_long`, dönüş tarihiyle; `espn_injuries`) ve oyuncunun son 3 maç dakikası sezon ortalamasından 6+ fazlaysa görüşte
+   tarihli dönem kurulur: `now_range` + `tier` + `window` ("until Knueppel returns") + `window_end` (dönüş tarihi); ROS dönüşten sonraki rolü
+   tartar. Rol büyümüyorsa (dakika aynı) dönem yazılmaz. OD10'un (dönen arkadaş) tersi. (`v12_mate_out_long` UYARI.)
+**M. Gelecek hakkında yalnız veride olanı söyle (K273, Jenkins).** İlk beş / "listed" / "projected to start" listesi verimizde yok: "not listed
+   starting the next game" gibi iddia yazılmaz; sıradaki maçın rakibi ve günü ESPN programından (`ctx.team_ctx.next14`, takvim) alınır,
+   hafızadan değil. (`q_future_claim` UYARI: "listed / projected to start" kalıbı ve programla tutmayan "next game against X".)
+**N. Aynı rol için yarışanlar birlikte (K274, Detroit: Duren dönünce Jenkins mi Collins mi ilk beşten çıkar).** Tarihli bir dönüş ya da
+   rotasyon değişikliği iki-üç oyuncunun rolünü birden etkiliyorsa takım dosyasına (`team_notes.json`) `rotation_questions` yazılır:
+   `[{"q": "Who leaves the starting five when Duren returns?", "players": ["Daniss Jenkins", "John Collins"], "until": "2026-11-20",
+   "lean": "Jenkins more likely"}]` (olasılık kelimeyle: likely / even / unlikely; sayı yok). Bu oyuncuların görüşleri aynı soruya bağlanır:
+   yorum diğer adayı adıyla anar ve senaryo / dönem birbiriyle tutarlıdır (biri ilk beşte kalıyorsa diğerininki aşağı). Soru çözülünce
+   (dönüş oldu, rol belli) satır silinir. (`q_rotation_link` UYARI.)
 ## v11 — görüş kartı (8 Kas, Serhat; P8 tasarımı: Project `claude/08_GORUS_KARTI_TASARIM.md`) — v10'un üstünde, çakışırsa v11 kazanır
 Sitede görüş artık bir grafik: x = zaman (son 3 hafta | bugün | Nisan), y = kademe; gri çizgi oyuncunun oynadığı sıra, **mor kutu
 senin görüşün (ROS kademesi, `ros`)**, tarihli değişim kutuda basamak, koşullu senaryo kutudan çıkan ok (ucunda koşul ve hedef kademe).
@@ -254,11 +267,12 @@ ve dakikasını değiştirir; kademe değil, yorumdaki dönem cümlesi için.
 **`ctx.team_notes` — takım dosyası (`data/nba/<sezon>/team_notes.json`, sen yazarsın):**
 ```json
 {"updated": "ISO", "teams": {"ORL": {"at": "ISO", "rv": 10, "identity": "…", "creators": "…", "rotation": "…", "outlook": "…",
+  "rotation_questions": [{"q": "…", "players": ["…", "…"], "until": "YYYY-MM-DD", "lean": "…"}],
   "log": [{"date": "YYYY-MM-DD", "text": "…"}]}}}
 ```
 İngilizce, kısa. `identity`: oyun kimliği (tempo, şut dağılımı, kim yaratıyor, spacing sorunu); `creators`: top kimde, dönenlerle değişir mi;
 `rotation`: koçun alışkanlıkları (kaç kişi, faulda kenara alma, B2B dinlenmesi, genç oyuncuya dakika); `outlook`: sezonun gidişi (tank,
-play-in, takas sinyali). Kaynak: `team_ctx` + haberler (`news`, `news_log`) + kendi maç notların; **dış yorumcular girdi değil** (kural 8).
+play-in, takas sinyali); `rotation_questions` (v12-N, K274): rolü birlikte değişecek oyuncular, açık soru ve eğilim. Kaynak: `team_ctx` + haberler (`news`, `news_log`) + kendi maç notların; **dış yorumcular girdi değil** (kural 8).
 Bir takımın oyuncusunu yorumlarken o takımın notu yoksa ya da 14 günden eskiyse güncelle; `log`'a tarihli tek satır (en çok 12).
 Bunları dosyaya yeniden yazma; dosyada (player_notes) sadece **yorumunu** tut: ne anlama geldiği, ne zaman yine olur.
 

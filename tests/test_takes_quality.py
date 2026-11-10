@@ -121,3 +121,25 @@ def test_returning_mate_error_v12():   # v12 kural 10: ROS Top 100 / Top 150 / 1
     assert lv(11, "Top 150", "A Top 150 player on 24 minutes.") == "UYARI"
     assert lv(12, "Top 35", "A Top 35 player.") == "UYARI"
     assert lv(12, "Top 150", "A Top 150 player; Trent returns ~Nov 10 and takes six of his minutes.") is None
+
+
+def test_mate_out_long():   # K272 (10 Kas, Allen / Knueppel): uzun yokluk + dakika artışı → tarihli dönem
+    cx = {"pos": "G", "season": {"min": 26.0}, "last3": {"min": 34.0},
+          "team_ctx": {"out_long": [["Kon Knueppel", "Out", "2026-12-12", "G", 31.0]]}}
+    v = {"rv": 12, "at": "2026-11-10T07:00:00Z", "role": "own", "tier": "Top 150", "ros": "Top 150", "ros_range": ["Top 100", "150+"]}
+    lv = lambda v_: {c: l for l, c, _ in C.check_view("Grayson Allen", v_, cx, "A Top 150 player.")}.get("v12_mate_out_long")
+    assert lv(v) == "UYARI"
+    assert lv({**v, "now_range": ["Top 60", "Top 100"], "tier": "Top 60", "window": "until Knueppel returns", "window_end": "2026-12-12"}) is None
+    assert {c for _, c, _ in C.check_view("Grayson Allen", v, {**cx, "last3": {"min": 28.0}}, "A Top 150 player.")}.isdisjoint({"v12_mate_out_long"})
+
+
+def test_future_claim_and_rotation_link():   # K273 / K274 (10 Kas, Detroit)
+    x = {"id": "game:Daniss Jenkins:2026-11-09", "kind": "game", "rv": 12, "at": "2026-11-10T07:00:00Z",
+         "text": "A 150+ player. He is not listed starting the next game against the Knicks."}
+    cs = [c for _, c, _ in C.check_quality("Daniss Jenkins", x, {"team": "DET"}, None, None)]
+    assert "q_future_claim" in cs
+    tn = {"rotation_questions": [{"q": "Who leaves the starting five when Duren returns?", "players": ["Daniss Jenkins", "John Collins"]}]}
+    x2 = {**x, "text": "A 150+ player. He starts while Duren is out."}
+    assert "q_rotation_link" in [c for _, c, _ in C.check_quality("Daniss Jenkins", x2, {"team": "DET", "team_notes": tn}, None, None)]
+    x3 = {**x, "text": "A 150+ player. He or Collins leaves the starting five when Duren returns."}
+    assert "q_rotation_link" not in [c for _, c, _ in C.check_quality("Daniss Jenkins", x3, {"team": "DET", "team_notes": tn}, None, None)]
