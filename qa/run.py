@@ -378,6 +378,9 @@ PROBE = r"""
       const t = [...document.querySelectorAll('#out .mwt > div')].filter(vis).length, sw = document.querySelector('#out .mwsw');
       if (t < 2) { if (!vis(sw) || sw.querySelectorAll('[data-wsd]').length !== 2 || sw.querySelectorAll('[aria-pressed="true"]').length !== 1) add('R124', 'tek tablo var ama benim | rakip sekmeleri yok'); }
       else if (vis(sw)) add('R124', 'iki tablo yan yana iken sekmeler görünüyor'); } }
+  // R125 (F89 / F90, Serhat 10 Kas): NBA › Games geniş ekranda liste açılışta katlı; box score'larda "Team" toplam satırı yok
+  if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
+    const tt = [...document.querySelectorAll('#out tr.gl-tot, #out tr.dvtot')].filter(vis).length; if (tt) add('R125', `${tt} "Team" toplam satırı var`); }
   // R123 (K252, Serhat 10 Kas): gün çipi iki satır ("Wed 11" / "8 games"), boş satır yok, "play" yok; yeşil sayı yalnız bugünün çipinde
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc .rd-c[data-tpday]').forEach(c => { if (!vis(c)) return; const ls = [...c.children].filter(vis);
     if (ls.length !== 2 || ls.some(x => !x.textContent.replace(/\u00a0/g, '').trim())) add('R123', `gün çipi ${ls.length} satır / boş satır: "${c.textContent.trim()}"`);
