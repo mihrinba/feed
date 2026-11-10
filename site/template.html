@@ -5512,9 +5512,9 @@ html body .p8v2 .p8x{opacity:1}
    so a sideways move is always ours (iOS otherwise starts its own pan and the swipe is lost); vertical scrolling is unchanged */
 html body .sheet.pcs .box{touch-action:pan-y pinch-zoom}
 html.zoomed body .sheet.pcs .box{touch-action:auto}
-/* F72 (Serhat 8 Kas, option A; G30): on touch screens every team / player name that opens a team page or a card has a thin solid
-   underline in a quiet line colour (mouse: today's orange hover, K103 / K125); a tap lights the name orange for a moment (.tapf) */
-@media (hover:none){ html body #out tr[data-tm] td.t > span:first-child,html body #tpage tr[data-tm] td.t > span:first-child,html body #out [data-pc] [data-full],html body #tpage [data-pc] [data-full],html body #out tr[data-pc] td.n b > span:first-child,html body #tpage tr[data-pc] td.n b > span:first-child,html body #out b[data-pc],html body #tpage b[data-pc],html body #out b[data-tm],html body #tpage b[data-tm],html body #out .mlt[data-tm],html body #tpage .mlt[data-tm],html body #out .tn1m[data-pc] > b,html body #tpage .tn1m[data-pc] > b,html body #out .tnch[data-pc] b,html body #tpage .tnch[data-pc] b,html body #out .hlr[data-pc] > b,html body #tpage .hlr[data-pc] > b,html body #out tr[data-pc] td.ij1 > b,html body #tpage tr[data-pc] td.ij1 > b,html body #out .mvs [data-pc],html body #tpage .mvs [data-pc]{text-decoration:underline !important;text-decoration-thickness:1px !important;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent) !important;text-decoration-skip-ink:auto}
+/* F72 → F91 (Serhat 10 Kas, G30): tappable team / player names are not underlined any more (only links inside running text are);
+   a tap still lights the name orange for a moment (.tapf) */
+@media (hover:none){
   html body .tapf,html body .tapf *{color:var(--acc) !important;text-decoration-color:var(--acc) !important} }
 /* F70 (Serhat 8 Nov, drawing B): Games → All (every game of the day), Claude's takes in the box score, the folding game list (gl-) */
 .gl-allw{border-bottom:1px solid var(--line)}

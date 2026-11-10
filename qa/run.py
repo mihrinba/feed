@@ -381,6 +381,10 @@ PROBE = r"""
   // R125 (F89 / F90, Serhat 10 Kas): NBA › Games geniş ekranda liste açılışta katlı; box score'larda "Team" toplam satırı yok
   if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
     const tt = [...document.querySelectorAll('#out tr.gl-tot, #out tr.dvtot')].filter(vis).length; if (tt) add('R125', `${tt} "Team" toplam satırı var`); }
+  // G30 (F91, Serhat 10 Kas: "sadece metin içi linkler çizgili"): basılabilir takım / oyuncu adlarında alt çizgi yok (metin içindeki <a> linkleri hariç)
+  { let n = 0, ex = ''; document.querySelectorAll('#out [data-tm], #out [data-pc], #tpage [data-tm], #tpage [data-pc], #sheet [data-tm], #sheet [data-pc]').forEach(e => { if (n > 3 || !vis(e)) return;
+      [e, ...e.querySelectorAll('*')].forEach(x => { if (x.closest('a[href]') || x.closest('.gpx, .tapf')) return; const t = [...x.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()); if (t && /underline/.test(getComputedStyle(x).textDecorationLine) && !/dotted/.test(getComputedStyle(x).textDecorationStyle)) { n++; ex = ex || name(x); } }); });
+    if (n) add('G30', `basılabilir adın altında çizgi: ${ex}`); }
   // R123 (K252, Serhat 10 Kas): gün çipi iki satır ("Wed 11" / "8 games"), boş satır yok, "play" yok; yeşil sayı yalnız bugünün çipinde
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc .rd-c[data-tpday]').forEach(c => { if (!vis(c)) return; const ls = [...c.children].filter(vis);
     if (ls.length !== 2 || ls.some(x => !x.textContent.replace(/\u00a0/g, '').trim())) add('R123', `gün çipi ${ls.length} satır / boş satır: "${c.textContent.trim()}"`);
