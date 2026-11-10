@@ -6,12 +6,16 @@ on:
     branches: [dev]
     paths: ["site/**", "lib/**", ".github/workflows/dev.yml"]
   workflow_dispatch: {}
+  workflow_run:   # K251 (10 Kas): hat main'deki veriyi güncelleyince dev de yeniden kurulsun (bu tetikleyici main'deki kopyadan okunur)
+    workflows: ["Günlük hat (NBA + lig → tavsiye + site)"]
+    types: [completed]
 permissions:
   contents: read
 concurrency: { group: dev-site, cancel-in-progress: true }   # arka arkaya push: sadece sonuncusu kurulur
 jobs:
   dev:
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
