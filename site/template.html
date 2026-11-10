@@ -5748,6 +5748,31 @@ html[data-theme="dark"] body .v1cl,html.dark body .v1cl{color:#b79cff} @media (p
 /* s2 · K259 (S92): a missed game — the roster's day line and the card's counters say so */
 html body .tpdnp{color:var(--m);font-weight:700} html body .n1ms{color:var(--m);font-weight:700}
 html body .pinj .n1msd{color:inherit !important;font:inherit !important;opacity:1 !important;margin:0 !important;padding:0 !important;background:none !important;letter-spacing:inherit !important;text-transform:inherit !important}
+/* t2 · F92 (S81): the "WEEK 5" divider in the roster's day strip — a thin line with a small label on top, not a chip */
+html body .rd-wk{flex:0 0 auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 2px;padding:3px 1px 6px;border:0 !important;min-height:0;background:none;color:var(--acc)}
+html body .rd-wk small{font:800 8.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--acc)}
+html body .rd-wk b{display:none}
+html body .rd-wk::after{content:"";flex:1 1 auto;width:1.5px;border-radius:1px;background:color-mix(in srgb,var(--acc) 70%,transparent)}
+/* t2 · K265: the games count has no dotted underline anywhere; phones say "1 out" beside it (wide: the tooltip) */
+html body .gpx,html body .mu-gp.gpx .mu-n{text-decoration:none !important;cursor:inherit}
+html body .mu-gp .mu-ox{display:none;margin-left:5px;font:700 10px Inter,sans-serif !important;color:var(--m) !important;letter-spacing:0;vertical-align:baseline;white-space:nowrap}
+@media (max-width:699px){ html body .mu-gp .mu-ox{display:inline} }
+/* t2 · F93 (S85): phones — a team's players in a bottom sheet over Matchups */
+html:has(#mus),body:has(#mus){overflow:hidden !important;overscroll-behavior:none}
+html body #mus{z-index:95 !important}
+html body #mus .box{padding:0 0 calc(18px + env(safe-area-inset-bottom)) !important;max-height:88vh;max-height:88svh;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0}
+html body #mus.musin .box{animation:musup .26s cubic-bezier(.3,.7,.2,1)}
+@keyframes musup{from{transform:translateY(100%)}to{transform:none}}
+html body #mus .mush{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 12px 10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+html body #mus .mush .tav{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tc);display:grid;place-items:center;color:#fff;font:800 11.5px Inter,sans-serif;font-style:normal}
+html body #mus .musn0{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px} html body #mus .musn0 b{font:800 15px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} html body #mus .musn0 small{font:600 11px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+html body #mus .musp{flex:none;border:0;background:var(--soft);color:var(--ink);font:700 12px Inter,sans-serif;padding:7px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
+html body #mus .x{float:none;flex:none;margin:0;display:grid;place-items:center;font-size:14px;color:var(--ink)}
+html body #mus .mps.mpsc{padding:12px 12px 8px !important}
+html body #mus .musn{padding:10px 16px 0;font:600 11.5px Inter,sans-serif;color:var(--m)}
+html body .mi2 .mus-t{cursor:pointer;border-radius:14px;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+html body .mi2 .mus-t:active{background:color-mix(in srgb,var(--soft) 80%,transparent)}
+html body .mi2 .mus-t > b::after{content:" ›";color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
@@ -5845,15 +5870,15 @@ const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writ
   <p><b>Season</b>: one square per league week — colour = how he played that week (darker green = better, grey = outside the top 150), ▲ / ▼ = Claude's view moved that week, ✕ = out all week; tap a square for that week's line. <b>View periods</b>: only the stretches between view changes (dates, tier, the reason; games and minutes counted by the site).</p>`;
 const HELP = {
  team: `<h3>My team</h3>
-  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (the day chips: <b>Today</b> in green, then the next days; "8 games" = your starters with a game that day); <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top. A game a player missed while his NBA team played: on that day his tag says <b>OUT</b> with <b>DNP · reason</b> (illness, ankle … from that day's injury news); after it, his tag adds <b>missed Mon</b> until he plays again, and his card counts it (This week <b>0/3 GP · 1 missed</b>).</p>
+  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: opens on <b>Today</b> (green); the day chips run from this week's Monday (swipe left for the days already played, and <b>Season</b> averages) to next week's Sunday, the thin <b>WEEK 5</b> line marks where next week starts; "8 games" = your starters with a game that day; <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top. A game a player missed while his NBA team played: on that day his tag says <b>OUT</b> with <b>DNP · reason</b> (illness, ankle … from that day's injury news); after it, his line says <b>11 GP · missed Mon</b> (short: <b>miss Mon</b>) until he plays again, and his card counts it (This week <b>0/3 GP · 1 missed</b>).</p>
   ${TAKEH}`,
  games: `<h3>NBA</h3>
   <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>All</b> at the top of the list opens every game of the day, one under the other. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: who <b>did not play</b> and why. Wide screens: the game list starts folded into a narrow strip; the panel icon at its bottom opens it (and folds it again), and the page remembers your choice. <b>Standings</b>: the NBA standings.</p>
   <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
  mu: `<h3>Matchups</h3>
-  <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
+  <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. Phones: tap a team at the top of the open matchup (logo, name, games) — its players slide up from the bottom (<b>Weekly totals / Today's stats</b> inside, <b>Team page ›</b> for its page; ✕, a tap outside, pulling it down or back closes it). ‹ › also steps into the coming weeks (games per team).</p>
   <p>Wide screens: the open matchup is shaded in the list. With the list open on an iPad-wide screen, one team's players show at a time: the two tabs above the table (your team | the opponent) switch it. <b>Hide list</b> at the list's foot folds it (both teams' tables side by side). The small <b>›</b> next to a team's name opens its team page.</p>
-  <p><b>21 done · 1 live · 8 left</b>: games finished, going on now and still to play this week (30 in all; the total is in the tooltip). Only the 10 starters of the locked lineup count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
+  <p><b>21⁺¹ /30</b>: games finished, the small green number = going on now, /30 = all games this week. <b>UC +1 game left</b> under the score: who has more games still to play. Only the 10 starters of the locked lineup count. Injured players who are <b>out</b> (O) don't count until ESPN's return date, like Yahoo — phones say <b>1 out</b> beside the count; questionable / day-to-day players (Q, DTD) still count.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>League · Team stats · Season / Points</h3><p><b>Season totals</b>: season stat totals, the live week included (4.7K = 4,700). <b>Category wins</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
   <p><b>Marks:</b> solid bar + tint = your team · dashed bar = your opponent this week.</p>`,
@@ -6125,7 +6150,14 @@ async function fetchDay(iso){
 // K13: ESPN's injury report straight from the browser (on load and with every live refresh, at most every 2 min); the pipeline's copy is from the morning.
 // Tags for every player on the report (Players shows them, K20); the 'out' list (games not counted) only for lineup players; Yahoo NA (manual week file) stays out. If ESPN doesn't answer, the morning copy stays.
 const LNAMES = new Set(W.flatMap(w => Object.values(w.lineups || {}).flat().map(s => s.player)));
-const ITAG = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Suspension: 'SUSP'};
+const ITAG = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P', Suspension: 'SUSP'};
+// K261 (Serhat 10 Kas, Markkanen "0 GP · O" while ESPN's note said "questionable for Tuesday"): the note decides for the next game —
+// questionable → Q, doubtful → D, probable → P, game-time decision → GTD, also when the status still says Out (unless the note says he is out / will miss it).
+// Only O counts as out (remaining games not counted). Same rule as site/build.py → espn_tag.
+const espTag = (x, sh) => { sh = sh || '';
+  if (x === 'Day-To-Day' || (x === 'Out' && !/\b(ruled out|out for|will miss|won't play|will not play|sidelined)\b/i.test(sh)))
+    for (const [re, t] of [[/\bquestionable\b/i, 'Q'], [/\bdoubtful\b/i, 'D'], [/\bprobable\b/i, 'P'], [/\bgame-time decision\b/i, 'GTD']]) if (re.test(sh)) return t;
+  return ITAG[x] || x.slice(0, 4).toUpperCase(); };
 let injAt = 0;
 async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) return false; injAt = Date.now();
   const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
@@ -6133,7 +6165,7 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
     const j = await r.json(); if (!(j.injuries || []).length) return false;
     const inj = {}, out = new Set(D.na || []);
     for (const tm of j.injuries) for (const it of tm.injuries || []) { const n = it.athlete && it.athlete.displayName, x = it.status || ''; if (!n) continue;
-      inj[n] = ITAG[x] || x.slice(0, 4).toUpperCase(); if (x === 'Out' && LNAMES.has(n)) out.add(n); }   // tags for everyone (Players, K20); 'out' only counts lineup players
+      inj[n] = espTag(x, it.shortComment); if (inj[n] === 'O' && LNAMES.has(n)) out.add(n); }   // tags for everyone (Players, K20); 'out' only counts lineup players
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}); D.inj = inj; D.out = [...out].sort(); D.injAt = new Date(); return ch;
   } catch (e) { return false; } finally { clearTimeout(t); } }
 // K114: the live repaint waits while the mouse is on the team menu (or the menu is open), so a click there isn't stuck behind a whole-page
@@ -6281,12 +6313,14 @@ const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on 
   const ti = `${d + n + L} games in all: ${d} done${n ? `, ${n} live` : ''}, ${L} left${on.length ? '. Games left exclude: ' + on.join('; ') : ''}`;
   // K229 (Serhat chose option 3, 8 Kas gece; replaces F71's dots): one line "29⁺² /37" — big = finished games (live NOT inside), small green blinking "+2" = on court now (only when live), "/37" = all games (small, faint); left only in the tooltip.
   // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
-  if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span></span>`;   // nothing played yet
-  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<sup class="mu-lv">+${n}</sup><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span></span>`; };
+  // K265 (Serhat 10 Kas): no dotted underline; phones show "1 out" beside the count (the tooltip stays for the mouse; the F93 sheet names them)
+  const ox = on.length ? `<small class="mu-ox">${on.length} out</small>` : '';
+  if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span>${ox}</span>`;   // nothing played yet
+  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<sup class="mu-lv">+${n}</sup><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
 // F71: who has more games left in a matchup ("+3 games UND"); in your own matchup your edge is green, theirs red (G1)
 const gpEdge = (w, a, b, me) => { if (w.final) return ''; const la = teamLeft(w, a) + liveCount(w, a), lb = teamLeft(w, b) + liveCount(w, b), x = la - lb;
-  if (!x) return la ? '<em class="mu-edge">even games</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
-  return `<em class="mu-edge${c}">+${Math.abs(x)} game${Math.abs(x) > 1 ? 's' : ''} ${AB3(t)}</em>`; };
+  if (!x) return la ? '<em class="mu-edge">even games left</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
+  return `<em class="mu-edge${c}" title="${esc(SN(t))} has ${Math.abs(x)} more game${Math.abs(x) > 1 ? 's' : ''} left to play this week">${AB3(t)} +${Math.abs(x)} game${Math.abs(x) > 1 ? 's' : ''} left</em>`; };   // K264 (Serhat 10 Kas): "UC +1 game left" — the edge in games still to play, not the totals
 // lineup alerts for a week still to play: empty starter slot (serious) · starter out · starter day-to-day (minor)
 function alerts(w, team){
   if (w.final) return '';
@@ -6294,7 +6328,7 @@ function alerts(w, team){
   const empty = Math.max(0, need - st.filter(s => s.player).length);
   if (!w.upcoming && played(w)) return empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''} all week">${empty} EMPTY</span>` : '';   // K68 (Serhat 3 Nov): an empty slot stays flagged after the games start
   const isOut = s => (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O' || (D.inj || {})[s.player] === 'SUSP';
-  const out = st.filter(isOut).length, dtd = st.filter(s => !isOut(s) && ['DTD', 'Q', 'D'].includes((D.inj || {})[s.player])).length;
+  const out = st.filter(isOut).length, dtd = st.filter(s => !isOut(s) && ['DTD', 'Q', 'D', 'GTD'].includes((D.inj || {})[s.player])).length;
   const names = f => st.filter(f).map(s => pshort(s.player)).join(', ');
   if (empty && out) return `<span class="al al-eo" title="${empty} empty starter slot${empty > 1 ? 's' : ''} · out: ${esc(names(isOut))}"><b>${empty} EMPTY</b><i>${out} OUT</i></span>`;   // both: one joined pill
   return (empty ? `<span class="al al-e" title="${empty} empty starter slot${empty > 1 ? 's' : ''}">${empty} EMPTY</span>` : '')
@@ -6320,12 +6354,14 @@ function muView(w, me){
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
     // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
     const PJo = projPair(w, a, b), stT = isLive(w) ? '<em class="mst lv">● Live</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
-    const tm2 = (t, r) => `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
+    const tm2 = (t, r) => MUN() ? `<span class="mt2${r} mus-t" data-mus="${esc(t)}" role="button" tabindex="0" aria-label="${esc(SN(t))}: players"><i class="tav" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b>${esc(SN(t))}</b><small>${sub(t)}</small></span>`   // F93: phones — the team opens its players in a bottom sheet
+      : `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
     return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms" data-mm="${esc(a)}|${esc(b)}">${sc}</span>${stT}${gpEdge(w, a, b, me)}${PJo ? `<small class="mpj">proj ${n1(PJo.exp)}–${n1(D.cats.length - PJo.exp)}</small>` : ''}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>
       ${detail(w, by[a], by[b])}</div>`; });
+  if (MUS && !(MUN() && ps.some(([a, b]) => openMu === a && (MUS === a || MUS === b)))) MUS = null;   // the sheet belongs to the open matchup (phones only)
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
   const parts = []; list.forEach(h => { const o = h.startsWith('<div class="mi open'); if (o || !parts.length || parts[parts.length - 1].o) parts.push({o, h: [h]}); else parts[parts.length - 1].h.push(h); });
-  return parts.map(x => `<div class="card ml${x.o ? ' mlo' : ''}">${x.h.join('')}</div>`).join('');
+  return parts.map(x => `<div class="card ml${x.o ? ' mlo' : ''}">${x.h.join('')}</div>`).join('') + (MUS && by[MUS] ? musHTML(w, by[MUS]) : '');   // F93: the sheet sits outside the cards
 }
 // season all-play record per category: in every played week, how many teams this team beat / lost to in that category
 function catRec(team){ const R = D.cats.map(() => [0, 0]);
@@ -6338,7 +6374,17 @@ function catAvg(team){ const ws = W.filter(x => x.week <= LASTP().week && played
 function detail(w, A, B){ const cat = detailCat(w, A, B), team = dView === 'Z' ? B.team : A.team, isCur = w === CUR && LIVEOK;
   const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>` : '<b class="mpst">Weekly totals</b>';   // K101 (Serhat 4 Kas): the switch is the title, centred
   const tabs = `<div class="mtabs">${[[A, 'A'], [B, 'Z']].map(([r, k]) => `<button data-v="${k}" aria-pressed="${team === r.team}"><i style="background:${TCOL(r.team)}"></i><b>${esc(SN(r.team))}</b><small>${r.gp || 0} GP</small></button>`).join('')}</div>`;
+  if (MUN()) return cat;   // F93: phones — the players live in the team's bottom sheet (tap the team at the top)
   return `${cat}<div class="mps mpsc">${seg}</div>${tabs}<div class="md pl md2">${ptable(w, team)}</div>`; }
+// F93 (Serhat 10 Kas, phone): a team's players in a bottom sheet — logo, name, games, ✕; "Team page ›"; Weekly totals / Today's stats inside; who is out (not counted)
+const MUN = () => matchMedia('(max-width:699px)').matches;
+let MUS = null, MUSIN = false;
+function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outNote(w, t);
+  const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>` : '<b class="mpst">Weekly totals</b>';
+  const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
+  return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box"><div class="mush" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b>${esc(SN(t))}</b><small>${gpTxt(w, t, R.gp)}</small></span><button class="musp" data-tm="${esc(t)}">Team page ›</button><button class="x" data-musx aria-label="Close">✕</button></div>
+    <div class="mps mpsc">${seg}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
+function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; paint(); } }
 function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
@@ -6610,8 +6656,8 @@ function haramMine(w, me, R){
   const oth = rows.filter(x => x.team !== me), oGp = oth.reduce((n, x) => n + x.gp, 0) / Math.max(1, oth.length);
   const vsc = `<b class="${avA > avB ? 'w' : ''}">${n1(avA)}</b><i>–</i><b class="${avB > avA ? 'w' : ''}">${n1(avB)}</b>`;
   return `<div class="card hero"><div class="wslot w-only"></div><div class="hph m-only">${SEA ? 'Avg week vs the league' : 'Avg vs the league'}</div><div class="hbig w-only"><div class="hl">${SEA ? 'Avg week vs the league' : 'Avg vs the league'}</div><div class="hn">${vsc}</div><div class="hsub">${SN(me)} ${r.gp} GP · others avg ${n1(oGp)} GP</div></div><div class="mr hvs" title="Average score if you played all ${N} teams">
-        <span class="mt hme"><b>${SN(me)}</b><small>${SEA ? r.gp + ' GP' : gpTxt(w, me, r.gp)}</small></span><span class="ms hv1">${vsc}</span>
-        <span class="mt r hv1"><b>All ${N}</b><small>avg ${n1(oGp)} GP</small></span>${HO[me] ? `<span class="hmy">Your haram <b class="${hc(HO[me].har)}">${hf(HO[me].har)}</b> · ${HO[me].rk}${['th','st','nd','rd'][HO[me].rk % 10 < 4 && Math.floor(HO[me].rk / 10) !== 1 ? HO[me].rk % 10 : 0]} of ${N + 1}</span>` : ''}</div>
+        <span class="mt hme"><b>${SN(me)}</b><small class="hgp">${SEA ? r.gp + ' GP' : (L => `${r.gp} GP${L ? ` · ${L} left` : ''}`)(teamLeft(w, me))}</small></span><span class="ms hv1">${vsc}</span>
+        <span class="mt r hv1"><b>All ${N} teams</b><small>avg ${n1(oGp)} GP</small></span>${HO[me] ? `<span class="hmy">Your haram <b class="${hc(HO[me].har)}">${hf(HO[me].har)}</b> · ${HO[me].rk}${['th','st','nd','rd'][HO[me].rk % 10 < 4 && Math.floor(HO[me].rk / 10) !== 1 ? HO[me].rk % 10 : 0]} of ${N + 1}</span>` : ''}</div>
       <div class="hsec">Teams beaten per category <span>of ${N}${SEA ? ' · weekly avg' : ''}</span></div><div class="bars">${bars}</div>
       <div class="hsec hsec2 m-only">Vs each team</div><div class="list m-only joined${SEA ? ' sea' : ''}">${head}${list}</div></div>
     <div class="card w-only" style="overflow:hidden"><div class="mxh">Vs each team <span>${SEA ? 'every week combined: green = you won that category against them more often' : 'green = you win the category, red = you lose<br>if you had played everyone this week'}</span></div><table class="mx"><thead><tr>${hx('rk', 'Team')}${hx('gp', 'GP')}${D.cats.map(c => hx(c.key, c.short)).join('')}${hx('sc', 'Score')}</tr></thead>
@@ -7793,9 +7839,9 @@ function teamPage(team, inline){
   // K259 (S92): a finished day he did not play although his team did → "OUT · did not play (illness)" on that day, the tag says OUT;
   // other days (Season, today): ESPN's tag, with "missed Mon" while his team's last game is one he missed
   const tMiss = s => TDY && TDD < TD0 && !s.gone && s.pos !== 'NX' && !tLine(s.player) && tGame(s) && tGame(s).state === 'post' && ((D.glog || {})[s.player] || []).length;
-  const row = s => { const nba = s.nba, ms = tMiss(s), ml = !ms && !(TDY && TDD < TD0) && !/^(O|SUSP)$/.test((D.inj || {})[s.player] || '') ? MISSL(s.player) : null,
+  const row = s => { const nba = s.nba, ms = tMiss(s), ml = !ms && !(TDY && TDD < TD0) && !s.gone && s.pos !== 'NX' ? MISSL(s.player) : null,   // K263: also with an O / Q tag (Markkanen)
       inj = ms ? 'OUT' : ((D.inj || {})[s.player] || ''), g = gms(s), r = rk(s.player);
-    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? ` · <span class="tpgone">dropped ${dl(s.gone)}</span>` : s.pos === 'NX' ? ` · <span class="tpgone">counts from Week ${s.from}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s)) : ml ? ` · <span class="tpdnp">missed ${MISSW(ml)}</span>` : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
+    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? ` · <span class="tpgone">dropped ${dl(s.gone)}</span>` : s.pos === 'NX' ? ` · <span class="tpgone">counts from Week ${s.from}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
   const starters = slots.filter(s => !['BN', 'IL', 'NX'].includes(s.pos)), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL'), nxg = slots.filter(s => s.pos === 'NX');
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
@@ -7852,10 +7898,11 @@ function teamPage(team, inline){
   // F83 (Serhat 9 Kas): the rest of this week (today … Sunday; earlier days stay off the strip), a thin "Week N+1" divider, then next week Monday … Sunday —
   // a pick-up counts from next Monday, so next week's days show next week's lineup (UP preview: today's roster in the last lineup's slots, K212) and its "N play"
   const AW = [...W, ...(UP || [])], RWK = AW.find(x => x.start <= TD0 && TD0 <= x.end), RNX = RWK ? AW.find(x => x.start === addDay(RWK.end, 1)) : null;
-  const RDD = []; if (RWK) { for (let d = TD0; d <= RWK.end; d = addDay(d, 1)) RDD.push(d); if (RNX) for (let d = RNX.start; d <= RNX.end; d = addDay(d, 1)) RDD.push(d); }
+  // F92 (Serhat 10 Kas): the strip starts on this week's Monday (past days to the left of Today; the strip opens scrolled to Today, rdScroll)
+  const RDD = []; if (RWK) { for (let d = RWK.start; d <= RWK.end; d = addDay(d, 1)) RDD.push(d); if (RNX) for (let d = RNX.start; d <= RNX.end; d = addDay(d, 1)) RDD.push(d); }
   while (RDD.length < 7) RDD.push(addDay(RDD.length ? RDD.at(-1) : addDay(TD0, -1), 1));   // no week data (or the season's last week): the next 7 days as before
   if (TDY && !RDD.includes(TDD)) { if (TDD < TD0) RDD.unshift(TDD); else RDD.push(TDD); }
-  const rdWk = d => RNX && d === RNX.start ? `<span class="rd-wk" aria-hidden="true"><small>Week</small><b>${RNX.week}</b></span>` : '';
+  const rdWk = d => RNX && d === RNX.start ? `<span class="rd-wk" aria-hidden="true"><small>Week ${RNX.week}</small></span>` : '';   // F92: a thin line with a small "WEEK 5" on top, not a chip
   const rdLab = d => d === TD0 ? 'Today' : d === addDay(TD0, 1) ? 'Tmrw' : d === addDay(TD0, -1) ? 'Yday' : '';
   const rdDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', timeZone: 'UTC'}).replace(',', '');
   const RDS = `<div class="rd-strip" role="group" aria-label="Roster day"><div class="rd-sc"><button class="rd-c rd-sea${TDY ? '' : ' on'}" data-tps="season" aria-pressed="${!TDY}"><b>Season</b><small>avg</small></button>${RDD.map(d => { const n = playN(d);
@@ -7876,7 +7923,7 @@ function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySe
   g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + h.offsetHeight - 40); }
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
-let tpScope = 'season', tpDay = null;
+let tpScope = 'day', tpDay = null;   // F92 (Serhat 10 Kas): the roster opens on Today (Season is one tap away)
 // F26: who was on a fantasy team on a day: today's roster with later moves undone (pick-ups after the day removed, drops after the day put back; a 09:00 waiver counts that day)
 function rosterOn(team, d){ const R = new Set((D.rosters[team] || []).map(p => p.name));
   (D.moves || []).filter(m => m.team === team && m.date > d && (m.type === 'add' || m.type === 'drop')).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''))).forEach(m => { if (m.type === 'add') R.delete(m.player); else R.add(m.player); });
@@ -7891,7 +7938,12 @@ function dayLocal(d){ const NS = (D.nsched || {})[d]; if (!NS || !NS.length) ret
   return {date: d, games, players, dnp}; }
 function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else if (tab === 'team') { const y = scrollY; paint(); scrollTo(0, y); } rdScroll(); }
 // F73: the roster's day chips keep the chosen day in view
-function rdScroll(){ document.querySelectorAll('.rd-sc').forEach(r => { const c = r.querySelector('.rd-c.on:not(.rd-sea)'); if (!c) return; const R = r.getBoundingClientRect(), C = c.getBoundingClientRect();
+// F92: a fresh strip (team opened, tab switched) is scrolled so Today is the first chip (this week's past days and Season to its left); a redraw keeps where the person scrolled
+let RDX = null;
+document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('rd-sc') && t.offsetParent) RDX = t.scrollLeft; }, {capture: true, passive: true});
+function rdScroll(){ document.querySelectorAll('.rd-sc').forEach(r => { const cs0 = [...r.children], td = r.querySelector('.rd-c.td');
+  if (r.scrollWidth > r.clientWidth + 1) { if (RDX == null) { if (td) RDX = td.offsetLeft - cs0[0].offsetLeft; } if (RDX != null) r.scrollLeft = RDX; }
+  const c = r.querySelector('.rd-c.on:not(.rd-sea)'); if (!c) return; const R = r.getBoundingClientRect(), C = c.getBoundingClientRect();
   if (C.right <= R.right + 1 && C.left >= R.left - 1) return; const cs = [...r.children], k = cs.indexOf(c), f = cs[Math.max(0, k - 1)];   // the day before it at the left edge (chips snap: no half chip on the left)
   r.scrollLeft = f.offsetLeft - cs[0].offsetLeft; }); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpd]'); if (!b) return; e.stopPropagation(); e.preventDefault(); if (b.disabled) return;
@@ -7927,10 +7979,11 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
     teamSlide = slider(tp, {on: () => tp.classList.contains('on'), cur: () => tp.querySelector('.tpg:not(.slgh)'), html: d => nb(d) ? teamPage(nb(d), false) : '',
       ghost: h => { const w = document.createElement('div'); w.innerHTML = h; const g = w.firstElementChild; const c = tp.querySelector('.tpg'); g.style.position = 'absolute'; g.style.top = (tp.scrollTop + c.offsetTop) + 'px'; g.style.left = c.offsetLeft + 'px'; g.style.width = c.offsetWidth + 'px'; g.style.margin = '0'; tp.appendChild(g); return g; },
       go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }}); }
-  tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll();
+  if (!tp.classList.contains('on') || tp.dataset.tm !== t) RDX = null;   // F92: a newly opened team's day strip starts at Today
+  tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpcl').onclick = tp.querySelector('.tpmx').onclick = () => history.back();
-  tpMini();
+  tpMini(); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
   tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });
@@ -7942,6 +7995,7 @@ window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP)
   if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); return; }   // K41: back closes the team news first
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
+  if (MUS) { MUS = null; paint(); return; }   // F93: back closes the team's players sheet
   const t = (history.state || {}).tabh || FIRSTTAB; if (t && t !== tab) { tab = t; st.set('tab', tab); render(); scrollTo(0, 0); } });   // Android back: previous tab, then out of the app
 const FIRSTTAB = (() => { try { return st.get('tab'); } catch (e) { return null; } })();
 // player card / help sheet: one history entry while open, so Android back closes it instead of leaving the app (S10)
@@ -8445,7 +8499,7 @@ function injList(keep = () => true){ const own = {}; Object.entries(D.rosters ||
   const PV = D.prev || {}, yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2'), rk = n => { const q = PV.players ? PV.players[nm(n)] : null; return q && q.rank ? q.rank : 999; };
   const rows = [...xs].sort((a, b) => rk(a.n) - rk(b.n)).map(x => { const r = rk(x.n), o = own[x.n];
     return `<tr data-pc="${esc(x.n)}" data-q="${esc((x.n + ' ' + x.t + ' ' + (o || 'free agent')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="ij1"><b>${esc(pshort(x.n))}</b><small>${esc(x.t)}${x.p ? ' · ' + esc(x.p) : ''} · ${o ? esc(SN(o)) : 'Free agent'}</small></td>
-      <td class="ij2"><i class="itag">${x.s === 'Out' ? 'O' : 'DTD'}</i>${x.r ? `<span>back ~${fd(x.r)}</span>` : ''}</td><td class="ij3">${r < 999 ? `#${r}<small>${yy(PV.season)}</small>` : (c => c ? `<em>${c}</em><small>${yy(PV.season)}</small>` : '<em>–</em>')(lastLine(x.n))}</td></tr>`; }).join('');
+      <td class="ij2"><i class="itag">${esc((D.inj || {})[x.n] || (x.s === 'Out' ? 'O' : 'DTD'))}</i>${x.r ? `<span>back ~${fd(x.r)}</span>` : ''}</td><td class="ij3">${r < 999 ? `#${r}<small>${yy(PV.season)}</small>` : (c => c ? `<em>${c}</em><small>${yy(PV.season)}</small>` : '<em>–</em>')(lastLine(x.n))}</td></tr>`; }).join('');
   return `<div class="card lg pinj"><div class="pinjh"><b>Not played yet</b><span>injured, no games this season (so not in the list above) · ESPN return estimate · last season</span></div><table class="ijt"><tbody>${rows}</tbody></table></div>`; }
 // K40: last season in a few numbers when he has no rank (outside the ranked pool)
 function lastLine(n){ const r = ((D.career || {})[nm(n)] || []).slice(-1)[0]; if (!r) return ''; const K = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], o = Object.fromEntries(K.map((k, i) => [k, r[i + 1]]));
@@ -8733,12 +8787,12 @@ function paint(){
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
     : sc === 'season' ? haramSeason(me) : played(w) ? haramView(w, me) : notYet;
-  const y = window.scrollY;
+  const y = window.scrollY, musY = $('#mus .box') ? $('#mus .box').scrollTop : 0;   // F93: a live redraw keeps the sheet where it was
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
   out.innerHTML = LGP + main;   // 4A (Serhat 3 Nov): League's sections live in the left menu (wide) — no separate menu column   // the menu is a sibling: the League cards stay direct children of #out
-  window.scrollTo(0, y);
-  bind();
+  window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; MUSIN = false;
+  bind(); if (tab === 'team') rdScroll();   // F92: a redraw keeps the day strip where it was
 }
 // a player name that doesn't fit its cell (e.g. with the on-court dot) switches to the short form from players.json
 function fitNames(){ document.querySelectorAll('.ptb.td, table.wt').forEach(t => { const sm = [...t.querySelectorAll('td.n small, td.pn small')].filter(x => x.querySelector('.gm')), ov = x => x.scrollWidth > x.clientWidth + 0.5;
@@ -8767,7 +8821,12 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   closeTeam(); JUMP = true; tab = 'mu'; st.set('tab', tab); sel_ = +wk; openMu = pr ? pr[0] : null; dView = 'cat'; render(); scrollTo(0, 0); }, true);
 function fitTeamName(){ document.querySelectorAll('.tph3 h2').forEach(h => { h.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(h).fontSize);   // team page: the full name on one line, a smaller size if needed (never cut)
   while (h.scrollWidth > h.clientWidth + .5 && fs > 14) { fs -= .5; h.style.setProperty('font-size', fs + 'px', 'important'); } }); }
-function fitAll(){ fitBoard(); fitTeamName();
+// K263 (Serhat 10 Kas): the roster row's small line "G · LAL · 11 GP · missed Mon" — if it doesn't fit, "miss Mon"; on Today's line (after the game) it goes if still too long; the name is never cut for it
+function fitMiss(){ document.querySelectorAll('.tpml').forEach(x => { const sm = x.closest('small'), t = x.querySelector('.tpdnp'); if (!sm || !t || !sm.clientWidth) return; const ov = () => sm.scrollWidth > sm.clientWidth + .5;
+  x.style.removeProperty('display'); sm.style.removeProperty('font-size'); t.textContent = 'missed ' + x.dataset.w; if (ov()) t.textContent = 'miss ' + x.dataset.w;
+  if (ov() && x.classList.contains('tpmo')) { x.style.display = 'none'; return; }
+  let fs = parseFloat(getComputedStyle(sm).fontSize); while (ov() && fs > 9.5) { fs -= .5; sm.style.setProperty('font-size', fs + 'px', 'important'); } }); }   // Season line: a hair smaller rather than cut
+function fitAll(){ fitBoard(); fitTeamName(); fitMiss();
   // K65 / K66 / K72 (3 Nov): batched — first reset every name (writes), then measure all (one layout), then try the short forms only where
   // a name overflows. Before, each of the hundreds of names reset + measured in turn: a forced layout per name (the page froze on taps / resizes)
   const els = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
@@ -8895,6 +8954,15 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   const gClose0 = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm, el); });
+  document.querySelectorAll('#out [data-mus]').forEach(el => el.onclick = e => { e.stopPropagation(); MUS = el.dataset.mus; MUSIN = true;   // F93
+    if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); paint(); });
+  document.querySelectorAll('#out [data-musx]').forEach(el => el.onclick = e => { e.stopPropagation(); musClose(); });
+  { const m = $('#out #mus'); if (m) { m.onclick = e => { if (e.target === m) musClose(); };
+    const bx = m.querySelector('.box'); let y0 = null, dy = 0;   // pull the sheet down (from its top) to close it, like the player card
+    bx.addEventListener('touchstart', e => { y0 = bx.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, {passive: true});
+    bx.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { bx.style.transform = `translateY(${dy}px)`; if (e.cancelable) e.preventDefault(); } else { y0 = null; bx.style.transform = ''; } }, {passive: false});
+    bx.addEventListener('touchend', () => { if (y0 == null) return; y0 = null; if (dy > 90) musClose(); else bx.style.transform = ''; });
+    const tp = m.querySelector('.musp'); if (tp) tp.onclick = e => { e.stopPropagation(); const t = tp.dataset.tm; MUS = null; paint(); history.replaceState({...(history.state || {}), mus: 0, tp: 1}, ''); openTeam(t); }; } }
   document.querySelectorAll('#out .mwct tr[data-wsd], #out .mwsw [data-wsd], #out .mwh b[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
@@ -8980,7 +9048,7 @@ function SOON(btn, fn){ const row = btn.parentElement; if (row) row.querySelecto
       if (best) t.scrollTo({left: t.scrollLeft + best.getBoundingClientRect().left - L, behavior: 'smooth'}); t._dragged = Date.now(); } });
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest(STRIPS); if (t && t._dragged && Date.now() - t._dragged < 300) { e.stopPropagation(); e.preventDefault(); } }, true); })();
 function render(){ try { k114job('render', render0); } catch (e) { console.error(e); const o = $('#out'); if (o) o.innerHTML = `<div class="card empty gmempty">This page failed to draw: ${esc(String(e && e.message || e))}<br><small>${esc(String(e && e.stack || '').split('\n').slice(1, 3).join(' · '))}</small></div>`; } }
-function render0(){ autoScope(); document.body.dataset.tab = tab; strip(); if (lastTab && tab !== lastTab && !tabDir) tabDir = 1; lastTab = tab; paint(); drawIcons(); tabSlide();
+function render0(){ if (tab !== lastTab) { RDX = null; MUS = null; } autoScope(); document.body.dataset.tab = tab; strip(); if (lastTab && tab !== lastTab && !tabDir) tabDir = 1; lastTab = tab; paint(); drawIcons(); tabSlide();
   if (JUMP) { JUMP = false; const t = document.querySelector('#out .gm.on, #out .mi.open'); if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) { t.classList.remove('jflash'); void t.offsetWidth; t.classList.add('jflash'); } } }
 // phone: an open matchup closes on a tap anywhere except the controls (buttons, menus, links)
 document.addEventListener('click', e => {

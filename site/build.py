@@ -617,22 +617,42 @@ def week_schedule(weeks):
     return out
 
 
+ESPN_TAG = {"Out": "O", "Day-To-Day": "DTD", "Questionable": "Q", "Doubtful": "D", "Probable": "P", "Suspension": "SUSP"}
+
+
+def espn_tag(i):
+    """K261 (Serhat 10 Kas, Markkanen "0 GP · O" while ESPN said "questionable for Tuesday"): one ESPN injury entry → Yahoo-like tag.
+    The note decides for the next game: "questionable" → Q, "doubtful" → D, "probable" → P, "game-time decision" → GTD — also when the
+    status still says Out (ESPN upgrades the note before the status). Out only when nothing in the note says he may play. The same rule
+    runs in the browser (template.html → espTag)."""
+    import re as _re
+    st, sh = i.get("status") or "", i.get("short") or ""
+    if st == "Day-To-Day" or (st == "Out" and not _re.search(r"\b(ruled out|out for|will miss|won't play|will not play|sidelined)\b", sh, _re.I)):
+        for pat, t in ((r"\bquestionable\b", "Q"), (r"\bdoubtful\b", "D"), (r"\bprobable\b", "P"), (r"\bgame-time decision\b", "GTD")):
+            if _re.search(pat, sh, _re.I):
+                return t
+    return ESPN_TAG.get(st, st[:4].upper())
+
+
+def is_out(i):
+    """K261: really out (remaining games not counted) — ESPN Out and its note doesn't say he may play."""
+    return espn_tag(i) == "O"
+
+
 def injured_out(weeks):
-    """Lineup players ESPN lists as Out: like Yahoo, their remaining games are not counted."""
+    """Lineup players ESPN lists as Out: like Yahoo, their remaining games are not counted (K261: questionable / day-to-day are not out)."""
     p = os.path.join(RAW, "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
     names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
     extra = {n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}     # Yahoo NA (manual week file)
-    return sorted({i["name"] for i in inj if i.get("status") == "Out" and i["name"] in names} | extra)
+    return sorted({i["name"] for i in inj if is_out(i) and i["name"] in names} | extra)
 
 
 def injury_status(weeks):
-    """Every player on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day)."""
+    """Every player on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day, Q = questionable; K261: espn_tag)."""
     p = os.path.join(RAW, "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
-    names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
-    tag = {"Out": "O", "Day-To-Day": "DTD", "Questionable": "Q", "Doubtful": "D", "Suspension": "SUSP"}
-    return {i["name"]: tag.get(i.get("status"), i.get("status", "")[:4].upper()) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
+    return {i["name"]: espn_tag(i) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
 
 
 def load_json(p, d):
@@ -1118,7 +1138,7 @@ def main():
         "news": news(),
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
-        "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") == "Out" and i.get("return")},
+        "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
                    **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
                       if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's
         "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
