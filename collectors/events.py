@@ -848,6 +848,10 @@ def main():
                                 "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
         if not reason or n in in_ev or not (by.get(n) or n in RET or n in OLD_SCALE):
             continue
+        # K262 (Serhat 10 Kas, John Collins): a note written in the last 24 hours under the current rules already brings the
+        # view up to date; a rules rewrite / weekly review 40 minutes after the game note only repeats it without the game
+        if n not in DUE and any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, [])):
+            continue
         eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if eid in done:
             continue

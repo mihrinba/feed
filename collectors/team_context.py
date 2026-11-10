@@ -202,7 +202,10 @@ def player_view(TC, team, name, mpg=None):
             "lineups": t["lineups"], "next14": t["next14"],
             "rest_boost": [x for x in t["rest_boost"] if x[1] == name], "rests_on_b2b": [x for x in t["rest"] if x[0] == name],
             # OD10: 14 gün içinde dönen takım arkadaşları (mevkiyle; aynı mevki yorumda adıyla geçmeli)
-            "returns_14d": [x + [mpg.get(x[0])] for x in t["returns"] if x[2] and x[2] <= (dt.date.today() + dt.timedelta(days=14)).isoformat() and x[0] != name]}
+            "returns_14d": [x + [mpg.get(x[0])] for x in t["returns"] if x[2] and x[2] <= (dt.date.today() + dt.timedelta(days=14)).isoformat() and x[0] != name],
+            # K272 (10 Kas, Allen / Knueppel): 14 günden uzun (ya da tarihsiz) Out takım arkadaşları: [oyuncu, durum, dönüş, mevki, dk]
+            "out_long": [x + [mpg.get(x[0])] for x in t["returns"] if x[1] == "Out" and x[0] != name
+                         and (not x[2] or x[2] > (dt.date.today() + dt.timedelta(days=14)).isoformat())]}
 
 
 def main():

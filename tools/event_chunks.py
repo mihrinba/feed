@@ -9,7 +9,7 @@ Alt ajanın çıktısı (out_<k>.json):
    "players": {"<ad>": {"take": {"id": "<olay id>", "kind": "...", "date": "...", "text": "...", "group"?: "..."},   # iki olay varsa "takes": [ … ]
                         "view"?: {player_state alanları}, "note"?: {player_notes dosyasının tamamı}}},
    "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]},
-   "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, log}}}   # OD4, docs/claude_yorum.md kural 12
+   "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, rotation_questions (K274), log}}}   # OD4, docs/claude_yorum.md kural 12
 view / note yoksa eskisi kalır. Aynı id'li yorum varsa yerine yazılır; oyuncu başına en yeni 5, takım başına 3.
 K233 (9 Kas): aynı oyuncuya aynı gün yeni bir review gelirse o günün eski review'u silinir (tek review / gün).
 v12.1 (9 Kas akşam): görüşteki `change_why` (görüş değiştiyse sebep, ≤ 40 karakter) ve `now_why`, eski görüş history'ye inerken taşınır.
