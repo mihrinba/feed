@@ -8,8 +8,8 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 53 | 0 | 3.09 | 36% | 14/28/11 | 7/41/5 |
 | v9 | 389 | 57 | 0 | 3.19 | 33% | 13/34/10 | 4/48/5 |
 | v10 | 664 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
-| v11 | 584 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
-| v12 | 20 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v11 | 621 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v12 | 84 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
@@ -17,7 +17,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **mid** Fade calls are too cautious: 4 of 8 played above the tier. → Check whether Fade tiers lean on old seasons too much.
 - **mid** Lint 'q_opener' fired 91 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'dash' fired 56 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_compare' fired 55 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_compare' fired 54 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
