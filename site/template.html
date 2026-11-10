@@ -5724,6 +5724,15 @@ html[data-theme="dark"] body .v1cl,html.dark body .v1cl{color:#b79cff} @media (p
 .v1more summary{cursor:pointer;color:var(--muted);font-size:14px;padding:10px 0;font-weight:600}
 /* K252 (Serhat 10 Kas): roster day chips two lines ("Wed 11" / "8 games"); only today green (its "Today" and its count), other counts neutral */
 .rd-c em{color:var(--muted);font-weight:600} .rd-c.td b,.rd-c.td em{color:var(--g)} .rd-c.td em{font-weight:800}
+/* K256 (Serhat 10 Kas): Matchups 1080–1439 with the list open — "My team | Opponent" tabs above the one players table (Week total / Today apply to both); ≥ 1440 or list folded: both tables side by side, no tabs. The team page = a small "›" next to each name in the header */
+.mwsw{display:none !important}
+@media (min-width:1080px) and (max-width:1439px){
+  #out .mw:not(.mwfold) .mwsw{display:flex !important;max-width:440px;margin:2px auto 10px !important}
+  #out .mw:not(.mwfold) .mwh b[data-wsd]{cursor:pointer}
+}
+#out .mwh .mwtp{display:inline-flex;align-items:center;justify-content:center;vertical-align:3px;width:24px;height:24px;margin:0 0 0 4px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--card);color:var(--muted);font:700 15px/1 Inter,sans-serif;cursor:pointer}
+#out .mwh .tA b,#out .mwh .tB b{text-decoration:none;display:inline-block !important}
+@media (hover:hover){ #out .mwh .mwtp:hover{color:var(--acc);border-color:var(--acc)} }
 </style>
 </head>
 <body>
@@ -5821,14 +5830,14 @@ const TAKEH = `<p><b>Claude's take</b> (player card): short comments Claude writ
   <p><b>Season</b>: one square per league week — colour = how he played that week (darker green = better, grey = outside the top 150), ▲ / ▼ = Claude's view moved that week, ✕ = out all week; tap a square for that week's line. <b>View periods</b>: only the stretches between view changes (dates, tier, the reason; games and minutes counted by the site).</p>`;
 const HELP = {
  team: `<h3>My team</h3>
-  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (‹ Today ›) with the games; <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top.</p>
+  <p>Rank, W-L-T and the gap to the leader; one card per week (score and opponent, this week outlined, next weeks dashed; tap = that matchup). <b>Category rank</b>: season totals, 1 = best. <b>Roster</b>: <b>Season</b> or one day (the day chips: <b>Today</b> in green, then the next days; "8 games" = your starters with a game that day); <b>News</b> = the latest headlines and Claude's takes for this team's players (a dot = new since you last opened it). FAAB left, adds this week and waiver moves at the bottom. Pick another team at the top.</p>
   ${TAKEH}`,
  games: `<h3>NBA</h3>
   <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>All</b> at the top of the list opens every game of the day, one under the other. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: the <b>Team</b> totals and who <b>did not play</b> and why. Wide screens: the panel icon at the bottom of the list folds it into a narrow strip. <b>Standings</b>: the NBA standings.</p>
   <p><b>Claude's takes</b>: his label next to the name (CORE, WATCH …) and his note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
  mu: `<h3>Matchups</h3>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. ‹ › also steps into the coming weeks (games per team).</p>
-  <p>Wide screens: the open matchup has an orange edge and ›. The ‹ at the top left of the matchup hides the list and the weeks (both teams side by side); › brings them back. The ‹ Collapse at the bottom of the left menu folds it into icons.</p>
+  <p>Wide screens: the open matchup is shaded in the list. With the list open on an iPad-wide screen, one team's players show at a time: the two tabs above the table (your team | the opponent) switch it. <b>Hide list</b> at the list's foot folds it (both teams' tables side by side). The small <b>›</b> next to a team's name opens its team page.</p>
   <p><b>21 done · 1 live · 8 left</b>: games finished, going on now and still to play this week (30 in all; the total is in the tooltip). Only the 10 starters of the locked lineup count. Injured (out) players' remaining games aren't counted, like Yahoo.</p>
   <p>The live week comes from ESPN and can differ from Yahoo by 1–2 in a category.</p>`,
  sstat: `<h3>League · Team stats · Season / Points</h3><p><b>Season totals</b>: season stat totals, the live week included (4.7K = 4,700). <b>Category wins</b>: category points won in real matchups (win 1, tie ½), the live week as if it ended now; <b>#</b> = league rank; tap it to go back to league order. Tap a header to sort.</p>
@@ -8193,6 +8202,7 @@ function wtable(w, team){
 function muWide(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
   const sub = t => gpTxt(w, t, by[t].gp) + alerts(w, t);
+  const TPL = t => `<button class="mwtp" data-tm="${esc(t)}" aria-label="${esc(SN(t))}: team page" title="Team page">›</button>`;   // K256 (Serhat 10 Kas): the team page is its own small link; the name picks the players table
   const ps = pairsOf(rows, me);
   if (!openMu || !ps.some(p => p[0] === openMu)) openMu = ps.length ? ps[0][0] : '';
   const sc = (a, b) => `<span class="n${a > b ? ' w' : ''}">${a}</span><span class="d">–</span><span class="n${b > a ? ' w' : ''}">${b}</span>`;
@@ -8217,9 +8227,10 @@ function muWide(w, me){
     const stL = isLive(w) ? '<span class="lv">● Live</span>' : w.final ? 'Final' : played(w) ? 'In progress' : 'Not started', edg = gpEdge(w, A.team, B.team, me);
     const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
-      <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-tm="${esc(A.team)}">${SN(A.team)}</b><small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div><div class="mu-st">${stL}${edg ? ' · ' + edg : ''}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b data-tm="${esc(B.team)}">${SN(B.team)}</b><small>${sub(B.team)}</small></div></div>
+      <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-wsd="${esc(A.team)}">${SN(A.team)}</b>${TPL(A.team)}<small>${sub(A.team)}</small></div><div class="mid"><div class="sc">${sc(s[0], s[1])}</div><div class="mu-st">${stL}${edg ? ' · ' + edg : ''}</div>${PJ ? `<div class="pjs">Projected <b>${n1(PJ.exp)} – ${n1(D.cats.length - PJ.exp)}</b></div>` : ''}${sw}</div><div class="tB"><b data-wsd="${esc(B.team)}">${SN(B.team)}</b>${TPL(B.team)}<small>${sub(B.team)}</small></div></div>
       <div class="mwr">${(() => { const sd = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';
-        return `<div class="mwt s${sd}"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div>`; })()}</div>`; }
+        const TT = (B.team === me ? [B, A] : [A, B]).map(R => `<button data-wsd="${esc(R.team)}" aria-pressed="${(sd === 'A' ? A : B) === R}"><i style="background:${TCOL(R.team)}"></i><b>${esc(SN(R.team))}</b></button>`).join('');   // K256: which team's players (1080–1439, list open): my team first
+        return `<div class="mtabs mwsw" role="group" aria-label="Players of">${TT}</div><div class="mwt s${sd}"><div>${wtable(w, A.team)}</div><div>${wtable(w, B.team)}</div></div>`; })()}</div>`; }
   const tg = `<div class="mu-tgw">${RTG(muC(), 'mwtg', muC() ? 'Show list' : 'Hide list', muC() ? '' : 'Hide list')}</div>`;   // F69: same panel icon as the menu, at the list's foot
   return `<div class="mw${muC() ? ' mwfold' : ''}"><div class="card mwl"><div class="wslot"></div>${list}${tg}</div><div class="card mwp">${pane}</div></div>`;   // F63: .mwfold = list folded away, both teams side by side
 }
@@ -8851,7 +8862,7 @@ function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAl
   const gClose0 = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm, el); });
-  document.querySelectorAll('#out .mwct tr[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
+  document.querySelectorAll('#out .mwct tr[data-wsd], #out .mwsw [data-wsd], #out .mwh b[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
 

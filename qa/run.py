@@ -372,6 +372,12 @@ PROBE = r"""
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
     cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
   // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
+  // R124 (K256, Serhat 10 Kas): Matchups geniş ekranda iki takımın oyuncu tablosu da görülebilir: 1080–1439 liste açıkken "benim | rakip" sekmeleri (2 düğme, biri seçili); başlıktaki her takım adının yanında ayrı takım sayfası bağlantısı (›), adın kendisi takım sayfası açmaz
+  if (['mu', 'mu_cl'].includes(view) && W >= 1080) { const h = document.querySelector('#out .mwh'), mw = document.querySelector('#out .mw');
+    if (h) { if (h.querySelectorAll('.mwtp[data-tm]').length !== 2) add('R124', 'başlıkta takım sayfası bağlantısı (›) 2 değil'); if (h.querySelector('b[data-tm]')) add('R124', 'takım adı hâlâ takım sayfası açıyor');
+      const t = [...document.querySelectorAll('#out .mwt > div')].filter(vis).length, sw = document.querySelector('#out .mwsw');
+      if (t < 2) { if (!vis(sw) || sw.querySelectorAll('[data-wsd]').length !== 2 || sw.querySelectorAll('[aria-pressed="true"]').length !== 1) add('R124', 'tek tablo var ama benim | rakip sekmeleri yok'); }
+      else if (vis(sw)) add('R124', 'iki tablo yan yana iken sekmeler görünüyor'); } }
   // R123 (K252, Serhat 10 Kas): gün çipi iki satır ("Wed 11" / "8 games"), boş satır yok, "play" yok; yeşil sayı yalnız bugünün çipinde
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc .rd-c[data-tpday]').forEach(c => { if (!vis(c)) return; const ls = [...c.children].filter(vis);
     if (ls.length !== 2 || ls.some(x => !x.textContent.replace(/\u00a0/g, '').trim())) add('R123', `gün çipi ${ls.length} satır / boş satır: "${c.textContent.trim()}"`);
