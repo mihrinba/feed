@@ -62,7 +62,7 @@
    "bid_why": "rekabet işareti yok",
    "gain_tiers": 1,
    "ros_gain_tiers": 1,
-   "text": "Kel'el Ware yerine alırsak kazandırdığı: top çalma, sayı, FT%; kaybettirdiği: blok, ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.",
+   "text": "Kel'el Ware yerine alırsak kazandırdığı: top çalma, sayı, üçlük; kaybettirdiği: blok, ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.",
    "games": 3,
    "drop_games": 3
   }
@@ -532,10 +532,10 @@
   }
  ],
  "protected": [
+  "Austin Reaves",
   "Tyler Herro",
   "Lauri Markkanen",
-  "Karl-Anthony Towns",
-  "Austin Reaves"
+  "Karl-Anthony Towns"
  ],
  "alerts": [
   {
@@ -563,8 +563,21 @@
     "pos_verified": true
    },
    "texts": [
-    "dakikası düştü: son 3 maç 15dk (önceki maçlar 21)",
-    "gün gün: Ware is questionable for Tuesday's game against the Knicks due to a left ankle sprain."
+    "dakikası düştü: son 3 maç 15dk (önceki maçlar 21)"
+   ]
+  },
+  {
+   "player": {
+    "name": "Tyler Herro",
+    "team": "MIL",
+    "owner": "Underwood",
+    "pos": [
+     "G"
+    ],
+    "pos_verified": true
+   },
+   "texts": [
+    "Out: Herro (knee) is listed as out for Tuesday's game against New York."
    ]
   },
   {
@@ -579,21 +592,7 @@
     "pos_verified": false
    },
    "texts": [
-    "gün gün: Powell (shoulder) has been ruled out for Sunday's game against the 76ers, Adam Aaronson of PhillyVoice.com rep"
-   ]
-  },
-  {
-   "player": {
-    "name": "Tyler Herro",
-    "team": "MIL",
-    "owner": "Underwood",
-    "pos": [
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "gün gün: Herro (contusion) is listed as questionable for Tuesday's game against the Knicks."
+    "gün gün: Powell (shoulder) is listed as questionable for Wednesday's game versus the Spurs."
    ]
   },
   {
@@ -609,44 +608,29 @@
    "texts": [
     "Out: Markkanen is out for Tuesday's game versus the Heat with a right wrist sprain."
    ]
-  },
-  {
-   "player": {
-    "name": "Austin Reaves",
-    "team": "LAL",
-    "owner": "Underwood",
-    "pos": [
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "gün gün: Reaves (illness) has been ruled out for Monday's game against Atlanta, Benjamin Royer of The Orange County Reg"
-   ]
   }
  ],
  "matchup": {
   "opp": "UC",
   "lead": [
-   "FT%",
    "TO"
   ],
   "trail": [
    "PTS",
    "REB",
    "AST",
-   "STL",
    "BLK",
    "3PM",
-   "FG%"
+   "FG%",
+   "FT%"
   ],
   "gp": [
-   2,
-   5
+   6,
+   8
   ],
   "left": [
-   34,
-   32
+   28,
+   28
   ]
  },
  "next": {
@@ -736,20 +720,20 @@
  },
  "lineup": {
   "start": [
+   "Robert Williams III",
+   "Austin Reaves",
    "Tyler Herro",
-   "John Collins",
    "Lauri Markkanen",
-   "Norman Powell",
    "Grayson Allen",
+   "John Collins",
    "Karl-Anthony Towns",
    "Brayden Burries",
-   "Austin Reaves",
-   "Robert Williams III",
+   "Norman Powell",
    "Jaxson Hayes"
   ],
   "bench": [
-   "Kel'el Ware",
-   "Santi Aldama"
+   "Santi Aldama",
+   "Kel'el Ware"
   ]
  },
  "my_roster": [
@@ -769,28 +753,6 @@
     "role": "own",
     "at": "2026-11-09",
     "window": null
-   }
-  },
-  {
-   "name": "Jaxson Hayes",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "dönem Top 100 ~20.11'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-11-09",
-    "window": {
-     "tier": "Top 100",
-     "end": "2026-11-20",
-     "source": "görüş"
-    }
    }
   },
   {
@@ -830,6 +792,46 @@
    }
   },
   {
+   "name": "Jaxson Hayes",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "dönem Top 100 ~20.11'e kadar",
+    "label": "STREAM",
+    "role": "borrowed",
+    "at": "2026-11-09",
+    "window": {
+     "tier": "Top 100",
+     "end": "2026-11-20",
+     "source": "görüş"
+    }
+   }
+  },
+  {
+   "name": "Robert Williams III",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": "Top 60",
+    "up_if": "if minutes reach 24+",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
    "name": "Grayson Allen",
    "view": {
     "week": "Top 150",
@@ -842,24 +844,6 @@
     "up_if": "if minutes reach 30+",
     "why": "",
     "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
-   "name": "Tyler Herro",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 60",
-    "range": [
-     "Top 35",
-     "Top 60"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "CORE · BUY LOW",
     "role": "own",
     "at": "2026-11-09",
     "window": null
@@ -884,24 +868,6 @@
    }
   },
   {
-   "name": "Robert Williams III",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 24+",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
    "name": "Norman Powell",
    "view": {
     "week": "Top 100",
@@ -914,6 +880,24 @@
     "up_if": null,
     "why": "",
     "label": "ROSTER",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
+   "name": "Tyler Herro",
+   "view": {
+    "week": "Top 60",
+    "ros": "Top 60",
+    "range": [
+     "Top 35",
+     "Top 60"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "CORE · BUY LOW",
     "role": "own",
     "at": "2026-11-09",
     "window": null
@@ -1174,7 +1158,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-10T21:52:42+00:00",
- "last_game_date": "2026-11-09",
+ "generated_utc": "2026-11-11T05:54:15+00:00",
+ "last_game_date": "2026-11-10",
  "notes": []
 }

@@ -1,20 +1,22 @@
-# Claude görüş karnesi: 2026-11-09
+# Claude görüş karnesi: 2026-11-10
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 41 | 0 | 2.73 | 24% | 15/15/11 | 7/29/5 |
-| v8 | 288 | 53 | 0 | 3.09 | 36% | 14/28/11 | 7/41/5 |
-| v9 | 389 | 57 | 0 | 3.19 | 33% | 13/34/10 | 4/48/5 |
-| v10 | 664 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v7 | 213 | 73 | 0 | 2.86 | 23% | 26/28/19 | 18/47/8 |
+| v8 | 288 | 95 | 0 | 3.19 | 34% | 24/51/20 | 17/69/9 |
+| v9 | 389 | 101 | 0 | 3.3 | 36% | 20/65/16 | 10/84/7 |
+| v10 | 664 | 9 | 0 | 4.11 | 78% | 2/7/0 | 1/8/0 |
 | v11 | 621 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 | v12 | 107 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
-- **high** Lock calls are too optimistic: 29 of 53 measured played below the tier. → Lower the default tier for Lock by one unless the take names the reason.
-- **mid** Fade calls are too cautious: 4 of 8 played above the tier. → Check whether Fade tiers lean on old seasons too much.
+- **high** Lock calls are too optimistic: 45 of 88 measured played below the tier. → Lower the default tier for Lock by one unless the take names the reason.
+- **high** Radar calls are too optimistic: 5 of 10 measured played below the tier. → Lower the default tier for Radar by one unless the take names the reason.
+- **mid** Radar calls are too cautious: 5 of 10 played above the tier. → Check whether Radar tiers lean on old seasons too much.
+- **high** On Radar, the luck-adjusted rank alone beat our tier 5 times vs 0. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Lint 'q_opener' fired 91 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'dash' fired 56 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_compare' fired 54 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
@@ -26,13 +28,13 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 73 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
+| bbm_box | 73 | 1 | 0 | 0 | 0 | 0 | 0 / 0 |
 | dan_x | 30 | 0 | 0 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
-- Daniel Gafford (v7, Lock · Top 75): Called Top 75. Played like #137 (Top 150) over 4 games, since it was written. Same as the no-AI guess.
-- Zaccharie Risacher (v7, Fade · Top 150): Called Top 150. Played like #271 (Below 150) over 4 games, since it was written. Closer than the no-AI guess (Top 125).
-- Collin Gillespie (v7, Lock · Top 125): Called Top 125. Played like #202 (Below 150) over 4 games, since it was written. Same as the no-AI guess.
-- Khaman Maluach (v7, None · Below 150): Called Below 150. Played like #94 (Top 100) over 4 games, since it was written. Same as the no-AI guess.
-- Dylan Harper (v7, Lock · Top 50): Called Top 50. Played like #114 (Top 125) over 4 games, since it was written. Same as the no-AI guess.
+- Daniel Gafford (v7, Lock · Top 75): Called Top 75. Played like #134 (Top 150) over 4 games, since it was written. Same as the no-AI guess.
+- Zaccharie Risacher (v7, Fade · Top 150): Called Top 150. Played like #281 (Below 150) over 4 games, since it was written. Closer than the no-AI guess (Top 125).
+- Joel Embiid (v7, Lock · Top 50): Called Top 50. Played like #118 (Top 125) over 4 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
+- LeBron James (v7, Lock · Top 50): Called Top 50. Played like #107 (Top 125) over 4 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
+- Khaman Maluach (v7, None · Below 150): Called Below 150. Played like #84 (Top 100) over 5 games, since it was written. Same as the no-AI guess.
