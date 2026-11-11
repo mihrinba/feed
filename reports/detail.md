@@ -47,16 +47,16 @@
 - +1.1 Charles Bassey (GSW) · son 3 maç: 14dk 9.3p 7.0r 1.7b FG %69 · dakikası arttı: son 3 maç 18dk (önceki maçlar 8) · gelecek hafta 4 maç
 - +0.9 Meleek Thomas (CLE) · son 4 maç: 24dk 12.0p 2.2r 1.2s 3.0 3PM FG %45 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) · gelecek hafta 3 maç
 - +0.9 Aaron Nesmith (IND) · son 3 maç: 30dk 14.0p 3.0r 1.3s 2.7 3PM FG %37 · dakikası arttı: son 3 maç 31dk (önceki maçlar 23) · Tyrese Haliburton yokken 28dk (normalde 20); Tyrese Haliburton dönüşü ~13.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
-- +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
-- +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
+- +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
 - +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
+- +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
+- +0.6 Jaron Pierre Jr. (NOP) · gelecek hafta 4 maç
+- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
+- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
 - +0.6 Trey Alexander (UTA) · gelecek hafta 4 maç
-- +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
 - +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Jaron Pierre Jr. (NOP) · gelecek hafta 4 maç
 - +0.4 Ryan Dunn (PHX) · son 5 maç: 23dk 6.8p 4.8r 0.8b 1.0 3PM FG %52 · dakikası arttı: son 3 maç 22dk (önceki maçlar 12) · gelecek hafta 3 maç
 - +0.4 Bennett Stirtz (OKC) · son 4 maç: 23dk 13.0p 2.0r 1.2s 2.5 3PM FG %53 · dakikası arttı: son 3 maç 20dk (önceki maçlar 5) · Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.3 Alijah Martin (TOR) · son 3 maç: 20dk 11.7p 2.7r 1.0s 2.0 3PM FG %67 · dakikası arttı: son 3 maç 20dk (önceki maçlar 8) · hücumda daha fazla top alıyor · Scottie Barnes yokken 26dk (normalde 7) ama o maçlarda Immanuel Quickley da yoktu ve yakında dönüyor · Kawhi Leonard yokken 14dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
@@ -64,9 +64,9 @@
 - -0.0 Dylan Cardwell (SAC) · son 4 maç: 19dk 4.5p 7.0r 1.0s 1.2b · dakikası arttı: son 3 maç 20dk (önceki maçlar 13) · gelecek hafta 3 maç
 - -0.1 Hugo Gonzalez (BOS) · son 4 maç: 14dk 5.5p 1.8r · dakikası arttı: son 3 maç 15dk (önceki maçlar 9) · ilk beşe girdi · gelecek hafta 4 maç · dün gece yedekten: 19dk 10.0p 2.0r 3.0s 1.0b 2.0 3PM FG %67 (maç değeri +4.6)
 - -0.2 Isaiah Stewart (MEM) · son 6 maç: 20dk 12.8p 3.8r 0.8b 1.3 3PM FG %66 · gün gün: Stewart (knee) is listed as questionable for Wednesday's game versus the Nuggets. · gelecek hafta 4 maç
-- -0.2 Vladislav Goldin (MIA) · gelecek hafta 3 maç
-- -0.2 Cormac Ryan (MIL) · gelecek hafta 3 maç
-- -0.2 Ernest Udeh Jr. (CLE) · gelecek hafta 3 maç
+- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
+- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
+- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
 
 ## 2026-11-10 gecesi boştakilerden öne çıkanlar
 - Jordan Goodwin (PHX) yedek: 14dk 18.0p 3.0r 1.0s 6.0 3PM FG %86
