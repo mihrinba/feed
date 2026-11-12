@@ -42,31 +42,31 @@
 - Bilal Coulibaly (WAS) · ROS Top 150–150+ · görüş 2026-11-09
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +2.5 Kevin Huerter (DET) · son 2 maç: 34dk 18.0p 3.5r 1.5s 3.0b 2.0 3PM FG %54 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · hücumda daha fazla top alıyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%3, %6 sahipli)
+- +2.7 Kevin Huerter (DET) · son 2 maç: 34dk 18.0p 3.5r 1.5s 3.0b 2.0 3PM FG %54 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · hücumda daha fazla top alıyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %7 sahipli)
 - +1.6 Baylor Scheierman (BOS) · son 4 maç: 20dk 6.5p 3.8r 1.0s 1.5 3PM FG %50 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · ilk beşe girdi · gelecek hafta 4 maç · dün gece ilk 5: 29dk 9.0p 7.0r 2.0s 1.0b 3.0 3PM FG %60 (maç değeri +5.6)
 - +1.4 Kenrich Williams (OKC) · son 4 maç: 22dk 6.8p 3.5r 1.2 3PM FG %33 · dakikası arttı: son 3 maç 29dk (önceki maçlar 11) · ilk beşe girdi · hücumda daha fazla top alıyor · Chet Holmgren yokken 23dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 23dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 3 maç
-- +0.9 Alijah Martin (TOR) · son 3 maç: 23dk 13.7p 2.7r 1.7s 3.3 3PM FG %70 · dakikası arttı: son 3 maç 23dk (önceki maçlar 8) · Scottie Barnes yokken 23dk (normalde 7); Scottie Barnes dönüşü ~12.11 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 14dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç · dün gece yedekten: 16dk 12.0p 1.0r 2.0s 4.0 3PM FG %80 (maç değeri +3.6)
-- +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
-- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
+- +0.9 Alijah Martin (TOR) · son 3 maç: 23dk 13.7p 2.7r 1.7s 3.3 3PM FG %70 · dakikası arttı: son 3 maç 23dk (önceki maçlar 8) · Scottie Barnes yokken 23dk (normalde 7); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 14dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç · dün gece yedekten: 16dk 12.0p 1.0r 2.0s 4.0 3PM FG %80 (maç değeri +3.6)
 - +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Trey Alexander (UTA) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
 - +0.6 Malik Dia (NOP) · gelecek hafta 4 maç
+- +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
 - +0.5 Bennett Stirtz (OKC) · son 4 maç: 24dk 10.5p 2.0r 1.5s 2.0 3PM FG %41 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 3 maç
 - +0.4 Ryan Dunn (PHX) · son 4 maç: 24dk 8.0p 4.5r 1.0s 1.2 3PM FG %57 · dakikası arttı: son 3 maç 22dk (önceki maçlar 12) · gelecek hafta 3 maç
-- +0.4 Jamison Battle (TOR) · son 3 maç: 25dk 12.0p 1.7r 2.7 3PM FG %48 · dakikası arttı: son 3 maç 25dk (önceki maçlar 18) · Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~12.11 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
+- +0.4 Jamison Battle (TOR) · son 3 maç: 25dk 12.0p 1.7r 2.7 3PM FG %48 · dakikası arttı: son 3 maç 25dk (önceki maçlar 18) · Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - +0.3 Ugonna Onyenso (DET) · gün gün: Onyenso agreed to a two-way contract with the Pistons on Thursday. · gelecek hafta 4 maç
 - -0.0 Dylan Cardwell (SAC) · son 3 maç: 21dk 4.7p 7.3r 1.0s 1.7b FG %42 · dakikası arttı: son 3 maç 20dk (önceki maçlar 13) · gelecek hafta 3 maç
 - -0.2 Tre Johnson (WAS) · son 4 maç: 28dk 11.0p 1.5r 1.5s 1.8 3PM FG %35 · dakikası arttı: son 3 maç 28dk (önceki maçlar 20) · gelecek hafta 4 maç · dün gece yedekten: 29dk 15.0p 3.0r 3.0s 2.0 3PM FG %50 (maç değeri +3.9)
+- -0.2 Cormac Ryan (MIL) · gelecek hafta 3 maç
+- -0.2 Jalen Wilson (ATL) · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Drew Timme (PHX) · gelecek hafta 3 maç
 - -0.2 Grant Nelson (BKN) · gelecek hafta 3 maç
-- -0.2 Ernest Udeh Jr. (CLE) · gelecek hafta 3 maç
-- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
-- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
-- -0.2 Nikola Topic (OKC) · gelecek hafta 3 maç
-- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
 - -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
+- -0.2 Tyler Bilodeau (BKN) · gelecek hafta 3 maç
+- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
 
 ## 2026-11-11 gecesi boştakilerden öne çıkanlar
 - Alex Caruso (OKC) ilk5: 29dk 14.0p 7.0r 3.0s 4.0 3PM FG %67
@@ -86,7 +86,6 @@
 - 2 maç: CHA
 
 ## Dan'in burger board'u (Updated 11/10/26 @ 11am PT)
-- Alex Caruso — Assessing Value — sahibi: FA
 - Karlo Matkovic — French Fries (H2H Schedule Plays) — sahibi: Roosters
 - Jaxson Hayes — 1 Burger 🍔 — sahibi: Underwood
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: skynet
@@ -94,19 +93,19 @@
 - Ja'Kobe Walter — French Fries (H2H Schedule Plays) — sahibi: UC
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
 - John Collins — 2 Burgers 🍔🍔 — sahibi: Underwood
-- Isaiah Collier — French Fries (H2H Schedule Plays) — sahibi: FA
+- Tristan da Silva — French Fries (H2H Schedule Plays) — sahibi: Young Bloods
 - Jonathan Kuminga — 1 Burger 🍔 — sahibi: SRTKLR
+- De'Anthony Melton — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
 - Jared McCain — French Fries (H2H Schedule Plays) — sahibi: Young Bloods
 - Ace Bailey — 1 Burger 🍔 — sahibi: skynet
 - Jrue Holiday — 2 Burgers 🍔🍔 — sahibi: Nevermind
+- Derik Queen — French Fries (H2H Schedule Plays) — sahibi: SRTKLR
 - Precious Achiuwa — 1 Burger 🍔 — sahibi: skynet
 - Grayson Allen — 2 Burgers 🍔🍔 — sahibi: Underwood
 - Aday Mara — 1 Burger 🍔 — sahibi: SRTKLR
-- Tristan da Silva — 1 Burger 🍔 — sahibi: Young Bloods
-- Anthony Black — 2 Burgers 🍔🍔 — sahibi: Roosters
-- Derik Queen — 1 Burger 🍔 — sahibi: SRTKLR
-- Daniss Jenkins — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
+- Alex Caruso — 2 Burgers 🍔🍔 — sahibi: FA
 - Paul Reed — 1 Burger 🍔 — sahibi: Wonderkid
-- Jamal Shead — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
+- Anthony Black — 2 Burgers 🍔🍔 — sahibi: Roosters
 - Ryan Kalkbrenner — 1 Burger 🍔 — sahibi: FA
+- Daniss Jenkins — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Ajay Mitchell — Graduates — sahibi: TheHouseNegroCollective
