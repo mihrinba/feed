@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -355,6 +355,7 @@ PROBE = r"""
       // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
       if (ns.length > 3) add('R144', `${ns.length} açık not (en çok 3)`);
       { const nc = v1.querySelectorAll('.v1c').length; if (nc > 3) add('R144', `${nc} analiz notu (Older dahil en çok 3)`); }
+      { const oc = ns.filter(n => n.classList.contains('v1c')).length; if (oc > 1) add('R144', `${oc} açık analiz notu (yalnız en yenisi açık, 12 Kas)`); }
       const old7 = [...v1.querySelectorAll('.v1n')].filter(n => n.dataset.at && Date.now() - Date.parse(n.dataset.at) > 7 * 864e5 + 6e4); if (old7.length) add('R144', `${old7.length} not 7 günden eski (${old7[0].dataset.at.slice(0, 10)})`);
       const pcl = v1.previousElementSibling; if (/Claude/.test((pcl ? pcl.textContent : '') + [...v1.querySelectorAll('.v1hd')].map(x => x.textContent).join(' '))) add('R144', 'akışta "Claude" adı var');
       // R127 (K253, S93): the newest Claude note's headline says the rest-of-season tier (ros) like its text; a dated period with its end; out → "Out until ~…, then …"
@@ -484,6 +485,14 @@ PROBE = r"""
     if (view === 'pl_xp' && !xp) add('R129', 'pl_xp: Experimental açılamadı');
     if (view === 'pl_xp' && xp && !document.querySelector('#out .pfp2 [data-ptag]')) add('R129', 'Experimental açıkken Tier / Our view grupları yok');
     if (view === 'set' && !document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı yok'); }
+  // R146 (F99, Serhat 12 Kas): Compare teams — iki takım seçici, 4 dönem (Season total / Per week / 14 days / 7 days), 9 kategori satırı; hiçbir şey yatay taşmaz
+  if (view === 'tcmp') { const c = document.querySelector('#cmp.on .tcg');
+    if (!c) add('R146', 'Compare teams açılmadı');
+    else { const nb = c.querySelectorAll('[data-tcp]').length, nr = c.querySelectorAll('.tcr').length, ns = c.querySelectorAll('select[data-tcs]').length;
+      if (nb !== 4) add('R146', `${nb} dönem düğmesi (4 olmalı)`); if (nr !== 9) add('R146', `${nr} kategori satırı (9 olmalı)`); if (ns !== 2) add('R146', `${ns} takım seçici (2 olmalı)`);
+      const W_ = document.documentElement.clientWidth; [...c.querySelectorAll('.cp2, .cpr, .tch, .tcsw')].forEach(e => { const r = e.getBoundingClientRect(); if (r.right > W_ + 1 || r.left < -1) add('R146', `ekrandan taşıyor: .${e.className.split(' ')[0]} (${Math.round(r.left)}–${Math.round(r.right)} / ${W_})`); });
+      [...c.querySelectorAll('.cpv, .tcs b')].forEach(e => { if (e.scrollWidth > e.clientWidth + 1 && !e.matches('.tcs b')) add('R146', `değer kesik: ${e.textContent}`); });
+      if (![...c.querySelectorAll('.cpv')].some(e => /\d/.test(e.textContent))) add('R146', 'hiç değer yok'); } }
   // R130 (F88, Serhat 10 Kas): üst çubukta yalnız Yenile + Ayarlar; tema, renk, yardım, durum ayarların içinde; takım adı kesilmez; başlıktaki öğeler birbirine binmez
   { const hb = [...document.querySelectorAll('header button, header .ib')].filter(vis).filter(e => !e.closest('#hmode')), ks = hb.map(e => e.dataset.ic || e.id);
     if (hb.length !== 2 || !ks.includes('reload') || !ks.includes('set')) add('R130', `üst çubukta ${hb.length} düğme: ${ks.join(', ')}`);
@@ -633,6 +642,8 @@ def open_view(p, url, view, phone):
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
         tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
+    if view == "tcmp":   # F99 Compare teams: the Category rank card's button (me vs this week's opponent)
+        p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "tpage":   # the team with the longest waiver list, list opened (Show all): the window must not grow (R23, R27)
         p.wait_for_timeout(300); p.evaluate("() => { const r = [...document.querySelectorAll('#out tr[data-tm]')].find(x => /House|THNC/.test(x.dataset.tm)) || document.querySelector('#out tr[data-tm]'); r.click(); }")
         p.wait_for_timeout(400); p.evaluate("() => { const b = document.querySelector('#tpage .tpmore'); if (b) b.click(); }")

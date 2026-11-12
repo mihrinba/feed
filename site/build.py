@@ -160,6 +160,51 @@ def game_logs(weeks):
     return out
 
 
+_INACT = None
+def _inactive(team, day, have):
+    """K271 (Serhat 10–12 Kas: Sabonis, Diabate, Duren missing under "Did not play"): ESPN's box score lists only the dressed players, so
+    an injured regular has no row. A player counts as inactive for a finished game when the team was his at that time (nearest box row;
+    no rows this season → ESPN roster), he has no row that day, and he matters: 12+ minutes a game this season, on a league roster, or on
+    ESPN's injury report now. Reason: the body part from ESPN's current note when the injury is at least as old as the game, else "inactive"."""
+    global _INACT
+    if _INACT is None:
+        rows, by = _box(), {}
+        for r in rows:
+            by.setdefault(r["name"], []).append(r)
+        inj = {i["name"]: i for i in load_json(os.path.join(RAW, "espn_injuries.json"), [])}
+        ros = load_json(os.path.join(RAW, "espn_rosters.json"), {})
+        lg = load_json(os.path.join(LEAGUE, "rosters.json"), {})
+        owned = {n for L in (lg.get("teams") or {}).values() for n in L} | {n for L in (lg.get("il") or {}).values() for n in L}
+        _INACT = (by, inj, ros, owned)
+    by, inj, ros, owned = _INACT
+    import re as _re
+    out = []
+    for n in set(by) | {n for n, v in ros.items() if v.get("team") == team and n in inj}:
+        if n in have:
+            continue
+        rs = by.get(n) or []
+        if rs:
+            near = min(rs, key=lambda r: abs((dt.date.fromisoformat(r["date"]) - dt.date.fromisoformat(day)).days))
+            if near["team"] != team:
+                continue
+            pl = [r for r in rs if r.get("played")]
+            mpg = sum(r.get("min") or 0 for r in pl) / len(pl) if pl else 0
+        else:
+            mpg = 0
+        i = inj.get(n)
+        if not (mpg >= 12 or n in owned or (i and not rs)):
+            continue
+        if not rs and not (i and i.get("status") == "Out" and n in owned):
+            continue      # never played this season: only an owned, injured player is worth a line
+        why = ""
+        if i and not any(r["date"] > day and r.get("played") for r in rs):     # hasn't played since: today's ESPN note is about this absence
+            sh = i.get("short") or ""
+            m = _re.search(r"\(([^)]+)\)", sh) or _re.search(r"\b(?:right|left) ([a-z]+)", sh, _re.I)
+            why = m.group(1).strip().lower() if m else ""
+        out.append([n, "Out · " + why if why else "Out"])
+    return sorted(out)
+
+
 def dnp_reasons(names):
     """K70: oyuncu kartında oynamadığı maçın sebebi (ESPN box score'daki DNP gerekçesi): oyuncu → {tarih: "Coach's decision" / "Left ankle sprain" …}."""
     out = {}
@@ -415,6 +460,10 @@ def day_files(out):
             g["score"][r["team"]] = g["score"].get(r["team"], 0) + int(r["pts"])
             players[_jsn(r["name"])] = {"name": r["name"], "st": bool(r.get("starter")), "team": r["team"], "ej": bool(r.get("ejected")),
                                         **{c: (round(r[c]) if c == "min" else int(r[c])) for c in STATS}}
+        for tm in {r["team"] for r in rows}:     # K271: injured / inactive regulars have no row in ESPN's box score at all
+            have = {r["name"] for r in rows if r["team"] == tm}
+            for n, why in _inactive(tm, day, have):
+                dnp.setdefault(tm, []).append([n, why])
         ha = {e["id"]: e for e in sched.get(day.replace("-", ""), [])}
         for g in games.values():
             e = ha.get(g["id"])
@@ -1010,7 +1059,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         if age <= 7 and rr:
             o, n = TR.rng({"ros_range": rr, "ros": h.get("ros"), "rv": h.get("rv")}), TR.rng(v)
             if o != n and o[0] is not None:
-                out["prev"] = {"range": [TR.ORDER[o[0]], TR.ORDER[o[1]]], "at": h["at"][:10], "rv": h.get("rv") or 0}   # rv < 11: eski ölçekten eşlendi (liste oku göstermez)
+                out["prev"] = {"range": [TR.ORDER[o[0]], TR.ORDER[o[1]]], "at": h["at"][:10], "rv": h.get("rv") or 0, "ros": h.get("ros") or ""}   # K276: ros = the most likely tier before; rv < 11: eski ölçekten eşlendi (liste oku göstermez)
     return out
 
 
