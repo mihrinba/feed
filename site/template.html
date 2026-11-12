@@ -5811,20 +5811,29 @@ html body .mi2 .mus-t > b::after{content:" ›";color:var(--muted);font-weight:7
 /* K275 (Serhat 10 Kas, phone, Diabate): "1 missed" widened This week until Compare fell off the row — on phones it sits on its own small line under the count */
 @media (max-width:699px){ .pc1 .n1k .n1msw{display:block;font-size:10px;line-height:1.1;margin:1px 0 -2px} .pc1 .n1k .n1msw .n1md{display:none} .pc1 .n1k>div{min-width:0 !important} .pc1 .n1k .n1cmp{flex:none} }
 
-/* F99 Compare teams: the player Compare's sheet with two team pickers, the categories won and four periods */
-.tcbtn{margin-left:auto;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);background:none;color:var(--acc);border-radius:999px;padding:5px 11px;font:700 11.5px Inter,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
-.tpkh:has(.tcbtn){display:flex;align-items:center;gap:8px;flex-wrap:wrap} .tpkh:has(.tcbtn)>span{margin-left:0}
+/* F99 Compare teams (12 Kas, second pass after Serhat's phone screenshot: the period row ran off the card, "vs" sat on the score): two team
+   pickers on one row, the categories won under them, then one control row — period dropdown left, Total / Per game / Per 30 GP right */
+.tcbtn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:4px 10px;font:700 11px Inter,sans-serif;cursor:pointer;white-space:nowrap;margin-left:8px;vertical-align:middle;letter-spacing:.01em}
+.tchd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 14px 4px}
 .tcs{position:relative;display:flex;align-items:center;gap:9px;min-width:0;cursor:pointer} .tcs.r{flex-direction:row-reverse;text-align:right}
 .tcs>span{min-width:0;display:flex;flex-direction:column;gap:2px} .tcs.r>span{align-items:flex-end}
-.tcs b{font:700 14.5px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tcs b{font:700 14.5px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%} .tcs b u{text-decoration:none;color:var(--muted);font-size:11px}
 .tcs small{font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap}
 .tcs select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
-.tcav{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font:700 12px Oswald,sans-serif;font-style:normal;letter-spacing:.03em}
-.tcsc b{color:var(--muted)} .tcsc b.w{color:var(--g)}
-.tcsw{max-width:calc(100% - 20px);overflow-x:auto} .tcsw button{white-space:nowrap}
+.tcav{flex:none;width:38px;height:38px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font:700 12px Oswald,sans-serif;font-style:normal;letter-spacing:.03em}
+.tcscr{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;padding:2px 14px 10px}
+.tcscr b{font:600 30px/1 Oswald,sans-serif;color:var(--muted)} .tcscr b.w{color:var(--ink)} .tcscr b:last-child{text-align:right}
+.tcscr span{font:700 9.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.tcctl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px 10px}
+.tcper{position:relative;flex:0 1 auto;min-width:0}
+.tcper select{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 12.5px Inter,sans-serif;padding:8px 26px 8px 13px;max-width:100%;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 10px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.tcmode{display:flex;flex:none;background:var(--soft);border-radius:999px;padding:3px}
+.tcmode button{border:0;background:none;color:var(--muted);font:700 11.5px Inter,sans-serif;padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tcmode button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .tcnote{margin:8px 16px 6px;font:500 11.5px Inter,sans-serif;color:var(--muted);text-align:center}
 .tcr .cpv{font-size:17px}
-@media (max-width:380px){ .tcsw button{padding-left:8px;padding-right:8px;font-size:11px} }
+@media (max-width:370px){ .tcmode button{padding:6px 7px;font-size:11px} .tcper select{font-size:12px;padding-left:11px} }
 </style>
 </head>
 <body>
@@ -5933,7 +5942,7 @@ const HELP = {
   <p><b>Games</b>: every NBA game of the day with the score, and in each game only our league's players: <b>YOU</b> = yours, <b>OPP</b> = this week's opponent. Tap a game for its box score (your players marked, the opponent's grey); tap a team (left / right) for its full box score, free agents too. <b>Show all box scores</b> at the top of the list opens every game of the day, one under the other (<b>Hide box scores</b> closes them); while you scroll, the game's score line stays at the top of its card. From a player's card, a game opens right at that game, his row lit for a moment. Tap a player for his card. ‹ › changes the day; "today" moves to tonight's games at 13:00 Amsterdam. Tonight's games come live from ESPN. Under each team's box score: who <b>did not play</b> and why. Wide screens: the game list starts folded into a narrow strip; the panel icon at its bottom opens it (and folds it again), and the page remembers your choice. <b>Standings</b>: the NBA standings; <b>Owned</b> = how many of that team's players are on MihriNBA rosters (IL included), tap a team to see them.</p>
   <p><b>Analysis</b>: the label next to the name (CORE, WATCH …; only with <b>Experimental features</b> on in Settings) and the note on that night. Which notes show is set in <b>Settings</b> (the gear at the top): <b>Relevant</b> (default) = your own players, plus free agents whose situation moved (view ▲▼, starter ↔ bench, back from an injury) or who have a label worth watching (WATCH, STASH, STREAM, BUY LOW …) or a clearly good night; your opponent's and other teams' players are left out. <b>All</b> = every note, <b>None</b> = hide them. <b>Inline</b> puts the note under the player's row, <b>Below</b> (default) under the game's tables. Wide screens open on <b>All</b> games.</p>`,
  mu: `<h3>Matchups</h3>
-  <p><b>Compare teams</b>: on a team's page, <b>⇄ Compare teams</b> (Category rank card) puts two teams side by side in the nine categories — season total, per week, last 14 or 7 days; tap a team name there to change it.</p>
+  <p><b>Compare teams</b>: on a team's page, <b>⇄ Compare</b> beside the record puts two teams side by side in the nine categories — the season, last week, last 2 weeks or last month; as totals, per game or per 30 games played. Tap a team name there to change it.</p>
   <p>Tap a matchup for the category totals. Tap a team name for its players: <b>This week</b> or <b>Today</b>. Phones: tap a team at the top of the open matchup (logo, name, games) — its players slide up from the bottom (<b>Weekly totals / Today's stats</b> inside, <b>Team page ›</b> for its page; ✕, a tap outside, pulling it down or back closes it). ‹ › also steps into the coming weeks (games per team).</p>
   <p>Wide screens: the open matchup is shaded in the list. With the list open on an iPad-wide screen, one team's players show at a time: the two tabs above the table (your team | the opponent) switch it. <b>Hide list</b> at the list's foot folds it (both teams' tables side by side). The small <b>›</b> next to a team's name opens its team page.</p>
   <p><b>21⁺¹ /30</b>: games finished, the small green number = going on now, /30 = all games this week. <b>UC +1 game left</b> under the score: who has more games still to play. Only the 10 starters of the locked lineup count. Injured players who are <b>out</b> (O) don't count until ESPN's return date, like Yahoo — phones say <b>1 out</b> beside the count; questionable / day-to-day players (Q, DTD) still count.</p>
@@ -8035,9 +8044,9 @@ function teamPage(team, inline){
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = estW && (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : `<div class="tpmini" aria-hidden="true"><b>${esc(SN(team))}</b><span>${ST ? `${ST.W}-${ST.L}-${ST.T} · #${ST.rk}` : ''}</span><button class="tpmx" aria-label="Close" tabindex="-1">✕</button></div>`}${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
-    <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}</span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
+    <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
-    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span><button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare teams</button></div>${cats}</div>` : ''}
+    ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}${EST}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
@@ -8182,10 +8191,12 @@ function closeCmp(){ const el = $('#cmp'); if (el) el.classList.remove('on'); do
 // ---- F99 Compare teams (Serhat 12 Kas: "compare teams istiyorum — season total, avg, 14 days, 7 days"): two fantasy teams head to head in the
 // nine categories, same sheet as the player Compare. Season total = everything the lineups produced (Team stats → Season); Per week = that
 // divided by the weeks played; Last 14 / 7 days = what each week's locked starters did on the days inside the window (game logs).
-let TCMP = null, tcPer = (() => { try { const v = st.get('tcp'); return ['avg', 'l14', 'l7'].includes(v) ? v : 'season'; } catch (e) { return 'season'; } })();
-function tcData(per = tcPer){ const out = {};
-  if (per === 'season' || per === 'avg') return {raw: tcAcc()};
-  const td = D.demoLive ? D.demoLive.date : nbaDay(), lo = addDay(td, per === 'l7' ? -7 : -14), acc = {};
+let TCMP = null, tcPer = (() => { try { const v = st.get('tcp'); return ['l7', 'l14', 'l30'].includes(v) ? v : 'season'; } catch (e) { return 'season'; } })(),
+  tcMode = (() => { try { const v = st.get('tcm'); return ['pg', 'p30'].includes(v) ? v : 'tot'; } catch (e) { return 'tot'; } })();
+const TCDAYS = {l7: 7, l14: 14, l30: 30};
+function tcData(per = tcPer){
+  if (per === 'season') return {raw: tcAcc()};
+  const td = D.demoLive ? D.demoLive.date : nbaDay(), lo = addDay(td, -TCDAYS[per]), acc = {};
   W.forEach(x => { if (!x.start || x.end <= lo || x.start > td) return;
     Object.keys(x.lineups || {}).forEach(t => { const a = acc[t] = acc[t] || {...zero(), gp: 0};
       roster(x, t).filter(s_ => s_.starter).forEach(s_ => ((D.glog || {})[s_.player] || []).forEach(r => { if (r[0] > lo && r[0] <= td && r[0] >= x.start && r[0] <= x.end && (r[2] || 0) > 0) { a.gp++; KEYS.forEach((k, i) => a[k] += r[i + 2] || 0); } })); }); });
@@ -8201,25 +8212,26 @@ function tcAcc(){ const LP = LASTP(), acc = {}; if (!played(LP)) return acc;
       const g = c.gp || 0, lft = x.final ? 0 : teamLeft(x, r.team); a.wk += g + lft ? g / (g + lft) : 0; }); });
   return acc; }
 const TCK = {fg: a => a.fga ? a.fgm / a.fga : null, ft: a => a.fta ? a.ftm / a.fta : null, tpm: a => a.tpm, pts: a => a.pts, reb: a => a.reb, ast: a => a.ast, stl: a => a.stl, blk: a => a.blk, tov: a => a.tov};
-function tcHTML(){ const [A, B] = TCMP, R = tcData().raw, a = R[A], b = R[B], avg = tcPer === 'avg';
-  const val = (x, k) => { if (!x || !x.gp) return null; const v = TCK[k](x); return v == null ? null : (k === 'fg' || k === 'ft') ? v : avg ? v / (x.wk || 1) : v; };
-  const fmt = (v, k) => v == null ? '–' : (k === 'fg' || k === 'ft') ? v.toFixed(3).replace(/^0/, '') : avg ? v.toFixed(1) : String(Math.round(v));
+function tcHTML(){ const [A, B] = TCMP, R = tcData().raw, a = R[A], b = R[B], k_ = x => tcMode === 'pg' ? 1 / (x.gp || 1) : tcMode === 'p30' ? 30 / (x.gp || 1) : 1;
+  const val = (x, k) => { if (!x || !x.gp) return null; const v = TCK[k](x); return v == null ? null : (k === 'fg' || k === 'ft') ? v : v * k_(x); };
+  const fmt = (v, k) => v == null ? '–' : (k === 'fg' || k === 'ft') ? v.toFixed(3).replace(/^0/, '') : tcMode === 'pg' ? v.toFixed(1) : String(Math.round(v));
   let wa = 0, wb = 0;
   const rows = D.cats.map(c => { const x = val(a, c.key), y = val(b, c.key), d = x == null || y == null ? 0 : c.dir * (x - y), xa = d > 1e-9, xb = d < -1e-9; if (xa) wa++; if (xb) wb++;
-    const sh = x == null || y == null || x + y === 0 ? [50, 50] : (k => [k, 100 - k])(Math.max(8, Math.min(92, x / (x + y) * 100)));
+    const sh = x == null || y == null || x + y === 0 ? 50 : Math.max(8, Math.min(92, x / (x + y) * 100));
     const bar = (w, win, r) => `<span class="cpb${r ? ' r' : ''}"><i class="${win ? 'w' : ''}" style="width:${x == null || y == null ? 0 : Math.max(6, Math.min(100, (w - 30) * 2.5))}%"></i></span>`;
-    return `<div class="cpr tcr"><b class="cpv${xa ? ' w' : ''}">${fmt(x, c.key)}</b>${bar(sh[0], xa, 0)}<span class="cpk">${c.short}</span>${bar(sh[1], xb, 1)}<b class="cpv r${xb ? ' w' : ''}">${fmt(y, c.key)}</b></div>`; }).join('');
+    return `<div class="cpr tcr"><b class="cpv${xa ? ' w' : ''}">${fmt(x, c.key)}</b>${bar(sh, xa, 0)}<span class="cpk">${c.short}</span>${bar(100 - sh, xb, 1)}<b class="cpv r${xb ? ' w' : ''}">${fmt(y, c.key)}</b></div>`; }).join('');
   const teams = Object.keys(D.rosters || {}).sort((p, q) => SN(p).localeCompare(SN(q)));
-  const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)}</b><small>${x && x.gp ? `${Math.round(x.gp)} GP${avg && x.wk ? ' · ' + x.wk.toFixed(1) + ' wk' : ''}` : 'no games'} · change ▾</small></span>
+  const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)} <u>▾</u></b><small>${x && x.gp ? Math.round(x.gp) + ' GP' : 'no games'}</small></span>
     <select data-tcs="${i}" aria-label="Team ${i + 1}">${teams.map(o => `<option value="${esc(o)}"${o === t ? ' selected' : ''}${o === TCMP[1 - i] ? ' disabled' : ''}>${SN(o)}</option>`).join('')}</select></label>`;
-  const per = `<div class="cpsw mini psm tcsw">${[['season', 'Season total'], ['avg', 'Per week'], ['l14', '14 days'], ['l7', '7 days']].map(([k, l]) => `<button data-tcp="${k}" aria-pressed="${tcPer === k}">${l}</button>`).join('')}</div>`;
-  const note = {season: 'Everything the weekly lineups produced this season.', avg: 'Season totals divided by the weeks played (the live week counts by games done).', l14: 'What each week’s starters did in the last 14 days.', l7: 'What each week’s starters did in the last 7 days.'}[tcPer];
+  const PER = [['season', 'Season'], ['l7', 'Last week'], ['l14', 'Last 2 weeks'], ['l30', 'Last month']], MODE = [['tot', 'Total'], ['pg', 'Per game'], ['p30', 'Per 30 GP']];
+  const ctl = `<div class="tcctl"><label class="tcper"><select data-tcper aria-label="Period">${PER.map(([k, l]) => `<option value="${k}"${tcPer === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label><div class="tcmode" role="group" aria-label="Scale">${MODE.map(([k, l]) => `<button data-tcm="${k}" aria-pressed="${tcMode === k}">${l}</button>`).join('')}</div></div>`;
+  const note = `${tcPer === 'season' ? 'Everything the weekly lineups produced this season' : `What each week’s starters did in the last ${TCDAYS[tcPer]} days`}${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games (about one week)' : ''}.`;
   return `<div class="cpg tcg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare teams</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="cp2"><div class="cph tch">${side(A, a, 0)}<span class="cpvs">vs</span>${side(B, b, 1)}</div>
-    <div class="cprk tcsc"><b class="${wa > wb ? 'w' : ''}">${wa}</b><span>categories</span><b class="${wb > wa ? 'w' : ''}">${wb}</b></div>${per}<div class="cprs">${rows}</div><p class="tcnote">${note}</p></div></div>`; }
+    <div class="cp2"><div class="tchd">${side(A, a, 0)}${side(B, b, 1)}</div>
+    <div class="tcscr"><b class="${wa > wb ? 'w' : ''}">${wa}</b><span>categories won</span><b class="${wb > wa ? 'w' : ''}">${wb}</b></div>${ctl}<div class="cprs">${rows}</div><p class="tcnote">${note}</p></div></div>`; }
 function tcBind(el){ el.querySelector('.cpbk').onclick = el.querySelector('.cpx').onclick = () => history.back(); el.onclick = e => { if (e.target === el) history.back(); };
-  el.querySelectorAll('[data-tcp]').forEach(b => b.onclick = e => { e.stopPropagation(); tcPer = b.dataset.tcp; st.set('tcp', tcPer); cpPaint(); });
-  el.querySelectorAll('[data-tcs]').forEach(x => { x.onclick = e => e.stopPropagation(); x.onchange = () => { TCMP[+x.dataset.tcs] = x.value; cpPaint(); }; }); }
+  el.querySelectorAll('[data-tcm]').forEach(b => b.onclick = e => { e.stopPropagation(); tcMode = b.dataset.tcm; st.set('tcm', tcMode); cpPaint(); });
+  el.querySelectorAll('select').forEach(x => { x.onclick = e => e.stopPropagation(); x.onchange = () => { if (x.dataset.tcs != null) TCMP[+x.dataset.tcs] = x.value; else { tcPer = x.value; st.set('tcp', tcPer); } cpPaint(); }; }); }
 function openTeamCmp(a, b){ const all = Object.keys(D.rosters || {}); if (all.length < 2) return;
   const me = (typeof sel !== 'undefined' && sel && sel.value) || all[0]; a = a || me; if (!b || b === a) b = (CUR && oppIn(CUR, a)) || all.find(t => t !== a);
   TCMP = [a, b]; let el = $('#cmp'); if (!el) { el = document.createElement('div'); el.id = 'cmp'; document.body.appendChild(el); }

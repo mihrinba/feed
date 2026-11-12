@@ -485,13 +485,19 @@ PROBE = r"""
     if (view === 'pl_xp' && !xp) add('R129', 'pl_xp: Experimental açılamadı');
     if (view === 'pl_xp' && xp && !document.querySelector('#out .pfp2 [data-ptag]')) add('R129', 'Experimental açıkken Tier / Our view grupları yok');
     if (view === 'set' && !document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı yok'); }
-  // R146 (F99, Serhat 12 Kas): Compare teams — iki takım seçici, 4 dönem (Season total / Per week / 14 days / 7 days), 9 kategori satırı; hiçbir şey yatay taşmaz
+  // R146 (F99, Serhat 12 Kas; ikinci tur: telefonda dönem satırı karttan taşmış, "vs" skora binmişti ve bu kural yakalamamıştı — kutu sığıyordu,
+  // içi kayıyordu): Compare teams — dönem seçici (4 seçenek), Total / Per game / Per 30 GP, 9 satır; hiçbir kutunun içi kaymaz (scrollWidth),
+  // hiçbir parça kartın dışına çıkmaz, başlık parçaları birbirine binmez
   if (view === 'tcmp') { const c = document.querySelector('#cmp.on .tcg');
     if (!c) add('R146', 'Compare teams açılmadı');
-    else { const nb = c.querySelectorAll('[data-tcp]').length, nr = c.querySelectorAll('.tcr').length, ns = c.querySelectorAll('select[data-tcs]').length;
-      if (nb !== 4) add('R146', `${nb} dönem düğmesi (4 olmalı)`); if (nr !== 9) add('R146', `${nr} kategori satırı (9 olmalı)`); if (ns !== 2) add('R146', `${ns} takım seçici (2 olmalı)`);
-      const W_ = document.documentElement.clientWidth; [...c.querySelectorAll('.cp2, .cpr, .tch, .tcsw')].forEach(e => { const r = e.getBoundingClientRect(); if (r.right > W_ + 1 || r.left < -1) add('R146', `ekrandan taşıyor: .${e.className.split(' ')[0]} (${Math.round(r.left)}–${Math.round(r.right)} / ${W_})`); });
-      [...c.querySelectorAll('.cpv, .tcs b')].forEach(e => { if (e.scrollWidth > e.clientWidth + 1 && !e.matches('.tcs b')) add('R146', `değer kesik: ${e.textContent}`); });
+    else { const card = c.querySelector('.cp2').getBoundingClientRect(), no = c.querySelectorAll('select[data-tcper] option').length, nm_ = c.querySelectorAll('[data-tcm]').length, nr = c.querySelectorAll('.tcr').length, ns = c.querySelectorAll('select[data-tcs]').length;
+      if (no !== 4) add('R146', `${no} dönem seçeneği (4 olmalı)`); if (nm_ !== 3) add('R146', `${nm_} ölçek düğmesi (3 olmalı)`); if (nr !== 9) add('R146', `${nr} kategori satırı (9 olmalı)`); if (ns !== 2) add('R146', `${ns} takım seçici (2 olmalı)`);
+      [...c.querySelectorAll('.cp2 *')].forEach(e => { const r = e.getBoundingClientRect(); if (!r.width || e.matches('select[data-tcs], option')) return;
+        if (r.right > card.right + 1 || r.left < card.left - 1) add('R146', `kartın dışında: ${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.textContent || '').trim().slice(0, 14)}" (${Math.round(r.left)}–${Math.round(r.right)} / ${Math.round(card.left)}–${Math.round(card.right)})`);
+        if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible' && !e.matches('.tcs b')) add('R146', `içi kayıyor / kesik: .${String(e.className).split(' ')[0]} (${e.scrollWidth} > ${e.clientWidth})`); });
+      const P = [...c.querySelectorAll('.tcs, .tcscr b, .tcscr span, .tcper, .tcmode')], hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) if (hit(P[i].getBoundingClientRect(), P[j].getBoundingClientRect())) add('R146', `üst üste: .${P[i].className.split(' ')[0]} ↔ .${P[j].className.split(' ')[0]}`);
+      [...c.querySelectorAll('.cpv')].forEach(e => { if (e.scrollWidth > e.clientWidth + 1) add('R146', `değer kesik: ${e.textContent}`); });
       if (![...c.querySelectorAll('.cpv')].some(e => /\d/.test(e.textContent))) add('R146', 'hiç değer yok'); } }
   // R130 (F88, Serhat 10 Kas): üst çubukta yalnız Yenile + Ayarlar; tema, renk, yardım, durum ayarların içinde; takım adı kesilmez; başlıktaki öğeler birbirine binmez
   { const hb = [...document.querySelectorAll('header button, header .ib')].filter(vis).filter(e => !e.closest('#hmode')), ks = hb.map(e => e.dataset.ic || e.id);
