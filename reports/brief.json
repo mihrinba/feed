@@ -69,6 +69,32 @@
  ],
  "pool": [
   {
+   "name": "Alex Caruso",
+   "team": "OKC",
+   "owner": "FA",
+   "pos": [
+    "F",
+    "G"
+   ],
+   "pos_verified": true,
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if minutes climb past 24",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-10",
+    "window": null
+   },
+   "note": "Brayden Burries'den iyi değil (görüşe göre)"
+  },
+  {
    "name": "Obi Toppin",
    "team": "IND",
    "owner": "FA",
@@ -110,32 +136,6 @@
     ],
     "up": "Top 100",
     "up_if": "if minutes stay near 30",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-10",
-    "window": null
-   },
-   "note": "Brayden Burries'den iyi değil (görüşe göre)"
-  },
-  {
-   "name": "Alex Caruso",
-   "team": "OKC",
-   "owner": "FA",
-   "pos": [
-    "F",
-    "G"
-   ],
-   "pos_verified": true,
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes climb past 24",
     "why": "",
     "label": "BUBBLE",
     "role": "own",
@@ -532,10 +532,10 @@
   }
  ],
  "protected": [
-  "Karl-Anthony Towns",
-  "Austin Reaves",
   "Lauri Markkanen",
-  "Tyler Herro"
+  "Tyler Herro",
+  "Karl-Anthony Towns",
+  "Austin Reaves"
  ],
  "alerts": [
   {
@@ -554,16 +554,17 @@
   },
   {
    "player": {
-    "name": "Kel'el Ware",
-    "team": "MIL",
+    "name": "Norman Powell",
+    "team": "CHI",
     "owner": "Underwood",
     "pos": [
-     "C"
+     "F",
+     "G"
     ],
-    "pos_verified": true
+    "pos_verified": false
    },
    "texts": [
-    "dakikası düştü: son 3 maç 15dk (önceki maçlar 21)"
+    "Out: Powell (shoulder) won't play in Wednesday's game against the Spurs,Joel Lorenzi of The Athletic reports."
    ]
   },
   {
@@ -582,23 +583,8 @@
   },
   {
    "player": {
-    "name": "Norman Powell",
-    "team": "CHI",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": false
-   },
-   "texts": [
-    "gün gün: Powell (shoulder) is listed as questionable for Wednesday's game versus the Spurs."
-   ]
-  },
-  {
-   "player": {
-    "name": "Tyler Herro",
-    "team": "MIL",
+    "name": "Austin Reaves",
+    "team": "LAL",
     "owner": "Underwood",
     "pos": [
      "G"
@@ -606,13 +592,15 @@
     "pos_verified": true
    },
    "texts": [
-    "gün gün: Herro (knee) is listed as questionable for Wednesday's game against the Lakers."
+    "gün gün: Head coach JJ Redick said that X-rays on Reaves' left heel came back negative, but they won't have another upd"
    ]
   }
  ],
  "matchup": {
   "opp": "UC",
   "lead": [
+   "STL",
+   "FG%",
    "TO"
   ],
   "trail": [
@@ -621,16 +609,15 @@
    "AST",
    "BLK",
    "3PM",
-   "FG%",
    "FT%"
   ],
   "gp": [
-   6,
-   8
+   12,
+   14
   ],
   "left": [
-   28,
-   28
+   20,
+   20
   ]
  },
  "next": {
@@ -720,16 +707,16 @@
  },
  "lineup": {
   "start": [
-   "Karl-Anthony Towns",
-   "Brayden Burries",
-   "Kel'el Ware",
-   "Robert Williams III",
-   "Austin Reaves",
+   "John Collins",
    "Norman Powell",
    "Grayson Allen",
-   "John Collins",
    "Jaxson Hayes",
-   "Tyler Herro"
+   "Tyler Herro",
+   "Karl-Anthony Towns",
+   "Kel'el Ware",
+   "Austin Reaves",
+   "Brayden Burries",
+   "Robert Williams III"
   ],
   "bench": [
    "Lauri Markkanen",
@@ -774,6 +761,42 @@
    }
   },
   {
+   "name": "Brayden Burries",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if minutes hold near 30",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
+   "name": "Tyler Herro",
+   "view": {
+    "week": "Top 60",
+    "ros": "Top 60",
+    "range": [
+     "Top 35",
+     "Top 60"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "CORE · BUY LOW",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
    "name": "Jaxson Hayes",
    "view": {
     "week": "Top 100",
@@ -793,24 +816,6 @@
      "end": "2026-11-20",
      "source": "görüş"
     }
-   }
-  },
-  {
-   "name": "Tyler Herro",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 60",
-    "range": [
-     "Top 35",
-     "Top 60"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "CORE · BUY LOW",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
    }
   },
   {
@@ -850,24 +855,6 @@
    }
   },
   {
-   "name": "Norman Powell",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
    "name": "Robert Williams III",
    "view": {
     "week": "Top 150",
@@ -878,42 +865,6 @@
     ],
     "up": "Top 60",
     "up_if": "if minutes reach 24+",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
-   "name": "Lauri Markkanen",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 60",
-    "range": [
-     "Top 35",
-     "Top 100"
-    ],
-    "up": "Top 20",
-    "up_if": "if usage returns to 25",
-    "why": "",
-    "label": "CORE",
-    "role": "own",
-    "at": "2026-11-09",
-    "window": null
-   }
-  },
-  {
-   "name": "Brayden Burries",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes hold near 30",
     "why": "",
     "label": "BUBBLE",
     "role": "own",
@@ -936,6 +887,42 @@
     "label": null,
     "role": "own",
     "at": "2026-11-10",
+    "window": null
+   }
+  },
+  {
+   "name": "Lauri Markkanen",
+   "view": {
+    "week": "Top 60",
+    "ros": "Top 60",
+    "range": [
+     "Top 35",
+     "Top 100"
+    ],
+    "up": "Top 20",
+    "up_if": "if usage returns to 25",
+    "why": "",
+    "label": "CORE",
+    "role": "own",
+    "at": "2026-11-09",
+    "window": null
+   }
+  },
+  {
+   "name": "Norman Powell",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-11-09",
     "window": null
    }
   },
@@ -983,6 +970,25 @@
    }
   },
   {
+   "name": "Alex Caruso",
+   "team": "OKC",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if minutes climb past 24",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-10",
+    "window": null
+   }
+  },
+  {
    "name": "Obi Toppin",
    "team": "IND",
    "view": {
@@ -1013,25 +1019,6 @@
     ],
     "up": "Top 100",
     "up_if": "if minutes stay near 30",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-10",
-    "window": null
-   }
-  },
-  {
-   "name": "Alex Caruso",
-   "team": "OKC",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes climb past 24",
     "why": "",
     "label": "BUBBLE",
     "role": "own",
@@ -1158,7 +1145,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-11T22:49:34+00:00",
- "last_game_date": "2026-11-10",
+ "generated_utc": "2026-11-12T13:43:19+00:00",
+ "last_game_date": "2026-11-11",
  "notes": []
 }
