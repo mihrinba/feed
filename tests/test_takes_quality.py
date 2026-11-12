@@ -1,3 +1,4 @@
+import os
 """v11.1 yorum kalitesi (8 Kas): OD14–OD19, K183, K185, K187 kontrolleri (collectors/check_takes.py) ve lib/expected.py."""
 import check_takes as C
 import expected as EXP
@@ -143,3 +144,8 @@ def test_future_claim_and_rotation_link():   # K273 / K274 (10 Kas, Detroit)
     assert "q_rotation_link" in [c for _, c, _ in C.check_quality("Daniss Jenkins", x2, {"team": "DET", "team_notes": tn}, None, None)]
     x3 = {**x, "text": "A 150+ player. He or Collins leaves the starting five when Duren returns."}
     assert "q_rotation_link" not in [c for _, c, _ in C.check_quality("Daniss Jenkins", x3, {"team": "DET", "team_notes": tn}, None, None)]
+
+
+def test_events_carry_and_mates_exist():   # K279 / K280 (12 Kas): yazılmamış status olayı taşınır; uzun yoklukta takım arkadaşı olayı
+    src = open(os.path.join(os.path.dirname(__file__), "..", "collectors", "events.py"), encoding="utf-8").read()
+    assert "def mate_events(" in src and ":mate:" in src and 'e.get("kind") in ("status", "news") and e.get("id") not in done' in src

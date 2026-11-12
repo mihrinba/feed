@@ -676,6 +676,40 @@ def main():
     fa_pool = set(fa_rank[:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))])
     def follow(n):
         return n in owner or n in PST or n in fa_pool or n in xmen or last_rank(n) <= LAST_TOP
+    def mate_events(x, team, txt, ret):
+        """K280 (Serhat 12 Kas, Duren → Collins / Reed; Diabate → Kalkbrenner): a regular's long absence (new timeline, or a return
+        pushed back) is news for the teammates who play more without him. Each of them gets a must event the same run: minutes with /
+        without him this season, his return date — the view gets a dated window to that return (v12-L) and the comment names him."""
+        if (MPG.get(x) or 0) < 18 or not team:
+            return
+        dates = sorted({r["date"] for rs in by.values() for r in rs if r["team"] == team and r.get("played")})
+        with_ = {r["date"] for r in by.get(x, []) if r.get("played") and r["team"] == team}
+        wo = [d for d in dates if d not in with_]
+        if not wo:
+            return
+        found = []
+        for m, rs in by.items():
+            if m == x or m in have or not rs or rs[-1]["team"] != team or not (follow(m) or m in owner):
+                continue
+            a = [r["min"] or 0 for r in rs if r.get("played") and r["team"] == team and r["date"] in wo]
+            b = [r["min"] or 0 for r in rs if r.get("played") and r["team"] == team and r["date"] in with_]
+            if not a:
+                continue
+            ma, mb = sum(a) / len(a), (sum(b) / len(b) if b else 0)
+            if ma >= 18 and (ma - mb >= 5 or not b):
+                found.append((ma - mb, m, ma, mb, len(a), len(b)))
+        for _, m, ma, mb, na, nb in sorted(found, reverse=True)[:3]:     # the three who gain most
+            eid = f"news:{m}:mate:{last_name(x)}:{today.isoformat()}"
+            if eid in done:
+                continue
+            cand.append((94, {"id": eid, "kind": "news", "must": True, "date": today.isoformat(), "player": m, "team": team,
+                              "why": [f"teammate {x} out: {txt[:160]}", f"ESPN return estimate for {x}: {ret or 'none'}",
+                                      f"{m}: {ma:.0f} min in the {na} game(s) without {x}" + (f", {mb:.0f} min in the {nb} with him" if nb else ", no game with him this season"),
+                                      f"v12-L: how long {x} is out decides the view — a dated window to his return (now_range / window / window_end), "
+                                      f"not a last-5 average; name {x} and say what changes when he is back"],
+                              "ctx": ctx(m)}))
+            have.add(m)
+
     since1 = (today - dt.timedelta(days=1)).isoformat()
     prev_txt = st.get("inj_t") or {i["name"]: (i.get("short") or "").strip() for i in inj if (i.get("date") or "") < since1}   # first run: last day's updates count
     have = {e["player"] for s_, e in cand if e["kind"] in ("injury", "trade")}
@@ -706,6 +740,8 @@ def main():
                                                  f"last season rank {last_rank(n) if last_rank(n) < 999 else '-'}; no view yet" if not PST.get(n) else "view exists: does this change it?"],
                                          "ctx": ctx(n)}))
         have.add(n)
+        if long_ or timeline:
+            mate_events(n, team, txt, i.get("return", ""))
     # 5 Kas (Serhat, Davis'in ayak bileği): a player hurt during a game (left, did not return, sprain, MRI) gets a status event the
     # same night / next morning, before the injury report catches up; same words as the site's Quick catch-up "Injuries tonight"
     import re as _re
@@ -754,6 +790,15 @@ def main():
         cand.append((80 if big else 60, {"id": eid, "kind": "news", "must": big, "date": today.isoformat(), "player": n, "team": team,
                                          "why": ["news: " + (x.get("t") or "")[:200] for x in fresh[:3]], "ctx": ctx(n)}))
         have.add(n)
+    # K279 (12 Kas: Markkanen'in "at least one month" olayı bir hat çalışmasında üretildi, yorum görevi o arada yazmadı, sonraki hat
+    # olayı sildi): yazılmamış status / news olayları 3 gün boyunca bir sonraki events.json'a taşınır (bağlamı yenilenir)
+    lim = (today - dt.timedelta(days=3)).isoformat()
+    for e in ((load(OUT, {}) or {}).get("events") or []):
+        if e.get("kind") in ("status", "news") and e.get("id") not in done and e.get("player") not in have and (e.get("date") or "") >= lim:
+            if e.get("team"):
+                team_ctx(e["team"])
+            cand.append((95 if e.get("must") else 60, {**e, "ctx": ctx(e["player"])}))
+            have.add(e["player"])
     st["inj_t"] = {i["name"]: (i.get("short") or "").strip() for i in inj}
     st["news_seen"] = seen_new
 

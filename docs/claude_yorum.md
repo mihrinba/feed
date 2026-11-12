@@ -74,6 +74,12 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
    out (`ctx.team_ctx.out_long`, dönüş tarihiyle; `espn_injuries`) ve oyuncunun son 3 maç dakikası sezon ortalamasından 6+ fazlaysa görüşte
    tarihli dönem kurulur: `now_range` + `tier` + `window` ("until Knueppel returns") + `window_end` (dönüş tarihi); ROS dönüşten sonraki rolü
    tartar. Rol büyümüyorsa (dakika aynı) dönem yazılmaz. OD10'un (dönen arkadaş) tersi. (`v12_mate_out_long` UYARI.)
+   **L2 (K280, Serhat 12 Kas: Kalkbrenner / Diabate, Collins / Duren).** Rol bir takım arkadaşının yokluğundan geliyorsa belirleyici olan
+   **onun dönüş tarihidir**, oyuncunun son 5 maç ortalaması değil: "5-game average is still 22, short of the 30 needed" gibi bir eşik
+   yazılmaz. Yorum yok olan oyuncuyu adıyla anar, dönüşünü (ESPN tahmini / rapor) ve dönünce ne olacağını söyler; yokluk 7 günden kısaysa
+   görüş değişmez, tek cümle yeter ("starts while Diabate is out, back Thursday"). Yokluk uzadığında (yeni rapor, dönüş ileri atıldı) hat
+   kazanan takım arkadaşlarına `news:<oyuncu>:mate:<yok olan>:<gün>` olayı üretir (must): onunla / onsuz dakika `why` içinde; görüş o gün
+   yeniden kurulur (dönem + etiket), beklemeden.
 **M. Gelecek hakkında yalnız veride olanı söyle (K273, Jenkins).** İlk beş / "listed" / "projected to start" listesi verimizde yok: "not listed
    starting the next game" gibi iddia yazılmaz; sıradaki maçın rakibi ve günü ESPN programından (`ctx.team_ctx.next14`, takvim) alınır,
    hafızadan değil. (`q_future_claim` UYARI: "listed / projected to start" kalıbı ve programla tutmayan "next game against X".)
