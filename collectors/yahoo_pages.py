@@ -11,7 +11,8 @@ Okunan sayfalar (günde bir-iki kez, aralarında bekleme; engel / CAPTCHA görü
   transactions (son 50)            → transactions.json `moves` (alım / bırakma / takas; saat ABD Doğu → Amsterdam)
   transactions?transactionsfilter=faab → kazanan alımın `bids` alanı (kaybeden FAAB teklifleri)
   startingrosters (tarihsiz)       → yalnız bayatlık kontrolü (seçili gün bugün olmalı)
-  startingrosters?date=<gelecek Pazartesi> → rosters.json (güncel kadro + IL: Yahoo haftalık kilitte, hafta içi alınan oyuncuyu
+  startingrosters?date=<gelecek Pazartesi> → sources/yahoo_next.json (kilitlenmemiş gelecek hafta dizilişi; site Next week'te gösterir) ve
+                                             rosters.json (güncel kadro + IL: Yahoo haftalık kilitte, hafta içi alınan oyuncuyu
                                              ancak gelecek haftanın sayfasında gösterir)
   startingrosters?date=<bu haftanın Pazartesi'si> → sources/manual/weeks/W<N>.json (kilitli ilk 10; kilit = Pazartesi'nin ilk NBA maçı,
                                              ESPN'den; dosya yoksa yazılır, varsa ve ilk 10 farklıysa güncellenir)
@@ -258,7 +259,9 @@ def main():
     N = Names()
     ws, wb = week_bounds()
     cur_w = week_of(today, wb, ws)
-    next_mon = wb(cur_w + 1)[0]
+    # güncel kadro ve bir sonraki lineup: dosyası henüz olmayan ilk haftanın Pazartesi'si (Pazartesi kilitten önce bu hafta, sonra gelecek hafta)
+    tgt_w = cur_w if not os.path.exists(os.path.join(WEEKS, f"W{cur_w}.json")) else cur_w + 1
+    next_mon = wb(tgt_w)[0]
     notes, changed = [], []
 
     # 1) hareketler
@@ -366,11 +369,23 @@ def main():
         if new_week and not a.dry:      # yeni hafta: site maçlar sürerken doğru ilk 10'u göstersin diye iş akışı hattı bir kez başlatır
             open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a").write("hat=1\n")
 
+    # 4) gelecek haftanın (kilitlenmemiş) lineup'ı: site "Next week"te Yahoo'da o an dizili ilk 10'u göstersin (Serhat 13 Kas:
+    #    "gelecek haftaki kadromda hâlâ Markkanen ilk 10'da"; eskiden bu haftanın dizilişi taşınıyordu). Kilide kadar değişebilir.
+    nx_p = os.path.join(LEAGUE, "sources", "yahoo_next.json")
+    nx = {"week": tgt_w, "date": next_mon.isoformat(), "at": stamp,
+          "lineups": {t: [{"pos": sl, "player": p, "nba": nb_ or N.nba.get(p, ""), "starter": sl not in ("BN", "IL")} for sl, p, nb_ in sr["teams"][t]] for t in N.teams}}
+    old_nx = load(nx_p, {}) or {}
+    nx_new = (old_nx.get("week"), old_nx.get("lineups")) != (nx["week"], nx["lineups"])
+    if nx_new:
+        mine = [t for t in N.teams if [x["player"] for x in (old_nx.get("lineups") or {}).get(t, []) if x["starter"]] != [x["player"] for x in nx["lineups"][t] if x["starter"]]]
+        changed.append("next"); notes.append(f"Hafta {tgt_w} dizilişi (kilit öncesi): {len(mine)} takımda değişti")
     print("YAHOO:", "değişiklik yok" if not changed else "; ".join(notes))
     if a.dry or not changed:
         return 0
     dump(os.path.join(LEAGUE, "transactions.json"), T)
     dump(os.path.join(LEAGUE, "rosters.json"), R)
+    if nx_new:
+        dump(nx_p, nx)
     if raw_path:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "collectors", "manual.py"), raw_path, "--week", str(cur_w), "--snapshot", now.isoformat(timespec="minutes"),
                             "--start", mon.isoformat(), "--end", wb(cur_w)[1].isoformat()], capture_output=True, text=True)
