@@ -1,7 +1,7 @@
 # Görev: haftalık projeksiyon değerlendirmesi (F102)
 
 Serhat 13 Kas: "her hafta bitiminde bir değerlendirme istiyorum: ne kadar tutturduk, en yanıldıklarımız neler, bir örüntü var mı, bariz
-düzeltebileceğimiz hata." Haftalık iyileştirme turu (Pazartesi) bu dosyayı da uygular.
+düzeltebileceğimiz hata." Salı sabahı raporu (`docs/gorevler/sabah_raporu.md` 7b) bu dosyayı uygular ve sonucu rapora ekler.
 
 1. `reports/proj_eval/` altında en son biten haftanın raporu (`W<n>.md`, `W<n>.json`) var mı bak. Yoksa `python3 tools/proj_eval.py`
    (hat da her çalışmada dener; rapor ancak hafta dosyası ve hafta öncesi saklanan projeksiyon `data/nba/<sezon>/proj_hist/W<n>.json` varsa çıkar).

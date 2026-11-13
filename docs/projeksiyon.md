@@ -47,8 +47,8 @@ Serhat 13 Kas 2026. Durum: **onaylandı (13 Kas 23:13), tek seferde uygulanıyor
   dakika × oran × beklenen kalan maç (kapalı form).
 - C5. [13 Kas] Haftanın projeksiyonu, özellik açıksa kendiliğinden görünür; hafta içinde gerçekleşen + kalan.
 - C6. [13 Kas] **Hafta başlamadan önceki son projeksiyon saklanır** (`proj_hist/W<n>.json`); hafta bitince değerlendirme: ne kadar
-  tutturduk, en çok yanıldıklarımız, örüntü, bariz düzeltilebilir hata (`tools/proj_eval.py` → `reports/proj_eval/W<n>.md`; Pazartesi
-  turu yorumlayıp Serhat'a yazar: `docs/gorevler/projeksiyon_degerlendirme.md`).
+  tutturduk, en çok yanıldıklarımız, örüntü, bariz düzeltilebilir hata (`tools/proj_eval.py` → `reports/proj_eval/W<n>.md`; Salı sabah
+  raporu yorumlayıp Serhat'a yazar: `docs/gorevler/projeksiyon_degerlendirme.md`).
 - C7. [13 Kas] Güncelleme sıklığı: her hat çalışmasında (günde 3 + elle); Claude'un ayarı görüş yazıldıkça değişir.
 
 ## D. Claude yorumu ve kademe
