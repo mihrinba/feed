@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, RAW  # noqa: E402
 
 BASE = "https://basketball.fantasysports.yahoo.com/nba/2669/"
-UA = "mihrinba-feed (kişisel lig sitesi; günde birkaç istek)"
+UA = "mihrinba-feed (personal league site; a few requests per day)"
 ET, AMS = ZoneInfo("America/New_York"), ZoneInfo("Europe/Amsterdam")
 WEEKS = os.path.join(LEAGUE, "sources", "manual", "weeks")
 RAWDIR = os.path.join(LEAGUE, "sources", "manual", "raw")
