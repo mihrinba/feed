@@ -5834,6 +5834,12 @@ html body .mi2 .mus-t > b::after{content:" ›";color:var(--muted);font-weight:7
 .tcnote{margin:8px 16px 6px;font:500 11.5px Inter,sans-serif;color:var(--muted);text-align:center}
 .tcr .cpv{font-size:17px}
 @media (max-width:370px){ .tcmode button{padding:6px 7px;font-size:11px} .tcper select{font-size:12px;padding-left:11px} }
+
+/* K283: trades in League › Transactions and in the card's Ownership */
+.mv5 .mlp.mltp{font:700 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.mv5 .mlw2{font:600 11.5px Inter,sans-serif;color:var(--muted)}
+.mv5 .mlr.mlhit{background:color-mix(in srgb,var(--acc) 14%,transparent);transition:background .3s}
+.pst.ptr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -6842,6 +6848,13 @@ let gDay = null, GOTM = '';
 // F16: a player's game (Players → Today, the card's live tag / game log) opens in Games; the card / team page closes first
 document.addEventListener('click', e => { const v = e.target.closest && e.target.closest('[data-nbv]'); if (v) { e.stopPropagation(); if (v.closest('#rail') && tab !== 'games') { history.pushState({tabh: 'games'}, ''); tab = 'games'; st.set('tab', tab); nbV = v.dataset.nbv; st.set('nbv', nbV); render(); return; } if (nbV !== v.dataset.nbv) { nbV = v.dataset.nbv; st.set('nbv', nbV); render(); } return; }
   const t = e.target.closest && e.target.closest('tr[data-nbt]'); if (t && !e.target.closest('[data-pc]')) { nbOpen = nbOpen === t.dataset.nbt ? '' : t.dataset.nbt; paint(); } }, true);
+// K283: a trade stretch in a card's Ownership → League › Transactions, that trade in view and lit for a moment
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gotrade]'); if (!b || e.target.closest('[data-tm]')) return; e.stopPropagation(); e.preventDefault();
+  const k = b.dataset.gotrade, sh = $('#sheet'); if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
+  closeTeam(); tab = 'lg'; st.set('tab', tab); lgV = 'moves'; st.set('lgv', lgV); render();
+  requestAnimationFrame(() => { const r = [...document.querySelectorAll('#out .mltr')].find(x => (x.dataset.trp || '').split(' ').includes(k)); if (!r) return;
+    const top = r.getBoundingClientRect().top + scrollY - 110; scrollTo(0, Math.max(0, top));
+    document.querySelectorAll('#out .mltr').forEach(x => { if (x.dataset.trp === r.dataset.trp) { x.classList.add('mlhit'); setTimeout(() => x.classList.remove('mlhit'), 1600); } }); }); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gogame]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [d, id, tm, pl] = b.dataset.gogame.split('|'), sh = $('#sheet');
   if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
@@ -7299,9 +7312,14 @@ function pcard(name){
   const nx = (U1 && U1.start ? gIn(U1.start, U1.end || U1.start) : []).filter(d => !nxRet || (typeof d === 'string' ? d : d.date || d[0] || '') >= nxRet);
   const DH = (((D.draft || {}).hist) || {})[name] || [];
   // Ownership (Serhat chose A): one line per stretch on a team — from the draft or a pick-up to a drop (or "now"); older seasons' drafts in one quiet line
-  const SZ = String(SEASON_ID || ''), dNow = DH.find(h => h[0] === SZ), mvs = (D.moves || []).filter(m => m.player === name && (m.type === 'add' || m.type === 'drop')).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const SZ = String(SEASON_ID || ''), dNow = DH.find(h => h[0] === SZ), mvs = (D.moves || []).filter(m => m.player === name && /^(add|drop|trade_in|trade_out)$/.test(m.type)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
   const ST_ = []; let open = dNow ? {team: dNow[1], from: null, price: dNow[2], k: 'draft'} : null;
+  // K283 (Serhat 13 Kas, Turner): a trade moves the stretch to the new team and keeps what he cost (draft $ or waiver $), marked "trade"
+  let carry = null;
   mvs.forEach(m => { if (m.type === 'add') { if (open) ST_.push({...open, to: m.date}); open = {team: m.team, from: m.date, price: m.faab, k: 'waiver'}; }
+    else if (m.type === 'trade_out') { if (open && open.team === m.team) { carry = {price: open.price, k: open.k, from: open.team}; ST_.push({...open, to: m.date}); open = null; } }
+    else if (m.type === 'trade_in') { if (open) { carry = carry || {price: open.price, k: open.k, from: open.team}; ST_.push({...open, to: m.date}); }
+      open = {team: m.team, from: m.date, price: carry ? carry.price : null, k: carry ? carry.k : '', tr: carry ? carry.from : '?', k0: carry ? carry.k : ''}; carry = null; }
     else if (open) { ST_.push({...open, to: m.date}); open = null; } });
   if (open) ST_.push({...open, to: null});
   const sd = d => dfmt(d), rng = (a, b) => { if (!a) return b ? `draft – ${sd(b)}` : 'since the draft'; if (!b) return `since ${sd(a)}`; const [x, y] = [sd(a), sd(b)]; return x.split(' ')[1] === y.split(' ')[1] ? `${x.split(' ')[0]}–${y}` : `${x} – ${y}`; };
@@ -7340,7 +7358,7 @@ function pcard(name){
       o += `<circle cx="${p.cx}" cy="${y}" r="4.5" class="${c.cur ? 'dnow' : hol ? 'dhol' : 'ddot'}"/><text x="${p.cx}" y="${below ? y + 16 : y - 8}" class="${c.cur ? 'drn' : 'drk'}">#${c.rk}${c.cur ? ' now' : c.g < 25 ? ' · ' + c.g + 'g' : ''}</text>`; });
     return `<div class="dchw"><div class="dchh"><b>Draft $ · season rank</b><span>last ${S.length} seasons</span></div>${o}</svg><div class="dchl"><i class="b"></i>draft $ <i class="w"></i>waiver <i class="r"></i>per-game rank <i class="h"></i>&lt; 25 games</div></div>`; })();
   if (DCH) OLD.length = 0;   // the chart shows the older drafts
-  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}"><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season</div>`}${ST_.length && !dNow ? `<div class="pq">Undrafted this season</div>` : ''}</div>`;   // K167 (Serhat 5 Kas): this season only; older drafts sit on their season rows under Averages
+  const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}${x.tr ? ' ptr' : ''}"${x.tr ? ` data-gotrade="${esc(nm(name))}" role="button" title="Show this trade in Transactions"` : ''}><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${x.tr ? `traded from ${esc(SN(x.tr))} · ${sd(x.from)}${x.to ? ' – ' + sd(x.to) : ''} ›` : rng(x.from, x.to)}</span></div><em>${x.price != null ? '$' + x.price : '–'}<small>${x.k}</small></em></div>`).join('') : `<div class="pq">Free agent all season</div>`}${ST_.length && !dNow ? `<div class="pq">Undrafted this season</div>` : ''}</div>`;   // K167 (Serhat 5 Kas): this season only; older drafts sit on their season rows under Averages
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const ro = RO(name);
   const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
@@ -7418,7 +7436,8 @@ function pcard(name){
     const sub = live ? `<i class="n1lv"></i><em>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em> · ${sc}${Math.round(g.min || 0)} min` : `${res(g.date, tm)}${Math.round(g.min || 0)} min`;
     return WL + gc(g.date, tm, (live ? ' lv' : '') + x, op, sub, gz(g), nums(g)); }).join('') + (RV.length > GL3 ? `<button class="n1more" data-glm>All ${RV.length} games ›</button>` : '');
   // head: round photo in the NBA team's colours, name, NBA team · position, the fantasy team with how he got there
-  const how1 = tx ? (tx.faab != null ? ` · $${tx.faab} waiver` : ' · waiver') + ' ' + dfmt(tx.date) : dp != null && (!dby || dby === owner) ? ` · $${dp} draft` : '';
+  const CURS = ST_.length && !ST_[ST_.length - 1].to && ST_[ST_.length - 1].tr ? ST_[ST_.length - 1] : null;   // K283: he is here by trade
+  const how1 = CURS ? ` · trade${CURS.price != null ? `, $${CURS.price} ${CURS.k}` : ''} ${dfmt(CURS.from)}` : tx ? (tx.faab != null ? ` · $${tx.faab} waiver` : ' · waiver') + ' ' + dfmt(tx.date) : dp != null && (!dby || dby === owner) ? ` · $${dp} draft` : '';
   const chip = owner ? `<span class="n1tg" data-tm="${esc(owner)}" style="--oc:${TCOL(owner)}">${esc(SN(owner))}</span>` : `<span class="n1tg fa">Free agent</span>`;   // the $ moved to its own box under the band (Serhat 2 Nov)
   const roT = '', roT0 = !owner && ro ? `<span class="n1tg ro">ESPN ${ro[0].toFixed(ro[0] < 10 ? 1 : 0)}%${ro[1] != null && Math.abs(ro[1]) >= 0.05 ? ` <span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1])}</span>` : ''}</span>` : '';
   const NC2 = NBAC[nba] || ['#5b6472', '#9aa1ad'];
@@ -7430,7 +7449,7 @@ function pcard(name){
     return ` · <span class="oe1">back </span>~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}${n ? `<span class="oe2"> · ${n} game${n > 1 ? 's' : ''}</span>` : ''}`; })();   // K123: phones show the short form "Out · ~Dec 21" 
   const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b><em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}${inj || MSL ? `<i class="pinj">${inj ? esc(INJW[inj] || inj) + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}missed ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
-  const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP' + (MSW.length ? `<span class="n1msw"><span class="n1md"> · </span><span class="n1ms">${MSW.length} missed</span></span>` : '')) : ''}${nba && (nx.length || (nxOut && U1)) ? (nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : kb('Next week', 'Out', '')) : ''}${tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
+  const krow = `<div class="n1k">${nba && WN ? kb('This week', `${pldW}/${wk.length}`, 'GP' + (MSW.length ? `<span class="n1msw"><span class="n1md"> · </span><span class="n1ms">${MSW.length} missed</span></span>` : '')) : ''}${nba && (nx.length || (nxOut && U1)) ? (nx.length ? kb('Next week', nx.length, nx.length === 1 ? 'game' : 'games') : kb('Next week', 'Out', '')) : ''}${CURS && CURS.price != null ? kb(CURS.k === 'waiver' ? 'Waiver' : 'Draft', '$' + CURS.price, 'via trade') : tx ? kb('Waiver', tx.faab != null ? '$' + tx.faab : '–', dfmt(tx.date)) : dp != null && owner && (!dby || dby === owner) ? kb('Draft', '$' + dp) : !owner && ro ? kb('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : '') : ''}<button class="n1cmp" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span>Compare</span></button></div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
   const upc = nba && nextG ? Object.keys(NS).filter(d => d > nextG.d && plays(d)).sort().slice(0, 4).map(d => { const x = plays(d); return x[0] === nba ? x[1] : '@' + x[0]; }) : [];
   const nxs = nextG ? `<div class="n1nx"><span class="n1nt">NEXT</span><b>${wdn(nextG.d)} · ${ha(nextG.d, nba)} ${esc(nextG.opp)}</b>${upc.length ? `<span>then ${upc.map(esc).join(', ')}</span>` : ''}</div>` : '';
@@ -8730,12 +8749,16 @@ function budgetView(me){
 function movesView(me){
   // League → Moves (Yahoo Transactions style): one card per transaction — team, + added / − dropped, $ paid; tap for other bids
   const M = (D.moves || []).filter(m => m.type === 'add' || m.type === 'drop'), MIL = (D.moves || []).filter(m => m.type === 'il_off' || m.type === 'il_on');   // IL moves show as their own line (S5)
-  if (!M.length) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No moves logged yet.</div></div>`;
+  if (!M.length && !(D.moves || []).some(m => /^trade_/.test(m.type))) return `<div class="card lg"><div class="chd2">${SEGH}</div><div class="pce">No moves logged yet.</div></div>`;
   // like Yahoo: one transaction = one add and/or one drop (adds paired with drops in logged order)
   const key = m => m.date + '|' + (m.time || '') + '|' + m.team, bucket = {}, groups = [];
   M.forEach(m => (bucket[key(m)] = bucket[key(m)] || []).push(m));
   Object.values(bucket).forEach(ms => { const ad = ms.filter(m => m.type === 'add'), dr = ms.filter(m => m.type === 'drop'), n = Math.max(ad.length, dr.length);
     for (let i = 0; i < n; i++) groups.push({date: ms[0].date, time: ms[0].time, team: ms[0].team, ms: [ad[i], dr[i]].filter(Boolean)}); });
+  // K283 (Serhat 13 Kas): trades are moves too — one row per team in the trade: who came in, who went out, the other team, "TRADE" where the price sits
+  const TRD = (D.moves || []).filter(m => m.type === 'trade_in' || m.type === 'trade_out'), tb = {};
+  TRD.forEach(m => { const k = key(m), g = tb[k] = tb[k] || {date: m.date, time: m.time, team: m.team, ms: [], tin: [], tout: []}; (m.type === 'trade_in' ? g.tin : g.tout).push(m.player); });
+  Object.values(tb).forEach(g => { const o = Object.values(tb).find(x => x !== g && x.date === g.date && (x.time || '') === (g.time || '') && x.tout.some(p_ => g.tin.includes(p_))); g.with = o ? o.team : ''; groups.push(g); });
   groups.sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
   const dl = g => new Date(g.date + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}) + (g.time ? ', ' + g.time : '');
   const pos = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
@@ -8760,6 +8783,8 @@ function movesView(me){
   let last2 = '';
   const ledger = groups.map(g => { const a = g.ms.find(m => m.type === 'add'), d = g.ms.find(m => m.type === 'drop');
     const h = dl(g), head = h !== last2 ? `<div class="mlh">${h}</div>` : ''; last2 = h;
+    if (g.tin) { const tl = (n, k) => `<div class="mll ${k}"><i>${k === 'in' ? 'IN' : 'OUT'}</i><b data-pc="${esc(n)}">${esc(n)}</b>${pos(n) ? `<small>${esc(pos(n))}</small>` : ''}</div>`;
+      return `${head}<div class="mlr mltr${g.team === me ? ' mine' : ''}" data-trp="${esc([...g.tin, ...g.tout].map(nm).join(' '))}">${disc(g.team, 'mla', g.team)}<div class="mlb"><div class="mlt" data-tm="${esc(g.team)}">${esc(SN(g.team))}${g.with ? `<small class="mlw2"> ⇄ ${esc(SN(g.with))}</small>` : ''}</div>${g.tin.map(n => tl(n, 'in')).join('')}${g.tout.map(n => tl(n, 'out')).join('')}</div><span class="mlp mltp">Trade</span></div>`; }
     const B = a && (a.bids || []).length ? a.bids : null;
     const ln = (m, k) => m ? `<div class="mll ${k}"><i>${k === 'in' ? 'IN' : 'OUT'}</i><b data-pc="${esc(m.player)}">${esc(m.player)}</b>${pos(m.player) ? `<small>${esc(pos(m.player))}</small>` : ''}</div>` : '';
     const pr = a ? `<span class="mlp${a.faab ? '' : ' z'}">${a.faab != null ? '$' + a.faab : '–'}</span>` : '<span class="mlp"></span>';
