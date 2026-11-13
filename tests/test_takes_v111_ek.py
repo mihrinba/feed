@@ -61,7 +61,8 @@ def test_od34_verdict_games_reasons():   # LaVine
               "Availability is part of the price: he missed 41 games last year.")
     assert "q_games_twice" in style(lavine)
     assert "q_games_twice" not in style("A Top 100 player. He ranked 63rd in 2024-25 in 74 games; health is the risk.")
-    assert "q_verdict_first" in style("Overtime explained the 38 minutes. A Top 150 player.", kind="game")
-    assert "q_verdict_first" not in style("A Top 150 player: overtime explained the 38 minutes.", kind="game")
+    # KR-18 (13 Kas): kademe ilk cümlede şart değil; kalıp açılış uyarı
+    assert "q_template_open" not in style("Overtime explained the 38 minutes. A Top 150 player.", kind="game")
+    assert "q_template_open" in style("A Top 150 player: overtime explained the 38 minutes.", kind="game")
     assert "q_reasons" in style("A Top 60 player. One. Two. Three. Four. Five.")
     assert "q_reasons" not in style("A Top 60 player. One. Two. Three.")

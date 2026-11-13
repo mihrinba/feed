@@ -80,6 +80,16 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
    görüş değişmez, tek cümle yeter ("starts while Diabate is out, back Thursday"). Yokluk uzadığında (yeni rapor, dönüş ileri atıldı) hat
    kazanan takım arkadaşlarına `news:<oyuncu>:mate:<yok olan>:<gün>` olayı üretir (must): onunla / onsuz dakika `why` içinde; görüş o gün
    yeniden kurulur (dönem + etiket), beklemeden.
+**O. Açılış kalıbı yok (KR-18, Serhat 13 Kas; F85'in kararı).** "A Top 60 player …" / "Outside the Top 150 …" / "Still Top 100." ile
+   başlamak zorunlu değil, alışkanlık olarak da yapılmaz: yorum **o oyuncu için bugün en önemli şeyle** başlar (kırık el ve dönüş tarihi,
+   ilk beşe giriş ve nedeni, dakikayı açan sakatlık, biten sıcak şut dönemi…) ya da hikâyesini anlatmak için en doğal girişle. Kademe
+   kartın başlığında zaten yazıyor ("Analysis · Top 60, unchanged"); metinde yalnız **değiştiğinde** ("that moves him to Top 100") ya da
+   cümlenin akışında gerektiğinde, yerinde söylenir. Sabit sıra (hüküm → 2–3 neden → senaryo) kalktı; şart olan yalnız **içerik**:
+   (1) ne oldu / ne değişti ve neden, (2) görüş değiştiyse yönü ve yeni kademe, (3) sakatsa dönüş ve dönünce ne olacağı, (4) rol bir takım
+   arkadaşına bağlıysa onun adı (L2). Bunlar önem sırasına ve cümlenin akışına göre yazılır. Değişen bir şey yoksa uzun yazma: bir-iki
+   cümle. Bu madde 3. maddenin "önce hüküm, kademe adıyla", 5. maddenin "önce hüküm" ve Q14'ün "(1) hüküm … ilk cümlede" kısımlarının
+   yerine geçer; uzunluk sınırları (600 karakter, 5 cümle; maç notu 2 cümle) ve Q kuralları aynen. (`q_template_open` UYARI;
+   `q_verdict_first` kalktı.)
 **M. Gelecek hakkında yalnız veride olanı söyle (K273, Jenkins).** İlk beş / "listed" / "projected to start" listesi verimizde yok: "not listed
    starting the next game" gibi iddia yazılmaz; sıradaki maçın rakibi ve günü ESPN programından (`ctx.team_ctx.next14`, takvim) alınır,
    hafızadan değil. (`q_future_claim` UYARI: "listed / projected to start" kalıbı ve programla tutmayan "next game against X".)
@@ -119,7 +129,7 @@ söylemediğini söyler: **neden**.
    - `label`: **yazma**, kod hesaplar (`lib/tiers.py` → `label`; kurallar aşağıda 8). Etiketin istediğin gibi çıkmıyorsa aralığı
      düşün: SELL HIGH ancak oyuncu bugün Top 60 içinde ve bandın belirgin üstünde oynuyorsa çıkar.
    - `role`, `return`, `now_why`, `rank_now`, `proj`, `history`: v10'daki gibi. `history`'ye eski `ros_range` / `scenarios` da girer.
-**3. Yorum metni (en çok 600 karakter; maç notu en çok 2 cümle):** önce hüküm, kademe adıyla ("A Top 60 player." / "Outside the Top 150;
+**3. Yorum metni (en çok 600 karakter; maç notu en çok 2 cümle; açılış için v12-O: kalıp yok):** ~~önce hüküm, kademe adıyla~~ ("A Top 60 player." / "Outside the Top 150;
    Top 35 if Turner misses time." / "Top 100 until Nurkic returns (~Nov 20), then Top 150."), sonra **neden**. Grafiği kelimeyle tekrar etme
    (aralığın iki ucunu saymak gerekmez); senaryonun koşulunu ve ne kadar olası olduğunu sözle söyleyebilirsin ("likely once Turner's
    minutes settle"). Düşük ihtimalli ("unlikely") senaryo ise ancak tavanı Top 60 ve üstüyse yazılır (10, OD28).
@@ -204,7 +214,7 @@ dönmez ve neden, kullanım ve rol etkisi, kategori kıtlığı; geçen sezonun 
    (`upside_if`: "X misses time again") en az `mid` olur (Gafford / Lively).
 4. **Sell-high = ROS düşer ve sebep sayıyla söylenir.** Şimdi iyi, ROS kötüyse yorumda **hangi sayının** döneceği yazılır (isabet, steal,
    blok, 3'lük; kariyerle). Söyleyemiyorsan ROS'u Şimdi'den aşağı koyma (Jabari Smith, Kyshawn George'da tutarsızdık).
-5. **Maç notu en çok 2 cümle, önce hüküm.** "Nothing changes: Top 50." / "Now Top 80: the starting job is real." İkinci cümle tek kanıt.
+5. **Maç notu en çok 2 cümle** (~~önce hüküm~~: v12-O, en önemli şeyle başla). "Nothing changes: Top 50." / "Now Top 80: the starting job is real." İkinci cümle tek kanıt.
    O gecenin haberini oku (`ctx.news`, `news_log`): maç içinde sakatlanan (Davis'in ayak bileği) ya da erken çıkan varsa not onunla başlar.
 6. **Aynı gün tekrar yok.** Oyuncuya bugün zaten bir yorum yazıldıysa (`ctx.view.at` bugünse ya da advice'ta bugünün yorumu varsa) ve
    görüş değişmiyorsa yeni yorum yazma; değişiyorsa eski bugünkü yorumu sil, yenisini yaz.
@@ -345,7 +355,7 @@ Kural sürümü değişmedi (11): bunlar yazım kuralı, görüşleri yeniden ya
    "17.4 when Bane plays". Kötü: "His usage is 20 per 36 minutes against 25." → İyi: "His usage is 20 per 36 minutes, against 25 last season."
    Parantez içi kıyas da: ~~"(1.6 against 1.1)"~~ → "(1.6 against 1.1 last season)". (`q_compare` UYARI: "against / versus / vs / compared
    with / up from / down from N" sonrasında ya da öncesinde zaman / bağlam ifadesi yok.)
-**Q14. Önce hüküm, sonra 2–3 neden; gereksiz sayı yok** (OD34, LaVine; F74 senaryo metni). Neden: dolambaçlı yorumda okuyan hükmü arar.
+**Q14. ~~Önce hüküm, sonra~~ 2–3 neden; gereksiz sayı yok (açılış: v12-O)** (OD34, LaVine; F74 senaryo metni). Neden: dolambaçlı yorumda okuyan hükmü arar.
    Yapı: (1) hüküm, kademe adıyla, ilk cümlede; (2) 2–3 neden, her biri bir cümle, en güçlüsü önce; (3) gerekiyorsa senaryo / dönüş tek
    cümle. Yorum 5 cümleyi geçmez. Hükmü değiştirmeyen sayı yazılmaz; aynı şeyi iki sayıyla söyleme (oynadığı **ve** kaçırdığı maç).
    Kötü (LaVine): "A Top 100 player. He is healthy and carries more of the offense than in years, but turnovers at 2.9 sit close to the 2.8
