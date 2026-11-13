@@ -1,5 +1,5 @@
-# Deneme (Serhat 13 Kas): Yahoo'nun herkese açık lig sayfaları GitHub'dan girişsiz okununca güncel mi?
-# Yalnız elle çalışır, hiçbir şey yazmaz; sonuç iş günlüğünde. Kimlik bilgisi yok. Engellenirse (403 / CAPTCHA) aşmaya çalışılmaz.
+# Deneme / hata ayıklama (Serhat 13 Kas): Yahoo'nun herkese açık lig sayfalarını GitHub'dan girişsiz okur, HTML'i artefakt olarak bırakır.
+# Yalnız elle çalışır, repoya hiçbir şey yazmaz. Kimlik bilgisi yok. Engellenirse (403 / CAPTCHA) aşmaya çalışılmaz.
 name: yahoo-probe
 on:
   workflow_dispatch:
@@ -12,17 +12,16 @@ jobs:
     steps:
       - name: Sayfaları oku
         run: |
-          for u in transactions startingrosters 1; do
-            f=$u.html
-            code=$(curl -sS -L -o "$f" -w '%{http_code}' -A 'mihrinba-feed (kişisel lig sitesi; günde birkaç istek)' "https://basketball.fantasysports.yahoo.com/nba/2669/$u" || echo ERR)
-            echo "== $u → HTTP $code, $(wc -c < "$f") bayt"
-            grep -o -i 'Current Date[^<]\{0,40\}' "$f" | head -2 || true
-            grep -o -i 'captcha\|sign in to\|consent\.yahoo\|guce\.yahoo' "$f" | sort | uniq -c | head -5 || true
-            sleep 20
-          done
-          echo "== Transactions: tarihler"
-          grep -o 'Nov [0-9]\{1,2\}, \{0,1\}[0-9:]\{4,5\} \{0,1\}[ap]m' transactions.html | sort | uniq -c | sort -k2,3 | tail -8 || true
-          echo "== 13 Kas hareketi (Draymond Green) var mı: $(grep -c 'Draymond Green' transactions.html || true)"
-          echo "== Kadro (takım 1) John Collins: $(grep -c 'John Collins' 1.html || true) · Bilal Coulibaly: $(grep -c 'Coulibaly' 1.html || true)"
-          echo "== Starting Rosters gün sekmeleri"
-          grep -o '[A-Z][a-z][a-z], Nov [0-9]\{1,2\}' startingrosters.html | sort -u | head -8 || true
+          mkdir out
+          get() { code=$(curl -sS -L -o "out/$1.html" -w '%{http_code}' -A 'mihrinba-feed (kişisel lig sitesi; günde birkaç istek)' "https://basketball.fantasysports.yahoo.com/nba/2669/$2" || echo ERR); echo "== $1 → HTTP $code, $(wc -c < "out/$1.html") bayt"; sleep 15; }
+          get transactions transactions
+          get fab 'transactions?transactionsfilter=fab'
+          get faab 'transactions?transactionsfilter=faab'
+          get sr_today startingrosters
+          get sr_mon 'startingrosters?date=2026-11-16'
+          get team1 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yahoo-html
+          path: out
+          retention-days: 2
