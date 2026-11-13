@@ -171,7 +171,7 @@ def _ol_stale(n, v):
     if _OLS is None:
         _OLS = (load_json(os.path.join(NBA_SEASON, "outlook_stale.json"), {}) or {}).get("players") or {}
     x = _OLS.get(n)
-    return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}} if x and v.get("outlook") and (v.get("at") or "") <= (x.get("since") or "9") else {}
+    return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}} if x and v.get("outlook") and (v.get("outlook_at") or v.get("at") or "") <= (x.get("since") or "9") else {}
 
 
 def _cut(t, n):
