@@ -93,6 +93,34 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
 **M. Gelecek hakkında yalnız veride olanı söyle (K273, Jenkins).** İlk beş / "listed" / "projected to start" listesi verimizde yok: "not listed
    starting the next game" gibi iddia yazılmaz; sıradaki maçın rakibi ve günü ESPN programından (`ctx.team_ctx.next14`, takvim) alınır,
    hafızadan değil. (`q_future_claim` UYARI: "listed / projected to start" kalıbı ve programla tutmayan "next game against X".)
+**P. Durum metni: `outlook` + `deps` (F100, KR-19, Serhat 13 Kas: "gelen habere, oynanan maça yorum lazım; bir de oyuncuyla ilgili daha
+   kapsamlı bir durum metni lazım ama o outdated kalınca problem çıkmıştı").** İki ayrı şey yazılır:
+   - **Olay notu** (maç / haber / sakatlık yorumu, bugüne kadarki gibi): o olayı anlatır, kısadır. Değişen bir şey yoksa bir cümle.
+   - **Durum metni** (`outlook`, görüş kaydında; kartın üstünde tek başına durur, birikmez, her yazışta yenisi eskisinin yerine geçer):
+     oyuncunun bugünkü hâlinin tamamı, olayı bilmeyen birine: rolü (ilk beş / yedek, kaç dakika, ne üretiyor), **neye bağlı** (kim yokken,
+     hangi rol sürdükçe), sakatsa ne olduğu ve dönünce ne olacağı, görüşü neyin değiştireceği. İngilizce, **en çok 420 karakter ve 4 cümle**,
+     kademe kalıbıyla başlamaz (O). **Takvim tarihi ve maç sayısı yazılmaz** ("on Nov 28", "four more games" yok): bunları site alanlardan
+     yazar (`return`, `window_end`, `deps`); metinde "when Duren returns", "until he is back" denir. Kritik bilgi (uzun sakatlık, bağımlı
+     olunan takım arkadaşı, rolün geçici olduğu) eski bir olay notunda kalmaz: her zaman burada durur.
+   - **`deps`** (en çok 4): durum metninin dayandığı, veriden sınanabilen olgular. Hat her çalışmada sınar; biri bozulunca metin sitede
+     hemen gizlenir ("Outlook · updating: Jalen Duren returned on Nov 14") ve zorunlu `:due` olayı doğar (`why`: "outlook: …"); o olayda
+     durum metnini ve görüşü yeni duruma göre baştan yaz. Türler:
+     `{"k": "mate_out", "p": "Jalen Duren"}` rol o takım arkadaşı yokken geçerli (o yeniden oynayınca bozulur; tam adı, events'teki yazımla) ·
+     `{"k": "out"}` oyuncunun kendisi yok (`role: "out"` ise zorunlu; oynayınca bozulur) ·
+     `{"k": "starter", "v": true}` ilk beşte (ya da `false`: yedek; üst üste iki maç tersi olunca bozulur) ·
+     `{"k": "min", "lo": 28, "hi": 34}` beklenen dakika bandı (en çok 8 dk geniş; son üç maç ortalaması 3 dakikadan fazla dışına çıkınca bozulur) ·
+     `{"k": "team", "v": "DET"}` NBA takımı (takasla bozulur).
+     Metin neye yaslanıyorsa onu yaz; yaslanmadığını yazma (yıldızın dakika bandı gerekmez; rolü tartışmalı oyuncununki gerekir). Metin bir
+     takım arkadaşının yokluğuna bağlanıyorsa `mate_out` zorunlu. Ayrı yazmasan da: `out` dep'i olmayan oyuncuya metinden sonra tarihli yeni
+     bir Out raporu gelirse metin bozulmuş sayılır. 14 günden eski durum metni olgular tutsa da yeniden yazdırılır (gizlenmez).
+   - **Ne zaman yazılır:** görüş kaydını her yazdığında (review, görüşü değiştiren maç notu, sakatlık / haber olayı) `outlook` ve `deps`'i
+     de yaz. Görüşe dokunmayan maç notunda durum metnine dokunma (eskisi geçerli). Kural sürümü değişmedi (12): eski görüşler toplu
+     yeniden yazılmaz; kadrodaki oyuncular "no outlook text yet (F100)" review'uyla günlük sınır içinde sırayla alır.
+   İyi (Collins, Duren yokken): "Starts at center only because Jalen Duren is out: 31 minutes as a starter against 19 off the bench with
+   Duren, and the rebounds and blocks come from those minutes. When Duren returns he goes back to the bench and outside the Top 150."
+   `deps`: mate_out Jalen Duren, starter true, min 28–34. Kötü: ~~"A Top 100 player until Nov 28."~~ (kalıp, tarih, neye bağlı olduğu yok).
+   check_takes: `f100_len`, `f100_date`, `f100_deps`, `f100_out` HATA; `f100_mate`, `f100_open`, `f100_missing` UYARI.
+
 **N. Aynı rol için yarışanlar birlikte (K274, Detroit: Duren dönünce Jenkins mi Collins mi ilk beşten çıkar).** Tarihli bir dönüş ya da
    rotasyon değişikliği iki-üç oyuncunun rolünü birden etkiliyorsa takım dosyasına (`team_notes.json`) `rotation_questions` yazılır:
    `[{"q": "Who leaves the starting five when Duren returns?", "players": ["Daniss Jenkins", "John Collins"], "until": "2026-11-20",
@@ -707,6 +735,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v12-P (13 Kas, Serhat; sürüm 12 kaldı, toplu yeniden yazım yok): F100 durum metni `outlook` + `deps` (olgular hat tarafından sınanır, bozulunca metin gizlenir ve `:due` doğar); olay notu ayrı ve kısa. KR-19.
 - v12.1 (9 Kas akşam; sürüm 12 kaldı, yeniden yazım yok): OD35 (senaryo `p` likely / possible / long shot, kim alıyor `team_ctx.usage`, tetik son 5 maç `ctx.last5`, düzelme beklentisi görüşe; SELL HIGH dönemli görüşte sezon toplamı değeriyle; KR-1 / KR-2 korundu), `change_why` (≤ 40 karakter, history'ye taşınır), K232 (`ctx.start_streak`, `q_start_count`), K233 (aynı gün tek review), K238 (`v11_rookie_range`), K240 (`q_dense`, Q12 art arda iki cümle). events.py: review sırası görüşsüz → eski ölçek → eski kural (K197 / K200); ilk beş de havuzda.
 - v12 (9 Kas haftalık iyileştirme turu; kapı geçti W46: mantık denetçisi 4.27 / kontrol 3.83, mantık uyarısı 0.13 / 0.40 yorum başı): [mantık] A: kural 10, ROS Top 100 / Top 150 / 150+ oyuncuda dönen takım arkadaşı adıyla + tarihiyle zorunlu (`v10_returning_mate` HATA); [mantık] B: maç notunda tek seferlik sebepten (blowout, "usual N") önce son 4 maçın dakika trendi (`q_oneoff_trend`, K236).
 - v11 (8 Kas, Serhat; görüş kartı P8): kademeler Top 10 / 20 / 35 / 60 / 100 / 150 / 150+; görüş = `ros_range` (+ `ros`), tarihli dönemde `now_range` (en az 7 gün), `scenarios` (en çok 2, hedef bandın dışında, koşul maç başı değeri değiştirir); `upside*` / `changes` yok; `label` koddan; OD16 (önce tam sezon), OD17 (olağandışı dakikanın sebebi ve sonrası), K185 (açık zamir, "--" yok), OD13 (600 karakter). check_takes: v11_* kontrolleri. Herkes v11 ile yeniden yazıldı (8 Kas sabahı, gece maçları dahil). 8 Kas öğleden sonra eklendi (sürüm 11 kaldı): 8. etiket kuralları (OD21, OD22'nin kural kısmı: son 14 gün, 8 maç, SELL HIGH yalnız Top 60), 9. aralık genişliği oyuncuya göre (OD23, check_takes `v11_range_same` toplu). 8 Kas akşamı (sürüm 11 kaldı): 10. senaryo mekanizma ve ihtimal (OD26 / OD28; `v11_scen_mate`, `v11_why_mate`, `q_last_reason`, `v11_scen_unlikely`, `v11_scen_small`), STASH = tavanı Top 60 ve üstü (OD27), `label_target` (OD29), `ros_range` sitede çizilmez (OD25). 8 Kas gece (sürüm 11 kaldı, yeniden yazım yok; hedefli düzeltme ayrı): v11.1 Q10–Q14 (OD26 / OD28 yazım tarafı, OD30 eşik + beklenen, OD31 açık kıyas, OD34 önce hüküm + 2–3 neden, F74 senaryo `if` ≤ 24 karakter / 3–4 kelime; eski sınır 40). check_takes: `v11_scen_mech`, `q_scen_expect`, `q_compare`, `q_verdict_first`, `q_games_twice`, `q_reasons`; `v11_scen_unlikely` yorum metninde de; `v11_scen_len` 24.

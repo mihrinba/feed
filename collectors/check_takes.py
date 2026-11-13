@@ -194,6 +194,7 @@ AXIS = {
     "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
+    "f100_missing": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -832,11 +833,61 @@ def check_range_spread(views):
              "(yıldız / rolü sabit 1, normal 2, dönüş / rol belirsiz / çaylak 3)")]
 
 
+F100_AT = "2026-11-14"          # durum metni (outlook) bu tarihten sonra yazılan her görüşte beklenir
+OUTLOOK_DEPS = ("mate_out", "out", "starter", "min", "team")
+
+
+def check_outlook(pn, v):
+    """F100 (Serhat 13 Kas; claude_yorum.md "v12-P"): görüşün durum metni (`outlook`) ve dayandığı olgular (`deps`).
+    Metin kartın üstünde tek başına durur ve olguları bozulunca gizlenir; bu yüzden olgular alan olarak yazılır, tarih / maç sayısı metne girmez."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    ol, deps = v.get("outlook"), v.get("deps")
+    if ol is None and deps is None:
+        if (v.get("at") or "") >= F100_AT and (v.get("rv") or 0) >= 12:
+            add("UYARI", "f100_missing", "görüşte durum metni (outlook + deps) yok")
+        return out
+    if not isinstance(ol, str) or not ol.strip():
+        add("HATA", "f100_text", "outlook boş ya da metin değil")
+        return out
+    ns = len([x for x in re.split(r"(?<=[.!?])\s+", ol.strip()) if x])
+    if len(ol) > 420 or ns > 4:
+        add("HATA", "f100_len", f"outlook {len(ol)} karakter / {ns} cümle (en çok 420 / 4)")
+    if re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b|\b\d{4}-\d\d-\d\d\b|\b\d+ (more )?games?\b", ol):
+        add("HATA", "f100_date", "outlook'ta takvim tarihi / maç sayısı var: bunlar alanlardan (return, window_end, deps) gelir, site yazar")
+    if re.match(r"\s*(An? |Still |Outside the )?(Top \d+|150\+)", ol):
+        add("UYARI", "f100_open", "outlook kademe kalıbıyla başlıyor (KR-18): rolü ve neye bağlı olduğunu söyleyerek başla")
+    if not isinstance(deps, list) or len(deps) > 4:
+        add("HATA", "f100_deps", "deps liste değil ya da 4'ten uzun")
+        return out
+    for d in deps:
+        k = d.get("k") if isinstance(d, dict) else None
+        if k not in OUTLOOK_DEPS:
+            add("HATA", "f100_deps", f"deps: bilinmeyen tür {k!r} ({' / '.join(OUTLOOK_DEPS)})")
+        elif k == "mate_out" and (not d.get("p") or d.get("p") == pn):
+            add("HATA", "f100_deps", "deps mate_out: takım arkadaşının tam adı (p) yok")
+        elif k == "min" and not (isinstance(d.get("lo"), (int, float)) and isinstance(d.get("hi"), (int, float)) and 0 < d["lo"] <= d["hi"] <= 48 and d["hi"] - d["lo"] <= 8):
+            add("HATA", "f100_deps", "deps min: lo / hi dakika aralığı yok ya da 8 dakikadan geniş")
+        elif k == "starter" and not isinstance(d.get("v"), bool):
+            add("HATA", "f100_deps", "deps starter: v true / false olmalı")
+        elif k == "team" and not re.fullmatch(r"[A-Z]{2,4}", str(d.get("v") or "")):
+            add("HATA", "f100_deps", "deps team: v NBA takım kısaltması olmalı")
+    ks = [d.get("k") for d in deps if isinstance(d, dict)]
+    if v.get("role") == "out" and "out" not in ks:
+        add("HATA", "f100_out", "oyuncu out (role) ama deps'te {\"k\": \"out\"} yok: dönünce metin bayat kalır")
+    if v.get("role") != "out" and "out" in ks:
+        add("HATA", "f100_out", "deps'te out var ama role out değil")
+    if re.search(r"\b(?i:while|until|with|because|as long as) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (is|are|remains?) (out|sidelined|away)|\b(?i:when|once) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (returns|is back|comes back)", ol) and "mate_out" not in ks and v.get("role") != "out":
+        add("UYARI", "f100_mate", "outlook bir takım arkadaşının yokluğuna bağlanıyor ama deps'te mate_out yok")
+    return out
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
+    out += check_outlook(pn, v)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
