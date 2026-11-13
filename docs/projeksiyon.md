@@ -1,0 +1,88 @@
+# Projeksiyon: gereksinimler (F102)
+
+Serhat 13 Kas 2026. Durum: **taslak, Serhat'ın onayı bekleniyor.** Onaylanan maddeler `docs/kararlar.md`'ye (KR), ekran kuralları
+`docs/tasarim.md`'ye, yorum kuralları `docs/claude_yorum.md`'ye işlenir. Mevcut motor: F32 (`collectors/projections.py` → `proj_week.json`).
+
+## A. Amaç ve kapsam
+- A1. Asıl kullanım: **sıradaki eşleşmeyi** kategori kategori görmek. Takımları genel ortalamayla karşılaştırmak (Compare teams) yetmez;
+  o haftanın maç sayısı × oyuncunun o haftaki beklenen üretimi gerekir.
+- A2. Projeksiyon ve oyuncu görüşü (kademe, Outlook) **el ele** ilerler: görüş projeksiyonun varsayımlarını belirler, projeksiyonun
+  sonucu bir sonraki görüşün girdisidir.
+- A3. Sitede projeksiyonla ilgili her şey **Settings › Experimental features** açıkken görünür; kapalıyken hiçbir yerde görünmez.
+- A4. Dış kaynak projeksiyonu (BBM, Yahoo, ESPN) kullanılmaz.
+
+## B. Oyuncu projeksiyonu: hesap
+- B1. Formül her oyuncuda aynı iskelettir: **beklenen dakika × dakika başı oran × beklenen maç**; ama **her oyuncunun ayarı ayrıdır**
+  ve o ayarı Claude o oyuncunun yorumunu yazarken verir (B4–B6).
+- B2. Dakika başı oranlar **ağırlıklı son dönem performansından** gelir (bu sezon, son 14 / 7 gün, geçen sezon; ağırlığı Claude seçer).
+- B3. Her kategori kendi ölçüsünde **uzun dönem ortalamasına çekilir**:
+  - FT% ve FG%: belirleyici olan **kariyer** ortalamasıdır. 5 yıldır %90 atan biri 3–5 maç %78 attıysa projeksiyon %90'a yakın kalır.
+  - Kullanım (usage): takım içi dinamik değişmediyse ve oyuncu takım değiştirmediyse **oynamaz**.
+  - Sayı ayrıca tahmin edilmez; dakika, kullanım ve yüzdelerden türer.
+  - Üçlük, top çalma, blok: orta güçte çekilir.
+- B4. **İstisnaları Claude yazar**, nedeni ile: "bilek sakatlığı var, FT'yi kariyere çekme", "takas oldu / rol değişti, kullanımı yeni
+  dönemden al", "yeni şut profili kalıcı". İstisna yoksa B3 geçerlidir.
+- B5. **Dakika planını Claude belirler, maç maç yazılabilir:** o hafta hangi maçta kaç dakika beklediğimiz.
+  - Sakat takım arkadaşının yerine oynuyorsa: o yokken X dakika, dönünce Y dakika; dönüş tarihi veriden.
+  - Sakatlıktan yeni dönüyorsa: kademeli artış (ör. 18 → 22 → 26).
+  - Plan Outlook'taki olgulara (`deps`) bağlanır: olgu bozulunca plan da kendiliğinden diğer dakikaya geçer / yeniden yazdırılır.
+- B6. O dakikada nasıl istatistik yapacağı, oyuncu hakkında tuttuğumuz bilgiden gelir (dakika başı oranlar, "X yokken" üretimi,
+  oyuncu dosyası); Claude sayı uydurmaz, veride olmayan eşik / dakika yazmaz.
+- B7. **Beklenen maç sayısı (projected GP)** takvimden hesaplanır ve şunlar düşülür: sakat olduğu günler (dönüş tarihine kadar),
+  B2B'nin ikinci maçında dinlenme (geçmişine ya da Claude'un kararına göre), **sık maç kaçıran oyuncuda** kaçırma oranı. Sonuç
+  kesirli olabilir (4 maç → 3,4).
+- B8. Day-to-day oyuncu: [KARAR GEREK] tam sayılır mı, olasılıkla mı (ör. %70)?
+- B9. Yüzdeler her yerde isabet / deneme toplamından hesaplanır (oyuncuda, takım toplamında, haftada).
+
+## C. Hafta ve sezon sonu
+- C1. **Haftalık projeksiyon** (belirlenen fantezi haftası, Pzt–Paz) ve **sezon sonu (ROS) projeksiyonu** ayrı tutulur ama **aynı
+  fonksiyonun** iki tarih aralığıdır; iki ayrı sistem yazılmaz.
+- C2. İçinde bulunulan hafta: gerçekleşen + kalan maçların projeksiyonu = hafta sonu tahmini.
+- C3. Gelecek hafta: Yahoo'daki kilit öncesi dizilişe göre (ilk 10); kilide kadar diziliş değiştikçe güncellenir.
+- C4. ROS projeksiyonundan bir **projeksiyon sırası** çıkar (maç başı ve toplam).
+
+## D. Claude yorumu ve kademe
+- D1. Bugün kademe (Top 150 vb.) ve "2 hafta Top 100" gibi dönemler formülle değil, yorum yazılırken muhakemeyle veriliyor; kod yalnız
+  girdi sağlıyor (sezon sırası, şansa göre düzeltilmiş sıra, geçmiş). Bu değişir:
+- D2. Claude yorum yazarken oyuncunun **haftalık ve ROS projeksiyonunu ve projeksiyon sırasını görür**.
+- D3. Kademe projeksiyon sırasına dayanır; **bir kademeden fazla** ayrılıyorsa yorumda nedeni yazılır (denetim uyarır). Tarihli dönemin
+  kademesi (ör. "Top 100 until …") o dönemin projeksiyonundan gelir. Son karar yine Claude'dadır.
+- D4. Görüş her yazıldığında projeksiyon ayarı da (ağırlık, dakika planı, istisnalar, B2B) birlikte yazılır; ek yorum çalışması açılmaz.
+- D5. Kartta projeksiyonun **nedeni** tek cümleyle görünür (ör. "Same starting role; last season sets his free throws").
+
+## E. Ekranlar (hepsi Experimental features açıkken)
+- E1. **Matchups › gelecek hafta:** 0 / tire yerine iki takımın kategori kategori beklenen toplamı, "Projected" etiketi, beklenen skor
+  (ör. 5–4). Hafta başlayınca gerçek skora döner.
+- E2. **Matchups › bu hafta:** gerçek skorun yanında hafta sonu tahmini (C2).
+- E3. **Haftalık toplamlar sayfası (weekly totals):** her oyuncunun o haftaki **toplam projeksiyonu** satır satır (maç sayısı,
+  dakika, 9 kategori), altta takım toplamı; böylece takım rakamının hangi oyuncudan geldiği görülür. Yedek ve IL'dekiler ayrı,
+  toplama katılmaz.
+- E4. **Oyuncu kartı:** GP'nin altında beklenen maç sayısı; takvimdeki sayı farklıysa üstü çizili takvim sayısı + altında "3.4 proj".
+  Düşen maçın nedeni (B2B / out) görülebilir.
+- E5. Compare teams'e [KARAR GEREK] "Next matchup (projected)" seçeneği eklensin mi, yoksa E1 yeter mi?
+- E6. Her ekran 360 px telefonda sığar (ekran testi kuralı).
+
+## F. Mimari, sürümleme, ölçüm
+- F1. Kod karmakarışık olmaz: tek saf fonksiyon (`girdi verisi + Claude'un ayarı + takvim + sürüm ayarları → projeksiyon`); site hesap
+  yapmaz, sonucu gösterir.
+- F2. Formülün ayarları (çekme güçleri, varsayılan ağırlıklar, B2B / kaçırma kuralları) **numaralı sürüm dosyasında** durur
+  (`v1`, `v2`, …). Her üretilen projeksiyon sürüm numarasını taşır.
+- F3. **Eskiye dönmek tek satır** (etkin sürüm); eski sürümlerin dosyası silinmez.
+- F4. Günlük tahminler saklanır; bir ölçüm betiği tahmini gerçekleşenle karşılaştırır: kategori başına hata, beklenen maç sayısı
+  hatası, haftalık eşleşmelerde doğru bilinen kategori sayısı. Sürümler aynı geçmiş üzerinde yan yana ölçülür.
+- F5. Yeni sürüm ölçümde eskisini geçmeden etkin olmaz.
+- F6. **Yavaş gidilir:** her adımda bir parametre grubu eklenir ve ölçülür; ölçümü geçemeyen parametre eklenmez.
+
+## G. Sıra (öneri)
+1. Mevcut projeksiyonu ekranlara bağla: E1, E3, E4 (+ A3).
+2. Ölçüm betiği + sürüm dosyası (F2–F5), elimizdeki haftalarla ilk ölçüm.
+3. Yüzdeleri ve oranları uzun döneme çekme (B3, B4).
+4. Maç maç dakika planı, Outlook olgularına bağlı (B5); sık maç kaçıranlar (B7).
+5. ROS projeksiyonu, projeksiyon sırası, kademe denetimi (C4, D2, D3).
+
+## H. Açık sorular
+- H1. (B8) Day-to-day: tam mı, olasılıkla mı?
+- H2. (E5) Compare teams'e projeksiyon seçeneği?
+- H3. Rakibin dizilişi kilide kadar değişebilir: tahmin Yahoo'da o an dizili olana göre mi (öneri), yoksa "en iyi 10" varsayımıyla mı?
+- H4. Kendi takımında "şu oyuncuyu oynatsam ne olur" denemesi (diziliş değiştirip tahmini görmek) bu işe girsin mi, sonra mı?
+- H5. Projeksiyon diğer 13 takım sahibine de görünsün mü (Experimental herkeste açılabilir), yalnız sende mi?
