@@ -1,0 +1,29 @@
+{
+ "_": "F102 projeksiyon sürümleri (docs/projeksiyon.md F2-F5). 'active' = sitede ve yorumlarda kullanılan sürüm; eskiye dönmek = bu satırı değiştirmek. Sürüm silinmez. Yeni sürüm: buraya ekle, tools/proj_eval.py --backtest ile ölç, geçerse 'active' yap ve aşağıdaki 'log'a yaz.",
+ "active": "v2",
+ "log": [
+  "v1 (4 Kas 2026, F32): pencere karışımı (sezon / 14 gün / 7 gün / geçen sezon), tek dakika, B2B dinlenmesi; uzun döneme çekme yok.",
+  "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası."
+ ],
+ "versions": {
+  "v1": {
+   "shrink": false,
+   "prev_window": true,
+   "gp_rate": false,
+   "dtd": {"default": 1.0, "probable": 1.0, "questionable": 1.0, "doubtful": 1.0, "out": 0.0}
+  },
+  "v2": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [1.0, 0.5],
+   "k_att": {"ft": 250, "p3": 300, "p2": 250},
+   "k_min": {"reb": 400, "ast": 400, "stl": 700, "blk": 700, "tov": 400, "fga2": 300, "tpa": 300, "fta": 400},
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [0.95, 40],
+   "gp_rate_clip": [0.55, 0.99],
+   "short_absence": 10,
+   "dtd": {"default": 0.75, "probable": 0.9, "questionable": 0.55, "doubtful": 0.15, "out": 0.0}
+  }
+ }
+}

@@ -565,28 +565,56 @@ Dosyanın `log`'unda olmayan önemli bir haber varsa (sakatlık, rol, koç açı
 yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes would come back to 34; they did: 35 over three games."),
 görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
 
-## Projeksiyon ağırlıkları (F32, v8 eki, 4 Kas) — `player_state.json` → `players.<ad>.proj`
-Haftalık projeksiyon motoru (`collectors/projections.py`, her hat çalışmasında → `proj_week.json`; hafta Pzt–Paz, `cur` = bugünden
-Pazar'a, `next` = gelecek hafta) pencerelerin dakika başı oranlarını ağırlıklı ortalar × beklenen dakika = maç başı; × maç sayısı
-(takvim − sakat günleri − B2B dinlenmesi) = toplam. Senin işin hesap değil, **hangi geçmişin geleceği temsil ettiğine karar vermek**:
+## Projeksiyon ağırlıkları (F32, v8 eki, 4 Kas; **F102, 13 Kas: v2 motoru**) — `player_state.json` → `players.<ad>.proj`
+Projeksiyon motoru (`collectors/projections.py`, her hat çalışmasında → `proj_week.json`; sürüm ayarları `config/projeksiyon.json`,
+gereksinimler `docs/projeksiyon.md`) her oyuncu için **beklenen dakika × dakika başı oran × beklenen maç** hesaplar: bu haftanın kalanı
+(`cur`), gelecek hafta (`next`) ve sezon sonu (`ros`: maç başı değer ve **projeksiyon sırası**). Hesabı kod yapar; **senin işin o oyuncunun
+ayarını vermek**: hangi geçmiş geleceği temsil ediyor, kaç dakika oynayacak, hangi maçları oynayacak. Görüşle projeksiyon el ele gider:
+ayarı sen yazarsın, sonucunu bir sonraki yazışında `ctx.projection`'da görürsün.
 ```json
-"proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.0}, "min": 32, "b2b": "plays", "why": "Haliburton out: rotation minutes, weight the last 7 days", "at": "ISO"}
+"proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.25}, "min": 32, "b2b": "plays",
+         "ramp": [18, 22, 26], "mate": {"p": "Jalen Duren", "min_out": 31, "min_back": 19},
+         "dtd": {"call": "questionable", "games": 1, "why": "heel, X-rays negative, further imaging due"},
+         "gp_rate": 0.8, "prior_off": ["ft"], "gap": "…", "why": "…", "at": "ISO"}
 ```
+Zorunlu olanlar `w`, `why`, `at`; diğerleri yalnız gerektiğinde.
 - **Ne zaman yazılır:** görüş kaydını yazdığın her seferde (review, görüşü değiştiren maç notu, status / news) — en azından lig
-  kadrolarındaki oyuncular ve pilot set için. Görüşle tutarlı olmalı: Rental → dönem içindeki rol (l7 / l14 ağır, `min` o roldeki
-  dakika); Stash → `min` dönüşten sonraki ilk haftanın kısıtlı dakikası; Buy low / şans → season + prev ağır.
-- **`w` (sayılar ≥ 0; motor normalize eder):**
-  - rol değişti (sakat takım arkadaşı, ilk 5'e girdi / çıktı, takas): l7 / l14 ağır (ör. l7 .5, l14 .3, season .2);
-  - sıcak / soğuk seri, rol aynı (dakika ve kullanım değişmedi, sadece isabet): season + prev ağır (ör. season .5, prev .3, l14 .2);
-  - sezon başı / az maç (< 8): prev'e pay (.25–.4); çaylakta prev 0;
-  - sakatlıktan dönüş: dönüş öncesi sezonu ve prev'i kullan, `min`'i kısıtlamaya göre düşür.
-- **`min`:** beklenen dakika. `ctx.facts.opportunity`'deki "X yokken" dakikalarını ve X'in dönüş tarihini kullan; X bu hafta
-  dönüyorsa haftanın ortalamasını yaz (ör. 3 maç 30 dk + 1 maç 20 dk ≈ 27). Yazmazsan pencerelerin ağırlıklı dakikası.
-- **`b2b`:** `"rests"` = B2B'nin ikinci maçında dinlenmesi bekleniyor (yaş, yük yönetimi, haber: motor o maçı düşer); `"plays"` =
-  oynar. Emin değilsen yazma: motor geçmiş B2B'lere bakar (yarıdan çoğunda ikinci maçı kaçırdıysa dinlenir).
-- **`why`:** tek kısa İngilizce cümle, ağırlığın nedeni (Take Tracker → Players ve oyuncu kartının Projection bölümünde görünür).
-- **`at`:** yazdığın zaman (ISO). Yazılmayan oyuncu varsayılan ağırlıkla hesaplanır (season .5 / l14 .3 / l7 .2; az maçta prev .25)
-  ve sitede "default weights" yazar.
+  kadrolarındaki oyuncular ve pilot set için. Görüşle ve Outlook'la tutarlı olmalı.
+- **`w` (sayılar ≥ 0; motor normalize eder):** sezon / son 14 gün / son 7 gün pencerelerinin ağırlığı + `prev`.
+  - rol değişti (sakat takım arkadaşı, ilk 5'e girdi / çıktı, takas): l7 / l14 ağır, **`prev`: 0** (ör. l7 .5, l14 .3, season .2);
+  - sıcak / soğuk seri, rol aynı: season ağır, `prev` .25–.5;
+  - sakatlıktan dönüş: dönüş öncesi sezonu kullan, dakikayı `ramp` ile ver.
+  **`prev` artık pencere değil, "geçmişe çekme" düğmesidir (v2):** sayma oranları (ribaund, asist, top çalma, blok, top kaybı) ve şut hacmi
+  (kullanım) geçmiş iki sezonun dakika başı oranına çekilir; `prev` .25 = olağan güç, .5 = iki kat, **0 = çekme yok** (rol gerçekten
+  değiştiyse). Takım içi dinamik değişmediyse ve oyuncu takım değiştirmediyse kullanım oynamaz: `prev`'i 0 yazma.
+- **Yüzdeler (v2) kendiliğinden kariyere çekilir** (2'lik, 3'lük, serbest atış ayrı; FG% şut dağılımından çıkar, sayı da bunlardan):
+  5 yıldır %90 atan biri 40 atışta %78 ise projeksiyon ~%88'dir. **Çekmeyi sen kapatırsın, nedeniyle:** `prior_off`:
+  `["ft"]` (el / bilek sakatlığı serbest atışı gerçekten bozuyor), `["p3"]` / `["p2"]` (şut profili kalıcı değişti), `["vol"]` (hacim yeni rolden),
+  `["all"]`. Rol de belirleyicidir: 3'lük atmaya başlayan uzunun FG'sinin düşmesi normaldir — bunu motor şut dağılımından (2'lik / 3'lük
+  deneme oranı, `ctx.shooting` ve `zones`) kendisi hesaplar; sen yalnız dağılımın kalıcı olup olmadığına `w` ile karar verirsin.
+- **`min`:** olağan dakika (dönem bitince / tam sağlıkta). Yazmazsan pencerelerin ağırlıklı dakikası.
+- **`ramp`:** sakatlıktan dönen ya da dakikası kademeli artacak oyuncunun **oynayacağı ilk maçlarının dakikaları**, sırayla (en çok 6);
+  bitince `min` geçerli. Veriden / haberden: kısıtlama yoksa yazma.
+- **`mate`:** dakikası bir takım arkadaşının yokluğuna bağlıysa: o yokken (`min_out`) ve dönünce (`min_back`); `ctx.facts.opportunity`'deki
+  "X yokken" dakikaları. Dönüş tarihini motor sakatlık verisinden alır, sen yazmazsın. Aynı oyuncu `deps`'te `mate_out` olarak da durur
+  (Outlook ile projeksiyon aynı olguya bağlanır; olgu bozulunca ikisi birlikte yeniden yazdırılır).
+- **`dtd` (day-to-day kararı; Serhat 13 Kas: "probable mı doubtful mu, Claude belirlemeli"):** oyuncu day-to-day / questionable ise
+  sıradaki `games` maç için çağrını yaz: `probable` (≈ %90 oynar), `questionable` (≈ %55), `doubtful` (≈ %15), `out` (0). Neye bak:
+  sakatlığın türü ve nedeni, bu oyuncu ve bu takım bu durumda genelde ne yapıyor (`ctx.history` yoklukları), antrenmana çıktı mı, maçın
+  B2B'nin hangi gecesi olduğu. **B2B'leri hep kaçıran biri questionable ise o B2B gecesini kaçıracak say** (`b2b: "rests"` + `dtd`).
+  Yazmazsan motor ESPN'de day-to-day olanın ilk maçını %75 sayar.
+- **`b2b`:** `"rests"` = B2B'nin ikinci maçında dinlenmesi bekleniyor (motor o maçı düşer); `"plays"` = oynar. Emin değilsen yazma:
+  motor geçmiş B2B'lere bakar.
+- **`gp_rate`:** sık maç kaçıran oyuncunun oynayacağı maçların payı (0.3–1). Yazmazsan motor son iki sezonun ve bu sezonun ≤ 10 maçlık
+  yokluklarından hesaplar (`ctx.projection.gp_rate`); yalnız verinin göstermediği bir şey biliyorsan yaz (yeni yük yönetimi planı).
+- **`gap` (D3):** `ctx.projection.ros.rank` oyuncunun sezon sonu projeksiyon sırasıdır ve **kademenin çapasıdır**. `ros` kademesi bu
+  sıranın kademesinden **bir kademeden fazla** ayrılıyorsa nedenini `gap`'e tek cümleyle yaz (ör. "projection still carries the
+  minutes he had before the trade") ya da ayarı (`w`, `min`, `prior_off`) düzelt. Tarihli dönemin kademesi (`tier`) o dönemin
+  dakikasıyla (ör. `mate.min_out`) tutarlı olmalı. Son karar sende; ama projeksiyonla çelişen kademe açıklamasız kalmaz.
+- **`why`:** tek kısa İngilizce cümle, ayarın nedeni (oyuncu kartının Projection bölümünde görünür).
+- **`at`:** yazdığın zaman (ISO). Yazılmayan oyuncu varsayılan ayarla hesaplanır ve sitede "default weights" yazar.
+check_takes: `proj_w`, `proj_min`, `proj_b2b`, `proj_why`, `proj_dtd`, `proj_ramp`, `proj_mate`, `proj_gp_rate`, `proj_prior_off` HATA;
+`proj_mate_dep`, `proj_tier_gap` UYARI.
 
 ## Dayanak satırı sitede, yorumda tekrar yok (F39, Serhat 3 Kas)
 Sitede her yorumun üstünde dayanağı veriden yazılır (build.py): maç satırı (dakika, sayılar, isabet, fark, faul), sakatlık notu ve ESPN dönüşü,
@@ -735,6 +763,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- F102 (13 Kas, Serhat; sürüm 12 kaldı): projeksiyon v2 — `proj`'a `ramp`, `mate`, `dtd`, `gp_rate`, `prior_off`, `gap`; `prev` artık geçmişe çekme gücü; `ctx.projection` (hafta, sezon sonu, projeksiyon sırası) kademenin çapası.
 - v12-P (13 Kas, Serhat; sürüm 12 kaldı, toplu yeniden yazım yok): F100 durum metni `outlook` + `deps` (olgular hat tarafından sınanır, bozulunca metin gizlenir ve `:due` doğar); olay notu ayrı ve kısa. KR-19.
 - v12.1 (9 Kas akşam; sürüm 12 kaldı, yeniden yazım yok): OD35 (senaryo `p` likely / possible / long shot, kim alıyor `team_ctx.usage`, tetik son 5 maç `ctx.last5`, düzelme beklentisi görüşe; SELL HIGH dönemli görüşte sezon toplamı değeriyle; KR-1 / KR-2 korundu), `change_why` (≤ 40 karakter, history'ye taşınır), K232 (`ctx.start_streak`, `q_start_count`), K233 (aynı gün tek review), K238 (`v11_rookie_range`), K240 (`q_dense`, Q12 art arda iki cümle). events.py: review sırası görüşsüz → eski ölçek → eski kural (K197 / K200); ilk beş de havuzda.
 - v12 (9 Kas haftalık iyileştirme turu; kapı geçti W46: mantık denetçisi 4.27 / kontrol 3.83, mantık uyarısı 0.13 / 0.40 yorum başı): [mantık] A: kural 10, ROS Top 100 / Top 150 / 150+ oyuncuda dönen takım arkadaşı adıyla + tarihiyle zorunlu (`v10_returning_mate` HATA); [mantık] B: maç notunda tek seferlik sebepten (blowout, "usual N") önce son 4 maçın dakika trendi (`q_oneoff_trend`, K236).

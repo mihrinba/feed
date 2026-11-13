@@ -9,8 +9,45 @@ def test_b2b_second_night_missed():
     assert pj.facts_b2b(rows, team) == (2, 2)   # 21→22 and 23→24; 22 and 24 he did not play, so no pair starts there
 
 
-def test_rates_per_minute():
-    r = {k: 0 for k in pj.K}
-    r.update(min=30, pts=30, fga=10, fgm=5)
-    rt, m = pj.rates([r, dict(r)])
-    assert m == 30 and rt["pts"] == 1 and rt["fgm"] / rt["fga"] == .5
+G = lambda d, **k: {"date": d, "team": "AAA", "played": True, "min": 30, "reb": 6, "ast": 3, "stl": 1, "blk": 0, "tov": 2, "fgm": 6, "fga": 12, "tpm": 2, "tpa": 5,
+                    "ftm": 4, "fta": 5, **k}
+V2 = pj.params("v2")[1]
+
+
+def test_bir_macin_satiri_sut_dagilimindan():
+    rate = {"reb": .2, "ast": .1, "stl": .03, "blk": 0, "tov": .06, "fga2": .2, "tpa": .2, "fta": .1}
+    L = pj.line(rate, {"p2": .5, "p3": .4, "ft": .8}, 30)
+    assert round(L["fga"], 6) == 12 and round(L["fgm"], 6) == 5.4 and round(L["pts"], 6) == round(2 * 3 + 3 * 2.4 + 2.4, 6)
+    big = pj.line({**rate, "fga2": .4, "tpa": 0}, {"p2": .5, "p3": .4, "ft": .8}, 30)       # üçlük atmayan: FG daha yüksek
+    assert big["fgm"] / big["fga"] > L["fgm"] / L["fga"]
+
+
+def test_serbest_atis_kariyere_cekilir():
+    """5 yıldır %90 atan, bu sezon 40 atışta %78: projeksiyon %90'a yakın kalır (Serhat 13 Kas)."""
+    rows = [G(f"2026-11-{d:02d}", ftm=3.9, fta=5) for d in range(1, 9)]                       # 40 atışta 31,2 → %78
+    import collections
+    pri = {"t": collections.Counter({"min": 2400, "gp": 75, "ftm": 360, "fta": 400, "fgm2": 300, "fga2": 600, "tpm": 150, "tpa": 400,
+                                     "reb": 480, "ast": 240, "stl": 80, "blk": 0, "tov": 160, "fga": 1000, "fgm": 450}), "gp": 75, "miss": 2}
+    w = {"season": .5, "l14": .3, "l7": .2, "prev": 0.0}
+    rate, pct, mins, adj = pj.player_rates(rows, w, pri, V2, {}, "default")
+    assert .87 < pct["ft"] < .90 and adj["ft"][0] == .78
+    _, pct2, _, _ = pj.player_rates(rows, w, pri, V2, {"prior_off": ["ft"]}, "claude")           # bilek sakatlığı: çekme kapalı
+    assert abs(pct2["ft"] - .78) < 1e-6
+    _, pct1, _, adj1 = pj.player_rates(rows, w, pri, pj.params("v1")[1], {}, "default")          # v1: çekme yok
+    assert abs(pct1["ft"] - .78) < 1e-6 and not adj1
+
+
+def test_rol_degistiyse_hacim_cekilmez():
+    import collections
+    rows = [G(f"2026-11-{d:02d}", fga=20, fgm=10, tpa=5, tpm=2) for d in range(1, 9)]          # yeni rol: çok şut
+    pri = {"t": collections.Counter({"min": 2400, "gp": 80, "fga2": 400, "fgm2": 200, "tpa": 200, "tpm": 70, "fta": 200, "ftm": 160, "reb": 480, "ast": 240,
+                                     "stl": 80, "blk": 0, "tov": 160}), "gp": 80, "miss": 0}
+    keep = pj.player_rates(rows, {"season": .5, "l14": .5, "l7": 0, "prev": 0}, pri, V2, {}, "claude")[0]          # Claude: geçen sezon 0 → rol değişti
+    pull = pj.player_rates(rows, {"season": .5, "l14": .25, "l7": 0, "prev": .25}, pri, V2, {}, "claude")[0]       # aynı rol → geçmişe çekilir
+    assert abs(keep["fga2"] - 15 / 30) < 1e-9 and pull["fga2"] < keep["fga2"]
+
+
+def test_kisa_yokluklar_takim_gunlerinden():
+    td = {"AAA": {f"2026-11-{d:02d}" for d in range(1, 21)}}
+    rows = [G(f"2026-11-{d:02d}") for d in (1, 2, 4, 5, 6, 19, 20)]                             # 3 Kas'ı kaçırdı (kısa); 7–18 uzun sakatlık
+    assert pj.short_absences(rows, 10, td) == (7, 1)

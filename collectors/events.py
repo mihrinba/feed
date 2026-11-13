@@ -255,6 +255,25 @@ def window_due(n, v, by, today):
     return None
 
 
+_PJW = None
+
+
+def proj_ctx(name):
+    """F102 (docs/projeksiyon.md D2): what the projection engine says for this player, for the writer of his view. Read from proj_week.json
+    (collectors/projections.py runs just before this in the pipeline). `ros.rank` = projected per-game rank the rest of the season; the tier
+    should sit within one tier of it, or `proj.gap` says why."""
+    global _PJW
+    if _PJW is None:
+        _PJW = load(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}
+    x = (_PJW.get("players") or {}).get(name)
+    if not x:
+        return {}
+    wk = lambda k: {"week": x[k]["week"], "games": x[k]["g"], "scheduled": x[k]["g_sched"], "per_game": x[k]["pg"], "dropped": x[k]["drop"]} if x.get(k) else None
+    return {"projection": {"version": _PJW.get("pv"), "this_week_rest": wk("cur"), "next_week": wk("next"), "minutes": x.get("min"), "gp_rate": x.get("gp_rate"),
+                           "pulled_to_career": x.get("adj"), **({"dtd": x["dtd"]} if x.get("dtd") else {}),
+                           "ros": {k: x["ros"].get(k) for k in ("rank", "rank_tot", "g", "min", "pg")}}}
+
+
 OUTLOOK_DAYS = 14
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
 
@@ -540,6 +559,7 @@ def main():
                 "rank": {"season": (RK.get(name) or {}).get("rank"), "last14": (RK14.get(name) or {}).get("rank"),
                          "v": (RK.get(name) or {}).get("v"), "of": len(RK),
                          **({"adjusted": (RKA.get(name) or {}).get("rank"), "luck": RKA[name]["moves"]} if (RKA.get(name) or {}).get("moves") else {})},
+                **proj_ctx(name),      # F102: this week's / next week's projection and the rest-of-season projection rank (the tier's anchor)
                 "shooting": shooting(**tt), "usage36": use, "last_season": last_season(name), "career": career_shoot(name),
                 "minutes": [[r["date"][5:], int(r["min"]), r["opp"], "S" if r["starter"] else "B", margin(r), int(r.get("pf") or 0)] for r in rs[-6:]],
                 "starts": sum(1 for r in rs if r["starter"]), "injury": I.get(name, {}).get("status", ""),

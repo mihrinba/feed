@@ -44,6 +44,11 @@ Taranabilir, gereksiz tekrar ve sayı yığını yok; uydurma istatistik yok, em
 - **Algoritma ile fark:** brief.md'nin önerisi senin kararından farklıysa tek satır "Algoritma: … / Benim kararım: … çünkü …".
 - Sonda "Kontrol: N itiraz, M'si kararı değiştirdi" ve "Hata listesi" (sadece dosyadan doğruladığın algoritma / yorum / veri hataları).
 
+## 7b. Salı günleri: haftalık projeksiyon değerlendirmesi (F102)
+Bugün Salı ise (ya da geçen haftanın `reports/proj_eval/W<n>.md` raporu var ve henüz hiçbir sabah raporunda anlatılmadıysa: `reports/proj_eval/W<n>.json`'da `"told"` yok)
+`docs/gorevler/projeksiyon_degerlendirme.md`'yi uygula ve sonucu raporun sonuna "Projeksiyon · Hafta n" bölümü olarak ekle; sonra o JSON'a `"told": "<tarih>"` yaz
+(bu dosya 8. adımdaki commit'e girer). Öneri yazman gerekirse `reports/oneriler.json` ve `docs/backlog.md` (yeni numara en büyüğün bir fazlası) da o commit'e girer.
+
 ## 8. Dosya yazma
 Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme.
 
