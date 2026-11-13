@@ -567,7 +567,16 @@ def upcoming_weeks(weeks):
                     for t in (g["home"], g["away"]):
                         games[t] = games.get(t, 0) + 1
         lineups = {}
+        # Serhat 13 Kas ("gelecek haftaki kadromda hâlâ Markkanen ilk 10'da"): the first upcoming week shows the lineup as it is set on
+        # Yahoo right now (collectors/yahoo_pages.py → sources/yahoo_next.json, read before the lock; it can still change), not this
+        # week's slots carried over. A team whose saved lineup no longer matches the roster falls back to the old way.
+        nx = (load_json(os.path.join(LEAGUE, "sources", "yahoo_next.json"), {}) or {}) if not out else {}
+        nxl = (nx.get("lineups") or {}) if nx.get("week") == k else {}
         for t, pl in ros.items():
+            y = nxl.get(t) or []
+            if y and {sl["player"] for sl in y} == set(pl) | set(il.get(t, [])) and sum(1 for sl in y if sl.get("starter")) == 10:
+                lineups[t] = [dict(sl) for sl in y]
+                continue
             kept = lambda sl: sl["player"] in pl or sl["player"] in il.get(t, [])
             have = {sl["player"] for sl in lu.get(t, []) if kept(sl)}
             bench = [n for n in pl if n not in have]
@@ -589,7 +598,8 @@ def upcoming_weeks(weeks):
                 slots.append({"pos": sl["pos"], "player": b, "nba": nba_of.get(b, ""), "starter": True, "auto": True})
             slots += [{"pos": "BN", "player": n, "nba": nba_of.get(n, ""), "starter": False} for n in bench]
             lineups[t] = slots
-        out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups})
+        out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups,
+                    **({"lineups_at": nx.get("at", "")} if nxl else {})})
     return out
 
 def league_norms(weeks, top_n=None):
