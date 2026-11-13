@@ -269,7 +269,7 @@ def outlook_check(n, v, by, I, ros, today):
     Without an "out" dep: a new Out report (dated after the text) breaks it."""
     if not v or not v.get("outlook"):
         return None
-    at = (v.get("at") or "")[:10]
+    at = (v.get("outlook_at") or v.get("at") or "")[:10]     # outlook_at: the text was written apart from the view (13 Kas, first batch)
     if not at:
         return None
     md = lambda d: f"{dt.date.fromisoformat(d[:10]):%b} {int(d[8:10])}"
