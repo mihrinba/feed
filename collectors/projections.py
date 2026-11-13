@@ -232,8 +232,11 @@ def project(today=None, version=None, asof=False):
 
     def back_of(n):
         st = PST.get(n) or {}
-        b = st.get("return") or ((INJ.get(n) or {}).get("return") if (INJ.get(n) or {}).get("status") == "Out" else None)
-        return dt.date.fromisoformat(b[:10]) if b else None
+        out_now = (INJ.get(n) or {}).get("status") == "Out"
+        b = st.get("return") or ((INJ.get(n) or {}).get("return") if out_now else None)
+        if b:
+            return dt.date.fromisoformat(b[:10])
+        return today + dt.timedelta(days=7) if out_now else None      # Out, dönüş tarihi yok: önümüzdeki 7 gün oynamaz sayılır (her çalışmada yeniden bakılır)
 
     out = {}
     for n, rows in by.items():
