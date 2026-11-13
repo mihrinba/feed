@@ -193,7 +193,7 @@ AXIS = {
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
     "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
-    "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_verdict_first": "style", "q_games_twice": "style", "q_reasons": "style",
+    "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -329,7 +329,7 @@ def check_quality(player, x, cx, view, ev=None):
             add("UYARI", "q_rotation_link", f"rotasyon sorusu \"{(rq.get('q') or '')[:60]}\": yorum {', '.join(pl)} adını anmıyor (K274)")
     # OD19 / K192: maç notu (ve yorum) "Nothing changes" / "Still" ile açılmaz: hüküm + tek neden
     if Q_OPENER.search(t):
-        add("UYARI", "q_opener", f"kalıp açılış \"{Q_OPENER.search(t).group(0).strip()}\": önce hüküm (\"A Top 60 player: …\"), sonra tek neden")
+        add("UYARI", "q_opener", f"kalıp açılış \"{Q_OPENER.search(t).group(0).strip()}\": en önemli şeyle başla (ne oldu, ne değişti), kalıpla değil (KR-18)")
     mins = [m for m in (cx.get("minutes") or []) if isinstance(m, list) and len(m) > 3]
     # K183: seri iddiaları ctx.minutes'a karşı ([tarih, dk, rakip, S/B, fark, faul], son 6 maç)
     for snt in sentences(t):
@@ -554,9 +554,10 @@ def check_style(player, x):
         add("UYARI", "q_compare", f"\"{m.group(0).strip()[:50]}\": kıyas neyle? \"against 25 last season\", \"up from 22 before the trade\" (OD31)")
     ss = sentences(t)
     TIER_TXT = r"\bTop (?:10|20|35|60|100|150)\b|150\+|outside the Top 150"
-    if x.get("kind") in ("review", "game") and len(ss) > 1 and \
-            not re.search(TIER_TXT, ss[0], re.I) and any(re.search(TIER_TXT, s, re.I) for s in ss[1:]):
-        add("UYARI", "q_verdict_first", f"ilk cümlede hüküm (kademe) yok: \"{ss[0][:60]}\"; önce hüküm, sonra 2–3 neden (OD34)")
+    # KR-18 (Serhat 13 Kas: "her mesaja 'A Top 60 player' gibi başlamamıza gerek yok; o oyuncu için en önemli şeyle başlayalım"): kademe
+    # ilk cümlede olmak zorunda değil (kartın başlığı zaten söylüyor); kalıp açılış uyarıdır. Eski q_verdict_first (OD34) kalktı.
+    if ss and re.match(r"\s*(?:An? (?:Top (?:10|20|35|60|100|150)|150\+) player\b|Outside the Top 150\b|(?:Still |Now )?(?:a |an )?Top (?:10|20|35|60|100|150)\b[^.]{0,12}[.:])", ss[0], re.I):
+        add("UYARI", "q_template_open", f"kalıp açılış \"{ss[0][:40]}\": o oyuncu için en önemli şeyle başla (ne oldu / ne değişti); kademe yalnız değiştiyse ya da cümlenin akışında gerekiyorsa (KR-18)")
     g = [m.group(0) for m in GAMES_CT.finditer(t)]
     if len(g) >= 2 and re.search(r"\b(missed|sat out|sat)\b", " ".join(g), re.I):
         add("UYARI", "q_games_twice", f"maç sayısı iki kez ({' / '.join(g[:3])}): oynadığı ve kaçırdığı maçı ayrı ayrı sayma, birini yaz (OD34)")
