@@ -1,0 +1,41 @@
+# Yahoo'nun herkese açık lig sayfalarından kadro / hareket / hafta lineup'ları (K285, Serhat 13 Kas 2026).
+# Girişsiz, kimlik bilgisi yok; günde 3 çalışma × ~1 dk. Engellenirse (403 / CAPTCHA) durur, aşmaya çalışmaz.
+# Yahoo API dosyalarından (feed.yml, auth.yml, collectors/yahoo_feed.py) bağımsızdır. Push hattı çalıştırmaz:
+# değişiklik bir sonraki zamanlanmış hat çalışmasında siteye girer (saatler hat.yml'den biraz önce).
+name: Yahoo sayfaları (kadro + hareketler)
+on:
+  schedule:              # UTC
+    - cron: "45 4 * * *"    # sabah hattından önce (gece yapılan FA alımları)
+    - cron: "25 9 * * *"    # waiver işlendikten sonra (04:17 ABD Doğu), öğlen hattından (10:30) önce
+    - cron: "50 15 * * *"   # akşam hattından (16:20) önce
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: yahoo-pages
+jobs:
+  kadro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Sayfaları oku, dosyaları güncelle
+        id: oku
+        run: |
+          set +e
+          python collectors/yahoo_pages.py | tee out.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        run: |
+          git config user.name "mihrinba-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/league
+          if git diff --cached --quiet; then echo "değişiklik yok"; else
+            n=$(git diff --cached --name-only | grep -v yahoo_pages.json | wc -l)
+            if [ "$n" = 0 ]; then msg="kadro: kontrol ($(grep -o 'YAHOO[^:]*' out.txt | head -1 | tr 'A-Z' 'a-z'))"; else msg="kadro: $(sed -n 's/^YAHOO: //p' out.txt | cut -c1-180)"; fi
+            git commit -qm "$msg"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: Okunamadıysa kırmızı
+        if: steps.oku.outputs.code != '0'
+        run: tail -3 out.txt; exit 1
