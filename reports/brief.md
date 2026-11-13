@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-12_
   - Gerekçe: Kel'el Ware yerine alırsak kazandırdığı: top çalma, sayı, üçlük; kaybettirdiği: blok, ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.
   - Tobias Harris: henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · H5 3 maç | Kel'el Ware: H5 3 maç
 - Bırakma sırası (görüşe göre, en zayıftan): Kel'el Ware (ROS Top 100–150+ · görüş 2026-11-10); Brayden Burries (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes hold near 30) · görüş 2026-11-09); John Collins (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if usage returns to 16) · görüş 2026-11-10)
-- Bırakılmaz (CORE / STASH): Lauri Markkanen, Austin Reaves, Tyler Herro, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Lauri Markkanen, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-13 · H5 3 maç · son 2 maç: 19dk 12.0p 4.0r 1.5s 4.0 3PM FG %44 — Brayden Burries'den iyi değil (görüşe göre)
@@ -42,7 +42,7 @@ _Son maç günü: 2026-11-12_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Sion James (CHA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~25.11'e kadar · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~26); dakikası arttı: son 3 maç 32dk (önceki maçlar 25) — o maçta Brandon Miller, Dennis Schroder, Kon Knueppel oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~26); dakikası arttı: son 3 maç 32dk (önceki maçlar 25) — o maçta Kon Knueppel, Dennis Schroder, Brandon Miller oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 29dk 8.3p 5.0r 1.0s 2.0 3PM FG %41 · gelecek hafta 2 maç
 - **Kevin Huerter (DET)** — ROS 150+ · görüş 2026-11-10
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 20); hücumda daha fazla top alıyor
@@ -78,8 +78,8 @@ _Son maç günü: 2026-11-12_
 
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde STL, TO · geride PTS, REB, AST, BLK, 3PM, FG%, FT% · oynanan maç 14–16 · kalan maç 18–17
-- H5 önerilen ilk 10: Austin Reaves 3, Tyler Herro 3, Kel'el Ware 3, Karl-Anthony Towns† 4, Jaxson Hayes 4, Robert Williams III 4, Brayden Burries 3, Grayson Allen† 2, John Collins 4, Norman Powell† 4 · yedek: Lauri Markkanen 4, Santi Aldama 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Grayson Allen† 2, Robert Williams III 4, Karl-Anthony Towns† 4, Norman Powell† 4, John Collins 4, Brayden Burries 3, Austin Reaves 3, Jaxson Hayes 4, Kel'el Ware 3, Tyler Herro 3 · yedek: Santi Aldama 3, Lauri Markkanen 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
