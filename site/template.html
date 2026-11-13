@@ -7130,7 +7130,9 @@ function gamesView(me){
     const t = (D.tags || {})[n], lb = t && t.label && (t.rv || 0) >= 11 ? String(t.label).split(' · ').map(x => x.trim().toUpperCase()) : [];
     if (dn && (lb.length || tx)) return true; if (!tx) return false;
     return lb.some(x => TKW.has(x)) || tkGood(l); };
-  const tkOn = tk => TKF === 'all' ? !!(tk.ch || tk.tx) : TKF === 'rel' && !!(tk.ch || tk.tx) && tk.rel;
+  // 13 Kas (Serhat: "bunlar ne böyle boş boş maçın altında duruyor" — C. Love "Back", D. Wade "Bench → starter" with no words): the Analysis list
+  // is for notes; a turning-point chip with no note under it is not an entry
+  const tkOn = tk => !!tk.tx && (TKF === 'all' || (TKF === 'rel' && tk.rel));
   const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;

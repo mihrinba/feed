@@ -485,6 +485,8 @@ PROBE = r"""
     if (view === 'pl_xp' && !xp) add('R129', 'pl_xp: Experimental açılamadı');
     if (view === 'pl_xp' && xp && !document.querySelector('#out .pfp2 [data-ptag]')) add('R129', 'Experimental açıkken Tier / Our view grupları yok');
     if (view === 'set' && !document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı yok'); }
+  // R147 (Serhat 13 Kas: Games'te maçın altında yalnız "Back" / "Bench → starter" çipli, yazısız satırlar): Analysis listesindeki her girdinin yazısı var
+  document.querySelectorAll('.gl-tb .gl-ti, tr.gl-nt').forEach(e => { if (!e.querySelector('.gl-tx') || !e.querySelector('.gl-tx').textContent.trim()) add('R147', `yazısız analiz girdisi: ${(e.querySelector('[data-pc]') || e).textContent.trim().slice(0, 20)}`); });
   // R146 (F99, Serhat 12 Kas; ikinci tur: telefonda dönem satırı karttan taşmış, "vs" skora binmişti ve bu kural yakalamamıştı — kutu sığıyordu,
   // içi kayıyordu): Compare teams — dönem seçici (4 seçenek), Total / Per game / Per 30 GP, 9 satır; hiçbir kutunun içi kaymaz (scrollWidth),
   // hiçbir parça kartın dışına çıkmaz, başlık parçaları birbirine binmez
