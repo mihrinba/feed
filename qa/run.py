@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -478,6 +478,26 @@ PROBE = r"""
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1});
     while (tw.nextNode()) { const n = tw.currentNode, e = n.parentElement; if (/claude/i.test(n.textContent) && vis(e)) hit(e, 'yazıda'); }
     document.querySelectorAll('[title], [aria-label], [alt], [placeholder]').forEach(e => { for (const a of ['title', 'aria-label', 'alt', 'placeholder']) if (/claude/i.test(e.getAttribute(a) || '')) hit(e, a); }); }
+  // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
+  // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
+  // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
+  // seçili ve 9 değer dolu. Projeksiyon parçaları kartın / tablonun dışına taşmaz.
+  { const xp = document.documentElement.classList.contains('xp'), pj = [...document.querySelectorAll('.pjv, tr.pjr, .n1pj, [data-p="proj"]')].filter(vis);
+    if (!xp && pj.length) add('R150', `Experimental kapalıyken ${pj.length} projeksiyon parçası görünüyor (${(pj[0].className || pj[0].tagName).toString().slice(0, 30)})`);
+    if (xp) { pj.forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -0.5 || r.right > innerWidth + 0.5)) add('R150', `projeksiyon parçası ekranın dışında: ${e.textContent.trim().slice(0, 24)}`); });
+      if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
+        if (vs.length < 18) add('R150', `gelecek hafta: ${vs.length} projeksiyon değeri (18 olmalı)`); if (vs.filter(v => v === '0' || v === '–').length > 2) add('R150', 'gelecek hafta: projeksiyon değerleri boş / 0');
+        const sc = o && o.querySelector('.ms, .mid .sc'); if (sc && /^0\s*–\s*0$/.test(sc.textContent.trim())) add('R150', 'gelecek hafta: skor hâlâ 0–0 (projeksiyon skoru yok)'); }
+      if (view === 'mu_pt_pj') { const t = [...document.querySelectorAll('#mus .ptb.pjt, #out .wt.pjt, #out .ptb.pjt')].find(vis);
+        if (!t) add('R150', 'oyuncu tablosu Projected hâlinde değil');
+        else { const num = td => parseFloat(td.textContent) || 0, rows = [...t.querySelectorAll('tbody tr.pjr:not(.tot):not(.tt)')], tot = t.querySelector('tr.tot.pjr, tr.tt.pjr'), ci = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'PTS');
+          if (rows.length < 8) add('R150', `Projected: ${rows.length} oyuncu satırı`);
+          if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
+          if (rows.some(r => !/\d\.\d\/\d+ GP/.test(r.textContent))) add('R150', 'Projected: beklenen / takvim maç ("3.4/4 GP") eksik satır var');
+          const b = t.getBoundingClientRect(), box = (t.closest('#mus .box') || document.documentElement).getBoundingClientRect(); if (b.right > Math.min(innerWidth, box.right) + 1) add('R150', 'Projected tablosu taşıyor'); } }
+      if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || ![...sh.querySelectorAll('.n1pj')].some(vis)) add('R150', 'kartta Projection bölümü yok'); if (sh && ![...sh.querySelectorAll('.n1k .pjv')].some(vis)) add('R150', 'kartta beklenen maç ("3.4/4") yok'); }
+      if (view === 'tcmp_pj') { const c = document.querySelector('#cmp.on'), sel = c && c.querySelector('[data-tcper]'); if (!c) add('R150', 'Compare teams açılmadı'); else { if (!sel || sel.value !== 'proj') add('R150', 'Compare teams: Next week (projected) seçili değil');
+          const vs = [...c.querySelectorAll('.tcr .cpv.pjv')].map(e => e.textContent.trim()); if (vs.length !== 18 || vs.some(v => v === '–')) add('R150', `Compare teams projeksiyonu: ${vs.length} değer / boş var`); } } } }
   // R149 (F100, KR-19, S121): durum metni (Outlook). pl_ol: oyuncu kartında "Analysis & news"ün üstünde görünür, kartın içinde ve taşmadan; metni var;
   // metinde takvim tarihi / maç sayısı yok (tarih çiplerde, alanlardan); çipler bloğun içinde. pl_ols (bir olgu bozuldu): "updating" hâli, eski metin görünmez.
   { const sh = document.querySelector('#sheet.on .box'), ol = sh ? [...sh.querySelectorAll('.olk')].filter(vis) : [];
@@ -642,6 +662,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
+    if view.endswith("_pj"): p.evaluate("() => { localStorage.setItem('xp', '1'); localStorage.setItem('tcp', 'proj'); }")   # F102: projections live under Experimental features
     if view == "pl_xp": p.evaluate("() => localStorage.setItem('xp', '1')")   # F97: Experimental features on — the Tier / Our view filters and the label chips (R121 still tested)
     if view in ("pl_fav", "pl_card", "pl_cv", "pl_co"):   # F101: favorites — the login API stands in as localStorage 'favmock' (two of my players + one more)
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), R = D.rosters || {}, t = Object.keys(R); localStorage.setItem('favmock', [...(R['Underwood'] || []).slice(0, 2), ...(R[t[1]] || []).slice(0, 1)].map(x => x.name).join('|')); }")
@@ -655,6 +676,8 @@ def open_view(p, url, view, phone):
     narrow = p.viewport_size["width"] < 700   # F93: phones open a team's players in a bottom sheet (tap the team at the top)
     musZ = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('#out .mi.open [data-mus]')][1]; if (b) b.click(); }")
     if view == "mu_team": musZ() if narrow else tap('#out .mi.open [data-v="Z"]')
+    if view in ("mu_next_pj", "mu_pt_pj"): tap('.wchips .wch.on + .wch, [data-step="1"]'); p.wait_for_timeout(300)   # F102: next week, my matchup — projected totals
+    if view == "mu_pt_pj": (p.evaluate("() => { const b = document.querySelector('#out .mi.open [data-mus]'); if (b) b.click(); }") if narrow else None); p.wait_for_timeout(300)   # my players' projected week (phones: the team's sheet)
     if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": (musZ() if narrow else tap('#out .mi.open [data-v="Z"]')); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
@@ -693,6 +716,8 @@ def open_view(p, url, view, phone):
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
         tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
+    if view == "tcmp_pj": p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
+    if view == "pl_card_pj": p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => ((D.proj.players || {})[x] || {}).next && D.proj.players[x].next.g_sched > D.proj.players[x].next.g + .05 && D.proj.players[x].next.g > 0); window.__card(n || D.rosters.Underwood[0].name); }"); p.wait_for_timeout(500)
     if view == "tcmp":   # F99 Compare teams: the Category rank card's button (me vs this week's opponent)
         p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "tpage":   # the team with the longest waiver list, list opened (Show all): the window must not grow (R23, R27)
