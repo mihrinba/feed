@@ -17,15 +17,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "qa", "out")
 
 DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
-    "android": (412, 915, True),
+    "android": (360, 780, True),   # K282 (Serhat 12 Kas): Serhat'ın telefonu 360 px; 412'de sığan Compare teams onda taşmıştı
     "iphone": (390, 844, True),
     "ipadP": (820, 1180, False),
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -351,7 +351,9 @@ PROBE = r"""
     { const v1 = pw.querySelector('.v1f'); if (v1) {   // R117 (KR-13, Serhat 10 Kas): v1 card — no chart, the notes newest first, every note headline + "date | source" + text
       if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
-        if (!n.querySelector('.v1hd b') || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik'); });
+        const q = n.classList.contains('v1q');   // K287 / S119: a game note with the view unchanged has no headline — one quiet line that says so
+        if ((!q && !n.querySelector('.v1hd b')) || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik');
+        if (q && (n.querySelector('.v1hd') || !/view unchanged/.test(n.querySelector('.v1m').textContent))) add('R117', 'sessiz notta başlık var ya da "view unchanged" yok'); });
       // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
       if (ns.length > 3) add('R144', `${ns.length} açık not (en çok 3)`);
       { const nc = v1.querySelectorAll('.v1c').length; if (nc > 3) add('R144', `${nc} analiz notu (Older dahil en çok 3)`); }
@@ -476,6 +478,32 @@ PROBE = r"""
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1});
     while (tw.nextNode()) { const n = tw.currentNode, e = n.parentElement; if (/claude/i.test(n.textContent) && vis(e)) hit(e, 'yazıda'); }
     document.querySelectorAll('[title], [aria-label], [alt], [placeholder]').forEach(e => { for (const a of ['title', 'aria-label', 'alt', 'placeholder']) if (/claude/i.test(e.getAttribute(a) || '')) hit(e, a); }); }
+  // R149 (F100, KR-19, S121): durum metni (Outlook). pl_ol: oyuncu kartında "Analysis & news"ün üstünde görünür, kartın içinde ve taşmadan; metni var;
+  // metinde takvim tarihi / maç sayısı yok (tarih çiplerde, alanlardan); çipler bloğun içinde. pl_ols (bir olgu bozuldu): "updating" hâli, eski metin görünmez.
+  { const sh = document.querySelector('#sheet.on .box'), ol = sh ? [...sh.querySelectorAll('.olk')].filter(vis) : [];
+    if (['pl_ol', 'pl_ols'].includes(view)) { if (ol.length !== 1) add('R149', `kartta ${ol.length} Outlook bloğu (1 olmalı)`);
+      else { const o = ol[0], r = o.getBoundingClientRect(), b = sh.getBoundingClientRect(), tx = (o.querySelector('p') || {textContent: ''}).textContent.trim(), pcl = [...sh.querySelectorAll('.pcl')].find(e => /Analysis/.test(e.textContent) && vis(e));
+        if (r.left < b.left - 0.5 || r.right > b.right + 0.5 || o.scrollWidth > o.clientWidth + 1) add('R149', 'Outlook kartın dışına taşıyor');
+        if (pcl && pcl.getBoundingClientRect().top < r.bottom - 1) add('R149', 'Outlook "Analysis & news" başlığının altında / üstüne biniyor');
+        [...o.querySelectorAll('.olh b, .olh span, .old i')].forEach(e => { const x = e.getBoundingClientRect(); if (x.left < r.left - 0.5 || x.right > r.right + 0.5) add('R149', `Outlook içinde taşan parça: ${e.textContent.trim().slice(0, 30)}`); });
+        if (view === 'pl_ol') { if (tx.length < 40) add('R149', 'Outlook metni yok'); if (o.classList.contains('stale')) add('R149', 'pl_ol: bayat hâli görünüyor'); if (!o.querySelector('.old i')) add('R149', 'Outlook olgu çipleri yok'); }
+        if (view === 'pl_ols') { if (!o.classList.contains('stale')) add('R149', 'olgu bozuldu ama Outlook "updating" değil'); if (/Starts at center/.test(o.textContent)) add('R149', 'bayat durum metni hâlâ görünüyor'); if (!/Duren returned/.test(o.textContent)) add('R149', 'neyin değiştiği yazmıyor'); } } }
+    [...document.querySelectorAll('.olk:not(.stale) p')].filter(vis).forEach(e => { if (/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b|\b\d+ (more )?games?\b/.test(e.textContent)) add('R149', 'Outlook metninde takvim tarihi / maç sayısı'); }); }
+  // R148 (F101, Serhat 13 Kas): favoriler. Giriş listesi yokken (favmock yok) yıldız ve Favorites süzgeci hiçbir yerde görünmez. Varken: oyuncu kartında
+  // yıldız görünür, ad ve kapat düğmesiyle çakışmaz, kartın içinde kalır; pl_fav'da Favorites seçili, satır sayısı favori sayısına eşit, hepsi favori.
+  { const fm = localStorage.getItem('favmock'), stars = [...document.querySelectorAll('.pfav')].filter(vis);
+    if (fm == null) { if (stars.length) add('R148', `giriş listesi yokken ${stars.length} yıldız görünüyor`); if ([...document.querySelectorAll('[data-pfav]')].filter(vis).length) add('R148', 'giriş listesi yokken Favorites süzgeci görünüyor'); }
+    else { const F = fm.split('|').filter(Boolean);
+      if (['pl_card', 'pl_cv', 'pl_co'].includes(view)) { const sh = document.querySelector('#sheet.on .box'), st2 = stars.find(e => sh && sh.contains(e));
+        if (!st2) add('R148', 'kartta favori yıldızı yok');
+        else { const r = st2.getBoundingClientRect(), b = sh.getBoundingClientRect(), hit = (q) => { const e = [...sh.querySelectorAll(q)].filter(vis).find(e => { const x = e.getBoundingClientRect(); return x.left < r.right - 1 && x.right > r.left + 1 && x.top < r.bottom - 1 && x.bottom > r.top + 1; }); return e; };
+          if (r.left < b.left - 0.5 || r.right > b.right + 0.5) add('R148', `yıldız kartın dışında (${Math.round(r.left)}–${Math.round(r.right)})`);
+          if (r.width < 28 || r.height < 28) add('R148', `yıldız küçük (${Math.round(r.width)}×${Math.round(r.height)})`);
+          const nmE = st2.closest('.n1nl') ? st2.closest('.n1nl').querySelector('.n1nm') : null; if (nmE) { const x = nmE.getBoundingClientRect(); if (x.right > r.left + 1 && x.left < r.right - 1 && x.top < r.bottom - 1 && x.bottom > r.top + 1) add('R148', 'yıldız oyuncu adının üstünde'); if (nmE.scrollWidth > nmE.clientWidth + 1) add('R148', 'yıldız yüzünden ad kesiliyor'); }
+          const c = hit('#close, .pmx'); if (c) add('R148', 'yıldız kapat düğmesiyle çakışıyor'); } }
+      if (view === 'pl_fav') { const pill = [...document.querySelectorAll('[data-pfav]')].find(vis); if (!pill || pill.getAttribute('aria-pressed') !== 'true') add('R148', 'Favorites süzgeci seçili değil');
+        const rows = [...document.querySelectorAll('#out .plt tbody tr[data-pc]')], bad2 = rows.filter(r => !F.includes(r.dataset.pc)); if (bad2.length) add('R148', `favori olmayan satır: ${bad2[0].dataset.pc}`);
+        if (!rows.length) add('R148', 'Favorites seçiliyken liste boş'); } } }
   // R129 (F97, Serhat 10 Kas): Experimental features kapalıyken (varsayılan) görüş etiketi çipi (CORE / WATCH …) hiçbir yerde görünmez, Players filtresinde
   // Tier / Our view grupları yok; açıkken (pl_xp) gruplar var. Ayarlarda anahtar var (set).
   { const xp = document.documentElement.classList.contains('xp');
@@ -574,6 +602,15 @@ LIVEFLASH = r"""
 """
 
 
+OLMOCK = r"""
+window.__dmock = D => { let m = null; try { m = localStorage.getItem('olmock'); } catch (e) {} if (!m) return;
+  const n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => (D.tags || {})[x] && (D.tags[x].rv || 0) >= 11 && D.tags[x].role !== 'out'); if (!n) return;
+  const T = D.tags[n]; T.outlook = 'Starts at center only because Jalen Duren is out: 31 minutes as a starter against 19 off the bench with Duren, and the rebounds and blocks come from those minutes. When Duren returns he goes back to the bench and outside the Top 150.';
+  T.deps = [{k: 'mate_out', p: 'Jalen Duren'}, {k: 'starter', v: true}, {k: 'min', lo: 28, hi: 34}]; D.olAt = '2026-11-13T06:24:00Z'; D.injRet = {...(D.injRet || {}), 'Jalen Duren': '2026-11-28'};
+  if (m === 's') T.ol_stale = {why: 'Jalen Duren returned on Nov 14', since: '2026-11-14T06:35:00Z'}; window.__oln = n; };
+"""
+
+
 def build(src_root, dest):
     """src_root'taki site/build.py'yi sahte canlı veriyle çalıştırır, çıktıyı dest'e kopyalar."""
     env = dict(os.environ, DEMO_LIVE="1")
@@ -606,6 +643,10 @@ def open_view(p, url, view, phone):
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
     if view == "pl_xp": p.evaluate("() => localStorage.setItem('xp', '1')")   # F97: Experimental features on — the Tier / Our view filters and the label chips (R121 still tested)
+    if view in ("pl_fav", "pl_card", "pl_cv", "pl_co"):   # F101: favorites — the login API stands in as localStorage 'favmock' (two of my players + one more)
+        p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), R = D.rosters || {}, t = Object.keys(R); localStorage.setItem('favmock', [...(R['Underwood'] || []).slice(0, 2), ...(R[t[1]] || []).slice(0, 1)].map(x => x.name).join('|')); }")
+    if view == "pl_fav": p.evaluate("() => localStorage.setItem('pfav', '1')")
+    if view in ("pl_ol", "pl_ols"): p.evaluate("v => localStorage.setItem('olmock', v === 'pl_ols' ? 's' : '1')", view)   # F100: a sample outlook / the same one with a broken fact
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")   # K257: NBA › Standings (it failed to draw and no screen opened it)
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
@@ -633,11 +674,13 @@ def open_view(p, url, view, phone):
         if o: p.wait_for_timeout(300); pfb()
     if view == "set":   # F88: Settings (theme, colors, analysis, Experimental features, how to read, data status), opened from the gear
         p.evaluate("() => { const b = [...document.querySelectorAll('#hic [data-ic=\"set\"], #dbg')].find(x => x.offsetParent); if (b) b.click(); }")
+    if view == "pl_fav": pfb(); p.wait_for_timeout(300)   # F101: Players with Show › Favorites, the Filters panel open
     if view in ("pl_flt", "pl_xp"):   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
         for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-ptag="WATCH"]', '[data-pavg="tot"]'):   # F65 / OD29 / K231: v11 WATCH (sorted by target by itself), Total mode (panel open on every device)
             p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
+    if view in ("pl_ol", "pl_ols"): p.evaluate("() => window.__oln && window.__card(window.__oln)"); p.wait_for_timeout(500)
     if view == "pl_card":   # a free agent with ESPN rostered % (the longest box row: This week, Next week, Rostered, Compare) — Serhat 2 Nov: "Rostered · ESPN" overflowed, QA only opened a rostered player
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), own = new Set(Object.values(D.rosters || {}).flat().map(x => x.name)), ro = D.rost || {}; const rs = [...document.querySelectorAll('#out tr[data-pc]')]; (rs.find(r => !own.has(r.dataset.pc) && ro[r.dataset.pc]) || rs.find(r => !own.has(r.dataset.pc)) || rs[0]).click(); }")
     if view in ("pl_cv", "pl_co"):   # F84: a dated period + scenario (Reed-like) / out with a return date (Holmgren-like); the flow in view, a week opened, a square tapped
@@ -679,6 +722,7 @@ def shoot(url, tag, devices, views, themes):
                 ctx = br.new_context(viewport={"width": W, "height": H}, is_mobile=phone, has_touch=phone, color_scheme=theme, reduced_motion="reduce")   # no animation: screenshots stay stable (R0)
                 ctx.route(lambda u: "espn" in u, lambda r: r.abort())   # any ESPN host (scores, headshots): offline and fast
                 ctx.route("**/a.espncdn.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=HEADSHOT))   # ESPN photos can't load here: a stand-in of the same size, so layouts with photos are tested too (Serhat: the Compare picker's photos were huge)
+                ctx.add_init_script(OLMOCK)   # F100: pl_ol / pl_ols put a sample outlook on one of my players (no real outlook texts in the data yet)
                 p = ctx.new_page(); errs = []
                 p.on("pageerror", lambda e: errs.append(str(e)))
                 p.set_default_timeout(6000)

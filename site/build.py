@@ -161,6 +161,25 @@ def game_logs(weeks):
 
 
 _INACT = None
+_OLS = None
+
+
+def _ol_stale(n, v):
+    """F100: durum metninin bir olgusu bozulduysa (events.py → outlook_stale.json) ve metin o zamandan beri yeniden yazılmadıysa
+    site metni gizler: {"ol_stale": {"why", "since"}}. Görüş sonradan yazıldıysa (at > since) bayat sayılmaz."""
+    global _OLS
+    if _OLS is None:
+        _OLS = (load_json(os.path.join(NBA_SEASON, "outlook_stale.json"), {}) or {}).get("players") or {}
+    x = _OLS.get(n)
+    return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}} if x and v.get("outlook") and (v.get("at") or "") <= (x.get("since") or "9") else {}
+
+
+def _cut(t, n):
+    """K286: metni kelime ortasında kesme; n'den uzunsa son tam kelimede kes ve "…" koy."""
+    t = (t or "").strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+
+
 def _inactive(team, day, have):
     """K271 (Serhat 10–12 Kas: Sabonis, Diabate, Duren missing under "Did not play"): ESPN's box score lists only the dressed players, so
     an injured regular has no row. A player counts as inactive for a finished game when the team was his at that time (nearest box row;
@@ -823,7 +842,7 @@ def _basis(eid, name, rows_by, inj, news):
                    f"{int(g['fgm'])}/{int(g['fga'])} FG, {int(g['ftm'])}/{int(g['fta'])} FT{' · ' + str(int(g['pf'])) + ' fouls' if (g.get('pf') or 0) >= 5 else ''}{res}"}
     elif kind in ("injury", "status"):   # K17: status = an injury report update between games (events.py, 4 Kas)
         i = inj.get(name)
-        out = {"t": "injury", "x": (f"{i.get('status', 'Out')}: {i.get('short', '')[:150]}" + (f" · ESPN return ~{md(i['return'])}" if i.get("return") else "")) if i else f"{md(date)} · listed out"}
+        out = {"t": "injury", "x": (f"{i.get('status', 'Out')}: {_cut(i.get('short', ''), 150)}" + (f" · ESPN return ~{md(i['return'])}" if i.get("return") else "")) if i else f"{md(date)} · listed out"}
     elif kind == "news":
         h = next((x for x in (news.get(name) or []) if x.get("t")), None)
         out = {"t": "news", "x": h["t"][:200]} if h else None
@@ -1199,12 +1218,13 @@ def main():
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"
         "tags": (lambda st: {n: {**{k: v[k] for k in ("tag", "tier", "window", "rank_now", "rv", "upside", "role", "ros", "upside_p", "upside_if", "now_why", "changes", "return", "window_end",
-                                                       "ros_range", "now_range", "scenarios", "at", "change_why")
-                                    if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0), n, cr)} for n, v in st.items()
+                                                       "ros_range", "now_range", "scenarios", "at", "change_why", "outlook", "deps")
+                                    if v.get(k) is not None}, **view_extra(v, _gp().get(n, 0), n, cr), **_ol_stale(n, v)} for n, v in st.items()
                              if v.get("tag") or v.get("tier") == "Below 150" or (v.get("rv") or 0) >= 9})(   # v9 (4 Nov): Now / ROS / upside; v11 (8 Nov, P8): ranges, scenarios, label, previous view
             (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}),   # F34 (Serhat 3 Nov): Claude's status tags, the same for everyone (G12 exception)
         "rhist": (lambda H: {n: xs[:-1] + [[xs[-1][0], cr["season"][n][0]]] if n in cr["season"] else xs for n, xs in H.items()})(   # OD22: today's point = the card's "#N"
             rank_history(set(((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {})))),   # P8: season-to-date rank at weekly points
+        "olAt": (load_json(os.path.join(NBA_SEASON, "outlook_stale.json"), {}) or {}).get("updated", ""),   # F100: when the outlook facts were last checked
         "advice": advice(),   # F22: Claude's takes (data/nba/<season>/advice.json, written by the scheduled Claude task)
         "nbaTeam": nba_team_of(weeks),
         "schedule": week_schedule(weeks),
