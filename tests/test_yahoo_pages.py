@@ -26,3 +26,7 @@ def test_hareket_satiri():
            '<td><a class="Tst-team-name" href="x">Underwood</a><span class="F-timestamp">Nov 11, 4:17 am</span></td></tr></table>') % (p, p)
     m = y.parse_tx(row, N, T)
     assert [(x["type"], x.get("faab")) for x in m] == [("add", 3), ("drop", None)] and m[0]["date"] == "2026-11-11" and m[0]["time"] == "10:17"
+
+
+def test_ad_yazimi_farki_ayni_hareket():
+    assert y.norm("Dennis Schroder") == y.norm("Dennis Schröder")

@@ -6,6 +6,7 @@
 | `dev.yml` "Test sitesi (dev)" | `dev` dalına push + her hattın sonunda | Dev dalının site kodu + main'in verisi → `ssolak/mihrinba-dev` (aşağıda) |
 | `tests.yml` | Elle ya da PR (her commit öncesi yerelde koşar) | `pytest` |
 | `qa.yml` | Elle | Ekran testi (`qa/run.py`; normalde yerelde) |
+| `yahoo_pages.yml` "Yahoo sayfaları" | 04:45, 09:25, 15:50 UTC (hat saatlerinden önce); elle. `timeout-minutes: 6`, ~1,5 dk | `collectors/yahoo_pages.py`: Yahoo'nun herkese açık lig sayfalarını girişsiz okur (Transactions, FAB teklifleri, Starting Rosters) → `transactions.json`, `rosters.json`, Salı'dan sonra `weeks/W<N>.json`; sonuç `sources/yahoo_pages.json`. Hattı çalıştırmaz; engel / bayat sayfa → yazmaz, kırmızı |
 | `feed.yml` | Kapalı (Yahoo onayı bekleniyor); `data/yahoo_test.txt` push'u debug çalıştırır | Yahoo API'den lig verisi |
 | `auth.yml` | Elle, tek seferlik | Yahoo OAuth: kod → şifreli token (`auth/token.enc`, anahtar `FEED_KEY`) |
 

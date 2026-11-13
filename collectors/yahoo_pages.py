@@ -266,12 +266,12 @@ def main():
         raise Stop("ad eşleşmedi (ESPN kadrosunda / ligde yok): " + ", ".join(sorted(set(N.miss))[:12]))
 
     T = load(os.path.join(LEAGUE, "transactions.json"))
-    have = {(m_["date"], m_["team"], m_["type"], m_["player"]) for m_ in T["moves"]}
+    have = {(m_["date"], m_["team"], m_["type"], norm(m_["player"])) for m_ in T["moves"]}     # ad yazımı farkı (Schroder / Schröder) aynı hareket
     lo = max(m_["date"] for m_ in T["moves"]) if T["moves"] else "0000"
     stamp = now.strftime("%Y-%m-%d %H:%M")
     new = []
     for x in sorted(tx, key=lambda x: (x["date"], x["time"])):
-        k = (x["date"], x["team"], x["type"], x["player"])
+        k = (x["date"], x["team"], x["type"], norm(x["player"]))
         if k in have or any(abs((dt.date.fromisoformat(x["date"]) - dt.date.fromisoformat(d)).days) <= 1 and (t, ty, p) == k[1:] for d, t, ty, p in have):
             continue        # aynı hareket (elle girilmiş kayıt bir gün kaymış olabilir)
         if x["date"] < (dt.date.fromisoformat(lo) - dt.timedelta(days=21)).isoformat():
