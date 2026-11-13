@@ -8,9 +8,15 @@ on:
     - cron: "45 4 * * *"    # sabah hattından önce (gece yapılan FA alımları)
     - cron: "25 9 * * *"    # waiver işlendikten sonra (04:17 ABD Doğu), öğlen hattından (10:30) önce
     - cron: "50 15 * * *"   # akşam hattından (16:20) önce
+    # haftalık kilit (Serhat 13 Kas): Pazartesi'nin ilk maçı başlar başlamaz haftanın ilk 10'u. Çoğu hafta 19:00 ABD Doğu = Salı 00:00 UTC;
+    # erken maçlı Pazartesiler (tatil günleri) için Pazartesi akşamüstü denemeleri. Kilit geçmediyse betik hafta dosyasına dokunmaz.
+    - cron: "20 18,20,22 * * 1"
+    - cron: "10 0 * * 2"
+    - cron: "40 0 * * 2"
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: write         # yeni haftanın lineup'ı yazılınca hattı bir kez başlatır
 concurrency: yahoo-pages
 jobs:
   kadro:
@@ -36,6 +42,10 @@ jobs:
             git commit -qm "$msg"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+      - name: Yeni hafta yazıldıysa hattı başlat (site maçlar sürerken doğru ilk 10'u göstersin)
+        if: steps.oku.outputs.hat == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run hat.yml --ref main -R ${{ github.repository }}
       - name: Okunamadıysa kırmızı
         if: steps.oku.outputs.code != '0'
         run: tail -3 out.txt; exit 1

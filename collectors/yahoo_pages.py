@@ -13,7 +13,8 @@ Okunan sayfalar (günde bir-iki kez, aralarında bekleme; engel / CAPTCHA görü
   startingrosters (tarihsiz)       → yalnız bayatlık kontrolü (seçili gün bugün olmalı)
   startingrosters?date=<gelecek Pazartesi> → rosters.json (güncel kadro + IL: Yahoo haftalık kilitte, hafta içi alınan oyuncuyu
                                              ancak gelecek haftanın sayfasında gösterir)
-  startingrosters?date=<bu haftanın Pazartesi'si> → sources/manual/weeks/W<N>.json (kilitli ilk 10; dosya yoksa ve kilit geçtiyse)
+  startingrosters?date=<bu haftanın Pazartesi'si> → sources/manual/weeks/W<N>.json (kilitli ilk 10; kilit = Pazartesi'nin ilk NBA maçı,
+                                             ESPN'den; dosya yoksa yazılır, varsa ve ilk 10 farklıysa güncellenir)
 
 Güvenlik: sayfa bayatsa (tarihsiz Starting Rosters bugünü göstermiyorsa), 14 takım çıkmazsa, bir ad eşleşmezse ya da kadro kontrolü tutmazsa
 kadro / hareket dosyalarına HİÇBİR ŞEY yazmaz, nedeni `sources/yahoo_pages.json`'a yazar ve 3 ile çıkar (iş akışı kırmızı olur).
@@ -234,6 +235,21 @@ def week_of(day, wb, ws):
     return n
 
 
+def lock_time(mon, d=None):
+    """Haftalık kilit: Pazartesi'nin (ABD Doğu günü) ilk NBA maçının başlama saati + 3 dk. ESPN okunamazsa Salı 01:15 Amsterdam."""
+    fb = dt.datetime.combine(mon + dt.timedelta(days=1), dt.time(1, 15), AMS)
+    if d:
+        return fb
+    try:
+        u = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=" + mon.strftime("%Y%m%d")
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=20) as r:
+            ev = json.load(r).get("events", [])
+        ts = [dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")) for e in ev if e.get("date")]
+        return (min(ts) + dt.timedelta(minutes=3)).astimezone(AMS) if ts else fb
+    except Exception:
+        return fb
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dir"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--today")
     a = ap.parse_args()
@@ -314,19 +330,28 @@ def main():
         R["updated"] = today.isoformat(); R["processed"] = f"{stamp} (Yahoo Starting Rosters {next_mon.isoformat()}, GitHub toplayıcı)"
         changed.append("rosters"); notes += ["kadro " + d for d in diff]
 
-    # 3) haftanın kilitli lineup'ları: dosya yoksa ve kilit geçtiyse (Salı 06:00 Amsterdam'dan sonra)
+    # 3) haftanın kilitli lineup'ları (Serhat 13 Kas: "maçlar başlamadan hemen önce / başlar başlamaz çekmemiz lazım"):
+    #    kilit = Pazartesi'nin ilk NBA maçının başlama saati (ESPN). Kilit geçince dosya yoksa yazılır; varsa ve sayfadaki ilk 10
+    #    dosyadakinden farklıysa (Yahoo sonradan gösterdi / düzeltti) yeniden yazılır.
     wk_file = os.path.join(WEEKS, f"W{cur_w}.json")
     mon = wb(cur_w)[0]
     raw_path = None
-    if not os.path.exists(wk_file) and now >= dt.datetime.combine(mon + dt.timedelta(days=1), dt.time(6), AMS):
+    locked = now >= lock_time(mon, a.dir)
+    have_w = load(wk_file) if os.path.exists(wk_file) else None
+    if locked and (have_w is None or (not have_w.get("final") and (a.dir is None or os.path.exists(os.path.join(a.dir, "sr_week.html"))))):
         lk = parse_sr(fetch(f"startingrosters?date={mon.isoformat()}", a.dir, "sr_week"), N)
         if N.miss:
             raise Stop("ad eşleşmedi: " + ", ".join(sorted(set(N.miss))[:12]))
         if len(lk["teams"]) != len(N.teams) or any(sum(1 for s, _, _ in rows if s not in ("BN", "IL")) != 10 for rows in lk["teams"].values()):
             raise Stop(f"Hafta {cur_w} lineup'ları eksik (14 takım × 10 başlayan bekleniyordu); hafta dosyası yazılmadı")
+        same = have_w is not None and all({x["player"] for x in have_w.get("lineups", {}).get(t, []) if x.get("starter")} == {p for sl, p, _ in lk["teams"][t] if sl not in ("BN", "IL")} for t in N.teams)
+    else:
+        same = True
+    if not same:
+        new_week = have_w is None
         sch = load(os.path.join(LEAGUE, "schedule.json"))["weeks"][str(cur_w)]["matchups"]
         prev = load(os.path.join(WEEKS, f"W{cur_w - 1}.json"), {}) or {}
-        ina = [p for p in prev.get("inactive", []) if p in allp]
+        ina = [p for p in (have_w or prev).get("inactive", []) if p in allp]
         L = [f"# Yahoo Starting Rosters (?date={mon.isoformat()}), GitHub toplayıcı, {stamp} (Amsterdam). Hafta {cur_w} kilitli lineup'ları; toplamlar 0: hat ESPN box score'dan hesaplar."]
         for t in N.teams:
             L.append(f"[{t}] 0 0 0 0 0 0 0 0 0 0 | gp 0")
@@ -337,7 +362,9 @@ def main():
         raw_path = os.path.join(RAWDIR, f"W{cur_w}_{now.strftime('%Y-%m-%d_%H%M')}.txt")
         if not a.dry:
             open(raw_path, "w", encoding="utf-8").write("\n".join(L) + "\n")
-        changed.append(f"W{cur_w}"); notes.append(f"Hafta {cur_w} lineup'ları (14 takım)")
+        changed.append(f"W{cur_w}"); notes.append(f"Hafta {cur_w} lineup'ları (14 takım)" + ("" if new_week else ", güncellendi"))
+        if new_week and not a.dry:      # yeni hafta: site maçlar sürerken doğru ilk 10'u göstersin diye iş akışı hattı bir kez başlatır
+            open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a").write("hat=1\n")
 
     print("YAHOO:", "değişiklik yok" if not changed else "; ".join(notes))
     if a.dry or not changed:
