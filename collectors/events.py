@@ -255,6 +255,50 @@ def window_due(n, v, by, today):
     return None
 
 
+OUTLOOK_DAYS = 14
+OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
+
+
+def outlook_check(n, v, by, I, ros, today):
+    """F100 (Serhat 13 Kas: "durum metni outdated kalınca problem çıkmıştı"): the outlook text of a view rests on facts the writer
+    declared in `deps`; every run tests them against fresh data. Returns (reason in English for the site, hide) or None.
+    hide=True: a fact broke → the site hides the text at once and a must review rewrites it. hide=False: only old (rewrite, keep showing).
+    deps: {"k": "mate_out", "p": name} (holds while he has not played since) · {"k": "out"} (the player himself; holds until he plays)
+          · {"k": "starter", "v": bool} (breaks after two straight games the other way) · {"k": "min", "lo": a, "hi": b} (breaks when the
+          last three games average more than 3 minutes outside) · {"k": "team", "v": "DET"} (breaks on a trade).
+    Without an "out" dep: a new Out report (dated after the text) breaks it."""
+    if not v or not v.get("outlook"):
+        return None
+    at = (v.get("at") or "")[:10]
+    if not at:
+        return None
+    md = lambda d: f"{dt.date.fromisoformat(d[:10]):%b} {int(d[8:10])}"
+    rs = [r for r in by.get(n) or [] if r["date"] >= at and r.get("played", True) and (r.get("min") or 0) > 0]
+    deps = [d for d in v.get("deps") or [] if isinstance(d, dict)]
+    for d in deps:
+        k = d.get("k")
+        if k == "mate_out":
+            mr = [r for r in by.get(d.get("p") or "", []) if r["date"] >= at and r.get("played", True) and (r.get("min") or 0) > 0]
+            if mr:
+                return f"{d['p']} returned on {md(mr[0]['date'])}", True
+        elif k == "out" and rs:
+            return f"back on the court on {md(rs[0]['date'])}", True
+        elif k == "starter" and len(rs) >= 2 and all(bool(r.get("starter")) != bool(d.get("v")) for r in rs[-2:]):
+            return ("came off the bench in his last two games" if d.get("v") else "started his last two games"), True
+        elif k == "min" and len(rs) >= 3 and isinstance(d.get("lo"), (int, float)) and isinstance(d.get("hi"), (int, float)):
+            m = sum(r["min"] for r in rs[-3:]) / 3
+            if m < d["lo"] - 3 or m > d["hi"] + 3:
+                return f"{m:.0f} minutes a game over his last three (the outlook assumed {d['lo']:.0f}–{d['hi']:.0f})", True
+        elif k == "team" and d.get("v") and (ros.get(n) or {}).get("team") not in (None, "", d["v"]):
+            return f"now with {(ros.get(n) or {}).get('team')}", True
+    i = I.get(n) or {}
+    if not any(d.get("k") == "out" for d in deps) and i.get("status") == "Out" and (i.get("date") or "") > at:
+        return f"listed out on {md(i['date'])}", True
+    if (today - dt.date.fromisoformat(at)).days > OUTLOOK_DAYS:
+        return f"outlook from {md(at)}", False
+    return None
+
+
 WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
 
 
@@ -854,6 +898,19 @@ def main():
     pool |= RET | BIG | OLD_SCALE
     team_of = lambda n: by[n][-1]["team"] if by.get(n) else (ros.get(n) or {}).get("team", "")
     DUE = {n: why_ for n in pool if (why_ := window_due(n, PST.get(n), by, today))}
+    # F100: outlook texts whose declared facts broke (or that are older than 14 days) → must review; the broken ones are hidden on the site
+    # until rewritten (outlook_stale.json, read by site/build.py). "since" survives runs while the same reason holds.
+    old_st = (load(OUTLOOK_F, {}) or {}).get("players") or {}
+    OST = {}
+    for n, v in PST.items():
+        oc = outlook_check(n, v, by, I, ros, today)
+        if not oc:
+            continue
+        DUE.setdefault(n, "outlook: " + oc[0])
+        pool.add(n)
+        if oc[1]:
+            prev = old_st.get(n) or {}
+            OST[n] = {"why": oc[0], "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
     for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
@@ -890,7 +947,8 @@ def main():
                         "team": by[n][-1]["team"], "why": ["baseline: fresh view for every covered player"], "ctx": ctx(n)})
             continue
         reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
-                                "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else None)
+                                "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else
+                                "no outlook text yet (F100)" if n in owner and not PST[n].get("outlook") else None)
         if not reason or n in in_ev or not (by.get(n) or n in RET or n in OLD_SCALE):
             continue
         # K262 (Serhat 10 Kas, John Collins): a note written in the last 24 hours under the current rules already brings the
@@ -947,6 +1005,7 @@ def main():
         except Exception as ex:   # never stop the pipeline
             print("lab snapshot atlandı:", ex)
 
+    json.dump({"updated": now, "players": OST}, open(OUTLOOK_F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)   # F100
     st["inj"] = {i["name"]: i.get("status", "") for i in inj}
     st["team"] = {n: v.get("team") for n, v in ros.items()}
     st["picked"] = picked
