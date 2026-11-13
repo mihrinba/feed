@@ -4,7 +4,7 @@ name: yahoo-probe
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -20,8 +20,9 @@ jobs:
           get sr_today startingrosters
           get sr_mon 'startingrosters?date=2026-11-16'
           get team1 1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: yahoo-html
-          path: out
-          retention-days: 2
+      - name: HTML'i geçici dala koy (probe-html; ana dallara dokunmaz)
+        run: |
+          gzip -9 out/*.html
+          git init -q tmp && cd tmp && git checkout -q -b probe-html
+          cp ../out/*.gz . && git add . && git -c user.name=probe -c user.email=probe@users.noreply.github.com commit -qm "probe html $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-html
