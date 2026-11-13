@@ -1,0 +1,23 @@
+# Favoriler (F101, Serhat 13 Kas): Cloudflare'de "mihrinba-fav" KV deposu yoksa oluşturur, kimliğini yazar. Yalnız elle, tek seferlik.
+name: Cloudflare KV (favori deposu)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  kv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Depo var mı, yoksa oluştur
+        run: |
+          set +e
+          npx -y wrangler@4.20.0 kv namespace list > list.json 2> err.txt; code=$?
+          if [ $code != 0 ]; then echo "LIST_FAILED"; grep -i "error\|code\|permission\|auth" err.txt list.json | sed 's/[0-9a-f]\{32\}/<id>/g' | head -8; exit 1; fi
+          id=$(python3 -c "import json;print(next((x['id'] for x in json.load(open('list.json')) if x['title']=='mihrinba-fav'),''))")
+          if [ -z "$id" ]; then npx -y wrangler@4.20.0 kv namespace create mihrinba-fav > out.txt 2>&1 || { echo "CREATE_FAILED"; grep -i "error\|code\|permission\|auth" out.txt | head -8; exit 1; }
+            npx -y wrangler@4.20.0 kv namespace list > list.json; id=$(python3 -c "import json;print(next((x['id'] for x in json.load(open('list.json')) if x['title']=='mihrinba-fav'),''))"); fi
+          echo "KV_ID=$id"
