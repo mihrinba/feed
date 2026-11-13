@@ -1,28 +1,40 @@
-"""F32 (Serhat 4 Kas): fantezi haftası (Pzt–Paz) projeksiyonu — yapay zekâsız hesap, ağırlıkları Claude koyar.
+"""F32 / F102: oyuncu projeksiyonu — yapay zekâsız hesap; her oyuncunun ayarını Claude yorum yazarken koyar. Gereksinimler: docs/projeksiyon.md.
 
-Claude her oyuncunun görüş kaydına (player_state.json → players.<isim>.proj) şunu yazar (docs/claude_yorum.md → "Projeksiyon ağırlıkları"):
-  {"w": {"season": .5, "l14": .3, "l7": .2, "prev": 0}, "min": 32, "b2b": "plays" | "rests" | "?", "why": "kısa neden", "at": ISO}
-Yoksa varsayılan ağırlık (sezon / son 14 / son 7 + az maç varsa geçen sezon) ve `src: "default"`.
-BBM projeksiyonu kullanılmaz (Serhat: statik).
+Tek fonksiyon (`project`), sürüm ayarları `config/projeksiyon.json` (etkin sürüm tek satır; `--version v1` ile başka sürüm). Hafta ve sezon sonu
+aynı hesabın iki tarih aralığıdır:
 
-Hesap (oyuncu başına, bu hafta kalan günler + gelecek hafta):
-  oranlar    = her pencerenin dakika başı istatistikleri (FG/FT: isabet + deneme) ağırlıklı ortalaması
-  dakika     = proj.min, yoksa pencerelerin ağırlıklı dakikası
-  maç        = haftanın NBA takvimi − sakat olduğu günler (görüşteki `return`, yoksa ESPN dönüşü) − B2B'de dinlenme (proj.b2b == "rests",
-               ya da Claude yazmadıysa geçmiş B2B'lerin yarısından çoğunda ikinci maçı kaçırmış)
-  maç başı   = oranlar × dakika; toplam = maç başı × maç
-Çıktı: data/nba/<sezon>/proj_week.json = {"updated", "weeks": {"cur": N, "next": N+1}, "players": {isim: {"cur": {...}, "next": {...},
-         "w", "src", "why", "min", "b2b": {"pairs", "rested", "rate", "rule"}}}}
-  hafta = {"week", "g", "g_sched", "drop": [[tarih, "b2b" | "out"]], "pg": {9 kategori + min}, "tot": {sayılar + fgm/fga/ftm/fta}}"""
-import collections, datetime as dt, json, os, sys
+  oran     = dakika başı üretim. Sayma oranları (ribaund, asist, top çalma, blok, top kaybı, şut hacmi: 2'lik / 3'lük / serbest atış denemesi)
+             pencerelerin (sezon / 14 gün / 7 gün) ağırlıklı ortalaması; ağırlık görüşteki `proj.w`. Sonra geçmiş sezonlara ÇEKİLİR (her kategori
+             kendi gücüyle, `k_min` dakika): rol aynıysa kullanım oynamaz. Claude `w.prev`'i 0 yazdıysa (rol değişti) hacim / sayma çekilmez.
+             Yüzdeler (2P, 3P, FT) bu sezonun isabet / denemesi + kariyer (son iki sezon) `k_att` deneme: 5 yıldır %90 atan, 40 atışta %78 ise
+             ~%88. FG% ayrı tahmin edilmez: 2'lik ve 3'lük denemelerin dağılımından çıkar (3'lük atmaya başlayan uzunun FG'si düşer).
+             Sayı = 2 × 2'lik isabet + 3 × 3'lük isabet + serbest atış isabeti. `proj.prior_off` (["ft"], ["p2"], ["p3"], ["vol"], ["all"]) çekmeyi kapatır.
+  dakika   = maç maç: `proj.min` (olağan), `proj.ramp` ([18, 22, 26]: oynayacağı ilk maçlar), `proj.mate` ({"p", "min_out", "min_back"}: o takım
+             arkadaşı yokken / dönünce; dönüş tarihi sakatlık verisinden).
+  maç      = takvim − sakat günler (görüşteki `return`, yoksa ESPN) − B2B dinlenmesi; kalan her maç bir OLASILIKLA sayılır: day-to-day kararı
+             (`proj.dtd` {"call": probable / questionable / doubtful / out, "games": n}; Claude yazmadıysa ESPN day-to-day → ilk maç `dtd.default`),
+             sık kısa yokluk (`proj.gp_rate`, yoksa son iki sezonun ≤ 10 maçlık yokluklarından). Beklenen maç kesirlidir (4 → 3,4).
+  hafta    = Σ maç (olasılık × dakika × oran).   sezon sonu = olağan dakika × oran × beklenen kalan maç → maç başı değer ve sıra.
+
+Çıktı: data/nba/<sezon>/proj_week.json = {"updated", "today", "pv", "weeks": {"cur", "next"}, "players": {isim: {"cur", "next", "ros", "w", "src",
+  "why", "min", "b2b", "gp_rate", "adj", "shot"}}};  hafta = {"week", "from", "g" (beklenen), "g_sched", "drop", "days": [[tarih, olasılık, dakika]],
+  "pg" (beklenen maç başına), "tot"};  ros = {"min", "g", "pg", "v", "rank", "rank_tot"};  adj = {"ft": [bu sezon, projeksiyon], ...} (çekmenin etkisi).
+Hafta başlamadan önceki son projeksiyon `proj_hist/W<n>.json`'da saklanır (hafta başlayınca dokunulmaz); hafta bitince `tools/proj_eval.py` ölçer."""
+import argparse, collections, datetime as dt, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
-from seasons import BOX, LEAGUE, NBA_SEASON, RAW  # noqa: E402
+from seasons import BOX, LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, prev_season, PREV  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "proj_week.json")
+HIST = os.path.join(NBA_SEASON, "proj_hist")
+CFG = os.path.join(ROOT, "config", "projeksiyon.json")
+CNT = ["reb", "ast", "stl", "blk", "tov"]                 # sayma oranları
+VOL = ["fga2", "tpa", "fta"]                              # şut hacmi (kullanım)
 K = ["pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta"]
+CATS = ["fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"]
 DEF_W = {"season": .5, "l14": .3, "l7": .2, "prev": 0.0}
+DTD_CALLS = ("probable", "questionable", "doubtful", "out")
 
 
 def load(p, d):
@@ -30,6 +42,12 @@ def load(p, d):
         return json.load(open(p, encoding="utf-8"))
     except Exception:
         return d
+
+
+def params(version=None):
+    c = load(CFG, {})
+    v = version or c.get("active") or "v1"
+    return v, c["versions"][v]
 
 
 def ymd(s):
@@ -51,14 +69,38 @@ def calendar():
     return wk, rng
 
 
-def rates(rows):
-    """Per-minute rates of the counting stats + FG / FT attempts (a window of played games)."""
-    m = sum(r["min"] for r in rows)
-    return ({k: sum(r[k] or 0 for r in rows) / m for k in K}, m / len(rows)) if m else (None, None)
+def read_box(p):
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()] if os.path.exists(p) else []
+
+
+def agg(rows):
+    """Oynanan maçların toplamı: dakika, maç, sayma + şut (2'lik / 3'lük / serbest atış ayrı)."""
+    t = collections.Counter()
+    for r in rows:
+        t["min"] += r["min"]; t["gp"] += 1
+        for k in CNT + ["fgm", "fga", "tpm", "ftm", "fta"]:
+            t[k] += r.get(k) or 0
+        t["tpa"] += r.get("tpa") or 0
+    t["fga2"], t["fgm2"] = t["fga"] - t["tpa"], t["fgm"] - t["tpm"]
+    return t
+
+
+def short_absences(rows, lim, tdays):
+    """Sık maç kaçıranlar: oynadığı iki maç arasında takımının oynadığı ama onun oynamadığı maçlar; ≤ lim maçlık yoklukların toplamı
+    (daha uzun sakatlık sayılmaz; kutu skorunda sakat oyuncunun satırı olmayabilir, o yüzden takımın maç günlerinden sayılır). → (oynadığı, kaçırdığı)"""
+    pl = sorted((r for r in rows if r.get("played") and (r.get("min") or 0) > 0), key=lambda r: r["date"])
+    miss = 0
+    for a, b in zip(pl, pl[1:]):
+        if a["team"] != b["team"]:
+            continue
+        gap = sum(1 for d in tdays[a["team"]] if a["date"] < d < b["date"])
+        if 0 < gap <= lim:
+            miss += gap
+    return len(pl), miss
 
 
 def facts_b2b(rows, team_games):
-    """B2B pairs of his team (consecutive days) where he played the first game: how often he missed the second (not injured: DNP rest / coach)."""
+    """Takımının arka arkaya gün maçlarında ilkini oynadıysa ikincisini kaç kez kaçırdı."""
     played = {r["date"] for r in rows}
     days = sorted(team_games)
     pairs = rested = 0
@@ -69,15 +111,111 @@ def facts_b2b(rows, team_games):
     return pairs, rested
 
 
-def project(today=None):
+_PRIOR = {}
+
+
+def priors(P):
+    """Geçmiş sezonlar (son iki; ağırlık `prior_seasons`): oyuncu → toplamlar + kısa yokluklar. Sezon başına bir kez okunur."""
+    key = tuple(P.get("prior_seasons") or [1.0])
+    if key in _PRIOR:
+        return _PRIOR[key]
+    out = collections.defaultdict(lambda: {"t": collections.Counter(), "gp": 0.0, "miss": 0.0})
+    s = PREV
+    for wt in key:
+        rows = read_box(os.path.join(NBA, s, "box.jsonl"))
+        by, td = collections.defaultdict(list), collections.defaultdict(set)
+        for r in rows:
+            by[r["name"]].append(r); td[r["team"]].add(r["date"])
+        for n, rs in by.items():
+            a = agg([r for r in rs if r.get("played") and (r.get("min") or 0) > 0])
+            for k, v in a.items():
+                out[n]["t"][k] += wt * v
+            gp, miss = short_absences(rs, P.get("short_absence", 3), td)
+            out[n]["gp"] += wt * gp; out[n]["miss"] += wt * miss
+        s = prev_season(s)
+    _PRIOR[key] = out
+    return out
+
+
+def player_rates(rows, w, pri, P, pj, src):
+    """Dakika başı oranlar + yüzdeler (çekilmiş) ve çekmenin etkisi. → (rate{reb.. fga2,tpa,fta}, pct{p2,p3,ft}, pencere dakikası, adj)"""
+    last = ymd(rows[-1]["date"])
+    win = {"season": rows, "l14": [r for r in rows if (last - ymd(r["date"])).days < 14], "l7": [r for r in rows if (last - ymd(r["date"])).days < 7]}
+    S = agg(rows)
+    R, M, ws = collections.Counter(), 0.0, 0.0
+    PT = pri["t"] if pri else None
+    use_prev = P.get("prev_window") and PT and PT["min"] > 0
+    for k, wt in w.items():
+        if wt <= 0:
+            continue
+        if k == "prev":
+            if not use_prev:
+                continue
+            a = PT
+        else:
+            if not win[k]:
+                continue
+            a = agg(win[k])
+        if not a["min"]:
+            continue
+        for x in CNT + VOL + ["fgm2", "tpm", "ftm"]:
+            R[x] += wt * a[x] / a["min"]
+        M += wt * a["min"] / a["gp"]
+        ws += wt
+    if not ws:
+        return None
+    rate = {x: R[x] / ws for x in CNT + VOL}
+    raw_pct = {"p2": (R["fgm2"] / R["fga2"]) if R["fga2"] else 0, "p3": (R["tpm"] / R["tpa"]) if R["tpa"] else 0, "ft": (R["ftm"] / R["fta"]) if R["fta"] else 0}
+    adj = {}
+    if not P.get("shrink"):
+        return rate, raw_pct, M / ws, adj
+    off = set(pj.get("prior_off") or [])
+    allp = "all" in off
+    # sayma + hacim: geçmiş sezonun dakika başı oranına, k_min dakika gücüyle; Claude `prev` ağırlığını 0 yazdıysa (rol değişti) çekilmez
+    mult = 1.0 if src != "claude" else min(2.0, float(w.get("prev") or 0) / (P.get("prev_nominal") or .25))
+    if PT and PT["min"] > 200 and not allp:
+        for x in CNT + VOL:
+            if x in VOL and "vol" in off:
+                continue
+            k = P["k_min"][x] * mult
+            if k > 0:
+                rate[x] = (rate[x] * S["min"] + (PT[x] / PT["min"]) * k) / (S["min"] + k)
+    # yüzdeler: bu sezonun isabet / denemesi + kariyer × k_att deneme
+    pct = {}
+    for p, (mk, at) in {"p2": ("fgm2", "fga2"), "p3": ("tpm", "tpa"), "ft": ("ftm", "fta")}.items():
+        now = S[mk] / S[at] if S[at] else None
+        if PT and PT[at] >= 30 and p not in off and not allp:
+            k = P["k_att"][p]
+            pct[p] = (S[mk] + k * PT[mk] / PT[at]) / (S[at] + k)
+        else:
+            pct[p] = raw_pct[p] if raw_pct[p] else (now or 0)
+        if now is not None and S[at] >= 10 and abs(pct[p] - now) >= .02:
+            adj[p] = [round(now, 3), round(pct[p], 3)]
+    return rate, pct, M / ws, adj
+
+
+def line(rate, pct, mins):
+    """Bir maçın beklenen satırı (dakika × oran); FG şut dağılımından."""
+    fga2, tpa, fta = rate["fga2"] * mins, rate["tpa"] * mins, rate["fta"] * mins
+    fgm2, tpm, ftm = fga2 * pct["p2"], tpa * pct["p3"], fta * pct["ft"]
+    return {"pts": 2 * fgm2 + 3 * tpm + ftm, "reb": rate["reb"] * mins, "ast": rate["ast"] * mins, "stl": rate["stl"] * mins, "blk": rate["blk"] * mins,
+            "tpm": tpm, "tov": rate["tov"] * mins, "fgm": fgm2 + tpm, "fga": fga2 + tpa, "ftm": ftm, "fta": fta}
+
+
+def project(today=None, version=None, asof=False):
+    """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil)."""
     today = today or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).date()   # the NBA (US) day
+    pv, P = params(version)
     wk, rng = calendar()
     cur = wk(today)
-    box = [json.loads(l) for l in open(BOX, encoding="utf-8") if l.strip()] if os.path.exists(BOX) else []
-    played = [r for r in box if r.get("played") and (r.get("min") or 0) > 0]
-    by = collections.defaultdict(list)
-    for r in sorted(played, key=lambda r: r["date"]):
-        by[r["name"]].append(r)
+    box = read_box(BOX)
+    if asof:
+        box = [r for r in box if r["date"] < today.isoformat()]
+    by, allrows = collections.defaultdict(list), collections.defaultdict(list)
+    for r in sorted(box, key=lambda r: r["date"]):
+        allrows[r["name"]].append(r)
+        if r.get("played") and (r.get("min") or 0) > 0:
+            by[r["name"]].append(r)
     team_days = collections.defaultdict(set)
     for r in box:
         team_days[r["team"]].add(r["date"])
@@ -88,83 +226,216 @@ def project(today=None):
             for t in (g.get("home"), g.get("away")):
                 if t:
                     games[t].append(ymd(d))
-    PST = load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
-    CAR = load(os.path.join(os.path.dirname(NBA_SEASON), "career.json"), {})
-    INJ = {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
-    prev_y = str(int(os.path.basename(NBA_SEASON)[:4]))       # 2026-27 → "2026" = 2025-26 in ESPN years
+    PST = {} if asof else load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
+    INJ = {} if asof else {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+    PRI = priors(P) if (P.get("shrink") or P.get("prev_window") or P.get("gp_rate")) else {}
+
+    def back_of(n):
+        st = PST.get(n) or {}
+        b = st.get("return") or ((INJ.get(n) or {}).get("return") if (INJ.get(n) or {}).get("status") == "Out" else None)
+        return dt.date.fromisoformat(b[:10]) if b else None
+
     out = {}
     for n, rows in by.items():
         if len(rows) < 2:
             continue
         team = rows[-1]["team"]
-        last = ymd(rows[-1]["date"])
-        win = {"season": rows, "l14": [r for r in rows if (last - ymd(r["date"])).days < 14], "l7": [r for r in rows if (last - ymd(r["date"])).days < 7]}
-        pv = (CAR.get(n) or {}).get(prev_y)
         st = PST.get(n) or {}
         pj = st.get("proj") or {}
+        pri = PRI.get(n) if n in PRI else None
         if pj.get("w"):
             w, src = {k: float(pj["w"].get(k) or 0) for k in DEF_W}, "claude"
         else:
             w, src = dict(DEF_W), "default"
-            if len(rows) < 8 and pv and pv.get("g", 0) >= 20:   # early season: last season still counts a little
+            if P.get("prev_window") and len(rows) < 8 and pri and pri["t"]["gp"] >= 20:   # v1: early season, last season counts a little
                 w = {"season": .45, "l14": .2, "l7": .1, "prev": .25}
-        R, M, ws = collections.Counter(), 0.0, 0.0
-        for k, wt in w.items():
-            if wt <= 0:
-                continue
-            if k == "prev":
-                if not pv or not pv.get("min"):
-                    continue
-                rt = {x: (pv.get(x) or 0) / pv["min"] for x in K}
-                mm = pv["min"]
-            else:
-                if not win[k]:
-                    continue
-                rt, mm = rates(win[k])
-                if rt is None:
-                    continue
-            for x in K:
-                R[x] += wt * rt[x]
-            M += wt * mm
-            ws += wt
-        if not ws:
+        pr = player_rates(rows, w, pri, P, pj, src)
+        if not pr:
             continue
-        rt = {x: R[x] / ws for x in K}
-        mins = float(pj.get("min") or M / ws)
-        pg = {x: rt[x] * mins for x in K}
+        rate, pct, wmin, adj = pr
+        base = float(pj.get("min") or wmin)
         pairs, rested = facts_b2b(rows, team_days[team])
-        rate = rested / pairs if pairs else None
-        b2b = pj.get("b2b") or ("rests" if pairs >= 2 and rate is not None and rate > .5 else "plays")
-        back = st.get("return") or ((INJ.get(n) or {}).get("return") if (INJ.get(n) or {}).get("status") == "Out" else None)
-        res = {"w": w, "src": src, "why": pj.get("why", ""), "min": round(mins, 1),
-               "b2b": {"pairs": pairs, "rested": rested, "rate": None if rate is None else round(rate, 2), "rule": b2b, "from": "claude" if pj.get("b2b") else "data"}}
+        brate = rested / pairs if pairs else None
+        b2b = pj.get("b2b") or ("rests" if pairs >= 2 and brate is not None and brate > .5 else "plays")
+        back = back_of(n)
+        # sık kısa yokluk → her maçın oynanma olasılığı
+        gpr = 1.0
+        if P.get("gp_rate"):
+            if isinstance(pj.get("gp_rate"), (int, float)):
+                gpr = float(pj["gp_rate"])
+            else:
+                gp, miss = short_absences(allrows[n], P.get("short_absence", 3), team_days)
+                if pri:
+                    gp += pri["gp"]; miss += pri["miss"]
+                p0, k0 = P.get("gp_rate_prior", [.95, 40])
+                gpr = (gp + p0 * k0) / (gp + miss + k0)
+            lo, hi = P.get("gp_rate_clip", [.5, 1])
+            gpr = max(lo, min(hi, gpr))
+        # day-to-day kararı: sıradaki n maçın olasılığı
+        dtd = pj.get("dtd") if isinstance(pj.get("dtd"), dict) else None
+        if dtd and dtd.get("call") in DTD_CALLS:
+            dp, dn, dfrom = P["dtd"][dtd["call"]], int(dtd.get("games") or 1), "claude"
+        elif (INJ.get(n) or {}).get("status") == "Day-To-Day":
+            dp, dn, dfrom = P["dtd"]["default"], 1, "data"
+        else:
+            dp, dn, dfrom = 1.0, 0, ""
+        mate = pj.get("mate") if isinstance(pj.get("mate"), dict) and pj["mate"].get("p") else None
+        mback = None
+        if mate:
+            mi = INJ.get(mate["p"]) or {}
+            mback = back_of(mate["p"]) if (mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out") else today   # not out now → already back
+        ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
+
+        def minutes(d, i):
+            """i = oynayacağı kaçıncı maç (0'dan)."""
+            if i < len(ramp):
+                return ramp[i]
+            if mate:
+                return float(mate.get("min_out") or base) if (mback is None or d < mback) else float(mate.get("min_back") or base)
+            return base
+
+        upcoming = sorted(d for d in games.get(team, []) if d >= today)
+        plan, keep, i = {}, [], 0                 # date → (p, min, drop reason)
+        for d in upcoming:
+            if back and d < back:
+                plan[d] = (0.0, 0.0, "out"); continue
+            if b2b == "rests" and keep and (d - keep[-1]).days == 1:
+                plan[d] = (0.0, 0.0, "b2b"); continue
+            p = gpr
+            why = ""
+            if i < dn:
+                p, why = dp * (gpr if dp >= 1 else 1.0), ("dtd" if dp < 1 else "")
+            plan[d] = (round(p, 3), minutes(d, i), why)
+            keep.append(d); i += 1
+        S_ = agg(rows)
+        shot = lambda t: {"tpa": round(t["tpa"] / t["gp"], 1), "p3": round(t["tpm"] / t["tpa"], 3) if t["tpa"] else None, "share": round(t["tpa"] / t["fga"], 2) if t["fga"] else None,
+                          "p2": round(t["fgm2"] / t["fga2"], 3) if t["fga2"] else None} if t and t["gp"] else None
+        res = {"w": w, "src": src, "why": pj.get("why", ""), "min": round(base, 1), "gp_rate": round(gpr, 2), "adj": adj,
+               # şut dağılımı (Serhat 13 Kas: 3PA / 3P% tutulsun; FG düşüşünü ya da sayı artışını açıklar): bu sezon / geçmiş sezonlar
+               "shot": {"now": shot(S_), "prev": shot(pri["t"]) if pri and pri["t"]["gp"] else None},
+               "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "from": "claude" if pj.get("b2b") else "data"},
+               **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
+               **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None}} if mate else {})}
         for key, wno in (("cur", cur), ("next", cur + 1)):
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
-            ds = sorted(d for d in games.get(team, []) if a <= d <= e)
-            drop, keep = [], []
+            ds = [d for d in upcoming if a <= d <= e]
+            tot, g = collections.Counter(), 0.0
             for d in ds:
-                if back and d < dt.date.fromisoformat(back[:10]):
-                    drop.append([d.isoformat(), "out"]); continue
-                if b2b == "rests" and keep and (d - keep[-1]).days == 1:
-                    drop.append([d.isoformat(), "b2b"]); continue
-                keep.append(d)
-            g = len(keep)
-            res[key] = {"week": wno, "from": a.isoformat(), "g": g, "g_sched": len(ds), "drop": drop,
-                        "pg": {**{x: round(pg[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov")}, "min": round(mins, 1),
+                p, m, _ = plan[d]
+                if p <= 0:
+                    continue
+                for x, v in line(rate, pct, m).items():
+                    tot[x] += p * v
+                tot["min"] += p * m
+                g += p
+            pg = {x: (tot[x] / g if g else 0) for x in K + ["min"]}
+            res[key] = {"week": wno, "from": a.isoformat(), "g": round(g, 2), "g_sched": len(ds),
+                        "drop": [[d.isoformat(), plan[d][2]] for d in ds if plan[d][2] in ("out", "b2b")],
+                        "days": [[d.isoformat(), plan[d][0], round(plan[d][1], 1)] for d in ds],
+                        "pg": {**{x: round(pg[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov")}, "min": round(pg["min"], 1),
                                "fg": round(pg["fgm"] / pg["fga"], 3) if pg["fga"] else None, "ft": round(pg["ftm"] / pg["fta"], 3) if pg["fta"] else None},
-                        "tot": {x: round(pg[x] * g, 1) for x in K}}
+                        "tot": {x: round(tot[x], 1) for x in K}}
+        # sezon sonu: olağan dakika (takım arkadaşına bağlıysa kalan maçlardaki payıyla) × oran × beklenen kalan maç — maç maç toplanmaz
+        tg = len(team_days[team])
+        left_all = max(0, 82 - tg)
+        seen = upcoming
+        dens = len(seen) / max(1, (seen[-1] - today).days) if seen else .47        # takımın gün başına maçı
+
+        def before(day):                  # `day`'den önce kalan maç (takvim önbelleğinin ötesi yoğunluktan)
+            if not day or not seen:
+                return 0
+            return min(left_all, sum(1 for d in seen if d < day) if day <= seen[-1] else round((day - today).days * dens))
+        gl = max(0.0, (left_all - before(back)) * gpr)
+        rmin = base
+        if mate and (mback is None or mback > today):
+            sh = 1.0 if mback is None else min(1.0, max(0, before(mback) - before(back)) / max(1, left_all - before(back)))
+            rmin = sh * float(mate.get("min_out") or base) + (1 - sh) * float(mate.get("min_back") or base)
+        L = line(rate, pct, rmin)
+        res["ros"] = {"min": round(rmin, 1), "g": round(gl, 1),
+                      "pg": {**{x: round(L[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
+                             "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
         out[n] = res
-    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "weeks": {"cur": cur, "next": cur + 1},
+    rank_ros(out)
+    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1},
             "players": out}
 
 
+def rank_ros(out, pool_n=168):
+    """Sezon sonu maç başı değeri (9 kategori z toplamı; yüzdeler deneme ağırlıklı etki) ve sırası. Havuz: değeri en yüksek 168 (14 × 12), iki geçiş."""
+    names = [n for n, v in out.items() if v["ros"]["min"] >= 10]
+    if len(names) < 30:
+        return
+    pg = {n: out[n]["ros"]["pg"] for n in names}
+
+    def score(pool):
+        import statistics as S
+        fgp = sum(pg[n]["fgm"] for n in pool) / max(1e-9, sum(pg[n]["fga"] for n in pool))
+        ftp = sum(pg[n]["ftm"] for n in pool) / max(1e-9, sum(pg[n]["fta"] for n in pool))
+        imp = {n: {"fg": pg[n]["fgm"] - fgp * pg[n]["fga"], "ft": pg[n]["ftm"] - ftp * pg[n]["fta"]} for n in names}
+        val = lambda n, c: imp[n][c] if c in ("fg", "ft") else pg[n][c]
+        z = {}
+        for c in CATS:
+            xs = [val(n, c) for n in pool]
+            m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
+            for n in names:
+                z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
+        return {n: sum(z[n].values()) for n in names}
+    pool = sorted(names, key=lambda n: -out[n]["ros"]["min"])[:pool_n]
+    for _ in range(2):
+        v = score(pool)
+        pool = sorted(names, key=lambda n: -v[n])[:pool_n]
+    v = score(pool)
+    order = sorted(names, key=lambda n: -v[n])
+    rep = v[order[min(len(order), pool_n) - 1]]
+    tot = sorted(names, key=lambda n: -(v[n] - rep) * out[n]["ros"]["g"])
+    rt = {n: i + 1 for i, n in enumerate(tot)}
+    for i, n in enumerate(order):
+        out[n]["ros"].update({"v": round(v[n], 2), "rank": i + 1, "rank_tot": rt[n]})
+
+
+def snapshot(P):
+    """Hafta başlamadan önceki son projeksiyon (proj_hist/W<n>.json): gelecek haftanın oyuncu toplamları + o anki dizilişlerle takım toplamları.
+    Hafta başlayınca (cur olunca) dosyaya dokunulmaz → hafta bitince ölçülen budur. Ölçüm için diğer sürümlerin toplamları da yanına yazılır."""
+    os.makedirs(HIST, exist_ok=True)
+    nw = P["weeks"]["next"]
+    nx = load(os.path.join(LEAGUE, "sources", "yahoo_next.json"), {}) or {}
+    lu = nx.get("lineups") if nx.get("week") == nw else None
+    others = {}
+    cfg = load(CFG, {})
+    for v in cfg.get("versions", {}):
+        if v != P["pv"]:
+            try:
+                o = project(dt.date.fromisoformat(P["today"]), v)
+                others[v] = {n: {"g": x["next"]["g"], "tot": x["next"]["tot"]} for n, x in o["players"].items() if x["next"]["g_sched"]}
+            except Exception as e:   # bir sürümün hatası etkin projeksiyonu durdurmaz
+                others[v] = {"error": str(e)[:200]}
+    snap = {"week": nw, "made": P["updated"], "today": P["today"], "pv": P["pv"],
+            "players": {n: {"g": x["next"]["g"], "g_sched": x["next"]["g_sched"], "min": x["next"]["pg"]["min"], "tot": x["next"]["tot"], "src": x["src"],
+                            **({"dtd": x["dtd"]["call"]} if x.get("dtd") else {}), **({"mate": x["mate"]["p"]} if x.get("mate") else {}), **({"ramp": 1} if x.get("ramp") else {})}
+                        for n, x in P["players"].items() if x["next"]["g_sched"]},
+            "lineups": {t: [s["player"] for s in sl if s.get("starter")] for t, sl in (lu or {}).items()}, "others": others}
+    json.dump(snap, open(os.path.join(HIST, f"W{nw}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
-    P = project()
-    json.dump(P, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    ap = argparse.ArgumentParser(); ap.add_argument("--version"); ap.add_argument("--today"); ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    P = project(dt.date.fromisoformat(a.today) if a.today else None, a.version)
     n = P["players"]
-    print(f"projeksiyon: {len(n)} oyuncu · W{P['weeks']['cur']} / W{P['weeks']['next']} · Claude ağırlığı {sum(1 for v in n.values() if v['src'] == 'claude')}"
-          f" · B2B dinlenen {sum(1 for v in n.values() if v['b2b']['rule'] == 'rests')}")
+    print(f"projeksiyon {P['pv']}: {len(n)} oyuncu · W{P['weeks']['cur']} / W{P['weeks']['next']} · Claude ayarı {sum(1 for v in n.values() if v['src'] == 'claude')}"
+          f" · B2B dinlenen {sum(1 for v in n.values() if v['b2b']['rule'] == 'rests')} · day-to-day {sum(1 for v in n.values() if v.get('dtd'))}"
+          f" · yüzdesi çekilen {sum(1 for v in n.values() if v['adj'])}")
+    if a.dry or a.version:
+        return
+    json.dump(P, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    snapshot(P)
+    try:                                   # biten haftanın ölçümü (rapor yoksa yazar); hata projeksiyonu durdurmaz
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import proj_eval
+        proj_eval.auto()
+    except Exception as e:
+        print("proj_eval atlandı:", str(e)[:200])
 
 
 if __name__ == "__main__":

@@ -198,6 +198,7 @@ AXIS = {
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
+    "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
     "turn": "style", "label": "style", "dash": "style", "repeat_basis": "style", "ruled_out": "style", "no_rv": "style",
@@ -833,6 +834,51 @@ def check_range_spread(views):
              "(yıldız / rolü sabit 1, normal 2, dönüş / rol belirsiz / çaylak 3)")]
 
 
+F102_AT = "2026-11-14"          # projeksiyon sırası / kademe denetimi bu tarihten sonra yazılan görüşlerde
+_PJW = None
+
+
+def proj_rank(pn):
+    """Oyuncunun sezon sonu projeksiyon sırası (collectors/projections.py → proj_week.json); yoksa None."""
+    global _PJW
+    if _PJW is None:
+        try:
+            _PJW = json.load(open(os.path.join(NBA_SEASON, "proj_week.json"), encoding="utf-8")).get("players") or {}
+        except Exception:
+            _PJW = {}
+    return ((_PJW.get(pn) or {}).get("ros") or {}).get("rank")
+
+
+def check_proj_f102(pn, v, pj):
+    """F102 (docs/projeksiyon.md B4–B8, D3): proj'un yeni alanları ve kademe ↔ projeksiyon sırası."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    d = pj.get("dtd")
+    if d is not None and not (isinstance(d, dict) and d.get("call") in ("probable", "questionable", "doubtful", "out") and isinstance(d.get("games", 1), int) and 1 <= d.get("games", 1) <= 4 and (d.get("why") or "").strip()):
+        add("HATA", "proj_dtd", "proj.dtd: {\"call\": probable / questionable / doubtful / out, \"games\": 1–4, \"why\": neden} olmalı")
+    r = pj.get("ramp")
+    if r is not None and not (isinstance(r, list) and 1 <= len(r) <= 6 and all(isinstance(x, (int, float)) and 0 < x <= 48 for x in r)):
+        add("HATA", "proj_ramp", "proj.ramp: oynayacağı ilk maçların dakikaları, 1–6 sayı (ör. [18, 22, 26])")
+    m = pj.get("mate")
+    if m is not None and not (isinstance(m, dict) and m.get("p") and m.get("p") != pn and all(isinstance(m.get(k), (int, float)) and 0 < m[k] <= 48 for k in ("min_out", "min_back"))):
+        add("HATA", "proj_mate", "proj.mate: {\"p\": takım arkadaşının tam adı, \"min_out\": o yokken dakika, \"min_back\": dönünce dakika} olmalı")
+    if isinstance(m, dict) and m.get("p") and not any(isinstance(x, dict) and x.get("k") == "mate_out" and x.get("p") == m["p"] for x in v.get("deps") or []):
+        add("UYARI", "proj_mate_dep", f"proj.mate {m['p']} diyor ama deps'te aynı oyuncu için mate_out yok (Outlook ile projeksiyon aynı olguya bağlanmalı)")
+    g = pj.get("gp_rate")
+    if g is not None and not (isinstance(g, (int, float)) and .3 <= g <= 1):
+        add("HATA", "proj_gp_rate", "proj.gp_rate 0.3–1 arası olmalı (oynayacağı maçların payı)")
+    po = pj.get("prior_off")
+    if po is not None and not (isinstance(po, list) and po and all(x in ("ft", "p2", "p3", "vol", "all") for x in po)):
+        add("HATA", "proj_prior_off", "proj.prior_off: [\"ft\" / \"p2\" / \"p3\" / \"vol\" / \"all\"] listesi olmalı (nedeni why'da)")
+    # D3: kademe projeksiyon sırasından bir kademeden fazla ayrılıyorsa nedeni yazılır (proj.gap)
+    rk, ros = proj_rank(pn), v.get("ros")
+    if rk and ros in TR.ORDER and (v.get("at") or "") >= F102_AT and v.get("role") != "out":
+        pt = next((t for t in TR.ORDER if TR.BOUNDS[t][0] <= rk <= TR.BOUNDS[t][1]), "150+")
+        if abs(TR.ORDER.index(pt) - TR.ORDER.index(ros)) > 1 and not (pj.get("gap") or "").strip():
+            add("UYARI", "proj_tier_gap", f"görüş {ros}, projeksiyon sırası {rk} ({pt}): bir kademeden fazla fark var; nedeni proj.gap'e tek cümleyle yaz ya da görüşü / ayarı düzelt")
+    return out
+
+
 F100_AT = "2026-11-14"          # durum metni (outlook) bu tarihten sonra yazılan her görüşte beklenir
 OUTLOOK_DEPS = ("mate_out", "out", "starter", "min", "team")
 
@@ -1014,6 +1060,8 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
             add("HATA", "proj_min", f"proj.min 0–48 arası sayı olmalı: {pj.get('min')}")
         if isinstance(pj, dict) and not (pj.get("why") or "").strip():
             add("HATA", "proj_why", "proj.why boş")
+        if isinstance(pj, dict):
+            out += check_proj_f102(pn, v, pj)
     if tg == "Rental" and not re.search(r"(returns?|back)\b|~\s*(Nov|Dec|Jan|Feb|Mar|Apr)", w or ""):
         add("HATA", "rental_window", f"Rental dönemi kim / ne zaman belli değil: \"{w}\"")
     # 4 Kas (Jalen Smith: Lock · Top 125, oysa rolü Claxton'ın yokluğundan ve Claxton o hafta dönüyordu): geçmişinin 2+ kademe üstünde
