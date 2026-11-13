@@ -13,7 +13,7 @@ jobs:
       - name: Sayfaları oku
         run: |
           for u in transactions startingrosters 1; do
-            f=$(echo $u | tr -c 'a-z0-9' '_').html
+            f=$u.html
             code=$(curl -sS -L -o "$f" -w '%{http_code}' -A 'mihrinba-feed (kişisel lig sitesi; günde birkaç istek)' "https://basketball.fantasysports.yahoo.com/nba/2669/$u" || echo ERR)
             echo "== $u → HTTP $code, $(wc -c < "$f") bayt"
             grep -o -i 'Current Date[^<]\{0,40\}' "$f" | head -2 || true
@@ -21,7 +21,7 @@ jobs:
             sleep 20
           done
           echo "== Transactions: tarihler"
-          grep -o 'Nov [0-9]\{1,2\}, [0-9:]\{4,5\} [ap]m' transactions.html | sort | uniq -c | sort -k2,3 | tail -8 || true
+          grep -o 'Nov [0-9]\{1,2\}, \{0,1\}[0-9:]\{4,5\} \{0,1\}[ap]m' transactions.html | sort | uniq -c | sort -k2,3 | tail -8 || true
           echo "== 13 Kas hareketi (Draymond Green) var mı: $(grep -c 'Draymond Green' transactions.html || true)"
           echo "== Kadro (takım 1) John Collins: $(grep -c 'John Collins' 1.html || true) · Bilal Coulibaly: $(grep -c 'Coulibaly' 1.html || true)"
           echo "== Starting Rosters gün sekmeleri"
