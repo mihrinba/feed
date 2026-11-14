@@ -50,6 +50,7 @@ Bugün Salı ise (ya da geçen haftanın `reports/proj_eval/W<n>.md` raporu var 
 (bu dosya 8. adımdaki commit'e girer). Öneri yazman gerekirse `reports/oneriler.json` ve `docs/backlog.md` (yeni numara en büyüğün bir fazlası) da o commit'e girer.
 
 ## 8. Dosya yazma
+Her çalışmanın sonunda iz bırak (görev akışı): `python3 tools/akis.py iz sabah_raporu` → `data/durum.json` değişir; **liste boş olsa da** bu dosyayı commit et ("sabah raporu: iz"), push et.
 Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme.
 
 ## Sabit kurallar

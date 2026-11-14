@@ -1,0 +1,199 @@
+"""Görev akışı (orkestrasyon; Serhat 14 Kas 2026, öneri: Project › sezon/ORKESTRASYON_ONERI.md, akış: docs/gorevler/akis.md).
+
+Görevler saate göre değil, verinin hazır olup olmadığına göre çalışır. Karar KODDA verilir (bu dosya, yapay zekâsız); şef görev yalnız
+kararı uygular (fire_trigger). Ortak durum `data/durum.json`:
+
+  python3 tools/akis.py hat                 hat her çalışmanın sonunda: veri saati, son box score günü, hafta, kadro özeti (hat.yml)
+  python3 tools/akis.py iz <adım> [--not x] bir görev işini bitirince: hangi veriyle çalıştığı (yorumlar / sabah_raporu / iyilestirme / rontgen)
+  python3 tools/akis.py baslat <adım>       şef bir adımı başlatınca (aynı adımı iki kez başlatmamak için)
+  python3 tools/akis.py karar [--json]      şimdi ne başlatılmalı ve neden (şef bunu okur); hiçbir şey yazmaz
+  python3 tools/akis.py gerek <adım>        çıkış kodu 0 = bu adımın girdisi değişti, çalış; 3 = aynı girdiyle zaten yapıldı, çık
+
+Ayarlar `config/akis.json`: mod ("kuru" = şef yalnız raporlar, başlatmaz; "gercek"), adımların trigger kimlikleri, bekleme süreleri."""
+import argparse, datetime as dt, hashlib, json, os, sys
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+from seasons import BOX, DATA, LEAGUE, NBA_SEASON  # noqa: E402
+
+DURUM = os.path.join(DATA, "durum.json")
+CFG = os.path.join(ROOT, "config", "akis.json")
+WEEKS = os.path.join(LEAGUE, "sources", "manual", "weeks")
+AMS = ZoneInfo("Europe/Amsterdam")
+ISO = "%Y-%m-%dT%H:%M:%SZ"
+
+
+def load(p, d=None):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return d
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def ts(s):
+    try:
+        return dt.datetime.strptime(s, ISO).replace(tzinfo=dt.timezone.utc)
+    except Exception:
+        return None
+
+
+def kadro():
+    p = os.path.join(LEAGUE, "rosters.json")
+    R = load(p, {}) or {}
+    key = json.dumps({"t": R.get("teams"), "il": R.get("il")}, sort_keys=True, ensure_ascii=False)
+    yp = load(os.path.join(LEAGUE, "sources", "yahoo_pages.json"), {}) or {}
+    return {"hash": hashlib.sha1(key.encode()).hexdigest()[:12], "son_guncelleme": R.get("processed") or R.get("updated") or "",
+            "yahoo_kontrol": yp.get("checked", ""), "yahoo_ok": yp.get("ok")}
+
+
+def hafta():
+    """Süren hafta (dosyası olan son hafta) ve biten son hafta."""
+    ws = sorted(int(f[1:-5]) for f in os.listdir(WEEKS) if f.startswith("W") and f.endswith(".json")) if os.path.isdir(WEEKS) else []
+    if not ws:
+        return {}
+    last = load(os.path.join(WEEKS, f"W{ws[-1]}.json"), {})
+    fin = [n for n in ws if (load(os.path.join(WEEKS, f"W{n}.json"), {}) or {}).get("final")]
+    usd = (now() - dt.timedelta(hours=10)).date().isoformat()          # NBA günü
+    return {"no": ws[-1], "baslangic": last.get("start"), "bitis": last.get("end"), "durum": "bitti" if last.get("final") else "suruyor" if usd <= (last.get("end") or "") else "bitti_sonuc_bekliyor",
+            "son_biten": max(fin) if fin else None}
+
+
+def box_son():
+    d = ""
+    if os.path.exists(BOX):
+        with open(BOX, "rb") as f:
+            f.seek(max(0, os.path.getsize(BOX) - 200000))
+            for l in f.read().decode("utf-8", "ignore").splitlines()[1:]:
+                try:
+                    d = max(d, json.loads(l)["date"])
+                except Exception:
+                    pass
+    return d
+
+
+def olaylar():
+    e = (load(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("events") or []
+    return {"sayi": len(e), "zorunlu": sum(1 for x in e if x.get("must"))}
+
+
+def durum():
+    return load(DURUM, {}) or {}
+
+
+def yaz(D):
+    json.dump(D, open(DURUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def cmd_hat():
+    D = durum()
+    t = now().strftime(ISO)
+    D["hat"] = {"son_bitis": t, "veri_saati": t, "box_son_tarih": box_son(), "olaylar": olaylar()}
+    D["kadro"], D["hafta"] = kadro(), hafta()
+    D.setdefault("adimlar", {})
+    yaz(D)
+    print("durum:", json.dumps({k: D[k] for k in ("hat", "hafta")}, ensure_ascii=False)[:300])
+
+
+def cmd_iz(adim, note=None, ok=True):
+    D = durum()
+    a = D.setdefault("adimlar", {}).setdefault(adim, {})
+    a.update({"son_bitis": now().strftime(ISO), "girdi_veri_saati": (D.get("hat") or {}).get("veri_saati", ""), "kadro_hash": kadro()["hash"],
+              "hafta": (hafta() or {}).get("son_biten"), "durum": "ok" if ok else "hata"})
+    if note:
+        a["not"] = note[:200]
+    yaz(D)
+    print(f"iz: {adim} → {a['son_bitis']} (veri {a['girdi_veri_saati']})")
+
+
+def cmd_baslat(adim):
+    D = durum()
+    D.setdefault("adimlar", {}).setdefault(adim, {})["son_baslatma"] = now().strftime(ISO)
+    yaz(D)
+
+
+def karar():
+    """→ [{"adim", "ne": "baslat" | "haber" | "hat_iste", "neden", "trigger"}] — yalnız okur."""
+    C, D = load(CFG, {}) or {}, durum()
+    A, H, K, W = D.get("adimlar") or {}, D.get("hat") or {}, kadro(), hafta()
+    n = now()
+    ams = n.astimezone(AMS)
+    out = []
+    hat_t = ts(H.get("son_bitis", ""))
+    bekle = dt.timedelta(minutes=C.get("calisiyor_say_dk", 45))
+
+    def calisiyor(a):          # şef yakın zamanda başlattı ve iz henüz gelmedi
+        s, b = ts((A.get(a) or {}).get("son_baslatma", "")), ts((A.get(a) or {}).get("son_bitis", ""))
+        return bool(s and (not b or b < s) and n - s < bekle)
+
+    def ekle(a, ne, neden):
+        out.append({"adim": a, "ne": ne, "neden": neden, "trigger": (C.get("adimlar") or {}).get(a, {}).get("trigger", "")})
+
+    if not hat_t:
+        return [{"adim": "hat", "ne": "bekle", "neden": "durum.json'da hat kaydı yok (hat henüz bu sürümle çalışmadı)", "trigger": ""}]
+    # hat bayat mı (gündüz saatlerinde)
+    if n - hat_t > dt.timedelta(hours=C.get("hat_bayat_saat", 7)) and 6 <= ams.hour <= 23:
+        ekle("hat", "hat_iste", f"son hat {H['son_bitis']} ({(n - hat_t).total_seconds() / 3600:.1f} saat önce)")
+    # yorumlar: bekleyen olay var ve bu veriyle henüz yazılmadı
+    ev, y = H.get("olaylar") or {}, A.get("yorumlar") or {}
+    if ev.get("sayi") and H.get("veri_saati", "") > y.get("girdi_veri_saati", "") and not calisiyor("yorumlar"):
+        ekle("yorumlar", "baslat", f"{ev['sayi']} olay bekliyor ({ev.get('zorunlu', 0)} zorunlu); veri {H['veri_saati']}, son yorum girdisi {y.get('girdi_veri_saati') or 'yok'}")
+    # sabah raporu: günde bir kez, sabah hattından sonra; waiver'dan (09:00) önce kadro değiştiyse bir kez daha
+    s = A.get("sabah_raporu") or {}
+    sb = ts(s.get("son_bitis", ""))
+    bugun = ams.date()
+    if not calisiyor("sabah_raporu") and 7 <= ams.hour < 12 and hat_t.astimezone(AMS).date() == bugun:
+        if not sb or sb.astimezone(AMS).date() < bugun:
+            ekle("sabah_raporu", "baslat", "bugünün raporu yok; sabah hattı bitti")
+        elif s.get("kadro_hash") and s["kadro_hash"] != K["hash"] and ams.hour < 9:
+            ekle("sabah_raporu", "baslat", "rapordan sonra kadro değişti (waiver'dan önce)")
+    # hafta bitti: iyileştirme turu (başlat) ve röntgen (haber)
+    fin = W.get("son_biten")
+    if fin:
+        if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12:
+            ekle("iyilestirme", "baslat", f"Hafta {fin} bitti, sonuçlar tamam; bu hafta için tur yapılmadı")
+        if (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
+            ekle("rontgen", "haber", f"Hafta {fin} bitti: röntgen hazırlanabilir (sohbette, mihrinba-hafta-rontgeni)")
+    # Yahoo sayfaları okunamıyorsa
+    if K.get("yahoo_ok") is False:
+        ekle("kadro", "haber", "Yahoo sayfa toplayıcısı son çalışmada okuyamadı (data/league/<sezon>/sources/yahoo_pages.json)")
+    return out
+
+
+def cmd_gerek(adim):
+    D = durum()
+    a, H = (D.get("adimlar") or {}).get(adim) or {}, D.get("hat") or {}
+    if adim == "yorumlar" and a.get("girdi_veri_saati") and a["girdi_veri_saati"] >= H.get("veri_saati", "") and a.get("durum") == "ok":
+        print(f"{adim}: aynı veriyle ({a['girdi_veri_saati']}) zaten yapıldı")
+        return 3
+    print(f"{adim}: girdi yeni, çalış")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek"]); ap.add_argument("adim", nargs="?")
+    ap.add_argument("--not", dest="note"); ap.add_argument("--hata", action="store_true"); ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "hat":
+        cmd_hat()
+    elif a.cmd == "iz":
+        cmd_iz(a.adim, a.note, not a.hata)
+    elif a.cmd == "baslat":
+        cmd_baslat(a.adim)
+    elif a.cmd == "gerek":
+        sys.exit(cmd_gerek(a.adim))
+    else:
+        k = karar()
+        if a.json:
+            print(json.dumps({"mod": (load(CFG, {}) or {}).get("mod", "kuru"), "kararlar": k}, ensure_ascii=False, indent=1))
+        else:
+            print("mod:", (load(CFG, {}) or {}).get("mod", "kuru"))
+            for x in k:
+                print(f"- {x['ne']} {x['adim']}: {x['neden']}" + (f" [{x['trigger']}]" if x["trigger"] else ""))
+            if not k:
+                print("- yapılacak bir şey yok")

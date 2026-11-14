@@ -11,6 +11,9 @@ Olaylar: maç sonrası notları (maçta 10+ dakika oynayan herkes, takip edilenl
 ## 1. Taze veri
 Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **15 dakikadan** eskiyse hattı sen başlat: `data/run_request.txt`'e UTC zamanı yaz, commit ("yorum için veri isteği"), push. Sonra yeni bir "hat:" commit'i gelene kadar bekle: until-döngüsü, 20 sn'de bir `git fetch -q` ve `git log -1 --format=%ct --grep='^hat:' origin/main` (en çok 6 dk; gelmezse eldeki veriyle devam et). Sonra `git pull -q`.
 
+## 1b. Aynı veriyle yapıldı mı (görev akışı)
+`python3 tools/akis.py gerek yorumlar`: çıkış kodu 3 ise bu veriyle yorumlar zaten yazılmış; hiçbir şey yazmadan bitir ("manual" / iyileştirme turu sonrası başlatıldıysan — tetikleyen metinde yazar — bu adımı atla).
+
 ## 2. Say
 `python3 -c "import json;print(len(json.load(open('data/nba/2026-27/events.json'))['events']))"`. 0 ise hiçbir şey yazmadan bitir.
 
@@ -40,6 +43,9 @@ b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22`
 ## 6. Kayıt
 `data/nba/2026-27/take_runs.json`'a bu çalıştırmanın satırını ekle (`docs/claude_yorum.md`'deki "Çalıştırma kaydı"; model: bu oturumun modeli; "rv"). Sonra: `python3 collectors/check_takes.py --all --store --report --json reports/lint.json` ve `python3 collectors/take_export.py`. `events.json`'ı değiştirdiysen geri al (`git checkout data/nba/2026-27/events.json`).
 
+## 6b. İz bırak (görev akışı)
+`python3 tools/akis.py iz yorumlar --not "N oyuncu, M görüş"` (`data/durum.json`; 7. adımdaki commit'e girer).
+
 ## 7. Push
 `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu, M görüş" + oturumun verdiği Co-Authored-By satırı), `git pull -q --rebase && git push -q`.
 
@@ -47,4 +53,4 @@ b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22`
 Artifact slug LKaexsuHEtnWFJonkcBK43 (https://claude.ai/artifact/LKaexsuHEtnWFJonkcBK43). Dosyalardan yayın: index.html ← tools/take_tracker.html, takes.json ← reports/take_export.json (mevcut sürümü get_artifact ile al, base_version olarak ver; başlık / ikon verme, veritabanı korunur). Araç yoksa ya da reddedilirse atla.
 
 ## Sabit kurallar
-Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna ve workflow'lara dokunma; değişebilecek dosyalar: advice.json, player_state.json, player_notes.json, team_notes.json, take_runs.json, takes/, evals/, inputs/, notes/, take_summary.json, reports/lint.json, reports/yorum_karnesi.md ve run_request.txt; force push yok.
+Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna ve workflow'lara dokunma; değişebilecek dosyalar: advice.json, player_state.json, player_notes.json, team_notes.json, take_runs.json, takes/, evals/, inputs/, notes/, take_summary.json, reports/lint.json, reports/yorum_karnesi.md, data/durum.json ve run_request.txt; force push yok.
