@@ -1225,7 +1225,7 @@ def main():
         "proj": (lambda P: {"weeks": P.get("weeks"), "today": P.get("today"), "pv": P.get("pv"), "players": {n: {"src": v.get("src"), "why": v.get("why", ""), "min": v.get("min"), "w": v.get("w"), "b2b": v.get("b2b"),
                  # F102 (v2): week totals + game-by-game chances and minutes (the site adds "done so far + still expected"), what was pulled toward his
                  # career, the shot mix, the day-to-day call, how often he plays, the rest-of-season rank
-                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min")}} if v.get("ros") else {}),
+                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg")}} if v.get("ros") else {}),
                  **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg", "tot", "days") if kk in v[k]} for k in ("cur", "next") if v.get(k)}} for n, v in (P.get("players") or {}).items()}})(
                  load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23
