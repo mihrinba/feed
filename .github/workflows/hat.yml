@@ -82,6 +82,10 @@ jobs:
         run: python collectors/checks.py
       - name: Lig sitesi
         run: python site/build.py
+      - name: Durum dosyası (görev akışı: docs/gorevler/akis.md; veri saati, bekleyen olaylar, hafta, kadro özeti)
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python tools/akis.py hat
       - name: Kaydet
         run: |
           git config user.name "github-actions[bot]"
