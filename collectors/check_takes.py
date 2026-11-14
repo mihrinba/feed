@@ -194,7 +194,7 @@ AXIS = {
     "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
-    "f100_missing": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
+    "f100_missing": "logic", "f100_mate_missing": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -1012,6 +1012,18 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
                     add("UYARI", "v12_mate_out_long", f"{x[0]} ({mp} dk) uzun süre out (dönüş {x[2] or 'yok'}), son 3 maçta dakika +{m3:.0f}: "
                         f"görüşte tarihli dönem (now_range + window_end) yok (K272)")
                     break
+        # K293 (14 Kas, Wilson → Powell): 26+ dk'lık takım arkadaşı 2+ hafta out ve durum metni onu anmıyor
+        if v.get("outlook") and (v.get("at") or "") >= "2026-11-14T16":
+            dp = {d.get("p") for d in v.get("deps") or [] if isinstance(d, dict)}
+            for x in (((cx.get("team_ctx") or {}).get("out_long")) or []):
+                mp = (x[4] if len(x) > 4 else None) or 0
+                far = True
+                try:
+                    far = not x[2] or (dt.date.fromisoformat(str(x[2])[:10]) - dt.date.today()).days >= 14
+                except ValueError:
+                    pass
+                if mp >= 26 and far and x[0] not in dp and x[0].split()[-1] not in v["outlook"]:
+                    add("UYARI", "f100_mate_missing", f"{x[0]} ({mp} dk) uzun süre out (dönüş {x[2] or 'yok'}) ama durum metni onu anmıyor: etkisini (ya da etkisi olmadığını) adıyla yaz (K293)")
         # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
         late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
         if late and re.search(r"career", last_text or "", re.I) and re.search(r"(come|bounce|climb|return|revert|regress)s? back|should (rise|return)|back (up|toward)", last_text or "", re.I):

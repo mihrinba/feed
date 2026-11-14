@@ -33,3 +33,19 @@ def test_state_stale():
     assert "played" in E.state_stale("W", w, by, {}, t)
     assert E.state_stale("W", w, {}, {}, t) is None
     assert E.state_stale("W", {**w, "now_why": "Backup center"}, by, {}, t) is None
+
+
+def test_long_out_and_mate_missing():
+    """K293: Caleb Wilson out a month, Powell's outlook silent → flagged; naming him (text or dep) clears it."""
+    import events as E
+    t = dt.date(2026, 11, 14)
+    by = {"Caleb Wilson": [{"date": "2026-11-11", "team": "CHI", "min": 31.0}] * 3, "Norman Powell": [{"date": "2026-11-13", "team": "CHI", "min": 29.0}] * 3,
+          "Bench Guy": [{"date": "2026-11-13", "team": "CHI", "min": 12.0}] * 3}
+    I = {"Caleb Wilson": {"status": "Out", "return": "2026-12-13"}, "Bench Guy": {"status": "Out", "return": "2026-12-20"}}
+    LO = E.long_out(I, {}, by, t)
+    assert LO == {"CHI": [("Caleb Wilson", "2026-12-13")]}
+    v = {"outlook": "Starts for Chicago at about 29 minutes.", "deps": [{"k": "starter", "v": True}]}
+    assert E.mate_missing("Norman Powell", v, "CHI", LO) == [("Caleb Wilson", "2026-12-13")]
+    assert E.mate_missing("Norman Powell", {**v, "outlook": "With Wilson out his shots rise."}, "CHI", LO) == []
+    assert E.mate_missing("Norman Powell", {**v, "deps": [{"k": "mate_out", "p": "Caleb Wilson"}]}, "CHI", LO) == []
+    assert E.long_out({"Caleb Wilson": {"status": "Out", "return": "2026-11-20"}}, {}, by, t) == {}      # back within two weeks
