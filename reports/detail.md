@@ -46,27 +46,27 @@
 - +1.3 Baylor Scheierman (BOS) · son 3 maç: 22dk 7.0p 3.7r 1.3s 1.7 3PM FG %50 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · ilk beşe girdi · gelecek hafta 4 maç
 - +1.1 Kenrich Williams (OKC) · son 4 maç: 26dk 7.8p 4.0r 1.0 3PM FG %35 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Ajay Mitchell yokken 30dk (normalde 18) ama o maçlarda Jaylin Williams da yoktu ve yakında dönüyor · gelecek hafta 3 maç · dün gece ilk 5: 35dk 8.0p 8.0r 3.0s FG %36 (maç değeri +0.5)
 - +1.0 Tyrese Proctor (CLE) · son 4 maç: 24dk 12.5p 2.8r 2.5 3PM FG %57 · dakikası arttı: son 3 maç 24dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Evan Mobley yokken 27dk (normalde 17) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gelecek hafta 3 maç · dün gece yedekten: 27dk 22.0p 4.0r 1.0s 5.0 3PM FG %78 (maç değeri +7.2)
-- +0.8 Jamison Battle (TOR) · son 3 maç: 26dk 14.3p 1.3r 3.3 3PM FG %54 · dakikası arttı: son 3 maç 26dk (önceki maçlar 18) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
-- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
+- +0.8 Jamison Battle (TOR) · son 3 maç: 26dk 14.3p 1.3r 3.3 3PM FG %54 · dakikası arttı: son 3 maç 26dk (önceki maçlar 18) · Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor · gelecek hafta 3 maç
 - +0.6 Devin Carter (BOS) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
 - +0.6 Harrison Ingram (UTA) · gelecek hafta 4 maç
-- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
 - +0.6 Kobe Bufkin (UTA) · gelecek hafta 4 maç
+- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Tyler Nickel (NYK) · gelecek hafta 4 maç
+- +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.4 Patrick Williams (CHI) · son 3 maç: 26dk 9.7p 4.7r 1.0s 1.7 3PM FG %61 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) · gelecek hafta 4 maç
 - +0.3 Ugonna Onyenso (DET) · gün gün: Onyenso agreed to a two-way contract with the Pistons on Thursday. · gelecek hafta 4 maç
 - +0.2 Bennett Stirtz (OKC) · son 4 maç: 21dk 8.8p 2.0r 1.0s 1.8 3PM FG %36 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - -0.1 Ziaire Williams (LAL) · son 3 maç: 23dk 12.7p 1.7r 1.3s 2.3 3PM FG %60 · hücumda daha fazla top alıyor · gelecek hafta 3 maç
-- -0.2 Jalen Wilson (ATL) · gelecek hafta 3 maç
-- -0.2 Tyler Bilodeau (BKN) · gelecek hafta 3 maç
-- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
-- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
-- -0.2 Ernest Udeh Jr. (CLE) · gelecek hafta 3 maç
-- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
 - -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
-- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
+- -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
+- -0.2 Tyler Bilodeau (BKN) · gelecek hafta 3 maç
+- -0.2 Caris LeVert (MIL) · gelecek hafta 3 maç
+- -0.2 Julian Phillips (HOU) · gelecek hafta 3 maç
+- -0.2 Mason Plumlee (SAC) · gelecek hafta 3 maç
+- -0.2 Quadir Copeland (HOU) · gelecek hafta 3 maç
+- -0.2 Keshad Johnson (MIA) · gelecek hafta 3 maç
 
 ## 2026-11-13 gecesi boştakilerden öne çıkanlar
 - Tyrese Proctor (CLE) yedek: 27dk 22.0p 4.0r 1.0s 5.0 3PM FG %78

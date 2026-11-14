@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-13_
   - Gerekçe: Kel'el Ware yerine alırsak kazandırdığı: top çalma, üçlük, daha az top kaybı; kaybettirdiği: blok, ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.
   - Jordan Goodwin: son 2 maç: 19dk 12.0p 4.0r 1.5s 4.0 3PM FG %44 · H5 3 maç | Kel'el Ware: H5 3 maç
 - Bırakma sırası (görüşe göre, en zayıftan): Kel'el Ware (ROS Top 100–150+ · görüş 2026-11-10); Brayden Burries (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes hold near 30) · görüş 2026-11-09); John Collins (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if usage returns to 16) · görüş 2026-11-10)
-- Bırakılmaz (CORE / STASH): Lauri Markkanen, Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns, Lauri Markkanen
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes climb past 24) · görüş 2026-11-10 · H5 3 maç · son 4 maç: 22dk 6.0p 3.2r 1.2s 1.5 3PM FG %27 — Brayden Burries'den iyi değil (görüşe göre)
@@ -35,10 +35,10 @@ _Son maç günü: 2026-11-13_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Herbert Jones (NOP)** — ROS Top 100–150+ · BUBBLE · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: 32dk (beklenen ~23) ama maç 31 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Yves Missi yokken 25dk (normalde 18); Yves Missi dönüşü ~14.11 bekleniyor (gelecek haftadan önce); Trey Murphy III yokken 30dk (normalde 21) ama o maçlarda Yves Missi da yoktu ve yakında dönüyor; Dejounte Murray yokken 29dk (normalde 21) ama o maçlarda Yves Missi da yoktu ve yakında dönüyor — o maçta Yves Missi, Trey Murphy III, Trendon Watford oynamadı → büyük ihtimalle onların dakikası
+  - Veride: 32dk (beklenen ~23) ama maç 31 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Trey Murphy III yokken 30dk (normalde 21) ama o maçlarda Yves Missi da yoktu ve yakında dönüyor; Dejounte Murray yokken 29dk (normalde 21) ama o maçlarda Yves Missi da yoktu ve yakında dönüyor; Yves Missi yokken 25dk (normalde 18); Yves Missi dönüşü ~14.11 bekleniyor (gelecek haftadan önce) — o maçta Trey Murphy III, Dejounte Murray, Yves Missi oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 6.0p 2.5r 1.0s 1.0b FG %34 · gelecek hafta 4 maç
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes climb past 24) · görüş 2026-11-10 — Brayden Burries'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~21); Ajay Mitchell yokken 28dk (normalde 20) ama o maçlarda Jaylin Williams da yoktu ve yakında dönüyor — o maçta Jaylin Williams, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~21); Ajay Mitchell yokken 28dk (normalde 20) ama o maçlarda Jaylin Williams da yoktu ve yakında dönüyor — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 22dk 6.0p 3.2r 1.2s 1.5 3PM FG %27 · gelecek hafta 3 maç
 - **Gary Trent Jr. (MIL)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-09 — Brayden Burries'den iyi değil (görüşe göre)
   - Veride: beklenenden çok dakika aldı: 16dk (beklenen ~6) — o maçta Kasparas Jakucionis, Kevin Porter Jr. oynamadı → büyük ihtimalle onların dakikası
@@ -47,10 +47,10 @@ _Son maç günü: 2026-11-13_
   - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 19); ilk beşe girdi
   - son 3 maç: 22dk 7.0p 3.7r 1.3s 1.7 3PM FG %50 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-08
-  - Veride: beklenenden çok dakika aldı: 35dk (beklenen ~19); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Ajay Mitchell yokken 30dk (normalde 18) ama o maçlarda Jaylin Williams da yoktu ve yakında dönüyor — o maçta Jaylin Williams, Cason Wallace, Jalen Williams oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 35dk (beklenen ~19); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Ajay Mitchell yokken 30dk (normalde 18) ama o maçlarda Jaylin Williams da yoktu ve yakında dönüyor — o maçta Jalen Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 7.8p 4.0r 1.0 3PM FG %35 · gelecek hafta 3 maç
 - **Tyrese Proctor (CLE)** — ROS 150+ · görüş 2026-11-08
-  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 24dk (önceki maçlar 15); hücumda daha fazla top alıyor; Evan Mobley yokken 27dk (normalde 17) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Evan Mobley, Sam Merrill oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 24dk (önceki maçlar 15); hücumda daha fazla top alıyor; Evan Mobley yokken 27dk (normalde 17) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Sam Merrill, Evan Mobley oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 24dk 12.5p 2.8r 2.5 3PM FG %57 · gelecek hafta 3 maç
 - **Patrick Williams (CHI)** — ROS 150+ · görüş 2026-11-09
   - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 20)
@@ -73,7 +73,7 @@ _Son maç günü: 2026-11-13_
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde STL, FG%, TO · geride PTS, REB, AST, BLK, 3PM, FT% · oynanan maç 20–23 · kalan maç 11–10
 - Gelecek hafta (H5, Young Bloods): benim ilk 10 34 maç vs Young Bloods 36
-- H5 önerilen ilk 10: Brayden Burries 3, Grayson Allen† 2, Norman Powell† 4, Tyler Herro 3, Austin Reaves 3, Jaxson Hayes 4, Karl-Anthony Towns† 4, Robert Williams III 4, John Collins 4, Kel'el Ware 3 · yedek: Lauri Markkanen 4, Santi Aldama 3
+- H5 önerilen ilk 10: Grayson Allen† 2, Norman Powell† 4, Tyler Herro 3, Austin Reaves 3, Jaxson Hayes 4, Brayden Burries 3, Karl-Anthony Towns† 4, John Collins 4, Kel'el Ware 3, Robert Williams III 4 · yedek: Santi Aldama 3, Lauri Markkanen 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (1%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (FT% +4%)
