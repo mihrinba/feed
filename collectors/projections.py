@@ -20,7 +20,7 @@ aynı hesabın iki tarih aralığıdır:
   "why", "min", "b2b", "gp_rate", "adj", "shot"}}};  hafta = {"week", "from", "g" (beklenen), "g_sched", "drop", "days": [[tarih, olasılık, dakika]],
   "pg" (beklenen maç başına), "tot"};  ros = {"min", "g", "pg", "v", "rank", "rank_tot"};  adj = {"ft": [bu sezon, projeksiyon], ...} (çekmenin etkisi).
 Hafta başlamadan önceki son projeksiyon `proj_hist/W<n>.json`'da saklanır (hafta başlayınca dokunulmaz); hafta bitince `tools/proj_eval.py` ölçer."""
-import argparse, collections, datetime as dt, json, os, sys
+import argparse, collections, datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -202,6 +202,60 @@ def line(rate, pct, mins):
             "tpm": tpm, "tov": rate["tov"] * mins, "fgm": fgm2 + tpm, "fga": fga2 + tpa, "ftm": ftm, "fta": fta}
 
 
+CALL_RE = re.compile(r"\b(questionable|doubtful|probable|available|game-time decision|out)\b", re.I)
+
+
+def inj_call(i):
+    """ESPN injury entry → today's call: out / doubtful / questionable / probable / None (K301: 'available' counts as probable)."""
+    if not i:
+        return None
+    if i.get("status") == "Out":
+        return "out"
+    m = CALL_RE.search(i.get("short") or "")
+    c = (m.group(1).lower() if m else "") or ""
+    return {"available": "probable", "game-time decision": "questionable"}.get(c, c) or ("questionable" if i.get("status") == "Day-To-Day" else None)
+
+
+def q_rates(box_rows, base=None, k=4):
+    """F111 (Serhat 15 Kas: "questionable ihtimali oyuncuya ve duruma göre"): how often a player listed questionable in the news then played.
+    news_log/*.jsonl ("<name> (...) is questionable for <day>'s game") × box (played that US day or the next). Per player, shrunk to the
+    team rate and that to the league rate (k pseudo-games). → {"league": p, "teams": {t: p}, "players": {n: [p, n]}}"""
+    import glob
+    played = collections.defaultdict(set)
+    team = {}
+    for r in box_rows:
+        if (r.get("min") or 0) > 0:
+            played[r["name"]].add(r["date"])
+            team[r["name"]] = r.get("team")
+    seen, obs = set(), []
+    for f in sorted(glob.glob(os.path.join(NBA_SEASON, "news_log", "*.jsonl"))):
+        for l in open(f, encoding="utf-8"):
+            try:
+                x = json.loads(l)
+            except Exception:
+                continue
+            if not re.search(r"\bquestionable\b", x.get("t") or "", re.I) or not x.get("player"):
+                continue
+            d = (dt.datetime.strptime(x["at"][:19], "%Y-%m-%dT%H:%M:%S") - dt.timedelta(hours=5)).date()
+            key = (x["player"], d)
+            if key in seen:
+                continue
+            seen.add(key)
+            ok = bool(played[x["player"]] & {d.isoformat(), (d + dt.timedelta(days=1)).isoformat()})
+            obs.append((x["player"], team.get(x["player"]), ok))
+    if not obs:
+        return {"league": base or .5, "teams": {}, "players": {}}
+    lg = sum(o[2] for o in obs) / len(obs)
+    tm = collections.defaultdict(list)
+    pl = collections.defaultdict(list)
+    for n, t, ok in obs:
+        tm[t].append(ok)
+        pl[n].append(ok)
+    teams = {t: round((sum(v) + k * lg) / (len(v) + k), 3) for t, v in tm.items() if t}
+    players = {n: [round((sum(v) + k * teams.get(team.get(n), lg)) / (len(v) + k), 3), len(v)] for n, v in pl.items()}
+    return {"league": round(lg, 3), "n": len(obs), "teams": teams, "players": players}
+
+
 def project(today=None, version=None, asof=False):
     """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil)."""
     today = today or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).date()   # the NBA (US) day
@@ -228,6 +282,9 @@ def project(today=None, version=None, asof=False):
                     games[t].append(ymd(d))
     PST = {} if asof else load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
     INJ = {} if asof else {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+    QR = {} if asof else q_rates(box)
+    if QR:
+        json.dump(QR, open(os.path.join(NBA_SEASON, "q_rates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     PRI = priors(P) if (P.get("shrink") or P.get("prev_window") or P.get("gp_rate")) else {}
 
     def back_of(n):
@@ -276,10 +333,13 @@ def project(today=None, version=None, asof=False):
             gpr = max(lo, min(hi, gpr))
         # day-to-day kararı: sıradaki n maçın olasılığı
         dtd = pj.get("dtd") if isinstance(pj.get("dtd"), dict) else None
+        icall = inj_call(INJ.get(n))
+        qr = (QR["players"].get(n) or [QR["teams"].get(team, QR["league"])])[0] if QR else P["dtd"]["questionable"]
         if dtd and dtd.get("call") in DTD_CALLS:
-            dp, dn, dfrom = P["dtd"][dtd["call"]], int(dtd.get("games") or 1), "claude"
-        elif (INJ.get(n) or {}).get("status") == "Day-To-Day":
-            dp, dn, dfrom = P["dtd"]["default"], 1, "data"
+            dp = float(dtd["p"]) if isinstance(dtd.get("p"), (int, float)) else (qr if dtd["call"] == "questionable" else P["dtd"][dtd["call"]])
+            dn, dfrom = int(dtd.get("games") or 1), "claude"
+        elif icall in ("questionable", "doubtful"):            # F111: the player's own questionable rate (team / league when few)
+            dp, dn, dfrom = (qr if icall == "questionable" else P["dtd"]["doubtful"]), 1, "data"
         else:
             dp, dn, dfrom = 1.0, 0, ""
         mate = pj.get("mate") if isinstance(pj.get("mate"), dict) and pj["mate"].get("p") else None
@@ -310,6 +370,8 @@ def project(today=None, version=None, asof=False):
                 plan[d] = (0.0, 0.0, "b2b"); continue
             p = gpr
             why = ""
+            if d == today and not asof and icall in (None, "probable"):    # K301 (Serhat 15 Kas): game day, not on the report or available → he plays
+                p = 1.0
             if i < dn:
                 p, why = dp * (gpr if dp >= 1 else 1.0), ("dtd" if dp < 1 else "")
             plan[d] = (round(p, 3), minutes(d, i), why)
