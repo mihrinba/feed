@@ -194,7 +194,7 @@ AXIS = {
     "q_opener": "style", "q_streak": "logic", "q_oneoff_trend": "logic", "q_normal_min": "logic", "q_min_range": "logic", "q_tier_text": "logic", "q_merge_down": "logic",
     "q_expected": "logic", "q_rank_gap": "logic", "q_last_season": "logic", "q_window_same": "logic", "q_capacity": "logic",
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
-    "f100_missing": "logic", "f100_mate_missing": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
+    "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
@@ -885,6 +885,67 @@ F100_AT = "2026-11-14"          # durum metni (outlook) bu tarihten sonra yazıl
 OUTLOOK_DEPS = ("mate_out", "out", "starter", "min", "team")
 
 
+_RV, _VS = None, None
+
+
+def vstate(n):
+    global _VS
+    if _VS is None:
+        _VS = (load(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players", {})
+    return _VS.get(n) if n else None
+
+
+WORDN = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "a": 1}
+
+
+def reeval_of(n):
+    """K299: latest news "re-evaluated in N weeks / days" → that date (None if no such news)."""
+    global _RV
+    if _RV is None:
+        import glob
+        _RV = {}
+        for f in sorted(glob.glob(os.path.join(NBA_SEASON, "news_log", "*.jsonl"))):
+            for l in open(f, encoding="utf-8"):
+                try:
+                    x = json.loads(l)
+                except Exception:
+                    continue
+                m = re.search(r"re-?evaluat\w*\s+(?:again\s+)?in\s+(\w+)(?:\s+to\s+\w+)?\s+(week|day)s?", x.get("t") or "", re.I)
+                if m and x.get("player"):
+                    k = int(m.group(1)) if m.group(1).isdigit() else WORDN.get(m.group(1).lower())
+                    if k:
+                        d0 = dt.date.fromisoformat(x["at"][:10])
+                        _RV[x["player"]] = d0 + dt.timedelta(days=k * (7 if m.group(2).lower() == "week" else 1))
+    return _RV.get(n)
+
+
+def check_dates(pn, v):
+    """K299 / K300 (15 Kas): re-evaluation ≠ return; a long-absent teammate's stretch needs its own dated tier."""
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    # K299 (Serhat 15 Kas, Nurkic → Hayes): "re-evaluated in N weeks" is not a return date
+    rv_ = reeval_of(pn)
+    for who, rd_ in ([(pn, v.get("return"))] + [(d.get("p"), (vstate(d.get("p")) or {}).get("return")) for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "mate_out"]):
+        r_ = reeval_of(who) if who != pn else rv_
+        if r_ and rd_:
+            try:
+                if dt.date.fromisoformat(str(rd_)[:10]) < r_ + dt.timedelta(days=7):
+                    add("UYARI", "reeval_as_return", f"{who}: haber {r_:%d %b} civarı yeniden değerlendirme diyor, dönüş {str(rd_)[:10]} yazılmış; değerlendirme ≠ dönüş, en erken +7 gün (K299)")
+            except ValueError:
+                pass
+    # K300 (Dan karşılaştırması 15 Kas, Powell): long-absent teammate, bigger role meanwhile, but no dated tier
+    pm = (v.get("proj") or {}).get("mate") if isinstance((v.get("proj") or {}).get("mate"), dict) else None
+    if pm and not v.get("tier") or (pm and v.get("tier") == v.get("ros")):
+        mr = (vstate(pm.get("p")) or {}).get("return")
+        try:
+            far_ = mr and (dt.date.fromisoformat(str(mr)[:10]) - dt.date.today()).days >= 14
+        except ValueError:
+            far_ = False
+        if far_ and (pm.get("min_out") or 0) - (pm.get("min_back") or 0) >= 4:
+            add("UYARI", "v12_mate_window", f"{pm.get('p')} ~{str(mr)[:10]}'e kadar yok, dakika {pm.get('min_out')} → {pm.get('min_back')}: o döneme ayrı kademe (tier + window) yaz (K300)")
+    return out
+
+
 def check_outlook(pn, v):
     """F100 (Serhat 13 Kas; claude_yorum.md "v12-P"): görüşün durum metni (`outlook`) ve dayandığı olgular (`deps`).
     Metin kartın üstünde tek başına durur ve olguları bozulunca gizlenir; bu yüzden olgular alan olarak yazılır, tarih / maç sayısı metne girmez."""
@@ -936,6 +997,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     add = lambda lv, code, msg: out.append((lv, code, msg))
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
     out += check_outlook(pn, v)
+    out += check_dates(pn, v)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below

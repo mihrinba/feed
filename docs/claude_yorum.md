@@ -122,6 +122,11 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
      ctx'te varsa), o dönünce ne olur. Etki yoksa o da yazılır ("Wilson's absence has not changed his role: same 29 minutes and shots").
      Rol ona bağlıysa `mate_out` dep'i + `proj.mate`. Yazmazsan hat zorunlu `:due` olayı açar (`why`: "outlook: teammate … is out …").
      check_takes: `f100_mate_missing` UYARI.
+   - **Yeniden değerlendirme ≠ dönüş (K299, Serhat 15 Kas: "Hayes'i yanlış yazmışız"):** haber "re-evaluated in N weeks" diyorsa o tarih
+     dönüş değildir; `return` en erken değerlendirme + 7 gün, ilk maçlar kısıtlı dakikayla (`proj.ramp`). ESPN'in dönüş tarihi değerlendirme
+     tarihine denk geliyorsa aynı kural. Ona bağlı oyuncuların `window_end`'i de buna göre. check_takes: `reeval_as_return` UYARI.
+   - **Uzun eksikte dönem kademesi (K300, Dan karşılaştırması 15 Kas, Powell):** rolü 2+ hafta yok olan bir takım arkadaşına bağlı büyüyorsa
+     (dakika ya da şut payı) o dönem için `tier` + `window` + `window_end` yazılır; ROS ayrı kalır. check_takes: `v12_mate_window` UYARI.
    - **Durum metni boş kadrolu oyuncu (K294):** maç notu görüşe dokunmasa bile ("unchanged") `outlook` + `deps` yoksa yazılır; "no outlook
      text yet (F100)" review'u artık maç notu olan oyuncuya da açılır.
    İyi (Collins, Duren yokken): "Starts at center only because Jalen Duren is out: 31 minutes as a starter against 19 off the bench with
