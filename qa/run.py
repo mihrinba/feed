@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -131,8 +131,8 @@ PROBE = r"""
   const stk = e => getComputedStyle(e).position === 'sticky';
   // R24 kontroller çakışmaz: görünen iki düğme / anahtar / arama kutusu üst üste binmez
   { const nb = (() => { const n = document.querySelector('.ntabs'); return n && getComputedStyle(n).position === 'fixed' ? n.getBoundingClientRect().top : innerHeight; })();
-    const ov = document.querySelector('#cmp.on, #cpk.on'), lim = nb;   // an open window: only its controls; the compare bar floats over the list by design
-    const cs = [...document.querySelectorAll(ov ? '#cmp.on button, #cmp.on .mini, #cpk.on button, #cpk.on input, #cpk.on .mini' : '#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs') && !scrHid(e) && getComputedStyle(e).opacity !== '0').map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.top >= 0 && (r.bottom <= lim || e.closest('#cpbar')));   // the fixed bottom tab bar covers scrolled content by design
+    const ov = document.querySelector('#cmp.on, #cpk.on, #mus.on'), lim = nb;   // 14 Kas: the team's players sheet (#mus) is a window too — it may cover the week strip behind it   // an open window: only its controls; the compare bar floats over the list by design
+    const cs = [...document.querySelectorAll(ov ? '#cmp.on button, #cmp.on .mini, #cpk.on button, #cpk.on input, #cpk.on .mini, #mus.on button' : '#out button, #out input, #nav button, #nav input, #out .mini, #nav .mini')].filter(e => vis(e) && !e.closest('.ntabs') && !scrHid(e) && getComputedStyle(e).opacity !== '0').map(e => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.top >= 0 && (r.bottom <= lim || e.closest('#cpbar')));   // the fixed bottom tab bar covers scrolled content by design
     for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const [a, ra] = cs[i], [b, rb] = cs[j]; if (a.contains(b) || b.contains(a)) continue; if ((stk(a) || stk(b)) && SCR(a) && SCR(a) === SCR(b)) continue;
       const ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
       if (ox > 3 && oy > 3) { add('R24', `${name(a)} ↔ ${name(b)} üst üste`); i = cs.length; break; } } }
@@ -478,6 +478,22 @@ PROBE = r"""
     const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement && n.parentElement.closest('script, style, template') ? 2 : 1});
     while (tw.nextNode()) { const n = tw.currentNode, e = n.parentElement; if (/claude/i.test(n.textContent) && vis(e)) hit(e, 'yazıda'); }
     document.querySelectorAll('[title], [aria-label], [alt], [placeholder]').forEach(e => { for (const a of ['title', 'aria-label', 'alt', 'placeholder']) if (/claude/i.test(e.getAttribute(a) || '')) hit(e, a); }); }
+  // R151 (K289, F104, F105; S126–S128): oyuncu kartı. Banttaki durum etiketi (.pinj) fotoğrafın (.pph) altına girmez ve kartın dışına taşmaz; telefonda kısa
+  // hâli (Q / DTD / Out) görünür. Sıradaki maç varsa Games'in başında Upcoming: 1–4 satır, her satırda gün ve rakip, kartın içinde, satırlar taşmaz. "Next week"
+  // kutusu varsa dokununca açılan listenin (.n1nw) satırı vardır (açık değilken gizli).
+  { const sh = document.querySelector('#sheet.on .box');
+    if (sh) { const b = sh.getBoundingClientRect(), tg = [...sh.querySelectorAll('.n1band .pinj')].find(vis), ph = [...sh.querySelectorAll('.n1band .pph')].find(vis);
+      if (tg) { const r = tg.getBoundingClientRect(); if (r.right > b.right + 0.5) add('R151', 'durum etiketi kartın dışına taşıyor');
+        if (ph) { const q = ph.getBoundingClientRect(); if (r.right > q.left + 2 && r.left < q.right - 2 && r.bottom > q.top + 2 && r.top < q.bottom - 2) add('R151', `durum etiketi fotoğrafın altına giriyor ("${tg.textContent.trim().slice(0, 30)}")`); }
+        if (tg.scrollWidth > tg.clientWidth + 1) add('R151', 'durum etiketi kesiliyor');
+        if (innerWidth < 700 && [...tg.querySelectorAll('.ijL')].some(vis)) add('R151', 'telefonda durumun uzun hâli görünüyor'); }
+      const up = [...sh.querySelectorAll('.n1up')].find(e => e.offsetParent), rows = up ? [...up.querySelectorAll('.n1ur')] : [];
+      if (up) { if (rows.length < 1 || rows.length > 4) add('R151', `Upcoming: ${rows.length} satır (1–4 olmalı)`);
+        const u = up.getBoundingClientRect(); if (u.left < b.left - 0.5 || u.right > b.right + 0.5) add('R151', 'Upcoming kartın dışında');
+        rows.forEach(r => { if (!/(vs|@) [A-Z]{2,4}/.test(r.textContent)) add('R151', 'Upcoming satırında rakip yok'); if (r.scrollWidth > r.clientWidth + 1) add('R151', `Upcoming satırı taşıyor: ${r.textContent.trim().slice(0, 24)}`); }); }
+      const nx = sh.querySelector('[data-nxw]'), pn = sh.querySelector('.n1nw');
+      if (nx && (!pn || !pn.querySelector('.n1nwr'))) add('R151', '"Next week" kutusunun haftalar listesi boş');
+      if (pn && !pn.hidden && vis(pn)) { const r = pn.getBoundingClientRect(); if (r.left < b.left - 0.5 || r.right > b.right + 0.5) add('R151', 'haftalar listesi kartın dışında'); } } }
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
@@ -490,8 +506,10 @@ PROBE = r"""
         const sc = o && o.querySelector('.ms, .mid .sc'); if (sc && /^0\s*–\s*0$/.test(sc.textContent.trim())) add('R150', 'gelecek hafta: skor hâlâ 0–0 (projeksiyon skoru yok)'); }
       if (view === 'mu_pt_pj') { const t = [...document.querySelectorAll('#mus .ptb.pjt, #out .wt.pjt, #out .ptb.pjt')].find(vis);
         if (!t) add('R150', 'oyuncu tablosu Projected hâlinde değil');
-        else { const num = td => parseFloat(td.textContent) || 0, rows = [...t.querySelectorAll('tbody tr.pjr:not(.tot):not(.tt)')], tot = t.querySelector('tr.tot.pjr, tr.tt.pjr'), ci = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'PTS');
+        else { const num = td => parseFloat(td.textContent) || 0, rows = [...t.querySelectorAll('tbody tr.pjr:not(.tot):not(.tt):not(.bn)')], bn = [...t.querySelectorAll('tr.bn')], tot = t.querySelector('tr.tot.pjr, tr.tt.pjr'), ci = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'PTS');
           if (rows.length < 8) add('R150', `Projected: ${rows.length} oyuncu satırı`);
+          if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok');
+          if (bn.some(r => r.getBoundingClientRect().top < (tot ? tot.getBoundingClientRect().top : 0) - 1 && !t.classList.contains('wt'))) add('R150', 'yedek satırı toplamın üstünde');
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
           if (rows.some(r => !/\d\.\d\/\d+ GP/.test(r.textContent))) add('R150', 'Projected: beklenen / takvim maç ("3.4/4 GP") eksik satır var');
           const b = t.getBoundingClientRect(), box = (t.closest('#mus .box') || document.documentElement).getBoundingClientRect(); if (b.right > Math.min(innerWidth, box.right) + 1) add('R150', 'Projected tablosu taşıyor'); } }
@@ -716,6 +734,9 @@ def open_view(p, url, view, phone):
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
         tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
+    if view == "pl_card_q":   # K289: a rostered player who is questionable / day-to-day (the long status tag), the Next week list open
+        p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), all = Object.values(D.rosters || {}).flat().map(x => x.name), n = all.find(x => ['Q', 'DTD', 'D'].includes((D.inj || {})[x])) || all[0]; window.__card(n); }"); p.wait_for_timeout(500)
+        p.evaluate("() => { const b = document.querySelector('#sheet [data-nxw]'); if (b) b.click(); }"); p.wait_for_timeout(200)
     if view == "tcmp_pj": p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "pl_card_pj": p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => ((D.proj.players || {})[x] || {}).next && D.proj.players[x].next.g_sched > D.proj.players[x].next.g + .05 && D.proj.players[x].next.g > 0); window.__card(n || D.rosters.Underwood[0].name); }"); p.wait_for_timeout(500)
     if view == "tcmp":   # F99 Compare teams: the Category rank card's button (me vs this week's opponent)
