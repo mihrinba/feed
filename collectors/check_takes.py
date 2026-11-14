@@ -1025,7 +1025,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
                 except ValueError:
                     pass
                 ln_ = [w for w in x[0].split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]
-                if mp >= 26 and far and x[0] != player and x[0] not in dp and ln_ not in v["outlook"]:
+                if mp >= 26 and far and x[0] != pn and x[0] not in dp and ln_ not in v["outlook"]:
                     add("UYARI", "f100_mate_missing", f"{x[0]} ({mp} dk) uzun süre out (dönüş {x[2] or 'yok'}) ama durum metni onu anmıyor: etkisini (ya da etkisi olmadığını) adıyla yaz (K293)")
         # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
         late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
