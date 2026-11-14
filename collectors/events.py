@@ -318,6 +318,31 @@ def outlook_check(n, v, by, I, ros, today):
     return None
 
 
+INJ_WORDS = ("day-to-day", "questionable", "doubtful", "out with", "sprain", "strain", "sidelined")
+
+
+def state_stale(n, v, by, I, today):
+    """A view's injury facts against today's data. (1) `return` date passed, he has not played since the view and ESPN still lists
+    him Out → the date is stale. (2) `now_why` speaks of an injury, but he played after the view was written and is off the report."""
+    if not v or not v.get("at"):
+        return None
+    at = v["at"][:10]
+    md = lambda d: f"{dt.date.fromisoformat(d[:10]):%b} {int(d[8:10])}"
+    rs = [r for r in by.get(n) or [] if r["date"] > at and r.get("played", True) and (r.get("min") or 0) > 0]
+    i = I.get(n) or {}
+    r = (v.get("return") or "")[:10]
+    try:
+        past = bool(r) and dt.date.fromisoformat(r) < today
+    except ValueError:
+        past = False
+    if past and not rs and i.get("status") == "Out":
+        return f"return date {md(r)} passed, still out" + (f" (ESPN return estimate {md(i['return'])})" if i.get("return") else "")
+    nw = (v.get("now_why") or "").lower()
+    if rs and not i and any(w in nw for w in INJ_WORDS):
+        return f"now_why still names an injury, but he played on {md(rs[-1]['date'])} and is off the injury report"
+    return None
+
+
 WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
 
 
@@ -931,6 +956,13 @@ def main():
         if oc[1]:
             prev = old_st.get(n) or {}
             OST[n] = {"why": oc[0], "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    # 14 Kas (rapor hataları: Tobias Harris return=11 Kas geçti, ESPN 19 Kas; Ware "day-to-day" yazıyor ama oynadı ve listede yok):
+    # a view whose injury facts went stale → must review
+    for n, v in PST.items():
+        why_ = state_stale(n, v, by, I, today)
+        if why_:
+            DUE.setdefault(n, why_)
+            pool.add(n)
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
     for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil

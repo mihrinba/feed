@@ -85,6 +85,12 @@ def main(argv=None):
     # lig ayarları (Yahoo'dan gelecek) + kaynaklar + sadece bana özel strateji → tek sözlük
     cfg = {**load_json(os.path.join(LEAGUE, "settings.json")), "sources": load_json("collectors/sources.json"),
            **load_json("advisor/strategy.json")}
+    # 14 Kas (rapor hatası: H5'in rakibi boştu): rakipler takvimden; strategy.json'daki elle liste yalnız takvimde olmayan hafta için
+    _me = cfg.get("my_team")
+    for _w, _x in ((load_json(os.path.join(LEAGUE, "schedule.json")) or {}).get("weeks") or {}).items():
+        for _a, _b in _x.get("matchups") or []:
+            if _me in (_a, _b):
+                cfg.setdefault("opponents", {})[str(_w)] = _b if _a == _me else _a
     ros = load_json(os.path.join(LEAGUE, "rosters.json"))
     cal = Calendar(dt.date.fromisoformat(cfg["season_start"]), dt.date.fromisoformat(cfg["week1_end"]))
     now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else dt.datetime.now(dt.timezone.utc)

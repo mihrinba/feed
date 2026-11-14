@@ -95,7 +95,10 @@ def week_value(v, report_day, espn_return=None):
     out = {"wv": ros, "ros": ros, "lo": lo, "hi": hi, "up": up, "up_if": up_if, "window": win, "why": "",
            "role": v.get("role"), "at": (v.get("at") or "")[:10], "rv": v.get("rv")}
     if v.get("role") == "out":
-        ret = _date(v.get("return")) or _date(espn_return)
+        # 14 Kas (rapor hatası, Tobias Harris: görüşteki dönüş 11 Kas geçmişti, ESPN 19 Kas diyordu; "sakat ama ~11.11 dönüyor" diye AL çıktı):
+        # ESPN'in tarihi her gün yenilenir, görüşteki yazıldığı günde kalır → ESPN varsa o; yoksa görüşteki, ama geçmişse tarih yok sayılır
+        rv_, re_ = _date(v.get("return")), _date(espn_return)
+        ret = re_ or (rv_ if rv_ and rv_ >= report_day else None)
         if ret is None or ret > grace:
             out["wv"] = WORST
             out["why"] = f"sakat, dönüş ~{ret.day}.{ret.month} (oynayacağı haftadan sonra)" if ret else "sakat, dönüş tarihi yok"
