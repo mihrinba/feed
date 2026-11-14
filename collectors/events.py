@@ -318,6 +318,35 @@ def outlook_check(n, v, by, I, ros, today):
     return None
 
 
+def long_out(I, PST, by, today, days=14, mpg=26):
+    """K293 (14 Kas, Caleb Wilson → Norman Powell): a team's long absences that change roles. team → [(name, return or '')]:
+    status Out, back in `days`+ days (or no date), and he played `mpg`+ minutes or his view is Top 100 or better."""
+    out = {}
+    for n, i in I.items():
+        if (i or {}).get("status") != "Out" or not by.get(n):
+            continue
+        r = (i.get("return") or (PST.get(n) or {}).get("return") or "")[:10]
+        try:
+            if r and (dt.date.fromisoformat(r) - today).days < days:
+                continue
+        except ValueError:
+            pass
+        rs = [x for x in by[n] if (x.get("min") or 0) > 0][-10:]
+        m = sum(x["min"] for x in rs) / len(rs) if rs else 0
+        if m >= mpg or (PST.get(n) or {}).get("ros") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100"):
+            out.setdefault(by[n][-1]["team"], []).append((n, r))
+    return out
+
+
+def mate_missing(n, v, team, LO):
+    """→ the long-absent teammates the player's outlook does not name (text or `mate_out`)."""
+    if not v or not v.get("outlook"):
+        return []
+    txt = v["outlook"]
+    deps = {d.get("p") for d in v.get("deps") or [] if isinstance(d, dict)}
+    return [(p, r) for p, r in LO.get(team) or [] if p != n and p not in deps and p.split()[-1] not in txt and (len(p.split()) < 3 or p.split()[-2] not in txt)]
+
+
 INJ_WORDS = ("day-to-day", "questionable", "doubtful", "out with", "sprain", "strain", "sidelined")
 
 
@@ -963,6 +992,17 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
+    LO = long_out(I, PST, by, today)
+    for n, v in PST.items():
+        rs = [x for x in by.get(n) or [] if (x.get("min") or 0) > 0][-5:]
+        if not rs or sum(x["min"] for x in rs) / len(rs) < 18:
+            continue
+        mm = mate_missing(n, v, rs[-1]["team"], LO)
+        if mm:
+            DUE.setdefault(n, "outlook: teammate " + ", ".join(f"{p} is out" + (f" to about {dt.date.fromisoformat(r):%b} {int(r[8:10])}" if r else "") for p, r in mm)
+                           + ": say how his role, minutes or shots change, or that they do not, and name him")
+            pool.add(n)
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
     for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
@@ -1001,11 +1041,12 @@ def main():
         reason = DUE.get(n) or (f"rules v{RV} (view written under v{PST[n].get('rv') or 0})" if old_rules(n) else
                                 "no view yet" if not PST.get(n) else f"view from {PST[n].get('at', '')[:10]}" if stale(n) else
                                 "no outlook text yet (F100)" if n in owner and not PST[n].get("outlook") else None)
-        if not reason or n in in_ev or not (by.get(n) or n in RET or n in OLD_SCALE):
+        no_ol = reason == "no outlook text yet (F100)"     # K294 (14 Kas, Davion Mitchell): a game note that leaves the view alone must not keep the outlook empty for ever
+        if not reason or (n in in_ev and not no_ol) or not (by.get(n) or n in RET or n in OLD_SCALE):
             continue
         # K262 (Serhat 10 Kas, John Collins): a note written in the last 24 hours under the current rules already brings the
         # view up to date; a rules rewrite / weekly review 40 minutes after the game note only repeats it without the game
-        if n not in DUE and any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, [])):
+        if n not in DUE and not no_ol and any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, [])):
             continue
         eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if eid in done:

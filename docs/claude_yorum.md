@@ -116,10 +116,18 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
    - **Ne zaman yazılır:** görüş kaydını her yazdığında (review, görüşü değiştiren maç notu, sakatlık / haber olayı) `outlook` ve `deps`'i
      de yaz. Görüşe dokunmayan maç notunda durum metnine dokunma (eskisi geçerli). Kural sürümü değişmedi (12): eski görüşler toplu
      yeniden yazılmaz; kadrodaki oyuncular "no outlook text yet (F100)" review'uyla günlük sınır içinde sırayla alır.
+   - **Takımın uzun süreli eksikleri (K293, Serhat 14 Kas: "Caleb Wilson bir ay yok, Powell'ı etkiledi mi, etkileyecek mi, niye yorumda yok"):**
+     `ctx.team_ctx.out_long`'ta 26+ dakika oynayan ya da Top 100 görüşlü bir takım arkadaşı iki haftadan uzun yoksa, durum metni **onu adıyla
+     anar ve etkisini söyler**: şutlar / kullanım / dakika kime gidiyor, bu oyuncuya ne düşüyor (sayıyla: yokken / varken dakika ya da şut,
+     ctx'te varsa), o dönünce ne olur. Etki yoksa o da yazılır ("Wilson's absence has not changed his role: same 29 minutes and shots").
+     Rol ona bağlıysa `mate_out` dep'i + `proj.mate`. Yazmazsan hat zorunlu `:due` olayı açar (`why`: "outlook: teammate … is out …").
+     check_takes: `f100_mate_missing` UYARI.
+   - **Durum metni boş kadrolu oyuncu (K294):** maç notu görüşe dokunmasa bile ("unchanged") `outlook` + `deps` yoksa yazılır; "no outlook
+     text yet (F100)" review'u artık maç notu olan oyuncuya da açılır.
    İyi (Collins, Duren yokken): "Starts at center only because Jalen Duren is out: 31 minutes as a starter against 19 off the bench with
    Duren, and the rebounds and blocks come from those minutes. When Duren returns he goes back to the bench and outside the Top 150."
    `deps`: mate_out Jalen Duren, starter true, min 28–34. Kötü: ~~"A Top 100 player until Nov 28."~~ (kalıp, tarih, neye bağlı olduğu yok).
-   check_takes: `f100_len`, `f100_date`, `f100_deps`, `f100_out` HATA; `f100_mate`, `f100_open`, `f100_missing` UYARI.
+   check_takes: `f100_len`, `f100_date`, `f100_deps`, `f100_out` HATA; `f100_mate`, `f100_mate_missing`, `f100_open`, `f100_missing` UYARI.
 
 **N. Aynı rol için yarışanlar birlikte (K274, Detroit: Duren dönünce Jenkins mi Collins mi ilk beşten çıkar).** Tarihli bir dönüş ya da
    rotasyon değişikliği iki-üç oyuncunun rolünü birden etkiliyorsa takım dosyasına (`team_notes.json`) `rotation_questions` yazılır:

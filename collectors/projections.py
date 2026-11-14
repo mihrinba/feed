@@ -283,6 +283,10 @@ def project(today=None, version=None, asof=False):
         else:
             dp, dn, dfrom = 1.0, 0, ""
         mate = pj.get("mate") if isinstance(pj.get("mate"), dict) and pj["mate"].get("p") else None
+        if not mate:                      # K296 (14 Kas, McDaniels): the outlook's `mate_out` fact counts even when proj.mate was not written
+            dm = next((d for d in (st.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
+            if dm:
+                mate = {"p": dm["p"], "from": "deps"}
         mback = None
         if mate:
             mi = INJ.get(mate["p"]) or {}
@@ -350,12 +354,27 @@ def project(today=None, version=None, asof=False):
                 return 0
             return min(left_all, sum(1 for d in seen if d < day) if day <= seen[-1] else round((day - today).days * dens))
         gl = max(0.0, (left_all - before(back)) * gpr)
-        rmin = base
-        if mate and (mback is None or mback > today):
-            sh = 1.0 if mback is None else min(1.0, max(0, before(mback) - before(back)) / max(1, left_all - before(back)))
-            rmin = sh * float(mate.get("min_out") or base) + (1 - sh) * float(mate.get("min_back") or base)
+        rmin, rmate = base, None
         L = line(rate, pct, rmin)
-        res["ros"] = {"min": round(rmin, 1), "g": round(gl, 1),
+        if mate and (mback is None or mback > today):
+            # K296: until the teammate is back today's rates; after it the earlier role (prior seasons' rates and minutes when there are any,
+            # else today's rates at `min_back`), weighted by the games in each stretch. No return date → the whole rest of the season as now.
+            sh = 1.0 if mback is None else min(1.0, max(0, before(mback) - before(back)) / max(1, left_all - before(back)))
+            mo = float(mate.get("min_out") or base)
+            La = line(rate, pct, mo)
+            PT = pri["t"] if pri else None
+            if PT and PT["min"] > 0 and PT["gp"] >= 10:
+                pr = {x: PT[x] / PT["min"] for x in CNT + VOL}
+                pp = {"p2": PT["fgm2"] / PT["fga2"] if PT["fga2"] else pct["p2"], "p3": PT["tpm"] / PT["tpa"] if PT["tpa"] else pct["p3"], "ft": PT["ftm"] / PT["fta"] if PT["fta"] else pct["ft"]}
+                mb = float(mate.get("min_back") or PT["min"] / PT["gp"])
+                Lb = line(pr, pp, mb)
+            else:
+                mb = float(mate.get("min_back") or base)
+                Lb = line(rate, pct, mb)
+            L = {k: sh * La[k] + (1 - sh) * Lb[k] for k in La}
+            rmin = sh * mo + (1 - sh) * mb
+            rmate = {"p": mate["p"], "back": mback.isoformat() if mback else None, "share": round(sh, 2), "min_out": round(mo, 1), "min_back": round(mb, 1)}
+        res["ros"] = {"min": round(rmin, 1), "g": round(gl, 1), **({"mate": rmate} if rmate else {}),
                       "pg": {**{x: round(L[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
         out[n] = res
