@@ -490,10 +490,15 @@ PROBE = r"""
       const up = [...sh.querySelectorAll('.n1up')].find(e => e.offsetParent), rows = up ? [...up.querySelectorAll('.n1ur')] : [];
       if (up) { if (rows.length < 1 || rows.length > 4) add('R151', `Upcoming: ${rows.length} satır (1–4 olmalı)`);
         const u = up.getBoundingClientRect(); if (u.left < b.left - 0.5 || u.right > b.right + 0.5) add('R151', 'Upcoming kartın dışında');
-        rows.forEach(r => { if (!/(vs|@) [A-Z]{2,4}/.test(r.textContent)) add('R151', 'Upcoming satırında rakip yok'); if (r.scrollWidth > r.clientWidth + 1) add('R151', `Upcoming satırı taşıyor: ${r.textContent.trim().slice(0, 24)}`); }); }
+        rows.forEach(r => { if (!/(vs|@) [A-Z]{2,4}/.test(r.textContent)) add('R151', 'Upcoming kutusunda rakip yok'); if (r.scrollWidth > r.clientWidth + 1) add('R151', `Upcoming kutusu taşıyor: ${r.textContent.trim().slice(0, 24)}`); });
+        const ys = rows.map(r => Math.round(r.getBoundingClientRect().top)), xs = rows.map(r => r.getBoundingClientRect().left); if (new Set(ys).size > 1) add('R151', 'Upcoming kutuları yan yana değil'); if (xs.some((x, i) => i && x <= xs[i - 1])) add('R151', 'Upcoming sırası soldan sağa (en yakın solda) değil'); }
       const nx = sh.querySelector('[data-nxw]'), pn = sh.querySelector('.n1nw');
       if (nx && (!pn || !pn.querySelector('.n1nwr'))) add('R151', '"Next week" kutusunun haftalar listesi boş');
       if (pn && !pn.hidden && vis(pn)) { const r = pn.getBoundingClientRect(); if (r.left < b.left - 0.5 || r.right > b.right + 0.5) add('R151', 'haftalar listesi kartın dışında'); } } }
+  // R152 (S129, Serhat 14 Kas): Matchups'ta canlı "+n" yanıp sönmez; oynanan maç sayısı toplamdan büyük yazılmaz; açık eşleşmede "● Live" etiketi yok.
+  document.querySelectorAll('#out .mu-gp .mu-lv, #out .mu-gp .mu-ld').forEach(e => { if (vis(e) && getComputedStyle(e).animationName !== 'none') add('R152', 'canlı maç sayısı yanıp sönüyor'); });
+  document.querySelectorAll('#out .mu-gp').forEach(g => { const n = g.querySelector('.mu-n'), o = g.querySelector('.mu-of'); if (n && o && vis(n) && vis(o) && parseFloat(getComputedStyle(n).fontSize) > parseFloat(getComputedStyle(o).fontSize) + 0.5) add('R152', `oynanan maç sayısı toplamdan büyük (${getComputedStyle(n).fontSize} / ${getComputedStyle(o).fontSize})`); });
+  if ([...document.querySelectorAll('#out .mst.lv, #out .mu-st .lv')].some(vis)) add('R152', 'açık eşleşmede "● Live" etiketi var');
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
@@ -512,7 +517,7 @@ PROBE = r"""
           { const D2 = JSON.parse(document.getElementById('data').textContent), fi = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'FT');
             rows.forEach(r => { const pj = ((D2.proj.players || {})[r.dataset.pc] || {}).next, c = fi >= 0 && r.children[fi] ? parseFloat('0' + (r.children[fi].childNodes[0] || {}).textContent) : NaN;
               if (pj && pj.pg && pj.pg.ft != null && pj.g > 0 && isFinite(c) && Math.abs(c - pj.pg.ft) > 0.0051) add('R150', `${r.dataset.pc}: tabloda FT ${c}, projeksiyonda ${pj.pg.ft}`); }); }
-          if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok');
+          if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok (başlamamış hafta)');
           if (bn.some(r => r.getBoundingClientRect().top < (tot ? tot.getBoundingClientRect().top : 0) - 1 && !t.classList.contains('wt'))) add('R150', 'yedek satırı toplamın üstünde');
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
           if (rows.some(r => !/\d\.\d\/\d+ GP/.test(r.textContent))) add('R150', 'Projected: beklenen / takvim maç ("3.4/4 GP") eksik satır var');
