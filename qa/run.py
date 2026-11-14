@@ -404,7 +404,8 @@ PROBE = r"""
     row.querySelectorAll('.sc, .ms').forEach(x => { if (!vis(x) || x.contains(g)) return; const b = x.getBoundingClientRect();
       if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) add('R95', `maç sayısı "${g.textContent.trim()}" skorla kesişiyor (${row.className.split(' ')[0]})`); }); });
   // R81 (Serhat 8 Kas, F73): My team / takım sayfası Roster gün çipleri en az 44 px yüksek, takvim düğmesi görünür, çipler birbirine binmez
-  if (view === 'team' || view === 'tpage') { const cs = [...document.querySelectorAll('.rd-strip .rd-c, .rd-strip .rd-cal')].filter(vis);
+  if (view === 'team' || view === 'tpage') { const inV = c => { const sc = c.closest('.rd-sc'); if (!sc) return true; const a = c.getBoundingClientRect(), b = sc.getBoundingClientRect(); return a.right > b.left + 1 && a.left < b.right - 1; };   // F108: a day scrolled out of the strip is clipped, not under Season
+    const cs = [...document.querySelectorAll('.rd-strip .rd-c, .rd-strip .rd-cal')].filter(c => vis(c) && inV(c));
     if (cs.length && (cs.some(c => c.getBoundingClientRect().height < 44) || !document.querySelector('.rd-strip .rd-cal'))) add('R81', 'Roster gün çipi < 44 px ya da takvim yok');
     cs.forEach((c, i) => { const n = cs[i + 1]; if (n && n.classList.contains('rd-c') && c.getBoundingClientRect().right > n.getBoundingClientRect().left + 0.5) add('R81', 'Roster gün çipleri üst üste'); }); }
   // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
@@ -499,6 +500,15 @@ PROBE = r"""
   document.querySelectorAll('#out .mu-gp .mu-lv, #out .mu-gp .mu-ld').forEach(e => { if (vis(e) && getComputedStyle(e).animationName !== 'none') add('R152', 'canlı maç sayısı yanıp sönüyor'); });
   document.querySelectorAll('#out .mu-gp').forEach(g => { const n = g.querySelector('.mu-n'), o = g.querySelector('.mu-of'); if (n && o && vis(n) && vis(o) && parseFloat(getComputedStyle(n).fontSize) > parseFloat(getComputedStyle(o).fontSize) + 0.5) add('R152', `oynanan maç sayısı toplamdan büyük (${getComputedStyle(n).fontSize} / ${getComputedStyle(o).fontSize})`); });
   if ([...document.querySelectorAll('#out .mst.lv, #out .mu-st .lv')].some(vis)) add('R152', 'açık eşleşmede "● Live" etiketi var');
+  // R153 (S133, Serhat 14 Kas): oynanan / toplam maç sayısı aynı yazı tipi ve kalınlıkta (K292); Compare ve arama penceresi takım penceresinin üstünde (K291);
+  // telefonda arama penceresi az sonuçta da üstten başlar (K295); Team gün şeridinde Season solda sabit (F108); kartta ayrı Ownership satırı yok (F109).
+  document.querySelectorAll('#out .mu-gp').forEach(g => { const n = g.querySelector('.mu-n'), o = g.querySelector('.mu-of'); if (!(n && o && vis(n) && vis(o))) return; const a = getComputedStyle(n), b = getComputedStyle(o);
+    if (a.fontFamily !== b.fontFamily || a.fontWeight !== b.fontWeight) add('R153', `oynanan / toplam maç sayısı farklı yazı tipinde (${a.fontFamily.split(',')[0]} ${a.fontWeight} / ${b.fontFamily.split(',')[0]} ${b.fontWeight})`); });
+  { const z = q => { const e = document.querySelector(q); return e ? +getComputedStyle(e).zIndex || 0 : null; }, m = z('#mus'), c = z('#cmp.on'), k = z('#cpk.on');
+    if (m != null && ((c != null && c <= m) || (k != null && k <= m))) add('R153', 'Compare / arama penceresi takım penceresinin arkasında');
+    const kb = document.querySelector('#cpk.on .cpkb'); if (kb && W < 700 && kb.getBoundingClientRect().top > 60) add('R153', `arama penceresi üstten başlamıyor (üst ${Math.round(kb.getBoundingClientRect().top)} px): az sonuçta klavyenin altında kalır`);
+    if ([...document.querySelectorAll('.rd-sc .rd-sea')].some(vis)) add('R153', 'Team gün şeridinde Season kayan günlerin içinde (solda sabit olmalı)');
+    if ([...document.querySelectorAll('#sheet.on .n1own')].some(vis)) add('R153', 'kartta ayrı Ownership satırı var (Draft / Waiver kutusunun içinde olmalı)'); }
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
