@@ -6663,7 +6663,8 @@ function ptable(w, team, compact){
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const wide = WIDE.matches && !compact;       // made / attempted columns exist only on wide screens (the phone layout counts columns); not in the side-by-side matchup pane
   const MA = (m, a) => wide || !a ? '' : `<span class="ma">${m}/${a}</span>`;   // K9: phones: made / attempted small under the percentage
-  const cells = l => `<td class="sh kp">${p2(l.fgm, l.fga)}${MA(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${p2(l.ftm, l.fta)}${MA(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
+  const px = (x, m, a) => x != null ? (x >= .995 ? '1.0' : x.toFixed(2).replace(/^0/, '')) : p2(m, a);
+  const cells = l => `<td class="sh kp">${px(l.xfg, l.fgm, l.fga)}${MA(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${l.fgm}</td><td class="wx">${l.fga}</td>` : ''}<td class="sh kp kp2">${px(l.xft, l.ftm, l.fta)}${MA(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${l.ftm}</td><td class="wx">${l.fta}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
   const nameCell = (s, sub, gpH) => `<td class="rp">${esc(s.pos)}</td><td class="n"><b>${onCourt(s) ? '<i class="oc" title="Playing now"></i>' : ''}<span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${gpH ? `<em class="ngp">${gpH}</em>` : ''}</b><small>${sub}${(D.inj || {})[s.player] ? ` · <i class="ijs">${esc(D.inj[s.player])}</i>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
@@ -6923,6 +6924,7 @@ const pjKey = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return
 function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
   if (!x) { out.sched = leftOf(w, s); return out; }
   const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay(), base = x.g ? Object.fromEntries(KEYS.map(c => [c, (x.tot[c] || 0) / x.g])) : zero(), bm = (x.pg || {}).min || 1;
+  if (x.pg && x.pg.fg != null) base.fgm = base.fga * x.pg.fg; if (x.pg && x.pg.ft != null) base.ftm = base.fta * x.pg.ft;   // the week totals are rounded to one decimal: makes come from the exact projected percentage
   (x.days || []).forEach(([d, p, m]) => { if (w === CUR && LIVEOK) { if (d < today) return;      // a day already played is in his real line, never twice
         if (d === today) { const g = LV.today && LV.today.games.find(g => g.teams.includes(team)), pl = !!(LV.today && LV.today.players[nm(s.player)]); if (pl || (g && g.state === 'post')) return; } }
     out.sched++; if (p <= 0) return; out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
@@ -6935,9 +6937,12 @@ function pjLine(w, s){ const l = lineOf(w, s.player, 'week'), r = pjRest(w, s), 
 // 14 Kas (Serhat: "projected weekly total yaparken bir de weekly per game yapalım; yedeklerin de projeksiyonunu göreyim"): the Projected table
 // has Week total / Per game, and lists the bench (BN / IL) under the total — their games and projection, not counted
 let pjPG = (() => { try { return st.get('pjpg') === '1'; } catch (e) { return false; } })();
-const pjPgL = (l, g) => Object.fromEntries(KEYS.map(c => [c, g > 0 ? +((l[c] || 0) / g).toFixed(1) : 0]));
+const pjPgL = (l, g) => pjPct(Object.fromEntries(KEYS.map(c => [c, g > 0 ? +((l[c] || 0) / g).toFixed(1) : 0])), l);
 const pjSW = () => `<div class="pjsw" role="group" aria-label="Projection as">${[['0', 'Week total'], ['1', 'Per game']].map(([k, l]) => `<button data-pjpg="${k}" aria-pressed="${pjPG === (k === '1')}">${l}</button>`).join('')}</div>`;
-const pjInt = l => { const o = Object.fromEntries(KEYS.map(c => [c, Math.round(l[c] || 0)])); [['fgm', 'fga'], ['ftm', 'fta']].forEach(([m, a]) => { o[m] = l[a] > 0 ? Math.min(o[a], Math.round(l[m] / l[a] * o[a])) : 0; }); return o; };
+// 14 Kas (Serhat, Powell: the card said FT .81, the table .79 = 15/19): the percentage shown is the projected one (xfg / xft), never the one
+// recomputed from the rounded made / attempted beside it
+const pjPct = (o, l) => { o.xfg = l.fga > 0 ? l.fgm / l.fga : null; o.xft = l.fta > 0 ? l.ftm / l.fta : null; return o; };
+const pjInt = l => { const o = Object.fromEntries(KEYS.map(c => [c, Math.round(l[c] || 0)])); [['fgm', 'fga'], ['ftm', 'fta']].forEach(([m, a]) => { o[m] = l[a] > 0 ? Math.min(o[a], Math.round(l[m] / l[a] * o[a])) : 0; }); return pjPct(o, l); };
 function projectWeek(w, team){
   const now = {...zero(), gp: 0}, pr = {...zero(), gp: 0}; let left = 0;
   roster(w, team).filter(s => s.starter && s.player).forEach(s => { const x = pjLine(w, s), l = lineOf(w, s.player, 'week');
@@ -8653,7 +8658,8 @@ function wtable(w, team){
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
   const p3 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
-  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${p3(l.fgm, l.fga)}</td><td>${p3(l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
+  const px = (x, m, a) => x != null ? (x >= .995 ? '1.0' : x.toFixed(2).replace(/^0/, '')) : p3(m, a);
+  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${px(l.xfg, l.fgm, l.fga)}</td><td>${px(l.xft, l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
   const dash = '<td class="mn">–</td>' + '<td>–</td>'.repeat(9);
   const tot = {...zero(), gp: 0};
   const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>EMPTY</b><small>no player in this slot</small></td>${dash}</tr>`;

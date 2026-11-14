@@ -508,6 +508,10 @@ PROBE = r"""
         if (!t) add('R150', 'oyuncu tablosu Projected hâlinde değil');
         else { const num = td => parseFloat(td.textContent) || 0, rows = [...t.querySelectorAll('tbody tr.pjr:not(.tot):not(.tt):not(.bn)')], bn = [...t.querySelectorAll('tr.bn')], tot = t.querySelector('tr.tot.pjr, tr.tt.pjr'), ci = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'PTS');
           if (rows.length < 8) add('R150', `Projected: ${rows.length} oyuncu satırı`);
+          // 14 Kas (Powell): tablodaki FT%, oyuncunun projeksiyonundaki (D.proj) FT% ile aynı olmalı (yuvarlanmış isabet / denemeden yeniden hesaplanmaz)
+          { const D2 = JSON.parse(document.getElementById('data').textContent), fi = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'FT');
+            rows.forEach(r => { const pj = ((D2.proj.players || {})[r.dataset.pc] || {}).next, c = fi >= 0 && r.children[fi] ? parseFloat('0' + (r.children[fi].childNodes[0] || {}).textContent) : NaN;
+              if (pj && pj.pg && pj.pg.ft != null && pj.g > 0 && isFinite(c) && Math.abs(c - pj.pg.ft) > 0.0051) add('R150', `${r.dataset.pc}: tabloda FT ${c}, projeksiyonda ${pj.pg.ft}`); }); }
           if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok');
           if (bn.some(r => r.getBoundingClientRect().top < (tot ? tot.getBoundingClientRect().top : 0) - 1 && !t.classList.contains('wt'))) add('R150', 'yedek satırı toplamın üstünde');
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
