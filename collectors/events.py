@@ -322,12 +322,18 @@ def long_out(I, PST, by, today, days=14, mpg=26):
     """K293 (14 Kas, Caleb Wilson → Norman Powell): a team's long absences that change roles. team → [(name, return or '')]:
     status Out, back in `days`+ days (or no date), and he played `mpg`+ minutes or his view is Top 100 or better."""
     out = {}
+    tg = {}                                   # team → its game dates this season
+    for rows in by.values():
+        for x in rows:
+            tg.setdefault(x.get("team"), set()).add(x["date"])
     for n, i in I.items():
         if (i or {}).get("status") != "Out" or not by.get(n):
             continue
         r = (i.get("return") or (PST.get(n) or {}).get("return") or "")[:10]
-        try:
-            if r and (dt.date.fromisoformat(r) - today).days < days:
+        pl = [x["date"] for x in by[n] if (x.get("min") or 0) > 0]
+        missed = sum(1 for d in tg.get(by[n][-1]["team"], ()) if d > (pl[-1] if pl else ""))
+        try:                                  # back soon AND not gone long already (Banchero, Leonard, Duren: weeks out, back in ten days) → not a long absence
+            if r and (dt.date.fromisoformat(r) - today).days < days and missed < 5:
                 continue
         except ValueError:
             pass
@@ -344,7 +350,8 @@ def mate_missing(n, v, team, LO):
         return []
     txt = v["outlook"]
     deps = {d.get("p") for d in v.get("deps") or [] if isinstance(d, dict)}
-    return [(p, r) for p, r in LO.get(team) or [] if p != n and p not in deps and p.split()[-1] not in txt and (len(p.split()) < 3 or p.split()[-2] not in txt)]
+    last = lambda p: [w for w in p.split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]      # "Jimmy Butler III" → Butler
+    return [(p, r) for p, r in LO.get(team) or [] if p != n and p not in deps and last(p) not in txt]
 
 
 INJ_WORDS = ("day-to-day", "questionable", "doubtful", "out with", "sprain", "strain", "sidelined")

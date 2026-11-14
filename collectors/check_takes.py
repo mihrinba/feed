@@ -326,6 +326,8 @@ def check_quality(player, x, cx, view, ev=None):
             add("UYARI", "q_future_claim", f"\"{m_.group(0)}\": programda sıradaki rakip {nx} (K273)")
     # K274 (v12-N, 10 Kas, Detroit Jenkins / Collins): takım dosyasındaki rotasyon sorusunda adı geçen oyuncunun yorumu rakibini adıyla anar
     for rq in ((cx.get("team_notes") or {}).get("rotation_questions") or []):
+        if not isinstance(rq, dict):          # 14 Kas: an old MIA note kept its questions as plain text
+            continue
         pl = [p for p in (rq.get("players") or []) if p != player]
         if player in (rq.get("players") or []) and pl and not any(re.search(r"\b" + re.escape(_last(p)) + r"\b", t) for p in pl):
             add("UYARI", "q_rotation_link", f"rotasyon sorusu \"{(rq.get('q') or '')[:60]}\": yorum {', '.join(pl)} adını anmıyor (K274)")
@@ -1022,7 +1024,8 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
                     far = not x[2] or (dt.date.fromisoformat(str(x[2])[:10]) - dt.date.today()).days >= 14
                 except ValueError:
                     pass
-                if mp >= 26 and far and x[0] not in dp and x[0].split()[-1] not in v["outlook"]:
+                ln_ = [w for w in x[0].split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]
+                if mp >= 26 and far and x[0] != pn and x[0] not in dp and ln_ not in v["outlook"]:
                     add("UYARI", "f100_mate_missing", f"{x[0]} ({mp} dk) uzun süre out (dönüş {x[2] or 'yok'}) ama durum metni onu anmıyor: etkisini (ya da etkisi olmadığını) adıyla yaz (K293)")
         # kural 11 (OD2): geçen sezonun son 3 ayı kariyerden 3+ puan aşağıdaysa "kariyerine döner" demeden önce o seviyeye bak
         late = ((((cx.get("history") or {}).get("seasons") or {}).get("2025-26") or {}).get("late") or {})
