@@ -147,6 +147,8 @@ Aralık (`ros_range`) çizilmez (OD25, 8 Kas: yeni kart grafiği tek kutu); okuy
 söylemediğini söyler: **neden**.
 
 
+**Takvim / B2B bağlamı (K338, Serhat 15 Kas):** bir oyuncunun değeri bir takım arkadaşının arka arkaya maçlarda dinlenmesine bağlıysa (ör. Memphis'in B2B gecelerinde Jerome / Edey dinleniyor → Spencer / Stewart), not sıradaki B2B tarihini ESPN programından söyler (`ctx.team_ctx` 14 günlük takvim) ve `deps`'e `{"k": "b2b_rest", "p": "<dinlenen>"}` yazılır. Bizim lig haftalık kilitli: tek gecelik dolgu ancak haftalık değerine yansıdığı kadar anılır.
+
 **Q. Sonuç etiketi ve cümlesi: `verdict` + `bottom` (F113, KR-25, Serhat 15 Kas: "bir sonuç cümlesi iyi giderdi").** Sitenin News sekmesi
 (Injuries / Opportunities) her kartın sonunda tek satır gösterir. Yazılacak notlar: (1) `kind: injury` notu (sakatlanan oyuncuya yazılan),
 (2) ligde **sahipsiz** bir oyuncuya yazılan her not (fırsat). Bu notlara iki alan eklenir:

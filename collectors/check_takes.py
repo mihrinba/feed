@@ -893,7 +893,7 @@ def check_proj_f102(pn, v, pj):
 
 
 F100_AT = "2026-11-14"          # durum metni (outlook) bu tarihten sonra yazılan her görüşte beklenir
-OUTLOOK_DEPS = ("mate_out", "out", "starter", "min", "team")
+OUTLOOK_DEPS = ("mate_out", "out", "starter", "min", "team", "b2b_rest")   # b2b_rest: K338
 
 
 _RV, _VS = None, None
