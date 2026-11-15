@@ -6092,6 +6092,16 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:34px}   /* the name starts 
 #tnews .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00} #tnews .vk-hold{background:color-mix(in srgb,#34507a 16%,var(--card));color:var(--ink)}
 #tnews .vk-nobody{background:var(--soft);color:var(--muted)}
 :root[data-theme="dark"] #tnews .vk-watch{color:#f0b54a} :root[data-theme="dark"] #tnews .vk-stream{color:#5fd08f}
+/* K307: game counts "20 +2 live /28 +3 missed" */
+html body .mu-gp .mu-lv{font-size:1em !important;margin:0 3px 0 4px;color:var(--live);font-weight:800}
+.gplv{color:var(--live);font-weight:800} .gpms{color:var(--muted);font-weight:600;white-space:nowrap}
+html body .mu-gp .mu-ox{color:var(--muted) !important}   /* K307: "+3 missed" is information, not a loss: grey (the mock), not red */
+@media (max-width:699px){ td.n small .gpms{font-size:.9em;letter-spacing:-.1px} td.n small .sgp{letter-spacing:-.1px} }
+/* KR-25 on the card: free agents' result line at the end of the Outlook box (same chips as News) */
+.olk .olvd{display:flex;gap:8px;align-items:baseline;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line);font:600 13px/1.4 Inter,sans-serif;color:var(--ink)}
+.olk .vk{flex:none;font:800 10.5px Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;font-style:normal;padding:3px 7px;border-radius:6px}
+.olk .vk-add{background:#1e8a4c;color:#fff} .olk .vk-stream{background:color-mix(in srgb,#1e8a4c 16%,var(--card));color:#1e8a4c} .olk .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00}
+:root[data-theme="dark"] .olk .vk-watch{color:#f0b54a} :root[data-theme="dark"] .olk .vk-stream{color:#5fd08f}
 </style>
 </head>
 <body>
@@ -6682,6 +6692,19 @@ function leftOf(w, s){
   return n;
 }
 const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => n + leftOf(w, s), 0);
+// K307 (Serhat 15 Kas, taslak onaylandı 16:27): games a starter misses through absence this week — outside the "/28" total, shown as "+3 missed".
+// Upcoming week: his team's games minus the ones from his return. This week (live): finished team games he did not play + games left he is out for.
+function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';
+  if (w.upcoming) return out ? Math.max(0, ((w.games || {})[tm] || 0) - leftOf(w, s)) : 0;
+  if (!(w === CUR && LIVEOK)) return 0;
+  const today = D.demoLive ? D.demoLive.date : nbaDay(), ret = (D.injRet || {})[s.player], l = lineOf(w, s.player, 'week'), gp = l ? l.gp : 0;
+  let past = 0, fut = 0;
+  Object.entries(D.schedule || {}).forEach(([d, ts]) => { if (!ts.includes(tm)) return;
+    const g = d === today && LV.today && LV.today.games.find(g => g.teams.includes(tm));
+    if (d < today || (g && g.state !== 'pre')) past++;
+    else if ((D.out || []).includes(s.player) && (!ret || d < ret)) fut++; });
+  return Math.max(0, past - gp) + fut; }
+const teamMiss = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => n + missOf(w, s), 0);
 const liveCount = (w, t) => { if (!(w === CUR && LIVEOK && LV.today)) return 0;
   const gOf = {}; LV.today.games.forEach(g => g.teams.forEach(x => gOf[x] = g));
   return roster(w, t).filter(s => s.starter && LV.today.players[nm(s.player)] && (gOf[(D.nbaTeam || {})[s.player] || s.nba] || {}).state === 'in').length; };
@@ -6689,15 +6712,15 @@ const liveCount = (w, t) => { if (!(w === CUR && LIVEOK && LV.today)) return 0;
 const outNote = (w, t) => { if (!(w === CUR && LIVEOK)) return []; return roster(w, t).filter(s => s.starter && (D.out || []).includes(s.player)).map(s => { const r = (D.injRet || {})[s.player];
   const sn = s.player.split(' ').slice(-1)[0]; return r ? `${sn} out, back ~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}` : `${sn} out, no return date`; }); };
 // K193 (Serhat 8 Kas: "27/37 GP +2 live" — is the live 2 inside the 27?): three plain counts, "27 done · 2 live · 8 left"; the total (37) in the tooltip
-const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t), d = gp - n;     // done (finished games) · going on now · still to play
+const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t), d = gp - n, ms = teamMiss(w, t);     // done (finished games) · going on now · still to play
   if (!L && !n) return `${gp} GP`;
   const ti = `${d + n + L} games in all: ${d} done${n ? `, ${n} live` : ''}, ${L} left${on.length ? '. Games left exclude: ' + on.join('; ') : ''}`;
   // K229 (Serhat chose option 3, 8 Kas gece; replaces F71's dots): one line "29⁺² /37" — big = finished games (live NOT inside), small green blinking "+2" = on court now (only when live), "/37" = all games (small, faint); left only in the tooltip.
   // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
   // K265 (Serhat 10 Kas): no dotted underline; phones show "1 out" beside the count (the tooltip stays for the mouse; the F93 sheet names them)
-  const ox = on.length ? `<small class="mu-ox">${on.length} out</small>` : '';
+  const ox = ms ? `<small class="mu-ox">+${ms} missed</small>` : '';   // K307: "+3 missed" (games lost to absences, outside the total) replaces "1 out"
   if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span>${ox}</span>`;   // nothing played yet
-  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<sup class="mu-lv">+${n}</sup><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
+  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<span class="mu-lv">+${n} live</span><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
 // F71: who has more games left in a matchup ("+3 games UND"); in your own matchup your edge is green, theirs red (G1)
 const gpEdge = (w, a, b, me) => { if (w.final) return ''; const la = teamLeft(w, a) + liveCount(w, a), lb = teamLeft(w, b) + liveCount(w, b), x = la - lb;
   if (!x) return la ? '<em class="mu-edge">even games left</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
@@ -6880,15 +6903,17 @@ function ptable(w, team, compact){
     else if (PJM && (!bn || w.upcoming)) { const x = pjLine(w, s), PG = pjPG && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
-      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} GP`;
+      const pms = x.rest.drop.filter(d => d[1] !== 'b2b').length;   // K307: projected "0.9/1 left", absences "+1 missed"
+      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} left${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
-    else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
-      gpH = lv ? `${g - 1}/${g + L} GP` : `${L ? `${g}/${g + L}` : g} GP`;
+    else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0, ms = missOf(w, s), MS = ms ? ` <span class="gpms">+${ms} out</span>` : '';   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
+      gpH = (lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`) + MS;   // K307: "1 +1 live /3", "0/0 +4 missed"
       // F32 (a): the game count stays the schedule's; a B2B night we expect him to sit is named next to it (the projection uses one game less)
       const bz = XP() && w === CUR ? ((((D.proj || {}).players || {})[s.player] || {}).cur || {}).drop || [] : [], br = bz.filter(d => d[1] === 'b2b');
-      if (!g && !L && w !== CUR && ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player))) gpH = 'out';   // K277: an upcoming week he misses whole (Markkanen)
-      sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l && l.gp ? cells(l) : dash; }   // K277: no game played yet → dashes, not a row of zeros
+      if (!g && !L && !ms && w !== CUR && ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player))) gpH = 'out';   // K277: an upcoming week he misses whole (Markkanen)
+      const nbx = ms && innerWidth < 700;   // K307: on a phone a row with "+2 out" drops the NBA team so the count fits (Serhat 16:37: player rows say "+1 out", teams "+3 missed")
+      sub = `${nbx ? '' : esc(s.nba)}<span class="sgp">${nbx ? '' : ' · '}${gpH}</span>${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l && l.gp ? cells(l) : dash; }   // K277: no game played yet → dashes, not a row of zeros
     const gs = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';
     return `<tr class="${l || PJM ? '' : 'dnp'}${gs}${PJM && (!bn || w.upcoming) ? ' pjr' : ''}${bn ? ' bn' : ''}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; };
   const trs = ros.map(s => rowOf(s)).join('');
@@ -8226,7 +8251,11 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // banner ABOVE the box; the box itself stays a normal Outlook with its own written date, only faded
   const wAt = T.outlook_at || T.at;
   if (ST) return `<div class="olsb"><b>${esc(stW.charAt(0).toUpperCase() + stW.slice(1))}.</b> The outlook below was written before that${wAt ? ` (${esc(when(wAt))})` : ''}; an update is on the way.</div><div class="olk olx"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${wAt ? `<span>written ${esc(when(wAt))}</span>` : ''}</div><p>${esc(T.outlook)}</p>${dps ? `<div class="old">${dps}</div>` : ''}</div>`;
-  return `<div class="olk"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${D.olAt ? `<span>checked ${esc(when(D.olAt))}</span>` : ''}</div><p>${esc(T.outlook)}</p>${dps ? `<div class="old">${dps}</div>` : ''}</div>`; }
+  // KR-25 / F113, profile (Serhat 15 Kas 16:32: "olsun ama düzgün yap, zaten roster olan adama yazmamıza gerek yok"): a free agent's card ends with the
+  // newest result line (Add / Stream / Watch + one sentence) from a note of the last 7 days; rostered players never get one
+  const vn = ownerOf(name) ? null : ((D.advice || {})[name] || []).filter(x => ['Add', 'Stream', 'Watch'].includes(x.verdict) && x.at && Date.now() - Date.parse(x.at) < 7 * 864e5).sort((a, b) => b.at.localeCompare(a.at))[0];
+  const vl = vn ? `<p class="olvd"><i class="vk vk-${vn.verdict.toLowerCase()}">${vn.verdict}</i><span>${esc(vn.bottom || '')}</span></p>` : '';
+  return `<div class="olk"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${D.olAt ? `<span>checked ${esc(when(D.olAt))}</span>` : ''}</div><p>${esc(T.outlook)}</p>${dps ? `<div class="old">${dps}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
   const items = [];
@@ -9052,7 +9081,7 @@ function wtable(w, team){
       const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
       sub = `${esc(s.nba)} · <i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} GP${why ? ' · ' + why : ''}`; row = x.g > 0 || x.gp ? cells(LL) : dash; soon = true; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
-      sub = `${esc(s.nba)} · ${lv ? `<em>${g - 1}/${g + L} GP</em>` : `${L ? `${g}/${g + L}` : g} GP`}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }
+      const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l ? cells(l) : cells({...zero(), gp: 0}); }   // K307
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
     return `<tr class="${l || soon ? '' : 'dnp'}${gst}${PJM && (!bn || w.upcoming) ? ' pjr' : ''}${bn ? ' bn' : ''}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
@@ -9867,6 +9896,29 @@ WIDE.addEventListener ? WIDE.addEventListener('change', render) : WIDE.addListen
 render();
 refreshLive();
 favLoad();   // F101
+// F79 (Serhat 15 Kas: "kişiye özel site, bunu yap, hazırla"): the login knows the person. /api/me on the site's Worker keeps their own team (the
+// header's team, localStorage 'me') and their settings (theme, League colours, Analysis on games / placement, Experimental, Projected) — the same
+// on every device. A new device opens on their team with their settings; a change anywhere is sent back (one call per change, after 0.8 s).
+// No login API (GitHub copy, local file): nothing changes. Screen test / local checks: localStorage 'memock' (JSON) stands in for the API.
+const MEPREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon'];
+let MEON = false, meT = null, meQ = {};
+async function meCall(body){ const m = st.get('memock');
+  if (m != null) { let o = {}; try { o = JSON.parse(m) || {}; } catch (e) {} if (body) { if (body.team != null) o.team = body.team; if (body.prefs) o.prefs = {...(o.prefs || {}), ...body.prefs}; localStorage.setItem('memock', JSON.stringify(o)); } return {team: o.team || null, prefs: o.prefs || {}}; }
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+  try { const r = await fetch('/api/me', body ? {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: c.signal, credentials: 'same-origin'} : {signal: c.signal, credentials: 'same-origin', cache: 'no-store'});
+    if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null; return await r.json(); } catch (e) { return null; } finally { clearTimeout(t); } }
+function meSend(k, v){ if (!MEON) return; if (k === 'me') { meCall({team: v || ''}); return; } meQ[k] = v; clearTimeout(meT); meT = setTimeout(() => { const p = meQ; meQ = {}; meCall({prefs: p}); }, 800); }
+{ const set0 = st.set; st.set = (k, v) => { set0.call(st, k, v); if (k === 'me' || MEPREFS.includes(k)) meSend(k, v); }; }
+async function meLoad(){ const M = await meCall(); if (!M) return; MEON = true; let ch = false;
+  const P = M.prefs || {}; MEPREFS.forEach(k => { if (P[k] != null && st.get(k) !== P[k]) { try { localStorage.setItem(k, P[k]); } catch (e) {} ch = true; } });
+  const mine = {}; MEPREFS.forEach(k => { const v = st.get(k); if (v != null && P[k] == null) mine[k] = v; }); if (Object.keys(mine).length) meCall({prefs: mine});   // first login on this device: its settings become the person's
+  if (M.team && teams.includes(M.team) && sel.value !== M.team) { sel.value = M.team; try { localStorage.setItem('me', M.team); } catch (e) {} showMe(); openMu = null; ch = true; }
+  else if (!M.team && sel.value) meCall({team: sel.value});
+  if (!ch) return;
+  applyTheme(st.get('theme') || (sysDark() ? 'dark' : 'light')); document.documentElement.classList.toggle('xp', st.get('xp') === '1');
+  heatOn = st.get('heat') !== '0'; glTkF = ['all', 'rel', 'none'].includes(st.get('tkf')) ? st.get('tkf') : 'rel'; glTkP = st.get('tkp') === 'in' ? 'in' : 'below'; pjOn = st.get('pjon') === '1';
+  cache = {}; drawIcons(); render(); }
+meLoad();
 })();
 </script>
 </body>

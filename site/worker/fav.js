@@ -8,9 +8,30 @@ const who = req => {
   if (!e) { try { const p = (req.headers.get('cf-access-jwt-assertion') || '').split('.')[1]; e = JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/'))).email || ''; } catch (x) {} }
   return e.trim().toLowerCase();
 };
+// F79 (Serhat 15 Kas: "bunu yap, hazırla"): the person behind the login — their own fantasy team and their settings, the same on every device.
+//   GET → {email, team, prefs}     PUT {team: "Underwood"} | {prefs: {theme: "dark", ...}} → {email, team, prefs}
+// KV key "me:<e-posta>" (same store as favourites). Only known setting keys and short string values are kept.
+const PREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon'];
+async function me(req, env, u) {
+  const email = who(req);
+  if (!email || !env.FAV) return J({ error: 'no login' }, 401);
+  const key = 'me:' + email;
+  let m = {}; try { m = JSON.parse((await env.FAV.get(key)) || '{}') || {}; } catch (x) {}
+  const out = () => J({ email, team: m.team || null, prefs: m.prefs || {} });
+  if (req.method === 'GET') return out();
+  if (req.method !== 'PUT') return J({ error: 'method' }, 405);
+  const o = req.headers.get('origin'); if (o && new URL(o).host !== u.host) return J({ error: 'origin' }, 403);
+  let b = {}; try { b = await req.json(); } catch (x) {}
+  if (typeof b.team === 'string' && b.team.length <= 60) m.team = b.team || null;
+  if (b.prefs && typeof b.prefs === 'object') { m.prefs = m.prefs || {};
+    for (const [k, v] of Object.entries(b.prefs)) if (PREFS.includes(k) && typeof v === 'string' && v.length <= 12) m.prefs[k] = v; }
+  await env.FAV.put(key, JSON.stringify(m));
+  return out();
+}
 export default {
   async fetch(req, env) {
     const u = new URL(req.url);
+    if (u.pathname === '/api/me') return me(req, env, u);
     if (u.pathname !== '/api/fav') return env.ASSETS.fetch(req);
     const email = who(req);
     if (!email || !env.FAV) return J({ error: 'no login' }, 401);
