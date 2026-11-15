@@ -401,10 +401,27 @@ def project(today=None, version=None, asof=False):
         if mate and mu != 1.0:
             mate = {**mate, "usg": mu}
 
+        # K344 (Serhat 15 Kas, Spencer / Jerome): a short absence (day-to-day or Out with a near date) of a teammate whose minutes he takes:
+        # proj.fill {"p", "min"} — those minutes for the games before the teammate's return (ESPN date; DTD without a date → the next game only)
+        fill = pj.get("fill") if isinstance(pj.get("fill"), dict) and pj["fill"].get("p") and pj["fill"].get("min") else None
+        fback = None
+        if fill:
+            fi = INJ.get(fill["p"]) or {}
+            if fi.get("status") == "Out" and fi.get("return"):
+                try:
+                    fback = dt.date.fromisoformat(fi["return"][:10])
+                except ValueError:
+                    fback = None
+            elif fi.get("status") not in ("Out", "Day-To-Day"):
+                fill = None
+            # day-to-day (ESPN's date is only "the next game") or Out without a date: the team's next game only
+
         def minutes(d, i):
             """i = oynayacağı kaçıncı maç (0'dan)."""
             if i < len(ramp):
                 return ramp[i]
+            if fill and (d < fback if fback else bool(upcoming) and d == upcoming[0]):
+                return float(fill["min"])
             if mate:
                 return float(mate.get("min_out") or base) if (mback is None or d < mback) else float(mate.get("min_back") or base)
             return base

@@ -31,7 +31,7 @@ def scenario(name, mins, rates=None):
 
 
 def check(since):
-    """KR-32: `since`ten sonra yazılmış görüşlerde `ros`, `proj.min` ile hesaplanan kademeden bir kademeden fazla uzaksa HATA."""
+    """KR-32 / K344: `since`ten sonra yazılmış görüşlerde `ros`, `proj.min` ile hesaplanan sıranın kademesi değilse (sınıra 10 sıradan yakın olmak serbest) HATA."""
     S = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "player_state.json"), encoding="utf-8"))["players"]
     T, bad, n = defter.TIERS, 0, 0
     for name, v in S.items():
@@ -42,7 +42,10 @@ def check(since):
         if not r:
             continue
         n += 1
-        if abs(T.index(r[1]) - T.index(v["ros"])) > 1:
+        lim = dict(zip(T, (10, 20, 35, 60, 100, 150, 10 ** 6)))
+        lo = ([0] + [lim[t] for t in T])[T.index(v["ros"])]      # the tier's rank band: (lo, hi]
+        hi = lim[v["ros"]]
+        if not (lo - 10 < r[0] <= hi + 10):                        # K344: the same tier, or within 10 places of its edge
             bad += 1
             print(f"HATA {name} [kr32_tier] ros {v['ros']} ama {pr['min']} dakikalık satır #{r[0]} ({r[1]}): kademeyi hesaptan yaz (tools/senaryo.py)")
     print(f"{n} görüş · {bad} hata")

@@ -41,6 +41,7 @@ Görüş yazdığın her oyuncu için Claude'un işi **formülün bilemeyeceği 
    bu oyuncu için karar ver ve gerekçesini yaz:** 4+ faul, maç içi sakatlık, farkla biten maç kural değil sorudur: onun kendi geçmişiyle tipik mi
    (kronik faulcu mu, takımı sık farkla mı kaybediyor)? Rolü bir takım arkadaşı paylaşıyorsa (Missi–Queen gibi) onun dakikasını da hesaba kat.
    Emin değilsen yine tek sayı + güven (KR-29).
+   Kısa yokluk (day-to-day takım arkadaşı) bu oyuncuyu ilk beşe taşıyorsa `proj.fill` (K344); uzun yokluk `proj.mate`.
 2. **Dakika başı üretimde yapısal sapma:** yalnız gerçek bir neden varsa (yıllara yayılan gelişme, rol değişikliğiyle kullanım, takım
    arkadaşı yokken şut hacmi, mekanik değişim). Küçük örneklemi formül halleder (geçmişe çekme); "3 maç az" diye kendin düzeltme.
    Yapısal sapma `proj.prior_off` / `mate.usg` ile ve hesapta `--rate` ile girer.

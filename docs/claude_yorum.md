@@ -604,6 +604,8 @@ gereksinimler `docs/projeksiyon.md`) her oyuncu için **beklenen dakika × dakik
 (`cur`), gelecek hafta (`next`) ve sezon sonu (`ros`: maç başı değer ve **projeksiyon sırası**). Hesabı kod yapar; **senin işin o oyuncunun
 ayarını vermek**: hangi geçmiş geleceği temsil ediyor, kaç dakika oynayacak, hangi maçları oynayacak. Görüşle projeksiyon el ele gider:
 ayarı sen yazarsın, sonucunu bir sonraki yazışında `ctx.projection`'da görürsün.
+**`proj.fill` (K344, Serhat 15 Kas, Spencer / Jerome):** bir takım arkadaşının kısa yokluğu (day-to-day ya da yakın dönüş tarihli Out) oyuncuyu ilk beşe ya da çok daha fazla dakikaya taşıyorsa `{"p": "<yok olan>", "min": <o maçlardaki dakika>}`; motor o oyuncunun ESPN dönüş tarihine kadarki maçlara bu dakikayı verir (tarihsiz DTD: yalnız sıradaki maç). Uzun yokluk `mate`'tir; ikisi birlikte olabilir. Outlook bu durumu bir cümleyle söyler ve `deps`'e rol gerçeğini yazar (`starter`, `min`): ilk beşe çıkış ya da aralığın 8+ dakika üstü tek maçta outlook'u bayatlatır (K344).
+
 **`proj.why` (K334, Serhat 15 Kas 19:47 / 20:02, S144):** oyuncu kartında projeksiyonun altında tek başına duran cümle. Tek cümle, sade İngilizce, neye dayandığını söyler: rol ve dakika, hangi döneme benzediği, varsa beklenen en büyük fark ("Starting again at about 34 minutes; expect his steals to cool from 2 a game toward his usual 1.3."). Jargon yok: 2P%, share, prior, pull, weight, z yazılmaz.
 ```json
 "proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.25}, "min": 32, "b2b": "plays",

@@ -310,6 +310,17 @@ def outlook_check(n, v, by, I, ros, today):
                 return f"{m:.0f} minutes a game over his last three (the outlook assumed {d['lo']:.0f}–{d['hi']:.0f})", True
         elif k == "team" and d.get("v") and (ros.get(n) or {}).get("team") not in (None, "", d["v"]):
             return f"now with {(ros.get(n) or {}).get('team')}", True
+    # K344 (Serhat 15 Kas, Spencer: the outlook said "backup at 20 minutes", the next game he started for Jerome and played 34; the note left the
+    # view unchanged and the outlook stood as current): ONE game that breaks the declared role is enough to rewrite — he started while the
+    # outlook says bench, or played 8+ minutes above its range. The text stays, faded, under the reason (KR-22) until the rewrite.
+    if rs:
+        g = rs[-1]
+        st_d = next((d for d in deps if d.get("k") == "starter"), None)
+        mn_d = next((d for d in deps if d.get("k") == "min" and isinstance(d.get("hi"), (int, float))), None)
+        if st_d and not st_d.get("v") and g.get("starter"):
+            return f"started on {md(g['date'])} ({g['min']:.0f} minutes)", True
+        if mn_d and g["min"] > mn_d["hi"] + 8:
+            return f"{g['min']:.0f} minutes on {md(g['date'])} (the outlook assumed {mn_d['lo']:.0f}–{mn_d['hi']:.0f})", True
     i = I.get(n) or {}
     if not any(d.get("k") == "out" for d in deps) and i.get("status") == "Out" and (i.get("date") or "") > at:
         return f"listed out on {md(i['date'])}", True
