@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-13_
   - Gerekçe: Brayden Burries yerine alırsak kazandırdığı: üçlük, top çalma, FG%; kaybettirdiği: ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.
   - Meleek Thomas: son 4 maç: 23dk 13.2p 2.8r 1.2s 2.8 3PM FG %51 · H5 3 maç | Brayden Burries: H5 3 maç
 - Bırakma sırası (görüşe göre, en zayıftan): Brayden Burries (ROS Top 100–150+ · görüş 2026-11-14); Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~1.12'e kadar · görüş 2026-11-14); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-14)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Kel'el Ware, Karl-Anthony Towns, Lauri Markkanen
+- Bırakılmaz (CORE / STASH): Lauri Markkanen, Austin Reaves, Karl-Anthony Towns, Kel'el Ware, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-14 · H5 3 maç · son 3 maç: 23dk 12.7p 1.7r 1.3s 2.3 3PM FG %60 — kalan ekleme hakkı bitti (1/3)
@@ -28,33 +28,33 @@ _Son maç günü: 2026-11-13_
 - 🆕 **Mo Bamba** — 1 Burger 🍔 (3 Centers yerine) · sahibi: Emekli · karar: ligimizde sahipli · son 4 maç: 18dk 6.0p 5.0r 2.2b
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (heel) didn't participate in Saturday's practice, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Sunday's game against the Spurs. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Michael Porter Jr.** (BKN, Game Time Decision) Out: Porter (personal) is out for Saturday's game against the Grizzlies, Brian Lewis of the New York Post reports. → dakika açılabilir: Danny Wolf, Egor Demin, Keon Ellis
-- 🆕 **Donovan Mitchell** (CLE, Young Bloods — lineup haftasının rakibi) Out: Mitchell (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
-- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) has been ruled out for Sunday's game against the Wizards. → dakika açılabilir: Marcus Smart
-- 🆕 **James Harden** (CLE, Emekli) Out: Harden (calf) has been ruled out for Saturday's game against Dallas. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Jarrett Allen** (CLE, TheHouseNegroCollective) Out: Allen (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Mario Hezonja
+- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) has been ruled out for Sunday's game against the Wizards. → dakika açılabilir: Marcus Smart
 - 🆕 **Peyton Watson** (CLE, The Monk) Out: Watson (hamstring) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
-- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (right foot injury management) has been ruled out for Sunday's game against the Pacers. → dakika açılabilir: Dean Wade, Adem Bona, Jabari Walker
+- 🆕 **Ty Jerome** (MEM, Emekli) Out: Jerome (hip) has been ruled out for Saturday's game against the Nets. → dakika açılabilir: Jerami Grant, Cam Spencer, Javon Small
 - 🆕 **Nic Claxton** (CHI, UC — bu haftaki rakip) Out: Claxton (hamstring) is out for Saturday's game against the Timberwolves, K.C. Johnson of Chicago Sports Network reports.
-- Sakatlık listesinden çıkanlar (sahipli): Paul George, Nolan Traore, Luka Doncic, Klay Thompson, Yves Missi, LeBron James
+- 🆕 **Donovan Mitchell** (CLE, Young Bloods — lineup haftasının rakibi) Out: Mitchell (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (right foot injury management) has been ruled out for Sunday's game against the Pacers. → dakika açılabilir: Dean Wade, Adem Bona, Jabari Walker
+- 🆕 **James Harden** (CLE, Emekli) Out: Harden (calf) has been ruled out for Saturday's game against Dallas. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- Sakatlık listesinden çıkanlar (sahipli): Paul George, Nolan Traore, Brandon Miller, Luka Doncic, Klay Thompson, Yves Missi, LeBron James
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Kevin Huerter (DET)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~24.11'e kadar · görüş 2026-11-14 — Jaxson Hayes'den iyi değil (görüşe göre)
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 20); hücumda daha fazla top alıyor
   - son 3 maç: 31dk 15.7p 2.7r 1.3s 2.0b 1.7 3PM FG %52 · gelecek hafta 4 maç
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-14 — kalan ekleme hakkı bitti (1/3)
-  - Veride: hücumda daha fazla top alıyor
+  - Veride: hücumda daha fazla top alıyor; Austin Reaves yokken 28dk (normalde 24); Austin Reaves dönüşü ~17.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 23dk 12.7p 1.7r 1.3s 2.3 3PM FG %60 · gelecek hafta 3 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-14
-  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 18); Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 18); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor; Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 26dk 14.3p 1.3r 3.3 3PM FG %54 · gelecek hafta 3 maç
 - **Patrick Williams (CHI)** — ROS Top 150–150+ · görüş 2026-11-14
   - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 20)
   - son 3 maç: 26dk 9.7p 4.7r 1.0s 1.7 3PM FG %61 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-14
-  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 4 maç: 21dk 8.8p 2.0r 1.0s 1.8 3PM FG %36 · gelecek hafta 3 maç
 - **Jabari Walker (PHI)** — ROS Top 150–150+ · görüş 2026-11-09
   - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 6); Joel Embiid yokken 19dk (normalde 12); Joel Embiid dönüşü ~16.11 bekleniyor (gelecek haftadan önce)
@@ -63,7 +63,7 @@ _Son maç günü: 2026-11-13_
   - Veride: dakikası arttı: son 3 maç 15dk (önceki maçlar 5)
   - son 3 maç: 15dk 8.3p 2.0r 1.0 3PM FG %47 · gelecek hafta 3 maç
 - **Alijah Martin (TOR)** — ROS 150+ · görüş 2026-11-14
-  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Scottie Barnes yokken 22dk (normalde 7); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 16dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Kawhi Leonard yokken 16dk (normalde 3); Kawhi Leonard dönüşü ~23.11 bekleniyor; Scottie Barnes yokken 22dk (normalde 7); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 18dk 7.0p 2.7r 1.3s 1.7 3PM FG %53 · gelecek hafta 3 maç
 - **Taylor Hendricks (MEM)** — ROS 150+ · görüş 2026-11-14
   - Veride: 19dk (beklenen ~8) ama maç 31 farkla bitti: çöp dakika olabilir; dakikası arttı: son 3 maç 11dk (önceki maçlar 5)
@@ -72,16 +72,16 @@ _Son maç günü: 2026-11-13_
 ## 5. Kadrom
 - ⚠️ Jaxson Hayes: dakikası düştü: son 3 maç 20dk (önceki maçlar 28); Out: Hayes (knee) has been ruled out for Sunday's game against the Spurs.
 - ⚠️ Lauri Markkanen: uzun süre yok: Markkanen has been diagnosed with a non-displaced fracture in his right hand and will be sidelined for at leas
-- ⚠️ Austin Reaves: gün gün: Reaves (heel) didn't participate in Saturday's practice, Dave McMenamin of ESPN.com reports.
+- ⚠️ Austin Reaves: Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com repor
 - Dün gece iyi: Karl-Anthony Towns 34dk 23.0p 15.0r 3.0s 3.0 3PM FG %47 · Norman Powell 31dk 33.0p 5.0r 1.0s 4.0 3PM FG %63
 - Dün gece kötü: Brayden Burries 19dk 3.0p 4.0r 1.0 3PM FG %25
 
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde STL, FG%, TO · geride PTS, REB, AST, BLK, 3PM, FT% · oynanan maç 20–23 · kalan maç 11–10
 - Gelecek hafta (H5, Young Bloods): benim ilk 10 34 maç vs Young Bloods 36
-- H5 önerilen ilk 10: Robert Williams III 4, Austin Reaves 3, Grayson Allen† 2, Tyler Herro 3, Jaxson Hayes 4, Kel'el Ware 3, Brayden Burries 3, Karl-Anthony Towns† 4, Norman Powell† 4, John Collins 4 · yedek: Santi Aldama 3, Lauri Markkanen 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, FT%, TO · geride 3PM · punt: AST (2%)
+- H5 önerilen ilk 10: Norman Powell† 4, Grayson Allen† 2, Austin Reaves 3, Karl-Anthony Towns† 4, Kel'el Ware 3, Robert Williams III 4, Brayden Burries 3, Jaxson Hayes 4, John Collins 4, Tyler Herro 3 · yedek: Lauri Markkanen 4, Santi Aldama 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (1%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (FT% +4%)
 
 ## Kontrol (docs/tavsiye.md)
