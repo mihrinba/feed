@@ -197,7 +197,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "proj_w": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
+    "proj_w": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -919,6 +919,37 @@ def reeval_of(n):
     return _RV.get(n)
 
 
+_PROJ = None
+def proj_rank(pn):
+    global _PROJ
+    if _PROJ is None:
+        try:
+            _PROJ = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "proj_week.json"), encoding="utf-8")).get("players") or {}
+        except Exception:
+            _PROJ = {}
+    return ((_PROJ.get(pn) or {}).get("ros") or {}).get("rank")
+
+
+TIER_ORDER = ["Top 10", "Top 20", "Top 35", "Top 60", "Top 100", "Top 150", "150+"]
+def tier_of_rank(r):
+    for t, hi in zip(TIER_ORDER, (10, 20, 35, 60, 100, 150)):
+        if r <= hi:
+            return t
+    return "150+"
+
+
+def check_proj_gap(pn, v):
+    """K319 (15 Kas: Gary Trent Jr. görüş Top 150, projeksiyon #334): görüşün ROS kademesi ile projeksiyon sırası 2+ kademe ayrıysa yeniden bak."""
+    r, ros = proj_rank(pn), v.get("ros")
+    if not r or ros not in TIER_ORDER or v.get("role") == "out":
+        return []
+    g = TIER_ORDER.index(tier_of_rank(r)) - TIER_ORDER.index(ros)
+    HI = dict(zip(TIER_ORDER, (10, 20, 35, 60, 100, 150)))
+    if abs(g) >= 2 or (ros in HI and r > HI[ros] * 1.5):
+        return [("UYARI", "ros_vs_proj", f"görüş ROS {ros}, projeksiyon #{r} ({tier_of_rank(r)}): {abs(g)} kademe fark; görüşü ya da projeksiyon ayarını (proj) yeniden yaz")]
+    return []
+
+
 def check_dates(pn, v):
     """K299 / K300 (15 Kas): re-evaluation ≠ return; a long-absent teammate's stretch needs its own dated tier."""
     out = []
@@ -998,6 +1029,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
     out += check_outlook(pn, v)
     out += check_dates(pn, v)
+    out += check_proj_gap(pn, v)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
