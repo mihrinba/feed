@@ -509,6 +509,14 @@ PROBE = r"""
     const kb = document.querySelector('#cpk.on .cpkb'); if (kb && W < 700 && kb.getBoundingClientRect().top > 60) add('R153', `arama penceresi üstten başlamıyor (üst ${Math.round(kb.getBoundingClientRect().top)} px): az sonuçta klavyenin altında kalır`);
     if ([...document.querySelectorAll('.rd-sc .rd-sea')].some(vis)) add('R153', 'Team gün şeridinde Season kayan günlerin içinde (solda sabit olmalı)');
     if ([...document.querySelectorAll('#sheet.on .n1own')].some(vis)) add('R153', 'kartta ayrı Ownership satırı var (Draft / Waiver kutusunun içinde olmalı)'); }
+  // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
+  // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
+  document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();
+    for (let a = bt.parentElement; a && a !== document.body; a = a.parentElement) { const cs = getComputedStyle(a); if (/(hidden|clip)/.test(cs.overflowX + cs.overflowY)) { const q = a.getBoundingClientRect();
+      if (r.top < q.top - 0.5 || r.bottom > q.bottom + 0.5 || r.left < q.left - 0.5 || r.right > q.right + 0.5) { add('R154', `"${bt.textContent.trim().slice(0, 18)}" düğmesi ${a.className || a.tagName} içinde kesiliyor`); } break; } } });
+  if (W >= 1080 && ['mu', 'mu_pj'].includes(view)) { document.querySelectorAll('#out .mwct td.cv>span').forEach((sp, i) => { const th = sp.closest('table').querySelectorAll('thead th')[sp.closest('td').cellIndex]; const k = th ? th.textContent.trim() : '';
+      if ((k === 'FG' || k === 'FT') && /^\.\d{2}$/.test(sp.textContent.trim())) add('R154', `geniş kategori tablosunda ${k} iki hane (${sp.textContent.trim()})`); });
+    const tg = document.querySelector('#out .mu-tgw'); if (tg && vis(tg) && tg.getBoundingClientRect().top > innerHeight) add('R154', 'Hide / Show list düğmesi ilk ekranda görünmüyor'); }
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
