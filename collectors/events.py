@@ -276,6 +276,7 @@ def proj_ctx(name):
 
 OUTLOOK_DAYS = 14
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
+KR32_PER_RUN = 8                              # old views refreshed per run (KR-32)
 
 
 def outlook_check(n, v, by, I, ros, today):
@@ -1010,6 +1011,29 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # KR-32 / K344 (Serhat 15 Kas 22:18): views written before "the tier comes from the line" whose tier is not the computed one (tools/senaryo.py,
+    # 10 places of slack at the edge) → a review, a few a run (rostered players first) — the old views are refreshed in turn, not in one batch
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import senaryo as SEN
+        T_ = SEN.defter.TIERS
+        lim = dict(zip(T_, (10, 20, 35, 60, 100, 150, 10 ** 6)))
+        cand = []
+        for n, v in PST.items():
+            pr = v.get("proj") or {}
+            if n in DUE or v.get("role") == "out" or v.get("ros") not in T_ or not pr.get("min"):
+                continue
+            r = SEN.scenario(n, float(pr["min"]))
+            if not r:
+                continue
+            lo, hi = ([0] + [lim[t] for t in T_])[T_.index(v["ros"])], lim[v["ros"]]
+            if not (lo - 10 < r[0] <= hi + 10):
+                cand.append((r[0], n, f"kr32: view {v['ros']}, but the line at {pr['min']:g} minutes ranks #{r[0]} ({r[1]}); write the tier from the line"))
+        for _, n, why_ in sorted(cand)[:KR32_PER_RUN]:
+            DUE[n] = why_
+            pool.add(n)
+    except Exception as e:                    # the check must never stop the event run
+        print("kr32 check skipped:", e)
     # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
     LO = long_out(I, PST, by, today)
     for n, v in PST.items():
