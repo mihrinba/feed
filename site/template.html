@@ -6102,6 +6102,13 @@ html body .mu-gp .mu-ox{color:var(--muted) !important}   /* K307: "+3 missed" is
 .olk .vk{flex:none;font:800 10.5px Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;font-style:normal;padding:3px 7px;border-radius:6px}
 .olk .vk-add{background:#1e8a4c;color:#fff} .olk .vk-stream{background:color-mix(in srgb,#1e8a4c 16%,var(--card));color:#1e8a4c} .olk .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00}
 :root[data-theme="dark"] .olk .vk-watch{color:#f0b54a} :root[data-theme="dark"] .olk .vk-stream{color:#5fd08f}
+/* S138 (Serhat 15 Kas 16:43: "maçı olmayanın silik görünmesi takımı incelemeyi zorlaştırıyor… maçı olanları daha ufak, basit vurgula; hepsi görünür olsun"):
+   Today — every player at full strength (no fade for no game / finished); who plays today is a thin bar at the row's left edge:
+   orange = game later today, green = on court now (K23), grey = his game is over. "no game" stays in the small grey line under the name. */
+html body .ptb tr.ng td.n b,html body .ptb tr.ng td.rp,html body .ptb tr.ng td.n small{opacity:1 !important}
+html body .ptb.td tr.g-post td,html body .wt tr.g-post td{opacity:1 !important}
+html body .ptb.td tr.g-pre td.rp{box-shadow:inset 3px 0 0 var(--acc)} html body .wt tr.g-pre td.ps{box-shadow:inset 3px 0 0 var(--acc)}
+html body .ptb.td tr.g-post td.rp{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--muted) 70%,transparent)} html body .wt tr.g-post td.ps{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--muted) 70%,transparent)}
 </style>
 </head>
 <body>
