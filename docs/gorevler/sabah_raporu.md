@@ -34,24 +34,39 @@ Her gün hesapla (Python betiği, scratch dizininde):
 ## 6. Göndermeden önce sına
 Bir alt ajan (Agent, model opus) başlat; taslağı ve dosya yollarını ver: "Serhat gibi itiraz et: gözden kaçan boştaki, yanlış maç sayısı / kilit haftası, kategori uyumu hatası, sakatlık. Her itiraza dosyadan kanıt. Repodaki veri NBA bilginden yenidir: takımı / rolü hafızana göre yanlış sayma." Haklı itirazlara göre düzelt.
 
-## 7. Rapor
-Taranabilir, gereksiz tekrar ve sayı yığını yok; uydurma istatistik yok, emin olmadığına "emin değilim".
-- **Karar:** 0–3 hamle ("X'i bırak, Y'yi al — $N" / "Bugün hamle yok"); her hamle için 2–3 cümle: görüş farkı, kategori uyumu (kazandırır / kaybettirir), oynayacağı haftanın maç sayısı.
+## 7. Rapor: kısa mesaj + uzun sürüm (K306, Serhat 15 Kas)
+Serhat 15 Kas: "sabah raporu çok lüzumsuz bilgilerle dolu, orada gece önemli bir şey olmuş mu göremiyorum; kısaltalım ya da bir kısa bir uzun versiyonu olsun."
+**İki çıktı:** (1) SendUserMessage ile KISA mesaj, (2) uzun sürüm dosyada (`reports/sabah/YYYY-MM-DD.md`, 8. adımın commit'ine girer). Uzun sürüm mesaj olarak gönderilmez.
+
+**Kısa mesaj — en çok ~10 satır, üç blok, bu sırayla; başka bir şey yok:**
+1. **Gece ne oldu.** Kaynak: `python3 lib/overnight.py --hours 14` (sitedeki Overnight şeridiyle aynı veri) + dün gecenin maç notları (`advice.json`). Yalnız kararı değiştirenler:
+   kadromda sakatlık / durum değişikliği (oyuncu, ne oldu, bu hafta kaç maç kaçırır), bu hafta ve gelecek hafta rakibimin kadrosunda önemli sakatlık,
+   ligde fırsat yaratan önemli sakatlık (çıktıdaki `opp`: kim boşta, bizim kararımız AL / BEKLE / ALMA, tek cümle neden). Her madde tek satır.
+   Hiçbiri yoksa tek satır: "Gece önemli bir şey yok."
+2. **Waiver kararı.** Tek satır: "X'i bırak, Y'yi al — $N" ya da "Bugün hamle yok"; altına en çok iki cümle gerekçe (görüş farkı, kategori uyumu, oynayacağı haftanın maç sayısı).
+3. **Dizilişte dikkat.** Yalnız bugün yapılacak bir şey varsa (sakat oyuncuyu IL'ye, yedekle değiştir, kilitten önce); yoksa bu blok yazılmaz.
+Sona tek satır: "Uzun sürüm: reports/sabah/<tarih>.md". Sayı yığını, takım profili tablosu, Dan board'u, radar listesi kısa mesaja girmez.
+Kadro verisi bayatsa (3. adım) bunu kısa mesajın en başına tek satır yaz.
+
+**Uzun sürüm (dosya), taranabilir; uydurma istatistik yok, emin olmadığına "emin değilim":**
+- **Karar:** 0–3 hamle; her hamle için 2–3 cümle: görüş farkı, kategori uyumu (kazandırır / kaybettirir), oynayacağı haftanın maç sayısı.
+- **Gece ne oldu:** kısa mesajdakinin ayrıntısı (haber cümlesi, kaynak, fırsat adayları ve görüşleri).
 - **Takım profili:** güçlü / sınırda / zayıf kategoriler (tek satır) ve bu hafta rakibe karşı durum (hafta_tahmin), gelecek hafta rakip ve maç sayısı (ben vs rakip).
-- **Kadrom:** sadece dikkat gerektirenler (sakatlık, görüş değişimi, dün gece); bırakma sırası.
+- **Kadrom:** sadece dikkat gerektirenler; bırakma sırası.
 - **Radar:** en çok 6 boştaki — görüş, uyum, maç sayısı, karar (AL / BEKLE / ALMA) ve "neyi görürsek alırız".
-- **Dan'in board'u** (`board_updated`): boştakiler için tek satır "Dan: <sebep> · Biz: katılıyoruz / katılmıyoruz — <görüş + uyum gerekçesi>"; ligde sahipli olanlar tek satırda isimle.
-- **Algoritma ile fark:** brief.md'nin önerisi senin kararından farklıysa tek satır "Algoritma: … / Benim kararım: … çünkü …".
-- Sonda "Kontrol: N itiraz, M'si kararı değiştirdi" ve "Hata listesi" (sadece dosyadan doğruladığın algoritma / yorum / veri hataları).
+- **Dan'in board'u** (`board_updated`): boştakiler için tek satır "Dan: <sebep> · Biz: katılıyoruz / katılmıyoruz — <gerekçe>"; sahipli olanlar tek satırda isimle.
+- **Algoritma ile fark:** brief.md'nin önerisi farklıysa tek satır.
+- Sonda "Kontrol: N itiraz, M'si kararı değiştirdi" ve "Hata listesi".
 
 ## 7b. Salı günleri: haftalık projeksiyon değerlendirmesi (F102)
 Bugün Salı ise (ya da geçen haftanın `reports/proj_eval/W<n>.md` raporu var ve henüz hiçbir sabah raporunda anlatılmadıysa: `reports/proj_eval/W<n>.json`'da `"told"` yok)
-`docs/gorevler/projeksiyon_degerlendirme.md`'yi uygula ve sonucu raporun sonuna "Projeksiyon · Hafta n" bölümü olarak ekle; sonra o JSON'a `"told": "<tarih>"` yaz
+`docs/gorevler/projeksiyon_degerlendirme.md`'yi uygula ve sonucu uzun sürümün sonuna "Projeksiyon · Hafta n" bölümü olarak ekle (kısa mesaja yalnız tek satır özet); sonra o JSON'a `"told": "<tarih>"` yaz
 (bu dosya 8. adımdaki commit'e girer). Öneri yazman gerekirse `reports/oneriler.json` ve `docs/backlog.md` (yeni numara en büyüğün bir fazlası) da o commit'e girer.
 
 ## 8. Dosya yazma
+Uzun sürüm `reports/sabah/YYYY-MM-DD.md` her gün yazılır ve commit'e girer.
 Her çalışmanın sonunda iz bırak (görev akışı): `python3 tools/akis.py iz sabah_raporu` → `data/durum.json` değişir; **liste boş olsa da** bu dosyayı commit et ("sabah raporu: iz"), push et.
-Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme.
+Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: <tarih>" ya da "sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme (reports/sabah/ hariç).
 
 ## Sabit kurallar
 Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna, advisor/ koduna ve workflow'lara dokunma; kadro verisi olmadan oyuncu önerisi yok; force push yok.
