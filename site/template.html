@@ -9815,10 +9815,8 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); paint(); });
   document.querySelectorAll('#out [data-musx]').forEach(el => el.onclick = e => { e.stopPropagation(); if ((history.state || {}).mus) closeAll(); else musClose(); });
   { const m = $('#out #mus'); if (m) { m.onclick = e => { if (e.target === m) musClose(); };
-    const bx = m.querySelector('.box'); let y0 = null, dy = 0;   // pull the sheet down (from its top) to close it, like the player card
-    bx.addEventListener('touchstart', e => { y0 = bx.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; }, {passive: true});
-    bx.addEventListener('touchmove', e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { bx.style.transform = `translateY(${dy}px)`; if (e.cancelable) e.preventDefault(); } else { y0 = null; bx.style.transform = ''; } }, {passive: false});
-    bx.addEventListener('touchend', () => { if (y0 == null) return; y0 = null; if (dy > 90) musClose(); else bx.style.transform = ''; });
+    const bx = m.querySelector('.box');   // K329 (Serhat 15 Kas 16:25: "oyuncu profili çok smooth, matchup'taki takım popup'ı çok kötü"): the card's own pull-down (dragClose)
+    dragClose(bx, {on: () => !!m.isConnected, el: () => bx, bg: m, close: () => musClose()});
     const tp = m.querySelector('.musp'); if (tp) tp.onclick = e => { e.stopPropagation(); const t = tp.dataset.tm; MUS = null; paint(); history.replaceState({...(history.state || {}), mus: 0, tp: 1}, ''); openTeam(t); }; } }
   document.querySelectorAll('#out .mwct tr[data-wsd], #out .mwsw [data-wsd], #out .mwh b[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
