@@ -13,6 +13,30 @@ def tri(a):
     return ABBR.get(a, a)
 
 
+# K290 (Serhat 14 Kas): NBA Cup week (7–13 Dec). ESPN lists only the 12–13 Dec games plus "TBD v TBD"; every team's two Cup-week games are
+# announced when the group stage ends (late Nov). Until then each team gets placeholder games ("TBD" opponent, tbd=True) up to CUP["n"] games in
+# the 8–11 Dec window, so weekly game counts (Matchups, the card's coming weeks, projections) say 3, not 1. Real games replace them as ESPN lists them.
+CUP = {"from": "20261208", "to": "20261211", "days": ["20261208", "20261210"], "n": 2}
+
+
+def cup_fill(cache, today=None):
+    today = (today or dt.date.today()).strftime("%Y%m%d")
+    for k in list(cache):
+        if CUP["from"] <= k <= CUP["to"]:
+            cache[k] = [e for e in cache[k] if not (isinstance(e, dict) and e.get("tbd"))]
+    if today > CUP["to"]:
+        return cache
+    teams = {t for v in cache.values() for e in v if isinstance(e, dict) for t in (e.get("home"), e.get("away")) if t and t != "TBD"}
+    for t in sorted(teams):
+        real = sum(1 for k, v in cache.items() if CUP["from"] <= k <= CUP["to"] for e in v
+                   if isinstance(e, dict) and t in (e.get("home"), e.get("away")))
+        busy = {k for k, v in cache.items() for e in v if isinstance(e, dict) and t in (e.get("home"), e.get("away"))}
+        free = [d for d in CUP["days"] + ["20261209", "20261211"] if d >= today and d not in busy]   # never two games on one day
+        for d in free[:max(0, CUP["n"] - real)]:
+            cache.setdefault(d, []).append({"id": f"tbd-{t}-{d}", "home": t, "away": "TBD", "done": False, "at": "", "tbd": True})
+    return cache
+
+
 def schedule(cal, today_et, through, far=None):
     """Sezon başından `through` tarihine kadar tüm maçlar. Geçmiş günler önbellekten.
     far: `through`'dan sonra bu tarihe kadar olan günler sadece önbelleğe yazılır (yoksa bir kez çekilir, sonra yenilenmez),
@@ -39,7 +63,7 @@ def schedule(cal, today_et, through, far=None):
         d += dt.timedelta(days=1)
     while far and d <= far:
         key = d.strftime("%Y%m%d")
-        if key not in cache or any(isinstance(x, dict) and not x.get("at") for x in cache[key]):   # tip-off times (15 Kas): older cache rows lack them
+        if key not in cache or any(isinstance(x, dict) and (not x.get("at") or "TBD" in (x.get("home"), x.get("away"))) for x in cache[key]):   # K290: Cup days refreshed until ESPN names the games   # tip-off times (15 Kas): older cache rows lack them
             j = http_json(f"{SITE}/scoreboard?dates={key}&limit=50")
             if j is not None:
                 cache[key] = [{"id": e["id"], "home": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("home")),
@@ -47,6 +71,9 @@ def schedule(cal, today_et, through, far=None):
                               for e in j.get("events", [])]
                 time.sleep(0.15)
         d += dt.timedelta(days=1)
+    cup_fill(cache, today_et)
+    games = [g for g in games if not (CUP["from"] <= g["date"].replace("-", "") <= CUP["to"])] + \
+            [dict(e, date=f"{k[:4]}-{k[4:6]}-{k[6:]}") for k in sorted(cache) if CUP["from"] <= k <= CUP["to"] and k <= through.strftime("%Y%m%d") for e in cache[k]]
     save_json(cache_p, cache)
     return games
 

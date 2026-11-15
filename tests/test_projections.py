@@ -51,3 +51,17 @@ def test_kisa_yokluklar_takim_gunlerinden():
     td = {"AAA": {f"2026-11-{d:02d}" for d in range(1, 21)}}
     rows = [G(f"2026-11-{d:02d}") for d in (1, 2, 4, 5, 6, 19, 20)]                             # 3 Kas'ı kaçırdı (kısa); 7–18 uzun sakatlık
     assert pj.short_absences(rows, 10, td) == (7, 1)
+
+
+def test_cup_fill_k290():
+    """K290: Cup week, every team gets placeholder games up to 2 in 8–11 Dec; real games replace them; nothing after the week."""
+    import datetime as dt
+    from collectors import espn
+    c = {"20261208": [{"id": "1", "home": "TBD", "away": "TBD"}], "20261210": [{"id": "2", "home": "LAL", "away": "BOS"}],
+         "20261212": [{"id": "3", "home": "MIA", "away": "NYK"}]}
+    espn.cup_fill(c, dt.date(2026, 11, 15))
+    n = lambda t: sum(t in (e["home"], e["away"]) for k in ("20261208", "20261209", "20261210", "20261211") for e in c.get(k, []))
+    assert n("MIA") == 2 and n("LAL") == 2 and n("BOS") == 2
+    assert sum(1 for e in c["20261208"] if e.get("tbd")) == 4      # LAL, BOS: one real game, one placeholder each; MIA, NYK: two (8 and 10 Dec)
+    espn.cup_fill(c, dt.date(2026, 12, 12))
+    assert not any(e.get("tbd") for v in c.values() for e in v)

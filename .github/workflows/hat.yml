@@ -25,6 +25,22 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests openpyxl
+      - name: "Yahoo sayfaları bayatsa önce oku (K322: GitHub zamanlanmış çalıştırmaları atlayabiliyor)"
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, datetime as dt, subprocess, sys
+          from zoneinfo import ZoneInfo
+          try:
+              Y = json.load(open("data/league/2026-27/sources/yahoo_pages.json"))
+              t = dt.datetime.strptime(Y.get("last_ok", "2000-01-01 00:00"), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Europe/Amsterdam"))
+          except Exception:
+              t = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+          age = (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 3600
+          print(f"Yahoo sayfaları {age:.1f} saat önce okundu")
+          if age > 5:
+              sys.exit(subprocess.call([sys.executable, "collectors/yahoo_pages.py"]))
+          PY
       - name: NBA.com ilk beş pozisyonları (PG/SG/SF/PF/C)
         continue-on-error: true
         run: python collectors/nba_pos.py

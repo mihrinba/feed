@@ -146,6 +146,18 @@ senin görüşün (ROS kademesi, `ros`)**, tarihli değişim kutuda basamak, ko�
 Aralık (`ros_range`) çizilmez (OD25, 8 Kas: yeni kart grafiği tek kutu); okuyan kademeyi ve okları görür. Yorum metni bu grafiğin
 söylemediğini söyler: **neden**.
 
+
+**Q. Sonuç etiketi ve cümlesi: `verdict` + `bottom` (F113, KR-25, Serhat 15 Kas: "bir sonuç cümlesi iyi giderdi").** Sitenin News sekmesi
+(Injuries / Opportunities) her kartın sonunda tek satır gösterir. Yazılacak notlar: (1) `kind: injury` notu (sakatlanan oyuncuya yazılan),
+(2) ligde **sahipsiz** bir oyuncuya yazılan her not (fırsat). Bu notlara iki alan eklenir:
+- `verdict` ∈ `Add` (kalıcı rol, uzun vadeli değer), `Stream` (kısa süreli: bir sakatlık / takvim bitene kadar), `Watch` (henüz değil; neyi
+  görürsek değişeceği `bottom`'da), `Hold` (sakat ama kısa ya da değeri yokluğa değer: kadrosunda tutmak normal), `Nobody` (sakatlıktan
+  ligde kimse alınacak kadar yararlanmıyor). Injury notu için Hold / Nobody / Stream / Add (Stream ve Add: takımda kimin alınacağı
+  `bottom`'da adıyla); fırsat notu için Add / Stream / Watch.
+- `bottom`: **tek cümle**, 20 kelimeyi geçmez, sonucu söyler (ne kadar sürer, kim / hangi kategori). Ör. Curry: "No GSW free agent
+  becomes a top-100 player; LJ Cryer is a threes-only stream until mid-December."
+Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse
+HATA; `bottom` 20 kelimeyi aşarsa UYARI; injury notunda `verdict` yoksa UYARI (eski notlar sitede satırsız görünür).
 **1. Kademeler (sadece bunlar):** `Top 10` · `Top 20` · `Top 35` · `Top 60` · `Top 100` · `Top 150` · `150+`.
    Eşit aralıklı (kademe başına ~0.15 maç başı değer; üç sezonda ölçüldü). Eski adlar (Top 25 / 50 / 80 / 120 / 160 / 160+) yok
    (check_takes `v11_old_tier` HATA). "Outside the Top 150" = `150+`.

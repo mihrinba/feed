@@ -137,6 +137,9 @@ def priors(P):
     return out
 
 
+LGPCT = {}
+
+
 def player_rates(rows, w, pri, P, pj, src):
     """Dakika başı oranlar + yüzdeler (çekilmiş) ve çekmenin etkisi. → (rate{reb.. fga2,tpa,fta}, pct{p2,p3,ft}, pencere dakikası, adj)"""
     last = ymd(rows[-1]["date"])
@@ -187,6 +190,11 @@ def player_rates(rows, w, pri, P, pj, src):
         if PT and PT[at] >= 30 and p not in off and not allp:
             k = P["k_att"][p]
             pct[p] = (S[mk] + k * PT[mk] / PT[at]) / (S[at] + k)
+        elif LGPCT.get(p) and p not in off and not allp:
+            # K318 (Serhat 15 Kas, Allen vs Meleek Thomas): a rookie / no-history player was not pulled at all — his hot shooting stood as it was
+            # while a veteran's was pulled to his career. Now the league average is his prior, with the same strength.
+            k = P["k_att"][p]
+            pct[p] = (S[mk] + k * LGPCT[p]) / (S[at] + k)
         else:
             pct[p] = raw_pct[p] if raw_pct[p] else (now or 0)
         if now is not None and S[at] >= 10 and abs(pct[p] - now) >= .02:
@@ -300,6 +308,8 @@ def project(today=None, version=None, asof=False):
     box = read_box(BOX)
     if asof:
         box = [r for r in box if r["date"] < today.isoformat()]
+    _L = agg([r for r in box if r.get("played") and (r.get("min") or 0) > 0])
+    LGPCT.update({"p2": _L["fgm2"] / _L["fga2"] if _L["fga2"] else None, "p3": _L["tpm"] / _L["tpa"] if _L["tpa"] else None, "ft": _L["ftm"] / _L["fta"] if _L["fta"] else None})
     by, allrows = collections.defaultdict(list), collections.defaultdict(list)
     for r in sorted(box, key=lambda r: r["date"]):
         allrows[r["name"]].append(r)

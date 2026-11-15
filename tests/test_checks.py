@@ -38,3 +38,12 @@ def test_important_injury_missing_flagged():
     ctx = _ctx(injuries=inj, diff={"inj_updated": ["Star"]},
                players={"s": {"name": "Star", "owner": "T", "season": {"min": 34}, "proj": None}})
     assert bad(checks.run(ctx, _D(), {}), "onemli_sakatlik") == ["Star"]
+
+
+def test_f113_verdict_bottom():
+    import check_takes as ct
+    codes = lambda x: {c for _, c, _ in ct.check_take("A B", {"text": "x.", "at": "2026-11-16T10", **x}, {}, {}, {})}
+    assert "f113_verdict" in codes({"verdict": "Buy"})
+    assert "f113_verdict" not in codes({"verdict": "Stream", "bottom": "Threes until mid-December."})
+    assert "f113_bottom" in codes({"verdict": "Add", "bottom": " ".join(["w"] * 21)})
+    assert "f113_missing" in codes({"kind": "injury"})
