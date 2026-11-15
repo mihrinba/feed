@@ -3998,7 +3998,8 @@ async function fetchDay(iso){
   if ((D.days || []).includes(iso) && iso < nbaDay()) { try { const r = await fetch(`days/${iso}.json`, {cache: 'force-cache'}); if (r.ok) return await r.json(); } catch (e) {} }
   const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
   const J = async url => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);      // never hang on one slow request
-    try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+    // Serhat 15 Kas 01:58 (DAL–CLE live, "No box score yet"): every live request bypasses the browser's HTTP cache (no-store + a time stamp)
+    try { const r = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), {signal: c.signal, cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
   const sb = await J(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`);
   const games = [], players = {}, inj = {};
   for (const e of sb.events || []) {
