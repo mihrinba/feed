@@ -156,7 +156,7 @@ söylemediğini söyler: **neden**.
   `bottom`'da adıyla); fırsat notu için Add / Stream / Watch.
 - `bottom`: **tek cümle**, 20 kelimeyi geçmez, sonucu söyler (ne kadar sürer, kim / hangi kategori). Ör. Curry: "No GSW free agent
   becomes a top-100 player; LJ Cryer is a threes-only stream until mid-December."
-Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse
+Oyuncu kartı da sahipsiz oyuncuda son 7 günün `verdict` / `bottom`'unu Outlook'un sonunda gösterir (KR-25 eki): fırsat notunda ikisi her zaman yazılır. Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse
 HATA; `bottom` 20 kelimeyi aşarsa UYARI; injury notunda `verdict` yoksa UYARI (eski notlar sitede satırsız görünür).
 **1. Kademeler (sadece bunlar):** `Top 10` · `Top 20` · `Top 35` · `Top 60` · `Top 100` · `Top 150` · `150+`.
    Eşit aralıklı (kademe başına ~0.15 maç başı değer; üç sezonda ölçüldü). Eski adlar (Top 25 / 50 / 80 / 120 / 160 / 160+) yok
