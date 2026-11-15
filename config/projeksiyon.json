@@ -3,27 +3,103 @@
  "active": "v2",
  "log": [
   "v1 (4 Kas 2026, F32): pencere karışımı (sezon / 14 gün / 7 gün / geçen sezon), tek dakika, B2B dinlenmesi; uzun döneme çekme yok.",
-  "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası."
+  "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası.",
+  "v3 (15 Kas 2026, K333 denemesi, ETKİN DEĞİL): k_min maç-içi / oyuncular-arası varyanstan (k maç × 30 dk: reb 40, ast 45, stl 370, blk 100, tov 155). Backtest (H2–H3) v2'ye kaybetti: REB 1.45 vs 1.35, AST 1.21 vs 1.13, BLK 0.41 vs 0.39, kategori kazananı 85 vs 89/126. Erken sezonda güçlü çekme daha iyi; v2 kalır."
  ],
  "versions": {
   "v1": {
    "shrink": false,
    "prev_window": true,
    "gp_rate": false,
-   "dtd": {"default": 1.0, "probable": 1.0, "questionable": 1.0, "doubtful": 1.0, "out": 0.0}
+   "dtd": {
+    "default": 1.0,
+    "probable": 1.0,
+    "questionable": 1.0,
+    "doubtful": 1.0,
+    "out": 0.0
+   }
   },
   "v2": {
    "shrink": true,
    "prev_window": false,
-   "prior_seasons": [1.0, 0.5],
-   "k_att": {"ft": 250, "p3": 300, "p2": 250},
-   "k_min": {"reb": 400, "ast": 400, "stl": 700, "blk": 700, "tov": 400, "fga2": 300, "tpa": 300, "fta": 400},
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
    "prev_nominal": 0.25,
    "gp_rate": true,
-   "gp_rate_prior": [0.95, 40],
-   "gp_rate_clip": [0.55, 0.99],
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
    "short_absence": 10,
-   "dtd": {"default": 0.75, "probable": 0.9, "questionable": 0.55, "doubtful": 0.15, "out": 0.0}
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   }
+  },
+  "v3": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 40,
+    "ast": 45,
+    "stl": 370,
+    "blk": 100,
+    "tov": 155,
+    "fga2": 66,
+    "tpa": 80,
+    "fta": 100
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   }
   }
  }
 }
