@@ -517,6 +517,12 @@ PROBE = r"""
   if (W >= 1080 && ['mu', 'mu_pj'].includes(view)) { document.querySelectorAll('#out .mwct td.cv>span').forEach((sp, i) => { const th = sp.closest('table').querySelectorAll('thead th')[sp.closest('td').cellIndex]; const k = th ? th.textContent.trim() : '';
       if ((k === 'FG' || k === 'FT') && /^\.\d{2}$/.test(sp.textContent.trim())) add('R154', `geniş kategori tablosunda ${k} iki hane (${sp.textContent.trim()})`); });
     const tg = document.querySelector('#out .mu-tgw'); if (tg && vis(tg) && tg.getBoundingClientRect().top > innerHeight) add('R154', 'Hide / Show list düğmesi ilk ekranda görünmüyor'); }
+  // R155 (S136, Serhat 15 Kas): News'te Takes onay kutusu yok; sonuç satırı (.tnvd) varsa etiket tek satır ve metin etiketin yanında tek blok;
+  // takım sayfasında Yahoo'dan okunan haftada "Estimated lineup" yazmaz.
+  { if ([...document.querySelectorAll('#tnews .tntk')].some(vis)) add('R155', 'News penceresinde Takes onay kutusu var (S136: Takes hep görünür)');
+    document.querySelectorAll('#tnews .tnvd').forEach(r => { const k = r.querySelector('.vk'), t = r.querySelector(':scope > span'); if (!k || !t) add('R155', 'sonuç satırı etiket + metin değil');
+      else if (k.getBoundingClientRect().height > 26) add('R155', `sonuç etiketi "${k.textContent}" iki satıra kırılıyor`); });
+    document.querySelectorAll('.rd-est').forEach(e => { if (vis(e) && /Estimated/.test(e.textContent) && e.classList.contains('rd-ya')) add('R155', 'Yahoo dizilişi okunan haftada Estimated yazıyor'); }); }
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
