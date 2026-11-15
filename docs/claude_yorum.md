@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 12** (9 Kas 2026, haftalık iyileştirme turu, laboratuvar kapısından geçti; önceki v11 8 Kas, `docs/kurallar/v11.md`). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 13** (15 Kas 2026, Serhat: KR-32 "Claude tahmin eder, algoritma hesaplar" büyük kural değişikliği; önceki v12 9 Kas). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -800,6 +800,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v13 (15 Kas gece, Serhat 21:48 / 22:26): KR-32 (`docs/gorevler/yorum.md` §3b): dakika ve yapısal oran sapması Claude'un tahmini, kademe `tools/senaryo.py`'den; KR-31 Spec add; K338 B2B; K344 `proj.fill` ve tek maçta rol kırılması; K334 sade `proj.why`. "Büyük kural değişikliğinde herkes yeniden yazılır, gece maçı olanlardan başlayarak": eski sürümlü görüşler sırayla (çalışma başına en çok 40), önce dün gece oynayanlar.
 - F102 (13 Kas, Serhat; sürüm 12 kaldı): projeksiyon v2 — `proj`'a `ramp`, `mate`, `dtd`, `gp_rate`, `prior_off`, `gap`; `prev` artık geçmişe çekme gücü; `ctx.projection` (hafta, sezon sonu, projeksiyon sırası) kademenin çapası.
 - v12-P (13 Kas, Serhat; sürüm 12 kaldı, toplu yeniden yazım yok): F100 durum metni `outlook` + `deps` (olgular hat tarafından sınanır, bozulunca metin gizlenir ve `:due` doğar); olay notu ayrı ve kısa. KR-19.
 - v12.1 (9 Kas akşam; sürüm 12 kaldı, yeniden yazım yok): OD35 (senaryo `p` likely / possible / long shot, kim alıyor `team_ctx.usage`, tetik son 5 maç `ctx.last5`, düzelme beklentisi görüşe; SELL HIGH dönemli görüşte sezon toplamı değeriyle; KR-1 / KR-2 korundu), `change_why` (≤ 40 karakter, history'ye taşınır), K232 (`ctx.start_streak`, `q_start_count`), K233 (aynı gün tek review), K238 (`v11_rookie_range`), K240 (`q_dense`, Q12 art arda iki cümle). events.py: review sırası görüşsüz → eski ölçek → eski kural (K197 / K200); ilk beş de havuzda.

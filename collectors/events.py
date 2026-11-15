@@ -969,10 +969,16 @@ def main():
     ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:max(cmax, sum(1 for s, e in cand if e["kind"] != "game"))]
     skipped = 0   # F41 (Serhat 3 Kas, düzeltme): günlük çalıştırma geniş kalır; pilot set sadece kural değişince yeniden yazılır
 
+    old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
     in_ev = {e["player"] for e in ev}
+    # Serhat 15 Kas 22:26 (v13, KR-32): a player who played last night and whose view is under older rules gets the whole view rewritten
+    # with his game note (§3b), not only the note — the rule change reaches those who played first
+    for e in ev:
+        if e.get("kind") == "game" and PST.get(e["player"]) and (PST[e["player"]].get("rv") or 0) < RV:
+            e["must"] = True
+            e["why"] = list(e.get("why") or []) + [f"rules v{RV}: rewrite the whole view with this note (yorum.md §3b: minutes, structural rates, tier from tools/senaryo.py, outlook)"]
     # 3 Kas: every view written under older rules is rewritten (pilot first, then rostered, then FA); 72% of the views were still v1
-    old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
     stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
     fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
     pool = {n for n in owner} | set(fa_top) | PILOT
@@ -1053,8 +1059,10 @@ def main():
     # OD3: görüşü hiç olmayan (dönen / rolü sıçrayan) bayatlamış görüşten önce gelir
     # K197 / K200 (9 Kas): sıra = dönemi biten → görüşü hiç olmayan → eski ölçek (v10) → eski kural (en eski rv önce) → bayat.
     # Eskiden eski kural görüşü olmayandan önce geliyordu: v12'de 335 görüş eski kuraldaydı, günde 20 review ile görüşsüz oyuncu sıra bulamıyordu.
+    # Serhat 15 Kas 22:26 (KR-32, v13): after a major rule change everyone is rewritten, those who played last night first
+    played_last = {r["name"] for r in rows if r["date"] == last_d and (r.get("min") or 0) > 0}
     prio = lambda n: (0 if n in DUE else 1 if not PST.get(n) else 2 if n in OLD_SCALE else 3 if old_rules(n) else 4,
-                      (PST.get(n) or {}).get("rv") or 0, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
+                      (PST.get(n) or {}).get("rv") or 0, n not in played_last, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
