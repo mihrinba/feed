@@ -7,7 +7,7 @@ _Son maç günü: 2026-11-14_
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Kevin Huerter).
 - **Bu hafta ekleme hakkı kalmadı (3/3): bugün hamle yok** (K222). Sonraki ekleme 16.11 Pazartesi'den itibaren o haftanın hakkından sayılır ve bir sonraki hafta (H6) oynar.
 - Bırakma sırası (görüşe göre, en zayıftan): Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · görüş 2026-11-15); Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~1.12'e kadar · görüş 2026-11-15); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-14)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro, Kel'el Ware, Lauri Markkanen
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves, Lauri Markkanen, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Saddiq Bey (NOP)** — ROS Top 100–150 · BUBBLE · görüş 2026-11-14 · H5 4 maç · son 5 maç: 31dk 16.6p 4.2r 2.6 3PM FG %39 — bu hafta ekleme hakkı kalmadı (K222)
@@ -29,20 +29,20 @@ _Son maç günü: 2026-11-14_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Sunday's game against the Spurs. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- 🆕 **Andrew Nembhard** (IND, Young Bloods — lineup haftasının rakibi) Out: Nembhard (hip) has been ruled out for Sunday's game against the 76ers, Tony East of Forbes.com reports. → dakika açılabilir: Aaron Nesmith, Kobe Brown, Kelly Oubre Jr.
 - 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (right foot injury management) has been ruled out for Sunday's game against the Pacers. → dakika açılabilir: Dean Wade, Adem Bona, Jabari Walker
 - 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) has been ruled out for Sunday's game against the Wizards. → dakika açılabilir: Marcus Smart
-- 🆕 **Andrew Nembhard** (IND, Young Bloods — lineup haftasının rakibi) Out: Nembhard (hip) has been ruled out for Sunday's game against the 76ers, Tony East of Forbes.com reports. → dakika açılabilir: Aaron Nesmith, Kobe Brown, Kelly Oubre Jr.
 - Sakatlık listesinden çıkanlar (sahipli): Paul George, Brandon Miller, Luka Doncic, Yves Missi, LeBron James
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Saddiq Bey (NOP)** — ROS Top 100–150 · BUBBLE · görüş 2026-11-14 — bu hafta ekleme hakkı kalmadı (K222)
-  - Veride: beklenenden çok dakika aldı: 41dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 27); Dejounte Murray yokken 32dk (normalde 26); Dejounte Murray dönüşü ~20.11 bekleniyor; Trey Murphy III yokken 32dk (normalde 27); Trey Murphy III dönüşü ~16.11 bekleniyor (gelecek haftadan önce) — o maçta Dejounte Murray, Trendon Watford, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 41dk (beklenen ~27); dakikası arttı: son 3 maç 33dk (önceki maçlar 27); Trey Murphy III yokken 32dk (normalde 27); Trey Murphy III dönüşü ~16.11 bekleniyor (gelecek haftadan önce); Dejounte Murray yokken 32dk (normalde 26); Dejounte Murray dönüşü ~20.11 bekleniyor — o maçta Trey Murphy III, Dejounte Murray, Trendon Watford oynamadı → büyük ihtimalle onların dakikası
   - son 5 maç: 31dk 16.6p 4.2r 2.6 3PM FG %39 · gelecek hafta 4 maç
 - **Klay Thompson (MIA)** — ROS Top 100–150+ · BUBBLE · görüş 2026-11-15 — bu hafta ekleme hakkı kalmadı (K222)
   - Veride: normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 21); hücumda daha fazla top alıyor — dakikası normal; isabet/şans kaynaklı olabilir
   - son 3 maç: 27dk 20.0p 1.3r 1.7b 5.0 3PM FG %47 · gelecek hafta 3 maç
 - **Meleek Thomas (CLE)** — ROS Top 100–150+ · BUBBLE · görüş 2026-11-14 — bu hafta ekleme hakkı kalmadı (K222)
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~22); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) — o maçta Peyton Watson, Sam Merrill, Evan Mobley oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~22); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) — o maçta Jarrett Allen, James Harden, Donovan Mitchell oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 16.0p 2.8r 1.2s 2.8 3PM FG %54 · gelecek hafta 3 maç
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-14 — bu hafta ekleme hakkı kalmadı (K222)
   - Veride: hücumda daha fazla top alıyor; Austin Reaves yokken 28dk (normalde 24); Austin Reaves dönüşü ~17.11 bekleniyor (gelecek haftadan önce)
@@ -51,16 +51,16 @@ _Son maç günü: 2026-11-14_
   - Veride: Kawhi Leonard yokken 32dk (normalde 24); Kawhi Leonard dönüşü ~23.11 bekleniyor
   - son 3 maç: 34dk 11.7p 4.7r 1.0s 2.7 3PM FG %34 · gelecek hafta 3 maç
 - **Cam Spencer (MEM)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-14 — bu hafta ekleme hakkı kalmadı (K222)
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~20); ilk 5'te başladı (normalde yedek) — o maçta Jerami Grant, Ty Jerome, Zach Edey oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~20); ilk 5'te başladı (normalde yedek) — o maçta Ty Jerome, Zach Edey, Jerami Grant oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 24dk 13.2p 2.0r 1.0s 2.5 3PM FG %63 · gelecek hafta 4 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-14
   - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 18); Scottie Barnes yokken 25dk (normalde 16); Scottie Barnes dönüşü ~15.11 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~23.11 bekleniyor
   - son 3 maç: 26dk 14.3p 1.3r 3.3 3PM FG %54 · gelecek hafta 3 maç
 - **Jaylon Tyson (CLE)** — ROS Top 150–150+ · görüş 2026-11-15
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~22); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi — o maçta Peyton Watson, Sam Merrill, Evan Mobley oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~22); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi — o maçta Jarrett Allen, James Harden, Donovan Mitchell oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 29dk 12.3p 2.3r 2.7 3PM FG %41 · gelecek hafta 3 maç
 - **Taylor Hendricks (MEM)** — ROS Top 150–150+ · görüş 2026-11-15
-  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~10); dakikası arttı: son 3 maç 19dk (önceki maçlar 7) — o maçta Jerami Grant, Ty Jerome, Zach Edey oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~10); dakikası arttı: son 3 maç 19dk (önceki maçlar 7) — o maçta Ty Jerome, Zach Edey, Jerami Grant oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 19dk 12.0p 5.5r 1.0 3PM FG %71 · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -73,8 +73,8 @@ _Son maç günü: 2026-11-14_
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde STL, 3PM, FG%, TO · geride PTS, REB, AST, BLK, FT% · oynanan maç 22–24 · kalan maç 9–8
 - Gelecek hafta (H5, Young Bloods): benim ilk 10 35 maç vs Young Bloods 38
-- H5 önerilen ilk 10: Austin Reaves 3, Karl-Anthony Towns† 4, Kevin Huerter† 4, Tyler Herro 3, John Collins 4, Robert Williams III 4, Norman Powell† 4, Grayson Allen† 2, Jaxson Hayes 4, Kel'el Ware 3 · yedek: Santi Aldama 3, Lauri Markkanen 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Tyler Herro 3, Grayson Allen† 2, Karl-Anthony Towns† 4, Norman Powell† 4, Austin Reaves 3, Kevin Huerter† 4, John Collins 4, Kel'el Ware 3, Robert Williams III 4, Jaxson Hayes 4 · yedek: Santi Aldama 3, Lauri Markkanen 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, FT%, TO · geride 3PM · punt: AST (2%)
 - En yakın alternatif: Santi Aldama ↔ Grayson Allen (PTS -4%, 3PM -3%, FT% -9%, TO +3%)
 
