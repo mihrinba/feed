@@ -39,8 +39,17 @@ a) Olay 40'tan azsa kendin yaz: events.json'u (satır başına bir olay; hepsini
 
 b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22` (parça sayısını yazar). Her parça için bir alt ajan başlat (Agent aracı, model opus (Serhat 14 Kas: yorumlar Opus'la), aynı mesajda paralel; aynı anda en çok 20, fazlası biten yerine — sınır hatası alan ajanı mutlaka yeniden başlat ve bütün parçaların out dosyası oluşmadan merge yapma). Her ajana şunu ver: repo yolu; `docs/claude_yorum.md` (v11, v12 maddeleri ve v11.1 bölümleri önce) ve `docs/fantezi_bilgi.md`'yi baştan sona okuması; kendi parçası `/tmp/ev/in_<k>.json`; parçadaki oyuncuların `player_state.json` ve `player_notes.json` girdilerini ve takımlarının `team_notes.json` girdisini okuması; bu dosyanın 3. bölümündeki özetin tamamı (açılış kuralı KR-18 dahil); çıktıyı `/tmp/ev/out_<k>.json`'a `tools/event_chunks.py` başındaki biçimde yazması (`"rules"`: kural sürümü; her olaya bir take, olay id'siyle; bir oyuncunun iki olayı varsa `"takes": [...]`; görüş değiştiyse ya da review ise view; dosya güncellendiyse note'un tamamı; takım dosyası güncellendiyse team_notes; gruplar için teams); bitirmeden `python3 tools/check_chunk.py /tmp/ev <k>` ile HATA 0 olana kadar kendini denetlemesi; kendi betiklerini `/tmp/ev/w<k>/` altında tutması; repodaki hiçbir dosyayı değiştirmemesi, commit yapmaması; bitince yazdığı olay sayısını söylemesi. Hepsi bitince `python3 tools/event_chunks.py merge /tmp/ev`; eksik must olay varsa o parçayı bir ajana tekrar yaptır ve merge'i tekrarla.
 
+## 4c. Oyuncu defteri (KR-30, `docs/defter.md`)
+- **Güncelleme:** bu çalışmada notu yazılan ve defteri olan her oyuncu için yalnız olayın dokunduğu katman: `today`, açık dönemin metni,
+  gerekirse ilgili bölüm, varsayım (`value` / `conf` / `basis`), senaryo `status`, görüş; görüş ya da kilit varsayım değiştiyse `changes`'e
+  neden. Kapanmış dönemler ve silinmiş senaryo yok. Defteri olan oyuncunun görüşü (`player_state`) defterin `view`'u ile aynı kademede yazılır.
+- **Kurulum:** `python3 tools/defter_check.py --queue 25` çıktısındaki oyuncular için defteri sıfırdan kur (bütün kaynaklar: player_notes,
+  player_history, box.jsonl, görüş geçmişi; örnek: `data/nba/2026-27/defter/Yves Missi.json`). Paralel yazımda her ajan kendi
+  oyuncularının defterini `out_<k>.json` içinde `"defter"` alanıyla verir; merge dosyaya yazar, `line` ve `rank_est`'i hesaplar.
+- Dış kaynak hükmü yok (KR-28); her varsayım tek bir en iyi tahmin (KR-29).
+
 ## 5. Kontrol
-`python3 collectors/check_takes.py`. HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
+`python3 collectors/check_takes.py` ve `python3 tools/defter_check.py`. HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
 
 ## 6. Kayıt
 `data/nba/2026-27/take_runs.json`'a bu çalıştırmanın satırını ekle (`docs/claude_yorum.md`'deki "Çalıştırma kaydı"; model: bu oturumun modeli; "rv"). Sonra: `python3 collectors/check_takes.py --all --store --report --json reports/lint.json` ve `python3 collectors/take_export.py`. `events.json`'ı değiştirdiysen geri al (`git checkout data/nba/2026-27/events.json`).
