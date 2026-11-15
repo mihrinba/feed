@@ -197,6 +197,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
+    "f113_verdict": "logic", "f113_bottom": "style", "f113_missing": "style",
     "proj_w": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -570,6 +571,9 @@ def check_style(player, x):
     return out
 
 
+VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody")
+
+
 def check_take(player, x, E, T, out_names, strict=None, view=None):
     """One take → [(level, code, message)]. level: "HATA" / "UYARI". Used by main(), collectors/lab.py and tests.
     E: events by id (for the data behind the take), T: team context, out_names: {name: team} of Out / Suspension players."""
@@ -577,6 +581,13 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
     add = lambda lv, code, msg: out.append((lv, code, msg))
     t, rv = x.get("text", ""), x.get("rv") or 0
     hard = (strict if strict is not None else rv) >= STRICT_V
+    # F113 / KR-25 (Serhat 15 Kas): the News card's result line: verdict (one of five) + bottom (one sentence, ≤ 20 words)
+    if x.get("verdict") is not None and x.get("verdict") not in VERDICTS:
+        add("HATA", "f113_verdict", f"verdict {x.get('verdict')!r} ({' / '.join(VERDICTS)})")
+    if x.get("bottom") and len(str(x["bottom"]).split()) > 20:
+        add("UYARI", "f113_bottom", f"bottom {len(str(x['bottom']).split())} kelime (en çok 20)")
+    if x.get("kind") == "injury" and x.get("at", "") >= "2026-11-15T16" and not x.get("verdict"):
+        add("UYARI", "f113_missing", "injury notunda verdict / bottom yok (News kartının sonuç satırı)")
     ss = sentences(t)
     if len(t) > MAX_CHARS:   # OD13 (Serhat 8 Kas): cümle sayısı yerine karakter sınırı
         add("HATA", "sentences", f"{len(t)} karakter (en çok {MAX_CHARS})")
