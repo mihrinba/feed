@@ -6818,7 +6818,8 @@ function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outN
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
   return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b>${esc(SN(t))}</b><small>${gpTxt(w, t, R.gp)}</small></span><button class="musp" data-tm="${esc(t)}">Team page ›</button><button class="x" data-musx aria-label="Close">✕</button></div>
     <div class="mps mpsc">${seg}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
-function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; paint(); } }
+let MUSY = 0;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
+function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; const y = MUSY; paint(); scrollTo(0, y); } }
 function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
@@ -8730,7 +8731,7 @@ window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP)
   if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); return; }   // K41: back closes the team news first
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
-  if (MUS) { MUS = null; paint(); return; }   // F93: back closes the team's players sheet
+  if (MUS) { MUS = null; const y = MUSY; paint(); scrollTo(0, y); return; }   // F93: back closes the team's players sheet; K332: the page stays where it was
   const t = (history.state || {}).tabh || FIRSTTAB; if (t && t !== tab) { tab = t; st.set('tab', tab); render(); scrollTo(0, 0); } });   // Android back: previous tab, then out of the app
 const FIRSTTAB = (() => { try { return st.get('tab'); } catch (e) { return null; } })();
 // player card / help sheet: one history entry while open, so Android back closes it instead of leaving the app (S10)
@@ -9825,12 +9826,12 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   const gClose0 = () => { const g = gOpen; gOpen = '-'; gTm = ''; paint(); const row = document.querySelector(`.gm [data-g="${CSS.escape(g)}"]`); if (row && row.getBoundingClientRect().top < 0) row.scrollIntoView({block: 'start'}); };
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm, el); });
-  document.querySelectorAll('#out [data-mus]').forEach(el => el.onclick = e => { e.stopPropagation(); MUS = el.dataset.mus; MUSIN = true;   // F93
-    if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); paint(); });
+  document.querySelectorAll('#out [data-mus]').forEach(el => el.onclick = e => { e.stopPropagation(); MUSY = scrollY; MUS = el.dataset.mus; MUSIN = true;   // F93
+    if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); paint(); scrollTo(0, MUSY); });   // K332: the page behind stays put
   document.querySelectorAll('#out [data-musx]').forEach(el => el.onclick = e => { e.stopPropagation(); if ((history.state || {}).mus) closeAll(); else musClose(); });
   { const m = $('#out #mus'); if (m) { m.onclick = e => { if (e.target === m) musClose(); };
     const bx = m.querySelector('.box');   // K329 (Serhat 15 Kas 16:25: "oyuncu profili çok smooth, matchup'taki takım popup'ı çok kötü"): the card's own pull-down (dragClose)
-    dragClose(bx, {on: () => !!m.isConnected, el: () => bx, bg: m, close: () => musClose()});
+    dragClose(bx, {on: () => !!m.isConnected, el: () => bx, bg: m, close: () => { m.style.visibility = 'hidden'; musClose(); }});   // K332: history.back() closes it a moment later — hide it now, or the slid-away sheet springs back for a frame
     const tp = m.querySelector('.musp'); if (tp) tp.onclick = e => { e.stopPropagation(); const t = tp.dataset.tm; MUS = null; paint(); history.replaceState({...(history.state || {}), mus: 0, tp: 1}, ''); openTeam(t); }; } }
   document.querySelectorAll('#out .mwct tr[data-wsd], #out .mwsw [data-wsd], #out .mwh b[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
