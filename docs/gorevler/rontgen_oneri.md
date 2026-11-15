@@ -1,5 +1,7 @@
 # Görev: Hafta röntgeni konu önerileri (pazartesi)
 
+**Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi, hafta planı; K331).
+
 Zamanlanmış görev "MihriNBA röntgen önerileri (pazartesi)" (Pazartesi ~11:00 Amsterdam) bu dosyayı okur ve uygular. Asıl talimat buradadır.
 Serhat 14 Kas (KR-21): "Her hafta pazartesi sabahı 11 gibi bu hafta için önerilerini sunmalısın. Önemli olan ilginç olanı bulmak; her hafta
 her şeyi her takım için detaylı göstermek bayar. Yeni konu önerileri de yapmanı istiyorum."

@@ -184,9 +184,40 @@ def cmd_gerek(adim):
     return 0
 
 
+HAT_CRON_UTC = [(5, 10), (5, 40), (6, 10), (6, 30), (10, 30), (16, 20)]   # .github/workflows/hat.yml (aynı tutulmalı)
+
+
+def plan():
+    """Şef'in kendi planı (Serhat 15 Kas 19:25, K331: "şef haftanın planını mı yazsa… en son ne yapmıştık unutuyorum" → "şefin kendi planı"):
+    bugün ne çalıştı, sıradaki ne ve ne zaman. Sade Türkçe, en çok 3 satır; Şef mesajının "Plan" kısmı."""
+    D = durum(); A, H = D.get("adimlar") or {}, D.get("hat") or {}
+    n = now(); ams = n.astimezone(AMS); bugun = ams.date()
+    hm = lambda t: t.astimezone(AMS).strftime("%H:%M") if t else "–"
+    bug = lambda t: t and t.astimezone(AMS).date() == bugun
+    ht, yt, st = ts(H.get("son_bitis", "")), ts((A.get("yorumlar") or {}).get("son_bitis", "")), ts((A.get("sabah_raporu") or {}).get("son_bitis", ""))
+    yap = []
+    if bug(st): yap.append(f"sabah raporu {hm(st)}")
+    if bug(yt): yap.append(f"yorumlar {hm(yt)}" + (f" ({(A.get('yorumlar') or {}).get('not')})" if (A.get("yorumlar") or {}).get("not") else ""))
+    if bug(ht): yap.append(f"veri {hm(ht)}")
+    nx = None
+    for d in range(0, 2):
+        for h, m in HAT_CRON_UTC:
+            c = dt.datetime.combine((n + dt.timedelta(days=d)).date(), dt.time(h, m), dt.timezone.utc)
+            if c > n and (nx is None or c < nx): nx = c
+    W = hafta(); fin = W.get("son_biten")
+    sira = [f"veri {'yarın ' if nx and nx.astimezone(AMS).date() != bugun else ''}{hm(nx)}",
+            "yorumlar yeni maç / haber gelince",
+            "sabah raporu " + ("yarın 08:10 civarı" if bug(st) or ams.hour >= 12 else "bu sabah, veri gelince")]
+    if ams.weekday() in (0, 1, 2) and fin and (A.get("iyilestirme") or {}).get("hafta", 0) != fin:
+        sira.append(f"Hafta {fin} değerlendirmesi bugün öğleden sonra" if ams.hour < 12 else f"Hafta {fin} değerlendirmesi")
+    elif W.get("no"):
+        sira.append(f"Hafta {W['no']} bitince değerlendirme (Pazartesi öğleden sonra)")
+    return ["Bugün: " + (", ".join(yap) if yap else "henüz bir şey çalışmadı"), "Sıradaki: " + "; ".join(sira)]
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek"]); ap.add_argument("adim", nargs="?")
+    ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek", "plan"]); ap.add_argument("adim", nargs="?")
     ap.add_argument("--not", dest="note"); ap.add_argument("--hata", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.cmd == "hat":
@@ -197,6 +228,8 @@ if __name__ == "__main__":
         cmd_baslat(a.adim)
     elif a.cmd == "gerek":
         sys.exit(cmd_gerek(a.adim))
+    elif a.cmd == "plan":
+        print("\n".join(plan()))
     else:
         k = karar()
         if a.json:

@@ -1,5 +1,7 @@
 # Görev: haftalık projeksiyon değerlendirmesi (F102)
 
+**Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi, hafta planı; K331).
+
 Serhat 13 Kas: "her hafta bitiminde bir değerlendirme istiyorum: ne kadar tutturduk, en yanıldıklarımız neler, bir örüntü var mı, bariz
 düzeltebileceğimiz hata." Salı sabahı raporu (`docs/gorevler/sabah_raporu.md` 7b) bu dosyayı uygular ve sonucu rapora ekler.
 
