@@ -523,6 +523,12 @@ PROBE = r"""
     document.querySelectorAll('#tnews .tnvd').forEach(r => { const k = r.querySelector('.vk'), t = r.querySelector(':scope > span'); if (!k || !t) add('R155', 'sonuç satırı etiket + metin değil');
       else if (k.getBoundingClientRect().height > 26) add('R155', `sonuç etiketi "${k.textContent}" iki satıra kırılıyor`); });
     document.querySelectorAll('.rd-est').forEach(e => { if (vis(e) && /Estimated/.test(e.textContent) && e.classList.contains('rd-ya')) add('R155', 'Yahoo dizilişi okunan haftada Estimated yazıyor'); }); }
+  // R156 (S143 / K342, Serhat 15 Kas 21:11): kadro satırında "dropped" ve "missed …" ikincil renkte (turuncu yalnız bugünün maçı); bırakılan
+  // ilk-10 oyuncunun slot etiketi silik değil. S142: maç kartında maç satırı varken maç öncesi durum haberi yok.
+  { const pr = document.createElement('i'); pr.style.color = 'var(--muted)'; document.body.appendChild(pr); const mu = getComputedStyle(pr).color; pr.remove();
+    document.querySelectorAll('.tprs .tpgone, .tprs .tpml .tpdnp').forEach(e => { if (vis(e) && !e.closest('tr.nx') && getComputedStyle(e).color !== mu) add('R156', `kadro satırında "${e.textContent.trim()}" ikincil renkte değil`); });
+    document.querySelectorAll('.tprs tr.gone:not(.bn):not(.il) td.sl').forEach(e => { if (vis(e) && parseFloat(getComputedStyle(e).opacity) < 1) add('R156', 'bırakılan oyuncunun slot etiketi silik'); });
+    document.querySelectorAll('.pbs').forEach(b => { const ps = [...b.querySelectorAll(':scope > p')]; if (ps.some(p => /^The game/.test(p.textContent)) && ps.some(p => /^News.*\b(available|probable|questionable)\b/i.test(p.textContent))) add('R156', 'maç satırı varken maç öncesi durum haberi'); }); }
   // R150 (F102, KR-20, S122–S125): projeksiyon. Experimental kapalıyken hiçbir ekranda projeksiyon rengi / parçası (.pjv, .pjr, .n1pj, Projected düğmesi) görünmez.
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
