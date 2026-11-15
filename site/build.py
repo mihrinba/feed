@@ -13,6 +13,9 @@ sys.path.insert(0, HERE)
 import haram  # noqa: E402
 
 
+# KR-23 (Serhat 15 Kas): turnovers count half in every value sum (ranks, free-agent pool, v); the site reads the same weight from D.cw
+CW = {"tov": 0.5}
+
 def load_weeks():
     sys.path.insert(0, os.path.join(ROOT, "lib"))
     import league_source
@@ -94,7 +97,7 @@ def fa_names(top=None):
     for c in ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
         v = [r[c] for _, r in R]; m = sum(v) / len(v); sd = math.sqrt(sum((x - m) ** 2 for x in v) / len(v)) or 1
         for n, r in R:
-            val[n] += (r[c] - m) / sd
+            val[n] += CW.get(c, 1) * (r[c] - m) / sd
     _FA = set(sorted(val, key=lambda n: -val[n])[:top]) if top else {n for n, t in tot.items() if t["gp"]}   # top=None: everyone who has played (Serhat: "Hunter yok")
     return _FA
 
@@ -637,7 +640,7 @@ def league_norms(weeks, top_n=None):
 
     def value(t, ent, pg):
         r = raw(t, ent["lg"], pg)
-        return sum((r[c] - ent[c][0]) / ent[c][1] for c in K)
+        return sum(CW.get(c, 1) * (r[c] - ent[c][0]) / ent[c][1] for c in K)
 
     out = {}
     for w in weeks:
@@ -1223,6 +1226,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        "cw": CW,
         "overnight": _overnight(),     # F112 (Serhat 15 Kas): important injuries + my roster status, last 72 h (lib/overnight.py, shared with the morning report)
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
