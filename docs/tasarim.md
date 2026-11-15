@@ -57,7 +57,7 @@ görüntülerden bakar.
 | G14 | Bir satırda isim ile sayılar aynı görsel ağırlıkta: geniş ekran tablolarında sayılar da Inter (Oswald'ın ince kalınlığı yok, daha kalın görünür); sadece senin / rakibinin satırı kalın. |
 | G15 | Kategori sütun başlıkları her tabloda aynı: ince açık bant (üst ve alt çizgi), küçük kalın soluk büyük harf etiketler (takım sayfası Roster, Players, Matchups takım tablosu, Games box score). Sıralanan sütun turuncu. |
 | G16 | Yüklü uygulamada (saat çubuğu sayfanın üstünde) saat çubuğunun altı hep başlık renginde bir şerit: kaydırılan içerik saatin altına girmez. | iPad'de yukarı kaydırınca "MihriNBA" saatle üst üste bindi. |
-| G12 | Site herkese eşit: `advisor/` ve `strategy.json` okunmaz; tavsiye, strateji siteye girmez. |
+| G12 | Site herkese eşit: `advisor/` ve `strategy.json` okunmaz; tavsiye, strateji siteye girmez. **İstisna KR-25 (Serhat 15 Kas):** News › Injuries / Opportunities kartının sonunda herkese aynı sonuç etiketi (Add / Stream / Watch / Hold / Nobody) ve tek sonuç cümlesi; takıma özel değil. |
 
 ## Ekran ekran istekler (Serhat'ın söyledikleri; değiştirmeden önce sorulur)
 | Kimlik | Ekran | Kural |
