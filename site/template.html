@@ -6034,10 +6034,15 @@ html body .pln{font-weight:700;color:inherit;text-decoration:underline;text-deco
 
 /* Serhat 15 Kas 12:34 ("projected aç kapa tablette kötü görünüyordu, iki renkli garip bir kutu"): on wide screens Projected is a small switch
    beside the Week total / Today tabs, not a button inside them */
-html body .pjsw{display:inline-flex;align-items:center;gap:7px;margin:6px 12px 2px auto;border:0;background:none;color:var(--muted);font:700 12px Inter,sans-serif;cursor:pointer;padding:4px 2px}
+html body .pjsw{display:inline-flex;align-items:center;gap:7px;margin:0;border:0;background:none;color:var(--muted);font:700 12px Inter,sans-serif;cursor:pointer;padding:4px 2px}
+html body .pswr{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap} html body .pswr .psw{margin-left:0;margin-right:0}
 html body .pjsw i{position:relative;width:28px;height:16px;border-radius:999px;background:color-mix(in srgb,var(--muted) 40%,transparent);transition:background .15s}
 html body .pjsw i::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s}
 html body .pjsw[aria-checked="true"]{color:var(--pj)} html body .pjsw[aria-checked="true"] i{background:var(--pj)} html body .pjsw[aria-checked="true"] i::after{transform:translateX(12px)}
+
+/* K316: folded Matchups list — the week as a centred label */
+#out .mwl>.wslot .wfix{display:flex;flex-direction:column;align-items:center;padding:10px 4px 12px;line-height:1.1}
+#out .mwl>.wslot .wfix b{font:700 22px Oswald,sans-serif;color:var(--ink)} #out .mwl>.wslot .wfix small{font:700 11px Inter,sans-serif;color:var(--muted)} #out .mwl>.wslot .wfix small.lv{color:#2fbf71}
 </style>
 </head>
 <body>
@@ -9024,7 +9029,7 @@ function muWide(w, me){
     const ctr = (R, k) => `<tr class="${R.team === me ? 'me' : ''}${SD === k ? ' mu-sel' : ''}" data-wsd="${esc(R.team)}"><td class="t">${SN(R.team)}</td>${cat.map(x => x[k.toLowerCase()]).join('')}</tr>`;
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>${ctr(A, 'A')}${ctr(B, 'B')}</tbody></table>`;
     const stL = isLive(w) ? '' : w.final ? 'Final' : played(w) ? 'In progress' : 'Not started', edg = gpEdge(w, A.team, B.team, me);
-    const sw = `<div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${pjKey(w) ? `<button class="pjsw" data-pjon role="switch" aria-checked="${pjOn}" title="Show projections"><span>Projected</span><i></i></button>` : ''}`;   // always there (hidden when not the live week) so the pane never changes height
+    const sw = `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${pjKey(w) ? `<button class="pjsw" data-pjon role="switch" aria-checked="${pjOn}" title="Show projections"><span>Projected</span><i></i></button>` : ''}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
       <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-wsd="${esc(A.team)}">${SN(A.team)}</b>${TPL(A.team)}<small>${sub(A.team)}</small></div><div class="mid"><div class="sc${PJ && PJ.up ? ' pjsc' : ''}">${PJ && PJ.up ? sc(PJ.sc[0], PJ.sc[1]) : sc(s[0], s[1])}</div><div class="mu-st">${PJ && PJ.up ? '<span class="pjv">Projected</span>' : stL}${edg ? (stL || (PJ && PJ.up) ? ' · ' : '') + edg : ''}</div>${PJ && !PJ.up ? `<div class="pjs pjv">Projected final <b>${PJ.sc[0]} – ${PJ.sc[1]}</b></div>` : ''}${sw}</div><div class="tB"><b data-wsd="${esc(B.team)}">${SN(B.team)}</b>${TPL(B.team)}<small>${sub(B.team)}</small></div></div>
       <div class="mwr">${(() => { const sd = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';
@@ -9746,7 +9751,10 @@ function navHost(){
   // wide: the week / night box leaves the top bar and sits over the list it dates (Matchups, Games) or over the score (Haram) (S14)
   const fresh = host.querySelector('.wbx:not(.sbx)'); if (fresh) WBX = fresh;
   const slot = $('#out .wslot'), inPage = WIDE.matches && ['mu', 'games', 'haram'].includes(tab) && slot && WBX;
-  if (inPage) slot.appendChild(WBX); else if (WBX && !host.contains(WBX) && host.isConnected && !host.querySelector('.wbx') && !(tab === 'games' && nbV === 's')) host.appendChild(WBX);   // NBA standings: no day strip
+  // K316 (Serhat 15 Kas: "hide edildiyse hafta kilitlensin, değişmesin"): the folded Matchups list shows the week as a plain label, no week switcher
+  const fold = inPage && tab === 'mu' && typeof muC === 'function' && muC();
+  if (fold) { const fw = curW(), nw = typeof NOWW === 'function' && NOWW(), lv = fw && nw && fw.week === nw.week; slot.innerHTML = fw ? `<div class="wfix" title="Show the list to change the week"><b>W${fw.week}</b><small${lv ? ' class="lv"' : ''}>${lv ? 'now' : fw.final ? 'final' : fw.upcoming ? 'next' : ''}</small></div>` : ''; if (WBX && WBX.parentNode === slot) WBX.remove(); }
+  else if (inPage) slot.appendChild(WBX); else if (WBX && !host.contains(WBX) && host.isConnected && !host.querySelector('.wbx') && !(tab === 'games' && nbV === 's')) host.appendChild(WBX);   // NBA standings: no day strip
   document.body.classList.toggle('wbin', !!inPage); requestAnimationFrame(scrollKeep);
   tnScroll(); rdScroll();
   host.querySelectorAll('.nhost').forEach(n => n.remove()); document.body.classList.remove('plnav');
