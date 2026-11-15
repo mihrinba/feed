@@ -523,7 +523,7 @@ def _score(names, pg, pool):
         m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
         for n in names:
             z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
-    return {n: sum(z[n].values()) for n in names}
+    return {n: sum(z[n][c] * (0.5 if c == "tov" else 1) for c in z[n]) for n in names}   # KR-23: turnovers count half
 
 
 def _rank(out, names, pg, pool_n):

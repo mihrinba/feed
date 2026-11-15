@@ -94,6 +94,7 @@ Toplu işler (başlangıç, kural yenilemesi) zamanlanmış görevle değil, bu 
 | Değerlendirme | hiçbir şey: her hat çalışmasında kendiliğinden | – |
 
 ## 5. İyileştirme turu (görev bunu uygular)
+**Önce (15 Kas, şef gerçek modda):** Mode weekly ise `python3 tools/akis.py gerek iyilestirme`; çıkış kodu 3 ise bu hafta için tur zaten yapıldı: mesaj göndermeden bitir.
 
 Girdi: `Mode: feedback | weekly | lab` (tetikleyen metinde). Gözetimsiz: soru sorma. Repo `mihrinba/feed` main.
 

@@ -7,6 +7,8 @@ Serhat'ın takımı Underwood için sabah al / bırak / oynat raporu. Waiver 09:
 
 **Serhat 10 Kas:** "Statik bir algoritmaya göre tavsiye veriyor, Dan'in listesine de bakmıyor. Claude yorumlarının üstünden takıma uyumuna ve haftaya maç sayısına bakıp öneri yapması lazım." Bu yüzden: **kararı sen kurarsın.** `reports/brief.md` (advisor/ algoritması) yalnız veri ve aday listesidir; "X'ten iyi değil (görüşe göre)" gibi hükümlerini kopyalama. Karar üç ayak üzerine: (1) Claude görüşü (oyuncunun değeri), (2) Underwood'a kategori uyumu, (3) maç sayısı (oynayacağı hafta). Dan'in board'u ayrı bölümde, her boştaki için "katılıyoruz / katılmıyoruz, çünkü …".
 
+
+**Önce (15 Kas, şef gerçek modda):** `python3 tools/akis.py gerek sabah_raporu`. Çıkış kodu 3 ise bugünün raporu bu kadroyla zaten yazıldı (şef erken başlattı): hiçbir şey yazmadan, mesaj göndermeden bitir.
 ## 1. Taze veri
 `CLAUDE.md` ve `docs/kararlar.md`'yi oku. Son "hat:" commit'i 60 dakikadan eskiyse `data/run_request.txt`'e UTC zamanı yaz, commit ("rapor için veri isteği"), push; yeni "hat:" commit'ini en çok 6 dk bekle (until-döngüsü, 20 sn'de bir `git fetch -q`), sonra `git pull -q`.
 
