@@ -9483,7 +9483,7 @@ function paint(){
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
   out.innerHTML = LGP + main;
-  if (tab === 'team' && me) { const sh = ovnStrip(me), f = out.querySelector('.card'); if (sh && f) f.insertAdjacentHTML('afterend', sh); }   // F112: Team only (Serhat 02:00: "matchup'tan kaldır"), under the first card (R50)   // 4A (Serhat 3 Nov): League's sections live in the left menu (wide) — no separate menu column   // the menu is a sibling: the League cards stay direct children of #out
+  // F112 strip removed (Serhat 15 Kas 02:21: "kaldır"); the News sheet's tabs carry it
   window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; MUSIN = false;
   bind(); if (tab === 'team') rdScroll();   // F92: a redraw keeps the day strip where it was
   if (GOSC) goScr();   // K269: a game opened from a player's card stays in view while its day loads
