@@ -450,7 +450,7 @@ def project(today=None, version=None, asof=False):
                "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
                **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None}} if mate else {})}
-        for key, wno in (("cur", cur), ("next", cur + 1)):
+        for key, wno in (("cur", cur), ("next", cur + 1), ("next2", cur + 2)):   # F117: W+2 (a Monday pick-up plays from then; kept for advice, not on the card)
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
             ds = [d for d in upcoming if a <= d <= e]
@@ -510,7 +510,7 @@ def project(today=None, version=None, asof=False):
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
         out[n] = res
     rank_ros(out)
-    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1},
+    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1, "next2": cur + 2},
             "players": out}
 
 
