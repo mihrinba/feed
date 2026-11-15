@@ -7,7 +7,8 @@
 Alt ajanın çıktısı (out_<k>.json):
   {"rules": 8, "at": "ISO",
    "players": {"<ad>": {"take": {"id": "<olay id>", "kind": "...", "date": "...", "text": "...", "group"?: "..."},   # iki olay varsa "takes": [ … ]
-                        "view"?: {player_state alanları}, "note"?: {player_notes dosyasının tamamı}}},
+                        "view"?: {player_state alanları}, "note"?: {player_notes dosyasının tamamı},
+                        "defter"?: {oyuncu defterinin tamamı, docs/defter.md}}},
    "teams": {"<takım>": [{"id": "<grup id>", "date": "...", "text": "..."}]},
    "team_notes"?: {"<takım>": {takım dosyasının tamamı: identity, creators, rotation, outlook, rotation_questions (K274), log}}}   # OD4, docs/claude_yorum.md kural 12
 view / note yoksa eskisi kalır. Aynı id'li yorum varsa yerine yazılır; oyuncu başına en yeni 5, takım başına 3.
@@ -93,6 +94,18 @@ def merge(out):
                 st["players"][n] = {**p["view"], "at": at, "rv": rv, "history": hist[:6]}
             if p.get("note"):
                 nt["players"][n] = {**p["note"], "at": at, "rv": rv}
+            if p.get("defter"):   # KR-30: the player's notebook (whole file); docs/defter.md
+                sys.path.insert(0, os.path.join(ROOT, "lib"))
+                import defter as DF
+                nb = {**p["defter"], "player": n, "at": at}
+                try:
+                    nb.setdefault("view", {})["line"] = DF.line(nb)
+                    r = DF.rank_est(nb)
+                    if r:
+                        nb["view"]["rank_est"] = r[0]
+                except Exception as e:
+                    print(f"defter {n}: satır / sıra hesaplanamadı: {e}")
+                DF.save(nb)
         for tm, note in (o.get("team_notes") or {}).items():   # OD4 (6 Kas): takım dosyası, notun tamamı
             tn.setdefault("teams", {})[tm] = {**note, "at": at, "rv": rv}
         for tm, L in (o.get("teams") or {}).items():
