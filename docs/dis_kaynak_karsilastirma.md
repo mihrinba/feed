@@ -2,7 +2,7 @@
 
 Serhat dış kaynak attığında (BM box score PDF / ekran görüntüsü, Dan'in YouTube transkripti, Dan'in X "recap storm" tweeti, BBM sıralama dosyası, podcast)
 yapılacak karşılaştırma. Amaç: **bizim yorum ve görüşlerimizi denetlemek**, kim haklı çıkacak diye kayıt tutmak (OD20).
-Dış kaynaklar **kontroldür, girdi değildir**: görüşü onlara göre değiştirmeyiz; ayrışma bulursak gerekçeyi kendi verimizle kontrol eder, hata ise backlog'a yazarız.
+Dış kaynaklar **kontroldür, girdi değildir** (KR-28, Serhat 15 Kas: "muhakemeyi alacağız, sonucu değil"): görüşü onlara göre değiştirmeyiz, hükümleri defterde / görüşte / Outlook'ta yer almaz; çıktı olarak yalnız **muhakeme dersi** (hangi soruyu sordular, biz neden sormadık) yorum kuralına ya da backlog'a girer; ayrışma bulursak gerekçeyi kendi verimizle kontrol eder, hata ise backlog'a yazarız.
 
 ## 0. Hazırlık
 - `git pull`. Kaynakların hangi geceyi / tarihi anlattığını belirle (ABD maç günü). Dan YT "Friday recap" = cuma maçları; tweet "Saturday storm" = cumartesi maçları.
