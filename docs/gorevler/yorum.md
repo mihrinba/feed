@@ -8,6 +8,8 @@ MihriNBA sitesi için oyuncu kartlarındaki analiz yorumlarını, oyuncu görü�
 
 Olaylar: maç sonrası notları (maçta 10+ dakika oynayan herkes, takip edilenler her zaman; `tier` 1 = görüşe dokunan / olağandışı gece (must), 2 = ilk 100 dışı 20+ dk, 3 = ilk 100 normal gece) + sakatlık / takas / izleme (watch) + maç arası haber ve maç içi sakatlık (status / news; `news:<oyuncu>:mate:<yok olan>` = takım arkadaşının yokluğu uzadı, must) + review olayları (görüşü olmayan, 7 günden eski, eski kural sürümüyle yazılmış (id `:v<N>`), dönemi bitmiş (id `:due`, yorum zorunlu)). Dış kaynaklar (BBM, Dan, Yahoo, podcastler) girdi değildir; kullanma, anma.
 
+**Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi, hafta planı; K331).
+
 ## 1. Taze veri
 Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **15 dakikadan** eskiyse hattı sen başlat: `data/run_request.txt`'e UTC zamanı yaz, commit ("yorum için veri isteği"), push. Sonra yeni bir "hat:" commit'i gelene kadar bekle: until-döngüsü, 20 sn'de bir `git fetch -q` ve `git log -1 --format=%ct --grep='^hat:' origin/main` (en çok 6 dk; gelmezse eldeki veriyle devam et). Sonra `git pull -q`.
 

@@ -8,6 +8,8 @@ Serhat'ın takımı Underwood için sabah al / bırak / oynat raporu. Waiver 09:
 **Serhat 10 Kas:** "Statik bir algoritmaya göre tavsiye veriyor, Dan'in listesine de bakmıyor. Claude yorumlarının üstünden takıma uyumuna ve haftaya maç sayısına bakıp öneri yapması lazım." Bu yüzden: **kararı sen kurarsın.** `reports/brief.md` (advisor/ algoritması) yalnız veridir (ekleme hakkı, IL, bırakma sırası, aday havuzu, maç sayıları); 15 Kas'tan beri hamle taslağı yazmaz (K328). Kararı sıfırdan sen kurarsın; "taslak şunu diyordu" diye bir karşılaştırma yoktur. Karar üç ayak üzerine: (1) Claude görüşü (oyuncunun değeri), (2) Underwood'a kategori uyumu, (3) maç sayısı (oynayacağı hafta). Dan'in board'u ayrı bölümde, her boştaki için "katılıyoruz / katılmıyoruz, çünkü …".
 
 
+**Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi, hafta planı; K331).
+
 **Önce (15 Kas, şef gerçek modda):** `python3 tools/akis.py gerek sabah_raporu`. Çıkış kodu 3 ise bugünün raporu bu kadroyla zaten yazıldı (şef erken başlattı): hiçbir şey yazmadan, mesaj göndermeden bitir.
 ## 1. Taze veri
 `CLAUDE.md` ve `docs/kararlar.md`'yi oku. Son "hat:" commit'i 60 dakikadan eskiyse `data/run_request.txt`'e UTC zamanı yaz, commit ("rapor için veri isteği"), push; yeni "hat:" commit'ini en çok 6 dk bekle (until-döngüsü, 20 sn'de bir `git fetch -q`), sonra `git pull -q`.
@@ -66,9 +68,9 @@ Bugün Salı ise (ya da geçen haftanın `reports/proj_eval/W<n>.md` raporu var 
 (bu dosya 8. adımdaki commit'e girer). Öneri yazman gerekirse `reports/oneriler.json` ve `docs/backlog.md` (yeni numara en büyüğün bir fazlası) da o commit'e girer.
 
 ## 8. Dosya yazma
-Uzun sürüm `reports/sabah/YYYY-MM-DD.md` her gün yazılır ve commit'e girer.
+Uzun sürüm `reports/sabah/YYYY-MM-DD.md` her gün yazılır ve commit'e girer. Aynı commit'e `reports/hafta_plani.md` de girer (`ortak.md` §3; her sabah yeniden yazılır).
 Her çalışmanın sonunda iz bırak (görev akışı): `python3 tools/akis.py iz sabah_raporu` → `data/durum.json` değişir; **liste boş olsa da** bu dosyayı commit et ("sabah raporu: iz"), push et.
-Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: <tarih>" ya da "sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme (reports/sabah/ hariç).
+Sadece hata listesi → `reports/rapor_hatalari.jsonl`'a madde başına bir satır {"date", "source": "sabah_raporu", "kind": "algoritma" | "yorum" | "veri", "player", "text", "evidence", "status": "new"}. Liste boşsa yazma. Commit ("sabah raporu: <tarih>" ya da "sabah raporu: N hata kaydı" + oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`. Başka dosya değiştirme (reports/sabah/ ve reports/hafta_plani.md hariç).
 
 ## Sabit kurallar
 Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna, advisor/ koduna ve workflow'lara dokunma; kadro verisi olmadan oyuncu önerisi yok; force push yok.
