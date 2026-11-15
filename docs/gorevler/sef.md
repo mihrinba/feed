@@ -16,7 +16,7 @@ Akış: `docs/gorevler/akis.md`. Bu görev **karar vermez**: kararı `tools/akis
      çalışmada karar onu yeniden çıkarır: aynı adımı **en çok bir kez** yeniden başlat; ikinci kez de iz yoksa başlatma, mesajda "N kez başlatıldı, bitmedi" de.
 5. Değişiklik varsa tek commit: "şef: <kısa özet>" (+ oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`.
    Değişebilecek dosyalar: `reports/akis_log.jsonl`, `data/durum.json`, `data/run_request.txt` (yalnız gerçek modda).
-6. Mesaj (SendUserMessage, `ortak.md` §2 biçimi: Plan / Yaptım / Hafta, en çok 3 satır): **yalnız** bir şey başlattıysan, bir sorun / haber varsa ya da kuru modda başlatacak olduğun bir şey
+6. Mesaj (SendUserMessage, `ortak.md` §2 biçimi: Plan / Yaptım / Sıradaki, en çok 3 satır; "Sıradaki" = `python3 tools/akis.py plan`): **yalnız** bir şey başlattıysan, bir sorun / haber varsa ya da kuru modda başlatacak olduğun bir şey
    varsa ("Plan: şunu başlatacaktım çünkü … · Yaptım: başlatmadım (deneme modu)"). Yapılacak bir şey yoksa mesaj gönderme.
 
 Sabit kurallar: gizli bilgileri yazma; kod, workflow, site, `config/` dosyalarına dokunma (modu yalnız Serhat değiştirir); Yahoo dosyalarına dokunma; force push yok.
