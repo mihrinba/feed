@@ -5,7 +5,7 @@ Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **ası
 
 Serhat'ın takımı Underwood için sabah al / bırak / oynat raporu. Waiver 09:00 (Amsterdam); rapor ondan önce gelmeli. Gözetimsiz çalıştırma: soru sorma. Raporu SendUserMessage ile tek mesaj olarak gönder, Türkçe.
 
-**Serhat 10 Kas:** "Statik bir algoritmaya göre tavsiye veriyor, Dan'in listesine de bakmıyor. Claude yorumlarının üstünden takıma uyumuna ve haftaya maç sayısına bakıp öneri yapması lazım." Bu yüzden: **kararı sen kurarsın.** `reports/brief.md` (advisor/ algoritması) yalnız veri ve aday listesidir; "X'ten iyi değil (görüşe göre)" gibi hükümlerini kopyalama. Karar üç ayak üzerine: (1) Claude görüşü (oyuncunun değeri), (2) Underwood'a kategori uyumu, (3) maç sayısı (oynayacağı hafta). Dan'in board'u ayrı bölümde, her boştaki için "katılıyoruz / katılmıyoruz, çünkü …".
+**Serhat 10 Kas:** "Statik bir algoritmaya göre tavsiye veriyor, Dan'in listesine de bakmıyor. Claude yorumlarının üstünden takıma uyumuna ve haftaya maç sayısına bakıp öneri yapması lazım." Bu yüzden: **kararı sen kurarsın.** `reports/brief.md` (advisor/ algoritması) yalnız veridir (ekleme hakkı, IL, bırakma sırası, aday havuzu, maç sayıları); 15 Kas'tan beri hamle taslağı yazmaz (K328). Kararı sıfırdan sen kurarsın; "taslak şunu diyordu" diye bir karşılaştırma yoktur. Karar üç ayak üzerine: (1) Claude görüşü (oyuncunun değeri), (2) Underwood'a kategori uyumu, (3) maç sayısı (oynayacağı hafta). Dan'in board'u ayrı bölümde, her boştaki için "katılıyoruz / katılmıyoruz, çünkü …".
 
 
 **Önce (15 Kas, şef gerçek modda):** `python3 tools/akis.py gerek sabah_raporu`. Çıkış kodu 3 ise bugünün raporu bu kadroyla zaten yazıldı (şef erken başlattı): hiçbir şey yazmadan, mesaj göndermeden bitir.
@@ -47,7 +47,8 @@ Serhat 15 Kas: "sabah raporu çok lüzumsuz bilgilerle dolu, orada gece önemli 
    Hiçbiri yoksa tek satır: "Gece önemli bir şey yok."
 2. **Waiver kararı.** Tek satır: "X'i bırak, Y'yi al — $N" ya da "Bugün hamle yok"; altına en çok iki cümle gerekçe (görüş farkı, kategori uyumu, oynayacağı haftanın maç sayısı).
 3. **Dizilişte dikkat.** Yalnız bugün yapılacak bir şey varsa (sakat oyuncuyu IL'ye, yedekle değiştir, kilitten önce); yoksa bu blok yazılmaz.
-Sona tek satır: "Uzun sürüm: reports/sabah/<tarih>.md". Sayı yığını, takım profili tablosu, Dan board'u, radar listesi kısa mesaja girmez.
+Sona tek satır: "Uzun sürüm: reports/sabah/<tarih>.md".
+**Mesajdan sonra başka metin yok (K328, Serhat 15 Kas: "sabah raporları gıcık ediyor… hata cart curt diyor"):** kısa mesajı SendUserMessage ile gönderdikten sonra görevin son yanıtı yalnız tek satırdır: "Sabah raporu gönderildi." İtirazlar ve kararın nasıl değiştiği, hata listesi, repo / dal durumu (ayrışma, yedek dal), bildirim gönderilip gönderilmediği mesaja da son yanıta da yazılmaz; gerekiyorsa uzun sürümün sonundaki "İç notlar" bölümüne yazılır. Sayı yığını, takım profili tablosu, Dan board'u, radar listesi kısa mesaja girmez.
 Kadro verisi bayatsa (3. adım) bunu kısa mesajın en başına tek satır yaz.
 
 **Uzun sürüm (dosya), taranabilir; uydurma istatistik yok, emin olmadığına "emin değilim":**
@@ -57,8 +58,7 @@ Kadro verisi bayatsa (3. adım) bunu kısa mesajın en başına tek satır yaz.
 - **Kadrom:** sadece dikkat gerektirenler; bırakma sırası.
 - **Radar:** en çok 6 boştaki — görüş, uyum, maç sayısı, karar (AL / BEKLE / ALMA) ve "neyi görürsek alırız".
 - **Dan'in board'u** (`board_updated`): boştakiler için tek satır "Dan: <sebep> · Biz: katılıyoruz / katılmıyoruz — <gerekçe>"; sahipli olanlar tek satırda isimle.
-- **Algoritma ile fark:** brief.md'nin önerisi farklıysa tek satır.
-- Sonda "Kontrol: N itiraz, M'si kararı değiştirdi" ve "Hata listesi".
+- Sonda **İç notlar**: "Kontrol: N itiraz, M'si kararı değiştirdi", hata listesi, repo / veri sorunu (varsa). Bunlar yalnız burada.
 
 ## 7b. Salı günleri: haftalık projeksiyon değerlendirmesi (F102)
 Bugün Salı ise (ya da geçen haftanın `reports/proj_eval/W<n>.md` raporu var ve henüz hiçbir sabah raporunda anlatılmadıysa: `reports/proj_eval/W<n>.json`'da `"told"` yok)

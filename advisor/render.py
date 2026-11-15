@@ -64,7 +64,9 @@ def brief_md(ctx, D, now):
 
     # 1) Karar
     mv, worst = D["moves"], D["worst"]
-    L.append("## 1. Hamle taslağı (görüş arşivinden; son karar Claude'un)")
+    # K328 (Serhat 15 Kas: "algoritmaya ihtiyaç var mı, görev kendisi yapsa"): no move draft here any more; the morning task decides.
+    # This section is data only: IL, adds left, drop order, candidate pool.
+    L.append("## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)")
     def _ret(name):
         i = next((i for i in ctx.injuries if i["name"] == name), None)
         try:
@@ -91,21 +93,6 @@ def brief_md(ctx, D, now):
         nxt = D["play_start"]
         L.append(f"- **Bu hafta ekleme hakkı kalmadı ({ad['used']}/{ad['limit']}): bugün hamle yok** (K222). "
                  f"Sonraki ekleme {nxt.day}.{nxt.month} Pazartesi'den itibaren o haftanın hakkından sayılır ve bir sonraki hafta (H{pw + 1}) oynar.")
-    if mv:
-        for m in mv:
-            drop_txt = f"{m['drop']['name']} bırak" if m["drop"] else "kimseyi bırakma (boş yer)"
-            lo, hi = m["bid_range"]
-            L.append(f"- **{m['kind']}: {m['add']['name']} ({m['add']['team']}) al, {drop_txt}** — teklif ${lo}–{hi} ({m['bid_why']})")
-            L.append(f"  - Görüş: {m['add']['name']}: {VV.text(m['add']['view'], m['add']['vw'], m['add'].get('label'))}"
-                     + f" | {m['cmp']['name']}: {VV.text(m['cmp'].get('view'), m['cmp'].get('vw'), m['cmp'].get('label'))}")
-            L.append(f"  - Gerekçe: {m['text']}")
-            if m["why"] and any(w for w, _ in m["why"]):
-                L.append(f"  - Veride: {'; '.join(w for w, _ in m['why'] if w)}" + (f" ({m['context']})" if m["context"] else ""))
-            af = ev(m["add"], "form")
-            L.append(f"  - {m['add']['name']}: {af} · H{pw} {m['games']} maç" + (f" | {m['cmp']['name']}: H{pw} {m['drop_games']} maç" if m["cmp"] else ""))
-    elif left != 0:
-        L.append("- **Görüşe göre hamle yok:** boştakilerin hiçbiri bırakma sırasının başından oynayacağı hafta (H"
-                 f"{pw}) için daha iyi değil (aday havuzu ve nedenleri aşağıda).")
     if D.get("drops"):
         L.append("- Bırakma sırası (görüşe göre, en zayıftan): " + "; ".join(
             f"{p['name']} ({VV.text(p.get('view'), p.get('vw'), p.get('label'))})" for p in D["drops"][:3]))
@@ -301,7 +288,7 @@ def to_json(D):
                    "drop": dict(pj(m["drop"]), view=vj(m["drop"])) if m["drop"] else None,
                    "compared_with": m["cmp"]["name"], "bid": m["bid"], "bid_range": list(m["bid_range"]), "bid_why": m["bid_why"],
                    "gain_tiers": m["gain"], "ros_gain_tiers": m["ros_gain"], "text": m["text"],
-                   "games": m["games"], "drop_games": m["drop_games"]} for m in D["moves"]],
+                   "games": m["games"], "drop_games": m["drop_games"]} for m in D["moves"]][:0],   # K328: no draft moves (the task decides)
         "pool": [dict(pj(p), view=vj(p), note=p.get("pool_note") or "") for p in D.get("pool", [])],
         "stash": [dict(pj(p), view=vj(p)) for p in D.get("stash", [])],
         "drops": [dict(pj(p), view=vj(p)) for p in D.get("drops", [])],
