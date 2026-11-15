@@ -1,6 +1,6 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
-**Kural sürümü: 12** (9 Kas 2026, haftalık iyileştirme turu, laboratuvar kapısından geçti; önceki v11 8 Kas, `docs/kurallar/v11.md`). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
+**Kural sürümü: 13** (15 Kas 2026, Serhat: KR-32 "Claude tahmin eder, algoritma hesaplar" büyük kural değişikliği; önceki v12 9 Kas). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 
 Okuyucunun sorusu: **"Bu oyuncu bu ligde ne değerde, bu haber bunu değiştirir mi, ne kadar süreyle?"**
@@ -146,6 +146,8 @@ senin görüşün (ROS kademesi, `ros`)**, tarihli değişim kutuda basamak, ko�
 Aralık (`ros_range`) çizilmez (OD25, 8 Kas: yeni kart grafiği tek kutu); okuyan kademeyi ve okları görür. Yorum metni bu grafiğin
 söylemediğini söyler: **neden**.
 
+
+**Takvim / B2B bağlamı (K338, Serhat 15 Kas):** bir oyuncunun değeri bir takım arkadaşının arka arkaya maçlarda dinlenmesine bağlıysa (ör. Memphis'in B2B gecelerinde Jerome / Edey dinleniyor → Spencer / Stewart), not sıradaki B2B tarihini ESPN programından söyler (`ctx.team_ctx` 14 günlük takvim) ve `deps`'e `{"k": "b2b_rest", "p": "<dinlenen>"}` yazılır. Bizim lig haftalık kilitli: tek gecelik dolgu ancak haftalık değerine yansıdığı kadar anılır.
 
 **Q. Sonuç etiketi ve cümlesi: `verdict` + `bottom` (F113, KR-25, Serhat 15 Kas: "bir sonuç cümlesi iyi giderdi").** Sitenin News sekmesi
 (Injuries / Opportunities) her kartın sonunda tek satır gösterir. Yazılacak notlar: (1) `kind: injury` notu (sakatlanan oyuncuya yazılan),
@@ -602,6 +604,9 @@ gereksinimler `docs/projeksiyon.md`) her oyuncu için **beklenen dakika × dakik
 (`cur`), gelecek hafta (`next`) ve sezon sonu (`ros`: maç başı değer ve **projeksiyon sırası**). Hesabı kod yapar; **senin işin o oyuncunun
 ayarını vermek**: hangi geçmiş geleceği temsil ediyor, kaç dakika oynayacak, hangi maçları oynayacak. Görüşle projeksiyon el ele gider:
 ayarı sen yazarsın, sonucunu bir sonraki yazışında `ctx.projection`'da görürsün.
+**`proj.fill` (K344, Serhat 15 Kas, Spencer / Jerome):** bir takım arkadaşının kısa yokluğu (day-to-day ya da yakın dönüş tarihli Out) oyuncuyu ilk beşe ya da çok daha fazla dakikaya taşıyorsa `{"p": "<yok olan>", "min": <o maçlardaki dakika>}`; motor o oyuncunun ESPN dönüş tarihine kadarki maçlara bu dakikayı verir (tarihsiz DTD: yalnız sıradaki maç). Uzun yokluk `mate`'tir; ikisi birlikte olabilir. Outlook bu durumu bir cümleyle söyler ve `deps`'e rol gerçeğini yazar (`starter`, `min`): ilk beşe çıkış ya da aralığın 8+ dakika üstü tek maçta outlook'u bayatlatır (K344).
+
+**`proj.why` (K334, Serhat 15 Kas 19:47 / 20:02, S144):** oyuncu kartında projeksiyonun altında tek başına duran cümle. Tek cümle, sade İngilizce, neye dayandığını söyler: rol ve dakika, hangi döneme benzediği, varsa beklenen en büyük fark ("Starting again at about 34 minutes; expect his steals to cool from 2 a game toward his usual 1.3."). Jargon yok: 2P%, share, prior, pull, weight, z yazılmaz.
 ```json
 "proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.25}, "min": 32, "b2b": "plays",
          "ramp": [18, 22, 26], "mate": {"p": "Jalen Duren", "min_out": 31, "min_back": 19},
@@ -795,6 +800,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v13 (15 Kas gece, Serhat 21:48 / 22:26): KR-32 (`docs/gorevler/yorum.md` §3b): dakika ve yapısal oran sapması Claude'un tahmini, kademe `tools/senaryo.py`'den; KR-31 Spec add; K338 B2B; K344 `proj.fill` ve tek maçta rol kırılması; K334 sade `proj.why`. "Büyük kural değişikliğinde herkes yeniden yazılır, gece maçı olanlardan başlayarak": eski sürümlü görüşler sırayla (çalışma başına en çok 40), önce dün gece oynayanlar.
 - F102 (13 Kas, Serhat; sürüm 12 kaldı): projeksiyon v2 — `proj`'a `ramp`, `mate`, `dtd`, `gp_rate`, `prior_off`, `gap`; `prev` artık geçmişe çekme gücü; `ctx.projection` (hafta, sezon sonu, projeksiyon sırası) kademenin çapası.
 - v12-P (13 Kas, Serhat; sürüm 12 kaldı, toplu yeniden yazım yok): F100 durum metni `outlook` + `deps` (olgular hat tarafından sınanır, bozulunca metin gizlenir ve `:due` doğar); olay notu ayrı ve kısa. KR-19.
 - v12.1 (9 Kas akşam; sürüm 12 kaldı, yeniden yazım yok): OD35 (senaryo `p` likely / possible / long shot, kim alıyor `team_ctx.usage`, tetik son 5 maç `ctx.last5`, düzelme beklentisi görüşe; SELL HIGH dönemli görüşte sezon toplamı değeriyle; KR-1 / KR-2 korundu), `change_why` (≤ 40 karakter, history'ye taşınır), K232 (`ctx.start_streak`, `q_start_count`), K233 (aynı gün tek review), K238 (`v11_rookie_range`), K240 (`q_dense`, Q12 art arda iki cümle). events.py: review sırası görüşsüz → eski ölçek → eski kural (K197 / K200); ilk beş de havuzda.

@@ -34,23 +34,42 @@ Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **15 daki
 
 Kademeyi `ctx.rank.adjusted`, `ctx.rank.luck`, `ctx.history` (üç sezonun rolü, yoklukları, varken / yokken, ay ay seyir ve son 3 ay, şut profili, faul, görüş geçmişi; `value_tiers` events.json'un başında) ve `ctx.team_ctx` (kullanım / yaratıcı sırası, dönen takım arkadaşları, uzun süre out olanlar `out_long`, 14 günlük takvim) üzerine kur; oyuncu dosyasını yaz / güncelle (yeni bilgi varsa; yazarken story / question / lessons içindeki eski kademe adlarını yenile, eski log satırlarına dokunma); takım bağlamı değiştiyse ya da takımın notu yoksa / 14 günden eskiyse takım dosyasını (`team_notes.json`) yaz; yorum oyuncunun sorusuna cevap verir. `must: true` olaylar her zaman yorum alır; `review`'da görüş kaydını mutlaka yaz; maç notunda görüş değiştiyse görüş kaydını da yaz; maç notu yazdığın oyuncunun görüşü eski kural sürümündeyse görüşü de yeni kuralla yaz (`rv`), aynı oyuncuya ayrıca review yazma. `:v<N>` review = kural sürümü değişti: yeni kurallarla yeniden yaz ve o oyuncunun aynı günkü eski review yorumunu sil. `:due` review = görüşün dönemi bitti: görüşü veriden yeniden kur ve yorum yaz. Her yorum, görüş ve dosya girdisine `"rv": <kural sürümü>` koy (sürüm `docs/claude_yorum.md`'de). Takıma özel tavsiye yok; sakat (Out) bir takım arkadaşına dakika kaydırma.
 
+## 3b. Önce tahmin, kademe hesaptan (KR-32, Serhat 15 Kas 21:07–21:48) — v11 görüş kurallarından önce gelir
+Görüş yazdığın her oyuncu için Claude'un işi **formülün bilemeyeceği girdileri tahmin etmek**; kademeyi sen seçmezsin, satırdan hesaplanır.
+1. **Dakika (`proj.min`):** sezonun kalanı için maç başı tek sayı (gelecek hafta farklıysa `ramp` / `mate`). Bütün veriye bak: rol ve rotasyon
+   (`ctx.history`, takımın maç maç dakikaları), kim var / yok, sakatlık dönüşü, takvim. **Hangi maçın rolünü gösterip hangisinin göstermediğine
+   bu oyuncu için karar ver ve gerekçesini yaz:** 4+ faul, maç içi sakatlık, farkla biten maç kural değil sorudur: onun kendi geçmişiyle tipik mi
+   (kronik faulcu mu, takımı sık farkla mı kaybediyor)? Rolü bir takım arkadaşı paylaşıyorsa (Missi–Queen gibi) onun dakikasını da hesaba kat.
+   Emin değilsen yine tek sayı + güven (KR-29).
+   Kısa yokluk (day-to-day takım arkadaşı) bu oyuncuyu ilk beşe taşıyorsa `proj.fill` (K344); uzun yokluk `proj.mate`.
+2. **Dakika başı üretimde yapısal sapma:** yalnız gerçek bir neden varsa (yıllara yayılan gelişme, rol değişikliğiyle kullanım, takım
+   arkadaşı yokken şut hacmi, mekanik değişim). Küçük örneklemi formül halleder (geçmişe çekme); "3 maç az" diye kendin düzeltme.
+   Yapısal sapma `proj.prior_off` / `mate.usg` ile ve hesapta `--rate` ile girer.
+3. **Kademeyi hesapla:** `python3 tools/senaryo.py "<ad>" --min <proj.min> [--rate kat=değer]` → `ros` bu kademedir. `ros_range`: dakikanın
+   makul alt ve üst ucuyla aynı komut (ör. 24 ve 30). Senaryolar (`scenarios`) da senaryo dakikasıyla hesaplanır; kademeyi tahminle yazma.
+4. **Neyin değiştireceği:** her tahmin için somut gözlem ve yönü (senaryo `if`; yorumda tek cümle).
+5. **Outlook:** bu tahmini anlatır: rol, beklenen dakika, kategorilerde ne verir / neye mal olur, neyin değiştireceği. Sahipsiz oyuncuda
+   Spec add (KR-31: `tools/senaryo.py` ile senaryo sırası Top 100 ise) ve takvim bağlamı (K338: değeri başkasının B2B dinlenmesine bağlıysa
+   sıradaki B2B tarihi). **Bizim lig haftalık kilitli:** kısa süreli kuyruk ancak haftanın beklenen değeri kadar işe yarar; zamanlamayı söyle.
+Dış kaynak sonucu yok (KR-28). Bu bölüm v11 / v12'deki "kademeyi ctx.rank üzerine kur" cümleleriyle çakışırsa bu bölüm kazanır.
+
 ## 4. Yaz
 a) Olay 40'tan azsa kendin yaz: events.json'u (satır başına bir olay; hepsini), `player_state.json`, `player_notes.json` ve `team_notes.json`'ı oku (yoksa {"teams": {}}); yorumları Python betiğiyle `data/nba/2026-27/advice.json`'a ekle (players: oyuncu başına en yeni 5; teams: takım başına en yeni 3; sitede kaç tanesinin görüneceğine site karar verir, buradan eski yorum silme), `player_state.json`, `player_notes.json` ve gerekiyorsa `team_notes.json`'ı yaz (indent=1, ensure_ascii=False). Görüş değişirken eskisini `history`'nin başına at / ros_range / ros / now_range / tier / window / window_end / scenarios / role / rank_now / rv ile ekle (en çok 6).
 
 b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22` (parça sayısını yazar). Her parça için bir alt ajan başlat (Agent aracı, model opus (Serhat 14 Kas: yorumlar Opus'la), aynı mesajda paralel; aynı anda en çok 20, fazlası biten yerine — sınır hatası alan ajanı mutlaka yeniden başlat ve bütün parçaların out dosyası oluşmadan merge yapma). Her ajana şunu ver: repo yolu; `docs/claude_yorum.md` (v11, v12 maddeleri ve v11.1 bölümleri önce) ve `docs/fantezi_bilgi.md`'yi baştan sona okuması; kendi parçası `/tmp/ev/in_<k>.json`; parçadaki oyuncuların `player_state.json` ve `player_notes.json` girdilerini ve takımlarının `team_notes.json` girdisini okuması; bu dosyanın 3. bölümündeki özetin tamamı (açılış kuralı KR-18 dahil); çıktıyı `/tmp/ev/out_<k>.json`'a `tools/event_chunks.py` başındaki biçimde yazması (`"rules"`: kural sürümü; her olaya bir take, olay id'siyle; bir oyuncunun iki olayı varsa `"takes": [...]`; görüş değiştiyse ya da review ise view; dosya güncellendiyse note'un tamamı; takım dosyası güncellendiyse team_notes; gruplar için teams); bitirmeden `python3 tools/check_chunk.py /tmp/ev <k>` ile HATA 0 olana kadar kendini denetlemesi; kendi betiklerini `/tmp/ev/w<k>/` altında tutması; repodaki hiçbir dosyayı değiştirmemesi, commit yapmaması; bitince yazdığı olay sayısını söylemesi. Hepsi bitince `python3 tools/event_chunks.py merge /tmp/ev`; eksik must olay varsa o parçayı bir ajana tekrar yaptır ve merge'i tekrarla.
 
 ## 4c. Oyuncu defteri (KR-30, `docs/defter.md`)
-**DURDURULDU (Serhat 15 Kas 21:08):** defter kurulumu ve güncellemesi yeni prompt denenene kadar yapılmaz; bu bölümü atla. Yalnız `tools/defter_check.py` 5. adımda çalışır.
+**Yeniden açık (Serhat 15 Kas 21:48), 3b ile:** defterdeki varsayımlar (dakika, yapısal oran) 3b'nin tahminleridir; `view.ros` defterin `rank_est`'inden, görüşle aynı. Kurulum çalışma başına en çok **15** defter.
 - **Güncelleme:** bu çalışmada notu yazılan ve defteri olan her oyuncu için yalnız olayın dokunduğu katman: `today`, açık dönemin metni,
   gerekirse ilgili bölüm, varsayım (`value` / `conf` / `basis`), senaryo `status`, görüş; görüş ya da kilit varsayım değiştiyse `changes`'e
   neden. Kapanmış dönemler ve silinmiş senaryo yok. Defteri olan oyuncunun görüşü (`player_state`) defterin `view`'u ile aynı kademede yazılır.
-- **Kurulum:** `python3 tools/defter_check.py --queue 25` çıktısındaki oyuncular için defteri sıfırdan kur (bütün kaynaklar: player_notes,
+- **Kurulum:** `python3 tools/defter_check.py --queue 15` çıktısındaki oyuncular için defteri sıfırdan kur (bütün kaynaklar: player_notes,
   player_history, box.jsonl, görüş geçmişi; örnek: `data/nba/2026-27/defter/Yves Missi.json`). Paralel yazımda her ajan kendi
   oyuncularının defterini `out_<k>.json` içinde `"defter"` alanıyla verir; merge dosyaya yazar, `line` ve `rank_est`'i hesaplar.
 - Dış kaynak hükmü yok (KR-28); her varsayım tek bir en iyi tahmin (KR-29).
 
 ## 5. Kontrol
-`python3 collectors/check_takes.py` ve `python3 tools/defter_check.py`. HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
+`python3 collectors/check_takes.py`, `python3 tools/defter_check.py` ve `python3 tools/senaryo.py --check <bu çalışmanın başlangıç zamanı, UTC ISO>` (KR-32: kademe hesaptan). HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
 
 ## 6. Kayıt
 `data/nba/2026-27/take_runs.json`'a bu çalıştırmanın satırını ekle (`docs/claude_yorum.md`'deki "Çalıştırma kaydı"; model: bu oturumun modeli; "rv"). Sonra: `python3 collectors/check_takes.py --all --store --report --json reports/lint.json` ve `python3 collectors/take_export.py`. `events.json`'ı değiştirdiysen geri al (`git checkout data/nba/2026-27/events.json`).

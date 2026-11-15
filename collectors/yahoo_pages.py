@@ -218,6 +218,24 @@ def parse_sr(body, N):
     return {"current": cur.group(1).strip() if cur else "", "date": sel.group(1) if sel else "", "teams": teams}
 
 
+def parse_totals(body, N):
+    """F118 (Serhat 15 Kas): headtoheadstats?pt=P&type=stats → 14 takımın sezon toplamları {takım: {fg, ft, tpm, pts, reb, ast, stl, blk, tov}}.
+    Takım adı tanınmayan ya da 9 sayı çıkmayan satır atlanır; 14 takım çıkmazsa None (kadro / hareket akışını durdurmaz)."""
+    K = ("fg", "ft", "tpm", "pts", "reb", "ast", "stl", "blk", "tov")
+    out = {}
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        cells = [txt(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+        t = next((N.tk.get(norm(c)) for c in cells[:3] if N.tk.get(norm(c))), None)
+        if not t:
+            continue
+        nums = [c for c in cells if re.fullmatch(r"-?\d*\.?\d+", c.replace(",", ""))]
+        if len(nums) < 9:
+            continue
+        v = [float(x.replace(",", "")) for x in nums[-9:]]
+        out[t] = dict(zip(K, v))
+    return out if len(out) == len(N.teams) else None
+
+
 # ---------- güncelleme
 def week_bounds():
     """Kayıtlı en son hafta dosyasından: {hafta: (Pazartesi, Pazar)} üretici."""
@@ -379,6 +397,21 @@ def main():
     if nx_new:
         mine = [t for t in N.teams if [x["player"] for x in (old_nx.get("lineups") or {}).get(t, []) if x["starter"]] != [x["player"] for x in nx["lineups"][t] if x["starter"]]]
         changed.append("next"); notes.append(f"Hafta {tgt_w} dizilişi (kilit öncesi): {len(mine)} takımda değişti")
+    # 5) F118: sezon toplamları (skor mutabakatı, collectors/checks.py): günün son okuması saklanır (Pazartesi gece = haftanın kapanışı)
+    try:
+        tot = parse_totals(fetch("headtoheadstats?pt=P&type=stats", a.dir, "totals"), N)
+        if tot:
+            tp = os.path.join(LEAGUE, "sources", "yahoo_totals", f"{today.isoformat()}.json")
+            old_t = (load(tp, {}) or {}).get("teams")
+            if old_t != tot and not a.dry:
+                os.makedirs(os.path.dirname(tp), exist_ok=True)
+                dump(tp, {"date": today.isoformat(), "at": stamp, "src": "headtoheadstats?pt=P&type=stats", "teams": tot})
+            if old_t != tot:
+                changed.append("totals"); notes.append("Yahoo sezon toplamları")
+        else:
+            print("Yahoo toplamları okunamadı (14 takım çıkmadı); kadroya dokunulmadı")
+    except Stop as e:
+        print("Yahoo toplamları okunamadı:", e)
     print("YAHOO:", "değişiklik yok" if not changed else "; ".join(notes))
     if a.dry or not changed:
         return 0

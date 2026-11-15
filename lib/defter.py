@@ -142,7 +142,7 @@ def rank_est(nb):
         if c in L and c not in ("fg", "ft"):
             me[c] = L[c]
     me["fga"], me["fta"] = base.get("fga", 0) * k, base.get("fta", 0) * k
-    me["fgm"], me["ftm"] = me["fga"] * L.get("fg", base.get("fg", 0)), me["fta"] * L.get("ft", base.get("ft", 0))
+    me["fgm"], me["ftm"] = me["fga"] * (L.get("fg") or base.get("fg") or 0), me["fta"] * (L.get("ft") or base.get("ft") or 0)
     pg[n] = me
     names = list(pg)
     pool = sorted(names, key=lambda x: -(P[x].get("min") or 0))[:168]

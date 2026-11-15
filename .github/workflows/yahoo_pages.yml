@@ -32,6 +32,7 @@ jobs:
           set +e
           python collectors/yahoo_pages.py | tee out.txt
           echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          python collectors/pending_trades.py || true   # Serhat 15 Kas: takas Yahoo'da işlenene kadar kadroya yeniden uygulanır
       - name: Commit
         run: |
           git config user.name "mihrinba-bot"; git config user.email "bot@users.noreply.github.com"

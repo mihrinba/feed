@@ -276,6 +276,7 @@ def proj_ctx(name):
 
 OUTLOOK_DAYS = 14
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
+KR32_PER_RUN = 8                              # old views refreshed per run (KR-32)
 
 
 def outlook_check(n, v, by, I, ros, today):
@@ -310,6 +311,17 @@ def outlook_check(n, v, by, I, ros, today):
                 return f"{m:.0f} minutes a game over his last three (the outlook assumed {d['lo']:.0f}–{d['hi']:.0f})", True
         elif k == "team" and d.get("v") and (ros.get(n) or {}).get("team") not in (None, "", d["v"]):
             return f"now with {(ros.get(n) or {}).get('team')}", True
+    # K344 (Serhat 15 Kas, Spencer: the outlook said "backup at 20 minutes", the next game he started for Jerome and played 34; the note left the
+    # view unchanged and the outlook stood as current): ONE game that breaks the declared role is enough to rewrite — he started while the
+    # outlook says bench, or played 8+ minutes above its range. The text stays, faded, under the reason (KR-22) until the rewrite.
+    if rs:
+        g = rs[-1]
+        st_d = next((d for d in deps if d.get("k") == "starter"), None)
+        mn_d = next((d for d in deps if d.get("k") == "min" and isinstance(d.get("hi"), (int, float))), None)
+        if st_d and not st_d.get("v") and g.get("starter"):
+            return f"started on {md(g['date'])} ({g['min']:.0f} minutes)", True
+        if mn_d and g["min"] > mn_d["hi"] + 8:
+            return f"{g['min']:.0f} minutes on {md(g['date'])} (the outlook assumed {mn_d['lo']:.0f}–{mn_d['hi']:.0f})", True
     i = I.get(n) or {}
     if not any(d.get("k") == "out" for d in deps) and i.get("status") == "Out" and (i.get("date") or "") > at:
         return f"listed out on {md(i['date'])}", True
@@ -957,10 +969,16 @@ def main():
     ev = [e for s, e in cand if e["kind"] != "game" or e["id"] in keep][:max(cmax, sum(1 for s, e in cand if e["kind"] != "game"))]
     skipped = 0   # F41 (Serhat 3 Kas, düzeltme): günlük çalıştırma geniş kalır; pilot set sadece kural değişince yeniden yazılır
 
+    old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
     # F37 coverage: every rostered player and the best free agents (neutral: season per-game rank) get a fresh view at least weekly
     in_ev = {e["player"] for e in ev}
+    # Serhat 15 Kas 22:26 (v13, KR-32): a player who played last night and whose view is under older rules gets the whole view rewritten
+    # with his game note (§3b), not only the note — the rule change reaches those who played first
+    for e in ev:
+        if e.get("kind") == "game" and PST.get(e["player"]) and (PST[e["player"]].get("rv") or 0) < RV:
+            e["must"] = True
+            e["why"] = list(e.get("why") or []) + [f"rules v{RV}: rewrite the whole view with this note (yorum.md §3b: minutes, structural rates, tier from tools/senaryo.py, outlook)"]
     # 3 Kas: every view written under older rules is rewritten (pilot first, then rostered, then FA); 72% of the views were still v1
-    old_rules = lambda n: bool(PST.get(n)) and (PST[n].get("rv") or 0) < RV
     stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
     fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
     pool = {n for n in owner} | set(fa_top) | PILOT
@@ -999,6 +1017,29 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # KR-32 / K344 (Serhat 15 Kas 22:18): views written before "the tier comes from the line" whose tier is not the computed one (tools/senaryo.py,
+    # 10 places of slack at the edge) → a review, a few a run (rostered players first) — the old views are refreshed in turn, not in one batch
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import senaryo as SEN
+        T_ = SEN.defter.TIERS
+        lim = dict(zip(T_, (10, 20, 35, 60, 100, 150, 10 ** 6)))
+        cand = []
+        for n, v in PST.items():
+            pr = v.get("proj") or {}
+            if n in DUE or v.get("role") == "out" or v.get("ros") not in T_ or not pr.get("min"):
+                continue
+            r = SEN.scenario(n, float(pr["min"]))
+            if not r:
+                continue
+            lo, hi = ([0] + [lim[t] for t in T_])[T_.index(v["ros"])], lim[v["ros"]]
+            if not (lo - 10 < r[0] <= hi + 10):
+                cand.append((r[0], n, f"kr32: view {v['ros']}, but the line at {pr['min']:g} minutes ranks #{r[0]} ({r[1]}); write the tier from the line"))
+        for _, n, why_ in sorted(cand)[:KR32_PER_RUN]:
+            DUE[n] = why_
+            pool.add(n)
+    except Exception as e:                    # the check must never stop the event run
+        print("kr32 check skipped:", e)
     # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
     LO = long_out(I, PST, by, today)
     for n, v in PST.items():
@@ -1018,8 +1059,10 @@ def main():
     # OD3: görüşü hiç olmayan (dönen / rolü sıçrayan) bayatlamış görüşten önce gelir
     # K197 / K200 (9 Kas): sıra = dönemi biten → görüşü hiç olmayan → eski ölçek (v10) → eski kural (en eski rv önce) → bayat.
     # Eskiden eski kural görüşü olmayandan önce geliyordu: v12'de 335 görüş eski kuraldaydı, günde 20 review ile görüşsüz oyuncu sıra bulamıyordu.
+    # Serhat 15 Kas 22:26 (KR-32, v13): after a major rule change everyone is rewritten, those who played last night first
+    played_last = {r["name"] for r in rows if r["date"] == last_d and (r.get("min") or 0) > 0}
     prio = lambda n: (0 if n in DUE else 1 if not PST.get(n) else 2 if n in OLD_SCALE else 3 if old_rules(n) else 4,
-                      (PST.get(n) or {}).get("rv") or 0, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
+                      (PST.get(n) or {}).get("rv") or 0, n not in played_last, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []

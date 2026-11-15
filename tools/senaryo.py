@@ -30,7 +30,31 @@ def scenario(name, mins, rates=None):
     return defter.rank_est(nb)
 
 
+def check(since):
+    """KR-32 / K344: `since`ten sonra yazılmış görüşlerde `ros`, `proj.min` ile hesaplanan sıranın kademesi değilse (sınıra 10 sıradan yakın olmak serbest) HATA."""
+    S = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "player_state.json"), encoding="utf-8"))["players"]
+    T, bad, n = defter.TIERS, 0, 0
+    for name, v in S.items():
+        pr = v.get("proj") or {}
+        if (v.get("at") or "") < since or not pr.get("min") or v.get("ros") not in T or v.get("role") == "out":
+            continue
+        r = scenario(name, float(pr["min"]))
+        if not r:
+            continue
+        n += 1
+        lim = dict(zip(T, (10, 20, 35, 60, 100, 150, 10 ** 6)))
+        lo = ([0] + [lim[t] for t in T])[T.index(v["ros"])]      # the tier's rank band: (lo, hi]
+        hi = lim[v["ros"]]
+        if not (lo - 10 < r[0] <= hi + 10):                        # K344: the same tier, or within 10 places of its edge
+            bad += 1
+            print(f"HATA {name} [kr32_tier] ros {v['ros']} ama {pr['min']} dakikalık satır #{r[0]} ({r[1]}): kademeyi hesaptan yaz (tools/senaryo.py)")
+    print(f"{n} görüş · {bad} hata")
+    return 1 if bad else 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--check":
+        return check(sys.argv[2] if len(sys.argv) > 2 else "2026-11-16")
     a = argparse.ArgumentParser()
     a.add_argument("name")
     a.add_argument("--min", type=float, required=True)
