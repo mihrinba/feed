@@ -721,6 +721,7 @@ Dinlenme ya da 1–3 günlük yokluk (ESPN dönüşü yakın, `Day-To-Day`): ayr
 - Sadece verilen veriyi kullan; rakam uydurma. Haber başlığındaki bilgiyi kendi cümlenle söyle (RotoWire metnini kopyalama).
 - Herkese aynı yorum: hiçbir fantezi takımına özel tavsiye, strateji (punt vb.) ya da "senin claim'in" bilgisi yok (G12).
 - `injury` olayında yorum hem sakatlanana (kısa) hem `affected` oyunculara (kim kazanır, ne kadar) yazılır.
+  - **Önemli sakatlıkta sakatlananın notu "kim kazanır"ı da anlatır** (Serhat 15 Kas 02:26: "who gains olmamış, sadece isim veriyoruz; yorumun içinde gain'i anlatalım"; site News › Injuries bu notu gösterir, altta liste yok). `lib/overnight.py`'nin önemli saydığı sakatlıkta (ESPN dönüşü 7+ gün ya da kötü işaret) notun son 1–2 cümlesi: kimin dakikası / şutu artar (takım arkadaşının **tam adı**, ilk geçişte: site adı karta bağlar), ne kadar (dakika, rol), ligde boşta mı, bizim görüşümüz kısa ("worth an add in deep formats", "not enough to roster"). Boşta kazanan yoksa bunu da tek cümleyle söyle.
 - Box score özetini tekrar etme; anlamını söyle (dakika neden arttı, sürer mi).
 - **Sakat takım arkadaşına dakika kaydırma** (`teams[...].injuries`'de Out / Suspension olan birine "minutes shift to X" deme;
   2 Kas Anthony Black hatası: Suggs sakattı).
