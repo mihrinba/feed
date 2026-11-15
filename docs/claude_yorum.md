@@ -604,6 +604,7 @@ gereksinimler `docs/projeksiyon.md`) her oyuncu için **beklenen dakika × dakik
 (`cur`), gelecek hafta (`next`) ve sezon sonu (`ros`: maç başı değer ve **projeksiyon sırası**). Hesabı kod yapar; **senin işin o oyuncunun
 ayarını vermek**: hangi geçmiş geleceği temsil ediyor, kaç dakika oynayacak, hangi maçları oynayacak. Görüşle projeksiyon el ele gider:
 ayarı sen yazarsın, sonucunu bir sonraki yazışında `ctx.projection`'da görürsün.
+**`proj.why` (K334, Serhat 15 Kas 19:47 / 20:02, S144):** oyuncu kartında projeksiyonun altında tek başına duran cümle. Tek cümle, sade İngilizce, neye dayandığını söyler: rol ve dakika, hangi döneme benzediği, varsa beklenen en büyük fark ("Starting again at about 34 minutes; expect his steals to cool from 2 a game toward his usual 1.3."). Jargon yok: 2P%, share, prior, pull, weight, z yazılmaz.
 ```json
 "proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.25}, "min": 32, "b2b": "plays",
          "ramp": [18, 22, 26], "mate": {"p": "Jalen Duren", "min_out": 31, "min_back": 19},
