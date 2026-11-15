@@ -32,18 +32,18 @@ def schedule(cal, today_et, through, far=None):
                 c = e["competitions"][0]
                 tm = {x["homeAway"]: tri(x["team"]["abbreviation"]) for x in c["competitors"]}
                 evs.append({"id": e["id"], "home": tm.get("home"), "away": tm.get("away"),
-                            "done": bool(e.get("status", {}).get("type", {}).get("completed"))})
+                            "done": bool(e.get("status", {}).get("type", {}).get("completed")), "at": e.get("date")})   # tip-off, UTC (Serhat 15 Kas)
             cache[key] = evs
             time.sleep(0.15)
         games += [dict(e, date=d.isoformat()) for e in evs]
         d += dt.timedelta(days=1)
     while far and d <= far:
         key = d.strftime("%Y%m%d")
-        if key not in cache:
+        if key not in cache or any(isinstance(x, dict) and not x.get("at") for x in cache[key]):   # tip-off times (15 Kas): older cache rows lack them
             j = http_json(f"{SITE}/scoreboard?dates={key}&limit=50")
             if j is not None:
                 cache[key] = [{"id": e["id"], "home": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("home")),
-                               "away": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("away")), "done": False}
+                               "away": tri({x["homeAway"]: x["team"]["abbreviation"] for x in e["competitions"][0]["competitors"]}.get("away")), "done": False, "at": e.get("date")}
                               for e in j.get("events", [])]
                 time.sleep(0.15)
         d += dt.timedelta(days=1)
