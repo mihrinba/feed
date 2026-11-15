@@ -6084,6 +6084,14 @@ body.k291b #sheet.pcs .pbk{display:inline-flex;align-items:center}
 html body #sheet.pcs .pbk{position:absolute;top:12px;left:12px;float:none;margin:0;background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(4px)}
 html body.k291b #sheet.pcs #help .n1band{padding-top:34px}   /* the name starts under Back */
 @media (min-width:700px){ html body #cmp .cpbk{display:inline-flex !important} html body #cmp .cpx{display:grid !important} }
+.rd-est.rd-ya{color:var(--muted)}   /* K325: Yahoo's lineup, read before the lock */
+/* F113 / KR-25: News card result line */
+#tnews .tnvd{display:flex;gap:8px;align-items:baseline;margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--line);font:600 13px/1.4 Inter,sans-serif;color:var(--ink)}
+#tnews .vk{flex:none;font:800 10.5px Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;font-style:normal;padding:3px 7px;border-radius:6px}
+#tnews .vk-add{background:#1e8a4c;color:#fff} #tnews .vk-stream{background:color-mix(in srgb,#1e8a4c 16%,var(--card));color:#1e8a4c}
+#tnews .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00} #tnews .vk-hold{background:color-mix(in srgb,#34507a 16%,var(--card));color:var(--ink)}
+#tnews .vk-nobody{background:var(--soft);color:var(--muted)}
+:root[data-theme="dark"] #tnews .vk-watch{color:#f0b54a} :root[data-theme="dark"] #tnews .vk-stream{color:#5fd08f}
 </style>
 </head>
 <body>
@@ -6354,10 +6362,11 @@ let cardSlide = () => {}, teamSlide = () => {};
 // phones: drag the sheet down from its top to close it (like any bottom sheet); a grab handle shows it can be done
 // K270 (Serhat 10 Kas): the team page (F76 sheet) closes the same way — before, the pull reached the page and reloaded it
 function dragClose(host, opt){ let y0 = null, dy = 0, t0 = 0, drag = false; const el = () => opt.el() || host;
-  host.addEventListener('touchstart', e => { if (!opt.on() || host.scrollTop > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; host._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
+  const stp = () => opt.st ? opt.st() : host.scrollTop;   // K326: a sheet whose list scrolls inside (News) closes only from the list's top
+  host.addEventListener('touchstart', e => { if (!opt.on() || stp() > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; host._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
   host.addEventListener('touchmove', e => { if (y0 == null) return; if (host._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0;
     if (!drag && Math.abs(e.touches[0].clientX - host._xs) > Math.abs(dy)) { y0 = null; return; }   /* sideways: the player / team slide's, not a close */
-    if (!drag && (dy < 6 || host.scrollTop > 0)) { if (dy < 0) y0 = null; return; }
+    if (!drag && (dy < 6 || stp() > 0)) { if (dy < 0) y0 = null; return; }
     drag = true; e.preventDefault(); const b = el(); b.style.transition = 'none'; b.style.transform = `translateY(${Math.max(0, dy)}px)`; opt.bg.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
   host.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
     const fast = dy / Math.max(1, Date.now() - t0) > 0.6, b = el(); b.style.transition = 'transform .2s ease-out';
@@ -6594,7 +6603,7 @@ function liveFlash(prev){
     if (who && who === opp) good = !good;
     fl(el, good ? 'lvup' : 'lvdn'); }); }
 window.__live = {snap: liveSnap, flash: liveFlash};   // for the screen test
-window.__card = n => openCard(n); window.__news = (t, k) => openTeamNews(t, k);   // screen test / local checks: open a player's card by name
+window.__card = n => openCard(n); window.__news = (t, k) => openTeamNews(t, k); window.__adv = f => f(D);   // screen test / local checks: open a player's card by name
 window.__p8 = n => { const T = (D.tags || {})[n]; return T && (T.rv || 0) >= 11 ? P8SVG(n, T) : ''; };   // R90 / R91 (K228, F74): the screen test draws every P8 chart
 // F72 → K268 (Serhat 10 Kas, G47): touch feedback like Yahoo — nothing changes colour while scrolling (the old orange flash on pointerdown
 // lit names and numbers at the start of every scroll); a finger held still ~100 ms greys the whole row (.pressed), lifting / moving clears it
@@ -8305,7 +8314,7 @@ function linkNames(t, team, self){ if (!PLRX) { const ns = [...new Set([...Objec
 const lastNote = (n, since) => ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && x.at >= since).sort((a, b) => b.at.localeCompare(a.at))[0];
 function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
   if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
-  if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind})); });
+  if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind, vd: x.verdict, bt: x.bottom})); });
   if (ch.includes('fav') && FAV) [...FAV].forEach(n => { NEWSF(n).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.t, k: 'n'})); ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.text, k: 'c'})); });
   const seen = new Set(); return out.filter(x => { const k = x.c + x.n + x.at; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 // the "Overnight" strip (top of Matchups and Team): what is important and came after the last look — my roster's injury / status news and League › Injuries
@@ -8326,8 +8335,9 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
       if (tb) { if (tb.dataset.tnt) TNT = tb.dataset.tnt; if (tb.hasAttribute('data-tntk')) TNS('tntk', TNG('tntk', '1') === '1' ? '0' : '1');
         if (tb.dataset.tnc) { const c = lgChips(), k = tb.dataset.tnc; TNS('tnch', (c.includes(k) ? c.filter(x => x !== k) : c.concat(k)).join(',')); }
         openTeamNews(el.dataset.team); return; }
-      if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) { closeTeamNews(); openCard(p.dataset.pc); } } }); }
-  el.dataset.team = team; const TK = TNG('tntk', '1') === '1';
+      if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) { closeTeamNews(); openCard(p.dataset.pc); } } });
+    dragClose(el, {on: () => el.classList.contains('on'), el: () => el.querySelector('.tnp'), st: () => (el.querySelector('.tnb') || {}).scrollTop || 0, bg: el, close: () => closeTeamNews()}); }   // K326 (Serhat 15 Kas): pull down to close, like the card
+  el.dataset.team = team; const TK = true;   // Serhat 15 Kas: "My team'de takes görünsün, checkbox'a gerek yok"
   const seen = TNSEEN(team), xs = teamNewsItems(team).filter(x => TK || x.k !== 'c'), nNew = xs.filter(x => x.at > seen).length, today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString();
   const dayL = at => { const d = new Date(at), k = d.toDateString(); return k === today ? 'Today' : k === yd ? 'Yesterday' : d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); };
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
@@ -8346,14 +8356,16 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   // League tab: one card per item; an injury card carries the "Opportunity" lines (who in his team is free, our view of him)
   const LG = TNT !== 'team', lsn = TNG('tnews:lg', ''), LX = LG ? leagueNewsItems() : [], CH = lgChips(), CL = {inj: 'Injury', opp: 'Opportunity', fav: 'Favorite'};
   const VW = o => [o.tier, o.label].filter(Boolean).join(' · ');
+  // F113 / KR-25 (Serhat 15 Kas): the card ends with one result line: the same verdict for everyone (Add / Stream / Watch / Hold / Nobody) + one sentence
+  const VDL = (v, b) => ['Add', 'Stream', 'Watch', 'Hold', 'Nobody'].includes(v) ? `<p class="tnvd"><i class="vk vk-${v.toLowerCase()}">${v}</i><span>${b ? linkNames(b) : ''}</span></p>` : '';
   const lbody = LX.map(x => { const u = HSU(x.n), nw = x.at > lsn, ow = x.c === 'inj' ? x.x.owner : ownerOf(x.n), ij = (D.inj || {})[x.n];
     const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
     if (x.c === 'inj') { const X = x.x, cn = lastNote(x.n, new Date(Date.parse(X.at) - 2 * 864e5).toISOString());   // Claude's latest note on him (it says who gains); no list under it
-      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct"><span>Analysis · ${esc(WHEN(cn.at))}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>` : ''}</div>`; }
-    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>`}</div>`; }).join('');
+      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct"><span>Analysis · ${esc(WHEN(cn.at))}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom)}` : ''}</div>`; }
+    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt)}`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
   const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []);
-  const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}${LG ? '' : `<label class="tntk"><input type="checkbox" data-tntk ${TK ? 'checked' : ''}><span>Takes</span></label>`}</div>`;
+  const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}</div>`;
   const empty = LG ? 'Nothing important in the last 3 days.' : 'No news this week.';
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${(LG ? lNew : nNew) ? (LG ? lNew : nNew) + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div>${tabs}<div class="tnb">${(LG ? lbody : body) || `<div class="tne">${empty}</div>`}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
@@ -8553,7 +8565,8 @@ function teamPage(team, inline){
       return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${d === TD0 ? 'Today' : rdLab(d) ? rdLab(d) + ' ' + +d.slice(8) : rdDay(d)}</b><em>${n} ${n === 1 ? 'game' : 'games'}</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
-  const EST = estW && (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
+  const EST = !estW ? '' : estW.lineups_at && !estW.est ? `<div class="rd-est rd-ya">Yahoo lineup · ${esc(V1D(estW.lineups_at.slice(0, 10)))} ${esc(estW.lineups_at.slice(11, 16))} · can change until Monday</div>`   // K325: next week read from Yahoo
+    : (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : `<div class="tpmini" aria-hidden="true"><b>${esc(SN(team))}</b><span>${ST ? `${ST.W}-${ST.L}-${ST.T} · #${ST.rk}` : ''}</span><button class="tpmx" aria-label="Close" tabindex="-1">✕</button></div>`}${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
@@ -8564,7 +8577,7 @@ function teamPage(team, inline){
 }
 // F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
 function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySelector('.tpg:not(.slgh)'), h = g && g.querySelector('.tph1'); if (!g || !h) return;
-  g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + h.offsetHeight - 40); }
+  g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + Math.min(h.offsetHeight - 40, 56)); }   // K327 (Serhat 15 Kas): the strip comes once the name has scrolled off, not the whole header
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 let tpScope = 'day', tpDay = null;   // F92 (Serhat 10 Kas): the roster opens on Today (Season is one tap away)

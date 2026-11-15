@@ -577,7 +577,7 @@ def upcoming_weeks(weeks):
         nxl = (nx.get("lineups") or {}) if nx.get("week") == k else {}
         for t, pl in ros.items():
             y = nxl.get(t) or []
-            if y and {sl["player"] for sl in y} == set(pl) | set(il.get(t, [])) and sum(1 for sl in y if sl.get("starter")) == 10:
+            if y and {sl["player"] for sl in y} == set(pl) | set(il.get(t, [])) and sum(1 for sl in y if sl.get("starter")) <= 10:   # K325: an empty slot on Yahoo (9 starters) is real
                 lineups[t] = [dict(sl) for sl in y]
                 continue
             kept = lambda sl: sl["player"] in pl or sl["player"] in il.get(t, [])
@@ -603,6 +603,7 @@ def upcoming_weeks(weeks):
             lineups[t] = slots
         out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups,
                     **({"lineups_at": nx.get("at", "")} if nxl else {})})
+        lu = lineups   # K325 (Serhat 15 Kas: "iki hafta sonraki hâlâ eski"): the weeks after start from this week's preview (Yahoo's lineup when known)
     return out
 
 def league_norms(weeks, top_n=None):
