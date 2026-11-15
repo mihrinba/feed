@@ -10,7 +10,7 @@ _Son maç günü: 2026-11-13_
   - Gerekçe: Brayden Burries yerine alırsak kazandırdığı: üçlük, top çalma, FG%; kaybettirdiği: ribaund. Görüş: Top 150 (oynayacağı hafta) vs 150+; ROS Top 150 vs 150+.
   - Meleek Thomas: son 4 maç: 23dk 13.2p 2.8r 1.2s 2.8 3PM FG %51 · H5 3 maç | Brayden Burries: H5 3 maç
 - Bırakma sırası (görüşe göre, en zayıftan): Brayden Burries (ROS Top 100–150+ · görüş 2026-11-14); Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~1.12'e kadar · görüş 2026-11-14); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-14)
-- Bırakılmaz (CORE / STASH): Lauri Markkanen, Austin Reaves, Karl-Anthony Towns, Kel'el Ware, Tyler Herro
+- Bırakılmaz (CORE / STASH): Lauri Markkanen, Karl-Anthony Towns, Tyler Herro, Kel'el Ware, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H5 değeri → ROS); hamle olmayanın nedeni
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-14 · H5 3 maç · son 3 maç: 23dk 12.7p 1.7r 1.3s 2.3 3PM FG %60 — kalan ekleme hakkı bitti (1/3)
@@ -30,14 +30,14 @@ _Son maç günü: 2026-11-13_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Sunday's game against the Spurs. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- 🆕 **Jarrett Allen** (CLE, TheHouseNegroCollective) Out: Allen (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Mario Hezonja
-- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) has been ruled out for Sunday's game against the Wizards. → dakika açılabilir: Marcus Smart
-- 🆕 **Peyton Watson** (CLE, The Monk) Out: Watson (hamstring) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
-- 🆕 **Ty Jerome** (MEM, Emekli) Out: Jerome (hip) has been ruled out for Saturday's game against the Nets. → dakika açılabilir: Jerami Grant, Cam Spencer, Javon Small
-- 🆕 **Nic Claxton** (CHI, UC — bu haftaki rakip) Out: Claxton (hamstring) is out for Saturday's game against the Timberwolves, K.C. Johnson of Chicago Sports Network reports.
-- 🆕 **Donovan Mitchell** (CLE, Young Bloods — lineup haftasının rakibi) Out: Mitchell (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
 - 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (right foot injury management) has been ruled out for Sunday's game against the Pacers. → dakika açılabilir: Dean Wade, Adem Bona, Jabari Walker
+- 🆕 **Peyton Watson** (CLE, The Monk) Out: Watson (hamstring) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- 🆕 **Michael Porter Jr.** (BKN, Game Time Decision) Out: Porter (personal) is out for Saturday's game against the Grizzlies, Brian Lewis of the New York Post reports. → dakika açılabilir: Danny Wolf, Egor Demin, Keon Ellis
 - 🆕 **James Harden** (CLE, Emekli) Out: Harden (calf) has been ruled out for Saturday's game against Dallas. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- 🆕 **Ty Jerome** (MEM, Emekli) Out: Jerome (hip) has been ruled out for Saturday's game against the Nets. → dakika açılabilir: Jerami Grant, Cam Spencer, Javon Small
+- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) has been ruled out for Sunday's game against the Wizards. → dakika açılabilir: Marcus Smart
+- 🆕 **Donovan Mitchell** (CLE, Young Bloods — lineup haftasının rakibi) Out: Mitchell (knee) has been ruled out for Saturday's game against the Mavericks. → dakika açılabilir: Sam Merrill, Jaylon Tyson, Meleek Thomas
+- 🆕 **Nic Claxton** (CHI, UC — bu haftaki rakip) Out: Claxton (hamstring) is out for Saturday's game against the Timberwolves, K.C. Johnson of Chicago Sports Network reports.
 - Sakatlık listesinden çıkanlar (sahipli): Paul George, Nolan Traore, Brandon Miller, Luka Doncic, Klay Thompson, Yves Missi, LeBron James
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -79,8 +79,8 @@ _Son maç günü: 2026-11-13_
 ## 6. Hafta
 - Bu hafta vs UC (şimdiye kadar, kilitli ilk 10'larla): önde STL, FG%, TO · geride PTS, REB, AST, BLK, 3PM, FT% · oynanan maç 20–23 · kalan maç 11–10
 - Gelecek hafta (H5, Young Bloods): benim ilk 10 34 maç vs Young Bloods 36
-- H5 önerilen ilk 10: Norman Powell† 4, Grayson Allen† 2, Austin Reaves 3, Karl-Anthony Towns† 4, Kel'el Ware 3, Robert Williams III 4, Brayden Burries 3, Jaxson Hayes 4, John Collins 4, Tyler Herro 3 · yedek: Lauri Markkanen 4, Santi Aldama 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Brayden Burries 3, Grayson Allen† 2, Karl-Anthony Towns† 4, Tyler Herro 3, John Collins 4, Norman Powell† 4, Kel'el Ware 3, Austin Reaves 3, Robert Williams III 4, Jaxson Hayes 4 · yedek: Lauri Markkanen 4, Santi Aldama 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (1%)
 - En yakın alternatif: Santi Aldama ↔ Brayden Burries (FT% +4%)
 
