@@ -6007,6 +6007,28 @@ html body .n1msh{display:flex;align-items:baseline;gap:8px;font:700 13px Inter,s
 html body .n1msh em{font-style:normal;color:var(--pj);font-weight:800}
 html body .n1msc{display:grid;grid-template-columns:repeat(9,1fr);margin-top:4px;text-align:center;font:700 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
 html body .n1msc small{display:block;font-size:9px;color:var(--muted);font-weight:700}
+
+/* KR-22: a stale outlook — the event in a banner above, the old box faded under it */
+html body .olsb{border:1px solid color-mix(in srgb,#f0805e 60%,transparent);background:color-mix(in srgb,#f0805e 12%,transparent);border-radius:12px;padding:10px 12px;margin:12px 18px -4px;font:500 14px/1.4 Inter,sans-serif}
+html body .olsb b{color:#f0805e}
+html body .olk.olx{opacity:.6}
+
+/* F112 (2nd pass, Serhat 15 Kas 01:55): one quiet row of tabs under the title; "Takes" is a small switch on the right of My team */
+html body .tnt2{display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+html body .tnt2 button{flex:0 0 auto;border:0;background:none;padding:10px 0 9px;font:700 13px Inter,sans-serif;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+html body .tnt2 button[aria-selected="true"]{color:var(--ink,inherit);border-bottom-color:#f0805e}
+html body .tntk{margin-left:auto;display:flex;align-items:center;gap:5px;font:600 12px Inter,sans-serif;color:var(--muted);white-space:nowrap} html body .tntk input{accent-color:#f0805e;margin:0}
+html body .tnrt{font:600 12px Inter,sans-serif;color:var(--muted);margin:2px 0 6px}
+html body .tnop{border-top:1px dashed var(--line);padding-top:6px;margin-top:4px} html body .tnop>b{display:block;font:800 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--pj);margin-bottom:3px}
+html body .tnop>div{display:flex;flex-direction:column;padding:3px 0;cursor:pointer} html body .tnop>div span{font:700 14px Inter,sans-serif} html body .tnop>div small{color:var(--muted);font-size:12px}
+html body .tnop.none{color:var(--muted);font-size:12px}
+
+/* F112 2nd pass: the strip names itself and says what happened to whom */
+html body .ovn{display:block;width:calc(100% - 20px);margin:8px 10px 2px;padding:9px 12px;border:1px solid color-mix(in srgb,#f0805e 45%,transparent);background:color-mix(in srgb,#f0805e 8%,transparent);border-radius:12px;color:inherit;text-align:left;font:500 13px Inter,sans-serif;cursor:pointer}
+html body .ovn .ovh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px} html body .ovn .ovh b{color:#f0805e;font-size:11px;text-transform:uppercase;letter-spacing:.03em} html body .ovn .ovh em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap}
+html body .ovn>div:not(.ovh){display:flex;gap:6px;align-items:baseline;padding:1px 0;white-space:nowrap;overflow:hidden} html body .ovn>div:not(.ovh) b{font-weight:700} html body .ovn>div:not(.ovh) i{font-style:normal;font-size:10px;font-weight:800;color:#f0805e;text-transform:uppercase} html body .ovn>div:not(.ovh) span{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+
+html body .n1ur .n1ut{display:block;font-size:11px;color:var(--muted);margin-top:-1px}
 </style>
 </head>
 <body>
@@ -6382,7 +6404,9 @@ async function fetchDay(iso){
   if ((D.days || []).includes(iso) && iso < nbaDay()) { try { const r = await fetch(`days/${iso}.json`, {cache: 'force-cache'}); if (r.ok) return await r.json(); } catch (e) {} }
   const base = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba';
   const J = async url => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);      // never hang on one slow request
-    try { const r = await fetch(url, {signal: c.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+    // Serhat 15 Kas 01:58 (DAL–CLE live, "No box score yet"): the browser could serve a summary it cached at tip-off (empty box) for minutes —
+    // every live request bypasses the HTTP cache (no-store + a time stamp)
+    try { const r = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), {signal: c.signal, cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
   const sb = await J(`${base}/scoreboard?dates=${iso.replaceAll('-','')}`);
   const games = [], players = {}, inj = {}, dnp = {};   // K188: who did not play, per team: [name, ESPN's reason]
   // K72 (Serhat 3 Nov: "Today" took ~10 s): the games' box scores in parallel, not one after another
@@ -7612,7 +7636,8 @@ function pcard(name){
   const OWN = `<div class="pown"><div class="pcl">Ownership</div>${ST_.length ? ST_.slice().reverse().map(x => `<div class="pst${x.to ? '' : ' now'}${x.tr ? ' ptr' : ''}"${x.tr ? ` data-gotrade="${esc(nm(name))}" role="button" title="Show this trade in Transactions"` : ''}><i style="background:${TCOL(x.team)}"></i><div><b data-tm="${esc(x.team)}">${esc(SN(x.team))}</b><span>${x.tr ? `traded from ${esc(SN(x.tr))} · ${sd(x.from)}${x.to ? ' – ' + sd(x.to) : ''} ›` : rng(x.from, x.to)}</span></div><em>${x.tr ? '<small>trade</small>' : (x.price != null ? '$' + x.price : '–') + `<small>${x.k}</small>`}</em></div>`).join('') : `<div class="pq">Free agent all season</div>`}${ST_.length && !dNow ? `<div class="pq">Undrafted this season</div>` : ''}</div>`;   // K167 (Serhat 5 Kas): this season only; older drafts sit on their season rows under Averages
   const LIVEG = nba && LV.today ? (LV.today.games || []).find(g => g.state === 'in' && g.teams.includes(nba)) : null;   // F10: his game is on now   // F9: every season's draft price (tap the Draft $ to open)
   const ro = RO(name);
-  const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d)) : null;
+  const tipped = d => { const g = plays(d), t = g && g[2] && Date.parse(g[2]); return d === today && (!!LIVEG || (t && t < Date.now())); };   // Serhat 15 Kas 01:47: a game that has started leaves Upcoming
+  const nextD = nba ? Object.keys(NS).find(d => d >= today && plays(d) && !G.some(g => g.date === d) && !tipped(d)) : null;
   const nextG = nextD ? (() => { const g = plays(nextD), home = g[0] === nba; return {d: nextD, opp: g[home ? 1 : 0]}; })() : null;
   // K14: team games he missed (on his current NBA team, from his first game of the season on) show as dashed rows
   const g0 = G.length ? G[0].date : (W[0] || {}).start || '';
@@ -7714,7 +7739,7 @@ function pcard(name){
     let wp = wkOf(today);
     const rows = ds.map((d, i) => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], j = all.indexOf(d), b2 = (j > 0 && addDay(all[j - 1], 1) === d) || (all[j + 1] && addDay(d, 1) === all[j + 1]), x = pd[d];
       const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
-      return `<div class="n1ur${i ? '' : ' n1u0'}${b2 ? ' b2' : ''}" data-gogame="${d}||${esc(nba)}|${esc(name)}" title="${b2 ? 'Back-to-back' : ''}"><small>${wd(d) === 'Today' || wd(d) === 'Tomorrow' ? wd(d) : wd(d) + ' ' + new Date(d + 'T12:00:00Z').getUTCDate()}${tipT(g)}</small><b>${home ? 'vs' : '@'} ${esc(opp)}</b>${pj}</div>`; }).join('');   // 14 Kas (Serhat): no B2B badge, the dates side by side already show it
+      return `<div class="n1ur${i ? '' : ' n1u0'}${b2 ? ' b2' : ''}" data-gogame="${d}||${esc(nba)}|${esc(name)}" title="${b2 ? 'Back-to-back' : ''}"><small>${wd(d) === 'Today' || wd(d) === 'Tomorrow' ? wd(d) : wd(d) + ' ' + new Date(d + 'T12:00:00Z').getUTCDate()}</small>${tipT(g) ? `<small class="n1ut">${tipT(g).slice(3)}</small>` : ''}<b>${home ? 'vs' : '@'} ${esc(opp)}</b>${pj}</div>`; }).join('');   // 14 Kas (Serhat): no B2B badge, the dates side by side already show it
     wkP = wkOf(ds[0]);
     return `<div class="n1uh n1uh2">Upcoming</div><div class="n1up">${rows}</div><div class="n1uh n1uh2">Played</div>`; };
   const games = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : (nextG ? UPG() : '') + RV.map((g, i) => {
@@ -8111,7 +8136,9 @@ const V1RULE = A => A.filter(x => V1KL(x) !== 'rule update' || !A.some(y => y.ki
 // by code says why ("Jalen Duren returned on Nov 14") until the rewrite arrives. Dates come from fields (return, window_end, injRet), never from the prose.
 function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outlook) return '';
   const when = at => { try { const d = new Date(at), t = new Date(); return (d.toDateString() === t.toDateString() ? 'today' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})) + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
-  if (T.ol_stale) { const w = String(T.ol_stale.why || 'something changed'); return `<div class="olk stale"><div class="olh"><b>Outlook · updating</b>${T.ol_stale.since ? `<span>since ${esc(when(T.ol_stale.since))}</span>` : ''}</div><p><b>${esc(w.charAt(0).toUpperCase() + w.slice(1))}.</b> The outlook written before that no longer holds and is hidden until it is rewritten.</p></div>`; }
+  // KR-22 (Serhat 15 Kas, Hayes: "outlook görünsün ama başına outdated ya da before bir şey yazalım"; KR-19'un gizlemesi yerine): the reason on top,
+  // the old text under it, faded, labelled "Before <date>"; its fact chips faded too
+  const ST = T.ol_stale, stD = ST && ST.since ? new Date(ST.since).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '', stW = ST ? String(ST.why || 'something changed') : '';
   const we = String(T.window_end || T.return || '').slice(0, 10), mo = (T.deps || []).find(d => d && d.k === 'mate_out' && d.p);
   // Serhat 15 Kas: a role that hangs on a teammate says both levels in time order — "Top 60 until ~Dec 13, then Top 100"
   const hd = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} until ~${V1D(String((D.injRet || {})[mo.p] || we).slice(0, 10))}, then ${V11N(T.ros)}` : T.ros ? V1HD({ros: T.ros, tier: T.tier, we, role: T.role, pm: ''}) : '';
@@ -8122,6 +8149,10 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     if (d.k === 'starter') return `<i><b>${d.v ? 'starting' : 'off the bench'}</b></i>`;
     if (d.k === 'min' && d.lo != null && d.hi != null) return `<i><b>${Math.round(d.lo)}–${Math.round(d.hi)} min</b></i>`;
     return ''; }).join('');
+  // KR-22, 2nd pass (Serhat 15 Kas 01:55: "outlook tarihi gitmiş; o başlık outlook'a dahil gibi, ne olduğu belli değil"): what happened is a separate
+  // banner ABOVE the box; the box itself stays a normal Outlook with its own written date, only faded
+  const wAt = T.outlook_at || T.at;
+  if (ST) return `<div class="olsb"><b>${esc(stW.charAt(0).toUpperCase() + stW.slice(1))}.</b> The outlook below was written before that${wAt ? ` (${esc(when(wAt))})` : ''}; an update is on the way.</div><div class="olk olx"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${wAt ? `<span>written ${esc(when(wAt))}</span>` : ''}</div><p>${esc(T.outlook)}</p>${dps ? `<div class="old">${dps}</div>` : ''}</div>`;
   return `<div class="olk"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${D.olAt ? `<span>checked ${esc(when(D.olAt))}</span>` : ''}</div><p>${esc(T.outlook)}</p>${dps ? `<div class="old">${dps}</div>` : ''}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
@@ -8190,9 +8221,38 @@ function teamNewsItems(team){ const wk = NOWW();   // the roster now + this week
     NEWSF(n).forEach(x => out.push({n, k: 'n', at: x.at, t: x.t, ty: x.ty})); });
   return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 const teamNewsNew = team => { const s = TNSEEN(team); return teamNewsItems(team).filter(x => x.at > s).length; };
-function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.createElement('div'); el.id = 'tnews'; document.body.appendChild(el);
-    el.addEventListener('click', e => { if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) { closeTeamNews(); openCard(p.dataset.pc); } } }); }
-  const seen = TNSEEN(team), xs = teamNewsItems(team), nNew = xs.filter(x => x.at > seen).length, today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString();
+// F112 (Serhat 15 Kas: "gece bir sakatlık olduysa appte görmek istiyorum; news subscription; iki farklı menü mü"): the News sheet has two tabs —
+// the team's own news (with or without Claude's analysis) and League, whose chips are the subscriptions (Injuries · Opportunities · Favorites, remembered)
+let TNT = 'team';
+const TNG = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, TNS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const lgChips = () => ['inj', 'opp', 'fav'].includes(TNT) ? [TNT] : [];   // 2nd pass (Serhat 01:55: "filtreler çirkin, yer kaplıyor"): one row of tabs, one at a time
+const ownerOf = n => { for (const [t, ps] of Object.entries(D.rosters || {})) if ((ps || []).some(p => p.name === n)) return t; return null; };
+function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
+  if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
+  if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind})); });
+  if (ch.includes('fav') && FAV) [...FAV].forEach(n => { NEWSF(n).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.t, k: 'n'})); ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.text, k: 'c'})); });
+  const seen = new Set(); return out.filter(x => { const k = x.c + x.n + x.at; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
+// the "Overnight" strip (top of Matchups and Team): what is important and came after the last look — my roster's injury / status news and League › Injuries
+const OVNW = /\b(out|questionable|doubtful|ruled|injur|sprain|strain|surgery|MRI|fracture|torn|left .* game|won'?t return|day-to-day|sidelined|miss)\b/i;
+function ovnItems(me){ if (!me) return []; const sm = TNSEEN(me), sl = TNG('tnews:lg', '');
+  const mine = teamNewsItems(me).filter(x => x.k === 'n' && x.at > sm && OVNW.test(x.t)).map(x => ({n: x.n, at: x.at, t: x.t, m: 1}));
+  const lg = (D.overnight || []).filter(x => x.sev !== 'status' && x.at > sl && x.owner !== me).map(x => ({n: x.player, at: x.at, t: x.text}));
+  const s = new Set(); return [...mine, ...lg].filter(x => !s.has(x.n) && s.add(x.n)).sort((a, b) => b.at.localeCompare(a.at)); }
+// 2nd pass (Serhat 01:55: "overnight 5 ne anlamadım, feature mı bug mı"): says what it is and what happened, one line per player
+function ovnStrip(me){ const xs = ovnItems(me); if (!xs.length) return '';
+  const nm = n => { const w = n.split(' '); return w.length > 1 ? w[0][0] + '. ' + w.slice(1).join(' ') : n; };
+  const what = x => { const tg = (D.inj || {})[x.n], r = (D.injRetL || D.injRet || {})[x.n], rd = r ? V1D(String(r).slice(0, 10)) : '';
+    return tg === 'O' ? `out${rd ? ', back ~' + rd : ''}` : tg === 'D' ? 'doubtful' : tg === 'Q' || tg === 'GTD' ? 'questionable' : tg === 'P' ? 'probable' : String(x.t).split(/(?<=\.)\s/)[0].replace(/^[A-Z][a-z'.-]+ \([^)]*\) /, '').slice(0, 60); };
+  const L = xs.slice(0, 3).map(x => `<div><b>${esc(nm(x.n))}</b>${x.m ? '<i>your team</i>' : ''}<span>${esc(what(x))}</span></div>`).join('');
+  return `<button class="ovn" data-ovn="${xs.some(x => x.m) ? 'team' : 'inj'}"><div class="ovh"><b>Since your last visit</b><em>${xs.length > 3 ? '+' + (xs.length - 3) + ' more · ' : ''}See all ›</em></div>${L}</button>`; }
+function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (!el) { el = document.createElement('div'); el.id = 'tnews'; document.body.appendChild(el);
+    el.addEventListener('click', e => { if (e.target.closest('.tntk') && !e.target.matches('input')) return; const tb = e.target.closest('[data-tnt],[data-tntk],[data-tnc]');
+      if (tb) { if (tb.dataset.tnt) TNT = tb.dataset.tnt; if (tb.hasAttribute('data-tntk')) TNS('tntk', TNG('tntk', '1') === '1' ? '0' : '1');
+        if (tb.dataset.tnc) { const c = lgChips(), k = tb.dataset.tnc; TNS('tnch', (c.includes(k) ? c.filter(x => x !== k) : c.concat(k)).join(',')); }
+        openTeamNews(el.dataset.team); return; }
+      if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) { closeTeamNews(); openCard(p.dataset.pc); } } }); }
+  el.dataset.team = team; const TK = TNG('tntk', '1') === '1';
+  const seen = TNSEEN(team), xs = teamNewsItems(team).filter(x => TK || x.k !== 'c'), nNew = xs.filter(x => x.at > seen).length, today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString();
   const dayL = at => { const d = new Date(at), k = d.toDateString(); return k === today ? 'Today' : k === yd ? 'Yesterday' : d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); };
   const ago = at => { const h = (Date.now() - Date.parse(at)) / 36e5; return !at ? '' : h < 1 ? 'just now' : h < 24 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   // Serhat 3 Nov (Yahoo's "Player Updates"): one card per player and day — photo, name, NBA team · position, status; the news lines bold on top, Claude's take under them
@@ -8207,13 +8267,25 @@ function openTeamNews(team){ let el = $('#tnews'); if (!el) { el = document.crea
       dupI = t => { const a = nrm(t); return IJT.some(b => a.startsWith(b.slice(0, 60)) || b.startsWith(a.slice(0, 60))); }, u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.all[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
     return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
       ${g.all.filter(x => x.k === 'c' || !dupI(x.t)).map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
-  el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${nNew ? nNew + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div><div class="tnb">${body || '<div class="tne">No news this week.</div>'}</div></div>`;
+  // League tab: one card per item; an injury card carries the "Opportunity" lines (who in his team is free, our view of him)
+  const LG = TNT !== 'team', lsn = TNG('tnews:lg', ''), LX = LG ? leagueNewsItems() : [], CH = lgChips(), CL = {inj: 'Injury', opp: 'Opportunity', fav: 'Favorite'};
+  const VW = o => [o.tier, o.label].filter(Boolean).join(' · ');
+  const lbody = LX.map(x => { const u = HSU(x.n), nw = x.at > lsn, ow = x.c === 'inj' ? x.x.owner : ownerOf(x.n), ij = (D.inj || {})[x.n];
+    const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
+    if (x.c === 'inj') { const X = x.x, opp = (X.opp || []).length ? `<div class="tnop"><b>Who gains · free agents</b>${X.opp.map(o => `<div data-pc="${esc(o.player)}"><span>${esc(o.player)}</span><small>${o.mpg} min${VW(o) ? ' · ' + esc(VW(o)) : ''} · ${esc(o.why)}</small></div>`).join('')}</div>` : '<div class="tnop none">No free agent stands to gain.</div>';
+      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${opp}</div>`; }
+    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${esc(x.t)}</p></div>`}</div>`; }).join('');
+  const lNew = LX.filter(x => x.at > lsn).length;
+  const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []);
+  const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}${LG ? '' : `<label class="tntk"><input type="checkbox" data-tntk ${TK ? 'checked' : ''}><span>Takes</span></label>`}</div>`;
+  const empty = LG ? 'Nothing important in the last 3 days.' : 'No news this week.';
+  el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span>${(LG ? lNew : nNew) ? (LG ? lNew : nNew) + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div>${tabs}<div class="tnb">${(LG ? lbody : body) || `<div class="tne">${empty}</div>`}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
   el.classList.add('on'); document.body.classList.add('tnon');
-  try { localStorage.setItem('tnews:' + team, new Date().toISOString()); } catch (e) {}
+  try { localStorage.setItem(LG ? 'tnews:lg' : 'tnews:' + team, new Date().toISOString()); } catch (e) {}
   document.querySelectorAll(`[data-tnews="${CSS.escape(team)}"]`).forEach(b => b.classList.remove('new')); }
 let TNPOP = false;
-function closeTeamNews(){ const el = $('#tnews'); if (!el || !el.classList.contains('on')) return; el.classList.remove('on'); document.body.classList.remove('tnon');
+function closeTeamNews(){ const el = $('#tnews'); if (!el || !el.classList.contains('on')) return; el.classList.remove('on'); document.body.classList.remove('tnon'); { const o = $('#out .ovn'), xs = ovnItems(sel.value); if (o && !xs.length) o.remove(); else if (o) o.outerHTML = ovnStrip(sel.value), document.querySelectorAll('[data-ovn]').forEach(b => b.onclick = () => openTeamNews(sel.value, b.dataset.ovn)); }
   if (TNPOP) TNPOP = false; else if ((history.state || {}).tn) { SKIPPOP = true; history.back(); } }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tcmp]'); if (!b) return; e.stopPropagation(); e.preventDefault(); const t = b.dataset.tcmp, me = sel.value; if (me && t !== me) openTeamCmp(me, t); else openTeamCmp(t); });   // F99
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnews]'); if (!b) return; e.stopPropagation(); e.preventDefault(); openTeamNews(b.dataset.tnews); }, true);
@@ -9410,7 +9482,8 @@ function paint(){
   const y = window.scrollY, musY = $('#mus .box') ? $('#mus .box').scrollTop : 0;   // F93: a live redraw keeps the sheet where it was
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
-  out.innerHTML = LGP + main;   // 4A (Serhat 3 Nov): League's sections live in the left menu (wide) — no separate menu column   // the menu is a sibling: the League cards stay direct children of #out
+  out.innerHTML = LGP + main;
+  if (tab === 'team' && me) { const sh = ovnStrip(me), f = out.querySelector('.card'); if (sh && f) f.insertAdjacentHTML('afterend', sh); }   // F112: Team only (Serhat 02:00: "matchup'tan kaldır"), under the first card (R50)   // 4A (Serhat 3 Nov): League's sections live in the left menu (wide) — no separate menu column   // the menu is a sibling: the League cards stay direct children of #out
   window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; MUSIN = false;
   bind(); if (tab === 'team') rdScroll();   // F92: a redraw keeps the day strip where it was
   if (GOSC) goScr();   // K269: a game opened from a player's card stays in view while its day loads
@@ -9484,7 +9557,7 @@ function unfold(el, fromH){ if (NOFOLD || !el || RMO() || !fromH) return; const 
   let f = false; const end = () => { if (f) return; f = true; el.style.height = el.style.overflow = el.style.transition = ''; [...el.children].forEach(c => c.style.transition = ''); };
   el.addEventListener('transitionend', e => { if (e.propertyName === 'height') end(); }); setTimeout(end, 420); }
 const rowH = (sel, fb) => { const x = document.querySelector(sel); return x ? x.offsetHeight : fb; };
-function bind(){ fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAll(); } catch (e) {} }); setTimeout(() => { try { fitAll(); } catch (e) {} }, 250); hTip();   // again after layout settles (opened game, new widths)
+function bind(){ document.querySelectorAll('[data-ovn]').forEach(b => b.onclick = () => openTeamNews(sel.value, b.dataset.ovn)); fitNames(); fitAll(); requestAnimationFrame(() => { try { fitAll(); } catch (e) {} }); setTimeout(() => { try { fitAll(); } catch (e) {} }, 250); hTip();   // again after layout settles (opened game, new widths)
   const toOpen = () => { const el = document.querySelector('.mi.open'); if (!el) return;   // the card is still growing (unfold): lower matchups need room below, or the scroll stops short of the header (Serhat 3 Nov)
     const y = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0), b = document.body; b.style.minHeight = (y + innerHeight + 2) + 'px';
     scrollTo({top: y, behavior: 'smooth'}); setTimeout(() => { b.style.minHeight = ''; }, 700); };

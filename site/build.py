@@ -667,6 +667,15 @@ def league_norms(weeks, top_n=None):
     return out
 
 
+def _overnight():
+    try:
+        import overnight
+        return overnight.important(hours=72)
+    except Exception as e:
+        print("overnight atlandı:", str(e)[:200])
+        return []
+
+
 def nba_sched(weeks):
     """Player card: NBA games of the season (date → [[home, away]]): this / next week counts, the next game, and missed games in the log."""
     p = os.path.join(RAW, "espn_schedule_cache.json")
@@ -1214,6 +1223,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
+        "overnight": _overnight(),     # F112 (Serhat 15 Kas): important injuries + my roster status, last 72 h (lib/overnight.py, shared with the morning report)
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
         "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
