@@ -35,7 +35,7 @@ Aynı adım aynı girdiyle iki kez çalışmaz: adım başlarken `tools/akis.py 
 ## Geçiş
 1. (14 Kas) Durum dosyası, karar kodu, görevlerde iz; şef **kuru modda**: ne başlatacağını yazar, başlatmaz. Mevcut saatler duruyor.
 2. Serhat log'a bakar (`reports/akis_log.jsonl`); kararlar doğruysa `config/akis.json` → `"mod": "gercek"`.
-3. Gerçek moda geçince yorum, sabah raporu ve haftalık iyileştirme görevlerinin kendi saatleri kaldırılır (şef başlatır).
+3. Gerçek moda geçince (15 Kas 2026, Serhat: "şefi aktive edelim") şef başlatır; yorum, sabah raporu ve haftalık iyileştirme görevlerinin kendi saatleri yedek olarak kalır: her biri başlarken `tools/akis.py gerek <adım>` ile aynı işin bugün / bu veriyle yapılıp yapılmadığına bakar, yapıldıysa yazmadan biter.
 4. `sezon/SISTEM.md` ve `docs/mimari.md` güncellenir.
 
 ## Açık sorulara cevaplar

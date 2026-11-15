@@ -170,6 +170,16 @@ def cmd_gerek(adim):
     if adim == "yorumlar" and a.get("girdi_veri_saati") and a["girdi_veri_saati"] >= H.get("veri_saati", "") and a.get("durum") == "ok":
         print(f"{adim}: aynı veriyle ({a['girdi_veri_saati']}) zaten yapıldı")
         return 3
+    if adim == "sabah_raporu":   # 15 Kas (şef gerçek moda): şef bugün raporu başlattıysa saatli çalışma ikinci kez yazmaz
+        sb, K = ts(a.get("son_bitis", "")), kadro()
+        if sb and sb.astimezone(AMS).date() == dt.datetime.now(AMS).date() and (not a.get("kadro_hash") or a.get("kadro_hash") == K.get("hash")):
+            print(f"{adim}: bugünün raporu bu kadroyla zaten yazıldı ({a['son_bitis']})")
+            return 3
+    if adim == "iyilestirme":
+        fin = (hafta() or {}).get("son_biten")
+        if fin and a.get("hafta") == fin:
+            print(f"{adim}: Hafta {fin} için tur zaten yapıldı")
+            return 3
     print(f"{adim}: girdi yeni, çalış")
     return 0
 
