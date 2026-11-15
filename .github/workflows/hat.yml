@@ -41,6 +41,10 @@ jobs:
           if age > 5:
               sys.exit(subprocess.call([sys.executable, "collectors/yahoo_pages.py"]))
           PY
+      - name: "Yahoo'da işlenmemiş takaslar (Serhat 15 Kas: Markkanen ↔ LaVine; Yahoo gösterince kendiliğinden düşer)"
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python collectors/pending_trades.py
       - name: NBA.com ilk beş pozisyonları (PG/SG/SF/PF/C)
         continue-on-error: true
         run: python collectors/nba_pos.py

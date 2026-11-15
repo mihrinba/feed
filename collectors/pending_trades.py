@@ -1,0 +1,64 @@
+"""Yahoo'da henüz işlenmemiş takaslar (Serhat 15 Kas 22:20, Markkanen ↔ LaVine: "gelecek haftaki kadromu ona göre güncelle, LaVine'i ilk 10'a al").
+
+Yahoo okuması (collectors/yahoo_pages.py) kadroyu Yahoo'nun gösterdiğine eşitler; takas Yahoo'da işlenene kadar bu dosya onu yeniden uygular:
+data/league/2026-27/sources/manual/pending_trades.json → rosters.json (teams / il) ve sources/yahoo_next.json (gelecek haftanın dizilişi:
+`next_lineup` verilen takımda o, verilmeyen takımda çıkan oyuncunun yerine giren). Yahoo takası gösterince (giren oyuncuların hepsi yeni
+takımında) takas "done" olur ve bir daha uygulanmaz. Hat'ta Yahoo okumasından sonra çalışır."""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LG = os.path.join(ROOT, "data", "league", "2026-27")
+PF = os.path.join(LG, "sources", "manual", "pending_trades.json")
+RF = os.path.join(LG, "rosters.json")
+NF = os.path.join(LG, "sources", "yahoo_next.json")
+
+
+def main():
+    if not os.path.exists(PF):
+        return 0
+    P = json.load(open(PF, encoding="utf-8"))
+    R = json.load(open(RF, encoding="utf-8"))
+    N = json.load(open(NF, encoding="utf-8")) if os.path.exists(NF) else {}
+    nbaof = {sl["player"]: sl.get("nba", "") for ls in (N.get("lineups") or {}).values() for sl in ls}
+    changed, notes = False, []
+    import datetime as dt
+    yp = os.path.join(LG, "sources", "yahoo_pages.json")
+    yok = (json.load(open(yp, encoding="utf-8")).get("last_ok") or "") if os.path.exists(yp) else ""   # "YYYY-MM-DD HH:MM" Amsterdam
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).strftime("%Y-%m-%d %H:%M")
+    for tr in P.get("trades") or []:
+        if tr.get("done"):
+            continue
+        T = tr["teams"]
+        on = lambda t, p: p in (R["teams"].get(t) or []) or p in ((R.get("il") or {}).get(t) or [])
+        pre = any(on(t, p) for t, x in T.items() for p in x["out"])          # the roster still as before the trade (Yahoo has not processed it)
+        if not pre:
+            if all(on(t, p) for t, x in T.items() for p in x["in"]) and yok > (tr.get("applied") or ""):
+                tr["done"] = True; changed = True; notes.append(f"takas Yahoo'da işlendi ({tr['at']}); bundan sonra Yahoo'nun kadrosu ve dizilişi geçerli")
+            continue                                                         # already applied, no Yahoo read since
+        for t, x in T.items():
+            R["teams"][t] = [p for p in R["teams"][t] if p not in x["out"]] + [p for p in x["in"] if p not in R["teams"][t]]
+            if t in (R.get("il") or {}):
+                R["il"][t] = [p for p in R["il"][t] if p not in x["out"]]
+            L = (N.get("lineups") or {}).get(t)
+            if L is not None and (not tr.get("week") or N.get("week") == tr["week"]):
+                if (tr.get("next_lineup") or {}).get(t):
+                    N["lineups"][t] = [{**sl, "nba": nbaof.get(sl["player"], ""), "starter": sl["pos"] not in ("BN", "IL")} for sl in tr["next_lineup"][t]]
+                else:
+                    sw = dict(zip(x["out"], x["in"]))
+                    for sl in L:
+                        if sl["player"] in sw:
+                            sl["player"] = sw[sl["player"]]; sl["nba"] = nbaof.get(sl["player"], "")
+        tr["applied"] = tr.get("applied") or now; changed = True          # the first time only: the file stays the same on re-applies
+        notes.append("bekleyen takas uygulandı: " + "; ".join(f"{t} +{', '.join(x['in'])} −{', '.join(x['out'])}" for t, x in T.items()))
+    if changed:
+        json.dump(R, open(RF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if N:
+            json.dump(N, open(NF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(P, open(PF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("\n".join(notes) or "bekleyen takas yok")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
