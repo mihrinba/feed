@@ -6029,6 +6029,10 @@ html body .ovn .ovh{display:flex;justify-content:space-between;gap:8px;margin-bo
 html body .ovn>div:not(.ovh){display:flex;gap:6px;align-items:baseline;padding:1px 0;white-space:nowrap;overflow:hidden} html body .ovn>div:not(.ovh) b{font-weight:700} html body .ovn>div:not(.ovh) i{font-style:normal;font-size:10px;font-weight:800;color:#f0805e;text-transform:uppercase} html body .ovn>div:not(.ovh) span{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 
 html body .n1ur .n1ut{display:block;font-size:11px;color:var(--muted);margin-top:-1px}
+
+/* 02:26: the tab row never shrinks in the sheet's column; names in notes are tappable */
+#tnews .tnp>.tnt2{flex:0 0 auto}
+html body .pln{font-weight:700;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:2px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -6536,7 +6540,7 @@ function liveFlash(prev){
     if (who && who === opp) good = !good;
     fl(el, good ? 'lvup' : 'lvdn'); }); }
 window.__live = {snap: liveSnap, flash: liveFlash};   // for the screen test
-window.__card = n => openCard(n);   // screen test / local checks: open a player's card by name
+window.__card = n => openCard(n); window.__news = (t, k) => openTeamNews(t, k);   // screen test / local checks: open a player's card by name
 window.__p8 = n => { const T = (D.tags || {})[n]; return T && (T.rv || 0) >= 11 ? P8SVG(n, T) : ''; };   // R90 / R91 (K228, F74): the screen test draws every P8 chart
 // F72 → K268 (Serhat 10 Kas, G47): touch feedback like Yahoo — nothing changes colour while scrolling (the old orange flash on pointerdown
 // lit names and numbers at the start of every scroll); a finger held still ~100 ms greys the whole row (.pressed), lifting / moving clears it
@@ -8227,6 +8231,18 @@ let TNT = 'team';
 const TNG = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, TNS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const lgChips = () => ['inj', 'opp', 'fav'].includes(TNT) ? [TNT] : [];   // 2nd pass (Serhat 01:55: "filtreler çirkin, yer kaplıyor"): one row of tabs, one at a time
 const ownerOf = n => { for (const [t, ps] of Object.entries(D.rosters || {})) if ((ps || []).some(p => p.name === n)) return t; return null; };
+// Serhat 15 Kas 02:26 ("who gains olmamış, sadece isim veriyoruz; yorumun içinde gain'i anlatalım, isimler basılabilir olsun"): player names in a
+// Claude note open their card. Full names only (rostered, with a view or with news), longest first.
+let PLRX = null;
+function linkNames(t, team, self){ if (!PLRX) { const ns = [...new Set([...Object.keys(D.tags || {}), ...Object.keys(D.news || {}), ...Object.values(D.rosters || {}).flat().map(p => p.name)])].filter(n => n && n.includes(' ')).sort((a, b) => b.length - a.length);
+    PLRX = ns.length ? new RegExp('(' + ns.map(n => esc(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g') : null; }
+  let e = esc(t); if (PLRX) e = e.replace(PLRX, m => `<b class="pln" data-pc="${m}">${m}</b>`);
+  if (team) {   // the injured player's teammates by surname too ("Powell takes the first-option shots") — only surnames unique on that team
+    const NT = D.nbaTeam || {}, by = {}; Object.keys(NT).filter(n => NT[n] === team && n !== self).forEach(n => { const l = n.split(' ').filter(w => !/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w)).pop(); (by[l] = by[l] || []).push(n); });
+    const ls = Object.keys(by).filter(l => by[l].length === 1 && l.length > 2);
+    if (ls.length) e = e.split(/(<b class="pln"[^>]*>[^<]*<\/b>)/).map((seg, i) => i % 2 ? seg : seg.replace(new RegExp('\\b(' + ls.map(l => l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g'), m => `<b class="pln" data-pc="${esc(by[m][0])}">${m}</b>`)).join(''); }
+  return e; }
+const lastNote = (n, since) => ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && x.at >= since).sort((a, b) => b.at.localeCompare(a.at))[0];
 function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
   if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
   if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind})); });
@@ -8266,15 +8282,15 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   const body = G.map(g => { const IJT = g.cl.map(x => (x.b || {}).t === 'injury' ? nrm(String(x.b.x || '').replace(/^[A-Za-z-]+: /, '').replace(/ · ESPN return.*$/, '').replace(/…$/, '')) : '').filter(t => t.length > 30),
       dupI = t => { const a = nrm(t); return IJT.some(b => a.startsWith(b.slice(0, 60)) || b.startsWith(a.slice(0, 60))); }, u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.all[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
     return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}<span>${esc([nb, ps].filter(Boolean).join(' - '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(top.at))}${g.nw.length ? ' · ' + esc(SRC(g.nw[0])) : ''}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
-      ${g.all.filter(x => x.k === 'c' || !dupI(x.t)).map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${esc(x.t)}</p></div>`).join('')}</div>`; }).join('');
+      ${g.all.filter(x => x.k === 'c' || !dupI(x.t)).map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${linkNames(x.t)}</p></div>`).join('')}</div>`; }).join('');
   // League tab: one card per item; an injury card carries the "Opportunity" lines (who in his team is free, our view of him)
   const LG = TNT !== 'team', lsn = TNG('tnews:lg', ''), LX = LG ? leagueNewsItems() : [], CH = lgChips(), CL = {inj: 'Injury', opp: 'Opportunity', fav: 'Favorite'};
   const VW = o => [o.tier, o.label].filter(Boolean).join(' · ');
   const lbody = LX.map(x => { const u = HSU(x.n), nw = x.at > lsn, ow = x.c === 'inj' ? x.x.owner : ownerOf(x.n), ij = (D.inj || {})[x.n];
     const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
-    if (x.c === 'inj') { const X = x.x, opp = (X.opp || []).length ? `<div class="tnop"><b>Who gains · free agents</b>${X.opp.map(o => `<div data-pc="${esc(o.player)}"><span>${esc(o.player)}</span><small>${o.mpg} min${VW(o) ? ' · ' + esc(VW(o)) : ''} · ${esc(o.why)}</small></div>`).join('')}</div>` : '<div class="tnop none">No free agent stands to gain.</div>';
-      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${opp}</div>`; }
-    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${esc(x.t)}</p></div>`}</div>`; }).join('');
+    if (x.c === 'inj') { const X = x.x, cn = lastNote(x.n, new Date(Date.parse(X.at) - 2 * 864e5).toISOString());   // Claude's latest note on him (it says who gains); no list under it
+      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct"><span>Analysis · ${esc(WHEN(cn.at))}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>` : ''}</div>`; }
+    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
   const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []);
   const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}${LG ? '' : `<label class="tntk"><input type="checkbox" data-tntk ${TK ? 'checked' : ''}><span>Takes</span></label>`}</div>`;
