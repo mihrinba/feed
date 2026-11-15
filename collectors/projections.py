@@ -194,6 +194,27 @@ def player_rates(rows, w, pri, P, pj, src):
     return rate, pct, M / ws, adj
 
 
+def usg_boost(L, u):
+    """Serhat 15 Kas (Powell / Wilson): while a high-usage teammate is out the player takes more shots — shot volume (and the points from it) × u."""
+    if not u or abs(u - 1) < 1e-6:
+        return L
+    return {**L, **{x: L[x] * u for x in ("pts", "tpm", "fgm", "fga", "ftm", "fta")}}
+
+
+def mate_usg(box, mate, team):
+    """Shot-volume factor while `mate` is out: Claude's proj.mate.usg, else half of a proportional share-out of his shots
+    (1 + ½ · M / (T − M); M = his FGA a game, T = the team's) — the other half goes to whoever takes his minutes."""
+    if mate.get("usg"):
+        return float(mate["usg"])
+    mr = [r for r in box if r["name"] == mate["p"] and r.get("played") and (r.get("min") or 0) > 0]
+    tr = [r for r in box if r["team"] == team]
+    if len(mr) < 3 or not tr:
+        return 1.0
+    M = sum(r["fga"] or 0 for r in mr) / len(mr)
+    T = sum(r["fga"] or 0 for r in tr) / max(1, len({r["gid"] for r in tr}))
+    return round(min(1.2, 1 + .5 * M / max(1, T - M)), 3) if T > M else 1.0
+
+
 def line(rate, pct, mins):
     """Bir maçın beklenen satırı (dakika × oran); FG şut dağılımından."""
     fga2, tpa, fta = rate["fga2"] * mins, rate["tpa"] * mins, rate["fta"] * mins
@@ -352,6 +373,9 @@ def project(today=None, version=None, asof=False):
             mi = INJ.get(mate["p"]) or {}
             mback = back_of(mate["p"]) if (mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out") else today   # not out now → already back
         ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
+        mu = mate_usg(box, mate, team) if mate and (mback is None or mback > today) else 1.0
+        if mate and mu != 1.0:
+            mate = {**mate, "usg": mu}
 
         def minutes(d, i):
             """i = oynayacağı kaçıncı maç (0'dan)."""
@@ -394,7 +418,7 @@ def project(today=None, version=None, asof=False):
                 p, m, _ = plan[d]
                 if p <= 0:
                     continue
-                for x, v in line(rate, pct, m).items():
+                for x, v in usg_boost(line(rate, pct, m), mu if (mate and (mback is None or d < mback)) else 1.0).items():
                     tot[x] += p * v
                 tot["min"] += p * m
                 g += p
@@ -423,7 +447,7 @@ def project(today=None, version=None, asof=False):
             # else today's rates at `min_back`), weighted by the games in each stretch. No return date → the whole rest of the season as now.
             sh = 1.0 if mback is None else min(1.0, max(0, before(mback) - before(back)) / max(1, left_all - before(back)))
             mo = float(mate.get("min_out") or base)
-            La = line(rate, pct, mo)
+            La = usg_boost(line(rate, pct, mo), mu)
             PT = pri["t"] if pri else None
             if PT and PT["min"] > 0 and PT["gp"] >= 10:
                 pr = {x: PT[x] / PT["min"] for x in CNT + VOL}
@@ -435,7 +459,11 @@ def project(today=None, version=None, asof=False):
                 Lb = line(rate, pct, mb)
             L = {k: sh * La[k] + (1 - sh) * Lb[k] for k in La}
             rmin = sh * mo + (1 - sh) * mb
-            rmate = {"p": mate["p"], "back": mback.isoformat() if mback else None, "share": round(sh, 2), "min_out": round(mo, 1), "min_back": round(mb, 1)}
+            rmate = {"p": mate["p"], "back": mback.isoformat() if mback else None, "share": round(sh, 2), "min_out": round(mo, 1), "min_back": round(mb, 1), **({"usg": mu} if mu != 1.0 else {})}
+            # Serhat 15 Kas ("kısa vadede ne olacak net değil"): the two stretches separately, each with its own rank (rank_ros)
+            pgl = lambda X: {**{x: round(X[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
+                             "fg": round(X["fgm"] / X["fga"], 3) if X["fga"] else None, "ft": round(X["ftm"] / X["fta"], 3) if X["fta"] else None}
+            rmate["now"], rmate["after"] = pgl(La), pgl(Lb)
         res["ros"] = {"min": round(rmin, 1), "g": round(gl, 1), **({"mate": rmate} if rmate else {}),
                       "pg": {**{x: round(L[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
@@ -446,36 +474,51 @@ def project(today=None, version=None, asof=False):
 
 
 def rank_ros(out, pool_n=168):
-    """Sezon sonu maç başı değeri (9 kategori z toplamı; yüzdeler deneme ağırlıklı etki) ve sırası. Havuz: değeri en yüksek 168 (14 × 12), iki geçiş."""
+    """Sezon sonu maç başı değeri (9 kategori z toplamı; yüzdeler deneme ağırlıklı etki) ve sırası. Havuz: değeri en yüksek 168 (14 × 12), iki geçiş.
+    Takım arkadaşı yokken / dönünce ayrı satırı olanlara (ros.mate.now / after) aynı havuzda o satırın sırası: mate.rank_now, mate.rank_after."""
     names = [n for n, v in out.items() if v["ros"]["min"] >= 10]
     if len(names) < 30:
         return
-    pg = {n: out[n]["ros"]["pg"] for n in names}
-
-    def score(pool):
-        import statistics as S
-        fgp = sum(pg[n]["fgm"] for n in pool) / max(1e-9, sum(pg[n]["fga"] for n in pool))
-        ftp = sum(pg[n]["ftm"] for n in pool) / max(1e-9, sum(pg[n]["fta"] for n in pool))
-        imp = {n: {"fg": pg[n]["fgm"] - fgp * pg[n]["fga"], "ft": pg[n]["ftm"] - ftp * pg[n]["fta"]} for n in names}
-        val = lambda n, c: imp[n][c] if c in ("fg", "ft") else pg[n][c]
-        z = {}
-        for c in CATS:
-            xs = [val(n, c) for n in pool]
-            m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
-            for n in names:
-                z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
-        return {n: sum(z[n].values()) for n in names}
-    pool = sorted(names, key=lambda n: -out[n]["ros"]["min"])[:pool_n]
-    for _ in range(2):
-        v = score(pool)
-        pool = sorted(names, key=lambda n: -v[n])[:pool_n]
-    v = score(pool)
-    order = sorted(names, key=lambda n: -v[n])
-    rep = v[order[min(len(order), pool_n) - 1]]
+    v, rk = _rank(out, names, {n: out[n]["ros"]["pg"] for n in names}, pool_n)
+    rep = v[sorted(names, key=lambda n: -v[n])[min(len(names), pool_n) - 1]]
     tot = sorted(names, key=lambda n: -(v[n] - rep) * out[n]["ros"]["g"])
     rt = {n: i + 1 for i, n in enumerate(tot)}
-    for i, n in enumerate(order):
-        out[n]["ros"].update({"v": round(v[n], 2), "rank": i + 1, "rank_tot": rt[n]})
+    for n in names:
+        out[n]["ros"].update({"v": round(v[n], 2), "rank": rk[n], "rank_tot": rt[n]})
+    for side in ("now", "after"):
+        M = [n for n in names if (out[n]["ros"].get("mate") or {}).get(side)]
+        if not M:
+            continue
+        pg = {n: ((out[n]["ros"].get("mate") or {}).get(side) or out[n]["ros"]["pg"]) if side == "now" else out[n]["ros"]["pg"] for n in names}
+        for n in M:
+            pg2 = dict(pg); pg2[n] = out[n]["ros"]["mate"][side]       # only this player's line changes; the rest of the league as in ROS
+            vs = _score(names, pg2, sorted(names, key=lambda m: -v[m])[:pool_n])
+            out[n]["ros"]["mate"]["rank_" + side] = 1 + sum(1 for m in names if m != n and vs[m] > vs[n])
+            out[n]["ros"]["mate"]["v_" + side] = round(vs[n], 2)
+
+
+def _score(names, pg, pool):
+    import statistics as S
+    fgp = sum(pg[n]["fgm"] for n in pool) / max(1e-9, sum(pg[n]["fga"] for n in pool))
+    ftp = sum(pg[n]["ftm"] for n in pool) / max(1e-9, sum(pg[n]["fta"] for n in pool))
+    imp = {n: {"fg": pg[n]["fgm"] - fgp * pg[n]["fga"], "ft": pg[n]["ftm"] - ftp * pg[n]["fta"]} for n in names}
+    val = lambda n, c: imp[n][c] if c in ("fg", "ft") else pg[n][c]
+    z = {}
+    for c in CATS:
+        xs = [val(n, c) for n in pool]
+        m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
+        for n in names:
+            z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
+    return {n: sum(z[n].values()) for n in names}
+
+
+def _rank(out, names, pg, pool_n):
+    pool = sorted(names, key=lambda n: -out[n]["ros"]["min"])[:pool_n]
+    for _ in range(2):
+        v = _score(names, pg, pool)
+        pool = sorted(names, key=lambda n: -v[n])[:pool_n]
+    v = _score(names, pg, pool)
+    return v, {n: i + 1 for i, n in enumerate(sorted(names, key=lambda n: -v[n]))}
 
 
 def snapshot(P):
