@@ -676,7 +676,7 @@ def nba_sched(weeks):
     for d, games in sorted(sc.items()):
         iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
         if iso >= st:
-            out[iso] = [[g["home"], g["away"]] for g in games]
+            out[iso] = [[g["home"], g["away"]] + ([g["at"]] if g.get("at") else []) for g in games]   # [home, away, tip-off UTC] (15 Kas)
     return out
 
 
@@ -1222,10 +1222,12 @@ def main():
         "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
                  for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24
+        # F111 / K301: questionable rates (player / team / league) for the live projection
+        "qr": (lambda Q: {"league": Q.get("league"), "teams": Q.get("teams") or {}, "players": {n: v[0] for n, v in (Q.get("players") or {}).items()}})(load_json(os.path.join(os.path.dirname(RAW), "q_rates.json"), {}) or {}),
         "proj": (lambda P: {"weeks": P.get("weeks"), "today": P.get("today"), "pv": P.get("pv"), "players": {n: {"src": v.get("src"), "why": v.get("why", ""), "min": v.get("min"), "w": v.get("w"), "b2b": v.get("b2b"),
                  # F102 (v2): week totals + game-by-game chances and minutes (the site adds "done so far + still expected"), what was pulled toward his
                  # career, the shot mix, the day-to-day call, how often he plays, the rest-of-season rank
-                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg")}} if v.get("ros") else {}),
+                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg", "mate")}} if v.get("ros") else {}),
                  **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg", "tot", "days") if kk in v[k]} for k in ("cur", "next") if v.get(k)}} for n, v in (P.get("players") or {}).items()}})(
                  load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23

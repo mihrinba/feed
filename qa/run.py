@@ -513,7 +513,7 @@ PROBE = r"""
   // Açıkken: mu_next_pj'de açık eşleşmede 9 kategori projeksiyon değeriyle (0 / tire değil), skor 0–0 değil; mu_pt_pj'de oyuncu tablosu Projected hâlinde, satır
   // toplamı = Projected satırı (sayı), her satırda beklenen / takvim maç ("3.4/4 GP"); pl_card_pj'de Projection bölümü ve beklenen maç; tcmp_pj'de Next week (projected)
   // seçili ve 9 değer dolu. Projeksiyon parçaları kartın / tablonun dışına taşmaz.
-  { const xp = document.documentElement.classList.contains('xp'), pj = [...document.querySelectorAll('.pjv, tr.pjr, .n1pj, [data-p="proj"]')].filter(vis);
+  { const xp = document.documentElement.classList.contains('xp'), pj = [...document.querySelectorAll('.pjv, tr.pjr, .n1pj, [data-pjon]')].filter(vis);
     if (!xp && pj.length) add('R150', `Experimental kapalıyken ${pj.length} projeksiyon parçası görünüyor (${(pj[0].className || pj[0].tagName).toString().slice(0, 30)})`);
     if (xp) { pj.forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -0.5 || r.right > innerWidth + 0.5)) add('R150', `projeksiyon parçası ekranın dışında: ${e.textContent.trim().slice(0, 24)}`); });
       if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
