@@ -153,7 +153,13 @@ söylemediğini söyler: **neden**.
 - `verdict` ∈ `Add` (kalıcı rol, uzun vadeli değer), `Stream` (kısa süreli: bir sakatlık / takvim bitene kadar), `Watch` (henüz değil; neyi
   görürsek değişeceği `bottom`'da), `Hold` (sakat ama kısa ya da değeri yokluğa değer: kadrosunda tutmak normal), `Nobody` (sakatlıktan
   ligde kimse alınacak kadar yararlanmıyor). Injury notu için Hold / Nobody / Stream / Add (Stream ve Add: takımda kimin alınacağı
-  `bottom`'da adıyla); fırsat notu için Add / Stream / Watch.
+  `bottom`'da adıyla); fırsat notu için Add / Stream / Watch / Spec add.
+- **`Spec add` (KR-31):** önündeki oyuncu süresi belirsiz bir sakatlıkla (maç içinde çıktı, teşhis yok / görüntüleme bekleniyor / "re-evaluated")
+  eksik kalabilecek ve **o eksik kalırsa** bu oyuncunun senaryo sırası (senaryo dakikası × oranlar; `lib/defter.rank_est` ya da projeksiyonun
+  `rank_after`'ı) Top 100 içinde ve boşalan dakikayı büyük ölçüde o alacak. `bottom` senaryoyu değeriyle ve zamanlamayla söyler: "If Robinson
+  misses games, Huerter plays at a Top 75 pace; a cheap add before Monday's lock." Outlook da aynı senaryoyu bir cümleyle anar.
+  **Yazılmaz:** B2B dinlenmesi, yük yönetimi, tek maçlık hastalık / ceza / izin, ufak görünen ve bir sonraki maçta dönmesi beklenen
+  sakatlık ("day-to-day", "precautionary", maça geri döndü), senaryo sırası Top 100 dışı, dakika iki üç kişiye dağılacaksa. Şüphede Watch.
 - `bottom`: **tek cümle**, 20 kelimeyi geçmez, sonucu söyler (ne kadar sürer, kim / hangi kategori). Ör. Curry: "No GSW free agent
   becomes a top-100 player; LJ Cryer is a threes-only stream until mid-December."
 Oyuncu kartı da sahipsiz oyuncuda son 7 günün `verdict` / `bottom`'unu Outlook'un sonunda gösterir (KR-25 eki): fırsat notunda ikisi her zaman yazılır. Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse

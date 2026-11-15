@@ -571,7 +571,7 @@ def check_style(player, x):
     return out
 
 
-VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody")
+VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody", "Spec add")   # Spec add: KR-31
 
 
 def check_take(player, x, E, T, out_names, strict=None, view=None):
