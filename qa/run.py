@@ -457,7 +457,7 @@ PROBE = r"""
     else if (ms || document.querySelector('#out [data-mus]')) add('R135', 'geniş ekranda alttan pencere var'); }
   // R136 (K265): maç sayısında alt çizgi yok (noktalı dahil); telefonda dışarıda sayılan oyuncu varsa sayının yanında "N out" görünür
   document.querySelectorAll('#out .mu-gp, #out .mu-gp .mu-n').forEach(e => { if (!vis(e)) return; if (/underline/.test(getComputedStyle(e).textDecorationLine)) add('R136', `maç sayısı "${e.textContent.trim().slice(0, 12)}" altı çizili`); });
-  if (W < 700) document.querySelectorAll('#out .mu-gp.gpx').forEach(e => { if (vis(e) && !vis(e.querySelector('.mu-ox'))) add('R136', `"${e.textContent.trim()}" yanında "N out" yok`); });
+  if (W < 700) document.querySelectorAll('#out .mu-gp.gpx').forEach(e => { if (vis(e) && !vis(e.querySelector('.mu-ox'))) add('R136', `"${e.textContent.trim()}" yanında "+N missed" yok (K307)`); });
   // R137 (K264): skor altındaki maç farkı rozeti "UC +1 game left" biçiminde (kalan maç farkı açıkça)
   document.querySelectorAll('#out .mu-edge').forEach(e => { if (vis(e) && !/^(\S+ \+\d+ games? left|even games left)$/.test(e.textContent.trim())) add('R137', `rozet "${e.textContent.trim()}"`); });
   // R138 (K266): Haram "Avg vs the league": sol "2 GP · 30 left", sağ "All 13 teams"; alt çizgi yok
@@ -544,7 +544,7 @@ PROBE = r"""
           if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok (başlamamış hafta)');
           if (bn.some(r => r.getBoundingClientRect().top < (tot ? tot.getBoundingClientRect().top : 0) - 1 && !t.classList.contains('wt'))) add('R150', 'yedek satırı toplamın üstünde');
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
-          if (rows.some(r => !/\d\.\d\/\d+ GP/.test(r.textContent))) add('R150', 'Projected: beklenen / takvim maç ("3.4/4 GP") eksik satır var');
+          if (rows.some(r => !/\d\.\d\/\d+ (GP|left)/.test(r.textContent))) add('R150', 'Projected: beklenen / kalan maç ("3.4/4 left", K307) eksik satır var');
           const b = t.getBoundingClientRect(), box = (t.closest('#mus .box') || document.documentElement).getBoundingClientRect(); if (b.right > Math.min(innerWidth, box.right) + 1) add('R150', 'Projected tablosu taşıyor'); } }
       if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || ![...sh.querySelectorAll('.n1pj')].some(vis)) add('R150', 'kartta Projection bölümü yok'); if (sh && sh.querySelectorAll('.n1seg [data-pcp]').length < 5) add('R150', 'Averages sekmelerinde projeksiyon (ROS / This wk / Next wk) yok'); if (sh && ![...sh.querySelectorAll('.n1pjt .n1sv')].some(vis)) add('R150', 'projeksiyon sekmesinde değer (v) yok'); { const sg = sh && sh.querySelector('.n1seg'); if (sg && sg.scrollWidth > sg.clientWidth + 1) add('R150', 'Averages sekmeleri tek satıra sığmıyor'); } if (sh && ![...sh.querySelectorAll('.n1k .pjv')].some(vis)) add('R150', 'kartta beklenen maç ("3.4/4") yok'); }
       if (view === 'tcmp_pj') { const c = document.querySelector('#cmp.on'), sel = c && c.querySelector('[data-tcper]'); if (!c) add('R150', 'Compare teams açılmadı'); else { if (!sel || sel.value !== 'proj') add('R150', 'Compare teams: Next week (projected) seçili değil');
