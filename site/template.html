@@ -6737,8 +6737,8 @@ const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on 
   // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
   // K265 (Serhat 10 Kas): no dotted underline; phones show "1 out" beside the count (the tooltip stays for the mouse; the F93 sheet names them)
   const ox = ms ? `<small class="mu-ox">+${ms} missed</small>` : '';   // K307: "+3 missed" (games lost to absences, outside the total) replaces "1 out"
-  if (!d && !n) return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span>${ox}</span>`;   // nothing played yet
-  return `<span class="gp3 mu-gp${on.length ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<span class="mu-lv">+${n} live</span><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
+  if (!d && !n) return `<span class="gp3 mu-gp${ms ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span>${ox}</span>`;   // nothing played yet
+  return `<span class="gp3 mu-gp${ms ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<span class="mu-lv">+${n} live</span><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
 // F71: who has more games left in a matchup ("+3 games UND"); in your own matchup your edge is green, theirs red (G1)
 const gpEdge = (w, a, b, me) => { if (w.final) return ''; const la = teamLeft(w, a) + liveCount(w, a), lb = teamLeft(w, b) + liveCount(w, b), x = la - lb;
   if (!x) return la ? '<em class="mu-edge">even games left</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
