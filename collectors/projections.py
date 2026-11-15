@@ -237,17 +237,19 @@ def inj_call(i):
     return {"available": "probable", "game-time decision": "questionable"}.get(c, c) or ("questionable" if i.get("status") == "Day-To-Day" else None)
 
 
-def q_rates(box_rows, base=None, k=4):
+def q_rates(box_rows, base=None, k=6):
     """F111 (Serhat 15 Kas: "questionable ihtimali oyuncuya ve duruma göre"): how often a player listed questionable in the news then played.
     news_log/*.jsonl ("<name> (...) is questionable for <day>'s game") × box (played that US day or the next). Per player, shrunk to the
     team rate and that to the league rate (k pseudo-games). → {"league": p, "teams": {t: p}, "players": {n: [p, n]}}"""
     import glob
     played = collections.defaultdict(set)
-    team = {}
+    team, tdays = {}, collections.defaultdict(set)
     for r in box_rows:
+        tdays[r.get("team")].add(r["date"])
         if (r.get("min") or 0) > 0:
             played[r["name"]].add(r["date"])
             team[r["name"]] = r.get("team")
+    WD = {w: i for i, w in enumerate(("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"))}
     seen, obs = set(), []
     for f in sorted(glob.glob(os.path.join(NBA_SEASON, "news_log", "*.jsonl"))):
         for l in open(f, encoding="utf-8"):
@@ -258,12 +260,22 @@ def q_rates(box_rows, base=None, k=4):
             if not re.search(r"\bquestionable\b", x.get("t") or "", re.I) or not x.get("player"):
                 continue
             d = (dt.datetime.strptime(x["at"][:19], "%Y-%m-%dT%H:%M:%S") - dt.timedelta(hours=5)).date()
-            key = (x["player"], d)
+            # Serhat 15 Kas (Powell .26, Reaves .20 — too low): the game the note is about (its weekday: "questionable for Monday's game",
+            # else the team's next game), and only games already in the box score. Before, tonight's not-yet-played games and notes
+            # written days ahead counted as "did not play", which pulled the league rate down to ~.49.
+            t = team.get(x["player"])
+            m = re.search(r"\bfor (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", x.get("t") or "", re.I)
+            if m:
+                g = d + dt.timedelta(days=(WD[m.group(1).lower()] - d.weekday()) % 7)
+            else:
+                g = next((d + dt.timedelta(days=i) for i in range(3) if (d + dt.timedelta(days=i)).isoformat() in tdays.get(t, ())), None)
+            if not g or g.isoformat() not in tdays.get(t, ()):
+                continue                                    # not played yet / no game that day
+            key = (x["player"], g)
             if key in seen:
                 continue
             seen.add(key)
-            ok = bool(played[x["player"]] & {d.isoformat(), (d + dt.timedelta(days=1)).isoformat()})
-            obs.append((x["player"], team.get(x["player"]), ok))
+            obs.append((x["player"], t, g.isoformat() in played[x["player"]]))
     if not obs:
         return {"league": base or .5, "teams": {}, "players": {}}
     lg = sum(o[2] for o in obs) / len(obs)
@@ -273,7 +285,9 @@ def q_rates(box_rows, base=None, k=4):
         tm[t].append(ok)
         pl[n].append(ok)
     teams = {t: round((sum(v) + k * lg) / (len(v) + k), 3) for t, v in tm.items() if t}
-    players = {n: [round((sum(v) + k * teams.get(team.get(n), lg)) / (len(v) + k), 3), len(v)] for n, v in pl.items()}
+    # 15 Kas: a player's rate is shrunk to the LEAGUE rate (a team has only a handful of notes; its rate swung .25–.75 and dragged
+    # Powell / Reaves to .26 / .20). k = 6 pseudo-games: three misses in three notes still leave him near .40.
+    players = {n: [round((sum(v) + k * lg) / (len(v) + k), 3), len(v)] for n, v in pl.items()}
     return {"league": round(lg, 3), "n": len(obs), "teams": teams, "players": players}
 
 
@@ -355,7 +369,7 @@ def project(today=None, version=None, asof=False):
         # day-to-day kararı: sıradaki n maçın olasılığı
         dtd = pj.get("dtd") if isinstance(pj.get("dtd"), dict) else None
         icall = inj_call(INJ.get(n))
-        qr = (QR["players"].get(n) or [QR["teams"].get(team, QR["league"])])[0] if QR else P["dtd"]["questionable"]
+        qr = (QR["players"].get(n) or [QR["league"]])[0] if QR else P["dtd"]["questionable"]
         if dtd and dtd.get("call") in DTD_CALLS:
             dp = float(dtd["p"]) if isinstance(dtd.get("p"), (int, float)) else (qr if dtd["call"] == "questionable" else P["dtd"][dtd["call"]])
             dn, dfrom = int(dtd.get("games") or 1), "claude"
