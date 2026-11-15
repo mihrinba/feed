@@ -29,6 +29,8 @@ def main():
     for tr in P.get("trades") or []:
         if tr.get("done"):
             continue
+        if tr.get("week") and (N.get("week") or 0) < tr["week"]:     # the trade counts from that week: until Yahoo's next lineup is that week, nothing
+            continue
         T = tr["teams"]
         on = lambda t, p: p in (R["teams"].get(t) or []) or p in ((R.get("il") or {}).get(t) or [])
         pre = any(on(t, p) for t, x in T.items() for p in x["out"])          # the roster still as before the trade (Yahoo has not processed it)
