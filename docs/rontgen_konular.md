@@ -2,7 +2,7 @@
 
 Serhat 14 Kas: "Önemli olan ilginç olanı bulmak; her hafta her şeyi her takım için detaylı göstermek bayar." (KR-21)
 Her pazartesi ~11:00 zamanlanmış görev (`docs/gorevler/rontgen_oneri.md`) bu dosyadan o haftanın önerilerini çıkarır.
-Skill `mihrinba-hafta-rontgeni` resimleri üretir. Yeni konu fikri (Serhat'tan, lig üyelerinden, Claude'dan) buraya eklenir.
+Skill `mihrinba-hafta-rontgeni` resimleri üretir. Haftalık geçmiş (nasıl işlendi) ve Serhat'ın tavsiyeleri: `docs/rontgen_gecmis.md`. Yeni konu fikri (Serhat'tan, lig üyelerinden, Claude'dan) buraya eklenir.
 
 ## Seçim ilkeleri
 - **Sabit çekirdek (KR-30, KR-7'nin yerine):** her hafta kapak + kulis, hafta odaklı. Güç sıralaması ~4 haftada bir (son: H3; sıradaki ~H7). Gerisi dönüşümlü.
