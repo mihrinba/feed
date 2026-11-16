@@ -299,6 +299,18 @@ def main():
         raise Stop(f"Starting Rosters istenen günü göstermedi: {sr['date']!r} (istenen {next_mon})")
     if len(sr["teams"]) != len(N.teams):
         raise Stop(f"Starting Rosters'ta {len(sr['teams'])} takım okundu ({len(N.teams)} olmalı)")
+    # K365 (Serhat 16 Kas: "Goodwin'e basınca free agent"): Pazartesi kilitten önce hedef hafta bu hafta; o gün sabah işlenen waiver'lar
+    # (from_week = gelecek hafta) bu haftanın sayfasında yok. Kadro (rosters.json) her zaman en güncel sayfadan, yani gelecek haftanın
+    # Pazartesi'sinden okunur; o haftanın dizilişi de yahoo_next.json → "after" olarak saklanır (site W+1'i oradan kurar).
+    sa = None
+    if tgt_w == cur_w:
+        sa_mon = wb(cur_w + 1)[0]
+        try:
+            sa = parse_sr(fetch(f"startingrosters?date={sa_mon.isoformat()}", a.dir, "sr_after"), N) if not a.dir or os.path.exists(os.path.join(a.dir, "sr_after.html")) else None
+        except Stop as e:
+            print("gelecek haftanın sayfası okunamadı:", e); sa = None
+        if sa and (sa["date"] != sa_mon.isoformat() or len(sa["teams"]) != len(N.teams)):
+            print(f"gelecek haftanın sayfası beklenen gibi değil ({sa['date']!r}); kadro bu haftanın sayfasından"); sa = None
     if N.miss:
         raise Stop("ad eşleşmedi (ESPN kadrosunda / ligde yok): " + ", ".join(sorted(set(N.miss))[:12]))
 
@@ -331,8 +343,9 @@ def main():
         changed.append("bids"); notes.append(f"{nb} alıma kaybeden teklifler eklendi")
 
     R = N.ros
-    rt = {t: [p for s, p, _ in rows if s != "IL"] for t, rows in sr["teams"].items()}
-    ril = {t: [p for s, p, _ in rows if s == "IL"] for t, rows in sr["teams"].items()}
+    src = sa or sr
+    rt = {t: [p for s, p, _ in rows if s != "IL"] for t, rows in src["teams"].items()}
+    ril = {t: [p for s, p, _ in rows if s == "IL"] for t, rows in src["teams"].items()}
     allp = [p for t in rt for p in rt[t] + ril[t]]
     if len(allp) != len(set(allp)):
         raise Stop("bir oyuncu iki takımda görünüyor: " + ", ".join(sorted({p for p in allp if allp.count(p) > 1})))
@@ -348,7 +361,7 @@ def main():
             R["teams"][t] = [p for p in R["teams"][t] if p in n] + [p for p in rt[t] if p not in o]     # sırayı koru
             R.setdefault("il", {})[t] = ril[t]
     if diff:
-        R["updated"] = today.isoformat(); R["processed"] = f"{stamp} (Yahoo Starting Rosters {next_mon.isoformat()}, GitHub toplayıcı)"
+        R["updated"] = today.isoformat(); R["processed"] = f"{stamp} (Yahoo Starting Rosters {src['date']}, GitHub toplayıcı)"
         changed.append("rosters"); notes += ["kadro " + d for d in diff]
 
     # 3) haftanın kilitli lineup'ları (Serhat 13 Kas: "maçlar başlamadan hemen önce / başlar başlamaz çekmemiz lazım"):
@@ -392,8 +405,11 @@ def main():
     nx_p = os.path.join(LEAGUE, "sources", "yahoo_next.json")
     nx = {"week": tgt_w, "date": next_mon.isoformat(), "at": stamp,
           "lineups": {t: [{"pos": sl, "player": p, "nba": nb_ or N.nba.get(p, ""), "starter": sl not in ("BN", "IL")} for sl, p, nb_ in sr["teams"][t]] for t in N.teams}}
+    if sa:   # K365: Pazartesi kilitten önce gelecek haftanın dizilişi de (o sabahki waiver'larla)
+        nx["after"] = {"week": cur_w + 1, "date": sa["date"],
+                       "lineups": {t: [{"pos": sl, "player": p, "nba": nb_ or N.nba.get(p, ""), "starter": sl not in ("BN", "IL")} for sl, p, nb_ in sa["teams"][t]] for t in N.teams}}
     old_nx = load(nx_p, {}) or {}
-    nx_new = (old_nx.get("week"), old_nx.get("lineups")) != (nx["week"], nx["lineups"])
+    nx_new = (old_nx.get("week"), old_nx.get("lineups"), (old_nx.get("after") or {}).get("lineups")) != (nx["week"], nx["lineups"], (nx.get("after") or {}).get("lineups"))
     if nx_new:
         mine = [t for t in N.teams if [x["player"] for x in (old_nx.get("lineups") or {}).get(t, []) if x["starter"]] != [x["player"] for x in nx["lineups"][t] if x["starter"]]]
         changed.append("next"); notes.append(f"Hafta {tgt_w} dizilişi (kilit öncesi): {len(mine)} takımda değişti")

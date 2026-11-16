@@ -20,7 +20,8 @@ def main():
     P = json.load(open(PF, encoding="utf-8"))
     R = json.load(open(RF, encoding="utf-8"))
     N = json.load(open(NF, encoding="utf-8")) if os.path.exists(NF) else {}
-    nbaof = {sl["player"]: sl.get("nba", "") for ls in (N.get("lineups") or {}).values() for sl in ls}
+    A = N.get("after") or {}       # K365: Pazartesi kilitten önce gelecek haftanın dizilişi (yahoo_pages)
+    nbaof = {sl["player"]: sl.get("nba", "") for src in (N, A) for ls in (src.get("lineups") or {}).values() for sl in ls}
     changed, notes = False, []
     import datetime as dt
     yp = os.path.join(LG, "sources", "yahoo_pages.json")
@@ -29,7 +30,7 @@ def main():
     for tr in P.get("trades") or []:
         if tr.get("done"):
             continue
-        if tr.get("week") and (N.get("week") or 0) < tr["week"]:     # the trade counts from that week: until Yahoo's next lineup is that week, nothing
+        if tr.get("week") and max(N.get("week") or 0, A.get("week") or 0) < tr["week"]:     # the trade counts from that week: until Yahoo's next lineup is that week, nothing
             continue
         T = tr["teams"]
         on = lambda t, p: p in (R["teams"].get(t) or []) or p in ((R.get("il") or {}).get(t) or [])
@@ -42,10 +43,11 @@ def main():
             R["teams"][t] = [p for p in R["teams"][t] if p not in x["out"]] + [p for p in x["in"] if p not in R["teams"][t]]
             if t in (R.get("il") or {}):
                 R["il"][t] = [p for p in R["il"][t] if p not in x["out"]]
-            L = (N.get("lineups") or {}).get(t)
-            if L is not None and (not tr.get("week") or N.get("week") == tr["week"]):
+            W = A if tr.get("week") and A.get("week") == tr["week"] else N
+            L = (W.get("lineups") or {}).get(t)
+            if L is not None and (not tr.get("week") or W.get("week") == tr["week"]):
                 if (tr.get("next_lineup") or {}).get(t):
-                    N["lineups"][t] = [{**sl, "nba": nbaof.get(sl["player"], ""), "starter": sl["pos"] not in ("BN", "IL")} for sl in tr["next_lineup"][t]]
+                    W["lineups"][t] = [{**sl, "nba": nbaof.get(sl["player"], ""), "starter": sl["pos"] not in ("BN", "IL")} for sl in tr["next_lineup"][t]]
                 else:
                     sw = dict(zip(x["out"], x["in"]))
                     for sl in L:
