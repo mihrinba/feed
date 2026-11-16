@@ -75,6 +75,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K378 | P1 | **Projeksiyon v4: az dakikalı geçmiş sezonların dakika başı oranı şişik (Paul Reed STL / BLK)** (16 Kas 20:47, v4 sonrası kısa vade karşılaştırması). Reed 2024-25'te 9.8 dk'da 36'da 3.2 STL / 2.05 BLK, 2025-26'da 13.8 dk'da 2.3 / 2.4; bu sezon 26.8 dk'da 1.35 / 1.12. v4 geçmişe 700 dk ağırlıkla çektiği için gelecek hafta 16 dk'da 1.26 STL / 1.16 BLK (36'da ~2.8; BBM 19 dk'da 0.98 STL). Garbage-time dakikalarının oranı rol dakikasına taşınmaz. Öneri: geçmiş sezonun ağırlığı o sezonun maç başı dakikası bu sezonkinden çok farklıysa azalır (ör. k × min(1, geçmiş dk / bu sezon dk)) — backtest'le. | açık | KR-33 | main |
 
 ## 3. Hatırlatmalar
 
