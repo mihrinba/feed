@@ -6790,7 +6790,7 @@ const outNote = (w, t) => { if (!(w === CUR && LIVEOK)) return []; return roster
   const sn = s.player.split(' ').slice(-1)[0]; return r ? `${sn} out, back ~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}` : `${sn} out, no return date`; }); };
 // K193 (Serhat 8 Kas: "27/37 GP +2 live" — is the live 2 inside the 27?): three plain counts, "27 done · 2 live · 8 left"; the total (37) in the tooltip
 const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t), d = gp - n, ms = teamMiss(w, t);     // done (finished games) · going on now · still to play
-  if (!L && !n) return ms ? `<span class="gp3 mu-gp gpx" title="${gp} games played, ${ms} lost to absences"><b class="mu-n">${gp}</b><span class="mu-of"> GP</span><small class="mu-ox">+${ms} out</small></span>` : `${gp} GP`;   // K355: a finished week keeps "+9 out"
+  if (!L && !n) return ms ? `<span class="gp3 mu-gp gpx" title="${gp} games played, ${ms} lost to absences">${gp} GP<small class="mu-ox">+${ms} out</small></span>` : `${gp} GP`;   // K355: a finished week keeps "+9 out"
   const ti = `${d + n + L} games in all: ${d} done${n ? `, ${n} live` : ''}, ${L} left${on.length ? '. Games left exclude: ' + on.join('; ') : ''}`;
   // K229 (Serhat chose option 3, 8 Kas gece; replaces F71's dots): one line "29⁺² /37" — big = finished games (live NOT inside), small green blinking "+2" = on court now (only when live), "/37" = all games (small, faint); left only in the tooltip.
   // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
