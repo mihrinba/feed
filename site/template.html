@@ -6239,7 +6239,8 @@ html body header .logo{flex:none} html body header .logo svg{width:100%;height:1
   /* K372: the column names stay while the list scrolls */
   html body #mus .ptb thead{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:0 1px 0 var(--line)}
   /* K373: the sheet opens just under the top bar (more room for the list) */
-  html body #mus .box{height:calc(100dvh - var(--hdrh, 56px) - 6px) !important;max-height:calc(100dvh - var(--hdrh, 56px) - 6px) !important}
+  /* K384 (Serhat 16 Kas 23:07): higher still — over the top bar, 16 px under the screen's top edge (the dimmed strip above it closes the sheet) */
+  html body #mus .box{height:calc(100dvh - 16px - env(safe-area-inset-top, 0px)) !important;max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px)) !important}
 }
 /* K372 (Serhat 16 Kas 17:10): Players — the column names stay on top while the list scrolls (under the top bar on wide screens) */
 html body #out .lgt.pl2 thead th{position:sticky;top:0;z-index:4;background:var(--card)}
@@ -6296,6 +6297,32 @@ html body #sheet .pbk,body.k291b #sheet.pcs .pbk{display:none !important}
    player rows' numbers (same right padding, not pushed to the cell edge) and are not much smaller than them */
 html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;padding-left:0 !important}
 @media (min-width:1440px) and (max-width:1499px){ html body #out .mwt:not(.mwed) .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;font-weight:600 !important;letter-spacing:-.04em !important} }   /* two tables side by side: 3-digit totals must not touch (S150) */
+/* F125 (Serhat 16 Kas 23:12, chose A): phone team sheet — the total (Total / Projected / Projected today) is a dark bar stuck to the bottom of the
+   sheet, always in view while the list scrolls; one line label + games, the nine numbers under it (not a player row: no photo gap) */
+@media (max-width:699px){
+  html body #mus .ptb tbody{display:flex;flex-direction:column}
+  html body #mus .box{padding-bottom:0 !important} html body #mus .box .md{padding-bottom:0 !important}   /* the bar sits on the sheet's bottom edge */
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp){padding-bottom:calc(9px + env(safe-area-inset-bottom, 0px)) !important}
+  html body #mus .ptb tbody tr.tot{order:99;position:sticky;bottom:0;z-index:4;background:#16181d !important;border-bottom:0 !important;box-shadow:0 -6px 14px rgba(0,0,0,.16)}
+  html[data-theme="dark"] body #mus .ptb tbody tr.tot{background:#2b2f38 !important}
+  html body #mus .ptb tbody tr.tot td{background:transparent !important;color:#fff !important;border:0 !important;padding:0 0 9px !important}
+  html body #mus .ptb tbody tr.tot td.rp{display:none}
+  html body #mus .ptb tbody tr.tot td.n{grid-column:1 / -1 !important;display:flex !important;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px 2px 10px !important}
+  html body #mus .ptb tbody tr.tot td.n b,html body #mus .ptb tbody tr.tot td.n b span{color:#fff !important;font:700 11.5px Inter,sans-serif !important;letter-spacing:.07em !important;text-transform:uppercase !important}
+  html body #mus .ptb tbody tr.tot td.n small{color:rgba(255,255,255,.7) !important;font-size:11.5px !important;overflow:visible}
+  html body #mus .ptb tbody tr.tot td.n small .pjv,html body #mus .ptb tbody tr.tot td.n small .pjz{color:#c9bcff !important}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp){grid-row:2;font-weight:600 !important}
+  html body #mus .ptb tbody tr.tot.pjr td:not(.n):not(.rp),html body #mus .ptb tbody tr.tot.pjr td:not(.n):not(.rp) *{color:#d8ceff !important}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(3){grid-column:2}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(4){grid-column:3}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(5){grid-column:4}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(6){grid-column:5}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(7){grid-column:6}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(8){grid-column:7}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(9){grid-column:8}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(10){grid-column:9}
+  html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(11){grid-column:10}
+}
 </style>
 </head>
 <body>
@@ -9891,12 +9918,12 @@ function paint(){
     : tab === 'pl' ? playerView(sc === 'season' ? last : w, me, sc === 'season')
     : tab === 'val' ? valueView(sc === 'season' ? last : w, me, sc === 'season')
     : sc === 'season' ? haramSeason(me) : played(w) ? haramView(w, me) : notYet;
-  const y = window.scrollY, musY = $('#mus .box') ? $('#mus .box').scrollTop : 0;   // F93: a live redraw keeps the sheet where it was
+  const y = window.scrollY, musY = $('#mus .box') ? $('#mus .box').scrollTop : 0, musM = $('#mus .md') ? $('#mus .md').scrollTop : 0;   // F93: a live redraw keeps the sheet where it was; K385 (Serhat 16 Kas 23:12): the list inside it (.md scrolls, not .box) too — Edit lineup no longer jumps to the top
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
   out.innerHTML = LGP + main;
   // F112 strip removed (Serhat 15 Kas 02:21: "kaldır"); the News sheet's tabs carry it
-  window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; MUSIN = false;
+  window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; if ($('#mus .md')) $('#mus .md').scrollTop = musM; MUSIN = false;
   bind(); if (tab === 'team') rdScroll();   // F92: a redraw keeps the day strip where it was
   if (GOSC) goScr();   // K269: a game opened from a player's card stays in view while its day loads
 }
@@ -9983,7 +10010,8 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     const h0 = b.closest('.mi') ? b.closest('.mi').offsetHeight : 0; openMu = a; dView = 'cat'; paint(); unfold(document.querySelector('#out .mi.open'), h0); toOpen(); });
   // switching team / categories / today inside an open matchup keeps the page where it is
   // keep the page where it is; only if the open card no longer fits below, scroll up just enough (never past its top)
-  const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y);
+  // K385: with the team sheet open (phones) the page under it does not move
+  const keep = f => { const y = window.scrollY; f(); window.scrollTo(0, y); if (document.querySelector('#mus .md')) return;
     const el = document.querySelector('.mi.open'); if (!el) return; const r = el.getBoundingClientRect();
     const nav = document.querySelector('.ntabs'), nb = nav && getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;   // phones: the bottom tab bar covers the last 60px
     const need = Math.min(r.top - 8, r.bottom - nb + 8); if (need > 0) window.scrollBy({top: need, behavior: 'smooth'}); };
