@@ -574,6 +574,17 @@ def check_style(player, x):
 VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody", "Spec add")   # Spec add: KR-31
 
 
+_OWN = None
+
+
+def _owned():
+    global _OWN
+    if _OWN is None:
+        R = load(os.path.join(ROOT, "data", "league", "2026-27", "rosters.json"), {}) or {}
+        _OWN = {p: t for t, ps in list((R.get("teams") or {}).items()) + list((R.get("il") or {}).items()) for p in ps if isinstance(p, str)}
+    return _OWN
+
+
 def check_take(player, x, E, T, out_names, strict=None, view=None):
     """One take → [(level, code, message)]. level: "HATA" / "UYARI". Used by main(), collectors/lab.py and tests.
     E: events by id (for the data behind the take), T: team context, out_names: {name: team} of Out / Suspension players."""
@@ -586,6 +597,18 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
         add("HATA", "f113_verdict", f"verdict {x.get('verdict')!r} ({' / '.join(VERDICTS)})")
     if x.get("bottom") and len(str(x["bottom"]).split()) > 20:
         add("UYARI", "f113_bottom", f"bottom {len(str(x['bottom']).split())} kelime (en çok 20)")
+    # S147 / K351 (Serhat 16 Kas 09:01, Hayes: "Stream" on his own starter; Huerter: Analysis repeats the Outlook)
+    if x.get("at", "") >= "2026-11-16T08":
+        if x.get("verdict") and x["verdict"] != "Hold" and player in _owned():
+            add("HATA", "f113_owned", f"{player} kadroda ({_owned()[player]}): sonuç etiketi yalnız boştakiler için; kadrodakine yalnız Hold ya da hiç")
+        if re.search(r":v\d+[a-z]*$", x.get("id") or "") and len(sentences(t)) > 1:
+            add("HATA", "rule_note", "kural güncellemesi notu: açıklama Outlook'ta; not ya boş ya tek cümle \"ne değişti\" (S147)")
+        ol = ((view or {}).get("outlook") or "") if isinstance((view or {}).get("outlook"), str) else ""
+        if ol and t and x.get("kind") != "review":
+            tri = lambda z: {tuple(w[i:i + 3]) for w in [re.findall(r"[a-z0-9']+", z.lower())] for i in range(len(w) - 2)}
+            a3, b3 = tri(t), tri(ol)
+            if a3 and len(a3 & b3) / len(a3) >= .3:
+                add("HATA", "repeats_outlook", f"not Outlook'u tekrar ediyor (%{round(100 * len(a3 & b3) / len(a3))} ortak): not yalnız yeni olanı ve görüşe etkisini söyler (S147)")
     if x.get("kind") == "injury" and x.get("at", "") >= "2026-11-15T16" and not x.get("verdict"):
         add("UYARI", "f113_missing", "injury notunda verdict / bottom yok (News kartının sonuç satırı)")
     ss = sentences(t)
