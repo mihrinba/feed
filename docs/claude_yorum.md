@@ -170,6 +170,9 @@ söylemediğini söyler: **neden**.
   alınabilir oyuncudur); dışındaysa ama olası bir senaryo onu Top 100'e taşıyorsa **Spec add** (yukarıda) ya da kısa süreliyse **Stream**;
   somut ve yakın bir tetik varsa ("Jerome'un kalçası 18 Kas'tan sonra sürerse", tarihli) **Watch**; yoksa **Nobody**. Watch varsayılan değildir:
   tetiği `bottom`'da tarih ya da ölçülebilir eşikle yazılır. `check_takes` `k350_watch`: boştaki + sıra ≤ 150 + Watch = HATA.
+  **K368 (Serhat 16 Kas 15:38: "değmezse Opportunities'e bile girmemeli"):** `bottom` "not worth / no add" diyorsa etiket **Nobody**, Watch değil (Nobody notu
+  Opportunities'te görünmez). 150+ oyuncuya Watch ancak tetik gerçekten iş yapıyorsa: tetiklenince senaryo sırası Top 150 ya da üstü (hesapla), ne zaman
+  beklendiği (tarih / maç) ve emaresi (sakatlık raporu, koç, son maçlarda dakika) `bottom`'da. Emaresiz "bir sakatlık olursa" Watch değil Nobody. `check_takes` `k368_watch`.
 - `bottom`: **tek cümle**, 20 kelimeyi geçmez, sonucu söyler (ne kadar sürer, kim / hangi kategori). Ör. Curry: "No GSW free agent
   becomes a top-100 player; LJ Cryer is a threes-only stream until mid-December."
 Oyuncu kartı da sahipsiz oyuncuda son 7 günün `verdict` / `bottom`'unu Outlook'un sonunda gösterir (KR-25 eki): fırsat notunda ikisi her zaman yazılır. Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse
