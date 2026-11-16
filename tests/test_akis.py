@@ -40,7 +40,8 @@ def test_hafta_bitince_ve_bayat_hat(monkeypatch):
     pzt = dt.datetime(2026, 11, 16, 12, 30, tzinfo=UTC)       # Pazartesi 13:30 Amsterdam
     H = {"son_bitis": "2026-11-16T10:40:00Z", "veri_saati": "2026-11-16T10:40:00Z", "olaylar": {"sayi": 0}}
     k = run(monkeypatch, {"hat": H, "adimlar": {"iyilestirme": {"hafta": 3}, "rontgen": {"hafta": 3}}}, pzt, hafta={"no": 5, "son_biten": 4})
-    assert ("iyilestirme", "baslat") in k and ("rontgen", "haber") in k
+    # 16 Kas: iyileştirme durdu (config trigger boş) ve röntgen hatırlatması kalktı → ikisi de önerilmez
+    assert ("iyilestirme", "baslat") not in k and ("rontgen", "haber") not in k
     k = run(monkeypatch, {"hat": H, "adimlar": {"iyilestirme": {"hafta": 4}, "rontgen": {"hafta": 4}}}, pzt, hafta={"no": 5, "son_biten": 4})
     assert not {x for x in k if x[0] in ("iyilestirme", "rontgen")}
     gec = dt.datetime(2026, 11, 16, 19, 0, tzinfo=UTC)
