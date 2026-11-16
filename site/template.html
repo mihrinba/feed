@@ -6155,6 +6155,12 @@ html body #out .pf2 .pfrst,html body #out .pf2 .pfgo{height:30px}
 :root[data-theme="dark"] #tnews .vk-spec,:root[data-theme="dark"] .olk .vk-spec{color:#5fd08f;box-shadow:inset 0 0 0 1.5px #5fd08f}
 /* G30: a name in a fact chip ("depends on Duren out") is tappable but not underlined — only names inside running text are */
 .old .pln,.olsb .pln{text-decoration:none}
+/* S147: the verdict chip on the player card's newest note (same colours as News) */
+.v1hd .vk{margin-left:auto;flex:none;font:800 10.5px Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase;font-style:normal;padding:3px 7px;border-radius:6px}
+.v1hd .vk-add{background:#1e8a4c;color:#fff} .v1hd .vk-stream{background:color-mix(in srgb,#1e8a4c 16%,var(--card));color:#1e8a4c}
+.v1hd .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00} .v1hd .vk-hold{background:color-mix(in srgb,#34507a 16%,var(--card));color:var(--ink)}
+.v1hd .vk-nobody{background:var(--soft);color:var(--muted)} .v1hd .vk-spec{background:transparent;color:#1e8a4c;box-shadow:inset 0 0 0 1.5px #1e8a4c}
+:root[data-theme="dark"] .v1hd .vk-watch{color:#f0b54a} :root[data-theme="dark"] .v1hd .vk-stream,:root[data-theme="dark"] .v1hd .vk-spec{color:#5fd08f}
 </style>
 </head>
 <body>
@@ -8297,7 +8303,8 @@ const V1HD = v => { const r = V11N(v.ros), t = v.tier ? V11N(v.tier) : '', mv = 
 // a rule update within 24 h of a game note on the same player is dropped
 const V1FRESH = (at, now = Date.now()) => !!at && now - Date.parse(at) <= 7 * 864e5;
 const V1KL = x => x.kind === 'review' ? (/:v\d+[a-z]*$/.test(x.id || '') ? 'rule update' : /:due$/.test(x.id || '') ? 'period ended' : 'weekly review') : P8KL[x.kind] || 'note';
-const V1RULE = A => A.filter(x => V1KL(x) !== 'rule update' || !A.some(y => y.kind === 'game' && Math.abs(Date.parse(y.at) - Date.parse(x.at)) <= 864e5));
+// S147 (Serhat 16 Kas 09:01: "outlook ve analiz %80 aynı şeyi anlatıyor"): a rule-update rewrite lives in the Outlook; it is not shown again as an Analysis note
+const V1RULE = A => A.filter(x => V1KL(x) !== 'rule update');
 // F100 / KR-19 (Serhat 13 Kas; S121): the player's outlook — ONE standing text above the notes (role, what it depends on, the injury and what
 // happens after). The facts it rests on (deps) are checked by the pipeline on every run; when one breaks the text is hidden and a line written
 // by code says why ("Jalen Duren returned on Nov 14") until the rewrite arrives. Dates come from fields (return, window_end, injRet), never from the prose.
@@ -8308,7 +8315,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const ST = T.ol_stale, stD = ST && ST.since ? new Date(ST.since).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '', stW = ST ? String(ST.why || 'something changed') : '';
   const we = String(T.window_end || T.return || '').slice(0, 10), mo = (T.deps || []).find(d => d && d.k === 'mate_out' && d.p);
   // Serhat 15 Kas: a role that hangs on a teammate says both levels in time order — "Top 60 until ~Dec 13, then Top 100"
-  const hd = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} until ~${V1D(String((D.injRet || {})[mo.p] || we).slice(0, 10))}, then ${V11N(T.ros)}` : T.ros ? V1HD({ros: T.ros, tier: T.tier, we, role: T.role, pm: ''}) : '';
+  const hd = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} until ~${V1D(String(we || (D.injRet || {})[mo.p]).slice(0, 10))}, then ${V11N(T.ros)}` : T.ros ? V1HD({ros: T.ros, tier: T.tier, we, role: T.role, pm: ''}) : '';
   const ln = n => { const w = String(n).split(' '), l = w[w.length - 1]; return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(l) && w.length > 2 ? w[w.length - 2] : l; };
   const dps = (T.deps || []).map(d => { if (!d) return '';
     if (d.k === 'mate_out' && d.p) { const r = (D.injRet || {})[d.p]; return `<i>${T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? `<b>${esc(V11N(T.tier))}</b> while` : 'depends on'} <b class="pln" data-pc="${esc(d.p)}">${esc(ln(d.p))}</b> <b>out</b>${r ? ` · back ~${esc(V1D(String(r).slice(0, 10)))}` : ''}</i>`; }
@@ -8337,7 +8344,8 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     .filter((x, i, A) => x.kind !== 'review' || !A.some(y => y !== x && y.kind === 'review' && y.date === x.date && (y.at || '') > (x.at || '')))).sort(byAt).slice(0, 3);   // Serhat 10 Kas 21:23: at most the 3 newest analysis notes (last 7 days) — no older ones, not under Older either (display only; advice.json keeps everything)
   const newest = adv.slice().sort(byAt)[0];
   adv.forEach(x => { const a = V11N(x.pv), b = V11N(x.vt), moved = a && b && a !== b, bx = (x.basis || {}).x || '';
-    const lab = x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
+    // S147 (Serhat 16 Kas 09:01, Hayes: "Hold yok", the card showed STREAM): the note's own verdict (KR-25) wins over the market label
+    const lab = x === newest && x.verdict ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
     const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
     // K287 (Serhat 13 Kas, Toppin: two big "ANALYSIS · TOP 150, UNCHANGED" in a row): a game note that leaves the view where it was has no
