@@ -1215,7 +1215,7 @@ def estimated_week(weeks):
     zero = {"fg": 0.0, "ft": 0.0, "tpm": 0, "pts": 0, "reb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "gp": 0}
     return {"week": u["week"], "start": u["start"], "end": u["end"], "final": False, "source": "estimated", "snapshot": "", "est": True,
             "teams": {t: dict(zero) for t in u["lineups"]}, "matchups": u["matchups"], "lineups": u["lineups"],
-            "inactive": weeks[-1].get("inactive", [])}
+            "inactive": weeks[-1].get("inactive", []), **({"lineups_at": u["lineups_at"]} if u.get("lineups_at") else {})}   # K367: read from Yahoo before the lock
 
 
 def main():
@@ -1241,7 +1241,7 @@ def main():
         "cats": [{"key": c, "name": n, "short": s, "dir": d} for c, n, s, d in haram.CATS],
         "weeks": [{"week": w["week"], "start": w["start"], "end": w["end"], "final": w.get("final", False),
                    "rows": haram.week_table(w), "lineups": w.get("lineups") or {},
-                   "snapshot": w.get("snapshot", ""), "est": bool(w.get("est"))} for w in weeks],
+                   "snapshot": w.get("snapshot", ""), "est": bool(w.get("est")), **({"lineups_at": w["lineups_at"]} if w.get("lineups_at") else {})} for w in weeks],
         "season": haram.season(weeks),
         "records": haram.records(weeks),
         "rosters": rosters(),
