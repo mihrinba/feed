@@ -75,6 +75,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K379 | P2 | **Kart haberinde bütün metin kalın** (Serhat 16 Kas 21:03, Reaves kartı: INJURY altında tek cümlelik RotoWire haberi baştan sona kalın). F122'de haberin ilk cümlesi başlık yapıldı; RotoWire haberleri çoğu zaman tek cümle olduğu için metnin tamamı kalın başlık oluyor. Onaylanan çizimde başlık kısaydı ("Questionable vs WAS tonight"), metin normaldi. Düzeltme: haberde kalın başlık ancak kısa bir özet varsa (ör. durum + maç: "Out vs PHX (heel)", ESPN durum alanından / haber metninden kısaltılır); yoksa etiket + normal metin, kalın yok. | açık | F122 | dev |
 
 ## 3. Hatırlatmalar
 
