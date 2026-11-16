@@ -157,7 +157,16 @@ def karar():
         if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12 \
                 and ((C.get("adimlar") or {}).get("iyilestirme") or {}).get("trigger"):   # Serhat 16 Kas: tur durdu (trigger boş) → önerilmez
             ekle("iyilestirme", "baslat", f"Hafta {fin} bitti, sonuçlar tamam; bu hafta için tur yapılmadı")
-        # röntgen hatırlatması yok (Serhat 16 Kas): Pazartesi 10:43 röntgen önerileri görevi biten haftayı kendisi ele alır
+        # röntgen (Serhat 16 Kas 11:11: "röntgen de şeften gelmeli, hazır mıyız o biliyor"): yalnız son haftası bitmiş ve final olmuşsa (16 Kas sabahı
+        # W4 henüz final değilken W3'ü yeniden hatırlatıyordu), yapılmadıysa; Yahoo skor kontrolünün durumuyla
+        if fin >= (W.get("no") or 0) - 1 and W.get("durum") != "bitti_sonuc_bekliyor" and (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
+            ck = load(os.path.join(ROOT, "data", "league", "2026-27", "checks.json"), {}) or {}
+            fark = [x for x in ck.get("items") or [] if x.get("status") == "open" and str(x.get("id", "")).startswith((f"S{fin}-", f"W{fin}-"))]
+            yt = os.path.join(ROOT, "data", "league", "2026-27", "sources", "yahoo_totals")
+            ytk = any(f.endswith(".json") for f in os.listdir(yt)) if os.path.isdir(yt) else False
+            durum_ = (f"Yahoo ile {len(fark)} fark var (Data status)" if fark else
+                      "skorlar Yahoo ile tutuyor" if ytk and ams.weekday() > 0 else "Yahoo kontrolü bu gece (sonuç yarın sabah)")
+            ekle("rontgen", "haber", f"Hafta {fin} röntgeni hazırlanabilir; {durum_}")
     # Yahoo sayfaları okunamıyorsa
     if K.get("yahoo_ok") is False:
         ekle("kadro", "haber", "Yahoo sayfa toplayıcısı son çalışmada okuyamadı (data/league/<sezon>/sources/yahoo_pages.json)")
