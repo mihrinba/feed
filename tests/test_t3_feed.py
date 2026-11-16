@@ -28,8 +28,8 @@ def test_feed_kinds_and_rule_update():
           {"id": "review:X:2026-11-03", "kind": "review", "at": "2026-11-03T10:00:00Z"}]
     got = _run(FEED, f"[{json.dumps(xs)}.map(V1KL), V1RULE({json.dumps(xs)}).map(x => x.id)]")
     assert got[0] == ["rule update", "after the game", "rule update", "period ended", "weekly review"]
-    # v12 is 42 min after the game note → dropped; v11od is 7 h before the next game note (Nov 9 06:24Z is not in this list) → kept
-    assert got[1] == [x["id"] for x in xs if x["id"] != "review:John Collins:2026-11-10:v12"]
+    # S147 (16 Kas): every rule-update rewrite is dropped from the feed (it lives in the Outlook)
+    assert got[1] == [x["id"] for x in xs if not x["id"].endswith((":v12", ":v11od"))]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
