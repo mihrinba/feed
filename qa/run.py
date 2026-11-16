@@ -363,7 +363,7 @@ PROBE = r"""
       if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
         // F122 / S158 (Serhat 16 Kas, replaces S119): every note = a tag + headline, the text, and one "source · date" line at the bottom
-        if (!n.querySelector('.v1hd .v1tg') || !n.querySelector('.v1hd b') || !n.querySelector('.v1m') || (n.classList.contains('v1c') && !n.querySelector('p'))) add('R117', 'notta etiket / başlık / metin / kaynak · tarih eksik');
+        if (!n.querySelector('.v1hd .v1tg') || (n.classList.contains('v1c') && !n.querySelector('.v1hd b')) || !n.querySelector('.v1m') || !(n.querySelector('.v1hd b') || n.querySelector('p'))) add('R117', 'notta etiket / başlık / metin / kaynak · tarih eksik');
         if (n.querySelector('.v1m') && n.querySelector('.v1m') !== n.lastElementChild) add('R117', 'kaynak · tarih satırı notun en altında değil');
         { const p0 = n.querySelector(':scope > p:not(.v1one)'); if (p0 && /^[a-z]/.test(p0.textContent.trim())) add('R117', `başlık cümle ortasından bölünmüş: "${p0.textContent.trim().slice(0, 30)}"`); } });   // K375
       // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
@@ -423,7 +423,7 @@ PROBE = r"""
   // R120 (Serhat 9 Kas, F83): Roster gün şeridi bu haftanın kalan günleri + "Week N+1" ayracı + gelecek haftanın 7 günü; geniş ekranda (≥1080) şerit kaymıyorsa çipler satırı doldurur (son çip ile şeridin sağı arası ≤ 8 px)
   // R124 (K256, Serhat 10 Kas): Matchups geniş ekranda iki takımın oyuncu tablosu da görülebilir: 1080–1439 liste açıkken "benim | rakip" sekmeleri (2 düğme, biri seçili); başlıktaki her takım adının yanında ayrı takım sayfası bağlantısı (›), adın kendisi takım sayfası açmaz
   if (['mu', 'mu_cl'].includes(view) && W >= 1080) { const h = document.querySelector('#out .mwh'), mw = document.querySelector('#out .mw');
-    if (h) { if (h.querySelectorAll('.mwtp[data-tm]').length !== 2) add('R124', 'başlıkta takım sayfası bağlantısı (›) 2 değil'); if (h.querySelector('b[data-tm]')) add('R124', 'takım adı hâlâ takım sayfası açıyor');
+    if (h) { if (h.querySelectorAll('.mwtp').length) add('R124', 'başlıkta ayrı › düğmesi var (K361: ad bağlantı)'); if (h.querySelectorAll('b[data-wsd]').length !== 2) add('R124', 'başlıkta iki takım adı bağlantısı yok');
       const t = [...document.querySelectorAll('#out .mwt > div')].filter(vis).length, sw = document.querySelector('#out .mwsw');
       if (t < 2) { if (!vis(sw) || sw.querySelectorAll('[data-wsd]').length !== 2 || sw.querySelectorAll('[aria-pressed="true"]').length !== 1) add('R124', 'tek tablo var ama benim | rakip sekmeleri yok'); }
       else if (vis(sw)) add('R124', 'iki tablo yan yana iken sekmeler görünüyor'); } }
