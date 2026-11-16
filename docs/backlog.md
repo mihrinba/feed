@@ -75,6 +75,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 |---|---|---|---|---|---|
 | K383 | P2 | **B2B'nin ikinci maçına genel oynama oranı veriliyor** (Serhat 16 Kas 23:05, R. Williams III kartı: bugün @MIN, yarın yine @MIN → yarın %77). Motorda B2B kuralı ikili: bu sezon ≥2 B2B'nin yarısından fazlasını kaçırdıysa ikinci maç 0, değilse sıradan maç gibi `gp_rate` (Williams 2 B2B'nin 1'ini kaçırmış, oran 0.5 → "plays" → %77). Ayrıca "kaçırdı" sakatlığı da sayıyor; 103 oyuncu 0 < oran ≤ 0.5 ile "plays". Öneri: ikinci maç olasılığı = gp_rate × (1 − B2B dinlenme oranı), oran az örnekte geçen sezonun B2B'leri ve lig ortalamasıyla dengelenir (KR-33'teki gibi), sakatlıkla kaçırılan maç dinlenme sayılmaz; Claude'un `proj.b2b` çağrısı (rests / plays) varsa o geçer. | açık | — | main |
 | K384 | P3 | **Telefon: Matchups › takım penceresi biraz daha yukarı uzasın** (Serhat 16 Kas 23:07, ekran görüntüsü). K373'ten sonra pencere üst barın hemen altından (~%12) açılıyor; üstte eşleşme kartı ve üst bar görünüyor. Öneri: üst barın da üstüne çıkıp ekranın tepesinden ~16 px aşağıda dursun (tutamak + karartılmış şerit kalsın, dokununca kapanır); S165 / K373 kuralı buna göre güncellenir. | açık | K373 | dev |
+| K385 | P1 | **Edit lineup (telefon): yedeği seçince pencere yukarı zıplıyor** (Serhat 16 Kas 23:12, W6 Underwood, G. Allen BN seçilince). Seçim tabloyu yeniden çiziyor, pencerenin kaydırma yeri sıfırlanıyor; seçilen oyuncu ekrandan kayboluyor. Düzeltme: yeniden çizimden önce kaydırma yeri saklanıp sonra geri konur (K366'daki gibi zıplama olmaz); R164'e "seçimden sonra kaydırma yeri aynı" ölçüsü. | açık | F124 | dev |
 
 ## 3. Hatırlatmalar
 
@@ -87,6 +88,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F125 | P2 | **Telefon takım penceresi: toplam satırı altta sabit koyu şerit** (Serhat 16 Kas 23:08 "projected satırını sevmiyorum, total satırı da aynı"; üç çizimden 23:12'de A). Total / Projected / Projected today pencerenin altına yapışık, liste kayarken hep görünür; etiket + maç sayısı tek satır, dokuz sayı sütunlarda. | Dev'de (16 Kas): S173 (S168'in görünüşü değişti) | — | dev |
 | K382 | P2 | **Geniş Matchups: Projected / Total satırının sayıları hizasız** (Serhat 16 Kas 21:44: "projected yazısının hizası çok kötü"). Toplam satırı sayıları 10–11 px, hücre kenarına yapışık; oyuncu sayılarının altına düşmüyordu. | Dev'de (16 Kas, 8ace530): aynı sağ boşluk ve punto (1440–1499 px'de 11 px); S172 | — | dev |
 
 ## Bitti
