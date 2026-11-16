@@ -6161,6 +6161,18 @@ html body #out .pf2 .pfrst,html body #out .pf2 .pfgo{height:30px}
 .v1hd .vk-watch{background:color-mix(in srgb,#d08a00 18%,var(--card));color:#a86b00} .v1hd .vk-hold{background:color-mix(in srgb,#34507a 16%,var(--card));color:var(--ink)}
 .v1hd .vk-nobody{background:var(--soft);color:var(--muted)} .v1hd .vk-spec{background:transparent;color:#1e8a4c;box-shadow:inset 0 0 0 1.5px #1e8a4c}
 :root[data-theme="dark"] .v1hd .vk-watch{color:#f0b54a} :root[data-theme="dark"] .v1hd .vk-stream,:root[data-theme="dark"] .v1hd .vk-spec{color:#5fd08f}
+/* K348 (Serhat 16 Kas 09:20): the team sheet's minutes under the slot and the "X out — not counted" lines in the plain secondary colour */
+html body #mus .rpm,html body #mus .musn,html body #mus .musn *{color:var(--muted) !important}
+/* K345: an Out player's live game — no green left bar on his row (the row is not "on court") */
+.tgo{color:var(--muted)}
+/* K356 / S148 (Serhat 16 Kas 12:56): wide screens — the top bar stays, the left menu fills the screen's height under it and never moves;
+   opening sub-items or Hide menu does not change its height (the list scrolls inside, Hide menu sits at the bottom) */
+@media (min-width:700px){
+  html body header{position:sticky !important;top:0;z-index:30}
+  html body #rail{position:fixed !important;top:calc(var(--hdrh, 56px) + 12px) !important;bottom:12px !important}
+  html body #rail .rtl{position:static !important;height:100%;max-height:none !important;display:flex;flex-direction:column;box-sizing:border-box;overflow-y:auto}
+  html body #rail .rtl>.rtg{margin-top:auto;position:sticky;bottom:0}
+}
 </style>
 </head>
 <body>
@@ -6758,6 +6770,9 @@ const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => 
 // Upcoming week: his team's games minus the ones from his return. This week (live): finished team games he did not play + games left he is out for.
 function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';
   if (w.upcoming) return out ? Math.max(0, ((w.games || {})[tm] || 0) - leftOf(w, s)) : 0;
+  // K355 (Serhat 16 Kas 11:05: "hafta bitince takımın kaç maç kaçırdığı bilgisi kayboluyor, dursun"): a finished week — his team's games that week minus the ones he played
+  if (w.final) { let g = 0; Object.entries(D.nsched || {}).forEach(([d, gs]) => { if (d >= w.start && d <= w.end && gs.some(x => x[0] === tm || x[1] === tm)) g++; });
+    const l = lineOf(w, s.player, 'week'); return Math.max(0, g - (l ? l.gp : 0)); }
   if (!(w === CUR && LIVEOK)) return 0;
   const today = D.demoLive ? D.demoLive.date : nbaDay(), ret = (D.injRet || {})[s.player], l = lineOf(w, s.player, 'week'), gp = l ? l.gp : 0;
   let past = 0, fut = 0;
@@ -6775,12 +6790,12 @@ const outNote = (w, t) => { if (!(w === CUR && LIVEOK)) return []; return roster
   const sn = s.player.split(' ').slice(-1)[0]; return r ? `${sn} out, back ~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}` : `${sn} out, no return date`; }); };
 // K193 (Serhat 8 Kas: "27/37 GP +2 live" — is the live 2 inside the 27?): three plain counts, "27 done · 2 live · 8 left"; the total (37) in the tooltip
 const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on = outNote(w, t), d = gp - n, ms = teamMiss(w, t);     // done (finished games) · going on now · still to play
-  if (!L && !n) return `${gp} GP`;
+  if (!L && !n) return ms ? `<span class="gp3 mu-gp gpx" title="${gp} games played, ${ms} lost to absences"><b class="mu-n">${gp}</b><span class="mu-of"> GP</span><small class="mu-ox">+${ms} out</small></span>` : `${gp} GP`;   // K355: a finished week keeps "+9 out"
   const ti = `${d + n + L} games in all: ${d} done${n ? `, ${n} live` : ''}, ${L} left${on.length ? '. Games left exclude: ' + on.join('; ') : ''}`;
   // K229 (Serhat chose option 3, 8 Kas gece; replaces F71's dots): one line "29⁺² /37" — big = finished games (live NOT inside), small green blinking "+2" = on court now (only when live), "/37" = all games (small, faint); left only in the tooltip.
   // Narrow places (the wide screen's open list rows): "29/37" + a small blinking green dot when live (CSS: .mwi .mu-lv hidden, .mu-ld shown)
   // K265 (Serhat 10 Kas): no dotted underline; phones show "1 out" beside the count (the tooltip stays for the mouse; the F93 sheet names them)
-  const ox = ms ? `<small class="mu-ox">+${ms} missed</small>` : '';   // K307: "+3 missed" (games lost to absences, outside the total) replaces "1 out"
+  const ox = ms ? `<small class="mu-ox">+${ms} out</small>` : '';   // K346 (Serhat 15 Kas 22:53): "out", shorter than "missed" (the player rows' "2/3 +1 out")   // K307: "+3 missed" (games lost to absences, outside the total) replaces "1 out"
   if (!d && !n) return `<span class="gp3 mu-gp${ms ? ' gpx' : ''}" title="${esc(ti)}"><span>${L} left</span>${ox}</span>`;   // nothing played yet
   return `<span class="gp3 mu-gp${ms ? ' gpx' : ''}" title="${esc(ti)}" aria-label="${esc(ti)}"><b class="mu-n">${d}</b>${n ? `<span class="mu-lv">+${n} live</span><i class="mu-ld"></i>` : ''}<span class="mu-of">/${d + n + L}</span>${ox}</span>`; };
 // F71: who has more games left in a matchup ("+3 games UND"); in your own matchup your edge is green, theirs red (G1)
@@ -6852,8 +6867,8 @@ function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outN
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
   return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b>${esc(SN(t))}</b><small>${gpTxt(w, t, R.gp)}</small></span><button class="musp" data-tm="${esc(t)}">Team page ›</button><button class="x" data-musx aria-label="Close">✕</button></div>
     <div class="mps mpsc">${seg}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
-let MUSY = 0;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
-function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; const y = MUSY; paint(); scrollTo(0, y); } }
+let MUSY = 0, MUSH = false;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
+function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; MUSH = false; const y = MUSY; paint(); scrollTo(0, y); } }
 function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
@@ -6934,7 +6949,7 @@ function ptable(w, team, compact){
   const pd = isCur ? (D.pending || {})[team] : null;
   const gOf = {}; if (isCur && LV.today) LV.today.games.forEach(g => g.teams.forEach(t => gOf[t] = g));
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
-  const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
+  const onCourt = s => { const g = gameOf(s); return g && g.state === 'in' && !(((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !(LV.today && LV.today.players && LV.today.players[nm(s.player)])); };   // K345: an Out player who is not in the box score is not on court
   const p2 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const wide = WIDE.matches && !compact;       // made / attempted columns exist only on wide screens (the phone layout counts columns); not in the side-by-side matchup pane
   const MA = (m, a) => wide || !a ? '' : `<span class="ma">${m}/${a}</span>`;   // K9: phones: made / attempted small under the percentage
@@ -6953,7 +6968,8 @@ function ptable(w, team, compact){
     let sub, row, gpH = ""; rpM = '';
     if (today) { const g = gameOf(s), lm = l && LV.today && LV.today.players ? LV.today.players[nm(s.player)] : null; if (lm && lm.min > 0) rpM = Math.round(lm.min);   // Serhat 14 Kas: tonight's minutes, under the slot (the numbers keep their room)
       const tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
-      const stx = !g ? '' : g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
+      const oo = ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !l;   // K345: out and no line tonight → no live green
+      const stx = !g ? '' : g.state === 'in' && !oo ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
       sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${stx}`;   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       // K277 (Serhat 10–12 Kas): before tip-off nobody has numbers — a Q / DTD player shows dashes like the rest, a player who is Out says "Out" across the row
@@ -6961,13 +6977,15 @@ function ptable(w, team, compact){
       if (g && g.state !== 'post' && !isO && !l) nTd++;
       const pj = PJD && !l && g && g.state === 'pre' && !isO && !bn ? pjDayLine(w, s) : null;
       if (pj && pj.g > 0) { PDT.g += pj.g; KEYS.forEach(c => PDT[c] += pj.l[c]); sub += `<span class="sgp"> · <i class="pjv pjg">${pj.g >= .995 ? '1' : pj.g.toFixed(1)}</i> GP</span>`; }
-      row = l ? cells(l) : g && isO && g.state !== 'post' ? OUTR : pj && pj.g > 0 ? cells(pjInt(pj.l)) : (!g || g.state === 'pre') ? dash : cells({...zero(), gp: 0}); }
+      // K347 (Serhat 15 Kas 23:08, Allen at 7 minutes): Projected on and his game going on → his line so far + what is left of the game (K309's formula)
+      let lr = null; if (PJD && l && g && g.state === 'in' && !bn) { const r = pjRest(w, s); if (r.liveTot) { PDT.live = 1; lr = {...l}; KEYS.forEach(c => { lr[c] = (l[c] || 0) + r.liveTot[c]; PDT[c] += r.liveTot[c]; }); } }
+      row = lr ? cells(pjInt(lr)) : l ? cells(l) : g && isO && g.state !== 'post' ? OUTR : pj && pj.g > 0 ? cells(pjInt(pj.l)) : (!g || g.state === 'pre') ? dash : cells({...zero(), gp: 0}); }
     // K324 (Serhat 15 Kas): a locked week's bench has no projection; a week not started yet projects the bench too (who to start)
     else if (PJM && (!bn || w.upcoming)) { const x = pjLine(w, s), PG = pjPG && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
       const pms = x.rest.drop.filter(d => d[1] !== 'b2b').length;   // K307: projected "0.9/1 left", absences "+1 missed"
-      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} left${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;
+      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0, ms = missOf(w, s), MS = ms ? ` <span class="gpms">+${ms} out</span>` : '';   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
@@ -6983,7 +7001,7 @@ function ptable(w, team, compact){
   const BNL = !today && (PJM || w.upcoming) ? roster(w, team).filter(s => !s.starter && s.player) : [];
   const bnr = BNL.length ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
   const totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${pjPG && !isCur ? 'Per game' : 'Projected'}</span></b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${PJT.sched} GP</small></td>${PJT.g ? cells(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
-    : PJD && PDT.g > 0 ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp} + <i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjInt(T))}</tr>`; })()
+    : PJD && (PDT.g > 0 || PDT.live) ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp} + <i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjInt(T))}</tr>`; })()
     : `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? `${tot.gp}/${tot.gp + nTd} GP` : gpTxt(w, team, tot.gp)}</small></td>${tot.gp ? cells(tot) : dash}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = '';   // Week / Today now lives in a clear segmented control above the table
@@ -7220,7 +7238,7 @@ function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.p
           // K309 (Serhat 15 Kas 02:20, Powell: Projected = Weekly total while his game was on): a game in progress adds what is left of it —
           // the minutes left = min(expected − played, expected × share of the game left), at the projected per-minute rate; he is on the floor, so p = 1
           if (lv && g && g.state === 'in') { const left = g.per > 4 ? (g.clk || 0) / 2880 : Math.max(0, ((4 - (g.per || 1)) * 720 + (g.clk || 0)) / 2880), rm = Math.max(0, Math.min(m - (lv.min || 0), m * left));
-            out.min += rm; out.live = rm; KEYS.forEach(c => out.tot[c] += base[c] * (bm ? rm / bm : 1)); return; }
+            out.min += rm; out.live = rm; out.liveTot = zero(); KEYS.forEach(c => { const v = base[c] * (bm ? rm / bm : 1); out.tot[c] += v; out.liveTot[c] = v; }); return; }
           if (lv || (g && g.state === 'post')) return; } }
     out.sched++; p = pjLiveP(s.player, d, p); if (p <= 0) return; out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
   out.drop = (x.drop || []).filter(d => !(w === CUR && LIVEOK) || d[0] >= today);
@@ -8598,10 +8616,11 @@ function teamPage(team, inline){
   // "@ CLE · 01:00" in the accent colour (time from the schedule, the viewer's clock); live stays green (K23), finished plain
   const tipAt = (tm, d) => { const g = ((D.nsched || {})[d] || []).find(x => x[0] === tm || x[1] === tm), x = g && g[2] ? new Date(g[2]) : null; return x && !isNaN(x) ? x.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : ''; };
   const tState = s => { const g = tGame(s); if (!TT) return ' · –'; if (!g) return ' · no game';
-    if (g.state === 'pre') { const op = g.teams.find(x => x !== s.nba) || '', t = tipAt(s.nba, TDD); return ` · <span class="tgx">${g.home === s.nba ? 'vs' : '@'} ${esc(op)}${t ? ' · ' + esc(t) : ''}</span>`; }
+    const oo = tOut(s) && !tLine(s.player);   // K345 (Serhat 15 Kas 22:51): he will not play — no orange, no live green
+    if (g.state === 'pre') { const op = g.teams.find(x => x !== s.nba) || '', t = tipAt(s.nba, TDD); return ` · <span class="${oo ? 'tgo' : 'tgx'}">${g.home === s.nba ? 'vs' : '@'} ${esc(op)}${t ? ' · ' + esc(t) : ''}</span>`; }
     const op = g.teams.find(x => x !== s.nba) || '', vs = `<span class="tpvs"> ${g.home === s.nba ? 'vs' : '@'} ${esc(op)}</span>`;
     const a = (g.score || {})[s.nba] || 0, b = (g.score || {})[op] || 0, sc = g.state === 'pre' ? '' : ` · ${a}–${b}`;   // not coloured (same as Players)
-    return vs + sc + (g.state === 'pre' && !g.detail ? '' : ' · ' + (g.state === 'in' ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final'))); };   // a future game without a time: just the opponent
+    return vs + sc + (g.state === 'pre' && !g.detail ? '' : ' · ' + (g.state === 'in' && !oo ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final'))); };   // a future game without a time: just the opponent
   const tOut = s => TDD === TD0 && ((D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O');   // out tonight: faint like no game
   const VALS = n => tpStat === 'avg' ? avg(n) : tVals(n);
   const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
@@ -8771,7 +8790,7 @@ function cardBack(){ const n = CMPFROM; CMPFROM = null; if (n && !CALL) openCard
 function closeAll(){ if (!layerOn()) return; CALL = true; CMPFROM = null; history.back(); }
 window.addEventListener('popstate', () => { if (!CALL) return; if (!layerOn()) { CALL = false; return; }
   const hs = history.state || {}; if (!(hs.sh || hs.tp || hs.cp || hs.pk || hs.mus || hs.tn) && !$('#sheet').classList.contains('on') && !($('#tpage') && $('#tpage').classList.contains('on'))) {   // no entry left for what is still open: close it in place
-    closePick(); closeCmp(); if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); } if (MUS) { MUS = null; paint(); } CALL = false; return; }
+    closePick(); closeCmp(); if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); } if (MUS) { MUS = null; paint(); } MUSH = false; CALL = false; return; }
   setTimeout(() => history.back(), 0); });
 let SKIPPOP = false;   // the card closed by its own × / outside tap: its history entry is popped, nothing else closes
 window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP) { SKIPPOP = false; return; }
@@ -8780,7 +8799,7 @@ window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP)
   if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); return; }   // K41: back closes the team news first
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
-  if (MUS) { MUS = null; const y = MUSY; paint(); scrollTo(0, y); return; }   // F93: back closes the team's players sheet; K332: the page stays where it was
+  if (MUS || MUSH) { MUS = null; MUSH = false; const y = MUSY; paint(); scrollTo(0, y); return; }   // K354: the sheet's own history entry — even if the week view dropped MUS (W+2), back stays on Matchups   // F93: back closes the team's players sheet; K332: the page stays where it was
   const t = (history.state || {}).tabh || FIRSTTAB; if (t && t !== tab) { tab = t; st.set('tab', tab); render(); scrollTo(0, 0); } });   // Android back: previous tab, then out of the app
 const FIRSTTAB = (() => { try { return st.get('tab'); } catch (e) { return null; } })();
 // player card / help sheet: one history entry while open, so Android back closes it instead of leaving the app (S10)
@@ -9150,7 +9169,7 @@ function wtable(w, team){
   const today = pScope === 'today';
   const gOf = {}; if (isCur && LV.today) LV.today.games.forEach(g => g.teams.forEach(t => gOf[t] = g));
   const gameOf = s => gOf[(D.nbaTeam || {})[s.player] || s.nba];
-  const onCourt = s => { const g = gameOf(s); return g && g.state === 'in'; };
+  const onCourt = s => { const g = gameOf(s); return g && g.state === 'in' && !(((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !(LV.today && LV.today.players && LV.today.players[nm(s.player)])); };   // K345: an Out player who is not in the box score is not on court
   const p3 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const px = (x, m, a) => x != null ? (x >= .995 ? '1.0' : x.toFixed(2).replace(/^0/, '')) : p3(m, a);
   const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${px(l.xfg, l.fgm, l.fga)}</td><td>${px(l.xft, l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
@@ -9605,6 +9624,7 @@ const lgSub = w => { const L = NW(), i = L.indexOf(w), CH = p => `<svg viewBox="
   return `<div class="lsub"><span class="mini psm">${[['week', wk], ['season', 'Season totals'], ['pts', '<span class="lgcl">Category</span><span class="lgcs">Cat.</span> wins']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${lgV === k}">${l}</button>`).join('')}</span></div>`; };
 // the left menu follows the header out of view (the header scrolls away on wide screens)
 function railTop(){ const h = document.querySelector('header'); if (!h) return; requestAnimationFrame(() => { const nv = $('#nav'), o = $('#out'), f0 = [nv && nv.offsetHeight > 4 ? nv : null, o && [...o.children].find(c => c.offsetHeight > 4)].find(Boolean), f = f0 && f0.classList.contains('tpg') ? [...f0.children].find(c => c.offsetHeight > 20) || f0 : f0;   // iPad 2 Nov: the rail's top lines up with the page's first card; K47 (3 Nov): on My team that is the team band, not the page grid
+    document.documentElement.style.setProperty('--hdrh', h.offsetHeight + 'px');   // K356
     const hb = h.getBoundingClientRect().bottom + scrollY + 12, t = Math.min(hb + 60, Math.max(hb, f ? f.getBoundingClientRect().top + scrollY : hb));   /* K159: never far below the header */ document.documentElement.style.setProperty('--railtop', Math.round(t) + 'px'); }); }
 addEventListener('resize', railTop);
 // K66 (Serhat 3 Nov, PC: window ↔ full screen settled late): a resize that stays on the same side of 1080 px never re-rendered, so name fitting,
@@ -9876,12 +9896,13 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); });
   document.querySelectorAll('#out [data-tm]').forEach(el => el.onclick = e => { e.stopPropagation(); openTeam(el.dataset.tm, el); });
   document.querySelectorAll('#out [data-mus]').forEach(el => el.onclick = e => { e.stopPropagation(); MUSY = scrollY; MUS = el.dataset.mus; MUSIN = true;   // F93
-    if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); paint(); scrollTo(0, MUSY); });   // K332: the page behind stays put
+    if (!(history.state || {}).mus) history.pushState({...(history.state || {}), mus: 1}, ''); MUSH = true; paint(); scrollTo(0, MUSY); });   // K332: the page behind stays put
   document.querySelectorAll('#out [data-musx]').forEach(el => el.onclick = e => { e.stopPropagation(); if ((history.state || {}).mus) closeAll(); else musClose(); });
   { const m = $('#out #mus'); if (m) { m.onclick = e => { if (e.target === m) musClose(); };
     const bx = m.querySelector('.box');   // K329 (Serhat 15 Kas 16:25: "oyuncu profili çok smooth, matchup'taki takım popup'ı çok kötü"): the card's own pull-down (dragClose)
-    dragClose(bx, {on: () => !!m.isConnected, el: () => bx, bg: m, close: () => { m.style.visibility = 'hidden'; musClose(); }});   // K332: history.back() closes it a moment later — hide it now, or the slid-away sheet springs back for a frame
-    const tp = m.querySelector('.musp'); if (tp) tp.onclick = e => { e.stopPropagation(); const t = tp.dataset.tm; MUS = null; paint(); history.replaceState({...(history.state || {}), mus: 0, tp: 1}, ''); openTeam(t); }; } }
+    // K352 (Serhat 16 Kas 09:23): on phones the list scrolls inside (.md) — the pull closes only from the list's top, otherwise the list scrolls back up
+    dragClose(bx, {on: () => !!m.isConnected, el: () => bx, bg: m, st: () => Math.max(bx.scrollTop, (bx.querySelector('.md') || {}).scrollTop || 0), close: () => { m.style.visibility = 'hidden'; musClose(); }});   // K332: history.back() closes it a moment later — hide it now, or the slid-away sheet springs back for a frame
+    const tp = m.querySelector('.musp'); if (tp) tp.onclick = e => { e.stopPropagation(); const t = tp.dataset.tm; MUS = null; MUSH = false; paint(); history.replaceState({...(history.state || {}), mus: 0, tp: 1}, ''); openTeam(t); }; } }
   document.querySelectorAll('#out .mwct tr[data-wsd], #out .mwsw [data-wsd], #out .mwh b[data-wsd]').forEach(el => el.onclick = () => { if (innerWidth >= 1080 && innerWidth < 1440 && !muC() && wSide !== el.dataset.wsd) { wSide = el.dataset.wsd; paint(); } });   // F69: a team's row of the category table shows its players   // 1080–1439: the team names over the tables switch which table shows
   document.querySelectorAll('#out [data-mvb]').forEach(b => b.onclick = e => { e.stopPropagation(); b.closest('.mvi').classList.toggle('on'); });
   document.querySelectorAll('#out [data-mvx]').forEach(el => el.onclick = () => el.classList.toggle('on'));
