@@ -43,6 +43,7 @@ Durum: **hazır** = çizici var · **kısmi** = veri var, çizici / hesap eksik 
 | T25 | Tahmin ligi | WhatsApp anketi; ertesi hafta doğru bilenler | — | Serhat isterse | fikir | fikir havuzu | — |
 | T26 | Playoff yarışı | Kalan fikstür simülasyonu, ilk 6 / 8 ihtimali | sezon ortasından sonra | Ocak'tan itibaren ayda bir | fikir | 24 Eki teklifi | — |
 | T27 | Seriler | 3+ hafta üst üste kazanan / kaybeden, haram / mağdur serisi | seri 3+ ise | varsa (kapağa satır) | hazır (`facts.py seriler`) | baştan | — |
+| T28 | Tek kategori farkı karnesi | Sezonda tek kategori farkla (5–4) biten eşleşmelerde takım G–M; rekoru kıl paylarına dayanan / hep kıl payı kaybeden. H4 sonu: 28 eşleşmenin 11'i tek kategoriyle bitti; GTD 3–0 (3 galibiyetinin üçü de 5–4), Nevermind 0–2 | bir takım 3+ yakın maçta hep kazandıysa / kaybettiyse | ayda bir | fikir (hafta toplamlarından kolay; çizici yok) | Claude (16 Kas) | — |
 
 ## Yayın kaydı
 Üretilen resimler (gruba atılanı Serhat söylerse "atıldı" diye işaretle; bilinmiyorsa "üretildi").
