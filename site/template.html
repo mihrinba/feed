@@ -6286,6 +6286,12 @@ html body .v2n p{color:var(--ink)} html body .v2n p.v1one{color:var(--ink)}
 #out .mwh .tA b[data-wsd],#out .mwh .tB b[data-wsd]{cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 25%,transparent);text-underline-offset:4px}
 #out .mwh .tA b[data-wsd]:hover,#out .mwh .tB b[data-wsd]:hover{text-decoration-color:var(--acc)}
 html body #out .mwh .tA>b,html body #out .mwh .tB>b{font-weight:700 !important;font-size:20px !important}
+
+/* Serhat 16 Kas 21:21 (Matchups → a player → "Underwood"): the team page opened from a card sat under the team's players sheet (z 80 < 95) —
+   it opens above every window under the card */
+html body #tpage.on{z-index:97 !important}
+/* Serhat 16 Kas 21:21: no "‹ Back" on the player card ("çok saçma"); ✕ and the phone's back are enough (K291 narrowed) */
+html body #sheet .pbk,body.k291b #sheet.pcs .pbk{display:none !important}
 </style>
 </head>
 <body>
