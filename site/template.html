@@ -6177,8 +6177,8 @@ html body #mus .rpm,html body #mus .musn,html body #mus .musn *{color:var(--mute
 
 /* K366 (Serhat 16 Kas): wide Matchups — the total right under the ten starters (the bench below it), totals fit, the bench is always listed */
 .wt tfoot{display:table-row-group}
-html body #out .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;letter-spacing:-.03em !important;padding-left:0 !important;padding-right:0 !important;white-space:nowrap}
-@media (max-width:1499px){ html body #out .wt tfoot td:not(.ps):not(.pn){font-size:10px !important;letter-spacing:-.04em !important} }
+html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;padding-left:0 !important;white-space:nowrap}
+@media (max-width:1499px){  }
 .pjsw.ph{visibility:hidden}   /* K360: no Projected switch outside the live week (the pane keeps its height) */
 /* K362: the standings' (i) legend */
 .stc3 .sthw{display:inline-flex;align-items:center;gap:8px;position:relative;z-index:1}
@@ -6284,7 +6284,7 @@ html body .v2n p{color:var(--ink)} html body .v2n p.v1one{color:var(--ink)}
 .tcperb button.pjv[aria-pressed="false"]{color:#6b5bd6}
 /* K361 (Serhat 16 Kas, wide Matchups): the team names in the selected match are plain links to the team page, not a heavy block */
 #out .mwh .tA b[data-wsd],#out .mwh .tB b[data-wsd]{cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 25%,transparent);text-underline-offset:4px}
-#out .mwh .tA b[data-wsd]:hover,#out .mwh .tB b[data-wsd]:hover{text-decoration-color:var(--acc)}
+@media (hover:hover){ #out .mwh .tA b[data-wsd]:hover,#out .mwh .tB b[data-wsd]:hover{text-decoration-color:var(--acc)} }
 html body #out .mwh .tA>b,html body #out .mwh .tB>b{font-weight:700 !important;font-size:20px !important}
 
 /* Serhat 16 Kas 21:21 (Matchups → a player → "Underwood"): the team page opened from a card sat under the team's players sheet (z 80 < 95) —
@@ -6292,6 +6292,10 @@ html body #out .mwh .tA>b,html body #out .mwh .tB>b{font-weight:700 !important;f
 html body #tpage.on{z-index:97 !important}
 /* Serhat 16 Kas 21:21: no "‹ Back" on the player card ("çok saçma"); ✕ and the phone's back are enough (K291 narrowed) */
 html body #sheet .pbk,body.k291b #sheet.pcs .pbk{display:none !important}
+/* K382 (Serhat 16 Kas 21:44, "projected yazısının hizası çok kötü"): wide Matchups total row — the numbers sit right under the
+   player rows' numbers (same right padding, not pushed to the cell edge) and are not much smaller than them */
+html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;padding-left:0 !important}
+@media (min-width:1440px) and (max-width:1499px){ html body #out .mwt:not(.mwed) .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;font-weight:600 !important;letter-spacing:-.04em !important} }   /* two tables side by side: 3-digit totals must not touch (S150) */
 </style>
 </head>
 <body>
