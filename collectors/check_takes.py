@@ -198,7 +198,7 @@ AXIS = {
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
-    "proj_w": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
+    "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
     "sentences": "style", "top_n": "style", "opener": "style", "not_tier": "style", "range": "style", "long": "style", "vague": "style",
@@ -1215,10 +1215,22 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
         add("HATA", "short_upside", f"{tg} tek kademe; upside yazılmaz (v4)")
     pj = v.get("proj")      # F32 (4 Kas): projection weights Claude writes with the view
     if pj is not None:
-        w_ = pj.get("w") if isinstance(pj, dict) else None
-        if not isinstance(w_, dict) or not w_ or any(k not in ("season", "l14", "l7", "prev") or not isinstance(x, (int, float)) or x < 0 for k, x in w_.items()) \
-                or sum(w_.values()) <= 0:
-            add("HATA", "proj_w", f"proj.w sayısal ağırlıklar olmalı (season / l14 / l7 / prev, ≥ 0, toplam > 0): {w_}")
+        # KR-33 (16 Kas, projeksiyon v4): `w` is gone (one rule for everyone); a moved balance is `trust` = {cats, since, now, why}, with a reason
+        tr = pj.get("trust") if isinstance(pj, dict) else None
+        if isinstance(pj, dict) and pj.get("w") and (v.get("at") or "") >= "2026-11-17":
+            add("UYARI", "proj_w", "proj.w artık kullanılmıyor (KR-33): denge sabit kural; sapma yalnız proj.trust ile")
+        if tr is not None:
+            ok_c = {"reb", "ast", "stl", "blk", "tov", "vol", "fga2", "tpa", "fta", "p2", "p3", "ft"}
+            if not isinstance(tr, dict) or not str(tr.get("why") or "").strip():
+                add("HATA", "proj_trust", "proj.trust yazılı bir sebep (why) olmadan olmaz (KR-33): takas / takım arkadaşı sakatlığı (adıyla) / rookie / yapısal")
+            elif not tr.get("cats") or any(c not in ok_c for c in tr.get("cats") or []):
+                add("HATA", "proj_trust", f"proj.trust.cats etkilenen kategoriler olmalı ({' / '.join(sorted(ok_c))}): {tr.get('cats')}")
+            elif tr.get("now") is not None and not (isinstance(tr["now"], (int, float)) and 0 <= tr["now"] <= 2):
+                add("HATA", "proj_trust", f"proj.trust.now 0–2 arası çarpan (< 1 = bu döneme daha çok güven): {tr.get('now')}")
+            elif tr.get("since") and not re.match(r"^20\d\d-\d\d-\d\d$", str(tr["since"])):
+                add("HATA", "proj_trust", f"proj.trust.since tarih (YYYY-MM-DD): {tr.get('since')}")
+            elif any(c in ("p2", "p3", "ft") for c in tr.get("cats") or []) and not re.search(r"\b(shot|shooting|three|3|form|mechanic|injur|hand|wrist|finger|thumb)", str(tr.get("why")), re.I):
+                add("UYARI", "proj_trust", "yüzde (2P / 3P / FT) rol değişimiyle oynanmaz (KR-33); şut profili ya da el sakatlığı gibi bir sebep yaz")
         if isinstance(pj, dict) and pj.get("b2b") not in (None, "plays", "rests"):
             add("HATA", "proj_b2b", f"proj.b2b \"plays\" ya da \"rests\" olmalı: {pj.get('b2b')}")
         if isinstance(pj, dict) and pj.get("min") is not None and not (isinstance(pj["min"], (int, float)) and 0 < pj["min"] <= 48):

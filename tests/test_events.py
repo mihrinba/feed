@@ -160,7 +160,10 @@ def test_check_view_proj():
     v = {"tag": None, "tier": "Top 100", "at": "2026-11-04T10:00:00Z"}
     codes = lambda pj: {c for _, c, _ in ct.check_view("A B", {**v, "proj": pj}, {}, "")}
     assert not codes({"w": {"season": .5, "l14": .3, "l7": .2}, "min": 30, "b2b": "plays", "why": "steady role"}) & {"proj_w", "proj_b2b", "proj_min", "proj_why"}
-    assert "proj_w" in codes({"w": {"season": "x"}, "why": "a"})
+    # KR-33 (16 Kas): `w` is gone; a moved balance needs `trust` with a reason and the categories it touches
+    assert "proj_trust" in codes({"min": 30, "why": "a", "trust": {"cats": ["ast"], "now": .5}})
+    assert "proj_trust" in codes({"min": 30, "why": "a", "trust": {"cats": ["dunks"], "now": .5, "why": "teammate out"}})
+    assert "proj_trust" not in codes({"min": 30, "why": "a", "trust": {"cats": ["ast", "tov"], "since": "2026-11-03", "now": .5, "why": "Banchero and Suggs out: he runs the offense"}})
     assert "proj_b2b" in codes({"w": {"l7": 1}, "b2b": "maybe", "why": "a"})
     assert "proj_why" in codes({"w": {"l7": 1}, "why": ""})
     assert "proj_min" in codes({"w": {"l7": 1}, "min": 60, "why": "a"})

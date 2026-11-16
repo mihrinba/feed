@@ -619,21 +619,24 @@ ayarı sen yazarsın, sonucunu bir sonraki yazışında `ctx.projection`'da gör
 
 **`proj.why` (K334, Serhat 15 Kas 19:47 / 20:02, S144):** oyuncu kartında projeksiyonun altında tek başına duran cümle. Tek cümle, sade İngilizce, neye dayandığını söyler: rol ve dakika, hangi döneme benzediği, varsa beklenen en büyük fark ("Starting again at about 34 minutes; expect his steals to cool from 2 a game toward his usual 1.3."). Jargon yok: 2P%, share, prior, pull, weight, z yazılmaz.
 ```json
-"proj": {"w": {"season": 0.5, "l14": 0.3, "l7": 0.2, "prev": 0.25}, "min": 32, "b2b": "plays",
+"proj": {"min": 32, "b2b": "plays",
          "ramp": [18, 22, 26], "mate": {"p": "Jalen Duren", "min_out": 31, "min_back": 19},
+         "trust": {"cats": ["ast", "tov", "vol"], "since": "2026-11-03", "now": 0.4, "why": "Suggs and Anthony out: he runs the offense"},
          "dtd": {"call": "questionable", "games": 1, "why": "heel, X-rays negative, further imaging due"},
          "gp_rate": 0.8, "prior_off": ["ft"], "gap": "…", "why": "…", "at": "ISO"}
 ```
-Zorunlu olanlar `w`, `why`, `at`; diğerleri yalnız gerektiğinde.
+Zorunlu olanlar `why`, `at` (ve dakika); diğerleri yalnız gerektiğinde.
 - **Ne zaman yazılır:** görüş kaydını yazdığın her seferde (review, görüşü değiştiren maç notu, status / news) — en azından lig
   kadrolarındaki oyuncular ve pilot set için. Görüşle ve Outlook'la tutarlı olmalı.
-- **`w` (sayılar ≥ 0; motor normalize eder):** sezon / son 14 gün / son 7 gün pencerelerinin ağırlığı + `prev`.
-  - rol değişti (sakat takım arkadaşı, ilk 5'e girdi / çıktı, takas): l7 / l14 ağır, **`prev`: 0** (ör. l7 .5, l14 .3, season .2);
-  - sıcak / soğuk seri, rol aynı: season ağır, `prev` .25–.5;
-  - sakatlıktan dönüş: dönüş öncesi sezonu kullan, dakikayı `ramp` ile ver.
-  **`prev` artık pencere değil, "geçmişe çekme" düğmesidir (v2):** sayma oranları (ribaund, asist, top çalma, blok, top kaybı) ve şut hacmi
-  (kullanım) geçmiş iki sezonun dakika başı oranına çekilir; `prev` .25 = olağan güç, .5 = iki kat, **0 = çekme yok** (rol gerçekten
-  değiştiyse). Takım içi dinamik değişmediyse ve oyuncu takım değiştirmediyse kullanım oynamaz: `prev`'i 0 yazma.
+- **Oranlar tek kuraldır (KR-33, Serhat 16 Kas; motor v4):** oran = (bu dönemin sayısı + geçmiş oran × k) ÷ (bu dönemin dakikası + k);
+  k kategori sabiti (`config/projeksiyon.json` → k_min / k_att; BLK / STL 700, REB / AST / TOV 400 dk). Bu dönem = sezon. **`w` yazılmaz**
+  (son 7 / 14 gün payları, `prev` düğmesi kalktı: 16 Kas'ta 380 görüşte 183 farklı ağırlık, Hayes'te blok oranı hem sezonun hem kariyerin altına düştü).
+  **Rol değişimi ≠ dakika değişimi:** yedekten ilk beşe aynı işle geçen (Hayes, Nurkic yokken) yalnız `min` / `mate` / `fill` ile söylenir, oran oynamaz.
+- **`trust` — dengeyle yalnız yazılı sebeple oynanır:** `why` (zorunlu: takas / yeni takım; rolü yapısal değiştiren takım arkadaşı sakatlığı,
+  adıyla; rookie / gelişim; pozisyon / görev değişikliği; şut profili), `cats` (yalnız etkilenen kategoriler: oyun kuruculuğa geçiş → `ast`, `tov`, `vol`;
+  pivota geçiş → `reb`, `blk`; yeni şut türü → `tpa`, `p3`; **yüzdeler rol değişimiyle oynanmaz**), `since` (olay tarihi: o tarihten sonraki maçlar
+  "bu dönem", öncesi geçmişe katılır), `now` (k çarpanı; < 1 = bu döneme daha çok güven, ör. .4; > 1 = daha çok geçmiş). Olay geçince (oyuncu döndü)
+  `trust` silinir. Genç oyuncu (1–2 geçmiş sezon) motor kendisi daha az çeker. check_takes `proj_trust`.
 - **Yüzdeler (v2) kendiliğinden kariyere çekilir** (2'lik, 3'lük, serbest atış ayrı; FG% şut dağılımından çıkar, sayı da bunlardan):
   5 yıldır %90 atan biri 40 atışta %78 ise projeksiyon ~%88'dir. **Çekmeyi sen kapatırsın, nedeniyle:** `prior_off`:
   `["ft"]` (el / bilek sakatlığı serbest atışı gerçekten bozuyor), `["p3"]` / `["p2"]` (şut profili kalıcı değişti), `["vol"]` (hacim yeni rolden),
