@@ -6,7 +6,8 @@
   "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası.",
   "v3 (15 Kas 2026, K333 denemesi, ETKİN DEĞİL): k_min maç-içi / oyuncular-arası varyanstan (k maç × 30 dk: reb 40, ast 45, stl 370, blk 100, tov 155). Backtest (H2–H3) v2'ye kaybetti: REB 1.45 vs 1.35, AST 1.21 vs 1.13, BLK 0.41 vs 0.39, kategori kazananı 85 vs 89/126. Erken sezonda güçlü çekme daha iyi; v2 kalır.",
   "v4 (16 Kas 2026, KR-33 / K377): tek kural — oran = (bu dönemin sayısı + geçmiş oran × k_min) ÷ (bu dönemin dakikası + k_min); bu dönem = sezon ya da yazılı olaydan (proj.trust.since) sonraki maçlar; Claude'un pencere ağırlıkları (w) ve prev ÷ 0.25 çarpanı yok; sapma yalnız proj.trust {cats, since, now, why} ile; genç oyuncu (1 / 2 geçmiş sezon) k × 0.6 / 0.8 (kaba kural, backtest'le bakılacak).",
-  "v4 etkin (16 Kas 2026): backtest W2–W4 (oynanan maç başı hata) v2 ile eşit ya da az iyi: PTS 3.70 vs 3.71, REB 1.30 vs 1.31, AST 1.06 vs 1.07, TPM / STL / BLK / TOV aynı, kategori kazananı 135/189 = 135/189. Backtest Claude'un oyuncu başına ağırlıklarını içermez (saklı değil): kaldırılan şey o. Genç kuralı (k × 0.6 / 0.8) etkisiz çıktı (0.4 / 0.6 ve yok ile aynı), kaba kural olarak kalır."
+  "v4 etkin (16 Kas 2026): backtest W2–W4 (oynanan maç başı hata) v2 ile eşit ya da az iyi: PTS 3.70 vs 3.71, REB 1.30 vs 1.31, AST 1.06 vs 1.07, TPM / STL / BLK / TOV aynı, kategori kazananı 135/189 = 135/189. Backtest Claude'un oyuncu başına ağırlıklarını içermez (saklı değil): kaldırılan şey o. Genç kuralı (k × 0.6 / 0.8) etkisiz çıktı (0.4 / 0.6 ve yok ile aynı), kaba kural olarak kalır.",
+  "v4 eki (16 Kas, BBM karşılaştırması: Boozer TOV 3.44 / 36, hiç çekilmiyordu): geçmiş sezonu olmayan oyuncu (rookie) pozisyonunun (players.json pos: G / F / C) lig dakika başı oranına k × 0.5 ile çekilir."
  ],
  "versions": {
   "v1": {
@@ -145,6 +146,7 @@
    },
    "simple": true,
    "young": {
+    "0": 0.5,
     "1": 0.6,
     "2": 0.8
    }

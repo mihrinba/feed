@@ -139,6 +139,8 @@ def priors(P):
 
 
 LGPCT = {}
+LGPOS = {}      # KR-33 / BBM check (16 Kas, Boozer TOV): a player with no past seasons is pulled toward his position's league rate per minute
+POSOF = {}
 
 
 def simple_rates(rows, pri, P, pj):
@@ -160,6 +162,12 @@ def simple_rates(rows, pri, P, pj):
     nowm = float(tr.get("now") or 1.0) if tr.get("why") else 1.0
     off = set(pj.get("prior_off") or [])          # kept: a pull switched off with its reason (hand injury → FT, a new shot profile → p3 / vol)
     rate, adj = {}, {}
+    PTp = PT                             # the percentages keep their own prior (career / league average, K318)
+    if PT["min"] < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
+        L = LGPOS.get(POSOF.get(rows[-1]["name"], "")) if rows else None
+        if L and L["min"]:
+            PT = collections.Counter({x: L[x] / L["min"] * 1000 for x in CNT + VOL}); PT["min"] = 1000
+            young = (P.get("young") or {}).get("0", 1.0)
     for x in CNT + VOL:
         k = 0 if ("all" in off or (x in VOL and "vol" in off)) else P["k_min"][x] * young * (nowm if (not cats or x in cats or (x in VOL and "vol" in cats)) else 1.0)
         if PT["min"] >= 200 and k > 0:   # a past too short to say anything is not a prior
@@ -172,8 +180,8 @@ def simple_rates(rows, pri, P, pj):
         k = P["k_att"][p] * (nowm if p in cats else 1.0)
         if p in off or "all" in off:
             pct[p] = now or 0
-        elif PT[at] >= 30:
-            pct[p] = (S[mk] + k * PT[mk] / PT[at]) / (S[at] + k)
+        elif PTp[at] >= 30 and PTp[mk]:
+            pct[p] = (S[mk] + k * PTp[mk] / PTp[at]) / (S[at] + k)
         elif LGPCT.get(p):
             pct[p] = (S[mk] + k * LGPCT[p]) / (S[at] + k)
         else:
@@ -355,6 +363,13 @@ def project(today=None, version=None, asof=False):
         box = [r for r in box if r["date"] < today.isoformat()]
     _L = agg([r for r in box if r.get("played") and (r.get("min") or 0) > 0])
     LGPCT.update({"p2": _L["fgm2"] / _L["fga2"] if _L["fga2"] else None, "p3": _L["tpm"] / _L["tpa"] if _L["tpa"] else None, "ft": _L["ftm"] / _L["fta"] if _L["fta"] else None})
+    if not POSOF:
+        POSOF.update({x["name"]: str(x.get("pos") or "")[:1] for x in (load(os.path.join(NBA, "players.json"), {}) or {}).get("players") or [] if x.get("pos")})
+    _bp = collections.defaultdict(list)
+    for r in box:
+        if r.get("played") and (r.get("min") or 0) > 0 and POSOF.get(r["name"]):
+            _bp[POSOF[r["name"]]].append(r)
+    LGPOS.clear(); LGPOS.update({k: agg(v) for k, v in _bp.items()})
     by, allrows = collections.defaultdict(list), collections.defaultdict(list)
     for r in sorted(box, key=lambda r: r["date"]):
         allrows[r["name"]].append(r)
