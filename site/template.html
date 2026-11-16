@@ -6176,7 +6176,8 @@ html body #mus .rpm,html body #mus .musn,html body #mus .musn *{color:var(--mute
 
 /* K366 (Serhat 16 Kas): wide Matchups — the total right under the ten starters (the bench below it), totals fit, the bench is always listed */
 .wt tfoot{display:table-row-group}
-.wt tfoot td:not(.ps):not(.pn){font-size:12px !important;letter-spacing:-.02em;padding-left:1px !important;padding-right:1px !important;white-space:nowrap}
+html body #out .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;letter-spacing:-.03em !important;padding-left:0 !important;padding-right:0 !important;white-space:nowrap}
+@media (max-width:1499px){ html body #out .wt tfoot td:not(.ps):not(.pn){font-size:10px !important;letter-spacing:-.04em !important} }
 .pjsw.ph{visibility:hidden}   /* K360: no Projected switch outside the live week (the pane keeps its height) */
 /* K362: the standings' (i) legend */
 .stc3 .sthw{display:inline-flex;align-items:center;gap:8px;position:relative;z-index:1}
@@ -9212,7 +9213,7 @@ function wtable(w, team){
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
     return `<tr class="${l || soon ? '' : 'dnp'}${gst}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}" data-pc="${esc(s.player)}"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
-  const BNL = !today ? roster(w, team).filter(s => !s.starter && s.player) : [];   // K366: the bench is there with Projected on or off (no jump)
+  const BNL = !today && (PJM || w.upcoming || isCur) ? roster(w, team).filter(s => !s.starter && s.player) : [];   // K366: in the live week the bench is there with Projected on or off (no jump)
   const trs = ros.map(s => rowOf(s)).join(''), bnr = BNL.length ? `<tr class="bnh"><td colspan="12">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
   const totr = PJM ? `<tr class="tt pjr"><td class="ps"></td><td class="pn"><b>${pjPG && !isCur ? 'Per game' : 'Projected'}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${PJT.sched} GP</small></td>${cells({...(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)), min: 0}).replace('<td class="mn">0</td>', '<td class="mn"></td>')}</tr>`
     : `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : ''}</td>${cells(tot)}</tr>`;
