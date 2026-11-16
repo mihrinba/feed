@@ -16,9 +16,13 @@ Akış: `docs/gorevler/akis.md`. Bu görev **karar vermez**: kararı `tools/akis
      çalışmada karar onu yeniden çıkarır: aynı adımı **en çok bir kez** yeniden başlat; ikinci kez de iz yoksa başlatma, mesajda "N kez başlatıldı, bitmedi" de.
 5. Değişiklik varsa tek commit: "şef: <kısa özet>" (+ oturumun verdiği Co-Authored-By / Claude-Session satırları), `git pull -q --rebase && git push -q`.
    Değişebilecek dosyalar: `reports/akis_log.jsonl`, `data/durum.json`, `data/run_request.txt` (yalnız gerçek modda).
-6. Mesaj (SendUserMessage) **tek satır**, yalnız bir şey başlattıysan ya da bir sorun varsa (Serhat 16 Kas: "gereksiz cümlelerle dolu"):
-   "Yorumları başlattım (40 olay)." · "Sabah raporunu başlattım." · "Yorum görevi 2 kez başlatıldı, bitmedi." Plan / Yaptım / Sıradaki bloğu,
-   tekrar eden paragraf, "log commit edildi" gibi iç ayrıntı yazılmaz. Kuru modda: "Yorumları başlatacaktım (40 olay), deneme modu." Yapacak bir şey yoksa mesaj yok.
-   Yorum görevinin kendi saati yok (16 Kas): yorumları yalnız şef başlatır.
+6. Mesaj (SendUserMessage), yalnız bir şey başlattıysan ya da bir `haber` varsa; her karar bir satır, kararın `neden`'i olduğu gibi (Serhat 16 Kas 12:54:
+   "bu 5 olayı bilmek istiyorum… Yahoo'dan çektiğimiz bilgi varsa şefte görmek istiyorum"):
+   - "Yorumları başlattım: 5 olay — Poole, Herbert Jones (kademe hesapla tutmuyor); Barlow, Nurkic, Harris (yeni kurala göre yeniden)."
+   - "Yahoo: 6 hareket — Underwood +Goodwin −Aldama; Nevermind +Wolf −Williams; …"
+   - "Röntgen: Hafta 4 hazırlanabilir; Yahoo kontrolü bu gece."
+   Plan / Yaptım / Sıradaki bloğu, tekrar eden paragraf, iç ayrıntı ("log commit edildi") yok. Kuru modda: "… başlatacaktım (deneme modu)". Yapacak / söylenecek
+   bir şey yoksa mesaj yok. Mesajdan sonra `python3 tools/akis.py goruldu` (Yahoo hareketleri bir daha bildirilmez; `data/durum.json`, 5. adımdaki commit'e girer
+   — bu yüzden 5. adımı mesajdan sonra yap). Yorum görevinin kendi saati yok (16 Kas): yorumları yalnız şef başlatır.
 
 Sabit kurallar: gizli bilgileri yazma; kod, workflow, site, `config/` dosyalarına dokunma (modu yalnız Serhat değiştirir); Yahoo dosyalarına dokunma; force push yok.
