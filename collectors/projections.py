@@ -119,7 +119,7 @@ def priors(P):
     key = tuple(P.get("prior_seasons") or [1.0])
     if key in _PRIOR:
         return _PRIOR[key]
-    out = collections.defaultdict(lambda: {"t": collections.Counter(), "gp": 0.0, "miss": 0.0, "ns": 0})
+    out = collections.defaultdict(lambda: {"t": collections.Counter(), "gp": 0.0, "miss": 0.0, "ns": 0, "ss": []})
     s = PREV
     for wt in key:
         rows = read_box(os.path.join(NBA, s, "box.jsonl"))
@@ -131,6 +131,8 @@ def priors(P):
             for k, v in a.items():
                 out[n]["t"][k] += wt * v
             out[n]["ns"] += 1 if a.get("gp", 0) >= 10 else 0     # KR-33: seasons he played (the young rule)
+            if a.get("min"):
+                out[n]["ss"].append((wt, a))                     # K378: each season apart (its minutes per game decide how much it says)
             gp, miss = short_absences(rs, P.get("short_absence", 3), td)
             out[n]["gp"] += wt * gp; out[n]["miss"] += wt * miss
         s = prev_season(s)
@@ -154,6 +156,20 @@ def simple_rates(rows, pri, P, pj):
     old = [r for r in rows if since and r["date"] < since and r not in new]
     A, S = agg(new), agg(rows)
     PT = collections.Counter(pri["t"]) if pri else collections.Counter()
+    PTp = collections.Counter(PT)        # the percentages keep their own prior (career / league average, K318): shooting does not depend on the role's minutes
+    rel = 1.0
+    if pri and pri.get("ss") and A["gp"]:
+        # K378 (Serhat 16 Kas 21:00, Paul Reed: 10–14 garbage-time minutes a night gave 3 steals per 36): a past season counts as much as its
+        # minutes per game resemble this season's (min(1, then ÷ now)); the pull's strength k shrinks with that resemblance and never exceeds
+        # the minutes actually in the past (250 past minutes are not worth 700)
+        mpg = A["min"] / A["gp"]
+        PT = collections.Counter(); wsum = fsum = 0.0
+        for wt, a in pri["ss"]:
+            f = min(1.0, (a["min"] / max(a["gp"], 1)) / mpg) if mpg else 1.0
+            for x in CNT + VOL + ["min"]:
+                PT[x] += wt * f * a.get(x, 0)
+            wsum += wt * a["min"]; fsum += wt * f * a["min"]
+        rel = fsum / wsum if wsum else 1.0
     if old:
         PT.update(agg(old))
     ns = (pri or {}).get("ns", 0)
@@ -162,15 +178,15 @@ def simple_rates(rows, pri, P, pj):
     nowm = float(tr.get("now") or 1.0) if tr.get("why") else 1.0
     off = set(pj.get("prior_off") or [])          # kept: a pull switched off with its reason (hand injury → FT, a new shot profile → p3 / vol)
     rate, adj = {}, {}
-    PTp = PT                             # the percentages keep their own prior (career / league average, K318)
-    if PT["min"] < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
+    if (pri or {}).get("t", {}).get("min", 0) < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
         L = LGPOS.get(POSOF.get(rows[-1]["name"], "")) if rows else None
         if L and L["min"]:
             PT = collections.Counter({x: L[x] / L["min"] * 1000 for x in CNT + VOL}); PT["min"] = 1000
             young = (P.get("young") or {}).get("0", 1.0)
     for x in CNT + VOL:
-        k = 0 if ("all" in off or (x in VOL and "vol" in off)) else P["k_min"][x] * young * (nowm if (not cats or x in cats or (x in VOL and "vol" in cats)) else 1.0)
-        if PT["min"] >= 200 and k > 0:   # a past too short to say anything is not a prior
+        k = 0 if ("all" in off or (x in VOL and "vol" in off)) else P["k_min"][x] * young * rel * (nowm if (not cats or x in cats or (x in VOL and "vol" in cats)) else 1.0)
+        k = min(k, PT["min"])
+        if PT["min"] > 0 and k > 0:   # a past too short to say anything is not a prior
             rate[x] = (A[x] + (PT[x] / PT["min"]) * k) / (A["min"] + k)
         else:
             rate[x] = A[x] / A["min"] if A["min"] else 0

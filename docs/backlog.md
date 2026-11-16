@@ -75,7 +75,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
-| K378 | P1 | **Projeksiyon v4: az dakikalı geçmiş sezonların dakika başı oranı şişik (Paul Reed STL / BLK)** (16 Kas 20:47, v4 sonrası kısa vade karşılaştırması). Reed 2024-25'te 9.8 dk'da 36'da 3.2 STL / 2.05 BLK, 2025-26'da 13.8 dk'da 2.3 / 2.4; bu sezon 26.8 dk'da 1.35 / 1.12. v4 geçmişe 700 dk ağırlıkla çektiği için gelecek hafta 16 dk'da 1.26 STL / 1.16 BLK (36'da ~2.8; BBM 19 dk'da 0.98 STL). Garbage-time dakikalarının oranı rol dakikasına taşınmaz. Öneri: geçmiş sezonun ağırlığı o sezonun maç başı dakikası bu sezonkinden çok farklıysa azalır (ör. k × min(1, geçmiş dk / bu sezon dk)) — backtest'le. | açık | KR-33 | main |
 
 ## 3. Hatırlatmalar
 
@@ -95,6 +94,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K378 | P1 | **Projeksiyon v4: az dakikalı geçmiş sezonların dakika başı oranı şişik (Paul Reed STL / BLK)** (16 Kas 20:47, v4 sonrası kısa vade karşılaştırması). Reed 2024-25'te 9.8 dk'da 36'da 3.2 STL / 2.05 BLK, 2025-26'da 13.8 dk'da 2.3 / 2.4; bu sezon 26.8 dk'da 1.35 / 1.12. v4 geçmişe 700 dk ağırlıkla çektiği için gelecek hafta 16 dk'da 1.26 STL / 1.16 BLK (36'da ~2.8; BBM 19 dk'da 0.98 STL). Garbage-time dakikalarının oranı rol dakikasına taşınmaz. Öneri: geçmiş sezonun ağırlığı o sezonun maç başı dakikası bu sezonkinden çok farklıysa azalır (ör. k × min(1, geçmiş dk / bu sezon dk)) — backtest'le. | bitti (16 Kas: geçmiş sezon dakika benzerliğiyle; k ≤ geçmiş dakika; Reed gelecek hafta 36'da STL 2.8 → 1.8, BBM 1.86) | KR-33 | main |
 | K371 | P2 | **Mobil: sayfa yenilenince üst bar oynuyor** (Serhat 16 Kas 16:48). Logo geç geliyor, "MihriNBA" yazısı önce başka bir fontla görünüp sonra Oswald'a geçiyor (font yüklenene kadar yedek font: FOUT), bu sırada bar kayıyor. Düzeltme yönü: logo boyutu sabit (width/height) ve satır içi ya da önden yüklenir (preload); yazı fontu preload + font-display ayarı ya da yedek fontla aynı ölçüde (size-adjust), bar yüksekliği sabit. | bitti (canlı 16 Kas) | — | dev |
 | K372 | P1 | **Telefon: tabloların kolon başlıkları kaydırırken sabit kalsın** (Serhat 16 Kas 17:10, Matchups › takım penceresi ekran görüntüsü: aşağı kaydırınca FG / FT / 3PT … başlığı kayboluyor, hangi sayının hangi kategori olduğu belli değil). Matchups takım penceresi (bottom sheet) ve Players tablosu: başlık satırı sticky (pencerenin / sayfanın üstüne yapışık; Players'ta üst barın altına). | bitti (canlı 16 Kas) | — | dev |
 | F123 | P2 | **Matchups › takım penceresi (telefon) satırları Players ekranı gibi** (Serhat 16 Kas 17:10). Satır daha kalın (iki katlı): üstte küçük oyuncu fotoğrafı + ad, adın yanında ve altında takım / maç / durum (GP, DTD …); istatistikler en altta tüm satır genişliğine yayılmış sıra (FG FT 3PT PTS REB AST ST BLK TO). Players ekranının telefon satırı örnek alınır. Çizim gösterilip onaylanınca yapılır. | bitti (canlı 16 Kas) | K372 | dev |
