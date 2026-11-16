@@ -554,7 +554,9 @@ def _roster_for(k, ros, il):
         elif m.get("type") == "drop" and m["player"] not in pl and m["player"] not in ilt and not any(m["player"] in v[0] + v[1] for v in out.values()):
             pl.append(m["player"])
     for tr in P.get("trades") or []:
-        if tr.get("done") or not tr.get("week"):
+        # K381 (Serhat 16 Kas, "default kadrom sıçmış"): a trade Yahoo already shows (done) is in rosters.json — the weeks before its week
+        # still had the old roster, so it is undone for them (else W5 got LaVine, missed Yahoo's W5 lineup and fell back to a made-up one)
+        if not tr.get("week") or (tr.get("done") and tr["week"] <= k):
             continue
         for t, x in (tr.get("teams") or {}).items():
             if t not in out:

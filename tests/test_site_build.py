@@ -111,3 +111,9 @@ def test_k365_roster_for_week(monkeypatch, tmp_path):
     r5, r6 = build._roster_for(5, ros, {}), build._roster_for(6, ros, {})
     assert set(r5["U"][0]) == {"Reaves", "Aldama", "Markkanen"} and set(r5["S"][0]) == {"LaVine"}
     assert set(r6["U"][0]) == {"Reaves", "Goodwin", "LaVine"} and set(r6["S"][0]) == {"Markkanen"}
+    # K381: once Yahoo shows the trade (done), the weeks before it still get the old roster
+    (tmp_path / "sources" / "manual" / "pending_trades.json").write_text(json.dumps({"trades": [
+        {"week": 6, "done": True, "teams": {"U": {"in": ["LaVine"], "out": ["Markkanen"]}, "S": {"in": ["Markkanen"], "out": ["LaVine"]}}}]}))
+    r5, r6 = build._roster_for(5, ros, {}), build._roster_for(6, ros, {})
+    assert set(r5["U"][0]) == {"Reaves", "Aldama", "Markkanen"} and set(r5["S"][0]) == {"LaVine"}
+    assert set(r6["U"][0]) == {"Reaves", "Goodwin", "LaVine"} and set(r6["S"][0]) == {"Markkanen"}
