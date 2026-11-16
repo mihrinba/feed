@@ -197,7 +197,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "rule_note": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
     "proj_w": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -574,6 +574,17 @@ def check_style(player, x):
 VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody", "Spec add")   # Spec add: KR-31
 
 
+def _scen_rank(player, proj):
+    try:
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "tools"))
+        import senaryo
+        m = (proj or {}).get("min")
+        return senaryo.scenario(player, float(m)) if m else None
+    except Exception:
+        return None
+
+
 _OWN = None
 
 
@@ -601,6 +612,10 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
     if x.get("at", "") >= "2026-11-16T08":
         if x.get("verdict") and x["verdict"] != "Hold" and player in _owned():
             add("HATA", "f113_owned", f"{player} kadroda ({_owned()[player]}): sonuç etiketi yalnız boştakiler için; kadrodakine yalnız Hold ya da hiç")
+        if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-16T13":
+            r = _scen_rank(player, (view or {}).get("proj"))
+            if r and r[0] <= 150:
+                add("HATA", "k350_watch", f"{player} boşta ve satırı #{r[0]} (Top 150 içinde): etiket Add (K350); Watch yalnız tarihli / ölçülebilir tetikle ve Top 150 dışı için")
         if re.search(r":v\d+[a-z]*$", x.get("id") or "") and len(sentences(t)) > 1:
             add("HATA", "rule_note", "kural güncellemesi notu: açıklama Outlook'ta; not ya boş ya tek cümle \"ne değişti\" (S147)")
         ol = ((view or {}).get("outlook") or "") if isinstance((view or {}).get("outlook"), str) else ""

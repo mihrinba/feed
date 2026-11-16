@@ -61,6 +61,22 @@ def _bid(ctx, p, signals, faab_left):
     return lo, hi, ("rekabet işareti var (Dan'in board'u / ESPN sahiplik artışı)" if hot else "rekabet işareti yok")
 
 
+_PR = None
+
+
+def _prank(p):
+    """Projection ROS rank (proj_week.json), 999 if unknown."""
+    global _PR
+    if _PR is None:
+        import json, os
+        f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "nba", "2026-27", "proj_week.json")
+        try:
+            _PR = {n: (x.get("ros") or {}).get("rank") or 999 for n, x in json.load(open(f, encoding="utf-8"))["players"].items()}
+        except Exception:
+            _PR = {}
+    return _PR.get(p.get("name"), 999)
+
+
 def build(ctx, signals, mine, il_tips, open_spots, adds, lineup_ok):
     """→ {"pool", "stash", "drops", "moves", "left", "play_week", "play_start", "no_view"}"""
     import explain
@@ -94,8 +110,9 @@ def build(ctx, signals, mine, il_tips, open_spots, adds, lineup_ok):
         if p["owner"] != "FA" or not p["team"] or not p["vw"]:
             return False
         return True
+    # K349 (16 Kas): within the same view tier, the projection's rank decides (Klay #112, Bey #121 were left out for #159+)
     pool = sorted([p for p in P.values() if cand(p)],
-                  key=lambda p: (p["vw"]["wv"], p["vw"]["ros"], p["vw"]["hi"], -_fit(p)))
+                  key=lambda p: (p["vw"]["wv"], p["vw"]["ros"], _prank(p), p["vw"]["hi"], -_fit(p)))
     healthy = [p for p in pool if p["vw"]["wv"] < VV.WORST or (p["vw"]["up"] is not None and p["vw"]["role"] != "out")]
     stash = [p for p in pool if p["vw"]["role"] == "out" and p["vw"]["wv"] == VV.WORST and p["vw"]["ros"] <= TR.ORDER.index("Top 100")]
     # ---- hamleler ----
@@ -134,7 +151,7 @@ def build(ctx, signals, mine, il_tips, open_spots, adds, lineup_ok):
             notes[fa["key"]] = "pozisyon dengesini bozuyor (yeterli G/F/C kalmıyor)"
             continue
         if left is not None and len(moves) >= left:
-            notes[fa["key"]] = f"kalan ekleme hakkı bitti ({left}/{(adds or {}).get('limit')})" if left else \
+            notes[fa["key"]] = (f"bu haftanın {'tek' if left == 1 else 'kalan'} ekleme hakkı {', '.join(m.get('add', {}).get('name', '?') if isinstance(m.get('add'), dict) else str(m.get('add', '?')) for m in moves)} için kullanıldı (K349)") if left else \
                 "bu hafta ekleme hakkı kalmadı (K222)"
             continue
         drop_for = d
