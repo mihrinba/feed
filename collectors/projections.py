@@ -119,7 +119,7 @@ def priors(P):
     key = tuple(P.get("prior_seasons") or [1.0])
     if key in _PRIOR:
         return _PRIOR[key]
-    out = collections.defaultdict(lambda: {"t": collections.Counter(), "gp": 0.0, "miss": 0.0})
+    out = collections.defaultdict(lambda: {"t": collections.Counter(), "gp": 0.0, "miss": 0.0, "ns": 0})
     s = PREV
     for wt in key:
         rows = read_box(os.path.join(NBA, s, "box.jsonl"))
@@ -130,6 +130,7 @@ def priors(P):
             a = agg([r for r in rs if r.get("played") and (r.get("min") or 0) > 0])
             for k, v in a.items():
                 out[n]["t"][k] += wt * v
+            out[n]["ns"] += 1 if a.get("gp", 0) >= 10 else 0     # KR-33: seasons he played (the young rule)
             gp, miss = short_absences(rs, P.get("short_absence", 3), td)
             out[n]["gp"] += wt * gp; out[n]["miss"] += wt * miss
         s = prev_season(s)
@@ -138,10 +139,62 @@ def priors(P):
 
 
 LGPCT = {}
+LGPOS = {}      # KR-33 / BBM check (16 Kas, Boozer TOV): a player with no past seasons is pulled toward his position's league rate per minute
+POSOF = {}
+
+
+def simple_rates(rows, pri, P, pj):
+    """KR-33 (Serhat 16 Kas): one rule for everyone. Rate = (this period's count + past rate × k) ÷ (this period's minutes + k), k the
+    category's constant (k_min). This period = the season, or the games since a written event (proj.trust.since: a trade, a teammate's injury
+    that changed his role…); the season's games before it join the past. The balance moves only with a written reason, per category
+    (proj.trust = {cats, since, now: k multiplier < 1 = trust this period more, why}); young players (1–2 past seasons) are pulled less."""
+    tr = pj.get("trust") or {}
+    since = tr.get("since") if tr.get("why") else None
+    new = [r for r in rows if not since or r["date"] >= since] or rows
+    old = [r for r in rows if since and r["date"] < since and r not in new]
+    A, S = agg(new), agg(rows)
+    PT = collections.Counter(pri["t"]) if pri else collections.Counter()
+    if old:
+        PT.update(agg(old))
+    ns = (pri or {}).get("ns", 0)
+    young = (P.get("young") or {}).get(str(ns), 1.0) if pri else 1.0
+    cats = set(tr.get("cats") or []) if tr.get("why") else set()
+    nowm = float(tr.get("now") or 1.0) if tr.get("why") else 1.0
+    off = set(pj.get("prior_off") or [])          # kept: a pull switched off with its reason (hand injury → FT, a new shot profile → p3 / vol)
+    rate, adj = {}, {}
+    PTp = PT                             # the percentages keep their own prior (career / league average, K318)
+    if PT["min"] < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
+        L = LGPOS.get(POSOF.get(rows[-1]["name"], "")) if rows else None
+        if L and L["min"]:
+            PT = collections.Counter({x: L[x] / L["min"] * 1000 for x in CNT + VOL}); PT["min"] = 1000
+            young = (P.get("young") or {}).get("0", 1.0)
+    for x in CNT + VOL:
+        k = 0 if ("all" in off or (x in VOL and "vol" in off)) else P["k_min"][x] * young * (nowm if (not cats or x in cats or (x in VOL and "vol" in cats)) else 1.0)
+        if PT["min"] >= 200 and k > 0:   # a past too short to say anything is not a prior
+            rate[x] = (A[x] + (PT[x] / PT["min"]) * k) / (A["min"] + k)
+        else:
+            rate[x] = A[x] / A["min"] if A["min"] else 0
+    pct = {}
+    for p, (mk, at) in {"p2": ("fgm2", "fga2"), "p3": ("tpm", "tpa"), "ft": ("ftm", "fta")}.items():
+        now = S[mk] / S[at] if S[at] else None
+        k = P["k_att"][p] * (nowm if p in cats else 1.0)
+        if p in off or "all" in off:
+            pct[p] = now or 0
+        elif PTp[at] >= 30 and PTp[mk]:
+            pct[p] = (S[mk] + k * PTp[mk] / PTp[at]) / (S[at] + k)
+        elif LGPCT.get(p):
+            pct[p] = (S[mk] + k * LGPCT[p]) / (S[at] + k)
+        else:
+            pct[p] = now or 0
+        if now is not None and S[at] >= 10 and abs(pct[p] - now) >= .02:
+            adj[p] = [round(now, 3), round(pct[p], 3)]
+    return rate, pct, A["min"] / max(A["gp"], 1), adj
 
 
 def player_rates(rows, w, pri, P, pj, src):
     """Dakika başı oranlar + yüzdeler (çekilmiş) ve çekmenin etkisi. → (rate{reb.. fga2,tpa,fta}, pct{p2,p3,ft}, pencere dakikası, adj)"""
+    if P.get("simple"):
+        return simple_rates(rows, pri, P, pj)
     last = ymd(rows[-1]["date"])
     win = {"season": rows, "l14": [r for r in rows if (last - ymd(r["date"])).days < 14], "l7": [r for r in rows if (last - ymd(r["date"])).days < 7]}
     S = agg(rows)
@@ -310,6 +363,13 @@ def project(today=None, version=None, asof=False):
         box = [r for r in box if r["date"] < today.isoformat()]
     _L = agg([r for r in box if r.get("played") and (r.get("min") or 0) > 0])
     LGPCT.update({"p2": _L["fgm2"] / _L["fga2"] if _L["fga2"] else None, "p3": _L["tpm"] / _L["tpa"] if _L["tpa"] else None, "ft": _L["ftm"] / _L["fta"] if _L["fta"] else None})
+    if not POSOF:
+        POSOF.update({x["name"]: str(x.get("pos") or "")[:1] for x in (load(os.path.join(NBA, "players.json"), {}) or {}).get("players") or [] if x.get("pos")})
+    _bp = collections.defaultdict(list)
+    for r in box:
+        if r.get("played") and (r.get("min") or 0) > 0 and POSOF.get(r["name"]):
+            _bp[POSOF[r["name"]]].append(r)
+    LGPOS.clear(); LGPOS.update({k: agg(v) for k, v in _bp.items()})
     by, allrows = collections.defaultdict(list), collections.defaultdict(list)
     for r in sorted(box, key=lambda r: r["date"]):
         allrows[r["name"]].append(r)
