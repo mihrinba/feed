@@ -537,6 +537,36 @@ def _season_values(weeks):
     return {n: v(t) for n, t in tot.items()}, team
 
 
+def _roster_for(k, ros, il):
+    """K365 (Serhat 16 Kas): rosters.json is Yahoo's latest roster (Monday's waivers included, from_week = next week). Week k's roster =
+    that, minus moves that count only from a later week (an add from W6 is not in W5; a drop from W6 still plays W5), and pending
+    trades (sources/manual/pending_trades.json) in from their week. {team: (active, il)}."""
+    T = load_json(os.path.join(LEAGUE, "transactions.json"), {}) or {}
+    P = load_json(os.path.join(LEAGUE, "sources", "manual", "pending_trades.json"), {}) or {}
+    out = {t: (list(pl), list(il.get(t, []))) for t, pl in ros.items()}
+    for m in sorted(T.get("moves") or [], key=lambda m: (m.get("date", ""), m.get("time", "")), reverse=True):
+        fw = m.get("from_week") or 0
+        if fw <= k or m.get("team") not in out:
+            continue
+        pl, ilt = out[m["team"]]
+        if m.get("type") == "add" and m["player"] in pl:
+            pl.remove(m["player"])
+        elif m.get("type") == "drop" and m["player"] not in pl and m["player"] not in ilt and not any(m["player"] in v[0] + v[1] for v in out.values()):
+            pl.append(m["player"])
+    for tr in P.get("trades") or []:
+        if tr.get("done") or not tr.get("week"):
+            continue
+        for t, x in (tr.get("teams") or {}).items():
+            if t not in out:
+                continue
+            pl, ilt = out[t]
+            if tr["week"] <= k:    # in from that week (the Yahoo read may not show it yet)
+                out[t] = ([p for p in pl if p not in x["out"]] + [p for p in x["in"] if p not in pl], [p for p in ilt if p not in x["out"]])
+            else:                  # not yet: the old roster
+                out[t] = ([p for p in pl if p not in x["in"]] + [p for p in x["out"] if p not in pl and p not in ilt], ilt)
+    return out
+
+
 def upcoming_weeks(weeks):
     """Weeks after the last week file, from data/league/<sezon>/schedule.json: matchups, games per NBA team, and the current
     rosters in the latest lineup's slots (a preview: managers can still change lineups)."""
@@ -573,14 +603,17 @@ def upcoming_weeks(weeks):
         # Serhat 13 Kas ("gelecek haftaki kadromda hâlâ Markkanen ilk 10'da"): the first upcoming week shows the lineup as it is set on
         # Yahoo right now (collectors/yahoo_pages.py → sources/yahoo_next.json, read before the lock; it can still change), not this
         # week's slots carried over. A team whose saved lineup no longer matches the roster falls back to the old way.
-        nx = (load_json(os.path.join(LEAGUE, "sources", "yahoo_next.json"), {}) or {}) if not out else {}
+        nx0 = load_json(os.path.join(LEAGUE, "sources", "yahoo_next.json"), {}) or {}
+        nx = nx0 if nx0.get("week") == k else (nx0.get("after") or {})   # K365: Monday before the lock, W+1 comes as "after"
         nxl = (nx.get("lineups") or {}) if nx.get("week") == k else {}
-        for t, pl in ros.items():
+        rk = _roster_for(k, ros, il)
+        for t, pl0 in ros.items():
+            pl, ilt = rk[t]
             y = nxl.get(t) or []
-            if y and {sl["player"] for sl in y} == set(pl) | set(il.get(t, [])) and sum(1 for sl in y if sl.get("starter")) <= 10:   # K325: an empty slot on Yahoo (9 starters) is real
+            if y and {sl["player"] for sl in y} == set(pl) | set(ilt) and sum(1 for sl in y if sl.get("starter")) <= 10:   # K325: an empty slot on Yahoo (9 starters) is real
                 lineups[t] = [dict(sl) for sl in y]
                 continue
-            kept = lambda sl: sl["player"] in pl or sl["player"] in il.get(t, [])
+            kept = lambda sl: sl["player"] in pl or sl["player"] in ilt
             have = {sl["player"] for sl in lu.get(t, []) if kept(sl)}
             bench = [n for n in pl if n not in have]
             # K12: a starter dropped since the last lineup leaves his slot open — fill it like a manager would:
@@ -602,7 +635,7 @@ def upcoming_weeks(weeks):
             slots += [{"pos": "BN", "player": n, "nba": nba_of.get(n, ""), "starter": False} for n in bench]
             lineups[t] = slots
         out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups,
-                    **({"lineups_at": nx.get("at", "")} if nxl else {})})
+                    **({"lineups_at": nx.get("at") or nx0.get("at", "")} if nxl else {})})
         lu = lineups   # K325 (Serhat 15 Kas: "iki hafta sonraki hâlâ eski"): the weeks after start from this week's preview (Yahoo's lineup when known)
     return out
 
