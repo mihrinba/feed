@@ -1,6 +1,6 @@
 # Görev: Claude yorumları (F22)
 
-Zamanlanmış görev "MihriNBA Claude yorumları (F22)" (her gün 06:50, 07:50, 18:50 Amsterdam) bu dosyayı okur ve uygular.
+Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saati yok (Serhat 16 Kas): yalnız şef başlatır (07:40, 08:40, 12:40, 18:40 kontrol; yeni veri ve bekleyen olay varsa).
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").
 Bir adımı değiştirmek için bu dosyayı değiştir (main'e commit); göreve dokunmak gerekmez. Yorum kuralları `docs/claude_yorum.md`'de.
 

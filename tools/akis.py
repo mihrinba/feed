@@ -10,7 +10,7 @@ kararı uygular (fire_trigger). Ortak durum `data/durum.json`:
   python3 tools/akis.py gerek <adım>        çıkış kodu 0 = bu adımın girdisi değişti, çalış; 3 = aynı girdiyle zaten yapıldı, çık
 
 Ayarlar `config/akis.json`: mod ("kuru" = şef yalnız raporlar, başlatmaz; "gercek"), adımların trigger kimlikleri, bekleme süreleri."""
-import argparse, datetime as dt, hashlib, json, os, sys
+import argparse, datetime as dt, hashlib, json, os, re, sys
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -116,6 +116,63 @@ def cmd_baslat(adim):
     yaz(D)
 
 
+def olay_ozeti():
+    """Serhat 16 Kas 12:54: "bu 5 olayı bilmek istiyorum; çok olay varsa maçı olan şu kadar, takaslanan, sakatlık… bir detay gelsin".
+    events.json → türlerine göre sayı; az olayda (≤ 8) isimler de."""
+    E = (load(os.path.join(ROOT, "data", "nba", "2026-27", "events.json"), {}) or {}).get("events") or []
+    if not E:
+        return ""
+    def tur(e):
+        w = " ".join(map(str, e.get("why") or [])).lower()
+        if e.get("kind") == "game":
+            return "maç notu"
+        if e.get("kind") in ("injury", "news"):
+            return "sakatlık / haber"
+        if "trade" in w or "takas" in w:
+            return "takas"
+        if "outlook" in w or "started on" in w or "minutes on" in w:
+            return "outlook bayat"
+        if w.startswith("kr32"):
+            return "kademe hesapla tutmuyor"
+        if "rules v" in w:
+            return "yeni kurala göre yeniden"
+        return e.get("kind") or "diğer"
+    G = {}
+    for e in E:
+        G.setdefault(tur(e), []).append(e.get("player", "?"))
+    kisa = lambda n: n if len(n) <= 18 else n.split()[-1]
+    if len(E) <= 8:
+        return "; ".join(f"{', '.join(kisa(n) for n in ns)} ({t})" for t, ns in G.items())
+    return ", ".join(f"{len(ns)} {t}" for t, ns in sorted(G.items(), key=lambda x: -len(x[1])))
+
+
+def yahoo_yeni():
+    """Serhat 16 Kas 12:54: "waiver movelarını almış mı belli değil; Yahoo'dan çektiğimiz bilgi varsa şefte görmek istiyorum".
+    Şefin son bildirdiğinden (durum.json → yahoo_bildirilen) sonra Yahoo'dan gelen hareketler, takım takım."""
+    T = load(os.path.join(ROOT, "data", "league", "2026-27", "transactions.json"), {}) or {}
+    xs = T if isinstance(T, list) else (T.get("moves") or T.get("transactions") or [])
+    son = (durum().get("yahoo_bildirilen") or "")
+    yeni = [x for x in xs if f"{x.get('date', '')} {x.get('time', '')}" > son and "Yahoo" in (x.get("note") or "")]
+    if not yeni:
+        return "", son
+    by = {}
+    for x in yeni:
+        sn = re.sub(r"\s+(Jr\.?|Sr\.?|II|III|IV)$", "", x.get("player", "?")).split()[-1]
+        by.setdefault(x.get("team", "?"), []).append(("+" if x.get("type") == "add" else "−" if x.get("type") == "drop" else "↔") + sn)
+    en_son = max(f"{x.get('date', '')} {x.get('time', '')}" for x in yeni)
+    return f"{len(yeni)} hareket: " + "; ".join(f"{t} {' '.join(v)}" for t, v in by.items()), en_son
+
+
+def cmd_goruldu():
+    """Şef mesajı gönderdikten sonra: Yahoo hareketleri bildirildi."""
+    _, en_son = yahoo_yeni()
+    D = durum()
+    if en_son:
+        D["yahoo_bildirilen"] = en_son
+        yaz(D)
+    print("yahoo_bildirilen:", D.get("yahoo_bildirilen", ""))
+
+
 def karar():
     """→ [{"adim", "ne": "baslat" | "haber" | "hat_iste", "neden", "trigger"}] — yalnız okur."""
     C, D = load(CFG, {}) or {}, durum()
@@ -138,10 +195,20 @@ def karar():
     # hat bayat mı (gündüz saatlerinde)
     if n - hat_t > dt.timedelta(hours=C.get("hat_bayat_saat", 7)) and 6 <= ams.hour <= 23:
         ekle("hat", "hat_iste", f"son hat {H['son_bitis']} ({(n - hat_t).total_seconds() / 3600:.1f} saat önce)")
+    # Yahoo (Serhat 16 Kas 13:19: "tek yerden organize"): waivers are processed at 10:17 Amsterdam; if Yahoo was not read after that (GitHub's
+    # scheduled read can be skipped) or the last read is older than 5 h in the daytime → ask for a run (the hat reads Yahoo first)
+    Y = load(os.path.join(ROOT, "data", "league", "2026-27", "sources", "yahoo_pages.json"), {}) or {}
+    try:
+        yt = dt.datetime.strptime(Y.get("last_ok") or "2000-01-01 00:00", "%Y-%m-%d %H:%M").replace(tzinfo=AMS)
+    except ValueError:
+        yt = dt.datetime(2000, 1, 1, tzinfo=AMS)
+    wv = ams.replace(hour=10, minute=17, second=0, microsecond=0)
+    if not any(x["adim"] == "hat" for x in out) and 6 <= ams.hour <= 23 and ((ams >= wv and yt < wv) or (ams - yt) > dt.timedelta(hours=5)):
+        ekle("hat", "hat_iste", f"Yahoo en son {yt:%d %b %H:%M} okundu" + (" (bugünkü waiver'lardan önce)" if ams >= wv and yt < wv else ""))
     # yorumlar: bekleyen olay var ve bu veriyle henüz yazılmadı
     ev, y = H.get("olaylar") or {}, A.get("yorumlar") or {}
     if ev.get("sayi") and H.get("veri_saati", "") > y.get("girdi_veri_saati", "") and not calisiyor("yorumlar"):
-        ekle("yorumlar", "baslat", f"{ev['sayi']} olay bekliyor ({ev.get('zorunlu', 0)} zorunlu); veri {H['veri_saati']}, son yorum girdisi {y.get('girdi_veri_saati') or 'yok'}")
+        ekle("yorumlar", "baslat", f"{ev['sayi']} olay: {olay_ozeti() or '?'}")
     # sabah raporu: günde bir kez, sabah hattından sonra; waiver'dan (09:00) önce kadro değiştiyse bir kez daha
     s = A.get("sabah_raporu") or {}
     sb = ts(s.get("son_bitis", ""))
@@ -154,10 +221,22 @@ def karar():
     # hafta bitti: iyileştirme turu (başlat) ve röntgen (haber)
     fin = W.get("son_biten")
     if fin:
-        if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12:
+        if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12 \
+                and ((C.get("adimlar") or {}).get("iyilestirme") or {}).get("trigger"):   # Serhat 16 Kas: tur durdu (trigger boş) → önerilmez
             ekle("iyilestirme", "baslat", f"Hafta {fin} bitti, sonuçlar tamam; bu hafta için tur yapılmadı")
-        if (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
-            ekle("rontgen", "haber", f"Hafta {fin} bitti: röntgen hazırlanabilir (sohbette, mihrinba-hafta-rontgeni)")
+        # röntgen (Serhat 16 Kas 11:11: "röntgen de şeften gelmeli, hazır mıyız o biliyor"): yalnız son haftası bitmiş ve final olmuşsa (16 Kas sabahı
+        # W4 henüz final değilken W3'ü yeniden hatırlatıyordu), yapılmadıysa; Yahoo skor kontrolünün durumuyla
+        if fin >= (W.get("no") or 0) - 1 and W.get("durum") != "bitti_sonuc_bekliyor" and (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
+            ck = load(os.path.join(ROOT, "data", "league", "2026-27", "checks.json"), {}) or {}
+            fark = [x for x in ck.get("items") or [] if x.get("status") == "open" and str(x.get("id", "")).startswith((f"S{fin}-", f"W{fin}-"))]
+            yt = os.path.join(ROOT, "data", "league", "2026-27", "sources", "yahoo_totals")
+            ytk = any(f.endswith(".json") for f in os.listdir(yt)) if os.path.isdir(yt) else False
+            durum_ = (f"Yahoo ile {len(fark)} fark var (Data status)" if fark else
+                      "skorlar Yahoo ile tutuyor" if ytk and ams.weekday() > 0 else "Yahoo kontrolü bu gece (sonuç yarın sabah)")
+            ekle("rontgen", "haber", f"Hafta {fin} röntgeni hazırlanabilir; {durum_}")
+    yy, _ = yahoo_yeni()
+    if yy:
+        ekle("kadro", "haber", f"Yahoo: {yy}")
     # Yahoo sayfaları okunamıyorsa
     if K.get("yahoo_ok") is False:
         ekle("kadro", "haber", "Yahoo sayfa toplayıcısı son çalışmada okuyamadı (data/league/<sezon>/sources/yahoo_pages.json)")
@@ -217,7 +296,7 @@ def plan():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek", "plan"]); ap.add_argument("adim", nargs="?")
+    ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek", "plan", "goruldu"]); ap.add_argument("adim", nargs="?")
     ap.add_argument("--not", dest="note"); ap.add_argument("--hata", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.cmd == "hat":
@@ -228,6 +307,8 @@ if __name__ == "__main__":
         cmd_baslat(a.adim)
     elif a.cmd == "gerek":
         sys.exit(cmd_gerek(a.adim))
+    elif a.cmd == "goruldu":
+        cmd_goruldu()
     elif a.cmd == "plan":
         print("\n".join(plan()))
     else:

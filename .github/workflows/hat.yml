@@ -38,7 +38,10 @@ jobs:
               t = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
           age = (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 3600
           print(f"Yahoo sayfaları {age:.1f} saat önce okundu")
-          if age > 5:
+          # Serhat 16 Kas: also read when today's waivers (10:17 Amsterdam) are processed but Yahoo was last read before them
+          ams = dt.datetime.now(ZoneInfo("Europe/Amsterdam"))
+          w = ams.replace(hour=10, minute=17, second=0, microsecond=0)
+          if age > 5 or (ams >= w and t < w):
               sys.exit(subprocess.call([sys.executable, "collectors/yahoo_pages.py"]))
           PY
       - name: "Yahoo'da işlenmemiş takaslar (Serhat 15 Kas: Markkanen ↔ LaVine; Yahoo gösterince kendiliğinden düşer)"

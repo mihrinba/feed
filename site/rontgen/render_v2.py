@@ -3,6 +3,7 @@
     python3 site/rontgen/render_v2.py kapak content.json cikti.png   # manşet + sonuçlar + 4 ödül + rekorlar + haftanın maçı
     python3 site/rontgen/render_v2.py guc   content.json cikti.png   # güç sıralaması (herkesle oynasa), takım başına tek satır
     python3 site/rontgen/render_v2.py kulis content.json cikti.png   # waiver'ın altınları + revir (kaçan maçlar)
+    python3 site/rontgen/render_v2.py draft content.json cikti.png   # takım bazında draft karnesi (T13)
 
 content.json (Claude yazar; her sayı facts.py / haram.season'dan):
 {
@@ -101,6 +102,13 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 .big{background:#d64531;color:#fff;border-radius:26px;padding:24px 30px;margin-bottom:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}
 .big .n{grid-row:1/3;font-family:Oswald;font-size:86px;font-weight:700;line-height:1}
 .big .t{font-family:Oswald;font-size:36px;font-weight:700} .big .l{font-size:22px;color:#ffe1db;white-space:normal}
+/* 16 Kas: sonuçlarda maç alt satırı, kısa haberler, draft karnesi */
+.mu.mu2{height:86px} .mu .t small{display:block;font-family:Inter;font-size:18px;font-weight:600;color:#9aa0ab;margin-top:2px}
+.nw{padding:6px 26px} .ni{font-size:23px;line-height:1.4;color:#3d4350;white-space:normal;padding:16px 0} .ni+.ni{border-top:1px solid #edf0f5} .ni b{color:#15171d}
+.dt{padding:4px 22px} .dtr{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:0 14px;align-items:center;padding:12px 0} .dtr+.dtr{border-top:1px solid #edf0f5}
+.dtt{font-family:Oswald;font-size:28px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .dtt small{display:block;font-family:Inter;font-size:16px;font-weight:700;color:#8a909b}
+.dtc{font-size:20px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .dtc small{display:block;font-size:18px;font-weight:600;color:#5b616d;margin-top:2px} .dtc small b{color:#1f9d55} .dtc small i{font-style:normal;color:#d64531;font-weight:700}
+.dr{display:flex;align-items:baseline;justify-content:space-between;gap:20px} .dr .bg{margin-top:0;font-size:60px}
 """
 
 
@@ -114,9 +122,12 @@ def doc(body):
 
 
 def kapak(c):
+    def side(n, r, i, w):   # 16 Kas: isteğe bağlı alt satır (oynanan / kaçan maç)
+        sub = f'<small>{E(r[i])}</small>' if len(r) > i else ""
+        return f'<span class="t{" w" if w else ""}{" r" if i == 5 else ""}">{E(n)}{sub}</span>'
     res = "".join(
-        f'<div class="mu"><span class="t w">{E(a)}</span><span class="s"><b>{x}</b> – {y}</span><span class="t r">{E(b)}</span></div>'
-        for a, x, y, b in c["results"])
+        f'<div class="mu{" mu2" if len(r) > 4 else ""}">{side(r[0], r, 4, 1)}<span class="s"><b>{r[1]}</b> – {r[2]}</span>{side(r[3], r, 5, 0)}</div>'
+        for r in c["results"])
     aw = "".join(
         f'<div class="a {E(a.get("tone", "o"))}"><div class="k">{E(a.get("icon", ""))} {E(a["k"])}</div><div class="tm">{E(a["team"])}</div>'
         f'<div class="bg">{E(a["big"])}<small>{E(a.get("unit", ""))}</small></div><div class="ln">{a["line"]}</div></div>'
@@ -127,6 +138,9 @@ def kapak(c):
                + "".join(f'<span class="chip{" old" if len(r) > 3 and not r[3] else ""}">{E(r[0])} <b>{E(r[1])}</b><em>{E(r[2])}</em>'
                          + ('<i>YENİ</i>' if len(r) > 3 and r[3] else '') + '</span>' for r in c["records"]) + '</div>'
                + (f'<div class="foot" style="margin-top:10px">{E(c["records_note"])}</div>' if c.get("records_note") else "") + '</div>')
+    if c.get("news"):   # 16 Kas: kısa haberler (rekor kırıldıysa tek cümle; çip listesi yerine)
+        rec += ('<div style="margin-top:30px"><h3>KISA KISA</h3><div class="card nw">'
+                + "".join(f'<div class="ni">{x}</div>' for x in c["news"]) + '</div></div>')
     nx = ""
     if c.get("next"):
         n = c["next"]
@@ -163,7 +177,7 @@ def guc(c):
 def kulis(c):
     k = c["kulis"]
     wv = "".join(
-        f'<div class="w1 {E(w.get("tone", "g"))}"><div class="rk">#{w["rank"]}<small>MAÇ BAŞI</small></div>'
+        f'<div class="w1 {E(w.get("tone", "g"))}"><div class="rk">#{w["rank"]}<small>{E(w.get("rank_label", "MAÇ BAŞI"))}</small></div>'
         f'<div style="min-width:0"><div class="pn">{E(w["player"])}{f"<span class=tag>{E(w['tag'])}</span>" if w.get("tag") else ""}</div>'
         f'<div class="ow"><b>{E(w["team"])}</b> · {E(w["when"])}</div></div>'
         f'<div class="pr">${w["faab"]}<small>FAAB</small></div><div class="st">{E(w["stats"])}</div></div>'
@@ -173,13 +187,41 @@ def kulis(c):
     big = f'<div class="big"><div class="n">{bg["n"]}</div><div class="t">{E(bg["team"])}</div><div class="l">{E(bg["line"])}</div></div>'
     rv = "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{m}<small>MAÇ</small></b></div>' for n, t, m in k["revir"])
     ties = f'<div class="foot" style="margin-top:12px">{E(k["revir_more"])}</div>' if k.get("revir_more") else ""
-    body = (f'<div class="wrap"><h3>WAIVER\'IN ALTINLARI</h3><div class="wv">{wv}</div>{bad}'
-            f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">SEZON · EN ÇOK MAÇ KAÇIRAN TAKIMLAR</div><div class="rv">{rv}</div>{ties}'
+    if k.get("magdur"):   # T14 (16 Kas): sakatlık mağdurları, kaçan maç × oyuncunun değeri; {"title","lead","rows":[[takım, alt, sayı]],"unit"}
+        m = k["magdur"]
+        ties += (f'<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:26px 8px 10px">{E(m["title"])}</div>'
+                 f'<div class="bad" style="margin:0 0 12px">{m["lead"]}</div><div class="rv">'
+                 + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{E(str(v))}<small>{E(m.get("unit", ""))}</small></b></div>'
+                           for n, t, v in m["rows"]) + '</div>')
+    body = (f'<div class="wrap"><h3>{E(k.get("waiver_title", "WAIVER\'IN ALTINLARI"))}</h3>'
+            + (f'<div class="foot" style="margin:-4px 8px 14px">{E(k["waiver_sub"])}</div>' if k.get("waiver_sub") else "")
+            + f'<div class="wv">{wv}</div>{bad}'
+            f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">{E(k.get("revir_title", "SEZON · EN ÇOK MAÇ KAÇIRAN TAKIMLAR"))}</div><div class="rv">{rv}</div>{ties}'
             f'<div class="foot">{k["foot"]}</div></div>')
     return doc(head(c, '<div class="ttl">KULİS</div>') + body)
+
+
+def draft(c):
+    """16 Kas (T13): takım bazında draft karnesi. c["draft"] = {"lead", "top": [kart], "bottom": [kart], "note", "foot"};
+    kart = {"team", "spent", "worth", "best", "worst"} (best / worst: tek satır, HTML)."""
+    d = c["draft"]
+    def card(x, tone):
+        return (f'<div class="a {tone}" style="margin-top:14px"><div class="dr"><div class="tm">{E(x["team"])}</div>'
+                f'<div class="bg">${x["worth"]}<small>${x["spent"]} harcadı</small></div></div>'
+                f'<div class="ln">▲ {x["best"]}</div><div class="ln" style="margin-top:6px">▼ {x["worst"]}</div></div>')
+    body = (f'<div class="wrap"><div class="foot" style="margin:0 6px 20px;font-size:23px;color:#3d4350">{d["lead"]}</div>'
+            f'<h3>EN İYİ DRAFT</h3>' + "".join(card(x, "g") for x in d["top"])
+            + (f'<h3 style="margin-top:34px">EN KÖTÜ DRAFT</h3>' + "".join(card(x, "r") for x in d["bottom"]) if d.get("bottom") else "")
+            + (f'<h3 style="margin-top:34px">{E(d.get("table_title", "HERKESİN EN PAHALI 3 ALIMI"))}</h3><div class="card dt">'
+               + "".join(f'<div class="dtr"><div class="dtt">{E(t)}<small>${w}</small></div>'
+                         + "".join(f'<div class="dtc">{E(n)}<small>{v}</small></div>' for n, v in picks) + '</div>'
+                         for t, w, picks in d["table"]) + '</div>' if d.get("table") else "")
+            + (f'<div class="bad" style="margin-top:26px">{d["note"]}</div>' if d.get("note") else "")
+            + f'<div class="foot">{d["foot"]}</div></div>')
+    return doc(head(c, '<div class="ttl">DRAFT KARNESİ</div>' + (f'<div class="dk">{E(d["deck"])}</div>' if d.get("deck") else "")) + body)
 
 
 if __name__ == "__main__":
     mode, src, out = sys.argv[1:4]
     c = json.load(open(src))
-    shot({"kapak": kapak, "guc": guc, "kulis": kulis}[mode](c), out)
+    shot({"kapak": kapak, "guc": guc, "kulis": kulis, "draft": draft}[mode](c), out)

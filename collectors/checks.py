@@ -48,7 +48,17 @@ def yahoo_snaps():
     """F118: collectors/yahoo_pages.py → sources/yahoo_totals/<YYYY-MM-DD>.json (Yahoo headtoheadstats, season totals; the day's last read)."""
     if not os.path.isdir(YT):
         return {}
-    return {f[:-5]: json.load(open(os.path.join(YT, f), encoding="utf-8"))["teams"] for f in sorted(os.listdir(YT)) if f.endswith(".json")}
+    out = {}
+    for f in sorted(os.listdir(YT)):
+        if not f.endswith(".json"):
+            continue
+        d = json.load(open(os.path.join(YT, f), encoding="utf-8"))
+        # Yahoo adds a night's games to these totals only hours later (16 Kas: still Saturday's totals at 06:52 Monday) → a Monday snapshot
+        # counts as the week's close only from the evening reads (19:20 / 21:20 / 23:20, before Monday's games); other days as they are
+        if dt.date.fromisoformat(f[:-5]).weekday() == 0 and (d.get("at") or "")[11:16] < "18:00":
+            continue
+        out[f[:-5]] = d["teams"]
+    return out
 
 
 def yahoo_week(w, snaps):
