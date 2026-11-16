@@ -7197,7 +7197,7 @@ function lgRate(){                     // average starter per-game line over the
 // F102 / KR-20 (Serhat 13 Kas; docs/projeksiyon.md): projections on the site — only with Settings › Experimental features. The numbers come from the
 // pipeline (collectors/projections.py → D.proj: per player, the rest of this week `cur` and next week `next`, game by game: [date, chance he plays, minutes]);
 // the site only adds up: what a player has done this week + what is still expected = his projected week. Expected games are fractional (3.4 of 4).
-const pjKey = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };
+const pjKey = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.week === P.weeks.next2 && w.upcoming ? 'next2' : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };   // F117: W+2 on Matchups (current roster)
 // K301 (Serhat 15 Kas): the chance he plays a game, from the live injury report. Today: not on the report or probable → 1, Out → 0,
 // Doubtful → .25, Questionable / GTD → his questionable rate (F111: player, else team, else league; q_rates.json). Later days: Out until a live
 // return date → 0; otherwise the pipeline's number.
