@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-16T06:09:18Z",
+ "updated": "2026-11-16T06:56:15Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -4485,11 +4485,11 @@
    "rv": 12
   },
   "Fred VanVleet": {
-   "story": "Veteran point guard: ranked 18th in 2022-23, 15th in 2023-24 and 67th in 2024-25 (60 games at 35 minutes, a right ankle injury cost most of the 22 he missed). He did not play in 2025-26. Back as Houston's starter in 2026-27 at 30.5 minutes, with the right knee managed: he sat the second night of both back-to-backs. He ranks 53rd through 11 games (55th adjusted) on threes (2.9), assists (5.4), steals and only 1.2 turnovers. His 44% from the field is above his 40% career mark because of 54% on two-pointers (career 44%), which should fall; 69% of his shots are threes. The projection ranks him 108th for the rest of the season with the rest nights counted, so the view is Top 100 with Top 60 as the good case. His return moved Amen Thompson off the ball and sent Reed Sheppard back to the bench.",
-   "question": "Do his minutes climb past 30 as the knee management eases, and does he keep sitting back-to-backs?",
+   "story": "Veteran point guard: ranked 18th in 2022-23, 15th in 2023-24 and 67th in 2024-25 (60 games at 35 minutes, a right ankle injury cost most of the 22 he missed). He did not play in 2025-26. Back as Houston's starter in 2026-27 at 30.5 minutes, with the right knee managed: he has sat one night of each of the three back-to-backs (the second night twice, the first night on Nov 15). He ranks 54th through 11 games on threes (2.9), assists (5.4), steals and only 1.2 turnovers. His 44% from the field is above his 40% career mark because of 54% on two-pointers (career 44%), which should fall; 69% of his shots are threes. At 30 minutes his line projects about 106th for the rest of the season, right at the Top 100 line, so the view is Top 100 with Top 150 as the bad case (28 minutes). His return moved Amen Thompson off the ball and sent Reed Sheppard back to the bench.",
+   "question": "Do his minutes climb back toward 34 as the knee management eases, or stay at 30?",
    "watch": [
-    "30+ minutes in 4 of the next 5 games",
-    "plays both nights of the Nov 15-16 back-to-back"
+    "34+ minutes over 5 games",
+    "30+ minutes once Marcus Smart is back from suspension"
    ],
    "watch_rules": [
     {
@@ -4501,11 +4501,21 @@
      "games": 5,
      "since": "2026-11-07",
      "expires": "2026-11-27"
+    },
+    {
+     "id": "w2",
+     "text": "30+ minutes with Smart back",
+     "metric": "min",
+     "op": ">=",
+     "value": 30,
+     "games": 4,
+     "since": "2026-11-18",
+     "expires": "2026-12-02"
     }
    ],
    "profile": {
     "role": "starting point guard",
-    "minutes": "30, managed; sits the second night of back-to-backs",
+    "minutes": "30, managed; sits one night of each back-to-back",
     "skills": "3PM, ast, stl, FT%, low turnovers; hurts FG% (career 39.7%)",
     "team": "HOU: second creator behind Sengun; his return moved Thompson off the ball and Sheppard to the bench",
     "fit": "fits FG% punt builds",
@@ -4536,9 +4546,9 @@
     {
      "what": "right knee management",
      "from": "2026-10-24",
-     "to": "2026-10-31",
-     "missed": 2,
-     "note": "sat both back-to-back second nights"
+     "to": "2026-11-15",
+     "missed": 3,
+     "note": "sat one night of each back-to-back: the second night Oct 24 and Oct 31, the first night Nov 15"
     }
    ],
    "opportunity": [],
@@ -4582,6 +4592,16 @@
      "date": "2026-11-14",
      "kind": "role",
      "text": "Full rewrite: ranked 53rd at 30.5 minutes with two back-to-back rest nights; view Top 100, range Top 60 to Top 100, two-point shooting (54%, career 44%) expected to fall."
+    },
+    {
+     "date": "2026-11-15",
+     "kind": "rest",
+     "text": "Sat the first night of the Nov 15-16 back-to-back at Washington (right knee management); Sheppard played 26 and Bogdanovic 22."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "role",
+     "text": "Rules v13 rewrite: at 30 minutes his line projects about 106th; view stays Top 100, range now Top 100 to Top 150 (Top 60 dropped as the good case)."
     }
    ],
    "arc": {
@@ -4592,7 +4612,7 @@
     "2026-11": "30.3 min, 14.8 pts, 3.3 threes, 4.5 ast, 50% FG",
     "2022-23": "69 games, 37 min; 18th"
    },
-   "draft": "A Top 100 guard on 30 managed minutes at 32; the knee and the missed 2025-26 season make him a mid-round pick, not the Top 20 player of 2023-24.",
+   "draft": "A Top 100 guard on 30 managed minutes at 32; the knee and the missed 2025-26 season make him a late pick, not the Top 20 player of 2023-24.",
    "answered": [
     {
      "at": "2026-11-06T19:45:00Z",
@@ -4603,10 +4623,20 @@
      "at": "2026-11-06T19:45:00Z",
      "q": "assists 6+ over the next 6 games",
      "a": "not resolved; replaced in the Nov 6 rewrite"
+    },
+    {
+     "at": "2026-11-16T10:00:00Z",
+     "q": "plays both nights of the Nov 15-16 back-to-back",
+     "a": "no: sat the first night (Nov 15 at Washington) for right knee management"
+    },
+    {
+     "at": "2026-11-16T10:00:00Z",
+     "q": "30+ minutes in 4 of the next 5 games",
+     "a": "replaced in the Nov 16 rewrite; 31, 30, 30 and 34 minutes in the four games from Nov 7"
     }
    ],
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "Tari Eason": {
    "story": "Energy forward who ranked 130th in 2022-23, 90th in 2023-24 (22 games), 69th in 2024-25 (57 games, repeated left-leg problems) and 150th in 2025-26, when he shot 41.6% and missed 22 games. In 2026-27 he is the first forward off the bench at 24.5 minutes and ranks 123rd through 13 games (109th adjusted): 6.1 rebounds, 1.0 steals and 1.1 blocks, with 41% from the field again and 94% at the line on 1.3 attempts (career 75%). His three-point attempts are up to 4.8 a game in November at 28%. Value appears at 30 minutes: his four games of 30-plus this season were Top 100 level, and with Sengun out in late October he played 28.5 minutes with 11 rebounds. The 33 minutes on Nov 13 came from Jabari Smith's five fouls. The projection ranks him 115th for the rest of the season.",
@@ -7828,11 +7858,11 @@
    },
    "injuries": [
     {
-     "what": "left hand",
+     "what": "left finger",
      "from": "2026-11-13",
      "to": null,
-     "missed": 0,
-     "note": "left the overtime against Atlanta; day-to-day, no report yet"
+     "missed": 1,
+     "note": "left the Nov 13 overtime; out Nov 14; questionable Nov 16"
     },
     {
      "what": "left finger sprain",
@@ -7956,6 +7986,16 @@
      "date": "2026-11-14",
      "kind": "lesson",
      "text": "The earlier view tied his starting job to Wilson's absence; he has started all 11 games. The dated part is the extra minutes, and Claxton's ramp-up is the risk to the job."
+    },
+    {
+     "date": "2026-11-14",
+     "kind": "injury",
+     "text": "Ruled out at Minnesota with the finger he hurt in the Nov 13 overtime; questionable for Nov 16 against Cleveland."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "news",
+     "text": "v13 rewrite: Top 60 at about 27 minutes until Wilson returns (~Dec 13), Top 150 at about 22 after that."
     }
    ],
    "arc": {
@@ -7969,8 +8009,8 @@
     "Nov 4: views jumped from 150+ to Top 100 on the same day without a role change; anchor a borrowed role to the returning player's date.",
     "Nov 14: the Nov 13 view said he starts only because Wilson is out. He had started every game before the injury; Wilson's absence adds minutes, Claxton is the threat to the job."
    ],
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "Josh Giddey": {
    "story": "Point forward who ranked 58th (2024-25, 70 games) and 49th (2025-26, 54 games) for Chicago, with 7-9 assists and 8 rebounds a night. In 2025-26 he had 12- and 8-game absences. This season his shot share is down by a fifth (usage 17 against 21 per 36 minutes) and his rebounds have fallen from 8.3 to 5.1 with Powell and rookie Caleb Wilson in the lineup. The minutes recovered in November (31 against 26.5 in October) and the assists are at 8.8, but turnovers are 3.3 and free throws 64%. Wilson's broken hand (out to about Dec 13) should return part of the ball to him for a month; the one game without Wilson was a 39-minute overtime night.",
@@ -22011,7 +22051,7 @@
   },
   "Donovan Mitchell": {
    "story": "One of the best guards in fantasy: ranked 13th, 9th, 34th and 8th over the last four seasons, missing 7 and 10 games the last two. Harden arrived in February 2026 and has been there from day one this season, so Mitchell's usage fell from 27.5 to 24.2 and his points from 26.9 to 23.0. Minutes (33), assists and threes are where they were. His free throws (78% against 86% for his career) should come back; turnovers are a little higher at 3.1. Last season his usage was 28.2 in the games without Harden, so a Harden absence is what would send it back up.",
-   "question": "Does his usage settle near 24 or climb back toward 27 next to Harden?",
+   "question": "Does his usage settle near 24 next to Harden, and do the free throws climb back toward 86%?",
    "watch": [
     "24+ points over the next 8 games",
     "steals back to 1.3+ over 8 games"
@@ -22113,6 +22153,16 @@
      "date": "2026-11-14",
      "kind": "news",
      "text": "Full rewrite: Top 20 (range to Top 35); usage 24.2 against 27.5 last season next to Harden, free throws 78% should recover; Top 10 if usage returns to 27."
+    },
+    {
+     "date": "2026-11-14",
+     "kind": "injury",
+     "text": "Sat the win over Dallas with a sore knee, along with Harden, Mobley, Allen, Watson and Merrill; off the report for Nov 16."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "news",
+     "text": "v13 rewrite: Top 20 from the 33-minute line (about 17th); the Top 10 scenario dropped, since even last season's usage would only reach about 14th next to Harden."
     }
    ],
    "arc": {
@@ -22124,8 +22174,8 @@
     "2022-23": "13th, 68 games"
    },
    "draft": "Still a Top 20 player; price him below his 8th-place finish while Harden shares the ball.",
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "Jarrett Allen": {
    "story": "Cleveland's starting center for years: ranked 37th, 47th, 55th and 63rd over four seasons. He played all 82 games in 2024-25 but missed 24 last season. His value is FG%, rebounds and blocks with no threes. He left the Nov 4 game with a right knee injury, missed two games, returned at 19 minutes and then played 32 in back-to-back games, so the knee is no longer limiting him. His usage is 13.8 per 36 minutes against 17.0 last season, and the 1.3 blocks are above last season's 0.8. In the 15 games Mobley missed last season his usage rose from 16.1 to 19.3 and his value by about two tiers.",
@@ -22156,9 +22206,9 @@
     {
      "what": "right knee",
      "from": "2026-11-04",
-     "to": "2026-11-09",
-     "missed": 2,
-     "note": "left the Nov 4 game after 7 min; out Nov 6 and Nov 7; back Nov 9 at 19 cautious minutes"
+     "to": "2026-11-14",
+     "missed": 3,
+     "note": "left the Nov 4 game after 7 min; out Nov 6 and 7; back Nov 9 at 19 minutes, then 32 and 32; sat Nov 14 again; off the report for Nov 16"
     },
     {
      "what": "unlisted absence",
@@ -22219,6 +22269,16 @@
      "date": "2026-11-14",
      "kind": "news",
      "text": "Full rewrite: Top 100 (range from Top 60); back at 32 minutes, usage 13.8 against 17.0 last season; Top 35 if usage reaches 19 as it did without Mobley last season."
+    },
+    {
+     "date": "2026-11-14",
+     "kind": "injury",
+     "text": "Sat the win over Dallas (right knee) with five other regulars; off the report for Nov 16."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "news",
+     "text": "v13 rewrite: Top 100 at about 27 minutes (about 71st); 30 minutes would be Top 60. Mobley (toe) out again Nov 16, ESPN ~Nov 18."
     }
    ],
    "arc": {
@@ -22230,8 +22290,8 @@
     "2022-23": "37th, 68 games"
    },
    "draft": "A Top 100 center with a recurring injury history; price him a tier below his 2024-25 level.",
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "James Harden": {
    "story": "Ranked 17th, 26th, 23rd and 19th over the last four seasons and durable, with 70+ games in each of the last three. He moved from the Clippers to Cleveland in February 2026 and is in his first full season next to Mitchell. His usage fell from 23.6 to 19.2 per 36 minutes, assists from 8.0 to 5.8 and free-throw attempts from 7.5 to 5.5. The field-goal percentage (39% against 43% for his career) is recovering: 38% in October, 40% in November, and he ranks 49th over the last 14 days. The smaller role stays, so he sits a tier or two below his Clippers level. In the 4 games Mitchell missed last season his usage was 26.4, with more volume but not more value.",
@@ -22270,6 +22330,13 @@
     "fit": "FG% punt builds"
    },
    "injuries": [
+    {
+     "what": "left calf tightness",
+     "from": "2026-11-14",
+     "to": "2026-11-14",
+     "missed": 1,
+     "note": "one game; off the report for Nov 16"
+    },
     {
      "what": "single games",
      "from": "2025-11-06",
@@ -22342,6 +22409,16 @@
      "date": "2026-11-14",
      "kind": "news",
      "text": "Full rewrite: up to Top 60 (range from Top 35); FG 38% in October, 40% in November, 49th over the last 14 days; usage 19.2 against 23.6 keeps him below last season's 19th."
+    },
+    {
+     "date": "2026-11-14",
+     "kind": "injury",
+     "text": "Sat the win over Dallas with left calf tightness; off the report for Nov 16."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "news",
+     "text": "v13 rewrite: Top 60 at 33 minutes (about 39th); the FG-under-40% down scenario dropped, since even 39% keeps the line in the Top 60."
     }
    ],
    "arc": {
@@ -22353,8 +22430,8 @@
     "2022-23": "17th, 58 games"
    },
    "draft": "A veteran whose value is assists, threes and FT%; price him as a Top 60 player next to Mitchell, not at his Clippers level.",
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "Peyton Watson": {
    "story": "Athletic wing who grew from a Denver bench defender (222nd, 181st) into a 40-start, 30-minute player in 2025-26 and ranked 100th, his best season, though he missed 23 games. He opened 2026-27 as a Cleveland starter, missed two games with a hamstring injury in early November and has played 28 to 30 minutes in most games since. The shooting is the drag: 36% from the field against 48% for his career and 21% from three after 41% last season, which puts him 188th (136th corrected for shooting luck). Blocks (1.5) are above last season's 1.1. The role is his own; the recovery of the shot decides whether he gets back toward the Top 100.",
@@ -25133,7 +25210,7 @@
      "from": "2026-11-14",
      "to": "2026-11-14",
      "missed": 1,
-     "note": "ESPN return Nov 16"
+     "note": "off the report for Nov 16"
     },
     {
      "what": "seven short absences (reason not listed)",
@@ -25193,6 +25270,11 @@
      "date": "2026-11-14",
      "kind": "personal",
      "text": "Missed the Memphis game for a personal reason; ESPN return Nov 16. Clowney started in his place and played 35 minutes."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "news",
+     "text": "v13 rewrite: the 33-minute line ranks about 40th, so Top 60 (was Top 35); off the report for Nov 16 after the personal absence."
     }
    ],
    "arc": {
@@ -25201,9 +25283,9 @@
     "2025-26": "ranked 21st; Brooklyn's first option, 24 pts, 52 games",
     "2024-25": "ranked 68th in Denver, 34 min, 77 games"
    },
-   "draft": "A Top 35 scorer when the free throws are normal; the ceiling depends on how much of the ball he gets next to Randle. Two healthy seasons in a row are a plus.",
-   "at": "2026-11-15T06:05:02Z",
-   "rv": 12
+   "draft": "A Top 60 scorer next to Randle, Top 35 when the free throws are normal; two healthy seasons in a row are a plus.",
+   "at": "2026-11-16T06:56:15Z",
+   "rv": 13
   },
   "Julius Randle": {
    "story": "Veteran forward who ranked 70th last season and 119th the year before in Minnesota, playing all 79 games last season. He faded late: from February his shot was 46% and his threes 27%, a value close to the Top 150 line. In Brooklyn he is first on the team in usage (23.3 per 36 minutes) and in assists and starts at 33 minutes with 7 free throws a night, so the lead-creator role is real. The cost this season is a 44% shot against 48% last season and 3.9 turnovers against 2.7. The shot should climb to about 46%, last spring's level; the turnovers belong to the role. Through 11 games he ranks 159th and the projection has him 106th for the rest of the season. At 31 his steals (0.8) and blocks (0.2) add little.",
@@ -29931,8 +30013,8 @@
     "2024-25": "27 games, season over in January; ranked 66th",
     "2023-24": "rookie, 74 games, ranked 112th"
    },
-   "draft": "Top 60 talent at 23 with a real shot load; the FG swings and health (two seasons with long absences, a groin strain this fall) are the risk.",
-   "at": "2026-11-16T06:09:18Z",
+   "draft": "Top 60 talent at 23 with a real shot load, but this season's line is a Top 100 one; FG swings and health (two seasons with long absences, a groin strain this fall) are the risk.",
+   "at": "2026-11-16T06:56:15Z",
    "rv": 13,
    "answered": [
     {
@@ -30006,6 +30088,11 @@
      "date": "2026-11-15",
      "kind": "return",
      "text": "Back from the groin strain: started, 24 min with 4 fouls, 1-for-10; Allen went back to the bench, James kept the start."
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "lesson",
+     "text": "The Top 60 view rested on his shooting recovering; at 31 minutes, even with the shooting pulled back toward his history, the line ranks about 72nd. Top 100 now; 33 minutes would be Top 60."
     }
    ]
   },
