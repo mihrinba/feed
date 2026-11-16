@@ -100,12 +100,17 @@ def short_absences(rows, lim, tdays):
 
 
 def facts_b2b(rows, team_games):
-    """Takımının arka arkaya gün maçlarında ilkini oynadıysa ikincisini kaç kez kaçırdı."""
+    """Takımının arka arkaya gün maçlarında ilkini oynadıysa ikincisini kaç kez kaçırdı (dinlendi).
+    K383 (Serhat 16 Kas): ikinciyi kaçırıp takımın sonraki maçını da kaçırdıysa o bir sakatlıktır, dinlenme değil: o B2B sayılmaz.
+    Takımın sonraki maçı henüz yoksa (en son B2B) ve ikinciyi kaçırdıysa dinlenme sayılır."""
     played = {r["date"] for r in rows}
     days = sorted(team_games)
     pairs = rested = 0
-    for a, b in zip(days, days[1:]):
+    for i, (a, b) in enumerate(zip(days, days[1:])):
         if (ymd(b) - ymd(a)).days == 1 and a in played:
+            nxt = days[i + 2] if i + 2 < len(days) else None
+            if b not in played and nxt is not None and nxt not in played:
+                continue
             pairs += 1
             rested += b not in played
     return pairs, rested
@@ -135,6 +140,13 @@ def priors(P):
                 out[n]["ss"].append((wt, a))                     # K378: each season apart (its minutes per game decide how much it says)
             gp, miss = short_absences(rs, P.get("short_absence", 3), td)
             out[n]["gp"] += wt * gp; out[n]["miss"] += wt * miss
+            # K383: past seasons' back-to-backs (each team stint against that team's games in it)
+            pl = [r for r in rs if r.get("played") and (r.get("min") or 0) > 0]
+            for t in {r["team"] for r in pl}:
+                st = [r for r in pl if r["team"] == t]
+                lo, hi = min(r["date"] for r in st), max(r["date"] for r in st)
+                bp, br = facts_b2b(st, [d for d in td[t] if lo <= d <= hi])
+                out[n]["b2b_p"] = out[n].get("b2b_p", 0.0) + wt * bp; out[n]["b2b_r"] = out[n].get("b2b_r", 0.0) + wt * br
         s = prev_season(s)
     _PRIOR[key] = out
     return out
@@ -437,7 +449,12 @@ def project(today=None, version=None, asof=False):
         base = float(pj.get("min") or wmin)
         pairs, rested = facts_b2b(rows, team_days[team])
         brate = rested / pairs if pairs else None
-        b2b = pj.get("b2b") or ("rests" if pairs >= 2 and brate is not None and brate > .5 else "plays")
+        # K383 (Serhat 16 Kas, R. Williams 77% on the second night): not plays / rests any more but a chance — this season's back-to-backs
+        # + past seasons' + the league's, balanced like the rates (KR-33). Claude's proj.b2b ("rests" / "plays") still decides when written.
+        r0, k0 = P.get("b2b_prior", [0.08, 6])
+        pp, prr = (pri.get("b2b_p", 0.0), pri.get("b2b_r", 0.0)) if pri else (0.0, 0.0)
+        b2r = (rested + prr + r0 * k0) / (pairs + pp + k0)
+        b2b = pj.get("b2b") or "chance"
         back = back_of(n)
         # sık kısa yokluk → her maçın oynanma olasılığı
         gpr = 1.0
@@ -517,6 +534,7 @@ def project(today=None, version=None, asof=False):
 
         upcoming = sorted(d for d in games.get(team, []) if d >= today)
         plan, keep, i = {}, [], 0                 # date → (p, min, drop reason)
+        tg = set(games.get(team, []))
         for d in upcoming:
             if back and d < back:
                 plan[d] = (0.0, 0.0, "out"); continue
@@ -524,6 +542,8 @@ def project(today=None, version=None, asof=False):
                 plan[d] = (0.0, 0.0, "b2b"); continue
             p = gpr
             why = ""
+            if b2b == "chance" and (d - dt.timedelta(days=1)) in tg:      # K383: the second night of a back-to-back (yesterday's game counts too)
+                p, why = gpr * (1 - b2r), "b2b2"
             if d == today and not asof and icall in (None, "probable"):    # K301 (Serhat 15 Kas): game day, not on the report or available → he plays
                 p = 1.0
             if i < dn:
@@ -536,7 +556,8 @@ def project(today=None, version=None, asof=False):
         res = {"w": w, "src": src, "why": pj.get("why", ""), "min": round(base, 1), "gp_rate": round(gpr, 2), "adj": adj,
                # şut dağılımı (Serhat 13 Kas: 3PA / 3P% tutulsun; FG düşüşünü ya da sayı artışını açıklar): bu sezon / geçmiş sezonlar
                "shot": {"now": shot(S_), "prev": shot(pri["t"]) if pri and pri["t"]["gp"] else None},
-               "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "from": "claude" if pj.get("b2b") else "data"},
+               "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "p_rest": round(b2r, 2),
+                       "prev": [round(pp, 1), round(prr, 1)], "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
                **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {})}
         for key, wno in (("cur", cur), ("next", cur + 1), ("next2", cur + 2)):   # F117: W+2 (a Monday pick-up plays from then; kept for advice, not on the card)

@@ -656,7 +656,9 @@ Zorunlu olanlar `why`, `at` (ve dakika); diğerleri yalnız gerektiğinde.
   B2B'nin hangi gecesi olduğu. **B2B'leri hep kaçıran biri questionable ise o B2B gecesini kaçıracak say** (`b2b: "rests"` + `dtd`).
   Yazmazsan motor ESPN'de day-to-day olanın ilk maçını %75 sayar.
 - **`b2b`:** `"rests"` = B2B'nin ikinci maçında dinlenmesi bekleniyor (motor o maçı düşer); `"plays"` = oynar. Emin değilsen yazma:
-  motor geçmiş B2B'lere bakar.
+  motor ikinci maça bir olasılık verir (K383): oynama oranı × (1 − dinlenme payı); pay bu sezonun, geçmiş iki sezonun ve lig ortalamasının
+  B2B'lerinden dengeyle (`ctx.projection.b2b.p_rest`); ikinciyi ve sonraki maçı kaçırdığı B2B sakatlık sayılır, dinlenme değil. `rests` / `plays`
+  yalnız takımın açık bir kararı varsa (koç / haber: "B2B'lerde oynamayacak") yazılır.
 - **`gp_rate`:** sık maç kaçıran oyuncunun oynayacağı maçların payı (0.3–1). Yazmazsan motor son iki sezonun ve bu sezonun ≤ 10 maçlık
   yokluklarından hesaplar (`ctx.projection.gp_rate`); yalnız verinin göstermediği bir şey biliyorsan yaz (yeni yük yönetimi planı).
 - **`gap` (D3):** `ctx.projection.ros.rank` oyuncunun sezon sonu projeksiyon sırasıdır ve **kademenin çapasıdır**. `ros` kademesi bu
