@@ -50,13 +50,13 @@
 - +0.7 Thomas Bryant (CLE) · son 3 maç: 19dk 13.0p 4.7r 1.3 3PM FG %52 · dakikası arttı: son 3 maç 19dk (önceki maçlar 9) · Evan Mobley yokken 22dk (normalde 12); Evan Mobley dönüşü ~18.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.7 Kenrich Williams (OKC) · son 4 maç: 25dk 8.0p 3.2r 1.2s 1.2 3PM FG %41 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.6 Meleek Thomas (CLE) · son 4 maç: 25dk 16.0p 2.8r 1.2s 2.8 3PM FG %54 · dakikası arttı: son 3 maç 28dk (önceki maçlar 22) · gelecek hafta 3 maç
-- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Caris LeVert (MIL) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
+- +0.6 Caris LeVert (MIL) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
 - +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
 - +0.3 Drew Timme (PHX) · gün gün: The Suns claimed Timme off waivers Monday, per Michael Scotto of HoopsHype.com. · gelecek hafta 4 maç
 - +0.2 Jaylon Tyson (CLE) · son 3 maç: 29dk 12.3p 2.3r 2.7 3PM FG %41 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · ilk beşe girdi · Evan Mobley yokken 32dk (normalde 21) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gün gün: Tyson (ankle) is questionable for Monday's game against the Bulls. · gelecek hafta 3 maç

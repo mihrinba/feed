@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-15_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Santi Aldama).
 - Bırakma sırası (görüşe göre, en zayıftan): Santi Aldama (ROS Top 150–150+ · görüş 2026-11-16); Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-16); Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · ↑ Top 100 (if minutes reach 30+) · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Kel'el Ware, Austin Reaves, Lauri Markkanen, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Lauri Markkanen, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Cam Spencer (MEM)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if he starts) · görüş 2026-11-16 · H6 4 maç · son 4 maç: 24dk 13.2p 2.0r 1.0s 2.5 3PM FG %63 — Grayson Allen'den iyi değil (görüşe göre)
@@ -26,18 +26,18 @@ _Son maç günü: 2026-11-15_
 - **Precious Achiuwa** — 1 Burger 🍔 (Sabonis yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-16 · son 1 maç: 14dk 10.0p 3.0r 1.0s 1.0 3PM FG %50
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Santi Aldama** (DAL, BENİM) Out: Aldama (ankle) is out for Sunday's game against the Celtics.
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- 🆕 **De'Aaron Fox** (SAS, Nevermind) Out: Fox (hip) has been ruled out for Sunday's game against the Jazz. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - 🆕 **Zach LaVine** (SAC, SRTKLR) Out: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
 - 🆕 **Ryan Rollins** (MIL, TEKGERÇEK) Out: Rollins (illness) is out for Sunday's game against the Hawks.
-- 🆕 **De'Aaron Fox** (SAS, Nevermind) Out: Fox (hip) has been ruled out for Sunday's game against the Jazz. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - 🆕 **Kyrie Irving** (DAL, Emekli) Out: Irving (knee) has been ruled out for Sunday's game against the Celtics. → dakika açılabilir: Zaccharie Risacher, Caleb Martin, Max Christie
 - 🆕 **De'Andre Hunter** (SAC, FA) Out: Hunter (hip) is out for Sunday's game against the Thunder. → dakika açılabilir: Precious Achiuwa, Leaky Black, Jonathan Mogbo
 - Sakatlık listesinden çıkanlar (sahipli): Michael Porter Jr., Brandon Miller, Nic Claxton, James Harden, Donovan Mitchell, Jarrett Allen, Ajay Mitchell, Keegan Murray
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · ↑ Top 100 (if he starts) · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~16); dakikası arttı: son 3 maç 27dk (önceki maçlar 14); Jaren Jackson Jr. yokken 18dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Lauri Markkanen yokken 21dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor — o maçta Jaren Jackson Jr., Jusuf Nurkic, Jaxson Hayes oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~16); dakikası arttı: son 3 maç 27dk (önceki maçlar 14); Lauri Markkanen yokken 21dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 18dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor — o maçta Jusuf Nurkic, Jaxson Hayes, Lauri Markkanen oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 24dk 11.2p 4.2r 1.2 3PM FG %47 · gelecek hafta 3 maç
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: Anthony Edwards yokken 16dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor
@@ -49,7 +49,7 @@ _Son maç günü: 2026-11-15_
   - Veride: dakikası arttı: son 3 maç 19dk (önceki maçlar 9); Evan Mobley yokken 22dk (normalde 12); Evan Mobley dönüşü ~18.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 19dk 13.0p 4.7r 1.3 3PM FG %52 · gelecek hafta 3 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-16
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jalen Williams, Cason Wallace, Jaylin Williams oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 8.0p 3.2r 1.2s 1.2 3PM FG %41 · gelecek hafta 3 maç
 - **Jaylon Tyson (CLE)** — ROS Top 150–150+ · görüş 2026-11-15
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi; Evan Mobley yokken 32dk (normalde 21) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor
@@ -74,8 +74,8 @@ _Son maç günü: 2026-11-15_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H5, Young Bloods): benim ilk 10 35 maç vs Young Bloods 36
-- H5 önerilen ilk 10: Kel'el Ware 3, Tyler Herro 3, Austin Reaves 3, Jaxson Hayes 4, Robert Williams III 4, John Collins 4, Grayson Allen† 2, Kevin Huerter† 4, Norman Powell† 4, Karl-Anthony Towns† 4 · yedek: Santi Aldama 3, Lauri Markkanen 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Tyler Herro 3, Jaxson Hayes 4, Karl-Anthony Towns† 4, Kevin Huerter† 4, Austin Reaves 3, Norman Powell† 4, Robert Williams III 4, Grayson Allen† 2, Kel'el Ware 3, John Collins 4 · yedek: Santi Aldama 3, Lauri Markkanen 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (2%)
 - En yakın alternatif: Santi Aldama ↔ Grayson Allen (PTS -5%, 3PM -3%, FT% -9%, TO +5%)
 
