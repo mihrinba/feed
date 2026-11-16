@@ -6268,6 +6268,16 @@ tr.lusel td{background:color-mix(in srgb,#6b5bd6 10%,transparent) !important}
 }
 td.ps button.lus,td.rp button.lus{min-width:0;width:100%;max-width:40px;padding:3px 0;font-size:10px;display:block}
 td.ps:has(button.lus){padding-right:8px !important}
+
+/* K375 (Serhat 16 Kas 18:59 / 19:01): card notes — headline and text in the ink colour (the tag alone is coloured), light and dark */
+html body .v2n .v1hd>b,html body .v1n.i.v2n .v1hd>b{color:var(--ink) !important}
+html body .v2n p{color:var(--ink)} html body .v2n p.v1one{color:var(--ink)}
+/* K376: the projection's Details — one fold under the box, its blocks as wide as the box */
+.n1pjd2{margin:10px 0 0} .n1pjd2>summary{font:700 13px Inter,sans-serif;color:var(--muted);cursor:pointer;padding:4px 0}
+.n1pjd2 .n1mst{margin:8px 0 0 !important;padding:0 !important} .n1pjd2 .n1msr{margin:0 0 8px !important;box-sizing:border-box;width:100%}
+.n1pjd2 .n1pjs{margin:8px 0 !important;padding:0 !important} .n1pjd2 .n1pjdr{margin-top:6px}
+/* K374: the phone sheet's total row is one grey block (both lines), tight */
+@media (max-width:699px){ html body #mus .ptb tr.tot{background:var(--soft)} html body #mus .ptb tr.tot td{background:transparent !important;padding-top:4px !important;padding-bottom:6px !important} html body #mus .ptb tr.tot td.n{padding-top:8px !important;padding-bottom:0 !important} }
 </style>
 </head>
 <body>
@@ -7082,7 +7092,7 @@ function ptable(w, team, compact){
     // K324 (Serhat 15 Kas): a locked week's bench has no projection; a week not started yet projects the bench too (who to start)
     else if (PJM && (!bn || PRE)) { const x = pjLine(w, s), PG = pjPG && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
-      const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
+      const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
       const pms = x.rest.drop.filter(d => d[1] !== 'b2b').length;   // K307: projected "0.9/1 left", absences "+1 missed"
       gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;
       const zz = x.g > 0 ? PJZ(PG ? pjPgL(x.l, x.g) : x.l, PG) : null; if (!bn && zz != null) ZT += zz;   // F124
@@ -8020,8 +8030,9 @@ function pcard(name){
       ...Object.entries(PJc.adj || {}).map(([k, v]) => dr(PCN[k] || k, `${pc0(v[0])} so far, expect <b class="pjv">${pc0(v[1])}</b> (${v[1] < v[0] ? 'a hot start cools toward' : 'a cold start recovers toward'} his career level)`)),
       sh ? dr('Threes', `${sh.tpa} a game${sp && sp.tpa != null ? ` (${sp.tpa} in past seasons)` : ''}`) : ''].join('');
     return `<div class="n1pj n1pjt"><div class="n1ch"><b class="pjv">${pjTab === 'ros' ? 'Rest of season' : pjTab === 'cur' ? `Week ${x.week} · rest` : `Week ${x.week}`}<i>${pjTab === 'ros' ? `~${Math.round(g)} GP` : `${g < x.g_sched - .05 ? g.toFixed(1) + '/' : ''}${x.g_sched} GP`} · ${Math.round(pg.min || x.min || PJc.min)} min</i></b><span title="Projected per-game rank and value (v: average z-score per game, the same scale as Season)">${pjTab === 'ros' && x.rank ? 'rank #' + x.rank : MN && MN.rank_now && (!MN.back || (x.from || '') < MN.back) ? `rank #${MN.rank_now} while ${esc(lnm(MN.p))} out` : 'projected'}${zt != null ? `<em class="n1sv ${zt >= 0 ? 'p' : 'n'}">${VF(zt)}<small>v</small></em>` : ''}</span></div>
-      <div class="n1c pj">${CK.map(k => `<div class="${zcl(Z[k])}"><small>${CL[k]}</small><b>${fv(k, pg[k])}</b></div>`).join('')}</div>${pjTab === 'ros' ? MST() : ''}
-      ${PJc.why && pjTab === 'ros' ? `<p class="n1pjs">${linkNames(PJc.why, (D.nbaTeam || {})[name], name)}</p>` : ''}${why.length ? `<div class="n1pjw">${why.join(' · ')}</div>` : ''}${det ? `<details class="n1pjd"><summary>How we got here</summary>${det}</details>` : ''}</div>`; };
+      <div class="n1c pj">${CK.map(k => `<div class="${zcl(Z[k])}"><small>${CL[k]}</small><b>${fv(k, pg[k])}</b></div>`).join('')}</div>${why.length ? `<div class="n1pjw">${why.join(' · ')}</div>` : ''}
+      ${(() => { const inner = `${pjTab === 'ros' ? MST() : ''}${PJc.why && pjTab === 'ros' ? `<p class="n1pjs">${linkNames(PJc.why, (D.nbaTeam || {})[name], name)}</p>` : ''}${det ? `<div class="n1pjdr">${det}</div>` : ''}`;   // K376 (Serhat 16 Kas 19:06): everything under the box behind one "Details", aligned with the box
+        return inner ? `<details class="n1pjd n1pjd2"><summary>Details</summary>${inner}</details>` : ''; })()}</div>`; };
   const PJTABS = [['ros', 'ROS'], ['next', 'Next wk']].filter(([k]) => pjHas(k));   // S146 (Serhat 15 Kas 22:14): "This wk" not needed — the week is locked; next week is what a move changes
   const cats = `<div class="n1s">Averages</div>
     <div class="n1seg${PJTABS.length ? ' n1sg6' : ''}">${[['season', 'Season'], ['l7', PJTABS.length ? '7 days' : 'Last 7 days'], ['l14', PJTABS.length ? '14 days' : 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${!pjTab && perK === k}">${l}</button>`).join('')}${PJTABS.map(([k, l]) => `<button class="pjc" data-pcp="${k}" aria-pressed="${pjTab === k}">${l}</button>`).join('')}</div>
@@ -8508,7 +8519,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   const IC = (D.injC || {})[name], newsTxt = ((D.news || {})[name] || []).map(n => (n.t || '').trim());
   if (IC && IC.c && !newsTxt.includes(IC.c.trim())) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span><b>Injury report</b></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story' && (FRESH(n.at) || (stillOut && n === injN))).forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
-    const ij = INJ.test(n.t), fs = (n.t.match(/^[^.!?]*[.!?]/) || [n.t])[0], rest = n.t.slice(fs.length).trim();   // F122: the first sentence is the headline, the rest under it
+    const ij = INJ.test(n.t), m1 = /^.*?[.!?](?=\s+["'(]?[A-Z0-9])/.exec(n.t), fs0 = m1 ? m1[0] : n.t, rs0 = n.t.slice(fs0.length).trim(), short = rs0 && rs0.split(/\s+/).length < 5, fs = short ? n.t : fs0, rest = short ? '' : rs0;   // K375: a sentence ends at . ! ? + space + a capital (not "DailyThunder.com", "Jr."); a stub of < 5 words joins the headline   // F122: the first sentence is the headline, the rest under it
     items.push({at: n.at, h: `<div class="v1n${ij ? ' i' : ''} v2n" data-at="${esc(n.at)}"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span><b>${esc(fs)}</b></div>
       ${rest ? `<p>${esc(rest)}</p>` : ''}<div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_} · ${day(n.at)}</div></div>`}); });
   if (!items.length) return OL;

@@ -364,7 +364,8 @@ PROBE = r"""
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
         // F122 / S158 (Serhat 16 Kas, replaces S119): every note = a tag + headline, the text, and one "source · date" line at the bottom
         if (!n.querySelector('.v1hd .v1tg') || !n.querySelector('.v1hd b') || !n.querySelector('.v1m') || (n.classList.contains('v1c') && !n.querySelector('p'))) add('R117', 'notta etiket / başlık / metin / kaynak · tarih eksik');
-        if (n.querySelector('.v1m') && n.querySelector('.v1m') !== n.lastElementChild) add('R117', 'kaynak · tarih satırı notun en altında değil'); });
+        if (n.querySelector('.v1m') && n.querySelector('.v1m') !== n.lastElementChild) add('R117', 'kaynak · tarih satırı notun en altında değil');
+        { const p0 = n.querySelector(':scope > p:not(.v1one)'); if (p0 && /^[a-z]/.test(p0.textContent.trim())) add('R117', `başlık cümle ortasından bölünmüş: "${p0.textContent.trim().slice(0, 30)}"`); } });   // K375
       // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
       if (ns.length > 3) add('R144', `${ns.length} açık not (en çok 3)`);
       { const nc = v1.querySelectorAll('.v1c').length; if (nc > 3) add('R144', `${nc} analiz notu (Older dahil en çok 3)`); }
