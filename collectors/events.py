@@ -757,9 +757,15 @@ def main():
     prev_inj = st.get("inj") or {}
     first = not prev_inj      # first run: just remember who is out, no flood of "new" injuries
 
+    # K357 (Serhat 16 Kas 12:59: "Ousmane Dieng bile var; doğru dürüst oynamayan, fantazi ile alakası olmayan adamları yazmamalıyız"):
+    # relevant = rostered, or the projection has him inside the Top 200, or 20+ minutes over his last 2 weeks (ESPN ownership no longer counts)
+    try:
+        PRK = {k: (v.get("ros") or {}).get("rank") or 999 for k, v in (json.load(open(os.path.join(NBA_SEASON, "proj_week.json"), encoding="utf-8")).get("players") or {}).items()}
+    except Exception:
+        PRK = {}
     def relevant(n):
-        rs = by.get(n, [])
-        return n in owner or pct(n) >= 3 or (rs and sum(r["min"] for r in rs) / len(rs) >= 20)
+        rs = [r for r in by.get(n, []) if r["date"] >= (today - dt.timedelta(days=14)).isoformat()]
+        return n in owner or PRK.get(n, 999) <= 200 or (rs and sum(r["min"] for r in rs) / len(rs) >= 20)
     for i in ([] if first else inj):
         n = i["name"]
         if i.get("status") != "Out" or prev_inj.get(n) == "Out":
@@ -773,7 +779,9 @@ def main():
                 continue
             w = [r["min"] for r in rs if r["date"] in mate_dates]
             x = [r["min"] for r in rs if r["date"] not in mate_dates]
-            if w and x and sum(x) / len(x) - sum(w) / len(w) >= 4 and relevant(m):
+            # a teammate counts when the absence lifts him to a real role: 22+ minutes without him (the time-share case: three centres at ~15 each,
+            # one goes, the others reach 22–25) — not "11 minutes instead of 7"
+            if w and x and sum(x) / len(x) - sum(w) / len(w) >= 4 and sum(x) / len(x) >= 22 and (relevant(m) or sum(x) / len(x) >= 24):
                 mates.append({"player": m, "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1)})
         if not (relevant(n) or mates):
             continue

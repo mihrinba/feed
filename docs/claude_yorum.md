@@ -165,6 +165,11 @@ söylemediğini söyler: **neden**.
   misses games, Huerter plays at a Top 75 pace; a cheap add before Monday's lock." Outlook da aynı senaryoyu bir cümleyle anar.
   **Yazılmaz:** B2B dinlenmesi, yük yönetimi, tek maçlık hastalık / ceza / izin, ufak görünen ve bir sonraki maçta dönmesi beklenen
   sakatlık ("day-to-day", "precautionary", maça geri döndü), senaryo sırası Top 100 dışı, dakika iki üç kişiye dağılacaksa. Şüphede Watch.
+- **Etiket hesaptan başlar (K350, Serhat 16 Kas 13:20; 16 Kas sabahı 133 etiketin 126'sı Watch, Add 0):** boştaki oyuncunun bugünkü satırının sırası
+  (`python3 tools/senaryo.py "<ad>" --min <proj.min>`) **Top 150 içindeyse Add** (14 takım × 12 ≈ 170 kadro yeri: Top 150 ritmindeki boştaki oyuncu
+  alınabilir oyuncudur); dışındaysa ama olası bir senaryo onu Top 100'e taşıyorsa **Spec add** (yukarıda) ya da kısa süreliyse **Stream**;
+  somut ve yakın bir tetik varsa ("Jerome'un kalçası 18 Kas'tan sonra sürerse", tarihli) **Watch**; yoksa **Nobody**. Watch varsayılan değildir:
+  tetiği `bottom`'da tarih ya da ölçülebilir eşikle yazılır. `check_takes` `k350_watch`: boştaki + sıra ≤ 150 + Watch = HATA.
 - `bottom`: **tek cümle**, 20 kelimeyi geçmez, sonucu söyler (ne kadar sürer, kim / hangi kategori). Ör. Curry: "No GSW free agent
   becomes a top-100 player; LJ Cryer is a threes-only stream until mid-December."
 Oyuncu kartı da sahipsiz oyuncuda son 7 günün `verdict` / `bottom`'unu Outlook'un sonunda gösterir (KR-25 eki): fırsat notunda ikisi her zaman yazılır. Herkese aynıdır, takıma özel değildir (G12 istisnası): "senin kadronda X'i bırak" yazılmaz. `check_takes.py`: `verdict` listede değilse
