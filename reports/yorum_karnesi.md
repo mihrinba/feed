@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 495 | 0 | 3.24 | 37% | 109/315/68 | 72/353/67 |
 | v11 | 632 | 261 | 2 | 4.16 | 67% | 97/158/6 | 99/159/3 |
 | v12 | 652 | 9 | 0 | 4.78 | 89% | 5/4/0 | 5/4/0 |
-| v13 | 302 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
+| v13 | 342 | 0 | 0 | – | – | 0/0/0 | 0/0/0 |
 
 ## Öneriler (otomatik)
 
@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** SELL HIGH calls are too optimistic: 5 of 7 measured played below the tier. → Lower the default tier for SELL HIGH by one unless the take names the reason.
 - **mid** Lint 'q_template_open' fired 431 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'num_not_in_data' fired 13 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'no_return_date' fired 6 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_trigger_window' fired 5 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
