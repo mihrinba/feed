@@ -173,6 +173,12 @@ def kulis(c):
     big = f'<div class="big"><div class="n">{bg["n"]}</div><div class="t">{E(bg["team"])}</div><div class="l">{E(bg["line"])}</div></div>'
     rv = "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{m}<small>MAÇ</small></b></div>' for n, t, m in k["revir"])
     ties = f'<div class="foot" style="margin-top:12px">{E(k["revir_more"])}</div>' if k.get("revir_more") else ""
+    if k.get("magdur"):   # T14 (16 Kas): sakatlık mağdurları, kaçan maç × oyuncunun değeri; {"title","lead","rows":[[takım, alt, sayı]],"unit"}
+        m = k["magdur"]
+        ties += (f'<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:26px 8px 10px">{E(m["title"])}</div>'
+                 f'<div class="bad" style="margin:0 0 12px">{m["lead"]}</div><div class="rv">'
+                 + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(t)}</small></span><b>{E(str(v))}<small>{E(m.get("unit", ""))}</small></b></div>'
+                           for n, t, v in m["rows"]) + '</div>')
     body = (f'<div class="wrap"><h3>WAIVER\'IN ALTINLARI</h3><div class="wv">{wv}</div>{bad}'
             f'<h3 style="margin-top:34px">REVİR</h3>{big}<div class="k" style="font-size:18px;font-weight:800;letter-spacing:.12em;color:#8a909b;margin:4px 8px 10px">SEZON · EN ÇOK MAÇ KAÇIRAN TAKIMLAR</div><div class="rv">{rv}</div>{ties}'
             f'<div class="foot">{k["foot"]}</div></div>')

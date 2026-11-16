@@ -16,10 +16,10 @@ Durum: **hazır** = çizici var · **kısmi** = veri var, çizici / hesap eksik 
 
 | # | Konu | Ne gösterir | İlginçlik ölçütü | Sıklık | Durum (veri / çizici) | Kaynak | Yayın |
 |---|---|---|---|---|---|---|---|
-| T1 | Sonuçlar + ödüller (haftanın takımı, en haram, en mağdur) | Kapak | her hafta | her hafta | hazır (`render_v2.py kapak`) | baştan | H1, H2, H3 |
-| T2 | Güç sıralaması | Herkesle oynasa; lig sırasıyla farkı; neden | her hafta | her hafta | hazır (`render_v2.py guc`) | 9 Kas | H3 |
-| T3 | Waiver'ın altınları + FAAB | En iyi waiver alımları, en pahalı FAAB | yeni isim listeye girdiyse | her hafta (kulis) | hazır (`render_v2.py kulis`) | 9 Kas | H3 |
-| T4 | Revir (haftalık kaçan maç, takım bazında) | Bu haftanın en çok kaçıranı + sezon | bir takım planın %15+'ini kaçırdıysa öne çıkar | her hafta (kulis) | hazır (kulis; detay `render_missed.py`) | lig üyesi (2 Kas) | H2, H3 |
+| T1 | Sonuçlar + ödüller (haftanın takımı, en haram, en mağdur) | Kapak | her hafta | her hafta | hazır (`render_v2.py kapak`) | baştan | H1, H2, H3, H4 |
+| T2 | Güç sıralaması | Herkesle oynasa; lig sırasıyla farkı; neden | her hafta | her hafta | hazır (`render_v2.py guc`) | 9 Kas | H3, H4 |
+| T3 | Waiver'ın altınları + FAAB | En iyi waiver alımları, en pahalı FAAB | yeni isim listeye girdiyse | her hafta (kulis) | hazır (`render_v2.py kulis`) | 9 Kas | H3, H4 |
+| T4 | Revir (haftalık kaçan maç, takım bazında) | Bu haftanın en çok kaçıranı + sezon | bir takım planın %15+'ini kaçırdıysa öne çıkar | her hafta (kulis) | hazır (kulis; detay `render_missed.py`) | lig üyesi (2 Kas) | H2, H3, H4 |
 | T5 | Yedek kulübesi | Yedekte bırakılan sayı | sonucu değiştirecek kadar büyükse | her hafta (kapak ödülü) | hazır | 9 Kas | H3 |
 | T6 | Tek hafta rekorları | 8 kategori, YENİ etiketi | rekor kırıldıysa | her hafta (kapak) | hazır | 9 Kas | H3 |
 | T7 | Kategori liderleri (haftalık en iyi / en kötü) | Eski röntgen tablosu | — | kalktı (kapakta yok, KR-7) | hazır (`render.py`) | baştan | H1, H2 |
@@ -29,14 +29,14 @@ Durum: **hazır** = çizici var · **kısmi** = veri var, çizici / hesap eksik 
 | T11 | Kategori tablosu 14 × 9 | Hafta + sezon, toplam / maç başı | — | ayda bir | hazır (`render_category_table.py`) | lig üyesi (2 Kas) | H2 |
 | T12 | **Maç sayısı ligi** | Sezon toplamında en çok / en az maç oynayan takımlar (ilk 3 / son 3), fark kaç maç, kaç kategoriye mal oldu | uçlar arası fark 10+ maç | ayda bir (ilk: H4) | kısmi (`box_weeks.week_stats` gp toplamı; çizici yok) | Serhat (14 Kas) | — |
 | T13 | **En iyi draft yapan takımlar** | Takım bazında: draft edilen oyuncuların şu ana kadar ürettiği **toplam** değer (maç başı z × oynanan maç, ya da $ karşılığı) → ilk 3 takım (+ istenirse son). Oynayan kazanır; sakat da draft sonucudur. Sonradan bırakılan / takaslanan da draft eden takıma yazılır | ilk 3 net ayrışıyorsa | ayda bir (ilk: H4) | kısmi (`draft_value.py` oyuncu bazında ve maç başı; takım toplamı yok) | Serhat (14 Kas) | — |
-| T14 | **Sakatlık mağdurları** | Sakatlıktan en çok vurulan takımlar: kaybedilen değer = kaçan maç × oyuncunun maç başı değeri (sayı değil ağırlık: Kawhi'nin 4 maçı ≠ 12. adamın 4 maçı), + IL'de yatan draft $'ı | bir takım bariz öndeyse | 3–4 haftada bir (ilk: H4) | kısmi (`box_weeks.week_missed` + `draft_value` z; birleştiren hesap yok) | Serhat (14 Kas) | — |
+| T14 | **Sakatlık mağdurları** | Sakatlıktan en çok vurulan takımlar: kaybedilen değer = kaçan maç × oyuncunun maç başı değeri (sayı değil ağırlık: Kawhi'nin 4 maçı ≠ 12. adamın 4 maçı), + IL'de yatan draft $'ı | bir takım bariz öndeyse | 3–4 haftada bir (ilk: H4) | hazır, kulis içinde (`render_v2.py` `kulis.magdur`); hesap H4'te scratch betiğiyle: starter kaçan maç (koç kararı hariç) × (maç başı z − 150. oyuncunun z'si, TO 0,5), ortalama ilk-10 maç değerine bölünür | Serhat (14 Kas) | H4 (kulis) |
 | T15 | FAAB cüzdanı | Kim ne kadar harcadı, ne kaldı, harcanan dolar başına üretilen değer; en savurgan / en cimri | bütçesi biten ya da hiç harcamayan varsa | ayda bir | fikir (`transactions.json` faab + z) | Claude | — |
 | T16 | Kıl payı | Haftayı tek blok / top çalma / üçlükle kazanan-kaybeden kategori ("1 blok daha olsa 5–4 olurdu") | bir eşleşmenin sonucu 1–2 birimle döndüyse | her hafta bakılır, varsa kapağa tek satır | fikir (hafta toplamlarından kolay) | Claude | — |
 | T17 | Lineup hatası | Yedektekini oynatsa sonuç değişir miydi (kategori / eşleşme bazında) | sonuç gerçekten değişiyorsa | varsa | kısmi (`bench` var; "sonuç değişir miydi" hesabı yok) | fikir havuzu | — |
 | T18 | Fikstür şansı | Aynı skorlarla başka fikstürde puan; rakibinin sezonun en iyi haftasına denk gelen | sezon haramı ±4 puanı geçen varsa | ayda bir | kısmi (haram sezon toplamı var) | Claude | — |
 | T19 | Bıraktın, parladı | Bırakılan oyuncunun sonrasında yaptıkları (başka takımda ya da boşta) | bırakılan biri ilk 60'a girdiyse | varsa | fikir (transactions + box) | Claude | — |
 | T20 | Draft pişmanlığı | En pahalı hayal kırıklıkları (sağlam olup üretmeyen; sakatlar ayrı) | T9'un tersi; T9 ile dönüşümlü | ayda bir | kısmi (`draft_value` zarar listesi) | Claude | — |
-| T21 | Yükselen / düşen | Son 2 hafta vs önceki haftalar: güç oranı en çok değişen 2 takım ve nedeni | fark 15+ puan (yüzde) ise | 2–3 haftada bir | fikir (haram haftalık) | Claude | — |
+| T21 | Yükselen / düşen | Son 2 hafta vs önceki haftalar: güç oranı en çok değişen 2 takım ve nedeni | fark 15+ puan (yüzde) ise | 2–3 haftada bir | fikir (haram haftalık) | Claude | H4 (güç satırlarında "geçen hafta N.") |
 | T22 | Kategori kimliği (punt profili) | Her takım neyi bırakmış, neyin kralı; "ligde 4 takım asisti bırakmış" | — | sezonda 2–3 kez | fikir | fikir havuzu | — |
 | T23 | Takas karnesi | Takastan sonra iki taraf ne kazandı | takas olduysa, 2+ hafta sonra | varsa | fikir | Claude | — |
 | T24 | Hareket karnesi | En çok / hiç hareket yapmayan takım, hareket başına kazanç | — | ayda bir | fikir | fikir havuzu | — |
@@ -53,3 +53,4 @@ Durum: **hazır** = çizici var · **kısmi** = veri var, çizici / hesap eksik 
 | H1 | 26–27 Eki | T1, T7, T8 | 2 resim (röntgen, oyuncular); üretildi |
 | H2 | 2 Kas | T1, T7, T8, T9, T10, T4 (kaçan maçlar), T11 | 7 resim; üretildi |
 | H3 | 9 Kas | T1, T5, T6 (kapak), T2, T3, T4 (kulis) | 3 resim (v2); güç sıralamasının ilk yayını |
+| H4 | 16 Kas | T1, T5, T6 (kapak), T2 + T21 (güç: geçen haftaya göre değişim satırlarda), T3, T4, T14 (kulis) | 3 resim; üretildi. Güç sırası sezon herkesle oranına göre (skill kuralı); `haram.season` power_rank son 3 haftaya bakıyor, H4'te ayrıştı |
