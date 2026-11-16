@@ -6208,6 +6208,9 @@ html body #out .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;letter-s
   html body #out .mw>.mwl>.mu-tgw{margin-top:auto !important;position:sticky;bottom:0;background:inherit}
   html body #out .mw>.mwl .mwi{flex:none !important}
 }
+
+/* Serhat 16 Kas 16:17: wide Matchups, a week not started — Week total | Per game once, centred in the header (where "Upcoming" stood) */
+html body #out .pswr.pswpj{display:flex;justify-content:center} html body #out .pswr.pswpj .pjsw{margin:0}
 </style>
 </head>
 <body>
@@ -9251,7 +9254,7 @@ function wtable(w, team){
   const head = `<thead><tr><th class="ps"></th><th class="pn">${SN(team)}</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const moves = '';   // waiver moves: League → Moves and the team page
-  return `<table class="wt${PJM ? ' pjt' : ''}"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot>${bnr ? `<tbody class="bnb">${bnr}</tbody>` : ''}</table>${PJM && !isCur ? pjSW() : ''}${moves}`;
+  return `<table class="wt${PJM ? ' pjt' : ''}"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot>${bnr ? `<tbody class="bnb">${bnr}</tbody>` : ''}</table>${moves}`;
 }
 function muWide(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
@@ -9284,7 +9287,7 @@ function muWide(w, me){
     const ctr = (R, k) => `<tr class="${R.team === me ? 'me' : ''}${SD === k ? ' mu-sel' : ''}" data-wsd="${esc(R.team)}"><td class="t">${SN(R.team)}</td>${cat.map(x => x[k.toLowerCase()]).join('')}</tr>`;
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>${ctr(A, 'A')}${ctr(B, 'B')}</tbody></table>`;
     const stL = isLive(w) ? '' : w.final ? 'Final' : played(w) ? 'In progress' : 'Not started', edg = gpEdge(w, A.team, B.team, me);
-    const sw = `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${pjKey(w) ? `<button class="pjsw${w === CUR && LIVEOK ? '' : ' ph'}" data-pjon role="switch" aria-checked="${pjOn}" title="Show projections"><span>Projected</span><i></i></button>` : ''}</div>`;   // always there (hidden when not the live week) so the pane never changes height
+    const sw = pjKey(w) && !(w === CUR && LIVEOK) && !w.final ? `<div class="pswr pswpj">${pjSW()}</div>` : `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${pjKey(w) ? `<button class="pjsw${w === CUR && LIVEOK ? '' : ' ph'}" data-pjon role="switch" aria-checked="${pjOn}" title="Show projections"><span>Projected</span><i></i></button>` : ''}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
       <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-wsd="${esc(A.team)}">${SN(A.team)}</b>${TPL(A.team)}<small>${sub(A.team)}</small></div><div class="mid"><div class="sc${PJ && PJ.up ? ' pjsc' : ''}">${PJ && PJ.up ? sc(PJ.sc[0], PJ.sc[1]) : sc(s[0], s[1])}</div><div class="mu-st">${PJ && PJ.up ? '<span class="pjv">Projected</span>' : stL}${edg ? (stL || (PJ && PJ.up) ? ' · ' : '') + edg : ''}</div>${PJ && !PJ.up ? `<div class="pjs pjv">Projected final <b>${PJ.sc[0]} – ${PJ.sc[1]}</b></div>` : ''}${sw}</div><div class="tB"><b data-wsd="${esc(B.team)}">${SN(B.team)}</b>${TPL(B.team)}<small>${sub(B.team)}</small></div></div>
       <div class="mwr">${(() => { const sd = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';
