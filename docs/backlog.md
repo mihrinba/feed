@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K383 | P2 | **B2B'nin ikinci maçına genel oynama oranı veriliyor** (Serhat 16 Kas 23:05, R. Williams III kartı: bugün @MIN, yarın yine @MIN → yarın %77). Motorda B2B kuralı ikili: bu sezon ≥2 B2B'nin yarısından fazlasını kaçırdıysa ikinci maç 0, değilse sıradan maç gibi `gp_rate` (Williams 2 B2B'nin 1'ini kaçırmış, oran 0.5 → "plays" → %77). Ayrıca "kaçırdı" sakatlığı da sayıyor; 103 oyuncu 0 < oran ≤ 0.5 ile "plays". Öneri: ikinci maç olasılığı = gp_rate × (1 − B2B dinlenme oranı), oran az örnekte geçen sezonun B2B'leri ve lig ortalamasıyla dengelenir (KR-33'teki gibi), sakatlıkla kaçırılan maç dinlenme sayılmaz; Claude'un `proj.b2b` çağrısı (rests / plays) varsa o geçer. | açık | — | main |
 
 ## 3. Hatırlatmalar
 
