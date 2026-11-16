@@ -6188,6 +6188,26 @@ html body #out .wt tfoot td:not(.ps):not(.pn){font-size:11px !important;letter-s
 @media (min-width:1080px){ #out .card.stand .stinf{padding-left:max(16px, calc((100% - 880px) / 2));padding-right:max(16px, calc((100% - 880px) / 2))} }
 /* K363 (Serhat 16 Kas, PC): Players — less room above, the search takes the rest of the row */
 @media (min-width:700px){ #out .card.pf2{padding:6px 10px} #out .pf2 .pq2r{flex:1 1 auto} #out .pf2 .pq{flex:1 1 auto;width:auto;max-width:none} }
+
+/* F122 (Serhat 16 Kas, approved mock): card notes like Yahoo — tag + headline, one line of what he did, the analysis, who · when at the bottom */
+.v2n .v1hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.v2n .v1hd>b{font:700 15px/1.3 Inter,sans-serif;color:var(--ink)}
+.v1tg{flex:none;font:800 10px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;position:relative;top:-1px}
+.v1tg-g,.v1tg-a{background:color-mix(in srgb,#6b5bd6 14%,transparent);color:#6b5bd6}
+.v1tg-i{background:color-mix(in srgb,var(--m) 14%,transparent);color:var(--m)} .v1tg-n{background:var(--soft);color:var(--muted)}
+.v2n .v1hd .v1lb{margin-left:auto}
+.v2n p.v1one{font-weight:600;color:var(--ink);margin:4px 0 0}
+.v2n p{margin:6px 0 0} .v2n .v1m{margin-top:6px;font-size:11.5px;color:var(--muted)}
+
+/* K370 (Serhat 16 Kas 15:59: "Hide list çok çirkin, liste sağdaki kısımla aynı uzunlukta olmaya çalışıyor"): wide Matchups — the match list
+   is pinned like the left menu: from under the top bar to the screen's foot, only the right side scrolls; Hide list sits at its bottom */
+@media (min-width:1080px){
+  html body #out .mw{align-items:start !important}
+  html body #out .mw>.mwl{position:sticky !important;top:calc(var(--hdrh, 56px) + 12px) !important;height:calc(100vh - var(--hdrh, 56px) - 24px) !important;max-height:none !important;
+    align-self:start !important;display:flex !important;flex-direction:column !important;overflow-y:auto;box-sizing:border-box}
+  html body #out .mw>.mwl>.mu-tgw{margin-top:auto !important;position:sticky;bottom:0;background:inherit}
+  html body #out .mw>.mwl .mwi{flex:none !important}
+}
 </style>
 </head>
 <body>
@@ -8383,12 +8403,13 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     const lab = x === newest && x.verdict ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
     const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
-    // K287 (Serhat 13 Kas, Toppin: two big "ANALYSIS · TOP 150, UNCHANGED" in a row): a game note that leaves the view where it was has no
-    // headline — one quiet line ("Analysis · Tue Nov 10, 07:24 | after the game · view unchanged"), the game line and the sentence
-    const quiet = x.kind === 'game' && /, unchanged$/.test(hd);
-    items.push({at: x.at, old: x !== newest, h: quiet ? `<div class="v1n v1c v1q" data-at="${esc(x.at)}"><div class="v1hd"><b><span class="v1cl">Analysis</span></b>${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div><div class="v1m">${day(x.at)} | ${esc(KL(x))} · view unchanged</div>
-      ${bx ? `<div class="v1bx">${esc(bx)}</div>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p></div>` : `<div class="v1n v1c" data-at="${esc(x.at)}"><div class="v1hd"><b><span class="v1cl">Analysis</span> · ${esc(hd)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
-      <div class="v1m">${day(x.at)} | ${esc(KL(x))}</div>${bx && x.kind === 'game' ? `<div class="v1bx">${esc(bx)}</div>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p></div>`}); });
+    // F122 (Serhat 16 Kas 15:44 / 15:59, approved mock; replaces S119's quiet line): like Yahoo — a tag and what happened as the headline
+    // ("GAME · Nov 14 vs BKN · 15 min"), one line of what he did (the box score, zeros dropped), the analysis under it; who · when at the bottom
+    const bp0 = bx ? bx.split(' · ') : [], bp = bp0.length > 2 && /^(bench|start(ed|er)?|starting)$/i.test(bp0[2]) ? [bp0[0], bp0[1] + ', ' + bp0[2]].concat(bp0.slice(3)) : bp0, gm = x.kind === 'game' && bp.length > 2;
+    const ttl = gm ? bp.slice(0, 2).join(' · ') + (/, unchanged$/.test(hd) ? '' : ' · ' + hd) : hd.replace(/, unchanged$/, '');
+    const one = gm ? bp.slice(2).map(z => z.split(', ').filter(y => !/^0 /.test(y)).join(', ')).filter(Boolean).join(' · ') : '';
+    items.push({at: x.at, old: x !== newest, h: `<div class="v1n v1c v2n" data-at="${esc(x.at)}"><div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Analysis'}</span><b>${esc(ttl)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
+      ${one ? `<p class="v1one">${esc(one)}</p>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p><div class="v1m">${day(x.at)} · ${esc(KL(x))}</div></div>`}); });
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
   // K298 (Serhat 15 Kas, Nurkic): while he is still Out / Doubtful and the return date has not passed, his newest injury news stays, whatever its age
@@ -8396,10 +8417,11 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   const injN = ((D.news || {})[name] || []).filter(n => n.t && n.at && INJ.test(n.t)).sort(byAt)[0];
   // K301 (Serhat 15 Kas, Peyton Watson "O"): the live injury report changed after the last news → one line from the report itself
   const IC = (D.injC || {})[name], newsTxt = ((D.news || {})[name] || []).map(n => (n.t || '').trim());
-  if (IC && IC.c && !newsTxt.includes(IC.c.trim())) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live" data-at="${esc(IC.at || '')}"><div class="v1hd"><b>Injury report</b></div><div class="v1m">${IC.at ? day(IC.at) + ' | ' : ''}ESPN injury report (live)</div><p>${esc(IC.c)}</p></div>`});
+  if (IC && IC.c && !newsTxt.includes(IC.c.trim())) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span><b>Injury report</b></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story' && (FRESH(n.at) || (stillOut && n === injN))).forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
-    items.push({at: n.at, h: `<div class="v1n${INJ.test(n.t) ? ' i' : ''}" data-at="${esc(n.at)}"><div class="v1hd"><b>${INJ.test(n.t) ? 'Injury' : 'News'}</b></div>
-      <div class="v1m">${day(n.at)} | ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_}</div><p>${esc(n.t)}</p></div>`}); });
+    const ij = INJ.test(n.t), fs = (n.t.match(/^[^.!?]*[.!?]/) || [n.t])[0], rest = n.t.slice(fs.length).trim();   // F122: the first sentence is the headline, the rest under it
+    items.push({at: n.at, h: `<div class="v1n${ij ? ' i' : ''} v2n" data-at="${esc(n.at)}"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span><b>${esc(fs)}</b></div>
+      ${rest ? `<p>${esc(rest)}</p>` : ''}<div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_} · ${day(n.at)}</div></div>`}); });
   if (!items.length) return OL;
   items.sort(byAt);
   // 10 Kas (Serhat): the newest 3 open, the rest under "Older (n)"; 12 Kas: only the newest analysis note is open — earlier ones wait under Older
@@ -8454,9 +8476,18 @@ function linkNames(t, team, self){ if (!PLRX) { const ns = [...new Set([...Objec
     if (ls.length) e = e.split(/(<b class="pln"[^>]*>[^<]*<\/b>)/).map((seg, i) => i % 2 ? seg : seg.replace(new RegExp('\\b(' + ls.map(l => l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g'), m => `<b class="pln" data-pc="${esc(by[m][0])}">${m}</b>`)).join(''); }
   return e; }
 const lastNote = (n, since) => ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && x.at >= since).sort((a, b) => b.at.localeCompare(a.at))[0];
+// K368 (Serhat 16 Kas 15:38: "değmezse Opportunities'e bile girmemeli"): only free agents worth a look — our view Top 150 or better (rest of season,
+// or a dated spell that lasts past next Monday's lock), an Add / Spec add / Stream note, or an up scenario to the Top 100 with its trigger; never a Nobody
+const TOPN = x => { const m = /^Top (\d+)$/.exec(x || ''); return m ? +m[1] : 999; };
+function oppOK(n, vd){ if (vd === 'Nobody') return false; if (['Add', 'Spec add', 'Stream'].includes(vd)) return true;
+  const t = (D.tags || {})[n]; if (!t) return false;
+  const nx = ((UP || [])[0] || {}).start || '', we = t.window_end || '';
+  if (TOPN(t.ros) <= 150) return true;
+  if (TOPN(t.tier) <= 150 && (!t.window || !we || !nx || we > addDay(nx, 2))) return true;   // a spell ending by next week's start is no use (weekly lock)
+  return (t.scenarios || []).some(z => z.dir === 'up' && TOPN(z.tier) <= 100); }
 function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
   if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
-  if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind, vd: x.verdict, bt: x.bottom})); });
+  if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; const ys = (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72); const lt = ys.slice().sort((a, b) => b.at.localeCompare(a.at))[0]; if (!lt || !oppOK(n, lt.verdict)) return; ys.forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind, vd: x.verdict, bt: x.bottom})); });
   if (ch.includes('fav') && FAV) [...FAV].forEach(n => { NEWSF(n).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.t, k: 'n'})); ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.text, k: 'c'})); });
   const seen = new Set(); return out.filter(x => { const k = x.c + x.n + x.at; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 // the "Overnight" strip (top of Matchups and Team): what is important and came after the last look — my roster's injury / status news and League › Injuries
@@ -8501,7 +8532,7 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   // F113 / KR-25 (Serhat 15 Kas): the card ends with one result line: the same verdict for everyone (Add / Stream / Watch / Hold / Nobody) + one sentence
   const VDL = (v, b) => ['Add', 'Spec add', 'Stream', 'Watch', 'Hold', 'Nobody'].includes(v) ? `<p class="tnvd"><i class="vk vk-${v.toLowerCase().split(' ')[0]}">${v}</i><span>${b ? linkNames(b) : ''}</span></p>` : '';
   const lbody = LX.map(x => { const u = HSU(x.n), nw = x.at > lsn, ow = x.c === 'inj' ? x.x.owner : ownerOf(x.n), ij = (D.inj || {})[x.n];
-    const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
+    const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([x.c !== 'inj' ? (D.yelig || {})[x.n] || (D.ppos || {})[x.n] || '' : '', cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
     if (x.c === 'inj') { const X = x.x, cn = lastNote(x.n, new Date(Date.parse(X.at) - 2 * 864e5).toISOString());   // Claude's latest note on him (it says who gains); no list under it
       return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct"><span>Analysis · ${esc(WHEN(cn.at))}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom)}` : ''}</div>`; }
     return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt)}`}</div>`; }).join('');

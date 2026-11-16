@@ -105,7 +105,12 @@ PROBE = r"""
   if (phone) document.querySelectorAll('.ntabs button, .ntabs a, .pseg button, .lsub .psm button, .lgs button').forEach(e => { if (vis(e) && e.getBoundingClientRect().height < 30) add('R6', name(e) + ' ' + Math.round(e.getBoundingClientRect().height) + 'px'); });
   // R11 geniş eşleşme ekranı: soldaki liste ile sağdaki panel aynı hizada biter
   if (view === 'mu' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), r = document.querySelector('#out .mw > .mwp');
-    if (l && r && r.getBoundingClientRect().bottom <= H && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R11', `liste alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ panel alt ${Math.round(r.getBoundingClientRect().bottom)}`); }
+    if (l && r && innerWidth < 1080 && r.getBoundingClientRect().bottom <= H && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R11', `liste alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ panel alt ${Math.round(r.getBoundingClientRect().bottom)}`); }
+  // R160 (K370 / S160, Serhat 16 Kas): geniş Matchups listesi sabit ve ekran boyu; "Hide list" listenin en altında
+  if (view === 'mu' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), tg = l && l.querySelector('.mu-tgw');
+    if (l && getComputedStyle(l).position !== 'sticky') add('R160', 'maç listesi sabit (sticky) değil');
+    if (l && Math.abs(l.getBoundingClientRect().bottom - (innerHeight - 12)) > 3) add('R160', `liste ekranın altına inmiyor (alt ${Math.round(l.getBoundingClientRect().bottom)}, ekran ${innerHeight})`);
+    if (l && tg && Math.abs(tg.getBoundingClientRect().bottom - l.getBoundingClientRect().bottom) > 12) add('R160', '"Hide list" listenin en altında değil'); }
   // R18 geniş Matchups: bütün eşleşmeler (7) kaydırmadan ekranda
   if (view === 'mu' && W >= 1080) { const it = [...document.querySelectorAll('#out .mw > .mwl > .mwi')]; const last = it[it.length - 1];
     if (last && last.getBoundingClientRect().bottom > H + 1) add('R18', `son eşleşme ${Math.round(last.getBoundingClientRect().bottom)}px > ${H}px`); }
@@ -351,9 +356,9 @@ PROBE = r"""
     { const v1 = pw.querySelector('.v1f'); if (v1) {   // R117 (KR-13, Serhat 10 Kas): v1 card — no chart, the notes newest first, every note headline + "date | source" + text
       if (pw.querySelector('svg')) add('R117', 'v1 kartta grafik var');
       const ns = [...v1.querySelectorAll(':scope > .v1n')]; ns.forEach((n, i) => { if (i && (n.dataset.at || '') > (ns[i - 1].dataset.at || '')) add('R117', `sıra bozuk (${(n.dataset.at || '').slice(0, 16)})`);
-        const q = n.classList.contains('v1q');   // K287 / S119: a game note with the view unchanged has no headline — one quiet line that says so
-        if ((!q && !n.querySelector('.v1hd b')) || !n.querySelector('.v1m') || !n.querySelector('p')) add('R117', 'notta başlık / tarih | kaynak / metin eksik');
-        if (q && (n.querySelector('.v1hd') || !/view unchanged/.test(n.querySelector('.v1m').textContent))) add('R117', 'sessiz notta başlık var ya da "view unchanged" yok'); });
+        // F122 / S158 (Serhat 16 Kas, replaces S119): every note = a tag + headline, the text, and one "source · date" line at the bottom
+        if (!n.querySelector('.v1hd .v1tg') || !n.querySelector('.v1hd b') || !n.querySelector('.v1m') || (n.classList.contains('v1c') && !n.querySelector('p'))) add('R117', 'notta etiket / başlık / metin / kaynak · tarih eksik');
+        if (n.querySelector('.v1m') && n.querySelector('.v1m') !== n.lastElementChild) add('R117', 'kaynak · tarih satırı notun en altında değil'); });
       // t3 · R144 (Serhat 10 Kas, S83): akışta en çok 3 açık not (kalanı "Older (n)"); 7 günden eski not yok; başlıkta "Claude" yok (F96: "Analysis")
       if (ns.length > 3) add('R144', `${ns.length} açık not (en çok 3)`);
       { const nc = v1.querySelectorAll('.v1c').length; if (nc > 3) add('R144', `${nc} analiz notu (Older dahil en çok 3)`); }
