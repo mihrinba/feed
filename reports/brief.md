@@ -26,14 +26,14 @@ _Son maç günü: 2026-11-15_
 - **Precious Achiuwa** — 1 Burger 🍔 (Sabonis yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-16 · son 1 maç: 14dk 10.0p 3.0r 1.0s 1.0 3PM FG %50
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) has been ruled out for Sunday's game against the Spurs. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
 - Sakatlık listesinden çıkanlar (sahipli): Michael Porter Jr., Brandon Miller, Nic Claxton, James Harden, Donovan Mitchell, Jarrett Allen, Ajay Mitchell, Keegan Murray
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · ↑ Top 100 (if he starts) · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~16); dakikası arttı: son 3 maç 27dk (önceki maçlar 14); Lauri Markkanen yokken 21dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 18dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor — o maçta Jusuf Nurkic, Lauri Markkanen, Jaxson Hayes oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~16); dakikası arttı: son 3 maç 27dk (önceki maçlar 14); Jaren Jackson Jr. yokken 18dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Lauri Markkanen yokken 21dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor — o maçta Jaxson Hayes, Jaren Jackson Jr., Lauri Markkanen oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 24dk 11.2p 4.2r 1.2 3PM FG %47 · gelecek hafta 3 maç
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: Anthony Edwards yokken 16dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor
@@ -48,7 +48,7 @@ _Son maç günü: 2026-11-15_
   - Veride: dakikası arttı: son 3 maç 19dk (önceki maçlar 9); Evan Mobley yokken 22dk (normalde 12); Evan Mobley dönüşü ~18.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 19dk 13.0p 4.7r 1.3 3PM FG %52 · gelecek hafta 3 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-16
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jalen Williams, Cason Wallace, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Jaylin Williams, Cason Wallace, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 8.0p 3.2r 1.2s 1.2 3PM FG %41 · gelecek hafta 3 maç
 - **Jaylon Tyson (CLE)** — ROS Top 150–150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi; Evan Mobley yokken 32dk (normalde 21) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor
@@ -69,8 +69,8 @@ _Son maç günü: 2026-11-15_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H5, Young Bloods): benim ilk 10 36 maç vs Young Bloods 36
-- H5 önerilen ilk 10: Norman Powell† 4, Kevin Huerter† 4, Zach LaVine 3, Robert Williams III 4, Tyler Herro 3, John Collins 4, Jaxson Hayes 4, Jordan Goodwin† 3, Austin Reaves 3, Karl-Anthony Towns† 4 · yedek: Kel'el Ware 3, Grayson Allen† 2
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Kevin Huerter G (espn), Jordan Goodwin G (bbm), Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H5 önerilen ilk 10: Robert Williams III 4, Jaxson Hayes 4, Zach LaVine 3, Austin Reaves 3, John Collins 4, Norman Powell† 4, Tyler Herro 3, Kevin Huerter† 4, Karl-Anthony Towns† 4, Jordan Goodwin† 3 · yedek: Kel'el Ware 3, Grayson Allen† 2
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Kevin Huerter G (espn), Karl-Anthony Towns C/F (bbm), Jordan Goodwin G (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Young Bloods'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, FT%, TO · geride 3PM · punt: AST (3%)
 - En yakın alternatif: Kel'el Ware ↔ Jordan Goodwin (STL -9%, BLK +9%, 3PM -4%)
 
