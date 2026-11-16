@@ -2,7 +2,6 @@
  "player": "Yves Missi",
  "team": "NOP",
  "rv": 13,
- "at": "2026-11-15T21:00:00Z",
  "sections": {
   "who": {
    "text": "A rim-running, shot-blocking center with no jumper, in his third season and still improving as a shot-blocker. His value is rebounds, blocks and field-goal percentage on low volume; free throws are the cost and have been all career. Fits a punt-FT build; hurts a balanced one.",
@@ -13,20 +12,20 @@
    "at": "2026-11-15T21:00:00Z"
   },
   "categories": {
-   "text": "Rebounds and blocks have grown every season (blocks 1.5, then 2.3, now 4.0 per 30 minutes), so this season's line, not his rookie line, sets the level: about 10.4 rebounds and 2.6 blocks per 30. Field goals stay efficient; free throws stay bad.",
-   "at": "2026-11-15T21:30:00Z",
+   "text": "Rebounds and blocks have grown every season (blocks 1.5, then 2.3 per 30 minutes, and 4.0 in his first three games this season), but three games are too few to carry much weight, so the level stays close to last season's: about 9.6 rebounds and 2.4 blocks per 30. Field goals stay efficient; free throws stay bad.",
+   "at": "2026-11-16T07:16:03Z",
    "rows": [
     {
      "cat": "reb",
-     "per30": 10.4,
+     "per30": 9.6,
      "conf": "high",
-     "basis": "blend: this season 11.4 per 30 in 61 minutes (rebounds settle fast) with 9.2 (2024-25) and 8.9 (2025-26)"
+     "basis": "9.2 (2024-25) and 8.9 (2025-26) per 30; 11.4 per 30 this season in 61 minutes, three games, so about a third of the weight"
     },
     {
      "cat": "blk",
-     "per30": 2.6,
+     "per30": 2.4,
      "conf": "medium",
-     "basis": "rising every season: 1.5 per 30 as a rookie, 2.3 last season, 4.0 in 61 minutes this season; blocks need ~3 games to be half signal, so about 40% weight on this season"
+     "basis": "rising every season: 1.5 per 30 as a rookie, 2.3 last season; 4.0 in 61 minutes this season is three games, so it nudges the rate only slightly above last season's"
     },
     {
      "cat": "fg",
@@ -120,8 +119,8 @@
   }
  ],
  "today": {
-  "text": "Starting center, healthy, one game back; about 27 minutes expected.",
-  "at": "2026-11-15T21:00:00Z",
+  "text": "Starting center, healthy, one game back from the knee bone bruise; about 27 minutes expected, with Derik Queen the threat to the start.",
+  "at": "2026-11-16T07:16:03Z",
   "min": 27,
   "available": true
  },
@@ -145,26 +144,26 @@
   {
    "id": "blk",
    "what": "blocks per 30 minutes",
-   "value": 2.6,
+   "value": 2.4,
    "conf": "medium",
-   "basis": "1.5, 2.3, then 4.0 in 61 minutes; weighted by how fast blocks settle",
+   "basis": "1.5, 2.3, then 4.0 in three games; three games carry little weight yet",
    "test": "10-game average per 30 minutes"
   }
  ],
  "view": {
-  "ros": "Top 100",
+  "ros": "Top 150",
   "range": [
-   "Top 60",
+   "Top 100",
    "Top 150"
   ],
-  "rank_est": 93,
+  "rank_est": 103,
   "line": {
    "min": 27,
    "pts": 9.45,
-   "reb": 9.36,
+   "reb": 8.64,
    "ast": 1.98,
    "stl": 0.54,
-   "blk": 2.34,
+   "blk": 2.16,
    "tpm": 0.0,
    "tov": 1.03,
    "fg": 0.56,
@@ -178,8 +177,8 @@
    "tier": "Top 60",
    "if": "averages 30+ minutes over 5 games",
    "p": "possible",
-   "status": "waiting",
-   "why": "about 70th at 30 minutes with this season's block rate"
+   "status": "dropped",
+   "why": "with the block rate weighted toward last season, 30 minutes is about a Top 100 line, not Top 60 (new scenario min30)"
   },
   {
    "id": "down22",
@@ -187,8 +186,26 @@
    "tier": "Top 150",
    "if": "fouls and Queen hold him near 24 minutes or the blocks fall back toward 2 per 30",
    "p": "possible",
+   "status": "dropped",
+   "why": "the view itself is now Top 150 at 27 minutes; the downside is losing the start (new scenario bench)"
+  },
+  {
+   "id": "min30",
+   "dir": "up",
+   "tier": "Top 100",
+   "if": "averages 30+ minutes over 5 games",
+   "p": "possible",
    "status": "waiting",
-   "why": "about 110th at 24 minutes"
+   "why": "about 99th at 30 minutes"
+  },
+  {
+   "id": "bench",
+   "dir": "down",
+   "tier": "150+",
+   "if": "loses the start to Queen",
+   "p": "possible",
+   "status": "waiting",
+   "why": "off the bench last season he ranked 237th at 19.7 minutes"
   }
  ],
  "changes": [
@@ -203,6 +220,13 @@
    "what": "150+ → Top 100 (~93rd), range Top 60 – Top 150",
    "why": "the level comes from this season's expected line, not the rookie season: blocks have risen every year (1.5, 2.3, 4.0 per 30) and rebounds with them; at 27 minutes that line ranks about 93rd",
    "event": "Serhat 15 Kas 20:46"
+  },
+  {
+   "at": "2026-11-16T07:16:03Z",
+   "what": "Top 100 → Top 150, range Top 100 – Top 150",
+   "why": "KR-32: the tier comes from the expected line at 27 minutes; three games of blocks and rebounds are too few to lift the rates far above last season's, and that line ranks in the Top 150",
+   "event": "review:Yves Missi:2026-11-16:due"
   }
- ]
+ ],
+ "at": "2026-11-16T07:17:08Z"
 }
