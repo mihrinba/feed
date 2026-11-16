@@ -468,10 +468,15 @@ def project(today=None, version=None, asof=False):
             dm = next((d for d in (st.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
             if dm:
                 mate = {"p": dm["p"], "from": "deps"}
-        mback = None
+        mback, msure = None, True
         if mate:
             mi = INJ.get(mate["p"]) or {}
-            mback = back_of(mate["p"]) if (mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out") else today   # not out now → already back
+            mout = mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out"
+            mback = back_of(mate["p"]) if mout else today   # not out now → already back
+            # K380 (Serhat 16 Kas, Hayes / Nurkic): a return date that is a guess ("re-evaluated on…", or no date at all) is not a return:
+            # proj.mate.back_sure false, or no written / ESPN date → the week after the guessed date is half out, half back
+            mst = PST.get(mate["p"]) or {}
+            msure = (not mout) or (mate.get("back_sure") is not False and bool(mst.get("return") or mi.get("return")))
         ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
         mu = mate_usg(box, mate, team) if mate and (mback is None or mback > today) else 1.0
         if mate and mu != 1.0:
@@ -499,7 +504,15 @@ def project(today=None, version=None, asof=False):
             if fill and (d < fback if fback else bool(upcoming) and d == upcoming[0]):
                 return float(fill["min"])
             if mate:
-                return float(mate.get("min_out") or base) if (mback is None or d < mback) else float(mate.get("min_back") or base)
+                mo, mb = float(mate.get("min_out") or base), float(mate.get("min_back") or base)
+                if mback is None or d < mback:
+                    return mo
+                # K380: the returning teammate plays limited minutes at first — the first 3 games after his return step down from min_out to min_back
+                k = sum(1 for x in upcoming if mback <= x < d)
+                m = mo + (mb - mo) * (k + 1) / 4 if k < 3 else mb
+                if not msure and d < mback + dt.timedelta(days=7):
+                    m = (mo + m) / 2
+                return round(m, 1)
             return base
 
         upcoming = sorted(d for d in games.get(team, []) if d >= today)
@@ -525,7 +538,7 @@ def project(today=None, version=None, asof=False):
                "shot": {"now": shot(S_), "prev": shot(pri["t"]) if pri and pri["t"]["gp"] else None},
                "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
-               **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None}} if mate else {})}
+               **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {})}
         for key, wno in (("cur", cur), ("next", cur + 1), ("next2", cur + 2)):   # F117: W+2 (a Monday pick-up plays from then; kept for advice, not on the card)
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
@@ -562,7 +575,9 @@ def project(today=None, version=None, asof=False):
         if mate and (mback is None or mback > today):
             # K296: until the teammate is back today's rates; after it the earlier role (prior seasons' rates and minutes when there are any,
             # else today's rates at `min_back`), weighted by the games in each stretch. No return date → the whole rest of the season as now.
-            sh = 1.0 if mback is None else min(1.0, max(0, before(mback) - before(back)) / max(1, left_all - before(back)))
+            # K380: the 3 step-down games after his return count as half out (1.5 games), an uncertain date adds half a week more
+            ext = 1.5 + (0 if msure else 0.5 * 7 * dens)
+            sh = 1.0 if mback is None else min(1.0, (max(0, before(mback) - before(back)) + ext) / max(1, left_all - before(back)))
             mo = float(mate.get("min_out") or base)
             La = usg_boost(line(rate, pct, mo), mu)
             PT = pri["t"] if pri else None

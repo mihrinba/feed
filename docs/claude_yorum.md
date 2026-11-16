@@ -646,7 +646,9 @@ Zorunlu olanlar `why`, `at` (ve dakika); diğerleri yalnız gerektiğinde.
 - **`ramp`:** sakatlıktan dönen ya da dakikası kademeli artacak oyuncunun **oynayacağı ilk maçlarının dakikaları**, sırayla (en çok 6);
   bitince `min` geçerli. Veriden / haberden: kısıtlama yoksa yazma.
 - **`mate`:** dakikası bir takım arkadaşının yokluğuna bağlıysa: o yokken (`min_out`) ve dönünce (`min_back`); `ctx.facts.opportunity`'deki
-  "X yokken" dakikaları. Dönüş tarihini motor sakatlık verisinden alır, sen yazmazsın. Aynı oyuncu `deps`'te `mate_out` olarak da durur
+  "X yokken" dakikaları. Dönüş tarihini motor sakatlık verisinden alır, sen yazmazsın. Motor dönüşten sonraki ilk 3 maçı kademeli
+  indirir (`min_out` → `min_back`; dönen oyuncu kısıtlı oynar, K380). Dönüş tarihi kesin değilse ("X tarihinde yeniden değerlendirilecek",
+  tahmini tarih) `"back_sure": false` yaz: tahmini tarihten sonraki bir hafta yarı yarıya sayılır. Değerlendirme tarihi dönüş tarihi değildir. Aynı oyuncu `deps`'te `mate_out` olarak da durur
   (Outlook ile projeksiyon aynı olguya bağlanır; olgu bozulunca ikisi birlikte yeniden yazdırılır).
 - **`dtd` (day-to-day kararı; Serhat 13 Kas: "probable mı doubtful mu, Claude belirlemeli"):** oyuncu day-to-day / questionable ise
   sıradaki `games` maç için çağrını yaz: `probable` (≈ %90 oynar), `questionable` (≈ %55), `doubtful` (≈ %15), `out` (0). Neye bak:
