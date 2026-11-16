@@ -23,9 +23,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "ipadL": (1180, 820, False),
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -77,7 +77,7 @@ PROBE = r"""
     document.querySelectorAll('.lgt.pl2').forEach(t => { if (!vis(t)) return; const hs = [...t.querySelectorAll('thead th:not(.rk):not(.t)')].filter(vis), tr = [...t.querySelectorAll('tbody tr')].find(vis);
       if (!tr) return; const cs = [...tr.querySelectorAll('td:not(.pn):not(.rk)')].filter(vis), mid = e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; };
       cs.forEach((c, i) => { if (hs[i] && Math.abs(mid(c) - mid(hs[i])) > 3) add('R4', `Players sütun ${i + 1} başlıkla hizalı değil`); }); });
-    T.forEach(([rs, ns, cs]) => document.querySelectorAll(rs).forEach(tr => { if (!vis(tr)) return; const n = tr.querySelector(ns), c = [...tr.querySelectorAll(cs)].find(vis);
+    T.forEach(([rs, ns, cs]) => document.querySelectorAll(rs).forEach(tr => { if (!vis(tr) || tr.closest('#mus')) return;   /* F123 / S162: the phone team sheet has two-line rows like Players */ const n = tr.querySelector(ns), c = [...tr.querySelectorAll(cs)].find(vis);
       if (!n || !c || !vis(n)) return; const d = Math.abs(lineMid(n) - lineMid(c)); if (d > 4) add('R4', `${rs.split(' ')[0]} "${n.textContent.trim().slice(0, 14)}" ${d.toFixed(0)}px`); }));
   }
   // R37 kart kutuları (This week, Next week, Draft…): yazı kutudan taşmaz, kesilmez
@@ -95,7 +95,7 @@ PROBE = r"""
   const FIT = {lg: '#out .card.stand table', lg_stats: '#out .card.lg table.lgt', mu_team: '#out .mi.open .ptb, #out #mus .ptb', lg_bud: '#out .card.bud table'};
   if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
     const ms = document.querySelector('#out #mus .box');   // F93 (phones): the players are in the bottom sheet — its table up to Total fits the sheet without scrolling
-    if (view === 'mu_team' && ms) { const b = ms.getBoundingClientRect(); if (r.bottom > b.bottom + 1) add('R5', `pencerede Total görünmüyor (${Math.round(r.bottom)} > ${Math.round(b.bottom)})`); }
+    if (false && view === 'mu_team' && ms) {   /* F123 / S162 (Serhat 16 Kas): the sheet's rows are two-line, it scrolls with its column names fixed (K372) */ const b = ms.getBoundingClientRect(); if (r.bottom > b.bottom + 1) add('R5', `pencerede Total görünmüyor (${Math.round(r.bottom)} > ${Math.round(b.bottom)})`); }
     else if (view === 'mu_team') { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
       if (r.bottom - top > navTop - 70) add('R5', `Players → Total ${Math.round(r.bottom - top)}px > ekran ${Math.round(navTop - 70)}px`); }
     else if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
@@ -106,6 +106,12 @@ PROBE = r"""
   // R11 geniş eşleşme ekranı: soldaki liste ile sağdaki panel aynı hizada biter
   if (view === 'mu' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), r = document.querySelector('#out .mw > .mwp');
     if (l && r && innerWidth < 1080 && r.getBoundingClientRect().bottom <= H && Math.abs(l.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom) > 2) add('R11', `liste alt ${Math.round(l.getBoundingClientRect().bottom)} ≠ panel alt ${Math.round(r.getBoundingClientRect().bottom)}`); }
+  // R164 (F124 / S164): Edit lineup — the bar is open, a slot is picked (mu_ed_pj) / the swap left a Reset (mu_ed2_pj); the slot buttons fit their cell
+  if (view === 'mu_ed_pj' || view === 'mu_ed2_pj') { const tb = [...document.querySelectorAll('.lutb.on')].find(vis);
+    if (!tb) add('R164', 'Edit lineup açılmadı'); else {
+      if (view === 'mu_ed_pj' && ![...document.querySelectorAll('button.lus.on')].some(vis)) add('R164', 'seçili slot yok');
+      if (view === 'mu_ed2_pj' && ![...tb.querySelectorAll('[data-lud=reset]')].some(vis)) add('R164', 'takas sonrası Reset yok');
+      document.querySelectorAll('button.lus').forEach(b => { if (!vis(b)) return; const c = b.parentElement.getBoundingClientRect(), r = b.getBoundingClientRect(); if (r.right > c.right + 1 || r.left < c.left - 1) add('R164', 'slot düğmesi hücresinden taşıyor'); }); } }
   // R160 (K370 / S160, Serhat 16 Kas): geniş Matchups listesi sabit ve ekran boyu; "Hide list" listenin en altında
   if (view === 'mu' && W >= 1080) { const l = document.querySelector('#out .mw > .mwl'), tg = l && l.querySelector('.mu-tgw');
     if (l && getComputedStyle(l).position !== 'sticky') add('R160', 'maç listesi sabit (sticky) değil');
@@ -740,6 +746,12 @@ def open_view(p, url, view, phone):
     if view == "mu_team": musZ() if narrow else tap('#out .mi.open [data-v="Z"]')
     if view in ("mu_next_pj", "mu_pt_pj"): tap('.wchips .wch.on + .wch, [data-step="1"]'); p.wait_for_timeout(300)   # F102: next week, my matchup — projected totals
     if view == "mu_pt_pj": (p.evaluate("() => { const b = document.querySelector('#out .mi.open [data-mus]'); if (b) b.click(); }") if narrow else None); p.wait_for_timeout(300)   # my players' projected week (phones: the team's sheet)
+    if view in ("mu_ed_pj", "mu_ed2_pj"):   # F124: next week, my players (phones: the sheet), Edit lineup, a starter picked (mu_ed) / swapped with a bench player (mu_ed2)
+        tap('.wchips .wch.on + .wch, [data-step="1"]'); p.wait_for_timeout(300)
+        if narrow: p.evaluate("() => { const b = document.querySelector('#out .mi.open [data-mus]'); if (b) b.click(); }"); p.wait_for_timeout(300)
+        p.evaluate("() => { const b = [...document.querySelectorAll('[data-lud=edit]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(200)
+        p.evaluate("v => { const bs = [...document.querySelectorAll('tr:not(.bn) button.lus')].filter(x => x.offsetParent); const b = (v === 'mu_ed2_pj' ? bs.filter(x => x.textContent === 'Util').pop() : bs.find(x => x.textContent === 'G')) || bs[0]; if (b) b.click(); }", view); p.wait_for_timeout(200)
+        if view == "mu_ed2_pj": p.evaluate("() => { const b = [...document.querySelectorAll('tr.bn button.lus:not([disabled])')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(300)
     if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": (musZ() if narrow else tap('#out .mi.open [data-v="Z"]')); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
