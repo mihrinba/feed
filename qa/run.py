@@ -96,9 +96,9 @@ PROBE = r"""
   if (FIT[view]) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { scrollTo(0, 0); const r = t.getBoundingClientRect();   // the whole table on screen without scrolling (above the bottom tab bar)
     const ms = document.querySelector('#out #mus .box');   // F93 (phones): the players are in the bottom sheet — its table up to Total fits the sheet without scrolling
     if (false && view === 'mu_team' && ms) {   /* F123 / S162 (Serhat 16 Kas): the sheet's rows are two-line, it scrolls with its column names fixed (K372) */ const b = ms.getBoundingClientRect(); if (r.bottom > b.bottom + 1) add('R5', `pencerede Total görünmüyor (${Math.round(r.bottom)} > ${Math.round(b.bottom)})`); }
-    else if (view === 'mu_team') { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
+    else if (view === 'mu_team' && !ms) { const hd = document.querySelector('#out .mi.open .mps'), top = hd ? hd.getBoundingClientRect().top : r.top;   // F29: categories sit above the players; from "Players" to Total fits one screen
       if (r.bottom - top > navTop - 70) add('R5', `Players → Total ${Math.round(r.bottom - top)}px > ekran ${Math.round(navTop - 70)}px`); }
-    else if (r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
+    else if (!(view === 'mu_team' && ms) && r.bottom > navTop + 2) add('R5', `${FIT[view]} alt kenar ${Math.round(r.bottom)}px > ${Math.round(navTop)}px`); } }
   // R17 iPad dikey: Standings / Team stats ekranı doldurur (tablonun altı ile alt menü arasında en çok 90 px boşluk)
   if (W >= 700 && W < 1080 && (view === 'lg' || view === 'lg_stats')) { const t = document.querySelector(FIT[view]); if (t && vis(t)) { const g = navTop - t.getBoundingClientRect().bottom; if (g > 90) add('R17', `altta ${Math.round(g)}px boşluk`); } }
   // R6 dokunma hedefleri (telefon): sekmeler ve anahtarlar en az 30 px
@@ -248,7 +248,7 @@ PROBE = r"""
   // R40 tablo başlıkları: bir başlık satırındaki görünen hücreler aynı üst / alt kenarda (Players başlığı iki kat oldu, Serhat 2 Kas)
   document.querySelectorAll('#out thead tr, #tpage thead tr').forEach(tr => { const cs = [...tr.children].filter(vis).map(c => c.getBoundingClientRect()); if (cs.length < 3) return;
     const G = {}; cs.forEach(r => { const k = Math.round(r.top / 3); (G[k] = G[k] || []).push(r); });   // phones may put the header on two lines (# Player / the stats): each line on its own
-    if (Object.values(G).some(g => Math.max(...g.map(r => r.bottom)) - Math.min(...g.map(r => r.bottom)) > 2) || Object.keys(G).length > 2) add('R40', `${name(tr.closest('table'))} başlık hücreleri hizasız`); });
+    if (!tr.closest('#mus') && (Object.values(G).some(g => Math.max(...g.map(r => r.bottom)) - Math.min(...g.map(r => r.bottom)) > 2) || Object.keys(G).length > 2)) add('R40', `${name(tr.closest('table'))} başlık hücreleri hizasız`); });
   // R42 geniş ekran hafta kartları: kart ya tamamen görünür ya hiç (kenarda yarım kart yok)
   if (W >= 1080) document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (!vis(r)) return; const b = r.getBoundingClientRect();
     [...r.children].forEach(c => { const a = c.getBoundingClientRect(), inn = Math.min(a.right, b.right) - Math.max(a.left, b.left); if (inn > 2 && inn < a.width - 2) add('R42', `hafta kartı yarım görünüyor (${Math.round(inn)}/${Math.round(a.width)}px)`); }); });

@@ -6220,13 +6220,14 @@ html body header .logo{flex:none} html body header .logo svg{width:100%;height:1
 @media (max-width:699px){
   html body #mus .ptb,html body #mus .ptb thead,html body #mus .ptb tbody{display:block;width:100%}
   html body #mus .ptb colgroup{display:none}
-  html body #mus .ptb tr{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:center}
-  html body #mus .ptb thead th.rp,html body #mus .ptb thead th.n{display:none}
+  html body #mus .ptb tr{display:grid;grid-template-columns:34px repeat(9,minmax(0,1fr));align-items:start}   /* Serhat 18:31: the slot left, centred over both lines; the numbers start under the photo */
+  html body #mus .ptb thead th.n{display:none} html body #mus .ptb thead th.rp{grid-column:1;border:0 !important}
+  html body #mus .ptb thead tr{background:var(--soft)} html body #mus .ptb thead th{align-self:stretch;background:transparent !important}
   html body #mus .ptb thead th{padding:7px 0 !important;height:auto !important;text-align:center}
   html body #mus .ptb tbody td{height:auto !important;padding:2px 0 8px !important;text-align:center;border-bottom:0 !important}
-  html body #mus .ptb tbody td.rp{grid-column:1;grid-row:1;padding:9px 0 0 10px !important;text-align:left;align-self:start}
-  html body #mus .ptb tbody td.n{grid-column:2 / -1;grid-row:1;position:relative !important;left:auto !important;padding:8px 10px 3px 40px !important;text-align:left;min-width:0 !important;max-width:none !important;width:auto !important;background:transparent !important}
-  html body #mus .ptb td.n .plph{display:block;position:absolute;left:2px;top:7px;width:30px;height:30px;border-radius:50%;background:var(--soft);overflow:hidden}
+  html body #mus .ptb tbody td.rp{grid-column:1;grid-row:1 / span 2;padding:0 0 0 6px !important;text-align:left;align-self:center}
+  html body #mus .ptb tbody td.n{grid-column:2 / -1;grid-row:1;position:relative !important;left:auto !important;padding:8px 10px 3px 38px !important;text-align:left;min-width:0 !important;max-width:none !important;width:auto !important;background:transparent !important}
+  html body #mus .ptb td.n .plph{display:block;position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--soft);overflow:hidden}
   html body #mus .ptb td.n .plph svg,html body #mus .ptb td.n .plph img{position:absolute;inset:0;width:100%;height:100%} html body #mus .ptb td.n .plph svg{fill:color-mix(in srgb,var(--muted) 35%,transparent)}
   html body #mus .ptb td.n .plph img{object-fit:cover;object-position:center top;transform:scale(1.25) translateY(8%)} html body #mus .ptb td.n .plph.ok svg{display:none}
   html body #mus .ptb td.n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
