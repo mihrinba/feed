@@ -73,8 +73,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
-| K384 | P3 | **Telefon: Matchups › takım penceresi biraz daha yukarı uzasın** (Serhat 16 Kas 23:07, ekran görüntüsü). K373'ten sonra pencere üst barın hemen altından (~%12) açılıyor; üstte eşleşme kartı ve üst bar görünüyor. Öneri: üst barın da üstüne çıkıp ekranın tepesinden ~16 px aşağıda dursun (tutamak + karartılmış şerit kalsın, dokununca kapanır); S165 / K373 kuralı buna göre güncellenir. | açık | K373 | dev |
-| K385 | P1 | **Edit lineup (telefon): yedeği seçince pencere yukarı zıplıyor** (Serhat 16 Kas 23:12, W6 Underwood, G. Allen BN seçilince). Seçim tabloyu yeniden çiziyor, pencerenin kaydırma yeri sıfırlanıyor; seçilen oyuncu ekrandan kayboluyor. Düzeltme: yeniden çizimden önce kaydırma yeri saklanıp sonra geri konur (K366'daki gibi zıplama olmaz); R164'e "seçimden sonra kaydırma yeri aynı" ölçüsü. | açık | F124 | dev |
 
 ## 3. Hatırlatmalar
 
@@ -87,6 +85,8 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K384 | P3 | **Telefon: Matchups › takım penceresi biraz daha yukarı uzasın** (Serhat 16 Kas 23:07, ekran görüntüsü). K373'ten sonra pencere üst barın hemen altından (~%12) açılıyor; üstte eşleşme kartı ve üst bar görünüyor. Öneri: üst barın da üstüne çıkıp ekranın tepesinden ~16 px aşağıda dursun (tutamak + karartılmış şerit kalsın, dokununca kapanır); S165 / K373 kuralı buna göre güncellenir. | Dev'de (17 Kas, a6f56f3): pencere ekranın tepesinden 16 px aşağıda (S162) | K373 | dev |
+| K385 | P1 | **Edit lineup (telefon): yedeği seçince pencere yukarı zıplıyor** (Serhat 16 Kas 23:12, W6 Underwood, G. Allen BN seçilince). Seçim tabloyu yeniden çiziyor, pencerenin kaydırma yeri sıfırlanıyor; seçilen oyuncu ekrandan kayboluyor. Düzeltme: yeniden çizimden önce kaydırma yeri saklanıp sonra geri konur (K366'daki gibi zıplama olmaz); R164'e "seçimden sonra kaydırma yeri aynı" ölçüsü. | Dev'de (17 Kas, a6f56f3): yeniden çizimde pencere listesinin kaydırma yeri korunur (S174) | F124 | dev |
 | F125 | P2 | **Telefon takım penceresi: toplam satırı altta sabit koyu şerit** (Serhat 16 Kas 23:08 "projected satırını sevmiyorum, total satırı da aynı"; üç çizimden 23:12'de A). Total / Projected / Projected today pencerenin altına yapışık, liste kayarken hep görünür; etiket + maç sayısı tek satır, dokuz sayı sütunlarda. | Dev'de (16 Kas): S173 (S168'in görünüşü değişti) | — | dev |
 | K382 | P2 | **Geniş Matchups: Projected / Total satırının sayıları hizasız** (Serhat 16 Kas 21:44: "projected yazısının hizası çok kötü"). Toplam satırı sayıları 10–11 px, hücre kenarına yapışık; oyuncu sayılarının altına düşmüyordu. | Dev'de (16 Kas, 8ace530): aynı sağ boşluk ve punto (1440–1499 px'de 11 px); S172 | — | dev |
 
