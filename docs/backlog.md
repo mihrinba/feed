@@ -85,6 +85,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K382 | P2 | **Geniş Matchups: Projected / Total satırının sayıları hizasız** (Serhat 16 Kas 21:44: "projected yazısının hizası çok kötü"). Toplam satırı sayıları 10–11 px, hücre kenarına yapışık; oyuncu sayılarının altına düşmüyordu. | Dev'de (16 Kas, 8ace530): aynı sağ boşluk ve punto (1440–1499 px'de 11 px); S172 | — | dev |
 
 ## Bitti
 
