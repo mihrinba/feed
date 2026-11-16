@@ -195,6 +195,16 @@ def karar():
     # hat bayat mı (gündüz saatlerinde)
     if n - hat_t > dt.timedelta(hours=C.get("hat_bayat_saat", 7)) and 6 <= ams.hour <= 23:
         ekle("hat", "hat_iste", f"son hat {H['son_bitis']} ({(n - hat_t).total_seconds() / 3600:.1f} saat önce)")
+    # Yahoo (Serhat 16 Kas 13:19: "tek yerden organize"): waivers are processed at 10:17 Amsterdam; if Yahoo was not read after that (GitHub's
+    # scheduled read can be skipped) or the last read is older than 5 h in the daytime → ask for a run (the hat reads Yahoo first)
+    Y = load(os.path.join(ROOT, "data", "league", "2026-27", "sources", "yahoo_pages.json"), {}) or {}
+    try:
+        yt = dt.datetime.strptime(Y.get("last_ok") or "2000-01-01 00:00", "%Y-%m-%d %H:%M").replace(tzinfo=AMS)
+    except ValueError:
+        yt = dt.datetime(2000, 1, 1, tzinfo=AMS)
+    wv = ams.replace(hour=10, minute=17, second=0, microsecond=0)
+    if not any(x["adim"] == "hat" for x in out) and 6 <= ams.hour <= 23 and ((ams >= wv and yt < wv) or (ams - yt) > dt.timedelta(hours=5)):
+        ekle("hat", "hat_iste", f"Yahoo en son {yt:%d %b %H:%M} okundu" + (" (bugünkü waiver'lardan önce)" if ams >= wv and yt < wv else ""))
     # yorumlar: bekleyen olay var ve bu veriyle henüz yazılmadı
     ev, y = H.get("olaylar") or {}, A.get("yorumlar") or {}
     if ev.get("sayi") and H.get("veri_saati", "") > y.get("girdi_veri_saati", "") and not calisiyor("yorumlar"):
