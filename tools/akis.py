@@ -154,10 +154,10 @@ def karar():
     # hafta bitti: iyileştirme turu (başlat) ve röntgen (haber)
     fin = W.get("son_biten")
     if fin:
-        if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12:
+        if (A.get("iyilestirme") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) and not calisiyor("iyilestirme") and ams.hour >= 12 \
+                and ((C.get("adimlar") or {}).get("iyilestirme") or {}).get("trigger"):   # Serhat 16 Kas: tur durdu (trigger boş) → önerilmez
             ekle("iyilestirme", "baslat", f"Hafta {fin} bitti, sonuçlar tamam; bu hafta için tur yapılmadı")
-        if (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
-            ekle("rontgen", "haber", f"Hafta {fin} bitti: röntgen hazırlanabilir (sohbette, mihrinba-hafta-rontgeni)")
+        # röntgen hatırlatması yok (Serhat 16 Kas): Pazartesi 10:43 röntgen önerileri görevi biten haftayı kendisi ele alır
     # Yahoo sayfaları okunamıyorsa
     if K.get("yahoo_ok") is False:
         ekle("kadro", "haber", "Yahoo sayfa toplayıcısı son çalışmada okuyamadı (data/league/<sezon>/sources/yahoo_pages.json)")
