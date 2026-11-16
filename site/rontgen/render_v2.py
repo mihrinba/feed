@@ -105,6 +105,9 @@ h3::after{{content:"";flex:1;height:3px;border-radius:2px;background:{NAVY};opac
 /* 16 Kas: sonuçlarda maç alt satırı, kısa haberler, draft karnesi */
 .mu.mu2{height:86px} .mu .t small{display:block;font-family:Inter;font-size:18px;font-weight:600;color:#9aa0ab;margin-top:2px}
 .nw{padding:6px 26px} .ni{font-size:23px;line-height:1.4;color:#3d4350;white-space:normal;padding:16px 0} .ni+.ni{border-top:1px solid #edf0f5} .ni b{color:#15171d}
+.dt{padding:4px 22px} .dtr{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:0 14px;align-items:center;padding:12px 0} .dtr+.dtr{border-top:1px solid #edf0f5}
+.dtt{font-family:Oswald;font-size:28px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .dtt small{display:block;font-family:Inter;font-size:16px;font-weight:700;color:#8a909b}
+.dtc{font-size:20px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .dtc small{display:block;font-size:18px;font-weight:600;color:#5b616d;margin-top:2px} .dtc small b{color:#1f9d55} .dtc small i{font-style:normal;color:#d64531;font-weight:700}
 .dr{display:flex;align-items:baseline;justify-content:space-between;gap:20px} .dr .bg{margin-top:0;font-size:60px}
 """
 
@@ -208,7 +211,11 @@ def draft(c):
                 f'<div class="ln">▲ {x["best"]}</div><div class="ln" style="margin-top:6px">▼ {x["worst"]}</div></div>')
     body = (f'<div class="wrap"><div class="foot" style="margin:0 6px 20px;font-size:23px;color:#3d4350">{d["lead"]}</div>'
             f'<h3>EN İYİ DRAFT</h3>' + "".join(card(x, "g") for x in d["top"])
-            + f'<h3 style="margin-top:34px">EN KÖTÜ DRAFT</h3>' + "".join(card(x, "r") for x in d["bottom"])
+            + (f'<h3 style="margin-top:34px">EN KÖTÜ DRAFT</h3>' + "".join(card(x, "r") for x in d["bottom"]) if d.get("bottom") else "")
+            + (f'<h3 style="margin-top:34px">{E(d.get("table_title", "HERKESİN EN PAHALI 3 ALIMI"))}</h3><div class="card dt">'
+               + "".join(f'<div class="dtr"><div class="dtt">{E(t)}<small>${w}</small></div>'
+                         + "".join(f'<div class="dtc">{E(n)}<small>{v}</small></div>' for n, v in picks) + '</div>'
+                         for t, w, picks in d["table"]) + '</div>' if d.get("table") else "")
             + (f'<div class="bad" style="margin-top:26px">{d["note"]}</div>' if d.get("note") else "")
             + f'<div class="foot">{d["foot"]}</div></div>')
     return doc(head(c, '<div class="ttl">DRAFT KARNESİ</div>' + (f'<div class="dk">{E(d["deck"])}</div>' if d.get("deck") else "")) + body)
