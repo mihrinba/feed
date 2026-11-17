@@ -356,8 +356,22 @@ ve dakikasını değiştirir; kademe değil, yorumdaki dönem cümlesi için.
 ```json
 {"updated": "ISO", "teams": {"ORL": {"at": "ISO", "rv": 10, "identity": "…", "creators": "…", "rotation": "…", "outlook": "…",
   "rotation_questions": [{"q": "…", "players": ["…", "…"], "until": "YYYY-MM-DD", "lean": "…"}],
+  "mode": "contend|playoff|play-in|tank|reset",
+  "absences": [{"p": "…", "reason": "injury|trade|personal|suspension|retired|rest|coach", "until": "YYYY-MM-DD"|null, "sure": false, "note": "…"}],
   "log": [{"date": "YYYY-MM-DD", "text": "…"}]}}}
 ```
+**F129 (17 Kas, Serhat: "takımın durumu, niyeti, geleceği görüşü ve projeksiyonu etkiler"; K396: Murray'in takas isteği ayak bileği
+sakatlığı gibi modellendi, Bey'in ROS'u 123 kaldı):** `mode` ve `absences` yapılandırılmıştır ve **motor okur** (`projections.py`):
+- `absences`: oyuncunun yokluğu ve **nedeni**. ESPN'in sakatlık tarihinden önce gelir. `until` yoksa en az 14 gün yok sayılır (daha geç
+  yazılı / ESPN tarihi varsa o) ve hiçbir zaman `sure` değildir. Nedeni `trade` / `personal` / `retired` ve tarihi yoksa takım arkadaşları
+  için **dönmez**: Bey / Fears projeksiyonu bugünkü rolüyle kurulur. `sure: true` yalnız takım / resmi rapor kesin tarih verdiyse.
+  Bir takım arkadaşının dönüşünü birden çok oyuncunun görüşü kullanıyorsa (Nurkic → Hayes, Bamba) tarihi **burada tek kez** yaz;
+  motor herkes için bunu kullanır, `proj.mate.back_sure` yerine `sure` geçer.
+- Sakatlık dışı her uzun yokluk (takas isteği, takımdan uzak tutma, kişisel izin, ceza, bırakma) **mutlaka** buraya yazılır; oyuncunun
+  görüşü onunla çelişemez: 1–2 maçlık `proj.dtd` yazılmaz, "aynı role döner" denmez. Oyuncu döndüyse ya da takas olduysa satır silinir.
+- `mode`: takımın niyeti. `tank` / `reset` → gençlere dakika, veteranlara takas / dinlenme; görüşte dönem cümlesine girer.
+- check_takes `team_file_issues`: geçersiz neden HATA; takas / kişisel yoklukta 1–2 maçlık dtd HATA; görüşte farklı dönüş tarihi,
+  "aynı role döner", geçmiş `until`, takım dosyasıyla çelişen `back_sure` UYARI.
 İngilizce, kısa. `identity`: oyun kimliği (tempo, şut dağılımı, kim yaratıyor, spacing sorunu); `creators`: top kimde, dönenlerle değişir mi;
 `rotation`: koçun alışkanlıkları (kaç kişi, faulda kenara alma, B2B dinlenmesi, genç oyuncuya dakika); `outlook`: sezonun gidişi (tank,
 play-in, takas sinyali); `rotation_questions` (v12-N, K274): rolü birlikte değişecek oyuncular, açık soru ve eğilim. Kaynak: `team_ctx` + haberler (`news`, `news_log`) + kendi maç notların; **dış yorumcular girdi değil** (kural 8).

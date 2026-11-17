@@ -149,3 +149,15 @@ def test_future_claim_and_rotation_link():   # K273 / K274 (10 Kas, Detroit)
 def test_events_carry_and_mates_exist():   # K279 / K280 (12 Kas): yazılmamış status olayı taşınır; uzun yoklukta takım arkadaşı olayı
     src = open(os.path.join(os.path.dirname(__file__), "..", "collectors", "events.py"), encoding="utf-8").read()
     assert "def mate_events(" in src and ":mate:" in src and 'e.get("kind") in ("status", "news") and e.get("id") not in done' in src
+
+
+def test_team_file_issues_f129():
+    """K396 (17 Kas, Murray): a trade absence in the team file vs a one-game dtd in the player's view → HATA."""
+    import check_takes as CT
+    teams = {"NOP": {"mode": "tank", "absences": [{"p": "Dejounte Murray", "reason": "trade", "until": None, "sure": False}]},
+             "UTA": {"absences": [{"p": "N", "reason": "injury", "until": "2026-11-27", "sure": False}, {"p": "X", "reason": "flu"}]}}
+    PS = {"Dejounte Murray": {"proj": {"dtd": {"call": "out", "games": 1}}},
+          "N": {"return": "2026-11-22"}, "H": {"proj": {"mate": {"p": "N", "back_sure": True}}}}
+    codes = [(lv, c) for lv, c, _ in CT.team_file_issues(teams, PS, today="2026-11-17")]
+    assert ("HATA", "tf_short") in codes and ("HATA", "tf_absence") in codes
+    assert ("UYARI", "tf_return") in codes and ("UYARI", "tf_mate_sure") in codes

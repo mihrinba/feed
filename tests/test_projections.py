@@ -65,3 +65,16 @@ def test_cup_fill_k290():
     assert sum(1 for e in c["20261208"] if e.get("tbd")) == 4      # LAL, BOS: one real game, one placeholder each; MIA, NYK: two (8 and 10 Dec)
     espn.cup_fill(c, dt.date(2026, 12, 12))
     assert not any(e.get("tbd") for v in c.values() for e in v)
+
+
+def test_team_absences_f129():
+    """F129 / K396: the team file's absences — open trade absence never sure, past dates dropped."""
+    import datetime as _dt
+    t = _dt.date(2026, 11, 17)
+    a = pj.team_absences({"NOP": {"absences": [{"p": "A", "reason": "trade", "until": None},
+                                              {"p": "B", "reason": "injury", "until": "2026-11-10"},
+                                              {"p": "C", "reason": "injury", "until": "2026-11-25", "sure": True}]}}, t)
+    assert a["A"]["open"] and not a["A"]["sure"] and a["A"]["back"] == t + _dt.timedelta(days=pj.ABS_OPEN_DAYS)
+    assert "B" not in a
+    assert a["C"]["sure"] and a["C"]["back"] == _dt.date(2026, 11, 25) and not a["C"]["open"]
+    assert "trade" in pj.ABS_GONE

@@ -188,6 +188,7 @@ def nums_in(obj):
 # Two axes (Serhat 3 Kas): how we said it (ifade / style) and whether what we said holds up (mantık / logic). Outcome accuracy is
 # the third measure, later, in take_eval.py. Every check code belongs to one axis; the dashboard and the lab gate count them apart.
 AXIS = {
+    "tf_mode": "logic", "tf_absence": "logic", "tf_absence_stale": "logic", "tf_return": "logic", "tf_short": "logic", "tf_role": "logic", "tf_mate_sure": "logic",
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
@@ -1511,6 +1512,45 @@ def check_dossier(v, facts):
     return out
 
 
+MODES = ("contend", "playoff", "play-in", "tank", "reset")
+
+
+def team_file_issues(teams, PS, today=None):
+    """F129 / K396 (17 Kas, Murray / Porzingis / Nurkic): the team file's structured parts against the player views.
+    absences [{p, reason, until, sure}]: a valid reason; a date not in the past; the player's own view agrees (return date; a trade /
+    personal / retired absence is not a one-game dtd); teammates' proj.mate does not claim certainty the team file does not have."""
+    today = today or dt.date.today().isoformat()
+    REASONS = ("injury", "trade", "personal", "suspension", "retired", "rest", "coach")
+    out = []
+    add = lambda lv, code, msg: out.append((lv, code, msg))
+    for tm, x in (teams or {}).items():
+        x = x or {}
+        if x.get("mode") and x["mode"] not in MODES:
+            add("UYARI", "tf_mode", f"{tm}: mode \"{x['mode']}\" ({' / '.join(MODES)})")
+        for a in x.get("absences") or []:
+            if not isinstance(a, dict) or not a.get("p"):
+                add("HATA", "tf_absence", f"{tm}: absences girdisi {{p, reason, until, sure}} değil"); continue
+            p, r, u = a["p"], a.get("reason"), (a.get("until") or "")[:10]
+            if r not in REASONS:
+                add("HATA", "tf_absence", f"{tm} {p}: reason \"{r}\" ({' / '.join(REASONS)})")
+            if u and u <= today:
+                add("UYARI", "tf_absence_stale", f"{tm} {p}: until {u} geçti; oynadıysa satırı sil, oynamadıysa tarihi yenile")
+            v = PS.get(p) or {}
+            pr = (v.get("return") or "")[:10]
+            if u and pr and pr != u:
+                add("UYARI", "tf_return", f"{p}: oyuncu görüşünde dönüş {pr}, takım dosyasında {u} ({tm}); tek tarih")
+            d = (v.get("proj") or {}).get("dtd")
+            if r in ("trade", "personal", "retired", "suspension") and isinstance(d, dict) and (d.get("games") or 1) <= 2:
+                add("HATA", "tf_short", f"{p}: takım dosyasında {r} yokluğu, oyuncu görüşünde {d.get('games') or 1} maçlık dtd (K396)")
+            if r != "injury" and re.search(r"same role|returns? to (his|the) (starting )?role", " ".join(str(v.get(k) or "") for k in ("text", "why", "outlook")), re.I):
+                add("UYARI", "tf_role", f"{p}: {r} yokluğu varken görüş \"aynı role döner\" diyor (K396)")
+            for q, w in PS.items():
+                m = (w.get("proj") or {}).get("mate")
+                if isinstance(m, dict) and m.get("p") == p and m.get("back_sure") is not None and bool(m["back_sure"]) != bool(a.get("sure")) and u:
+                    add("UYARI", "tf_mate_sure", f"{q}: proj.mate.back_sure {m['back_sure']} ama takım dosyasında {p} sure={bool(a.get('sure'))}; motor takım dosyasını kullanır")
+    return out
+
+
 def main():
     """--all: every take (default: last 24 h) · --store: the whole archive instead of advice.json · --json PATH: write a summary for the dashboard · --report: never exit 1 (hat)."""
     global BOX_FALLBACK
@@ -1568,6 +1608,8 @@ def main():
         views.append({"player": pn, "rv": v.get("rv"), "issues": [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in res]})
         for lv, code, msg in res:
             (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")
+    for lv, code, msg in team_file_issues(load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}, PS):
+        (err if lv == "HATA" else warn).append(f"takım dosyası: {msg}")
     batch = [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in check_range_spread(seen)]   # OD23: toplu kontrol
     warn.extend(f"görüşler (toplu): {m}" for _, _, m, _ in batch)
     for x in err:
