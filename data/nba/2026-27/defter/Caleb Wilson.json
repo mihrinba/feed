@@ -1,0 +1,192 @@
+{
+ "player": "Caleb Wilson",
+ "team": "CHI",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 20-year-old rookie forward who took Chicago's largest share of shots from his first night. His value is volume: points, threes, rebounds and steals, with some blocks. Field-goal percentage, free throws and turnovers are the costs, so he fits a build that can absorb poor shooting and hurts one built on efficiency.",
+   "at": "2026-11-17T06:50:00Z"
+  },
+  "role": {
+   "text": "Starting forward when healthy: 10 starts in 10 games at 30.7 minutes, 34 in October, with November pulled down by a 22-minute blowout loss and the 15-minute game in which he broke his hand. He and Norman Powell lead Chicago in usage, ahead of Matas Buzelis and Josh Giddey. Best guess after the hand heals: 30 minutes, with short minutes in the first games back. Chicago is 3-10 and has every reason to keep playing its rookie.",
+   "at": "2026-11-17T06:50:00Z"
+  },
+  "categories": {
+   "text": "One NBA sample of 10 games, so the rates stay close to what he has done but lean toward a normal starting forward where the category takes long to settle: steals (1.7 per 30 so far) come down the most, shooting rises a little from 42%. Points and threes follow his shot volume, which the role keeps.",
+   "at": "2026-11-17T06:50:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 18.0,
+     "conf": "medium",
+     "basis": "18.5 per 30 in 307 minutes over 10 games, his only NBA sample; held slightly below it because the hand may cost some touch early"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.0,
+     "conf": "medium",
+     "basis": "5.7 per 30 this season (10 games); rebounds settle fast, nudged toward a typical starting forward"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.0,
+     "conf": "medium",
+     "basis": "1.9 per 30 this season; low for his usage, no sign of a playmaking role"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.35,
+     "conf": "low",
+     "basis": "1.7 per 30 in 10 games; steals need about 12 games to mean much, so most of the weight goes to a normal forward rate"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.8,
+     "conf": "low",
+     "basis": "0.9 per 30 this season, 1.5 a game in October and none in November"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.15,
+     "conf": "medium",
+     "basis": "2.25 per 30 on about 7 attempts a game at 32%; volume is real, the percentage is a rookie's"
+    },
+    {
+     "cat": "tov",
+     "per30": 2.5,
+     "conf": "medium",
+     "basis": "2.6 per 30 this season, inflated by a 9-turnover opener; 2.7 a game overall"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.435,
+     "conf": "low",
+     "basis": "68 of 162 (.420): 68% at the rim, 30% from mid-range, 32% from three; a small rise as the mid-range settles"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.76,
+     "conf": "low",
+     "basis": "30 of 41 (.732) this season; 41 attempts is too few to call it, so a little above"
+    }
+   ]
+  },
+  "health": {
+   "text": "Broke his right hand in the third quarter on Nov 11 against San Antonio and had surgery on Nov 12; out at least four to six weeks, about Dec 13. No earlier injuries on record. A hand fracture can take a few weeks to stop affecting a shooter's touch.",
+   "at": "2026-11-17T06:50:00Z"
+  },
+  "schedule": {
+   "text": "Chicago plays seven games in the next two weeks, all while he is out. No rest pattern on back-to-backs: he played both nights of Oct 23-24 at 33 and 38 minutes.",
+   "at": "2026-11-17T06:50:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "Rookie starter",
+   "from": "2026-10-21",
+   "to": "2026-11-11",
+   "closed": true,
+   "text": "10 starts at 30.7 minutes: 18.9 points, 5.8 rebounds, 1.7 steals and 2.3 threes a game on 42% shooting and 73% free throws, with 2.7 turnovers. October ran 34 minutes; November dipped with a 22-minute blowout loss and the injury game.",
+   "lesson": "The role and the shots were his from day one; the shooting, not the minutes, sets his level."
+  },
+  {
+   "id": "2026-11",
+   "title": "Out after hand surgery",
+   "from": "2026-11-12",
+   "to": null,
+   "closed": false,
+   "text": "Broke his right hand on Nov 11 and had surgery on Nov 12; expected back about Dec 13.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Out after surgery on his fractured right hand, expected back about mid-December. The starting job and the shots should be his again, with short minutes at first and then about 30.",
+  "at": "2026-11-17T06:50:00Z",
+  "min": 30,
+  "available": false
+ },
+ "assumptions": [
+  {
+   "id": "starter",
+   "what": "gets the starting job back",
+   "value": "yes",
+   "conf": "high",
+   "basis": "started all 10 games; Chicago's top usage with Powell; a 3-10 team",
+   "test": "starts in 4 of his first 5 games back"
+  },
+  {
+   "id": "min",
+   "what": "minutes once fully back",
+   "value": 30,
+   "conf": "medium",
+   "basis": "30.7 in 10 starts, 34 in October; short minutes in the first games after the surgery",
+   "test": "5-game average after the ramp; below 27 or above 33 moves the view"
+  },
+  {
+   "id": "fg",
+   "what": "field-goal percentage",
+   "value": 0.435,
+   "conf": "low",
+   "basis": ".420 on 162 attempts; 30% from mid-range is the drag",
+   "test": "FG% over his first 10 games back"
+  },
+  {
+   "id": "return",
+   "what": "return date",
+   "value": "2026-12-13",
+   "conf": "medium",
+   "basis": "surgery Nov 12, four to six weeks",
+   "test": "plays by Dec 20"
+  }
+ ],
+ "view": {
+  "ros": "Top 100",
+  "range": [
+   "Top 60",
+   "Top 150"
+  ],
+  "line": {
+   "min": 30,
+   "pts": 18.0,
+   "reb": 6.0,
+   "ast": 2.0,
+   "stl": 1.35,
+   "blk": 0.8,
+   "tpm": 2.15,
+   "tov": 2.5,
+   "fg": 0.435,
+   "ft": 0.76
+  },
+  "rank_est": 88
+ },
+ "scenarios": [
+  {
+   "id": "shoot45",
+   "dir": "up",
+   "tier": "Top 60",
+   "if": "shoots 45%+ at 32+ minutes after the return",
+   "p": "possible",
+   "status": "waiting",
+   "why": "with steals at 1.5 per 30 and 33 minutes the line ranks about 45th"
+  },
+  {
+   "id": "short",
+   "dir": "down",
+   "tier": "Top 150",
+   "if": "minutes stay near 26 after the return",
+   "p": "possible",
+   "status": "waiting",
+   "why": "at 26 minutes the line ranks about 123rd"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-17T06:50:00Z",
+   "what": "notebook set up at Top 100 (~88th); view Top 60 → Top 100",
+   "why": "KR-32: the tier comes from the expected line at 30 minutes; with steals pulled toward a normal forward rate and shooting near 43.5%, that line ranks about 88th, not the 43rd the earlier view used",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-17T06:51:50Z"
+}
