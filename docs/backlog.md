@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
+| K407 | P2 | **Görüşün tarihli kademesi projeksiyonla çelişiyor: Okoro "Top 150 while Wilson out", projeksiyon Wilson yokken #179** (Serhat 17 Kas 22:18, kart › Next wk). Görüşün aralığı Top 150 – 150+, başlıkta yalnız üst ucu görünüyor; projeksiyon 30 dk'da #179 (sezon sırası #263). **Kök neden:** check_takes `ros_vs_proj` (K319) yalnız ROS kademesini projeksiyonun ROS sırasıyla karşılaştırıyor; tarihli kademe (`tier` + `window_end`) ile projeksiyonun takım arkadaşı yokken sırası (`ros.mate.rank_now`) hiç karşılaştırılmıyor, yorum görevi de projeksiyonu görmeden yazıyor. **Öneri:** check_takes: tarihli kademe üst sınırı × 1.15'ten kötü `rank_now` → UYARI (görüş ya da `proj` ayarı yeniden yazılır); yorum görevine ctx'te `proj.mate.rank_now`; kart başlığında aralık iki uçluysa "Top 150 – 150+" gibi tam aralık. | açık | — | main |
 
 ## 3. Hatırlatmalar
 
