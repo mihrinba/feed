@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K390 | P2 | **Telefon takım penceresi, alttaki toplam şeridi (F125): sağdaki "27.6/35 GP +15.92" sığmıyor; altındaki "Reaves out / Hayes out — not counted" notları gereksiz mi** (Serhat 17 Kas 18:38, dev, Matchups › Underwood › Weekly + Projected). (1) Sağdaki maç + değer metni şeridin kenarına dayanıyor; takımın "+2 out" bilgisi de şeritte yok. Öneri: değer ayrı küçük satır ya da etiketin yanına ("PROJECTED · +15.92"), sağda yalnız "27.6/35 GP · +2 out"; dar telefonda sığmazsa değer düşer. (2) Not satırları oyuncu satırındaki "+1 out · O" ile aynı bilgiyi tekrar ediyor ve şeridin altında kalıyor: telefonda kaldır (geniş ekranda tablo altında kalabilir) ya da şeritteki "+2 out"a dokununca açılsın. | açık | F125 | dev |
 
 ## 3. Hatırlatmalar
 
