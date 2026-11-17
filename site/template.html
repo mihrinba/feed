@@ -6684,14 +6684,15 @@ let cardSlide = () => {}, teamSlide = () => {};
 // K270 (Serhat 10 Kas): the team page (F76 sheet) closes the same way — before, the pull reached the page and reloaded it
 function dragClose(host, opt){ let y0 = null, dy = 0, t0 = 0, drag = false; const el = () => opt.el() || host;
   const stp = () => opt.st ? opt.st() : host.scrollTop;   // K326: a sheet whose list scrolls inside (News) closes only from the list's top
-  host.addEventListener('touchstart', e => { if (!opt.on() || stp() > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; host._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; }, {passive: true});
-  host.addEventListener('touchmove', e => { if (y0 == null) return; if (host._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0;
+  host.addEventListener('touchstart', e => { if (!opt.on() || stp() > 0 || e.touches.length > 1 || innerWidth >= 700 || ZOOMED()) { y0 = null; return; } y0 = e.touches[0].clientY; host._xs = e.touches[0].clientX; dy = 0; t0 = Date.now(); drag = false; host._tr = [[t0, 0]]; }, {passive: true});
+  host.addEventListener('touchmove', e => { if (y0 == null) return; if (host._hx) { y0 = null; return; } dy = e.touches[0].clientY - y0; { const n = Date.now(); host._tr.push([n, dy]); while (host._tr.length > 2 && n - host._tr[0][0] > 80) host._tr.shift(); }   // K414: the last ~80 ms of the finger
     if (!drag && Math.abs(e.touches[0].clientX - host._xs) > Math.abs(dy)) { y0 = null; return; }   /* sideways: the player / team slide's, not a close */
     if (!drag && (dy < 6 || stp() > 0)) { if (dy < 0) y0 = null; return; }
     drag = true; e.preventDefault(); const b = el(); b.style.transition = 'none'; b.style.transform = `translateY(${Math.max(0, dy)}px)`; opt.bg.style.background = `rgba(5,8,14,${Math.max(0, .45 - dy / 900)})`; }, {passive: false});
   host.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
     const fast = dy / Math.max(1, Date.now() - t0) > 0.6, b = el(); b.style.transition = 'transform .2s ease-out';
-    if (dy > 110 || (fast && dy > 40)) { b.style.transform = 'translateY(100%)'; setTimeout(() => { opt.close(); b.style.transform = b.style.transition = opt.bg.style.background = ''; }, 200); }
+    const tr = host._tr || [], a = tr[0], z = tr[tr.length - 1], vEnd = a && z && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0;   // K414 (Serhat 17 Kas 22:55): pulled down, then flicked up → stays open
+    if (vEnd > -0.2 && (dy > 110 || (fast && dy > 40))) { b.style.transform = 'translateY(100%)'; setTimeout(() => { opt.close(); b.style.transform = b.style.transition = opt.bg.style.background = ''; }, 200); }
     else { b.style.transform = ''; opt.bg.style.background = ''; setTimeout(() => b.style.transition = '', 220); } });
 }
 (() => { const sh = $('#sheet'), bx = sh.querySelector('.box');
