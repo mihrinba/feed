@@ -6331,6 +6331,27 @@ html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;p
 .tnct.old p{opacity:.62} .tnct.old span em{font-style:normal;color:var(--acc)}
 /* F127: the free-agent market chip in a box score — small, right after the name */
 html body .gbx td.gn b .gl-lb.gfa{font-size:8.5px !important;line-height:1 !important;padding:2px 5px !important;margin-left:5px !important;vertical-align:2px;letter-spacing:.06em}
+/* F126 (Serhat 17 Kas 19:26): Matchups card — Now | Projected switch; Now: the leader's number in ink, the other grey, an ink bar (no green / red);
+   Projected: purple; the games-left edge as a small raised green "+N" on the team line; purple belongs to projections only (no team is purple) */
+html body #out .mi.open .mnp{display:flex;justify-content:center;margin:2px auto 8px;background:var(--chip,#f3f1ec);border-radius:99px;padding:3px;width:max-content}
+html body #out .mi.open .mnp button{border:0;background:transparent;font:700 12px Inter,sans-serif;padding:6px 14px;border-radius:99px;color:var(--muted);cursor:pointer}
+html body #out .mi.open .mnp button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+html body #out .mi.open .mnp button[data-pjset="1"][aria-pressed="true"]{background:var(--pj);color:#fff}
+html body #out .mi.open .mu-eg{font:800 .72em Inter,sans-serif;color:var(--g);vertical-align:.55em;margin-left:1px;line-height:0}
+html body #out .mi.open .ms.pjs b{color:color-mix(in srgb,var(--pj) 55%,transparent) !important} html body #out .mi.open .ms.pjs b.w{color:var(--pj) !important}
+html body #out .mi.open .cmp .cr>span.w,html body #out .mi.open .cmp .cr>span.w.bad{color:var(--ink) !important}
+html body #out .mi.open .cmp .cr>span:not(.w){color:color-mix(in srgb,var(--muted) 85%,transparent) !important}
+html body #out .mi.open .cmp .cr .tug b,html body #out .mi.open .cmp .cr .tug b.bad{background:var(--ink) !important}
+html body #out .mi.open .cmp .cr.pjb>span.w{color:var(--pj) !important} html body #out .mi.open .cmp .cr .tug.pjt b{background:var(--pj) !important}
+/* K390: phone team sheet bar — the value beside "PROJECTED", "+N out" on the right; the "X out — not counted" notes go (each row already says "+1 out · O") */
+@media (max-width:699px){ html body #mus .musn{display:none !important}
+  html body #mus .ptb tbody tr.tot td.n b .pjz{margin-left:8px;letter-spacing:0 !important;text-transform:none !important;color:#c9bcff !important}
+  html body #mus .ptb tbody tr.tot td.n small .mu-ox{color:rgba(255,255,255,.7) !important;margin-left:4px} }
+/* K391 (Serhat 17 Kas 18:41): phones — a player card opened over a team's sheet starts as high as the sheet (16 px under the top) */
+@media (max-width:699px){ html body:has(#mus) .sheet.pcs .box{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px)) !important} }
+/* K393: the team sheet slides down when it closes (no redraw of the page under it) */
+@keyframes musdn{to{transform:translateY(100%)}} @keyframes musfd{to{opacity:0}}
+html body #mus.musout{animation:musfd .22s ease forwards;pointer-events:none} html body #mus.musout .box{animation:musdn .22s cubic-bezier(.4,0,.6,1) forwards}
 </style>
 </head>
 <body>
@@ -6557,7 +6578,7 @@ function debugInfo(){
     row('Game day', nbaDay() + ' (switches 13:00 Amsterdam)')
   }</table>${checksInfo()}`;
 }
-$('#close').onclick = () => { if (MUS || ($('#tpage') && $('#tpage').classList.contains('on'))) closeAll(); else $('#sheet').classList.remove('on', 'pcs'); };   // K291: ✕ closes every window
+$('#close').onclick = () => $('#sheet').classList.remove('on', 'pcs');   // K392 (Serhat 17 Kas 18:41): the card's ✕ closes only the card — the team sheet / team page under it stays where it was (each ✕ one layer; replaces K291's close-all for the card)
 $('#pback').onclick = e => { e.stopPropagation(); history.back(); };
 // F18: once the colour band has scrolled away, a thin strip (short name, team, rank, ×) stays on top of the card; scrolling back up brings the band back
 (() => { const bx = $('#sheet .box');
@@ -6685,10 +6706,10 @@ const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'}
 const NBAC = {ATL:['#E03A3E','#C1D32F'],BOS:['#007A33','#BA9653'],BKN:['#000000','#FFFFFF'],CHA:['#1D1160','#00788C'],CHI:['#CE1141','#000000'],CLE:['#860038','#FDBB30'],DAL:['#00538C','#B8C4CA'],DEN:['#0E2240','#FEC524'],DET:['#C8102E','#1D42BA'],GSW:['#1D428A','#FFC72C'],HOU:['#CE1141','#C4CED4'],IND:['#002D62','#FDBB30'],LAC:['#C8102E','#1D428A'],LAL:['#552583','#FDB927'],MEM:['#5D76A9','#12173F'],MIA:['#98002E','#F9A01B'],MIL:['#00471B','#EEE1C6'],MIN:['#0C2340','#78BE20'],NOP:['#0C2340','#C8102E'],NYK:['#006BB6','#F58426'],OKC:['#007AC1','#EF3B24'],ORL:['#0077C0','#C4CED4'],PHI:['#006BB6','#ED174C'],PHX:['#1D1160','#E56020'],POR:['#E03A3E','#000000'],SAC:['#5A2D81','#63727A'],SAS:['#C4CED4','#000000'],TOR:['#CE1141','#000000'],UTA:['#002B5C','#F9A01B'],WAS:['#002B5C','#E31837']};
 const tdot = t => NBAC[t] ? `<i class="tdot" style="--c1:${NBAC[t][0]};--c2:${NBAC[t][1]}"></i>` : '';      // team colours: a small two-tone dot next to the abbreviation
 // fantasy teams: one made-up colour each (team page band, like the club colour on the player card) (S6)
-const TCOLS = {'Underwood':'#1f3b73','Roosters':'#a21caf','skynet':'#0284c7','Nevermind':'#6d28d9','Adi':'#1c1c1c','TheHouseNegroCollective':'#78350f','Emekli':'#a16207','The Monk':'#0891b2','Game Time Decision':'#475569','UC':'#1e40af','SRTKLR':'#be185d','TEKGERÇEK':'#14254d','Wonderkid':'#d19a00','Young Bloods':'#312e81'};
+const TCOLS = {'Underwood':'#1f3b73','Roosters':'#a21caf','skynet':'#0284c7','Nevermind':'#4d7c0f','Adi':'#1c1c1c','TheHouseNegroCollective':'#78350f','Emekli':'#a16207','The Monk':'#0891b2','Game Time Decision':'#475569','UC':'#1e40af','SRTKLR':'#be185d','TEKGERÇEK':'#14254d','Wonderkid':'#d19a00','Young Bloods':'#0f766e'};
 // K8: very dark team colours (Adi black, TEKGERÇEK navy) vanish against the dark theme → their popup frame gets a lighter edge there
 const TDARK = t => { const h = TCOL(t).slice(1), L = [0, 2, 4].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * L[0] + .7152 * L[1] + .0722 * L[2] < .025; };
-const TCOL = t => TCOLS[t] || ['#1f3b73','#0f766e','#6d28d9','#9f1239','#a16207','#0284c7'][[...String(t)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
+const TCOL = t => TCOLS[t] || ['#1f3b73','#0f766e','#4d7c0f','#9f1239','#a16207','#0284c7'][[...String(t)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
 const NBAN = {ATL:'Atlanta Hawks',BOS:'Boston Celtics',BKN:'Brooklyn Nets',CHA:'Charlotte Hornets',CHI:'Chicago Bulls',CLE:'Cleveland Cavaliers',DAL:'Dallas Mavericks',DEN:'Denver Nuggets',DET:'Detroit Pistons',GSW:'Golden State Warriors',HOU:'Houston Rockets',IND:'Indiana Pacers',LAC:'LA Clippers',LAL:'Los Angeles Lakers',MEM:'Memphis Grizzlies',MIA:'Miami Heat',MIL:'Milwaukee Bucks',MIN:'Minnesota Timberwolves',NOP:'New Orleans Pelicans',NYK:'New York Knicks',OKC:'Oklahoma City Thunder',ORL:'Orlando Magic',PHI:'Philadelphia 76ers',PHX:'Phoenix Suns',POR:'Portland Trail Blazers',SAC:'Sacramento Kings',SAS:'San Antonio Spurs',TOR:'Toronto Raptors',UTA:'Utah Jazz',WAS:'Washington Wizards'};
 const CL = CUR && (D.lines || {})[CUR.week];                // {days:{tarih:{oyuncu:satır}}, through}
 const LIVEOK = !!(CUR && CL && Object.keys(CUR.lineups || {}).length);
@@ -6963,6 +6984,7 @@ const gpTxt = (w, t, gp) => { const L = teamLeft(w, t), n = liveCount(w, t), on 
 const gpEdge = (w, a, b, me) => { if (w.final) return ''; const la = teamLeft(w, a) + liveCount(w, a), lb = teamLeft(w, b) + liveCount(w, b), x = la - lb;
   if (!x) return la ? '<em class="mu-edge">even games left</em>' : ''; const t = x > 0 ? a : b, c = me === a || me === b ? (t === me ? ' g' : ' r') : '';
   return `<em class="mu-edge${c}" title="${esc(SN(t))} has ${Math.abs(x)} more game${Math.abs(x) > 1 ? 's' : ''} left to play this week">${AB3(t)} +${Math.abs(x)} game${Math.abs(x) > 1 ? 's' : ''} left</em>`; };   // K264 (Serhat 10 Kas): "UC +1 game left" — the edge in games still to play, not the totals
+const gpEdgeN = (w, a, b) => { if (w.final) return null; const x = teamLeft(w, a) + liveCount(w, a) - teamLeft(w, b) - liveCount(w, b); return x ? {t: x > 0 ? a : b, n: Math.abs(x)} : null; };   // F126
 // lineup alerts for a week still to play: empty starter slot (serious) · starter out · starter day-to-day (minor)
 function alerts(w, team){
   if (w.final) return '';
@@ -6997,10 +7019,15 @@ function muView(w, me){
         <span class="mt r"><b class="tcn" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small></span></button></div>`;
     // open: scoreboard whose three parts are folder tabs; the selected one merges into the panel below
     // F29 (Serhat chose 1, 2 Nov): two teams with a round badge in their colour, the score in the middle with the week state; categories and players below
-    const PJo = PJq, stT = pu ? '<em class="mst pjv">Projected</em>' : isLive(w) ? '' : w.final ? '<em class="mst">Final</em>' : played(w) ? '<em class="mst">In progress</em>' : '<em class="mst">Not started</em>';
-    const tm2 = (t, r) => MUN() ? `<span class="mt2${r} mus-t" data-mus="${esc(t)}" role="button" tabindex="0" aria-label="${esc(SN(t))}: players"><i class="tav" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b>${esc(SN(t))}</b><small>${sub(t)}</small></span>`   // F93: phones — the team opens its players in a bottom sheet
-      : `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${sub(t)}</small></span>`;
-    return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms" data-mm="${esc(a)}|${esc(b)}">${sc}</span>${stT}${gpEdge(w, a, b, me)}${PJo && !pu ? `<small class="mpj pjv" title="Projected final: what is played so far + the games still to come">proj. final ${PJo.sc[0]}–${PJo.sc[1]}</small>` : ''}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>
+    // F126 (Serhat 17 Kas 18:51–19:26, drawings 1 + 2b): Now | Projected switch in the card; Projected on → the score is the projected final (purple);
+    // no "In progress" / games-left pill / "proj. final" line; the team line stays "5 ⁺² /25 +2 out"
+    const PJo = PJq, PJN = !pu && PJo && pjOn && w === CUR && LIVEOK, stT = pu ? '<em class="mst pjv">Projected</em>' : PJN ? '<em class="mst pjv">projected final</em>' : w.final ? '<em class="mst">Final</em>' : played(w) ? '' : '<em class="mst">Not started</em>';
+    const scO = PJN ? `<b class="pjv${PJo.sc[0] > PJo.sc[1] ? ' w' : ''}">${PJo.sc[0]}</b><i>–</i><b class="pjv${PJo.sc[1] > PJo.sc[0] ? ' w' : ''}">${PJo.sc[1]}</b>` : sc;
+    const subE = sub;   // the team line as before: "5 ⁺² /25 +2 out" (the green raised +N = on court now; Serhat 17 Kas 19:26: keep it)
+    const nps = pjKey(w) && w === CUR && LIVEOK ? `<div class="mnp" role="group"><button data-pjset="0" aria-pressed="${!pjOn}">Now</button><button data-pjset="1" aria-pressed="${pjOn}">Projected</button></div>` : '';
+    const tm2 = (t, r) => MUN() ? `<span class="mt2${r} mus-t" data-mus="${esc(t)}" role="button" tabindex="0" aria-label="${esc(SN(t))}: players"><i class="tav" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b>${esc(SN(t))}</b><small>${subE(t)}</small></span>`   // F93: phones — the team opens its players in a bottom sheet
+      : `<span class="mt2${r}"><i class="tav" data-tm="${esc(t)}" style="--tc:${TCOL(t)}">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><b data-tm="${esc(t)}">${esc(SN(t))}</b><small>${subE(t)}</small></span>`;
+    return `<div class="mi open mi2${a===me?' mine':''}"><div class="mh2">${tm2(a, '')}<span class="mc2"><span class="ms${PJN ? ' pjs' : ''}" data-mm="${esc(a)}|${esc(b)}">${scO}</span>${stT}${w.est ? '<small class="mpj" title="No Yahoo lineup for this week yet: last week’s lineup, a dropped starter replaced by the best bench player">lineups estimated</small>' : ''}</span>${tm2(b, ' r')}</div>${nps}
       ${detail(w, by[a], by[b])}</div>`; });
   if (MUS && !(MUN() && ps.some(([a, b]) => openMu === a && (MUS === a || MUS === b)))) MUS = null;   // the sheet belongs to the open matchup (phones only)
   // the open matchup gets a card of its own; the closed ones above / below stay grouped → no nested look
@@ -7029,7 +7056,10 @@ function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outN
   return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b>${esc(SN(t))}</b><small>${gpTxt(w, t, R.gp)}</small></span><button class="musp" data-tm="${esc(t)}">Team page ›</button><button class="x" data-musx aria-label="Close">✕</button></div>
     <div class="mps mpsc">${seg}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
 let MUSY = 0, MUSH = false;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
-function musClose(){ if ((history.state || {}).mus) history.back(); else { MUS = null; MUSH = false; const y = MUSY; paint(); scrollTo(0, y); } }
+// K393 (Serhat 17 Kas 18:41: "arkadaki ekranın gelişi şık değil"): closing the sheet does not redraw Matchups — the sheet slides down and is removed,
+// the page under it stays exactly as it was (no flash, same scroll)
+function musDrop(){ MUS = null; MUSH = false; const el = $('#mus'); if (!el) return; el.classList.remove('musin'); el.classList.add('musout'); setTimeout(() => el.remove(), 230); }
+function musClose(){ if ((history.state || {}).mus) history.back(); else musDrop(); }
 function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
     const ra = catAvg(A.team), rb = catAvg(B.team), nW = W.filter(x => x.week <= LASTP().week && played(x)).length;
@@ -7055,12 +7085,15 @@ function detailCat(w, A, B){
       const q = PJ && PJ.cats[i];
       if (q) { const meA = A.team === sel.value, p = mine ? (meA ? q.p : 1 - q.p) : q.p, tn = mine ? (p >= .62 ? 'g' : p <= .38 ? 'r' : 'tu') : '';
         const pp = mine ? `<b class="pp ${tn}">${pctTxt(p)}</b>` : `<b class="pp">${q.p >= .5 ? '◂' + pctTxt(q.p) : pctTxt(1 - q.p) + '▸'}</b>`;
-        // F102: a week still to start has no "now" — the projected totals stand in the big places, in the projection colour
+        // F126: Projected on → the projected totals in the big places (the leader purple, the other grey), the category and a purple bar from the
+        // middle toward the likelier winner, as long as the chance is far from 50% (50% = none); the percentage in the tooltip
+        { const wa = q.p >= .5, wd2 = Math.round(Math.abs(q.p - .5) * 2 * 25), tt = `${esc(SN(wa ? A.team : B.team))} ${pctTxt(wa ? q.p : 1 - q.p)} to win ${c.short}`;
+          return `<div class="cr pjb" title="${tt}"><span class="pjv${wa ? ' w' : ''}">${fv2(c.key, q.pa)}</span><i>${c.short}<span class="tug pjt">${wd2 >= 2 ? `<b class="${wa ? 'l' : 'r'}" style="width:${wd2 + 3}px"></b>` : ''}</span></i><span class="pjv${wa ? '' : ' w'}">${fv2(c.key, q.pb)}</span></div>`; }
         if (PJ.up) return `<div class="cr hp pju"><span class="pjv${q.win === 'A' ? ' w' : ''}">${fv2(c.key, q.pa)}</span><i>${c.short}${pp}</i><span class="pjv${q.win === 'B' ? ' w' : ''}">${fv2(c.key, q.pb)}</span></div>`;
         // one line: now | projected | CAT + chance | projected | now
         return `<div class="cr hp pju pjc"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}<small class="pjv">${fv2(c.key, q.pa)}</small></span><i>${c.short}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}<small class="pjv">${fv2(c.key, q.pb)}</small></span></div>`; }
       return `<div class="cr"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}</span></div>`; }).join('');
-    const hd = !PJ ? '' : PJ.up ? `<div class="cr hp hh pju"><span>Projected</span><i>Win %</i><span>Projected</span></div>` : `<div class="cr hp hh pju"><span>Now · projected</span><i>Win %</i><span>Now · projected</span></div>`;
+    const hd = '';   // F126: no "Now · projected / Win %" header
     return `<div class="md"><div class="cmp${PJ ? ' pjux' : ''}${mine ? '' : ' ot'}" style="--ta:${TCOL(A.team)};--tb:${TCOL(B.team)}">${hd}${cr}</div></div>`;
   }
   return `<div class="md pl">${ptable(w, dView === 'A' ? A.team : B.team)}</div>`;
@@ -7163,7 +7196,8 @@ function ptable(w, team, compact){
   const trs = ros.map(s => rowOf(s)).join('');
   const BNL = !today && (PJM || w.upcoming) ? roster(w, team).filter(s => !s.starter && s.player) : [];
   const bnr = BNL.length ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
-  const totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${pjPG && !isCur ? 'Per game' : 'Projected'}</span></b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${PJT.sched} GP${ZTAG(PJT.g ? ZT : null)}</small></td>${PJT.g ? cells(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
+  // K390 (Serhat 17 Kas 18:38: "+15.92 sığmamış"): the value sits beside the label, the right side keeps games + the team's "+N out"
+  const tmo = teamMiss(w, team), totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${pjPG && !isCur ? 'Per game' : 'Projected'}</span>${ZTAG(PJT.g ? ZT : null)}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${PJT.sched} GP${tmo ? ` <span class="mu-ox">+${tmo} out</span>` : ''}</small></td>${PJT.g ? cells(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
     : PJD && (PDT.g > 0 || PDT.live) ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp} + <i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjInt(T))}</tr>`; })()
     : `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? `${tot.gp}/${tot.gp + nTd} GP` : gpTxt(w, team, tot.gp)}</small></td>${tot.gp ? cells(tot) : dash}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
@@ -9000,7 +9034,7 @@ function cardBack(){ const n = CMPFROM; CMPFROM = null; if (n && !CALL) openCard
 function closeAll(){ if (!layerOn()) return; CALL = true; CMPFROM = null; history.back(); }
 window.addEventListener('popstate', () => { if (!CALL) return; if (!layerOn()) { CALL = false; return; }
   const hs = history.state || {}; if (!(hs.sh || hs.tp || hs.cp || hs.pk || hs.mus || hs.tn) && !$('#sheet').classList.contains('on') && !($('#tpage') && $('#tpage').classList.contains('on'))) {   // no entry left for what is still open: close it in place
-    closePick(); closeCmp(); if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); } if (MUS) { MUS = null; paint(); } MUSH = false; CALL = false; return; }
+    closePick(); closeCmp(); if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); } if (MUS) musDrop(); MUSH = false; CALL = false; return; }
   setTimeout(() => history.back(), 0); });
 let SKIPPOP = false;   // the card closed by its own × / outside tap: its history entry is popped, nothing else closes
 window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP) { SKIPPOP = false; return; }
@@ -9009,7 +9043,7 @@ window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP)
   if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); return; }   // K41: back closes the team news first
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
-  if (MUS || MUSH) { MUS = null; MUSH = false; const y = MUSY; paint(); scrollTo(0, y); return; }   // K354: the sheet's own history entry — even if the week view dropped MUS (W+2), back stays on Matchups   // F93: back closes the team's players sheet; K332: the page stays where it was
+  if (MUS || MUSH) { musDrop(); return; }   // K354: the sheet's own history entry — even if the week view dropped MUS (W+2), back stays on Matchups   // F93: back closes the team's players sheet; K332: the page stays where it was
   const t = (history.state || {}).tabh || FIRSTTAB; if (t && t !== tab) { tab = t; st.set('tab', tab); render(); scrollTo(0, 0); } });   // Android back: previous tab, then out of the app
 const FIRSTTAB = (() => { try { return st.get('tab'); } catch (e) { return null; } })();
 // player card / help sheet: one history entry while open, so Android back closes it instead of leaving the app (S10)
@@ -10043,6 +10077,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     const el = b.closest('.mi'), a = openMu; openMu = ''; dView = 'cat'; paint();
     const row = document.querySelector(`.mi [data-m="${CSS.escape(a)}"]`); if (row && row.getBoundingClientRect().top < 0) row.closest('.mi').scrollIntoView({block: 'start'}); });
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => keep(() => { pScope = b.dataset.p; PMAN = true; paint(); }));
+  document.querySelectorAll('[data-pjset]').forEach(b => b.onclick = () => { const v = b.dataset.pjset === '1'; if (v === pjOn) return; keep(() => { pjOn = v; try { st.set('pjon', pjOn ? '1' : '0'); } catch (e) {} paint(); }); });   // F126
   document.querySelectorAll('[data-pjon]').forEach(b => b.onclick = () => keep(() => { pjOn = !pjOn; try { st.set('pjon', pjOn ? '1' : '0'); } catch (e) {} paint(); }));
   // F124: Edit lineup — edit / done / reset, and a slot tap (pick, then swap)
   const luW = b => { const wk = +b.dataset.luw; return [...W, ...(UP || [])].find(x => x.week === wk && (x.lineups || {})[b.dataset.lut]); };
