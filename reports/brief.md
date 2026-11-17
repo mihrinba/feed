@@ -5,15 +5,15 @@ _Son maç günü: 2026-11-16_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
-- Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-16); Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · ↑ Top 100 (if minutes reach 30+) · görüş 2026-11-16); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Lauri Markkanen, Austin Reaves, Kel'el Ware
+- Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-17); Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · ↑ Top 100 (if minutes reach 30+) · görüş 2026-11-16); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-16)
+- Bırakılmaz (CORE / STASH): Kel'el Ware, Lauri Markkanen, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Kelly Oubre Jr. (IND)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 3 maç · son 3 maç: 31dk 15.3p 5.0r 2.3s 1.0b 1.0 3PM FG %46 — Grayson Allen'den iyi değil (görüşe göre)
+- **Meleek Thomas (CLE)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~30.11'e kadar · görüş 2026-11-17 · H6 3 maç · son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 — Grayson Allen'den iyi değil (görüşe göre)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · ↑ Top 100 (if he starts) · görüş 2026-11-16 · H6 3 maç · son 4 maç: 24dk 11.2p 4.2r 1.2 3PM FG %47 — Grayson Allen'den iyi değil (görüşe göre)
-- **Will Richard (GSW)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · görüş 2026-11-16 · H6 3 maç · son 3 maç: 24dk 9.0p 3.7r 1.0s 1.7 3PM FG %43 — Grayson Allen'den iyi değil (görüşe göre)
+- **Isaac Okoro (CHI)** — ROS 150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-17 · H6 3 maç · son 4 maç: 32dk 9.2p 4.5r 1.2s 1.2 3PM FG %39 — Grayson Allen'den iyi değil (görüşe göre)
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-11-16 · H6 4 maç · son 3 maç: 19dk 13.7p 1.7r 1.0s 2.7 3PM FG %46 — Grayson Allen'den iyi değil (görüşe göre)
-- **LJ Cryer (GSW)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · görüş 2026-11-14 · H6 3 maç · son 3 maç: 22dk 13.3p 1.3r 3.3 3PM FG %36 — Grayson Allen'den iyi değil (görüşe göre)
 - **Tre Jones (CHI)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 27) · görüş 2026-11-16 · H6 3 maç · son 4 maç: 22dk 12.2p 1.0r 1.2s FG %53 — Grayson Allen'den iyi değil (görüşe göre)
 - **Isaiah Stewart (MEM)** — ROS 150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-16 · H6 4 maç · son 3 maç: 18dk 8.7p 3.0r 1.3b FG %52 — Grayson Allen'den iyi değil (görüşe göre)
 - **Luke Kornet (SAS)** — ROS 150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-16 · H6 4 maç · son 3 maç: 14dk 5.0p 4.7r FG %50 — Grayson Allen'den iyi değil (görüşe göre)
@@ -47,24 +47,21 @@ _Son maç günü: 2026-11-16_
 - Sakatlık listesinden çıkanlar (sahipli): Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
+- **Meleek Thomas (CLE)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~30.11'e kadar · görüş 2026-11-17 — Grayson Allen'den iyi değil (görüşe göre)
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~23); dakikası arttı: son 3 maç 29dk (önceki maçlar 23); Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Evan Mobley, Jaylon Tyson, Sam Merrill oynamadı → büyük ihtimalle onların dakikası
+  - son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 · gelecek hafta 3 maç
 - **Kelly Oubre Jr. (IND)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 23)
   - son 3 maç: 31dk 15.3p 5.0r 2.3s 1.0b 1.0 3PM FG %46 · gelecek hafta 3 maç
+- **Isaac Okoro (CHI)** — ROS 150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-17 — Grayson Allen'den iyi değil (görüşe göre)
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~22); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, üçlük); dakikası arttı: son 3 maç 35dk (önceki maçlar 20); ilk beşe girdi; Caleb Wilson yokken 35dk (normalde 19); Caleb Wilson dönüşü ~13.12 bekleniyor — o maçta Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
+  - son 4 maç: 32dk 9.2p 4.5r 1.2s 1.2 3PM FG %39 · gelecek hafta 3 maç
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: Anthony Edwards yokken 16dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor (değerinin %24'i punt kategoriden)
   - son 3 maç: 19dk 13.7p 1.7r 1.0s 2.7 3PM FG %46 · gelecek hafta 4 maç
-- **Will Richard (GSW)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · görüş 2026-11-16 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: Stephen Curry yokken 26dk (normalde 15); Stephen Curry dönüşü ~12.12 bekleniyor
-  - son 3 maç: 24dk 9.0p 3.7r 1.0s 1.7 3PM FG %43 · gelecek hafta 3 maç
-- **LJ Cryer (GSW)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · görüş 2026-11-14 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: 24dk (beklenen ~13) ama maç 21 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); Stephen Curry yokken 16dk (normalde 12); Stephen Curry dönüşü ~12.12 bekleniyor — o maçta Stephen Curry, Kristaps Porzingis, Jimmy Butler III oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 22dk 13.3p 1.3r 3.3 3PM FG %36 · gelecek hafta 3 maç
-- **Dean Wade (PHI)** — ROS 150+ · görüş 2026-11-16
+- **Dean Wade (PHI)** — ROS 150+ · görüş 2026-11-17
   - Veride: normalinin çok üstünde üretti (top çalma, ribaund); düzenli ilk 5 oyuncusu (~26dk rol); dakikası arttı: son 3 maç 34dk (önceki maçlar 26); hücumda daha fazla top alıyor — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 4 maç: 31dk 8.5p 8.0r 2.0 3PM FG %52 · gelecek hafta 4 maç
-- **Meleek Thomas (CLE)** — ROS Top 100–150+ · görüş 2026-11-16
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~23); dakikası arttı: son 3 maç 29dk (önceki maçlar 23); Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Sam Merrill, Evan Mobley, Jaylon Tyson oynamadı → büyük ihtimalle onların dakikası
-  - son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 · gelecek hafta 3 maç
 - **Thomas Bryant (CLE)** — ROS 150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 11); Evan Mobley yokken 20dk (normalde 12); Evan Mobley dönüşü ~29.11 bekleniyor
   - son 3 maç: 20dk 12.3p 5.7r FG %58 · gelecek hafta 3 maç
@@ -74,6 +71,9 @@ _Son maç günü: 2026-11-16_
 - **Jabari Walker (PHI)** — ROS 150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10)
   - son 4 maç: 18dk 8.5p 6.0r 1.2 3PM FG %54 · gelecek hafta 4 maç
+- **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-16
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
+  - son 4 maç: 18dk 6.0p 1.0r 1.5s 1.2 3PM FG %38 · gelecek hafta 3 maç
 
 ## 5. Kadrom
 - ⚠️ Jaxson Hayes: dakikası düştü: son 3 maç 20dk (önceki maçlar 28); Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers.
@@ -84,8 +84,8 @@ _Son maç günü: 2026-11-16_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde TO · geride PTS, REB, AST, STL, BLK, 3PM, FT% · oynanan maç 2–6 · kalan maç 33–32
 - Gelecek hafta (H6, The Monk): benim ilk 10 34 maç vs The Monk 34
-- H6 önerilen ilk 10: Robert Williams III 4, Karl-Anthony Towns† 3, Jordan Goodwin† 4, Kevin Huerter† 3, Grayson Allen† 3, Austin Reaves 3, Norman Powell† 3, Tyler Herro 4, Kel'el Ware 4, John Collins 3 · yedek: Jaxson Hayes 3, Lauri Markkanen 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Jordan Goodwin G (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: John Collins 3, Kel'el Ware 4, Kevin Huerter† 3, Tyler Herro 4, Robert Williams III 4, Austin Reaves 3, Norman Powell† 3, Jordan Goodwin† 4, Grayson Allen† 3, Karl-Anthony Towns† 3 · yedek: Lauri Markkanen 3, Jaxson Hayes 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Kevin Huerter G (espn), Norman Powell F/G (bbm), Jordan Goodwin G (bbm), Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, BLK, 3PM, FG%, TO · geride REB · punt: AST (5%)
 - En yakın alternatif: Jaxson Hayes ↔ Kevin Huerter (PTS -5%, REB +4%, 3PM -11%, FG% +13%)
 
