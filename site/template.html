@@ -6364,7 +6364,7 @@ html body .pf2 .pfe .pavg{margin-right:auto}
 html body #out .card.plt{overflow:clip !important}
 html body #out#out#out .lgt.pl2 thead tr th:not(.rk):not(.t){background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important}
 /* K400 (Serhat 17 Kas 19:51 / 19:53): a game's box line on one line — every category, small tabular figures (cardWire shrinks it to fit) */
-html body .v2n p.v1one.k400{white-space:nowrap;overflow:hidden;font:400 14px/1.35 Oswald,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.15px;color:var(--ink)}
+html body .v2n p.v1one.k400{white-space:nowrap;overflow:hidden;font:400 16px/1.35 Oswald,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.15px;color:var(--ink)}
 html body .v2n p.v1one.k400 .k4s{margin-right:.55em} html body .v2n p.v1one.k400 .k4s:last-child{margin-right:0}
 html body .v2n p.v1one.k400 b{font-weight:600;margin-right:.2em}
 html body .v2n p.v1one.k400 .k4s{color:var(--muted)} html body .v2n p.v1one.k400 .k4s b{color:var(--ink)}
@@ -6384,19 +6384,23 @@ html body .mi2 .mc2 .mst.pjf{position:absolute;left:50%;top:calc(100% + 3px);tra
 html body .ijx{display:none}
 html body #mus .ijx{display:inline-block;margin-left:3px;vertical-align:.55em;font:800 10px/1 Inter,sans-serif;color:var(--m);letter-spacing:.02em}
 html body #mus .ijw{display:none}
-/* F131 (Serhat 17 Kas, drawing B): Team › Roster total — a dark row stuck to the bottom (above the phone tab bar), in the rows' own columns */
-html body .tprs tfoot.tptot td{position:sticky;bottom:var(--ntabh, 0px);z-index:5;background:#15171d !important;color:#fff;border:0 !important;padding-top:8px !important;padding-bottom:10px !important;vertical-align:middle}
-@media (min-width:700px) and (max-width:1079px){ html body .tprs tfoot.tptot td{bottom:calc(var(--ntabh, 0px) / 1.14)} }   /* #out is zoomed 1.14 on tablets */
-html body .tprs tfoot.tptot .tptl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 6px 3px}
-html body .tprs tfoot.tptot .tptl b{font:800 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap}
-html body .tprs tfoot.tptot .tptl small{font:600 11px Inter,sans-serif;color:#bdbfc6;white-space:nowrap}
-html body .tprs tfoot.tptot .tpag span{color:#fff !important;font-weight:600}
-@media (min-width:700px){ html body .tprs tfoot.tptot .tptl{flex-direction:column;gap:1px;padding:0} }
+/* F131 (Serhat 17 Kas; 22:37 drawing C): Team › Roster summary — a framed card under the Day | Season avg switch, its own column names */
+html body .tprs .tptc{margin:6px 12px 10px;border:1.5px solid var(--line);border-radius:14px;padding:8px 6px 9px;background:var(--card)}
+html body .tprs .tptc .tptl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 6px 5px}
+html body .tprs .tptc .tptl b{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html body .tprs .tptc .tptl small{font:700 11px Inter,sans-serif;color:var(--ink)}
+html body .tprs .tptc .tptg{display:grid;grid-template-columns:repeat(9,1fr);text-align:center}
+html body .tprs .tptc .tptg span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .tprs .tptc .tptg i{font:800 8.5px Inter,sans-serif;font-style:normal;letter-spacing:.05em;color:var(--muted)}
+html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:700px){ html body .tprs .tptc .tptg b{font-size:17px} }
 /* F132 (Serhat 17 Kas 21:11 → 21:18, drawing A): phones — the owner and the injury chips side by side on one row under the rank, not stacked */
 @media (max-width:699px){
   html body .pcd.pc1 .n1band .n1br .ptg{flex-wrap:nowrap !important;max-width:none !important;gap:5px !important}
   html body .pcd.pc1 .n1band .n1br .ptg > .n1tg,html body .pcd.pc1 .n1band .n1br .ptg > .pinj{font-size:11px !important;letter-spacing:.04em !important;padding:5px 9px !important;white-space:nowrap}
 }
+/* K408 (Serhat 17 Kas 22:25): phones — the team News sheet reaches higher (as the team window, K391) */
+@media (max-width:699px){ html body #tnews .tnp{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px))} }
 </style>
 </head>
 <body>
@@ -8175,7 +8179,7 @@ function pcard(name){
     const det = [dr('Minutes', `${Math.round(pg.min || x.min || PJc.min)} a game`),
       ...Object.entries(PJc.adj || {}).map(([k, v]) => dr(PCN[k] || k, `${pc0(v[0])} so far, expect <b class="pjv">${pc0(v[1])}</b> (${v[1] < v[0] ? 'a hot start cools toward' : 'a cold start recovers toward'} his career level)`)),
       sh ? dr('Threes', `${sh.tpa} a game${sp && sp.tpa != null ? ` (${sp.tpa} in past seasons)` : ''}`) : ''].join('');
-    return `<div class="n1pj n1pjt"><div class="n1ch"><b class="pjv">${pjTab === 'ros' ? 'Rest of season' : pjTab === 'cur' ? `Week ${x.week} · rest` : `Week ${x.week}`}<i>${pjTab === 'ros' ? `~${Math.round(g)} GP` : `${g < x.g_sched - .05 ? g.toFixed(1) + '/' : ''}${x.g_sched} GP`} · ${Math.round(pg.min || x.min || PJc.min)} min</i></b><span title="Projected per-game rank and value (v: average z-score per game, the same scale as Season)">${pjTab === 'ros' && x.rank ? 'rank #' + x.rank : MN && MN.rank_now && (!MN.back || (x.from || '') < MN.back) ? `rank #${MN.rank_now} while ${esc(lnm(MN.p))} out` : 'projected'}${zt != null ? `<em class="n1sv ${zt >= 0 ? 'p' : 'n'}">${VF(zt)}<small>v</small></em>` : ''}</span></div>
+    return `<div class="n1pj n1pjt"><div class="n1ch"><b class="pjv">${pjTab === 'ros' ? 'Rest of season' : pjTab === 'cur' ? `Week ${x.week} · rest` : `Week ${x.week}`}<i>${pjTab === 'ros' ? `~${Math.round(g)} GP` : `${g < x.g_sched - .05 ? g.toFixed(1) + '/' : ''}${x.g_sched} GP`} · ${Math.round(pg.min || x.min || PJc.min)} min</i></b><span title="Projected per-game rank and value (v: average z-score per game, the same scale as Season)">${pjTab === 'ros' && x.rank ? 'rank #' + x.rank : x.rank ? `rank #${x.rank}${MN && (!MN.back || (x.from || '') < MN.back) ? ` · ${esc(lnm(MN.p))} out` : ''}` /* K410: the week's own rank (projections.py) */ : MN && MN.rank_now && (!MN.back || (x.from || '') < MN.back) ? `rank #${MN.rank_now} while ${esc(lnm(MN.p))} out` : 'projected'}${zt != null ? `<em class="n1sv ${zt >= 0 ? 'p' : 'n'}">${VF(zt)}<small>v</small></em>` : ''}</span></div>
       <div class="n1c pj">${CK.map(k => `<div class="${zcl(Z[k])}"><small>${CL[k]}</small><b>${fv(k, pg[k])}</b></div>`).join('')}</div>${why.length ? `<div class="n1pjw">${why.join(' · ')}</div>` : ''}
       ${(() => { const inner = `${pjTab === 'ros' ? MST() : ''}${PJc.why && pjTab === 'ros' ? `<p class="n1pjs">${linkNames(PJc.why, (D.nbaTeam || {})[name], name)}</p>` : ''}${det ? `<div class="n1pjdr">${det}</div>` : ''}`;   // K376 (Serhat 16 Kas 19:06): everything under the box behind one "Details", aligned with the box
         return inner ? `<details class="n1pjd n1pjd2"><summary>Details</summary>${inner}</details>` : ''; })()}</div>`; };
@@ -8632,8 +8636,9 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // KR-25 / F113, profile (Serhat 15 Kas 16:32: "olsun ama düzgün yap, zaten roster olan adama yazmamıza gerek yok"): a free agent's card ends with the
   // newest result line (Add / Stream / Watch + one sentence) from a note of the last 7 days; rostered players never get one
   const vn = ownerOf(name) ? null : ((D.advice || {})[name] || []).filter(x => ['Add', 'Spec add', 'Stream', 'Watch'].includes(x.verdict) && x.at && Date.now() - Date.parse(x.at) < 7 * 864e5).sort((a, b) => b.at.localeCompare(a.at))[0];
-  const vA = vn && /^ADD/.test(T.label || '') && /^(Stream|Add)$/.test(vn.verdict) ? P8LP(T.label) : null;   // F130: Stream / Add note + computed ADD → ADD (· until …)
-  const vl = vn ? `<p class="olvd">${vA ? `<i class="vk vk-add">ADD${vA[1] ? ` <span class="vkd">${esc(vA[1])}</span>` : ''}</i>` : `<i class="vk vk-${vn.verdict.toLowerCase().split(' ')[0]}">${vn.verdict}</i>`}<span>${esc(vn.bottom || '')}</span></p>` : '';
+  const vA = vn && /^ADD/.test(T.label || '') && /^(Stream|Add)$/.test(vn.verdict) ? P8LP(T.label) : null;
+  const vX = vn && vn.verdict === 'Add' && !vA;   // K412 (Serhat 17 Kas, Wiggins: Outlook 150+ but ADD): an Add the computed label does not back shows the label instead (or no chip)   // F130: Stream / Add note + computed ADD → ADD (· until …)
+  const vl = vn ? `<p class="olvd">${vA ? `<i class="vk vk-add">ADD${vA[1] ? ` <span class="vkd">${esc(vA[1])}</span>` : ''}</i>` : vX ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : `<i class="vk vk-${vn.verdict.toLowerCase().split(' ')[0]}">${vn.verdict}</i>`}<span>${esc(vn.bottom || '')}</span></p>` : '';
   return `<div class="olk"><div class="olh"><b>Outlook${hd ? ' · ' + esc(hd) : ''}</b>${(T.outlook_at || T.at) ? `<span>written ${esc(when(T.outlook_at || T.at))}</span>` : ''}</div><p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps ? `<div class="old">${dps}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
@@ -8648,17 +8653,20 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   adv.forEach(x => { const a = V11N(x.pv), b = V11N(x.vt), moved = a && b && a !== b, bx = (x.basis || {}).x || '';
     // S147 (Serhat 16 Kas 09:01, Hayes: "Hold yok", the card showed STREAM): the note's own verdict (KR-25) wins over the market label
     const addUp = T && /^ADD/.test(T.label || '') && /^(Stream|Add)$/.test(x.verdict || '');   // F130: a free agent's computed ADD sharpens the note's Stream / Add
-    const lab = x === newest && x.verdict && !addUp ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
+    const addX = x.verdict === 'Add' && !(T && /^ADD/.test(T.label || ''));   // K412: an unbacked Add falls back to the label
+    const lab = x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
     const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
     // F122 (Serhat 16 Kas 15:44 / 15:59, approved mock; replaces S119's quiet line): like Yahoo — a tag and what happened as the headline
     // ("GAME · Nov 14 vs BKN · 15 min"), one line of what he did (the box score, zeros dropped), the analysis under it; who · when at the bottom
     const bp0 = bx ? bx.split(' · ') : [], bp = bp0.length > 2 && /^(bench|start(ed|er)?|starting)$/i.test(bp0[2]) ? [bp0[0], bp0[1] + ', ' + bp0[2]].concat(bp0.slice(3)) : bp0, gm = x.kind === 'game' && bp.length > 2;
-    const ttl = gm ? bp.slice(0, 2).join(' · ') + (/, unchanged$/.test(hd) ? '' : ' · ' + hd) : hd.replace(/, unchanged$/, '');
+    // K413 (Serhat 17 Kas 22:39): the result goes up next to the opponent ("Nov 16 @ CLE · L 11"), so the stat line gets bigger figures
+    const rsI = gm ? bp.findIndex((z, i) => i > 1 && /^[WLT] by \d+$/.test(z)) : -1, rsM = rsI > 0 ? /^([WLT]) by (\d+)$/.exec(bp[rsI]) : null;
+    const ttl = gm ? bp[0] + (rsM ? ` · ${rsM[1]} ${rsM[1] === 'L' ? '−' : '+'}${rsM[2]}` : '') + ' · ' + bp[1] + (/, unchanged$/.test(hd) ? '' : ' · ' + hd) : hd.replace(/, unchanged$/, '');
     // K400 (Serhat 17 Kas 19:51 / 19:53): one line, every category (zeros too), small tabular figures; cardWire shrinks it to fit
     const K4L = {'3s': '3PT', to: 'TO'}, k4 = y => { const r = /^([WL]) by (\d+)$/.exec(y); if (r) return `<span class="k4r">${r[1]} +${r[2]}</span>`;
       const m = /^(\S+) (.+)$/.exec(y); return m ? `<span class="k4s"><b>${esc(m[1])}</b>${esc(K4L[m[2]] || m[2].toUpperCase())}</span>` : `<span class="k4s">${esc(y)}</span>`; };
-    const one = gm ? bp.slice(2).map(z => z.split(', ').map(k4).join('')).filter(Boolean).join('<i class="k4d">·</i>') : '';
+    const one = gm ? bp.slice(2).filter((z, i) => i + 2 !== rsI).map(z => z.split(', ').map(k4).join('')).filter(Boolean).join('<i class="k4d">·</i>') : '';
     items.push({at: x.at, old: x !== newest, h: `<div class="v1n v1c v2n" data-at="${esc(x.at)}"><div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Analysis'}</span><b>${esc(ttl)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
       ${one ? `<p class="v1one k400">${one}</p>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p><div class="v1m">${day(x.at)} · ${esc(KL(x))}</div></div>`}); });
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
@@ -8760,7 +8768,7 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
       if (tb) { if (tb.dataset.tnt) TNT = tb.dataset.tnt; if (tb.hasAttribute('data-tntk')) TNS('tntk', TNG('tntk', '1') === '1' ? '0' : '1');
         if (tb.dataset.tnc) { const c = lgChips(), k = tb.dataset.tnc; TNS('tnch', (c.includes(k) ? c.filter(x => x !== k) : c.concat(k)).join(',')); }
         openTeamNews(el.dataset.team); return; }
-      if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) { closeTeamNews(); openCard(p.dataset.pc); } } });
+      if (e.target === el || e.target.closest('.tnx')) closeTeamNews(); else { const p = e.target.closest('[data-pc]'); if (p) openCard(p.dataset.pc); } });   // K409 (Serhat 17 Kas 22:25): the card opens over News; closing it returns to News (same tab, same scroll)
     dragClose(el, {on: () => el.classList.contains('on'), el: () => el.querySelector('.tnp'), st: () => (el.querySelector('.tnb') || {}).scrollTop || 0, bg: el, close: () => closeTeamNews()}); }   // K326 (Serhat 15 Kas): pull down to close, like the card
   el.dataset.team = team; const TK = true;   // Serhat 15 Kas: "My team'de takes görünsün, checkbox'a gerek yok"
   const seen = TNSEEN(team), xs = teamNewsItems(team).filter(x => TK || x.k !== 'c'), nNew = xs.filter(x => x.at > seen).length, today = new Date().toDateString(), yd = new Date(Date.now() - 864e5).toDateString();
@@ -8932,7 +8940,7 @@ function teamPage(team, inline){
     const tgs = tGame(s) && !s.gone && s.pos !== 'NX' && s.pos !== 'IL' ? ' tg-' + tGame(s).state : '';   // S139: a thin bar for a game that day (orange later, green on, grey over)
     return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog nx' : ''}${s.gone ? ' gone' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}${tgs}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? `${tState(s)} · <span class="tpgone">dropped</span>` : s.pos === 'NX' ? ` · <span class="tpgone">from W${s.from}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml && !(tGame(s) && tGame(s).state !== 'pre') ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
   const starters = slots.filter(s => !['BN', 'IL', 'NX'].includes(s.pos)), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL'), nxg = slots.filter(s => s.pos === 'NX');
-  // F131 (Serhat 17 Kas 20:55 / 21:04, drawing B): a dark total bar fixed at the bottom of the roster — the starters' season averages summed
+  // F131 (Serhat 17 Kas 20:55; B 21:04 → C 22:37: "siyah olmayan"): a summary card under the Day | Season avg switch — the starters' season averages summed
   // (FG / FT from makes / attempts), or the chosen day's lines summed; same columns as the rows
   const TOT = (() => { const ss = starters.filter(s => !s.gone), z = {fgm: 0, fga: 0, ftm: 0, fta: 0, tpm: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0}; let n = 0, ng = 0;
     ss.forEach(s => { if (tpStat === 'avg') { const t = (PR[s.player] || {}).t; if (!t || !t.gp) return; n++; Object.keys(z).forEach(k => z[k] += (t[k] || 0) / t.gp); }
@@ -8941,8 +8949,7 @@ function teamPage(team, inline){
     const V = n ? [pc(z.fgm, z.fga), pc(z.ftm, z.fta), f(z.tpm), f(z.pts), f(z.reb), f(z.ast), f(z.stl), f(z.blk), f(z.tov)] : D.cats.map(() => '–');
     const dd0 = new Date(TDD + 'T12:00:00Z'), dlab = dd0.toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'}) + ' ' + dd0.getUTCDate();
     const info = tpStat === 'avg' ? `${n} active` : ng ? `${n} of ${ng} played` : 'no games';
-    const lab = `<div class="tptl"><b>Total · ${tpStat === 'avg' ? 'season avg' : esc(dlab)}</b><small>${info}</small></div>`, ag = `<div class="tpag">${V.map(v => `<span>${v}</span>`).join('')}</div>`;
-    return `<tfoot class="tptot">${WIDE.matches ? `<tr><td class="sl"></td><td class="pl">${lab}</td><td class="tpi">${ag}</td></tr>` : `<tr><td colspan="2">${lab}${ag}</td></tr>`}</tfoot>`; })();
+    return `<div class="tptc"><div class="tptl"><b>${tpStat === 'avg' ? 'Starting 10 · season avg' : 'Total · ' + esc(dlab)}</b><small>${info}</small></div><div class="tptg">${D.cats.map((c, i) => `<span><i>${c.short}</i><b>${V[i]}</b></span>`).join('')}</div></div>`; })();
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
   // category rank as bars: taller = better (1 = full), green top 3, red bottom 3
@@ -9016,14 +9023,11 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat !== 'avg'}">Day</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button></span></div>
-      <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody>${TOT}</table></div>
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat !== 'avg'}">Day</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button></span></div>${TOT}
+      <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
 }
 // F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
-// F131: the fixed bottom tab bar's height, for bars that stick above it
-function ntabH(){ const n = document.querySelector('.ntabs'); document.documentElement.style.setProperty('--ntabh', n && getComputedStyle(n).position === 'fixed' ? n.offsetHeight + 'px' : '0px'); }
-addEventListener('resize', ntabH); addEventListener('load', ntabH); setTimeout(ntabH, 0);
 function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySelector('.tpg:not(.slgh)'), h = g && g.querySelector('.tph1'); if (!g || !h) return;
   g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + Math.min(h.offsetHeight - 40, 56)); }   // K327 (Serhat 15 Kas): the strip comes once the name has scrolled off, not the whole header
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
@@ -9094,7 +9098,7 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpmx').onclick = () => history.back(); tp.querySelector('.tpcl').onclick = () => closeAll();
-  tpMini(); try { fitMiss(); fitTot(); requestAnimationFrame(() => { try { fitMiss(); fitTot(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
+  tpMini(); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
   tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });
@@ -9113,6 +9117,7 @@ let SKIPPOP = false;   // the card closed by its own × / outside tap: its histo
 window.addEventListener('popstate', () => { const sh = $('#sheet'); if (SKIPPOP) { SKIPPOP = false; return; }
   if ($('#cpk') && $('#cpk').classList.contains('on')) { closePick(); if (!($('#cmp') && $('#cmp').classList.contains('on'))) cardBack(); return; }      // back: the picker first, then Compare (S22)
   if ($('#cmp') && $('#cmp').classList.contains('on')) { closeCmp(); cardBack(); return; }   // K291: Back from Compare / the picker returns to the card they came from
+  if (sh && sh.classList.contains('on') && $('#tnews') && $('#tnews').classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // K409: a card opened from News closes first, News stays
   if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); return; }   // K41: back closes the team news first
   if (sh && sh.classList.contains('on')) { SHPOP = true; sh.classList.remove('on', 'pcs'); return; }   // Android back: closes the player card / sheet first
   if ($('#tpage') && $('#tpage').classList.contains('on')) { closeTeam(); return; }
@@ -9725,22 +9730,21 @@ function playerView(w, me, season){
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Value<em> · this good or better</em></div>${chipsOf([...P8T, 'Out'])}<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
-  const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds');   // how many filters differ from the default
+  const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds') + pTot;   // K411: Total counts as a filter (it lives in the panel)   // how many filters differ from the default
   const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
-  // F119: Sort is its own small menu beside Filters (Rank / Adds), not a filter group
-  const sortBtn = `<label class="psrt" title="Sort"><select data-psortsel aria-label="Sort">${[['z', 'Rank'], ['adds', 'Adds']].filter(([k]) => k !== 'adds' || pFA).map(([k, l]) => `<option value="${k}"${(k === 'adds') === (pK === 'adds') ? ' selected' : ''}>${l}</option>`).join('')}</select><i>▾</i></label>`;
-  const segAvg = `<span class="pseg pavg" title="${pTd ? 'One game: average = total' : 'Stats per game or summed over the period (Value and # follow: per game or from the totals)'}"><button data-pavg="avg" aria-pressed="${!pTot}">Avg</button><button data-pavg="tot" aria-pressed="${pTot}">Total</button></span>`;
   const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
   const per = PERS.find(x => x[0] === pPer) || PERS[0];
   const achips = [pPer !== 'season' ? X('per', '', LS(per[1], per[2])) : '', fvOn ? X('show', '', LS('Favorites', 'Fav.')) : pFA ? X('show', '', LS('Free agents', 'FA')) : pMine ? X('show', '', LS('My players', 'Mine')) : '',
-    ...TAGL.filter(t => pTags.has(t)).map(t => X('tag', t, esc(t))), pK === 'adds' ? X('sort', '', 'Sort: Adds') : ''].join('');
+    ...TAGL.filter(t => pTags.has(t)).map(t => X('tag', t, esc(t))), pK === 'adds' ? X('sort', '', 'Sort: Adds') : '', pTot ? X('tot', '', 'Total') : ''].join('');
   const cnt = `<span class="pfcnt" id="pcnt"><b>${pTd && !pool.length ? 0 : rows.length}</b> ${rows.length === 1 ? 'player' : 'players'}</span>`;
   const panel = !pFOpen ? '' : `<div class="pfp2"><div class="pft">Stats</div><div class="pchips pg-per">${PERS.map(([k, l]) => pill(`data-pper="${k}"`, pPer === k, esc(l))).join('')}</div>
       <div class="pft">Show</div><div class="pchips pg-show">${pill('data-pall2', !pMine && !pFA && !fvOn, 'All players')}${me ? pill('data-pm', pMine && !fvOn, 'My players') : ''}${pill('data-pfa', pFA && !fvOn, 'Free agents')}${FAV ? pill('data-pfav', fvOn, 'Favorites') : ''}</div>
+      <div class="pft">Numbers</div><div class="pchips pg-num">${pill('data-pavg="avg"', !pTot, 'Per game')}${pill('data-pavg="tot"', pTot, 'Total')}</div>
+      <div class="pft">Sort</div>${segSort}
       ${grpTags}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
-  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button>${sortBtn}</div>
-      <div class="pfz">${achips}<span class="pfe">${segAvg}${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
+  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
+      <div class="pfz">${achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
@@ -10083,15 +10087,11 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 function fitTeamName(){ document.querySelectorAll('.tph3 h2').forEach(h => { h.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(h).fontSize);   // team page: the full name on one line, a smaller size if needed (never cut)
   while (h.scrollWidth > h.clientWidth + .5 && fs > 14) { fs -= .5; h.style.setProperty('font-size', fs + 'px', 'important'); } }); }
 // K263 (Serhat 10 Kas): the roster row's small line "G · LAL · 11 GP · missed Mon" — if it doesn't fit, "miss Mon"; on Today's line (after the game) it goes if still too long; the name is never cut for it
-// F131: the total row's numbers sit under the column names — copy the header cell's side padding (it differs by width)
-function fitTot(){ document.querySelectorAll('.tprs').forEach(t => { const f = t.querySelector('tfoot.tptot td[colspan]'), h = t.querySelector('thead tr.tpah th'); if (!f || !h || !h.offsetParent) return;
-  const c = getComputedStyle(h); f.style.setProperty('padding-left', c.paddingLeft, 'important'); f.style.setProperty('padding-right', c.paddingRight, 'important');
-  const l = f.querySelector('.tptl'); if (l) l.style.marginLeft = `calc(-${c.paddingLeft} + 14px)`; }); }
 function fitMiss(){ document.querySelectorAll('.tpml').forEach(x => { const sm = x.closest('small'), t = x.querySelector('.tpdnp'); if (!sm || !t || !sm.clientWidth) return; const ov = () => sm.scrollWidth > sm.clientWidth + .5;
   x.style.removeProperty('display'); sm.style.removeProperty('font-size'); t.textContent = 'missed ' + x.dataset.w; if (ov()) t.textContent = 'miss ' + x.dataset.w;
   if (ov() && x.classList.contains('tpmo')) { x.style.display = 'none'; return; }
   let fs = parseFloat(getComputedStyle(sm).fontSize); while (ov() && fs > 9.5) { fs -= .5; sm.style.setProperty('font-size', fs + 'px', 'important'); } }); }   // Season line: a hair smaller rather than cut
-function fitAll(){ fitBoard(); fitTeamName(); fitMiss(); fitTot();
+function fitAll(){ fitBoard(); fitTeamName(); fitMiss();
   // K65 / K66 / K72 (3 Nov): batched — first reset every name (writes), then measure all (one layout), then try the short forms only where
   // a name overflows. Before, each of the hundreds of names reset + measured in turn: a forced layout per name (the page froze on taps / resizes)
   const els = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
@@ -10197,9 +10197,10 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     if (k === 'per') { pPer = 'season'; pTd = false; st.set('pper', pPer); st.set('ptd', '0'); }
     else if (k === 'show') { pFav = pMine = pFA = false; st.set('pfav', '0'); st.set('pmine', '0'); st.set('pfa', '0'); }
     else if (k === 'sort') { pK = 'z'; pD = -1; }
+    else if (k === 'tot') { pTot = false; st.set('ptot', '0'); }
     else if (k === 'tag') { pTags.delete(b.dataset.pfv); st.set('ptags', [...pTags].join(',')); }
     paint(); });
-  document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1;   // F66: Clear all / Reset
+  document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1; pTot = false; st.set('ptot', '0');   // F66: Clear all / Reset
     st.set('pper', 'season'); st.set('ptd', '0'); st.set('pmine', '0'); st.set('pfa', '0'); st.set('ptags', ''); paint(); });
   document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pFav = false; st.set('pfav', '0'); pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
