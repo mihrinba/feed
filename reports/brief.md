@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-16_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-17); Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · ↑ Top 100 (if minutes reach 30+) · görüş 2026-11-16); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Kel'el Ware, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Kel'el Ware, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Kelly Oubre Jr. (IND)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 3 maç · son 3 maç: 31dk 15.3p 5.0r 2.3s 1.0b 1.0 3PM FG %46 — Kevin Huerter yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: —)
@@ -40,9 +40,9 @@ _Son maç günü: 2026-11-16_
 - Board'dan çıkanlar: Morez Johnson Jr, Karlo Matkovic, Derik Queen
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
-- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Tobias Harris** (SAS, FA) Out: Harris (calf) is likely to be sidelined until early December, per Jeff Garcia of KENS 5 San Antonio. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Walker (leg) has been ruled out for Tuesday's game against the Hornets. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - Sakatlık listesinden çıkanlar (sahipli): Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
@@ -73,7 +73,7 @@ _Son maç günü: 2026-11-16_
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10)
   - son 4 maç: 18dk 8.5p 6.0r 1.2 3PM FG %54 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 4 maç: 18dk 6.0p 1.0r 1.5s 1.2 3PM FG %38 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -85,8 +85,8 @@ _Son maç günü: 2026-11-16_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde TO · geride PTS, REB, AST, STL, BLK, 3PM, FT% · oynanan maç 2–6 · kalan maç 33–32
 - Gelecek hafta (H6, The Monk): benim ilk 10 33 maç vs The Monk 34
-- H6 önerilen ilk 10: Norman Powell† 3, Grayson Allen† 3, John Collins 3, Austin Reaves 3, Karl-Anthony Towns† 3, Kevin Huerter† 3, Zach LaVine 3, Jordan Goodwin† 4, Tyler Herro 4, Robert Williams III 4 · yedek: Jaxson Hayes 3, Kel'el Ware 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Jordan Goodwin G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Tyler Herro 4, Jordan Goodwin† 4, Zach LaVine 3, Robert Williams III 4, John Collins 3, Norman Powell† 3, Kevin Huerter† 3, Grayson Allen† 3, Karl-Anthony Towns† 3, Austin Reaves 3 · yedek: Jaxson Hayes 3, Kel'el Ware 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Jordan Goodwin G (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (8%)
 - En yakın alternatif: Kel'el Ware ↔ Kevin Huerter (PTS +4%, REB +7%, BLK +4%, 3PM -3%, FG% -5%, TO -4%)
 
