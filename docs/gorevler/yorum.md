@@ -1,6 +1,6 @@
 # Görev: Claude yorumları (F22)
 
-Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saati yok (Serhat 16 Kas): yalnız şef başlatır (07:40, 08:40, 10:40, 18:40 kontrol; yeni veri ve bekleyen olay varsa).
+Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saatleri var (07:47, 08:47, 10:47, 18:47; şef kontrolünden 7 dk sonra) ama **işi yalnız şefin kararı "yorumlar başlat" ise yapar** (K389, Serhat 17 Kas 14:20: şef başka görevi başlatma izni alamıyordu; yerine KR-34).
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").
 Bir adımı değiştirmek için bu dosyayı değiştir (main'e commit); göreve dokunmak gerekmez. Yorum kuralları `docs/claude_yorum.md`'de.
 
@@ -9,6 +9,11 @@ MihriNBA sitesi için oyuncu kartlarındaki analiz yorumlarını, oyuncu görü�
 Olaylar: maç sonrası notları (maçta 10+ dakika oynayan herkes, takip edilenler her zaman; `tier` 1 = görüşe dokunan / olağandışı gece (must), 2 = ilk 100 dışı 20+ dk, 3 = ilk 100 normal gece) + sakatlık / takas / izleme (watch) + maç arası haber ve maç içi sakatlık (status / news; `news:<oyuncu>:mate:<yok olan>` = takım arkadaşının yokluğu uzadı, must) + review olayları (görüşü olmayan, 7 günden eski, eski kural sürümüyle yazılmış (id `:v<N>`), dönemi bitmiş (id `:due`, yorum zorunlu)). Dış kaynaklar (BBM, Dan, Yahoo, podcastler) girdi değildir; kullanma, anma.
 
 **Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi, hafta planı; K331).
+
+## 0. Şefin kararı (K389)
+Tetikleyen metin "manual" / "elle" / iyileştirme turu diyorsa bu adımı atla. Yoksa `python3 tools/akis.py karar --json`: `kararlar` içinde
+`adim` "yorumlar" ve `ne` "baslat" olan yoksa hiçbir şey yazmadan, commit'siz bitir. Varsa `python3 tools/akis.py baslat yorumlar` (başlatma kaydı;
+5. adımdaki / son commit'e girer) ve devam et.
 
 ## 1. Taze veri
 Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **15 dakikadan** eskiyse hattı sen başlat: `data/run_request.txt`'e UTC zamanı yaz, commit ("yorum için veri isteği"), push. Sonra yeni bir "hat:" commit'i gelene kadar bekle: until-döngüsü, 20 sn'de bir `git fetch -q` ve `git log -1 --format=%ct --grep='^hat:' origin/main` (en çok 6 dk; gelmezse eldeki veriyle devam et). Sonra `git pull -q`.
