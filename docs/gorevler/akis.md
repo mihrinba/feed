@@ -6,7 +6,7 @@ Serhat 14 Kas 2026 (öneri: Project › `sezon/ORKESTRASYON_ONERI.md`). Durum: *
 - **Durum dosyası `data/durum.json`:** hat her çalışmanın sonunda yazar (`tools/akis.py hat`): veri saati, son box score günü, bekleyen olay
   sayısı, kadro özeti, hafta. Her görev işini bitirince izini bırakır (`tools/akis.py iz <adım>`): hangi veriyle çalıştığı.
 - **Karar kodda:** `tools/akis.py karar` şimdi neyin başlatılması gerektiğini ve nedenini söyler (yapay zekâ yok, test edilir).
-- **Şef görev** (`docs/gorevler/sef.md`; saatli çalışan tek görev olacak): kararı okur, uygular (`fire_trigger`), log yazar.
+- **Şef görev** (`docs/gorevler/sef.md`): kararı okur, log yazar, hat ister; başka görevi tetiklemez — yorum görevi kendi saatinde şefin kararını okur (K389, 17 Kas).
 - **Ayarlar `config/akis.json`:** mod, adımların görev kimlikleri, bekleme süreleri.
 
 ## Olaylar ve adımlar

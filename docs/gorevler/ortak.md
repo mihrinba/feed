@@ -3,11 +3,12 @@
 Her görev (şef, sabah raporu, yorumlar, iyileştirme turu, röntgen önerisi, projeksiyon değerlendirmesi) kendi talimatından **önce** bunu uygular.
 
 ## 1. Kopyayı güncelle (ilk adım)
-Görevin çalıştığı ortamdaki klon eski kalabiliyor ("yerel main 50 commit ayrışmış", 15 Kas). İşe başlamadan:
+Görevin çalıştığı ortamdaki eski klon ayrışabiliyor ("yerel main 50 commit ayrışmış", 15 Kas) ve gözetimsiz oturum onu sıfırlamaya
+izin alamıyor (17 Kas, K388). Bu yüzden **eski klasöre hiç dokunulmaz**: her çalıştırma GitHub'dan yeni, boş bir klasöre sığ klon açar ve yalnız orada çalışır:
 
-    git fetch -q origin && git checkout -q -B main origin/main
+    D=/home/claude/feed-run-$(date +%Y%m%d%H%M%S) && git clone -q --depth 50 https://github.com/mihrinba/feed "$D" && cd "$D"
 
-Bu yalnız görevin kendi kopyasını GitHub'daki hâle getirir; GitHub'daki geçmişe dokunmaz. Ayrışma, yedek dal, "dokunmadım" gibi
+(Görevin kendi metni bunu zaten yaptırıyorsa tekrar etme.) Hiçbir şey silinmez, sıfırlanmaz. Eski klon, ayrışma, yedek dal, "dokunmadım" gibi
 şeyler **hiçbir mesajda anılmaz**. Commit'ten önce her zaman `git pull -q --rebase`.
 
 ## 2. Mesaj biçimi (Serhat: "ben bunu gördüğümde olay ne anlayamıyorum; keşke bana planı ve ne yaptığını kısaca yazsa")
