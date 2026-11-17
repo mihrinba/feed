@@ -605,6 +605,9 @@ PROBE = r"""
     const v = [...tf.querySelectorAll('.tpag span')], h = [...document.querySelectorAll('.tprs thead .tpag span')].filter(vis);
     if (v.length !== 9) add('R169', `toplam satırında ${v.length} değer`);
     if (v.length && h.length >= 9) { const c = e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }; const d = Math.max(...v.map((e, i) => Math.abs(c(e) - c(h[i])))); if (d > 3) add('R169', `toplam satırı sütunlarla hizasız (${Math.round(d)} px)`); } } }
+  // R170 (F132, Serhat 17 Kas 21:18, çizim A): telefonda oyuncu kartı bandında sahip ve sakatlık çipleri yan yana (aynı satır)
+  if (innerWidth < 700) { const bd = document.querySelector('#help .n1band'); if (bd && vis(bd)) { const ch = [...bd.querySelectorAll('.n1br .ptg > .n1tg:not(.ro), .n1br .ptg > .pinj')].filter(vis);
+    if (ch.length > 1 && Math.abs(ch[0].getBoundingClientRect().top - ch[1].getBoundingClientRect().top) > 3) add('R170', 'sahip ve sakatlık çipleri alt alta'); } }
   // R167 (K399, Serhat 17 Kas 19:49): kartta metindeki oyuncu adları tıklanır (o oyuncunun kartı)
   { const ln = [...document.querySelectorAll('#help .pln[data-pc]')].filter(vis); if (ln.some(e => !e.onclick)) add('R167', `${ln.filter(e => !e.onclick).length} oyuncu adı tıklanmıyor (${ln.find(e => !e.onclick).textContent})`); }
   // R129 (F97, Serhat 10 Kas): Experimental features kapalıyken (varsayılan) görüş etiketi çipi (CORE / WATCH …) hiçbir yerde görünmez, Players filtresinde
