@@ -90,6 +90,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | K404 | P3 | **Matchups: "Projected final" yazısı skorun altında ortalı değil, sağa sarkıyor** (Serhat 17 Kas 20:28). Skorun altında, skora göre ortalı; yazının gelmesi skoru ve kartı oynatmasın (yer iki modda da ayrılmış). | açık | F126 | dev |
 | K405 | P2 | **Telefon takım penceresi: sakatlık "O" işareti alt satırda kalıyor** (Serhat 17 Kas 20:31, Reaves "0/2 +1 out · O"). Adın yanında, üstsel gibi küçük ama belirgin kırmızı işaret olsun; ne anlama geldiği (Out / DTD) dokununca ya da kısa bir açıklamayla anlaşılsın. | açık | — | dev |
 | F131 | P2 | **Team › Roster: seçili günün / Season avg'nin toplam satırı** (Serhat 17 Kas 20:55). Season avg: ilk 10'un ortalamalarının toplamı (FG / FT isabet / deneme toplamından); Day: o gün oynayanların toplamı (oynanmışsa gerçek, değilse projeksiyon). Taslak A (sütun adlarının üstünde koyu satır), B (altta sabit koyu şerit, Matchups gibi; önerilen), C (anahtarın altında özet kartı). Serhat seçimi bekleniyor. | açık (tasarım) | — | dev |
+| F132 | P3 | **Oyuncu kartı başlığı: sıra, sahip ve sakatlık alt alta dizilmesin** (Serhat 17 Kas 21:11, Hayes kartı). Taslaklar (band.png): A çipler yan yana; B sakatlık adın yanında üstsel, sahip takım alt satırda ("Utah Jazz · F/C · Underwood"), bant kısalır; C sakatlık sıra satırında (fotoğrafla çakışıyor). Öneri B. Serhat seçimi bekleniyor. | açık (tasarım) | — | dev |
 
 ## 3. Hatırlatmalar
 
