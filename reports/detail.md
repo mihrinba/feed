@@ -46,16 +46,15 @@
 - +0.8 Meleek Thomas (CLE) · son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 · dakikası arttı: son 3 maç 29dk (önceki maçlar 23) · Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gelecek hafta 3 maç
 - +0.7 Kenrich Williams (OKC) · son 4 maç: 25dk 8.0p 3.2r 1.2s 1.2 3PM FG %41 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.7 Thomas Bryant (CLE) · son 3 maç: 20dk 12.3p 5.7r FG %58 · dakikası arttı: son 3 maç 20dk (önceki maçlar 11) · Evan Mobley yokken 20dk (normalde 12); Evan Mobley dönüşü ~29.11 bekleniyor · gelecek hafta 3 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
 - +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
+- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
 - +0.6 Caris LeVert (MIL) · gelecek hafta 4 maç
-- +0.4 Klay Thompson (MIA) · son 3 maç: 24dk 18.0p 0.7r 1.3b 4.3 3PM FG %45 · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %36 sahipli)
+- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
 - +0.3 Ryan Conwell (MIA) · son 4 maç: 28dk 12.0p 3.8r 2.0 3PM FG %33 · dakikası arttı: son 3 maç 28dk (önceki maçlar 13) · hücumda daha fazla top alıyor · Pelle Larsson yokken 30dk (normalde 14); Pelle Larsson dönüşü ~18.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.2 Jabari Walker (PHI) · son 4 maç: 18dk 8.5p 6.0r 1.2 3PM FG %54 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · gelecek hafta 4 maç
 - +0.2 Jaylon Tyson (CLE) · son 3 maç: 29dk 12.3p 2.3r 2.7 3PM FG %41 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · ilk beşe girdi · Evan Mobley yokken 32dk (normalde 21) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gün gün: Tyson (ankle) has been ruled out for Monday's game against Chicago. · gelecek hafta 3 maç
@@ -63,10 +62,11 @@
 - -0.0 Bennett Stirtz (OKC) · son 4 maç: 18dk 6.0p 1.0r 1.5s 1.2 3PM FG %38 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - -0.1 Isaac Okoro (CHI) · son 4 maç: 32dk 9.2p 4.5r 1.2s 1.2 3PM FG %39 · dakikası arttı: son 3 maç 35dk (önceki maçlar 20) · ilk beşe girdi · Caleb Wilson yokken 35dk (normalde 19); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 3 maç · dün gece ilk 5: 32dk 13.0p 6.0r 4.0s 3.0 3PM FG %42 (maç değeri +5.9)
 - -0.2 Brice Sensabaugh (UTA) · son 4 maç: 24dk 11.2p 4.2r 1.2 3PM FG %47 · dakikası arttı: son 3 maç 27dk (önceki maçlar 14) · Jaren Jackson Jr. yokken 18dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · Lauri Markkanen yokken 21dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · gelecek hafta 3 maç
+- -0.2 Ernest Udeh Jr. (CLE) · gelecek hafta 3 maç
+- -0.2 Quadir Copeland (HOU) · gelecek hafta 3 maç
+- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
 - -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
-- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
-- -0.2 Michael Ajayi (CHA) · gelecek hafta 3 maç
-- -0.2 Vladislav Goldin (MIA) · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
 
 ## 2026-11-16 gecesi boştakilerden öne çıkanlar
 - Andrew Wiggins (MIA) yedek: 34dk 17.0p 5.0r 1.0s 3.0b 3.0 3PM FG %67
@@ -91,6 +91,7 @@
 - Jaxson Hayes — 1 Burger 🍔 — sahibi: Underwood
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: skynet
 - Ayo Dosunmu — 3 Burgers 🍔🍔🍔 — sahibi: The Monk
+- Bobby Portis — Assessing Value — sahibi: FA
 - Devin Vassell — French Fries (H2H Schedule Plays) — sahibi: Nevermind
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
 - De'Anthony Melton — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
