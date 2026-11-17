@@ -695,6 +695,20 @@ def rank_ros(out, pool_n=168):
             vs = _score(names, pg2, sorted(names, key=lambda m: -v[m])[:pool_n])
             out[n]["ros"]["mate"]["rank_" + side] = 1 + sum(1 for m in names if m != n and vs[m] > vs[n])
             out[n]["ros"]["mate"]["v_" + side] = round(vs[n], 2)
+    # K410 (Serhat 17 Kas 22:26, Klay: Next wk said only "projected"): each week's line ranked the same way — this player's per-game line
+    # for that week (totals ÷ expected games) against the league's season-to-go lines
+    pg0 = {n: out[n]["ros"]["pg"] for n in names}
+    pool0 = sorted(names, key=lambda m: -v[m])[:pool_n]
+    for n in names:
+        for wk in ("cur", "next", "next2"):
+            x = out[n].get(wk)
+            if not isinstance(x, dict) or not x.get("tot") or not x.get("g") or x["g"] < .5:
+                continue
+            g = x["g"]
+            line = {c: (x["tot"].get(c) or 0) / g for c in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")}
+            pg2 = dict(pg0); pg2[n] = line
+            vs = _score(names, pg2, pool0)
+            x["rank"] = 1 + sum(1 for m in names if m != n and vs[m] > vs[n])
 
 
 def _score(names, pg, pool):

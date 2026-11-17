@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -617,6 +617,11 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
             r = _scen_rank(player, (view or {}).get("proj"))
             if r and r[0] <= 150:
                 add("HATA", "k350_watch", f"{player} boşta ve satırı #{r[0]} (Top 150 içinde): etiket Add (K350); Watch yalnız tarihli / ölçülebilir tetikle ve Top 150 dışı için")
+        # K412 (Serhat 17 Kas 22:34, Wiggins: Outlook 150+, card says ADD): Add is a free agent worth a roster spot — the view's ROS is Top 150 or better (KR-35)
+        if x.get("verdict") == "Add" and player not in _owned() and x.get("at", "") >= "2026-11-17T21":
+            ros_ = (view or {}).get("ros")
+            if ros_ in TIER_ORDER and TIER_ORDER.index(ros_) > TIER_ORDER.index("Top 150"):
+                add("HATA", "k412_add", f"{player}: sonuç Add ama görüş ROS {ros_}; Add yalnız ROS Top 150 ve üstü (KR-35); kısa pencere Stream, değilse Watch / Nobody")
         # K368 (Serhat 16 Kas 15:38, Herbert Jones: Watch + "not worth adding"): a Watch that says "not worth" is Nobody; a Watch needs a dated / measurable trigger
         if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-16T15":
             bt = str(x.get("bottom") or "")
