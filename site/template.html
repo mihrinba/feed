@@ -6362,7 +6362,7 @@ html body .pf2 .pfe .pavg{margin-right:auto}
 /* K398 (Serhat 17 Kas 19:48, tablet 1024 px): the card's overflow:hidden made the card the sticky header's scroll box — the column names sat
    56 px down over the second row and never stuck. overflow:clip keeps the rounded corners without being a scroll box; the stuck header is opaque */
 html body #out .card.plt{overflow:clip !important}
-html body #out #out .lgt.pl2 thead tr th:not(.rk):not(.t){background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important}
+html body #out#out#out .lgt.pl2 thead tr th:not(.rk):not(.t){background:color-mix(in srgb,var(--ink) 5%,var(--card)) !important}
 /* K400 (Serhat 17 Kas 19:51 / 19:53): a game's box line on one line — every category, small tabular figures (cardWire shrinks it to fit) */
 html body .v2n p.v1one.k400{white-space:nowrap;overflow:hidden;font:400 14px/1.35 Oswald,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.15px;color:var(--ink)}
 html body .v2n p.v1one.k400 .k4s{margin-right:.55em} html body .v2n p.v1one.k400 .k4s:last-child{margin-right:0}
@@ -9094,7 +9094,7 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpmx').onclick = () => history.back(); tp.querySelector('.tpcl').onclick = () => closeAll();
-  tpMini(); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
+  tpMini(); try { fitMiss(); fitTot(); requestAnimationFrame(() => { try { fitMiss(); fitTot(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
   tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });
@@ -10083,11 +10083,15 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 function fitTeamName(){ document.querySelectorAll('.tph3 h2').forEach(h => { h.style.removeProperty('font-size'); let fs = parseFloat(getComputedStyle(h).fontSize);   // team page: the full name on one line, a smaller size if needed (never cut)
   while (h.scrollWidth > h.clientWidth + .5 && fs > 14) { fs -= .5; h.style.setProperty('font-size', fs + 'px', 'important'); } }); }
 // K263 (Serhat 10 Kas): the roster row's small line "G · LAL · 11 GP · missed Mon" — if it doesn't fit, "miss Mon"; on Today's line (after the game) it goes if still too long; the name is never cut for it
+// F131: the total row's numbers sit under the column names — copy the header cell's side padding (it differs by width)
+function fitTot(){ document.querySelectorAll('.tprs').forEach(t => { const f = t.querySelector('tfoot.tptot td[colspan]'), h = t.querySelector('thead tr.tpah th'); if (!f || !h || !h.offsetParent) return;
+  const c = getComputedStyle(h); f.style.setProperty('padding-left', c.paddingLeft, 'important'); f.style.setProperty('padding-right', c.paddingRight, 'important');
+  const l = f.querySelector('.tptl'); if (l) l.style.marginLeft = `calc(-${c.paddingLeft} + 14px)`; }); }
 function fitMiss(){ document.querySelectorAll('.tpml').forEach(x => { const sm = x.closest('small'), t = x.querySelector('.tpdnp'); if (!sm || !t || !sm.clientWidth) return; const ov = () => sm.scrollWidth > sm.clientWidth + .5;
   x.style.removeProperty('display'); sm.style.removeProperty('font-size'); t.textContent = 'missed ' + x.dataset.w; if (ov()) t.textContent = 'miss ' + x.dataset.w;
   if (ov() && x.classList.contains('tpmo')) { x.style.display = 'none'; return; }
   let fs = parseFloat(getComputedStyle(sm).fontSize); while (ov() && fs > 9.5) { fs -= .5; sm.style.setProperty('font-size', fs + 'px', 'important'); } }); }   // Season line: a hair smaller rather than cut
-function fitAll(){ fitBoard(); fitTeamName(); fitMiss();
+function fitAll(){ fitBoard(); fitTeamName(); fitMiss(); fitTot();
   // K65 / K66 / K72 (3 Nov): batched — first reset every name (writes), then measure all (one layout), then try the short forms only where
   // a name overflows. Before, each of the hundreds of names reset + measured in turn: a forced layout per name (the page froze on taps / resizes)
   const els = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
