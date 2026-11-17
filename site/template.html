@@ -6329,6 +6329,8 @@ html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;p
 @media (max-width:699px){ html body #mus .ptb td.rp .rpm{display:none !important} html body #mus .ptb .rpm2{display:inline} }
 /* K386 (Serhat 17 Kas 07:50, Mobley): News › Injuries — an analysis written before the injury news is marked "written before this news" and faded */
 .tnct.old p{opacity:.62} .tnct.old span em{font-style:normal;color:var(--acc)}
+/* F127: the free-agent market chip in a box score — small, right after the name */
+html body .gbx td.gn b .gl-lb.gfa{font-size:8.5px !important;line-height:1 !important;padding:2px 5px !important;margin-left:5px !important;vertical-align:2px;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -7726,7 +7728,7 @@ function gamesView(me){
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
     const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn"></th><th class="go">Own</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l, st}, i) =>
-      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}${nS && i < nS ? ' gst' : ''}${o && st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${LBS ? '' : tkLab(n)}</b><small class="gsm">${LBS ? tkLab(n) : ''}${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };   // F90 (Serhat 10 Kas): no Team totals row under a box score; Did not play stays
+      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}${nS && i < nS ? ' gst' : ''}${o && st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${o ? '' : tkLabFA(n)}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };   // F90 (Serhat 10 Kas): no Team totals row under a box score; Did not play stays
   const box = (g, d, seen) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
@@ -7789,6 +7791,11 @@ function gamesView(me){
   // is for notes; a turning-point chip with no note under it is not an entry
   const tkOn = tk => !!tk.tx && (TKF === 'all' || (TKF === 'rel' && tk.rel));
   const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
+  // F127 (Serhat 17 Kas 19:24, drawing A): an owned player carries no label in a box score (the card keeps it); a free agent shows only a market call
+  // (Add / Spec add / Stream / Stash / Watch) as a small chip right after the name, so the line under it always has room for "Pos · Owner"
+  const FAL = new Set(['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);
+  const tkLabFA = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; if (!t || !t.label || (t.rv || 0) < 11) return '';
+    return P8LP(t.label).filter(x => FAL.has(x.toUpperCase())).map(x => `<span class="gl-lb gfa ${P8LC(x)}">${esc(x)}</span>`).join(''); };
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
   const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
