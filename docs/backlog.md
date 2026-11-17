@@ -73,6 +73,8 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K386 | P1 | **Yorum haberin gerisinde kaldı, çelişiyor** (Serhat 17 Kas 07:50, News › Injuries, Mobley). Haber satırı "Out · ESPN return ~Nov 29" (7–10 gün sonra yeniden değerlendirme), altındaki Analysis (16 Kas 07:09) "ESPN expecting him back ~Nov 18" diyor; `proj.dtd` da 1 maç. Yorum, dönüş tarihi değişince (ESPN / haber) eskimiş sayılıp yeniden yazılmalı; o zamana kadar kartta eski tarihi söyleyen cümle gösterilmemeli ya da "16 Kas'a göre" diye işaretlenmeli. Ayrıca check_takes: yorumdaki tarih ≠ güncel dönüş tarihi → UYARI. | açık | — | main |
+| K387 | P2 | **Telefon takım penceresi (Today's stats): oynanan maçın dakikası sığmıyor** (Serhat 17 Kas 07:50, N. Powell: pozisyon sütununda "3…"). Dakika 34 px'lik pozisyon sütununa F'nin altına yazılıyor, iki hane kesiliyor. Dakika ad satırına ("CHI @ CLE Final · 34 min") ya da sütuna sığacak boyda yazılmalı. Not: aynı ekranda alttaki sabit toplam şeridinin altında "Reaves out — not counted" notları kalıyor (F125). | açık | F125 | dev |
 
 ## 3. Hatırlatmalar
 
