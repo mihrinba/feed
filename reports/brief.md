@@ -40,18 +40,18 @@ _Son maç günü: 2026-11-16_
 - Board'dan çıkanlar: Morez Johnson Jr, Karlo Matkovic, Derik Queen
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **CJ McCollum** (ATL, Nevermind) Out: McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network. → dakika açılabilir: Kingston Flemings, Asa Newell, Zuby Ejiofor
 - 🆕 **Tobias Harris** (SAS, FA) Out: Harris (calf) is likely to be sidelined until early December, per Jeff Garcia of KENS 5 San Antonio. → dakika açılabilir: Keldon Johnson, Harrison Barnes
-- 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Walker (leg) has been ruled out for Tuesday's game against the Hornets. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Jonathan Kuminga** (MIN, SRTKLR) Out: Kuminga (shoulder) is out for Tuesday's game against Portland. → dakika açılabilir: Terrence Shannon Jr., Trey Lyles, Jaylen Clark
+- 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Walker (leg) has been ruled out for Tuesday's game against the Hornets. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - Sakatlık listesinden çıkanlar (sahipli): Jalen Smith, Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Meleek Thomas (CLE)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~30.11'e kadar · görüş 2026-11-17 — Kevin Huerter'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~23); dakikası arttı: son 3 maç 29dk (önceki maçlar 23); Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Sam Merrill, Evan Mobley, Jaylon Tyson oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~23); dakikası arttı: son 3 maç 29dk (önceki maçlar 23); Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor — o maçta Jaylon Tyson, Sam Merrill, Evan Mobley oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 · gelecek hafta 3 maç
 - **Kelly Oubre Jr. (IND)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 — Kevin Huerter yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: —)
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 23)
@@ -69,13 +69,13 @@ _Son maç günü: 2026-11-16_
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 11); Evan Mobley yokken 20dk (normalde 12); Evan Mobley dönüşü ~29.11 bekleniyor
   - son 3 maç: 20dk 12.3p 5.7r FG %58 · gelecek hafta 3 maç
 - **Ryan Conwell (MIA)** — ROS Top 100–150+ · görüş 2026-11-16
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~17); dakikası arttı: son 3 maç 28dk (önceki maçlar 13); hücumda daha fazla top alıyor; Pelle Larsson yokken 30dk (normalde 14); Pelle Larsson dönüşü ~18.11 bekleniyor (gelecek haftadan önce) — o maçta Pelle Larsson oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~17); dakikası arttı: son 3 maç 28dk (önceki maçlar 13); hücumda daha fazla top alıyor; Pelle Larsson yokken 30dk (normalde 14); Pelle Larsson kısa süreli olabilir — o maçta Pelle Larsson oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 28dk 12.0p 3.8r 2.0 3PM FG %33 · gelecek hafta 3 maç
 - **Jabari Walker (PHI)** — ROS 150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10)
   - son 4 maç: 18dk 8.5p 6.0r 1.2 3PM FG %54 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 4 maç: 18dk 6.0p 1.0r 1.5s 1.2 3PM FG %38 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -87,8 +87,8 @@ _Son maç günü: 2026-11-16_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde TO · geride PTS, REB, AST, STL, BLK, 3PM, FT% · oynanan maç 2–6 · kalan maç 33–32
 - Gelecek hafta (H6, The Monk): benim ilk 10 33 maç vs The Monk 34
-- H6 önerilen ilk 10: Karl-Anthony Towns† 3, Zach LaVine 3, Jordan Goodwin† 4, Kevin Huerter† 3, Grayson Allen† 3, Tyler Herro 4, Robert Williams III 4, Austin Reaves 3, John Collins 3, Norman Powell† 3 · yedek: Kel'el Ware 4, Jaxson Hayes 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Jordan Goodwin G (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Karl-Anthony Towns† 3, Robert Williams III 4, Jordan Goodwin† 4, Austin Reaves 3, Grayson Allen† 3, Zach LaVine 3, John Collins 3, Kevin Huerter† 3, Tyler Herro 4, Norman Powell† 3 · yedek: Kel'el Ware 4, Jaxson Hayes 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Jordan Goodwin G (bbm), Grayson Allen F/G (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (8%)
 - En yakın alternatif: Kel'el Ware ↔ Kevin Huerter (PTS +4%, REB +7%, BLK +4%, 3PM -3%, FG% -5%, TO -4%)
 
