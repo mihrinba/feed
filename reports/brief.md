@@ -40,12 +40,13 @@ _Son maç günü: 2026-11-15_
 - Board'dan çıkanlar: Morez Johnson Jr, Karlo Matkovic, Derik Queen
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) has been ruled out for Sunday's game against the Spurs. → dakika açılabilir: Brice Sensabaugh
+- 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Tobias Harris** (SAS, FA) Out: Harris (calf) is likely to be sidelined until early December, per Jeff Garcia of KENS 5 San Antonio. → dakika açılabilir: Keldon Johnson, Harrison Barnes
-- 🆕 **Neemias Queta** (BOS, Wonderkid) Out: Queta (rest) won't play in Monday's game against the Magic, Taylor Snow of the Celtics' official site reports.
-- 🆕 **Amen Thompson** (HOU, skynet) Out: Thompson (knee) is out for Monday's game against the Heat. → dakika açılabilir: Marcus Smart, Bogdan Bogdanovic
 - 🆕 **LeBron James** (PHI, Game Time Decision) Out: James (back) has been ruled out for Monday's game against the Nets. → dakika açılabilir: Dean Wade, Kentavious Caldwell-Pope, Anfernee Simons
+- 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Walker (leg) has been ruled out for Tuesday's game against the Hornets. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- 🆕 **Amen Thompson** (HOU, skynet) Out: Thompson (knee) is out for Monday's game against the Heat. → dakika açılabilir: Marcus Smart, Bogdan Bogdanovic
+- 🆕 **Neemias Queta** (BOS, Wonderkid) Out: Queta (rest) won't play in Monday's game against the Magic, Taylor Snow of the Celtics' official site reports.
 - Sakatlık listesinden çıkanlar (sahipli): Jalen Smith, Peyton Watson, Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -67,29 +68,29 @@ _Son maç günü: 2026-11-15_
 - **Keldon Johnson (SAS)** — ROS Top 150–150+ · görüş 2026-11-16
   - Veride: normalinin çok üstünde üretti (top çalma, FG%, ribaund); dakikası arttı: son 3 maç 28dk (önceki maçlar 22) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 4 maç: 27dk 10.8p 6.2r 1.2s FG %57 · gelecek hafta 4 maç
+- **Jake LaRavia (LAL)** — ROS Top 150–150+ · görüş 2026-11-16
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~24); normalinin çok üstünde üretti (blok); Austin Reaves yokken 32dk (normalde 24); Austin Reaves dönüşü ~18.11 bekleniyor (gelecek haftadan önce) — o maçta Austin Reaves oynamadı → büyük ihtimalle onların dakikası
+  - son 3 maç: 28dk 5.3p 5.0r 1.0b FG %30 · gelecek hafta 3 maç
 - **Kyle Kuzma (MIL)** — ROS 150+ · görüş 2026-11-16
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol); hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 4 maç: 26dk 10.5p 4.0r 1.0s 1.5 3PM FG %34 · gelecek hafta 4 maç
 - **Myron Gardner (MIA)** — ROS 150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 11dk (önceki maçlar 3); Pelle Larsson yokken 22dk (normalde 4); Pelle Larsson dönüşü ~18.11 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 18dk 3.0p 5.3r · gelecek hafta 3 maç
-- **Trayce Jackson-Davis (TOR)** — ROS 150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 8dk (önceki maçlar 1)
-  - son 1 maç: 14dk 4.0p 6.0r 2.0s 1.0b · gelecek hafta 3 maç
 
 ## 5. Kadrom
-- ⚠️ Jaxson Hayes: dakikası düştü: son 3 maç 20dk (önceki maçlar 28); gün gün: Hayes (knee) has been ruled out for Sunday's game against the Spurs.
+- ⚠️ Jaxson Hayes: dakikası düştü: son 3 maç 20dk (önceki maçlar 28); Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers.
 - ⚠️ Lauri Markkanen: uzun süre yok: Markkanen has been diagnosed with a non-displaced fracture in his right hand and will be sidelined for at leas
-- ⚠️ Austin Reaves: gün gün: Reaves (heel) has been ruled out for Sunday's game against the Suns, Daniel Starkand of LakersNation.com repor
+- ⚠️ Austin Reaves: Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports.
 - Dün gece iyi: Karl-Anthony Towns 43dk 28.0p 17.0r 1.0s 3.0 3PM FG %48
 - Dün gece kötü: Tyler Herro 20dk 5.0p 5.0r 1.0s FG %15
 
 ## 6. Hafta
 - Gelecek hafta (H6, The Monk): benim ilk 10 34 maç vs The Monk 34
-- H6 önerilen ilk 10: Grayson Allen† 3, Karl-Anthony Towns† 3, John Collins 3, Kevin Huerter† 3, Jordan Goodwin† 4, Tyler Herro 4, Kel'el Ware 4, Norman Powell† 3, Robert Williams III 4, Austin Reaves 3 · yedek: Jaxson Hayes 3, Lauri Markkanen 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Jordan Goodwin G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: John Collins 3, Karl-Anthony Towns† 3, Kel'el Ware 4, Grayson Allen† 3, Jordan Goodwin† 4, Norman Powell† 3, Robert Williams III 4, Tyler Herro 4, Austin Reaves 3, Kevin Huerter† 3 · yedek: Lauri Markkanen 3, Jaxson Hayes 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Jordan Goodwin G (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, BLK, 3PM, FG%, TO · geride REB · punt: AST (5%)
-- En yakın alternatif: Jaxson Hayes ↔ Kevin Huerter (PTS -5%, REB +5%, 3PM -11%, FG% +12%)
+- En yakın alternatif: Jaxson Hayes ↔ Kevin Huerter (PTS -5%, REB +4%, 3PM -11%, FG% +12%)
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
