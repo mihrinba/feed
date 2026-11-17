@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
+| K414 | P2 | **Aşağı çekip sonra yukarı fırlatınca pencere yine kapanıyor** (Serhat 17 Kas 22:55, Matchups takım penceresi; aynı `dragClose` oyuncu kartında ve News'te de). Kök neden: bırakınca karar başlangıçtan toplam mesafeye (dy > 110) ve ortalama hıza bakıyor; parmağın son yönüne bakmıyor. Düzeltme: son ~80 ms'lik hız; bırakırken yukarı gidiyorsa (hız < −0.2 px/ms) pencere açık kalır, geri yerine oturur. | açık | — | dev |
 
 ## 3. Hatırlatmalar
 
