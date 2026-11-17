@@ -21,6 +21,7 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "iphone": (390, 844, True),
     "ipadP": (820, 1180, False),
     "ipadL": (1180, 820, False),
+    "tabL": (1024, 768, False),   # K398 (Serhat 17 Kas 19:48): a landscape tablet without the side menu (#out zoomed 1.14) — the Players head sat on row 2 here
     "desk": (1440, 900, False),
 }
 VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj"]
@@ -459,7 +460,7 @@ PROBE = r"""
   if (view === 'team' || view === 'tpage') document.querySelectorAll('.rd-sc').forEach(sc => { if (!vis(sc)) return; const td = sc.querySelector('.rd-c.td');
     if (!td || td.getAttribute('aria-pressed') !== 'true') add('R134', 'açılışta Today seçili değil');
     else { const a = td.getBoundingClientRect(), b = sc.getBoundingClientRect(); if (a.left < b.left - 1 || a.right > b.right + 1) add('R134', `Today şeritte görünmüyor (${Math.round(a.left)}–${Math.round(a.right)} / ${Math.round(b.left)}–${Math.round(b.right)})`); }
-    const d0 = (sc.querySelector('.rd-c[data-tpday]') || {dataset: {}}).dataset.tpday; if (d0 && sc.querySelector('.rd-wk') && new Date(d0 + 'T12:00:00Z').getUTCDay() !== 1) add('R134', `şerit Pazartesi'den başlamıyor (${d0})`);
+    const d0 = (sc.querySelector('.rd-c[data-tpday]') || {dataset: {}}).dataset.tpday; if (d0 && sc.querySelector('.rd-wk') && new Date(d0 + 'T12:00:00Z').getUTCDay() !== 1 && !(new Date(d0 + 'T12:00:00Z').getUTCDay() === 0 && sc.querySelectorAll('.rd-c[data-tpday]')[1] && new Date(sc.querySelectorAll('.rd-c[data-tpday]')[1].dataset.tpday + 'T12:00:00Z').getUTCDay() === 1)) add('R134', `şerit Pazartesi'den başlamıyor (${d0})`);   // K358 (16 Kas): on a Monday yesterday (Sunday) comes first
     sc.querySelectorAll('.rd-wk').forEach(k => { const bg = getComputedStyle(k).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(bg)) add('R134', 'Week ayracı çip gibi (zemin var)'); if (!/^week \d+$/i.test(k.textContent.trim())) add('R134', `Week ayracı yazısı "${k.textContent.trim()}"`); }); });
   // R135 (F93, Serhat 10 Kas): telefonda (<700) Matchups sayfasında oyuncu tablosu / takım sekmesi yok; üstteki iki takım alanı alttan açılan pencereyi açar; pencerede ✕, "Team page ›", tablo
   if (['mu', 'mu_team', 'mu_today'].includes(view)) { const ms = document.querySelector('#out #mus');
@@ -548,7 +549,7 @@ PROBE = r"""
   { const xp = document.documentElement.classList.contains('xp'), pj = [...document.querySelectorAll('.pjv, tr.pjr, .n1pj, [data-pjon]')].filter(vis);
     if (!xp && pj.length) add('R150', `Experimental kapalıyken ${pj.length} projeksiyon parçası görünüyor (${(pj[0].className || pj[0].tagName).toString().slice(0, 30)})`);
     if (xp) { pj.forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -0.5 || r.right > innerWidth + 0.5)) add('R150', `projeksiyon parçası ekranın dışında: ${e.textContent.trim().slice(0, 24)}`); });
-      if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
+      if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .cr.pjb > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
         if (vs.length < 18) add('R150', `gelecek hafta: ${vs.length} projeksiyon değeri (18 olmalı)`); if (vs.filter(v => v === '0' || v === '–').length > 2) add('R150', 'gelecek hafta: projeksiyon değerleri boş / 0');
         const sc = o && o.querySelector('.ms, .mid .sc'); if (sc && /^0\s*–\s*0$/.test(sc.textContent.trim())) add('R150', 'gelecek hafta: skor hâlâ 0–0 (projeksiyon skoru yok)'); }
       if (view === 'mu_pt_pj') { const t = [...document.querySelectorAll('#mus .ptb.pjt, #out .wt.pjt, #out .ptb.pjt')].find(vis);
@@ -593,6 +594,22 @@ PROBE = r"""
       if (view === 'pl_fav') { const pill = [...document.querySelectorAll('[data-pfav]')].find(vis); if (!pill || pill.getAttribute('aria-pressed') !== 'true') add('R148', 'Favorites süzgeci seçili değil');
         const rows = [...document.querySelectorAll('#out .plt tbody tr[data-pc]')], bad2 = rows.filter(r => !F.includes(r.dataset.pc)); if (bad2.length) add('R148', `favori olmayan satır: ${bad2[0].dataset.pc}`);
         if (!rows.length) add('R148', 'Favorites seçiliyken liste boş'); } } }
+  // R166 (K400, Serhat 17 Kas 19:51): oyuncu kartında maçın istatistik satırı tek satır, bütün kategoriler, yazı en az 10 px
+  document.querySelectorAll('#help p.v1one.k400').forEach(q => { if (!vis(q)) return; const f = parseFloat(getComputedStyle(q).fontSize), h = q.getBoundingClientRect().height;
+    if (q.scrollWidth > q.clientWidth + 1) add('R166', `istatistik satırı sığmıyor (${q.scrollWidth} > ${q.clientWidth})`);
+    if (h > f * 1.9) add('R166', `istatistik satırı iki satıra kaydı (${Math.round(h)} px)`);
+    if (f < 10) add('R166', `istatistik satırı yazısı ${f} px (en az 10)`);
+    if (q.querySelectorAll('.k4s').length < 9) add('R166', `istatistik satırında ${q.querySelectorAll('.k4s').length} kategori (9: 7 sayı + FG + FT)`); });
+  // R169 (F131, Serhat 17 Kas 21:04, çizim B): Team › Roster altında toplam satırı; 9 değer, sayılar oyuncu satırlarının sütunlarıyla hizalı
+  if (view === 'team') { const tf = document.querySelector('.tprs tfoot.tptot'); if (!tf) add('R169', 'Roster toplam satırı yok'); else {
+    const v = [...tf.querySelectorAll('.tpag span')], h = [...document.querySelectorAll('.tprs tbody tr[data-pc] .tpag span')].filter(vis).slice(0, 9);   // the rows' own numbers (the wide header is itself a few px off)
+    if (v.length !== 9) add('R169', `toplam satırında ${v.length} değer`);
+    if (v.length && h.length >= 9) { const c = e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }; const d = Math.max(...v.map((e, i) => Math.abs(c(e) - c(h[i])))); if (d > 3) add('R169', `toplam satırı sütunlarla hizasız (${Math.round(d)} px)`); } } }
+  // R170 (F132, Serhat 17 Kas 21:18, çizim A): telefonda oyuncu kartı bandında sahip ve sakatlık çipleri yan yana (aynı satır)
+  if (innerWidth < 700) { const bd = document.querySelector('#help .n1band'); if (bd && vis(bd)) { const ch = [...bd.querySelectorAll('.n1br .ptg > .n1tg:not(.ro), .n1br .ptg > .pinj')].filter(vis);
+    if (ch.length > 1 && Math.abs(ch[0].getBoundingClientRect().top - ch[1].getBoundingClientRect().top) > 3) add('R170', 'sahip ve sakatlık çipleri alt alta'); } }
+  // R167 (K399, Serhat 17 Kas 19:49): kartta metindeki oyuncu adları tıklanır (o oyuncunun kartı)
+  { const ln = [...document.querySelectorAll('#help .pln[data-pc]')].filter(vis); if (ln.some(e => !e.onclick)) add('R167', `${ln.filter(e => !e.onclick).length} oyuncu adı tıklanmıyor (${ln.find(e => !e.onclick).textContent})`); }
   // R129 (F97, Serhat 10 Kas): Experimental features kapalıyken (varsayılan) görüş etiketi çipi (CORE / WATCH …) hiçbir yerde görünmez, Players filtresinde
   // Tier / Our view grupları yok; açıkken (pl_xp) gruplar var. Ayarlarda anahtar var (set).
   { const xp = document.documentElement.classList.contains('xp');
@@ -658,6 +675,29 @@ async () => { const t = [...document.querySelectorAll('#out [data-pc], #out [dat
 
 # t3 · R145 (F95): phones / iPad portrait, Games → All — scrolled into a game, its score header stays at the top of the screen (sticky);
 # R143 (K269): a game in a player's card game log → NBA › Games, that game open at the top of the screen, his row in view and lit for a moment
+STICKY = r"""() => { const t = document.querySelector('#out .lgt.pl2 thead'), r1 = document.querySelector('#out .lgt.pl2 tbody tr'); if (!t || !r1) return [];
+  const out = [], b0 = t.getBoundingClientRect().bottom, top1 = r1.getBoundingClientRect().top;
+  if (b0 > top1 + 1) out.push(`başlık ilk satırın üstüne biniyor (${Math.round(b0)} > ${Math.round(top1)})`);
+  scrollBy(0, 600);
+  return new Promise(res => setTimeout(() => { const r = t.getBoundingClientRect(), h = document.querySelector('header'), hr = h ? h.getBoundingClientRect() : null, hb = hr && hr.bottom > 0 ? hr.bottom : 0;
+    if (Math.abs(r.top - hb) > 2) out.push(`kaydırınca başlık ${Math.round(r.top)} px'te, üst bar altı ${Math.round(hb)} px`);
+    const th = [...t.querySelectorAll('th')].find(e => e.offsetWidth > 20 && !e.classList.contains('rk') && !e.classList.contains('t'));
+    if (th) { const bg = getComputedStyle(th).backgroundColor, m = /rgba\(([^)]+)\)/.exec(bg), sl = /\/\s*([\d.]+)\s*\)$/.exec(bg);
+      const a = m ? parseFloat(m[1].split(',')[3]) : sl ? parseFloat(sl[1]) : 1; if (a < 0.99 || bg === 'transparent') out.push(`başlık zemini şeffaf (${bg})`); }
+    scrollTo(0, 0); res(out); }, 300)); }"""
+
+
+PJSW = r"""async () => { const q = s => document.querySelector(s), b0 = q('[data-pjset="0"]'); if (!b0) return [];
+  const wait = () => new Promise(r => setTimeout(r, 350)), m = () => { const s = q('.mi.open .ms'), c = q('.mi.open'); return s && c ? [scrollY, Math.round(s.getBoundingClientRect().top), Math.round(s.getBoundingClientRect().height), Math.round(c.getBoundingClientRect().top), getComputedStyle(s.querySelector('b') || s).fontSize] : null; };
+  const out = [], was = q('[data-pjset="1"]').getAttribute('aria-pressed') === 'true';
+  q('[data-pjset="0"]').click(); await wait(); const a = m(); q('[data-pjset="1"]').click(); await wait(); const b = m();
+  if (a && b) { if (Math.abs(a[0] - b[0]) > 1) out.push(`Now → Projected sayfa kaydı (${a[0]} → ${b[0]})`);
+    if (Math.abs(a[1] - b[1]) > 1 || Math.abs(a[3] - b[3]) > 1) out.push(`skor / kart yer değiştirdi (${a[1]} → ${b[1]})`);
+    if (a[4] !== b[4]) out.push(`skor yazı boyu değişti (${a[4]} → ${b[4]})`);
+    const pf = q('.mi.open .mst.pjf'), sc = q('.mi.open .ms'); if (pf && sc) { const r1 = pf.getBoundingClientRect(), r2 = sc.getBoundingClientRect(); if (Math.abs((r1.left + r1.right) / 2 - (r2.left + r2.right) / 2) > 2) out.push('"projected final" skora göre ortalı değil'); } }
+  if (!was) { q('[data-pjset="0"]').click(); await wait(); } return out; }"""
+
+
 T3POST = r"""
 async ({view}) => { const bad = [], W = document.documentElement.clientWidth, wait = t => new Promise(r => setTimeout(r, t));
   if (view === 'games_day' && W < 1080) { const g = document.querySelectorAll('#out .gms .gm.gl-ao')[1];
@@ -870,6 +910,16 @@ def shoot(url, tag, devices, views, themes):
                             if r: m["bad"].append(["R131", r])
                         except Exception as e:
                             m["bad"].append(["R131", f"denenemedi: {str(e).splitlines()[0][:80]}"])
+                    if v == "mu_pj":   # R168 (K402–K404): Now ↔ Projected leaves the page, the score and its size in place; "projected final" centred under the score (after the shot)
+                        try:
+                            for msg in p.evaluate(PJSW) or []: m["bad"].append(["R168", msg])
+                        except Exception as e:
+                            m["bad"].append(["R168", f"denenemedi: {str(e).splitlines()[0][:80]}"])
+                    if v == "pl":   # R165 (K398): the Players head never covers row 1; scrolled, it sits right under the top bar, opaque (after the shot)
+                        try:
+                            for msg in p.evaluate(STICKY) or []: m["bad"].append(["R165", msg])
+                        except Exception as e:
+                            m["bad"].append(["R165", f"denenemedi: {str(e).splitlines()[0][:80]}"])
                     if v in ("games", "games_day"):   # t3 · R143 (K269) / R145 (F95): after the shot (scrolls; no effect on R0)
                         try:
                             for r_, msg in p.evaluate(T3POST, {"view": v}): m["bad"].append([r_, msg])
