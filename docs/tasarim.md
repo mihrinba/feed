@@ -25,7 +25,7 @@ görüntülerden bakar.
 | R166 | Oyuncu kartı › maç istatistik satırı (S183): tek satır, 9 kategori (sıfırlar dahil), yazı en az 10 px. | `qa/run.py` |
 | R167 | Oyuncu kartında metindeki oyuncu adları tıklanır (S184). | `qa/run.py` |
 | R168 | Matchups Now ↔ Projected (S187): sayfa kaymaz, skor ve kart yerinde, skor yazı boyu aynı; "projected final" skora göre ortalı. | `qa/run.py` |
-| R169 | Team › Roster toplam satırı (S189): var, 9 değer, sütun başlıklarıyla hizalı. | `qa/run.py` |
+| R169 | Team › Roster toplam satırı (S189): var, 9 değer, oyuncu satırlarının sayılarıyla aynı sütunlarda. | `qa/run.py` |
 | R170 | Oyuncu kartı bandı, telefon (S190): sahip ve sakatlık çipleri aynı satırda (üstleri aynı hizada). | `qa/run.py` |
 | R18 | Geniş ekranda (≥1080) Matchups listesindeki bütün eşleşmeler (7) kaydırmadan görünür; oyuncu satırları ekran boyuna göre açılır, panel ve liste ekranın altına kadar uzanır. | iPad yatayda satırlar çok kalındı, son maç ekran dışındaydı. |
 | R13 | Bir listede seçilen öğe büyümez / küçülmez (geniş Games listesi). | "games'e tıklayınca seçilen büyüyor". |

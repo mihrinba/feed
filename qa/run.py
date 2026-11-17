@@ -600,9 +600,9 @@ PROBE = r"""
     if (h > f * 1.9) add('R166', `istatistik satırı iki satıra kaydı (${Math.round(h)} px)`);
     if (f < 10) add('R166', `istatistik satırı yazısı ${f} px (en az 10)`);
     if (q.querySelectorAll('.k4s').length < 9) add('R166', `istatistik satırında ${q.querySelectorAll('.k4s').length} kategori (9: 7 sayı + FG + FT)`); });
-  // R169 (F131, Serhat 17 Kas 21:04, çizim B): Team › Roster altında toplam satırı; 9 değer, sütunlar başlıkla hizalı
+  // R169 (F131, Serhat 17 Kas 21:04, çizim B): Team › Roster altında toplam satırı; 9 değer, sayılar oyuncu satırlarının sütunlarıyla hizalı
   if (view === 'team') { const tf = document.querySelector('.tprs tfoot.tptot'); if (!tf) add('R169', 'Roster toplam satırı yok'); else {
-    const v = [...tf.querySelectorAll('.tpag span')], h = [...document.querySelectorAll('.tprs thead .tpag span')].filter(vis);
+    const v = [...tf.querySelectorAll('.tpag span')], h = [...document.querySelectorAll('.tprs tbody tr[data-pc] .tpag span')].filter(vis).slice(0, 9);   // the rows' own numbers (the wide header is itself a few px off)
     if (v.length !== 9) add('R169', `toplam satırında ${v.length} değer`);
     if (v.length && h.length >= 9) { const c = e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }; const d = Math.max(...v.map((e, i) => Math.abs(c(e) - c(h[i])))); if (d > 3) add('R169', `toplam satırı sütunlarla hizasız (${Math.round(d)} px)`); } } }
   // R170 (F132, Serhat 17 Kas 21:18, çizim A): telefonda oyuncu kartı bandında sahip ve sakatlık çipleri yan yana (aynı satır)
