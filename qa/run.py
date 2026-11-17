@@ -548,7 +548,7 @@ PROBE = r"""
   { const xp = document.documentElement.classList.contains('xp'), pj = [...document.querySelectorAll('.pjv, tr.pjr, .n1pj, [data-pjon]')].filter(vis);
     if (!xp && pj.length) add('R150', `Experimental kapalıyken ${pj.length} projeksiyon parçası görünüyor (${(pj[0].className || pj[0].tagName).toString().slice(0, 30)})`);
     if (xp) { pj.forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -0.5 || r.right > innerWidth + 0.5)) add('R150', `projeksiyon parçası ekranın dışında: ${e.textContent.trim().slice(0, 24)}`); });
-      if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
+      if (view === 'mu_next_pj') { const o = document.querySelector('#out .mi.open, #out .mwp'), vs = o ? [...o.querySelectorAll('.cr.pju:not(.hh) > span.pjv, .cr.pjb > span.pjv, .mwct td.cv.pjv span')].filter(vis).map(e => e.textContent.trim()) : [];
         if (vs.length < 18) add('R150', `gelecek hafta: ${vs.length} projeksiyon değeri (18 olmalı)`); if (vs.filter(v => v === '0' || v === '–').length > 2) add('R150', 'gelecek hafta: projeksiyon değerleri boş / 0');
         const sc = o && o.querySelector('.ms, .mid .sc'); if (sc && /^0\s*–\s*0$/.test(sc.textContent.trim())) add('R150', 'gelecek hafta: skor hâlâ 0–0 (projeksiyon skoru yok)'); }
       if (view === 'mu_pt_pj') { const t = [...document.querySelectorAll('#mus .ptb.pjt, #out .wt.pjt, #out .ptb.pjt')].find(vis);
