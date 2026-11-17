@@ -380,6 +380,37 @@ def q_rates(box_rows, base=None, k=6):
     return {"league": round(lg, 3), "n": len(obs), "teams": teams, "players": players}
 
 
+ABS_REASONS = ("injury", "trade", "personal", "suspension", "retired", "rest", "coach")
+ABS_OPEN_DAYS = 14
+ABS_GONE = ("trade", "retired", "personal")
+
+
+def team_absences(teams, today):
+    """F129 (Serhat 17 Kas: Murray's trade request was modeled as an ankle back Nov 20): the team file's structured absences.
+    team_notes.json → teams[T].absences = [{"p", "reason", "until": "YYYY-MM-DD" | null, "sure": bool, "note"}].
+    Returns {name: {"team", "reason", "back": date, "sure", "open"}}; no date → out for at least the next ABS_OPEN_DAYS days (a later
+    written / ESPN date wins) and never sure;
+    a date already passed → dropped (the entry is stale; check_takes warns)."""
+    out = {}
+    for tm, x in (teams or {}).items():
+        for a in (x or {}).get("absences") or []:
+            if not isinstance(a, dict) or not a.get("p"):
+                continue
+            back, sure = None, bool(a.get("sure"))
+            if a.get("until"):
+                try:
+                    back = dt.date.fromisoformat(str(a["until"])[:10])
+                except ValueError:
+                    back = None
+            open_ = back is None
+            if open_:
+                back, sure = today + dt.timedelta(days=ABS_OPEN_DAYS), False
+            elif back <= today:
+                continue
+            out[a["p"]] = {"team": tm, "reason": a.get("reason") or "injury", "back": back, "sure": sure, "open": open_}
+    return out
+
+
 def project(today=None, version=None, asof=False):
     """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil)."""
     today = today or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).date()   # the NBA (US) day
@@ -415,6 +446,7 @@ def project(today=None, version=None, asof=False):
                     games[t].append(ymd(d))
     PST = {} if asof else load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
     INJ = {} if asof else {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+    ABS = {} if asof else team_absences(load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}, today)
     QR = {} if asof else q_rates(box)
     if QR:
         json.dump(QR, open(os.path.join(NBA_SEASON, "q_rates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -422,6 +454,11 @@ def project(today=None, version=None, asof=False):
 
     def back_of(n):
         st = PST.get(n) or {}
+        if n in ABS:                      # F129: the team file's absence (trade / personal / …) comes before ESPN's injury date
+            a, o = ABS[n], st.get("return") or (INJ.get(n) or {}).get("return")
+            if a["open"] and o and dt.date.fromisoformat(o[:10]) > a["back"]:
+                return dt.date.fromisoformat(o[:10])
+            return a["back"]
         out_now = (INJ.get(n) or {}).get("status") == "Out"
         b = st.get("return") or ((INJ.get(n) or {}).get("return") if out_now else None)
         if b:
@@ -488,12 +525,18 @@ def project(today=None, version=None, asof=False):
         mback, msure = None, True
         if mate:
             mi = INJ.get(mate["p"]) or {}
-            mout = mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out"
+            mout = mi.get("status") == "Out" or (PST.get(mate["p"]) or {}).get("role") == "out" or mate["p"] in ABS
             mback = back_of(mate["p"]) if mout else today   # not out now → already back
             # K380 (Serhat 16 Kas, Hayes / Nurkic): a return date that is a guess ("re-evaluated on…", or no date at all) is not a return:
             # proj.mate.back_sure false, or no written / ESPN date → the week after the guessed date is half out, half back
             mst = PST.get(mate["p"]) or {}
             msure = (not mout) or (mate.get("back_sure") is not False and bool(mst.get("return") or mi.get("return")))
+            if mate["p"] in ABS:          # F129: one date and one certainty for every teammate (17 Kas: Hayes and Bamba had two for Nurkic)
+                msure = ABS[mate["p"]]["sure"]
+                mate = {**mate, "reason": ABS[mate["p"]]["reason"]}
+                if ABS[mate["p"]]["open"] and ABS[mate["p"]]["reason"] in ABS_GONE:
+                    mback = None          # a trade request / leaving basketball with no date: for his teammates he does not come back
+                                          # (the role they play now is the one to project; a written date brings the return back)
         ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
         mu = mate_usg(box, mate, team) if mate and (mback is None or mback > today) else 1.0
         if mate and mu != 1.0:
@@ -505,7 +548,9 @@ def project(today=None, version=None, asof=False):
         fback = None
         if fill:
             fi = INJ.get(fill["p"]) or {}
-            if fi.get("status") == "Out" and fi.get("return"):
+            if fill["p"] in ABS:
+                fback = ABS[fill["p"]]["back"]
+            elif fi.get("status") == "Out" and fi.get("return"):
                 try:
                     fback = dt.date.fromisoformat(fi["return"][:10])
                 except ValueError:
@@ -617,6 +662,8 @@ def project(today=None, version=None, asof=False):
             pgl = lambda X: {**{x: round(X[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
                              "fg": round(X["fgm"] / X["fga"], 3) if X["fga"] else None, "ft": round(X["ftm"] / X["fta"], 3) if X["fta"] else None}
             rmate["now"], rmate["after"] = pgl(La), pgl(Lb)
+        if n in ABS:
+            res["absence"] = {"reason": ABS[n]["reason"], "back": ABS[n]["back"].isoformat(), "sure": ABS[n]["sure"]}
         res["ros"] = {"min": round(rmin, 1), "g": round(gl, 1), **({"mate": rmate} if rmate else {}),
                       "pg": {**{x: round(L[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
