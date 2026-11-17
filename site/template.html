@@ -6401,6 +6401,7 @@ html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--in
 }
 /* K408 (Serhat 17 Kas 22:25): phones — the team News sheet reaches higher (as the team window, K391) */
 @media (max-width:699px){ html body #tnews .tnp{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px))} }
+html body .pjz .pjzv{font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* the v unit after a projected value (as the card's v) */
 </style>
 </head>
 <body>
@@ -7547,7 +7548,7 @@ function luSwapped(w, t, p, q){ const base = roster(w, t).map(x => ({...x})), a 
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
 function PJZ(l, per){ const N = (D.norms || {})[LASTP().week] || {}, NB = per ? (N.season || {}).pg : (N.week || {}).tot; if (!NB || !NB.lg || !l) return null;
   const CK = D.cats.map(c => c.key); return CK.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length; }
-const ZTAG = z => z == null ? '' : `<span class="pjz" title="Projected value (z)">${z >= 0 ? '+' : '−'}${Math.abs(z).toFixed(2)}</span>`;
+const ZTAG = z => z == null ? '' : `<span class="pjz" title="Projected value (v: z-score)">${z >= 0 ? '+' : '−'}${Math.abs(z).toFixed(2)}<small class="pjzv">v</small></span>`;   // Serhat 17 Kas 22:42: "+0.29v" (the same v as the card)
 // the what-if of one swap: the projected score with it and the change in the starters' value
 function luTry(w, t, p, q){ const nb = luSwapped(w, t, p, q); if (!nb) return null; const k = LUK(w, t), old = LUE[k], o = oppIn(w, t);
   const zs = () => roster(w, t).filter(s => s.starter && s.player && s.pos !== 'IL').reduce((n, s) => n + (PJZ(pjLine(w, s).l, false) || 0), 0);
