@@ -12,22 +12,44 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 import defter  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "collectors"))
+import projections as PJ  # noqa: E402
 
 
-def scenario(name, mins, rates=None):
+CNT = ("tpm", "pts", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "ftm", "fta")
+
+
+def scenario(name, mins, rates=None, period="ros"):
+    """K407 (Serhat 17 Kas 22:18–22:25, Okoro: this tool said #144, the site's projection #179 for the same 30 minutes): one calculation —
+    the projection's own ranking (projections._score: the same pool of 168, the same values, TO at half). The player's line is his projection
+    line scaled to `mins`: period "ros" = his season-to-go line (ros.pg at ros.min); period "now" = his line while the teammate in proj.mate is
+    out (ros.mate.now at mate.min_out; the rest of the league as the projection's "now" side). --rate kat=değer (per 30 minutes) overrides."""
     P = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "proj_week.json"), encoding="utf-8"))["players"]
     x = P.get(name)
-    if not x or not (x.get("ros") or {}).get("pg") or not x.get("min"):
+    R = (x or {}).get("ros") or {}
+    if not R.get("pg") or not R.get("min"):
         return None
-    pg, pm = x["ros"]["pg"], x["min"]
-    rows = []
-    for c in defter.CATS:
-        v = pg.get(c) if c in ("fg", "ft") else (pg.get(c) or 0) / pm * 30
-        if rates and c in rates:
-            v = rates[c]
-        rows.append({"cat": c, "per30": v})
-    nb = {"player": name, "sections": {"categories": {"rows": rows}}, "today": {"min": mins}}
-    return defter.rank_est(nb)
+    names = [n for n, v in P.items() if ((v.get("ros") or {}).get("pg") and (v["ros"].get("min") or 0) >= 10)]
+    if name not in names:
+        names.append(name)
+    side = lambda n: ((P[n]["ros"].get("mate") or {}).get("now") if period == "now" else None) or P[n]["ros"]["pg"]
+    pg = {n: dict(side(n)) for n in names}
+    M = R.get("mate") or {}
+    base_line, base_min = (M["now"], float(M.get("min_out") or R["min"])) if period == "now" and M.get("now") else (R["pg"], float(R["min"]))
+    k = mins / base_min if base_min else 1.0
+    line = {c: (base_line.get(c) or 0) * k for c in CNT}
+    for c, v in (rates or {}).items():
+        if c == "fg":
+            line["fgm"] = v * line["fga"]
+        elif c == "ft":
+            line["ftm"] = v * line["fta"]
+        elif c in line:
+            line[c] = v * mins / 30
+    pg[name] = line
+    pool = sorted([n for n in names if n != name], key=lambda n: -(P[n]["ros"].get("v") or -99))[:168]
+    vs = PJ._score(names, pg, pool)
+    r = 1 + sum(1 for m in names if m != name and vs[m] > vs[name])
+    return r, defter.tier_of(r) if hasattr(defter, "tier_of") else next((t for t, hi in zip(defter.TIERS, (10, 20, 35, 60, 100, 150, 10 ** 6)) if r <= hi))
 
 
 def check(since):
@@ -48,6 +70,15 @@ def check(since):
         if not (lo - 10 < r[0] <= hi + 10):                        # K344: the same tier, or within 10 places of its edge
             bad += 1
             print(f"HATA {name} [kr32_tier] ros {v['ros']} ama {pr['min']} dakikalık satır #{r[0]} ({r[1]}): kademeyi hesaptan yaz (tools/senaryo.py)")
+        # K407 (Serhat 17 Kas, Okoro "Top 150 while Wilson out", projection #179): the dated tier against the projection's line for that period
+        m = pr.get("mate") if isinstance(pr.get("mate"), dict) else None
+        if m and m.get("min_out") and v.get("tier") in T and v.get("tier") != v.get("ros"):
+            r2 = scenario(name, float(m["min_out"]), period="now")
+            if r2:
+                lo2, hi2 = ([0] + [lim[t] for t in T])[T.index(v["tier"])], lim[v["tier"]]
+                if not (lo2 - 10 < r2[0] <= hi2 + 10):
+                    bad += 1
+                    print(f"HATA {name} [k407_tier] tier {v['tier']} ({m.get('p')} yokken) ama {m['min_out']} dakikalık satır #{r2[0]} ({r2[1]}): tarihli kademeyi hesaptan yaz (tools/senaryo.py --now)")
     print(f"{n} görüş · {bad} hata")
     return 1 if bad else 0
 
@@ -59,12 +90,13 @@ def main():
     a.add_argument("name")
     a.add_argument("--min", type=float, required=True)
     a.add_argument("--rate", action="append", default=[])
+    a.add_argument("--now", action="store_true", help="the dated period: while the teammate in proj.mate is out (the card's \"while X out\")")
     o = a.parse_args()
     rates = {k: float(v) for k, v in (r.split("=") for r in o.rate)}
-    r = scenario(o.name, o.min, rates)
+    r = scenario(o.name, o.min, rates, "now" if o.now else "ros")
     if not r:
         print(f"{o.name}: projeksiyonda yok"); return 1
-    print(f"{o.name} · {o.min:g} dk{' · ' + ', '.join(o.rate) if o.rate else ''} → #{r[0]} ({r[1]})")
+    print(f"{o.name} · {o.min:g} dk{' · ' + ', '.join(o.rate) if o.rate else ''}{' · yokken (now)' if o.now else ''} → #{r[0]} ({r[1]})")
     return 0
 
 

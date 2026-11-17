@@ -50,7 +50,7 @@ Görüş yazdığın her oyuncu için Claude'un işi **formülün bilemeyeceği 
 2. **Dakika başı üretimde yapısal sapma:** yalnız gerçek bir neden varsa (yıllara yayılan gelişme, rol değişikliğiyle kullanım, takım
    arkadaşı yokken şut hacmi, mekanik değişim). Küçük örneklemi formül halleder (geçmişe çekme); "3 maç az" diye kendin düzeltme.
    Yapısal sapma `proj.trust` (KR-33: takas, rolü değiştiren takım arkadaşı sakatlığı adıyla, rookie / gelişim, şut profili; `cats` + `since` + `now` + `why`) / `proj.prior_off` / `mate.usg` ile ve hesapta `--rate` ile girer. Hayes gibi aynı işle daha çok dakika = yalnız dakika.
-3. **Kademeyi hesapla:** `python3 tools/senaryo.py "<ad>" --min <proj.min> [--rate kat=değer]` → `ros` bu kademedir. `ros_range`: dakikanın
+3. **Kademeyi hesapla:** `python3 tools/senaryo.py "<ad>" --min <proj.min> [--rate kat=değer]` → `ros` bu kademedir. **Tarihli kademe** (`tier` + `window_end`, bir takım arkadaşı yokken): `python3 tools/senaryo.py "<ad>" --min <proj.mate.min_out> --now` → `tier` bu kademedir (K407, Serhat 17 Kas: Okoro "Top 150 while Wilson out" yazıldı, projeksiyon #179; araç artık sitedeki projeksiyonun kendi sıralamasını kullanır — kartta görünen sırayla aynı sayı). Aralığın iki ucu farklı kademeyse metinde üst ucu kademe diye yazma ("edge of the Top 150" gibi). `ros_range`: dakikanın
    makul alt ve üst ucuyla aynı komut (ör. 24 ve 30). Senaryolar (`scenarios`) da senaryo dakikasıyla hesaplanır; kademeyi tahminle yazma.
 4. **Neyin değiştireceği:** her tahmin için somut gözlem ve yönü (senaryo `if`; yorumda tek cümle).
 5. **Outlook:** bu tahmini anlatır: rol, beklenen dakika, kategorilerde ne verir / neye mal olur, neyin değiştireceği. Sahipsiz oyuncuda
@@ -74,7 +74,7 @@ b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22`
 - Dış kaynak hükmü yok (KR-28); her varsayım tek bir en iyi tahmin (KR-29).
 
 ## 5. Kontrol
-`python3 collectors/check_takes.py`, `python3 tools/defter_check.py` ve `python3 tools/senaryo.py --check <bu çalışmanın başlangıç zamanı, UTC ISO>` (KR-32: kademe hesaptan). HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
+`python3 collectors/check_takes.py`, `python3 tools/defter_check.py` ve `python3 tools/senaryo.py --check <bu çalışmanın başlangıç zamanı, UTC ISO>` (KR-32: kademe hesaptan; K407: tarihli kademe `--now` satırından). Ayrıca `python3 tools/senaryo.py --check 2026-10-01`: eski görüşlerde kalan HATA'lar (K407 öncesi yazılmış tarihli kademeler) bu çalışmada o oyuncunun görüşünü yeniden yazarak (review) düzeltilir. HATA varsa ilgili yorumu / görüşü düzelt, tekrar çalıştır (HATA 0 olana kadar); UYARI'lara bak (v11_*, v12_*, q_* — özellikle q_template_open, q_future_claim, q_rotation_link, v12_mate_out_long, f100_*, proj_* — ve v10_suppress / v10_low_ceiling / v10_returning_mate / v10_late_trend → düzelt ya da gerekçeyi yorumda söyle).
 
 ## 6. Kayıt
 `data/nba/2026-27/take_runs.json`'a bu çalıştırmanın satırını ekle (`docs/claude_yorum.md`'deki "Çalıştırma kaydı"; model: bu oturumun modeli; "rv"). Sonra: `python3 collectors/check_takes.py --all --store --report --json reports/lint.json` ve `python3 collectors/take_export.py`. `events.json`'ı değiştirdiysen geri al (`git checkout data/nba/2026-27/events.json`).
