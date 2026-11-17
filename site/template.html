@@ -6323,6 +6323,12 @@ html body #out .wt tfoot td:not(.ps):not(.pn){letter-spacing:-.03em !important;p
   html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(10){grid-column:9}
   html body #mus .ptb tbody tr.tot td:not(.n):not(.rp):nth-child(11){grid-column:10}
 }
+/* K387 (Serhat 17 Kas 07:50, "Powell minute sığmamış"): phone team sheet — tonight's minutes go on the game line ("CHI @ CLE Final · 34 min"),
+   not under the slot, where the 34 px column cut them to "3…"; wide screens keep them under the slot */
+.rpm2{display:none;font-style:normal}
+@media (max-width:699px){ html body #mus .ptb td.rp .rpm{display:none !important} html body #mus .ptb .rpm2{display:inline} }
+/* K386 (Serhat 17 Kas 07:50, Mobley): News › Injuries — an analysis written before the injury news is marked "written before this news" and faded */
+.tnct.old p{opacity:.62} .tnct.old span em{font-style:normal;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -7124,7 +7130,7 @@ function ptable(w, team, compact){
       const tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
       const oo = ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !l;   // K345: out and no line tonight → no live green
       const stx = !g ? '' : g.state === 'in' && !oo ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
-      sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${stx}`;   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
+      sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${stx}${rpM !== '' ? `<i class="rpm2"> · ${rpM} min</i>` : ''}`;   // K387: phones show tonight's minutes here (the slot column is too narrow)   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       // K277 (Serhat 10–12 Kas): before tip-off nobody has numbers — a Q / DTD player shows dashes like the rest, a player who is Out says "Out" across the row
       const isO = (D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player);
@@ -8680,7 +8686,7 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   const lbody = LX.map(x => { const u = HSU(x.n), nw = x.at > lsn, ow = x.c === 'inj' ? x.x.owner : ownerOf(x.n), ij = (D.inj || {})[x.n];
     const head = `<div class="tnch" data-pc="${esc(x.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(x.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(x.n)}<span>${esc([x.c !== 'inj' ? (D.yelig || {})[x.n] || (D.ppos || {})[x.n] || '' : '', cpNba(x.n), ow ? SN(ow) : 'free agent'].filter(Boolean).join(' · '))}</span>${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc(tm(x.at))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>`;
     if (x.c === 'inj') { const X = x.x, cn = lastNote(x.n, new Date(Date.parse(X.at) - 2 * 864e5).toISOString());   // Claude's latest note on him (it says who gains); no list under it
-      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct"><span>Analysis · ${esc(WHEN(cn.at))}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom)}` : ''}</div>`; }
+      return `<div class="tnc${nw ? ' new' : ''}">${head}<p class="tnhl">${esc(X.text)}</p>${X.return ? `<p class="tnrt">${X.sev === 'long' ? 'Out' : 'Back'} · ESPN return ~${esc(V1D(X.return))}</p>` : '<p class="tnrt">No return date yet</p>'}${cn ? `<div class="tnct${cn.at < X.at ? ' old' : ''}"><span>Analysis · ${esc(WHEN(cn.at))}${cn.at < X.at ? ' · <em>written before this news</em>' : ''}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom)}` : ''}</div>`; }   // K386: a note older than the injury news is marked and faded (Mobley: the note said back ~Nov 18, the news said ~Nov 29)
     return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt)}`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
   const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []);
