@@ -7239,7 +7239,7 @@ function ptable(w, team, compact){
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
       const pms = x.rest.drop.filter(d => d[1] !== 'b2b').length;   // K307: projected "0.9/1 left", absences "+1 missed"
-      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;
+      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pms)} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
       const zz = x.g > 0 ? PJZ(PG ? pjPgL(x.l, x.g) : x.l, PG) : null; if (!bn && zz != null) ZT += zz;   // F124
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}${ZTAG(zz)}${LUD(w, team, s)}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
@@ -9517,7 +9517,8 @@ function wtable(w, team){
       const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
       const zz = x.g > 0 ? PJZ(pjPG && !isCur ? pjPgL(x.l, x.g) : x.l, pjPG && !isCur) : null; if (!bn && zz != null) ZT += zz;   // F124: the projected value
       const ld = LUD(w, team, s);   // wide: a picked slot turns the line under each name into what the swap would do
-      sub = ld ? ld : `${ZTAG(zz).replace('pjz', 'pjz pjz0')}<i class="pjv pjg">${x.g.toFixed(1)}</i>/${x.sched} GP · ${esc(s.nba)}${why ? ' · ' + why : ''}`; zw = zz; row = x.g > 0 || x.gp ? cells(LL) : dash; soon = true; }
+      const pmw = x.rest.drop.filter(d => d[1] !== 'b2b').length, whyw = x.rest.drop.some(d => d[1] === 'b2b') ? 'B2B rest' : '';   // S196: outs as +N, not inside the /N
+      sub = ld ? ld : `${ZTAG(zz).replace('pjz', 'pjz pjz0')}<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pmw)} GP${pmw ? ` <span class="gpms">+${pmw} out</span>` : ''} · ${esc(s.nba)}${whyw ? ' · ' + whyw : ''}`; zw = zz; row = x.g > 0 || x.gp ? cells(LL) : dash; soon = true; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
       const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l && (l.gp || !bn) ? cells(l) : bn ? dash : cells({...zero(), gp: 0}); }   // K307; K366: a bench row with no game played says – , not zeros
     const inj = (D.inj || {})[s.player];
