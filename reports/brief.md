@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-16_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-17); Kevin Huerter (ROS Top 150–150+ · STREAM · dönem Top 150 ~29.11'e kadar · ↑ Top 100 (if minutes reach 30+) · görüş 2026-11-16); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Kel'el Ware
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Kel'el Ware, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Kelly Oubre Jr. (IND)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 3 maç · son 3 maç: 31dk 15.3p 5.0r 2.3s 1.0b 1.0 3PM FG %46 — Kevin Huerter yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: —)
@@ -29,25 +29,25 @@ _Son maç günü: 2026-11-16_
 - 🆕 **Grayson Allen** — 2 Burgers 🍔🍔 (Kon yerine) · sahibi: Underwood · karar: ligimizde sahipli · son 2 maç: 30dk 13.0p 4.5r 1.5s 3.0 3PM FG %38
 - **Precious Achiuwa** — 1 Burger 🍔 (Sabonis yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-16 · son 1 maç: 14dk 10.0p 3.0r 1.0s 1.0 3PM FG %50
 - 🆕 **Mo Bamba** — 2 Burgers 🍔🍔 (3 Centers yerine) · sahibi: Emekli · karar: ligimizde sahipli · son 4 maç: 23dk 11.8p 5.5r 2.0b 1.5 3PM FG %75
-- 🆕 **Reed Sheppard** — 2 Burgers 🍔🍔 (FVV, Smart yerine; durum belirsiz) · sahibi: skynet · karar: ligimizde sahipli · son 4 maç: 21dk 7.2p 1.0r 1.0s 1.8 3PM FG %33
 - 🆕 **Malik Monk** — 2 Burgers 🍔🍔 (LaVine yerine; durum belirsiz) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-16 · son 3 maç: 17dk 7.3p 1.7r FG %44
-- 🆕 **Alex Caruso** — 1 Burger 🍔 (3 Guys yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 4 maç: 23dk 8.8p 3.0r 2.0s 1.8 3PM FG %35
 - 🆕 **Saddiq Bey** — 2 Burgers 🍔🍔 (Trey, Dejounte yerine) · sahibi: Emekli · karar: ligimizde sahipli · son 4 maç: 34dk 21.0p 5.8r 4.0 3PM FG %46
+- 🆕 **Alex Caruso** — 1 Burger 🍔 (3 Guys yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 4 maç: 23dk 8.8p 3.0r 2.0s 1.8 3PM FG %35
+- 🆕 **Kevin Huerter** — 2 Burgers 🍔🍔 (D. Robinson yerine) · sahibi: Underwood · karar: ligimizde sahipli · son 2 maç: 31dk 15.5p 2.5r 1.0s 1.5b 1.5 3PM FG %55
 - 🆕 **Quentin Grimes** — 1 Burger 🍔 (Reaves yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-16 · son 1 maç: 37dk 22.0p 6.0r 2.0s 5.0 3PM FG %70
-- 🆕 **Kevin Huerter** — 2 Burgers 🍔🍔 (D. Robinson yerine; durum belirsiz) · sahibi: Underwood · karar: ligimizde sahipli · son 2 maç: 31dk 15.5p 2.5r 1.0s 1.5b 1.5 3PM FG %55
+- 🆕 **Cam Spencer** — 2 Burgers 🍔🍔 (Jerome yerine) · sahibi: TheHouseNegroCollective · karar: ligimizde sahipli · son 4 maç: 28dk 14.5p 3.0r 2.5 3PM FG %56
 - 🆕 **Caleb Martin** — Graduates (Christie yerine; durum belirsiz) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-16 · son 3 maç: 29dk 11.3p 5.0r 1.7s 2.0 3PM FG %62
-- 🆕 **Cam Spencer** — Graduates (Jerome yerine) · sahibi: TheHouseNegroCollective · karar: ligimizde sahipli · son 4 maç: 28dk 14.5p 3.0r 2.5 3PM FG %56
 - 🆕 **Jrue Holiday** — Graduates (Ja yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 4 maç: 27dk 11.5p 3.2r 2.2 3PM FG %41
 - Board'dan çıkanlar: Morez Johnson Jr, Karlo Matkovic, Derik Queen
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
-- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com reports. → dakika açılabilir: De'Andre Hunter, Precious Achiuwa, Leaky Black
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- 🆕 **Jaxson Hayes** (UTA, BENİM) Out: Hayes (knee) has been ruled out for Tuesday's game against the Clippers. → dakika açılabilir: Brice Sensabaugh
+- 🆕 **CJ McCollum** (ATL, Nevermind) Out: McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network. → dakika açılabilir: Kingston Flemings, Asa Newell, Zuby Ejiofor
 - 🆕 **Tobias Harris** (SAS, FA) Out: Harris (calf) is likely to be sidelined until early December, per Jeff Garcia of KENS 5 San Antonio. → dakika açılabilir: Keldon Johnson, Harrison Barnes
-- 🆕 **Jonathan Kuminga** (MIN, SRTKLR) Out: Kuminga (shoulder) exited in the fourth quarter of Monday's 106-98 win over Portland and did not return. He closed with 13 points (5-12 FG, 1-2 3Pt, 2-2 FT), ni → dakika açılabilir: Terrence Shannon Jr., Trey Lyles, Jaylen Clark
 - 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Walker (leg) has been ruled out for Tuesday's game against the Hornets. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- Sakatlık listesinden çıkanlar (sahipli): Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
+- 🆕 **Jonathan Kuminga** (MIN, SRTKLR) Out: Kuminga (shoulder) is out for Tuesday's game against Portland. → dakika açılabilir: Terrence Shannon Jr., Trey Lyles, Jaylen Clark
+- Sakatlık listesinden çıkanlar (sahipli): Jalen Smith, Fred VanVleet, Zach Edey, Joel Embiid, De'Aaron Fox
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Meleek Thomas (CLE)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~30.11'e kadar · görüş 2026-11-17 — Kevin Huerter'den iyi değil (görüşe göre)
@@ -75,7 +75,7 @@ _Son maç günü: 2026-11-16_
   - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10)
   - son 4 maç: 18dk 8.5p 6.0r 1.2 3PM FG %54 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 20dk (önceki maçlar 10); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 4 maç: 18dk 6.0p 1.0r 1.5s 1.2 3PM FG %38 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -87,8 +87,8 @@ _Son maç günü: 2026-11-16_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde TO · geride PTS, REB, AST, STL, BLK, 3PM, FT% · oynanan maç 2–6 · kalan maç 33–32
 - Gelecek hafta (H6, The Monk): benim ilk 10 33 maç vs The Monk 34
-- H6 önerilen ilk 10: Jordan Goodwin† 4, Norman Powell† 3, Austin Reaves 3, John Collins 3, Tyler Herro 4, Kevin Huerter† 3, Karl-Anthony Towns† 3, Grayson Allen† 3, Robert Williams III 4, Zach LaVine 3 · yedek: Jaxson Hayes 3, Kel'el Ware 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Jordan Goodwin G (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn), Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Karl-Anthony Towns† 3, Zach LaVine 3, Jordan Goodwin† 4, Kevin Huerter† 3, Grayson Allen† 3, Tyler Herro 4, Robert Williams III 4, Austin Reaves 3, John Collins 3, Norman Powell† 3 · yedek: Kel'el Ware 4, Jaxson Hayes 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Jordan Goodwin G (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (8%)
 - En yakın alternatif: Kel'el Ware ↔ Kevin Huerter (PTS +4%, REB +7%, BLK +4%, 3PM -3%, FG% -5%, TO -4%)
 
