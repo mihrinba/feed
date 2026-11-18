@@ -180,3 +180,21 @@ def test_k419_repeat():
     x = {"text": "Thirty minutes with Mobley out until Nov 30, so Thomas is Top 150 until then.", "at": "2026-11-18T08:05:00Z", "kind": "game"}
     codes = [c for _, c, _ in CT.check_take("Meleek Thomas", x, {}, {}, {}, view=v)]
     assert "k419_repeat" in codes
+
+
+def test_k427_news_note_repeats_outlook():
+    """K427 (18 Kas, Ja'Kobe Walter): a teammate (news) note written with the Outlook repeats it too; one short 'what changed' sentence is fine."""
+    import check_takes as CT
+    v = {"outlook": "Starts on the wing only because Kawhi Leonard is out; Top 150 until about Nov 27, then 150+.", "outlook_at": "2026-11-18T13:01:00Z"}
+    x = {"text": "Leonard will miss at least another week, so the start now runs to about Nov 27 (ESPN). In a locked week that is one game before Leonard is back, so Walter stays Top 150 until then.",
+         "at": "2026-11-18T13:01:30Z", "kind": "news"}
+    assert "k419_repeat" in [c for _, c, _ in CT.check_take("Ja'Kobe Walter", x, {}, {}, {}, view=v)]
+    x = dict(x, text="Leonard's return moved to about Nov 27.")
+    assert "k419_repeat" not in [c for _, c, _ in CT.check_take("Ja'Kobe Walter", x, {}, {}, {}, view=v)]
+
+
+def test_k427_one_note_per_run():
+    import check_takes as CT
+    L = [{"id": "game:W:2026-11-18", "kind": "game", "at": "2026-11-18T13:01:57Z"}, {"id": "news:W:mate:L", "kind": "news", "at": "2026-11-18T13:02:10Z"},
+         {"id": "game:W:2026-11-20", "kind": "game", "at": "2026-11-20T07:00:00Z"}]
+    assert len(CT.note_pairs_same_run(L)) == 1

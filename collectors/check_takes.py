@@ -589,6 +589,13 @@ def _scen_rank(player, proj):
 _OWN = None
 
 
+def note_pairs_same_run(L, since=""):
+    """K427: notes (game / news / injury / status) of one player written in the same run (< 30 min apart), from 18 Nov on."""
+    N = sorted([x for x in L if x.get("kind") in ("game", "news", "injury", "status") and x.get("at", "") >= max(since, "2026-11-18T12")], key=lambda x: x["at"])
+    ts = lambda x: dt.datetime.fromisoformat(x["at"].replace("Z", "+00:00"))
+    return [(a, b) for a, b in zip(N, N[1:]) if (ts(b) - ts(a)).total_seconds() < 1800]
+
+
 def _owned():
     global _OWN
     if _OWN is None:
@@ -648,14 +655,15 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("HATA", "repeats_outlook", f"not Outlook'u tekrar ediyor (%{round(100 * len(a3 & b3) / len(a3))} ortak): not yalnız yeni olanı ve görüşe etkisini söyler (S147)")
             # K419 (Serhat 18 Kas 07:43, M. Thomas: Outlook and the game note written in one run, the same facts in other words) — the note
             # repeats the Outlook's facts: the same teammate, the same return date and the same tier phrase
-            elif x.get("kind") == "game" and x.get("at", "") >= "2026-11-18":
+            # K427 (Serhat 18 Kas 12:32, Ja'Kobe Walter): a teammate / injury / news note written with the Outlook repeats it too — every note kind
+            elif x.get("kind") in ("game", "news", "injury", "status") and x.get("at", "") >= "2026-11-18":
                 oa = (view or {}).get("outlook_at") or (view or {}).get("at") or ""
                 same_run = oa and abs((dt.datetime.fromisoformat(oa.replace("Z", "+00:00")) - dt.datetime.fromisoformat(x["at"].replace("Z", "+00:00"))).total_seconds()) < 3 * 3600
                 dates = lambda z: set(re.findall(r"\b(?:Oct|Nov|Dec|Jan|Feb|Mar|Apr)\.? ?\d{1,2}\b", z))
                 tiers = lambda z: set(re.findall(r"Top (?:10|20|35|60|100|150)\b|150\+", z))
                 mates = lambda z: {w for w in re.findall(r"\b([A-Z][a-z]+(?:[A-Z][a-z]+)?)\b", z) if len(w) > 3} - {player.split()[-1], player.split()[0]}
                 hit = sum(bool(f(t) & f(ol)) for f in (dates, tiers, mates))
-                if same_run and hit >= 2:
+                if same_run and hit >= 2 and not (len(sentences(t)) == 1 and len(t) <= 140 and not tiers(t)):   # K427: one short "what changed" sentence (no tier) is fine
                     add("HATA", "k419_repeat", "not, aynı çalışmada yazılan Outlook'un olgularını (takım arkadaşı / tarih / kademe) tekrar ediyor: not yalnız maçın olgusu + görüşe etkisi, en çok 2 cümle (K419)")
     if x.get("kind") == "injury" and x.get("at", "") >= "2026-11-15T16" and not x.get("verdict"):
         add("UYARI", "f113_missing", "injury notunda verdict / bottom yok (News kartının sonuç satırı)")
@@ -1610,6 +1618,9 @@ def main():
                         "issues": [[lv, code, msg, AXIS.get(code, "style")] for lv, code, msg in res]})
             for lv, code, msg in res:
                 (err if lv == "HATA" else warn).append(f"{player} [{x.get('id', '')}]: {msg}")
+        # K427 (Serhat 18 Kas, Ja'Kobe Walter: a game note and a teammate note at the same 08:01): one note per player per run
+        for a, b in note_pairs_same_run(L, since if not allx else ""):
+            err.append(f"{player} [{b.get('id', '')}]: aynı çalışmada ikinci not ({a.get('id', '')} ile): bir çalışmada bir oyuncuya en çok bir not, maç + haber birleşir (K427)")
     E_ctx = {e["player"]: e.get("ctx") or {} for e in E.values()}
     FACTS = load(os.path.join(NBA_SEASON, "player_facts.json"), {}).get("players") or {}
     for pn, v in (load(os.path.join(NBA_SEASON, "player_notes.json"), {}).get("players") or {}).items():
