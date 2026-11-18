@@ -22,6 +22,8 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 
 | # | Öncelik | Sorun | Durum | Dal |
 |---|---|---|---|---|
+| F135 | P2 | **Takım sayfası: son dönem form görünümü (drop kararı için)** (Serhat 19 Kas 00:32, 5 + 1 tasarım: Design canvas "Roster form — ideas"): 1 form şeridi (son 10 maç kareleri), 2 sezon ↔ 14 gün dörtgeni, 3 kategori değişimi, 4 su hattı (3. en iyi free agent çizgisi, kaç maçtır altında), 5 waiver'la düello (H2H kategori), 6 haftalık projeksiyon (W5–W7). Serhat seçecek. | — | dev |
+| F136 | P1 | **Punt: kişisel değer merceği** (Serhat 19 Kas 00:37: "bu her şeyi değiştirir"). Kural: punt edilen kategori her değer toplamında ağırlık 0 (KR-23'teki TO 0,5 gibi); lig olguları (skor, kategori sonucu, istatistik, kademe, Outlook / Analysis metni) değişmez. Etkilenen: Players (#, v, sıralama, renk), oyuncu kartı sırası ve v, Compare, Matchups Projected v ve Edit lineup Δv, kategori satırı (PUNT soluk, "in play" skoru), NBA › Schedule free agent sırası, ADD / KEEP eşiği (karar), Draft & waiver değeri, F135 görünümleri. Tasarım: canvas'ta P1–P4. **Önce karar: G12 (site herkese aynı) ve KR-35/36** — mercek kişisel (Favorites gibi girişle saklanır). | G12, KR-23, KR-35/36 | dev |
 
 ## 2. Bilinen sorunlar
 
