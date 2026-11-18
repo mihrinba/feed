@@ -6,11 +6,12 @@ import akis as A
 UTC = dt.timezone.utc
 
 
-def run(mp, D, when, hafta=None, kadro=None):
+def run(mp, D, when, hafta=None, kadro=None, yapildi=()):
     mp.setattr(A, "durum", lambda: D)
     mp.setattr(A, "now", lambda: when)
     mp.setattr(A, "hafta", lambda: hafta or {"no": 4, "son_biten": 3})
     mp.setattr(A, "kadro", lambda: kadro or {"hash": "k1", "yahoo_ok": True})
+    mp.setattr(A, "rontgen_yapildi", lambda h: h in yapildi)
     return {(x["adim"], x["ne"]) for x in A.karar()}
 
 
@@ -49,3 +50,13 @@ def test_hafta_bitince_ve_bayat_hat(monkeypatch):
     gec = dt.datetime(2026, 11, 16, 19, 0, tzinfo=UTC)
     assert ("hat", "hat_iste") in run(monkeypatch, {"hat": H, "adimlar": {}}, gec)
     assert ("kadro", "haber") in run(monkeypatch, {"hat": H, "adimlar": {}}, pzt, kadro={"hash": "k1", "yahoo_ok": False})
+
+
+def test_rontgen_bir_kez_ve_yapildiysa_hic(monkeypatch):
+    """Serhat 18 Kas 18:49: W4 röntgeni pazartesi yapıldı ama şef çarşamba yine "hazırlanabilir" dedi (durum.json işlenmemişti)."""
+    H = {"son_bitis": "2026-11-18T15:53:00Z", "veri_saati": "2026-11-18T15:53:00Z", "olaylar": {"sayi": 0, "zorunlu": 0}}
+    car = dt.datetime(2026, 11, 18, 17, 40, tzinfo=UTC)
+    W = {"no": 5, "son_biten": 4, "durum": "suruyor"}
+    assert ("rontgen", "haber") in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}}, car, hafta=W)
+    assert ("rontgen", "haber") not in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}}, car, hafta=W, yapildi=(4,))
+    assert ("rontgen", "haber") not in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}, "rontgen_bildirilen": 4}, car, hafta=W)

@@ -23,7 +23,7 @@ Akış: `docs/gorevler/akis.md`. Bu görev **karar vermez**: kararı `tools/akis
    - "Yahoo: 6 hareket — Underwood +Goodwin −Aldama; Nevermind +Wolf −Williams; …"
    - "Röntgen: Hafta 4 hazırlanabilir; Yahoo kontrolü bu gece."
    Plan / Yaptım / Sıradaki bloğu, tekrar eden paragraf, iç ayrıntı ("log commit edildi") yok. Kuru modda: "… başlatacaktım (deneme modu)". Yapacak / söylenecek
-   bir şey yoksa mesaj yok. Mesajdan sonra `python3 tools/akis.py goruldu` (Yahoo hareketleri bir daha bildirilmez; `data/durum.json`, 5. adımdaki commit'e girer
+   bir şey yoksa mesaj yok. Mesajdan sonra `python3 tools/akis.py goruldu` (Yahoo hareketleri ve o haftanın röntgen haberi bir daha bildirilmez; röntgen yayın kaydında (`docs/rontgen_konular.md`, H<n> satırı) varsa hiç söylenmez; `data/durum.json`, 5. adımdaki commit'e girer
    — bu yüzden 5. adımı mesajdan sonra yap). Yorum görevi şefin kararını kendi saatinde okur (K389).
 
 Sabit kurallar: gizli bilgileri yazma; kod, workflow, site, `config/` dosyalarına dokunma (modu yalnız Serhat değiştirir); Yahoo dosyalarına dokunma; force push yok.

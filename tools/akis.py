@@ -163,12 +163,24 @@ def yahoo_yeni():
     return f"{len(yeni)} hareket: " + "; ".join(f"{t} {' '.join(v)}" for t, v in by.items()), en_son
 
 
+def rontgen_yapildi(hafta):
+    """docs/rontgen_konular.md yayın kaydında "| H<hafta> |" satırı var mı (röntgen sohbette üretilir, skill kaydı yazar)."""
+    try:
+        return re.search(rf"^\| H{int(hafta)} \|", open(os.path.join(ROOT, "docs", "rontgen_konular.md"), encoding="utf-8").read(), re.M) is not None
+    except OSError:
+        return False
+
+
 def cmd_goruldu():
-    """Şef mesajı gönderdikten sonra: Yahoo hareketleri bildirildi."""
+    """Şef mesajı gönderdikten sonra: Yahoo hareketleri ve röntgen haberi bildirildi (ikisi de bir kez söylenir)."""
     _, en_son = yahoo_yeni()
     D = durum()
+    rt = [x for x in karar() if x.get("adim") == "rontgen"]
+    if rt:
+        D["rontgen_bildirilen"] = (hafta().get("son_biten") or 0)
     if en_son:
         D["yahoo_bildirilen"] = en_son
+    if en_son or rt:
         yaz(D)
     print("yahoo_bildirilen:", D.get("yahoo_bildirilen", ""))
 
@@ -226,7 +238,10 @@ def karar():
             ekle("iyilestirme", "baslat", f"Hafta {fin} bitti, sonuçlar tamam; bu hafta için tur yapılmadı")
         # röntgen (Serhat 16 Kas 11:11: "röntgen de şeften gelmeli, hazır mıyız o biliyor"): yalnız son haftası bitmiş ve final olmuşsa (16 Kas sabahı
         # W4 henüz final değilken W3'ü yeniden hatırlatıyordu), yapılmadıysa; Yahoo skor kontrolünün durumuyla
-        if fin >= (W.get("no") or 0) - 1 and W.get("durum") != "bitti_sonuc_bekliyor" and (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2):
+        # Serhat 18 Kas 18:49 ("pazartesi hazırladık zaten, sadece pazartesi söyle"): durum.json'da hafta işlenmemiş olsa da yayın kaydında H<fin>
+        # satırı varsa röntgen yapılmıştır; ve bir hafta için bir kez söylenir (rontgen_bildirilen, `akis.py goruldu` yazar)
+        if fin >= (W.get("no") or 0) - 1 and W.get("durum") != "bitti_sonuc_bekliyor" and (A.get("rontgen") or {}).get("hafta", 0) != fin and ams.weekday() in (0, 1, 2) \
+                and not rontgen_yapildi(fin) and D.get("rontgen_bildirilen", 0) != fin:
             ck = load(os.path.join(ROOT, "data", "league", "2026-27", "checks.json"), {}) or {}
             fark = [x for x in ck.get("items") or [] if x.get("status") == "open" and str(x.get("id", "")).startswith((f"S{fin}-", f"W{fin}-"))]
             yt = os.path.join(ROOT, "data", "league", "2026-27", "sources", "yahoo_totals")
