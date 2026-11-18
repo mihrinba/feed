@@ -73,9 +73,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
-| K425 | P3 | **Sakatlık / durum notunda aynı cümle iki kez: INJURY satırı + NEWS satırı** (Serhat 18 Kas 12:26, G. Allen "ruled out for Tuesday's game"). Kök neden: `site/build.py _basis` sakatlık notunun dayanağına ESPN'in sakatlık cümlesini (INJURY) koyuyor, sonra aynı oyuncunun son RotoWire başlığını da (`n`, NEWS) ekliyor; RotoWire başlığı ESPN'in kısa notuyla çoğu zaman aynı cümle. K286'daki tekrar silme yalnız ayrı haber öğelerine bakıyor, dayanağın kendi `n`'ine bakmıyor. Düzeltme: `_basis`'te injury / status için başlık sakatlık cümlesiyle aynı başlıyorsa (ilk 60 harf, harf-rakam) `n` eklenmez. | açık | K286 | main |
-| K426 | P3 | **News kartı başlığında durum rozeti kesiliyor** (Serhat 18 Kas 12:29, Favorites, Isaiah Stewart "F/C · MEM · free agent.." + yarım kırmızı kutu). Kök neden: başlık satırı (konum · takım · sahip) uzun olunca `text-overflow: ellipsis` rozeti de kırpıyor; rozet (O = Out) satırın içinde, ayrı tutulmuyor. Düzeltme: rozet kırpılmayan ayrı öğe (flex-shrink:0), kırpılan yalnız metin; R kuralı: rozet kutusu tam görünür. | — | dev |
-| K427 | P2 | **Haber notu (mate tetiği) aynı çalışmada yazılan Outlook'u tekrar ediyor** (Serhat 18 Kas 12:32, Ja'Kobe Walter: Leonard ~Nov 27 → Outlook "Top 150 until ~Nov 27, then 150+" yeniden yazıldı + aynı 08:01'de `news:…:mate:Leonard` notu aynı tarih / kademe / takım arkadaşı + bir de game notu). Kök neden: K419 kontrolü (`check_takes.py`) yalnız `kind == game` notlarına bakıyor; news / injury / status notları muaf. Düzeltme: (1) K419'u tüm not türlerine genişlet; (2) kural: tetik Outlook'u değiştirdiyse aynı çalışmada ayrı not yazılmaz, yalnız tek cümle "ne değişti" (Outlook'ta açıklanır); tetik Outlook'u değiştirmediyse not yazılır, Outlook dokunulmaz; (3) bir çalışmada bir oyuncuya en çok bir not (game + news aynı anda gelirse birleşir). `docs/gorevler/yorum.md` + test. | K419 | main |
 
 ## 3. Hatırlatmalar
 
@@ -90,6 +87,14 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 |---|---|---|---|---|---|
 
 ## Bitti
+
+### 18 Kas proda aktar (akşam)
+
+| # | Öncelik | Konu | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K425 | P3 | **Sakatlık / durum notunda aynı cümle iki kez: INJURY satırı + NEWS satırı** (Serhat 18 Kas 12:26, G. Allen "ruled out for Tuesday's game"). Kök neden: `site/build.py _basis` sakatlık notunun dayanağına ESPN'in sakatlık cümlesini (INJURY) koyuyor, sonra aynı oyuncunun son RotoWire başlığını da (`n`, NEWS) ekliyor; RotoWire başlığı ESPN'in kısa notuyla çoğu zaman aynı cümle. K286'daki tekrar silme yalnız ayrı haber öğelerine bakıyor, dayanağın kendi `n`'ine bakmıyor. Düzeltme: `_basis`'te injury / status için başlık sakatlık cümlesiyle aynı başlıyorsa (ilk 60 harf, harf-rakam) `n` eklenmez. | canlıda (proda aktar 18 Kas akşam): `_basis` başlık sakatlık cümlesiyle aynıysa NEWS satırı yok | — | dev |
+| K426 | P3 | **News kartı başlığında durum rozeti kesiliyor** (Serhat 18 Kas 12:29, Favorites, Isaiah Stewart "F/C · MEM · free agent.." + yarım kırmızı kutu). Kök neden: başlık satırı (konum · takım · sahip) uzun olunca `text-overflow: ellipsis` rozeti de kırpıyor; rozet (O = Out) satırın içinde, ayrı tutulmuyor. Düzeltme: rozet kırpılmayan ayrı öğe (flex-shrink:0), kırpılan yalnız metin; R kuralı: rozet kutusu tam görünür. | canlıda (proda aktar 18 Kas akşam): S203, R171, `tnews_inj` ekranı | — | dev |
+| K427 | P2 | **Haber notu (mate tetiği) aynı çalışmada yazılan Outlook'u tekrar ediyor** (Serhat 18 Kas 12:32, Ja'Kobe Walter: Leonard ~Nov 27 → Outlook "Top 150 until ~Nov 27, then 150+" yeniden yazıldı + aynı 08:01'de `news:…:mate:Leonard` notu aynı tarih / kademe / takım arkadaşı + bir de game notu). Kök neden: K419 kontrolü (`check_takes.py`) yalnız `kind == game` notlarına bakıyor; news / injury / status notları muaf. Düzeltme: (1) K419'u tüm not türlerine genişlet; (2) kural: tetik Outlook'u değiştirdiyse aynı çalışmada ayrı not yazılmaz, yalnız tek cümle "ne değişti" (Outlook'ta açıklanır); tetik Outlook'u değiştirmediyse not yazılır, Outlook dokunulmaz; (3) bir çalışmada bir oyuncuya en çok bir not (game + news aynı anda gelirse birleşir). `docs/gorevler/yorum.md` + test. | main'de (18 Kas akşam): `k419_repeat` tüm not türlerinde, bir çalışmada bir not, yorum.md kuralı; bir sonraki yorum çalışmasından itibaren | — | main |
 
 ### 18 Kas proda aktar (öğle)
 
