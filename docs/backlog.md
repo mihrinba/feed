@@ -74,6 +74,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
 | K425 | P3 | **Sakatlık / durum notunda aynı cümle iki kez: INJURY satırı + NEWS satırı** (Serhat 18 Kas 12:26, G. Allen "ruled out for Tuesday's game"). Kök neden: `site/build.py _basis` sakatlık notunun dayanağına ESPN'in sakatlık cümlesini (INJURY) koyuyor, sonra aynı oyuncunun son RotoWire başlığını da (`n`, NEWS) ekliyor; RotoWire başlığı ESPN'in kısa notuyla çoğu zaman aynı cümle. K286'daki tekrar silme yalnız ayrı haber öğelerine bakıyor, dayanağın kendi `n`'ine bakmıyor. Düzeltme: `_basis`'te injury / status için başlık sakatlık cümlesiyle aynı başlıyorsa (ilk 60 harf, harf-rakam) `n` eklenmez. | açık | K286 | main |
+| K426 | P3 | **News kartı başlığında durum rozeti kesiliyor** (Serhat 18 Kas 12:29, Favorites, Isaiah Stewart "F/C · MEM · free agent.." + yarım kırmızı kutu). Kök neden: başlık satırı (konum · takım · sahip) uzun olunca `text-overflow: ellipsis` rozeti de kırpıyor; rozet (O = Out) satırın içinde, ayrı tutulmuyor. Düzeltme: rozet kırpılmayan ayrı öğe (flex-shrink:0), kırpılan yalnız metin; R kuralı: rozet kutusu tam görünür. | — | dev |
 
 ## 3. Hatırlatmalar
 
