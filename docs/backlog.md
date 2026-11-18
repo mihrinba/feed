@@ -73,7 +73,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
-| K414 | P2 | **Aşağı çekip sonra yukarı fırlatınca pencere yine kapanıyor** (Serhat 17 Kas 22:55, Matchups takım penceresi; aynı `dragClose` oyuncu kartında ve News'te de). Kök neden: bırakınca karar başlangıçtan toplam mesafeye (dy > 110) ve ortalama hıza bakıyor; parmağın son yönüne bakmıyor. Düzeltme: son ~80 ms'lik hız; bırakırken yukarı gidiyorsa (hız < −0.2 px/ms) pencere açık kalır, geri yerine oturur. | açık | — | dev |
 
 ## 3. Hatırlatmalar
 
@@ -86,6 +85,10 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K414 | P2 | **Aşağı çekip yukarı fırlatınca pencere kapanıyor** (Serhat 17 Kas 22:55). Son 80 ms yönü (S197). | dev'de | — | dev |
+| K415 | P2 | **Players › Market: ADD seçilemiyor** (Serhat 17 Kas 23:09). ADD / KEEP etiket listesinde yoktu; eklendi (S198). | dev'de | F130 | dev |
+| F133 | P2 | **ADD ↔ KEEP (KR-36)** (Serhat 17 Kas 23:14): sahipli oyuncuda KEEP / KEEP until, BUBBLE kalkar (S198). | dev'de | KR-36 | dev |
+| K416 | P3 | **Projeksiyon "+0.29v" ve "/34 +4 out"** (Serhat 17 Kas 22:42–22:52). | dev'de | — | dev |
 | K408 | P3 | **Takım › News penceresi biraz daha yukarı uzasın** (Serhat 17 Kas 22:25, telefon, Opportunities). Takım penceresindeki gibi (K384 / K391) üst boşluk küçülsün. | dev'de | — | dev |
 | K409 | P2 | **Takım › News'ten açılan oyuncu kartı kapanınca News'e değil takım sayfasına dönüyor** (Serhat 17 Kas 22:25). Kart kapanınca açıldığı pencereye (News, aynı sekme ve kaydırma yeri) dönmeli; matchups takım penceresindeki katmanlama (K392 / K393) gibi. | dev'de | — | dev |
 | K410 | P2 | **Oyuncu kartı › Next wk: sıra yok, yalnız "projected" yazıyor** (Serhat 17 Kas 22:26, Klay Thompson). Takım arkadaşı bağımlılığı olan oyuncuda "rank #179 while Wilson out" çıkıyor, olmayanda sıra hiç yok. Next wk'de de projeksiyonun haftalık satırının sırası (aynı havuzla, K407 hesabı) gösterilsin. | dev'de | K407 | dev |
