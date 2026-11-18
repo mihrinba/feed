@@ -73,8 +73,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
-| K417 | P1 | **Takım penceresinde "+2.25v"in v'si alt satıra düşüyor** (Serhat 18 Kas 07:44, telefon; S195 ile gelen gerileme). `.pjz` içindeki `<small>` adın altındaki küçük satırın `small{display:block}` kuralını alıyor. Düzeltme: `.pjz .pjzv{display:inline; white-space:nowrap}` ve `.pjz` nowrap; R: `.pjz` tek satır. | açık | S195 | dev |
-| K418 | P2 | **Oyuncu kartı › Game notu: "ADD until Nov 30" çipi başlığın altında tek başına satırda** (Serhat 18 Kas 07:43, M. Thomas). Başlık (tarih · sonuç · dakika) uzun olunca çip alta kayıyor; aynı etiket Outlook'un sonunda zaten var. Öneri: Outlook'ta sonuç etiketi varsa game notunda etiket yok; yoksa tarihsiz kısa çip ("ADD") başlık satırına sığacak boyda. | açık | F130 | dev |
 
 ## 3. Hatırlatmalar
 
@@ -87,6 +85,9 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K423 | P2 | **Players › Filters: filtreye basınca panel aşağı kayıyor** (Serhat 18 Kas 08:03). Panel açıkken üstte seçili çip yok, sayı satırı sabit (S201). | dev'de | — | dev |
+| K417 | P1 | **"+2.25v"in v'si alt satıra düşüyor** (Serhat 18 Kas 07:44). | dev'de | S195 | dev |
+| K418 | P2 | **Game notunda tek başına ADD çipi** (Serhat 18 Kas 07:43). Outlook'ta etiket varsa notta yok (S200). | dev'de | F130 | dev |
 | K421 | P2 | **NBA kutu skoru (telefon): etiket uzun adı kesiyor ("Sen… STREAM")** (Serhat 18 Kas 07:46). 3 harflik çip: ADD / STR / WCH / STH / SPC (S199). | dev'de | F127 | dev |
 
 ## Bitti
