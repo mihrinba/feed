@@ -7895,7 +7895,9 @@ function gamesView(me){
   // (Add / Spec add / Stream / Stash / Watch) as a small chip right after the name, so the line under it always has room for "Pos · Owner"
   const FAL = new Set(['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);
   const tkLabFA = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; if (!t || !t.label || (t.rv || 0) < 11) return '';
-    return P8LP(t.label).filter(x => FAL.has(x.toUpperCase()) || /^until /i.test(x)).map(x => `<span class="gl-lb gfa ${P8LC(x)}">${esc(x)}</span>`).join(''); };
+    // K421 (Serhat 18 Kas 07:46: "Sen… STREAM", the name did not fit): phones get a 3-letter chip (ADD, STR, WCH, STH, SPC); the date stays in the card
+    const AB = {ADD: 'ADD', 'SPEC ADD': 'SPC', STREAM: 'STR', WATCH: 'WCH', STASH: 'STH'}, ph = matchMedia('(max-width:699px)').matches;
+    return P8LP(t.label).filter(x => FAL.has(x.toUpperCase()) || (!ph && /^until /i.test(x))).map(x => `<span class="gl-lb gfa ${P8LC(x)}" title="${esc(x)}">${esc(ph ? AB[x.toUpperCase()] || x : x)}</span>`).join(''); };
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
   const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
