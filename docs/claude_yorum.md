@@ -153,6 +153,8 @@ söylemediğini söyler: **neden**.
 **Add yalnız ROS Top 150 (K412, Serhat 17 Kas, Wiggins: Outlook 150+, kart ADD):** `verdict: "Add"` görüşün `ros`'u Top 150 ya da daha iyiyse; tarihli pencerede Top 150 ama ROS 150+ ise `Stream`; ikisi de değilse `Watch` / `Nobody` (`k412_add` HATA; KR-35).
 **Etiket kimin için (S147):** sonuç etiketi (verdict) boştaki oyuncu içindir; ligde bir kadroda olan oyuncuya yalnız `Hold` ya da hiç (`f113_owned` HATA).
 
+**KR-37 (18 Kas): sitede etiket tek dil.** `verdict` aynen yazılır (Add / Stream / Spec add / Hold / Watch / Nobody) ama site Add / Stream / Hold kelimelerini göstermez: News kartının sonuç satırı oyuncunun projeksiyondan gelen etiketini (ADD / ADD · until / KEEP / KEEP · until) gösterir; WATCH ve NOBODY nottan gelir. Oyuncu kartında notlarda etiket yok. Bu yüzden `bottom` cümlesi etiketi tekrar etmez, nedeni söyler.
+
 **Q. Sonuç etiketi ve cümlesi: `verdict` + `bottom` (F113, KR-25, Serhat 15 Kas: "bir sonuç cümlesi iyi giderdi").** Sitenin News sekmesi
 (Injuries / Opportunities) her kartın sonunda tek satır gösterir. Yazılacak notlar: (1) `kind: injury` notu (sakatlanan oyuncuya yazılan),
 (2) ligde **sahipsiz** bir oyuncuya yazılan her not (fırsat). Bu notlara iki alan eklenir:
