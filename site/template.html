@@ -6402,6 +6402,8 @@ html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--in
 /* K408 (Serhat 17 Kas 22:25): phones — the team News sheet reaches higher (as the team window, K391) */
 @media (max-width:699px){ html body #tnews .tnp{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px))} }
 html body .pjz .pjzv{font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* the v unit after a projected value (as the card's v) */
+/* KR-36: KEEP (a rostered player we would ADD if he were free) — the roster green */
+html body span.p8-keep{background:#1f6f43 !important;color:#dff8e9 !important}
 </style>
 </head>
 <body>
@@ -6420,13 +6422,16 @@ html body .pjz .pjzv{font-size:.72em;font-weight:700;margin-left:1px;opacity:.85
 (function(){
 const D = JSON.parse(document.getElementById('data').textContent);
 // F130 / KR-35 (Serhat 17 Kas 20:01–20:03): a free agent gets a plain ADD — ROS Top 150 or better → ADD; a short window (STREAM) at Top 130 pace
-// for 10+ more days → "ADD · until <date>"; the rest keep their label. Rostered players keep theirs (BUBBLE stays: where he stands, not a move)
+// for 10+ more days → "ADD · until <date>"; the rest keep their label.
+// KR-36 (Serhat 17 Kas 23:14, "freede olsa add diyeceksek sahipliyse bubble demememiz lazım"): the same thresholds on a rostered player say KEEP
+// / "KEEP · until <date>" (BUBBLE goes; CORE / ROSTER stay, market parts like SELL HIGH stay)
 (() => { const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), md = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-  Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || (t.rv || 0) < 11 || own.has(n)) return;
+  Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || (t.rv || 0) < 11) return; const mine = own.has(n);
     const ps = String(t.label).split(' · '), m = ps[0], rk = /^Top (\d+)$/.exec(t.ros || ''), we = String(t.window_end || '').slice(0, 10);
-    const nw = ['CORE', 'ROSTER', 'BUBBLE', 'STREAM'].includes(m) && rk && +rk[1] <= 150 ? 'ADD'
-      : m === 'STREAM' && t.rank_now && t.rank_now <= 130 && we && (Date.parse(we + 'T12:00:00Z') - Date.now()) / 864e5 >= 10 ? 'ADD · until ' + md(we) : null;
-    if (nw) { t.label0 = t.label; t.label = nw; } }); })();
+    const W = mine ? 'KEEP' : 'ADD', base = mine ? ['BUBBLE', 'STREAM'] : ['CORE', 'ROSTER', 'BUBBLE', 'STREAM'];
+    const nw = base.includes(m) && rk && +rk[1] <= 150 ? W
+      : m === 'STREAM' && t.rank_now && t.rank_now <= 130 && we && (Date.parse(we + 'T12:00:00Z') - Date.now()) / 864e5 >= 10 ? W + ' · until ' + md(we) : null;
+    if (nw) { t.label0 = t.label; t.label = mine ? [nw, ...ps.slice(1)].join(' · ') : nw; } }); })();
 if (typeof window.__dmock === 'function') window.__dmock(D);   // screen test only (qa/run.py add_init_script): lets a view put sample data in (F100 outlook)
 const st = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var RCL = () => (st.get('rcl') || '').split(',').filter(Boolean);   // K112: left-menu sections the person folded
@@ -7673,7 +7678,7 @@ function gDayBar(){
 // F77 (Serhat 8 Kas gece): the takes filter / place live in Settings now (gear in the header); default Relevant + Below. New keys: the old All / Inline default does not carry over
 var glTkF = ['all', 'rel', 'none'].includes(st.get('tkf')) ? st.get('tkf') : 'rel', glTkP = st.get('tkp') === 'in' ? 'in' : 'below';
 let glFold = (() => { try { return st.get('glf') !== '0'; } catch (e) { return true; } })();   // F89 (Serhat 10 Kas): wide Games opens with the game list folded; opened by the user = remembered ('0')
-const TKW = new Set(['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'STASH', 'BUY LOW']);   // F77: a free agent's label that is a move by itself (plain WATCH, ~70 players, needs a move or a good night: else every night lists dozens)
+const TKW = new Set(['CORE', 'ROSTER', 'BUBBLE', 'KEEP', 'ADD', 'STREAM', 'STASH', 'BUY LOW']);   // F77: a free agent's label that is a move by itself (plain WATCH, ~70 players, needs a move or a good night: else every night lists dozens)
 const tkGood = l => !!l && (l.min || 0) >= 20 && (l.pts || 0) + 1.2 * (l.reb || 0) + 1.5 * (l.ast || 0) + 3 * ((l.stl || 0) + (l.blk || 0)) + 0.5 * (l.tpm || 0) - (l.tov || 0) >= 35;   // F77: "clearly good night" (fantasy-points line ≥ 35 in 20+ min)
 let nbV = (() => { try { const v = st.get('nbv') || 'g'; return v === 'd' ? 'g' : v; } catch (e) { return 'g'; } })();   // F70: Box scores (d) is gone → Games
 let nbOpen = '';   // K257: was inside the comment above (Standings: "Can't find variable: nbOpen")
@@ -8355,7 +8360,7 @@ const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t || !XP()) 
 // dot = today, purple band = our view (likely range), a dated step (≥ 1 week), arrows = conditional scenarios ending at their tier.
 // "Last view" (test switch, localStorage p8prev) shows the view before its last change as a dashed box.
 const P8T = ['Top 10', 'Top 20', 'Top 35', 'Top 60', 'Top 100', 'Top 150', '150+'], P8L = ['Top 10', '20', '35', '60', '100', '150', '150+'];
-const P8E = [1, 10, 20, 35, 60, 100, 150, 260], P8LBL = ['CORE', 'ROSTER', 'BUBBLE', 'STREAM', 'WATCH', 'STASH', 'SELL HIGH', 'BUY LOW'];
+const P8E = [1, 10, 20, 35, 60, 100, 150, 260], P8LBL = ['CORE', 'ROSTER', 'BUBBLE', 'KEEP', 'ADD', 'SPEC ADD', 'STREAM', 'WATCH', 'STASH', 'SELL HIGH', 'BUY LOW'];   // KR-36: KEEP / ADD are chips too (the Market filter could not pick ADD)
 // OD33 (8 Kas gece): a label can be two joined with " · " ("CORE · SELL HIGH", "ROSTER · BUY LOW"): shown as two chips, filters match either part
 const P8LP = l => String(l || '').split(' · ').map(x => x.trim()).filter(Boolean), P8LC = x => /^until /i.test(x) ? 'p8-until' : 'p8-' + x.toLowerCase().replace(/\s+/g, '');   // F130: "until Nov 30" is the ADD's date, not a label
 const P8HAS = (t, l) => P8LP(t && t.label).includes(l);
@@ -9730,7 +9735,7 @@ function playerView(w, me, season){
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   // F119 (Serhat 16–17 Kas, drawing): two groups — Value (the tier, "this good or better") and Market (our call); CORE / ROSTER / BUBBLE went
   // (they told the same story as the tier). Add / Spec add join Market once views carry them.
-  const MKT = ['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'].filter(x => !['ADD', 'SPEC ADD'].includes(x) || Object.values(D.tags || {}).some(t => P8LP(t.label).includes(x)));
+  const MKT = ['ADD', 'SPEC ADD', 'KEEP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'].filter(x => !['ADD', 'SPEC ADD', 'KEEP'].includes(x) || Object.values(D.tags || {}).some(t => P8LP(t.label).includes(x)));
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Value<em> · this good or better</em></div>${chipsOf([...P8T, 'Out'])}<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
