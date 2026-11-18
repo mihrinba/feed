@@ -6406,6 +6406,9 @@ html body .pjz{white-space:nowrap} html body .pjz .pjzv{display:inline !importan
 html body span.p8-keep{background:#1f6f43 !important;color:#dff8e9 !important}
 /* K423: the count row keeps one height whether "Clear all" is there or not (the panel below does not move) */
 html body #out .pf2 .pfz,html body #out .pf2:not(.pfon) .pfz{min-height:26px;margin-top:8px} html body .pf2 .pfe .pfclr{line-height:20px;padding-top:0 !important;padding-bottom:0 !important}
+/* K426 (Serhat 18 Kas 12:29, Isaiah Stewart): the News card's status badge (O, D, Q) is never cut — only the position · team · owner text is */
+#tnews .tnch b{display:flex;align-items:baseline;min-width:0} #tnews .tnch b>span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tnews .tnch b>.itag{flex:none}
 </style>
 </head>
 <body>

@@ -916,6 +916,10 @@ def _basis(eid, name, rows_by, inj, news):
             out = {"t": "review", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {pc(sum(r['fgm'] for r in b), fga)} FG, "
                    f"{pc(sum(r['ftm'] for r in b), fta)} FT" + (f" · last season #{ls}" if (ls := _last_rank().get(name)) else "")}
     hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
+    # K425 (Serhat 18 Kas, G. Allen): ESPN's injury note and the RotoWire headline are often the same sentence; show it once
+    _nz = lambda z: __import__("re").sub(r"[^a-z0-9]", "", str(z).lower())
+    if out is not None and hl and out.get("t") == "injury" and (k := _nz(hl[0]["t"])[:40]) and _nz(out.get("x", "").split(": ", 1)[-1])[:40] == k:
+        hl = []
     if out is not None and hl and hl[0].get("ty") != "Story" and kind != "news":
         out["n"] = hl[0]["t"][:200]; out["na"] = hl[0].get("at", ""); out["ns"] = "RotoWire" if hl[0].get("ty") == "Rotowire" else "ESPN"   # K53
     return out
