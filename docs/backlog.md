@@ -85,12 +85,17 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
-| K423 | P2 | **Players › Filters: filtreye basınca panel aşağı kayıyor** (Serhat 18 Kas 08:03). Panel açıkken üstte seçili çip yok, sayı satırı sabit (S201). | dev'de | — | dev |
-| K417 | P1 | **"+2.25v"in v'si alt satıra düşüyor** (Serhat 18 Kas 07:44). | dev'de | S195 | dev |
-| K418 | P2 | **Game notunda tek başına ADD çipi** (Serhat 18 Kas 07:43). Outlook'ta etiket varsa notta yok (S200). | dev'de | F130 | dev |
-| K421 | P2 | **NBA kutu skoru (telefon): etiket uzun adı kesiyor ("Sen… STREAM")** (Serhat 18 Kas 07:46). 3 harflik çip: ADD / STR / WCH / STH / SPC (S199). | dev'de | F127 | dev |
 
 ## Bitti
+
+### 18 Kas proda aktar (sabah)
+
+| # | Öncelik | Konu | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K423 | P2 | **Players › Filters: filtreye basınca panel aşağı kayıyor** (Serhat 18 Kas 08:03). Panel açıkken üstte seçili çip yok, sayı satırı sabit (S201). | canlıda (proda aktar 18 Kas sabah) | — | dev |
+| K417 | P1 | **"+2.25v"in v'si alt satıra düşüyor** (Serhat 18 Kas 07:44). | canlıda (proda aktar 18 Kas sabah) | S195 | dev |
+| K418 | P2 | **Game notunda tek başına ADD çipi** (Serhat 18 Kas 07:43). Outlook'ta etiket varsa notta yok (S200). | canlıda (proda aktar 18 Kas sabah) | F130 | dev |
+| K421 | P2 | **NBA kutu skoru (telefon): etiket uzun adı kesiyor ("Sen… STREAM")** (Serhat 18 Kas 07:46). 3 harflik çip: ADD / STR / WCH / STH / SPC (S199). | canlıda (proda aktar 18 Kas sabah) | F127 | dev |
 
 ### 18 Kas (main)
 
