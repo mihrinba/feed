@@ -8955,7 +8955,8 @@ function teamPage(team, inline){
   const TOT = (() => { const ss = starters.filter(s => !s.gone), z = {fgm: 0, fga: 0, ftm: 0, fta: 0, tpm: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0}; let n = 0, ng = 0;
     ss.forEach(s => { if (tpStat === 'avg') { const t = (PR[s.player] || {}).t; if (!t || !t.gp) return; n++; Object.keys(z).forEach(k => z[k] += (t[k] || 0) / t.gp); }
       else { if (tGame(s)) ng++; const l = tLine(s.player); if (!l) return; n++; Object.keys(z).forEach(k => z[k] += +l[k] || 0); } });
-    const pc = (m, a) => !a ? '–' : (m / a).toFixed(3).replace(/^0/, ''), f = v => tpStat === 'avg' ? v.toFixed(1) : String(Math.round(v));
+    // Serhat 18 Kas 07:59: as the rows — .64 / 1.0, and no decimal on three-digit sums (147, not 147.0)
+    const pc = (m, a) => !a ? '–' : m >= a ? '1.0' : (m / a).toFixed(2).replace(/^0/, ''), f = v => tpStat === 'avg' && v < 100 ? v.toFixed(1) : String(Math.round(v));
     const V = n ? [pc(z.fgm, z.fga), pc(z.ftm, z.fta), f(z.tpm), f(z.pts), f(z.reb), f(z.ast), f(z.stl), f(z.blk), f(z.tov)] : D.cats.map(() => '–');
     const dd0 = new Date(TDD + 'T12:00:00Z'), dlab = dd0.toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'}) + ' ' + dd0.getUTCDate();
     const info = tpStat === 'avg' ? `${n} active` : ng ? `${n} of ${ng} played` : 'no games';
