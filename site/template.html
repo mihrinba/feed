@@ -6401,7 +6401,7 @@ html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--in
 }
 /* K408 (Serhat 17 Kas 22:25): phones — the team News sheet reaches higher (as the team window, K391) */
 @media (max-width:699px){ html body #tnews .tnp{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px))} }
-html body .pjz .pjzv{font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* the v unit after a projected value (as the card's v) */
+html body .pjz{white-space:nowrap} html body .pjz .pjzv{display:inline !important;font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* K417: the v stays on the value's line (td small{display:block} reached it) */   /* the v unit after a projected value (as the card's v) */
 /* KR-36: KEEP (a rostered player we would ADD if he were free) — the roster green */
 html body span.p8-keep{background:#1f6f43 !important;color:#dff8e9 !important}
 </style>
@@ -8664,7 +8664,8 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     // S147 (Serhat 16 Kas 09:01, Hayes: "Hold yok", the card showed STREAM): the note's own verdict (KR-25) wins over the market label
     const addUp = T && /^ADD/.test(T.label || '') && /^(Stream|Add)$/.test(x.verdict || '');   // F130: a free agent's computed ADD sharpens the note's Stream / Add
     const addX = x.verdict === 'Add' && !(T && /^ADD/.test(T.label || ''));   // K412: an unbacked Add falls back to the label
-    const lab = x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
+    const olV = /class="olvd"/.test(OL);   // K418 (Serhat 18 Kas 07:43): the Outlook already ends with the verdict — the note does not repeat it
+    const lab = olV ? '' : x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
     const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
     // F122 (Serhat 16 Kas 15:44 / 15:59, approved mock; replaces S119's quiet line): like Yahoo — a tag and what happened as the headline
