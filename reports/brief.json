@@ -509,8 +509,8 @@
  ],
  "protected": [
   "Karl-Anthony Towns",
-  "Austin Reaves",
-  "Kel'el Ware"
+  "Kel'el Ware",
+  "Austin Reaves"
  ],
  "alerts": [
   {
@@ -530,6 +530,21 @@
   },
   {
    "player": {
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "owner": "Underwood",
+    "pos": [
+     "F",
+     "G"
+    ],
+    "pos_verified": false
+   },
+   "texts": [
+    "Out: Allen (concussion-like symptoms) has been ruled out for Tuesday's game against the Lakers."
+   ]
+  },
+  {
+   "player": {
     "name": "Austin Reaves",
     "team": "LAL",
     "owner": "Underwood",
@@ -541,31 +556,16 @@
    "texts": [
     "Out: Reaves (heel) is out for Tuesday's game against the Hornets, Dave McMenamin of ESPN.com reports."
    ]
-  },
-  {
-   "player": {
-    "name": "Zach LaVine",
-    "team": "SAC",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "gün gün: LaVine is out for Sunday's game against Oklahoma City due to illness, Brandon Rahbar of DailyThunder.com repor"
-   ]
   }
  ],
  "matchup": {
   "opp": "Young Bloods",
   "lead": [
-   "TO"
+   "REB",
+   "FG%"
   ],
   "trail": [
    "PTS",
-   "REB",
    "AST",
    "STL",
    "BLK",
@@ -573,18 +573,18 @@
    "FT%"
   ],
   "gp": [
-   2,
-   6
+   6,
+   8
   ],
   "left": [
-   33,
-   32
+   26,
+   29
   ]
  },
  "next": {
   "week": 6,
   "opp": "The Monk",
-  "mine": 33,
+  "mine": 34,
   "theirs": 34,
   "this_week": false
  },
@@ -668,20 +668,20 @@
  },
  "lineup": {
   "start": [
-   "John Collins",
-   "Karl-Anthony Towns",
+   "Tyler Herro",
    "Grayson Allen",
+   "Karl-Anthony Towns",
+   "Kel'el Ware",
+   "John Collins",
    "Austin Reaves",
    "Norman Powell",
-   "Jordan Goodwin",
-   "Tyler Herro",
+   "Zach LaVine",
    "Robert Williams III",
-   "Kevin Huerter",
-   "Zach LaVine"
+   "Jordan Goodwin"
   ],
   "bench": [
    "Jaxson Hayes",
-   "Kel'el Ware"
+   "Kevin Huerter"
   ]
  },
  "my_roster": [
@@ -698,46 +698,6 @@
     "up_if": null,
     "why": "",
     "label": "CORE",
-    "role": "own",
-    "at": "2026-11-16",
-    "window": null
-   }
-  },
-  {
-   "name": "Kevin Huerter",
-   "view": {
-    "week": "Top 150",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes reach 30+",
-    "why": "dönem Top 150 ~29.11'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-11-16",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-11-29",
-     "source": "görüş"
-    }
-   }
-  },
-  {
-   "name": "Grayson Allen",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
     "role": "own",
     "at": "2026-11-16",
     "window": null
@@ -820,7 +780,7 @@
    }
   },
   {
-   "name": "Robert Williams III",
+   "name": "Grayson Allen",
    "view": {
     "week": "Top 150",
     "ros": "Top 150",
@@ -828,8 +788,8 @@
      "Top 150",
      "150+"
     ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 24+",
+    "up": null,
+    "up_if": null,
     "why": "",
     "label": "BUBBLE",
     "role": "own",
@@ -856,6 +816,28 @@
    }
   },
   {
+   "name": "Kevin Huerter",
+   "view": {
+    "week": "Top 150",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if minutes reach 30+",
+    "why": "dönem Top 150 ~29.11'e kadar",
+    "label": "STREAM",
+    "role": "borrowed",
+    "at": "2026-11-16",
+    "window": {
+     "tier": "Top 150",
+     "end": "2026-11-29",
+     "source": "görüş"
+    }
+   }
+  },
+  {
    "name": "Jordan Goodwin",
    "view": {
     "week": "Top 150",
@@ -866,6 +848,24 @@
     ],
     "up": "Top 100",
     "up_if": "if minutes reach 26+",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-16",
+    "window": null
+   }
+  },
+  {
+   "name": "Robert Williams III",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 60",
+    "up_if": "if minutes reach 24+",
     "why": "",
     "label": "BUBBLE",
     "role": "own",
@@ -1122,7 +1122,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-17T23:36:26+00:00",
- "last_game_date": "2026-11-16",
+ "generated_utc": "2026-11-18T06:24:54+00:00",
+ "last_game_date": "2026-11-17",
  "notes": []
 }
