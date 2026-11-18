@@ -1241,6 +1241,7 @@ def main():
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "sample": sample, "source": source, "seasonId": SEASON,
         "rules": {"faab": settings.get("faab_total"), "adds": settings.get("adds_per_week")},
+        "pweeks": settings.get("playoff_weeks") or [],   # F134: fantasy playoff weeks (NBA › Schedule marks them)
         "slots": (settings.get("roster") or {}).get("slots") or {},   # starter slots (G 3, F 3, C 1, UTIL 3): an empty one shows as its own row   # team page: FAAB left, adds used this week
         "snapshot": (weeks[-1].get("snapshot") if weeks else "") or "",
         "pending": pending(weeks[-1] if weeks else None),
