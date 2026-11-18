@@ -42,31 +42,31 @@
 - Dillon Brooks (PHX) · ROS Top 150–150+ · görüş 2026-11-16
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +1.7 Brice Sensabaugh (UTA) · son 4 maç: 29dk 20.0p 6.0r 3.0 3PM FG %59 · dakikası arttı: son 3 maç 27dk (önceki maçlar 14) · Jaren Jackson Jr. yokken 20dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · Lauri Markkanen yokken 23dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %5 sahipli) · dün gece yedekten: 35dk 40.0p 11.0r 1.0b 8.0 3PM FG %76 (maç değeri +17.1)
-- +1.3 Dean Wade (PHI) · son 3 maç: 34dk 8.7p 7.7r 1.0b 2.0 3PM FG %50 · dakikası arttı: son 3 maç 34dk (önceki maçlar 26) · hücumda daha fazla top alıyor · gelecek hafta 4 maç
+- +1.9 Brice Sensabaugh (UTA) · son 4 maç: 29dk 20.0p 6.0r 3.0 3PM FG %59 · dakikası arttı: son 3 maç 27dk (önceki maçlar 14) · Lauri Markkanen yokken 23dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · Jaren Jackson Jr. yokken 20dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor · gelecek hafta 3 maç · diğer liglerde hızla ekleniyor (+%4, %6 sahipli) · dün gece yedekten: 35dk 40.0p 11.0r 1.0b 8.0 3PM FG %76 (maç değeri +17.1)
+- +1.0 Dean Wade (PHI) · son 3 maç: 34dk 8.7p 7.7r 1.0b 2.0 3PM FG %50 · dakikası arttı: son 3 maç 34dk (önceki maçlar 26) · hücumda daha fazla top alıyor · gün gün: Wade (hamstring) has been downgraded to questionable for Wednesday's game against the Magic. · gelecek hafta 4 maç
 - +0.8 Meleek Thomas (CLE) · son 4 maç: 26dk 14.0p 3.5r 1.2s 2.0 3PM FG %47 · dakikası arttı: son 3 maç 29dk (önceki maçlar 23) · Evan Mobley yokken 27dk (normalde 23) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gelecek hafta 3 maç
-- +0.7 Kenrich Williams (OKC) · son 3 maç: 27dk 9.7p 3.7r 1.7s 1.3 3PM FG %42 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
+- +0.7 Kenrich Williams (OKC) · son 3 maç: 27dk 9.7p 3.7r 1.7s 1.3 3PM FG %42 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 3 maç
 - +0.7 Thomas Bryant (CLE) · son 3 maç: 20dk 12.3p 5.7r FG %58 · dakikası arttı: son 3 maç 20dk (önceki maçlar 11) · Evan Mobley yokken 20dk (normalde 12); Evan Mobley dönüşü ~29.11 bekleniyor · gelecek hafta 3 maç
-- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
-- +0.6 Caris LeVert (MIL) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
 - +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Caris LeVert (MIL) · gelecek hafta 4 maç
+- +0.6 Grant Nelson (BKN) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Ja'Kobe Walter (TOR) · son 4 maç: 34dk 13.8p 2.8r 1.2s 3.5 3PM FG %43 · Kawhi Leonard yokken 32dk (normalde 24); Kawhi Leonard dönüşü ~27.11 bekleniyor · gelecek hafta 3 maç · dün gece ilk 5: 33dk 25.0p 1.0r 2.0s 7.0 3PM FG %60 (maç değeri +8.9)
 - +0.2 Jabari Walker (PHI) · son 3 maç: 19dk 10.7p 6.7r 1.7 3PM FG %57 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · gelecek hafta 4 maç
-- +0.2 Jaylon Tyson (CLE) · son 3 maç: 29dk 12.3p 2.3r 2.7 3PM FG %41 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · ilk beşe girdi · Evan Mobley yokken 32dk (normalde 21) ama o maçlarda Sam Merrill da yoktu ve yakında dönüyor · gün gün: Tyson (ankle) is listed as doubtful for Wednesday's game against the Grizzlies. · gelecek hafta 3 maç
 - +0.0 Kelly Oubre Jr. (IND) · son 3 maç: 31dk 15.3p 5.0r 2.3s 1.0b 1.0 3PM FG %46 · dakikası arttı: son 3 maç 31dk (önceki maçlar 23) · gelecek hafta 3 maç
-- -0.0 Bennett Stirtz (OKC) · son 3 maç: 18dk 3.7p 1.0r 1.7s 1.0 3PM FG %25 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
-- -0.2 Harrison Ingram (UTA) · gelecek hafta 3 maç
+- -0.0 Bennett Stirtz (OKC) · son 3 maç: 18dk 3.7p 1.0r 1.7s 1.0 3PM FG %25 · dakikası arttı: son 3 maç 20dk (önceki maçlar 10) · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Amari Williams (BOS) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
 - -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
-- -0.2 Khalifa Diop (CLE) · gelecek hafta 3 maç
-- -0.2 Michael Ajayi (CHA) · gelecek hafta 3 maç
+- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
 - -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
-- -0.2 Ernest Udeh Jr. (CLE) · gelecek hafta 3 maç
+- -0.2 Ugonna Onyenso (DET) · gelecek hafta 3 maç
 
 ## 2026-11-17 gecesi boştakilerden öne çıkanlar
 - Brice Sensabaugh (UTA) yedek: 35dk 40.0p 11.0r 1.0b 8.0 3PM FG %76
@@ -87,33 +87,33 @@
 
 ## Dan'in burger board'u (Updated 11/12/26 @ 11am PT)
 - Quenton Jackson — Assessing Value — sahibi: Adi
-- Julian Champagnie — French Fries (H2H Schedule Plays) — sahibi: UC
 - Jaxson Hayes — 1 Burger 🍔 — sahibi: Underwood
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: skynet
 - Ayo Dosunmu — 3 Burgers 🍔🍔🍔 — sahibi: The Monk
 - Bobby Portis — Assessing Value — sahibi: FA
-- Devin Vassell — French Fries (H2H Schedule Plays) — sahibi: Nevermind
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
 - De'Anthony Melton — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
+- Julian Champagnie — Assessing Value — sahibi: UC
 - Ja'Kobe Walter — French Fries (H2H Schedule Plays) — sahibi: FA
 - Jonathan Kuminga — 1 Burger 🍔 — sahibi: SRTKLR
 - Grayson Allen — 2 Burgers 🍔🍔 — sahibi: Underwood
+- Devin Vassell — Assessing Value — sahibi: Nevermind
 - Tristan da Silva — French Fries (H2H Schedule Plays) — sahibi: Young Bloods
 - Ace Bailey — 1 Burger 🍔 — sahibi: skynet
 - Anthony Black — 2 Burgers 🍔🍔 — sahibi: Roosters
 - Jared McCain — French Fries (H2H Schedule Plays) — sahibi: Young Bloods
 - Precious Achiuwa — 1 Burger 🍔 — sahibi: FA
 - Daniss Jenkins — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
+- John Collins — French Fries (H2H Schedule Plays) — sahibi: Underwood
 - Aday Mara — 1 Burger 🍔 — sahibi: SRTKLR
 - Mo Bamba — 2 Burgers 🍔🍔 — sahibi: Emekli
 - Paul Reed — 1 Burger 🍔 — sahibi: Wonderkid
 - Malik Monk — 2 Burgers 🍔🍔 — sahibi: FA
-- John Collins — 1 Burger 🍔 — sahibi: Underwood
-- Saddiq Bey — 2 Burgers 🍔🍔 — sahibi: Emekli
 - Alex Caruso — 1 Burger 🍔 — sahibi: Nevermind
-- Kevin Huerter — 2 Burgers 🍔🍔 — sahibi: Underwood
+- Saddiq Bey — 2 Burgers 🍔🍔 — sahibi: Emekli
 - Quentin Grimes — 1 Burger 🍔 — sahibi: skynet
+- Kevin Huerter — 2 Burgers 🍔🍔 — sahibi: Underwood
+- Caleb Martin — 1 Burger 🍔 — sahibi: FA
 - Cam Spencer — 2 Burgers 🍔🍔 — sahibi: TheHouseNegroCollective
-- Caleb Martin — Graduates — sahibi: FA
-- Ajay Mitchell — Graduates — sahibi: TheHouseNegroCollective
 - Jrue Holiday — Graduates — sahibi: Nevermind
+- Ajay Mitchell — Graduates — sahibi: TheHouseNegroCollective
