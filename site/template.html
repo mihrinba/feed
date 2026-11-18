@@ -6401,9 +6401,11 @@ html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--in
 }
 /* K408 (Serhat 17 Kas 22:25): phones — the team News sheet reaches higher (as the team window, K391) */
 @media (max-width:699px){ html body #tnews .tnp{max-height:calc(100dvh - 16px - env(safe-area-inset-top, 0px))} }
-html body .pjz .pjzv{font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* the v unit after a projected value (as the card's v) */
+html body .pjz{white-space:nowrap} html body .pjz .pjzv{display:inline !important;font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* K417: the v stays on the value's line (td small{display:block} reached it) */   /* the v unit after a projected value (as the card's v) */
 /* KR-36: KEEP (a rostered player we would ADD if he were free) — the roster green */
 html body span.p8-keep{background:#1f6f43 !important;color:#dff8e9 !important}
+/* K423: the count row keeps one height whether "Clear all" is there or not (the panel below does not move) */
+html body #out .pf2 .pfz,html body #out .pf2:not(.pfon) .pfz{min-height:26px;margin-top:8px} html body .pf2 .pfe .pfclr{line-height:20px;padding-top:0 !important;padding-bottom:0 !important}
 </style>
 </head>
 <body>
@@ -7895,7 +7897,9 @@ function gamesView(me){
   // (Add / Spec add / Stream / Stash / Watch) as a small chip right after the name, so the line under it always has room for "Pos · Owner"
   const FAL = new Set(['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);
   const tkLabFA = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; if (!t || !t.label || (t.rv || 0) < 11) return '';
-    return P8LP(t.label).filter(x => FAL.has(x.toUpperCase()) || /^until /i.test(x)).map(x => `<span class="gl-lb gfa ${P8LC(x)}">${esc(x)}</span>`).join(''); };
+    // K421 (Serhat 18 Kas 07:46: "Sen… STREAM", the name did not fit): phones get a 3-letter chip (ADD, STR, WCH, STH, SPC); the date stays in the card
+    const AB = {ADD: 'ADD', 'SPEC ADD': 'SPC', STREAM: 'STR', WATCH: 'WCH', STASH: 'STH'}, ph = matchMedia('(max-width:699px)').matches;
+    return P8LP(t.label).filter(x => FAL.has(x.toUpperCase()) || (!ph && /^until /i.test(x))).map(x => `<span class="gl-lb gfa ${P8LC(x)}" title="${esc(x)}">${esc(ph ? AB[x.toUpperCase()] || x : x)}</span>`).join(''); };
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
   const tkRow = (n, k, l, seen) => { if (!seen || TKP !== 'in' || TKF === 'none') return ''; const tk = tkOf(n, k, l); if (!tkOn(tk)) return ''; seen.add(n);
@@ -8662,7 +8666,8 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     // S147 (Serhat 16 Kas 09:01, Hayes: "Hold yok", the card showed STREAM): the note's own verdict (KR-25) wins over the market label
     const addUp = T && /^ADD/.test(T.label || '') && /^(Stream|Add)$/.test(x.verdict || '');   // F130: a free agent's computed ADD sharpens the note's Stream / Add
     const addX = x.verdict === 'Add' && !(T && /^ADD/.test(T.label || ''));   // K412: an unbacked Add falls back to the label
-    const lab = x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
+    const olV = /class="olvd"/.test(OL);   // K418 (Serhat 18 Kas 07:43): the Outlook already ends with the verdict — the note does not repeat it
+    const lab = olV ? '' : x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
     const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
     // F122 (Serhat 16 Kas 15:44 / 15:59, approved mock; replaces S119's quiet line): like Yahoo — a tag and what happened as the headline
@@ -8953,7 +8958,8 @@ function teamPage(team, inline){
   const TOT = (() => { const ss = starters.filter(s => !s.gone), z = {fgm: 0, fga: 0, ftm: 0, fta: 0, tpm: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0}; let n = 0, ng = 0;
     ss.forEach(s => { if (tpStat === 'avg') { const t = (PR[s.player] || {}).t; if (!t || !t.gp) return; n++; Object.keys(z).forEach(k => z[k] += (t[k] || 0) / t.gp); }
       else { if (tGame(s)) ng++; const l = tLine(s.player); if (!l) return; n++; Object.keys(z).forEach(k => z[k] += +l[k] || 0); } });
-    const pc = (m, a) => !a ? '–' : (m / a).toFixed(3).replace(/^0/, ''), f = v => tpStat === 'avg' ? v.toFixed(1) : String(Math.round(v));
+    // Serhat 18 Kas 07:59: as the rows — .64 / 1.0, and no decimal on three-digit sums (147, not 147.0)
+    const pc = (m, a) => !a ? '–' : m >= a ? '1.0' : (m / a).toFixed(2).replace(/^0/, ''), f = v => tpStat === 'avg' && v < 100 ? v.toFixed(1) : String(Math.round(v));
     const V = n ? [pc(z.fgm, z.fga), pc(z.ftm, z.fta), f(z.tpm), f(z.pts), f(z.reb), f(z.ast), f(z.stl), f(z.blk), f(z.tov)] : D.cats.map(() => '–');
     const dd0 = new Date(TDD + 'T12:00:00Z'), dlab = dd0.toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'}) + ' ' + dd0.getUTCDate();
     const info = tpStat === 'avg' ? `${n} active` : ng ? `${n} of ${ng} played` : 'no games';
@@ -9739,6 +9745,7 @@ function playerView(w, me, season){
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Value<em> · this good or better</em></div>${chipsOf([...P8T, 'Out'])}<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
+  // K423 (Serhat 18 Kas 08:03): while the panel is open the chosen-filter chips are not shown above it (the panel shows them; it does not jump down)
   const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds') + pTot;   // K411: Total counts as a filter (it lives in the panel)   // how many filters differ from the default
   const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
   const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
@@ -9753,7 +9760,7 @@ function playerView(w, me, season){
       ${grpTags}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
-      <div class="pfz">${achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
+      <div class="pfz">${pFOpen ? '' : achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
