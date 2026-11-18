@@ -88,6 +88,12 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 ## Bitti
 
+### 18 Kas proda aktar (öğle)
+
+| # | Öncelik | Konu | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K424 | P3 | **News › Injuries: haberden önce yazılmış analiz kartta** (Serhat 18 Kas 11:27: "burada gerek yok, oyuncu profilinde kalabilir"). Gösterilmez (S202). | canlıda (proda aktar 18 Kas öğle) | K386 | dev |
+
 ### 18 Kas proda aktar (sabah)
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
