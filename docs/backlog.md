@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
+| K428 | P2 | **Projected toplam satırında maç sayısı yanlış: "26.8/29 GP +3 out", takım satırı "6 /32 +3 out"** (Serhat 18 Kas 21:22, Underwood W5). Oyuncu satırlarının paydaları toplamı 32 (2+3+1+4+4+4+3+3+4+4), toplam satırı 29 diyor. Kök neden: toplam satırı `PJT.sched − teamMiss` yapıyor; `PJT.sched` (oynanan + kalan takvim) geçmişte kaçan maçları zaten içermiyor, `teamMiss` ise geçmişte kaçanları da sayıyor → 3 maç iki kez düşülüyor. Doğrusu: payda = `PJT.sched − Σ satır pms` (yalnız ileride kesinleşen yokluklar, satırlardaki gibi) → "26.8/32 GP +3 out"; "+N out" takım satırıyla aynı kalır. Telefon penceresi (7271) ve geniş tablo (9544) ikisi de. R kuralı: toplam satırının /N'i oyuncu satırlarının /N toplamına ve takım satırındaki N'e eşit. | S196 | dev |
 
 ## 3. Hatırlatmalar
 
