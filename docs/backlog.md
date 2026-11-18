@@ -85,18 +85,23 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
-| K414 | P2 | **Aşağı çekip yukarı fırlatınca pencere kapanıyor** (Serhat 17 Kas 22:55). Son 80 ms yönü (S197). | dev'de | — | dev |
-| K415 | P2 | **Players › Market: ADD seçilemiyor** (Serhat 17 Kas 23:09). ADD / KEEP etiket listesinde yoktu; eklendi (S198). | dev'de | F130 | dev |
-| F133 | P2 | **ADD ↔ KEEP (KR-36)** (Serhat 17 Kas 23:14): sahipli oyuncuda KEEP / KEEP until, BUBBLE kalkar (S198). | dev'de | KR-36 | dev |
-| K416 | P3 | **Projeksiyon "+0.29v" ve "/34 +4 out"** (Serhat 17 Kas 22:42–22:52). | dev'de | — | dev |
-| K408 | P3 | **Takım › News penceresi biraz daha yukarı uzasın** (Serhat 17 Kas 22:25, telefon, Opportunities). Takım penceresindeki gibi (K384 / K391) üst boşluk küçülsün. | dev'de | — | dev |
-| K409 | P2 | **Takım › News'ten açılan oyuncu kartı kapanınca News'e değil takım sayfasına dönüyor** (Serhat 17 Kas 22:25). Kart kapanınca açıldığı pencereye (News, aynı sekme ve kaydırma yeri) dönmeli; matchups takım penceresindeki katmanlama (K392 / K393) gibi. | dev'de | — | dev |
-| K410 | P2 | **Oyuncu kartı › Next wk: sıra yok, yalnız "projected" yazıyor** (Serhat 17 Kas 22:26, Klay Thompson). Takım arkadaşı bağımlılığı olan oyuncuda "rank #179 while Wilson out" çıkıyor, olmayanda sıra hiç yok. Next wk'de de projeksiyonun haftalık satırının sırası (aynı havuzla, K407 hesabı) gösterilsin. | dev'de | K407 | dev |
-| K411 | P2 | **Players araç satırı: Rank menüsü ve Avg/Total Filters'a geri** (Serhat 17 Kas 22:34). Sıralama ve "Numbers: Per game / Total" panelde; Total sayılan filtre + çip (S191). | dev'de | — | dev |
-| K412 | P2 | **Outlook 150+ ama ADD** (Serhat 17 Kas 22:34, Wiggins). Add yalnız ROS Top 150 (check_takes `k412_add`, claude_yorum); site desteksiz Add'i göstermez (S192). | dev'de (site) + main (kural) | KR-35 | dev |
-| K413 | P3 | **Maç sonucu başlıkta, istatistik satırı daha büyük** (Serhat 17 Kas 22:39): "Nov 16 @ CLE · L −11 · 32 min"; satır 16 px'ten küçülerek sığar (S183). | dev'de | K400 | dev |
 
 ## Bitti
+
+### 18 Kas proda aktar
+
+| # | Öncelik | Konu | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K414 | P2 | **Aşağı çekip yukarı fırlatınca pencere kapanıyor** (Serhat 17 Kas 22:55). Son 80 ms yönü (S197). | canlıda (proda aktar 17–18 Kas gece) | — | dev |
+| K415 | P2 | **Players › Market: ADD seçilemiyor** (Serhat 17 Kas 23:09). ADD / KEEP etiket listesinde yoktu; eklendi (S198). | canlıda (proda aktar 17–18 Kas gece) | F130 | dev |
+| F133 | P2 | **ADD ↔ KEEP (KR-36)** (Serhat 17 Kas 23:14): sahipli oyuncuda KEEP / KEEP until, BUBBLE kalkar (S198). | canlıda (proda aktar 17–18 Kas gece) | KR-36 | dev |
+| K416 | P3 | **Projeksiyon "+0.29v" ve "/34 +4 out"** (Serhat 17 Kas 22:42–22:52). | canlıda (proda aktar 17–18 Kas gece) | — | dev |
+| K408 | P3 | **Takım › News penceresi biraz daha yukarı uzasın** (Serhat 17 Kas 22:25, telefon, Opportunities). Takım penceresindeki gibi (K384 / K391) üst boşluk küçülsün. | canlıda (proda aktar 17–18 Kas gece) | — | dev |
+| K409 | P2 | **Takım › News'ten açılan oyuncu kartı kapanınca News'e değil takım sayfasına dönüyor** (Serhat 17 Kas 22:25). Kart kapanınca açıldığı pencereye (News, aynı sekme ve kaydırma yeri) dönmeli; matchups takım penceresindeki katmanlama (K392 / K393) gibi. | canlıda (proda aktar 17–18 Kas gece) | — | dev |
+| K410 | P2 | **Oyuncu kartı › Next wk: sıra yok, yalnız "projected" yazıyor** (Serhat 17 Kas 22:26, Klay Thompson). Takım arkadaşı bağımlılığı olan oyuncuda "rank #179 while Wilson out" çıkıyor, olmayanda sıra hiç yok. Next wk'de de projeksiyonun haftalık satırının sırası (aynı havuzla, K407 hesabı) gösterilsin. | canlıda (proda aktar 17–18 Kas gece) | K407 | dev |
+| K411 | P2 | **Players araç satırı: Rank menüsü ve Avg/Total Filters'a geri** (Serhat 17 Kas 22:34). Sıralama ve "Numbers: Per game / Total" panelde; Total sayılan filtre + çip (S191). | canlıda (proda aktar 17–18 Kas gece) | — | dev |
+| K412 | P2 | **Outlook 150+ ama ADD** (Serhat 17 Kas 22:34, Wiggins). Add yalnız ROS Top 150 (check_takes `k412_add`, claude_yorum); site desteksiz Add'i göstermez (S192). | canlıda (proda aktar 17–18 Kas gece) | KR-35 | dev |
+| K413 | P3 | **Maç sonucu başlıkta, istatistik satırı daha büyük** (Serhat 17 Kas 22:39): "Nov 16 @ CLE · L −11 · 32 min"; satır 16 px'ten küçülerek sığar (S183). | canlıda (proda aktar 17–18 Kas gece) | K400 | dev |
 
 ### 17 Kas proda aktar
 
