@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -622,6 +622,15 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
             ros_ = (view or {}).get("ros")
             if ros_ in TIER_ORDER and TIER_ORDER.index(ros_) > TIER_ORDER.index("Top 150"):
                 add("HATA", "k412_add", f"{player}: sonuç Add ama görüş ROS {ros_}; Add yalnız ROS Top 150 ve üstü (KR-35); kısa pencere Stream, değilse Watch / Nobody")
+        # K420 (Serhat 18 Kas 07:45, Kornet: Watch "only a Wembanyama absence…", Wembanyama healthy): a Watch whose trigger is a healthy
+        # teammate missing games is Nobody — every backup could carry it
+        if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-18":
+            bt = str(x.get("bottom") or "") + " " + t
+            for m in re.finditer(r"\b([A-Z][a-z'A-Z]+)(?:'s)? (?:absence|misses|missing|is out|sits)\b|\bif ([A-Z][a-z'A-Z]+) (?:misses|is out|sits)\b", bt):
+                nm_ = m.group(1) or m.group(2)
+                if nm_ and not any(nm_ in o for o in out_names):
+                    add("HATA", "k420_watch", f"{player}: Watch'ın tetiği sağlıklı {nm_}'in yokluğu (raporda yok): etiket Nobody; Watch yalnız şu an var olan bir duruma (K420)")
+                    break
         # K368 (Serhat 16 Kas 15:38, Herbert Jones: Watch + "not worth adding"): a Watch that says "not worth" is Nobody; a Watch needs a dated / measurable trigger
         if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-16T15":
             bt = str(x.get("bottom") or "")
@@ -637,6 +646,17 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
             a3, b3 = tri(t), tri(ol)
             if a3 and len(a3 & b3) / len(a3) >= .3:
                 add("HATA", "repeats_outlook", f"not Outlook'u tekrar ediyor (%{round(100 * len(a3 & b3) / len(a3))} ortak): not yalnız yeni olanı ve görüşe etkisini söyler (S147)")
+            # K419 (Serhat 18 Kas 07:43, M. Thomas: Outlook and the game note written in one run, the same facts in other words) — the note
+            # repeats the Outlook's facts: the same teammate, the same return date and the same tier phrase
+            elif x.get("kind") == "game" and x.get("at", "") >= "2026-11-18":
+                oa = (view or {}).get("outlook_at") or (view or {}).get("at") or ""
+                same_run = oa and abs((dt.datetime.fromisoformat(oa.replace("Z", "+00:00")) - dt.datetime.fromisoformat(x["at"].replace("Z", "+00:00"))).total_seconds()) < 3 * 3600
+                dates = lambda z: set(re.findall(r"\b(?:Oct|Nov|Dec|Jan|Feb|Mar|Apr)\.? ?\d{1,2}\b", z))
+                tiers = lambda z: set(re.findall(r"Top (?:10|20|35|60|100|150)\b|150\+", z))
+                mates = lambda z: {w for w in re.findall(r"\b([A-Z][a-z]+(?:[A-Z][a-z]+)?)\b", z) if len(w) > 3} - {player.split()[-1], player.split()[0]}
+                hit = sum(bool(f(t) & f(ol)) for f in (dates, tiers, mates))
+                if same_run and hit >= 2:
+                    add("HATA", "k419_repeat", "not, aynı çalışmada yazılan Outlook'un olgularını (takım arkadaşı / tarih / kademe) tekrar ediyor: not yalnız maçın olgusu + görüşe etkisi, en çok 2 cümle (K419)")
     if x.get("kind") == "injury" and x.get("at", "") >= "2026-11-15T16" and not x.get("verdict"):
         add("UYARI", "f113_missing", "injury notunda verdict / bottom yok (News kartının sonuç satırı)")
     ss = sentences(t)

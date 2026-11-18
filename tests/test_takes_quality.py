@@ -161,3 +161,22 @@ def test_team_file_issues_f129():
     codes = [(lv, c) for lv, c, _ in CT.team_file_issues(teams, PS, today="2026-11-17")]
     assert ("HATA", "tf_short") in codes and ("HATA", "tf_absence") in codes
     assert ("UYARI", "tf_return") in codes and ("UYARI", "tf_mate_sure") in codes
+
+
+def test_k420_watch_healthy_star():
+    """K420 (18 Kas, Kornet): Watch triggered by a healthy star's absence → HATA."""
+    import check_takes as CT
+    x = {"verdict": "Watch", "bottom": "Only a Wembanyama absence makes him a starter.", "text": "Thirteen minutes.", "at": "2026-11-18T07:00:00Z", "kind": "game"}
+    codes = [c for _, c, _ in CT.check_take("Luke Kornet", x, {}, {}, {}, view={})]
+    assert "k420_watch" in codes
+    codes2 = [c for _, c, _ in CT.check_take("Luke Kornet", x, {}, {}, {"Victor Wembanyama": "SAS"}, view={})]
+    assert "k420_watch" not in codes2
+
+
+def test_k419_repeat():
+    """K419 (18 Kas, M. Thomas): the game note repeats the same-run Outlook's mate + date + tier."""
+    import check_takes as CT
+    v = {"outlook": "A bench scorer at 25 minutes while Evan Mobley is out; Top 150 until about Nov 30.", "outlook_at": "2026-11-18T07:51:00Z"}
+    x = {"text": "Thirty minutes with Mobley out until Nov 30, so Thomas is Top 150 until then.", "at": "2026-11-18T08:05:00Z", "kind": "game"}
+    codes = [c for _, c, _ in CT.check_take("Meleek Thomas", x, {}, {}, {}, view=v)]
+    assert "k419_repeat" in codes
