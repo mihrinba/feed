@@ -100,12 +100,14 @@ def main(argv=None):
 
     _sch = load_json(os.path.join(LEAGUE, "schedule.json")).get("weeks") or {}
     _last = max([int(k) for k in _sch] + [cur_w + 2])
+    # F134 (Serhat 18 Kas): NBA › Schedule shows the whole season — the fantasy playoffs (settings.json → playoff_weeks) and the NBA's last week (W25, 5–11 Apr 2027)
+    _far = max([_last, 25] + [int(x) for x in (cfg.get("playoff_weeks") or [])])
     if args.offline:
         games, box, inj, rost, own, dn = offline_inputs(cal, today, cal.week_range(_last)[1])
         n_new = 0
         notes.append("kuru çalıştırma (önbellekten, veri dosyalarına yazılmadı)")
     else:
-        games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1], far=cal.week_range(_last)[1])   # the whole season's games per team (Matchups' later weeks)
+        games = espn.schedule(cal, today, cal.week_range(cur_w + 2)[1], far=cal.week_range(_far)[1])   # the whole season's games per team (Matchups' later weeks)
         box, n_new = espn.boxscores(games)
         inj = espn.injuries()
         rost = espn.team_rosters()
