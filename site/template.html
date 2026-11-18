@@ -6404,6 +6404,8 @@ html body .tprs .tptc .tptg b{font:600 15px/1.1 Oswald,sans-serif;color:var(--in
 html body .pjz{white-space:nowrap} html body .pjz .pjzv{display:inline !important;font-size:.72em;font-weight:700;margin-left:1px;opacity:.85}   /* K417: the v stays on the value's line (td small{display:block} reached it) */   /* the v unit after a projected value (as the card's v) */
 /* KR-36: KEEP (a rostered player we would ADD if he were free) — the roster green */
 html body span.p8-keep{background:#1f6f43 !important;color:#dff8e9 !important}
+/* K423: the count row keeps one height whether "Clear all" is there or not (the panel below does not move) */
+html body #out .pf2 .pfz,html body #out .pf2:not(.pfon) .pfz{min-height:26px;margin-top:8px} html body .pf2 .pfe .pfclr{line-height:20px;padding-top:0 !important;padding-bottom:0 !important}
 </style>
 </head>
 <body>
@@ -9743,6 +9745,7 @@ function playerView(w, me, season){
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Value<em> · this good or better</em></div>${chipsOf([...P8T, 'Out'])}<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
+  // K423 (Serhat 18 Kas 08:03): while the panel is open the chosen-filter chips are not shown above it (the panel shows them; it does not jump down)
   const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds') + pTot;   // K411: Total counts as a filter (it lives in the panel)   // how many filters differ from the default
   const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
   const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
@@ -9757,7 +9760,7 @@ function playerView(w, me, season){
       ${grpTags}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
-      <div class="pfz">${achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
+      <div class="pfz">${pFOpen ? '' : achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
     ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
