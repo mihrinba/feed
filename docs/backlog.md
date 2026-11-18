@@ -89,6 +89,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K421 | P2 | **NBA kutu skoru (telefon): etiket uzun adı kesiyor ("Sen… STREAM")** (Serhat 18 Kas 07:46). 3 harflik çip: ADD / STR / WCH / STH / SPC (S199). | dev'de | F127 | dev |
 
 ## Bitti
 
