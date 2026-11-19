@@ -94,6 +94,10 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K452 | P2 | **Telefon takım penceresi: başlık üste kadar boyalı değil** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): renk pencerenin üst kenarına kadar. S225. | — | main |
+| K453 | P2 | **Underwater düğmesi çirkin, News'ten kopuk** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): News'in yanında, aynı boyda hap. S225. | — | main |
+| K454 | P1 | **Underwater: pencere seçimi oyuncu satırlarını değiştirmesin** (Serhat 19 Kas 17:08: "o ayar sadece waiver line için olmalı"). | Yapıldı (19 Kas): satırlar hep son 10 maç (bu hafta dahil), pencere yalnız çizgiyi belirler. S211. | F135 | main |
+| F148 | P2 | **Underwater: waiver çizgisinin kimlerden oluştuğu** (Serhat 19 Kas 17:10). | Yapıldı (19 Kas): WAIVER +0.20 ▾ → 5 oyuncu + ortalama. S225. | F135 | main |
 | K451 | P2 | **Hat her çalışmanın sonunda dev.yml'yi başlatıyordu** (Serhat 19 Kas 16:14: 14:28 ve 14:42'deki dev kurulumu; tetikleyen github-actions[bot], hat.yml'nin son adımı). | Yapıldı (19 Kas): KR-39 gereği adım ve `actions: write` izni kaldırıldı. | KR-39 | main |
 | F145 | P3 | **PC: üst barı gizleme kısayolu** (Serhat 19 Kas 14:47). | Yapıldı (19 Kas): ⌃ düğmesi + H tuşu; geri getirmek için üstte küçük sekme. S222. | — | main |
 | F141 | P2 | **Schedule: seçili haftaların toplam maçı** (Serhat 19 Kas 14:31: "seçili üç haftada kimin en çok maçı var, toplamı da göreyim, ekran kalabalık olmasın"). Tasarım: canvas "Roster form — ideas" › T1 Sum çipleri + Σ sütunu (Off / Next 3 / Playoffs / Pick…), T2 hafta başlığına uzun basıp seçme + takım hücresinde toplam, T3 masaüstü. Serhat seçecek. | Yapıldı (19 Kas, T2): uzun bas / ⇧-tık ile hafta seç, takım adının yanında mor toplam, toplamına göre sıra. S221. | F140 | main |

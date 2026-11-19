@@ -6612,6 +6612,24 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
 @media (min-width:1080px) and (hover:hover){ html.hdrh #hdrshow:hover{opacity:1} }
 /* R178 (ipadL): Our view's tier / label chips wrap at their own width in the three-column panel (they were cut in a narrow grid) */
 html body #out .pf2 .pf3 details.pfov .pchips{display:flex;flex-wrap:wrap;gap:5px} html body #out .pf2 .pf3 details.pfov .pchips .pfc{grid-column:auto;flex:none;padding:0 10px;overflow:visible}
+/* Serhat 19 Kas 17:07: Underwater sits right next to News, the same pill size; blue outline, the count as a small blue disc */
+html body .tpkh .tnbtn:has(+ .uwbtn){margin-right:0}
+html body .tpkh .uwbtn{margin:0 auto 0 8px;border:1.5px solid #3d6db5;background:var(--card);color:#2c548f;font:700 12.5px Inter,sans-serif;padding:5px 11px;border-radius:99px;gap:5px;box-shadow:none}
+html body .tpkh .uwbtn svg{width:14px;height:11px}
+html body .tpkh .uwbtn b{background:#3d6db5;color:#fff;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:99px;font:800 10.5px/16px Inter,sans-serif;text-align:center;margin-left:1px}
+html:root[data-theme="dark"] body .tpkh .uwbtn{background:transparent;color:#a9c4ec;border-color:#5b86c9}
+/* Serhat 19 Kas 17:07: phones — the team window's colour header runs to the top edge, like the player card (handle and × sit on the colour) */
+@media (max-width:699px){
+  html body #tpage>.tpg{padding-top:0 !important}
+  html body #tpage>.tpg>.tph1{margin:0 0 12px !important;border-radius:18px 18px 0 0 !important;width:100% !important;max-width:none !important;box-sizing:border-box}
+  html body #tpage>.tpg>.tph1 .tn1h{padding-top:48px !important;border-radius:18px 18px 0 0 !important}
+}
+#uw button.uwlv{border:0;background:color-mix(in srgb,#3d6db5 10%,var(--card));border-radius:999px;padding:3px 9px;cursor:pointer}
+#uw .uwtop{margin:6px 0 4px;border:1.5px solid color-mix(in srgb,#3d6db5 35%,var(--card));border-radius:12px;padding:8px 10px}
+#uw .uwtop small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);margin-bottom:4px}
+#uw .uwtop>div{display:grid;grid-template-columns:18px 1fr auto 50px;gap:6px;align-items:center;padding:4px 0;font:600 12.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+#uw .uwtop i{font:800 10.5px Inter,sans-serif;font-style:normal;color:var(--muted)} #uw .uwtop em{font:500 11px Inter,sans-serif;font-style:normal;color:var(--muted)} #uw .uwtop span{text-align:right;font:600 13px Oswald,sans-serif;color:#2c548f}
+#uw .uwtop .uwtav{border-top:1px solid var(--line);margin-top:2px;grid-template-columns:1fr 50px} #uw .uwtop .uwtav b{font:800 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -9174,6 +9192,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamNew
 // bars at the right end are the current under-the-line streak. My build (F136 / KR-38) recomputes everyone with the punted categories at
 // weight 0 (the top 5 is picked by that value). On waiver now: the 5 best free agents today by projected per-game v (Next week / 2 weeks /
 // 4 weeks: proj next / next2, 4 weeks adds ROS per game × expected games as Schedule does) and a hollow purple dot on my rows.
+let uwTop = false;   // Serhat 19 Kas 17:10: tap WAIVER +0.20 → the five players behind the line
 let uwWin = ['1w', '2w', '1m'].includes(st.get('uwwin')) ? st.get('uwwin') : '2w', uwB = st.get('uwb') === '1', uwO = st.get('uwo') === '1', uwH = ['1', '2', '4'].includes(st.get('uwh')) ? st.get('uwh') : '2';
 const UWC = {};
 function uwZ(l, b){ const N = ((D.norms || {})[LASTP().week] || {}).season, NB = N && N.pg; if (!NB || !NB.lg || !l) return null;
@@ -9192,7 +9211,8 @@ function uwData(me){ const b = uwB && buildOn(), key = [me, uwWin, b ? [...BUILD
     pool.push({n, v: a && a.gp >= need ? uwZ(a.l, b) : null, gp: a ? a.gp : 0, s: s && s.gp >= Math.max(5, 2 * fin.length) ? uwZ(s.l, b) : null}); });
   const top = pool.filter(x => x.v != null).sort((x, y) => y.v - x.v).slice(0, 5), stop = pool.filter(x => x.s != null).sort((x, y) => y.s - x.s).slice(0, 5);
   const avg = (L, k) => L.length ? L.reduce((n, x) => n + x[k], 0) / L.length : null, L = avg(top, 'v'), S = avg(stop, 's');
-  const rows = ((D.rosters || {})[me] || []).map(p => { const n = p.name, gs = ((D.glog || {})[n] || []).filter(r => r[0] >= d0 && r[0] <= d1 && (r[2] || 0) > 0).map(r => uwZ(uwLine(r), b)), a = uwAgg(n, d0, d1);
+  // Serhat 19 Kas 17:08: the window is only for the waiver line — my rows always show my last 10 games (this week included) and their average
+  const rows = ((D.rosters || {})[me] || []).map(p => { const n = p.name, G10 = ((D.glog || {})[n] || []).filter(r => r[0] <= today && (r[2] || 0) > 0).slice(-10), gs = G10.map(r => uwZ(uwLine(r), b)), a = G10.length ? uwAgg(n, G10[0][0], today) : null;
     const v = a ? uwZ(a.l, b) : null; let k = gs.length; while (L != null && k > 0 && gs[k - 1] < L) k--;
     const l3 = gs.length >= 4 ? gs.slice(-3).reduce((x, y) => x + y, 0) / 3 : null, tr = l3 == null || v == null ? 0 : l3 - v > .15 ? 1 : l3 - v < -.15 ? -1 : 0;
     return {n, gs, v, str: gs.length - k, tr, pos: (D.yelig || {})[n] || (D.ppos || {})[n] || '', nba: (D.nbaTeam || {})[n] || p.nba || ''}; })
@@ -9227,7 +9247,7 @@ function uwBody(me){ const x = uwData(me); if (!x) return '<div class="tne">No f
   const lg = `<div class="uwlg"><span><i class="up"></i>above the line</span><span><i class="dn"></i>under</span><span><i class="sk"></i>under, current streak</span>${uwO ? '<span><i class="pjd"></i>projected</span>' : ''}</div>`;
   const note = `<div class="uwnt"><p><b>Waiver line ${uwF(L)}</b> · the 5 best who were free agents before ${esc(V1D(x.d0))}, per game over ${wl}: ${x.top.map(t => `${esc(nmS(t.n))} ${uwF(t.v)}`).join(', ')}.</p>
     <p><b class="sl">Season line ${uwF(S)}</b> · the same pool's 5 best season averages: is the hot hand real?</p>${uwO && P != null ? `<p><b class="pl">${HL} ${uwF(P)}</b> · the 5 best free agents now, projected; ○ = your player's projection.</p>` : ''}${b ? `<p>My build: ${D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ')} at weight 0 for everyone, the line included.</p>` : ''}</div>`;
-  return `${seg}${chips}<div class="uwhd"><span>${wl} · v per game</span><span class="uwlv">WAIVER ${uwF(L)}</span></div><div class="uwls">${x.rows.map(row).join('')}</div>${faRows}${lg}${note}`; }
+  return `${seg}${chips}<div class="uwhd"><span>Your last 10 games · line from ${wl}</span><button class="uwlv" data-uwtop aria-expanded="${uwTop}">WAIVER ${uwF(L)} ${uwTop ? '▴' : '▾'}</button></div>${uwTop ? `<div class="uwtop"><small>Free agents before ${esc(V1D(x.d0))}, per game over ${wl} (2+ games a week)${b ? ', my build' : ''}:</small>${x.top.map((t, i) => `<div data-pc="${esc(t.n)}"><i>${i + 1}</i><b>${esc(t.n)}</b><em>${t.gp} GP</em><span>${uwF(t.v)}</span></div>`).join('')}<div class="uwtav"><b>Average</b><span>${uwF(L)}</span></div></div>` : ''}<div class="uwls">${x.rows.map(row).join('')}</div>${faRows}${lg}${note}`; }
 const UWSIDE = () => WIDE.matches;
 let UWPOP = false;
 function uwClose(){ const el = $('#uw'); if (!el || !el.classList.contains('on')) return; el.classList.remove('on'); document.body.classList.remove('tnon', 'uwside');
@@ -9235,7 +9255,8 @@ function uwClose(){ const el = $('#uw'); if (!el || !el.classList.contains('on')
   if (UWPOP) UWPOP = false; else if ((history.state || {}).uw) { SKIPPOP = true; history.back(); } }
 function uwOpen(){ const me = sel.value; if (!me) return; let el = $('#uw');
   if (!el) { el = document.createElement('div'); el.id = 'uw'; document.body.appendChild(el);
-    el.addEventListener('click', e => { const t = e.target.closest('[data-uwwin],[data-uwo],[data-uwb],[data-uwh],[data-punt]');
+    el.addEventListener('click', e => { if (e.target.closest('[data-uwtop]')) { uwTop = !uwTop; uwPaint(); return; }
+      const t = e.target.closest('[data-uwwin],[data-uwo],[data-uwb],[data-uwh],[data-punt]');
       if (t) { if (t.dataset.uwwin) { uwWin = t.dataset.uwwin; st.set('uwwin', uwWin); } if (t.hasAttribute('data-uwo')) { uwO = !uwO; st.set('uwo', uwO ? '1' : '0'); }
         if (t.hasAttribute('data-uwb')) { uwB = !uwB; st.set('uwb', uwB ? '1' : '0'); } if (t.dataset.uwh) { uwH = t.dataset.uwh; st.set('uwh', uwH); } if (t.dataset.punt) buildSet(t.dataset.punt);
         uwPaint(); uwPills(); return; }
