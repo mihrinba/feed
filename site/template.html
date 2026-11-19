@@ -6693,6 +6693,11 @@ html body #out .pf2 .pf4 .pchips.pg-punt{margin:0 !important;padding:0 !importan
 #out .g3s i.g3m,#out .g3s i.g3o{width:7px;height:7px;border-radius:50%;display:inline-block} #out .g3s i.g3m{background:#3d6db5} #out .g3s i.g3o{background:#b83224}
 #out .g3s .g3k{flex:none;margin-left:auto;font:600 11px Inter,sans-serif;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding-left:8px}
 #out .g3f{display:flex;flex-direction:column;gap:10px} #out .g3g{scroll-margin-top:64px}
+/* F121 (Serhat 16 Kas: "day / season seçimi çok küçük, değiştiği ve ne olduğu belli değil"): a bigger switch, the chosen side dark, the day written in it */
+html body .tprs .rd-tg button{font:700 13px Inter,sans-serif;padding:7px 13px}
+html body .tprs .rd-tg button[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:none}
+/* F120 (Serhat 16 Kas, option a): League › Transactions and Budgets on wide screens — the content in a centred column (no half-empty white band) */
+@media (min-width:1080px){ html body #out .card.lg.mvs,html body #out .card.lg.bud{max-width:920px;margin-left:auto;margin-right:auto} }
 </style>
 </head>
 <body>
@@ -9607,13 +9612,14 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button>${team === sel.value ? UWBTN() : ''}</div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat !== 'avg'}">Day</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button></span></div>${TOT}
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button>${team === sel.value ? UWBTN() : ''}</div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat !== 'avg'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button></span></div>${TOT}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
 }
 // F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
 function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySelector('.tpg:not(.slgh)'), h = g && g.querySelector('.tph1'); if (!g || !h) return;
-  g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + Math.min(h.offsetHeight - 40, 56)); }   // K327 (Serhat 15 Kas): the strip comes once the name has scrolled off, not the whole header
+  const th = h.offsetTop + Math.min(h.offsetHeight - 40, 56), on = g.classList.contains('tpmon');   // K456 (Serhat 19 Kas 17:22): 12 px of slack so a scroll that rests near the line does not blink the strip on / off
+  g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > th + (on ? -12 : 12)); }   // K327 (Serhat 15 Kas): the strip comes once the name has scrolled off, not the whole header
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 let stInf = false, tpSumOpen = false;   // F138: Starting 10 summary — Next wk / ROS shown   // K362: the standings' (i) legend, open / closed
