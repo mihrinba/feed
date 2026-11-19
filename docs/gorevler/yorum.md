@@ -93,3 +93,7 @@ Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, a
 
 **Saat (K440, 19 Kas):** her notun `at`'ı yazıldığı an: `date -u +%Y-%m-%dT%H:%M:%SZ` ile al, tahmin etme; ileri saat `k440_future_at` HATA.
 **Geçmiş dönüş (K439, 19 Kas):** görüşteki dönüş tarihi geçmiş ve ESPN hâlâ Out ise (`ps_return_stale` HATA) görüş yeni tarihle (ya da "no date") yeniden yazılır; takım arkadaşlarının tarihli penceresi kapanmaz, yeni tarihe uzar.
+
+### K449 (Serhat 19 Kas, Caruso): geçmiş sakatlık ve durum olguları
+- "X maç kaçırdı", "adductor / ayak bileği sorunu" gibi geçmiş olgular yalnız maç kaydından (glog: oynamadığı maçlar) ve oyuncunun kendi eski notlarından yazılır; hafızadan yazılmaz. 5 Kas notu bileğin dört maç kaçırttığını yazmıştı, 19 Kas notu "birer maç" dedi, adductor hiçbir kaynakta yoktu.
+- Oyun içi çıkış ("won't return to Wednesday's game") ESPN'de Out görünür ama o maç içindir; sonraki maç için ESPN'in uzun notuna bakılır ("questionable for Friday"). Site bunu artık Q / DTD gösterir (build.py espn_tag). Not, sitenin gösterdiği durumla aynı kelimeyi kullanır.

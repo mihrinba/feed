@@ -25,6 +25,7 @@ BAD = re.compile(r"\b(MRI|X-rays? (?:revealed|showed)|fracture[sd]?|broken|torn|
                  r"helped off|(?:won'?t|will not|did not|didn'?t) return|ruled out for the (?:rest|remainder)|indefinitely|"
                  r"(?:several|multiple|a few|\d+(?:-\d+)?|two|three|four|six|eight) (?:weeks|months)|re-?evaluated in|season-ending|"
                  r"high-ankle|grade [23]|dislocat\w+|concussion protocol)\b", re.I)
+MINOR = re.compile(r"\b(soreness|sore|tightness|cramp\w*|illness|ill|personal|rest|load management|precaution\w*)\b", re.I)   # K449: an in-game exit with only these is not a bad sign
 POS = re.compile(r"\b(cleared|no structural damage|negative|minor|precaution\w*|available)\b", re.I)
 
 
@@ -81,11 +82,12 @@ def _view(S, n):
     return {"tier": v.get("tier"), "ros": v.get("ros"), "label": lab}
 
 
-def opportunities(n, S, owner, team, mpg, k=3):
+def opportunities(n, S, owner, team, mpg, k=3, INJ=None):
     t = team.get(n)
     if not t:
         return []
-    mates = [m for m in team if team[m] == t and m != n and m not in owner]
+    INJ = INJ or {}
+    mates = [m for m in team if team[m] == t and m != n and m not in owner and (INJ.get(m) or {}).get("status") != "Out"]   # K448: an injured teammate (J. Williams, out to March) is no opportunity
     dep = [m for m in mates if any(isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p") == n for d in (S.get(m) or {}).get("deps") or [])]
     rest = sorted((m for m in mates if m not in dep and mpg.get(m, 0) >= 12), key=lambda m: -mpg.get(m, 0))
     return [{"player": m, "mpg": round(mpg.get(m, 0)), "why": "his view depends on it" if m in dep else "next in minutes", **_view(S, m)}
@@ -104,6 +106,12 @@ def important(hours=72, now=None, mine_too=True):
         ret = i.get("return")
         long_out = i.get("status") == "Out" and ret and ret >= (now + dt.timedelta(days=7)).date().isoformat()
         bad = bool(BAD.search(t)) and not (POS.search(t) and not re.search(r"\b(MRI|fracture|torn|surgery)\b", t, re.I))
+        if bad and MINOR.search(t) and not re.search(r"\b(MRI|X-rays?|fracture|torn|tear|surgery|stretcher|carted|helped off|weeks|months|re-?evaluated|indefinitely|concussion)\b", t, re.I):
+            bad = False                    # K449 (Caruso / Topic, 19 Kas): "won't return due to hip soreness" — a short in-game exit, not a bad sign
+        sv = S.get(n) or {}
+        matters = bool(owner.get(n)) or (sv.get("rank_now") or 999) <= 150 or mpg.get(n, 0) >= 24
+        if not matters and not (mine_too and owner.get(n) == me):
+            continue                       # K448 (Serhat 19 Kas, Nikola Topic): League › Injuries only for players who matter (rostered, top 150 or 24+ min)
         if bad and ret and ret < (now + dt.timedelta(days=5)).date().isoformat():
             bad = False                    # ESPN already expects him back within a few days: not a long absence
         mine = owner.get(n) == me and re.search(r"\b(out|questionable|doubtful|probable|available|injur|left|sprain|strain|sore|ill)", t, re.I)
@@ -113,7 +121,7 @@ def important(hours=72, now=None, mine_too=True):
         out.append({"player": n, "team": team.get(n), "owner": owner.get(n), "mine": owner.get(n) == me, "at": x["at"], "text": t,
                     "url": x.get("url") or "", "src": x.get("src") or "", "status": i.get("status"), "return": ret,
                     "sev": "long" if long_out else "bad-sign" if bad else "status",
-                    "opp": opportunities(n, S, owner, team, mpg) if (long_out or bad) else []})
+                    "opp": opportunities(n, S, owner, team, mpg, INJ=INJ) if (long_out or bad) else []})
     return out
 
 

@@ -753,6 +753,14 @@ def espn_tag(i):
     runs in the browser (template.html → espTag)."""
     import re as _re
     st, sh = i.get("status") or "", i.get("short") or ""
+    if st == "Out" and _re.search(r"\b(?:won'?t|will not|did not|didn'?t) return to\b", sh, _re.I):
+        # K449 (Serhat 19 Kas, Caruso): "won't return to Wednesday's game" is an in-game exit — ESPN's Out is for that game. The long note
+        # says what comes next ("questionable for Friday"); without one he is day-to-day, not out.
+        lg = i.get("long") or ""
+        for pat, t in ((r"\bquestionable\b", "Q"), (r"\bdoubtful\b", "D"), (r"\bprobable\b", "P"), (r"\bgame-time decision\b", "GTD"), (r"\b(?:ruled out|will miss|out for)\b", "O")):
+            if _re.search(pat, lg, _re.I):
+                return t
+        return "DTD"
     if st == "Day-To-Day" or (st == "Out" and not _re.search(r"\b(ruled out|out for|will miss|won't play|will not play|sidelined)\b", sh, _re.I)):
         for pat, t in ((r"\bquestionable\b", "Q"), (r"\bdoubtful\b", "D"), (r"\bprobable\b", "P"), (r"\bgame-time decision\b", "GTD")):
             if _re.search(pat, sh, _re.I):

@@ -44,5 +44,15 @@ def test_injured_out_skips_questionable(tmp_path, monkeypatch):
 
 def test_browser_uses_the_same_rule():
     t = open(os.path.join(ROOT, "site", "template.html"), encoding="utf-8").read()
-    assert "inj[n] = espTag(x, it.shortComment)" in t and "if (inj[n] === 'O' && LNAMES.has(n)) out.add(n)" in t
+    assert "inj[n] = espTag(x, it.shortComment, it.longComment)" in t and "if (inj[n] === 'O' && LNAMES.has(n)) out.add(n)" in t
     assert re.search(r"const espTag = .*questionable", t, re.S)
+
+
+def test_k449_in_game_exit_is_not_out():
+    """K449 (Caruso, 19 Kas): "won't return to Wednesday's game" + long note "questionable for Friday" → Q; no word → DTD."""
+    sys.path.insert(0, os.path.join(ROOT, "site"))
+    import build
+    i = {"status": "Out", "short": "Caruso won't return to Wednesday's game against the Hawks due to right hip soreness.", "long": "For now, Caruso should be considered questionable for Friday's meeting."}
+    assert build.espn_tag(i) == "Q" and not build.is_out(i)
+    assert build.espn_tag({**i, "long": "He exited early."}) == "DTD"
+    assert build.espn_tag({"status": "Out", "short": "X is out for Friday's game.", "long": ""}) == "O"

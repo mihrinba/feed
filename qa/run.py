@@ -608,6 +608,11 @@ PROBE = r"""
   if (view === 'pl_build' || view === 'pl') { const rk = [...document.querySelectorAll('#out .lgt tbody tr[data-pc] td.rk')].filter(vis).slice(0, 30), mv = rk.filter(t => t.querySelector('.bkd')).length;
     if (view === 'pl' && mv) add('R177', 'League 9-cat seçiliyken # yanında ▲/▼ var');
     if (view === 'pl_build') { if (!mv) add('R177', 'My build: # yanında hiç ▲/▼ yok'); const ns = rk.map(t => parseInt(t.textContent)); if (ns.some((x, i) => i && x !== ns[i - 1] + 1)) add('R177', `My build: # sırası bozuk (${ns.slice(0, 8).join(',')})`); } }
+  // R178 (F139 / S214): Filters paneli What · Order (· Our view) gruplarıyla; telefonda her çip sırası tek satır (alta sarmaz); Order tek segment
+  if (['pl_flt', 'pl_xp', 'pl_build', 'pl_fav'].includes(view)) { const pn = document.querySelector('#out .pf3'); if (!pn || !vis(pn)) add('R178', 'Filters paneli (What · Order) açık değil'); else {
+    const gs = [...pn.querySelectorAll('.pfg')].map(e => e.textContent.trim().split(/\s/)[0]); if (gs[0] !== 'What' || gs[1] !== 'Order') add('R178', `gruplar: ${gs.join(', ')}`);
+    if (innerWidth < 1080) pn.querySelectorAll('.pfrow').forEach(r => { const hs = new Set([...r.children].filter(vis).map(c => Math.round(c.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'çip sırası alta sarıyor'); });
+    if (pn.querySelectorAll('.pg-ord button').length !== 3) add('R178', 'Order segmenti 3 seçenek değil'); } }
   // R171 (K426, Serhat 18 Kas): News kartı başlığında durum rozeti (O / D / Q) kesilmez: rozet başlık satırının içinde tam görünür
   document.querySelectorAll('#tnews .tnch b .itag').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), b = e.closest('b').getBoundingClientRect();
     if (r.right > b.right + .5 || r.width < 6) add('R171', `News: ${e.closest('b').firstChild.textContent.trim().slice(0, 20)} durum rozeti kesik`); });
@@ -861,6 +866,7 @@ def open_view(p, url, view, phone):
     if view in ("pl_flt", "pl_xp"):   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
+        p.evaluate("() => document.querySelectorAll('#out details.pfov').forEach(d => d.open = true)"); p.wait_for_timeout(100)   # F139: Our view is folded by default
         for sel in ('[data-pfa]', '[data-ptag="Rental"]', '[data-ptag="WATCH"]', '[data-pavg="tot"]'):   # F65 / OD29 / K231: v11 WATCH (sorted by target by itself), Total mode (panel open on every device)
             p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
     if view in ("pl_ol", "pl_ols"): p.evaluate("() => window.__oln && window.__card(window.__oln)"); p.wait_for_timeout(500)
@@ -882,7 +888,8 @@ def open_view(p, url, view, phone):
     if view == "nba_sch_cell": p.evaluate("() => { const c = document.querySelector('.scht td.on'); if (c) c.click(); }"); p.wait_for_timeout(500)   # F134: the sorted week's top team: games + best free agents
     if view == "tnews_inj": p.evaluate("() => { const b = [...document.querySelectorAll('[data-tnews]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#tnews [data-tnt=inj]'); if (b) b.click(); }"); p.wait_for_timeout(400)   # K426: the team's News, Injuries (long position · team · owner lines + status badges)
     if view in ("uw", "uw_o"): p.evaluate("() => { const b = [...document.querySelectorAll('.tpkh [data-uw]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500)   # F135: Underwater from the Roster header
-    if view == "pl_build": pfb(); p.wait_for_timeout(300)   # F136: the Filters panel open (Rank by, the punt chips)
+    if view == "pl_build": pfb(); p.wait_for_timeout(300)
+    if view in ("pl_flt", "pl_xp"): p.evaluate("() => document.querySelectorAll('#out details.pfov').forEach(d => d.open = true)")   # F139: Our view is folded by default   # F136: the Filters panel open (Rank by, the punt chips)
     if view == "tcmp_pj": p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "pl_card_pj": p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => ((D.proj.players || {})[x] || {}).next && D.proj.players[x].next.g_sched > D.proj.players[x].next.g + .05 && D.proj.players[x].next.g > 0); window.__card(n || D.rosters.Underwood[0].name); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#help [data-pcp=\"next\"], #help [data-pcp=\"ros\"]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F107: the projection is a tab of Averages
     if view == "tcmp":   # F99 Compare teams: the Category rank card's button (me vs this week's opponent)
