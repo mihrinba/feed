@@ -96,6 +96,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K457 | P2 | **Kart: "ADD until Nov 27" etiketinin tarih kısmı okunmuyor** (Serhat 19 Kas 18:11, Walter). Kök neden: tarih (.vkd) kartın gri span rengini alıyordu, yeşil hapın üstünde kayboluyordu. | Yapıldı (19 Kas): tarih hapın kendi rengiyle. | — | main |
 | K455 | P2 | **Underwater: ufuk çipleri yerine açılır menü, On waiver now en altta açılır, kendi oyuncularıma projeksiyon çubuğu, punt tek satır** (Serhat 19 Kas 17:11–17:12). | Yapıldı (19 Kas). S226. | F135 | main |
 | K452 | P2 | **Telefon takım penceresi: başlık üste kadar boyalı değil** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): renk pencerenin üst kenarına kadar. S225. | — | main |
 | K453 | P2 | **Underwater düğmesi çirkin, News'ten kopuk** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): News'in yanında, aynı boyda hap. S225. | — | main |
