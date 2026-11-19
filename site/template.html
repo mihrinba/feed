@@ -6674,6 +6674,14 @@ html body #out .pf2 .pf4 .pchips.pg-punt{margin:0 !important;padding:0 !importan
 @media (min-width:1080px){ html body #out .pf2 .pf4{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);column-gap:24px;max-width:1000px} html body #out .pf2 .pf4 .pchips.pfrow{flex-wrap:nowrap} }
 /* F149: projected stats in Players are purple (G1) */
 #out .plt.plpj tbody td:not(.rk):not(.pn):not(.t){color:#7c5ce6}
+/* F146 (K1 + K2): the wide Matchups list — week line, EMPTY / OUT on a third line kept for every row */
+#out .mwl .mwal{display:block;min-height:17px;margin-top:2px;font-style:normal;line-height:16px} #out .mwl .tB .mwal{text-align:right}
+#out .mwl .mwal .al{font-size:9.5px !important}
+#out .mwwk{display:flex;align-items:center;gap:6px;padding:2px 4px 10px}
+#out .mwwk .mwar{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:700 18px/1 Inter,sans-serif;cursor:pointer} #out .mwwk .mwar[disabled]{opacity:.35;cursor:default}
+#out .mwwk .mwwc{flex:1;min-width:0;text-align:center} #out .mwwk .mwwc small{display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-top:1px}
+#out .mwwk .mwws{border:0;background:none;color:var(--ink);font:800 16px Inter,sans-serif;text-align:center;cursor:pointer;max-width:100%}
+#out .mwwk .mwnow{flex:none;border:1.5px solid #1e8a4c;color:#1e8a4c;background:var(--card);border-radius:999px;padding:4px 10px;font:700 11.5px Inter,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -7358,6 +7366,13 @@ function alerts(w, team){
     + (out ? `<span class="al al-o" title="Out: ${esc(names(isOut))}">${out} OUT</span>` : '')
     ;      // day-to-day players are not flagged
 }
+// F146 (Serhat 19 Kas 15:17, design K2): the wide Matchups list's week = one line — ‹ Week 6 ▾ › with the dates under it, Now back to this week
+function muWeekLine(){ const L = NW(), w = curW(), i = L.indexOf(w), nw = typeof NOWW === 'function' ? NOWW() : null, md = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+  if (!w) return ''; const tag = x => nw && x.week === nw.week ? 'now' : nw && x.week === nw.week + 1 ? 'next' : x.final ? 'final' : '';
+  const sel = `<select class="mwws" data-muwk aria-label="Week">${L.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week}${tag(x) ? ' · ' + tag(x) : ''}</option>`).join('')}</select>`;
+  return `<div class="mwwk"><button class="mwar" data-muwk-go="${i > 0 ? L[i - 1].week : ''}"${i <= 0 ? ' disabled' : ''} aria-label="Previous week">‹</button><div class="mwwc">${sel}<small>${md(w.start)} – ${md(w.end)}${tag(w) ? ' · ' + tag(w) : ''}</small></div><button class="mwar" data-muwk-go="${i < L.length - 1 ? L[i + 1].week : ''}"${i >= L.length - 1 ? ' disabled' : ''} aria-label="Next week">›</button>${nw && w.week !== nw.week ? `<button class="mwnow" data-muwk-go="${nw.week}">Now</button>` : ''}</div>`; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-muwk-go]'); if (b && b.dataset.muwkGo && window.__muGo) { e.stopPropagation(); window.__muGo(+b.dataset.muwkGo); } });
+document.addEventListener('change', e => { const x = e.target.closest && e.target.closest('[data-muwk]'); if (x && window.__muGo) window.__muGo(+x.value); });
 function pairsOf(rows, me){
   const ps = [], seen = new Set();
   rows.forEach(r => { if (!r.actual || seen.has(r.team)) return; seen.add(r.team); seen.add(r.actual.opp);
@@ -10084,6 +10099,8 @@ function wtable(w, team){
 function muWide(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
   const sub = t => gpTxt(w, t, by[t].gp) + alerts(w, t);
+  // F146 (Serhat 19 Kas 15:17, K1): EMPTY / OUT get their own third line, kept on every row of the week when any row has one — rows stay one height, scores line up
+  const ALW = rows.some(r => alerts(w, r.team)), sub2 = t => `${gpTxt(w, t, by[t].gp)}</small>${ALW ? `<em class="mwal">${alerts(w, t)}</em>` : ''}<small hidden>`;
   const TPL = t => '';   // K361 (Serhat 16 Kas): no separate round "›" — the team's name opens its page   // K256 (Serhat 10 Kas): the team page is its own small link; the name picks the players table
   const ps = pairsOf(rows, me);
   if (!openMu || !ps.some(p => p[0] === openMu)) openMu = ps.length ? ps[0][0] : '';
@@ -10091,7 +10108,7 @@ function muWide(w, me){
   const list = ps.map(([a, b]) => { const s0 = by[a].actual.score.split('-').map(Number), on = openMu === a, mine = a === me || b === me;
     const PJl = projPair(w, a, b), pul = !!(PJl && PJl.up), s = pul ? PJl.sc : s0;   // F102: a week still to start lists the projected score (purple)
     if (muC()) return `<button class="mwi mu-srow${on ? ' on' : ''}${mine ? ' mine' : ''}" data-m="${esc(a)}" title="${SN(a)} – ${SN(b)}"><span class="mu-ab">${AB3(a)}</span><span class="sc${pul ? ' pjsc' : ''}">${sc(s[0], s[1])}</span><span class="mu-ab">${AB3(b)}</span></button>`;   // F69: the folded strip, one line per match
-    return `<button class="mwi${on ? ' on' : ''}${mine ? ' mine' : ''}" data-m="${esc(a)}"><span class="tA"><b class="tcn" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub(a)}</small></span><span class="sc${pul ? ' pjsc' : ''}">${sc(s[0], s[1])}</span><span class="tB"><b class="tcn tcr" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub(b)}</small></span></button>`; }).join('');
+    return `<button class="mwi${on ? ' on' : ''}${mine ? ' mine' : ''}" data-m="${esc(a)}"><span class="tA"><b class="tcn" style="--tc:${TCOL(a)}">${SN(a)}</b><small>${sub2(a)}</small></span><span class="sc${pul ? ' pjsc' : ''}">${sc(s[0], s[1])}</span><span class="tB"><b class="tcn tcr" style="--tc:${TCOL(b)}">${SN(b)}</b><small>${sub2(b)}</small></span></button>`; }).join('');
   const pair = ps.find(p => p[0] === openMu);
   let pane = '<div class="wtE">No matchups.</div>';
   if (pair) { const A = by[pair[0]], B = by[pair[1]], s = A.actual.score.split('-').map(Number), mine = A.team === me || B.team === me, meA = B.team === me ? B : A, PJ = pjGate(projPair(w, A.team, B.team));
@@ -10565,7 +10582,7 @@ function strip(){
   const RL = $('#rail'); if (RL) RL.innerHTML = `<div class="rtl">${TABL.map(([k, l]) => `<button class="rti" data-tab="${k}" aria-label="${l}" aria-pressed="${tab === k}"><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TIC[k]}</svg><span>${l}</span></button>${k === 'team' && sel.value && !RCL().includes('team') ? `<div class="rsub"><button data-tab="team" data-uwc aria-pressed="${tab === 'team' && !($('#uw') && $('#uw').classList.contains('on'))}">Roster</button>${UWBTN('rsuw')}</div>` : ''}${k === 'games' && !RCL().includes('games') ? `<div class="rsub">${[['g', 'Games'], ['s', 'Standings'], ['w', 'Schedule']].map(([v, t]) => `<button data-nbv="${v}" aria-pressed="${tab === 'games' && (nbV === v || (v === 'g' && nbV === 'd'))}">${t}</button>`).join('')}</div>` : ''}${k === 'lg' && !RCL().includes('lg') ? `<div class="rsub rsl">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${tab === 'lg' && (v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV))}">${t}</button>`).join('')}</div>` : ''}`).join('')}${RTG(RC, 'rtg', RC ? 'Show menu' : 'Hide menu', RC ? '' : 'Hide menu')}</div>`;
   SEGH = seg;                                       // phones show the same switch in the table card's header (see chd)
   railTop();
-  const go = v => { sel_ = v; openMu = null; render(); };
+  const go = v => { sel_ = v; openMu = null; render(); }; window.__muGo = go;
   const sl = $('#nav select'); if (sl) sl.onchange = e => go(+e.target.value);
   document.querySelectorAll('#nav [data-step]').forEach(b => b.onclick = () => go(NWL[i + +b.dataset.step].week));
   document.querySelectorAll('#nav [data-wk]').forEach(b => b.onclick = e => { e.stopPropagation(); if (+b.dataset.wk !== w.week) SOON(b, () => go(+b.dataset.wk)); });
@@ -10897,6 +10914,7 @@ function navHost(){
   // K316 (Serhat 15 Kas: "hide edildiyse hafta kilitlensin, değişmesin"): the folded Matchups list shows the week as a plain label, no week switcher
   const fold = inPage && tab === 'mu' && typeof muC === 'function' && muC();
   if (fold) { const fw = curW(), nw = typeof NOWW === 'function' && NOWW(), lv = fw && nw && fw.week === nw.week; slot.innerHTML = fw ? `<div class="wfix" title="Show the list to change the week"><b>W${fw.week}</b><small${lv ? ' class="lv"' : ''}>${lv ? 'now' : fw.final ? 'final' : fw.upcoming ? 'next' : ''}</small></div>` : ''; if (WBX && WBX.parentNode === slot) WBX.remove(); }
+  else if (inPage && tab === 'mu' && typeof muWeekLine === 'function') slot.innerHTML = muWeekLine();   // F146 (K2): "‹ Week 6 ▾ ›" + dates + Now
   else if (inPage) slot.appendChild(WBX); else if (WBX && !host.contains(WBX) && host.isConnected && !host.querySelector('.wbx') && !(tab === 'games' && (nbV === 's' || nbV === 'w'))) host.appendChild(WBX);   // NBA standings: no day strip
   document.body.classList.toggle('wbin', !!inPage); requestAnimationFrame(scrollKeep);
   tnScroll(); rdScroll();
