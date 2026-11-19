@@ -6621,7 +6621,7 @@ html:root[data-theme="dark"] body .tpkh .uwbtn{background:transparent;color:#a9c
 /* Serhat 19 Kas 17:07: phones — the team window's colour header runs to the top edge, like the player card (handle and × sit on the colour) */
 @media (max-width:699px){
   html body #tpage>.tpg{padding-top:0 !important}
-  html body #tpage>.tpg>.tph1{margin:0 0 12px !important;border-radius:18px 18px 0 0 !important;width:100% !important;max-width:none !important;box-sizing:border-box}
+  html body #tpage>.tpg>.tph1{margin:0 !important;border-radius:18px 18px 0 0 !important;width:100% !important;max-width:none !important;box-sizing:border-box}
   html body #tpage>.tpg>.tph1 .tn1h{padding-top:48px !important;border-radius:18px 18px 0 0 !important}
 }
 #uw button.uwlv{border:0;background:color-mix(in srgb,#3d6db5 10%,var(--card));border-radius:999px;padding:3px 9px;cursor:pointer}
@@ -6709,6 +6709,12 @@ html body #uw .uwfa .uwg{justify-content:flex-start}
 html body .schc .schpkh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .schc .schsum.k471{visibility:hidden}
 html body #out .glz{min-height:320px}   /* K470: a box score still to draw keeps its room */
+/* S237 (Serhat 20 Kas 00:07: "takım ekranını player profiline benzet; my team kalabilir"): the team window on a phone is one sheet like the player card — no grey gutters, sections edge to edge split by a line */
+@media (max-width:699px){
+  html body #tpage>.tpg{padding-left:0 !important;padding-right:0 !important;background:var(--card) !important}
+  html body #tpage>.tpg>.card.tpr{margin:0 !important;border-radius:0 !important;border:0 !important;border-top:1px solid var(--line) !important;box-shadow:none !important;width:100% !important;max-width:none !important;box-sizing:border-box}
+  html body #tpage>.tpg>.tpmini{margin-left:0 !important;margin-right:0 !important}
+}
 </style>
 </head>
 <body>

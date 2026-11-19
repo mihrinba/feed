@@ -1335,6 +1335,14 @@ def main():
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = tpl.replace("__DATA__", blob).replace("__LEAGUE__", data["league"])
+    # K463 (Serhat 19 Kas 20:54, 20 Kas 00:02: refresh'te yazılar daralıp genişliyor): Latin yazı tipleri sayfanın içinde (data: URI);
+    # sayfa yenilenince Oswald / Inter ağdan gelene kadar yedek (geniş) yazı tipiyle çizilmez. latin-ext dosyaları dosya olarak kalır (nadir harfler).
+    import base64, re as _re
+    def _font(m):
+        fp = os.path.join(HERE, "fonts", m.group(1))
+        return "url(data:font/woff2;base64," + base64.b64encode(open(fp, "rb").read()).decode() + ")" if os.path.exists(fp) else m.group(0)
+    html = _re.sub(r'<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/[a-z]+-latin-[0-9]+-normal\.woff2">', "", html)
+    html = _re.sub(r"url\(fonts/([a-z]+-latin-[0-9]+-normal\.woff2)\)", _font, html)
     if os.environ.get("SITE_ENV") == "dev":        # test sitesi (mihrinba-dev.homebrew.workers.dev, kökte; 9 Kas'a kadar ssolak.github.io/mihrinba-dev/): göze batan DEV etiketi
         html = html.replace('<span class="badge" id="sample"', '<span style="display:inline-block;vertical-align:3px;margin-left:6px;background:#f97316;color:#fff;'
                             'font:800 9.5px/1 Inter,sans-serif;letter-spacing:.08em;padding:3px 7px;border-radius:999px">DEV</span><span class="badge" id="sample"', 1)   # next to the league name (no overlap with the header buttons)
