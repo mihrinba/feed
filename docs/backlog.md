@@ -96,6 +96,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K461 | P2 | **Pencereler aşağı çekerek kapanırken aydınlık → karanlık → aydınlık** (Serhat 19 Kas 18:24, Underwater). Kök neden: dragClose kapatır kapatmaz panelin konumunu ve karartmayı sıfırlıyordu; panel bir an yukarı geri gelip karartma yeniden yanıyordu. | Yapıldı (19 Kas): sıfırlama pencere söndükten sonra (tüm alttan açılan pencereler: kart, takım, News, Schedule, Underwater). K456'nın kapanma kısmı da bu olabilir. | — | main |
 | K458 | P2 | **Underwater üstü dağınık; pencerenin waiver çizgisine ait olduğu belli değil; My build hep açık** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): tek satır, pencere açılır menü, build çipi katlı. S227. | F135 | main |
 | K459 | P2 | **On waiver now: etiketler ve 3–5 oyuncu daha** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): etiket + Show 5 more. S227. | F135 | main |
 | K460 | P2 | **Starting 10 özeti gün değişince değişmiyor** (Serhat 19 Kas 18:22, Mon 23 = W6). | Yapıldı (19 Kas): seçili günün haftasının lineup'ı. S227. | F138 | main |

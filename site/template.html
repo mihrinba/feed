@@ -6967,7 +6967,7 @@ function dragClose(host, opt){ let y0 = null, dy = 0, t0 = 0, drag = false; cons
   host.addEventListener('touchend', () => { if (y0 == null || !drag) { y0 = null; return; } y0 = null;
     const fast = dy / Math.max(1, Date.now() - t0) > 0.6, b = el(); b.style.transition = 'transform .2s ease-out';
     const tr = host._tr || [], a = tr[0], z = tr[tr.length - 1], vEnd = a && z && z[0] > a[0] ? (z[1] - a[1]) / (z[0] - a[0]) : 0;   // K414 (Serhat 17 Kas 22:55): pulled down, then flicked up → stays open
-    if (vEnd > -0.2 && (dy > 110 || (fast && dy > 40))) { b.style.transform = 'translateY(100%)'; setTimeout(() => { opt.close(); b.style.transform = b.style.transition = opt.bg.style.background = ''; }, 200); }
+    if (vEnd > -0.2 && (dy > 110 || (fast && dy > 40))) { b.style.transform = 'translateY(100%)'; setTimeout(() => { opt.close(); setTimeout(() => { b.style.transform = b.style.transition = opt.bg.style.background = ''; }, 320); }, 200); }   // Serhat 19 Kas 18:24 (Underwater: light → dark → light): the panel and the dim stay where the finger left them until the window has faded; resetting them at once brought the panel back up and the dim back on for a moment
     else { b.style.transform = ''; opt.bg.style.background = ''; setTimeout(() => b.style.transition = '', 220); } });
 }
 (() => { const sh = $('#sheet'), bx = sh.querySelector('.box');
