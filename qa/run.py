@@ -579,7 +579,7 @@ PROBE = r"""
     if (n && n === rs.length && sum !== +m[1]) add('R172', `Projected toplamı /${m[1]} GP, oyuncu satırları /${sum}`); });
   // R173 (F134): NBA › Schedule — every number = that team's games in that fantasy week (D.nsched); 30 teams; rows sorted by the orange week (most games first)
   { const tb = document.querySelector('.scht'); if (tb && vis(tb)) { const D = JSON.parse(document.getElementById('data').textContent), NS = D.nsched || {};
-      const ws = [...tb.querySelectorAll('thead th[data-schs]')], rs = [...tb.querySelectorAll('tbody tr')]; if (rs.length !== 30) add('R173', `Schedule: ${rs.length} takım (30 olmalı)`);
+      const ws = [...tb.querySelectorAll('thead th[data-schs]:not([data-schs="t"])')]   /* F140: the Team header sorts A–Z */, rs = [...tb.querySelectorAll('tbody tr')]; if (rs.length !== 30) add('R173', `Schedule: ${rs.length} takım (30 olmalı)`);
       const W = [...(D.weeks || []).filter(w => !w.final), ...(D.upcoming || [])]; let bad = 0;
       rs.forEach(r => [...r.querySelectorAll('td[data-schw]')].forEach(td => { const w = W.find(x => x.week === +td.dataset.schw), t = td.dataset.scht; if (!w) return;
         const n = Object.entries(NS).filter(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g[0] === t || g[1] === t)).length; if (n !== +td.textContent && bad++ < 3) add('R173', `Schedule ${t} W${w.week}: ${td.textContent}, programda ${n}`); }));
@@ -684,7 +684,7 @@ PROBE = r"""
       [...c.querySelectorAll('.cpv')].forEach(e => { if (e.scrollWidth > e.clientWidth + 1) add('R146', `değer kesik: ${e.textContent}`); });
       if (![...c.querySelectorAll('.cpv')].some(e => /\d/.test(e.textContent))) add('R146', 'hiç değer yok'); } }
   // R130 (F88, Serhat 10 Kas): üst çubukta yalnız Yenile + Ayarlar; tema, renk, yardım, durum ayarların içinde; takım adı kesilmez; başlıktaki öğeler birbirine binmez
-  { const hb = [...document.querySelectorAll('header button, header .ib')].filter(vis).filter(e => !e.closest('#hmode')), ks = hb.map(e => e.dataset.ic || e.id);
+  { const hb = [...document.querySelectorAll('header button, header .ib')].filter(vis).filter(e => !e.closest('#hmode') && e.dataset.ic !== 'hdr'), ks = hb.map(e => e.dataset.ic || e.id);   /* F145: the hide-the-bar button (computers) is allowed */
     if (hb.length !== 2 || !ks.includes('reload') || !ks.includes('set')) add('R130', `üst çubukta ${hb.length} düğme: ${ks.join(', ')}`);
     const t2 = document.querySelector('header #mepick'); if (t2 && vis(t2) && t2.scrollWidth > t2.clientWidth + 1) add('R130', `takım adı kesik: "${t2.textContent}"`);
     const hs = [...document.querySelectorAll('header .ttl .t1 > span, header .ttl .t2, header .logo')].filter(vis).concat(hb);

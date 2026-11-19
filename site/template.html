@@ -6606,10 +6606,12 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
   #hic [data-ic="hdr"]{display:inline-flex}
   html.hdrh header{display:none}
   html.hdrh #hdrshow{display:block;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:30;border:0;border-radius:0 0 10px 10px;background:var(--brand);color:var(--brand-ink);font:700 11px Inter,sans-serif;padding:3px 12px 4px;cursor:pointer;opacity:.85;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-  html.hdrh #hdrshow:hover{opacity:1}
 }
 /* F146 (Serhat 19 Kas 15:17, from L1d): a thin line between the matchups of the wide list (not around the open one) */
 #out .mw > .mwl > .mwi + .mwi{box-shadow:0 -1px 0 var(--line)} #out .mw > .mwl > .mwi.on,#out .mw > .mwl > .mwi.on + .mwi{box-shadow:none}
+@media (min-width:1080px) and (hover:hover){ html.hdrh #hdrshow:hover{opacity:1} }
+/* R178 (ipadL): Our view's tier / label chips wrap at their own width in the three-column panel (they were cut in a narrow grid) */
+html body #out .pf2 .pf3 details.pfov .pchips{display:flex;flex-wrap:wrap;gap:5px} html body #out .pf2 .pf3 details.pfov .pchips .pfc{grid-column:auto;flex:none;padding:0 10px;overflow:visible}
 </style>
 </head>
 <body>
