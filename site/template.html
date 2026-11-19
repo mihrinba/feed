@@ -6592,6 +6592,12 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
 #schs .schf{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 58px;gap:4px} #schs .schf .schv{flex:none}
 /* F143 (Serhat 19 Kas 14:34): Schedule on a computer — the row under the mouse is highlighted (team name and its weeks) */
 @media (hover:hover){ .scht tbody tr:hover th,.scht tbody tr:hover td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink)} .scht tbody tr:hover th b{color:var(--acc)} .scht tbody tr:hover td{filter:brightness(.96)} }
+/* F141 (T2): picked weeks — purple header and column edge, the total as a purple pill after the team */
+.schc .schpkh{padding:0 14px 8px;font:500 11.5px Inter,sans-serif;color:var(--muted)} .schc .schpkh b{color:#6b4fd8} .schc .schpkh button{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.scht thead th.pk{background:color-mix(in srgb,#6b4fd8 12%,var(--card));color:#6b4fd8;border-radius:8px 8px 0 0} .scht thead th.pk small{color:#6b4fd8}
+.scht td.pk{box-shadow:inset 1px 0 0 #6b4fd8,inset -1px 0 0 #6b4fd8}
+.scht th.schT .schsum{margin-left:5px;background:#6b4fd8;color:#fff;border-radius:999px;padding:0 6px;font:800 11px/17px Inter,sans-serif;font-style:normal;display:inline-block;min-width:12px;text-align:center}
+.scht thead th[data-schwk]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -7920,6 +7926,10 @@ const SCHW = () => { const last = Object.keys(D.nsched || {}).sort().pop() || ''
 const schGames = (t, w) => Object.entries(D.nsched || {}).filter(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g[0] === t || g[1] === t)).sort((a, b) => a[0] < b[0] ? -1 : 1)
   .map(([d, gs]) => { const g = gs.find(g => g[0] === t || g[1] === t); return {d, home: g[0] === t, opp: g[0] === t ? g[1] : g[0]}; });
 let schSort = null, schAZ = false;   // F140: Team header → A–Z
+// F141 (Serhat 19 Kas 14:37, design T2): long-press a week header (computer: ⇧ / Ctrl / ⌘-click) to add it to a total; the purple pill after each
+// team is its games over the picked weeks and the table sorts by it (a plain header tap sorts by that week again, the pills stay)
+let schPick = new Set((st.get('schpick') || '').split(',').filter(Boolean).map(Number)), schBy = schPick.size ? 'sum' : 'week';
+const schToggle = wk => { schPick.has(wk) ? schPick.delete(wk) : schPick.add(wk); st.set('schpick', [...schPick].join(',')); schBy = schPick.size ? 'sum' : 'week'; schAZ = false; paint(); };
 const schMd = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
 function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : nbaDay();
   if (!W.length) return nbSw() + '<div class="card empty">No schedule yet.</div>';
@@ -7927,12 +7937,22 @@ function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : 
   const k = schSort != null && schSort < W.length ? schSort : Math.max(0, W.findIndex(w => w.start > today));
   const mine = {}; ((D.rosters || {})[me] || []).forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) mine[t] = (mine[t] || 0) + 1; });
   const nx = t => (C[t][k + 1] || 0) + (C[t][k + 2] || 0);
-  const rows = T.slice().sort((a, b) => schAZ ? a.localeCompare(b) : C[b][k] - C[a][k] || nx(b) - nx(a) || a.localeCompare(b));   // F140 (Serhat 19 Kas): Team → A–Z; any week (the playoff weeks too) → most games
+  const PK = W.map((w, i) => schPick.has(w.week) ? i : -1).filter(i => i >= 0), SUM = t => PK.reduce((n, i) => n + C[t][i], 0), bySum = PK.length && schBy === 'sum' && !schAZ;
+  const rows = T.slice().sort((a, b) => schAZ ? a.localeCompare(b) : bySum ? SUM(b) - SUM(a) || a.localeCompare(b) : C[b][k] - C[a][k] || nx(b) - nx(a) || a.localeCompare(b));   // F140 (Serhat 19 Kas): Team → A–Z; any week (the playoff weeks too) → most games
   const lv = n => n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'g3' : n === 2 ? 'g2' : 'g1', isCur = w => w.start <= today && w.end >= today;
-  const th = W.map((w, i) => `<th data-schs="${i}" class="${i === k && !schAZ ? 'on' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${i === k && !schAZ ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
-  const tr = rows.map(t => `<tr><th class="schT" data-scht="${t}" data-schw="${W[k].week}">${tdot(t)}<b>${t}</b>${mine[t] ? `<i class="schy" title="${mine[t]} of your players">${mine[t]}</i>` : ''}</th>${C[t].map((n, i) => `<td class="${lv(n)}${i === k && !schAZ ? ' on' : ''}${W[i].po ? ' po' : ''}" data-scht="${t}" data-schw="${W[i].week}">${n}</td>`).join('')}</tr>`).join('');
-  return nbSw() + `<div class="card schc"><div class="nbh">Games per fantasy week</div><div class="schsc"><table class="scht"><thead><tr><th class="schT${schAZ ? ' on' : ''}" data-schs="t" aria-sort="${schAZ ? 'ascending' : 'none'}">Team${schAZ ? ' ▴' : ''}</th>${th}</tr></thead><tbody>${tr}</tbody></table></div><div class="nbnote">Tap a week to sort · tap a number for the games and the best free agents${tbd ? ' · NBA Cup weeks (early Dec) are not final until the NBA sets the games' : ''}</div></div>`; }
-document.addEventListener('click', e => { if (!e.target.closest) return; const h = e.target.closest('[data-schs]'); if (h) { if (h.dataset.schs === 't') schAZ = true; else { schAZ = false; schSort = +h.dataset.schs; } paint(); return; }
+  const ON = i => i === k && !schAZ && !bySum;
+  const th = W.map((w, i) => `<th data-schs="${i}" data-schwk="${w.week}" class="${ON(i) ? 'on' : ''}${schPick.has(w.week) ? ' pk' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${ON(i) ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${schPick.has(w.week) ? '● picked' : isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
+  const tr = rows.map(t => `<tr><th class="schT" data-scht="${t}" data-schw="${W[k].week}">${tdot(t)}<b>${t}</b>${mine[t] ? `<i class="schy" title="${mine[t]} of your players">${mine[t]}</i>` : ''}${PK.length ? `<i class="schsum" title="Games in the picked weeks">${SUM(t)}</i>` : ''}</th>${C[t].map((n, i) => `<td class="${lv(n)}${ON(i) ? ' on' : ''}${schPick.has(W[i].week) ? ' pk' : ''}${W[i].po ? ' po' : ''}" data-scht="${t}" data-schw="${W[i].week}">${n}</td>`).join('')}</tr>`).join('');
+  return nbSw() + `<div class="card schc"><div class="nbh">Games per fantasy week</div><div class="schpkh">${PK.length ? `<b>${PK.length} ${PK.length === 1 ? 'week' : 'weeks'} picked</b> · the purple number is each team's total${bySum ? ', sorted by it' : ''} · <button data-schclr>clear</button>` : `Long-press a week (computer: ⇧-click) to add it to a total`}</div><div class="schsc"><table class="scht"><thead><tr><th class="schT${schAZ ? ' on' : ''}" data-schs="t" aria-sort="${schAZ ? 'ascending' : 'none'}">Team${schAZ ? ' ▴' : ''}</th>${th}</tr></thead><tbody>${tr}</tbody></table></div><div class="nbnote">Tap a week to sort · tap a number for the games and the best free agents${tbd ? ' · NBA Cup weeks (early Dec) are not final until the NBA sets the games' : ''}</div></div>`; }
+let schLP = null, schLPdone = false;
+document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('th[data-schwk]'); if (!h) return; schLPdone = false; clearTimeout(schLP);
+  schLP = setTimeout(() => { schLPdone = true; if (navigator.vibrate) try { navigator.vibrate(15); } catch (x) {} schToggle(+h.dataset.schwk); }, 450); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => document.addEventListener(t, () => clearTimeout(schLP), true));
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('th[data-schwk]')) e.preventDefault(); });
+document.addEventListener('click', e => { if (!e.target.closest) return; if (e.target.closest('[data-schclr]')) { schPick.clear(); st.set('schpick', ''); schBy = 'week'; paint(); return; }
+  const h = e.target.closest('[data-schs]'); if (h) { if (schLPdone) { schLPdone = false; return; }
+    if (h.dataset.schwk && (e.shiftKey || e.ctrlKey || e.metaKey)) { schToggle(+h.dataset.schwk); return; }
+    if (h.dataset.schs === 't') schAZ = true; else { schAZ = false; schSort = +h.dataset.schs; schBy = 'week'; } paint(); return; }
   const c = e.target.closest('[data-scht]'); if (c && c.closest('.scht')) schOpen(c.dataset.scht, c.dataset.schw); });
 // the best free agents on team t for week w: { n, g (expected games), v (projected value of the week, as the Matchups rows), rk (ROS rank) }
 function schFA(t, w){ const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), P = (D.proj || {}).players || {}, PW = (D.proj || {}).weeks || {};
