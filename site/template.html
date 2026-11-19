@@ -6599,10 +6599,19 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
 .scht th.schT .schsum{margin-left:5px;background:#6b4fd8;color:#fff;border-radius:999px;padding:0 6px;font:800 11px/17px Inter,sans-serif;font-style:normal;display:inline-block;min-width:12px;text-align:center}
 .scht thead th[data-schwk]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tptc3.tpx{cursor:pointer} .tptc3 .tpsv{font-style:normal;color:#7c5ce6;margin-left:6px;font-size:11px}
+/* F145: the top bar hidden (computers) */
+#hdrshow{display:none}
+#hic [data-ic="hdr"]{display:none}
+@media (min-width:1080px){
+  #hic [data-ic="hdr"]{display:inline-flex}
+  html.hdrh header{display:none}
+  html.hdrh #hdrshow{display:block;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:30;border:0;border-radius:0 0 10px 10px;background:var(--brand);color:var(--brand-ink);font:700 11px Inter,sans-serif;padding:3px 12px 4px;cursor:pointer;opacity:.85;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  html.hdrh #hdrshow:hover{opacity:1}
+}
 </style>
 </head>
 <body>
-<header><div class="hin"><div class="r1">
+<button id="hdrshow" title="Show the top bar (H)" aria-label="Show the top bar">▾ MihriNBA</button><header><div class="hin"><div class="r1">
   <div class="logo"><svg viewBox="80 80 352 352"><g fill="none" stroke="#0f1b33" stroke-width="13" stroke-linecap="round" opacity=".9"><path d="M80 256H432M256 80V432M138 126c50 40 50 220 0 260M374 126c-50 40-50 220 0 260"/></g><text x="256" y="338" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="250" fill="#fff" stroke="#0f1b33" stroke-width="18" paint-order="stroke">M</text></svg></div>
   <div class="ttl"><div class="t1">__LEAGUE__ <span class="badge" id="sample" hidden>SAMPLE</span></div><label class="t2 tp"><span id="mepick"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg><select id="team" aria-label="Your team"></select></label></div>
   
@@ -6806,17 +6815,24 @@ const IC = {
   info: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   reload: '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+// F145 (Serhat 19 Kas 14:47): computers — the top bar can be hidden (its ⌃ button or the H key); a small tab at the top brings it back. Remembered.
+function hdrToggle(on){ document.documentElement.classList.toggle('hdrh', on); st.set('hdrh', on ? '1' : '0'); if (typeof paint === 'function') paint(); if (typeof railTop === 'function') { railTop(); setTimeout(railTop, 60); } }
+document.documentElement.classList.toggle('hdrh', st.get('hdrh') === '1');
+document.addEventListener('keydown', e => { if (e.key !== 'h' && e.key !== 'H') return; if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '') || (e.target || {}).isContentEditable) return;
+  if (!matchMedia('(min-width:1080px)').matches) return; hdrToggle(!document.documentElement.classList.contains('hdrh')); });
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#hdrshow')) hdrToggle(false); });
 function drawIcons(){
   const dark = document.documentElement.dataset.theme === 'dark';
   const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
   // F88 (Serhat 10 Kas): only Refresh + Settings in the header; dark mode, table colors, how to read and data status live in Settings (same functions)
-  $('#hic').innerHTML = b('reload', IC.reload, 'Refresh') + b('set', IC.gear, (D.checks || []).length ? `Settings · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Settings');
+  $('#hic').innerHTML = b('hdr', '<path d="M6 15l6-6 6 6"/>', 'Hide the top bar (H)') + b('reload', IC.reload, 'Refresh') + b('set', IC.gear, (D.checks || []).length ? `Settings · ${D.checks.length} Yahoo/ESPN difference${D.checks.length > 1 ? 's' : ''}` : 'Settings');
   { const d = document.querySelector('#hic [data-ic="set"]'); if (d && (D.checks || []).length) d.insertAdjacentHTML('beforeend', `<i class="cbadge">${D.checks.length}</i>`); }   // the data status count rides on the gear
   document.querySelectorAll('#hic [data-ic]').forEach(x => x.onclick = () => { const k = x.dataset.ic;
     if (k === 'reload') { x.classList.add('spin'); fetch(location.href.split('#')[0], {cache: 'reload'}).catch(() => {}).finally(() => location.reload()); }   // the installed app has no pull-to-refresh: fetch the page past the cache, then reload
     else if (k === 'theme') { const t = dark ? 'light' : 'dark'; st.set('theme', t); applyTheme(t); drawIcons(); }
     else if (k === 'heat') { heatOn = !heatOn; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); }
     else if (k === 'set') openSettings();
+    else if (k === 'hdr') hdrToggle(true);
     else { $('#help').innerHTML = k === 'help' ? `<div class="hlp">${HELP[helpKey()] || '<p>No notes for this page.</p>'}</div>` : `<h3>Data status</h3>${debugInfo()}`; $('#sheet').classList.add('on'); } });
 }
 // Yahoo vs ESPN: every open difference stays listed until it's corrected (it then drops off by itself) or you ignore it

@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
+| F146 | P2 | **PC Matchups: maçlar çok boşlukta duruyor (liste gizliyken daha çok)** (Serhat 19 Kas 14:47: "tam anlatamıyorum, birkaç şey çiziktir"). Tasarım: canvas "Roster form — ideas" › M1–M3. Serhat seçecek. | açık | — | main |
 
 ## 3. Hatırlatmalar
 
@@ -92,6 +93,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F145 | P3 | **PC: üst barı gizleme kısayolu** (Serhat 19 Kas 14:47). | Yapıldı (19 Kas): ⌃ düğmesi + H tuşu; geri getirmek için üstte küçük sekme. S222. | — | main |
 | F141 | P2 | **Schedule: seçili haftaların toplam maçı** (Serhat 19 Kas 14:31: "seçili üç haftada kimin en çok maçı var, toplamı da göreyim, ekran kalabalık olmasın"). Tasarım: canvas "Roster form — ideas" › T1 Sum çipleri + Σ sütunu (Off / Next 3 / Playoffs / Pick…), T2 hafta başlığına uzun basıp seçme + takım hücresinde toplam, T3 masaüstü. Serhat seçecek. | Yapıldı (19 Kas, T2): uzun bas / ⇧-tık ile hafta seç, takım adının yanında mor toplam, toplamına göre sıra. S221. | F140 | main |
 | F144 | P3 | **Colors in League Stats açıkken kadromda da renk** (Serhat 19 Kas 14:35). | Yapıldı (19 Kas): Roster satırları Season avg ve gün görünümünde boyanıyor. S220. | — | main |
 | F143 | P3 | **Schedule: PC'de üzerine gelinen takım satırı vurgulansın** (Serhat 19 Kas 14:34). | Yapıldı (19 Kas): hover'da satır çerçevesi + takım adı. S219. | — | main |
