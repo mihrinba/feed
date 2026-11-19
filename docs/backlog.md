@@ -96,6 +96,9 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K458 | P2 | **Underwater üstü dağınık; pencerenin waiver çizgisine ait olduğu belli değil; My build hep açık** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): tek satır, pencere açılır menü, build çipi katlı. S227. | F135 | main |
+| K459 | P2 | **On waiver now: etiketler ve 3–5 oyuncu daha** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): etiket + Show 5 more. S227. | F135 | main |
+| K460 | P2 | **Starting 10 özeti gün değişince değişmiyor** (Serhat 19 Kas 18:22, Mon 23 = W6). | Yapıldı (19 Kas): seçili günün haftasının lineup'ı. S227. | F138 | main |
 | K457 | P2 | **Kart: "ADD until Nov 27" etiketinin tarih kısmı okunmuyor** (Serhat 19 Kas 18:11, Walter). Kök neden: tarih (.vkd) kartın gri span rengini alıyordu, yeşil hapın üstünde kayboluyordu. | Yapıldı (19 Kas): tarih hapın kendi rengiyle. | — | main |
 | K455 | P2 | **Underwater: ufuk çipleri yerine açılır menü, On waiver now en altta açılır, kendi oyuncularıma projeksiyon çubuğu, punt tek satır** (Serhat 19 Kas 17:11–17:12). | Yapıldı (19 Kas). S226. | F135 | main |
 | K452 | P2 | **Telefon takım penceresi: başlık üste kadar boyalı değil** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): renk pencerenin üst kenarına kadar. S225. | — | main |
