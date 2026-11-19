@@ -444,7 +444,7 @@ PROBE = r"""
     if (!b || !vis(b) || b.tagName !== 'BUTTON') add('R142', '"Show all box scores" düğmesi yok');
     else { const t = b.textContent.trim(); if (on ? !/^Hide box scores/.test(t) : !/^Show all box scores/.test(t)) add('R142', `düğme yazısı "${t}"`); if (b.querySelector('.gtag')) add('R142', 'YOU rozeti düğmenin içinde'); } }
   // R125 (F89 / F90, Serhat 10 Kas): NBA › Games geniş ekranda liste açılışta katlı; box score'larda "Team" toplam satırı yok
-  if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
+  if (['games', 'games_day'].includes(view)) { if (W >= 1080 && !document.querySelector('#out .gl-fl, #out .g3w')) add('R125', 'geniş ekranda maç listesi açık geldi (katlı olmalı)');
     const tt = [...document.querySelectorAll('#out tr.gl-tot, #out tr.dvtot')].filter(vis).length; if (tt) add('R125', `${tt} "Team" toplam satırı var`); }
   // G30 (F91, Serhat 10 Kas: "sadece metin içi linkler çizgili"): basılabilir takım / oyuncu adlarında alt çizgi yok (metin içindeki <a> linkleri hariç)
   { let n = 0, ex = ''; document.querySelectorAll('#out [data-tm], #out [data-pc], #tpage [data-tm], #tpage [data-pc], #sheet [data-tm], #sheet [data-pc]').forEach(e => { if (n > 3 || !vis(e)) return;
@@ -641,7 +641,7 @@ PROBE = r"""
           if (r.width < 28 || r.height < 28) add('R148', `yıldız küçük (${Math.round(r.width)}×${Math.round(r.height)})`);
           const nmE = st2.closest('.n1nl') ? st2.closest('.n1nl').querySelector('.n1nm') : null; if (nmE) { const x = nmE.getBoundingClientRect(); if (x.right > r.left + 1 && x.left < r.right - 1 && x.top < r.bottom - 1 && x.bottom > r.top + 1) add('R148', 'yıldız oyuncu adının üstünde'); if (nmE.scrollWidth > nmE.clientWidth + 1) add('R148', 'yıldız yüzünden ad kesiliyor'); }
           const c = hit('#close, .pmx'); if (c) add('R148', 'yıldız kapat düğmesiyle çakışıyor'); } }
-      if (view === 'pl_fav') { const pill = [...document.querySelectorAll('[data-pfav]')].find(vis); if (!pill || pill.getAttribute('aria-pressed') !== 'true') add('R148', 'Favorites süzgeci seçili değil');
+      if (view === 'pl_fav') { const pill = [...document.querySelectorAll('[data-pfav]')].find(vis), sel = [...document.querySelectorAll('select[data-pselshow]')].find(vis); if (!(sel ? sel.value === 'fav' : pill && pill.getAttribute('aria-pressed') === 'true')) add('R148', 'Favorites süzgeci seçili değil');
         const rows = [...document.querySelectorAll('#out .plt tbody tr[data-pc]')], bad2 = rows.filter(r => !F.includes(r.dataset.pc)); if (bad2.length) add('R148', `favori olmayan satır: ${bad2[0].dataset.pc}`);
         if (!rows.length) add('R148', 'Favorites seçiliyken liste boş'); } } }
   // R166 (K400, Serhat 17 Kas 19:51): oyuncu kartında maçın istatistik satırı tek satır, bütün kategoriler, yazı en az 10 px
@@ -759,13 +759,13 @@ async ({view}) => { const bad = [], W = document.documentElement.clientWidth, wa
     const b = [...document.querySelectorAll('#sheet [data-gogame]')].find(x => x.dataset.gogame.split('|')[3] === pl && x.dataset.gogame < td);
     if (!b) { bad.push(['R143', `${pl}: kartta maç satırı yok`]); return bad; }
     b.click(); await wait(250);
-    const g = document.querySelector(W >= 1080 ? '#out .gwide .gpane' : '#out .gms .gm.on'), r = g && [...g.querySelectorAll('tr[data-pc]')].find(x => x.dataset.pc === pl);
+    const g3 = [...document.querySelectorAll('#out .g3g')], g = g3.length ? g3.find(x => [...x.querySelectorAll('tr[data-pc]')].some(y => y.dataset.pc === pl)) : document.querySelector(W >= 1080 ? '#out .gwide .gpane' : '#out .gms .gm.on'), r = g && [...g.querySelectorAll('tr[data-pc]')].find(x => x.dataset.pc === pl);
     const nb = W < 1080 ? ((document.querySelector('.ntabs') || {}).offsetHeight || 0) : 0;
     if (!g) bad.push(['R143', 'karttan gelince maç açık değil']);
     else if (!r) bad.push(['R143', `${pl} satırı maçta yok`]);
     else { const q = r.getBoundingClientRect(); if (q.top < 0 || q.bottom > innerHeight - nb) bad.push(['R143', `${pl} satırı ekranda değil (${Math.round(q.top)} px)`]);
       if (!r.classList.contains('k269')) bad.push(['R143', 'oyuncunun satırı vurgulanmadı']);
-      const gt = g.getBoundingClientRect().top; if (gt > 40 && document.documentElement.scrollHeight - innerHeight - scrollY > 40 && q.bottom < innerHeight * .7) bad.push(['R143', `maç kartı ekranın üstünde değil (${Math.round(gt)} px)`]); } }
+      const gt = g.getBoundingClientRect().top, sk = g3.length ? ((document.querySelector('#out .g3s') || {}).offsetHeight || 0) + 8 : 0; if (gt > 40 + sk && document.documentElement.scrollHeight - innerHeight - scrollY > 40 && q.bottom < innerHeight * .7) bad.push(['R143', `maç kartı ekranın üstünde değil (${Math.round(gt)} px)`]); } }
   return bad; }
 """
 
@@ -838,15 +838,15 @@ def open_view(p, url, view, phone):
     narrow = p.viewport_size["width"] < 700   # F93: phones open a team's players in a bottom sheet (tap the team at the top)
     musZ = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('#out .mi.open [data-mus]')][1]; if (b) b.click(); }")
     if view == "mu_team": musZ() if narrow else tap('#out .mi.open [data-v="Z"]')
-    if view in ("mu_next_pj", "mu_pt_pj"): tap('.wchips .wch.on + .wch, [data-step="1"]'); p.wait_for_timeout(300)   # F102: next week, my matchup — projected totals
+    if view in ("mu_next_pj", "mu_pt_pj"): (tap('.wchips .wch.on + .wch, [data-step="1"]') if phone else p.evaluate("() => { const b = [...document.querySelectorAll(`.wchips .wch.on + .wch, [data-step=\"1\"], .mwwk [aria-label=\"Next week\"]`)].find(x => x.offsetParent && !x.disabled); if (b) b.click(); }")); p.wait_for_timeout(300)   # F102: next week, my matchup — projected totals
     if view == "mu_pt_pj": (p.evaluate("() => { const b = document.querySelector('#out .mi.open [data-mus]'); if (b) b.click(); }") if narrow else None); p.wait_for_timeout(300)   # my players' projected week (phones: the team's sheet)
     if view in ("mu_ed_pj", "mu_ed2_pj"):   # F124: next week, my players (phones: the sheet), Edit lineup, a starter picked (mu_ed) / swapped with a bench player (mu_ed2)
-        tap('.wchips .wch.on + .wch, [data-step="1"]'); p.wait_for_timeout(300)
+        (tap('.wchips .wch.on + .wch, [data-step="1"]') if phone else p.evaluate("() => { const b = [...document.querySelectorAll(`.wchips .wch.on + .wch, [data-step=\"1\"], .mwwk [aria-label=\"Next week\"]`)].find(x => x.offsetParent && !x.disabled); if (b) b.click(); }")); p.wait_for_timeout(300)
         if narrow: p.evaluate("() => { const b = document.querySelector('#out .mi.open [data-mus]'); if (b) b.click(); }"); p.wait_for_timeout(300)
         p.evaluate("() => { const b = [...document.querySelectorAll('[data-lud=edit]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(200)
         p.evaluate("v => { const bs = [...document.querySelectorAll('tr:not(.bn) button.lus')].filter(x => x.offsetParent); const b = (v === 'mu_ed2_pj' ? bs.filter(x => x.textContent === 'Util').pop() : bs.find(x => x.textContent === 'G')) || bs[0]; if (b) b.click(); }", view); p.wait_for_timeout(200)
         if view == "mu_ed2_pj": p.evaluate("() => { const b = [...document.querySelectorAll('tr.bn button.lus:not([disabled])')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(300)
-    if view == "mu_next": tap('.wchips .wch.on + .wch, [data-step="1"]')   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
+    if view == "mu_next": (tap('.wchips .wch.on + .wch, [data-step="1"]') if phone else p.evaluate("() => { const b = [...document.querySelectorAll(`.wchips .wch.on + .wch, [data-step=\"1\"], .mwwk [aria-label=\"Next week\"]`)].find(x => x.offsetParent && !x.disabled); if (b) b.click(); }"))   # next week's preview, my matchup open: EMPTY / OUT tags (R30) — Serhat found the big joined pill here
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": (musZ() if narrow else tap('#out .mi.open [data-v="Z"]')); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')

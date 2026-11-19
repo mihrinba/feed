@@ -7936,10 +7936,10 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // repaints): for 4 s every repaint scrolls there again; no card yet → try again shortly
 let GOSC = null;
 function goScr(){ const S = GOSC; if (!S) return; if (tab !== 'games' || Date.now() - S.t0 > 4000) { GOSC = null; return; }
-  const g = document.querySelector(WIDE.matches ? '#out .gwide .gpane' : '#out .gms .gm.on');
+  const g3 = [...document.querySelectorAll('#out .g3g')], g = g3.length ? (g3.find(x => S.pl && [...x.querySelectorAll('tr[data-pc]')].some(r => r.dataset.pc === S.pl)) || g3.find(x => gOpen && x.id === 'g3-' + gOpen) || null) : document.querySelector(WIDE.matches ? '#out .gwide .gpane' : '#out .gms .gm.on');   // F147 (G3): wide feed — the game holding his row
   if (!g) { clearTimeout(S.tm); S.tm = setTimeout(goScr, 150); return; }
   const r = S.pl ? [...g.querySelectorAll('tr[data-pc]')].find(x => x.dataset.pc === S.pl) : null, nb = ($('.ntabs') || {}).offsetHeight || 0;
-  let y = g.getBoundingClientRect().top + scrollY - 8; if (r && r.getBoundingClientRect().bottom + scrollY - y > innerHeight - nb - 16) y = r.getBoundingClientRect().top + scrollY - Math.round(innerHeight * .35);   // his row lower than the screen: the row in view
+  const sk = g3.length ? (($('#out .g3s') || {}).offsetHeight || 0) + 8 : 0; let y = g.getBoundingClientRect().top + scrollY - 8 - sk; if (r && r.getBoundingClientRect().bottom + scrollY - y > innerHeight - nb - 16) y = r.getBoundingClientRect().top + scrollY - Math.round(innerHeight * .35);   // his row lower than the screen: the row in view
   scrollTo(0, Math.max(0, y)); if (!r) return;
   r.classList.add('k269'); setTimeout(() => r.classList.add('k269o'), 900); setTimeout(() => r.classList.remove('k269', 'k269o'), 1700); }
 // opening day: last night's results until 12:00 New York (18:00 Amsterdam), then tonight's games —
