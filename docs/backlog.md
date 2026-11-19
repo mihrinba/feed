@@ -76,7 +76,6 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | F146 | P2 | **PC Matchups: maçlar çok boşlukta duruyor (liste gizliyken daha çok)** (Serhat 19 Kas 14:47: "tam anlatamıyorum, birkaç şey çiziktir"). Serhat 15:17: L1d'nin maç arası çizgileri eklendi (S224); sıradaki: hafta seçimi ve EMPTY / OUT etiketlerinin sabit yeri — K1 hafta şeridi + üçüncü satır, K2 tek hafta satırı + isim yanında rozet, K3 Now / Next sekmeleri + etiketler maç satırında. Serhat 14:51: kastettiği soldaki maç listesi (açıkken yarısı boş, gizliyken dar sütunun altı boş). Tasarım: canvas "Roster form — ideas" › L1 zengin satırlar sütunu doldurur · L2 kısa liste + Your week / Standings kartları · L3 gizliyken listenin yerine panelin üstünde maç şeridi (M1–M3 panelin kendisi için, ikinci planda). Serhat seçecek. | açık | — | main |
 | F147 | P2 | **PC NBA › Games karışık: Games'in altı boş, ilk bakışta ~10 ayrı kutu** (Serhat 19 Kas 14:54, ekran görüntüsü). Üstte sekmeler + hafta / gün çubuğu iki ayrı bar; soldaki maç listesi kartları tekrar ediyor ve altı boş; her kartta "box score at tip-off". Tasarım: canvas "Roster form — ideas" › G1 tek bar + iki sütun kart ızgarası (sol liste kalkar) · G2 skor tablosu listesi + seçili tek maç. Serhat seçecek. | açık | — | main |
 | K456 | P2 | **Telefon: League › Standings'ten takım açıp yukarı / aşağı kaydırınca ve kapatırken yanıp sönme, zıplama** (Serhat 19 Kas 17:22). Bakılacak: takım penceresinin (#tpage) kaydırmada tpMini şeridi, dragClose ve 17:07'deki başlık değişikliği (S225) ile etkileşimi. | açık | — | main |
-| F149 | P2 | **Players › Filters yine çirkin: açılır menülü sürüm + projeksiyon (Next week / ROS) Stats'ta** (Serhat 19 Kas 17:24). Tasarım: canvas "Roster form — ideas" › D1–D2. | açık | F139 | main |
 
 ## 3. Hatırlatmalar
 
@@ -96,6 +95,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F149 | P2 | **Players › Filters yine çirkin: açılır menülü sürüm + projeksiyon (Next week / ROS) Stats'ta** (Serhat 19 Kas 17:24). Tasarım: canvas "Roster form — ideas" › D1–D2. | Yapıldı (19 Kas, D1): açılır menüler, Stats'ta Next week / ROS projeksiyonu (mor), punt tek satır. S214, R178. | F139 | main |
 | K461 | P2 | **Pencereler aşağı çekerek kapanırken aydınlık → karanlık → aydınlık** (Serhat 19 Kas 18:24, Underwater). Kök neden: dragClose kapatır kapatmaz panelin konumunu ve karartmayı sıfırlıyordu; panel bir an yukarı geri gelip karartma yeniden yanıyordu. | Yapıldı (19 Kas): sıfırlama pencere söndükten sonra (tüm alttan açılan pencereler: kart, takım, News, Schedule, Underwater). K456'nın kapanma kısmı da bu olabilir. | — | main |
 | K458 | P2 | **Underwater üstü dağınık; pencerenin waiver çizgisine ait olduğu belli değil; My build hep açık** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): tek satır, pencere açılır menü, build çipi katlı. S227. | F135 | main |
 | K459 | P2 | **On waiver now: etiketler ve 3–5 oyuncu daha** (Serhat 19 Kas 18:14). | Yapıldı (19 Kas): etiket + Show 5 more. S227. | F135 | main |

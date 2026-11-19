@@ -608,11 +608,10 @@ PROBE = r"""
   if (view === 'pl_build' || view === 'pl') { const rk = [...document.querySelectorAll('#out .lgt tbody tr[data-pc] td.rk')].filter(vis).slice(0, 30), mv = rk.filter(t => t.querySelector('.bkd')).length;
     if (view === 'pl' && mv) add('R177', 'League 9-cat seçiliyken # yanında ▲/▼ var');
     if (view === 'pl_build') { if (!mv) add('R177', 'My build: # yanında hiç ▲/▼ yok'); const ns = rk.map(t => parseInt(t.textContent)); if (ns.some((x, i) => i && x !== ns[i - 1] + 1)) add('R177', `My build: # sırası bozuk (${ns.slice(0, 8).join(',')})`); } }
-  // R178 (F139 / S214): Filters paneli What · Order (· Our view) gruplarıyla; telefonda her çip sırası tek satır (alta sarmaz); Order tek segment
-  if (['pl_flt', 'pl_xp', 'pl_build', 'pl_fav'].includes(view)) { const pn = document.querySelector('#out .pf3'); if (!pn || !vis(pn)) add('R178', 'Filters paneli (What · Order) açık değil'); else {
-    const gs = [...pn.querySelectorAll('.pfg')].map(e => (e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.textContent : e.textContent).trim()); if (gs[0] !== 'What' || gs[1] !== 'Order') add('R178', `gruplar: ${gs.join(', ')}`);
-    if (innerWidth < 1080) pn.querySelectorAll('.pfrow').forEach(r => { const hs = new Set([...r.children].filter(vis).map(c => Math.round(c.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'çip sırası alta sarıyor'); });
-    if (pn.querySelectorAll('.pg-ord button').length !== 3) add('R178', 'Order segmenti 3 seçenek değil');
+  // R178 (F149 / S214, D1): Filters paneli — Players, Stats, Rank by açılır menüleri; punt sırası (varsa) tek satır; çip / segment yazısı kesilmez
+  if (['pl_flt', 'pl_xp', 'pl_build', 'pl_fav'].includes(view)) { const pn = document.querySelector('#out .pf4'); if (!pn || !vis(pn)) add('R178', 'Filters paneli (D1) açık değil'); else {
+    ['[data-pselshow]', '[data-pselper]', '[data-pselord]'].forEach(q => { if (!pn.querySelector(q)) add('R178', `${q} açılır menüsü yok`); });
+    pn.querySelectorAll('.pfrow').forEach(r => { const hs = new Set([...r.children].filter(vis).map(c => Math.round(c.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'çip sırası alta sarıyor'); if (r.scrollWidth > r.clientWidth + 1) add('R178', 'çip sırası taşıyor'); });
     pn.querySelectorAll('.pfc, .pfseg button').forEach(c => { if (vis(c) && c.scrollWidth > c.clientWidth + 1) add('R178', `çip yazısı kesik: ${c.textContent.trim()}`); }); } }
   // R171 (K426, Serhat 18 Kas): News kartı başlığında durum rozeti (O / D / Q) kesilmez: rozet başlık satırının içinde tam görünür
   document.querySelectorAll('#tnews .tnch b .itag').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), b = e.closest('b').getBoundingClientRect();

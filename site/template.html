@@ -6661,6 +6661,19 @@ html body .vk .vkd,html body .olk .olh .ollb .vk .vkd{color:inherit !important;o
 #uw .uwbe .uwpt{margin:0}
 #uw .uwn .uwtg{display:block;margin:1px 0} #uw .uwn .uwtg *{font-size:9.5px !important}
 #uw .uwmore{display:block;width:100%;margin:6px 0 2px;border:0;background:none;color:#6b4fd8;font:700 12.5px Inter,sans-serif;padding:8px;cursor:pointer}
+/* F149 (D1): Filters — a label and a dropdown per line */
+html body #out .pf2 .pf4{display:block;padding:6px 14px 12px}
+#out .pf4 .pfcol{display:grid;gap:8px}
+#out .pf4 .pfl4{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin:0}
+#out .pf4 .pfl4>span{font:700 12.5px Inter,sans-serif;color:var(--muted)}
+#out .pf4 .pfs4{width:100%;min-width:0;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,sans-serif;padding:0 10px}
+#out .pf4 .pfs4.pj{color:#7c5ce6;border-color:color-mix(in srgb,#7c5ce6 45%,var(--card))}
+#out .pf4 .pg-num{margin-left:82px}
+html body #out .pf2 .pf4 .pchips.pg-punt{margin:0 !important;padding:0 !important;overflow:visible;gap:4px} html body #out .pf2 .pf4 .pchips.pg-punt .pfc{flex:1 1 0;min-width:0;padding:0 !important;font-size:11px}
+#out .pf4 .pfh{margin-top:-2px}
+@media (min-width:1080px){ html body #out .pf2 .pf4{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);column-gap:24px;max-width:1000px} html body #out .pf2 .pf4 .pchips.pfrow{flex-wrap:nowrap} }
+/* F149: projected stats in Players are purple (G1) */
+#out .plt.plpj tbody td:not(.rk):not(.pn):not(.t){color:#7c5ce6}
 </style>
 </head>
 <body>
@@ -10112,7 +10125,7 @@ function muWide(w, me){
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean).filter(x => !['CORE', 'ROSTER', 'BUBBLE'].includes(x)));   // F119: CORE / ROSTER / BUBBLE chips are gone — a remembered one would filter invisibly   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
-let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
+let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today', 'pnext', 'pros'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
 let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed; F75: Value and # too (z from the totals)
 // F136 / KR-38 (Serhat 19 Kas): "My build" = the categories I punt (weight 0), one setting shared by Underwater and Players → Rank by.
 // Personal lens only: # and the order change; comments, tiers and labels stay league-wide.
@@ -10177,7 +10190,14 @@ function playerView(w, me, season){
   const winPool = per => { const lo = addDay(D.demoLive ? D.demoLive.date : nbaDay(), per === 'l7' ? -7 : per === 'l30' ? -30 : -14), info = new Map(playerPool(w, true).map(r => [r.name, r])), out = [];   // F38: the last 7 / 14 days from the game logs (same as Compare)
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0 && i) out.push({name, owner: i.owner, nba: i.nba, t}); }); return out; };
-  const pool0 = ['l7', 'l14', 'l30'].includes(pPer) ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season, pTot && !pTd ? (['l7', 'l14', 'l30'].includes(pPer) ? 2 : 1) : 0);   // F75: Total → z (Value, #) from the totals
+  // F149 (Serhat 19 Kas 17:24): Stats › Projected — Next week / Rest of season from the projections (per game; Total = the week's / ROS totals)
+  if ((pPer === 'pnext' || pPer === 'pros') && !(XP() && Object.keys((D.proj || {}).players || {}).length)) { pPer = 'season'; }
+  const projPool = per => { const info = new Map(playerPool(w, true).map(r => [r.name, r])), own = {}; Object.entries(D.rosters || {}).forEach(([t, L]) => L.forEach(p => own[p.name] = t)); const out = [];
+    Object.entries((D.proj || {}).players || {}).forEach(([name, x]) => { const q = per === 'pros' ? x.ros : x.next; if (!q || !q.pg) return; const g = per === 'pros' ? (q.g || 0) : (q.g || 0); if (!(g > .05)) return;
+      const pg = {...q.pg}, rp = (x.ros && x.ros.pg) || {}; if (pg.fga == null) { pg.fga = rp.fga || 0; pg.fgm = (pg.fg != null ? pg.fg : rp.fg || 0) * pg.fga; } if (pg.fta == null) { pg.fta = rp.fta || 0; pg.ftm = (pg.ft != null ? pg.ft : rp.ft || 0) * pg.fta; }
+      const gg = Math.max(1, Math.round(g)), t = {...zero(), gp: gg}; KEYS.forEach(k => t[k] = (pg[k] || 0) * gg); const i = info.get(name) || {};
+      out.push({name, owner: own[name] || '', nba: i.nba || (D.nbaTeam || {})[name] || (D.fa || {})[name] || '', t, pj: 1}); }); return out; };
+  const pool0 = (pPer === 'pnext' || pPer === 'pros') ? projPool(pPer) : ['l7', 'l14', 'l30'].includes(pPer) ? winPool(pPer) : playerPool(w, season), nAll = zScores(pool0, w, season || pPer === 'pnext' || pPer === 'pros', pTot && !pTd ? (['l7', 'l14', 'l30', 'pnext', 'pros'].includes(pPer) ? 2 : 1) : 0);   // F75: Total → z (Value, #) from the totals
   let TD = null;
   const PINJ = r => { const x = (D.inj || {})[r.name]; return x ? `<i class="ijs pli">${esc(x)}</i>` : ''; };   // K20: injury tag first on the player's small line
   // Players → Today: the player's game ("vs LAL · 112–95 · Q3 5:21"); not a link (Serhat removed it, the row opens the card)
@@ -10266,7 +10286,8 @@ function playerView(w, me, season){
   // F65 + F66 (Serhat 8 Kas akşam, b2 option B; same on every device): one row — search · Avg | Total · "Filters (n)"; every choice that differs
   // from the default is a chip with × (period, show, Claude's tiers / labels, sort); "23 players" and "Clear all" after the chips.
   // The panel under the row holds every option (K130's six periods, Show, tiers, labels, sort). No total / average row (Serhat: not wanted).
-  const PERS = [['season', 'Season', 'Season'], ['l30', 'Last month', 'Month'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['yest', 'Yesterday', 'Yest.'], ['today', 'Today', 'Today']];
+  const PJON = XP() && Object.keys((D.proj || {}).players || {}).length > 0;
+  const PERS = [['season', 'Season', 'Season'], ['l30', 'Last month', 'Month'], ['l14', 'Last 2 weeks', '2 wks'], ['l7', 'Last week', 'Week'], ['yest', 'Yesterday', 'Yest.'], ['today', 'Today', 'Today']].concat(PJON ? [['pnext', 'Next week · projected', 'Next wk'], ['pros', 'Rest of season · projected', 'ROS']] : []);
   const LS = (a, b) => a === b ? esc(a) : `<span class="pfl">${esc(a)}</span><span class="pfs">${esc(b)}</span>`;   // full / phone label
   const TAGL = PTAGL(), V9ON = !V11ON && TAGL.includes('Upside');
   const pill = (attr, on, l, x = '') => `<button class="pfc" ${attr} aria-pressed="${on}"${x}>${l}</button>`;
@@ -10288,20 +10309,22 @@ function playerView(w, me, season){
   // F139 (Serhat 19 Kas 14:04, chose F2 "What · Order · Our view"): three groups with a heading; chip rows one line each (phones scroll them
   // sideways); Sort and Rank by are one Order segment (League rank / My build / Adds); Our view folded unless a tag is chosen
   const ordK = pK === 'adds' ? 'adds' : pRank ? 'my' : 'lg', seg2 = (a, on, l, dis) => `<button ${a} aria-pressed="${on}"${dis ? ' disabled title="Free agents only"' : ''}>${l}</button>`;
-  const panel = !pFOpen ? '' : `<div class="pfp2 pf3"><div class="pfcol"><div class="pfg">What</div>
-      <div class="pchips pg-show pfrow">${pill('data-pall2', !pMine && !pFA && !fvOn, 'All')}${me ? pill('data-pm', pMine && !fvOn, 'Mine') : ''}${pill('data-pfa', pFA && !fvOn, 'Free agents')}${FAV ? pill('data-pfav', fvOn, 'Favorites') : ''}</div>
-      <div class="pchips pg-per pfrow">${PERS.map(([k, l, sh]) => pill(`data-pper="${k}"`, pPer === k, esc(k === 'season' ? l : sh === 'Yest.' ? 'Yesterday' : sh))).join('')}</div>
+  // F149 (Serhat 19 Kas 17:24, design D1): one line per setting with a dropdown — Players, Stats (past and projected; Per game | Total beside it),
+  // Rank by (League rank / My build / Adds); the punt row only with My build; Our view folded
+  const opt = (v, l, on) => `<option value="${v}"${on ? ' selected' : ''}>${l}</option>`, shV = fvOn ? 'fav' : pMine ? 'mine' : pFA ? 'fa' : 'all';
+  const panel = !pFOpen ? '' : `<div class="pfp2 pf3 pf4"><div class="pfcol">
+      <label class="pfl4"><span>Players</span><select class="pfs4" data-pselshow aria-label="Players">${opt('all', 'All players', shV === 'all')}${me ? opt('mine', 'My players', shV === 'mine') : ''}${opt('fa', 'Free agents', shV === 'fa')}${FAV ? opt('fav', 'Favorites', shV === 'fav') : ''}</select></label>
+      <label class="pfl4"><span>Stats</span><select class="pfs4${pPer === 'pnext' || pPer === 'pros' ? ' pj' : ''}" data-pselper aria-label="Stats"><optgroup label="Played">${PERS.filter(x => !/^p(next|ros)$/.test(x[0])).map(([k, l]) => opt(k, l, pPer === k)).join('')}</optgroup>${PJON ? `<optgroup label="Projected">${PERS.filter(x => /^p(next|ros)$/.test(x[0])).map(([k, l]) => opt(k, l, pPer === k)).join('')}</optgroup>` : ''}</select></label>
       <div class="pfseg pg-num">${seg2('data-pavg="avg"', !pTot, 'Per game')}${seg2('data-pavg="tot"', pTot, 'Total')}</div>
-      </div><div class="pfcol"><div class="pfg">Order<em>only # and the order change</em></div>
-      <div class="pfseg pg-ord">${seg2('data-pord="lg"', ordK === 'lg', 'League rank')}${seg2('data-pord="my"', ordK === 'my', 'My build')}${seg2('data-pord="adds"', ordK === 'adds', 'Adds', !pFA)}</div>
-      ${ordK === 'my' ? `<div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div><div class="pfh">${BUILD.size ? 'Punting ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') + ' (weight 0)' : 'Tap the categories you punt'}</div>` : ''}</div>
+      <label class="pfl4"><span>Rank by</span><select class="pfs4" data-pselord aria-label="Rank by">${opt('lg', 'League rank', ordK === 'lg')}${opt('my', 'My build', ordK === 'my')}${pFA ? opt('adds', 'Adds (ESPN)', ordK === 'adds') : ''}</select></label>
+      ${ordK === 'my' ? `<div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div><div class="pfh">${BUILD.size ? 'Punting ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') + ' (weight 0) · only # and the order change' : 'Tap the categories you punt'}</div>` : ''}</div>
       ${grpTags ? `<details class="pfov"${pTags.size || pOV ? ' open' : ''}><summary class="pfg">Our view<em>${pTags.size ? pTags.size + ' chosen' : 'Experimental'}</em></summary>${grpTags}</details>` : ''}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
       <div class="pfz">${pFOpen ? '' : achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
-    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
+    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}${pPer === 'pnext' || pPer === 'pros' ? ' plpj' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
 function injList(keep = () => true){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
@@ -10766,7 +10789,8 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1; pTot = false; st.set('ptot', '0'); pRank = false; st.set('prank', '');   // F66: Clear all / Reset
     st.set('pper', 'season'); st.set('ptd', '0'); st.set('pmine', '0'); st.set('pfa', '0'); st.set('ptags', ''); paint(); });
   document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
-  document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pFav = false; st.set('pfav', '0'); pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
+  document.querySelectorAll('[data-pselord]').forEach(x => x.onchange = () => { const k = x.value; pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paint(); });   // F149
+  document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pFav = x.value === 'fav'; st.set('pfav', pFav ? '1' : '0'); pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pper]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = b.dataset.pper; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pfa]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = false; st.set('pfav', '0'); pFA = true; pMine = false; st.set('pfa', pFA ? '1' : '0'); st.set('pmine', pMine ? '1' : '0'); paint(); });
   { const q = $('#out .pf2 .pq') || $('.plc .pq'), card = $('.plt');
