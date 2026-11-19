@@ -6590,6 +6590,8 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
 #schs .schfh span{font:800 11px Inter,sans-serif;letter-spacing:.06em;color:var(--ink)} #schs .schfh em{font-style:normal;text-align:right} #schs .schfh em.pj{color:#7c5ce6}
 #schs .schf .schv{flex:0 0 52px;text-align:right;font:600 13px Oswald,sans-serif;color:var(--ink)} #schs .schf .schv.pj{color:#7c5ce6} #schs .schf .schv.tot{flex-basis:58px;font-weight:700;font-size:14.5px}
 #schs .schf{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 58px;gap:4px} #schs .schf .schv{flex:none}
+/* F143 (Serhat 19 Kas 14:34): Schedule on a computer — the row under the mouse is highlighted (team name and its weeks) */
+@media (hover:hover){ .scht tbody tr:hover th,.scht tbody tr:hover td{box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink)} .scht tbody tr:hover th b{color:var(--acc)} .scht tbody tr:hover td{filter:brightness(.96)} }
 </style>
 </head>
 <body>
@@ -6760,6 +6762,9 @@ const HELP = {
 };
 
 let heatOn = st.get('heat') !== '0';
+// F144 (Serhat 19 Kas 14:35): the same shading in my roster (Team › Roster rows) — League Stats' cut-offs (|z| ≥ .5 / 1 / 1.5 / 2)
+const HEATS = z => { if (z == null || isNaN(z)) return ''; const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;
+  return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
 function openSettings(){
   const dark = document.documentElement.dataset.theme === 'dark';
   $('#help').innerHTML = `<h3>Settings</h3>
@@ -9329,7 +9334,10 @@ function teamPage(team, inline){
     return vs + sc + (g.state === 'pre' && !g.detail ? '' : ' · ' + (g.state === 'in' && !oo ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final'))); };   // a future game without a time: just the opponent
   const tOut = s => TDD === TD0 && ((D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O');   // out tonight: faint like no game
   const VALS = n => tpStat === 'avg' ? avg(n) : tVals(n);
-  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
+  // F144: z of each figure — Season avg: the player's season z (pool); a day: that game's line against the per-game spread
+  const NBp = (((D.norms || {})[LP.week] || {}).season || {}).pg, lzOf = (l, c) => { if (!NBp || !NBp[c] || !l) return null; const v = c === 'fg' ? (+l.fgm || 0) - NBp.lg.fg * (+l.fga || 0) : c === 'ft' ? (+l.ftm || 0) - NBp.lg.ft * (+l.fta || 0) : c === 'tov' ? -(+l.tov || 0) : (+l[c] || 0); return (v - NBp[c][0]) / (NBp[c][1] || 1); };
+  const ZS = n => !heatOn ? [] : tpStat === 'avg' ? D.cats.map(c => ((PR[n] || {}).z || {})[c.key]) : (l => D.cats.map(c => l ? lzOf(l, c.key) : null))(tLine(n));
+  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${(z => VALS(s.player).map((v, i) => `<span${z[i] != null ? ` style="${HEATS(z[i])}"` : ''}>${v}</span>`).join(''))(ZS(s.player))}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   // K259 (S92): a finished day he did not play although his team did → "OUT · did not play (illness)" on that day, the tag says OUT;
   // other days (Season, today): ESPN's tag, with "missed Mon" while his team's last game is one he missed
   const tMiss = s => TDY && TDD < TD0 && !s.gone && s.pos !== 'NX' && !tLine(s.player) && tGame(s) && tGame(s).state === 'post' && ((D.glog || {})[s.player] || []).length;
@@ -9355,7 +9363,9 @@ function teamPage(team, inline){
     const st10 = t => (lw && roster(lw, t).filter(x => x.starter && x.player && x.pos !== 'IL').map(x => x.player)) || [];
     const PJP = (D.proj || {}).players || {}, SPR = {}; playerPool(LASTP(), true).forEach(r => SPR[r.name] = r.t);
     const getS = n => { const t = SPR[n]; return t && t.gp ? Object.fromEntries(K0.map(k => [k, (t[k] || 0) / t.gp])) : null; };
-    const getP = k => n => { const x = PJP[n], pg = x && (k === 'ros' ? x.ros && x.ros.pg : x[k] && x[k].pg); return pg ? Object.fromEntries(K0.map(c => [c, pg[c] || 0])) : null; };
+    const getP = k => n => { const x = PJP[n], pg0 = x && (k === 'ros' ? x.ros && x.ros.pg : x[k] && x[k].pg); if (!pg0) return null; const rp = (x.ros && x.ros.pg) || {}, pg = {...pg0};
+      if (pg.fga == null) { pg.fga = rp.fga || 0; pg.fgm = (pg.fg != null ? pg.fg : rp.fg || 0) * pg.fga; } if (pg.fta == null) { pg.fta = rp.fta || 0; pg.ftm = (pg.ft != null ? pg.ft : rp.ft || 0) * pg.fta; }   // the week's pg carries FG% / FT%, not attempts: ROS volume
+      return Object.fromEntries(K0.map(c => [c, pg[c] || 0])); };
     const sum = (L, g) => { const z = Object.fromEntries(K0.map(k => [k, 0])); let n = 0; L.forEach(p => { const v = g(p); if (!v) return; n++; K0.forEach(k => z[k] += v[k]); }); return n ? z : null; };
     const val = (z, c) => c === 'fg' ? (z.fga ? z.fgm / z.fga : 0) : c === 'ft' ? (z.fta ? z.ftm / z.fta : 0) : c === 'tov' ? -z.tov : z[c];
     const disp = (z, c) => c === 'fg' ? pc(z.fgm, z.fga) : c === 'ft' ? pc(z.ftm, z.fta) : f(z[c === 'tov' ? 'tov' : c]);

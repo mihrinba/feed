@@ -93,6 +93,8 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F144 | P3 | **Colors in League Stats açıkken kadromda da renk** (Serhat 19 Kas 14:35). | Yapıldı (19 Kas): Roster satırları Season avg ve gün görünümünde boyanıyor. S220. | — | main |
+| F143 | P3 | **Schedule: PC'de üzerine gelinen takım satırı vurgulansın** (Serhat 19 Kas 14:34). | Yapıldı (19 Kas): hover'da satır çerçevesi + takım adı. S219. | — | main |
 | F142 | P2 | **Schedule penceresi: free agent'larda Season ve o haftanın projeksiyonu, haftanın toplamına göre sıra** (Serhat 19 Kas 14:33: "sadece ROS gösteriyoruz"). | Yapıldı (19 Kas): Season · W/g · W total sütunları; sıra zaten haftanın toplam projeksiyonuydu, artık yazıyor. S218. | — | main |
 | F140 | P2 | **NBA › Schedule: sütuna göre sıralama** (Serhat 19 Kas 14:31: takım adı A–Z ya da playoff 1. haftası). | Yapıldı (19 Kas): Team başlığı A–Z, her hafta başlığı o haftaya göre. S217. | — | main |
 | K445 | P3 | **PC, oyuncu kartı: Averages'ın üstünde boş bir çizgi** (Serhat 19 Kas 13:57). Sağ sütunun en üstünde, başlık bandının hemen altında, Averages başlığından ~20 px yukarıda tek bir ayraç çizgisi var; altında bir bölüm yok. Büyük olasılıkla telefon düzeninden kalan bölüm ayracı (orada üst kutular Averages'ın üstünde). Kaldırılacak. | Yapıldı (19 Kas): geniş kartta ilk başlığın üst çizgisi kaldırıldı. S215. | — | main |
