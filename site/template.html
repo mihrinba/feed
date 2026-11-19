@@ -6598,6 +6598,7 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
 .scht td.pk{box-shadow:inset 1px 0 0 #6b4fd8,inset -1px 0 0 #6b4fd8}
 .scht th.schT .schsum{margin-left:5px;background:#6b4fd8;color:#fff;border-radius:999px;padding:0 6px;font:800 11px/17px Inter,sans-serif;font-style:normal;display:inline-block;min-width:12px;text-align:center}
 .scht thead th[data-schwk]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tptc3.tpx{cursor:pointer} .tptc3 .tpsv{font-style:normal;color:#7c5ce6;margin-left:6px;font-size:11px}
 </style>
 </head>
 <body>
@@ -9229,6 +9230,7 @@ function uwPaint(){ const el = $('#uw'); if (!el) return; const me = sel.value, 
   const b = el.querySelector('.tnb'); if (b) b.scrollTop = y; }
 function uwPills(){ const n = uwCount(sel.value); document.querySelectorAll('[data-uw] b').forEach(b => { b.textContent = n; b.hidden = !n; }); }
 const UWBTN = c => `<button class="uwbtn ${c || ''}" data-uw aria-pressed="${!!($('#uw') && $('#uw').classList.contains('on'))}"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 4c2-2 3-2 5 0s3 2 5 0 3-2 4 0M1 9c2-2 3-2 5 0s3 2 5 0 3-2 4 0"/></svg>Underwater<b${uwCount(sel.value) ? '' : ' hidden'}>${uwCount(sel.value)}</b></button>`;
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tpsum]'); if (t) { tpSumOpen = !tpSumOpen; if (typeof tpRe === 'function') tpRe(); } }, true);
 document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('[data-uwc]'); if (c) uwClose();
   const b = e.target.closest && e.target.closest('[data-uw]'); if (!b) return; e.stopPropagation(); e.preventDefault(); const el = $('#uw'); if (el && el.classList.contains('on')) { uwClose(); return; }
   if (tab !== 'team') { const t = document.querySelector('#rail .rti[data-tab="team"], .ntabs [data-tab="team"]'); if (t) t.click(); }
@@ -9396,7 +9398,8 @@ function teamPage(team, inline){
       return `<div class="tptr"><em>${lab}</em><div class="tptg">${D.cats.map(c => { const v = val(me_[1], c.key), r = 1 + all.filter(x => val(x[1], c.key) > v + 1e-9).length, cl = r <= k3 ? 'g' : r > N2 - k3 ? 'r' : '';
         return `<span class="${cl}" title="${ord(r)} of ${N2} teams"><i>${c.short}</i><b>${disp(me_[1], c.key)}</b><small>${ord(r)}</small></span>`; }).join('')}</div></div>`; };
     const pjx = XP() && Object.keys(PJP).length;
-    return `<div class="tptc tptc3"><div class="tptl"><b>Starting 10 · per game</b><small>${info} · rank among ${TM.length} teams</small></div>${line('Season', getS)}${pjx ? line('Next wk', getP('next')) + line('ROS', getP('ros')) : ''}</div>`; })();
+    // Serhat 19 Kas 14:43: Season only; with projections on, a tap on the card opens Next wk and ROS (and closes them); without projections a tap does nothing
+    return `<div class="tptc tptc3${pjx ? ' tpx' : ''}${pjx && tpSumOpen ? ' open' : ''}"${pjx ? ' data-tpsum role="button" aria-expanded="' + tpSumOpen + '"' : ''}><div class="tptl"><b>Starting 10 · per game${pjx ? `<i class="tpsv">${tpSumOpen ? '▴' : '▾'}</i>` : ''}</b><small>${info} · rank among ${TM.length} teams</small></div>${line('Season', getS)}${pjx && tpSumOpen ? line('Next wk', getP('next')) + line('ROS', getP('ros')) : ''}</div>`; })();
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
   // category rank as bars: taller = better (1 = full), green top 3, red bottom 3
@@ -9479,7 +9482,7 @@ function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySe
   g.classList.toggle('tpmon', !WIDE.matches && matchMedia('(max-width:699px)').matches && tp.scrollTop > h.offsetTop + Math.min(h.offsetHeight - 40, 56)); }   // K327 (Serhat 15 Kas): the strip comes once the name has scrolled off, not the whole header
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
-let stInf = false;   // K362: the standings' (i) legend, open / closed
+let stInf = false, tpSumOpen = false;   // F138: Starting 10 summary — Next wk / ROS shown   // K362: the standings' (i) legend, open / closed
 let tpScope = 'day', tpDay = null, tpStat = (() => { try { return st.get('tpst') === 'avg' ? 'avg' : 'day'; } catch (e) { return 'day'; } })();   // F92 (Serhat 10 Kas): the roster opens on Today (Season is one tap away)
 // F26: who was on a fantasy team on a day: today's roster with later moves undone (pick-ups after the day removed, drops after the day put back; a 09:00 waiver counts that day)
 function rosterOn(team, d){ const R = new Set((D.rosters[team] || []).map(p => p.name));
