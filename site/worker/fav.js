@@ -11,7 +11,7 @@ const who = req => {
 // F79 (Serhat 15 Kas: "bunu yap, hazırla"): the person behind the login — their own fantasy team and their settings, the same on every device.
 //   GET → {email, team, prefs}     PUT {team: "Underwood"} | {prefs: {theme: "dark", ...}} → {email, team, prefs}
 // KV key "me:<e-posta>" (same store as favourites). Only known setting keys and short string values are kept.
-const PREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon'];
+const PREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon', 'build', 'prank'];   // build (F136): punted categories, e.g. "ast,tov"
 async function me(req, env, u) {
   const email = who(req);
   if (!email || !env.FAV) return J({ error: 'no login' }, 401);
@@ -24,7 +24,7 @@ async function me(req, env, u) {
   let b = {}; try { b = await req.json(); } catch (x) {}
   if (typeof b.team === 'string' && b.team.length <= 60) m.team = b.team || null;
   if (b.prefs && typeof b.prefs === 'object') { m.prefs = m.prefs || {};
-    for (const [k, v] of Object.entries(b.prefs)) if (PREFS.includes(k) && typeof v === 'string' && v.length <= 12) m.prefs[k] = v; }
+    for (const [k, v] of Object.entries(b.prefs)) if (PREFS.includes(k) && typeof v === 'string' && v.length <= 40) m.prefs[k] = v; }
   await env.FAV.put(key, JSON.stringify(m));
   return out();
 }

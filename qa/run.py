@@ -24,9 +24,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "tabL": (1024, 768, False),   # K398 (Serhat 17 Kas 19:48): a landscape tablet without the side menu (#out zoomed 1.14) — the Players head sat on row 2 here
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "uw", "uw_o", "pl_build"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "uw": "team", "uw_o": "team", "pl_build": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -593,8 +593,21 @@ PROBE = r"""
       const vs = fs.map(f => { const z = (f.querySelector('.pjz') || {}).textContent || ''; return (z.startsWith('−') ? -1 : 1) * parseFloat(z.replace(/[^0-9.]/g, '')); });
       if (vs.some((v, i) => i && v > vs[i - 1] + 1e-9)) add('R174', 'Schedule: free agent\'lar değere göre sıralı değil'); } }
   // R175 (K438, Serhat 18 Kas 23:07): phones — every window starts 16 px under the top, whatever opened it (player card, team window, News, Schedule)
-  if (innerWidth < 700) ['#sheet.on.pcs .box', '#mus .box', '#tnews.on .tnp', '#schs.on .tnp'].forEach(q => { const e = document.querySelector(q); if (!e || !vis(e)) return;
+  if (innerWidth < 700) ['#sheet.on.pcs .box', '#mus .box', '#tnews.on .tnp', '#schs.on .tnp', '#uw.on .tnp'].forEach(q => { const e = document.querySelector(q); if (!e || !vis(e)) return;
     const t = e.getBoundingClientRect().top; if (t > 28) add('R175', `${q.split(' ')[0]} penceresi ${Math.round(t)} px'den başlıyor (16 px olmalı)`); });
+  // R176 (F135, Serhat 19 Kas): Underwater açılır; her oyuncu satırının çubukları kendi alanında (çizginin 22 px altı / üstü); seri sayısı = sağdaki koyu çubuklar;
+  // ≥ 1080 yan panel kadroyu örtmez (kadronun sağ kenarı panelin solunda); "Underwater n" düğmesindeki n = 3+ maçtır çizginin altındaki oyuncu sayısı
+  if (view === 'uw' || view === 'uw_o') { const u = document.querySelector('#uw.on .tnp');
+    if (!u || !vis(u)) add('R176', 'Underwater açılmadı'); else {
+      u.querySelectorAll('.uwr').forEach(r => { const b = r.querySelector('.uwb'), br = b.getBoundingClientRect(); r.querySelectorAll('.uwg i').forEach(i => { const q = i.getBoundingClientRect(); if (q.height && (q.top < br.top - .5 || q.bottom > br.bottom + .5 || q.right > br.right + .5)) add('R176', `${r.querySelector('.uwn b').textContent}: çubuk alanın dışında`); });
+        const k = r.querySelector('.uwk'), sk = r.querySelectorAll('.uwg i.sk').length; if (k && +k.textContent.match(/\d+/)[0] !== sk) add('R176', `${r.querySelector('.uwn b').textContent}: "${k.textContent}" ama ${sk} koyu çubuk`); });
+      const n = u.querySelectorAll('.uwk').length, pb = [...document.querySelectorAll('.tpkh [data-uw] b')].find(vis); if ((pb ? +pb.textContent : 0) !== n) add('R176', `düğmede ${pb ? pb.textContent : 0}, panelde ${n} seri`);
+      if (innerWidth >= 1080) { const ro = document.querySelector('#out .tprs'); if (ro && vis(ro) && ro.getBoundingClientRect().right > u.getBoundingClientRect().left + 1) add('R176', 'yan panel kadroyu örtüyor'); }
+      if (view === 'uw_o' && u.querySelectorAll('.uwfa').length !== 5) add('R176', `On waiver now: ${u.querySelectorAll('.uwfa').length} free agent (5 olmalı)`); } }
+  // R177 (F136 / KR-38): Players › Rank by › My build — # sırası build değerine göre 1, 2, 3…; League 9-cat seçiliyken ▲/▼ yok
+  if (view === 'pl_build' || view === 'pl') { const rk = [...document.querySelectorAll('#out .lgt tbody tr[data-pc] td.rk')].filter(vis).slice(0, 30), mv = rk.filter(t => t.querySelector('.bkd')).length;
+    if (view === 'pl' && mv) add('R177', 'League 9-cat seçiliyken # yanında ▲/▼ var');
+    if (view === 'pl_build') { if (!mv) add('R177', 'My build: # yanında hiç ▲/▼ yok'); const ns = rk.map(t => parseInt(t.textContent)); if (ns.some((x, i) => i && x !== ns[i - 1] + 1)) add('R177', `My build: # sırası bozuk (${ns.slice(0, 8).join(',')})`); } }
   // R171 (K426, Serhat 18 Kas): News kartı başlığında durum rozeti (O / D / Q) kesilmez: rozet başlık satırının içinde tam görünür
   document.querySelectorAll('#tnews .tnch b .itag').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), b = e.closest('b').getBoundingClientRect();
     if (r.right > b.right + .5 || r.width < 6) add('R171', `News: ${e.closest('b').firstChild.textContent.trim().slice(0, 20)} durum rozeti kesik`); });
@@ -808,6 +821,8 @@ def open_view(p, url, view, phone):
     if view in ("pl_ol", "pl_ols"): p.evaluate("v => localStorage.setItem('olmock', v === 'pl_ols' ? 's' : '1')", view)   # F100: a sample outlook / the same one with a broken fact
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")
     if view in ("nba_sch", "nba_sch_cell"): p.evaluate("() => localStorage.setItem('nbv', 'w')")   # F134: NBA › Schedule   # K257: NBA › Standings (it failed to draw and no screen opened it)
+    if view == "uw_o": p.evaluate("() => { localStorage.setItem('uwo', '1'); localStorage.setItem('uwb', '1'); localStorage.setItem('build', 'ast'); }")   # F135: On waiver now + My build (AST punt)
+    if view == "pl_build": p.evaluate("() => { localStorage.setItem('prank', 'my'); localStorage.setItem('build', 'ast,tov'); }")   # F136: Players ranked by my build
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
     if view == "lg_stats": p.evaluate("() => localStorage.setItem('lgs', 'pts')")   # last time Points was open: Team stats must still open (R21)
     p.reload(); p.add_style_tag(content='*,*::before,*::after{transition:none !important;animation:none !important}'); p.wait_for_timeout(700)   # stable screenshots (R0)
@@ -866,6 +881,8 @@ def open_view(p, url, view, phone):
         p.evaluate("() => { const b = document.querySelector('#sheet [data-nxw]'); if (b) b.click(); }"); p.wait_for_timeout(200)
     if view == "nba_sch_cell": p.evaluate("() => { const c = document.querySelector('.scht td.on'); if (c) c.click(); }"); p.wait_for_timeout(500)   # F134: the sorted week's top team: games + best free agents
     if view == "tnews_inj": p.evaluate("() => { const b = [...document.querySelectorAll('[data-tnews]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#tnews [data-tnt=inj]'); if (b) b.click(); }"); p.wait_for_timeout(400)   # K426: the team's News, Injuries (long position · team · owner lines + status badges)
+    if view in ("uw", "uw_o"): p.evaluate("() => { const b = [...document.querySelectorAll('.tpkh [data-uw]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500)   # F135: Underwater from the Roster header
+    if view == "pl_build": pfb(); p.wait_for_timeout(300)   # F136: the Filters panel open (Rank by, the punt chips)
     if view == "tcmp_pj": p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "pl_card_pj": p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => ((D.proj.players || {})[x] || {}).next && D.proj.players[x].next.g_sched > D.proj.players[x].next.g + .05 && D.proj.players[x].next.g > 0); window.__card(n || D.rosters.Underwood[0].name); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#help [data-pcp=\"next\"], #help [data-pcp=\"ros\"]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F107: the projection is a tab of Averages
     if view == "tcmp":   # F99 Compare teams: the Category rank card's button (me vs this week's opponent)
