@@ -7909,7 +7909,7 @@ const SCHW = () => { const last = Object.keys(D.nsched || {}).sort().pop() || ''
   return ws.filter(w => w.start <= last).map(w => ({...w, po: P.has(w.week)})); };
 const schGames = (t, w) => Object.entries(D.nsched || {}).filter(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g[0] === t || g[1] === t)).sort((a, b) => a[0] < b[0] ? -1 : 1)
   .map(([d, gs]) => { const g = gs.find(g => g[0] === t || g[1] === t); return {d, home: g[0] === t, opp: g[0] === t ? g[1] : g[0]}; });
-let schSort = null;
+let schSort = null, schAZ = false;   // F140: Team header → A–Z
 const schMd = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
 function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : nbaDay();
   if (!W.length) return nbSw() + '<div class="card empty">No schedule yet.</div>';
@@ -7917,12 +7917,12 @@ function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : 
   const k = schSort != null && schSort < W.length ? schSort : Math.max(0, W.findIndex(w => w.start > today));
   const mine = {}; ((D.rosters || {})[me] || []).forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) mine[t] = (mine[t] || 0) + 1; });
   const nx = t => (C[t][k + 1] || 0) + (C[t][k + 2] || 0);
-  const rows = T.slice().sort((a, b) => C[b][k] - C[a][k] || nx(b) - nx(a) || a.localeCompare(b));
+  const rows = T.slice().sort((a, b) => schAZ ? a.localeCompare(b) : C[b][k] - C[a][k] || nx(b) - nx(a) || a.localeCompare(b));   // F140 (Serhat 19 Kas): Team → A–Z; any week (the playoff weeks too) → most games
   const lv = n => n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'g3' : n === 2 ? 'g2' : 'g1', isCur = w => w.start <= today && w.end >= today;
-  const th = W.map((w, i) => `<th data-schs="${i}" class="${i === k ? 'on' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${i === k ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
-  const tr = rows.map(t => `<tr><th class="schT" data-scht="${t}" data-schw="${W[k].week}">${tdot(t)}<b>${t}</b>${mine[t] ? `<i class="schy" title="${mine[t]} of your players">${mine[t]}</i>` : ''}</th>${C[t].map((n, i) => `<td class="${lv(n)}${i === k ? ' on' : ''}${W[i].po ? ' po' : ''}" data-scht="${t}" data-schw="${W[i].week}">${n}</td>`).join('')}</tr>`).join('');
-  return nbSw() + `<div class="card schc"><div class="nbh">Games per fantasy week</div><div class="schsc"><table class="scht"><thead><tr><th class="schT">Team</th>${th}</tr></thead><tbody>${tr}</tbody></table></div><div class="nbnote">Tap a week to sort · tap a number for the games and the best free agents${tbd ? ' · NBA Cup weeks (early Dec) are not final until the NBA sets the games' : ''}</div></div>`; }
-document.addEventListener('click', e => { if (!e.target.closest) return; const h = e.target.closest('[data-schs]'); if (h) { schSort = +h.dataset.schs; paint(); return; }
+  const th = W.map((w, i) => `<th data-schs="${i}" class="${i === k && !schAZ ? 'on' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${i === k && !schAZ ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
+  const tr = rows.map(t => `<tr><th class="schT" data-scht="${t}" data-schw="${W[k].week}">${tdot(t)}<b>${t}</b>${mine[t] ? `<i class="schy" title="${mine[t]} of your players">${mine[t]}</i>` : ''}</th>${C[t].map((n, i) => `<td class="${lv(n)}${i === k && !schAZ ? ' on' : ''}${W[i].po ? ' po' : ''}" data-scht="${t}" data-schw="${W[i].week}">${n}</td>`).join('')}</tr>`).join('');
+  return nbSw() + `<div class="card schc"><div class="nbh">Games per fantasy week</div><div class="schsc"><table class="scht"><thead><tr><th class="schT${schAZ ? ' on' : ''}" data-schs="t" aria-sort="${schAZ ? 'ascending' : 'none'}">Team${schAZ ? ' ▴' : ''}</th>${th}</tr></thead><tbody>${tr}</tbody></table></div><div class="nbnote">Tap a week to sort · tap a number for the games and the best free agents${tbd ? ' · NBA Cup weeks (early Dec) are not final until the NBA sets the games' : ''}</div></div>`; }
+document.addEventListener('click', e => { if (!e.target.closest) return; const h = e.target.closest('[data-schs]'); if (h) { if (h.dataset.schs === 't') schAZ = true; else { schAZ = false; schSort = +h.dataset.schs; } paint(); return; }
   const c = e.target.closest('[data-scht]'); if (c && c.closest('.scht')) schOpen(c.dataset.scht, c.dataset.schw); });
 // the best free agents on team t for week w: { n, g (expected games), v (projected value of the week, as the Matchups rows), rk (ROS rank) }
 function schFA(t, w){ const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), P = (D.proj || {}).players || {}, PW = (D.proj || {}).weeks || {};

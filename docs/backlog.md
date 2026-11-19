@@ -73,6 +73,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
+| F141 | P2 | **Schedule: seçili haftaların toplam maçı** (Serhat 19 Kas 14:31: "seçili üç haftada kimin en çok maçı var, toplamı da göreyim, ekran kalabalık olmasın"). Tasarım: canvas "Roster form — ideas" › T1 Sum çipleri + Σ sütunu (Off / Next 3 / Playoffs / Pick…), T2 hafta başlığına uzun basıp seçme + takım hücresinde toplam, T3 masaüstü. Serhat seçecek. | açık | F140 | main |
 
 ## 3. Hatırlatmalar
 
@@ -92,6 +93,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F140 | P2 | **NBA › Schedule: sütuna göre sıralama** (Serhat 19 Kas 14:31: takım adı A–Z ya da playoff 1. haftası). | Yapıldı (19 Kas): Team başlığı A–Z, her hafta başlığı o haftaya göre. S217. | — | main |
 | K445 | P3 | **PC, oyuncu kartı: Averages'ın üstünde boş bir çizgi** (Serhat 19 Kas 13:57). Sağ sütunun en üstünde, başlık bandının hemen altında, Averages başlığından ~20 px yukarıda tek bir ayraç çizgisi var; altında bir bölüm yok. Büyük olasılıkla telefon düzeninden kalan bölüm ayracı (orada üst kutular Averages'ın üstünde). Kaldırılacak. | Yapıldı (19 Kas): geniş kartta ilk başlığın üst çizgisi kaldırıldı. S215. | — | main |
 | K446 | P2 | **Karanlık tema, oyuncu kartı › Games: Upcoming maç kutularının çerçevesi görünmüyor; game log'da DNP satırı arka planla karışıyor** (Serhat 19 Kas 13:57). Kenar / zemin rengi karanlıkta kartla aynı tonda kalıyor. Karanlıkta kenar ve DNP zemini ayrışacak (iki tema da ekran testinde). | Yapıldı (19 Kas): karanlıkta Upcoming çerçevesi ve DNP satırı ayrışıyor. S215. | — | main |
 | F137 | P2 | **Turuncunun anlamı tek olsun (oyuncu kartı ve tüm uygulama)** (Serhat 19 Kas 13:57: kartta 3–5 şey turuncu, anlamı belli değil: yarınki maçın "Tomorrow"u, Next week, injury, More seasons, Compare). Öneri hazırlanacak: turuncu = yalnız "dikkat / senin için yeni" (yeni haber, sakatlık durumu), bağlantı ve açılır menüler nötr (mürekkep rengi + ok), seçili sekme mürekkep, projeksiyon mor (zaten), olumlu / olumsuz yeşil / kırmızı. Önce renk envanteri (hangi öğe hangi renkte, neden), sonra tasarım G kuralı + ekran testi kuralı. Serhat seçecek. | Yapıldı (19 Kas, ilk adım: oyuncu kartı): G1 güncellendi — turuncu = seçili sekme + dikkat / yeni; sıradaki maç, More seasons, Compare, Next week mürekkep. S215. | — | main |
