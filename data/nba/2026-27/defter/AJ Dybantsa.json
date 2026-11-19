@@ -1,0 +1,158 @@
+{
+ "player": "AJ Dybantsa",
+ "team": "WAS",
+ "sections": {
+  "who": {
+   "text": "A 19-year-old rookie forward who scores, rebounds and gets to the line, with a steal a game. The cost is efficiency: a low field-goal percentage, a weak free-throw mark, few threes or blocks and about two turnovers. Fits points and rebounds builds; hurts FG%, FT% and turnovers until his shooting improves.",
+   "at": "2026-11-19T07:05:00Z"
+  },
+  "role": {
+   "text": "Washington's starting forward since his debut on Oct 28, fourth in usage behind Anthony Davis, Trae Young and Kyshawn George. The minutes restriction ended Nov 4 and he has played 30 to 44 since. Justin Champagnie and Jamir Watkins are out for months, so no one pushes him for minutes. Best guess: 34 minutes for the rest of the season.",
+   "at": "2026-11-19T07:05:00Z"
+  },
+  "categories": {
+   "text": "Points, rebounds and free-throw volume come from the role and should hold. The shooting is the question: 42% from the field, 21% from three and 72% at the line this season. Normal rookie gains lift each of these a little over the season; the line assumes part of that, not all of it.",
+   "at": "2026-11-19T07:05:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 14.9,
+     "conf": "medium",
+     "basis": "14.4 per 30 in 12 games this season at 34 minutes; a little more as the shooting improves"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.0,
+     "conf": "high",
+     "basis": "6.0 per 30 this season"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.1,
+     "conf": "medium",
+     "basis": "2.0 per 30 this season"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.05,
+     "conf": "low",
+     "basis": "1.07 per 30 this season, 12 games"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.35,
+     "conf": "low",
+     "basis": "0.27 per 30 this season, 12 games"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.95,
+     "conf": "low",
+     "basis": "0.71 per 30 this season on 21% from three; 3.9 attempts a game, a better percentage expected"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.95,
+     "conf": "medium",
+     "basis": "1.96 per 30 this season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.44,
+     "conf": "low",
+     "basis": ".416 this season; a rookie's percentage usually rises a few points"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.74,
+     "conf": "low",
+     "basis": ".719 this season on 4.8 attempts a game"
+    }
+   ]
+  },
+  "health": {
+   "text": "A left ankle sprain cost the first four games; he debuted Oct 28 on a minutes limit that ended Nov 4. Healthy and starting since.",
+   "at": "2026-11-19T07:05:00Z"
+  },
+  "schedule": {
+   "text": "No back-to-backs in the next two weeks. Washington is losing and has no forward depth, which protects his minutes; late in the season a rebuilding team gives its rookie more, not less.",
+   "at": "2026-11-19T07:05:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-27",
+   "title": "Rookie starter",
+   "from": "2026-10-28",
+   "to": null,
+   "closed": false,
+   "text": "Starter from his debut, 34 minutes since the limit ended; points and rebounds on poor shooting. Nov 18: 23 points and 12 rebounds on 9-of-17 in 38 minutes in a win over Toronto, his best shooting night in weeks.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Healthy rookie starter at about 34 minutes; the role is secure, the shooting decides his tier.",
+  "at": "2026-11-19T07:05:00Z",
+  "min": 34,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes per game",
+   "value": 34,
+   "conf": "high",
+   "basis": "33.7 this season, 35.6 over the last five; no forward depth behind him",
+   "test": "10-game average"
+  },
+  {
+   "id": "fg",
+   "what": "field-goal percentage from here",
+   "value": 0.44,
+   "conf": "low",
+   "basis": ".416 this season; rookies usually gain a few points",
+   "test": "FG over the next 15 games"
+  }
+ ],
+ "view": {
+  "ros": "Top 150",
+  "range": [
+   "Top 100",
+   "150+"
+  ],
+  "line": {
+   "min": 34,
+   "pts": 16.89,
+   "reb": 6.8,
+   "ast": 2.38,
+   "stl": 1.19,
+   "blk": 0.4,
+   "tpm": 1.08,
+   "tov": 2.21,
+   "fg": 0.44,
+   "ft": 0.74
+  },
+  "rank_est": 137
+ },
+ "scenarios": [
+  {
+   "id": "shooting",
+   "dir": "up",
+   "tier": "Top 60",
+   "if": "his shooting climbs toward 47%",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "a rookie's percentage rarely jumps that far in one season"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-19T07:05:00Z",
+   "what": "notebook set up at Top 150, range Top 100 to 150+",
+   "why": "34 secure minutes; the shooting improves only part of the way",
+   "event": "defter kurulumu"
+  }
+ ],
+ "rv": 13,
+ "at": "2026-11-19T06:58:37Z"
+}

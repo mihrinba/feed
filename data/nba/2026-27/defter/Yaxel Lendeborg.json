@@ -1,0 +1,184 @@
+{
+ "team": "GSW",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "Rookie forward, 24, who stepped straight into Golden State's starting five and a scorer's role. His value is points, rebounds, threes and free-throw volume; turnovers are the cost, and his free-throw percentage is only middling. A balanced scorer for a rookie; a punt-turnover build gets the most from him.",
+   "at": "2026-11-19T06:56:13Z"
+  },
+  "role": {
+   "text": "Started all 15 games at 31.5 minutes, 33.5 in close games and 29 in blowouts. With Stephen Curry out (oblique tear, about Dec 12) he is the first option; his minutes did not change without Curry (31.4 against 31.5), only his share of the shots. Best guess: 32 minutes for the rest of the season. Moses Moody's return (about December) adds a wing, and Jimmy Butler III's (January to February) is the first real threat to the minutes.",
+   "at": "2026-11-19T06:56:13Z"
+  },
+  "categories": {
+   "text": "Points and threes come from a large shot share that eases a little when Curry returns. Rebounds are steady. Turnovers have fallen from October to November and are the swing category; steals and blocks are average and too few games in to trust a change.",
+   "at": "2026-11-19T06:56:13Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 18.6,
+     "conf": "medium",
+     "basis": "19.3 per 30 in 472 minutes over 15 games (no earlier NBA seasons); about 20 per 30 while Curry is out and about 18 once he is back, weighted by the games left"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.8,
+     "conf": "high",
+     "basis": "6.9 per 30 this season; rebounds settle within a few games"
+    },
+    {
+     "cat": "ast",
+     "per30": 3.1,
+     "conf": "medium",
+     "basis": "3.3 per 30 this season; Green and Podziemski run the offense"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.0,
+     "conf": "low",
+     "basis": "1.0 per 30 in 15 games; steals need about 12 games to half-settle and there is no NBA history"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.7,
+     "conf": "low",
+     "basis": "0.7 per 30 in 15 games, 11 blocks in all"
+    },
+    {
+     "cat": "tpm",
+     "per30": 1.85,
+     "conf": "medium",
+     "basis": "2.0 per 30 on 5.2 attempts at 37.8%; attempts are his role, the percentage has no baseline, so slightly lower"
+    },
+    {
+     "cat": "tov",
+     "per30": 2.6,
+     "conf": "medium",
+     "basis": "2.9 per 30 for the season, falling from 3.8 a game in October to 2.6 in November at the same minutes"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.465,
+     "conf": "medium",
+     "basis": ".464 on 224 shots; 37% of them threes"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.76,
+     "conf": "medium",
+     "basis": ".756 on 86 attempts; no earlier NBA seasons to pull toward"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries in his first 15 games. He fouled out once (Oct 30, 24 minutes); fouls have not otherwise cut his minutes.",
+   "at": "2026-11-19T06:56:13Z"
+  },
+  "schedule": {
+   "text": "Golden State has six games in the next 14 days and no back-to-backs. Nearly half the team's games have been blowouts, which trims his minutes to about 29 on those nights. Curry is due back about Dec 12.",
+   "at": "2026-11-19T06:56:13Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-start",
+   "title": "Rookie starter next to Curry",
+   "from": "2026-10-21",
+   "to": "2026-11-11",
+   "closed": true,
+   "text": "Started all 12 games at about 32 minutes: 20 points, 7.6 rebounds, 2 threes a game, with 3.8 turnovers a game in October. In the two games Curry, Green and Podziemski all sat (Oct 24, Nov 1) he played 36 and 34 minutes and scored 26 and 37.",
+   "lesson": "A starter from day one; his minutes do not depend on who else plays, the turnovers do the damage."
+  },
+  {
+   "id": "2026-curry",
+   "title": "First option with Curry out",
+   "from": "2026-11-13",
+   "to": null,
+   "closed": false,
+   "text": "Nov 13: 24 minutes, 1 of 13 in a 38-point loss to San Antonio. Nov 16: 33 minutes, 28 points on 23 shots, 8 of 8 at the line. Nov 18: 30 minutes, 6 of 18 and no turnovers in a 22-point loss at Dallas.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Starting forward and first option while Curry is out: three games at 24, 33 and 30 minutes, all 20-point losses, with 18 or more shots in two of them. Minutes about 32 expected.",
+  "at": "2026-11-19T06:56:13Z",
+  "min": 32,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes across the rest of the season",
+   "value": 32,
+   "conf": "medium",
+   "basis": "31.5 in 15 starts, the same with or without Curry; 33.5 in close games",
+   "test": "10-game average; below 29 or above 34 moves the view"
+  },
+  {
+   "id": "tov",
+   "what": "turnovers per 30 minutes",
+   "value": 2.6,
+   "conf": "medium",
+   "basis": "3.8 a game in October, 2.6 in November at the same minutes",
+   "test": "next 10 games per 30 minutes; back above 3.2 costs about 15 places"
+  },
+  {
+   "id": "starter",
+   "what": "keeps the starting job when Curry and Butler return",
+   "value": "yes",
+   "conf": "high",
+   "basis": "started all 15 games; second in team usage even with Curry playing",
+   "test": "starts in Curry's first 5 games back"
+  }
+ ],
+ "view": {
+  "ros": "Top 100",
+  "range": [
+   "Top 60",
+   "Top 150"
+  ],
+  "line": {
+   "min": 32,
+   "pts": 19.84,
+   "reb": 7.25,
+   "ast": 3.31,
+   "stl": 1.07,
+   "blk": 0.75,
+   "tpm": 1.97,
+   "tov": 2.77,
+   "fg": 0.465,
+   "ft": 0.76
+  },
+  "rank_est": 71
+ },
+ "scenarios": [
+  {
+   "id": "min34",
+   "dir": "up",
+   "tier": "Top 60",
+   "if": "averages 34+ minutes over 5 games",
+   "p": "possible",
+   "status": "waiting",
+   "why": "the expected line ranks about 48th at 34 minutes; he plays 33.5 in close games"
+  },
+  {
+   "id": "min26",
+   "dir": "down",
+   "tier": "Top 150",
+   "if": "falls to about 26 minutes once Butler is back",
+   "p": "possible",
+   "status": "waiting",
+   "why": "the expected line ranks about 115th at 26 minutes"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-19T06:56:13Z",
+   "what": "notebook set up at Top 100",
+   "why": "the expected line at 32 minutes, this season's rates with turnovers at November's level and the shot share easing after Curry returns, ranks in the Top 100",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Yaxel Lendeborg",
+ "at": "2026-11-19T06:58:37Z"
+}
