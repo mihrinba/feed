@@ -198,3 +198,11 @@ def test_k427_one_note_per_run():
     L = [{"id": "game:W:2026-11-18", "kind": "game", "at": "2026-11-18T13:01:57Z"}, {"id": "news:W:mate:L", "kind": "news", "at": "2026-11-18T13:02:10Z"},
          {"id": "game:W:2026-11-20", "kind": "game", "at": "2026-11-20T07:00:00Z"}]
     assert len(CT.note_pairs_same_run(L)) == 1
+
+
+def test_k439_return_stale():
+    import check_takes as CT
+    PS = {"Austin Reaves": {"return": "2026-11-18"}, "Duncan Robinson": {"return": "2026-11-27"}}
+    inj = [{"name": "Austin Reaves", "status": "Out", "return": "2026-11-20"}, {"name": "Duncan Robinson", "status": "Out"}]
+    r = CT.return_stale(PS, inj, "2026-11-19")
+    assert [c for _, c, _ in r] == ["ps_return_stale"] and "Reaves" in r[0][2]

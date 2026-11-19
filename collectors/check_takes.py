@@ -188,7 +188,7 @@ def nums_in(obj):
 # Two axes (Serhat 3 Kas): how we said it (ifade / style) and whether what we said holds up (mantık / logic). Outcome accuracy is
 # the third measure, later, in take_eval.py. Every check code belongs to one axis; the dashboard and the lab gate count them apart.
 AXIS = {
-    "tf_mode": "logic", "tf_absence": "logic", "tf_absence_stale": "logic", "tf_return": "logic", "tf_short": "logic", "tf_role": "logic", "tf_mate_sure": "logic",
+    "tf_mode": "logic", "tf_absence": "logic", "tf_absence_stale": "logic", "ps_return_stale": "logic", "k440_future_at": "logic", "tf_return": "logic", "tf_short": "logic", "tf_role": "logic", "tf_mate_sure": "logic",
     "v9_tag": "logic", "v9_role": "logic", "v9_ros": "logic", "v9_now": "logic", "v9_borrowed_window": "logic", "v9_out_window": "logic",
     "v9_upside": "logic", "v9_upside_p": "logic", "v9_upside_low": "logic", "v9_tag_word": "style",
     "v10_now_why": "style", "v10_same_twice": "style", "v10_now_word": "style", "v10_now_why_len": "style", "v10_low_ceiling": "logic", "v10_suppress": "logic", "v10_returning_mate": "logic", "v10_split_no_date": "logic", "v10_late_trend": "logic", "v11_range": "logic", "v11_range_order": "logic", "v11_range_wide": "logic", "v11_ros_in_range": "logic", "v11_tier_in_range": "logic", "v11_window_date": "logic", "v11_window_short": "logic", "v11_scen_n": "style", "v11_scen": "logic", "v11_scen_side": "logic", "v11_scen_len": "style", "v11_scen_own_miss": "logic", "v11_label": "logic", "v11_old_field": "style", "v11_old_tier": "style", "v11_range_same": "logic", "v11_scen_mate": "logic", "v11_scen_unlikely": "logic", "v11_scen_small": "logic", "v11_why_mate": "logic", "q_last_reason": "logic",
@@ -1548,6 +1548,20 @@ def check_dossier(v, facts):
 MODES = ("contend", "playoff", "play-in", "tank", "reset")
 
 
+def return_stale(PS, inj, today=None):
+    """K439 (Serhat 19 Kas, Grimes / Reaves): a view's return date that has passed while ESPN still lists the player Out. The dated windows of
+    his teammates closed on the old date ("period ended") though he never came back — the view is rewritten with the new date or "no date"."""
+    today = today or dt.date.today().isoformat()
+    st = {i.get("name"): i for i in inj or [] if isinstance(i, dict)}
+    out = []
+    for p, v in (PS or {}).items():
+        r = (v.get("return") or "")[:10]
+        i = st.get(p) or {}
+        if r and r < today and i.get("status") == "Out":
+            out.append(("HATA", "ps_return_stale", f"{p}: görüşteki dönüş {r} geçti, ESPN hâlâ Out ({(i.get('return') or 'tarih yok')[:10]}); görüşü yeni tarihle yeniden yaz, takım arkadaşlarının tarihli penceresi de"))
+    return out
+
+
 def team_file_issues(teams, PS, today=None):
     """F129 / K396 (17 Kas, Murray / Porzingis / Nurkic): the team file's structured parts against the player views.
     absences [{p, reason, until, sure}]: a valid reason; a date not in the past; the player's own view agrees (return date; a trade /
@@ -1614,6 +1628,9 @@ def main():
                 continue
             n += 1
             res = check_take(player, x, E, T, out_names, view=PS.get(player))
+            # K440 (19 Kas: notes stamped 07:20 in a run committed at 07:02): a note's time is when it was written, never ahead of now
+            if (x.get("at") or "") > (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ"):
+                res = list(res) + [("HATA", "k440_future_at", f"saat {x.get('at')} ileride; `date -u` ile yazma anı")]
             per.append({"id": x.get("id"), "player": player, "rv": x.get("rv"), "at": x.get("at"),
                         "issues": [[lv, code, msg, AXIS.get(code, "style")] for lv, code, msg in res]})
             for lv, code, msg in res:
@@ -1646,6 +1663,8 @@ def main():
             (err if lv == "HATA" else warn).append(f"{pn} görüş: {msg}")
     for lv, code, msg in team_file_issues(load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}, PS):
         (err if lv == "HATA" else warn).append(f"takım dosyası: {msg}")
+    for lv, code, msg in return_stale(PS, load(os.path.join(RAW, "espn_injuries.json"), [])):
+        (err if lv == "HATA" else warn).append(f"görüş: {msg}")
     batch = [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in check_range_spread(seen)]   # OD23: toplu kontrol
     warn.extend(f"görüşler (toplu): {m}" for _, _, m, _ in batch)
     for x in err:

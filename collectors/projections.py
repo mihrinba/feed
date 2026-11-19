@@ -462,7 +462,10 @@ def project(today=None, version=None, asof=False):
         out_now = (INJ.get(n) or {}).get("status") == "Out"
         b = st.get("return") or ((INJ.get(n) or {}).get("return") if out_now else None)
         if b:
-            return dt.date.fromisoformat(b[:10])
+            b = dt.date.fromisoformat(b[:10])
+            # K439 (Serhat 19 Kas, Grimes / Reaves): a return date that has passed while ESPN still lists him Out is not a return —
+            # he stays out a little longer (2 days, looked at again every run), so his teammates' dated windows do not close on the old date
+            return max(b, today + dt.timedelta(days=2)) if out_now and b <= today else b
         return today + dt.timedelta(days=7) if out_now else None      # Out, dönüş tarihi yok: önümüzdeki 7 gün oynamaz sayılır (her çalışmada yeniden bakılır)
 
     out = {}

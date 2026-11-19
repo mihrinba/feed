@@ -90,3 +90,6 @@ Artifact slug LKaexsuHEtnWFJonkcBK43 (https://claude.ai/artifact/LKaexsuHEtnWFJo
 
 ## Sabit kurallar
 Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna ve workflow'lara dokunma; değişebilecek dosyalar: advice.json, player_state.json, player_notes.json, team_notes.json, take_runs.json, takes/, evals/, inputs/, notes/, take_summary.json, reports/lint.json, reports/yorum_karnesi.md, data/durum.json ve run_request.txt; force push yok.
+
+**Saat (K440, 19 Kas):** her notun `at`'ı yazıldığı an: `date -u +%Y-%m-%dT%H:%M:%SZ` ile al, tahmin etme; ileri saat `k440_future_at` HATA.
+**Geçmiş dönüş (K439, 19 Kas):** görüşteki dönüş tarihi geçmiş ve ESPN hâlâ Out ise (`ps_return_stale` HATA) görüş yeni tarihle (ya da "no date") yeniden yazılır; takım arkadaşlarının tarihli penceresi kapanmaz, yeni tarihe uzar.
