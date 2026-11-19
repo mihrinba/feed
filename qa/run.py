@@ -572,7 +572,8 @@ PROBE = r"""
   document.querySelectorAll('tr.tot.pjr, tr.tt.pjr').forEach(t => { if (!vis(t)) return; const tb = t.closest('table'); if (!tb) return;
     const m = (t.querySelector('small') || t).textContent.match(/\/(\d+) GP/); if (!m) return;
     let sum = 0, n = 0; const rs = tb.querySelectorAll('tr.pjr:not(.bn):not(.tot):not(.tt)'); rs.forEach(r => { const k = ((r.querySelector('.sgp, .pn small') || {}).textContent || '').match(/\/(\d+) (?:left|GP)/); if (k) { sum += +k[1]; n++; } });
-    if (n && n === rs.length && sum !== +m[1])   // Edit lineup rows show the swap instead of the count: checked only when every row has one add('R172', `Projected toplamı /${m[1]} GP, oyuncu satırları /${sum}`); });
+    // Edit lineup rows show the swap instead of the count: checked only when every row has one
+    if (n && n === rs.length && sum !== +m[1]) add('R172', `Projected toplamı /${m[1]} GP, oyuncu satırları /${sum}`); });
   // R173 (F134): NBA › Schedule — every number = that team's games in that fantasy week (D.nsched); 30 teams; rows sorted by the orange week (most games first)
   { const tb = document.querySelector('.scht'); if (tb && vis(tb)) { const D = JSON.parse(document.getElementById('data').textContent), NS = D.nsched || {};
       const ws = [...tb.querySelectorAll('thead th[data-schs]')], rs = [...tb.querySelectorAll('tbody tr')]; if (rs.length !== 30) add('R173', `Schedule: ${rs.length} takım (30 olmalı)`);
@@ -588,6 +589,9 @@ PROBE = r"""
       const fs = [...sh.querySelectorAll('.schf')]; fs.forEach(f => { if (own.has(f.dataset.pc)) add('R174', `Schedule: ${f.dataset.pc} bir kadroda, free agent değil`); });
       const vs = fs.map(f => { const z = (f.querySelector('.pjz') || {}).textContent || ''; return (z.startsWith('−') ? -1 : 1) * parseFloat(z.replace(/[^0-9.]/g, '')); });
       if (vs.some((v, i) => i && v > vs[i - 1] + 1e-9)) add('R174', 'Schedule: free agent\'lar değere göre sıralı değil'); } }
+  // R175 (K438, Serhat 18 Kas 23:07): phones — every window starts 16 px under the top, whatever opened it (player card, team window, News, Schedule)
+  if (innerWidth < 700) ['#sheet.on.pcs .box', '#mus .box', '#tnews.on .tnp', '#schs.on .tnp'].forEach(q => { const e = document.querySelector(q); if (!e || !vis(e)) return;
+    const t = e.getBoundingClientRect().top; if (t > 28) add('R175', `${q.split(' ')[0]} penceresi ${Math.round(t)} px'den başlıyor (16 px olmalı)`); });
   // R171 (K426, Serhat 18 Kas): News kartı başlığında durum rozeti (O / D / Q) kesilmez: rozet başlık satırının içinde tam görünür
   document.querySelectorAll('#tnews .tnch b .itag').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), b = e.closest('b').getBoundingClientRect();
     if (r.right > b.right + .5 || r.width < 6) add('R171', `News: ${e.closest('b').firstChild.textContent.trim().slice(0, 20)} durum rozeti kesik`); });
