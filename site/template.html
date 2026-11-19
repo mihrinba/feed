@@ -6630,6 +6630,16 @@ html:root[data-theme="dark"] body .tpkh .uwbtn{background:transparent;color:#a9c
 #uw .uwtop>div{display:grid;grid-template-columns:18px 1fr auto 50px;gap:6px;align-items:center;padding:4px 0;font:600 12.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
 #uw .uwtop i{font:800 10.5px Inter,sans-serif;font-style:normal;color:var(--muted)} #uw .uwtop em{font:500 11px Inter,sans-serif;font-style:normal;color:var(--muted)} #uw .uwtop span{text-align:right;font:600 13px Oswald,sans-serif;color:#2c548f}
 #uw .uwtop .uwtav{border-top:1px solid var(--line);margin-top:2px;grid-template-columns:1fr 50px} #uw .uwtop .uwtav b{font:800 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+/* Serhat 19 Kas 17:11–17:12: Underwater — On waiver now at the bottom (opens), a horizon dropdown, my projection bar; punt chips in one row */
+#uw .uwch .uwbd{flex:0 0 auto;padding:8px 16px}
+#uw .uwpt{flex-wrap:nowrap !important;gap:4px !important} #uw .uwpt button{flex:1 1 0;min-width:0;padding:5px 0 !important;font-size:11px !important;text-align:center} #uw .uwpt span{display:none}
+#uw .uwob{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 2px;border:1.5px solid #6b4fd8;background:color-mix(in srgb,#6b4fd8 7%,var(--card));color:#6b4fd8;border-radius:12px;padding:10px 12px;cursor:pointer}
+#uw .uwob b{font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase} #uw .uwob span{font:600 11.5px Inter,sans-serif}
+#uw .uwob[aria-expanded="true"]{background:#6b4fd8;color:#fff}
+#uw .uwhs{border:1.5px solid #6b4fd8;border-radius:999px;background:var(--card);color:#6b4fd8;font:700 12px Inter,sans-serif;padding:4px 10px}
+#uw .uwg i.gap{flex:0 0 6px;max-width:6px;background:none} #uw .uwv small.pjv2{color:#6b4fd8;font:700 11px Oswald,sans-serif}
+#uw .uwls .uwg i.pj{flex:1 1 0;max-width:12px;width:auto}
+#uw .uwlg i.pjd{border:2px dashed #6b4fd8;border-radius:2px;background:color-mix(in srgb,#6b4fd8 14%,transparent)}
 </style>
 </head>
 <body>
@@ -9193,7 +9203,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTeamNew
 // weight 0 (the top 5 is picked by that value). On waiver now: the 5 best free agents today by projected per-game v (Next week / 2 weeks /
 // 4 weeks: proj next / next2, 4 weeks adds ROS per game × expected games as Schedule does) and a hollow purple dot on my rows.
 let uwTop = false;   // Serhat 19 Kas 17:10: tap WAIVER +0.20 → the five players behind the line
-let uwWin = ['1w', '2w', '1m'].includes(st.get('uwwin')) ? st.get('uwwin') : '2w', uwB = st.get('uwb') === '1', uwO = st.get('uwo') === '1', uwH = ['1', '2', '4'].includes(st.get('uwh')) ? st.get('uwh') : '2';
+let uwWin = ['1w', '2w', '1m'].includes(st.get('uwwin')) ? st.get('uwwin') : '2w', uwB = st.get('uwb') === '1', uwO = st.get('uwo') === '1', uwH = ['1', '2', '4'].includes(st.get('uwh')) ? st.get('uwh') : '1';
 const UWC = {};
 function uwZ(l, b){ const N = ((D.norms || {})[LASTP().week] || {}).season, NB = N && N.pg; if (!NB || !NB.lg || !l) return null;
   const K = D.cats.map(c => c.key).filter(k => !(b && BUILD.has(k)));
@@ -9235,18 +9245,19 @@ function uwBody(me){ const x = uwData(me); if (!x) return '<div class="tne">No f
   const row = r => { const pj = uwO ? uwProj(r.n, b) : null, po = pj ? off(pj.v) : null, k0 = r.gs.length - r.str;
     const bars = r.gs.map((g, i) => { const up = g >= L; return `<i class="${up ? 'up' : i >= k0 ? 'sk' : 'dn'}" style="height:${sc(g - L).toFixed(0)}px"></i>`; }).join('');
     return `<div class="uwr" data-pc="${esc(r.n)}"><div class="uwn"><b>${esc(nmS(r.n))}</b><small>${esc([r.pos, r.nba].filter(Boolean).join(' · '))}</small></div>
-      <div class="uwb">${sOff != null ? `<span class="uws" style="top:${(23 + sOff).toFixed(0)}px"></span>` : ''}${uwO && pOff != null ? `<span class="uwpl" style="top:${(23 + pOff).toFixed(0)}px"></span>` : ''}<div class="uwg">${bars || '<em>no games</em>'}</div>${uwO ? `<span class="uwp"${po != null ? ` style="top:${(23 + po - 6).toFixed(0)}px"` : ' hidden'} title="${HL}: ${uwF(pj && pj.v)}"></span>` : ''}</div>
-      <div class="uwv"><b class="${r.v == null ? '' : r.v >= L ? 'up' : 'dn'}">${uwF(r.v)}</b>${r.str >= 3 ? `<small class="uwk">${r.str} under</small>` : `<small class="${r.tr > 0 ? 'up' : r.tr < 0 ? 'dn' : ''}">${r.tr > 0 ? '▲' : r.tr < 0 ? '▼' : '—'}</small>`}</div></div>`; };
-  const faRows = !uwO ? '' : `<div class="uwfh"><b>On waiver now</b><span>${HL} · projected v per game</span></div>${fa.map(r => { const o = off(r.v);
+      <div class="uwb">${sOff != null ? `<span class="uws" style="top:${(23 + sOff).toFixed(0)}px"></span>` : ''}${uwO && pOff != null ? `<span class="uwpl" style="top:${(23 + pOff).toFixed(0)}px"></span>` : ''}<div class="uwg">${bars || '<em>no games</em>'}${uwO && pj && pj.v != null ? `<i class="gap"></i><i class="pj ${pj.v >= L ? 'up' : 'dn'}" style="height:${sc(pj.v - L).toFixed(0)}px" title="${HL}: ${uwF(pj.v)} per game"></i>` : ''}</div></div>
+      <div class="uwv"><b class="${r.v == null ? '' : r.v >= L ? 'up' : 'dn'}">${uwF(r.v)}</b>${uwO && pj && pj.v != null ? `<small class="pjv2">${uwF(pj.v)}</small>` : ''}${r.str >= 3 ? `<small class="uwk">${r.str} under</small>` : `<small class="${r.tr > 0 ? 'up' : r.tr < 0 ? 'dn' : ''}">${r.tr > 0 ? '▲' : r.tr < 0 ? '▼' : '—'}</small>`}</div></div>`; };
+  // Serhat 19 Kas 17:11 / 17:12: "On waiver now" at the bottom, a tap opens it; the horizon is a dropdown (Next week by default); with it open my rows get a purple projection bar too
+  const hzSel = `<select class="uwhs" data-uwhs aria-label="Projection">${[['1', 'Next week'], ['2', 'Next 2 weeks'], ['4', 'Next 4 weeks']].map(([k, l]) => `<option value="${k}"${uwH === k ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+  const faRows = `<button class="uwob" data-uwo aria-expanded="${uwO}"><b>On waiver now</b><span>${uwO ? '▴' : 'projected free agents · tap to open ▾'}</span></button>` + (!uwO ? '' : `<div class="uwfh">${hzSel}<span>projected v per game</span></div>${fa.map(r => { const o = off(r.v);
       return `<div class="uwr uwfa" data-pc="${esc(r.n)}"><div class="uwn"><b>${esc(nmS(r.n))}</b><small>${esc([(D.yelig || {})[r.n] || (D.ppos || {})[r.n] || '', (D.nbaTeam || {})[r.n] || (D.fa || {})[r.n] || ''].filter(Boolean).join(' · '))}</small></div>
-      <div class="uwb"><div class="uwg"><i class="pj ${o != null && o > 0 ? 'dn' : 'up'}" style="height:${sc(r.v - L).toFixed(0)}px"></i></div></div><div class="uwv"><b class="pj">${uwF(r.v)}</b><small>${r.g.toFixed(1)} g</small></div></div>`; }).join('') || '<div class="tne">No projections.</div>'}`;
+      <div class="uwb"><div class="uwg"><i class="pj ${o != null && o > 0 ? 'dn' : 'up'}" style="height:${sc(r.v - L).toFixed(0)}px"></i></div></div><div class="uwv"><b class="pj">${uwF(r.v)}</b><small>${r.g.toFixed(1)} g</small></div></div>`; }).join('') || '<div class="tne">No projections.</div>'}`);
   const seg = `<div class="uwseg" role="group" aria-label="Window">${[['1w', '1 week'], ['2w', '2 weeks'], ['1m', '1 month']].map(([k, l]) => `<button data-uwwin="${k}" aria-pressed="${uwWin === k}">${l}</button>`).join('')}</div>`;
-  const chips = `<div class="uwch"><button class="uwo" data-uwo aria-pressed="${uwO}">On waiver now</button><button class="uwbd" data-uwb aria-pressed="${uwB}">My build${buildOn() ? ' · ' + D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ') : ''}</button></div>
-    ${uwO ? `<div class="uwhz">${[['1', 'Next week'], ['2', '2 weeks'], ['4', '4 weeks']].map(([k, l]) => `<button data-uwh="${k}" aria-pressed="${uwH === k}">${l}</button>`).join('')}</div>` : ''}
+  const chips = `<div class="uwch"><button class="uwbd" data-uwb aria-pressed="${uwB}">My build${buildOn() ? ' · ' + D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ') : ''}</button></div>
     ${uwB ? `<div class="uwpt">${D.cats.map(c => `<button data-punt="${c.key}" aria-pressed="${BUILD.has(c.key)}">${BUILD.has(c.key) ? `<s>${esc(c.short)}</s>` : esc(c.short)}</button>`).join('')}<span>${buildOn() ? 'punted: weight 0' : 'tap the categories you punt'}</span></div>` : ''}`;
   const lg = `<div class="uwlg"><span><i class="up"></i>above the line</span><span><i class="dn"></i>under</span><span><i class="sk"></i>under, current streak</span>${uwO ? '<span><i class="pjd"></i>projected</span>' : ''}</div>`;
   const note = `<div class="uwnt"><p><b>Waiver line ${uwF(L)}</b> · the 5 best who were free agents before ${esc(V1D(x.d0))}, per game over ${wl}: ${x.top.map(t => `${esc(nmS(t.n))} ${uwF(t.v)}`).join(', ')}.</p>
-    <p><b class="sl">Season line ${uwF(S)}</b> · the same pool's 5 best season averages: is the hot hand real?</p>${uwO && P != null ? `<p><b class="pl">${HL} ${uwF(P)}</b> · the 5 best free agents now, projected; ○ = your player's projection.</p>` : ''}${b ? `<p>My build: ${D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ')} at weight 0 for everyone, the line included.</p>` : ''}</div>`;
+    <p><b class="sl">Season line ${uwF(S)}</b> · the same pool's 5 best season averages: is the hot hand real?</p>${uwO && P != null ? `<p><b class="pl">${HL} ${uwF(P)}</b> · the 5 best free agents now, projected; the purple bar at the end of your rows = your player's projection.</p>` : ''}${b ? `<p>My build: ${D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ')} at weight 0 for everyone, the line included.</p>` : ''}</div>`;
   return `${seg}${chips}<div class="uwhd"><span>Your last 10 games · line from ${wl}</span><button class="uwlv" data-uwtop aria-expanded="${uwTop}">WAIVER ${uwF(L)} ${uwTop ? '▴' : '▾'}</button></div>${uwTop ? `<div class="uwtop"><small>Free agents before ${esc(V1D(x.d0))}, per game over ${wl} (2+ games a week)${b ? ', my build' : ''}:</small>${x.top.map((t, i) => `<div data-pc="${esc(t.n)}"><i>${i + 1}</i><b>${esc(t.n)}</b><em>${t.gp} GP</em><span>${uwF(t.v)}</span></div>`).join('')}<div class="uwtav"><b>Average</b><span>${uwF(L)}</span></div></div>` : ''}<div class="uwls">${x.rows.map(row).join('')}</div>${faRows}${lg}${note}`; }
 const UWSIDE = () => WIDE.matches;
 let UWPOP = false;
@@ -9255,12 +9266,13 @@ function uwClose(){ const el = $('#uw'); if (!el || !el.classList.contains('on')
   if (UWPOP) UWPOP = false; else if ((history.state || {}).uw) { SKIPPOP = true; history.back(); } }
 function uwOpen(){ const me = sel.value; if (!me) return; let el = $('#uw');
   if (!el) { el = document.createElement('div'); el.id = 'uw'; document.body.appendChild(el);
-    el.addEventListener('click', e => { if (e.target.closest('[data-uwtop]')) { uwTop = !uwTop; uwPaint(); return; }
+    el.addEventListener('click', e => { if (e.target.closest('[data-uwtop]')) { uwTop = !uwTop; uwPaint(); return; } if (e.target.closest('[data-uwhs]')) return;
       const t = e.target.closest('[data-uwwin],[data-uwo],[data-uwb],[data-uwh],[data-punt]');
       if (t) { if (t.dataset.uwwin) { uwWin = t.dataset.uwwin; st.set('uwwin', uwWin); } if (t.hasAttribute('data-uwo')) { uwO = !uwO; st.set('uwo', uwO ? '1' : '0'); }
         if (t.hasAttribute('data-uwb')) { uwB = !uwB; st.set('uwb', uwB ? '1' : '0'); } if (t.dataset.uwh) { uwH = t.dataset.uwh; st.set('uwh', uwH); } if (t.dataset.punt) buildSet(t.dataset.punt);
         uwPaint(); uwPills(); return; }
       if (e.target === el || e.target.closest('.tnx')) uwClose(); else { const p = e.target.closest('[data-pc]'); if (p) openCard(p.dataset.pc, p); } });
+    el.addEventListener('change', e => { const h = e.target.closest('[data-uwhs]'); if (h) { uwH = h.value; st.set('uwh', uwH); uwPaint(); } });
     dragClose(el, {on: () => el.classList.contains('on') && !el.classList.contains('side'), el: () => el.querySelector('.tnp'), st: () => (el.querySelector('.tnb') || {}).scrollTop || 0, bg: el, close: () => uwClose()}); }
   el.classList.toggle('side', UWSIDE()); uwPaint();
   if (!el.classList.contains('on') && !(history.state || {}).uw) history.pushState({...(history.state || {}), uw: 1}, '');

@@ -94,6 +94,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K455 | P2 | **Underwater: ufuk çipleri yerine açılır menü, On waiver now en altta açılır, kendi oyuncularıma projeksiyon çubuğu, punt tek satır** (Serhat 19 Kas 17:11–17:12). | Yapıldı (19 Kas). S226. | F135 | main |
 | K452 | P2 | **Telefon takım penceresi: başlık üste kadar boyalı değil** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): renk pencerenin üst kenarına kadar. S225. | — | main |
 | K453 | P2 | **Underwater düğmesi çirkin, News'ten kopuk** (Serhat 19 Kas 17:07). | Yapıldı (19 Kas): News'in yanında, aynı boyda hap. S225. | — | main |
 | K454 | P1 | **Underwater: pencere seçimi oyuncu satırlarını değiştirmesin** (Serhat 19 Kas 17:08: "o ayar sadece waiver line için olmalı"). | Yapıldı (19 Kas): satırlar hep son 10 maç (bu hafta dahil), pencere yalnız çizgiyi belirler. S211. | F135 | main |
