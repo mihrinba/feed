@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-18_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Grayson Allen artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Jaxson Hayes). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-19); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-16); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Davion Mitchell, Kel'el Ware, Austin Reaves
+- Bırakılmaz (CORE / STASH): Austin Reaves, Davion Mitchell, Karl-Anthony Towns, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-19 · H6 3 maç · son 2 maç: 22dk 8.0p 1.5r 2.5s 1.0b 1.0 3PM FG %27 — Neemias Queta'den iyi değil (görüşe göre)
@@ -36,6 +36,7 @@ _Son maç günü: 2026-11-18_
 - 🆕 **Grayson Allen** (CHA, BENİM) Day-To-Day: Allen (concussion-like symptoms) has been ruled out for Tuesday's game against the Lakers. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Head coach JJ Redick said Reaves' (heel) pregame workout went "well," but he remains without an official timetable to return, Daniel Starkand of LakersNation.co → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Dylan Harper** (SAS, UC) Out: Harper (hip) will undergo further testing Thursday, but his return date remains uncertain and he won't be available to face the Clippers, Jeff McDonald of the S → dakika açılabilir: Keldon Johnson, Harrison Barnes
+- 🆕 **Draymond Green** (GSW, FA) Out: Green (elbow) is out for Thursday's game against the Grizzlies. → dakika açılabilir: Gui Santos, Will Richard, Georges Niang
 - Sakatlık listesinden çıkanlar (sahipli): Amen Thompson, Walker Kessler, Bam Adebayo, Zach LaVine, Jaxson Hayes
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -46,7 +47,7 @@ _Son maç günü: 2026-11-18_
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 23)
   - son 4 maç: 26dk 14.0p 3.0r 1.0s 2.5 3PM FG %47 · gelecek hafta 3 maç
 - **Anfernee Simons (PHI)** — ROS 150+ · STREAM · dönem Top 150 ~28.11'e kadar · görüş 2026-11-19 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~22); ilk 5'te başladı (normalde yedek); Jaylen Brown yokken 34dk (normalde 21) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor — o maçta Jaylen Brown, Tyrese Maxey, Dominick Barlow oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~22); ilk 5'te başladı (normalde yedek); Jaylen Brown yokken 34dk (normalde 21) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor — o maçta Dominick Barlow, Dean Wade, Jaylen Brown oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 14.0p 1.5r 2.5 3PM FG %58 · gelecek hafta 4 maç
 - **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~28.11'e kadar · görüş 2026-11-18 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol); dakikası arttı: son 3 maç 33dk (önceki maçlar 26) (ama bu dakikada üretimi zayıf); Tyrese Haliburton yokken 29dk (normalde 20); Tyrese Haliburton dönüşü ~28.11 bekleniyor — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -55,7 +56,7 @@ _Son maç günü: 2026-11-18_
   - Veride: hücumda daha fazla top alıyor
   - son 3 maç: 27dk 16.3p 4.3r 1.0s 1.0b 1.7 3PM FG %53 · gelecek hafta 3 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-11-18 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Jaren Jackson Jr. yokken 19dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Lauri Markkanen yokken 22dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Lauri Markkanen yokken 22dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 19dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor
   - son 4 maç: 26dk 17.2p 6.0r 2.2 3PM FG %58 · gelecek hafta 3 maç
 - **Taylor Hendricks (MEM)** — ROS Top 150–150+ · görüş 2026-11-17
   - Veride: beklenenden çok dakika aldı: 21dk (beklenen ~14); normalinin çok üstünde üretti (FG%, blok); dakikası arttı: son 3 maç 23dk (önceki maçlar 14); Ty Jerome yokken 23dk (normalde 11); Ty Jerome dönüşü ~19.11 bekleniyor (gelecek haftadan önce) — o maçta Isaiah Stewart, Ty Jerome oynamadı → büyük ihtimalle onların dakikası
@@ -64,7 +65,7 @@ _Son maç günü: 2026-11-18_
   - Veride: dakikası arttı: son 3 maç 34dk (önceki maçlar 26); hücumda daha fazla top alıyor
   - son 3 maç: 34dk 8.7p 7.7r 1.0b 2.0 3PM FG %50 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 17); hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 17); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 3 maç: 26dk 9.3p 4.7r 2.0s FG %54 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -76,8 +77,8 @@ _Son maç günü: 2026-11-18_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, STL, FT%, TO · geride PTS, AST, BLK, 3PM, FG% · oynanan maç 12–14 · kalan maç 19–21
 - Gelecek hafta (H6, The Monk): benim ilk 10 32 maç vs The Monk 34
-- H6 önerilen ilk 10: Jaxson Hayes 3, Tyler Herro 4, Karl-Anthony Towns† 3, Matisse Thybulle 3, Davion Mitchell 3, John Collins 3, Zach LaVine 3, Kel'el Ware 4, Norman Powell† 3, Austin Reaves 3 · yedek: Neemias Queta† 3, Kevin Huerter† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm), Neemias Queta C (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: John Collins 3, Austin Reaves 3, Norman Powell† 3, Davion Mitchell 3, Zach LaVine 3, Karl-Anthony Towns† 3, Kel'el Ware 4, Jaxson Hayes 3, Tyler Herro 4, Matisse Thybulle 3 · yedek: Kevin Huerter† 3, Neemias Queta† 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, BLK, 3PM, FG%, TO · geride REB · punt: AST (14%)
 - En yakın alternatif: Neemias Queta ↔ Kel'el Ware (PTS -5%, STL -3%, 3PM -6%, FG% +18%, FT% -7%)
 
