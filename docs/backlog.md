@@ -74,6 +74,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev |
 | F146 | P2 | **PC Matchups: maçlar çok boşlukta duruyor (liste gizliyken daha çok)** (Serhat 19 Kas 14:47: "tam anlatamıyorum, birkaç şey çiziktir"). Serhat 14:51: kastettiği soldaki maç listesi (açıkken yarısı boş, gizliyken dar sütunun altı boş). Tasarım: canvas "Roster form — ideas" › L1 zengin satırlar sütunu doldurur · L2 kısa liste + Your week / Standings kartları · L3 gizliyken listenin yerine panelin üstünde maç şeridi (M1–M3 panelin kendisi için, ikinci planda). Serhat seçecek. | açık | — | main |
+| F147 | P2 | **PC NBA › Games karışık: Games'in altı boş, ilk bakışta ~10 ayrı kutu** (Serhat 19 Kas 14:54, ekran görüntüsü). Üstte sekmeler + hafta / gün çubuğu iki ayrı bar; soldaki maç listesi kartları tekrar ediyor ve altı boş; her kartta "box score at tip-off". Tasarım: canvas "Roster form — ideas" › G1 tek bar + iki sütun kart ızgarası (sol liste kalkar) · G2 skor tablosu listesi + seçili tek maç. Serhat seçecek. | açık | — | main |
 
 ## 3. Hatırlatmalar
 
