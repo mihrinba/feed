@@ -6698,6 +6698,8 @@ html body .tprs .rd-tg button{font:700 13px Inter,sans-serif;padding:7px 13px}
 html body .tprs .rd-tg button[aria-pressed="true"]{background:var(--ink);color:var(--card);box-shadow:none}
 /* F120 (Serhat 16 Kas, option a): League › Transactions and Budgets on wide screens — the content in a centred column (no half-empty white band) */
 @media (min-width:1080px){ html body #out .card.lg.mvs,html body #out .card.lg.bud{max-width:920px;margin-left:auto;margin-right:auto} }
+/* S231 (Serhat 19 Kas 21:27): Matchups › Today — a starter's game not started yet in the accent colour, like Team › Roster (S141) */
+html body #out .mtgx, html body #out .mtgx .gm{color:var(--acc);font-weight:700}
 </style>
 </head>
 <body>
@@ -7556,7 +7558,7 @@ function ptable(w, team, compact){
       const tm = (D.nbaTeam || {})[s.player] || s.nba, opp = g ? g.teams.find(x => x !== tm) || '' : '';
       const oo = ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !l;   // K345: out and no line tonight → no live green
       const stx = !g ? '' : g.state === 'in' && !oo ? `<em class="in">${esc(g.detail)}</em>` : esc(g.detail || 'Final');
-      sub = !g ? `${esc(tm)} · no game` : `${GMTAG(g, tm)}${stx}${rpM !== '' ? `<i class="rpm2"> · ${rpM} min</i>` : ''}`;   // K387: phones show tonight's minutes here (the slot column is too narrow)   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
+      sub = !g ? `${esc(tm)} · no game` : `${g.state === 'pre' && !oo && !bn ? `<span class="mtgx">${GMTAG(g, tm)}${stx}</span>` : `${GMTAG(g, tm)}${stx}`}${rpM !== '' ? `<i class="rpm2"> · ${rpM} min</i>` : ''}`;   // K387: phones show tonight's minutes here (the slot column is too narrow)   // today: the game and its status (K230: "LAL @ ATL 00:00", short "@ATL 00:00" if it doesn't fit)
       // no game today, or game not started yet → dashes; played / didn't play in a finished game → numbers (zeros, like Yahoo)
       // K277 (Serhat 10–12 Kas): before tip-off nobody has numbers — a Q / DTD player shows dashes like the rest, a player who is Out says "Out" across the row
       const isO = (D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player);
@@ -7811,7 +7813,7 @@ function lgRate(){                     // average starter per-game line over the
 // F102 / KR-20 (Serhat 13 Kas; docs/projeksiyon.md): projections on the site — only with Settings › Experimental features. The numbers come from the
 // pipeline (collectors/projections.py → D.proj: per player, the rest of this week `cur` and next week `next`, game by game: [date, chance he plays, minutes]);
 // the site only adds up: what a player has done this week + what is still expected = his projected week. Expected games are fractional (3.4 of 4).
-const pjKey = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.week === P.weeks.next2 && w.upcoming ? 'next2' : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };   // F117: W+2 on Matchups (current roster)
+const pjKey = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.upcoming && ['next2', 'next3', 'next4'].find(k => P.weeks[k] === w.week) ? ['next2', 'next3', 'next4'].find(k => P.weeks[k] === w.week) : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };   // F117: W+2 on Matchups (current roster)
 // K301 (Serhat 15 Kas): the chance he plays a game, from the live injury report. Today: not on the report or probable → 1, Out → 0,
 // Doubtful → .25, Questionable / GTD → his questionable rate (F111: player, else team, else league; q_rates.json). Later days: Out until a live
 // return date → 0; otherwise the pipeline's number.
@@ -9497,7 +9499,7 @@ function teamPage(team, inline){
   const VALS = n => tpStat === 'avg' ? avg(n) : tVals(n);
   // F144: z of each figure — Season avg: the player's season z (pool); a day: that game's line against the per-game spread
   const NBp = (((D.norms || {})[LP.week] || {}).season || {}).pg, lzOf = (l, c) => { if (!NBp || !NBp[c] || !l) return null; const v = c === 'fg' ? (+l.fgm || 0) - NBp.lg.fg * (+l.fga || 0) : c === 'ft' ? (+l.ftm || 0) - NBp.lg.ft * (+l.fta || 0) : c === 'tov' ? -(+l.tov || 0) : (+l[c] || 0); return (v - NBp[c][0]) / (NBp[c][1] || 1); };
-  const ZS = n => !heatOn ? [] : tpStat === 'avg' ? D.cats.map(c => ((PR[n] || {}).z || {})[c.key]) : (l => D.cats.map(c => l ? lzOf(l, c.key) : null))(tLine(n));
+  const ZS = () => [];   // Serhat 19 Kas 21:27: roster rows are not coloured any more (S220 withdrawn)
   const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${(z => VALS(s.player).map((v, i) => `<span${z[i] != null ? ` style="${HEATS(z[i])}"` : ''}>${v}</span>`).join(''))(ZS(s.player))}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   // K259 (S92): a finished day he did not play although his team did → "OUT · did not play (illness)" on that day, the tag says OUT;
   // other days (Season, today): ESPN's tag, with "missed Mon" while his team's last game is one he missed

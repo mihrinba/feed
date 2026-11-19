@@ -54,6 +54,8 @@ def ymd(s):
     return dt.date(int(s[:4]), int(s[4:6]), int(s[6:8])) if "-" not in s else dt.date.fromisoformat(s[:10])
 
 
+HZ = 4   # weeks ahead projected (next … next4); Serhat 19 Kas 21:29: Matchups shows further than two weeks
+
 def calendar():
     s = load(os.path.join(LEAGUE, "settings.json"), {})
     a, e = dt.date.fromisoformat(s["season_start"]), dt.date.fromisoformat(s["week1_end"])
@@ -608,7 +610,7 @@ def project(today=None, version=None, asof=False):
                        "prev": [round(pp, 1), round(prr, 1)], "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
                **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {})}
-        for key, wno in (("cur", cur), ("next", cur + 1), ("next2", cur + 2)):   # F117: W+2 (a Monday pick-up plays from then; kept for advice, not on the card)
+        for key, wno in [("cur", cur), ("next", cur + 1)] + [(f"next{k}", cur + k) for k in range(2, HZ + 1)]:   # F117: W+2; Serhat 19 Kas 21:29: up to W+4 for Matchups
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
             ds = [d for d in upcoming if a <= d <= e]
@@ -672,7 +674,7 @@ def project(today=None, version=None, asof=False):
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
         out[n] = res
     rank_ros(out)
-    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1, "next2": cur + 2},
+    return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1, **{f"next{k}": cur + k for k in range(2, HZ + 1)}},
             "players": out}
 
 
@@ -703,7 +705,7 @@ def rank_ros(out, pool_n=168):
     pg0 = {n: out[n]["ros"]["pg"] for n in names}
     pool0 = sorted(names, key=lambda m: -v[m])[:pool_n]
     for n in names:
-        for wk in ("cur", "next", "next2"):
+        for wk in ["cur", "next"] + [f"next{k}" for k in range(2, HZ + 1)]:
             x = out[n].get(wk)
             if not isinstance(x, dict) or not x.get("tot") or not x.get("g") or x["g"] < .5:
                 continue
