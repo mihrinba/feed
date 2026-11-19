@@ -6682,6 +6682,17 @@ html body #out .pf2 .pf4 .pchips.pg-punt{margin:0 !important;padding:0 !importan
 #out .mwwk .mwwc{flex:1;min-width:0;text-align:center} #out .mwwk .mwwc small{display:block;font:600 11px Inter,sans-serif;color:var(--muted);margin-top:1px}
 #out .mwwk .mwws{border:0;background:none;color:var(--ink);font:800 16px Inter,sans-serif;text-align:center;cursor:pointer;max-width:100%}
 #out .mwwk .mwnow{flex:none;border:1.5px solid #1e8a4c;color:#1e8a4c;background:var(--card);border-radius:999px;padding:4px 10px;font:700 11.5px Inter,sans-serif;cursor:pointer}
+/* F147 (G3): wide NBA › Games — sticky game chips over one feed */
+#out .g3w{display:flex;flex-direction:column;gap:10px}
+#out .g3s{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 2px;background:var(--bg)}
+#out .g3s::-webkit-scrollbar{display:none}
+#out .g3s .g3d{flex:none;font:800 13px Inter,sans-serif;color:var(--ink);margin-right:4px;white-space:nowrap}
+#out .g3c{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--ink)}
+#out .g3c b{font:700 12.5px Inter,sans-serif;white-space:nowrap} #out .g3c em{font:700 11px Inter,sans-serif;font-style:normal;color:var(--muted);white-space:nowrap} #out .g3c em.lv{color:#1e8a4c}
+#out .g3c.on{background:var(--ink);box-shadow:none;color:var(--card)} #out .g3c.on em{color:color-mix(in srgb,var(--card) 75%,var(--ink))}
+#out .g3s i.g3m,#out .g3s i.g3o{width:7px;height:7px;border-radius:50%;display:inline-block} #out .g3s i.g3m{background:#3d6db5} #out .g3s i.g3o{background:#b83224}
+#out .g3s .g3k{flex:none;margin-left:auto;font:600 11px Inter,sans-serif;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding-left:8px}
+#out .g3f{display:flex;flex-direction:column;gap:10px} #out .g3g{scroll-margin-top:64px}
 </style>
 </head>
 <body>
@@ -8405,8 +8416,20 @@ function gamesView(me){
   const fmD = new Date(gDay + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'}).replace(',', '');
   const right = ALL ? `<div class="gl-pn"><div class="card gl-hd"><span class="gl-hdt"><b>${fmD}</b><small>${gs.length} game${gs.length === 1 ? '' : 's'} · ${dayLine()}</small></span></div>${gs.map(g => glGame(g, info(g))).join('')}</div>`
     : (() => { const seen = new Set(), bx2 = box(sel, ds, seen); return `<div class="card gpane">${head(sel, ds, true, true).replace('<button class="gh on"', '<div class="gh gph"').replace(/<\/button>$/, '</div>')}${bx2}${tkBlock(sel, [gTm], seen)}</div>`; })();
+  // F147 (Serhat 19 Kas 14:59 / 15:20, design G3): wide screens — no side list; a row of game chips that stays on top (blue dot = one of yours
+  // plays, red = your opponent's; time, LIVE or the score), a tap scrolls to the game; under it every game of the day, one after another
+  if (wide) { const chip = g => { const d = info(g), pre = g.state === 'pre', sa = (g.score || {})[d.aw], sh = (g.score || {})[d.hm], m = d.ps.some(x => x.o.team === me), o = opp && d.ps.some(x => x.o.team === opp);
+      const tip = (() => { const x = ((D.nsched || {})[gDay] || []).find(z => z.includes(d.hm)), t = x && x[2] ? new Date(x[2]) : null; return t && !isNaN(t) ? t.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : ''; })();
+      const st = g.state === 'in' ? `<em class="lv">LIVE ${esc(g.detail || '')}</em>` : pre ? `<em>${esc(tip || g.detail || '')}</em>` : `<em>${sa}–${sh}</em>`;
+      return `<button class="g3c" data-g3="${esc(g.id)}"><b>${d.aw} @ ${d.hm}</b>${st}${m ? '<i class="g3m"></i>' : ''}${o ? '<i class="g3o"></i>' : ''}</button>`; };
+    const strip = `<div class="g3s"><b class="g3d">${fmD} · ${gs.length} game${gs.length === 1 ? '' : 's'}</b>${gs.map(chip).join('')}<span class="g3k"><i class="g3m"></i>you · <i class="g3o"></i>opp</span></div>`;
+    return `${bar}<div class="wslot gws"></div>${HL}<div class="g3w">${strip}<div class="g3f">${gs.map(g => `<div class="g3g" id="g3-${esc(g.id)}">${glGame(g, info(g))}</div>`).join('') || '<div class="card empty">No games.</div>'}</div></div>`; }
   return `${bar}<div class="wslot gws"></div>${HL}<div class="gwide${FD ? ' gl-fd' : ''}">${list}${right}</div>`;
 }
+document.addEventListener('click', e => { const c = e.target.closest && e.target.closest('[data-g3]'); if (!c) return; e.stopPropagation(); const t = document.getElementById('g3-' + c.dataset.g3); if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'}); }, true);
+addEventListener('scroll', () => { if (typeof tab === 'undefined' || tab !== 'games') return; const gs = [...document.querySelectorAll('#out .g3g')]; if (!gs.length) return; const st = document.querySelector('#out .g3s'), lim = (st ? st.getBoundingClientRect().bottom : 0) + 12;
+  let cur = gs[0]; gs.forEach(g => { if (g.getBoundingClientRect().top <= lim + 4) cur = g; }); const id = cur.id.slice(3);
+  document.querySelectorAll('#out .g3c').forEach(c => c.classList.toggle('on', c.dataset.g3 === id)); }, {passive: true});
 // ---- Player card: tap a player anywhere (Players, Matchups, Games) ----
 const HSU = n => { const id = (D.espnId || {})[n]; return id ? `https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${id}.png&w=240&h=175&scale=crop&cquality=60` : ''; };   // ESPN headshot, hotlinked
 const HSOK = window.HSOK = new Set(), HSPRE = new Set();
