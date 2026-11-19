@@ -6585,6 +6585,11 @@ html body #out .pf2 .pf3 .pchips.pg-punt .pfc{flex:1 1 0;padding:0 2px;min-width
   html body #out .pf2 .pf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px;max-width:1150px;align-items:start}
   html body #out .pf2 .pf3 .pff{grid-column:1/-1} #out .pf3 details.pfov{border-top:0;margin-top:0} html body #out .pf2 .pf3 .pchips.pfrow{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
 }
+/* F142: Schedule window — free agents with Season · week per game · week total (v); the list is sorted by the week total */
+#schs .schfh{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 58px;gap:4px;align-items:end;margin:12px 0 4px;font:700 10px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#schs .schfh span{font:800 11px Inter,sans-serif;letter-spacing:.06em;color:var(--ink)} #schs .schfh em{font-style:normal;text-align:right} #schs .schfh em.pj{color:#7c5ce6}
+#schs .schf .schv{flex:0 0 52px;text-align:right;font:600 13px Oswald,sans-serif;color:var(--ink)} #schs .schf .schv.pj{color:#7c5ce6} #schs .schf .schv.tot{flex-basis:58px;font-weight:700;font-size:14.5px}
+#schs .schf{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 58px;gap:4px} #schs .schf .schv{flex:none}
 </style>
 </head>
 <body>
@@ -7933,7 +7938,7 @@ function schFA(t, w){ const own = new Set(Object.values(D.rosters || {}).flat().
     else { const ret = (D.injRet || {})[n], isOut = (D.out || []).includes(n) || (D.inj || {})[n] === 'O'; if (isOut && !ret) return;
       g = G.filter(z => z.d >= today && (!isOut || z.d >= ret)).length * (p.gp_rate || .9); tot = {};
       Object.entries(p.ros.pg).forEach(([c, v]) => { if (typeof v === 'number') tot[c] = v * g; }); }
-    if (!(g > .05)) return; const v = PJZ(tot, false); if (v == null) return; out.push({n, g, v, rk: p.ros.rank}); });
+    if (!(g > .05)) return; const v = PJZ(tot, false); if (v == null) return; out.push({n, g, v, vg: PJZ(Object.fromEntries(Object.entries(tot).map(([c, y]) => [c, y / g])), true), rk: p.ros.rank}); });
   return out.sort((a, b) => b.v - a.v).slice(0, 5); }
 let SCPOP = false;
 function schClose(){ const el = $('#schs'); if (!el || !el.classList.contains('on')) return; el.classList.remove('on'); document.body.classList.remove('tnon');
@@ -7949,14 +7954,17 @@ function schOpen(t, wk){ const W = SCHW(), w = W.find(x => x.week === +wk); if (
   const games = G.length ? `<div class="schg">${G.map((g, i) => `<div class="${g.d < today ? 'past' : ''}"><small>${WD(g.d)} ${+g.d.slice(8)}</small><b>${g.opp === 'TBD' ? 'Cup TBD' : (g.home ? 'vs ' : '@ ') + g.opp}</b>${i && addDay(G[i - 1].d, 1) === g.d ? '<em>B2B</em>' : ''}</div>`).join('')}</div>` : '<div class="tne">No games this week.</div>';
   const yours = ((D.rosters || {})[me] || []).filter(p => ((D.nbaTeam || {})[p.name] || p.nba) === t).map(p => p.name);
   const F = locked ? [] : schFA(t, w), RO = D.rost || {};
+  // F142 (Serhat 19 Kas 14:33): three values per free agent — Season (his season per game), the week per game, the week's total (the order)
+  const SPR = {}; if (F.length) playerPool(LASTP(), true).forEach(r => { if (r.t && r.t.gp) SPR[r.name] = PJZ(Object.fromEntries(Object.entries(r.t).map(([c, y]) => [c, y / r.t.gp])), true); });
+  const VC = (v, c) => `<span class="schv${c ? ' ' + c : ''}">${v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2)}</span>`;
   const fa = locked ? `<div class="schlk">Lineups are locked this week: an add plays from ${nxt ? `<button data-schj="${nxt.week}">W${nxt.week} ›</button>` : 'next week'}</div>`
-    : F.length ? '<div class="schfl">' + F.map(x => { const ij = (D.inj || {})[x.n], ro = RO[x.n] ? Math.round(RO[x.n][0]) : null, ad = XP() && /^ADD/.test(((D.tags || {})[x.n] || {}).label || '');   // KR-35's ADD (Experimental features)
-        return `<div class="schf" data-pc="${esc(x.n)}"><span class="schfn"><b>${NMS(x.n)}${ij ? ` <i class="ijs">${esc(ij)}</i>` : ''}</b><small>${x.rk ? '#' + x.rk + ' ROS · ' : ''}${x.g.toFixed(1)} GP${ro != null ? ' · ' + ro + '% ESPN' : ''}</small></span>${ad ? '<i class="schad">ADD</i>' : ''}${ZTAG(x.v)}</div>`; }).join('') + '</div>'
+    : F.length ? `<div class="schfh"><span></span><em>Season</em><em class="pj">W${w.week} / g</em><em class="pj">W${w.week} total</em></div>` + '<div class="schfl">' + F.map(x => { const ij = (D.inj || {})[x.n], ro = RO[x.n] ? Math.round(RO[x.n][0]) : null, ad = XP() && /^ADD/.test(((D.tags || {})[x.n] || {}).label || '');   // KR-35's ADD (Experimental features)
+        return `<div class="schf" data-pc="${esc(x.n)}"><span class="schfn"><b>${NMS(x.n)}${ij ? ` <i class="ijs">${esc(ij)}</i>` : ''}${ad ? ' <i class="schad">ADD</i>' : ''}</b><small>${x.rk ? '#' + x.rk + ' ROS · ' : ''}${x.g.toFixed(1)} GP${ro != null ? ' · ' + ro + '% ESPN' : ''}</small></span>${VC(SPR[x.n])}${VC(x.vg, 'pj')}${VC(x.v, 'pj tot')}</div>`; }).join('') + '</div>'
     : '<div class="tne">No free agent on this team projects to play.</div>';
   if (!el.classList.contains('on') && !(history.state || {}).sc) history.pushState({...(history.state || {}), sc: 1}, '');
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${tdot(t)}${esc(NBAN[t] || t)}</b><button class="tnx" aria-label="Close">×</button></div>
     <div class="schsub">W${w.week}${w.po ? ' · playoffs' : ''} · ${schMd(w.start)}–${w.start.slice(5, 7) === w.end.slice(5, 7) ? +w.end.slice(8) : schMd(w.end)} · ${G.length} game${G.length === 1 ? '' : 's'}${b2 ? ` · ${b2} back-to-back` : ''}</div>
-    <div class="tnb">${games}${yours.length ? `<div class="schyl">Yours: ${yours.map(n => `<b data-pc="${esc(n)}">${esc(pshort(n))}</b>`).join(', ')}</div>` : ''}<div class="schh">Best free agents · W${w.week}</div>${fa}</div></div>`;
+    <div class="tnb">${games}${yours.length ? `<div class="schyl">Yours: ${yours.map(n => `<b data-pc="${esc(n)}">${esc(pshort(n))}</b>`).join(', ')}</div>` : ''}<div class="schh">Best free agents · W${w.week} · by the week total</div>${fa}</div></div>`;
   void el.offsetWidth; el.classList.add('on'); document.body.classList.add('tnon'); }
 // ---- F64 (Serhat 8 Nov, Basketball Monster's "Box Scores"): NBA → Box scores = every game of the day on one page, scrolling.
 // On top the day's games (score / tip-off / state, Blowout = 20+); below, each game's two box scores one after the other: season rank, game value V,

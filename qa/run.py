@@ -590,7 +590,7 @@ PROBE = r"""
       const m = (sh.querySelector('.schsub') || {}).textContent || '', n = +((m.match(/(\d+) games?/) || [])[1]), tiles = sh.querySelectorAll('.schg > div').length;
       if (n !== tiles) add('R174', `Schedule penceresi: ${n} maç yazıyor, ${tiles} kutu`);
       const fs = [...sh.querySelectorAll('.schf')]; fs.forEach(f => { if (own.has(f.dataset.pc)) add('R174', `Schedule: ${f.dataset.pc} bir kadroda, free agent değil`); });
-      const vs = fs.map(f => { const z = (f.querySelector('.pjz') || {}).textContent || ''; return (z.startsWith('−') ? -1 : 1) * parseFloat(z.replace(/[^0-9.]/g, '')); });
+      const vs = fs.map(f => { const z = (f.querySelector('.schv.tot') || f.querySelector('.pjz') || {}).textContent || '';   /* F142: the week total */ return (z.startsWith('−') ? -1 : 1) * parseFloat(z.replace(/[^0-9.]/g, '')); });
       if (vs.some((v, i) => i && v > vs[i - 1] + 1e-9)) add('R174', 'Schedule: free agent\'lar değere göre sıralı değil'); } }
   // R175 (K438, Serhat 18 Kas 23:07): phones — every window starts 16 px under the top, whatever opened it (player card, team window, News, Schedule)
   if (innerWidth < 700) ['#sheet.on.pcs .box', '#mus .box', '#tnews.on .tnp', '#schs.on .tnp', '#uw.on .tnp'].forEach(q => { const e = document.querySelector(q); if (!e || !vis(e)) return;

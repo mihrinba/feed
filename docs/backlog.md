@@ -93,6 +93,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | Konu | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F142 | P2 | **Schedule penceresi: free agent'larda Season ve o haftanın projeksiyonu, haftanın toplamına göre sıra** (Serhat 19 Kas 14:33: "sadece ROS gösteriyoruz"). | Yapıldı (19 Kas): Season · W/g · W total sütunları; sıra zaten haftanın toplam projeksiyonuydu, artık yazıyor. S218. | — | main |
 | F140 | P2 | **NBA › Schedule: sütuna göre sıralama** (Serhat 19 Kas 14:31: takım adı A–Z ya da playoff 1. haftası). | Yapıldı (19 Kas): Team başlığı A–Z, her hafta başlığı o haftaya göre. S217. | — | main |
 | K445 | P3 | **PC, oyuncu kartı: Averages'ın üstünde boş bir çizgi** (Serhat 19 Kas 13:57). Sağ sütunun en üstünde, başlık bandının hemen altında, Averages başlığından ~20 px yukarıda tek bir ayraç çizgisi var; altında bir bölüm yok. Büyük olasılıkla telefon düzeninden kalan bölüm ayracı (orada üst kutular Averages'ın üstünde). Kaldırılacak. | Yapıldı (19 Kas): geniş kartta ilk başlığın üst çizgisi kaldırıldı. S215. | — | main |
 | K446 | P2 | **Karanlık tema, oyuncu kartı › Games: Upcoming maç kutularının çerçevesi görünmüyor; game log'da DNP satırı arka planla karışıyor** (Serhat 19 Kas 13:57). Kenar / zemin rengi karanlıkta kartla aynı tonda kalıyor. Karanlıkta kenar ve DNP zemini ayrışacak (iki tema da ekran testinde). | Yapıldı (19 Kas): karanlıkta Upcoming çerçevesi ve DNP satırı ayrışıyor. S215. | — | main |
