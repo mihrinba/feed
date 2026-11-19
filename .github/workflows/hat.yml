@@ -13,7 +13,6 @@ on:
     paths: ["data/run_request.txt"]
 permissions:
   contents: write
-  actions: write        # starts the dev site build at the end (workflow_run did not fire)
   issues: write          # Yahoo/ESPN check: closes 'ignore check …' issues
 concurrency: hat
 jobs:
@@ -126,9 +125,4 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secret'ları yok, atlandı"; exit 0; fi
           if [ -f .prod-paused ]; then echo "Canlı yayın duraklatıldı (.prod-paused)"; exit 0; fi
           npx -y wrangler@4.20.0 deploy --config site/worker/wrangler.toml --name mihrinba   # F101: statik site + /api/fav (favoriler)
-      - name: Dev sitesini güncel veriyle yeniden kur (zamanlanmış / elle çalışmalarda ve advice.json'u değiştiren push'larda; Serhat 7 Kas)
-        if: github.event_name != 'push' || contains(toJSON(github.event.commits), 'advice.json')
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run dev.yml --ref dev -R ${{ github.repository }}
+      # KR-39 (Serhat 19 Kas): dev sitesi bırakıldı; hat sonunda dev.yml artık başlatılmaz
