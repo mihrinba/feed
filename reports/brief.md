@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-18_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Chet Holmgren (dönüşü ~2.1): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-19); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-18); Jordan Goodwin (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Robert Williams III, Austin Reaves, Kel'el Ware, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Robert Williams III, Austin Reaves, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-19 · H6 3 maç · son 2 maç: 22dk 8.0p 1.5r 2.5s 1.0b 1.0 3PM FG %27 — Grayson Allen'den iyi değil (görüşe göre)
@@ -32,21 +32,21 @@ _Son maç günü: 2026-11-18_
 - 🆕 **Caleb Martin** — 1 Burger 🍔 (Christie yerine; durum belirsiz) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-16 · son 4 maç: 27dk 10.5p 5.0r 1.5s 2.0 3PM FG %59
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Out: Head coach JJ Redick said Reaves' (heel) pregame workout went "well," but he remains without an official timetable to return, Daniel Starkand of LakersNation.co → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Robert Williams III** (POR, BENİM) Out: Williams (rest) is listed as out for Thursday's game versus the Bucks.
 - 🆕 **Grayson Allen** (CHA, BENİM) Day-To-Day: Allen (concussion-like symptoms) has been ruled out for Tuesday's game against the Lakers. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
+- 🆕 **Robert Williams III** (POR, BENİM) Out: Williams (rest) is listed as out for Thursday's game versus the Bucks.
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Head coach JJ Redick said Reaves' (heel) pregame workout went "well," but he remains without an official timetable to return, Daniel Starkand of LakersNation.co → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Dylan Harper** (SAS, UC) Out: Harper (hip) won't play in Thursday's game against the Clippers, Jeff McDonald of the San Antonio Express-News reports. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - Sakatlık listesinden çıkanlar (sahipli): Amen Thompson, Walker Kessler, Bam Adebayo, Zach LaVine, Jaxson Hayes
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Ja'Kobe Walter (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-18 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~31); normalinin çok üstünde üretti (top çalma, üçlük); Kawhi Leonard yokken 33dk (normalde 24); Kawhi Leonard dönüşü ~27.11 bekleniyor — o maçta Kawhi Leonard, Scottie Barnes, RJ Barrett oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~31); normalinin çok üstünde üretti (top çalma, üçlük); Kawhi Leonard yokken 33dk (normalde 24); Kawhi Leonard dönüşü ~27.11 bekleniyor — o maçta Scottie Barnes, RJ Barrett, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 35dk 14.0p 3.8r 1.5s 3.0 3PM FG %43 · gelecek hafta 3 maç
 - **Meleek Thomas (CLE)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~30.11'e kadar · görüş 2026-11-17 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 23)
   - son 4 maç: 26dk 14.0p 3.0r 1.0s 2.5 3PM FG %47 · gelecek hafta 3 maç
 - **Anfernee Simons (PHI)** — ROS 150+ · STREAM · dönem Top 150 ~28.11'e kadar · görüş 2026-11-19 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~22); ilk 5'te başladı (normalde yedek); Jaylen Brown yokken 34dk (normalde 21) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor — o maçta Dominick Barlow, Dean Wade, Jaylen Brown oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~22); ilk 5'te başladı (normalde yedek); Jaylen Brown yokken 34dk (normalde 21) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor — o maçta Tyrese Maxey, Jaylen Brown, Dean Wade oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 14.0p 1.5r 2.5 3PM FG %58 · gelecek hafta 4 maç
 - **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~28.11'e kadar · görüş 2026-11-18 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol); dakikası arttı: son 3 maç 33dk (önceki maçlar 26) (ama bu dakikada üretimi zayıf); Tyrese Haliburton yokken 29dk (normalde 20); Tyrese Haliburton dönüşü ~28.11 bekleniyor — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -55,7 +55,7 @@ _Son maç günü: 2026-11-18_
   - Veride: hücumda daha fazla top alıyor
   - son 3 maç: 27dk 16.3p 4.3r 1.0s 1.0b 1.7 3PM FG %53 · gelecek hafta 3 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-11-18 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Jaren Jackson Jr. yokken 19dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Lauri Markkanen yokken 22dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Lauri Markkanen yokken 22dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 19dk (normalde 14) ama o maçlarda Jusuf Nurkic da yoktu ve yakında dönüyor
   - son 4 maç: 26dk 17.2p 6.0r 2.2 3PM FG %58 · gelecek hafta 3 maç
 - **Taylor Hendricks (MEM)** — ROS Top 150–150+ · görüş 2026-11-17
   - Veride: beklenenden çok dakika aldı: 21dk (beklenen ~14); normalinin çok üstünde üretti (FG%, blok); dakikası arttı: son 3 maç 23dk (önceki maçlar 14); Ty Jerome yokken 23dk (normalde 11); Ty Jerome dönüşü ~19.11 bekleniyor (gelecek haftadan önce) — o maçta Ty Jerome, Isaiah Stewart oynamadı → büyük ihtimalle onların dakikası
@@ -77,8 +77,8 @@ _Son maç günü: 2026-11-18_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, STL, FT%, TO · geride PTS, AST, BLK, 3PM, FG% · oynanan maç 12–14 · kalan maç 19–21
 - Gelecek hafta (H6, The Monk): benim ilk 10 33 maç vs The Monk 34
-- H6 önerilen ilk 10: John Collins 3, Grayson Allen† 3, Norman Powell† 3, Jordan Goodwin† 4, Robert Williams III 4, Zach LaVine 3, Austin Reaves 3, Tyler Herro 4, Karl-Anthony Towns† 3, Jaxson Hayes 3 · yedek: Kevin Huerter† 3, Kel'el Ware 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Norman Powell F/G (bbm), Jordan Goodwin G (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Tyler Herro 4, Zach LaVine 3, Jaxson Hayes 3, Karl-Anthony Towns† 3, Robert Williams III 4, Austin Reaves 3, Grayson Allen† 3, Jordan Goodwin† 4, John Collins 3, Norman Powell† 3 · yedek: Kevin Huerter† 3, Kel'el Ware 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Jordan Goodwin G (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli PTS, STL, 3PM, FG%, TO · geride REB, BLK · punt: AST (6%)
 - En yakın alternatif: Kel'el Ware ↔ Grayson Allen (REB +8%, BLK +11%, 3PM -11%, FT% -6%, TO +3%)
 
