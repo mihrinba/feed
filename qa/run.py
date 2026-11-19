@@ -573,6 +573,9 @@ PROBE = r"""
     const m = (t.querySelector('small') || t).textContent.match(/\/(\d+) GP/); if (!m) return;
     let sum = 0, n = 0; const rs = tb.querySelectorAll('tr.pjr:not(.bn):not(.tot):not(.tt)'); rs.forEach(r => { const k = ((r.querySelector('.sgp, .pn small') || {}).textContent || '').match(/\/(\d+) (?:left|GP)/); if (k) { sum += +k[1]; n++; } });
     // Edit lineup rows show the swap instead of the count: checked only when every row has one
+    { const box = t.closest('#mus, .mi, .card'), h = box && box.querySelector('.mu-of'), hn = h && +((h.textContent.match(/\/(\d+)/) || [])[1]);   // K441: the team line's /N is the same N
+      if (hn && hn !== +m[1]) add('R172', `takım satırı /${hn}, Projected toplamı /${m[1]} GP`);
+      const g = +(((t.querySelector('small') || t).textContent.match(/([\d.]+)\/\d+ GP/) || [])[1]); if (g > +m[1] + 0.05) add('R172', `Projected toplamı ${g}/${m[1]} GP: beklenen maç paydayı geçiyor`); }
     if (n && n === rs.length && sum !== +m[1]) add('R172', `Projected toplamı /${m[1]} GP, oyuncu satırları /${sum}`); });
   // R173 (F134): NBA › Schedule — every number = that team's games in that fantasy week (D.nsched); 30 teams; rows sorted by the orange week (most games first)
   { const tb = document.querySelector('.scht'); if (tb && vis(tb)) { const D = JSON.parse(document.getElementById('data').textContent), NS = D.nsched || {};

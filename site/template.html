@@ -7069,7 +7069,10 @@ const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentC
 const pct = (m, a, d = 3) => a ? (m / a).toFixed(d).replace(/^0/, '') : '–';
 const fv2 = (c, v) => (c === 'fg' || c === 'ft') ? (v ? v.toFixed(2).replace(/^0/, '') : '–') : String(Math.round(v));
 // games left: the player's NBA team games after today this week (+ today's if not finished)
+const pjHas = (w, s) => { const k = pjKey(w); return !!(k && (((D.proj || {}).players || {})[s.player] || {})[k]); };   // K441
 function leftOf(w, s){
+  // K441 (Serhat 19 Kas 08:53, Y. Bloods "14 /33" over a "31.2/31 GP" total): games left come from the projection's day list when there is one — the rows, the total and this count agree
+  if (w.upcoming || (w === CUR && LIVEOK)) { const r = pjHas(w, s) ? pjRest(w, s) : null; if (r) return Math.max(0, r.sched - (r.outd || 0)); }
   if (w.upcoming) { const tm = (D.nbaTeam || {})[s.player] || s.nba, r = (D.injRet || {})[s.player];   // K31: out past this week (ESPN estimate) → no games; back mid-week → only the games from his return
     if (r && w.end && r > w.end) return 0;
     if (r && w.start && r > w.start) return Object.entries(D.nsched || {}).filter(([d, gs]) => d >= r && d <= w.end && gs.some(g => g.includes(tm))).length;
@@ -7093,7 +7096,8 @@ const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => 
 // K307 (Serhat 15 Kas, taslak onaylandı 16:27): games a starter misses through absence this week — outside the "/28" total, shown as "+3 missed".
 // Upcoming week: his team's games minus the ones from his return. This week (live): finished team games he did not play + games left he is out for.
 function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';
-  if (w.upcoming) return out ? Math.max(0, ((w.games || {})[tm] || 0) - leftOf(w, s)) : 0;
+  if (w.upcoming) { const r = pjHas(w, s) ? pjRest(w, s) : null; if (r) return r.outd || 0;
+    return out ? Math.max(0, ((w.games || {})[tm] || 0) - leftOf(w, s)) : 0; }
   // K355 (Serhat 16 Kas 11:05: "hafta bitince takımın kaç maç kaçırdığı bilgisi kayboluyor, dursun"): a finished week — his team's games that week minus the ones he played
   if (w.final) { let g = 0; Object.entries(D.nsched || {}).forEach(([d, gs]) => { if (d >= w.start && d <= w.end && gs.some(x => x[0] === tm || x[1] === tm)) g++; });
     const l = lineOf(w, s.player, 'week'); return Math.max(0, g - (l ? l.gp : 0)); }
@@ -7104,7 +7108,8 @@ function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D
     const g = d === today && LV.today && LV.today.games.find(g => g.teams.includes(tm));
     if (d < today || (g && g.state !== 'pre')) past++;
     else if ((D.out || []).includes(s.player) && (!ret || d < ret)) fut++; });
-  return Math.max(0, past - gp) + fut; }
+  const r = pjHas(w, s) ? pjRest(w, s) : null;   // K441: future outs = the projection's (as the rows)
+  return Math.max(0, past - gp) + (r ? r.outd || 0 : fut); }
 const teamMiss = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => n + missOf(w, s), 0);
 const liveCount = (w, t) => { if (!(w === CUR && LIVEOK && LV.today)) return 0;
   const gOf = {}; LV.today.games.forEach(g => g.teams.forEach(x => gOf[x] = g));
@@ -7322,7 +7327,7 @@ function ptable(w, team, compact){
     else if (PJM && (!bn || PRE)) { const x = pjLine(w, s), PG = pjPG && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
-      const pms = x.rest.drop.filter(d => d[1] !== 'b2b').length;   // K307: projected "0.9/1 left", absences "+1 missed"
+      const pms = x.rest.outd || 0;   // K307: projected "0.9/1 left", absences "+1 missed"
       if (!bn) PJT.pms += pms;   // K428: the total's /N = the rows' /N summed (only future outs leave it; past misses are not in sched)
       gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pms)} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
       const zz = x.g > 0 ? PJZ(PG ? pjPgL(x.l, x.g) : x.l, PG) : null; if (!bn && zz != null) ZT += zz;   // F124
@@ -7573,7 +7578,7 @@ function pjLiveP(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.i
   if (tg === 'O' && r && d < r) return 0; return p; }
 function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
   if (!x) { out.sched = leftOf(w, s); return out; }
-  const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay(), base = x.g ? Object.fromEntries(KEYS.map(c => [c, (x.tot[c] || 0) / x.g])) : zero(), bm = (x.pg || {}).min || 1;
+  out.outd = 0; const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay(), base = x.g ? Object.fromEntries(KEYS.map(c => [c, (x.tot[c] || 0) / x.g])) : zero(), bm = (x.pg || {}).min || 1;
   if (x.pg && x.pg.fg != null) base.fgm = base.fga * x.pg.fg; if (x.pg && x.pg.ft != null) base.ftm = base.fta * x.pg.ft;   // the week totals are rounded to one decimal: makes come from the exact projected percentage
   (x.days || []).forEach(([d, p, m]) => { if (w === CUR && LIVEOK) { if (d < today) return;      // a day already played is in his real line, never twice
         if (d === today) { const g = LV.today && LV.today.games.find(g => g.teams.includes(team)), lv = LV.today && LV.today.players[nm(s.player)];
@@ -7582,7 +7587,9 @@ function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.p
           if (lv && g && g.state === 'in') { const left = g.per > 4 ? (g.clk || 0) / 2880 : Math.max(0, ((4 - (g.per || 1)) * 720 + (g.clk || 0)) / 2880), rm = Math.max(0, Math.min(m - (lv.min || 0), m * left));
             out.min += rm; out.live = rm; out.liveTot = zero(); KEYS.forEach(c => { const v = base[c] * (bm ? rm / bm : 1); out.tot[c] += v; out.liveTot[c] = v; }); return; }
           if (lv || (g && g.state === 'post')) return; } }
-    out.sched++; p = pjLiveP(s.player, d, p); if (p <= 0) return; out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
+    out.sched++; p = pjLiveP(s.player, d, p);
+    // K441: a game he is out for (the projection's own day list, after today's injury news) — the one count every GP / out number uses
+    if (p <= 0) { if ((x.drop || []).some(z => z[0] === d && z[1] !== 'b2b')) out.outd++; return; } out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
   out.drop = (x.drop || []).filter(d => !(w === CUR && LIVEOK) || d[0] >= today);
   return out; }
 // tonight's projected line for one player (Projected on, Today's stats): today's game only, with the live chance he plays (K301)
@@ -9692,7 +9699,7 @@ function wtable(w, team){
       const why = x.rest.drop.map(d => d[1] === 'b2b' ? 'B2B rest' : 'out').filter((v, i, a) => a.indexOf(v) === i).join(', ');
       const zz = x.g > 0 ? PJZ(pjPG && !isCur ? pjPgL(x.l, x.g) : x.l, pjPG && !isCur) : null; if (!bn && zz != null) ZT += zz;   // F124: the projected value
       const ld = LUD(w, team, s);   // wide: a picked slot turns the line under each name into what the swap would do
-      const pmw = x.rest.drop.filter(d => d[1] !== 'b2b').length; if (!bn) PJT.pms += pmw; const whyw = x.rest.drop.some(d => d[1] === 'b2b') ? 'B2B rest' : '';   // S196: outs as +N, not inside the /N
+      const pmw = x.rest.outd || 0; if (!bn) PJT.pms += pmw; const whyw = x.rest.drop.some(d => d[1] === 'b2b') ? 'B2B rest' : '';   // S196: outs as +N, not inside the /N
       sub = ld ? ld : `${ZTAG(zz).replace('pjz', 'pjz pjz0')}<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pmw)} GP${pmw ? ` <span class="gpms">+${pmw} out</span>` : ''} · ${esc(s.nba)}${whyw ? ' · ' + whyw : ''}`; zw = zz; row = x.g > 0 || x.gp ? cells(LL) : dash; soon = true; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
       const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l && (l.gp || !bn) ? cells(l) : bn ? dash : cells({...zero(), gp: 0}); }   // K307; K366: a bench row with no game played says – , not zeros

@@ -28,7 +28,7 @@ görüntülerden bakar.
 | R169 | Team › Roster özet kartı (S189): var, 9 değer, değerler kutusuna sığıyor. | `qa/run.py` |
 | R170 | Oyuncu kartı bandı, telefon (S190): sahip ve sakatlık çipleri aynı satırda (üstleri aynı hizada). | `qa/run.py` |
 | R171 | News penceresi (S203): kart başlığındaki durum rozeti (O / D / Q) başlık satırının içinde tam görünür; uzun satırda yalnız konum · takım · sahip metni kısalır. Ekran testi `tnews_inj`. | `qa/run.py` |
-| R172 | Projected toplam satırı (S196, K428): "/N GP"deki N, ilk 10'un satırlarındaki /N'lerin toplamı (geçmişte kaçan maçlar zaten dışarıda; yalnız ileride kesinleşen yokluklar düşülür); "+N out" takım satırındakiyle aynı. | `qa/run.py` |
+| R172 | Projected toplam satırı (S196, K428): "/N GP"deki N, ilk 10'un satırlarındaki /N'lerin toplamı (geçmişte kaçan maçlar zaten dışarıda; yalnız ileride kesinleşen yokluklar düşülür); "+N out" takım satırındakiyle aynı. | `qa/run.py` K441 (19 Kas): takım satırının /N'i de aynı; beklenen maç (pay) paydayı geçmez. Tek kaynak: projeksiyonun gün listesi (oynanacak / out). |
 | R173 | NBA › Schedule (S204): 30 takım; her sayı o takımın o fantezi haftasındaki maç sayısı (program); satırlar turuncu haftaya göre çoktan aza. Ekran testi `nba_sch`. | `qa/run.py` |
 | R174 | Schedule penceresi (S204): maç kutusu sayısı = dokunulan sayı; listedeki herkes boşta (hiçbir MihriNBA kadrosunda değil), değere göre sıralı. Ekran testi `nba_sch_cell`. | `qa/run.py` |
 | R175 | Telefon (S209): açık pencerenin (oyuncu kartı, takım penceresi, News, Schedule) üstü ekranın üstünden en çok 28 px aşağıda. | `qa/run.py` |
