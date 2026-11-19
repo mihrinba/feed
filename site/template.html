@@ -6640,6 +6640,15 @@ html:root[data-theme="dark"] body .tpkh .uwbtn{background:transparent;color:#a9c
 #uw .uwg i.gap{flex:0 0 6px;max-width:6px;background:none} #uw .uwv small.pjv2{color:#6b4fd8;font:700 11px Oswald,sans-serif}
 #uw .uwls .uwg i.pj{flex:1 1 0;max-width:12px;width:auto}
 #uw .uwlg i.pjd{border:2px dashed #6b4fd8;border-radius:2px;background:color-mix(in srgb,#6b4fd8 14%,transparent)}
+/* Serhat 19 Kas 17:26 (Wonderkid, phone: figures ran into each other): the row label sits above its nine figures on phones; figures a size smaller */
+@media (max-width:699px){
+  .tptc3 .tptr{display:block !important;margin-top:4px} .tptc3 .tptr>em{display:block;padding:0 6px 2px;font-size:10px}
+  html body .tprs .tptc3 .tptg b{font-size:14px} .tptc3 .tptr .tptg span{padding:2px 0 1px}
+}
+html body .tprs .tptc .tptl b{white-space:nowrap} html body .tprs .tptc .tptl small{white-space:nowrap;font-weight:600;color:var(--muted)}
+html body .tprs .tptc3 .tptg{grid-template-columns:repeat(9,minmax(0,1fr));column-gap:2px}
+html body .tprs .tptc3 .tptg span{align-items:center !important;text-align:center !important;justify-content:flex-start}
+html body .tprs .tptc3 .tptg span b,html body .tprs .tptc3 .tptg span i,html body .tprs .tptc3 .tptg span small{text-align:center !important;width:100%}
 </style>
 </head>
 <body>
@@ -9452,7 +9461,7 @@ function teamPage(team, inline){
         return `<span class="${cl}" title="${ord(r)} of ${N2} teams"><i>${c.short}</i><b>${disp(me_[1], c.key)}</b><small>${ord(r)}</small></span>`; }).join('')}</div></div>`; };
     const pjx = XP() && Object.keys(PJP).length;
     // Serhat 19 Kas 14:43: Season only; with projections on, a tap on the card opens Next wk and ROS (and closes them); without projections a tap does nothing
-    return `<div class="tptc tptc3${pjx ? ' tpx' : ''}${pjx && tpSumOpen ? ' open' : ''}"${pjx ? ' data-tpsum role="button" aria-expanded="' + tpSumOpen + '"' : ''}><div class="tptl"><b>Starting 10 · per game${pjx ? `<i class="tpsv">${tpSumOpen ? '▴' : '▾'}</i>` : ''}</b><small>${info} · rank among ${TM.length} teams</small></div>${line('Season', getS)}${pjx && tpSumOpen ? line('Next wk', getP('next')) + line('ROS', getP('ros')) : ''}</div>`; })();
+    return `<div class="tptc tptc3${pjx ? ' tpx' : ''}${pjx && tpSumOpen ? ' open' : ''}"${pjx ? ' data-tpsum role="button" aria-expanded="' + tpSumOpen + '"' : ''}><div class="tptl"><b>Starting 10${pjx ? `<i class="tpsv">${tpSumOpen ? '▴' : '▾'}</i>` : ''}</b><small>per game · rank of ${TM.length}</small></div>${line('Season', getS)}${pjx && tpSumOpen ? line('Next wk', getP('next')) + line('ROS', getP('ros')) : ''}</div>`; })();
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
   // category rank as bars: taller = better (1 = full), green top 3, red bottom 3

@@ -25,7 +25,7 @@ görüntülerden bakar.
 | R166 | Oyuncu kartı › maç istatistik satırı (S183): tek satır, 9 kategori (sıfırlar dahil), yazı en az 10 px. | `qa/run.py` |
 | R167 | Oyuncu kartında metindeki oyuncu adları tıklanır (S184). | `qa/run.py` |
 | R168 | Matchups Now ↔ Projected (S187): sayfa kaymaz, skor ve kart yerinde, skor yazı boyu aynı; "projected final" skora göre ortalı. | `qa/run.py` |
-| R169 | Team › Roster özet kartı (S189): var, 9 değer, değerler kutusuna sığıyor. | `qa/run.py` |
+| R169 | Team › Roster özet kartı (S189; 19 Kas: takım penceresinde de, `tpage`): var, 9 değer, değerler kutusuna sığıyor. | `qa/run.py` |
 | R170 | Oyuncu kartı bandı, telefon (S190): sahip ve sakatlık çipleri aynı satırda (üstleri aynı hizada). | `qa/run.py` |
 | R171 | News penceresi (S203): kart başlığındaki durum rozeti (O / D / Q) başlık satırının içinde tam görünür; uzun satırda yalnız konum · takım · sahip metni kısalır. Ekran testi `tnews_inj`. | `qa/run.py` |
 | R172 | Projected toplam satırı (S196, K428): "/N GP"deki N, ilk 10'un satırlarındaki /N'lerin toplamı (geçmişte kaçan maçlar zaten dışarıda; yalnız ileride kesinleşen yokluklar düşülür); "+N out" takım satırındakiyle aynı. | `qa/run.py` K441 (19 Kas): takım satırının /N'i de aynı; beklenen maç (pay) paydayı geçmez. Tek kaynak: projeksiyonun gün listesi (oynanacak / out). |

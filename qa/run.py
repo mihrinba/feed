@@ -650,9 +650,10 @@ PROBE = r"""
     if (f < 10) add('R166', `istatistik satırı yazısı ${f} px (en az 10)`);
     if (q.querySelectorAll('.k4s').length < 9) add('R166', `istatistik satırında ${q.querySelectorAll('.k4s').length} kategori (9: 7 sayı + FG + FT)`); });
   // R169 (F131, Serhat 17 Kas 22:37, çizim C): Team › Roster'da Day / Season avg anahtarının altında özet kartı; 9 değer, taşma yok
-  if (view === 'team') { const tc = document.querySelector('.tprs .tptc'); if (!tc) add('R169', 'Roster özet kartı yok'); else {
+  if (view === 'team' || view === 'tpage') { const tc = document.querySelector(view === 'tpage' ? '#tpage .tprs .tptc' : '#out .tprs .tptc');   /* 19 Kas 17:26: another team's window too */ if (!tc) add('R169', 'Roster özet kartı yok'); else {
     const v = [...tc.querySelectorAll('.tptg b')]; if (v.length !== 9) add('R169', `özet kartında ${v.length} değer`);
-    v.forEach(e => { if (e.scrollWidth > e.parentElement.clientWidth + 1) add('R169', `özet değeri sığmıyor: ${e.textContent}`); }); } }
+    v.forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const t = g.getBoundingClientRect(), c = e.parentElement.getBoundingClientRect(); if (e.scrollWidth > e.parentElement.clientWidth + 1 || t.left < c.left - .5 || t.right > c.right + .5) add('R169', `özet değeri sığmıyor: ${e.textContent}`); });   // Serhat 19 Kas 17:26: figures ran into each other (the text itself, not its box)
+    const tl = tc.querySelector('.tptl'); if (tl && [...tl.children].some(x => { const g = document.createRange(); g.selectNodeContents(x); return g.getClientRects().length > 1; })) add('R169', 'özet başlığı iki satıra bölünüyor'); } }
   // R170 (F132, Serhat 17 Kas 21:18, çizim A): telefonda oyuncu kartı bandında sahip ve sakatlık çipleri yan yana (aynı satır)
   if (innerWidth < 700) { const bd = document.querySelector('#help .n1band'); if (bd && vis(bd)) { const ch = [...bd.querySelectorAll('.n1br .ptg > .n1tg:not(.ro), .n1br .ptg > .pinj')].filter(vis);
     if (ch.length > 1 && Math.abs(ch[0].getBoundingClientRect().top - ch[1].getBoundingClientRect().top) > 3) add('R170', 'sahip ve sakatlık çipleri alt alta'); } }
