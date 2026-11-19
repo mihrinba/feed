@@ -9375,12 +9375,13 @@ function teamPage(team, inline){
     const pc = (m, a) => !a ? '–' : m >= a ? '1.0' : (m / a).toFixed(2).replace(/^0/, ''), f = v => tpStat === 'avg' && v < 100 ? v.toFixed(1) : String(Math.round(v));
     const V = n ? [pc(z.fgm, z.fga), pc(z.ftm, z.fta), f(z.tpm), f(z.pts), f(z.reb), f(z.ast), f(z.stl), f(z.blk), f(z.tov)] : D.cats.map(() => '–');
     const dd0 = new Date(TDD + 'T12:00:00Z'), dlab = dd0.toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'}) + ' ' + dd0.getUTCDate();
-    const info = tpStat === 'avg' ? `${n} active` : ng ? `${n} of ${ng} played` : 'no games';
+    const info = tpStat === 'avg' ? (n ? `${n} active` : 'best 10') : ng ? `${n} of ${ng} played` : 'no games';
     // F138 (Serhat 19 Kas): Season avg — each figure against the other 13 teams' starting 10 on the same measure (rank: top third green,
     // bottom third red, like Category rank); with Experimental features and projections, Next week and ROS rows (projected per game)
     if (tpStat !== 'avg') return `<div class="tptc"><div class="tptl"><b>${'Total · ' + esc(dlab)}</b><small>${info}</small></div><div class="tptg">${D.cats.map((c, i) => `<span><i>${c.short}</i><b>${V[i]}</b></span>`).join('')}</div></div>`;
     const lw = CUR || W.at(-1), TM = Object.keys(D.rosters || {}), K0 = ['fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'];
-    const st10 = t => (lw && roster(lw, t).filter(x => x.starter && x.player && x.pos !== 'IL').map(x => x.player)) || [];
+    const st10 = t => { for (const w of [lw, (UP || [])[0]]) { const L = w ? roster(w, t).filter(x => x.starter && x.player && x.pos !== 'IL').map(x => x.player) : []; if (L.length) return L; }
+      return (D.rosters[t] || []).filter(p => !p.il).map(p => p.name).sort((a, b) => ((PR[b] || {}).zt || -9) - ((PR[a] || {}).zt || -9)).slice(0, 10); };   // no lineup read yet: next week's, else his 10 best by value
     const PJP = (D.proj || {}).players || {}, SPR = {}; playerPool(LASTP(), true).forEach(r => SPR[r.name] = r.t);
     const getS = n => { const t = SPR[n]; return t && t.gp ? Object.fromEntries(K0.map(k => [k, (t[k] || 0) / t.gp])) : null; };
     const getP = k => n => { const x = PJP[n], pg0 = x && (k === 'ros' ? x.ros && x.ros.pg : x[k] && x[k].pg); if (!pg0) return null; const rp = (x.ros && x.ros.pg) || {}, pg = {...pg0};
