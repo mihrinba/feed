@@ -7360,7 +7360,7 @@ function detailCat(w, A, B){
       const mineB = B.team === sel.value, mineA = A.team === sel.value;      // your matchup: your edge green, theirs red
       const ca = ga ? (mineB ? 'r' : 'g') : '', cb = gb ? (mineA ? 'r' : 'g') : '';
       // now (0 until games start) | small: their average week so far | CAT | small average | now
-      return `<div class="cr hp"><span>${fv(c.key, A.vals[c.key])}</span><em class="pv aw ${ca}">${fv2(c.key, a)}</em><i>${c.short}</i><em class="pv aw ${cb}">${fv2(c.key, b)}</em><span>${fv(c.key, B.vals[c.key])}</span></div>`; }).join('');
+      return `<div class="cr hp"><span>${fv(c.key, A.vals[c.key])}</span><em class="pv aw ${ca}">${fv3(c.key, a)}</em><i>${c.short}</i><em class="pv aw ${cb}">${fv3(c.key, b)}</em><span>${fv(c.key, B.vals[c.key])}</span></div>`; }).join('');
     const hd = `<div class="cr hp hh"><span>Now</span><em class="pv">Avg wk</em><i></i><em class="pv">Avg wk</em><span>Now</span></div>`;
     return `<div class="md"><div class="cmp pjx">${hd}${cr}</div><div class="crh">Avg wk = average week so far (${nW > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div></div>`;
   }
@@ -7384,7 +7384,7 @@ function detailCat(w, A, B){
           return `<div class="cr pjb" title="${tt}"><span class="pjv${wa ? ' w' : ''}">${(c.key === 'fg' || c.key === 'ft' ? fv3 : fv2)(c.key, q.pa)}</span><i>${c.short}<span class="tug pjt">${wd2 >= 2 ? `<b class="${wa ? 'l' : 'r'}" style="width:${wd2 + 3}px"></b>` : ''}</span></i><span class="pjv${wa ? '' : ' w'}">${(c.key === 'fg' || c.key === 'ft' ? fv3 : fv2)(c.key, q.pb)}</span></div>`; }
         if (PJ.up) return `<div class="cr hp pju"><span class="pjv${q.win === 'A' ? ' w' : ''}">${fv2(c.key, q.pa)}</span><i>${c.short}${pp}</i><span class="pjv${q.win === 'B' ? ' w' : ''}">${fv2(c.key, q.pb)}</span></div>`;
         // one line: now | projected | CAT + chance | projected | now
-        return `<div class="cr hp pju pjc"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}<small class="pjv">${fv2(c.key, q.pa)}</small></span><i>${c.short}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}<small class="pjv">${fv2(c.key, q.pb)}</small></span></div>`; }
+        return `<div class="cr hp pju pjc"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}<small class="pjv">${fv3(c.key, q.pa)}</small></span><i>${c.short}${pp}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}<small class="pjv">${fv3(c.key, q.pb)}</small></span></div>`; }
       return `<div class="cr"><span class="${o==='G'?'w':''}">${fv3(c.key, a)}</span><i>${c.short}${bar}</i><span class="${o==='M'?(mine?'w bad':'w'):''}">${fv3(c.key, b)}</span></div>`; }).join('');
     const hd = '';   // F126: no "Now · projected / Win %" header
     return `<div class="md"><div class="cmp${PJ ? ' pjux' : ''}${mine ? '' : ' ot'}" style="--ta:${TCOL(A.team)};--tb:${TCOL(B.team)}">${hd}${cr}</div></div>`;
@@ -10026,7 +10026,7 @@ function muWide(w, me){
       // F102: projected totals — a week still to start shows only them; a week in progress shows them small under the real number
       if (q && PJ.up) { const c3 = k => !q.win ? 'tie' : q.win !== k ? '' : !mine ? 'w' : (k === 'A' ? A : B) === meA ? 'g' : 'r';
         return {c, a: `<td class="cv pjv ${c3('A')}"><span>${fv2(c.key, q.pa)}</span></td>`, b: `<td class="cv pjv ${c3('B')}"><span>${fv2(c.key, q.pb)}</span></td>`}; }
-      const pjs = x => q ? `<small class="pjv cvp">${fv2(c.key, x)}</small>` : '';
+      const pjs = x => q ? `<small class="pjv cvp">${fv3(c.key, x)}</small>` : '';
       return {c, a: `<td class="cv ${cl(A)}"><span>${fv3(c.key, A.vals[c.key])}</span>${pjs(q && q.pa)}</td>`, b: `<td class="cv ${cl(B)}"><span>${fv3(c.key, B.vals[c.key])}</span>${pjs(q && q.pb)}</td>`}; });
     const SD = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';   // F69: the team whose players are shown (1080–1439, list open) = its row of the category table
     const ctr = (R, k) => `<tr class="${R.team === me ? 'me' : ''}${SD === k ? ' mu-sel' : ''}" data-wsd="${esc(R.team)}"><td class="t">${SN(R.team)}</td>${cat.map(x => x[k.toLowerCase()]).join('')}</tr>`;
