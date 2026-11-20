@@ -6715,6 +6715,43 @@ html body #out .glz{min-height:320px}   /* K470: a box score still to draw keeps
   html body #tpage>.tpg>.card.tpr{margin:0 !important;border-radius:0 !important;border:0 !important;border-top:1px solid var(--line) !important;box-shadow:none !important;width:100% !important;max-width:none !important;box-sizing:border-box}
   html body #tpage>.tpg>.tpmini{margin-left:0 !important;margin-right:0 !important}
 }
+/* F150 (Serhat 20 Kas 00:43): Form — game strip (roster Form view, Players › View: Form); Players filters as one chip row */
+:root{--f1:#1f8f4e;--f2:#63b886;--f3:#d6dae2;--f4:#e39a86;--f5:#b8463c;--fp:#7c5ce6}
+:root[data-theme="dark"]{--f3:#3a4458;--f4:#c9705c;--f5:#8f3530}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--f3:#3a4458;--f4:#c9705c;--f5:#8f3530} }
+.frm{display:grid;gap:4px;min-width:0}
+.frs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) 6px repeat(4,minmax(0,1fr));gap:2px;align-items:center}
+.frs i{display:block;height:18px;border-radius:3px;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 25%,transparent)}
+.frs i.t1{background:var(--f1);box-shadow:none} .frs i.t2{background:var(--f2);box-shadow:none} .frs i.t3{background:var(--f3);box-shadow:none} .frs i.t4{background:var(--f4);box-shadow:none} .frs i.t5{background:var(--f5);box-shadow:none}
+.frs i.pj{box-shadow:inset 0 0 0 2px var(--fp);outline:0;opacity:.85} .frs i.n{box-shadow:none;background:color-mix(in srgb,var(--muted) 10%,transparent)}
+.frs .frsep{display:block;height:22px;width:2px;margin:0 auto;background:var(--fp);border-radius:1px}
+.frs .frno{grid-column:span 4;font:600 10.5px Inter,sans-serif;color:var(--muted);font-style:normal;text-align:center;white-space:nowrap}
+.frl{display:flex;justify-content:space-between;gap:8px;font:700 11.5px Inter,sans-serif;white-space:nowrap}
+.frl .up{color:var(--g)} .frl .dn{color:var(--m)} .frl .fl{color:var(--muted)} .frl .frp{color:var(--fp)}
+.frleg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:8px 0 10px;font:600 10.5px Inter,sans-serif;color:var(--muted)}
+.frleg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.frleg i.t1{background:var(--f1)} .frleg i.t2{background:var(--f2)} .frleg i.t3{background:var(--f3)} .frleg i.t4{background:var(--f4)} .frleg i.t5{background:var(--f5)} .frleg i.pj{box-shadow:inset 0 0 0 2px var(--fp)}
+.frleg small{flex-basis:100%;font:500 10.5px Inter,sans-serif}
+html body .tprs table.tpfm thead,html body .tprs table.tpfm colgroup{display:none !important} html body .tprs table.tpfm tbody{width:100% !important;align-self:stretch} html body .tprs table.tpfm tbody tr{display:table;width:100%;table-layout:fixed} html body .tprs table.tpfm tbody td.sl{width:44px} html body .tprs table.tpfm tbody td.tpi:empty{display:none}
+html body .tprs tr.tpfr td{padding:2px 12px 10px !important}
+html body .tprs .rd-tg button{padding:7px 11px}
+html body #out .plt .frleg{margin:10px 14px 4px}
+html body #out table.plf td.pn{padding:9px 14px 10px 4px;max-width:none;width:auto} html body #out table.plf td.pn .pnl b{max-width:none} html body #out table.plf td.pn{display:flex !important;flex-wrap:wrap;align-items:baseline;column-gap:6px} html body #out table.plf td.pn small{flex:1 1 0;min-width:0} html body #out table.plf .frc{margin-top:6px;flex:0 0 100%}
+html body .tprs .frleg{padding:0 4px} html body #out table.plf td.pn small{display:block;font:500 11px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #out .pf2 .pfa2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+html body #out .pf2 .pch2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 11px;font:600 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+html body #out .pf2 .pch2 em{font-style:normal;color:var(--fp);font-weight:700} html body #out .pf2 .pch2 s{text-decoration-thickness:2px}
+html body #out .pf2 .pch2.on{border-color:var(--acc);color:var(--acc)}
+html body #out .pf2 .pch2[aria-expanded="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+html body #out .pf2 .pfpop{display:block;margin-top:8px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft);max-width:640px}
+html body #out .pf2 .pfpop .pchips{display:flex;flex-wrap:wrap;gap:6px}
+html body #out .pf2 .pfpop .pchips .pfc{flex:0 0 auto;grid-column:auto;padding:0 12px;height:30px}
+html body #out .pf2 .pfpop .pchips.pg-punt{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px} html body #out .pf2 .pfpop .pchips.pg-punt .pfc{padding:0;min-width:0}
+html body #out .pf2 .pfpop .pft{margin:10px 0 6px} html body #out .pf2 .pfpop .pft:first-child{margin-top:0}
+html body #out .pf2 .pfpop .pfh{margin:0 0 8px}
+html body #out .pf2 .pfz{margin-top:8px}
+html body .tprs table.tpfm td.tpi{padding:8px 12px 8px 4px;vertical-align:middle}
+html body .tprs table.tpfm{width:auto !important;display:block !important} html body .tprs .frleg{padding:0 16px}
 </style>
 </head>
 <body>
@@ -9336,6 +9373,26 @@ function uwProj(n, b){ const p = ((D.proj || {}).players || {})[n]; if (!p) retu
     const out = (D.out || []).includes(n) || (D.inj || {})[n] === 'O';
     if (tm && !(out && !ret)) SCHW().filter(w => w.week > last && w.week <= last + 2).forEach(w => add(p.ros.pg, schGames(tm, w).filter(z => !out || z.d >= ret).length * (p.gp_rate || .9))); }
   if (!(g > .05)) return null; const l = {}; PK.forEach(k => l[k] = tot[k] / g); return {v: uwZ(l, b), g}; }
+// F150 (Serhat 20 Kas 00:43, design A "game strip"): a player's form at a glance — his last 10 games as squares coloured by the rank that night is
+// worth (that game's z on the season-average rank scale: a Top 25 night is dark green), next week's games as dashed squares from the projection;
+// under it last 5 games' rank (▲ / ▼ against his season rank) and next week's. Fixed window: last 10 / next week (no picker). Punts count (BUILD).
+const FRC = {};
+function frRanks(b){ const today = D.demoLive ? D.demoLive.date : nbaDay(), k = (b ? [...BUILD].sort().join(',') : '') + '|' + today + '|' + D.generated; if (FRC[k]) return FRC[k]; const zs = [];
+  Object.keys(D.glog || {}).forEach(n => { const G = D.glog[n].filter(r => r[0] <= today && (r[2] || 0) > 0); if (G.length < 6) return; const a = uwAgg(n, G[0][0], today), z = a ? uwZ(a.l, b) : null; if (z != null) zs.push(z); });
+  zs.sort((x, y) => y - x); return FRC[k] = zs; }
+function frRank(z, b){ if (z == null) return null; const zs = frRanks(b); let lo = 0, hi = zs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (zs[m] > z) lo = m + 1; else hi = m; } return lo + 1; }
+const frT = r => r == null ? 'n' : r <= 25 ? 't1' : r <= 75 ? 't2' : r <= 150 ? 't3' : r <= 250 ? 't4' : 't5';
+function frProj(n, b){ const x = ((D.proj || {}).players || {})[n], q = x && x.next; if (!q || !q.pg || !(q.g > .05)) return null; const pg = {...q.pg}, rp = (x.ros && x.ros.pg) || {};
+  if (pg.fga == null) { pg.fga = rp.fga || 0; pg.fgm = (pg.fg != null ? pg.fg : rp.fg || 0) * pg.fga; } if (pg.fta == null) { pg.fta = rp.fta || 0; pg.ftm = (pg.ft != null ? pg.ft : rp.ft || 0) * pg.fta; }
+  return {r: frRank(uwZ(pg, b), b), g: q.g}; }
+function FRM(n){ const b = buildOn(), today = D.demoLive ? D.demoLive.date : nbaDay(), G = ((D.glog || {})[n] || []).filter(r => r[0] <= today && (r[2] || 0) > 0), L = G.slice(-10);
+  const ag = k => { if (G.length < k) return null; const a = uwAgg(n, G[G.length - k][0], today); return a ? frRank(uwZ(a.l, b), b) : null; };
+  const sr = G.length >= 6 ? ag(G.length) : null, l5 = ag(Math.min(5, G.length) || 1), pj = frProj(n, b), ng = pj ? Math.max(0, Math.min(4, Math.round(pj.g))) : 0;
+  const cells = '<i class="n"></i>'.repeat(10 - L.length) + L.map(r => { const k = frRank(uwZ(uwLine(r), b), b); return `<i class="${frT(k)}" title="${esc(r[0].slice(5))} ${esc(r[1] || '')} · #${k}"></i>`; }).join('');
+  const nx = ng ? `<i class="pj ${frT(pj.r)}" title="next week · #${pj.r}"></i>`.repeat(ng) + '<i class="n"></i>'.repeat(4 - ng) : '<em class="frno">no games</em>';
+  const tr = sr == null || l5 == null ? ['fl', ''] : l5 < sr * .75 ? ['up', '▲ '] : l5 > sr * 1.33 ? ['dn', '▼ '] : ['fl', ''];
+  return `<div class="frm"><div class="frs">${cells}<b class="frsep"></b>${nx}</div><div class="frl"><span class="${tr[0]}">${tr[1]}last 5 ${l5 ? '#' + l5 : '–'}</span><span class="frp">next week ${pj && ng ? '#' + pj.r : '–'}</span></div></div>`; }
+const FORMLEG = () => `<div class="frleg"><span><i class="t1"></i>Top 25</span><span><i class="t2"></i>26–75</span><span><i class="t3"></i>76–150</span><span><i class="t4"></i>151–250</span><span><i class="t5"></i>250+</span><span><i class="pj"></i>next week</span><small>each square = one game, by the rank that night is worth${buildOn() ? ' · punt ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') : ''}</small></div>`;
 function uwBody(me){ const x = uwData(me); if (!x) return '<div class="tne">No finished week yet.</div>';
   const {L, S, b} = x, sc = d => Math.max(2, Math.min(22, Math.abs(d) / 1.4 * 22)), off = v => v == null || L == null ? null : Math.max(-22, Math.min(22, -(v - L) / 1.4 * 22));
   const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), wl = x.ws.length > 1 ? `W${x.ws[0].week}–W${x.ws[x.ws.length - 1].week}` : `W${x.ws[0].week}`;
@@ -9521,14 +9578,14 @@ function teamPage(team, inline){
   // F144: z of each figure — Season avg: the player's season z (pool); a day: that game's line against the per-game spread
   const NBp = (((D.norms || {})[LP.week] || {}).season || {}).pg, lzOf = (l, c) => { if (!NBp || !NBp[c] || !l) return null; const v = c === 'fg' ? (+l.fgm || 0) - NBp.lg.fg * (+l.fga || 0) : c === 'ft' ? (+l.ftm || 0) - NBp.lg.ft * (+l.fta || 0) : c === 'tov' ? -(+l.tov || 0) : (+l[c] || 0); return (v - NBp[c][0]) / (NBp[c][1] || 1); };
   const ZS = () => [];   // Serhat 19 Kas 21:27: roster rows are not coloured any more (S220 withdrawn)
-  const avgRow = s => s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${(z => VALS(s.player).map((v, i) => `<span${z[i] != null ? ` style="${HEATS(z[i])}"` : ''}>${v}</span>`).join(''))(ZS(s.player))}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
+  const avgRow = s => tpStat === 'form' ? WIDE.matches ? '' : `<tr class="tpav tpfr${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}">${FRM(s.player)}</td></tr>` : s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${(z => VALS(s.player).map((v, i) => `<span${z[i] != null ? ` style="${HEATS(z[i])}"` : ''}>${v}</span>`).join(''))(ZS(s.player))}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
   // K259 (S92): a finished day he did not play although his team did → "OUT · did not play (illness)" on that day, the tag says OUT;
   // other days (Season, today): ESPN's tag, with "missed Mon" while his team's last game is one he missed
   const tMiss = s => TDY && TDD < TD0 && !s.gone && s.pos !== 'NX' && !tLine(s.player) && tGame(s) && tGame(s).state === 'post' && ((D.glog || {})[s.player] || []).length;
   const row = s => { const nba = s.nba, ms = tMiss(s), ml = !ms && !(TDY && TDD < TD0) && !s.gone && s.pos !== 'NX' ? MISSL(s.player) : null,   // K263: also with an O / Q tag (Markkanen)
       inj = ms ? 'OUT' : ((D.inj || {})[s.player] || ''), g = gms(s), r = rk(s.player);
     const tgs = tGame(s) && !s.gone && s.pos !== 'NX' && s.pos !== 'IL' ? ' tg-' + tGame(s).state : '';   // S139: a thin bar for a game that day (orange later, green on, grey over)
-    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog nx' : ''}${s.gone ? ' gone' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}${tgs}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? `${tState(s)} · <span class="tpgone">dropped</span>` : s.pos === 'NX' ? ` · <span class="tpgone">from W${s.from}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml && !(tGame(s) && tGame(s).state !== 'pre') ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi"><div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div></td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
+    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog nx' : ''}${s.gone ? ' gone' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}${tgs}"><td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td><td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? `${tState(s)} · <span class="tpgone">dropped</span>` : s.pos === 'NX' ? ` · <span class="tpgone">from W${s.from}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml && !(tGame(s) && tGame(s).state !== 'pre') ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi">${tpStat === 'form' ? (WIDE.matches ? FRM(s.player) : '') : `<div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div>`}</td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
   const starters = slots.filter(s => !['BN', 'IL', 'NX'].includes(s.pos)), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL'), nxg = slots.filter(s => s.pos === 'NX');
   // F131 (Serhat 17 Kas 20:55; B 21:04 → C 22:37: "siyah olmayan"): a summary card under the Day | Season avg switch — the starters' season averages summed
   // (FG / FT from makes / attempts), or the chosen day's lines summed; same columns as the rows
@@ -9635,8 +9692,8 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button>${team === sel.value ? UWBTN() : ''}</div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat !== 'avg'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button></span></div>${TOT}
-      <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${tpStat === 'form' ? FORMLEG() : TOT}
+      <table${tpStat === 'form' ? ' class="tpfm"' : ''}><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div></th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<div class="card tpr tps tn1s"><div class="tpk tpkh"><b>Waiver</b></div>${budget}${moves}</div>` : ''}</div>`;
 }
 // F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
@@ -9646,7 +9703,7 @@ function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySe
 document.addEventListener('scroll', e => { if (e.target && e.target.id === 'tpage') tpMini(); }, {capture: true, passive: true});
 function closeTeam(){ const tp = $('#tpage'); if (tp) tp.classList.remove('on'); document.body.classList.remove('tpon'); }
 let stInf = false, tpSumOpen = false;   // F138: Starting 10 summary — Next wk / ROS shown   // K362: the standings' (i) legend, open / closed
-let tpScope = 'day', tpDay = null, tpStat = (() => { try { return st.get('tpst') === 'avg' ? 'avg' : 'day'; } catch (e) { return 'day'; } })();   // F92 (Serhat 10 Kas): the roster opens on Today (Season is one tap away)
+let tpScope = 'day', tpDay = null, tpStat = (() => { try { const v = st.get('tpst'); return v === 'avg' || v === 'form' ? v : 'day'; } catch (e) { return 'day'; } })();   // F150: + Form   // F92 (Serhat 10 Kas): the roster opens on Today (Season is one tap away)
 // F26: who was on a fantasy team on a day: today's roster with later moves undone (pick-ups after the day removed, drops after the day put back; a 09:00 waiver counts that day)
 function rosterOn(team, d){ const R = new Set((D.rosters[team] || []).map(p => p.name));
   (D.moves || []).filter(m => m.team === team && m.date > d && (m.type === 'add' || m.type === 'drop')).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''))).forEach(m => { if (m.type === 'add') R.delete(m.player); else R.add(m.player); });
@@ -10193,6 +10250,7 @@ function muWide(w, me){
 }
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
+let pView = st.get('pview') === 'form' ? 'form' : 'stats', pPop = '';   // F150 (Serhat 20 Kas 00:43): Players › View: Stats | Form; the open filter chip's picker
 let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean).filter(x => !['CORE', 'ROSTER', 'BUBBLE'].includes(x)));   // F119: CORE / ROSTER / BUBBLE chips are gone — a remembered one would filter invisibly   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
 let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today', 'pnext', 'pros'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
 let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed; F75: Value and # too (z from the totals)
@@ -10282,7 +10340,7 @@ function playerView(w, me, season){
     if (!TD) { if (!GD['_' + td]) { GD['_' + td] = 1; fetchDay(td).then(x => { GD[td] = x; if (tab === 'pl') paint(); }).catch(() => { GD[td] = {err: 1, games: [], players: {}}; if (tab === 'pl') paint(); }); } } }
   const pool = !pTd ? pool0 : pool0.map(r => { const l = TD && (TD.players || {})[nm(r.name)]; return l && (l.min || 0) > 0 ? {...r, z: null, t: {gp: 1, min: l.min, fgm: l.fgm, fga: l.fga, ftm: l.ftm, fta: l.fta, tpm: l.tpm, pts: l.pts, reb: l.reb, ast: l.ast, stl: l.stl, blk: l.blk, tov: l.tov}} : null; }).filter(Boolean);   // tonight: only who played, his line tonight
   if (pTd && pool.length) zScores(pool, w, true);
-  const bOn = pRank && buildOn(); pool.forEach(r => { r.zb = bOn && r.z ? buildV(r.z) : r.zt; });   // F136: rank by my build (punted cats weight 0)
+  pRank = buildOn(); const bOn = pRank; pool.forEach(r => { r.zb = bOn && r.z ? buildV(r.z) : r.zt; });   // F136: rank by my build (punted cats weight 0)
   // K122 (Serhat 5 Kas): Today = tonight's line valued on its own (per-game spread), and ranked / sorted by it
   const pg = !pTot || pTd, zm = false, wide = WIDE.matches, VV = pShow === 'val';      // per game only; two views: stats / value      // stats only (z-score view removed); Value still ranks
   const stat = (r, k) => { const t = r.t, d = pg ? t.gp : 1;
@@ -10351,6 +10409,9 @@ function playerView(w, me, season){
     <td class="zt ${zc(r.zt)}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 ? '+' : '') + r.zt.toFixed(2)}</td></tr>`).join('');
   const vtab = !VV ? '' : `<table class="lgt pl4"><colgroup><col class="c-rk"><col><col class="c-own"><col class="c-dpv"><col class="c-zv"></colgroup>
     <thead><tr><th class="rk">#</th>${th('name', 'Player', 't')}${th('own', 'Team', 'own')}${th('dp', dfb ? "'25 $" : 'Draft $', 'dpv')}${th('z', 'Value', 'zt')}</tr></thead><tbody>${vbody}</tbody></table>`;
+  // F150: View › Form — one row per player: rank, name, his game strip (FORM); same order and filters as the stats table
+  const ftab = pView !== 'form' ? '' : `${FORMLEG()}<table class="lgt plf"><colgroup><col class="c-rk"><col></colgroup><tbody>${rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''))}">
+    <td class="rk mu">${r.rk}</td><td class="t pn">${PLPH(r.name)}<span class="pnl"><b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b></span><small>${PINJ(r)}${esc(r.nba || '')} · ${r.owner ? esc(SN(r.owner)) : 'FA'}</small><div class="frc">${FRM(r.name)}</div></td></tr>`).join('')}</tbody></table>`;
   const more = rows.length > PLIM ? `<button class="pmore" data-pall="1">Show all ${rows.length} players</button>` : '';
   // F65 + F66 (Serhat 8 Kas akşam, b2 option B; same on every device): one row — search · Avg | Total · "Filters (n)"; every choice that differs
   // from the default is a chip with × (period, show, Claude's tiers / labels, sort); "23 players" and "Clear all" after the chips.
@@ -10368,7 +10429,7 @@ function playerView(w, me, season){
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
   // K423 (Serhat 18 Kas 08:03): while the panel is open the chosen-filter chips are not shown above it (the panel shows them; it does not jump down)
-  const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds') + pTot + (pRank && buildOn());   // K411: Total counts as a filter (it lives in the panel)   // how many filters differ from the default
+  const fvOn = pFav && !!FAV, nF = (pPer !== 'season') + (pMine || pFA || fvOn) + pTags.size + (pK === 'adds') + pTot + (pView === 'form');   // K411: Total counts as a filter (it lives in the panel)   // how many filters differ from the default
   const segSort = `<div class="pchips pg-sort">${pill('data-psort="z"', pK !== 'adds', 'Rank')}${pill('data-psort="adds"', pK === 'adds', 'Adds', pFA ? '' : ' disabled title="Free agents only"')}</div>`;   // K231: chips like the other groups; no Target
   const X = (k, v, l) => `<button class="pach${k === 'tag' ? ' tg' : ''}" data-pfx="${k}"${v ? ` data-pfv="${esc(v)}"` : ''} aria-label="Remove filter">${l}<i>×</i></button>`;
   const per = PERS.find(x => x[0] === pPer) || PERS[0];
@@ -10389,11 +10450,23 @@ function playerView(w, me, season){
       ${ordK === 'my' ? `<div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div><div class="pfh">${BUILD.size ? 'Punting ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') + ' (weight 0) · only # and the order change' : 'Tap the categories you punt'}</div>` : ''}</div>
       ${grpTags ? `<details class="pfov"${pTags.size || pOV ? ' open' : ''}><summary class="pfg">Our view<em>${pTags.size ? pTags.size + ' chosen' : 'Experimental'}</em></summary>${grpTags}</details>` : ''}
       <div class="pff"><button class="pfrst" data-pclr${nF ? '' : ' disabled'}>Reset</button><button class="pfgo" data-pfb>Show ${rows.length} ${rows.length === 1 ? 'player' : 'players'}</button></div></div>`;
-  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}<button class="pfbtn" data-pfb aria-expanded="${pFOpen}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filters${nF ? `<em>${nF}</em>` : ''}</button></div>
-      <div class="pfz">${pFOpen ? '' : achips}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Clear all</button>' : ''}</span></div></div>${panel}</div>`;
+  // F150 (Serhat 20 Kas 00:43, design A "chip row"): no Filters panel — every setting is one chip showing its value; a tap opens a small picker under the row
+  // (single-choice pickers close on a pick); the build chip ("9-cat ✎" / "Punt AST ✎") ranks by my build when a category is punted (as in Underwater)
+  const PC = (k, l, on) => `<button class="pch2${on ? ' on' : ''}" data-pchip="${k}" aria-expanded="${pPop === k}">${l}</button>`, pjP = pPer === 'pnext' || pPer === 'pros';
+  const perL = pjP ? (pPer === 'pnext' ? 'Next week' : 'Rest of season') + ' <em>proj.</em>' : esc(per[1]), bl = D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ');
+  const chipRow = `<div class="pfa2">${PC('show', esc(fvOn ? 'Favorites' : pMine ? 'My players' : pFA ? 'Free agents' : 'All players') + ' ▾', pMine || pFA || fvOn)}${PC('per', perL + ' ▾', pPer !== 'season')}${PC('num', (pTot ? 'Total' : 'Per game') + ' ▾', pTot)}${PC('rank', (pK === 'adds' ? 'By adds' : buildOn() ? 'Punt ' + bl : '9-cat') + ' ✎', pK === 'adds' || buildOn())}${PC('view', 'View: ' + (pView === 'form' ? 'Form' : 'Stats') + ' ▾', pView === 'form')}${grpTags ? PC('ov', 'Our view' + (pTags.size ? ' · ' + pTags.size : '') + ' ✎', pTags.size > 0) : ''}</div>`;
+  const pb = (a, on, l, x = '') => `<button class="pfc" ${a} aria-pressed="${on}" data-pclose${x}>${l}</button>`;
+  const pop = !pPop ? '' : `<div class="pfp2 pf3 pfpop" data-pop="${pPop}">${pPop === 'show' ? `<div class="pchips">${pb('data-pall2', !(pMine || pFA || fvOn), 'All players')}${me ? pb('data-pm', pMine && !fvOn, 'My players') : ''}${pb('data-pfa', pFA && !fvOn, 'Free agents')}${FAV ? pb('data-pfav', fvOn, 'Favorites') : ''}</div>`
+    : pPop === 'per' ? `<div class="pft">Played</div><div class="pchips">${PERS.filter(x => !/^p(next|ros)$/.test(x[0])).map(([k, l]) => pb(`data-pper="${k}"`, pPer === k, esc(l))).join('')}</div>${PJON ? `<div class="pft">Projected</div><div class="pchips">${PERS.filter(x => /^p(next|ros)$/.test(x[0])).map(([k, l]) => pb(`data-pper="${k}"`, pPer === k, esc(l.replace(' · projected', '')))).join('')}</div>` : ''}`
+    : pPop === 'num' ? `<div class="pchips">${pb('data-pavg="avg"', !pTot, 'Per game')}${pb('data-pavg="tot"', pTot, 'Total')}</div>`
+    : pPop === 'rank' ? `<div class="pfh">Tap the categories you punt (weight 0) · none = 9-cat. # and the order follow your build.</div><div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div>${pFA ? `<div class="pft">Order</div><div class="pchips">${pb('data-psort="z"', pK !== 'adds', 'By rank')}${pb('data-psort="adds"', pK === 'adds', 'By adds (ESPN)')}</div>` : ''}`
+    : pPop === 'view' ? `<div class="pchips">${pb('data-pview="stats"', pView !== 'form', 'Stats')}${pb('data-pview="form"', pView === 'form', 'Form')}</div><div class="pfh">Form: last 10 games and next week, coloured by the rank each game is worth.</div>`
+    : pPop === 'ov' ? grpTags : ''}</div>`;
+  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow}${pop}
+      <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
-    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}${pPer === 'pnext' || pPer === 'pros' ? ' plpj' : ''}">${VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
+    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}${pPer === 'pnext' || pPer === 'pros' ? ' plpj' : ''}${pView === 'form' ? ' plfm' : ''}">${pView === 'form' ? ftab : VV ? vtab : `<table class="lgt heat pl2"><colgroup><col class="c-rk"><col class="c-pn"><col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${more}</div>${pTd ? '' : injList(injKeep)}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
 function injList(keep = () => true){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
@@ -10832,6 +10905,9 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pall2]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = pMine = pFA = false; st.set('pfav', '0'); st.set('pmine', '0'); st.set('pfa', '0'); paint(); });
   document.querySelectorAll('[data-pfav]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = true; pMine = pFA = false; st.set('pfav', '1'); st.set('pmine', '0'); st.set('pfa', '0'); paint(); });   // F101
   document.querySelectorAll('[data-pfb]').forEach(b => b.onclick = e => { e.stopPropagation(); pFOpen = !pFOpen; paint(); });   // F54
+  document.querySelectorAll('[data-pchip]').forEach(b => b.onclick = e => { e.stopPropagation(); pPop = pPop === b.dataset.pchip ? '' : b.dataset.pchip; paint(); });   // F150: open / close a chip's picker
+  document.querySelectorAll('[data-pview]').forEach(b => b.onclick = e => { e.stopPropagation(); pView = b.dataset.pview; st.set('pview', pView); paint(); });
+  document.querySelectorAll('[data-pclose]').forEach(b => b.addEventListener('click', () => { pPop = ''; }, true));   // a single-choice picker closes on a pick
   // K321 (Serhat 15 Kas 12:53 / 12:57: "filtrede bir şey seçince ekran zıplıyor"): a choice inside the open filter panel keeps the panel where it is —
   // the page keeps its height while the panel is open (a shorter list cannot pull it up) and the scroll is put back to the panel's old place
   if (pFOpen) setTimeout(() => document.querySelectorAll('#out .pf2 .pfp2 button').forEach(b => { const f = b.onclick; if (!f || b.dataset.kp) return; b.dataset.kp = 1;
@@ -10855,7 +10931,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     else if (k === 'rank') { pRank = false; st.set('prank', ''); }
     else if (k === 'tag') { pTags.delete(b.dataset.pfv); st.set('ptags', [...pTags].join(',')); }
     paint(); });
-  document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1; pTot = false; st.set('ptot', '0'); pRank = false; st.set('prank', '');   // F66: Clear all / Reset
+  document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pView = 'stats'; st.set('pview', 'stats'); pPop = ''; pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1; pTot = false; st.set('ptot', '0'); pRank = false; st.set('prank', '');   // F66: Clear all / Reset
     st.set('pper', 'season'); st.set('ptd', '0'); st.set('pmine', '0'); st.set('pfa', '0'); st.set('ptags', ''); paint(); });
   document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pselord]').forEach(x => x.onchange = () => { const k = x.value; pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paint(); });   // F149

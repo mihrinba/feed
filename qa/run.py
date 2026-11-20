@@ -24,9 +24,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "tabL": (1024, 768, False),   # K398 (Serhat 17 Kas 19:48): a landscape tablet without the side menu (#out zoomed 1.14) — the Players head sat on row 2 here
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "uw", "uw_o", "pl_build"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "team_form", "pl_form", "pl_build"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "uw": "team", "uw_o": "team", "pl_build": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "team_form": "team", "pl_form": "pl", "pl_build": "pl"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -610,11 +610,22 @@ PROBE = r"""
   if (view === 'pl_build' || view === 'pl') { const rk = [...document.querySelectorAll('#out .lgt tbody tr[data-pc] td.rk')].filter(vis).slice(0, 30), mv = rk.filter(t => t.querySelector('.bkd')).length;
     if (view === 'pl' && mv) add('R177', 'League 9-cat seçiliyken # yanında ▲/▼ var');
     if (view === 'pl_build') { if (!mv) add('R177', 'My build: # yanında hiç ▲/▼ yok'); const ns = rk.map(t => parseInt(t.textContent)); if (ns.some((x, i) => i && x !== ns[i - 1] + 1)) add('R177', `My build: # sırası bozuk (${ns.slice(0, 8).join(',')})`); } }
-  // R178 (F149 / S214, D1): Filters paneli — Players, Stats, Rank by açılır menüleri; punt sırası (varsa) tek satır; çip / segment yazısı kesilmez
-  if (['pl_flt', 'pl_xp', 'pl_build', 'pl_fav'].includes(view)) { const pn = document.querySelector('#out .pf4'); if (!pn || !vis(pn)) add('R178', 'Filters paneli (D1) açık değil'); else {
-    ['[data-pselshow]', '[data-pselper]', '[data-pselord]'].forEach(q => { if (!pn.querySelector(q)) add('R178', `${q} açılır menüsü yok`); });
-    pn.querySelectorAll('.pfrow').forEach(r => { const hs = new Set([...r.children].filter(vis).map(c => Math.round(c.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'çip sırası alta sarıyor'); if (r.scrollWidth > r.clientWidth + 1) add('R178', 'çip sırası taşıyor'); });
-    pn.querySelectorAll('.pfc, .pfseg button').forEach(c => { if (vis(c) && c.scrollWidth > c.clientWidth + 1) add('R178', `çip yazısı kesik: ${c.textContent.trim()}`); }); } }
+  // R178 (F150 / S239, Serhat 20 Kas 00:43: chip row): Players üstünde Filters paneli yok; ayar çipleri bir sıra (telefonda en çok iki satır), çip yazısı kesilmez,
+  // çip kartın dışına taşmaz; açık seçici (varsa) kartın içinde, çip yazıları kesilmez; punt sırası tek satır
+  { const c = document.querySelector('#out .pf2'), row = c && c.querySelector('.pfa2');
+    if (c && vis(c)) { if (!row || !vis(row)) add('R178', 'ayar çip sırası yok'); else { const cr = c.getBoundingClientRect(), ch = [...row.querySelectorAll('.pch2')].filter(vis);
+      if (ch.length < 5) add('R178', `çip sayısı ${ch.length}`); const tops = [...new Set(ch.map(x => Math.round(x.getBoundingClientRect().top)))]; if (tops.length > 2) add('R178', `çip sırası ${tops.length} satır`);
+      ch.forEach(x => { const r = x.getBoundingClientRect(); if (x.scrollWidth > x.clientWidth + 1) add('R178', `çip yazısı kesik: ${x.textContent.trim()}`); if (r.right > cr.right + 1 || r.left < cr.left - 1) add('R178', `çip kartın dışında: ${x.textContent.trim()}`); });
+      if (document.querySelector('#out .pf2 .pfbtn')) add('R178', 'eski Filters düğmesi duruyor'); }
+      const pop = c.querySelector('.pfpop'); if (pop && vis(pop)) { const pr = pop.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (pr.right > cr.right + 1) add('R178', 'seçici kartın dışına taşıyor');
+        pop.querySelectorAll('.pfc').forEach(x => { if (vis(x) && x.scrollWidth > x.clientWidth + 1) add('R178', `seçici çip yazısı kesik: ${x.textContent.trim()}`); });
+        pop.querySelectorAll('.pg-punt').forEach(r => { const hs = new Set([...r.children].filter(vis).map(x => Math.round(x.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'punt sırası alta sarıyor'); }); } } }
+  // R179 (F150 / S239): Form şeridi — her şeritte 10 maç karesi + ayraç + 4 gelecek hafta yeri; şerit ve altındaki "last 5 / next week" satırı kendi kutusunun içinde, yazı kesilmez
+  document.querySelectorAll('#out .frm, #tpage .frm').forEach(f => { if (!vis(f)) return; const s = f.querySelector('.frs'), r = f.getBoundingClientRect(), bx = (f.closest('td') || f.parentElement).getBoundingClientRect();
+    const n = s ? s.querySelectorAll(':scope > i').length + s.querySelectorAll(':scope > .frno').length * 4 : 0; if (n !== 14) add('R179', `şerit ${n} kare (14 olmalı)`);
+    if (r.right > bx.right + 1 || r.left < bx.left - 1) add('R179', 'şerit hücresinden taşıyor'); f.querySelectorAll('.frl span').forEach(x => { if (x.getBoundingClientRect().right > r.right + 1) add('R179', `"${x.textContent.trim()}" taşıyor`); }); });
+  if (view === 'team_form' && !document.querySelector('#out .tprs .frm')) add('R179', 'Roster › Form: şerit yok');
+  if (view === 'pl_form' && !document.querySelector('#out .plt .frm')) add('R179', 'Players › Form: şerit yok');
   // R171 (K426, Serhat 18 Kas): News kartı başlığında durum rozeti (O / D / Q) kesilmez: rozet başlık satırının içinde tam görünür
   document.querySelectorAll('#tnews .tnch b .itag').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(), b = e.closest('b').getBoundingClientRect();
     if (r.right > b.right + .5 || r.width < 6) add('R171', `News: ${e.closest('b').firstChild.textContent.trim().slice(0, 20)} durum rozeti kesik`); });
@@ -829,6 +840,8 @@ def open_view(p, url, view, phone):
     if view in ("pl_ol", "pl_ols"): p.evaluate("v => localStorage.setItem('olmock', v === 'pl_ols' ? 's' : '1')", view)   # F100: a sample outlook / the same one with a broken fact
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")
     if view in ("nba_sch", "nba_sch_cell"): p.evaluate("() => localStorage.setItem('nbv', 'w')")   # F134: NBA › Schedule   # K257: NBA › Standings (it failed to draw and no screen opened it)
+    if view == "team_form": p.evaluate("() => { localStorage.setItem('tpst', 'form'); localStorage.setItem('build', 'ast'); }")   # F150: Roster › Form (game strips), AST punted
+    if view == "pl_form": p.evaluate("() => { localStorage.setItem('pview', 'form'); localStorage.setItem('pfa', '1'); }")   # F150: Players › View: Form, free agents
     if view == "uw_o": p.evaluate("() => { localStorage.setItem('uwo', '1'); localStorage.setItem('uwb', '1'); localStorage.setItem('build', 'ast'); }")   # F135: On waiver now + My build (AST punt)
     if view == "pl_build": p.evaluate("() => { localStorage.setItem('prank', 'my'); localStorage.setItem('build', 'ast,tov'); }")   # F136: Players ranked by my build
     if view == "lg_wk": p.evaluate("() => localStorage.setItem('lgs', 'week')")   # Week: GP / GM columns (F47)
@@ -857,16 +870,23 @@ def open_view(p, url, view, phone):
     if view == "lg_moves": tapv(3)
     if view == "lg_moves":   # open the row with the most losing bids (the chips must not be cut off, R15)
         p.wait_for_timeout(600); p.evaluate("() => { const b = [...document.querySelectorAll('#out .mlo2')].sort((x, y) => y.querySelectorAll('.mlc').length - x.querySelectorAll('.mlc').length)[0]; if (b) { b.click(); b.scrollIntoView({block: 'center'}); } }")
-    pfb = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('[data-pfb]')].find(x => x.offsetParent); if (b) b.click(); return !!b; }")   # F54: phones keep period / scope / tags in the Filters panel
+    pfb = lambda: p.evaluate("() => { const b = [...document.querySelectorAll('[data-pfb]')].find(x => x.offsetParent); if (b) b.click(); return !!b; }")
+    pch = lambda k: p.evaluate("k => { const b = [...document.querySelectorAll('[data-pchip=\"' + k + '\"]')].find(x => x.offsetParent); if (b) b.click(); return !!b; }", k)   # F150: a filter chip's picker   # F54: phones keep period / scope / tags in the Filters panel
     if view == "pl_day":
-        o = pfb(); p.wait_for_timeout(300)   # a night open; K130: Stats is a dropdown now (old builds: buttons)
+        o = pfb() or (pch('per') and False); p.wait_for_timeout(300)   # a night open; K130: Stats is a dropdown now (old builds: buttons)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselper]')].find(e => e.offsetParent); if (x) { x.value = 'today'; x.dispatchEvent(new Event('change')); } else { const b = [...document.querySelectorAll('[data-pper=\"today\"]')].find(e => e.offsetParent); if (b) b.click(); } }")
         p.wait_for_timeout(400)
         if o: p.wait_for_timeout(300); pfb()
     if view == "set":   # F88: Settings (theme, colors, analysis, Experimental features, how to read, data status), opened from the gear
         p.evaluate("() => { const b = [...document.querySelectorAll('#hic [data-ic=\"set\"], #dbg')].find(x => x.offsetParent); if (b) b.click(); }")
-    if view == "pl_fav": pfb(); p.wait_for_timeout(300)   # F101: Players with Show › Favorites, the Filters panel open
-    if view in ("pl_flt", "pl_xp"):   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
+    if view == "pl_fav": pfb() or pch('show'); p.wait_for_timeout(300)   # F101: Players with Show › Favorites, the Filters panel open
+    if view in ("pl_flt", "pl_xp") and pch('show'):   # F150: chip row — free agents, Total, Our view picker open (Rental / WATCH)
+        p.wait_for_timeout(300); p.evaluate("() => { const b = [...document.querySelectorAll('[data-pfa]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(300)
+        pch('num'); p.wait_for_timeout(300); p.evaluate("() => { const b = [...document.querySelectorAll('[data-pavg=\"tot\"]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(300)
+        if pch('ov'):
+            p.wait_for_timeout(300)
+            for sel in ('[data-ptag="Rental"]', '[data-ptag="WATCH"]'): p.evaluate("s => { const b = [...document.querySelectorAll(s)].find(x => x.offsetParent); if (b) b.click(); }", sel); p.wait_for_timeout(300)
+    elif view in ("pl_flt", "pl_xp"):   # F53 / F54 / F65 / K231: free agents, Claude's tag (v11: WATCH, sorted by target by itself), Total; the Filters panel open
         o = pfb(); p.wait_for_timeout(300)
         p.evaluate("() => { const x = [...document.querySelectorAll('[data-pselshow]')].find(e => e.offsetParent); if (x) { x.value = 'fa'; x.dispatchEvent(new Event('change')); } }"); p.wait_for_timeout(300)   # K130: Show is a dropdown now
         p.evaluate("() => document.querySelectorAll('#out details.pfov').forEach(d => d.open = true)"); p.wait_for_timeout(100)   # F139: Our view is folded by default
@@ -891,7 +911,7 @@ def open_view(p, url, view, phone):
     if view == "nba_sch_cell": p.evaluate("() => { const c = document.querySelector('.scht td.on'); if (c) c.click(); }"); p.wait_for_timeout(500)   # F134: the sorted week's top team: games + best free agents
     if view == "tnews_inj": p.evaluate("() => { const b = [...document.querySelectorAll('[data-tnews]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#tnews [data-tnt=inj]'); if (b) b.click(); }"); p.wait_for_timeout(400)   # K426: the team's News, Injuries (long position · team · owner lines + status badges)
     if view in ("uw", "uw_o"): p.evaluate("() => { const b = [...document.querySelectorAll('.tpkh [data-uw]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500)   # F135: Underwater from the Roster header
-    if view == "pl_build": pfb(); p.wait_for_timeout(300)
+    if view == "pl_build": pfb() or pch('rank'); p.wait_for_timeout(300)
     if view in ("pl_flt", "pl_xp"): p.evaluate("() => document.querySelectorAll('#out details.pfov').forEach(d => d.open = true)")   # F139: Our view is folded by default   # F136: the Filters panel open (Rank by, the punt chips)
     if view == "tcmp_pj": p.evaluate("() => { const b = document.querySelector('#out [data-tcmp]'); if (b) b.click(); }"); p.wait_for_timeout(400)
     if view == "pl_card_pj": p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), n = ((D.rosters || {}).Underwood || []).map(x => x.name).find(x => ((D.proj.players || {})[x] || {}).next && D.proj.players[x].next.g_sched > D.proj.players[x].next.g + .05 && D.proj.players[x].next.g > 0); window.__card(n || D.rosters.Underwood[0].name); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#help [data-pcp=\"next\"], #help [data-pcp=\"ros\"]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F107: the projection is a tab of Averages
