@@ -36,7 +36,11 @@ def main():
         on = lambda t, p: p in (R["teams"].get(t) or []) or p in ((R.get("il") or {}).get(t) or [])
         pre = any(on(t, p) for t, x in T.items() for p in x["out"])          # the roster still as before the trade (Yahoo has not processed it)
         if not pre:
-            if all(on(t, p) for t, x in T.items() for p in x["in"]) and yok > (tr.get("applied") or ""):
+            # K476 (Serhat 20 Kas 08:36, "takası geri almış"): "done" only when a Yahoo read happened in this very run (last_ok within 15 min) and
+            # Yahoo's own roster already has the new players. Before, a later read after our re-apply (applied stays the first time) made it "done"
+            # with our own applied roster, and the next read put Yahoo's old roster back for good.
+            fresh = yok >= (dt.datetime.now(dt.timezone(dt.timedelta(hours=1))) - dt.timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
+            if all(on(t, p) for t, x in T.items() for p in x["in"]) and fresh:
                 tr["done"] = True; changed = True; notes.append(f"takas Yahoo'da işlendi ({tr['at']}); bundan sonra Yahoo'nun kadrosu ve dizilişi geçerli")
             continue                                                         # already applied, no Yahoo read since
         for t, x in T.items():
