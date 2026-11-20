@@ -51,22 +51,22 @@
 - +0.8 Jordan Poole (NOP) · son 4 maç: 26dk 15.0p 1.8r 1.5 3PM FG %36 · dakikası arttı: son 3 maç 26dk (önceki maçlar 15) (değerinin %21'i punt kategoriden) · Dejounte Murray yokken 26dk (normalde 22) ama o maçlarda Trey Murphy III da yoktu ve yakında dönüyor (değerinin %21'i punt kategoriden) · Trey Murphy III yokken 27dk (normalde 19); Trey Murphy III dönüşü ~20.11 bekleniyor (gelecek haftadan önce) (değerinin %21'i punt kategoriden) · gelecek hafta 3 maç · dün gece yedekten: 30dk 22.0p 1.0r 2.0s 3.0 3PM FG %45 (maç değeri +4.8)
 - +0.7 Meleek Thomas (CLE) · son 4 maç: 26dk 14.0p 3.0r 1.0s 2.5 3PM FG %47 · dakikası arttı: son 3 maç 29dk (önceki maçlar 23) · gelecek hafta 3 maç
 - +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.5 Kasparas Jakucionis (MIL) · son 2 maç: 26dk 22.5p 4.0r 2.5s 3.5 3PM FG %62 · hücumda daha fazla top alıyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%9, %11 sahipli) · dün gece yedekten: 26dk 20.0p 3.0r 2.0s 3.0 3PM FG %75 (maç değeri +6.0)
 - +0.3 Javonte Green (DET) · son 4 maç: 21dk 8.5p 3.8r 1.0s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · Duncan Robinson yokken 29dk (normalde 17); Duncan Robinson dönüşü ~27.11 bekleniyor · gelecek hafta 3 maç · dün gece ilk 5: 35dk 18.0p 7.0r 2.0s 1.0b 3.0 3PM FG %58 (maç değeri +7.8)
-- +0.3 Kasparas Jakucionis (MIL) · son 2 maç: 26dk 22.5p 4.0r 2.5s 3.5 3PM FG %62 · hücumda daha fazla top alıyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%8, %10 sahipli) · dün gece yedekten: 26dk 20.0p 3.0r 2.0s 3.0 3PM FG %75 (maç değeri +6.0)
 - +0.2 Chaz Lanier (DET) · son 2 maç: 20dk 6.0p 2.0r 2.0 3PM FG %40 · dakikası arttı: son 3 maç 15dk (önceki maçlar 3) · Duncan Robinson yokken 20dk (normalde 5); Duncan Robinson dönüşü ~27.11 bekleniyor · gelecek hafta 3 maç
 - -0.0 Thomas Bryant (CLE) · son 4 maç: 18dk 10.5p 5.2r FG %54 · dakikası arttı: son 3 maç 19dk (önceki maçlar 12) · Evan Mobley yokken 18dk (normalde 12); Evan Mobley dönüşü ~29.11 bekleniyor · gelecek hafta 3 maç
 - -0.1 Ryan Conwell (MIA) · son 4 maç: 29dk 14.0p 3.5r 2.5 3PM FG %40 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · gelecek hafta 3 maç
 - -0.1 Isaac Okoro (CHI) · son 4 maç: 32dk 12.2p 4.8r 1.5s 2.2 3PM FG %45 · dakikası arttı: son 3 maç 35dk (önceki maçlar 20) · ilk beşe girdi · Caleb Wilson yokken 32dk (normalde 19); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 3 maç
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
-- -0.2 Jonas Aidoo (UTA) · gelecek hafta 3 maç
-- -0.2 Harrison Ingram (UTA) · gelecek hafta 3 maç
-- -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
+- -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
+- -0.2 Zack Austin (CLE) · gelecek hafta 3 maç
+- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
+- -0.2 Kylan Boswell (CHA) · gelecek hafta 3 maç
 
 ## 2026-11-18 gecesi boştakilerden öne çıkanlar
 - Javonte Green (DET) ilk5: 35dk 18.0p 7.0r 2.0s 1.0b 3.0 3PM FG %58
