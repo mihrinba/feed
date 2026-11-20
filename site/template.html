@@ -6762,6 +6762,8 @@ html body #out table.plf td.pn{align-items:center !important;padding:12px 14px 1
 html body .tprs tr.tpfr td{padding:4px 12px 14px !important}
 html body #out .pf2 .pfa2{position:relative}
 html body #out .pf2 .pfa2 > .pfpop{position:absolute;z-index:30;margin:0;width:max-content;max-width:100%;box-shadow:0 10px 28px rgba(0,0,0,.18);background:var(--card)}
+.frs i.pj.o{background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fp) 45%,transparent)} .frleg i.pj.o{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fp) 45%,transparent)}
+.frs i.nw{position:relative} .frs i.nw::before{content:'';position:absolute;left:-2px;top:-3px;bottom:-3px;width:1px;background:var(--muted);opacity:.7}   /* fantasy week changes */
 </style>
 </head>
 <body>
@@ -8536,7 +8538,7 @@ function pcard(name){
   if (LIVEOK && LV.today && !G.some(g => g.date === LV.today.date)) { const l = LV.today.players[nm(name)];
     if (l) { const g = LV.today.games.find(x => x.teams.includes(l.team)); G.push({date: LV.today.date, opp: g ? g.teams.find(x => x !== l.team) : '', live: g && g.state === 'in', ...l}); } }
   // rank and value: the Players page's numbers (season, per game, z over the pool)
-  const pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt);
+  const pool = playerPool(LP, true); zScores(pool, LP, true); { const bo = buildOn(); pool.forEach(r => r.zb = bo && r.z ? buildV(r.z) : r.zt); } pool.sort((a, b) => b.zb - a.zb);   // Serhat 20 Kas 11:06: # by my build
   const ri = pool.findIndex(r => r.name === name), R = ri >= 0 ? pool[ri] : null;
   const GF = G.filter(g => !g.live);   // K188: averages from finished games only
   const t = R ? R.t : GF.reduce((a, g) => { a.gp++; KEYS.forEach(k => a[k] += g[k] || 0); return a; }, {...zero(), gp: 0});
@@ -9383,30 +9385,40 @@ function uwProj(n, b){ const p = ((D.proj || {}).players || {})[n]; if (!p) retu
     const out = (D.out || []).includes(n) || (D.inj || {})[n] === 'O';
     if (tm && !(out && !ret)) SCHW().filter(w => w.week > last && w.week <= last + 2).forEach(w => add(p.ros.pg, schGames(tm, w).filter(z => !out || z.d >= ret).length * (p.gp_rate || .9))); }
   if (!(g > .05)) return null; const l = {}; PK.forEach(k => l[k] = tot[k] / g); return {v: uwZ(l, b), g}; }
-// F150 (Serhat 20 Kas 00:43, design A "game strip"): a player's form at a glance — his last 10 games as squares coloured by the rank that night is
-// worth (that game's z on the season-average rank scale: a Top 25 night is dark green), next week's games as dashed squares from the projection;
-// under it last 5 games' rank (▲ / ▼ against his season rank) and next week's. Fixed window: last 10 / next week (no picker). Punts count (BUILD).
+// F150 (Serhat 20 Kas 00:43, design A "game strip"): a player's form at a glance — his team's last 10 games as squares coloured by the rank that night
+// is worth, the next 4 games as purple-framed squares from the projection; under it last 5 vs his # and the next 4. Fixed window (no picker).
+// Serhat 20 Kas 11:06 ("yap"): ONE scale — the # next to his name (season per-game rank, my build, the same pool as Players), each game / the last 5 /
+// the projection ranked against those same season averages; the arrow compares last 5 with that #. The right side = the next 4 games from today (this week's
+// remaining ones too, a thin line where the fantasy week changes).
 const FRC = {};
-function frRanks(b){ const today = D.demoLive ? D.demoLive.date : nbaDay(), k = (b ? [...BUILD].sort().join(',') : '') + '|' + today + '|' + D.generated; if (FRC[k]) return FRC[k]; const zs = [];
-  Object.keys(D.glog || {}).forEach(n => { const G = D.glog[n].filter(r => r[0] <= today && (r[2] || 0) > 0); if (G.length < 6) return; const a = uwAgg(n, G[0][0], today), z = a ? uwZ(a.l, b) : null; if (z != null) zs.push(z); });
-  zs.sort((x, y) => y - x); return FRC[k] = zs; }
-function frRank(z, b){ if (z == null) return null; const zs = frRanks(b); let lo = 0, hi = zs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (zs[m] > z) lo = m + 1; else hi = m; } return lo + 1; }
+function frBase(){ const LP = LASTP(), k = [...BUILD].sort().join(',') + '|' + LP.week + '|' + D.generated; if (FRC[k]) return FRC[k];
+  const pool = playerPool(LP, true); zScores(pool, LP, true); const b = buildOn(); pool.forEach(r => r.zb = b && r.z ? buildV(r.z) : r.zt); pool.sort((x, y) => y.zb - x.zb);
+  const N = (((D.norms || {})[LP.week] || {}).season || {}).pg || null;
+  return FRC[k] = {zs: pool.map(r => r.zb), rk: Object.fromEntries(pool.map((r, i) => [r.name, i + 1])), N}; }
+const seasonRk = n => frBase().rk[n] || null;   // the # by the name (Team roster, player card, Compare)
+function frZ(l){ const B = frBase(), N = B.N; if (!N || !l) return null; const K = D.cats.filter(c => !(buildOn() && BUILD.has(c.key))), lg = N.lg || {};
+  return K.reduce((s, c) => { const k = c.key, [m, sd] = N[k] || [0, 1]; const v = k === 'fg' ? (l.fgm || 0) - (lg.fg || 0) * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - (lg.ft || 0) * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return s + (v - m) / (sd || 1); }, 0) / (K.length || 1); }
+function frRank(z){ if (z == null) return null; const zs = frBase().zs; let lo = 0, hi = zs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (zs[m] > z) lo = m + 1; else hi = m; } return lo + 1; }
 const frT = r => r == null ? 'n' : r <= 25 ? 't1' : r <= 75 ? 't2' : r <= 150 ? 't3' : r <= 250 ? 't4' : 't5';
-function frProj(n, b){ const x = ((D.proj || {}).players || {})[n], q = x && x.next; if (!q || !q.pg || !(q.g > .05)) return null; const pg = {...q.pg}, rp = (x.ros && x.ros.pg) || {};
-  if (pg.fga == null) { pg.fga = rp.fga || 0; pg.fgm = (pg.fg != null ? pg.fg : rp.fg || 0) * pg.fga; } if (pg.fta == null) { pg.fta = rp.fta || 0; pg.ftm = (pg.ft != null ? pg.ft : rp.ft || 0) * pg.fta; }
-  return {r: frRank(uwZ(pg, b), b), g: q.g}; }
-function FRM(n){ const b = buildOn(), today = D.demoLive ? D.demoLive.date : nbaDay(), G = ((D.glog || {})[n] || []).filter(r => r[0] <= today && (r[2] || 0) > 0), L = G.slice(-10);
-  const ag = k => { if (G.length < k) return null; const a = uwAgg(n, G[G.length - k][0], today); return a ? frRank(uwZ(a.l, b), b) : null; };
-  const sr = G.length >= 6 ? ag(G.length) : null, l5 = ag(Math.min(5, G.length) || 1), pj = frProj(n, b), ng = pj ? Math.max(0, Math.min(4, Math.round(pj.g))) : 0;
+const frPg = (x, q) => { if (!q || !q.pg) return null; const pg = {...q.pg}, rp = (x.ros && x.ros.pg) || {};
+  if (pg.fga == null) { pg.fga = rp.fga || 0; pg.fgm = (pg.fg != null ? pg.fg : rp.fg || 0) * pg.fga; } if (pg.fta == null) { pg.fta = rp.fta || 0; pg.ftm = (pg.ft != null ? pg.ft : rp.ft || 0) * pg.fta; } return pg; };
+function frNext(n, today, playedToday){ const x = ((D.proj || {}).players || {})[n], W = (D.proj || {}).weeks || {}; if (!x) return [];
+  const out = []; ['cur', 'next', 'next2'].forEach(k => { const q = x[k]; if (!q || !q.days) return; const r = frRank(frZ(frPg(x, q)));
+    q.days.forEach(([d, pr]) => { if (d < today || (d === today && playedToday) || out.length >= 4) return; out.push({d, p: pr || 0, r, wk: W[k]}); }); });
+  return out.slice(0, 4); }
+function FRM(n){ const today = D.demoLive ? D.demoLive.date : nbaDay(), G = ((D.glog || {})[n] || []).filter(r => r[0] <= today && (r[2] || 0) > 0);
+  const sr = seasonRk(n), l5 = G.length ? frRank(frZ((L => Object.fromEntries(KEYS.map(k => [k, L.reduce((a, r) => a + (r[k] || 0), 0) / L.length])))(G.slice(-5).map(uwLine)))) : null;
   // S240 (Serhat 20 Kas 08:35, G. Allen): a game his team played without him is its own square (hatched) — the last 10 are team games, not only his
   const tm = (D.nbaTeam || {})[n], byD = {}; G.forEach(r => { byD[r[0]] = r; });
   const tD = tm ? Object.keys(D.nsched || {}).filter(d => d < today && (D.nsched[d] || []).some(g => g[0] === tm || g[1] === tm)) : [];
   const W = [...new Set([...G.map(r => r[0]), ...(G.length ? tD.filter(d => d >= G[0][0]) : [])])].sort().slice(-10);
-  const cells = '<i class="n"></i>'.repeat(10 - W.length) + W.map(d => { const r = byD[d]; if (!r) return `<i class="x" title="${esc(d.slice(5))} · missed"></i>`; const k = frRank(uwZ(uwLine(r), b), b); return `<i class="${frT(k)}" title="${esc(r[0].slice(5))} ${esc(r[1] || '')} · #${k}"></i>`; }).join('');
-  const nx = ng ? `<i class="pj ${frT(pj.r)}" title="next week · #${pj.r}"></i>`.repeat(ng) + '<i class="n"></i>'.repeat(4 - ng) : '<em class="frno">no games</em>';
+  const cells = '<i class="n"></i>'.repeat(10 - W.length) + W.map(d => { const r = byD[d]; if (!r) return `<i class="x" title="${esc(d.slice(5))} · missed"></i>`; const k = frRank(frZ(uwLine(r))); return `<i class="${frT(k)}" title="${esc(r[0].slice(5))} ${esc(r[1] || '')} · #${k}"></i>`; }).join('');
+  const NX = frNext(n, today, !!byD[today]), ok = NX.filter(g => g.p >= .5);
+  const nx = !NX.length ? '<em class="frno">no games</em>' : NX.map((g, i) => `<i class="${g.p >= .5 ? 'pj ' + frT(g.r) : 'pj o'}${i && g.wk !== NX[i - 1].wk ? ' nw' : ''}" title="${esc(g.d.slice(5))} · ${g.p >= .5 ? '#' + g.r : 'likely out'}"></i>`).join('') + '<i class="n"></i>'.repeat(4 - NX.length);
+  const nr = ok.length ? frRank(frZ((() => { const x = ((D.proj || {}).players || {})[n]; return frPg(x, x && (x.cur && x.cur.days && x.cur.days.some(d => d[0] >= today) && ok[0].wk === ((D.proj || {}).weeks || {}).cur ? x.cur : x.next)); })())) : null;
   const tr = sr == null || l5 == null ? ['fl', ''] : l5 < sr * .75 ? ['up', '▲ '] : l5 > sr * 1.33 ? ['dn', '▼ '] : ['fl', ''];
-  return `<div class="frm"><div class="frs">${cells}<b class="frsep"></b>${nx}</div><div class="frl"><span class="${tr[0]}">${tr[1]}last 5 ${l5 ? '#' + l5 : '–'}</span><span class="frp">next week ${pj && ng ? '#' + pj.r : '–'}</span></div></div>`; }
-const FORMLEG = () => `<div class="frleg"><span><i class="t1"></i>Top 25</span><span><i class="t2"></i>26–75</span><span><i class="t3"></i>76–150</span><span><i class="t4"></i>151–250</span><span><i class="t5"></i>250+</span><span><i class="x"></i>missed</span><span><i class="pj"></i>next week</span><small>each square = one game, by the rank that night is worth${buildOn() ? ' · punt ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') : ''}</small></div>`;
+  return `<div class="frm"><div class="frs">${cells}<b class="frsep"></b>${nx}</div><div class="frl"><span class="${tr[0]}">${tr[1]}last 5 ${l5 ? '#' + l5 : '–'}</span><span class="frp">next ${NX.length || ''} ${nr ? '#' + nr : '–'}</span></div></div>`; }
+const FORMLEG = () => `<div class="frleg"><span><i class="t1"></i>Top 25</span><span><i class="t2"></i>26–75</span><span><i class="t3"></i>76–150</span><span><i class="t4"></i>151–250</span><span><i class="t5"></i>250+</span><span><i class="x"></i>missed</span><span><i class="pj"></i>next 4 games</span><span><i class="pj o"></i>likely out</span><small>each square = one game, by the rank that night is worth${buildOn() ? ' · punt ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') : ''}</small></div>`;
 function uwBody(me){ const x = uwData(me); if (!x) return '<div class="tne">No finished week yet.</div>';
   const {L, S, b} = x, sc = d => Math.max(2, Math.min(22, Math.abs(d) / 1.4 * 22)), off = v => v == null || L == null ? null : Math.max(-22, Math.min(22, -(v - L) / 1.4 * 22));
   const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), wl = x.ws.length > 1 ? `W${x.ws[0].week}–W${x.ws[x.ws.length - 1].week}` : `W${x.ws[0].week}`;
@@ -9517,7 +9529,7 @@ function teamCard(team){
   // team sheet: record, category profile (rank 1–14 per category), current roster by per-game rank, recent moves
   const me = sel.value, opp = oppIn(CUR, me), LP = LASTP(), SR = {ranks: catRanks()[team]};
   const pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt);
-  const rk = n => { const i = pool.findIndex(r => r.name === n); return i >= 0 ? i + 1 : 999; };
+  const rk = n => seasonRk(n) || 999;   // Serhat 20 Kas 11:06: the # follows my build (one scale with the Form strip and Players)
   const NS = D.nsched || {}, today = nbaDay(), left = nba => !CUR || !nba ? 0 : Object.keys(NS).filter(d => d >= today && d <= CUR.end && (NS[d] || []).some(g => g.includes(nba))).length;
   const ros = (D.rosters[team] || []).map(p => ({...p, nba: (D.nbaTeam || {})[p.name] || p.nba || (D.fa || {})[p.name] || '', rk: rk(p.name)})).sort((a, b) => (a.il ? 1 : 0) - (b.il ? 1 : 0) || a.rk - b.rk);
   const N = ((D.season || {}).rows || []).length || 14, rc = r => r <= 3 ? 'g2' : r <= 5 ? 'g1' : r > N - 3 ? 'r2' : r > N - 5 ? 'r1' : 'n';
@@ -9825,7 +9837,7 @@ function cpData(per = cpPer){
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0) pool.push({name, owner: i ? i.owner : '', nba: i ? i.nba : '', t}); }); }
   else pool = playerPool(LP, true);
-  zScores(pool, LP, true); [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => r.rk = i + 1);
+  zScores(pool, LP, true); { const bo = buildOn(); pool.forEach(r => r.zb = bo && r.z ? buildV(r.z) : r.zt); } [...pool].sort((a, b) => b.zb - a.zb).forEach((r, i) => r.rk = i + 1);   // # by my build
   return new Map(pool.map(r => [r.name, r])); }
 const cpOwner = n => { let o = ''; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => { if (p.name === n) o = t; })); return o; };
 const cpNba = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || '';
