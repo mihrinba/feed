@@ -6752,6 +6752,16 @@ html body #out .pf2 .pfpop .pfh{margin:0 0 8px}
 html body #out .pf2 .pfz{margin-top:8px}
 html body .tprs table.tpfm td.tpi{padding:8px 12px 8px 4px;vertical-align:middle}
 html body .tprs table.tpfm{width:auto !important;display:block !important} html body .tprs .frleg{padding:0 16px}
+.frs i.x{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--m) 55%,transparent) 4px 6px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m) 45%,transparent)}   /* S240: missed game */
+.frleg i.x{background:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--m) 55%,transparent) 3px 5px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--m) 45%,transparent)}
+/* Serhat 20 Kas 08:39: Players › Form — small round photo; more air under the strip; the chip picker is a drop-down under its chip */
+html body #out table.plf .plph{position:relative;display:inline-block;flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);overflow:hidden;align-self:center;margin-right:2px}
+html body #out table.plf .plph img,html body #out table.plf .plph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+html body #out table.plf td.pn{align-items:center !important;padding:12px 14px 14px 4px !important}
+.frm{gap:7px} .frl{padding-top:1px}
+html body .tprs tr.tpfr td{padding:4px 12px 14px !important}
+html body #out .pf2 .pfa2{position:relative}
+html body #out .pf2 .pfa2 > .pfpop{position:absolute;z-index:30;margin:0;width:max-content;max-width:100%;box-shadow:0 10px 28px rgba(0,0,0,.18);background:var(--card)}
 </style>
 </head>
 <body>
@@ -9388,11 +9398,15 @@ function frProj(n, b){ const x = ((D.proj || {}).players || {})[n], q = x && x.n
 function FRM(n){ const b = buildOn(), today = D.demoLive ? D.demoLive.date : nbaDay(), G = ((D.glog || {})[n] || []).filter(r => r[0] <= today && (r[2] || 0) > 0), L = G.slice(-10);
   const ag = k => { if (G.length < k) return null; const a = uwAgg(n, G[G.length - k][0], today); return a ? frRank(uwZ(a.l, b), b) : null; };
   const sr = G.length >= 6 ? ag(G.length) : null, l5 = ag(Math.min(5, G.length) || 1), pj = frProj(n, b), ng = pj ? Math.max(0, Math.min(4, Math.round(pj.g))) : 0;
-  const cells = '<i class="n"></i>'.repeat(10 - L.length) + L.map(r => { const k = frRank(uwZ(uwLine(r), b), b); return `<i class="${frT(k)}" title="${esc(r[0].slice(5))} ${esc(r[1] || '')} · #${k}"></i>`; }).join('');
+  // S240 (Serhat 20 Kas 08:35, G. Allen): a game his team played without him is its own square (hatched) — the last 10 are team games, not only his
+  const tm = (D.nbaTeam || {})[n], byD = {}; G.forEach(r => { byD[r[0]] = r; });
+  const tD = tm ? Object.keys(D.nsched || {}).filter(d => d < today && (D.nsched[d] || []).some(g => g[0] === tm || g[1] === tm)) : [];
+  const W = [...new Set([...G.map(r => r[0]), ...(G.length ? tD.filter(d => d >= G[0][0]) : [])])].sort().slice(-10);
+  const cells = '<i class="n"></i>'.repeat(10 - W.length) + W.map(d => { const r = byD[d]; if (!r) return `<i class="x" title="${esc(d.slice(5))} · missed"></i>`; const k = frRank(uwZ(uwLine(r), b), b); return `<i class="${frT(k)}" title="${esc(r[0].slice(5))} ${esc(r[1] || '')} · #${k}"></i>`; }).join('');
   const nx = ng ? `<i class="pj ${frT(pj.r)}" title="next week · #${pj.r}"></i>`.repeat(ng) + '<i class="n"></i>'.repeat(4 - ng) : '<em class="frno">no games</em>';
   const tr = sr == null || l5 == null ? ['fl', ''] : l5 < sr * .75 ? ['up', '▲ '] : l5 > sr * 1.33 ? ['dn', '▼ '] : ['fl', ''];
   return `<div class="frm"><div class="frs">${cells}<b class="frsep"></b>${nx}</div><div class="frl"><span class="${tr[0]}">${tr[1]}last 5 ${l5 ? '#' + l5 : '–'}</span><span class="frp">next week ${pj && ng ? '#' + pj.r : '–'}</span></div></div>`; }
-const FORMLEG = () => `<div class="frleg"><span><i class="t1"></i>Top 25</span><span><i class="t2"></i>26–75</span><span><i class="t3"></i>76–150</span><span><i class="t4"></i>151–250</span><span><i class="t5"></i>250+</span><span><i class="pj"></i>next week</span><small>each square = one game, by the rank that night is worth${buildOn() ? ' · punt ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') : ''}</small></div>`;
+const FORMLEG = () => `<div class="frleg"><span><i class="t1"></i>Top 25</span><span><i class="t2"></i>26–75</span><span><i class="t3"></i>76–150</span><span><i class="t4"></i>151–250</span><span><i class="t5"></i>250+</span><span><i class="x"></i>missed</span><span><i class="pj"></i>next week</span><small>each square = one game, by the rank that night is worth${buildOn() ? ' · punt ' + D.cats.filter(c => BUILD.has(c.key)).map(c => esc(c.short)).join(', ') : ''}</small></div>`;
 function uwBody(me){ const x = uwData(me); if (!x) return '<div class="tne">No finished week yet.</div>';
   const {L, S, b} = x, sc = d => Math.max(2, Math.min(22, Math.abs(d) / 1.4 * 22)), off = v => v == null || L == null ? null : Math.max(-22, Math.min(22, -(v - L) / 1.4 * 22));
   const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), wl = x.ws.length > 1 ? `W${x.ws[0].week}–W${x.ws[x.ws.length - 1].week}` : `W${x.ws[0].week}`;
@@ -10371,7 +10385,10 @@ function playerView(w, me, season){
   const pMatch = n => { const t = (D.tags || {})[n] || {}, g = tagOf(n);
     if (V11ON) { const out = t.role === 'out', ti = out ? -1 : tierIdx11(t);
       const tierOk = (!V11T.length && !pTags.has('Out')) || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6))) || (pTags.has('Out') && out);
-      return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x))); }   // OD33: either part of "CORE · SELL HIGH"
+      // Serhat 20 Kas 08:44 (Ja'Kobe Walter: his card says ADD · until Dec 13, the ADD chip found nobody): the chip follows the card's word (KR-37):
+      // ADD = a free agent the card calls ADD (his label ADD, or STREAM / a CORE-ROSTER-less add), KEEP = a rostered player the card calls KEEP
+      const kw = (KLAB(n, '') .match(/>(ADD|KEEP)\b/) || [])[1] || ((t.label || '').startsWith('STREAM') ? (ownerOf(n) ? 'KEEP' : 'ADD') : '');
+      return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x)) || (kw && V11L.includes(kw))); }   // OD33: either part of "CORE · SELL HIGH"
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
   if (pTags.size) rows = rows.filter(r => pMatch(r.name));   // F53: e.g. only Rental + Lock; v9: Now tier / Out / Upside
@@ -10462,7 +10479,7 @@ function playerView(w, me, season){
     : pPop === 'rank' ? `<div class="pfh">Tap the categories you punt (weight 0) · none = 9-cat. # and the order follow your build.</div><div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div>${pFA ? `<div class="pft">Order</div><div class="pchips">${pb('data-psort="z"', pK !== 'adds', 'By rank')}${pb('data-psort="adds"', pK === 'adds', 'By adds (ESPN)')}</div>` : ''}`
     : pPop === 'view' ? `<div class="pchips">${pb('data-pview="stats"', pView !== 'form', 'Stats')}${pb('data-pview="form"', pView === 'form', 'Form')}</div><div class="pfh">Form: last 10 games and next week, coloured by the rank each game is worth.</div>`
     : pPop === 'ov' ? grpTags : ''}</div>`;
-  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow}${pop}
+  const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
       <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
@@ -10905,6 +10922,9 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pall2]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = pMine = pFA = false; st.set('pfav', '0'); st.set('pmine', '0'); st.set('pfa', '0'); paint(); });
   document.querySelectorAll('[data-pfav]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = true; pMine = pFA = false; st.set('pfav', '1'); st.set('pmine', '0'); st.set('pfa', '0'); paint(); });   // F101
   document.querySelectorAll('[data-pfb]').forEach(b => b.onclick = e => { e.stopPropagation(); pFOpen = !pFOpen; paint(); });   // F54
+  // Serhat 20 Kas 08:39 ("per game seçimi niye altta"): the picker drops down right under its own chip, over the rest of the row
+  (() => { const pp = document.querySelector('#out .pfa2 > .pfpop'), ch = pp && document.querySelector(`#out .pfa2 [data-pchip="${pPop}"]`); if (!pp || !ch) return;
+    const rw = pp.parentElement.clientWidth, w = Math.min(rw, Math.max(ch.offsetWidth, pp.offsetWidth)); pp.style.top = (ch.offsetTop + ch.offsetHeight + 6) + 'px'; pp.style.left = Math.max(0, Math.min(ch.offsetLeft, rw - w)) + 'px'; })();
   document.querySelectorAll('[data-pchip]').forEach(b => b.onclick = e => { e.stopPropagation(); pPop = pPop === b.dataset.pchip ? '' : b.dataset.pchip; paint(); });   // F150: open / close a chip's picker
   document.querySelectorAll('[data-pview]').forEach(b => b.onclick = e => { e.stopPropagation(); pView = b.dataset.pview; st.set('pview', pView); paint(); });
   document.querySelectorAll('[data-pclose]').forEach(b => b.addEventListener('click', () => { pPop = ''; }, true));   // a single-choice picker closes on a pick

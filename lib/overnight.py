@@ -102,6 +102,9 @@ def important(hours=72, now=None, mine_too=True):
     seen, out = set(), []
     for x in sorted(_news(since), key=lambda x: x["at"], reverse=True):
         n, t = x["player"], x.get("t") or ""
+        last = re.sub(r"\s+(Jr\.?|Sr\.?|II|III|IV)$", "", n).split(" ")[-1]
+        if "/story/" in (x.get("url") or "") or not re.search(r"\b" + re.escape(last) + r"\b", t, re.I):
+            continue                       # K475 (Serhat 20 Kas 08:26, D. Murray): an ESPN story / a headline that does not name him is not his injury news
         i = INJ.get(n) or {}
         ret = i.get("return")
         long_out = i.get("status") == "Out" and ret and ret >= (now + dt.timedelta(days=7)).date().isoformat()

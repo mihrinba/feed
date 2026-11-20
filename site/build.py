@@ -923,7 +923,14 @@ def _basis(eid, name, rows_by, inj, news):
             # K50 (Serhat 3 Nov): the averages are in the card's Averages block; the review line says only where he stands
             out = {"t": "review", "x": f"Season to {md(date)}: {n} GP · {f1(a('min'))} min · {pc(sum(r['fgm'] for r in b), fga)} FG, "
                    f"{pc(sum(r['ftm'] for r in b), fta)} FT" + (f" · last season #{ls}" if (ls := _last_rank().get(name)) else "")}
-    hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
+    if kind == "game" and date:
+        # K474 (Serhat 20 Kas 08:24, Kel'el Ware): the game's news is from after his previous game up to the morning after (UTC; an ET evening game's
+        # "is starting" note is already the next day in UTC) — not the newest headline of any age before the date (a 6-day-old "won't start Friday")
+        prev = max((r["date"] for r in rs if r["date"] < date), default="")
+        hi = (_dt.date.fromisoformat(date) + _dt.timedelta(days=1)).isoformat() + "T12:00"
+        hl = [x for x in (news.get(name) or []) if x.get("t") and (not prev or x.get("at", "")[:10] > prev) and x.get("at", "") <= hi][:1]
+    else:
+        hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
     # K425 (Serhat 18 Kas, G. Allen): ESPN's injury note and the RotoWire headline are often the same sentence; show it once
     _nz = lambda z: __import__("re").sub(r"[^a-z0-9]", "", str(z).lower())
     if out is not None and hl and out.get("t") == "injury" and (k := _nz(hl[0]["t"])[:40]) and _nz(out.get("x", "").split(": ", 1)[-1])[:40] == k:
