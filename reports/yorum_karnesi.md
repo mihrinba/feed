@@ -16,8 +16,8 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 - **high** SELL HIGH calls are too optimistic: 12 of 20 measured played below the tier. → Lower the default tier for SELL HIGH by one unless the take names the reason.
 - **mid** Lint 'q_template_open' fired 82 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'num_not_in_data' fired 18 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'no_return_date' fired 17 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'num_not_in_data' fired 20 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 16 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
