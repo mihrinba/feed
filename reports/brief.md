@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-19_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Grayson Allen (dönüşü ~23.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~27.11'e kadar · görüş 2026-11-19); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-16); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Kel'el Ware, Davion Mitchell, Austin Reaves
+- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Davion Mitchell, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 4 maç · son 4 maç: 28dk 10.0p 3.0r 1.5b 1.8 3PM FG %62 — Neemias Queta'den iyi değil (görüşe göre)
@@ -36,8 +36,8 @@ _Son maç günü: 2026-11-19_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Grayson Allen** (CHA, BENİM) Out: Allen (concussion) has been ruled out for Friday's game against Atlanta. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is listed as out for Friday's game against the Kings. → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Dylan Harper** (SAS, UC) Out: Harper (hip) is expected to miss two to three weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - 🆕 **RJ Barrett** (TOR, Nevermind) Out: Barrett has been diagnosed with a right hamstring strain and will be re-evaluated in two weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Ja'Kobe Walter, Jamal Shead, Jamison Battle
+- 🆕 **Dylan Harper** (SAS, UC) Out: Harper (hip) is expected to miss two to three weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Keldon Johnson, Harrison Barnes
 - 🆕 **Collin Murray-Boyles** (TOR, SRTKLR) Out: Murray-Boyles (concussion) has been ruled out for Friday's game against the Pistons. → dakika açılabilir: Ja'Kobe Walter, Jamal Shead, Jamison Battle
 - Sakatlık listesinden çıkanlar (sahipli): Ryan Rollins, Jonathan Kuminga, Scottie Barnes, Jaxson Hayes
 
@@ -46,10 +46,10 @@ _Son maç günü: 2026-11-19_
   - Veride: düzenli ilk 5 oyuncusu (~29dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 4 maç: 28dk 10.0p 3.0r 1.5b 1.8 3PM FG %62 · gelecek hafta 4 maç
 - **Taylor Hendricks (MEM)** — ROS Top 150–150+ · görüş 2026-11-20
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 14); Ty Jerome yokken 22dk (normalde 11); Ty Jerome dönüşü ~21.11 bekleniyor (gelecek haftadan önce) — o maçta Ty Jerome, Zach Edey oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 14); Ty Jerome yokken 22dk (normalde 11); Ty Jerome dönüşü ~21.11 bekleniyor (gelecek haftadan önce) — o maçta Zach Edey, Ty Jerome oynamadı → büyük ihtimalle onların dakikası
   - son 5 maç: 22dk 14.0p 5.4r 1.0s FG %65 · gelecek hafta 4 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-20
-  - Veride: RJ Barrett yokken 33dk (normalde 18); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~27.11 bekleniyor
+  - Veride: Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~27.11 bekleniyor; RJ Barrett yokken 33dk (normalde 18); RJ Barrett dönüşü ~13.12 bekleniyor
   - son 3 maç: 16dk 6.3p 3.0r 1.7 3PM FG %35 · gelecek hafta 3 maç
 - **Mario Hezonja (CLE)** — ROS 150+ · görüş 2026-11-19
   - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 17); ilk beşe girdi
@@ -78,8 +78,8 @@ _Son maç günü: 2026-11-19_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB · geride PTS, AST, BLK, 3PM, FG%, FT%, TO · oynanan maç 15–16 · kalan maç 15–19
 - Gelecek hafta (H6, The Monk): benim ilk 10 31 maç vs The Monk 35
-- H6 önerilen ilk 10: John Collins 3, Jaxson Hayes 3, Neemias Queta† 3, Karl-Anthony Towns† 3, Kevin Huerter† 3, Kel'el Ware 4, Davion Mitchell 3, Austin Reaves 3, Matisse Thybulle 3, Zach LaVine 3 · yedek: Tyler Herro 4, Norman Powell† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Austin Reaves 3, Matisse Thybulle 3, Karl-Anthony Towns† 3, Jaxson Hayes 3, Davion Mitchell 3, Kevin Huerter† 3, John Collins 3, Neemias Queta† 3, Kel'el Ware 4, Zach LaVine 3 · yedek: Tyler Herro 4, Norman Powell† 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Neemias Queta C (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, FG%, FT%, TO · geride PTS, REB, 3PM · punt: AST (7%)
 - En yakın alternatif: Tyler Herro ↔ Kevin Huerter (PTS +11%, REB +6%, STL +3%, BLK -7%, 3PM +8%, FG% -14%, FT% +4%, TO -11%)
 
