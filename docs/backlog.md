@@ -71,6 +71,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev 19 Kas: CSS ile denendi, 1.14 zoom yüzünden tablo altı değişmedi; geri alındı, açık. |
+| K477 | P2 | **Compare penceresi: her harfte pencere yukarı aşağı zıplıyor** (Serhat 20 Kas 10:47, telefon, "Compare Derrick Jones Jr. with…", arama "thy"). Muhtemel neden: alttan açılan pencerenin (#cpk) yüksekliği sonuç sayısına göre değişiyor, pencere alta yapışık olduğu için üst kenarı her harfte yer değiştiriyor (klavye açıkken daha belirgin). Öneri: pencere yüksekliği sabit (ekranın ~%85'i ya da görünür alan), liste içeride kayar; sonuç azalınca pencere küçülmez. | — | main |
 
 ## 3. Hatırlatmalar
 
