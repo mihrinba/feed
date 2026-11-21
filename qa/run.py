@@ -467,7 +467,7 @@ PROBE = r"""
   // R135 (F93, Serhat 10 Kas): telefonda (<700) Matchups sayfasında oyuncu tablosu / takım sekmesi yok; üstteki iki takım alanı alttan açılan pencereyi açar; pencerede ✕, "Team page ›", tablo
   if (['mu', 'mu_team', 'mu_today'].includes(view)) { const ms = document.querySelector('#out #mus');
     if (W < 700) { const op = document.querySelector('#out .mi.open'); if (op) { if (op.querySelector('.ptb, .mtabs')) add('R135', 'telefonda sayfada oyuncu tablosu / sekme var'); if (op.querySelectorAll('[data-mus]').length !== 2) add('R135', 'iki takım alanı pencere açmıyor'); }
-      if (view !== 'mu') { if (!vis(ms)) add('R135', 'takım penceresi açılmadı'); else { if (!ms.querySelector('[data-musx]') || !ms.querySelector('.musp[data-tm]')) add('R135', 'pencerede ✕ / Team page yok'); if (!ms.querySelector('.ptb')) add('R135', 'pencerede tablo yok');
+      if (view !== 'mu') { if (!vis(ms)) add('R135', 'takım penceresi açılmadı'); else { if (!ms.querySelector('[data-musx]') || !ms.querySelector('.musp[data-tm], .mush [data-tm]')) add('R135', 'pencerede ✕ / Team page yok'); if (!ms.querySelector('.ptb')) add('R135', 'pencerede tablo yok');
         const b = ms.querySelector('.box').getBoundingClientRect(); if (b.bottom > H + 1 || b.top < 0) add('R135', 'pencere ekrandan taşıyor'); } } }
     else if (ms || document.querySelector('#out [data-mus]')) add('R135', 'geniş ekranda alttan pencere var'); }
   // R136 (K265): maç sayısında alt çizgi yok (noktalı dahil); telefonda dışarıda sayılan oyuncu varsa sayının yanında "N out" görünür
@@ -622,7 +622,7 @@ PROBE = r"""
         pop.querySelectorAll('.pg-punt').forEach(r => { const hs = new Set([...r.children].filter(vis).map(x => Math.round(x.getBoundingClientRect().top))); if (hs.size > 1) add('R178', 'punt sırası alta sarıyor'); }); } } }
   // R179 (F150 / S239): Form şeridi — her şeritte 10 maç karesi + ayraç + 4 gelecek hafta yeri; şerit ve altındaki "last 5 / next week" satırı kendi kutusunun içinde, yazı kesilmez
   document.querySelectorAll('#out .frm, #tpage .frm').forEach(f => { if (!vis(f)) return; const s = f.querySelector('.frs'), r = f.getBoundingClientRect(), bx = (f.closest('td') || f.parentElement).getBoundingClientRect();
-    const n = s ? s.querySelectorAll(':scope > i').length + s.querySelectorAll(':scope > .frno').length * 4 : 0; if (n !== 14) add('R179', `şerit ${n} kare (14 olmalı)`);
+    const n = s ? s.querySelectorAll(':scope > i, :scope > .fgp > i').length + s.querySelectorAll(':scope > .frno, :scope > .fgp > .frno').length * 4 : 0; if (n !== 14) add('R179', `şerit ${n} kare (14 olmalı)`);
     if (r.right > bx.right + 1 || r.left < bx.left - 1) add('R179', 'şerit hücresinden taşıyor'); f.querySelectorAll('.frl span').forEach(x => { if (x.getBoundingClientRect().right > r.right + 1) add('R179', `"${x.textContent.trim()}" taşıyor`); }); });
   if (view === 'team_form' && !document.querySelector('#out .tprs .frm')) add('R179', 'Roster › Form: şerit yok');
   if (view === 'pl_form' && !document.querySelector('#out .plt .frm')) add('R179', 'Players › Form: şerit yok');
