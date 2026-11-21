@@ -472,7 +472,7 @@ PROBE = r"""
     else if (ms || document.querySelector('#out [data-mus]')) add('R135', 'geniş ekranda alttan pencere var'); }
   // R136 (K265): maç sayısında alt çizgi yok (noktalı dahil); telefonda dışarıda sayılan oyuncu varsa sayının yanında "N out" görünür
   document.querySelectorAll('#out .mu-gp, #out .mu-gp .mu-n').forEach(e => { if (!vis(e)) return; if (/underline/.test(getComputedStyle(e).textDecorationLine)) add('R136', `maç sayısı "${e.textContent.trim().slice(0, 12)}" altı çizili`); });
-  if (W < 700) document.querySelectorAll('#out .mu-gp.gpx').forEach(e => { if (vis(e) && !vis(e.querySelector('.mu-ox'))) add('R136', `"${e.textContent.trim()}" yanında "+N missed" yok (K307)`); });
+  // S253 (Serhat 21 Kas): phones no longer show "+N out" by the Matchups count (it is in the team sheet's games bar)
   // R137 (K264): skor altındaki maç farkı rozeti "UC +1 game left" biçiminde (kalan maç farkı açıkça)
   document.querySelectorAll('#out .mu-edge').forEach(e => { if (vis(e) && !/^(\S+ \+\d+ games? left|even games left)$/.test(e.textContent.trim())) add('R137', `rozet "${e.textContent.trim()}"`); });
   // R138 (K266): Haram "Avg vs the league": sol "2 GP · 30 left", sağ "All 13 teams"; alt çizgi yok
@@ -903,7 +903,7 @@ def open_view(p, url, view, phone):
         p.evaluate("""() => { const w = document.querySelector('#sheet .pnwrap'); if (!w) return; const d = w.querySelector('details.f84wk'); if (d) d.open = true;
           const q = [...w.querySelectorAll('.f84q:not(.fu):not(.na)')].pop(); if (q) q.click(); const t = w.querySelector('.f84v') || w; t.scrollIntoView({block: 'start'}); }""")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
-        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
+        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp2, #sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
         if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
     if view == "pl_card_q":   # K289: a rostered player who is questionable / day-to-day (the long status tag), the Next week list open
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), all = Object.values(D.rosters || {}).flat().map(x => x.name), n = all.find(x => ['Q', 'DTD', 'D'].includes((D.inj || {})[x])) || all[0]; window.__card(n); }"); p.wait_for_timeout(500)
