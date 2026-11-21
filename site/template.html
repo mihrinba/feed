@@ -7328,6 +7328,15 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:0 !important}
   html body #out .card.stand.stA tr.me td:first-child{box-shadow:inset 3px 0 0 var(--ink) !important}
   html body #out .card.stand.stA tr.pocut td{border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent) !important}
 }
+/* K504 (Serhat 21 Kas 23:29, design Z1): Matchups team sheet — the slot letter small and grey (Util written out, it no longer spills) */
+@media (max-width:699px){
+  html body #mus .box .ptb tbody tr:not(.tot):not(.bnh) td.rp{font:700 10.5px/1 Inter,sans-serif !important;color:var(--muted) !important}
+  html body #mus .box .ptb tbody tr.bn td.rp,html body #mus .box .ptb tbody tr.il td.rp{font-size:10.5px !important}
+}
+/* K506 (Serhat 21 Kas 23:29 "beyaz mı yapsak"): with Projected on, the total strip's figures white like the plain total (purple on the dark team colour did not read) */
+@media (max-width:699px){
+  html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp),html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp) *,html body #mus .box .ptb tbody tr.tot td.n small .pjv,html body #mus .box .ptb tbody tr.tot td.n small .pjz,html body #mus .box .ptb tbody tr.tot td.n b .pjz,html body #mus .box .ptb.pjt tbody tr.tot td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp),html body #mus .box .ptb.pjt tbody tr.tot td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp) *,html body #mus .box .ptb tbody tr.tot.pjr td.n small .pjv,html body #mus .box .ptb tbody tr.tot.pjr td.n small .pjz{color:#fff !important}
+}
 </style>
 </head>
 <body>
