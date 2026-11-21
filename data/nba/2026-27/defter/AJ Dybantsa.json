@@ -16,55 +16,55 @@
    "rows": [
     {
      "cat": "pts",
-     "per30": 14.9,
+     "per30": 15.7,
      "conf": "medium",
      "basis": "14.4 per 30 in 12 games this season at 34 minutes; a little more as the shooting improves"
     },
     {
      "cat": "reb",
-     "per30": 6.0,
+     "per30": 6.16,
      "conf": "high",
      "basis": "6.0 per 30 this season"
     },
     {
      "cat": "ast",
-     "per30": 2.1,
+     "per30": 2.39,
      "conf": "medium",
      "basis": "2.0 per 30 this season"
     },
     {
      "cat": "stl",
-     "per30": 1.05,
+     "per30": 1.08,
      "conf": "low",
      "basis": "1.07 per 30 this season, 12 games"
     },
     {
      "cat": "blk",
-     "per30": 0.35,
+     "per30": 0.49,
      "conf": "low",
      "basis": "0.27 per 30 this season, 12 games"
     },
     {
      "cat": "tpm",
-     "per30": 0.95,
+     "per30": 1.25,
      "conf": "low",
      "basis": "0.71 per 30 this season on 21% from three; 3.9 attempts a game, a better percentage expected"
     },
     {
      "cat": "tov",
-     "per30": 1.95,
+     "per30": 1.93,
      "conf": "medium",
      "basis": "1.96 per 30 this season"
     },
     {
      "cat": "fg",
-     "per30": 0.44,
+     "per30": 0.469,
      "conf": "low",
      "basis": ".416 this season; a rookie's percentage usually rises a few points"
     },
     {
      "cat": "ft",
-     "per30": 0.74,
+     "per30": 0.767,
      "conf": "low",
      "basis": ".719 this season on 4.8 attempts a game"
     }
@@ -91,8 +91,8 @@
   }
  ],
  "today": {
-  "text": "Healthy rookie starter at about 34 minutes; the role is secure, the shooting decides his tier.",
-  "at": "2026-11-19T07:05:00Z",
+  "text": "Healthy rookie starter; 38 and 37 minutes in the last two close wins. Nov 20: rebounds and assists grew with the time, no free throws.",
+  "at": "2026-11-21T06:59:09Z",
   "min": 34,
   "available": true
  },
@@ -108,41 +108,50 @@
   {
    "id": "fg",
    "what": "field-goal percentage from here",
-   "value": 0.44,
+   "value": 0.469,
    "conf": "low",
-   "basis": ".416 this season; rookies usually gain a few points",
+   "basis": ".416 over 13 games; the projection's pull toward his shot mix (small sample is left to the formula, KR-32)",
    "test": "FG over the next 15 games"
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "Top 100",
   "range": [
    "Top 100",
    "150+"
   ],
   "line": {
    "min": 34,
-   "pts": 16.89,
-   "reb": 6.8,
-   "ast": 2.38,
-   "stl": 1.19,
-   "blk": 0.4,
-   "tpm": 1.08,
-   "tov": 2.21,
-   "fg": 0.44,
-   "ft": 0.74
+   "pts": 17.79,
+   "reb": 6.98,
+   "ast": 2.71,
+   "stl": 1.22,
+   "blk": 0.56,
+   "tpm": 1.42,
+   "tov": 2.19,
+   "fg": 0.469,
+   "ft": 0.767
   },
-  "rank_est": 137
+  "rank_est": 86
  },
  "scenarios": [
+  {
+   "id": "minutes",
+   "dir": "up",
+   "tier": "Top 60",
+   "if": "his minutes reach 38",
+   "p": "possible",
+   "status": "waiting",
+   "why": "38 and 37 in the last two close games; 38 minutes ranks #57"
+  },
   {
    "id": "shooting",
    "dir": "up",
    "tier": "Top 60",
    "if": "his shooting climbs toward 47%",
    "p": "long shot",
-   "status": "waiting",
-   "why": "a rookie's percentage rarely jumps that far in one season"
+   "status": "dropped",
+   "why": "the projection's .469 is now the base line"
   }
  ],
  "changes": [
@@ -151,8 +160,14 @@
    "what": "notebook set up at Top 150, range Top 100 to 150+",
    "why": "34 secure minutes; the shooting improves only part of the way",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-21T07:05:04Z",
+   "what": "Top 150 → Top 100",
+   "why": "shooting assumption set to the projection's .469 (KR-32: the formula handles the small sample); 34-minute line #86",
+   "event": "game:AJ Dybantsa:2026-11-20"
   }
  ],
  "rv": 13,
- "at": "2026-11-19T06:58:37Z"
+ "at": "2026-11-21T07:05:04Z"
 }
