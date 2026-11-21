@@ -7140,6 +7140,25 @@ html body .pc1 .avno{font:600 12px Inter,sans-serif;color:var(--muted);padding:6
 html body .pfpop.pmenu .pmg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
 html body .pfpop.pmenu .pmg2 .pmi{padding-top:8px !important;padding-bottom:8px !important}
 html body .pfpop.pmenu .pmi[aria-pressed="true"] b{text-decoration:none}
+/* F189 (Serhat 21 Kas 20:35, design E2): Edit lineup in the team sheet — the slot is the plain big letter (no box); the picked player's row dark;
+   rows he can go to have a thin purple line on the left and, top right, the score with the swap and the change in value; the edit bar light purple */
+@media (max-width:699px){
+  html body #mus .ptb tbody tr td.rp .lus{all:unset;display:block;width:100%;text-align:center;font:800 16px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+  html body #mus .ptb tbody tr.bn td.rp .lus,html body #mus .ptb tbody tr.il td.rp .lus{font-size:13px;color:var(--muted)}
+  html body #mus .ptb tbody tr td.rp .lus.no{opacity:.35}
+  html body #mus .box .ptb tbody tr:has(.lus.on){background:var(--ink) !important;opacity:1 !important}
+  html body #mus .box .ptb tbody tr:has(.lus.on) td,html body #mus .box .ptb tbody tr:has(.lus.on) td *{color:#fff !important}
+  html body #mus .box .ptb tbody tr:has(.lus.on) td.n small,html body #mus .box .ptb tbody tr:has(.lus.on) td.n small *{color:rgba(255,255,255,.7) !important}
+  html body #mus .box .ptb tbody tr:has(.lus.on) td:not(.n):not(.rp),html body #mus .box .ptb tbody tr:has(.lus.on) td:not(.n):not(.rp) *{color:#c9bcff !important}
+  html body #mus .box .ptb tbody tr:has(.lud){position:relative;box-shadow:inset 3px 0 0 var(--pj) !important;opacity:1 !important}
+  html body #mus .ptb tbody tr .lud{position:absolute;top:9px;right:10px;background:none !important;padding:0 !important;border:0 !important;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  html body #mus .box .ptb tbody tr td.n .lud b,html body #mus .ptb tbody tr .lud b{font:700 16px Oswald,sans-serif !important;color:var(--ink) !important;display:inline !important}
+  html body #mus .ptb tbody tr .lud em{font:700 11.5px Inter,sans-serif;font-style:normal}.lud em.p{color:var(--g) !important}.lud em.n{color:var(--m) !important}
+  html body #mus .lutb{background:color-mix(in srgb,var(--pj) 10%,var(--card)) !important;border:0 !important;border-radius:0 !important;margin:0 !important;padding:8px 12px !important;color:var(--pj) !important;font:600 12px Inter,sans-serif !important}
+  html body #mus .lutb b{color:var(--ink) !important}
+  html body #mus .lutb .lup{background:var(--pj) !important;color:#fff !important;border:0 !important;border-radius:99px !important;padding:6px 14px !important;font:700 12px Inter,sans-serif !important}
+  html body #mus .lutb button:not(.lup){background:none !important;border:0 !important;color:var(--pj) !important;font:700 12px Inter,sans-serif !important}
+}
 </style>
 </head>
 <body>
@@ -8383,7 +8402,7 @@ function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !s.player) return 
   const me = LUSEL === s.player, tr = LUSEL && !me ? luTry(w, t, LUSEL, s.player) : null, no = LUSEL && !me && !tr;
   return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(s.player)}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
 function LUD(w, t, s){ if (LUED !== t || !LUSEL || LUSEL === s.player) return ''; const r = luTry(w, t, LUSEL, s.player); if (!r) return '';
-  return `<span class="lud">${r.sc ? `→ ${r.sc[0]}–${r.sc[1]}` : ''}${Math.abs(r.dz) > .005 ? ` · ${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}` : ''}</span>`; }
+  return `<span class="lud">${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span>`; }   // F189 (design E2): the score and the change, no arrow, no pill
 // S244: the roster's bar for next week — "Edit lineup"; once changed, just "Different from Yahoo" (Serhat: "uzun uzun yazma sadece farklı de")
 const LUDIF = (w, t) => { const e = LUE[LUK(w, t)]; if (!e) return false; const y = ((w.lineups || {})[t] || []), m = x => x.map(s => s.pos + ':' + s.player).sort().join('|'); return m(e) !== m(y); };
 function RLUPS(w, t, s){ if (LUED !== t || !s.player) return `<td class="sl">${esc(s.pos)}</td>`;
