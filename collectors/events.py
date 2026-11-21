@@ -274,7 +274,7 @@ def proj_ctx(name):
                            "ros": {k: x["ros"].get(k) for k in ("rank", "rank_tot", "g", "min", "pg")}}}
 
 
-OUTLOOK_DAYS = 14
+OUTLOOK_DAYS = 5   # KR-43 (Serhat 21 Kas 11:26): older than 5 days = outdated on the card and queued for a rewrite (was 14)
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
 KR32_PER_RUN = 8                              # old views refreshed per run (KR-32)
 
@@ -1015,9 +1015,9 @@ def main():
             continue
         DUE.setdefault(n, "outlook: " + oc[0])
         pool.add(n)
-        if oc[1]:
-            prev = old_st.get(n) or {}
-            OST[n] = {"why": oc[0], "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        prev = old_st.get(n) or {}
+        # KR-43: a broken fact hides / fades the text (hide); an old text keeps showing with an "outdated" mark (hide False)
+        OST[n] = {"why": oc[0], "hide": bool(oc[1]), "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     # 14 Kas (rapor hataları: Tobias Harris return=11 Kas geçti, ESPN 19 Kas; Ware "day-to-day" yazıyor ama oynadı ve listede yok):
     # a view whose injury facts went stale → must review
     for n, v in PST.items():

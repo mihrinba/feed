@@ -3,7 +3,7 @@ import datetime as dt, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "collectors"))
 import events as E
 
-T = dt.date(2026, 11, 20)
+T = dt.date(2026, 11, 16)   # KR-43: 4 days after the texts below (5+ days = outdated)
 G = lambda d, m=30, s=True: {"date": d, "min": m, "starter": s, "played": True, "team": "DET"}
 V = lambda deps, at="2026-11-12T07:00:00Z": {"at": at, "outlook": "Starts while Duren is out.", "deps": deps}
 
@@ -41,7 +41,9 @@ def test_yeni_out_haberi_ve_takas():
     assert chk(V([{"k": "team", "v": "DET"}]), ros={"A B": {"team": "UTA"}}) == ("now with UTA", True)
 
 
-def test_14_gunden_eski_metin_yeniden_yazilir_ama_gizlenmez():
+def test_5_gunden_eski_metin_outdated_ama_gizlenmez():   # KR-43 (was 14 days)
+    assert chk(V([]), today=dt.date(2026, 11, 17)) is None
+    assert chk(V([]), today=dt.date(2026, 11, 18)) == ("outlook from Nov 12", False)
     assert chk(V([]), today=dt.date(2026, 11, 27)) == ("outlook from Nov 12", False)
 
 
@@ -57,3 +59,10 @@ def test_check_takes_durum_metni():
     assert "f100_deps" in codes({**ok, "deps": [{"k": "form"}]})
     assert "f100_open" in codes({**ok, "outlook": "A Top 100 player while Jalen Duren is out."})
     assert codes({"rv": 12, "at": "2026-11-15T07:00:00Z"}) == {"f100_missing"} and codes({"rv": 12, "at": "2026-11-10T07:00:00Z"}) == set()
+
+
+def test_k490_donem_sonu_arkadasin_donusu():   # K490: window_end vs the teammate's ESPN return
+    import check_takes as C
+    ps = {"Jaxson Hayes": {"window_end": "2026-12-04", "role": "borrowed", "deps": [{"k": "mate_out", "p": "Jusuf Nurkic"}]}}
+    assert [c for _, c, _ in C.window_mate_return(ps, [{"name": "Jusuf Nurkic", "return": "2026-11-29"}])] == ["window_mate_return"]
+    assert C.window_mate_return(ps, [{"name": "Jusuf Nurkic", "return": "2026-12-03"}]) == []

@@ -1566,6 +1566,20 @@ def return_stale(PS, inj, today=None):
     return out
 
 
+def window_mate_return(PS, inj):
+    """K490 (Serhat 21 Kas, Hayes: "until Dec 4" on the label, "back ~Nov 29" on the chip): a window that lasts while a teammate is out
+    (deps mate_out) ends on that teammate's ESPN return date; 3+ days apart → the view is rewritten with the table's date (the site uses it)."""
+    st = {i.get("name"): (i.get("return") or "")[:10] for i in inj or [] if isinstance(i, dict) and i.get("return")}
+    out = []
+    for p, v in (PS or {}).items():
+        we = (v.get("window_end") or "")[:10]
+        mo = next((d for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
+        r = st.get(mo["p"]) if mo else None
+        if we and r and v.get("role") != "out" and abs((dt.date.fromisoformat(we) - dt.date.fromisoformat(r)).days) >= 3:
+            out.append(("UYARI", "window_mate_return", f"{p}: dönem sonu {we}, {mo['p']} ESPN dönüşü {r}; window_end'i tablodan al (K490)"))
+    return out
+
+
 def team_file_issues(teams, PS, today=None):
     """F129 / K396 (17 Kas, Murray / Porzingis / Nurkic): the team file's structured parts against the player views.
     absences [{p, reason, until, sure}]: a valid reason; a date not in the past; the player's own view agrees (return date; a trade /
@@ -1668,6 +1682,8 @@ def main():
     for lv, code, msg in team_file_issues(load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}, PS):
         (err if lv == "HATA" else warn).append(f"takım dosyası: {msg}")
     for lv, code, msg in return_stale(PS, load(os.path.join(RAW, "espn_injuries.json"), [])):
+        (err if lv == "HATA" else warn).append(f"görüş: {msg}")
+    for lv, code, msg in window_mate_return(PS, load(os.path.join(RAW, "espn_injuries.json"), [])):
         (err if lv == "HATA" else warn).append(f"görüş: {msg}")
     batch = [[lv, c, m, AXIS.get(c, "logic")] for lv, c, m in check_range_spread(seen)]   # OD23: toplu kontrol
     warn.extend(f"görüşler (toplu): {m}" for _, _, m, _ in batch)

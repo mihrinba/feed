@@ -174,7 +174,11 @@ def _ol_stale(n, v):
     if _OLS is None:
         _OLS = (load_json(os.path.join(NBA_SEASON, "outlook_stale.json"), {}) or {}).get("players") or {}
     x = _OLS.get(n)
-    return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}} if x and v.get("outlook") and (v.get("outlook_at") or v.get("at") or "") <= (x.get("since") or "9") else {}
+    if not (x and v.get("outlook") and (v.get("outlook_at") or v.get("at") or "") <= (x.get("since") or "9")):
+        return {}
+    if x.get("hide", True):
+        return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}}
+    return {"ol_old": x.get("why", "")}   # KR-43: only old — the card marks it "outdated", the text stays
 
 
 def _cut(t, n):
