@@ -6942,6 +6942,18 @@ html body .olk2 .olh2 .olod{font:700 10.5px Inter,sans-serif;font-style:normal;c
 /* K493 (21 Kas, QA R151): phones — Compare goes last on the chip row and the row wraps before the photo, so the status tag (OUT · ~JAN 2) never slides under the photo */
 @media (max-width:699px){ html body .pcd.pc1 .n1band .n1br .ptg{flex-wrap:wrap !important;row-gap:6px !important;max-width:calc(100vw - 186px) !important} html body .pc1 .n1band .ptg .n1cmp2{order:9;margin-left:0} }
 @media (max-width:380px){ html body .pcd.pc1 .n1band .n1br .ptg{max-width:calc(100vw - 150px) !important} }
+/* F173 / G51 (Serhat 21 Kas 14:32, design 2 "liste satırı"): folding cards — a coloured bar on the left, title in sentence case with the summary under it, + on the right (− when open); no chevron */
+html body details.tnfold{border-left:4px solid var(--acc);border-radius:14px !important}
+html body details.tnfold.tndr{border-left-color:var(--tc,#1f3b73)}
+html body details.tnfold>summary{display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding-right:16px !important}
+html body details.tnfold>summary b{grid-column:1;font:700 16px Inter,sans-serif !important;letter-spacing:0 !important;text-transform:none !important;color:var(--ink) !important}
+html body details.tnfold>summary .tnfs{grid-column:1;grid-row:2;font:600 12.5px Inter,sans-serif !important;color:var(--muted) !important;text-align:left}
+html body details.tnfold>summary::after{content:"+";position:static !important;grid-column:2;grid-row:1 / span 2;width:auto !important;height:auto !important;margin:0 !important;border:0 !important;transform:none !important;font:800 21px/1 Inter,sans-serif;color:var(--muted)}
+html body details.tnfold[open]>summary::after{content:"\2212"}
+html body details.tnfold>summary{align-content:center;row-gap:3px !important;min-height:0 !important;height:auto !important}
+html body details.tnfold>summary b,html body details.tnfold>summary .tnfs{margin:0 !important;line-height:1.25 !important;padding:0 !important}
+html body details.tnfold>summary::after{align-self:center} html body details.tnfold[open]>summary{margin-bottom:10px !important}
+:root[data-theme="dark"] body details.tnfold.tndr{border-left-color:color-mix(in srgb,var(--tc,#1f3b73) 55%,#fff)}
 </style>
 </head>
 <body>
