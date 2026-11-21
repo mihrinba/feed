@@ -6984,6 +6984,27 @@ html body #mus .box .ptb tbody tr.tot.pjr td.n small .pjv,html body #mus .box .p
 html body #mus .box .ptb.pjt tbody tr:is(.pjr,.tot) td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp),html body #mus .box .ptb.pjt tbody tr:is(.pjr,.tot) td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp) *{color:var(--pj) !important}
 html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp),html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp) *{color:var(--pj) !important}
 html body #mus .ptb.pjt tbody tr td.z{opacity:.55}
+/* F172 (Serhat 21 Kas 15:44, design F3b): Form strip in three groups — earlier 5 faded · last 5 with "L5 #n" under · next 4 with "N4 #n" under; next fantasy week dashed */
+html body .frm.fr3b{display:block !important}
+html body .frs.frs3b{display:flex !important;gap:7px !important;align-items:flex-start;grid-template-columns:none !important}
+html body .frs3b .fgp{display:grid;gap:2px;position:relative;padding-bottom:13px;min-width:0}
+html body .frs3b .fo{flex:5;grid-template-columns:repeat(5,minmax(0,1fr));opacity:.42}
+html body .frs3b .fl5{flex:5;grid-template-columns:repeat(5,minmax(0,1fr))}
+html body .frs3b .fn4{flex:4;grid-template-columns:repeat(4,minmax(0,1fr))}
+html body .frs3b .fn4 .frno{grid-column:1 / -1}
+html body .frs3b .fgp>em{position:absolute;left:0;bottom:0;font:700 10px/12px Inter,sans-serif;font-style:normal;white-space:nowrap;color:var(--muted)}
+html body .frs3b .fgp>em.up{color:var(--g)} html body .frs3b .fgp>em.dn{color:var(--m)} html body .frs3b .fgp>em.frp{color:var(--fp)}
+html body .frs3b i.pj.w6{box-shadow:none !important;outline:1.5px dashed var(--fp);outline-offset:-1.5px}
+html body .frs3b i.pj.o.w6{outline-color:color-mix(in srgb,var(--fp) 45%,transparent)}
+html body :is(.tprs,.plf2) .tpag.tpfg .frm.fr3b{display:block !important;grid-template-columns:none !important}
+html body .tprs .tpag.tpfg .frs3b{transform:translateY(7px)} html body :is(.tprs,.plf2) .tpag.tpfg .frs3b i{height:10px}
+html body .frleg i.w6{box-shadow:none;outline:1.5px dashed var(--fp);outline-offset:-1.5px}
+html body .tpag.tpfh.tpfh3{display:flex !important;gap:7px !important} html body .tpag.tpfh.tpfh3 span{text-align:left !important;width:auto !important}
+html body .tpag.tpfh.tpfh3 span:nth-child(1),html body .tpag.tpfh.tpfh3 span:nth-child(2){flex:5} html body .tpag.tpfh.tpfh3 span:nth-child(3){flex:4;color:var(--fp)}
+html body .tpag.tpfh.tpfh3 span:nth-child(1){opacity:.6}
+html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span{text-align:left !important;margin:0 !important;padding:0 !important;justify-self:auto !important}
+html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(1),html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(2){flex:5 1 0 !important;color:var(--muted) !important}
+html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(3){flex:4 1 0 !important;color:var(--fp) !important}
 </style>
 </head>
 <body>
