@@ -8002,6 +8002,11 @@ function lineOf(w, name, scope){
 }
 // F124 (Serhat 16 Kas 17:19 / 18:13): Edit lineup — a what-if lineup for a week not started, only in this browser (Yahoo untouched; Reset / reload clears it)
 let LUE = {}, LUED = '', LUSEL = '', LUEV = 0;
+// K518 (Serhat 22 Kas 00:42): while Edit lineup is on, a tap anywhere on a player's row picks him (his slot button) instead of opening his card
+document.addEventListener('click', e => { if (!LUED || !e.target.closest) return; if (e.target.closest('button.lus, [data-lud], a')) return;
+  const tr = e.target.closest('tr[data-pc]'); if (!tr) return; let b = tr.querySelector('button.lus');
+  if (!b && tr.classList.contains('tpav') && tr.previousElementSibling) b = tr.previousElementSibling.querySelector('button.lus');
+  if (!b || b.disabled) return; e.stopPropagation(); e.preventDefault(); b.click(); }, true);
 const LUK = (w, t) => w.week + '|' + t;
 const roster = (w, t) => (w && LUE[LUK(w, t)]) || ((w && w.lineups) || {})[t] || [];
 let cache = {};
