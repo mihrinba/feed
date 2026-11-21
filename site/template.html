@@ -7273,6 +7273,15 @@ html body .n1gw.gm1 .n1ur{background:var(--card) !important;border:0 !important;
 .pcd:not(.glall) .gm1r.glx{display:none}
 html body .gm1m{display:block;width:100%;margin:8px 0 0;border:0;border-top:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent) !important;background:none !important;padding:8px 0 2px;font:700 11.5px Inter,sans-serif;color:var(--muted);text-align:center;border-radius:0}
 html body .v1f.v1box,html body .n1gw.gm1{margin-left:18px !important;margin-right:18px !important}
+/* F195 (Serhat 21 Kas 22:53, design H2): Matchups team sheet — the column names on a very light strip of the team colour (no dark band, no line under the tabs);
+   the total strip at the foot a card with rounded top corners and a soft shadow */
+@media (max-width:699px){
+  html body #mus .box:has(.m2a) .ptb thead,html body #mus .box:has(.m2a) .ptb thead tr{background:color-mix(in srgb,var(--mtc) 10%,var(--card)) !important;box-shadow:none !important;border:0 !important}
+  html body #mus .box:has(.m2a) .ptb thead th{color:color-mix(in srgb,var(--mtc) 70%,var(--ink)) !important;border:0 !important;background:transparent !important}
+  :root[data-theme="dark"] html body #mus .box:has(.m2a) .ptb thead th,:root[data-theme="dark"] #mus .box:has(.m2a) .ptb thead th{color:color-mix(in srgb,var(--mtc) 35%,var(--ink)) !important}
+  html body #mus .box:has(.m2a)>.mps.m2r{box-shadow:none !important;border-bottom:0 !important}
+  html body #mus .box .ptb tbody tr.tot{border-radius:16px 16px 0 0 !important;box-shadow:0 -8px 18px rgba(0,0,0,.14) !important;overflow:hidden}
+}
 </style>
 </head>
 <body>
