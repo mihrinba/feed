@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-21T09:51:26Z",
+ "updated": "2026-11-21T17:52:49Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -8574,53 +8574,63 @@
    ]
   },
   "Josh Giddey": {
-   "rv": 13,
-   "at": "2026-11-16T06:09:18Z",
-   "role": "own",
    "tier": "Top 100",
    "ros": "Top 100",
    "ros_range": [
     "Top 60",
     "Top 150"
    ],
-   "scenarios": [],
-   "rank_now": 181,
-   "change_why": "shot share between the two seasons",
-   "now_why": "First passer at 30 minutes; fewer shots than last season next to Wilson and Powell.",
-   "outlook": "Chicago's first passer, starting at about 30 minutes. His shots and rebounds are down from last season because Caleb Wilson and Norman Powell took over the scoring. While Wilson is out with a broken hand part of that ball comes back to him; when Wilson returns he is a pass-first guard with a smaller shot share again. Cold free throws should recover, and the turnovers stay.",
+   "rank_now": 201,
+   "now_why": "Starting point guard at about 28 minutes; assists and rebounds, but turnovers and free throws.",
+   "outlook": "Chicago's starting point guard and first passer at about 28 minutes: assists and rebounds help, turnovers and free throws hurt. Caleb Wilson's broken hand has not given him more of the ball: his minutes and shot share are the same as with Wilson, and Norman Powell and Matas Buzelis take the extra shots. Last season's 32 minutes would lift him; under 25 he drops out of the Top 100.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Caleb Wilson"
-    },
     {
      "k": "starter",
      "v": true
     },
     {
      "k": "min",
-     "lo": 26,
-     "hi": 34
+     "lo": 24,
+     "hi": 32
+    },
+    {
+     "k": "team",
+     "v": "CHI"
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.35,
-     "l14": 0.3,
-     "l7": 0.1,
-     "prev": 0.25
+    "min": 28,
+    "trust": {
+     "cats": [
+      "vol"
+     ],
+     "since": "2026-10-21",
+     "now": 0.5,
+     "why": "Norman Powell and rookie Caleb Wilson took over the first shots; his share fell from 21 to 17 per 36 minutes"
     },
-    "min": 30,
-    "mate": {
-     "p": "Caleb Wilson",
-     "min_out": 31,
-     "min_back": 30
-    },
-    "gap": "The projection pulls his shot volume back to last season's; with Wilson and Powell in the lineup we expect about half of that back.",
-    "why": "Starting at about 30 minutes; expect his scoring and rebounds between this season's and last season's, a little higher while Wilson is out.",
-    "at": "2026-11-16T06:30:00Z"
+    "why": "Starting at about 28 minutes as the first passer; his scoring stays nearer this season's level than last season's.",
+    "at": "2026-11-21T17:52:45Z"
    },
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-16T06:09:18Z",
+     "tier": "Top 100",
+     "role": "own",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 181,
+     "rv": 13,
+     "change_why": "shot share between the two seasons",
+     "now_why": "First passer at 30 minutes; fewer shots than last season next to Wilson and Powell."
+    },
     {
      "at": "2026-11-14T19:28:40Z",
      "tier": "Top 100",
@@ -8735,17 +8745,6 @@
      ],
      "rank_now": 199,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T21:10:00Z",
-     "tier": "Top 160",
-     "role": "own",
-     "window": "",
-     "ros": "Top 160",
-     "upside": "Top 120",
-     "upside_p": "low",
-     "rank_now": 188,
-     "rv": 10
     }
    ]
   },
@@ -28914,15 +28913,15 @@
    ]
   },
   "Josh Minott": {
+   "tier": "150+",
+   "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "ros": "150+",
-   "tier": "150+",
-   "role": "own",
-   "now_why": "Deep bench: five coach's-decision DNPs, 6 minutes in close games.",
-   "outlook": "Deep-bench forward who is out of Brooklyn's rotation, with coach's-decision absences in nearly half the games and single-digit minutes outside blowouts. Julius Randle, Danny Wolf and Michael Porter hold the forward minutes. Last season he produced in a stretch that Porter missed, so only a long absence by a starting forward makes him matter.",
+   "rank_now": 311,
+   "now_why": "Out of the rotation: coach's-decision DNPs on Nov 16 and 20, 4 minutes in between.",
+   "outlook": "Deep-bench forward who has dropped out of Brooklyn's rotation: coach's decisions keep him out on many nights, and he gets only a few minutes when he plays. Julius Randle, Michael Porter Jr. and Danny Wolf hold the forward minutes. He was a useful fill-in last season when Porter sat, but only a long injury at forward would bring that role back.",
    "deps": [
     {
      "k": "starter",
@@ -28934,21 +28933,28 @@
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.4,
-     "l14": 0.1,
-     "l7": 0.1,
-     "prev": 0.4
-    },
-    "min": 8,
-    "b2b": "plays",
-    "why": "Fringe minutes and frequent coach's-decision absences; per-minute rates lean on last season.",
-    "at": "2026-11-14T18:48:42Z"
+    "min": 6,
+    "why": "Out of the rotation on most nights; a few minutes when he plays, with last season's rates.",
+    "at": "2026-11-21T17:52:45Z"
    },
-   "rank_now": 262,
-   "rv": 12,
-   "at": "2026-11-14T19:28:40Z",
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-14T19:28:40Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "rank_now": 262,
+     "rv": 12,
+     "now_why": "Deep bench: five coach's-decision DNPs, 6 minutes in close games."
+    },
     {
      "at": "2026-11-08T23:11:14Z",
      "tier": "150+",
@@ -40583,38 +40589,49 @@
    ]
   },
   "Josh Dix": {
-   "rv": 12,
-   "role": "own",
    "tier": "150+",
    "ros": "150+",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "now_why": "Deep bench guard in mostly blowout minutes; little production, no clear role.",
-   "rank_now": 409,
-   "change_why": "first NBA season, wider range",
-   "outlook": "A deep bench guard who barely plays outside of blowouts, with little to show offensively or on defense. He has no real path to consistent minutes on a crowded OKC roster unless several guards miss time again. Not worth rostering as things stand.",
+   "rank_now": 418,
+   "now_why": "Outside the rotation: no minutes since Nov 13, a DNP on Nov 20 with two guards out.",
+   "outlook": "Rookie guard at the very end of Oklahoma City's bench, behind Shai Gilgeous-Alexander, Ajay Mitchell, Jared McCain, Alex Caruso and Stirtz. The long absences of Jalen Williams and Chet Holmgren sent their minutes to McCain, Stirtz and Kenrich Williams, not to him. He has made about a quarter of his shots with no free throws, so even garbage-time minutes add nothing.",
    "deps": [
     {
-     "k": "min",
-     "lo": 10,
-     "hi": 18
+     "k": "starter",
+     "v": false
+    },
+    {
+     "k": "team",
+     "v": "OKC"
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.3,
-     "l14": 0.3,
-     "l7": 0.4,
-     "prev": 0.3
-    },
-    "min": 14,
-    "why": "Garbage-time role; recent games weighted, modest pull to the early rate.",
-    "at": "2026-11-14T07:00:00Z"
+    "min": 8,
+    "why": "Outside the rotation; a few blowout minutes, rates pulled toward a rookie guard's baseline.",
+    "at": "2026-11-21T17:52:45Z"
    },
-   "at": "2026-11-14T13:47:43Z",
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-14T13:47:43Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "rank_now": 409,
+     "rv": 12,
+     "change_why": "first NBA season, wider range",
+     "now_why": "Deep bench guard in mostly blowout minutes; little production, no clear role."
+    },
     {
      "at": "2026-11-08T07:02:37Z",
      "tier": "150+",
@@ -41968,37 +41985,49 @@
    ]
   },
   "Alex Morales": {
-   "role": "own",
+   "tier": "150+",
+   "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "ros": "150+",
-   "tier": "150+",
-   "window": "",
-   "now_why": "Deep bench guard; played 29 and 18 minutes only with Suggs and da Silva out, then sat.",
-   "outlook": "Deep bench guard who plays only when Orlando is short: his one start came with Jalen Suggs and Tristan da Silva both missing, and he sat when they were back. He takes fewer than two shots a game and carries no category. Paolo Banchero's absence has not changed his role.",
+   "rank_now": 360,
+   "now_why": "Out of the rotation: coach's-decision DNPs since Suggs and da Silva returned.",
+   "outlook": "End-of-bench guard who plays only when Orlando is short: his long nights came with Jalen Suggs and Tristan da Silva both out, and he has not played since they returned. He takes under two shots a game and carries no category. Paolo Banchero's absence has not changed his role.",
    "deps": [
     {
      "k": "starter",
      "v": false
+    },
+    {
+     "k": "team",
+     "v": "ORL"
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.6,
-     "l14": 0.2,
-     "l7": 0.2,
-     "prev": 0.25
-    },
-    "min": 8,
-    "why": "End of the bench with the guards healthy; the two long games came with Suggs and da Silva both out.",
-    "at": "2026-11-14T18:48:56Z"
+    "min": 5,
+    "why": "Out of the rotation with the guards healthy; a few minutes on the nights he plays.",
+    "at": "2026-11-21T17:52:45Z"
    },
-   "rank_now": 354,
-   "rv": 12,
-   "at": "2026-11-14T19:28:40Z",
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-14T19:28:40Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "rank_now": 354,
+     "rv": 12,
+     "now_why": "Deep bench guard; played 29 and 18 minutes only with Suggs and da Silva out, then sat."
+    },
     {
      "at": "2026-11-08T23:11:14Z",
      "tier": "150+",
@@ -43172,15 +43201,15 @@
    "checked_at": "2026-11-18T08:30:00Z"
   },
   "Terance Mann": {
+   "tier": "150+",
+   "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "ros": "150+",
-   "tier": "150+",
-   "role": "own",
-   "now_why": "End-of-rotation guard at 15 minutes behind three young guards; almost no scoring.",
-   "outlook": "Veteran guard at the end of Brooklyn's rotation, at about 15 minutes off the bench with almost no scoring and few steals or blocks. Coach's decisions kept him out of several early games, and Egor Demin, Nolan Traore and Mikel Brown come first. He started most of last season and still finished far outside the Top 150, so even a bigger role would not make him a fantasy player.",
+   "rank_now": 357,
+   "now_why": "Last guard on the bench: DNPs on Nov 16 and 20, 5 minutes in between.",
+   "outlook": "Veteran guard at the end of Brooklyn's bench, behind Egor Demin, Nolan Traore and Mikel Brown Jr., and out of the rotation on some nights. He takes about two shots a game and adds a few assists and steals, nothing that carries a category. He started most of last season and still finished far outside the Top 150, so even a guard injury would not make him a fantasy player.",
    "deps": [
     {
      "k": "starter",
@@ -43188,26 +43217,33 @@
     },
     {
      "k": "min",
-     "lo": 10,
-     "hi": 18
+     "lo": 6,
+     "hi": 14
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.5,
-     "l14": 0.2,
-     "l7": 0.1,
-     "prev": 0.3
-    },
-    "min": 15,
-    "b2b": "plays",
-    "why": "Same deep-bench role all season; the cold shot is pulled toward his career marks.",
-    "at": "2026-11-15T09:00:00Z"
+    "min": 10,
+    "why": "End of the bench at about 10 minutes when he plays; the cold shot moves toward his career level.",
+    "at": "2026-11-21T17:52:45Z"
    },
-   "rank_now": 342,
-   "rv": 12,
-   "at": "2026-11-15T06:05:02Z",
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-15T06:05:02Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "rank_now": 342,
+     "rv": 12,
+     "now_why": "End-of-rotation guard at 15 minutes behind three young guards; almost no scoring."
+    },
     {
      "at": "2026-11-09T06:29:15Z",
      "tier": "150+",
@@ -44513,25 +44549,19 @@
    ]
   },
   "Tarris Reed Jr.": {
-   "role": "own",
+   "tier": "150+",
+   "ros": "150+",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "ros": "150+",
-   "tier": "150+",
-   "rank_now": 379,
-   "now_why": "Rookie end-of-rotation big; 11 minutes tonight, a season high, came in a 38-point blowout.",
-   "outlook": "An undrafted rookie center at the end of San Antonio's rotation, playing mostly after games are decided; he was a healthy scratch for four of his first ten games. Minutes have crept up in blowouts but he has barely cracked single digits in competitive scores. Wembanyama and Kornet are both healthy ahead of him, so real playing time is not there yet.",
+   "rank_now": 394,
+   "now_why": "Fourth big: coach's-decision DNPs on Nov 15, 17 and 19, garbage time otherwise.",
+   "outlook": "Undrafted rookie center behind Victor Wembanyama and Luke Kornet who plays only after games are decided and sits on many nights. He rebounds well for his minutes and finishes at the rim, but fouls quickly and takes few free throws. Dylan Harper's absence moved minutes to Julian Champagnie and Keldon Johnson, not to him; only an injury to one of the two centers ahead would open a role.",
    "deps": [
     {
      "k": "starter",
      "v": false
-    },
-    {
-     "k": "min",
-     "lo": 3,
-     "hi": 11
     },
     {
      "k": "team",
@@ -44539,20 +44569,29 @@
     }
    ],
    "proj": {
-    "w": {
-     "season": 0.3,
-     "l14": 0.3,
-     "l7": 0.2,
-     "prev": 0.2
-    },
-    "min": 6,
-    "why": "Deep rookie big who sees mostly garbage-time minutes; season average is the best guide.",
-    "b2b": "plays",
-    "at": "2026-11-14T13:08:32Z"
+    "min": 5,
+    "why": "Garbage-time center behind two healthy bigs; about 5 minutes on the nights he plays.",
+    "at": "2026-11-21T17:52:45Z"
    },
-   "at": "2026-11-14T13:47:43Z",
-   "rv": 12,
-   "history": []
+   "role": "own",
+   "scenarios": [],
+   "at": "2026-11-21T17:52:49Z",
+   "rv": 13,
+   "history": [
+    {
+     "at": "2026-11-14T13:47:43Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "rank_now": 379,
+     "rv": 12,
+     "now_why": "Rookie end-of-rotation big; 11 minutes tonight, a season high, came in a 38-point blowout."
+    }
+   ]
   },
   "Nikola Topic": {
    "role": "out",
