@@ -104,6 +104,8 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| F174 | P1 | **Matchups takım penceresi başlığı: skor ve GP başlığın sağında gruplu, ikinci satırda yalnız sekmeler + Projected; toplam satırının solundaki açık kare kalktı** (Serhat 21 Kas 19:31: "her şey iç içe, GP'yi yukarı alalım"). S275. | Bitti (21 Kas) | F170 | main |
+| F175 | P1 | **Matchups › Today: maçı olan / olmayan işareti Roster'la aynı** (Serhat 21 Kas 19:33): soluk satır ve yeşil sol çizgi yok, canlı maç açık yeşil satır, sonraki maç normal renk. S277. | Bitti (21 Kas) | — | main |
 | F169 | P2 | **Projected açıkken oyuncu satırlarındaki istatistikler Projected renginde (mor) görünsün** (Serhat 21 Kas 13:35, Matchups takım penceresi). Taslak: 4 / 5 numaralı görüntüler. M2a ile yapıldı (S275). | Bitti (21 Kas) | F170 | main |
 | F170 | P2 | **Matchups takım penceresi yeniden tasarım: üst bar / tablo başlığı siyah ya da takım renginde, Weekly totals / Today's stats hapları yerine alt çizgili sekme, Projected ayrı düğme** (Serhat 21 Kas 13:35). 15:44: M2a seçildi → S275. | Bitti (21 Kas) | – | main |
 | F172 | P2 | **Form satırları: "last 5 / next 4" yeri ve sonraki 4 maçtaki hafta çizgisi belirsiz** (Serhat 21 Kas 13:38). 15:44: F3b seçildi → S276. | Bitti (21 Kas) | – | main |

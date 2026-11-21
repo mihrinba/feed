@@ -7005,6 +7005,24 @@ html body .tpag.tpfh.tpfh3 span:nth-child(1){opacity:.6}
 html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span{text-align:left !important;margin:0 !important;padding:0 !important;justify-self:auto !important}
 html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(1),html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(2){flex:5 1 0 !important;color:var(--muted) !important}
 html body :is(#out,#tpage) .tprs .tpag.tpfh.tpfh3 span:nth-child(3){flex:4 1 0 !important;color:var(--fp) !important}
+/* F174 (Serhat 21 Kas 19:31): Matchups team sheet head — score and GP grouped on the right of the head, tabs + Projected switch alone on the second row; total row one colour */
+html body #mus .mush.m2a{display:flex !important;align-items:center;gap:10px}
+html body #mus .mush.m2a .musn0{flex:1;min-width:0}
+html body #mus .mush.m2a .m2rt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;text-align:right}
+html body #mus .mush.m2a .m2rt .m2sc{font:700 22px/1 Oswald,sans-serif !important;background:none !important;padding:0 !important;color:#fff !important}
+html body #mus .mush.m2a .m2gp .gpbt{display:none !important}
+html body #mus .mush.m2a .m2gp,html body #mus .mush.m2a .m2gp *{color:rgba(255,255,255,.82) !important;font:600 11.5px Inter,sans-serif !important;white-space:nowrap}
+html body #mus .mush.m2a .m2gp b{color:#fff !important;font-weight:800 !important} html body #mus .mush.m2a .m2gp .ox{color:#ffd0c8 !important}
+html body #mus .box:has(.m2a)>.mps.m2r .pjpill{margin-left:auto !important}
+html body #mus .box .ptb tbody tr.tot>td{background:transparent !important}
+/* S277 (Serhat 21 Kas 19:33, "maçı olan ve olmayanı işaretleme şeklimiz rosterla aynı olsun"): Matchups Today marks games like Team › Roster (S255) —
+   no faded rows, no green left bar; a game later today in the normal colour; a game going on = light-green row, the clock bold in the normal colour */
+html body .ptb.td tr.dimr td,html body .ptb.td tr.dimr td.n{opacity:1 !important}
+html body .ptb.td tr.g-in td.rp,html body .wt tr.g-in td.ps{box-shadow:none !important}
+html body .ptb.td tr.g-in>td{background:color-mix(in srgb,var(--live) 9%,transparent) !important}
+html body .ptb.td .mtgx,html body .ptb.td .mtgx .gm{color:inherit !important;font-weight:inherit !important}
+html body .ptb.td td.n small em.in{color:inherit !important;font-weight:700 !important}
+html body .ptb.td tr.g-in td.n b{font-weight:inherit !important}
 </style>
 </head>
 <body>
@@ -7782,8 +7800,8 @@ let MUS = null, MUSIN = false;
 function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outNote(w, t);
   const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
-  return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush m2a" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b data-tm="${esc(t)}" title="Team page">${esc(SN(t))} <i class="m2ar">›</i></b><small>${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return o ? `vs ${esc(SN(o))} · W${w.week}${v && (v[0] || v[1] || v[2]) ? ` · <b class="m2sc">${v[0]}–${v[1]}${v[2] ? '–' + v[2] : ''}</b>` : ''}` : `Week ${w.week}`; })()}</small></span><button class="x" data-musx aria-label="Close">✕</button></div>
-    <div class="mps mpsc m2r">${seg || ''}<span class="m2gp">${gpBar(w, t, R.gp)}</span></div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
+  return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush m2a" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b data-tm="${esc(t)}" title="Team page">${esc(SN(t))} <i class="m2ar">›</i></b><small>${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return o ? `vs ${esc(SN(o))} · Week ${w.week}` : `Week ${w.week}`; })()}</small></span><span class="m2rt">${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return v && (v[0] || v[1] || v[2]) ? `<b class="m2sc">${v[0]}–${v[1]}${v[2] ? '–' + v[2] : ''}</b>` : ''; })()}<span class="m2gp">${gpBar(w, t, R.gp)}</span></span><button class="x" data-musx aria-label="Close">✕</button></div>
+    <div class="mps mpsc m2r">${seg || ''}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
 let MUSY = 0, MUSH = false;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
 // K393 (Serhat 17 Kas 18:41: "arkadaki ekranın gelişi şık değil"): closing the sheet does not redraw Matchups — the sheet slides down and is removed,
 // the page under it stays exactly as it was (no flash, same scroll)
