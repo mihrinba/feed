@@ -112,6 +112,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | F179 | P1 | **Matchups takım penceresi satırları Roster gibi: gri yuvarlak kutular, ismin yanında sıra, uzun basınca bütün satır seçili** (Serhat 21 Kas 20:01). S275. | Bitti (21 Kas) | — | main |
 | F180 | P1 | **Oyuncu kartı: This week / Next week kutusu iki yarım, panel = sonraki 4 hafta + playoff haftaları şeridi** (Serhat 21 Kas 20:06, taslak Q3). S279. | Bitti (21 Kas) | — | main |
 | F181 | P2 | **Matchups: Week total / Per game anahtarı kalktı** (Serhat 21 Kas 20:06). S280. | Bitti (21 Kas) | — | main |
+| F182 | P1 | **Oyuncu kartı Averages sekmesiz: bu sezon hep, başlığa basınca Recent / Projected / Past seasons grup kutuları** (Serhat 21 Kas 20:07, taslak AV1a + açılış 2). S281. Matchups penceresinde slot harfi ortada ve büyük (20:09). | Bitti (21 Kas) | — | main |
 | F169 | P2 | **Projected açıkken oyuncu satırlarındaki istatistikler Projected renginde (mor) görünsün** (Serhat 21 Kas 13:35, Matchups takım penceresi). Taslak: 4 / 5 numaralı görüntüler. M2a ile yapıldı (S275). | Bitti (21 Kas) | F170 | main |
 | F170 | P2 | **Matchups takım penceresi yeniden tasarım: üst bar / tablo başlığı siyah ya da takım renginde, Weekly totals / Today's stats hapları yerine alt çizgili sekme, Projected ayrı düğme** (Serhat 21 Kas 13:35). 15:44: M2a seçildi → S275. | Bitti (21 Kas) | – | main |
 | F172 | P2 | **Form satırları: "last 5 / next 4" yeri ve sonraki 4 maçtaki hafta çizgisi belirsiz** (Serhat 21 Kas 13:38). 15:44: F3b seçildi → S276. | Bitti (21 Kas) | – | main |

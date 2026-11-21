@@ -7053,6 +7053,9 @@ html body .ptb.td tr.g-in td.n b{font-weight:inherit !important}
   html body #mus .box .ptb tbody tr.bnh{background:transparent !important;border:0 !important}
   html body #mus .ptb td.n b .tprk{font:700 13.5px Oswald,sans-serif;font-style:normal;color:var(--muted);margin-left:7px;letter-spacing:.01em}
   html body #mus .box .ptb tbody tr.tot{margin:2px -8px 0}
+  /* Serhat 20:09: the slot letter centred in its box (both lines) and bigger */
+  html body #mus .box .ptb tbody tr:not(.tot):not(.bnh) td.rp{grid-row:1 / span 2 !important;align-self:center !important;display:flex !important;flex-direction:column;align-items:center;justify-content:center;padding:0 !important;font:800 16px/1 Inter,sans-serif !important;color:var(--ink) !important}
+  html body #mus .box .ptb tbody tr.bn td.rp,html body #mus .box .ptb tbody tr.il td.rp{color:var(--muted) !important;font-size:13px !important}
 }
 /* F180 (Serhat 21 Kas 20:06, design Q3): This week | Next week in one box of two halves (twice as wide as Acquired / Rostered, same height, same grey);
    open: a thick ink line under it and the panel under the row with a small caret; the panel = next 4 weeks | playoffs (gold), one white cell per week */
@@ -7079,6 +7082,14 @@ html body .pc1 .q3st .q3w b .pjv{color:var(--pj)}
 html body .pc1 .q3st .q3w i{display:block;height:11px;font:800 8px/11px Inter,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--acc)}
 html body .pc1 .q3st .q3w.po small,html body .pc1 .q3st .q3w.po b{color:#b07d1f}
 :root[data-theme="dark"] .pc1 .q3st .q3w.po small,:root[data-theme="dark"] .pc1 .q3st .q3w.po b,:root[data-theme="dark"] .pc1 .q3lb span.po{color:#e0b25c;border-color:#e0b25c}
+/* F182 (Serhat 21 Kas 20:07, design AV1a + opening 2): Averages without tabs — this season always; opened: Recent / Projected / Past seasons in soft group boxes */
+html body .pc1 .n1grp{background:var(--soft);border-radius:14px;padding:2px 10px 10px;margin:10px 18px 0}
+html body .pc1 .n1grp.pj{background:color-mix(in srgb,var(--pj) 8%,var(--card))}
+html body .pc1 .n1grp .n1grt{font:800 9.5px/12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:9px 0 0}
+html body .pc1 .n1grp.pj .n1grt{color:var(--pj)}
+html body .pc1 .n1grp .n1ch{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important}
+html body .pc1 .n1grp .n1c{margin-left:0 !important;margin-right:0 !important;background:var(--card) !important}
+html body .pc1 .n1grp .n1pj{margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important}
 </style>
 </head>
 <body>
@@ -9016,7 +9027,7 @@ function pcard(name){
   const PV = D.prev || {}, q = PV.players ? PV.players[nm(name)] : null;
   // F2: older seasons from ESPN (D.career): behind "More seasons"; a player who missed last season (Kyrie) gets a faint "did not play" row and his last played season shown
   const CKS = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], YL = y => `${String(y - 1).slice(2)}-${String(y).slice(2)}`;
-  const older = () => { const rows = ((D.career || {})[nm(name)] || []).map(r => Object.fromEntries([['y', r[0]], ...CKS.map((k, i) => [k, r[i + 1]])]));
+  const older = (flat) => { const rows = ((D.career || {})[nm(name)] || []).map(r => Object.fromEntries([['y', r[0]], ...CKS.map((k, i) => [k, r[i + 1]])]));
     const pvY = PV.season ? +String(PV.season).slice(0, 4) + 1 : 0, old = rows.filter(r => r.y < pvY || (!q && r.y === pvY)).sort((a, b) => b.y - a.y);   // K139: not in BBM's list but he played → his ESPN line
     const dnp = !q && pvY && !rows.some(r => r.y === pvY) ? `<div class="n1ch pv dnp"><b>${yy(PV.season)}<i>did not play</i></b></div>` : '';
     if (!old.length && !QROW && !dnp) return '';   // K164: last season alone (a rookie of 2025-26) still shows
@@ -9030,7 +9041,7 @@ function pcard(name){
     const CRK = (D.crank || {})[nm(name)] || {};
     const row = r => { const c = CRK[String(r.y)], z = c ? c[2] : zOf(r), f = SFX[String(r.y)] || [], rk = f[0] || (c && c[0]); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${f[1] ? esc(f[1]) + ' · ' : ''}${Math.round(r.g)} GP · ${Math.round(r.min)} min${DRAFTOF(`${r.y - 1}-${String(r.y).slice(2)}`)}</i></b><span>${rk ? 'rank #' + rk : ''}${VPILL(z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(r, z, null, true, ' pv')}`; };
     const all = (QROW || '') + dnp + old.map(row).join('');   // K45 (Serhat 3 Nov): only this season open; last season and older behind More seasons
-    return all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
+    return flat ? all : all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + CW(k) * z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
     return `<span><em class="n1sv ${v >= 0 ? 'p' : 'n'}">${VF(v)}<small>v</small></em></span>`; }
   // K167: who drafted him that season and for how much, on the season's row ("· UC $63")
@@ -9050,7 +9061,7 @@ function pcard(name){
     const row = (lab, sub, l, rk, mn) => `<div class="n1msr"><div class="n1msh"><b>${lab}</b><small>${mn != null ? Math.round(mn) + ' min · ' : ''}${sub}</small><em>${rk ? 'rank #' + rk : ''}</em></div><div class="n1msc">${CK.map(k => `<span><small>${CL[k]}</small>${f(k, l)}</span>`).join('')}</div></div>`;
     return `<div class="n1mst">
       ${row(`${esc(lnm(MN.p))} out`, (bk ? 'to ~' + bk : 'no return') + (MN.usg ? ` · <em class="pjv">+${Math.round((MN.usg - 1) * 100)}% shots</em>` : ''), MN.now, MN.rank_now, MN.min_out)}${row(`${esc(lnm(MN.p))} back`, 'earlier role', MN.after, MN.rank_after, MN.min_back)}</div>`; };
-  const pjTabH = () => { const x = pjTab === 'ros' ? PJc.ros : PJc[pjTab], g = +x.g || 0, pg = x.pg, T = x.tot;
+  const pjTabH = (pjTab) => { const x = pjTab === 'ros' ? PJc.ros : PJc[pjTab], g = +x.g || 0, pg = x.pg, T = x.tot;
     const l = pjTab === 'ros' ? pg : {...pg, ...(T && g > 0 ? {fgm: T.fgm / g, fga: T.fga / g, ftm: T.ftm / g, fta: T.fta / g} : {})};
     const zc = k => { if (!NBq || !NBq.lg || ((k === 'fg' || k === 'ft') && l[k + 'a'] == null)) return null; const v = k === 'fg' ? l.fgm - NBq.lg.fg * l.fga : k === 'ft' ? l.ftm - NBq.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return (v - NBq[k][0]) / (NBq[k][1] || 1); };
     const Z = Object.fromEntries(CK.map(k => [k, zc(k)])), zs = Object.values(Z), zt = zs.every(v => v != null) ? CK.reduce((a, k) => a + CW(k) * Z[k], 0) / zs.length : null;
@@ -9069,10 +9080,13 @@ function pcard(name){
       ${(() => { const inner = `${pjTab === 'ros' ? MST() : ''}${PJc.why && pjTab === 'ros' ? `<p class="n1pjs">${linkNames(PJc.why, (D.nbaTeam || {})[name], name)}</p>` : ''}${det ? `<div class="n1pjdr">${det}</div>` : ''}`;   // K376 (Serhat 16 Kas 19:06): everything under the box behind one "Details", aligned with the box
         return inner ? `<details class="n1pjd n1pjd2"><summary>Details</summary>${inner}</details>` : ''; })()}</div>`; };
   const PJTABS = [['ros', 'ROS'], ['next', 'Next wk']].filter(([k]) => pjHas(k));   // S146 (Serhat 15 Kas 22:14): "This wk" not needed — the week is locked; next week is what a move changes
-  const cats = `<div class="n1s n1avh" data-avx role="button" tabindex="0" aria-expanded="${AVX}">Averages<span class="n1avm">${AVX ? 'Less' : ['7 · 14 days', ...PJTABS.map(x => x[1]), older() ? 'seasons' : ''].filter(Boolean).join(', ')}</span></div>
-    ${AVX ? '' : '<!--'}<div class="n1seg${PJTABS.length ? ' n1sg6' : ''}">${[['season', 'Season'], ['l7', PJTABS.length ? '7 days' : 'Last 7 days'], ['l14', PJTABS.length ? '14 days' : 'Last 14 days']].map(([k, l]) => `<button data-pcp="${k}" aria-pressed="${!pjTab && perK === k}">${l}</button>`).join('')}${PJTABS.map(([k, l]) => `<button class="pjc" data-pcp="${k}" aria-pressed="${pjTab === k}">${l}</button>`).join('')}</div>${AVX ? '' : '-->'}
-    ${pjTab ? pjTabH() : `<div class="n1ch"><b>${perK === 'season' ? yy(SEASON_ID) : perK === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${perK === 'season' && nba ? esc(nba) + ' · ' : ''}${PR_ ? PR_.t.gp + ' GP' + cmin(PR_) : 'no games'}</i></b>${PR_ ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${PR_.rk}<em class="n1sv ${PR_.zt >= 0 ? 'p' : 'n'}">${VF(PR_.zt)}<small>v</small></em></span>` : ''}</div>${PR_ ? strip(PR_.t, PR_.z, crk, false, '') : ''}`}
-    ${AVX ? older() : ''}`;
+  // F182 (Serhat 21 Kas 19:46–20:07, design AV1a, opening 2): no tabs — this season always; a tap on "Averages" opens three groups in their own boxes:
+  // Recent (last 14 / 7 days), Projected (next week, rest of season; purple), Past seasons — each block like "More seasons" (name · GP · min, rank, v, the nine)
+  const perB = k => { const M = cpData(k), P = M.get(name); return `<div class="n1ch"><b>${k === 'season' ? yy(SEASON_ID) : k === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${k === 'season' && nba ? esc(nba) + ' · ' : ''}${P ? P.t.gp + ' GP' + cmin(P) : 'no games'}</i></b>${P ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${P.rk}<em class="n1sv ${P.zt >= 0 ? 'p' : 'n'}">${VF(P.zt)}<small>v</small></em></span>` : ''}</div>${P ? strip(P.t, P.z, null, false, '') : ''}`; };
+  const AVOLD = AVX ? older(true) : '';
+  const cats = `<div class="n1s n1avh" data-avx role="button" tabindex="0" aria-expanded="${AVX}">Averages<span class="n1avm">${AVX ? 'Less' : ['recent', PJTABS.length ? 'projected' : '', older(true) ? 'seasons' : ''].filter(Boolean).join(', ')}</span></div>
+    ${perB('season')}
+    ${AVX ? `<div class="n1grp"><div class="n1grt">Recent</div>${perB('l14')}${perB('l7')}</div>${PJTABS.length ? `<div class="n1grp pj"><div class="n1grt">Projected</div>${PJTABS.slice().reverse().map(([k]) => pjTabH(k)).join('')}</div>` : ''}${AVOLD ? `<div class="n1grp"><div class="n1grt">Past seasons</div>${AVOLD}</div>` : ''}` : ''}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
   const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
