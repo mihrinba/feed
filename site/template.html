@@ -11668,6 +11668,20 @@ let tabDir = 0, tabFade = false;
 function tabSlide(){ if (!tabDir) return; const o = $('#out'), d = tabDir, fade = tabFade; tabDir = 0; tabFade = false; if (!o) return;
   o.style.transition = 'none'; o.style.transform = ''; o.style.opacity = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : '0';   /* every swipe / tab change: fade only — sliding the page sideways showed a grey strip beside the cards (Serhat: Moves → FAAB, Matchups → Games) */
   requestAnimationFrame(() => requestAnimationFrame(() => { o.style.transition = 'transform .18s ease-out, opacity .18s ease-out'; o.style.transform = ''; o.style.opacity = ''; })); }
+// K515 (Serhat 22 Kas 00:20/00:22, "seçim yapınca her şey refresh oluyor"): a choice in an open Players menu redraws in place —
+// nodes that did not change stay (photos, chips, the open menu), only what differs is swapped
+let PSOFT = false;
+function patchDom(a, b){ const ws = n => !(n.nodeType === 3 && !n.nodeValue.trim()), A = [...a.childNodes].filter(ws), B = [...b.childNodes].filter(ws);
+  const same = (x, y) => x.nodeType === 1 && y.nodeType === 1 && x.tagName === y.tagName && String(x.className).split(' ')[0] === String(y.className).split(' ')[0] && x.tagName !== 'IMG';
+  const fix = (x, y) => { if (x.isEqualNode(y)) return; [...x.attributes].forEach(at => { if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); }); [...y.attributes].forEach(at => { if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); }); patchDom(x, y); };
+  if (A.length !== B.length) { let i = 0; while (i < A.length && i < B.length && same(A[i], B[i])) { fix(A[i], B[i]); i++; }   // the common head stays; the rest is swapped
+    A.slice(i).forEach(x => x.remove()); B.slice(i).forEach(y => a.appendChild(y)); return; }
+  A.forEach((x, i) => { const y = B[i]; if (x.isEqualNode(y)) return;
+    if (x.nodeType !== 1 || y.nodeType !== 1 || x.tagName !== y.tagName || x.tagName === 'IMG') { x.replaceWith(y); return; }
+    [...x.attributes].forEach(at => { if (!y.hasAttribute(at.name)) x.removeAttribute(at.name); });
+    [...y.attributes].forEach(at => { if (x.getAttribute(at.name) !== at.value) x.setAttribute(at.name, at.value); });
+    patchDom(x, y); }); }
+function paintSoft(){ PSOFT = tab === 'pl'; try { paint(); } finally { PSOFT = false; } }
 function paint(){
   const me = sel.value, out = $('#out');
   if (!cur) { out.innerHTML = '<div class="card empty">No data yet.</div>'; return; }
@@ -11684,7 +11698,7 @@ function paint(){
   const y = window.scrollY, musY = $('#mus .box') ? $('#mus .box').scrollTop : 0, musM = $('#mus .md') ? $('#mus .md').scrollTop : 0;   // F93: a live redraw keeps the sheet where it was; K385 (Serhat 16 Kas 23:12): the list inside it (.md scrolls, not .box) too — Edit lineup no longer jumps to the top
   document.body.classList.toggle('xw', WIDE.matches && tab === 'mu');      // matchups use the full screen width
   const LGP = tab === 'lg' ? `<div class="lgpills">${[['stand', 'Standings'], [st.get('lgs') || 'week', 'Team stats'], ['moves', 'Transactions'], ['bud', 'Budgets']].map(([v, t]) => `<button data-lv="${v}" aria-pressed="${v === 'stand' ? lgV === 'stand' : v === 'moves' || v === 'bud' ? lgV === v : ['week', 'season', 'pts'].includes(lgV)}">${t}</button>`).join('')}</div>` : '';   // iPad landscape: the narrow left menu has no room, so the sections are pills on the page (like NBA)
-  out.innerHTML = LGP + main;
+  if (PSOFT) { const t = document.createElement('div'); t.innerHTML = LGP + main; patchDom(out, t); } else out.innerHTML = LGP + main;   // K515: a menu choice patches the page in place
   // F112 strip removed (Serhat 15 Kas 02:21: "kaldır"); the News sheet's tabs carry it
   window.scrollTo(0, y); if ($('#mus .box')) $('#mus .box').scrollTop = musY; if ($('#mus .md')) $('#mus .md').scrollTop = musM; MUSIN = false;
   bind(); if (tab === 'team') rdScroll(); if ($('#uw') && $('#uw').classList.contains('on')) { if (tab !== 'team') uwClose(); else uwPaint(); }   // F135   // F92: a redraw keeps the day strip where it was
@@ -11829,14 +11843,14 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
     b.onclick = e => { const o = $('#out'), p = $('#out .pf2'), t0 = p ? p.getBoundingClientRect().top : null, h0 = o.offsetHeight; o.style.minHeight = h0 + 'px';
       f.call(b, e); const p2 = $('#out .pf2'); if (t0 != null && p2) window.scrollBy(0, p2.getBoundingClientRect().top - t0); }; }), 0);
   if (!pFOpen) { const o = $('#out'); if (o) o.style.minHeight = ''; }
-  document.querySelectorAll('[data-ptag]').forEach(b => b.onclick = e => { e.stopPropagation(); const t = b.dataset.ptag; if (!t) pTags.clear(); else if (pTags.has(t)) pTags.delete(t); else pTags.add(t); st.set('ptags', [...pTags].join(',')); paint(); });   // F53
+  document.querySelectorAll('[data-ptag]').forEach(b => b.onclick = e => { e.stopPropagation(); const t = b.dataset.ptag; if (!t) pTags.clear(); else if (pTags.has(t)) pTags.delete(t); else pTags.add(t); st.set('ptags', [...pTags].join(',')); paintSoft(); });   // F53
   document.querySelectorAll('[data-psortsel]').forEach(el => el.onchange = () => { pK = el.value; pD = -1; paint(); });   // F119
   document.querySelectorAll('[data-psort]').forEach(b => b.onclick = e => { e.stopPropagation(); pK = b.dataset.psort; pD = -1; paint(); });   // F55: Rank / Adds
   document.querySelectorAll('[data-pord]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.pord;   // F139: one Order segment
-    pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paint(); });
+    pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paintSoft(); });
   document.querySelectorAll('details.pfov').forEach(d => d.ontoggle = () => { pOV = d.open; });
-  document.querySelectorAll('[data-prank]').forEach(b => b.onclick = e => { e.stopPropagation(); pRank = b.dataset.prank === 'my'; st.set('prank', pRank ? 'my' : ''); paint(); });   // F136
-  document.querySelectorAll('[data-punt]').forEach(b => b.onclick = e => { e.stopPropagation(); buildSet(b.dataset.punt); paint(); });
+  document.querySelectorAll('[data-prank]').forEach(b => b.onclick = e => { e.stopPropagation(); pRank = b.dataset.prank === 'my'; st.set('prank', pRank ? 'my' : ''); paintSoft(); });   // F136
+  document.querySelectorAll('[data-punt]').forEach(b => b.onclick = e => { e.stopPropagation(); buildSet(b.dataset.punt); paintSoft(); });
   document.querySelectorAll('[data-pavg]').forEach(b => b.onclick = e => { e.stopPropagation(); pTot = b.dataset.pavg === 'tot'; st.set('ptot', pTot ? '1' : '0'); paint(); });   // F65: Avg | Total
   document.querySelectorAll('[data-pfx]').forEach(b => b.onclick = e => { e.stopPropagation(); const k = b.dataset.pfx;   // F65: a chip's × removes that one filter
     if (k === 'per') { pPer = 'season'; pTd = false; st.set('pper', pPer); st.set('ptd', '0'); }
@@ -11849,7 +11863,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pclr]').forEach(b => b.onclick = e => { e.stopPropagation(); pView = 'stats'; st.set('pview', 'stats'); pPop = ''; pPer = 'season'; pTd = false; pFav = pMine = pFA = false; st.set('pfav', '0'); pTags.clear(); pK = 'z'; pD = -1; pTot = false; st.set('ptot', '0'); pRank = false; st.set('prank', '');   // F66: Clear all / Reset
     st.set('pper', 'season'); st.set('ptd', '0'); st.set('pmine', '0'); st.set('pfa', '0'); st.set('ptags', ''); paint(); });
   document.querySelectorAll('[data-pselper]').forEach(x => x.onchange = () => { pPer = x.value; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
-  document.querySelectorAll('[data-pselord]').forEach(x => x.onchange = () => { const k = x.value; pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paint(); });   // F149
+  document.querySelectorAll('[data-pselord]').forEach(x => x.onchange = () => { const k = x.value; pRank = k === 'my'; st.set('prank', pRank ? 'my' : ''); pK = k === 'adds' ? 'adds' : 'z'; pD = -1; paintSoft(); });   // F149
   document.querySelectorAll('[data-pselshow]').forEach(x => x.onchange = () => { pFav = x.value === 'fav'; st.set('pfav', pFav ? '1' : '0'); pMine = x.value === 'mine'; pFA = x.value === 'fa'; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pper]').forEach(b => b.onclick = e => { e.stopPropagation(); pPer = b.dataset.pper; pTd = pPer === 'today' || pPer === 'yest'; st.set('pper', pPer); st.set('ptd', pTd ? '1' : '0'); paint(); });
   document.querySelectorAll('[data-pfa]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = false; st.set('pfav', '0'); pFA = true; pMine = false; st.set('pfa', pFA ? '1' : '0'); st.set('pmine', pMine ? '1' : '0'); paint(); });
