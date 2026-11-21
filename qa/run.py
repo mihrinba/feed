@@ -153,7 +153,7 @@ PROBE = r"""
     const ts = [...document.querySelectorAll('#tpage th, #tpage .tpkh *, #tpage .tpbr, #tpage h2, #tpage .tpag span, #sheet th, #sheet h2, #sheet b, #cmp.on .cphd b, #cmp.on .cphd small, #cmp.on .cptop b, #cmp.on .cpkh b, #cpk.on .cpkt b')].filter(e => vis(e) && e.textContent.trim());
     for (const [x, rx] of xs) { const hit = ts.find(t => { if (x.contains(t)) return false; const r = t.getBoundingClientRect(); if (!(Math.min(rx.right, r.right) - Math.max(rx.left, r.left) > 1 && Math.min(rx.bottom, r.bottom) - Math.max(rx.top, r.top) > 1)) return false;
         let bar = x.parentElement; while (bar && !['sticky', 'fixed'].includes(getComputedStyle(bar).position)) bar = bar.parentElement;   // F84: a word scrolled under the card's sticky bar is hidden by the bar, not overlapped by ×
-        if (bar && !bar.contains(t)) { const hb = bar.getBoundingClientRect(); if (r.top >= hb.top - 1 && r.bottom <= hb.bottom + 1) return false; }
+        if (bar && !bar.contains(t)) return false;   // K493: a word half-scrolled under the opaque sticky bar is cut by the bar, not overlapped by ×
         return true; });
       if (hit) add('R27', `${name(x)} ↔ ${name(hit)} üst üste`); } }
   // R28 hafta / gün kutusu ve League menüsü taşmaz: başlık kesilmez, oklarla çakışmaz (her yerde: üst bar, liste üstü, menü)
