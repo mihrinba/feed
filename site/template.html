@@ -7282,6 +7282,25 @@ html body .v1f.v1box,html body .n1gw.gm1{margin-left:18px !important;margin-righ
   html body #mus .box:has(.m2a)>.mps.m2r{box-shadow:none !important;border-bottom:0 !important}
   html body #mus .box .ptb tbody tr.tot{border-radius:16px 16px 0 0 !important;box-shadow:0 -8px 18px rgba(0,0,0,.14) !important;overflow:hidden}
 }
+/* F196 (Serhat 21 Kas 22:56): Team › Roster on phones — Avg: the Starting 10 box inside the card's margins and no second row of column names under it;
+   Form: the legend on its own, the long explanation behind a "?" */
+.frq{display:none}
+@media (max-width:699px){
+  html body .tprs>.tpsumw .tptc.tptc3{margin:0 12px !important;border-radius:14px !important;box-sizing:border-box;padding:9px 8px 8px !important}
+  html body .tprs:has(.rx-ctl.l [data-tpst="avg"][aria-pressed="true"]) tr.tpah{display:none}
+  html body .tprs .tpsx .frleg{position:relative;padding-right:34px !important}
+  html body .tprs .tpsx .frleg small{display:none !important} html body .tprs .tpsx .frleg.frqo small{display:block !important}
+  html body .tprs .tpsx .frq{display:grid;place-items:center;position:absolute;right:8px;top:8px;width:20px;height:20px;border-radius:50%;border:0;background:var(--soft);color:var(--muted);font:800 11px Inter,sans-serif;cursor:pointer;padding:0}
+  html body .tprs .tpsx .frleg.frqo .frq{background:var(--ink);color:var(--card)}
+}
+/* K510 (Serhat 21 Kas 22:57, screenshot): Matchups team sheet, a week not started — "Edit lineup" was a lone button in a purple box on a white row;
+   now one quiet row, the button a small purple outline pill at the right (the purple band only while editing) */
+@media (max-width:699px){
+  html body #mus .pjbar:has(.lutb:not(.on)){padding:6px 12px !important;justify-content:flex-end !important;background:var(--card) !important;border-bottom:1px solid var(--line)}
+  html body #mus .pjbar .lutb:not(.on){background:none !important;padding:0 !important;margin:0 0 0 auto !important}
+  html body #mus .pjbar .lutb:not(.on) button.lup{background:none !important;color:var(--pj,#6d4fd8) !important;border:1.5px solid color-mix(in srgb,var(--pj,#6d4fd8) 55%,transparent) !important;padding:4px 11px !important;font:700 12px Inter,sans-serif !important;border-radius:99px !important}
+  html body #mus .pjbar .lutb:not(.on) button.lup::before{content:"✎ "}
+}
 </style>
 </head>
 <body>
@@ -10348,7 +10367,7 @@ function teamPage(team, inline){
     // Serhat 19 Kas 14:43: Season only; with projections on, a tap on the card opens Next wk and ROS (and closes them); without projections a tap does nothing
     return `<div class="tptc tptc3${pjx ? ' tpx' : ''}${pjx && tpSumOpen ? ' open' : ''}"${pjx ? ' data-tpsum role="button" aria-expanded="' + tpSumOpen + '"' : ''}><div class="tptl"><b>Starting 10${pjx ? `<i class="tpsv">${tpSumOpen ? '▴' : '▾'}</i>` : ''}</b><small>per game · rank of ${TM.length}</small></div>${line('Season', getS)}${pjx && tpSumOpen ? line('Next wk', getP('next')) + line('ROS', getP('ros')) : ''}</div>`; };
   // Serhat 20 Kas 15:17: the three summaries (Today total · Starting 10 · Form legend) share one box whose height never changes — the roster starts at the same place in every view
-  const TOT = (() => { const o = tpStat, H = ['day', 'avg', 'form'].map(m => { tpStat = m; const h = m === 'form' ? FORMLEG() : TOTF(); return `<div class="tpsx${m === o ? ' on' : ''}"${m === o ? '' : ' aria-hidden="true" inert'}>${h}</div>`; }); tpStat = o; return `<div class="tpsumw">${H.join('')}</div>`; })();
+  const TOT = (() => { const o = tpStat, H = ['day', 'avg', 'form'].map(m => { tpStat = m; const h = m === 'form' ? FORMLEG().replace('<small>', '<button class="frq" data-frq aria-label="What the squares mean" aria-expanded="false">?</button><small>') : TOTF();   /* F196: the long explanation behind a ? */ return `<div class="tpsx${m === o ? ' on' : ''}"${m === o ? '' : ' aria-hidden="true" inert'}>${h}</div>`; }); tpStat = o; return `<div class="tpsumw">${H.join('')}</div>`; })();
   const sec = (t, a) => a.map((s, i) => i ? row(s) : row(s).replace('<tr ', `<tr data-g="${t}" `)).join('');   // no section titles: the slot column says BN / IL; a heavier rule starts each group
   const CR = (catRanks() || {})[team] || {}, rc = r => { const k = Math.round(N / 3); return r <= 2 ? 'g' : r <= k ? 'g g2' : r >= N - 1 ? 'r' : r > N - k ? 'r r2' : ''; };   // thirds: top green, bottom red; the outer two stronger
   // category rank as bars: taller = better (1 = full), green top 3, red bottom 3
@@ -10478,7 +10497,9 @@ function dayLocal(d){ const NS = (D.nsched || {})[d]; if (!NS || !NS.length) ret
 function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else if (tab === 'team') { const y = scrollY; paint(); scrollTo(0, y); } rdScroll(); }
 // F73: the roster's day chips keep the chosen day in view
 // F92: a fresh strip (team opened, tab switched) is scrolled so Today is the first chip (this week's past days and Season to its left); a redraw keeps where the person scrolled
-let RDX = null, RXO = false;   // F193: the day strip open under the day button (phones)
+let RDX = null, RXO = false;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-frq]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  const l = b.closest('.frleg'); if (l) { l.classList.toggle('frqo'); b.setAttribute('aria-expanded', l.classList.contains('frqo')); } }, true);   // F193: the day strip open under the day button (phones)
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rxday]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   RXO = !RXO; const c = b.closest('.tprs'); if (c) c.classList.toggle('rxo', RXO); b.setAttribute('aria-expanded', RXO); if (RXO) { RDX = null; rdScroll(); } }, true);
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('rd-sc') && t.offsetParent) RDX = t.scrollLeft; }, {capture: true, passive: true});
