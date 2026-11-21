@@ -35,7 +35,6 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
-| K516 | P3 | **Oyuncu kartında History kutusunda "Undrafted" sığmıyor ("Undra…"; Serhat 22 Kas 00:32, Allen Graves; ekran testi R37 de her gün bunu yakalıyor):** kutuya sığacak kısa biçim ("—" büyük, altında küçük "undrafted") ya da yazı küçülsün. | açık | R37 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K505 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişi yavaş (Serhat 21 Kas 21:44).** Sekme değişince tablo baştan kuruluyor olabilir (musHTML / ptable); ölç, gerekirse iki görünümü bir kez kurup gizle/göster. | açık | — | dev |
@@ -105,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K516 | P3 | **Oyuncu kartında History kutusunda "Undrafted" sığmıyor ("Undra…"; Serhat 22 Kas 00:32, Allen Graves; ekran testi R37 de her gün bunu yakalıyor):** kutuya sığacak kısa biçim ("—" büyük, altında küçük "undrafted") ya da yazı küçülsün. | Bitti (büyük "—", altında küçük "undrafted") | R37 | main |
 | K519 | P2 | **Matchups Edit lineup düğmesi uzun ve ayrı satırda (Serhat 22 Kas 00:48):** "✎ Edit" sekme satırında, Projected'ın solunda. S303. | Bitti | S288 | main |
 | K518 | P2 | **Edit lineup açıkken satıra basınca kart açılıyordu (Serhat 22 Kas 00:42):** satıra dokunmak oyuncuyu seçer. S302. | Bitti | S288 | main |
 | K517 | P2 | **Edit lineup'ta IL'ye DTD oyuncu konamıyordu (Serhat 22 Kas 00:39 / 00:40: "Yahoo ediyor"):** ligimizde Yahoo DTD / GTD / SUSP oyuncuyu da IL'ye alıyor; sitedeki kural O / IL / INJ ile sınırlıydı → genişletildi (Allen DTD ↔ Reaves IL). | Bitti | S288 | main |
