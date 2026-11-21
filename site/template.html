@@ -7319,8 +7319,9 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:14px !important}   /* F198:
   html body #out .card.stand.stA td.rk .rkb{background:none !important;color:var(--muted) !important}
   html body #out .card.stand.stA .stlg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--oc);color:#fff;font:800 8px Inter,sans-serif;font-style:normal;margin-right:8px;vertical-align:middle;flex:none}
   html body #out .card.stand.stA td.t{white-space:nowrap}
-  html body #out .card.stand.stA td.lwc{padding-right:10px !important}
-  html body #out .card.stand.stA td.lwc .lwp{display:inline-block;min-width:46px;text-align:center;border-radius:7px;padding:3px 6px;font:700 11.5px Inter,sans-serif;white-space:nowrap;background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}
+  html body #out .card.stand.stA td.lwc{padding-right:10px !important;padding-left:4px !important}
+  html body #out .card.stand.stA td.wlt{font-size:14px !important;white-space:nowrap;padding-right:4px !important}
+  html body #out .card.stand.stA td.lwc .lwp{display:inline-block;min-width:42px;text-align:center;border-radius:7px;padding:3px 6px;font:700 11.5px Inter,sans-serif;white-space:nowrap;background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}
   html body #out .card.stand.stA td.lwc .lwp::before{content:"T "}
   html body #out .card.stand.stA td.lwc.up .lwp{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)} html body #out .card.stand.stA td.lwc.up .lwp::before{content:"W "}
   html body #out .card.stand.stA td.lwc.dn .lwp{background:color-mix(in srgb,var(--m) 12%,transparent);color:var(--m)} html body #out .card.stand.stA td.lwc.dn .lwp::before{content:"L "}
@@ -7355,6 +7356,25 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:14px !important}   /* F198:
   html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:6px !important;margin:0 !important}
   html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .pinj{order:1} html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .n1cmp2{order:2}
   html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1rkb{display:none !important}
+}
+/* F199 (Serhat 22 Kas 00:03, design N3): NBA › Games list on phones — each game a soft grey box: time / FINAL and score in a white box on the left,
+   the two teams on the right, by each team the names of my players (orange) and my opponent's (grey); the YOU / OPP counts go */
+.g3t,.g3w{display:none}
+@media (max-width:699px){
+  html body .gh2{display:grid !important;grid-template-columns:60px minmax(0,1fr) !important;gap:10px !important;align-items:stretch !important;background:var(--soft) !important;border-radius:14px !important;padding:8px !important;margin:0 0 6px !important;border:0 !important;box-shadow:none !important;width:100%;box-sizing:border-box}
+  html body .gh2.mine{box-shadow:none !important} html body .gh2::before{display:none !important}
+  html body .gh2 .g2s{display:none !important}
+  html body .gh2 .g3t{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border-radius:10px;padding:6px 2px;text-align:center}
+  html body .gh2 .g3t b{font:800 13px Inter,sans-serif;color:var(--ink);white-space:nowrap} html body .gh2 .g3t b.lv{color:var(--live);font-size:11.5px}
+  html body .gh2 .g3t small{font:600 11px Oswald,sans-serif;color:var(--muted);margin-top:2px}
+  html body .gh2 .g2rs{display:flex !important;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+  html body .gh2 .g2t{display:flex !important;align-items:center;gap:6px;min-width:0}
+  html body .gh2 .g2t em{display:none !important}
+  html body .gh2 .g2t b{font:700 14px Inter,sans-serif !important}
+  html body .gh2 .g2t small{font:600 11px Inter,sans-serif !important;color:var(--muted)}
+  html body .gh2 .g3w{display:block !important;margin-left:auto;flex:1 1 auto;text-align:right;font:600 11px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  html body .gh2 .g3w .me{color:var(--acc)} html body .gh2 .g3w .op{color:var(--muted)} html body .gh2 .g3w i{font-style:normal;color:var(--muted)} html body .gh2 .g3w span,html body .gh2 .g3w i{display:inline !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;font:inherit !important}
+  html body .gh2 .g2t.lo b{color:var(--ink) !important;opacity:1}
 }
 </style>
 </head>
@@ -8936,7 +8956,11 @@ function gamesView(me){
     const bxOK = !pre || Object.values(T.players || {}).some(l => g.teams.includes(l.team));
     const tr = (t, sc, lo) => `<span class="g2t${lo ? ' lo' : ''}${on && bxOK && wide ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${tdot(t)}<b>${t}</b><small>${REC[t] || ''}</small><em>${pre ? '' : sc}</em></span>`;
     const st = g.state === 'in' ? `<em class="g2lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : (g.detail || 'Final')) || '&nbsp;'}</em>`;   // the line is there before the tip-off time arrives → YOU / OPP don't move
-    return `<button class="gh2${nM ? ' mine' : ''}${on ? ' on' : ''}" data-g="${esc(g.id)}"><span class="g2rs">${tr(aw, sa, !pre && sa < sh)}${tr(hm, sh, !pre && sh < sa)}</span><span class="g2s">${st}<span class="g2b">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></span></button>`; };
+    // F199 (Serhat 22 Kas 00:03, design N3): phones — the time / FINAL + score in a white box on the left, and by each team the names of my players (orange) and my opponent's (grey) in it
+    const wh = t => ps.filter(x => x.o.nba === t && (x.o.team === me || x.o.team === opp)).map(x => `<span class="${x.o.team === me ? 'me' : 'op'}">${esc(String(x.n).split(' ').slice(1).join(' ') || x.n)}${!pre && x.l ? ' ' + x.l.pts : ''}</span>`).join('<i> · </i>');
+    const g3t = `<span class="g3t">${g.state === 'in' ? `<b class="lv">${esc(String(g.detail || 'Live').replace(/ - /, ' '))}</b><small>${sa}–${sh}</small>` : pre ? `<b>${esc((() => { const ns = ((D.nsched || {})[gDay] || []).find(y => y[0] === aw || y[1] === aw), x = g.start ? new Date(g.start) : ns && ns[2] ? new Date(ns[2]) : null; return x && !isNaN(x) ? x.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : g.detail || ''; })())}</b>` : `<b>FINAL</b><small>${sa}–${sh}</small>`}</span>`;
+    const tr3 = (t, sc, lo) => tr(t, sc, lo).replace(/<\/span>$/, `<span class="g3w">${wh(t)}</span></span>`);
+    return `<button class="gh2${nM ? ' mine' : ''}${on ? ' on' : ''}" data-g="${esc(g.id)}">${g3t}<span class="g2rs">${tr3(aw, sa, !pre && sa < sh)}${tr3(hm, sh, !pre && sh < sa)}</span><span class="g2s">${st}<span class="g2b">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></span></button>`; };
   const byN = {}; Object.entries(own).forEach(([n, o]) => byN[nm(n)] = n);
   const pickT = (g, d) => { const side = f => d.ps.filter(x => f(x.o.team)).map(x => x.o.nba)[0]; return side(t => t === me) || side(t => t === opp) || d.aw; };
   // same column order as Matchups / Players: MIN, then the 9 categories
