@@ -107,6 +107,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K511 | P3 | **Box score'da benim yedeğim (K. Ware) soluk değildi (Serhat 21 Kas 23:02 / 23:05 "evet"):** Bench satırları benim ve rakibimin oyuncuları dahil hepsi soluk. S296. | Bitti | S296 | main |
 | K507 | P2 | **Players › Our view menüsü seçince kapanmalı (Serhat 21 Kas 22:04, ekran görüntüsü):** şimdi S287 gereği çoklu seçimde menü açık kalıyor; Serhat "seçtikten sonra kapanması lazım". S287 değişecek (9-cat punt menüsü de aynı kurala bağlı) Serhat 23:02: "kalsın, şu anki hali iyi" — S287 değişmedi. | Vazgeçildi | S287 | main |
 | F196 | P2 | **Team › Roster Avg / Form düzeni (Serhat 21 Kas 22:56):** Avg'de Starting 10 kutusu kart kenar boşluğunda, altında ikinci sütun adı satırı yok; Form'da renk açıklaması tek başına, uzun açıklama "?" ile açılır. S293. | Bitti | S293 | main |
 | K510 | P2 | **Matchups takım penceresinde Edit lineup mor kutuda tek başına (Serhat 21 Kas 22:57, ekran görüntüsü):** sakin tek satır, sağda küçük mor çerçeveli "✎ Edit lineup"; mor şerit yalnız düzenlerken. S288. | Bitti | S288 | main |
