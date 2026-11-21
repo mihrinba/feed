@@ -7042,6 +7042,18 @@ html body .ptb.td tr.g-in td.n b{font-weight:inherit !important}
   html body #mus .box .ptb tbody tr.tot td.n small .mu-gp .mu-of::after{content:" GP"}
   html body #mus .box .ptb tbody tr.tot td.n small .mu-gp .mu-ox{display:inline !important;margin-left:5px !important;color:#ffd0c8 !important}
 }
+/* F179 (Serhat 21 Kas 20:01): the team sheet's rows look like Team › Roster's — soft rounded boxes with a gap, the per-game rank by the name,
+   a long press lights the whole row (not cell by cell); a game going on = the whole box light green */
+@media (max-width:699px){
+  html body #mus .box .ptb tbody{padding:8px 8px 0;gap:6px}
+  html body #mus .box .ptb tbody tr:not(.tot):not(.bnh){background:var(--soft) !important;border-radius:14px;border:0 !important;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  html body #mus .box .ptb tbody tr:not(.tot):not(.bnh)>td{background:transparent !important;border:0 !important;box-shadow:none !important}
+  html body #mus .box .ptb tbody tr.g-in:not(.tot){background:color-mix(in srgb,var(--live) 12%,var(--soft)) !important}
+  html body #mus .box .ptb tbody tr[data-pc]:not(.tot):active{background:color-mix(in srgb,var(--ink) 9%,var(--soft)) !important}
+  html body #mus .box .ptb tbody tr.bnh{background:transparent !important;border:0 !important}
+  html body #mus .ptb td.n b .tprk{font:700 13.5px Oswald,sans-serif;font-style:normal;color:var(--muted);margin-left:7px;letter-spacing:.01em}
+  html body #mus .box .ptb tbody tr.tot{margin:2px -8px 0}
+}
 </style>
 </head>
 <body>
@@ -7919,7 +7931,9 @@ function ptable(w, team, compact){
   // 14 Kas (Serhat: ".81 with 15/19 under it is absurd"): a projected row shows the projected percentage alone; the wide made / attempted columns carry one decimal
   const X1 = (l, k) => l.x1 && !(pjPG && !isCur) ? l.x1[k] : l[k];
   const cells = l => `<td class="sh kp">${px(l.xfg, l.fgm, l.fga)}${l.x1 ? '' : MA(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${X1(l, 'fgm')}</td><td class="wx">${X1(l, 'fga')}</td>` : ''}<td class="sh kp kp2">${px(l.xft, l.ftm, l.fta)}${l.x1 ? '' : MA(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${X1(l, 'ftm')}</td><td class="wx">${X1(l, 'fta')}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
-  let rpM = '', ZT = 0; const nameCell = (s, sub, gpH) => `${LUED === team && EDOK(w, team) && s.player ? LUPS(w, team, s, 'rp') : `<td class="rp">${esc(s.pos)}${rpM !== '' ? `<small class="rpm" title="Minutes played tonight">${rpM}m</small>` : ''}</td>`}<td class="n">${PLPH(s.player)}<b><span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${gpH ? `<em class="ngp">${gpH}</em>` : ''}${(D.inj || {})[s.player] ? `<sup class="ijx" title="${esc(IJN(D.inj[s.player]))}" aria-label="${esc(IJN(D.inj[s.player]))}">${esc(D.inj[s.player])}</sup>` : ''}</b><small>${sub}${(D.inj || {})[s.player] ? `<span class="ijw"> · <i class="ijs">${esc(D.inj[s.player])}</i></span>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
+  // F179 (Serhat 21 Kas 20:01, "gösterim şeklimiz rosterdaki ile neredeyse aynı olmalı"): on phones the sheet's rows carry the per-game rank like Team › Roster
+  const RKM = MUN() ? (() => { const LP = LASTP(), pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt); const m = {}; pool.forEach((r, i) => { m[r.name] = i + 1; }); return m; })() : null;
+  let rpM = '', ZT = 0; const nameCell = (s, sub, gpH) => `${LUED === team && EDOK(w, team) && s.player ? LUPS(w, team, s, 'rp') : `<td class="rp">${esc(s.pos)}${rpM !== '' ? `<small class="rpm" title="Minutes played tonight">${rpM}m</small>` : ''}</td>`}<td class="n">${PLPH(s.player)}<b><span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${RKM && s.player ? `<em class="tprk">${RKM[s.player] ? '#' + RKM[s.player] : '–'}</em>` : ''}${gpH ? `<em class="ngp">${gpH}</em>` : ''}${(D.inj || {})[s.player] ? `<sup class="ijx" title="${esc(IJN(D.inj[s.player]))}" aria-label="${esc(IJN(D.inj[s.player]))}">${esc(D.inj[s.player])}</sup>` : ''}</b><small>${sub}${(D.inj || {})[s.player] ? `<span class="ijw"> · <i class="ijs">${esc(D.inj[s.player])}</i></span>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
   const tot = {...zero(), gp: 0}; let left = 0;
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
