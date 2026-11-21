@@ -1181,7 +1181,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         if mo and v.get("role") != "out" and _inj_ret().get(mo["p"]):
             we = _inj_ret()[mo["p"]]   # K490: the window ends when the teammate is due back
         lb0 = lb
-        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None)
+        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"))
         if lb != lb0:
             out["label0"] = lb0
         out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))

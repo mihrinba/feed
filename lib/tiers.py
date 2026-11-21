@@ -304,7 +304,7 @@ def _md(d):
         return ""
 
 
-def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None):
+def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None, rank=None):
     """The shown label from label()'s output (lb). we = the window's end (the injury table's date when the window hangs on a teammate, K490)."""
     import datetime as _dt
     if not lb:
@@ -341,6 +341,10 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         nw = f"{W} · until {_md(we)}"
     if nw:
         return SEP.join([nw, *rest]) if owned else nw
+    # KR-45 (Serhat 21 Kas 20:55): STREAM only for a player who is at least Top 150 this season or over the last 14 days — a #203 / #245 player
+    # is not worth starting even for a short window (Simons, Sensabaugh, Nesmith)
+    if m == "STREAM" and not ((rank or 999) <= 150 or (l14 or 999) <= 150):
+        return SEP.join(rest) or None
     if owned and m in ("CORE", "KEEP", "BUBBLE"):
         m = "ROSTER"
     if m in ("CORE", "KEEP", "BUBBLE"):          # a free agent left with an old word: nothing (never BUBBLE / CORE on the site)
