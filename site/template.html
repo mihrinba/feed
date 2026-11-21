@@ -11062,7 +11062,7 @@ function playerView(w, me, season){
     : pPop === 'num' ? `${mi('data-pavg="avg"', !pTot, 'Per game', 'average per game played')}${mi('data-pavg="tot"', pTot, 'Total', 'sum over the period')}`
     : pPop === 'rank' ? `<div class="pfh">Tap the categories you punt (weight 0) · none = 9-cat. # and the order follow your build.</div><div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div>${pFA ? `<div class="pft">Order</div><div class="pchips">${pb('data-psort="z"', pK !== 'adds', 'By rank')}${pb('data-psort="adds"', pK === 'adds', 'By adds (ESPN)')}</div>` : ''}`
     : pPop === 'view' ? `${mi('data-pview="stats"', pView !== 'form', 'Stats', 'the nine categories')}${mi('data-pview="form"', pView === 'form', 'Form', 'last 10 games + next 4, coloured by rank')}`
-    : pPop === 'ov' ? grpTags : ''}</div>`;
+    : pPop === 'ov' ? grpTags.replace(/<div class="pft">.*?<\/div>/, '<div class="pfh">Tap a call to show only those players (our market call) · tap again to clear.</div>') : ''}</div>`;   // F187 (Serhat 21 Kas 20:26): Our view's panel like 9-cat's — the same sentence head, the same chips
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
       <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
