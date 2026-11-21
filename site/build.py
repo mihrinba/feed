@@ -1137,6 +1137,23 @@ def _ages():
     return _AGES
 
 
+_OWNED = None
+def _owned():
+    global _OWNED
+    if _OWNED is None:
+        _OWNED = {p["name"] for t in rosters().values() for p in t}
+    return _OWNED
+
+
+_INJR = None
+def _inj_ret():
+    global _INJR
+    if _INJR is None:
+        _INJR = {i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")}
+        _INJR.update({n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items() if v.get("return")})
+    return _INJR
+
+
 def view_extra(v, gp=0, name=None, cr=None):
     """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
     OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
@@ -1157,6 +1174,17 @@ def view_extra(v, gp=0, name=None, cr=None):
         lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name))   # OD27: young (≤ 24) STASH rule
     except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)
         lb = TR.label(v, cur, gp)
+    if lb and hasattr(TR, "final_label"):   # K499: the shown label is made here (no translation on the site)
+        owned = name in _owned()
+        we = str(v.get("window_end") or "")[:10]
+        mo = next((d for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
+        if mo and v.get("role") != "out" and _inj_ret().get(mo["p"]):
+            we = _inj_ret()[mo["p"]]   # K490: the window ends when the teammate is due back
+        lb0 = lb
+        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None)
+        if lb != lb0:
+            out["label0"] = lb0
+        out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]

@@ -7226,22 +7226,7 @@ const D = JSON.parse(document.getElementById('data').textContent);
 // table's date (the chip's "back ~Nov 29"), not the date the view was written with; one date on the card
 Object.values(D.tags || {}).forEach(t => { const mo = t && (t.deps || []).find(d => d && d.k === 'mate_out' && d.p), r = mo && (D.injRet || {})[mo.p];
   if (r && t.window_end && t.role !== 'out' && String(t.window_end).slice(0, 10) !== r) { t.we0 = t.window_end; t.window_end = r; } });
-(() => { const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), md = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-  Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || (t.rv || 0) < 11) return; const mine = own.has(n);
-    const ps = String(t.label).split(' · '), m = ps[0], rk = /^Top (\d+)$/.exec(t.ros || ''), we = String(t.window_end || '').slice(0, 10);
-    const W = mine ? 'ROSTER' : 'ADD', base = mine ? ['BUBBLE', 'STREAM'] : ['CORE', 'ROSTER', 'BUBBLE', 'STREAM'];
-    // KR-41 (Serhat 21 Kas 04:49, replaces KR-35's sharp Top 150 line for free agents): Top 100 or better → ADD; Top 150 is a gray zone where
-    // the last 5 games' rank, the last 14 days' rank, the minutes trend and the upside decide ADD / WATCH / nothing; rostered players keep ROSTER
-    const tN = rk ? +rk[1] : 999, GZ = () => { const l5 = t.l5 || 999, l14 = t.l14 || 999, mt = t.mt || 0; let sc = 0;
-      sc += l5 <= 100 ? 2 : l5 <= 140 ? 1 : l5 > 180 ? -1 : 0; sc += l14 <= 110 ? 1 : l14 > 180 ? -1 : 0; sc += mt >= 3 ? 1 : mt <= -3 ? -1 : 0;
-      sc += /^Top (10|20|35|60|100)$/.test(t.upside || '') ? 1 : 0; return sc >= 2 ? W : sc >= 0 ? 'WATCH' : null; };
-    const nw = base.includes(m) && rk && tN <= 150 ? (mine || tN <= 100 ? W : GZ())
-      : m === 'STREAM' && t.rank_now && t.rank_now <= 130 && we && (Date.parse(we + 'T12:00:00Z') - Date.now()) / 864e5 >= 10 ? W + ' · until ' + md(we) : null;
-    if (nw) { t.label0 = t.label; t.label = mine ? [nw, ...ps.slice(1)].join(' · ') : nw; }
-    else if (!mine && base.includes(m) && rk && tN <= 150 && tN > 100) { t.label0 = t.label; t.label = ps.slice(1).join(' · '); } });   // KR-41: a gray-zone free agent the form does not back gets no word (not BUBBLE)
-  // KR-40 (Serhat 21 Kas 01:48, "keep ve core kalksın, roster diyelim hepsine"): a rostered player's first word is ROSTER (CORE and KEEP go)
-  Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || !own.has(n)) return; const ps = String(t.label).split(' · ');
-    if (ps[0] === 'CORE' || ps[0] === 'KEEP') { t.label0 = t.label0 || t.label; ps[0] = 'ROSTER'; t.label = ps.join(' · '); } }); })();
+// K499 (Serhat 21 Kas 20:46): the label is made once in the pipeline (lib/tiers.final_label via site/build.py) — no translation here any more
 if (typeof window.__dmock === 'function') window.__dmock(D);   // screen test only (qa/run.py add_init_script): lets a view put sample data in (F100 outlook)
 const st = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var RCL = () => (st.get('rcl') || '').split(',').filter(Boolean);   // K112: left-menu sections the person folded
@@ -8874,7 +8859,7 @@ function gamesView(me){
   // 13 Kas (Serhat: "bunlar ne böyle boş boş maçın altında duruyor" — C. Love "Back", D. Wade "Bench → starter" with no words): the Analysis list
   // is for notes; a turning-point chip with no note under it is not an entry
   const tkOn = tk => !!tk.tx && (TKF === 'all' || (TKF === 'rel' && tk.rel));
-  const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}">${esc(x)}</span>`).join('') : ''; };   // OD33: "CORE · SELL HIGH" = two chips
+  const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}"${t.lwhy ? ` title="${esc(t.label + ': ' + t.lwhy)}"` : ''}>${esc(x)}</span>`).join('') : ''; };   // K499: why, on hover / long press   // OD33: "CORE · SELL HIGH" = two chips
   // F127 (Serhat 17 Kas 19:24, drawing A): an owned player carries no label in a box score (the card keeps it); a free agent shows only a market call
   // (Add / Spec add / Stream / Stash / Watch) as a small chip right after the name, so the line under it always has room for "Pos · Owner"
   const FAL = new Set(['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);
@@ -9413,7 +9398,7 @@ const TAGB11 = (t, full) => { const ros = P8RG(t, 'ros_range') || (P8T.indexOf(t
   const pr = t.prev && (t.prev.rv || 0) >= 11 ? P8RG({r: t.prev.range}, 'r') : null;   // a view from the old scale is not a move
   const mv = pr && ros ? ((ros[0] + ros[1]) < (pr[0] + pr[1]) ? '<span class="p8mv up">▲</span>' : (ros[0] + ros[1]) > (pr[0] + pr[1]) ? '<span class="p8mv dn">▼</span>' : '') : '';
   const rs = r => !r ? '' : r[0] === r[1] ? P8T[r[0]] : `${P8T[r[0]]}–${P8L[r[1]]}`;
-  const ttl = `Our view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
+  const ttl = `${t.lwhy ? t.label + ': ' + t.lwhy + ' · ' : ''}Our view: rest of season ${rs(ros) || '?'}${now ? ` · until ${fd(t.window_end)} ${rs(now)}` : ''}${t.role === 'out' ? ' · out' : ''}${(t.scenarios || []).map(x => ` · ${x.dir === 'up' ? '↑' : '↓'} ${x.tier} ${x.if || ''}`).join('')}`;
   return `<i class="tgb tg-v11" title="${esc(ttl)}">${P8LP(t.label).map(x => `<span class="p8tl ${P8LC(x)}">${esc(x)}</span>`).join('')}${full ? `<small>${esc(rs(ros))}</small>` : ''}${mv}</i>`; };
 const TAGB = (name, full) => { const t = (D.tags || {})[name]; if (!t || !XP()) return ''; /* F97: labels only with Experimental features on */ if ((t.rv || 0) >= 11) return TAGB11(t, full); if ((t.rv || 0) >= 9 || t.role) return TAGB9(t, full);
   if (!TGC[t.tag]) return t.tier === 'Below 150' ? `<i class="tgb tg-none" title="Our view: not a top-150 player">${full ? 'BELOW 150' : '150+'}</i>` : '';   // K54: Below 150 has no tag

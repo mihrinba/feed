@@ -287,3 +287,75 @@ def off_tiers(rank, v, key="ros_range"):
         return None
     i = ORDER.index(band(rank))
     return i - hi if i > hi else i - lo if i < lo else 0
+
+
+# K499 (Serhat 21 Kas 20:44–20:46, "etiketler bir türlü olmuyor, hepsini yap"): the label the site shows is made HERE, once — the site used to
+# translate CORE / BUBBLE / KEEP in JavaScript on top of this module's label (KR-36, KR-40, KR-41 patches). One place, one rule set:
+#   rostered player (on a league team): ROSTER (· until <date> while a short window lasts) + market part (SELL HIGH / BUY LOW) as is
+#   free agent: ROS Top 100 or better → ADD; ROS Top 150 gray zone → ADD / WATCH / nothing by form (last 5, last 14, minutes trend, upside);
+#               a short window (STREAM) at Top 130 pace for 10+ more days → ADD · until <date>; STREAM / STASH / WATCH / SPEC ADD as made by label()
+#   CORE, KEEP and BUBBLE are never shown.
+def _md(d):
+    import datetime as _dt
+    try:
+        x = _dt.date.fromisoformat(str(d)[:10])
+        return x.strftime("%b ") + str(x.day)
+    except ValueError:
+        return ""
+
+
+def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None):
+    """The shown label from label()'s output (lb). we = the window's end (the injury table's date when the window hangs on a teammate, K490)."""
+    import datetime as _dt
+    if not lb:
+        return lb
+    ps = label_parts(lb)
+    m, rest = ps[0], ps[1:]
+    t0 = today or _dt.date.today()
+    rk = v.get("ros") or ""
+    tN = int(rk.split()[1]) if rk.startswith("Top ") and rk.split()[1].isdigit() else 999
+    W = "ROSTER" if owned else "ADD"
+    base = ["BUBBLE", "STREAM"] if owned else ["CORE", "ROSTER", "BUBBLE", "STREAM"]
+    days = None
+    if we:
+        try:
+            days = (_dt.date.fromisoformat(str(we)[:10]) - t0).days
+        except ValueError:
+            days = None
+
+    def gray():
+        sc = 0
+        a, b, c = l5 or 999, l14 or 999, mt or 0
+        sc += 2 if a <= 100 else 1 if a <= 140 else -1 if a > 180 else 0
+        sc += 1 if b <= 110 else -1 if b > 180 else 0
+        sc += 1 if c >= 3 else -1 if c <= -3 else 0
+        sc += 1 if (v.get("upside") or "") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100") else 0
+        return W if sc >= 2 else "WATCH" if sc >= 0 else None
+
+    nw = None
+    if m in base and tN <= 150:
+        nw = W if (owned or tN <= 100) else gray()
+        if nw is None:
+            return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
+    elif m == "STREAM" and (v.get("rank_now") or 999) <= 130 and days is not None and days >= 10:
+        nw = f"{W} · until {_md(we)}"
+    if nw:
+        return SEP.join([nw, *rest]) if owned else nw
+    if owned and m in ("CORE", "KEEP", "BUBBLE"):
+        m = "ROSTER"
+    if m in ("CORE", "KEEP", "BUBBLE"):          # a free agent left with an old word: nothing (never BUBBLE / CORE on the site)
+        return SEP.join(rest) or None
+    return SEP.join([m, *rest])
+
+
+def label_why(lb, v, rank=None, l14=None, l5=None):
+    """K499: one line saying where the label comes from — the numbers it was worked out from."""
+    if not lb:
+        return ""
+    bits = []
+    if rank: bits.append(f"#{rank} season")
+    if l14: bits.append(f"#{l14} last 14 days")
+    if l5: bits.append(f"#{l5} last 5")
+    if v.get("ros"): bits.append(f"ROS {v['ros']}")
+    if v.get("window_end") and "until" not in lb: bits.append(f"window to {_md(v['window_end'])}")
+    return " · ".join(bits)
