@@ -35,6 +35,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K517 | P3 | **Edit lineup'ta IL'deki oyuncu seçilince neden kimseyle yer değiştiremediği söylenmiyor (Serhat 22 Kas 00:39, Reaves IL / Allen DTD):** kural doğru (Yahoo gibi IL'ye yalnız O / IL / INJ durumundaki oyuncu girer), ama ekranda açıklama yok. Seçilen IL oyuncusunun satırında / şeritte kısa not: "IL needs a player listed Out — none on the bench". | açık | S288 | main |
 | K516 | P3 | **Oyuncu kartında History kutusunda "Undrafted" sığmıyor ("Undra…"; Serhat 22 Kas 00:32, Allen Graves; ekran testi R37 de her gün bunu yakalıyor):** kutuya sığacak kısa biçim ("—" büyük, altında küçük "undrafted") ya da yazı küçülsün. | açık | R37 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
