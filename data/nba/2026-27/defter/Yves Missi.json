@@ -7,8 +7,8 @@
    "at": "2026-11-15T21:30:00Z"
   },
   "role": {
-   "text": "Starting center when healthy (opened this season as the starter). Behind him: Derik Queen, the backup big at about 22 minutes whose time swings by matchup, and Karlo Matkovic, the third big who starts only when Missi is out. His minutes have moved with his role, not his production: 26.8 as a rookie starter, 19.7 off the bench last season, 30 in this season's opener. Best guess: 27 minutes as the starter. New Orleans started him in both healthy games ahead of Queen and Matkovic; the opener ran 30; the return game was 22 with four fouls, a foul limit rather than a plan; his rookie starts averaged 27.3. Fouls are the main thing that cuts him below that.",
-   "at": "2026-11-15T21:00:00Z"
+   "text": "Starting center when healthy (opened this season as the starter). Behind him: Derik Queen, the backup big at about 22 minutes whose time swings by matchup, and Karlo Matkovic, the third big who starts only when Missi is out. His minutes have moved with his role, not his production: 26.8 as a rookie starter, 19.7 off the bench last season, 30 in this season's opener. Best guess: 24 minutes as the starter (was 27 until Nov 21). New Orleans started him in both healthy games ahead of Queen and Matkovic; the opener ran 30; the return game was 22 with four fouls, a foul limit rather than a plan; his rookie starts averaged 27.3. Fouls are the main thing that cuts him below that. Since the knee he has played 22, 23, 17 and 23 minutes, so 27 was too high. Dejounte Murray's absence does not touch his role.",
+   "at": "2026-11-21T07:56:36Z"
   },
   "categories": {
    "text": "Rebounds and blocks have grown every season (blocks 1.5, then 2.3 per 30 minutes, and 4.0 in his first three games this season), but three games are too few to carry much weight, so the level stays close to last season's: about 9.6 rebounds and 2.4 blocks per 30. Field goals stay efficient; free throws stay bad.",
@@ -118,9 +118,9 @@
   }
  ],
  "today": {
-  "text": "Starting center, four games back from the knee bone bruise: 22, 23, 17 and 23 minutes, so the 27 expected is still unproven. Quiet Nov 20 (4 points, 7 rebounds, no blocks) with only 2 fouls.",
-  "at": "2026-11-21T07:01:56Z",
-  "min": 27,
+  "text": "Starting center, four games back from the knee bone bruise at 22, 23, 17 and 23 minutes; the estimate is now 24, not 27. Dejounte Murray's absence does not touch his role.",
+  "at": "2026-11-21T07:56:36Z",
+  "min": 24,
   "available": true
  },
  "assumptions": [
@@ -135,10 +135,10 @@
   {
    "id": "min",
    "what": "minutes as the starter",
-   "value": 27,
+   "value": 24,
    "conf": "low",
-   "basis": "starts in all three healthy games; opener 30; then 22, 23 and 17 with fouls; rookie starts 27.3",
-   "test": "5-game average; below 25 or above 29 moves the view"
+   "basis": "22, 23, 17 and 23 minutes in four starts since the knee; rookie starts 27.3, opener 30; fouls cut him most nights",
+   "test": "5-game average; below 21 or above 27 moves the view"
   },
   {
    "id": "blk",
@@ -152,19 +152,19 @@
  "view": {
   "ros": "Top 150",
   "range": [
-   "Top 100",
-   "Top 150"
+   "Top 150",
+   "150+"
   ],
-  "rank_est": 103,
+  "rank_est": 130,
   "line": {
-   "min": 27,
-   "pts": 9.45,
-   "reb": 8.64,
-   "ast": 1.98,
-   "stl": 0.54,
-   "blk": 2.16,
+   "min": 24,
+   "pts": 8.4,
+   "reb": 7.68,
+   "ast": 1.76,
+   "stl": 0.48,
+   "blk": 1.92,
    "tpm": 0.0,
-   "tov": 1.03,
+   "tov": 0.92,
    "fg": 0.56,
    "ft": 0.58
   }
@@ -194,8 +194,8 @@
    "tier": "Top 100",
    "if": "averages 30+ minutes over 5 games",
    "p": "possible",
-   "status": "waiting",
-   "why": "about 99th at 30 minutes"
+   "status": "dropped",
+   "why": "at 24 expected minutes, 30 is far from his 21 since returning; the line at 30 ranks about 102nd, not Top 100"
   },
   {
    "id": "bench",
@@ -203,8 +203,8 @@
    "tier": "150+",
    "if": "loses the start to Queen",
    "p": "possible",
-   "status": "waiting",
-   "why": "off the bench last season he ranked 237th at 19.7 minutes"
+   "status": "dropped",
+   "why": "at 24 minutes the range already reaches 150+; losing the start is inside it, not a separate scenario"
   }
  ],
  "changes": [
@@ -225,8 +225,14 @@
    "what": "Top 100 → Top 150, range Top 100 – Top 150",
    "why": "KR-32: the tier comes from the expected line at 27 minutes; three games of blocks and rebounds are too few to lift the rates far above last season's, and that line ranks in the Top 150",
    "event": "review:Yves Missi:2026-11-16:due"
+  },
+  {
+   "at": "2026-11-21T07:56:36Z",
+   "what": "minutes 27 -> 24; Top 150 kept, range Top 150 - 150+",
+   "why": "four games back from the knee at 22, 23, 17 and 23 minutes; at 24 the line ranks about 153rd, at 22 outside the Top 150",
+   "event": "review:Yves Missi:2026-11-21:due"
   }
  ],
  "player": "Yves Missi",
- "at": "2026-11-21T07:02:48Z"
+ "at": "2026-11-21T07:59:01Z"
 }
