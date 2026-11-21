@@ -6814,10 +6814,13 @@ const D = JSON.parse(document.getElementById('data').textContent);
 (() => { const own = new Set(Object.values(D.rosters || {}).flat().map(p => p && p.name)), md = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
   Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || (t.rv || 0) < 11) return; const mine = own.has(n);
     const ps = String(t.label).split(' · '), m = ps[0], rk = /^Top (\d+)$/.exec(t.ros || ''), we = String(t.window_end || '').slice(0, 10);
-    const W = mine ? 'KEEP' : 'ADD', base = mine ? ['BUBBLE', 'STREAM'] : ['CORE', 'ROSTER', 'BUBBLE', 'STREAM'];
+    const W = mine ? 'ROSTER' : 'ADD', base = mine ? ['BUBBLE', 'STREAM'] : ['CORE', 'ROSTER', 'BUBBLE', 'STREAM'];
     const nw = base.includes(m) && rk && +rk[1] <= 150 ? W
       : m === 'STREAM' && t.rank_now && t.rank_now <= 130 && we && (Date.parse(we + 'T12:00:00Z') - Date.now()) / 864e5 >= 10 ? W + ' · until ' + md(we) : null;
-    if (nw) { t.label0 = t.label; t.label = mine ? [nw, ...ps.slice(1)].join(' · ') : nw; } }); })();
+    if (nw) { t.label0 = t.label; t.label = mine ? [nw, ...ps.slice(1)].join(' · ') : nw; } });
+  // KR-40 (Serhat 21 Kas 01:48, "keep ve core kalksın, roster diyelim hepsine"): a rostered player's first word is ROSTER (CORE and KEEP go)
+  Object.entries(D.tags || {}).forEach(([n, t]) => { if (!t || !t.label || !own.has(n)) return; const ps = String(t.label).split(' · ');
+    if (ps[0] === 'CORE' || ps[0] === 'KEEP') { t.label0 = t.label0 || t.label; ps[0] = 'ROSTER'; t.label = ps.join(' · '); } }); })();
 if (typeof window.__dmock === 'function') window.__dmock(D);   // screen test only (qa/run.py add_init_script): lets a view put sample data in (F100 outlook)
 const st = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var RCL = () => (st.get('rcl') || '').split(',').filter(Boolean);   // K112: left-menu sections the person folded
@@ -9283,10 +9286,10 @@ const lgChips = () => ['inj', 'opp', 'fav'].includes(TNT) ? [TNT] : [];   // 2nd
 // ADD · until <date>, a rostered player KEEP / KEEP · until <date>; a note adds only WATCH / NOBODY. Old note words map: Add → ADD,
 // Stream → ADD · until, Hold → KEEP. → chip HTML ('' when there is nothing to say)
 const KLAB = (n, v) => { if (v === 'Watch') return '<i class="vk vk-watch">WATCH</i>'; if (v === 'Nobody') return '<i class="vk vk-nobody">NOBODY</i>';
-  const t = (D.tags || {})[n], own = !!ownerOf(n), W = own ? 'KEEP' : 'ADD', L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [];
-  let w = L[0] === 'ADD' || L[0] === 'KEEP' ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';
-  if (!w && own && L.length && /^(CORE|ROSTER)$/.test(L[0])) w = 'KEEP';   // a rostered CORE / ROSTER player is a KEEP too
-  if (!w && v) { w = v === 'Hold' ? 'KEEP' : /^(Add|Stream|Spec add)$/.test(v) ? W : null; if (w && v === 'Stream' && t && t.window_end) u = 'until ' + V1D(String(t.window_end).slice(0, 10)); }
+  const t = (D.tags || {})[n], own = !!ownerOf(n), W = own ? 'ROSTER' : 'ADD', L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [];
+  let w = L[0] === 'ADD' || L[0] === 'ROSTER' && own ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';
+  if (!w && own && L.length && /^(CORE|ROSTER|KEEP)$/.test(L[0])) w = 'ROSTER';   // KR-40: every rostered player says ROSTER
+  if (!w && v) { w = v === 'Hold' ? (own ? 'ROSTER' : null) : /^(Add|Stream|Spec add)$/.test(v) ? W : null; if (w && v === 'Stream' && t && t.window_end) u = 'until ' + V1D(String(t.window_end).slice(0, 10)); }
   if (!w) return '';
   return `<i class="vk vk-${w === 'ADD' ? 'add' : 'keep'}">${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
 const ownerOf = n => { for (const [t, ps] of Object.entries(D.rosters || {})) if ((ps || []).some(p => p.name === n)) return t; return null; };
@@ -10323,7 +10326,7 @@ function muWide(w, me){
 
 // ---- Player Stats: every rostered player, ranked by z-score (week or whole season) ----
 let pView = st.get('pview') === 'form' ? 'form' : 'stats', pPop = '';   // F150 (Serhat 20 Kas 00:43): Players › View: Stats | Form; the open filter chip's picker
-let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean).filter(x => !['CORE', 'ROSTER', 'BUBBLE'].includes(x)));   // F119: CORE / ROSTER / BUBBLE chips are gone — a remembered one would filter invisibly   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
+let pQ = '', pAll = false, pFOpen = false, pTags = new Set(String(st.get('ptags') || '').split(',').filter(Boolean).filter(x => !['CORE', 'BUBBLE', 'KEEP'].includes(x)));   // F119: CORE / ROSTER / BUBBLE chips are gone — a remembered one would filter invisibly   // F53 / F54: tag filter (remembered), the phone's Filters panel           // players: search text, show past the first 50
 let pPer = ['season', 'l30', 'l14', 'l7', 'yest', 'today', 'pnext', 'pros'].includes(st.get('pper')) ? st.get('pper') : (st.get('ptd') === '1' ? 'today' : 'season'), pTd = pPer === 'today', pDay = null;   // F38 (Serhat 3 Nov): Season / Last 2 weeks / Last week / Today   // Players: season per game | one night's box lines, any day back (S11)
 let pTot = st.get('ptot') === '1';   // F65 (Serhat 8 Kas, b2): Avg | Total — the period's stats per game or summed; F75: Value and # too (z from the totals)
 // F136 / KR-38 (Serhat 19 Kas): "My build" = the categories I punt (weight 0), one setting shared by Underwater and Players → Rank by.
@@ -10445,7 +10448,7 @@ function playerView(w, me, season){
       const tierOk = (!V11T.length && !pTags.has('Out')) || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6))) || (pTags.has('Out') && out);
       // Serhat 20 Kas 08:44 (Ja'Kobe Walter: his card says ADD · until Dec 13, the ADD chip found nobody): the chip follows the card's word (KR-37):
       // ADD = a free agent the card calls ADD (his label ADD, or STREAM / a CORE-ROSTER-less add), KEEP = a rostered player the card calls KEEP
-      const kw = (KLAB(n, '') .match(/>(ADD|KEEP)\b/) || [])[1] || ((t.label || '').startsWith('STREAM') ? (ownerOf(n) ? 'KEEP' : 'ADD') : '');
+      const kw = (KLAB(n, '') .match(/>(ADD|ROSTER)\b/) || [])[1] || ((t.label || '').startsWith('STREAM') ? (ownerOf(n) ? 'ROSTER' : 'ADD') : '');
       return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x)) || (kw && V11L.includes(kw))); }   // OD33: either part of "CORE · SELL HIGH"
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
@@ -10498,7 +10501,7 @@ function playerView(w, me, season){
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   // F119 (Serhat 16–17 Kas, drawing): two groups — Value (the tier, "this good or better") and Market (our call); CORE / ROSTER / BUBBLE went
   // (they told the same story as the tier). Add / Spec add join Market once views carry them.
-  const MKT = ['ADD', 'SPEC ADD', 'KEEP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'].filter(x => !['ADD', 'SPEC ADD', 'KEEP'].includes(x) || Object.values(D.tags || {}).some(t => P8LP(t.label).includes(x)));
+  const MKT = ['ADD', 'SPEC ADD', 'ROSTER', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'].filter(x => !['ADD', 'SPEC ADD', 'ROSTER'].includes(x) || Object.values(D.tags || {}).some(t => P8LP(t.label).includes(x)));
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Value<em> · this good or better</em></div>${chipsOf([...P8T, 'Out'])}<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
