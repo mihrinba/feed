@@ -7201,6 +7201,10 @@ html body #out .pfpop .pmn{font:500 10.5px Inter,sans-serif;color:var(--muted);p
   html body .tnwd .tnwp.tnwpd::before{left:calc(75% - 6px)} html body .tnwd .tnwp.one::before{left:calc(25% - 6px)}
   html body .tnwd .tnwp .tpk{margin-left:0 !important;margin-right:0 !important}
 }
+/* K484 (Serhat 21 Kas 21:02): a live game's box — the five on court now at full strength (free agents too), everyone else faded */
+html body .gbx tbody tr.noc td{opacity:.42}
+html body .gbx tbody tr.oc td,html body .gbx tbody tr.oc td.gn b{color:var(--ink) !important;opacity:1 !important}
+html body .gbx tbody tr.oc td.gn b{font-weight:700 !important}
 </style>
 </head>
 <body>
@@ -7661,6 +7665,15 @@ async function fetchDay(iso){
           stl:+col(s,'STL')||0, blk:+col(s,'BLK')||0, tpm, fgm, fga, ftm, fta, tov:+col(s,'TO')||0}; }
     }
     outT.forEach(([t, n, why]) => { if (tm.includes(t) && !players[nm(n)] && !(dnp[t] || []).some(x => nm(x[0]) === nm(n))) (dnp[t] = dnp[t] || []).push([n, 'Out · ' + why]); });
+    // K484 (Serhat 21 Kas 05:04 / 21:02, "sahadaki beş normal, diğerleri silik; 6 oyuncu var"): who is on court now — the starters, then every
+    // "X enters the game for Y" in ESPN's play-by-play in order (between quarters too); live games only
+    if (stt.state === 'in' && Array.isArray(sm.plays) && sm.plays.length) {
+      const oc = new Set(Object.values(players).filter(p => p.st && tm.includes(p.team)).map(p => nm(p.name)));
+      for (const pl of sm.plays) { const tx = String(pl.text || ''), m = /^(.+?) enters the game for (.+?)\.?$/.exec(tx); if (!m || !/substitution/i.test((pl.type || {}).text || 'substitution')) continue;
+        oc.delete(nm(m[2].trim())); oc.add(nm(m[1].trim())); }
+      const byT = {}; oc.forEach(k => { const p = players[k]; if (p) (byT[p.team] = byT[p.team] || []).push(k); });
+      if (Object.values(byT).every(x => x.length === 5)) Object.values(byT).flat().forEach(k => { players[k].oc = true; });   // only trust a clean 5 + 5
+      games[games.length - 1].oc = Object.values(byT).every(x => x.length === 5); }
   }
   return {date: iso, games, players, inj, dnp};
 }
@@ -8797,7 +8810,7 @@ function gamesView(me){
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
     const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
     return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn"></th><th class="go">Own</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l, st}, i) =>
-      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}${nS && i < nS ? ' gst' : ''}${o && st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${o ? '' : tkLabFA(n)}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };   // F90 (Serhat 10 Kas): no Team totals row under a box score; Did not play stays
+      (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${g.state === 'in' && g.oc ? (l.oc ? ' oc' : ' noc') : ''}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}${nS && i < nS ? ' gst' : ''}${o && st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${o ? '' : tkLabFA(n)}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };   // F90 (Serhat 10 Kas): no Team totals row under a box score; Did not play stays
   const box = (g, d, seen) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
     const tabs = `<div class="gtabs">${[d.aw, d.hm].map(t => `<button data-gt="${esc(g.id)}|${t}" aria-pressed="${gTm === t}"><b>${t}</b>${nmT(t) ? `<span>${esc(nmT(t))}</span>` : ''}</button>`).join('')}</div>`;
