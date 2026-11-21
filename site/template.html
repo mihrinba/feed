@@ -7401,6 +7401,15 @@ html body .n1gw.gm1 .gm1m::before,html body .n1gw.gm1 .gm1m::after{display:none 
   html body .tprs .rx-dd small{opacity:1;color:var(--muted)}
   html body .tprs .rx-dd[aria-expanded="true"]{box-shadow:inset 0 -2px 0 var(--ink)}
 }
+/* K519 (Serhat 22 Kas 00:48): Matchups team sheet — "✎ Edit" is a small button on the tab row, left of Projected; no separate row for it
+   (the purple bar comes only while editing, or when a what-if lineup can be reset) */
+.m2ed{display:none}
+@media (max-width:699px){
+  html body #mus .m2r .m2ed{display:inline-flex;align-items:center;order:8;margin-left:auto;border:1.5px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:99px;padding:4px 11px;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+  html body #mus .box:has(.m2a)>.mps.m2r:has(.m2ed) .pjpill{margin-left:10px !important}
+  html body #mus .pjbar:has(.lutb:not(.on)):not(:has([data-lud="reset"])){display:none !important}
+  html body #mus .pjbar .lutb:not(.on) button.lup{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -8188,7 +8197,7 @@ function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outN
   const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey0(w) && w.upcoming ? `<span class="pseg2 mpsg" role="group"><button data-p="week" aria-pressed="true">Weekly totals</button></span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F178: a week not started — Weekly totals + the Projected switch, like this week; F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
   return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush m2a" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b data-tm="${esc(t)}" title="Team page">${esc(SN(t))} <i class="m2ar">›</i></b><small>${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return o ? `vs ${esc(SN(o))} · Week ${w.week}` : `Week ${w.week}`; })()}</small></span><span class="m2rt">${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return v && !w.upcoming && played(w) && (v[0] || v[1] || v[2]) ? `<b class="m2sc">${v[0]}–${v[1]}${v[2] ? '–' + v[2] : ''}</b>` : ''; })()}<span class="m2gp">${gpBar(w, t, R.gp)}</span></span><button class="x" data-musx aria-label="Close">✕</button></div>
-    <div class="mps mpsc m2r">${seg || ''}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
+    <div class="mps mpsc m2r">${seg || ''}${EDOK(w, t) && LUED !== t ? `<button class="m2ed" data-lud="edit" data-luw="${w.week}" data-lut="${esc(t)}" aria-label="Edit lineup">✎ Edit</button>` : ''}</div><div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
 let MUSY = 0, MUSH = false;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
 // K393 (Serhat 17 Kas 18:41: "arkadaki ekranın gelişi şık değil"): closing the sheet does not redraw Matchups — the sheet slides down and is removed,
 // the page under it stays exactly as it was (no flash, same scroll)
