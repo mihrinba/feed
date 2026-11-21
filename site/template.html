@@ -7205,6 +7205,43 @@ html body #out .pfpop .pmn{font:500 10.5px Inter,sans-serif;color:var(--muted);p
 html body .gbx tbody tr.noc td{opacity:.42}
 html body .gbx tbody tr.oc td,html body .gbx tbody tr.oc td.gn b{color:var(--ink) !important;opacity:1 !important}
 html body .gbx tbody tr.oc td.gn b{font-weight:700 !important}
+
+/* F193 (Serhat 21 Kas 21:56, design X3): Team › Roster middle area on phones — one control row (day ▾ · Stats / Avg / Form · ✎),
+   my starters' games of the day as chips, the day strip as a small panel under the day button, the day's total as one band with the column names */
+.rx-ctl,.rx-st,.rd-c .rxn,.tptg .rxl{display:none}
+@media (max-width:699px){
+  html body .tprs>.rx-ctl{order:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin:6px 12px 0}
+  html body .tprs>.rd-strip{order:2} html body .tprs>.rx-st{order:3} html body .tprs>.rlub{order:3} html body .tprs>.tpsumw{order:4} html body .tprs>table{order:5}
+  html body .tprs>.rd-row{display:none !important}
+  html body .tprs>.rlub:not(.on):not(:has(.rludf,[data-lud="reset"])){display:none !important}
+  .rx-dd{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:100px;border:0;border-radius:11px;padding:5px 26px 5px 11px;background:var(--ink);color:var(--card);position:relative;cursor:pointer;text-align:left}
+  .rx-dd b{font:800 13px/16px Inter,sans-serif} .rx-dd small{font:600 10px/13px Inter,sans-serif;opacity:.68;white-space:nowrap}
+  .rx-dd::after{content:"";position:absolute;right:10px;top:50%;width:6px;height:6px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-70%) rotate(45deg);opacity:.75}
+  .rx-dd[aria-expanded="true"]::after{transform:translateY(-25%) rotate(-135deg)}
+  .rx-ctl.l .rx-dd{background:var(--soft);color:var(--ink)}
+  .rx-sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--soft);border-radius:11px;padding:3px}
+  .rx-sg button{border:0;background:none;border-radius:8px;font:700 12.5px Inter,sans-serif;color:var(--muted);cursor:pointer;padding:0}
+  .rx-sg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .rx-pen{width:40px;border:0;border-radius:11px;background:color-mix(in srgb,var(--pj,#6d4fd8) 12%,var(--card));color:var(--pj,#6d4fd8);font:700 15px Inter,sans-serif;cursor:pointer}
+  html body .tprs>.rx-st{display:flex;gap:4px;margin:8px 12px 0;overflow-x:auto;scrollbar-width:none} html body .tprs>.rx-st::-webkit-scrollbar{display:none}
+  .rx-st span{flex:none;display:flex;align-items:center;gap:5px;background:var(--soft);border-radius:99px;padding:2px 8px 2px 2px;font:600 10.5px Inter,sans-serif;color:var(--muted);white-space:nowrap;cursor:pointer}
+  .rx-st span i{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--ink) 12%,var(--card));overflow:hidden;box-shadow:0 0 0 2px var(--card)} .rx-st span i img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .rx-st span b{color:var(--ink);font-weight:700} .rx-st span em{font-style:normal}
+  .rx-st span.lv{background:color-mix(in srgb,var(--live) 12%,var(--card));color:var(--live)} .rx-st span.lv i{box-shadow:0 0 0 2px var(--live)} .rx-st span.lv em{font-weight:700}
+  .rx-st span.dn i{opacity:.55} .rx-st span.o{opacity:.6}
+  html body .tprs:not(.rxo)>.rd-strip{display:none !important}
+  html body .tprs.rxo>.rd-strip{display:flex !important;position:relative;margin:10px 12px 0 !important;padding:8px !important;background:var(--card) !important;border-radius:14px !important;box-shadow:0 10px 28px rgba(0,0,0,.16),0 0 0 1px var(--line) !important}
+  html body .tprs.rxo>.rd-strip::before{content:"";position:absolute;top:-6px;left:46px;width:12px;height:12px;background:var(--card);transform:rotate(45deg);box-shadow:-1px -1px 0 var(--line)}
+  html body .tprs.rxo .rd-strip .rd-c:not(.on){background:var(--soft) !important}
+  html body .tprs .rd-c em:not(.rxn){display:none !important} html body .tprs .rd-c .rxn{display:block}
+  html body .tprs>.tpsumw{margin:10px 0 0 !important}
+  html body .tprs>.tpsumw .tptc:not(.tptc3){border-radius:0 !important;padding:7px 18px 8px 6px !important;border-bottom:1px solid var(--line) !important}
+  html body .tprs>.tpsumw .tptc:not(.tptc3) .tptl{display:none}
+  html body .tprs>.tpsumw .tptc:not(.tptc3) .tptg{grid-template-columns:50px repeat(9,1fr);column-gap:2px} html body .tprs>.tpsumw .tptc:not(.tptc3) .tptg span{background:none !important;padding:0 !important}
+  html body .tprs .tptg .rxl{display:block;align-self:end;font:800 8.5px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 3px 10px;overflow:hidden;text-overflow:ellipsis}
+  html body .tprs:has(.rx-ctl:not(.l)) tr.tpah{display:none}
+  html body .tprs tr.tg-in + tr.tpav > td{background:color-mix(in srgb,var(--live) 9%,transparent) !important}
+}
 </style>
 </head>
 <body>
@@ -10238,7 +10275,7 @@ function teamPage(team, inline){
     const info = tpStat === 'avg' ? (n ? `${n} active` : 'best 10') : ng ? `${n} of ${ng} played` : 'no games';
     // F138 (Serhat 19 Kas): Season avg — each figure against the other 13 teams' starting 10 on the same measure (rank: top third green,
     // bottom third red, like Category rank); with Experimental features and projections, Next week and ROS rows (projected per game)
-    if (tpStat !== 'avg') return `<div class="tptc"><div class="tptl"><b>${'Total · ' + esc(dlab)}</b><small>${info}</small></div><div class="tptg">${D.cats.map((c, i) => `<span><i>${c.short}</i><b>${V[i]}</b></span>`).join('')}</div></div>`;
+    if (tpStat !== 'avg') return `<div class="tptc"><div class="tptl"><b>${'Total · ' + esc(dlab)}</b><small>${info}</small></div><div class="tptg"><em class="rxl">${TDD === TD0 ? 'Today' : esc(dlab)}</em>${D.cats.map((c, i) => `<span><i>${c.short}</i><b>${V[i]}</b></span>`).join('')}</div></div>`;
     const lw = CUR || W.at(-1), TM = Object.keys(D.rosters || {}), K0 = ['fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'];
     const st10 = t => { for (const w of [wkD || lw, lw, (UP || [])[0]]) { const L = w ? roster(w, t).filter(x => x.starter && x.player && x.pos !== 'IL').map(x => x.player) : []; if (L.length) return L; }
       return (D.rosters[t] || []).filter(p => !p.il).map(p => p.name).sort((a, b) => ((PR[b] || {}).zt || -9) - ((PR[a] || {}).zt || -9)).slice(0, 10); };   // no lineup read yet: next week's, else his 10 best by value
@@ -10340,7 +10377,15 @@ function teamPage(team, inline){
   const rdLab = d => d === TD0 ? 'Today' : d === addDay(TD0, 1) ? 'Tmrw' : d === addDay(TD0, -1) ? 'Yday' : '';
   const rdDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', timeZone: 'UTC'}).replace(',', '');
   const RDS = `<div class="rd-strip" role="group" aria-label="Roster day"><div class="rd-sc">${RDD.map(d => { const n = playN(d);
-      return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${d === TD0 ? 'Today' : rdLab(d) ? rdLab(d) + ' ' + +d.slice(8) : rdDay(d)}</b><em>${n} ${n === 1 ? 'game' : 'games'}</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
+      return `${rdWk(d)}<button class="rd-c${TDY && d === TDD ? ' on' : ''}${d === TD0 ? ' td' : ''}" data-tpday="${d}" aria-pressed="${TDY && d === TDD}"><b>${d === TD0 ? 'Today' : rdLab(d) ? rdLab(d) + ' ' + +d.slice(8) : rdDay(d)}</b><em>${n} ${n === 1 ? 'game' : 'games'}</em><em class="rxn">${n} play</em></button>`; }).join('')}</div><button class="rd-cal" data-tpcal="1" aria-label="Pick a day" title="Pick a day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`;
+  // F193 (Serhat 21 Kas 21:56, design X3): phones — one control row (day ▾ · Stats / Avg / Form · ✎), today's games of my starters as small chips;
+  // the day strip opens under the day button (rxo) with "N play" = my starters with a game that day
+  const rxL = TDD === TD0 ? 'Today' : rdLab(TDD) || rdDay(TDD), rxN = playN(TDD), rxEd = RLU && LUED !== team;
+  const rxPh = s => { const hs = HSU(s.player); return `<i>${hs ? `<img alt="" loading="lazy" src="${hs}" onerror="this.remove()">` : ''}</i>`; };
+  const RXS = tpStat !== 'day' ? '' : starters.filter(s => !s.gone && s.pos !== 'IL' && s.pos !== 'BN' && s.pos !== 'NX' && tGame(s)).map(s => { const g = tGame(s), l = tLine(s.player), out = tOut(s) && !l;
+    const k = out ? 'o' : g.state === 'in' ? 'lv' : g.state === 'post' ? 'dn' : '', t = out ? 'out' : g.state === 'in' ? String(g.detail || 'live').split(' ')[0] : g.state === 'post' ? '✓' : tipAt(s.nba, TDD);
+    return `<span class="${k}" data-pc="${esc(s.player)}">${rxPh(s)}<b>${esc(String(s.player).split(' ').slice(1).join(' ') || s.player)}</b>${t ? ` <em>${esc(t)}</em>` : ''}</span>`; }).join('');
+  const RXC = `<div class="rx-ctl${tpStat === 'day' ? '' : ' l'}"><button class="rx-dd" data-rxday aria-expanded="${RXO}"><b>${esc(rxL)}</b><small>${rxL === rdDay(TDD) ? '' : esc(rdDay(TDD)) + ' · '}${rxN} play</small></button><span class="rx-sg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">Stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span>${rxEd ? `<button class="rx-pen" data-lud="edit" data-luw="${wkD.week}" data-lut="${esc(team)}" aria-label="Edit lineup" title="Edit lineup">✎</button>` : ''}</div>${RXS ? `<div class="rx-st">${RXS}</div>` : ''}`;
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = !estW ? '' : estW.lineups_at ? `<div class="rd-est rd-ya" title="${estW.est ? "This week's" : "Next week's"} lineup as set on Yahoo when we last read it (${esc(V1D(estW.lineups_at.slice(0, 10)))} ${esc(estW.lineups_at.slice(11, 16))}); it can still change until Monday's lock">From Yahoo · ${esc(estW.lineups_at.slice(11, 16))}</div>`   // K325: next week read from Yahoo
@@ -10349,7 +10394,7 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
+    <div class="card tpr tprs${RXO ? ' rxo' : ''}"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RXC}${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi">${HDA()}</th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}">${HDA()}</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${(() => {   // F192 (Serhat 21 Kas 20:46, design T3): Waiver and Draft as two boxes in one card (like the player card's This week): a tap opens its panel under the row with a small caret
         const hasW = !!(moves || budget), hasD = !!DRAFTC; if (!hasW && !hasD) return '';
@@ -10381,7 +10426,9 @@ function dayLocal(d){ const NS = (D.nsched || {})[d]; if (!NS || !NS.length) ret
 function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else if (tab === 'team') { const y = scrollY; paint(); scrollTo(0, y); } rdScroll(); }
 // F73: the roster's day chips keep the chosen day in view
 // F92: a fresh strip (team opened, tab switched) is scrolled so Today is the first chip (this week's past days and Season to its left); a redraw keeps where the person scrolled
-let RDX = null;
+let RDX = null, RXO = false;   // F193: the day strip open under the day button (phones)
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rxday]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  RXO = !RXO; const c = b.closest('.tprs'); if (c) c.classList.toggle('rxo', RXO); b.setAttribute('aria-expanded', RXO); if (RXO) { RDX = null; rdScroll(); } }, true);
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('rd-sc') && t.offsetParent) RDX = t.scrollLeft; }, {capture: true, passive: true});
 function rdScroll(){ document.querySelectorAll('.rd-sc').forEach(r => { const cs0 = [...r.children], td = r.querySelector('.rd-c.td');
   if (r.scrollWidth > r.clientWidth + 1) { if (RDX == null) { if (td) RDX = td.offsetLeft - cs0[0].offsetLeft; } if (RDX != null) r.scrollLeft = RDX; }
@@ -10408,7 +10455,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   const dsc = b.closest('.rd-sc'); if (dsc && dsc._dragged && Date.now() - dsc._dragged < 300) return;   // F83 / F46: a drag along the strip is not a tap on a day
   const t0 = D.demoLive ? D.demoLive.date : nbaDay();
   if (b.dataset.tpcal) return pickDay(b, (W[0] || {}).start || addDay(t0, -60), addDay(t0, 13), tpDay || t0, d => { tpScope = 'day'; tpDay = d; tpRe(); });
-  tpScope = 'day'; tpDay = b.dataset.tpday; tpRe(); }, true);
+  tpScope = 'day'; tpDay = b.dataset.tpday; RXO = false; tpRe(); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tpst]'); if (!b) return; e.stopPropagation(); e.preventDefault();   // S139
   tpStat = b.dataset.tpst; st.set('tpst', tpStat); const tp = $('#tpage');
   if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else { const y = scrollY; paint(); scrollTo(0, y); } }, true);

@@ -35,10 +35,11 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K507 | P2 | **Players › Our view menüsü seçince kapanmalı (Serhat 21 Kas 22:04, ekran görüntüsü):** şimdi S287 gereği çoklu seçimde menü açık kalıyor; Serhat "seçtikten sonra kapanması lazım". S287 değişecek (9-cat punt menüsü de aynı kurala bağlı) → onay bekliyor. | açık | S287 | main |
+| K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K504 | P2 | **Matchups takım penceresinde slot harfi çok büyük ve çirkin (Serhat 21 Kas 21:44, Week 5 Weekly totals + Projected ekran görüntüsü):** F179'da istenen büyük slot harfi (16 px, 800) özellikle "Util"de satırın solundan taşacak kadar iri. Daha küçük ve sade olmalı; F179 kuralı ("ortalı, büyük harf") değişecek → önce çizim. | açık | F179 | dev |
 | K505 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişi yavaş (Serhat 21 Kas 21:44).** Sekme değişince tablo baştan kuruluyor olabilir (musHTML / ptable); ölç, gerekirse iki görünümü bir kez kurup gizle/göster. | açık | — | dev |
 | K506 | P2 | **Projected açıkken mor rakamlar takım rengiyle uyumsuz, alttaki PROJECTED şeridi okunmuyor (Serhat 21 Kas 21:44):** koyu lacivert şeritte mor rakamlar (.51 .78 41 …) ve "26.9/28 GP" zor seçiliyor; satırlardaki mor da takımın lacivertiyle çatışıyor. Projeksiyon vurgusu takım rengine uyacak biçimde yeniden düşünülmeli (S278 / S282) → önce çizim. | açık | S278, S282 | dev |
-| K503 | P2 | **Team › Roster'da canlı satırın yeşili yarım (Serhat 21 Kas 21:35, T. Herro, iki ekran görüntüsü):** yeşil zemin yalnız ad + maç satırını kaplıyor, istatistik satırı (.65 1.0 7 50…) gri kalıyor; Matchups takım penceresinde aynı satır tamamen yeşil (S277). Roster'da yeşil bütün satır kutusunu kaplamalı. | açık | S277 | dev |
 | K478 | P2 | **Etiket ile yorum çelişiyor (Serhat 21 Kas 02:10, Ziaire Williams):** Outlook'ta WATCH ama yorum "worth a look only if he wins the start back"; analiz 150+; "watch için statik bir mantık var, yorumdan çıkmalı aslında". Etiket yorumu yazan görüşten gelmeli (KR-37 etiket projeksiyondan geliyor; değişirse KR kararı). | açık | KR-37, KR-40 | main |
 | K479 | P3 | **Ekran testi 21 Kas: veri kaynaklı R37 / R90 / R127 ihlalleri** (etiket değişikliğiyle ilgisiz, HEAD'de de var): pl_card'da Rostered kutusu "5.3%▼2.9" taşıyor (telefon), Markkanen bugünün "#68" etiketi çizgiye değiyor, pl_card_pj'de sakat oyuncu başlığı "Out until ~Nov 23, then Top 35" Out ile başlamıyor (R127 kuralı "Out until" biçimini tanımıyor olabilir). | açık | R37, R90, R127 | main |
 | K462 | P2 | **Oyuncu kartı Matchups'tan açılınca telefonda üstte boşluk kalıyor; kendi takımımdan açınca boşluk yok** (Serhat 19 Kas 20:53, Norman Powell kartı, iki ekran görüntüsü; 21 Kas 00:40 yine: Austin Reaves kartı, iki ekran görüntüsü, aynı kart biri ~95 px aşağıdan başlıyor, isim 320 px'te / diğeri 220 px'te; Serhat 21 Kas 02:31: "hep" — her açılışta). Fark ~36 CSS px = telefonun durum çubuğu: Android Chrome'un kenardan kenara (edge-to-edge) çiziminde env(safe-area-inset-top) ya da 100dvh farkı şüphesi; yerelde üretilemedi. 21 Kas 04:00: Matchups takım penceresinden açılan kartta da (Powell) aynı üst boşluk. Aynı oyuncu: Matchups'tan açılan kart ~95 px aşağıdan başlıyor (arkada Underwood başlığı görünüyor), outlook metni altta kesiliyor, "depends on Wilson out" çipleri ekran dışında kalıyor; My team'den açılan kart yukarıda ve metin sığıyor. R175 (pencere üstü ekran üstünden en çok 28 px aşağıda) bu durumda ihlal; ekran testi büyük olasılıkla Matchups'tan açılışı denemiyor. **Yapılacak:** Matchups'tan açılışta üst ofsetin nedenini bul (S209), o açılış yolunu `qa/run.py`'ye ekle. **20 Kas 00:20:** telefon ekranı testinde Matchups'tan (takım görünümü, kaydırılmış / kaydırılmamış) ve My team'den açılan kart aynı yerde (kutu üstü 16 px); boşluk üretilemedi. Hangi Matchups görünümünde (Today / takım / haftası) olduğu öğrenilmeli. | açık | R175, S209 | main |
@@ -100,6 +101,13 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 |---|---|---|---|---|---|
 
 ## Bitti
+
+### 21 Kas (main, akşam)
+
+| # | Öncelik | İş | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K503 | P2 | **Team › Roster'da canlı satırın yeşili yarım (Serhat 21 Kas 21:35, T. Herro, iki ekran görüntüsü):** yeşil zemin yalnız ad + maç satırını kaplıyor, istatistik satırı (.65 1.0 7 50…) gri kalıyor; Matchups takım penceresinde aynı satır tamamen yeşil (S277). Roster'da yeşil bütün satır kutusunu kaplamalı. | Bitti (F193, X3: canlı satırın iki satırı da yeşil) | S277 | dev |
 
 ### 21 Kas (main, öğlen)
 
