@@ -35,6 +35,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K507 | P2 | **Players › Our view menüsü seçince kapanmalı (Serhat 21 Kas 22:04, ekran görüntüsü):** şimdi S287 gereği çoklu seçimde menü açık kalıyor; Serhat "seçtikten sonra kapanması lazım". S287 değişecek (9-cat punt menüsü de aynı kurala bağlı) → onay bekliyor. | açık | S287 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K504 | P2 | **Matchups takım penceresinde slot harfi çok büyük ve çirkin (Serhat 21 Kas 21:44, Week 5 Weekly totals + Projected ekran görüntüsü):** F179'da istenen büyük slot harfi (16 px, 800) özellikle "Util"de satırın solundan taşacak kadar iri. Daha küçük ve sade olmalı; F179 kuralı ("ortalı, büyük harf") değişecek → önce çizim. | açık | F179 | dev |
@@ -107,6 +108,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| F194 | P1 | **Oyuncu kartı alt kısmı M1c (Serhat 21 Kas 22:42):** Analysis & news yerine gri NOTES kutusu (Outlook gibi); Games tek gri kutu: sonraki 4 maç beyaz kareler, oynanan her maç tek satır (tarih · rakip · dakika, dokuz kategori kendi ortalamasına göre yeşil / kırmızı, sağda değer), sütun adları bir kez, ilk 5 maç + All games ▾. Detailed / Compact kalktı. S294. | Bitti | S283 | main |
 | K503 | P2 | **Team › Roster'da canlı satırın yeşili yarım (Serhat 21 Kas 21:35, T. Herro, iki ekran görüntüsü):** yeşil zemin yalnız ad + maç satırını kaplıyor, istatistik satırı (.65 1.0 7 50…) gri kalıyor; Matchups takım penceresinde aynı satır tamamen yeşil (S277). Roster'da yeşil bütün satır kutusunu kaplamalı. | Bitti (F193, X3: canlı satırın iki satırı da yeşil) | S277 | dev |
 
 ### 21 Kas (main, öğlen)

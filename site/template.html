@@ -7242,6 +7242,37 @@ html body .gbx tbody tr.oc td.gn b{font-weight:700 !important}
   html body .tprs:has(.rx-ctl:not(.l)) tr.tpah{display:none}
   html body .tprs tr.tg-in + tr.tpav > td{background:color-mix(in srgb,var(--live) 9%,transparent) !important}
 }
+
+/* F194 (Serhat 21 Kas 22:42, design M1c): player card — Notes and Games as grey boxes in the Averages / Outlook language;
+   played games one line each with the nine categories (green / red against his own average), column names once */
+html body .v1f.v1box{background:var(--soft);border-radius:16px;padding:10px 12px 6px;margin-top:10px}
+:root[data-theme="dark"] html body .v1f.v1box,:root[data-theme="dark"] .v1f.v1box{background:color-mix(in srgb,#fff 5%,var(--card))}
+.v1bh,.n1gw.gm1 .n1gst{font:800 10px Inter,sans-serif !important;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.v1bh{padding:2px 0 4px}
+html body .n1gw.gm1{background:var(--soft);border-radius:16px;padding:10px 10px 8px;margin-top:10px}
+:root[data-theme="dark"] .n1gw.gm1{background:color-mix(in srgb,#fff 5%,var(--card))}
+html body .n1gw.gm1 .n1gs2{margin:0 2px 8px !important;padding:0 !important;border:0 !important;min-height:0 !important}
+html body .n1gw.gm1 .n1uh{display:none !important}
+html body .n1gw.gm1 .n1ur{background:var(--card) !important;border:0 !important;box-shadow:none !important}
+.gm1h{display:flex;justify-content:space-between;font:800 9px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:12px 4px 4px}.gm1h span+span{letter-spacing:.02em;text-transform:none;font-weight:600}
+.gm1c,.gm1r{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;align-items:center;gap:4px}
+.gm1c{padding:0 8px 3px}.gm1k,.gm1n{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));text-align:center}
+.gm1k i{font:800 8px Inter,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--muted)}
+.gm1r{background:var(--card);border-radius:10px;padding:6px 8px;margin-top:4px;cursor:pointer}
+.gm1d{font:700 11.5px/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap}.gm1d small{display:block;font:600 9.5px Inter,sans-serif;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.gm1d .n1lv{display:inline-block;margin-right:4px}
+.gm1n i{font:600 13.5px Oswald,sans-serif;font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm1n i.g{color:#1e8a4c} .gm1n i.r{color:#c0392b}
+:root[data-theme="dark"] .gm1n i.g{color:#5fd08e} :root[data-theme="dark"] .gm1n i.r{color:#ff8a7a}
+.gm1n.gm1x{display:block;text-align:left;font:600 11px Inter,sans-serif;color:var(--muted)}
+.gm1v{justify-self:end;font:600 12.5px Oswald,sans-serif;border-radius:6px;padding:1px 5px}
+.gm1v.p{background:color-mix(in srgb,#1e8a4c 14%,transparent);color:#1e8a4c} .gm1v.n{background:color-mix(in srgb,#c0392b 12%,transparent);color:#c0392b}
+:root[data-theme="dark"] .gm1v.p{color:#5fd08e} :root[data-theme="dark"] .gm1v.n{color:#ff8a7a}
+.gm1r.lv{box-shadow:inset 3px 0 0 var(--live)}
+.gm1r.dnp{opacity:.7}
+.pcd:not(.glall) .gm1r.glx{display:none}
+html body .gm1m{display:block;width:100%;margin:8px 0 0;border:0;border-top:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent) !important;background:none !important;padding:8px 0 2px;font:700 11.5px Inter,sans-serif;color:var(--muted);text-align:center;border-radius:0}
+html body .v1f.v1box,html body .n1gw.gm1{margin-left:18px !important;margin-right:18px !important}
 </style>
 </head>
 <body>
@@ -9319,6 +9350,18 @@ function pcard(name){
       return `<tr${x} data-gogame="${g.date}||${esc(g.team || nba)}|${esc(name)}">${dl}<td>${Math.round(g.min || 0)}</td><td>${u != null ? u : '–'}</td><td${hz('fg')}>${pct(g.fgm, g.fga)}</td><td${hz('ft')}>${pct(g.ftm, g.fta)}</td><td${hz('tpm')}>${g.tpm}</td><td${hz('pts')}>${g.pts}</td><td${hz('reb')}>${g.reb}</td><td${hz('ast')}>${g.ast}</td><td${hz('stl')}>${g.stl}</td><td${hz('blk')}>${g.blk}</td><td${hz('tov')}>${g.tov}</td><td class="v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</td></tr>`; }).join('')}</tbody></table>${RV.length > 10 ? `<button class="n1more" data-glm>All ${RV.length} games ›</button>` : ''}`;
   const gMode = st.get('gmode') === 'cmp' ? 'cmp' : 'det';
   const gamesAll = gMode === 'cmp' && RV.length ? upHC + gamesC : games;
+  // F194 (Serhat 21 Kas 22:42, design M1c): one Games box — the next four as squares, then every played game on one line:
+  // date · opponent · minutes, the nine categories (green / red against his own average this season), the game value; column names once
+  const PLG = RV.filter(g => !g.dnp), AVG9 = {}; ['fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'].forEach(k => AVG9[k] = PLG.length ? PLG.reduce((a, g) => a + (+g[k] || 0), 0) / PLG.length : 0);
+  const mc = (g, k) => { if (PLG.length < 3) return ''; if (k === 'fg' || k === 'ft') { const a = g[k + 'a'], m = g[k + 'm'], av = AVG9[k + 'a'] ? AVG9[k + 'm'] / AVG9[k + 'a'] : 0; if (!a || !av) return ''; const d = (m - av * a) / Math.max(a, 1);
+      return a >= (k === 'fg' ? 5 : 2) && d > .08 ? 'g' : a >= (k === 'fg' ? 5 : 2) && d < -.08 ? 'r' : ''; }
+    const v = +g[k] || 0, av = AVG9[k], hi = Math.max(av * 1.3, av + 1), lo = Math.min(av * .7, av - 1); return k === 'tov' ? (v >= hi ? 'r' : v <= lo ? 'g' : '') : v >= hi ? 'g' : v <= lo ? 'r' : ''; };
+  const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1h"><span>Played</span><span>green / red = vs his average</span></div><div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span></span></div>${RV.map((g, i) => {
+      const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d">${live ? '<i class="n1lv"></i>' : ''}${gMD(g.date)}<small>${ha(g.date, tm)} ${esc(g.opp)}${g.dnp ? '' : ' · ' + Math.round(g.min || 0) + 'm'}</small></span>`;
+      if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
+      const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
+      return `<div class="gm1r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<span class="gm1n">${V.map(([k, v]) => `<i class="${mc(g, k)}">${v}</i>`).join('')}</span><span class="gm1v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</span></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
+  const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : upH + gm1;
   // head: round photo in the NBA team's colours, name, NBA team · position, the fantasy team with how he got there
   const CURS = ST_.length && !ST_[ST_.length - 1].to && ST_[ST_.length - 1].tr ? ST_[ST_.length - 1] : null;   // K283: he is here by trade
   const how1 = CURS ? ` · trade ${dfmt(CURS.from)}` :   /* 13 Kas (Serhat): the price is said once, on the row of the team that paid it */ tx ? (tx.faab != null ? ` · $${tx.faab} waiver` : ' · waiver') + ' ' + dfmt(tx.date) : dp != null && (!dby || dby === owner) ? ` · $${dp} draft` : '';
@@ -9394,7 +9437,7 @@ function pcard(name){
   const ownF0 = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
   return `<div class="pcd pc1"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span>${FAVB(name, 'pfm')}<button class="pmx" aria-label="Close">✕</button></div>
     ${head}<div class="n1"><div class="n1L">${krow0.replace(NXW ? '<div class="n1wkb">' : '\x00', '<div class="n1wkb" data-nxw role="button" tabindex="0" aria-expanded="false">').replace(ownP ? /<div><small>(Acquired|History)<\/small>/ : /\x00/, '<div data-nxw="own" role="button" tabindex="0" aria-expanded="false"><small>$1</small>')}${nxwP}${ownP}<div class="pnwrap" data-nw="${esc(name)}">${feedBlock(name)}</div></div>
-    <div class="n1R"><div class="n1cat">${cats}</div>${projB}<div class="n1gw"><div class="n1s n1gs n1gs2"><span class="n1gst">Games</span>${RV.length ? `<span class="n1gsg" role="group" aria-label="Games view"><button data-gmode="det" aria-pressed="${gMode === 'det'}">Detailed</button><button data-gmode="cmp" aria-pressed="${gMode === 'cmp'}">Compact</button></span>` : ''}</div>${gamesAll}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
+    <div class="n1R"><div class="n1cat">${cats}</div>${projB}<div class="n1gw gm1"><div class="n1s n1gs n1gs2"><span class="n1gst">Games</span></div>${gamesM}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
@@ -9846,7 +9889,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   // before, a fresh news item paired under an older note went under Older and a 5-day-old one stayed open
   const nw0 = items.find(i => 'old' in i && !i.old), nw1 = nw0 && nw0.na ? items.find(i => !('old' in i)) : items.filter(i => i !== nw0 && i.na).sort((a, b) => b.na.localeCompare(a.na))[0] || items.find(i => !('old' in i));
   const open = [nw0, nw1].filter(Boolean).sort(byAt), head = open.map(i => i.h).join(''), more = items.filter(i => !open.includes(i));
-  return `${OL}<div class="pcl">Analysis &amp; news</div><div class="v1f">${head}${more.length ? `<details class="v1more"><summary>Older (${more.length})</summary>${more.map(i => i.h).join('')}</details>` : ''}</div>`; }
+  return `${OL}<div class="v1f v1box"><div class="v1bh">Notes</div>${head}${more.length ? `<details class="v1more"><summary>Older (${more.length})</summary>${more.map(i => i.h).join('')}</details>` : ''}</div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Analysis</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. The analysis covers a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
