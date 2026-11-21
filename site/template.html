@@ -7023,6 +7023,25 @@ html body .ptb.td tr.g-in>td{background:color-mix(in srgb,var(--live) 9%,transpa
 html body .ptb.td .mtgx,html body .ptb.td .mtgx .gm{color:inherit !important;font-weight:inherit !important}
 html body .ptb.td td.n small em.in{color:inherit !important;font-weight:700 !important}
 html body .ptb.td tr.g-in td.n b{font-weight:inherit !important}
+/* F177 (Serhat 21 Kas 19:43): Matchups team sheet — the total (Total / Projected / Total today) back at the foot as a fixed strip in the team colour,
+   with the GP there (not in the head); the column names stay pinned at the top in the darker team colour of the tab row */
+@media (max-width:699px){
+  html body #mus .box .ptb tbody tr.tot{order:99 !important;position:sticky !important;bottom:0 !important;z-index:4 !important;background:color-mix(in srgb,var(--mtc) 82%,#000) !important;border:0 !important;box-shadow:0 -6px 14px rgba(0,0,0,.18) !important}
+  html body #mus .box .ptb tbody tr.tot.pjr{background:color-mix(in srgb,var(--mtc) 82%,#000) !important}
+  html body #mus .box .ptb tbody tr.tot td,html body #mus .box .ptb tbody tr.tot td *,html body #mus .box .ptb tbody tr.tot td.n b,html body #mus .box .ptb tbody tr.tot td.n b span{color:#fff !important}
+  html body #mus .box .ptb tbody tr.tot td.n small,html body #mus .box .ptb tbody tr.tot td.n small *{color:rgba(255,255,255,.78) !important}
+  html body #mus .box .ptb tbody tr.tot td.n small b{color:#fff !important}
+  html body #mus .box .ptb tbody tr.tot td.n small .ox,html body #mus .box .ptb tbody tr.tot td.n small .mu-ox,html body #mus .box .ptb tbody tr.tot td.n small .gpms{color:#ffd0c8 !important}
+  html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp),html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp) *,html body #mus .box .ptb tbody tr.tot td.n small .pjv,html body #mus .box .ptb tbody tr.tot td.n small .pjz,html body #mus .box .ptb tbody tr.tot td.n b .pjz{color:#d8ceff !important}
+  html body #mus .box .ptb tbody tr.tot td:not(.n):not(.rp){padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important}
+  html body #mus .box:has(.m2a) .ptb thead,html body #mus .box:has(.m2a) .ptb thead tr{background:color-mix(in srgb,var(--mtc) 70%,#000) !important;box-shadow:none !important}
+  html body #mus .box:has(.m2a) .ptb thead th{color:rgba(255,255,255,.75) !important;border:0 !important;background:transparent !important}
+  html body #mus .mush.m2a .m2rt .m2gp{display:none !important}
+  html body #mus .box .ptb tbody tr.tot td.n small .mu-gp :is(.mu-n,.mu-of,.mu-ox){font:600 12px Inter,sans-serif !important;margin:0 !important;letter-spacing:0 !important;text-transform:none !important}
+  html body #mus .box .ptb tbody tr.tot td.n small .mu-gp .mu-n{font-weight:800 !important}
+  html body #mus .box .ptb tbody tr.tot td.n small .mu-gp .mu-of::after{content:" GP"}
+  html body #mus .box .ptb tbody tr.tot td.n small .mu-gp .mu-ox{display:inline !important;margin-left:5px !important;color:#ffd0c8 !important}
+}
 </style>
 </head>
 <body>
