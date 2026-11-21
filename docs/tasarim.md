@@ -281,6 +281,7 @@ görüntülerden bakar.
 | S152 | Team › Roster gün şeridi (K358) | Dün (Yday) her zaman şeritte (Pazartesi de); takım sayfası ve My team her açılışta Today ile açılır. |
 | S153 | Games · box score (K364) | Fantazi kadrosunda yedek (BN / IL) olan oyuncunun satırı soluk; kimin takımı olursa olsun. |
 | S296 | Games · box score yedekleri (Serhat 21 Kas 23:05) | NBA maçında yedekten (Bench) giren bütün oyuncular soluk: benim ve rakibimin oyuncuları da (önce onlar tam renkteydi). Canlı maçta sahadaki beş tam renk kuralı (S292) ayrı. |
+| S297 | Oyuncu kartı başlığı · telefon (K512, Serhat 21 Kas 23:09) | Kart nereden açılırsa açılsın (Roster, Matchups penceresi, Team page) ad bandın en üstünde, aynı yerde; üstte boşluk yok. Compare yazısız ⇄ yuvarlak düğme, takım / sakatlık çiplerinin satırında (ayrı satır açmaz). |
 | S154 | League › Standings (K362) | Haram anahtarının yanında (i) düğmesi: ▲▼ (geçen haftadan beri sıra değişimi) ve Haram'ın yeşil + / kırmızı − anlamı kısa açıklama olarak açılır / kapanır. |
 | S155 | Players (geniş) üst çubuk (K363) | Üst kartın iç boşluğu az (6 px); arama kutusu satırın kalanını alır. |
 | S156 | Gelecek hafta kadrosu (K365) | Pazartesi kilitten önce o sabahın waiver'ları W+1 kadrosunda; bırakılan oyuncu bu haftanın kadrosunda kalır; Yahoo'da henüz işlenmemiş takas (pending_trades) haftasından itibaren kadroda. Kart sahipliği güncel Yahoo kadrosundan (alınan oyuncu Free agent görünmez). |
