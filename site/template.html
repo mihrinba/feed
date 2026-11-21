@@ -7139,6 +7139,31 @@ html body .pc1 .olk.olk2>p{border:0 !important;background:transparent !important
   html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc *{color:#fff !important}
   html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc small,html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc i{color:rgba(255,255,255,.75) !important}
 }
+/* F186 (Serhat 21 Kas 20:22, design AVq1): Averages box + table panel; group labels small and quiet (no lines) */
+html body .pc1 .avbx{margin:12px 18px 0;padding:9px 10px 10px;background:var(--soft);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+html body .pc1 .avbx[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--ink)}
+html body .pc1 .avh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+html body .pc1 .avlab{font:700 9.5px/12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .pc1 .avlab b{color:var(--ink);font-weight:800}
+html body .pc1 .avrk{font:600 11px Inter,sans-serif;color:var(--muted);white-space:nowrap}.pc1 .avrk b{color:var(--ink)}
+html body .pc1 .avrk .n1sv{margin-left:5px}
+html body .pc1 .n1c.avc{display:grid !important;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;box-shadow:none !important}
+html body .pc1 .n1c.avc>div{background:var(--card) !important;border-radius:8px;text-align:center;padding:4px 0 3px !important;box-shadow:none !important;min-width:0}
+html body .pc1 .n1c.avc>div small{display:block;font:700 8.5px Inter,sans-serif;color:var(--muted)}
+html body .pc1 .n1c.avc>div b{display:block;font:700 15px/1.3 Oswald,sans-serif;color:var(--ink)}
+html body .pc1 .n1c.avc>div.g b{color:var(--g) !important} html body .pc1 .n1c.avc>div.r b{color:var(--m) !important}
+html body .pc1 .n1c.avc>div.g{box-shadow:inset 0 -2.5px 0 color-mix(in srgb,var(--g) 45%,transparent) !important} html body .pc1 .n1c.avc>div.r{box-shadow:inset 0 -2.5px 0 color-mix(in srgb,var(--m) 45%,transparent) !important}
+html body .pc1 .avpn{position:relative;margin:10px 18px 0;padding:8px 10px 10px;background:var(--soft);border-radius:12px}
+html body .pc1 .avpn::before{content:"";position:absolute;top:-6px;left:28px;width:12px;height:12px;background:var(--soft);transform:rotate(45deg)}
+html body .pc1 .avr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:6px;align-items:center;margin-top:4px}
+html body .pc1 .avr .avl b{display:block;font:800 11.5px/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap}
+html body .pc1 .avr .avl small{display:block;font:600 9.5px/1.3 Inter,sans-serif;color:var(--muted);white-space:nowrap}
+html body .pc1 .avr .avl em{font-style:normal;font-weight:700}.pc1 .avr .avl em.p{color:var(--g)}.pc1 .avr .avl em.n{color:var(--m)}
+html body .pc1 .avr .n1c.avc>div b{font-size:13.5px;line-height:1.55}
+html body .pc1 .avr.avhd{margin-top:0}.pc1 .avr.avhd .n1c.avc>div{background:none !important;padding:0 !important}
+html body .pc1 .avg{font:800 8.5px/11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 0 1px}
+html body .pc1 .avg.pj{color:var(--pj)}
+html body .pc1 .avno{font:600 12px Inter,sans-serif;color:var(--muted);padding:6px 0}
 </style>
 </head>
 <body>
@@ -9089,6 +9114,7 @@ function pcard(name){
     // K52 (Serhat 3 Nov): each older season on its own pool (collectors/career.py → career_ranks.json): rank, v and box colours of that year
     const CRK = (D.crank || {})[nm(name)] || {};
     const row = r => { const c = CRK[String(r.y)], z = c ? c[2] : zOf(r), f = SFX[String(r.y)] || [], rk = f[0] || (c && c[0]); return `<div class="n1ch pv"><b>${YL(r.y)}<i>${f[1] ? esc(f[1]) + ' · ' : ''}${Math.round(r.g)} GP · ${Math.round(r.min)} min${DRAFTOF(`${r.y - 1}-${String(r.y).slice(2)}`)}</i></b><span>${rk ? 'rank #' + rk : ''}${VPILL(z).replace(/^<span[^>]*>|<\/span>$/g, '')}</span></div>${strip(r, z, null, true, ' pv')}`; };
+    if (flat === 'rows') return [...(q ? [{lab: yy(PV.season), rk: QRK, z: QZ, t: q}] : []), ...old.map(r => { const c = CRK[String(r.y)], f = SFX[String(r.y)] || []; return {lab: YL(r.y), rk: f[0] || (c && c[0]), z: c ? c[2] : zOf(r), t: r}; })];   // F186: the panel's table rows
     const all = (QROW || '') + dnp + old.map(row).join('');   // K45 (Serhat 3 Nov): only this season open; last season and older behind More seasons
     return flat ? all : all ? `<details class="n1old"><summary>More seasons</summary>${all}</details>` : ''; };
   function VPILL(z){ if (!z) return ''; const ks = D.cats.map(c => c.key).filter(k => z[k] != null); if (!ks.length) return ''; const v = ks.reduce((n, k) => n + CW(k) * z[k], 0) / ks.length;   // older seasons get their v too (Serhat 3 Nov)
@@ -9132,10 +9158,25 @@ function pcard(name){
   // F182 (Serhat 21 Kas 19:46–20:07, design AV1a, opening 2): no tabs — this season always; a tap on "Averages" opens three groups in their own boxes:
   // Recent (last 14 / 7 days), Projected (next week, rest of season; purple), Past seasons — each block like "More seasons" (name · GP · min, rank, v, the nine)
   const perB = k => { const M = cpData(k), P = M.get(name); return `<div class="n1ch"><b>${k === 'season' ? yy(SEASON_ID) : k === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${k === 'season' && nba ? esc(nba) + ' · ' : ''}${P ? P.t.gp + ' GP' + cmin(P) : 'no games'}</i></b>${P ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${P.rk}<em class="n1sv ${P.zt >= 0 ? 'p' : 'n'}">${VF(P.zt)}<small>v</small></em></span>` : ''}</div>${P ? strip(P.t, P.z, null, false, '') : ''}`; };
-  const AVOLD = AVX ? older(true) : '';
-  const cats = `<div class="n1s n1avh" data-avx role="button" tabindex="0" aria-expanded="${AVX}">Averages<span class="n1avm">${AVX ? 'Less' : ['recent', PJTABS.length ? 'projected' : '', older(true) ? 'seasons' : ''].filter(Boolean).join(', ')}</span></div>
-    <div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}">${perB('season')}</div>
-    ${AVX ? `<div class="avpn"><div class="n1grp"><div class="n1grt">Recent</div>${perB('l14')}${perB('l7')}</div>${PJTABS.length ? `<div class="n1grp pj"><div class="n1grt">Projected</div>${PJTABS.slice().reverse().map(([k]) => pjTabH(k)).join('')}</div>` : ''}${AVOLD ? `<div class="n1grp"><div class="n1grt">Past seasons</div>${AVOLD}</div>` : ''}</div>` : ''}`;
+  // F186 (Serhat 21 Kas 20:18–20:22, design AVq1): no big "Averages" title — the season is a box like This week (small label, rank and v on the right, nine white
+  // cells; a thin grey line under it = tap); open: a panel with a small caret, the category names once on top, then one row per stretch — name with rank on the
+  // left, nine cells; groups only by a small quiet label (Recent · Projected in purple · Past seasons), no lines
+  const zt9 = z => { if (!z) return null; const ks = CK.filter(k => z[k] != null); return ks.length ? ks.reduce((n, k) => n + CW(k) * z[k], 0) / ks.length : null; };
+  const cell9 = (t, z, pg) => `<div class="n1c avc">${CK.map(k => `<div class="${zcl(z ? z[k] : null)}"><b>${cv(t, k, pg)}</b></div>`).join('')}</div>`;
+  const pjV = tab => { const x = tab === 'ros' ? PJc.ros : PJc[tab], g = +x.g || 0, pg = x.pg, T = x.tot;
+    const l = tab === 'ros' ? pg : {...pg, ...(T && g > 0 ? {fgm: T.fgm / g, fga: T.fga / g, ftm: T.ftm / g, fta: T.fta / g} : {})};
+    const zc = k => { if (!NBq || !NBq.lg || ((k === 'fg' || k === 'ft') && l[k + 'a'] == null)) return null; const v = k === 'fg' ? l.fgm - NBq.lg.fg * l.fga : k === 'ft' ? l.ftm - NBq.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return (v - NBq[k][0]) / (NBq[k][1] || 1); };
+    const Z = Object.fromEntries(CK.map(k => [k, zc(k)])), fv = (k, v) => v == null ? '–' : k === 'fg' || k === 'ft' ? (v >= 1 ? '1.0' : v.toFixed(2).replace(/^0/, '')) : v.toFixed(1);
+    return {lab: tab === 'ros' ? 'ROS' : `Next W${x.week}`, rk: x.rank, z: Z, cells: `<div class="n1c avc">${CK.map(k => `<div class="${zcl(Z[k])}"><b>${fv(k, pg[k])}</b></div>`).join('')}</div>`}; };
+  const avRow = (lab, rk, z, cells, pj, v0) => { const v = v0 != null ? v0 : zt9(z); return `<div class="avr${pj ? ' pj' : ''}"><div class="avl"><b>${esc(lab)}</b><small>${rk ? '#' + rk : pj ? 'proj' : ''}${v != null ? ` <em class="${v >= 0 ? 'p' : 'n'}">${VF(v)}</em>` : ''}</small></div>${cells}</div>`; };
+  const SP = cpData('season').get(name);
+  const avBox = `<div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}" aria-label="Averages: tap for recent, projected and past seasons"><div class="avh"><span class="avlab"><b>Averages</b> · ${yy(SEASON_ID)}${SP ? ' · ' + SP.t.gp + ' GP' + cmin(SP) : ''}</span>${SP ? `<span class="avrk">rank <b>#${SP.rk}</b><em class="n1sv ${SP.zt >= 0 ? 'p' : 'n'}">${VF(SP.zt)}<small>v</small></em></span>` : ''}</div>${SP ? strip(SP.t, SP.z, null, false, ' avc') : '<div class="avno">no games yet</div>'}</div>`;
+  const avPanel = !AVX ? '' : (() => { const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); return P ? avRow(k === 'l14' ? 'Last 14' : 'Last 7', P.rk, P.z, cell9(P.t, P.z, false), false, P.zt) : ''; }).join('');
+    const pjr = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k); return avRow(x.lab, x.rk, x.z, x.cells, true); }).join('');
+    const old = (older('rows') || []).map(r => avRow(r.lab, r.rk, r.z, cell9(r.t, r.z, true))).join('');
+    const hd = `<div class="avr avhd"><span></span><div class="n1c avc">${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div></div>`;
+    return `<div class="avpn">${hd}${rec ? `<div class="avg">Recent</div>${rec}` : ''}${pjr ? `<div class="avg pj">Projected</div>${pjr}` : ''}${old ? `<div class="avg">Past seasons</div>${old}` : ''}</div>`; })();
+  const cats = `${avBox}${avPanel}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
   const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
