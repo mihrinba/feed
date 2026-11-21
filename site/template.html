@@ -7090,6 +7090,27 @@ html body .pc1 .n1grp.pj .n1grt{color:var(--pj)}
 html body .pc1 .n1grp .n1ch{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important}
 html body .pc1 .n1grp .n1c{margin-left:0 !important;margin-right:0 !important;background:var(--card) !important}
 html body .pc1 .n1grp .n1pj{margin:0 !important;padding:0 !important;background:transparent !important;border:0 !important}
+/* F183 (Serhat 21 Kas 20:12, "averages üst tarafla uyumlu, açılması da benzer; outlook da benzer görünsün, sayfada bütünlük"): the card's blocks in one language
+   with the This week box (S279): soft grey rounded box, white cells inside; Averages' season box has the thin grey line under it (tap) → ink line and a panel
+   under it with a small caret; groups inside the panel under small caps labels with a line; Projected only a purple label (no tinted box, no outlines) */
+html body .pc1 .avbx{margin:8px 18px 0;padding:2px 10px 10px;background:var(--soft);border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
+html body .pc1 .avbx[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--ink)}
+html body .pc1 .avbx .n1ch,html body .pc1 .avpn .n1ch{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important}
+html body .pc1 .avbx .n1c,html body .pc1 .avpn .n1c{margin-left:0 !important;margin-right:0 !important;background:var(--card) !important;box-shadow:none !important;border:0 !important}
+html body .pc1 .avpn{position:relative;margin:10px 18px 0;padding:4px 10px 10px;background:var(--soft);border-radius:14px}
+html body .pc1 .avpn::before{content:"";position:absolute;top:-6px;left:28px;width:12px;height:12px;background:var(--soft);transform:rotate(45deg)}
+html body .pc1 .avpn .n1grp,html body .pc1 .avpn .n1grp.pj{background:transparent !important;margin:0 !important;padding:0 !important;border-radius:0}
+html body .pc1 .avpn .n1grt{font:800 9.5px/12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:center;margin:10px 0 2px;padding-bottom:4px;border-bottom:1.5px solid var(--line)}
+html body .pc1 .avpn .n1grp.pj .n1grt{color:var(--pj);border-color:color-mix(in srgb,var(--pj) 35%,transparent)}
+html body .pc1 .avpn .n1grp.pj .n1c.pj{outline:0 !important}
+html body .pc1 .avpn .n1grp.pj .n1c.pj div.g,html body .pc1 .avpn .n1grp.pj .n1c.pj div.r{filter:none}
+html body #help .pc1 .avpn .n1grp.pj .n1ch b.pjv,html body .pc1 .avpn .n1grp.pj .n1pj .n1ch b.pjv,html body .pc1 .avpn .n1grp.pj .n1ch>b{color:var(--ink) !important} html body .pc1 .avpn .n1grp.pj .n1ch>b i{color:var(--muted) !important} html body .pc1 .avpn .n1grp.pj .n1ch>span{color:var(--muted) !important}
+/* Outlook in the same language */
+html body .pc1 .olk.olk2{background:var(--soft) !important;border:0 !important;border-radius:14px !important;box-shadow:none !important;overflow:hidden}
+html body .pc1 .olk.olk2 .olh2{background:transparent !important;border:0 !important}
+html body .pc1 .olk.olk2 .olg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 10px !important;border:0 !important;background:transparent !important}
+html body .pc1 .olk.olk2 .olg2>div{background:var(--card) !important;border:0 !important;border-radius:9px;padding:7px 10px !important}
+html body .pc1 .olk.olk2>p{border:0 !important;background:transparent !important}
 </style>
 </head>
 <body>
@@ -7966,7 +7987,7 @@ function ptable(w, team, compact){
   const px = (x, m, a) => x != null ? (x >= .995 ? '1.0' : x.toFixed(2).replace(/^0/, '')) : p2(m, a);
   // 14 Kas (Serhat: ".81 with 15/19 under it is absurd"): a projected row shows the projected percentage alone; the wide made / attempted columns carry one decimal
   const X1 = (l, k) => l.x1 && !(false && !isCur) ? l.x1[k] : l[k];
-  const cells = l => `<td class="sh kp">${px(l.xfg, l.fgm, l.fga)}${l.x1 ? '' : MA(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${X1(l, 'fgm')}</td><td class="wx">${X1(l, 'fga')}</td>` : ''}<td class="sh kp kp2">${px(l.xft, l.ftm, l.fta)}${l.x1 ? '' : MA(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${X1(l, 'ftm')}</td><td class="wx">${X1(l, 'fta')}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
+  const cells = l => `<td class="sh kp">${px(l.xfg, l.fgm, l.fga)}${MA(l.fgm, l.fga)}</td>${wide ? `<td class="wx">${X1(l, 'fgm')}</td><td class="wx">${X1(l, 'fga')}</td>` : ''}<td class="sh kp kp2">${px(l.xft, l.ftm, l.fta)}${MA(l.ftm, l.fta)}</td>${wide ? `<td class="wx">${X1(l, 'ftm')}</td><td class="wx">${X1(l, 'fta')}</td>` : ''}<td class="kc kc1">${l.tpm}</td><td class="kc">${l.pts}</td><td class="kc">${l.reb}</td><td class="kc">${l.ast}</td><td class="kc">${l.stl}</td><td class="kc">${l.blk}</td><td class="kt">${l.tov}</td>`;
   // F179 (Serhat 21 Kas 20:01, "gösterim şeklimiz rosterdaki ile neredeyse aynı olmalı"): on phones the sheet's rows carry the per-game rank like Team › Roster
   const RKM = MUN() ? (() => { const LP = LASTP(), pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt); const m = {}; pool.forEach((r, i) => { m[r.name] = i + 1; }); return m; })() : null;
   let rpM = '', ZT = 0; const nameCell = (s, sub, gpH) => `${LUED === team && EDOK(w, team) && s.player ? LUPS(w, team, s, 'rp') : `<td class="rp">${esc(s.pos)}${rpM !== '' ? `<small class="rpm" title="Minutes played tonight">${rpM}m</small>` : ''}</td>`}<td class="n">${PLPH(s.player)}<b><span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${RKM && s.player ? `<em class="tprk">${RKM[s.player] ? '#' + RKM[s.player] : '–'}</em>` : ''}${gpH ? `<em class="ngp">${gpH}</em>` : ''}${(D.inj || {})[s.player] ? `<sup class="ijx" title="${esc(IJN(D.inj[s.player]))}" aria-label="${esc(IJN(D.inj[s.player]))}">${esc(D.inj[s.player])}</sup>` : ''}</b><small>${sub}${(D.inj || {})[s.player] ? `<span class="ijw"> · <i class="ijs">${esc(D.inj[s.player])}</i></span>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
@@ -9085,8 +9106,8 @@ function pcard(name){
   const perB = k => { const M = cpData(k), P = M.get(name); return `<div class="n1ch"><b>${k === 'season' ? yy(SEASON_ID) : k === 'l7' ? 'Last 7 days' : 'Last 14 days'}<i>${k === 'season' && nba ? esc(nba) + ' · ' : ''}${P ? P.t.gp + ' GP' + cmin(P) : 'no games'}</i></b>${P ? `<span title="Per-game rank and value (v: average z-score per game, the same scale as each game below)">rank #${P.rk}<em class="n1sv ${P.zt >= 0 ? 'p' : 'n'}">${VF(P.zt)}<small>v</small></em></span>` : ''}</div>${P ? strip(P.t, P.z, null, false, '') : ''}`; };
   const AVOLD = AVX ? older(true) : '';
   const cats = `<div class="n1s n1avh" data-avx role="button" tabindex="0" aria-expanded="${AVX}">Averages<span class="n1avm">${AVX ? 'Less' : ['recent', PJTABS.length ? 'projected' : '', older(true) ? 'seasons' : ''].filter(Boolean).join(', ')}</span></div>
-    ${perB('season')}
-    ${AVX ? `<div class="n1grp"><div class="n1grt">Recent</div>${perB('l14')}${perB('l7')}</div>${PJTABS.length ? `<div class="n1grp pj"><div class="n1grt">Projected</div>${PJTABS.slice().reverse().map(([k]) => pjTabH(k)).join('')}</div>` : ''}${AVOLD ? `<div class="n1grp"><div class="n1grt">Past seasons</div>${AVOLD}</div>` : ''}` : ''}`;
+    <div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}">${perB('season')}</div>
+    ${AVX ? `<div class="avpn"><div class="n1grp"><div class="n1grt">Recent</div>${perB('l14')}${perB('l7')}</div>${PJTABS.length ? `<div class="n1grp pj"><div class="n1grt">Projected</div>${PJTABS.slice().reverse().map(([k]) => pjTabH(k)).join('')}</div>` : ''}${AVOLD ? `<div class="n1grp"><div class="n1grt">Past seasons</div>${AVOLD}</div>` : ''}</div>` : ''}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
   const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
