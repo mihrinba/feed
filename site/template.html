@@ -7111,34 +7111,6 @@ html body .pc1 .olk.olk2 .olh2{background:transparent !important;border:0 !impor
 html body .pc1 .olk.olk2 .olg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 10px !important;border:0 !important;background:transparent !important}
 html body .pc1 .olk.olk2 .olg2>div{background:var(--card) !important;border:0 !important;border-radius:9px;padding:7px 10px !important}
 html body .pc1 .olk.olk2>p{border:0 !important;background:transparent !important}
-/* F185 (Serhat 21 Kas 20:19, design RB4): Roster on phones — a band in the team's colour under the title: Today's stats / Season avg / Form as
-   underline tabs, the day chips under them (Week 6 divider, calendar); the column names in the darker team colour; the day's total at the foot of the list in the team colour */
-@media (max-width:699px){
-  html body .tprs.rb4{display:flex !important;flex-direction:column}
-  html body .tprs.rb4>.tpk{order:0} html body .tprs.rb4>.rd-row{order:1} html body .tprs.rb4>.rd-strip{order:2} html body .tprs.rb4>table{order:3} html body .tprs.rb4>.tpsumw{order:2}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw{order:4}
-  html body .tprs.rb4>.rd-row{margin:8px 0 0 !important;padding:0 14px !important;background:var(--rtc);border-radius:0;justify-content:flex-start !important}
-  html body .tprs.rb4>.rd-row>span:first-child{display:none}
-  html body .tprs.rb4 .rd-tg{background:none !important;padding:0 !important;gap:18px;border-radius:0}
-  html body .tprs.rb4 .rd-tg button{background:none !important;box-shadow:none !important;border-radius:0 !important;padding:12px 0 9px !important;color:rgba(255,255,255,.6) !important;font:700 13.5px Inter,sans-serif !important;border-bottom:3px solid transparent !important}
-  html body .tprs.rb4 .rd-tg button[aria-pressed="true"]{color:#fff !important;border-bottom-color:#fff !important}
-  html body .tprs.rb4>.rd-strip{margin:0 !important;padding:8px 10px 10px !important;background:var(--rtc);border-radius:0 !important;box-shadow:none !important}
-  html body .tprs.rb4 .rd-strip .rd-sc{background:none !important}
-  html body .tprs.rb4 .rd-strip .rd-c{background:rgba(255,255,255,.1) !important;border:0 !important;box-shadow:none !important;color:#fff !important}
-  html body .tprs.rb4 .rd-strip .rd-c b{color:#fff !important} html body .tprs.rb4 .rd-strip .rd-c em{color:rgba(255,255,255,.65) !important}
-  html body .tprs.rb4 .rd-strip .rd-c.on{background:#fff !important} html body .tprs.rb4 .rd-strip .rd-c.on b{color:#14171f !important} html body .tprs.rb4 .rd-strip .rd-c.on em{color:#16834a !important;font-weight:800}
-  html body .tprs.rb4 .rd-strip .rd-c.on::after{display:none !important}
-  html body .tprs.rb4 .rd-strip .rd-wk small{color:#ffb37a !important;border-color:#ffb37a !important}
-  html body .tprs.rb4 .rd-strip .rd-wk{border-color:#ffb37a !important}
-  html body .tprs.rb4 .rd-strip .rd-cal{background-color:rgba(255,255,255,.1) !important;border:0 !important;box-shadow:none !important;filter:brightness(0) invert(1);opacity:.9}
-  html body .tprs.rb4>table>thead th,html body .tprs.rb4>table>thead tr{background:color-mix(in srgb,var(--rtc) 70%,#000) !important;color:rgba(255,255,255,.75) !important;border:0 !important}
-  html body .tprs.rb4>table>thead .tpag span{color:rgba(255,255,255,.75) !important}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw{margin:8px 0 0 !important}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw{height:auto !important;min-height:0 !important;display:block !important} html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx:not(.on){display:none !important} html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on{position:static !important;height:auto !important;min-height:0 !important} html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tptc{min-height:0 !important;height:auto !important;padding:9px 12px 11px !important}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc{background:color-mix(in srgb,var(--rtc) 82%,#000) !important;border:0 !important;border-radius:0 !important;color:#fff !important;margin:0 !important}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc *{color:#fff !important}
-  html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc small,html body .tprs.rb4:has(.tpsx.on .tptc:not(.tptc3))>.tpsumw .tpsx.on .tptc i{color:rgba(255,255,255,.75) !important}
-}
 /* F186 (Serhat 21 Kas 20:22, design AVq1): Averages box + table panel; group labels small and quiet (no lines) */
 html body .pc1 .avbx{margin:12px 18px 0;padding:9px 10px 10px;background:var(--soft);border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
 html body .pc1 .avbx[aria-expanded="true"]{box-shadow:inset 0 -3px 0 var(--ink)}
@@ -10301,7 +10273,7 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs rb4" style="--rtc:${TCOL(team)}"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
+    <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi">${HDA()}</th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}">${HDA()}</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${moves || budget ? `<details class="card tpr tps tn1s tnfold"><summary class="tpk tpkh"><b>Waiver</b><span class="tnfs">${RU.faab != null ? `$${RU.faab - spent} left` : ''}${RU.adds && NW_ ? ` · ${wkAdds}/${RU.adds} adds` : ''}</span></summary>${budget}${moves}</details>` : ''}${DRAFTC}</div>`;
 }
