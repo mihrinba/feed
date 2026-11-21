@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -645,6 +645,10 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("HATA", "k368_watch", f"{player}: Watch ama alt satır değmez diyor; etiket Nobody (Opportunities'e girmez)")
             elif not re.search(r"(\b(Nov|Dec|Jan|Feb|Mar|Apr)\b\.? ?\d|~|\d+\+? minutes|\d+%|\bif (he )?(starts|minutes)|\bonce \w+ (returns|is back))", bt):
                 add("UYARI", "k368_watch", f"{player}: Watch'ın tetiği tarihli / ölçülebilir değil (\"{bt[:60]}\")")
+        # F161 (Serhat 21 Kas 04:55, J. Collins: "analiz maçı konuşmak yerine hâlâ sakatlık cart curt diyor"): a game note talks about the game;
+        # teammates' return dates belong to the Outlook (deps → the site's chips and Short term box)
+        if x.get("kind") == "game" and x.get("at", "") >= "2026-11-21" and re.search(r"(\bback ~|\(~(Nov|Dec|Jan|Feb|Mar|Apr)\b)", t or ""):
+            add("UYARI", "f161_dates", "maç notunda dönüş tarihi: tarih Outlook'un işi (deps / çip), not maçı anlatır")
         if re.search(r":v\d+[a-z]*$", x.get("id") or "") and len(sentences(t)) > 1:
             add("HATA", "rule_note", "kural güncellemesi notu: açıklama Outlook'ta; not ya boş ya tek cümle \"ne değişti\" (S147)")
         ol = ((view or {}).get("outlook") or "") if isinstance((view or {}).get("outlook"), str) else ""

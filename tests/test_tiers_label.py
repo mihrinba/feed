@@ -174,3 +174,13 @@ def test_combined_market_label():
     assert TR.label_parts("SELL HIGH") == ["SELL HIGH"] and TR.label_parts(None) == []
     for lb in ("CORE · SELL HIGH", "ROSTER · BUY LOW", "SELL HIGH"):
         assert all(p in TR.LABELS for p in TR.label_parts(lb))
+
+
+def test_kr42_long_absence_needs_a_better_player():
+    """KR-42 (Serhat 21 Kas 05:08, Champagnie): out until late February → STASH only for a ROS Top 60 player (or a Top 35 ceiling)."""
+    import datetime as dt
+    t = dt.date(2026, 11, 21)
+    assert TR.label(V(("Top 150", "150+"), "150+", role="out", **{"return": "2027-02-25"}), today=t) is None
+    assert TR.label(V(("Top 35", "Top 60"), "Top 60", role="out", **{"return": "2027-02-25"}), today=t) == "STASH"
+    assert TR.label(V(("Top 100", "Top 150"), "Top 100", role="out", **{"return": "2026-12-20"}), today=t) == "STASH"     # ~4 weeks: Top 100 is enough
+    assert TR.label(V(("Top 150", "150+"), "150+", role="out", **{"return": "2026-12-01"}), today=t) == "STASH"         # short: as before

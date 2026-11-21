@@ -1115,6 +1115,13 @@ def card_ranks(weeks, norms):
     day = max(r["date"] for r in box) if os.environ.get("DEMO_LIVE") else (dt.datetime.now(ZoneInfo("Europe/Amsterdam")) - dt.timedelta(hours=13)).date().isoformat()
     lo = (dt.date.fromisoformat(day) - dt.timedelta(days=14)).isoformat()
     _CR["l14"] = {n: v[0] for n, v in rank([r for r in box if lo < r["date"] <= lp["end"]]).items()}
+    # KR-41 (Serhat 21 Kas 04:49, "keskin sınır koymamalıyız; aşağı gittikçe flulaşmalı, potansiyele forma bakmak lazım"): the gray zone's inputs —
+    # the rank of each player's last 5 games and his minutes then against his season minutes
+    by = {}
+    for r in sorted((r for r in box if weeks[0]["start"] <= r["date"] <= lp["end"]), key=lambda r: r["date"]):
+        by.setdefault(r["name"], []).append(r)
+    _CR["l5"] = {n: v[0] for n, v in rank([r for rs in by.values() if len(rs) >= 3 for r in rs[-5:]]).items()}
+    _CR["mt"] = {n: round(sum(r.get("min") or 0 for r in rs[-5:]) / len(rs[-5:]) - sum(r.get("min") or 0 for r in rs) / len(rs), 1) for n, rs in by.items() if len(rs) >= 5}
     return _CR
 
 
@@ -1139,6 +1146,9 @@ def view_extra(v, gp=0, name=None, cr=None):
         s = (cr.get("season") or {}).get(name)
         cur, gp, l14 = (s[0], s[1], (cr.get("l14") or {}).get(name)) if s else (None, 0, None)
         out["rk"] = cur   # the rank the label was worked out from (= the card's "#N")
+        if (cr.get("l5") or {}).get(name): out["l5"] = cr["l5"][name]
+        if l14: out["l14"] = l14
+        if (cr.get("mt") or {}).get(name) is not None: out["mt"] = cr["mt"][name]
     try:
         lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name))   # OD27: young (≤ 24) STASH rule
     except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)

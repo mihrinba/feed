@@ -174,7 +174,24 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
     ti = O(tgt) if tgt is not None else None
     watch = ti is not None and ti <= O(WATCH_CEIL)                      # OD32
     if v.get("role") == "out":
-        return "STASH" if lo <= O("Top 150") or (ti is not None and ti <= O(STASH_CEIL)) else ("WATCH" if watch else None)
+        # KR-42 (Serhat 21 Kas 05:08, Champagnie: "Şubat sonuna kadar bekleyeceksem baya iyi adam olması lazım"): the longer the absence, the
+        # better he must be to hold a roster spot — out up to ~3 weeks: the range's good end Top 150 (as before); 3–8 weeks: ROS Top 100 or a
+        # Top 60 ceiling; longer: ROS Top 60 or a Top 35 ceiling; else WATCH if the ceiling is worth watching, or nothing
+        import datetime as _dt
+        wk = None
+        try:
+            r = str(v.get("return") or "")[:10]
+            if r:
+                wk = (_dt.date.fromisoformat(r) - (today or _dt.date.today())).days / 7
+        except ValueError:
+            wk = None
+        if wk is None or wk <= 3:
+            ok = lo <= O("Top 150") or (ti is not None and ti <= O(STASH_CEIL))
+        elif wk <= 8:
+            ok = ros_i <= O("Top 100") or (ti is not None and ti <= O(STASH_CEIL))
+        else:
+            ok = ros_i <= O("Top 60") or (ti is not None and ti <= O(STASH_TOP))
+        return "STASH" if ok else ("WATCH" if watch else None)
     mk = None
     if rank_now and gp >= LABEL_MIN_GP:
         ri = O(band(rank_now))
