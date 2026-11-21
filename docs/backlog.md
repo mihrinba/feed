@@ -35,6 +35,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K520 | P2 | **Players filtre çiplerinin eni seçime göre değişiyor, çipler satır içinde kayıyor (Serhat 22 Kas 00:58):** "Free agents / All players", "Last week / Last 2 weeks / Season", "View: Stats / Form", "Our view · 2" yazı uzunluğuna göre genişleyip daralıyor; yanındaki çipler ve ikinci satır yer değiştiriyor. Öneri: çipler iki satırda sabit ızgara (3 + 3, eşit genişlik, uzun yazı kısalır), seçim yazının rengini değiştirir, yerini değil. Önce çizim. | açık | S287, S289 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K505 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişi yavaş (Serhat 21 Kas 21:44).** Sekme değişince tablo baştan kuruluyor olabilir (musHTML / ptable); ölç, gerekirse iki görünümü bir kez kurup gizle/göster. | açık | — | dev |
