@@ -35,6 +35,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K515 | P2 | **Players › Our view menüsünde seçim yapınca bütün sayfa yenileniyor (Serhat 22 Kas 00:20, ekran görüntüsü):** `[data-ptag]` tıklaması `paint()` ile bütün sayfayı baştan çiziyor (menü, çipler, fotoğraflar, liste birlikte yanıp sönüyor). Yapılacak: yalnız oyuncu listesini yeniden çiz, menü ve çipler yerinde kalsın (9-cat punt / ORDER seçimleri de aynı yoldan geçiyorsa onlar da). | açık | S287 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K505 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişi yavaş (Serhat 21 Kas 21:44).** Sekme değişince tablo baştan kuruluyor olabilir (musHTML / ptable); ölç, gerekirse iki görünümü bir kez kurup gizle/göster. | açık | — | dev |
