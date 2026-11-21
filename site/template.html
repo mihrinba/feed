@@ -7159,6 +7159,14 @@ html body .pfpop.pmenu .pmi[aria-pressed="true"] b{text-decoration:none}
   html body #mus .lutb .lup{background:var(--pj) !important;color:#fff !important;border:0 !important;border-radius:99px !important;padding:6px 14px !important;font:700 12px Inter,sans-serif !important}
   html body #mus .lutb button:not(.lup){background:none !important;border:0 !important;color:var(--pj) !important;font:700 12px Inter,sans-serif !important}
 }
+/* F190 (Serhat 21 Kas 20:38, design M1): every picker opens right under its chip with a small caret pointing at it; 9-cat's punt menu narrow (3 × 3 squares) */
+html body #out .pf2 .pfa2>.pfpop{overflow:visible !important}
+html body #out .pf2 .pfa2>.pfpop::before{content:"";position:absolute;top:-6px;left:var(--cx,24px);width:12px;height:12px;background:var(--card);transform:rotate(45deg);box-shadow:-1px -1px 0 var(--line);z-index:0}
+html body #out .pfpop[data-pop="rank"]{width:auto !important;min-width:0 !important;max-width:none !important}
+html body #out .pfpop .pmg3{display:grid;grid-template-columns:repeat(3,52px);gap:4px;padding:2px 6px 4px}
+html body #out .pfpop .pmq{border:0;border-radius:8px;background:var(--soft);padding:8px 0;font:700 12.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
+html body #out .pfpop .pmq.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);text-decoration:line-through}
+html body #out .pfpop .pmn{font:500 10.5px Inter,sans-serif;color:var(--muted);padding:2px 8px 4px}
 </style>
 </head>
 <body>
@@ -11085,7 +11093,7 @@ function playerView(w, me, season){
   const pop = !pPop ? '' : `<div class="pfp2 pf3 pfpop${MENU.has(pPop) ? ' pmenu' : ''}" data-pop="${pPop}"${MENU.has(pPop) ? ' role="menu"' : ''}>${pPop === 'show' ? `${mi('data-pall2', !(pMine || pFA || fvOn), 'All players', 'everyone in the NBA')}${me ? mi('data-pm', pMine && !fvOn, 'My players', esc(me)) : ''}${mi('data-pfa', pFA && !fvOn, 'Free agents', 'not on a league roster')}${FAV ? mi('data-pfav', fvOn, 'Favorites', 'players you starred') : ''}`
     : pPop === 'per' ? `<div class="pmh">Played</div>${PERS.filter(x => !/^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l), PH[k] || '')).join('')}${PJON ? `<div class="pmh">Projected</div>${PERS.filter(x => /^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l.replace(' · projected', '')), k === 'pnext' ? 'our projection, next fantasy week' : 'our projection, rest of season')).join('')}` : ''}`
     : pPop === 'num' ? `${mi('data-pavg="avg"', !pTot, 'Per game', 'average per game played')}${mi('data-pavg="tot"', pTot, 'Total', 'sum over the period')}`
-    : pPop === 'rank' ? `<div class="pmh">Punt · weight 0</div><div class="pmg2">${D.cats.map(c => miM(`data-punt="${c.key}"`, BUILD.has(c.key), esc(c.short), BUILD.has(c.key) ? 'punted' : '')).join('')}</div>${pFA ? `<div class="pmh">Order</div>${mi('data-psort="z"', pK !== 'adds', 'By rank', 'our 9-cat value')}${mi('data-psort="adds"', pK === 'adds', 'By adds', 'ESPN, most added')}` : ''}`
+    : pPop === 'rank' ? `<div class="pmh">Punt · weight 0</div><div class="pmg3">${D.cats.map(c => `<button class="pmq${BUILD.has(c.key) ? ' on' : ''}" data-punt="${c.key}" aria-pressed="${BUILD.has(c.key)}">${esc(c.short)}</button>`).join('')}</div><div class="pmn">tap to punt · again to undo</div>${pFA ? `<div class="pmh">Order</div>${mi('data-psort="z"', pK !== 'adds', 'By rank', 'our 9-cat value')}${mi('data-psort="adds"', pK === 'adds', 'By adds', 'ESPN, most added')}` : ''}`
     : pPop === 'view' ? `${mi('data-pview="stats"', pView !== 'form', 'Stats', 'the nine categories')}${mi('data-pview="form"', pView === 'form', 'Form', 'last 10 games + next 4, coloured by rank')}`
     : pPop === 'ov' ? `<div class="pmh">Market · our call</div>${(V11ON ? MKT : TAGL).map(t => miM(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t.charAt(0) + t.slice(1).toLowerCase()), MKTH[t] || '')).join('')}` : ''}</div>`;   // F188: Our view as the same list menu (several calls can be on)
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
@@ -11533,7 +11541,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-pfb]').forEach(b => b.onclick = e => { e.stopPropagation(); pFOpen = !pFOpen; paint(); });   // F54
   // Serhat 20 Kas 08:39 ("per game seçimi niye altta"): the picker drops down right under its own chip, over the rest of the row
   (() => { const pp = document.querySelector('#out .pfa2 > .pfpop'), ch = pp && document.querySelector(`#out .pfa2 [data-pchip="${pPop}"]`); if (!pp || !ch) return;
-    const rw = pp.parentElement.clientWidth, w = Math.min(rw, Math.max(ch.offsetWidth, pp.offsetWidth)); pp.style.top = (ch.offsetTop + ch.offsetHeight + 6) + 'px'; pp.style.left = Math.max(0, Math.min(ch.offsetLeft, rw - w)) + 'px'; })();
+    const rw = pp.parentElement.clientWidth, w = Math.min(rw, Math.max(ch.offsetWidth, pp.offsetWidth)); pp.style.top = (ch.offsetTop + ch.offsetHeight + 10) + 'px'; const L = Math.max(0, Math.min(ch.offsetLeft, rw - w)); pp.style.left = L + 'px'; pp.style.setProperty('--cx', Math.max(12, Math.min(pp.offsetWidth - 24, ch.offsetLeft + ch.offsetWidth / 2 - L - 6)) + 'px'); })();   // F190 (design M1): the caret points at the chip
   document.querySelectorAll('[data-pchip]').forEach(b => b.onclick = e => { e.stopPropagation(); pPop = pPop === b.dataset.pchip ? '' : b.dataset.pchip; paint(); });   // F150: open / close a chip's picker
   document.querySelectorAll('[data-pview]').forEach(b => b.onclick = e => { e.stopPropagation(); pView = b.dataset.pview; st.set('pview', pView); paint(); });
   document.querySelectorAll('[data-pclose]').forEach(b => b.addEventListener('click', () => { pPop = ''; }, true));   // a single-choice picker closes on a pick
