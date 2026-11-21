@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-20_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Austin Reaves (dönüşü ~23.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-21); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-16); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-16)
-- Bırakılmaz (CORE / STASH): Davion Mitchell, Karl-Anthony Towns, Kel'el Ware, Grayson Allen
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Davion Mitchell, Kel'el Ware, Grayson Allen
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 4 maç · son 3 maç: 27dk 8.7p 2.3r 1.0 3PM — Neemias Queta'den iyi değil (görüşe göre)
@@ -46,7 +46,7 @@ _Son maç günü: 2026-11-20_
   - Veride: Dean Wade yokken 27dk (normalde 22) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor; Jaylen Brown yokken 34dk (normalde 21) ama o maçlarda Dominick Barlow da yoktu ve yakında dönüyor
   - son 3 maç: 26dk 13.0p 1.0r 1.7 3PM FG %55 · gelecek hafta 4 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-11-18 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 26dk (beklenen ~18); dakikası arttı: son 3 maç 23dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); Jaren Jackson Jr. yokken 20dk (normalde 14); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor; Lauri Markkanen yokken 22dk (normalde 14); Lauri Markkanen dönüşü ~4.1 bekleniyor — o maçta Jaren Jackson Jr., Lauri Markkanen, Jusuf Nurkic oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 26dk (beklenen ~18); dakikası arttı: son 3 maç 23dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); Lauri Markkanen yokken 22dk (normalde 14); Lauri Markkanen dönüşü ~4.1 bekleniyor; Jaren Jackson Jr. yokken 20dk (normalde 14); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor — o maçta Jusuf Nurkic, Lauri Markkanen, Jaren Jackson Jr. oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 20.0p 6.0r 3.2 3PM FG %60 · gelecek hafta 3 maç
 - **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-21 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol); Tyrese Haliburton yokken 29dk (normalde 20); Tyrese Haliburton dönüşü ~13.12 bekleniyor (değerinin %21'i punt kategoriden) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -55,16 +55,16 @@ _Son maç günü: 2026-11-20_
   - Veride: normalinin çok üstünde üretti (FG%, üçlük, sayı); düzenli ilk 5 oyuncusu (~33dk rol); dakikası arttı: son 3 maç 38dk (önceki maçlar 32); Ben Simmons yokken 33dk (normalde 27); Ben Simmons sezonu kapattı; Precious Achiuwa yokken 40dk (normalde 32); Precious Achiuwa dönüşü ~21.11 bekleniyor (gelecek haftadan önce) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 2 maç: 36dk 18.5p 3.5r 3.0 3PM FG %56 · gelecek hafta 3 maç
 - **Allen Graves (TOR)** — ROS Top 100–150+ · görüş 2026-11-21
-  - Veride: beklenenden çok dakika aldı: 33dk (beklenen ~15); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, FG%, FT%); dakikası arttı: son 3 maç 26dk (önceki maçlar 12); RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 16dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor — o maçta RJ Barrett, Collin Murray-Boyles, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 33dk (beklenen ~15); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (top çalma, FG%, FT%); dakikası arttı: son 3 maç 26dk (önceki maçlar 12); RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 16dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor — o maçta Collin Murray-Boyles, RJ Barrett, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 23dk 8.5p 5.2r 1.2s 1.0 3PM FG %50 · gelecek hafta 3 maç
 - **Javonte Green (DET)** — ROS 150+ · görüş 2026-11-20
   - Veride: dakikası arttı: son 3 maç 27dk (önceki maçlar 17); Duncan Robinson yokken 27dk (normalde 17); Duncan Robinson dönüşü ~27.11 bekleniyor
   - son 4 maç: 23dk 10.2p 3.8r 1.5 3PM FG %55 · gelecek hafta 3 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-16
-  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~20); dakikası arttı: son 3 maç 29dk (önceki maçlar 19); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Chet Holmgren, Cason Wallace, Alex Caruso oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~20); dakikası arttı: son 3 maç 29dk (önceki maçlar 19); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jalen Williams, Alex Caruso, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 23dk 8.7p 2.7r 2.0s 1.0b 1.0 3PM FG %58 · gelecek hafta 3 maç
 - **Trayce Jackson-Davis (TOR)** — ROS 150+ · görüş 2026-11-16
-  - Veride: beklenenden çok dakika aldı: 16dk (beklenen ~9); dakikası arttı: son 3 maç 16dk (önceki maçlar 3); RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor — o maçta RJ Barrett, Collin Murray-Boyles, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 16dk (beklenen ~9); dakikası arttı: son 3 maç 16dk (önceki maçlar 3); RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor — o maçta Collin Murray-Boyles, RJ Barrett, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
   - son 2 maç: 16dk 5.5p 4.5r 1.0s 1.0b FG %56 · gelecek hafta 3 maç
 - **Ryan Conwell (MIA)** — ROS Top 100–150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor
@@ -79,8 +79,8 @@ _Son maç günü: 2026-11-20_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, FG%, TO · geride PTS, AST, STL, BLK, 3PM, FT% · oynanan maç 19–21 · kalan maç 9–13
 - Gelecek hafta (H6, The Monk): benim ilk 10 31 maç vs The Monk 35
-- H6 önerilen ilk 10: Davion Mitchell 3, Neemias Queta† 3, Karl-Anthony Towns† 3, Kevin Huerter† 3, Zach LaVine 3, John Collins 3, Jaxson Hayes 3, Kel'el Ware 4, Grayson Allen† 3, Matisse Thybulle 3 · yedek: Tyler Herro 4, Norman Powell† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Karl-Anthony Towns† 3, Davion Mitchell 3, Neemias Queta† 3, John Collins 3, Kevin Huerter† 3, Kel'el Ware 4, Grayson Allen† 3, Zach LaVine 3, Matisse Thybulle 3, Jaxson Hayes 3 · yedek: Norman Powell† 3, Tyler Herro 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Neemias Queta C (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, FG%, FT%, TO · geride PTS, REB, 3PM · punt: AST (4%)
 - En yakın alternatif: Tyler Herro ↔ Kevin Huerter (REB +5%, STL +3%, BLK -6%, 3PM +7%, FG% -13%, FT% +8%, TO -10%)
 
