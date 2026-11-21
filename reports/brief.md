@@ -1,4 +1,4 @@
-# Sabah raporu — 21 Kas Cumartesi
+# Sabah raporu — 22 Kas Pazar
 _Son maç günü: 2026-11-21_
 
 **Ekleme hakkı:** H5 (2026-11-16 – 2026-11-22): 1/3 kullanıldı, **2 kaldı** · FAAB kalan $15 · hamle kaydı 2026-11-21 tarihine kadar (sonrası dosyada yoksa sayılmadı)
@@ -28,14 +28,15 @@ _Son maç günü: 2026-11-21_
 - Board'dan çıkanlar: Bobby Portis
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Austin Reaves** (LAL, BENİM) Out: Head coach JJ Redick said he expects Reaves (heel) to return for Monday's matchup with Utah or Friday's game in San Antonio, Mark Medina of TheSportingTribune.c → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns is questionable for Saturday's game against the Trail Blazers due to an illness. → dakika açılabilir: Landry Shamet, Miles McBride, Mohamed Diawara
 - 🆕 **Grayson Allen** (CHA, BENİM) Day-To-Day: Allen (concussion) has been ruled out for Friday's game against Atlanta. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
+- 🆕 **Austin Reaves** (LAL, BENİM) Out: Head coach JJ Redick said he expects Reaves (heel) to return for Monday's matchup with Utah or Friday's game in San Antonio, Mark Medina of TheSportingTribune.c → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Tyrese Haliburton** (IND, Adi) Out: Haliburton (hamstring) is expected to miss at least two more weeks, Shams Charania of ESPN reports. → dakika açılabilir: Aaron Nesmith, Jarace Walker, Obi Toppin
-- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Out: Leonard (knee) could return in the next few weeks, per Shams Charania of ESPN. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
 - 🆕 **Brandon Ingram** (LAC, Adi) Out: Ingram (Achilles) is expected to make his season and team debut Monday against the Rockets, per Shams Charania of ESPN. → dakika açılabilir: Derrick Jones Jr., Keaton Wagler, Kobe Sanders
-- 🆕 **Cameron Boozer** (MEM, Emekli) Out: Boozer is out for Saturday's game against Minnesota due to a right ankle sprain. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
+- 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Out: Leonard (knee) could return in the next few weeks, per Shams Charania of ESPN. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
+- 🆕 **OG Anunoby** (NYK, UC) Out: Anunoby (calf) has been ruled out for Saturday's game against the Trail Blazers. → dakika açılabilir: Landry Shamet, Miles McBride, Mohamed Diawara
 - 🆕 **Derrick White** (BOS, Young Bloods — bu haftaki rakip) Out: White (shoulder) has been ruled out for Saturday's game against Sacramento. → dakika açılabilir: Sam Hauser, Baylor Scheierman, Jordan Walsh
+- 🆕 **Cameron Boozer** (MEM, Emekli) Out: Boozer is out for Saturday's game against Minnesota due to a right ankle sprain. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
 - 🆕 **Jayson Tatum** (BOS, Adi) Out: Tatum (rest) has been ruled out for Saturday's game against the Kings. → dakika açılabilir: Sam Hauser, Baylor Scheierman, Jordan Walsh
 - Sakatlık listesinden çıkanlar (sahipli): Peyton Watson, Cade Cunningham, Alperen Sengun, Andrew Nembhard, Zach Edey, Ty Jerome, Myles Turner, Jonathan Kuminga
 
@@ -62,7 +63,7 @@ _Son maç günü: 2026-11-21_
   - Veride: dakikası arttı: son 3 maç 38dk (önceki maçlar 32); Ben Simmons yokken 33dk (normalde 27); Ben Simmons sezonu kapattı
   - son 2 maç: 36dk 18.5p 3.5r 3.0 3PM FG %56 · gelecek hafta 3 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-16
-  - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 19); Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 19); Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 3 maç: 23dk 8.7p 2.7r 2.0s 1.0b 1.0 3PM FG %58 · gelecek hafta 3 maç
 - **Trayce Jackson-Davis (TOR)** — ROS 150+ · görüş 2026-11-16
   - Veride: dakikası arttı: son 3 maç 16dk (önceki maçlar 3); Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor; RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor
@@ -76,8 +77,8 @@ _Son maç günü: 2026-11-21_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, STL, FG%, FT% · geride PTS, AST, BLK, 3PM · oynanan maç 21–21 · kalan maç 5–9
 - Gelecek hafta (H6, The Monk): benim ilk 10 32 maç vs The Monk 35
-- H6 önerilen ilk 10: John Collins 3, Tyler Herro 4, Norman Powell† 3, Matisse Thybulle 3, Davion Mitchell 3, Neemias Queta† 3, Kel'el Ware 4, Zach LaVine 3, Jaxson Hayes 3, Karl-Anthony Towns† 3 · yedek: Kevin Huerter† 3, Grayson Allen† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Norman Powell F/G (bbm), Neemias Queta C (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: John Collins 3, Neemias Queta† 3, Jaxson Hayes 3, Tyler Herro 4, Norman Powell† 3, Zach LaVine 3, Davion Mitchell 3, Matisse Thybulle 3, Kel'el Ware 4, Karl-Anthony Towns† 3 · yedek: Kevin Huerter† 3, Grayson Allen† 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Norman Powell F/G (bbm), Karl-Anthony Towns C/F (bbm), Kevin Huerter G (espn), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, 3PM, FG%, FT%, TO · geride PTS, REB · punt: AST (9%)
 - En yakın alternatif: Kevin Huerter ↔ Norman Powell (PTS -9%, STL -4%, BLK +8%, 3PM -5%, FG% +3%, TO +4%)
 
