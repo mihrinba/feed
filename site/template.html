@@ -11051,7 +11051,8 @@ function playerView(w, me, season){
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   // F119 (Serhat 16–17 Kas, drawing): two groups — Value (the tier, "this good or better") and Market (our call); CORE / ROSTER / BUBBLE went
   // (they told the same story as the tier). Add / Spec add join Market once views carry them.
-  const MKT = ['ADD', 'SPEC ADD', 'ROSTER', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'].filter(x => !['ADD', 'SPEC ADD', 'ROSTER'].includes(x) || Object.values(D.tags || {}).some(t => P8LP(t.label).includes(x)));
+  const MKT = ['ADD', 'SPEC ADD', 'ROSTER', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'];   // F191 (Serhat 21 Kas 20:44, "filtre yine de bütün her şeyi göstersin, 0 çıkacak olsa da"): every call, always
+  const MKTN = x => Object.values(D.tags || {}).filter(t => P8LP(t.label).includes(x)).length;
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`   /* S247 (Serhat 21 Kas 01:53, "our view'de value kalksın sadece market") */
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
   const srch = `<input class="pq" type="search" placeholder="${WIDE.matches ? 'Search player / team' : 'Search'}" aria-label="Search players" value="${esc(pQ)}">`;
@@ -11095,7 +11096,7 @@ function playerView(w, me, season){
     : pPop === 'num' ? `${mi('data-pavg="avg"', !pTot, 'Per game', 'average per game played')}${mi('data-pavg="tot"', pTot, 'Total', 'sum over the period')}`
     : pPop === 'rank' ? `<div class="pmh">Punt · weight 0</div><div class="pmg3">${D.cats.map(c => `<button class="pmq${BUILD.has(c.key) ? ' on' : ''}" data-punt="${c.key}" aria-pressed="${BUILD.has(c.key)}">${esc(c.short)}</button>`).join('')}</div><div class="pmn">tap to punt · again to undo</div>${pFA ? `<div class="pmh">Order</div>${mi('data-psort="z"', pK !== 'adds', 'By rank', 'our 9-cat value')}${mi('data-psort="adds"', pK === 'adds', 'By adds', 'ESPN, most added')}` : ''}`
     : pPop === 'view' ? `${mi('data-pview="stats"', pView !== 'form', 'Stats', 'the nine categories')}${mi('data-pview="form"', pView === 'form', 'Form', 'last 10 games + next 4, coloured by rank')}`
-    : pPop === 'ov' ? `<div class="pmh">Market · our call</div>${(V11ON ? MKT : TAGL).map(t => miM(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t.charAt(0) + t.slice(1).toLowerCase()), MKTH[t] || '')).join('')}` : ''}</div>`;   // F188: Our view as the same list menu (several calls can be on)
+    : pPop === 'ov' ? `<div class="pmh">Market · our call</div>${(V11ON ? MKT : TAGL).map(t => { const n = MKTN(t); return miM(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t.charAt(0) + t.slice(1).toLowerCase()), (MKTH[t] || '') + (n ? '' : ' · none today')); }).join('')}` : ''}</div>`;   // F188: Our view as the same list menu (several calls can be on)
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
       <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
