@@ -8628,7 +8628,7 @@ const SLOTOK = (pos, n) => pos === 'Util' || pos === 'BN' || ELIG(n).includes(po
 const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && !played(w) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || (w.upcoming && t === oppIn(w, sel.value)));   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
 function luSwapped(w, t, p, q){ const base = roster(w, t).map(x => ({...x})), a = base.find(x => x.player === p), b = base.find(x => x.player === q);
   // K480 (Serhat 21 Kas 03:48, "edit lineup'ta IL'i değiştiremiyorum"): an IL slot swaps too — the player going into IL must be out (O / IL / on the out list)
-  const ILOK = n => ['O', 'IL', 'INJ'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : SLOTOK(slot, n);
+  /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league) */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : SLOTOK(slot, n);
   if (!a || !b || !fit(a.pos, q) || !fit(b.pos, p)) return null;
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
