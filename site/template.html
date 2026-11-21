@@ -9534,7 +9534,8 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const stTf = nd => T.role === 'out' ? `<b class="olo">Out${bk ? ' · back ~' + esc(V1DW(T.return)) : ''}</b>` : `<b>${mn ? `${Math.round(mn.lo)}–${Math.round(mn.hi)} min · ` : ''}${esc(V11N(T.tier || T.ros || ''))}${mo && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? ` <small>while ${esc(ln(mo.p))} out${!nd && (D.injRet || {})[mo.p] ? ' (~' + esc(V1DW((D.injRet || {})[mo.p])) + ')' : ''}</small>` : ''}</b>`;
   const olGf = nd => T.ros ? `<div class="olg2"><div><small>Short term</small>${stTf(nd)}</div><div><small>Rest of season</small><b>${esc(V11N(T.ros))}</b></div></div>` : '';
   // K492 (Serhat 21 Kas 11:22, Nesmith: "4 yere yazmışız Haliburton out until"): a fact the Short term box already says is not a chip again
-  const inST = d => d && (['min', 'out'].includes(d.k) || (d.k === 'mate_out' && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros)));
+  const inST = d => d && (['min', 'out', 'starter'].includes(d.k) || (d.k === 'mate_out' && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros)));
+  // K498 (Serhat 21 Kas 19:48, "sadece bilgi verenler kalsın"): starting / off the bench is not a chip either (the title and text say the role)
   const dps2 = (T.deps || []).filter(d => d && !inST(d)).length ? dpH((T.deps || []).filter(d => d && !inST(d))) : '';
   // F165 (Serhat 21 Kas 11:15): the label's date is a note under the chip; the written time with the date ("Nov 21 · 08:02"); the head may take two
   // lines (chip · date, then the title). F167 / KR-43: an old outlook (5+ days, or a fact the pipeline flagged) says "outdated" by the date
