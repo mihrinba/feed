@@ -7303,7 +7303,7 @@ html body .v1f.v1box,html body .n1gw.gm1{margin-left:18px !important;margin-righ
 }
 /* K512 (Serhat 21 Kas 23:09): the player card opened from Matchups started lower (34 px kept for a Back button that is hidden since) — no gap;
    Compare is an icon without text beside the team chip (phones), so it no longer takes a line of its own */
-html body.k291b #sheet.pcs #help .n1band{padding-top:0 !important}
+html body.k291b #sheet.pcs #help .n1band{padding-top:14px !important}   /* F198: same as the card opened from Roster */
 @media (max-width:699px){
   html body .pcd .n1band .n1cmp2{width:34px;height:30px;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:99px !important;flex:none;font-size:16px !important}
   html body .pcd .n1band .n1cmp2 .n1cmpt{display:none}
@@ -7336,6 +7336,25 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:0 !important}
 /* K506 (Serhat 21 Kas 23:29 "beyaz mı yapsak"): with Projected on, the total strip's figures white like the plain total (purple on the dark team colour did not read) */
 @media (max-width:699px){
   html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp),html body #mus .box .ptb tbody tr.tot.pjr td:not(.n):not(.rp) *,html body #mus .box .ptb tbody tr.tot td.n small .pjv,html body #mus .box .ptb tbody tr.tot td.n small .pjz,html body #mus .box .ptb tbody tr.tot td.n b .pjz,html body #mus .box .ptb.pjt tbody tr.tot td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp),html body #mus .box .ptb.pjt tbody tr.tot td:is(.kp,.kc,.kt,.sh):not(.n):not(.rp) *,html body #mus .box .ptb tbody tr.tot.pjr td.n small .pjv,html body #mus .box .ptb tbody tr.tot.pjr td.n small .pjz{color:#fff !important}
+}
+/* F198 (Serhat 21 Kas 23:39, design B3): player card band on phones — short: a small round photo, the name with the rank (#24) beside it,
+   team · position under it, one row of chips (team, injury, ⇄); the same whether opened from Roster or Matchups (no gap on top, K512) */
+@media (max-width:699px){
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band{display:grid !important;grid-template-columns:44px minmax(0,1fr) !important;grid-template-rows:auto auto auto;column-gap:10px !important;row-gap:2px !important;align-items:center !important;padding:14px 52px 12px 14px !important;min-height:0 !important;height:auto !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pch{display:contents !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pph{grid-column:1;grid-row:1 / span 2;width:44px !important;height:44px !important;margin:0 !important;border-radius:50% !important;overflow:hidden;position:relative !important;inset:auto !important;right:auto !important;bottom:auto !important;background:rgba(255,255,255,.16) !important;align-self:center}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pph img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover;object-position:50% 15%;max-width:none !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pph svg{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl{grid-column:2;grid-row:1;align-self:end;display:flex !important;align-items:baseline !important;gap:8px !important;justify-content:flex-start !important;width:auto !important;padding:0 !important;min-width:0}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl .n1nm{font-size:23px !important;line-height:1.05 !important;flex:0 1 auto !important;width:auto !important;max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl .n1rkw{display:inline-flex !important;font:600 18px/1 Oswald,sans-serif !important;opacity:.75;flex:none;margin:0 !important;position:static !important} html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl .n1rkw small{display:none !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl .pfav{flex:none;width:26px;height:26px;margin:0 !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pch>span{grid-column:2;grid-row:2;align-self:start;font-size:12px !important;margin:0 !important;opacity:.85}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br{grid-column:1 / 3;grid-row:3;display:block !important;margin:8px 0 0 !important;padding:0 !important;position:static !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br>b,html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br>small{display:none !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg{display:flex !important;flex-wrap:nowrap !important;align-items:center;gap:6px !important;margin:0 !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .pinj{order:1} html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .n1cmp2{order:2}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1rkb{display:none !important}
 }
 </style>
 </head>
