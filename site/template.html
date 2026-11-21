@@ -7167,6 +7167,40 @@ html body #out .pfpop .pmg3{display:grid;grid-template-columns:repeat(3,52px);ga
 html body #out .pfpop .pmq{border:0;border-radius:8px;background:var(--soft);padding:8px 0;font:700 12.5px Inter,sans-serif;color:var(--ink);cursor:pointer}
 html body #out .pfpop .pmq.on{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);text-decoration:line-through}
 html body #out .pfpop .pmn{font:500 10.5px Inter,sans-serif;color:var(--muted);padding:2px 8px 4px}
+/* F192 (Serhat 21 Kas 20:46, design T3): Team page — Roster: one grey box with Stats / Season avg / Form as three white buttons (picked = ink) and the day cells under
+   them (white, picked = ink, "Week 6" in orange), the day's total as a grey box with nine white cells; Waiver and Draft: two grey boxes in one card, a tap opens the panel under them */
+@media (max-width:699px){
+  html body .tprs{display:flex !important;flex-direction:column}
+  html body .tprs>.tpk{order:0} html body .tprs>.rd-row{order:1} html body .tprs>.rd-strip{order:2} html body .tprs>.tpsumw{order:3} html body .tprs>table{order:4}
+  html body .tprs>.rd-row{margin:4px 12px 0 !important;padding:8px 8px 4px !important;background:var(--soft);border-radius:12px 12px 0 0;justify-content:stretch !important}
+  html body .tprs>.rd-row>span:first-child{display:none}
+  html body .tprs .rd-tg{display:grid !important;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;background:none !important;padding:0 !important;border-radius:0}
+  html body .tprs .rd-tg button{background:var(--card) !important;border-radius:9px !important;box-shadow:none !important;padding:8px 0 !important;font:700 12.5px Inter,sans-serif !important;color:var(--muted) !important;border:0 !important}
+  html body .tprs .rd-tg button[aria-pressed="true"]{background:var(--ink) !important;color:var(--card) !important}
+  html body .tprs>.rd-strip{margin:0 12px !important;padding:4px 8px 8px !important;background:var(--soft) !important;border-radius:0 0 12px 12px !important;box-shadow:none !important;border:0 !important}
+  html body .tprs .rd-strip .rd-sc{background:none !important;gap:4px}
+  html body .tprs .rd-strip .rd-c{background:var(--card) !important;border:0 !important;box-shadow:none !important;border-radius:9px !important}
+  html body .tprs .rd-strip .rd-c.on{background:var(--ink) !important} html body .tprs .rd-strip .rd-c.on b,html body .tprs .rd-strip .rd-c.on em{color:var(--card) !important}
+  html body .tprs .rd-strip .rd-c.on::after{display:none !important}
+  html body .tprs .rd-strip .rd-cal{display:none !important}
+  html body .tprs .rd-strip .rd-wk small{color:var(--acc) !important}
+  html body .tprs>.tpsumw{margin:8px 12px 0 !important;width:auto !important;max-width:none !important;height:auto !important;min-height:0 !important;display:block !important;box-sizing:border-box}
+  html body .tprs>.tpsumw .tpsx:not(.on){display:none !important} html body .tprs>.tpsumw .tpsx.on{position:static !important;height:auto !important;min-height:0 !important;width:auto !important;transform:none !important}
+  html body .tprs>.tpsumw .tptc{min-height:0 !important;height:auto !important;margin:0 !important;padding:9px 10px 10px !important}
+  html body .tprs>.tpsumw .tptc{background:var(--soft) !important;border:0 !important;border-radius:12px !important;box-shadow:none !important}
+  html body .tprs>.tpsumw .tptg span{background:var(--card);border-radius:8px;padding:3px 0}
+  html body .tnwd{padding:10px !important}
+  html body .tnwd .tnwr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  html body .tnwd .tnwb{all:unset;box-sizing:border-box;background:var(--soft);border-radius:12px;padding:10px 11px;cursor:pointer;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 22%,transparent);-webkit-tap-highlight-color:transparent}
+  html body .tnwd .tnwb.on{box-shadow:inset 0 -3px 0 var(--ink)}
+  html body .tnwd .tnwb small{display:block;font:700 9.5px/12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  html body .tnwd .tnwb b{display:block;font:800 19px/24px Inter,sans-serif;color:var(--ink);margin-top:3px}
+  html body .tnwd .tnwb em{display:block;font:600 11.5px Inter,sans-serif;font-style:normal;color:var(--muted)}
+  html body .tnwd .tnwp{position:relative;background:var(--soft);border-radius:12px;padding:8px 10px;margin-top:10px}
+  html body .tnwd .tnwp::before{content:"";position:absolute;top:-6px;left:calc(25% - 6px);width:12px;height:12px;background:var(--soft);transform:rotate(45deg)}
+  html body .tnwd .tnwp.tnwpd::before{left:calc(75% - 6px)} html body .tnwd .tnwp.one::before{left:calc(25% - 6px)}
+  html body .tnwd .tnwp .tpk{margin-left:0 !important;margin-right:0 !important}
+}
 </style>
 </head>
 <body>
@@ -7246,6 +7280,8 @@ async function favCall(body){ const m = st.get('favmock');
   try { const r = await fetch('/api/fav', body ? {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: c.signal, credentials: 'same-origin'} : {signal: c.signal, credentials: 'same-origin', cache: 'no-store'});
     if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null; const j = await r.json(); return Array.isArray(j.favs) ? j.favs : null; } catch (e) { return null; } finally { clearTimeout(t); } }
 async function favLoad(){ const L = await favCall(); if (!L) return; FAV = new Set(L); favSync(); if (typeof tab !== 'undefined' && tab === 'pl' && typeof paint === 'function') paint(); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnw]'); if (!b) return; e.stopPropagation(); const k = b.dataset.tnw, c = b.closest('.tnwd'); TNWO = TNWO === k ? '' : k;   // F192
+  c.querySelectorAll('[data-tnw]').forEach(x => { const on = x.dataset.tnw === TNWO; x.classList.toggle('on', on); x.setAttribute('aria-expanded', on); }); c.querySelectorAll('[data-tnwp]').forEach(p => p.hidden = p.dataset.tnwp !== TNWO); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nxw]'), open = document.querySelector('.n1nw:not([hidden])');   // F105, F109
   const shut = () => { document.querySelectorAll('.n1nw:not([hidden])').forEach(p => p.hidden = true); document.querySelectorAll('[data-nxw][aria-expanded="true"]').forEach(t => t.setAttribute('aria-expanded', 'false')); };
   if (b) { const own = b.dataset.nxw === 'own', p = b.closest('.n1').querySelector(own ? '.n1nw.n1owp' : '.n1nw:not(.n1owp)'); if (p) { const on = p.hidden; shut(); p.hidden = !on; b.setAttribute('aria-expanded', on); } e.stopPropagation(); return; }
@@ -7941,6 +7977,7 @@ function detail(w, A, B){ const cat = detailCat(w, A, B), team = dView === 'Z' ?
 // F93 (Serhat 10 Kas, phone): a team's players in a bottom sheet — logo, name, games, ✕; "Team page ›"; Weekly totals / Today's stats inside; who is out (not counted)
 const MUN = () => matchMedia('(max-width:699px)').matches;
 let MUS = null, MUSIN = false;
+let TNWO = '';   // F192: which of Waiver / Draft is open on the team page
 function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outNote(w, t);
   const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey0(w) && w.upcoming ? `<span class="pseg2 mpsg" role="group"><button data-p="week" aria-pressed="true">Weekly totals</button></span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F178: a week not started — Weekly totals + the Projected switch, like this week; F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
@@ -10253,6 +10290,7 @@ function teamPage(team, inline){
     const mv = (D.moves || []).filter(m => m.player === n && m.team === team).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')))[0], pt = TRDL(team, n, 'out');
     if (pt) return `<em class="dt">traded to ${esc(pt)}</em>`; if (mv && mv.type === 'trade_out') { const o = (D.moves || []).find(x => x.player === n && x.type === 'trade_in' && x.date === mv.date); return `<em class="dt">traded${o ? ' to ' + esc(((D.abbr || {})[o.team] || SN(o.team)).slice(0, 4).toUpperCase()) : ''}</em>`; }
     return `<em class="dd">dropped${mv && mv.type === 'drop' ? ' ' + esc(V1D(mv.date)) : ''}${now ? ' · now ' + esc(((D.abbr || {})[now] || SN(now)).slice(0, 4).toUpperCase()) : ''}</em>`; };
+  const DRSUM = DRF.length ? `${DRF.length} picks|$${DRF.reduce((a, n) => a + (((D.draft || {}).prices || {})[n] || 0), 0)}` : '';
   const DRAFTC = DRF.length ? `<details class="card tpr tps tn1s tnfold tndr"><summary class="tpk tpkh"><b>Draft</b><span class="tnfs">${DRF.length} picks · $${DRF.reduce((a, n) => a + (((D.draft || {}).prices || {})[n] || 0), 0)}</span></summary><div class="tndl">${DRF.map(n => { const r = seasonRk(n);
     return `<div class="tndr1" data-pc="${esc(n)}"><b>${esc(pshort(n))}</b><span class="tndp">$${((D.draft || {}).prices || {})[n]}</span><span class="tndk">${r ? '#' + r : '–'}</span>${drWhere(n)}</div>`; }).join('')}</div></details>` : '';
   const moves = mv.length ? `<div class="tpk tpkh"><b>${mv.some(TRX) ? 'Moves' : 'Waiver moves'}</b></div><div class="tn1mv${mv.length > (WIDE.matches ? 3 : 5) ? ' lim' : ''}">${mv.map((m, i) => { const nb = (m.bids || []).length, nd = !i || mv[i - 1].date !== m.date;   // K211: one day heading over that day's moves (no date on every row)
@@ -10306,7 +10344,12 @@ function teamPage(team, inline){
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi">${HDA()}</th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}">${HDA()}</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
-      ${moves || budget ? `<details class="card tpr tps tn1s tnfold"><summary class="tpk tpkh"><b>Waiver</b><span class="tnfs">${RU.faab != null ? `$${RU.faab - spent} left` : ''}${RU.adds && NW_ ? ` · ${wkAdds}/${RU.adds} adds` : ''}</span></summary>${budget}${moves}</details>` : ''}${DRAFTC}</div>`;
+      ${(() => {   // F192 (Serhat 21 Kas 20:46, design T3): Waiver and Draft as two boxes in one card (like the player card's This week): a tap opens its panel under the row with a small caret
+        const hasW = !!(moves || budget), hasD = !!DRAFTC; if (!hasW && !hasD) return '';
+        const dp = DRAFTC ? DRAFTC.replace(/^<details[^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>/, '').replace(/<\/details>$/, '') : '';
+        const [d1, d2] = (DRSUM || '|').split('|'), op = TNWO;
+        const bx = (k, lab, v, sub) => `<button class="tnwb${op === k ? ' on' : ''}" data-tnw="${k}" aria-expanded="${op === k}"><small>${lab}</small><b>${v}</b><em>${sub}</em></button>`;
+        return `<div class="card tpr tps tn1s tnwd"><div class="tnwr">${hasW ? bx('w', 'Waiver', RU.faab != null ? '$' + (RU.faab - spent) : '–', RU.adds && NW_ ? `${wkAdds} of ${RU.adds} adds` : 'FAAB left') : ''}${hasD ? bx('d', 'Draft', d1, d2) : ''}</div>${hasW ? `<div class="tnwp${hasD ? '' : ' one'}" data-tnwp="w"${op === 'w' ? '' : ' hidden'}>${budget}${moves}</div>` : ''}${hasD ? `<div class="tnwp tnwpd" data-tnwp="d"${op === 'd' ? '' : ' hidden'}>${dp}</div>` : ''}</div>`; })()}</div>`;
 }
 // F76 (Serhat 8 Kas gece): phones — once the team's colour header has scrolled away, a thin team-colour strip (name, W-L-T · rank, ×) stays on top (same as the player card's F18 strip)
 function tpMini(){ const tp = $('#tpage'); if (!tp) return; const g = tp.querySelector('.tpg:not(.slgh)'), h = g && g.querySelector('.tph1'); if (!g || !h) return;
