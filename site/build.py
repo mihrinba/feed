@@ -1323,6 +1323,8 @@ def main():
         "draft": draft_prices(),
         "tx": (roster_check(), transactions())[1],
         "moves": (json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") if os.path.exists(os.path.join(LEAGUE, "transactions.json")) else []),   # League → Moves
+        # S245 (Serhat 21 Kas): trades Yahoo has not processed yet, for the team page's Moves list
+        "ptrades": [{"at": t.get("at"), "week": t.get("week"), "teams": t.get("teams")} for t in ((load_json(os.path.join(LEAGUE, "sources", "manual", "pending_trades.json"), {}) or {}).get("trades") or []) if not t.get("done")],
         "upcoming": upcoming_weeks(weeks),
         "norms": norms,
     }
