@@ -270,7 +270,7 @@
     "up": null,
     "up_if": null,
     "why": "sakat, dönüş ~2.3 (oynayacağı haftadan sonra)",
-    "label": "STASH",
+    "label": null,
     "role": "out",
     "at": "2026-11-16",
     "window": null
@@ -488,10 +488,10 @@
   }
  ],
  "protected": [
-  "Davion Mitchell",
   "Kel'el Ware",
   "Karl-Anthony Towns",
-  "Austin Reaves"
+  "Davion Mitchell",
+  "Grayson Allen"
  ],
  "alerts": [
   {
@@ -510,40 +510,42 @@
   },
   {
    "player": {
-    "name": "Austin Reaves",
-    "team": "LAL",
+    "name": "Grayson Allen",
+    "team": "CHA",
     "owner": "Underwood",
     "pos": [
+     "F",
      "G"
     ],
-    "pos_verified": true
+    "pos_verified": false
    },
    "texts": [
-    "Out: Reaves (heel) is listed as out for Friday's game against the Kings."
+    "Out: Allen (concussion) has been ruled out for Friday's game against Atlanta."
    ]
   }
  ],
  "matchup": {
   "opp": "Young Bloods",
   "lead": [
-   "REB"
+   "REB",
+   "FG%",
+   "TO"
   ],
   "trail": [
    "PTS",
    "AST",
+   "STL",
    "BLK",
    "3PM",
-   "FG%",
-   "FT%",
-   "TO"
+   "FT%"
   ],
   "gp": [
-   15,
-   16
+   19,
+   21
   ],
   "left": [
-   15,
-   19
+   9,
+   13
   ]
  },
  "next": {
@@ -633,20 +635,20 @@
  },
  "lineup": {
   "start": [
-   "Matisse Thybulle",
-   "Kevin Huerter",
-   "Davion Mitchell",
    "Jaxson Hayes",
-   "Kel'el Ware",
-   "John Collins",
-   "Karl-Anthony Towns",
+   "Kevin Huerter",
    "Zach LaVine",
+   "Kel'el Ware",
    "Neemias Queta",
-   "Austin Reaves"
+   "Karl-Anthony Towns",
+   "John Collins",
+   "Davion Mitchell",
+   "Matisse Thybulle",
+   "Grayson Allen"
   ],
   "bench": [
-   "Tyler Herro",
-   "Norman Powell"
+   "Norman Powell",
+   "Tyler Herro"
   ]
  },
  "my_roster": [
@@ -687,20 +689,20 @@
    }
   },
   {
-   "name": "Austin Reaves",
+   "name": "Matisse Thybulle",
    "view": {
-    "week": "Top 35",
-    "ros": "Top 35",
+    "week": "Top 100",
+    "ros": "Top 100",
     "range": [
-     "Top 20",
-     "Top 35"
+     "Top 100",
+     "Top 150"
     ],
     "up": null,
     "up_if": null,
-    "why": "sakat ama ~23.11 dönüyor",
-    "label": "STASH",
-    "role": "out",
-    "at": "2026-11-19",
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-11-16",
     "window": null
    }
   },
@@ -720,46 +722,6 @@
     "role": "own",
     "at": "2026-11-16",
     "window": null
-   }
-  },
-  {
-   "name": "Matisse Thybulle",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-11-16",
-    "window": null
-   }
-  },
-  {
-   "name": "Norman Powell",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 100",
-    "range": [
-     "Top 60",
-     "Top 100"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "dönem Top 60 ~13.12'e kadar (geçmiş görüşten)",
-    "label": "ROSTER · BUY LOW",
-    "role": "own",
-    "at": "2026-11-16",
-    "window": {
-     "tier": "Top 60",
-     "end": "2026-12-13",
-     "source": "geçmiş görüş"
-    }
    }
   },
   {
@@ -803,21 +765,25 @@
    }
   },
   {
-   "name": "John Collins",
+   "name": "Norman Powell",
    "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
+    "week": "Top 60",
+    "ros": "Top 100",
     "range": [
-     "Top 100",
-     "Top 150"
+     "Top 60",
+     "Top 100"
     ],
     "up": null,
     "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
+    "why": "dönem Top 60 ~13.12'e kadar (geçmiş görüşten)",
+    "label": "ROSTER · BUY LOW",
     "role": "own",
     "at": "2026-11-16",
-    "window": null
+    "window": {
+     "tier": "Top 60",
+     "end": "2026-12-13",
+     "source": "geçmiş görüş"
+    }
    }
   },
   {
@@ -840,6 +806,42 @@
      "end": "2026-12-01",
      "source": "görüş"
     }
+   }
+  },
+  {
+   "name": "Grayson Allen",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "sakat ama ~23.11 dönüyor",
+    "label": "STASH",
+    "role": "out",
+    "at": "2026-11-20",
+    "window": null
+   }
+  },
+  {
+   "name": "John Collins",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-16",
+    "window": null
    }
   },
   {
@@ -1091,7 +1093,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-20T22:45:07+00:00",
- "last_game_date": "2026-11-19",
+ "generated_utc": "2026-11-21T05:44:21+00:00",
+ "last_game_date": "2026-11-20",
  "notes": []
 }
