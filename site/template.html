@@ -7308,6 +7308,26 @@ html body.k291b #sheet.pcs #help .n1band{padding-top:0 !important}
   html body .pcd .n1band .n1cmp2{width:34px;height:30px;padding:0 !important;display:inline-flex !important;align-items:center;justify-content:center;border-radius:99px !important;flex:none;font-size:16px !important}
   html body .pcd .n1band .n1cmp2 .n1cmpt{display:none}
 }
+/* F197 (Serhat 21 Kas 23:24, design T3): League › Standings on phones — one soft grey box, no lines, a small colour circle per team,
+   the rank plain grey, no GB column (W-L-T is enough), a dashed line between 8th and 9th, this week as a coloured "W 6–3" pill; my row white with a dark bar */
+.stlg{display:none}
+@media (max-width:699px){
+  html body #out .card.stand.stA table{background:var(--soft);border-radius:14px;border-collapse:separate !important;border-spacing:0;margin:0 12px 12px;width:calc(100% - 24px) !important;overflow:hidden}
+  html body #out .card.stand.stA thead th{background:transparent !important;border:0 !important;padding-top:10px !important}
+  html body #out .card.stand.stA tbody td{border:0 !important;box-shadow:none !important;background:transparent !important;height:40px}
+  html body #out .card.stand.stA th:nth-child(4),html body #out .card.stand.stA td.gb{display:none}
+  html body #out .card.stand.stA td.rk .rkb{background:none !important;color:var(--muted) !important}
+  html body #out .card.stand.stA .stlg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--oc);color:#fff;font:800 8px Inter,sans-serif;font-style:normal;margin-right:8px;vertical-align:middle;flex:none}
+  html body #out .card.stand.stA td.t{white-space:nowrap}
+  html body #out .card.stand.stA td.lwc{padding-right:10px !important}
+  html body #out .card.stand.stA td.lwc .lwp{display:inline-block;min-width:46px;text-align:center;border-radius:7px;padding:3px 6px;font:700 11.5px Inter,sans-serif;white-space:nowrap;background:color-mix(in srgb,var(--muted) 14%,transparent);color:var(--muted)}
+  html body #out .card.stand.stA td.lwc .lwp::before{content:"T "}
+  html body #out .card.stand.stA td.lwc.up .lwp{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)} html body #out .card.stand.stA td.lwc.up .lwp::before{content:"W "}
+  html body #out .card.stand.stA td.lwc.dn .lwp{background:color-mix(in srgb,var(--m) 12%,transparent);color:var(--m)} html body #out .card.stand.stA td.lwc.dn .lwp::before{content:"L "}
+  html body #out .card.stand.stA tr.me td{background:var(--card) !important}
+  html body #out .card.stand.stA tr.me td:first-child{box-shadow:inset 3px 0 0 var(--ink) !important}
+  html body #out .card.stand.stA tr.pocut td{border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent) !important}
+}
 </style>
 </head>
 <body>
@@ -11429,8 +11449,8 @@ function tableView(w, me){
   const A3 = t => t ? esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase()) : '', NX = wide ? (UP || [])[0] : null, nxCol = !!(NX && (NX.matchups || []).length);
   const nxOf = t => { const pr = NX ? (NX.matchups || []).find(p => p.includes(t)) : null; return pr ? pr.find(x => x !== t) : ''; };
   const lwCol = live, lwC = x => { const n = String(x || '').split(/[–-]/).map(Number); return n.length < 2 ? '' : n[0] > n[1] ? 'up' : n[0] < n[1] ? 'dn' : ''; }, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
-  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}${PLAYOFF && s.rk <= PLAYOFF && S[S.indexOf(s) + 1] && S[S.indexOf(s) + 1].rk > PLAYOFF ? ' pocut' : ''}"><td class="rk"><span class="rkb">${s.rk}</span></td><td class="t" title="${esc(s.team)}"><span>${SN(s.team)}</span>${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>
-      <td class="wlt">${s.W}–${s.L}–${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}${wide && oppIn(CUR, s.team) ? `<small class="lwo">vs ${A3(oppIn(CUR, s.team))}</small>` : ''}</td>` : ''}${nxCol ? `<td class="nxw" title="Week ${NX.week}: vs ${esc(nxOf(s.team))}">${A3(nxOf(s.team))}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
+  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}${PLAYOFF && s.rk <= PLAYOFF && S[S.indexOf(s) + 1] && S[S.indexOf(s) + 1].rk > PLAYOFF ? ' pocut' : ''}"><td class="rk"><span class="rkb">${s.rk}</span></td><td class="t" title="${esc(s.team)}"><i class="stlg" style="--oc:${TCOL(s.team)}">${esc(((D.abbr || {})[s.team] || SN(s.team)).slice(0, 2).toUpperCase())}</i><span>${SN(s.team)}</span>${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>
+      <td class="wlt">${s.W}–${s.L}–${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${lwCol ? `<td class="lwc ${lwC(s.lw)}"><span class="lwp">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}</span>${wide && oppIn(CUR, s.team) ? `<small class="lwo">vs ${A3(oppIn(CUR, s.team))}</small>` : ''}</td>` : ''}${nxCol ? `<td class="nxw" title="Week ${NX.week}: vs ${esc(nxOf(s.team))}">${A3(nxOf(s.team))}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
   const nL = 4 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0);
   // controls: a plain segmented switch (which weeks count) and an on/off switch for the Haram column
   const Lw = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0);   // left block width (%), same as the colgroup below
