@@ -7281,7 +7281,11 @@ async function favCall(body){ const m = st.get('favmock');
     if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null; const j = await r.json(); return Array.isArray(j.favs) ? j.favs : null; } catch (e) { return null; } finally { clearTimeout(t); } }
 async function favLoad(){ const L = await favCall(); if (!L) return; FAV = new Set(L); favSync(); if (typeof tab !== 'undefined' && tab === 'pl' && typeof paint === 'function') paint(); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnw]'); if (!b) return; e.stopPropagation(); const k = b.dataset.tnw, c = b.closest('.tnwd'); TNWO = TNWO === k ? '' : k;   // F192
-  c.querySelectorAll('[data-tnw]').forEach(x => { const on = x.dataset.tnw === TNWO; x.classList.toggle('on', on); x.setAttribute('aria-expanded', on); }); c.querySelectorAll('[data-tnwp]').forEach(p => p.hidden = p.dataset.tnwp !== TNWO); }, true);
+  // K497 (Serhat 21 Kas 19:29): closing at the foot of the page does not jump — the boxes stay where they were on screen (room kept under the page until you scroll up)
+  const top0 = b.getBoundingClientRect().top, open0 = c.querySelector('[data-tnwp]:not([hidden])'), h0 = open0 ? open0.offsetHeight : 0;
+  if (h0) { let sp = c.nextElementSibling; if (!sp || !sp.classList.contains('tnwsp')) { sp = document.createElement('div'); sp.className = 'tnwsp'; c.after(sp); } sp.style.height = ((parseFloat(sp.style.height) || 0) + h0 + 10) + 'px'; const y0 = scrollY, off = () => { if (scrollY < y0 - 40) { sp.remove(); removeEventListener('scroll', off); } }; setTimeout(() => addEventListener('scroll', off, {passive: true}), 50); }
+  c.querySelectorAll('[data-tnw]').forEach(x => { const on = x.dataset.tnw === TNWO; x.classList.toggle('on', on); x.setAttribute('aria-expanded', on); }); c.querySelectorAll('[data-tnwp]').forEach(p => p.hidden = p.dataset.tnwp !== TNWO);
+  const d = b.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) scrollBy(0, d); }, true);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nxw]'), open = document.querySelector('.n1nw:not([hidden])');   // F105, F109
   const shut = () => { document.querySelectorAll('.n1nw:not([hidden])').forEach(p => p.hidden = true); document.querySelectorAll('[data-nxw][aria-expanded="true"]').forEach(t => t.setAttribute('aria-expanded', 'false')); };
   if (b) { const own = b.dataset.nxw === 'own', p = b.closest('.n1').querySelector(own ? '.n1nw.n1owp' : '.n1nw:not(.n1owp)'); if (p) { const on = p.hidden; shut(); p.hidden = !on; b.setAttribute('aria-expanded', on); } e.stopPropagation(); return; }
@@ -7977,6 +7981,9 @@ function detail(w, A, B){ const cat = detailCat(w, A, B), team = dView === 'Z' ?
 // F93 (Serhat 10 Kas, phone): a team's players in a bottom sheet — logo, name, games, ✕; "Team page ›"; Weekly totals / Today's stats inside; who is out (not counted)
 const MUN = () => matchMedia('(max-width:699px)').matches;
 let MUS = null, MUSIN = false;
+// K496 (Serhat 21 Kas 16:19): a Players picker closes on a tap anywhere outside it (and outside its chip); the page under it keeps its scroll
+document.addEventListener('click', e => { if (typeof pPop === 'undefined' || !pPop) return; const t = e.target; if (!t || !t.closest || t.closest('.pfpop') || t.closest('[data-pchip]')) return;
+  e.stopPropagation(); e.preventDefault(); pPop = ''; const y = scrollY; paint(); scrollTo(0, y); }, true);   // the tap only closes the picker
 let TNWO = '';   // F192: which of Waiver / Draft is open on the team page
 function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outNote(w, t);
   const seg = isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey0(w) && w.upcoming ? `<span class="pseg2 mpsg" role="group"><button data-p="week" aria-pressed="true">Weekly totals</button></span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F178: a week not started — Weekly totals + the Projected switch, like this week; F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
@@ -10172,13 +10179,15 @@ function teamPage(team, inline){
   // Serhat 2 Nov: Season shows this week's locked lineup too (Sharpe, picked up on Monday, plays from Week 4 — shown apart, not in Jalen Smith's slot)
   const DD = TDY ? TDD : TD0, onDay = rosterOn(team, DD), wkD = W.find(x => x.start <= DD && DD <= x.end) || (UP || []).find(x => x.start <= DD && DD <= x.end);
   const dropOn = n => { const m = (D.moves || []).filter(x => x.team === team && x.player === n && x.type === 'drop' && x.date <= DD).pop(); return m ? m.date : ''; };
-  const slots0 = (TDY || (wkD && W.includes(wkD) && roster(wkD, team).length)) ? (() => { const base = (wkD && roster(wkD, team)) || [], have = new Set(base.map(s => s.player));
+  const LOCKW = !!(TDY || (wkD && W.includes(wkD) && roster(wkD, team).length));
+  const slots0 = LOCKW ? (() => { const base = (wkD && roster(wkD, team)) || [], have = new Set(base.map(s => s.player));
       if (!base.length) return [...onDay].map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'BN'}));
       return [...base.filter(s => s.player).map(s => onDay.has(s.player) ? s : {...s, gone: dropOn(s.player)}),
         ...[...onDay].filter(n => !have.has(n)).map(n => ({player: n, nba: (D.nbaTeam || {})[n] || '', pos: 'NX', from: wkD.week + 1}))]; })()
     : (lu || (CUR && roster(CUR, team)) || (D.rosters[team] || []).map(p => ({player: p.name, nba: p.nba, pos: p.il ? 'IL' : 'BN'})));
   const slots = slots0
-    .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: (RO[s.player] || {}).il ? 'IL' : s.pos}));
+    // K494 (Serhat 21 Kas 13:22, Reaves): a week whose lineup is locked keeps its slots — a player put on IL after the lock still counts in that week (rosters.json note); today's IL only shapes an unlocked week
+    .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: LOCKW ? s.pos : (RO[s.player] || {}).il ? 'IL' : s.pos}));
   // S244 (Serhat 20 Kas 15:19): next week's lineup can be played with right here (Monday's week only, my team) — the same what-if as Matchups' Edit lineup
   const RLU = !!sel && team === sel.value && !!wkD && wkD === (UP || [])[0] && roster(wkD, team).length > 0 && !wkD.final && !played(wkD);   // no projections needed (not Experimental)
   const gms = s => { if (!wkL || s.pos === 'IL') return null; return wkL === U ? (U.games || {})[s.nba] || 0 : null; };
@@ -10418,8 +10427,7 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
       ghost: h => { const w = document.createElement('div'); w.innerHTML = h; const g = w.firstElementChild; const c = tp.querySelector('.tpg'); g.style.position = 'absolute'; g.style.top = (tp.scrollTop + c.offsetTop) + 'px'; g.style.left = c.offsetLeft + 'px'; g.style.width = c.offsetWidth + 'px'; g.style.margin = '0'; tp.appendChild(g); return g; },
       go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }});
     dragClose(tp, {on: () => tp.classList.contains('on'), el: () => tp.querySelector('.tpg:not(.slgh)'), bg: tp, close: () => history.back()}); }   // K270
-  if (!tp.classList.contains('on') || tp.dataset.tm !== t) RDX = null;   // F92: a newly opened team's day strip starts at Today
-  tpScope = 'day'; tpDay = null;   // K358 (Serhat 16 Kas): every team page opens on Today
+  if (!tp.classList.contains('on') || tp.dataset.tm !== t) { RDX = null; tpScope = 'day'; tpDay = null; }   // F92 / K358: a newly opened team page starts on Today; K495 (Serhat 21 Kas 13:36): a redraw of the same page (a day picked) keeps the day
   tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpmx').onclick = () => history.back(); tp.querySelector('.tpcl').onclick = () => closeAll();
