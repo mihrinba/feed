@@ -7136,6 +7136,10 @@ html body .pc1 .avr.avhd{margin-top:0}.pc1 .avr.avhd .n1c.avc>div{background:non
 html body .pc1 .avg{font:800 8.5px/11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:10px 0 0 1px}
 html body .pc1 .avg.pj{color:var(--pj)}
 html body .pc1 .avno{font:600 12px Inter,sans-serif;color:var(--muted);padding:6px 0}
+/* F188 (Serhat 21 Kas 20:31): 9-cat and Our view are list menus like the others; 9-cat's categories in three columns (short rows) */
+html body .pfpop.pmenu .pmg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+html body .pfpop.pmenu .pmg2 .pmi{padding-top:8px !important;padding-bottom:8px !important}
+html body .pfpop.pmenu .pmi[aria-pressed="true"] b{text-decoration:none}
 </style>
 </head>
 <body>
@@ -11056,13 +11060,15 @@ function playerView(w, me, season){
   // one row per choice (label, a short hint, ✓ on the current one), small section titles; multi-choice pickers (build, Our view) stay panels
   const mi = (a, on, l, h = '') => `<button class="pmi${on ? ' on' : ''}" ${a} aria-pressed="${on}" role="menuitemradio" aria-checked="${on}" data-pclose><span><b>${l}</b>${h ? `<small>${h}</small>` : ''}</span><i aria-hidden="true">${on ? '✓' : ''}</i></button>`;
   const PH = {season: 'all games this season', l30: 'last 30 days', l14: 'last 14 days', l7: 'last 7 days', yest: 'last night', today: 'games today'};
-  const MENU = new Set(['show', 'per', 'num', 'view']);
+  const MENU = new Set(['show', 'per', 'num', 'view', 'rank', 'ov']);   // F188 (Serhat 21 Kas 20:31, "9-cat ve Our view diğerleri gibi olsun"): every panel is the same list menu
+  const miM = (a, on, l, h = '') => `<button class="pmi${on ? ' on' : ''}" ${a} aria-pressed="${on}" role="menuitemcheckbox" aria-checked="${on}"><span><b>${l}</b>${h ? `<small>${h}</small>` : ''}</span><i aria-hidden="true">${on ? '✓' : ''}</i></button>`;   // several can be on; the menu stays open
+  const MKTH = {'ADD': 'add now', 'SPEC ADD': 'speculative add', 'ROSTER': 'worth a roster spot', 'STREAM': 'pick up for the games', 'STASH': 'hold, his value comes later', 'WATCH': 'keep an eye on him', 'SELL HIGH': 'playing above his level', 'BUY LOW': 'playing below his level'};
   const pop = !pPop ? '' : `<div class="pfp2 pf3 pfpop${MENU.has(pPop) ? ' pmenu' : ''}" data-pop="${pPop}"${MENU.has(pPop) ? ' role="menu"' : ''}>${pPop === 'show' ? `${mi('data-pall2', !(pMine || pFA || fvOn), 'All players', 'everyone in the NBA')}${me ? mi('data-pm', pMine && !fvOn, 'My players', esc(me)) : ''}${mi('data-pfa', pFA && !fvOn, 'Free agents', 'not on a league roster')}${FAV ? mi('data-pfav', fvOn, 'Favorites', 'players you starred') : ''}`
     : pPop === 'per' ? `<div class="pmh">Played</div>${PERS.filter(x => !/^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l), PH[k] || '')).join('')}${PJON ? `<div class="pmh">Projected</div>${PERS.filter(x => /^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l.replace(' · projected', '')), k === 'pnext' ? 'our projection, next fantasy week' : 'our projection, rest of season')).join('')}` : ''}`
     : pPop === 'num' ? `${mi('data-pavg="avg"', !pTot, 'Per game', 'average per game played')}${mi('data-pavg="tot"', pTot, 'Total', 'sum over the period')}`
-    : pPop === 'rank' ? `<div class="pfh">Tap the categories you punt (weight 0) · none = 9-cat. # and the order follow your build.</div><div class="pchips pg-punt pfrow">${D.cats.map(c => pill(`data-punt="${c.key}"`, BUILD.has(c.key), (BUILD.has(c.key) ? '<s>' : '') + esc(c.short) + (BUILD.has(c.key) ? '</s>' : ''))).join('')}</div>${pFA ? `<div class="pft">Order</div><div class="pchips">${pb('data-psort="z"', pK !== 'adds', 'By rank')}${pb('data-psort="adds"', pK === 'adds', 'By adds (ESPN)')}</div>` : ''}`
+    : pPop === 'rank' ? `<div class="pmh">Punt · weight 0</div><div class="pmg2">${D.cats.map(c => miM(`data-punt="${c.key}"`, BUILD.has(c.key), esc(c.short), BUILD.has(c.key) ? 'punted' : '')).join('')}</div>${pFA ? `<div class="pmh">Order</div>${mi('data-psort="z"', pK !== 'adds', 'By rank', 'our 9-cat value')}${mi('data-psort="adds"', pK === 'adds', 'By adds', 'ESPN, most added')}` : ''}`
     : pPop === 'view' ? `${mi('data-pview="stats"', pView !== 'form', 'Stats', 'the nine categories')}${mi('data-pview="form"', pView === 'form', 'Form', 'last 10 games + next 4, coloured by rank')}`
-    : pPop === 'ov' ? grpTags.replace(/<div class="pft">.*?<\/div>/, '<div class="pfh">Tap a call to show only those players (our market call) · tap again to clear.</div>') : ''}</div>`;   // F187 (Serhat 21 Kas 20:26): Our view's panel like 9-cat's — the same sentence head, the same chips
+    : pPop === 'ov' ? `<div class="pmh">Market · our call</div>${(V11ON ? MKT : TAGL).map(t => miM(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t.charAt(0) + t.slice(1).toLowerCase()), MKTH[t] || '')).join('')}` : ''}</div>`;   // F188: Our view as the same list menu (several calls can be on)
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
       <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
