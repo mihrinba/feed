@@ -104,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K514 | P2 | **Roster gün düğmesi siyah ve gün değişince segment kayıyor (Serhat 22 Kas 00:12):** yumuşak gri, sabit genişlik. S293. | Bitti | S293 | main |
 | F201 | P2 | **Oyuncu kartı Notes tek not + Older çizgisi; All games düğmesi sığıyor (Serhat 22 Kas 00:09).** S294. | Bitti | S294 | main |
 | K513 | P2 | **Oyuncu kartı (Serhat 22 Kas 00:07, üç ekran görüntüsü):** All games açılınca maç satırları bozuluyordu (değer alta sarkıyordu); sonraki maçlar kare yerine listede satır (F200); sakat oyuncunun Outlook başlığı Short term'ü tekrarlamıyor (S301). | Bitti | S294 | main |
 | F199 | P2 | **NBA › Games listesi N3 (Serhat 21 Kas 23:27 "orta bomboş", 22 Kas 00:03 "uygula"):** solda saat / FINAL kutusu, takım satırlarında oyuncularımın adları. S300. | Bitti | F30 | main |

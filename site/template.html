@@ -7392,6 +7392,15 @@ html body .v1box .v1more>summary::after{content:" ▾"} html body .v1box .v1more
 html body .v1box .v1more[open]>summary{border-top-color:var(--ink);color:var(--ink) !important}
 html body .n1gw.gm1 .gm1m{border-radius:0 !important;width:100% !important;max-width:100% !important;box-sizing:border-box;margin:8px 0 0 !important;box-shadow:none !important;height:auto !important;min-height:0 !important;font:700 11.5px Inter,sans-serif !important;color:var(--muted) !important;padding:9px 0 4px !important}
 html body .n1gw.gm1 .gm1m::before,html body .n1gw.gm1 .gm1m::after{display:none !important}
+/* K514 (Serhat 22 Kas 00:12): Team › Roster — the day button not black (soft grey like the switch beside it), and a fixed width so Stats / Avg / Form
+   do not move when the day changes (Today → Tmrw 22) */
+@media (max-width:699px){
+  html body .tprs>.rx-ctl{grid-template-columns:112px minmax(0,1fr) 40px !important} .rx-pen0{display:block}
+  html body .tprs .rx-dd,html body .tprs .rx-ctl.l .rx-dd{background:var(--soft) !important;color:var(--ink) !important;min-width:0 !important;width:112px;box-sizing:border-box;overflow:hidden}
+  html body .tprs .rx-dd b,html body .tprs .rx-dd small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  html body .tprs .rx-dd small{opacity:1;color:var(--muted)}
+  html body .tprs .rx-dd[aria-expanded="true"]{box-shadow:inset 0 -2px 0 var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -10555,7 +10564,7 @@ function teamPage(team, inline){
   const RXS0 = tpStat !== 'day' ? '' : starters.filter(s => !s.gone && s.pos !== 'IL' && s.pos !== 'BN' && s.pos !== 'NX' && tGame(s)).map(s => { const g = tGame(s), l = tLine(s.player), out = tOut(s) && !l;
     const k = out ? 'o' : g.state === 'in' ? 'lv' : g.state === 'post' ? 'dn' : '', t = out ? 'out' : g.state === 'in' ? String(g.detail || 'live').split(' ')[0] : g.state === 'post' ? '✓' : tipAt(s.nba, TDD);
     return `<span class="${k}" data-pc="${esc(s.player)}">${rxPh(s)}<b>${esc(String(s.player).split(' ').slice(1).join(' ') || s.player)}</b>${t ? ` <em>${esc(t)}</em>` : ''}</span>`; }).join('');
-  const RXC = `<div class="rx-ctl${tpStat === 'day' ? '' : ' l'}"><button class="rx-dd" data-rxday aria-expanded="${RXO}"><b>${esc(rxL)}</b><small>${rxL === rdDay(TDD) ? '' : esc(rdDay(TDD)) + ' · '}${rxN} play</small></button><span class="rx-sg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">Stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span>${rxEd ? `<button class="rx-pen" data-lud="edit" data-luw="${wkD.week}" data-lut="${esc(team)}" aria-label="Edit lineup" title="Edit lineup">✎</button>` : ''}</div>`;   // Serhat 21 Kas 22:30: no chips of who plays (the rows say it)
+  const RXC = `<div class="rx-ctl${tpStat === 'day' ? '' : ' l'}"><button class="rx-dd" data-rxday aria-expanded="${RXO}"><b>${esc(rxL)}</b><small>${rxL === rdDay(TDD) ? '' : esc(rdDay(TDD)) + ' · '}${rxN} play</small></button><span class="rx-sg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">Stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span>${rxEd ? `<button class="rx-pen" data-lud="edit" data-luw="${wkD.week}" data-lut="${esc(team)}" aria-label="Edit lineup" title="Edit lineup">✎</button>` : '<span class="rx-pen0" aria-hidden="true"></span>'}</div>`;   /* K514: the ✎ place is kept, so the switch does not move */   // Serhat 21 Kas 22:30: no chips of who plays (the rows say it)
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = !estW ? '' : estW.lineups_at ? `<div class="rd-est rd-ya" title="${estW.est ? "This week's" : "Next week's"} lineup as set on Yahoo when we last read it (${esc(V1D(estW.lineups_at.slice(0, 10)))} ${esc(estW.lineups_at.slice(11, 16))}); it can still change until Monday's lock">From Yahoo · ${esc(estW.lineups_at.slice(11, 16))}</div>`   // K325: next week read from Yahoo
