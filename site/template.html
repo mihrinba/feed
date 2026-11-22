@@ -7471,6 +7471,17 @@ html body .pc1 .n1k em.n1ks.n1kx{font-size:11.5px !important;letter-spacing:-.01
 .avmu b{position:absolute;left:6px;top:0;font:600 10px/15px Inter,sans-serif;color:var(--ink)} .avmu em{position:absolute;right:6px;top:0;font:600 10px/15px Inter,sans-serif;font-style:normal;color:var(--muted)}
 /* K531: one list — the column names sit between the next games and the played ones */
 .n1gw.gm1 .gm1r.gup + .gm1c{margin-top:8px}
+/* F203 (Serhat 22 Kas 10:49, design P1): band — the photo 72 px, and ⇄ / ☆ the same size as × stacked under it on the right, always in the same place;
+   the chip row keeps only the fantasy team and injury */
+@media (max-width:699px){
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band{position:relative !important;grid-template-columns:72px minmax(0,1fr) !important;padding:14px 54px 14px 14px !important;column-gap:12px !important;min-height:124px !important;max-height:none !important;height:auto !important;align-content:center}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pph{width:72px !important;height:72px !important;grid-row:1 / span 3 !important;align-self:center}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br{grid-column:2 !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .n1cmp2,html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3{position:absolute !important;right:12px;width:30px !important;height:30px !important;margin:0 !important;padding:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;background:rgba(255,255,255,.18) !important;color:#fff !important;border:0 !important;font-size:14px !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br .ptg .n1cmp2{top:48px}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3{top:84px} html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3 svg{width:16px;height:16px}
+  html:not(.favon) body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3{display:inline-flex !important}
+}
 </style>
 </head>
 <body>
