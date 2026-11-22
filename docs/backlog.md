@@ -35,6 +35,8 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K533 | P2 | **Aynı sabah aynı oyuncu için üç yazı (Serhat 22 Kas 11:03, N. Traore, 21 Kas):** 08:01 GAME notu (maç sonrası), 08:59 hem yeni Outlook hem ANALYSIS notu; analysis, outlook'un söylediğini tekrar ediyor. Kural önerisi: outlook aynı turda yeniden yazıldıysa ayrı analysis notu yazılmaz (outlook'un değişiklik notu yeter); maç notu sakatlık / rol değişikliğini zaten söylüyorsa outlook aynı gün yalnız gerekirse. Karar bekliyor. | açık | KR-? | main |
+| K534 | P3 | **Notes'ta INJURY notu farklı görünüyor (Serhat 22 Kas 11:03, N. Traore):** solunda turuncu çizgi ve metnin tamamı kalın; diğer notlar gibi olmalı (çizgi yok, düz metin, başlık INJURY etiketiyle). | açık | S294 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
 | K505 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişi yavaş (Serhat 21 Kas 21:44).** Sekme değişince tablo baştan kuruluyor olabilir (musHTML / ptable); ölç, gerekirse iki görünümü bir kez kurup gizle/göster. | açık | — | dev |
