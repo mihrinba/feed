@@ -7262,8 +7262,8 @@ html body .n1gw.gm1 .n1ur{background:var(--card) !important;border:0 !important;
 .gm1d{font:700 11.5px/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap}.gm1d small{display:block;font:600 9.5px Inter,sans-serif;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
 .gm1d .n1lv{display:inline-block;margin-right:4px}
 .gm1n i{font:600 13.5px Oswald,sans-serif;font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.gm1n i.g{color:#1e8a4c} .gm1n i.r{color:#c0392b}
-:root[data-theme="dark"] .gm1n i.g{color:#5fd08e} :root[data-theme="dark"] .gm1n i.r{color:#ff8a7a}
+.gm1n i.gup{color:#1e8a4c} .gm1n i.gdn{color:#c0392b}
+:root[data-theme="dark"] .gm1n i.gup{color:#5fd08e} :root[data-theme="dark"] .gm1n i.gdn{color:#ff8a7a}
 .gm1n.gm1x{display:block;text-align:left;font:600 11px Inter,sans-serif;color:var(--muted)}
 .gm1v{justify-self:end;font:600 12.5px Oswald,sans-serif;border-radius:6px;padding:1px 5px}
 .gm1v.p{background:color-mix(in srgb,#1e8a4c 14%,transparent);color:#1e8a4c} .gm1v.n{background:color-mix(in srgb,#c0392b 12%,transparent);color:#c0392b}
@@ -7448,6 +7448,15 @@ html body .olk.olk2{position:relative}
 html body .olk.olk2:has(.olbh) .olh2 .old2{position:absolute;top:12px;right:14px}
 html body .olk2 .olh2 .ollb{flex-direction:row !important;align-items:center !important;gap:6px !important}
 html body .olk2 .olh2 .ollb .ollbd{font-size:12px}
+/* K527 (Serhat 22 Kas 01:19 / 01:21): This week / Next week — "GP" beside the count (small), not a line of its own; game rows — the date column wide enough for "vs CHA · 26m" */
+html body .pc1 .n1k .q3h b .q3gp{font:600 12px Inter,sans-serif;font-style:normal;color:var(--muted);letter-spacing:0}
+.gm1c,.gm1r{grid-template-columns:74px minmax(0,1fr) 40px} .gm1r.gup{grid-template-columns:74px minmax(0,1fr) auto}
+.gm1d small{letter-spacing:-.01em}
+/* K527: a long line under a box value (History "cut 20 Nov") a size smaller so it fits */
+html body .pc1 .n1k em.n1ks.n1kx{font-size:11.5px !important;letter-spacing:-.01em}
+/* K528: every game cell the same width and centred (the numbers line up under FG … TO) */
+.gm1n i{display:block;text-align:center;min-width:0;margin:0 !important;padding:0 !important;font-size:12.5px !important;letter-spacing:-.02em}
+.gm1c,.gm1r{grid-template-columns:70px minmax(0,1fr) 38px;gap:2px} .gm1r.gup{grid-template-columns:70px minmax(0,1fr) auto}
 </style>
 </head>
 <body>
@@ -9541,10 +9550,11 @@ function pcard(name){
   // F194 (Serhat 21 Kas 22:42, design M1c): one Games box — the next four as squares, then every played game on one line:
   // date · opponent · minutes, the nine categories (green / red against his own average this season), the game value; column names once
   const PLG = RV.filter(g => !g.dnp), AVG9 = {}; ['fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'].forEach(k => AVG9[k] = PLG.length ? PLG.reduce((a, g) => a + (+g[k] || 0), 0) / PLG.length : 0);
-  const mc = (g, k) => { if (PLG.length < 3) return ''; if (k === 'fg' || k === 'ft') { const a = g[k + 'a'], m = g[k + 'm'], av = AVG9[k + 'a'] ? AVG9[k + 'm'] / AVG9[k + 'a'] : 0; if (!a || !av) return ''; const d = (m - av * a) / Math.max(a, 1);
-      return a >= (k === 'fg' ? 5 : 2) && d > .08 ? 'g' : a >= (k === 'fg' ? 5 : 2) && d < -.08 ? 'r' : ''; }
-    const v = +g[k] || 0, av = AVG9[k], hi = Math.max(av * 1.3, av + 1), lo = Math.min(av * .7, av - 1); return k === 'tov' ? (v >= hi ? 'r' : v <= lo ? 'g' : '') : v >= hi ? 'g' : v <= lo ? 'r' : ''; };
-  const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1h"><span>Played</span><span>green / red = vs his average</span></div><div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span></span></div>${RV.map((g, i) => {
+  // K528 (Serhat 22 Kas 01:22): coloured against the league per-game spread (as Players / Averages), not his own average
+  const mc = (g, k0) => { const k = k0 === 'tpm' ? 'tpm' : k0; if (!NB || !NB.lg || !NB[k] || !CW(k)) return ''; if ((k === 'fg' && !g.fga) || (k === 'ft' && !g.fta)) return '';
+    const v = k === 'fg' ? g.fgm - NB.lg.fg * g.fga : k === 'ft' ? g.ftm - NB.lg.ft * g.fta : k === 'tov' ? -(+g.tov || 0) : (+g[k] || 0), z = (v - NB[k][0]) / (NB[k][1] || 1);
+    return z >= 1 ? 'gup' : z <= -1 ? 'gdn' : ''; };
+  const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1h"><span>Played</span><span>green / red = vs the league</span></div><div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span></span></div>${RV.map((g, i) => {
       const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d">${live ? '<i class="n1lv"></i>' : ''}${gMD(g.date)}<small>${ha(g.date, tm)} ${esc(g.opp)}${g.dnp ? '' : ' · ' + Math.round(g.min || 0) + 'm'}</small></span>`;
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
@@ -9584,17 +9594,17 @@ function pcard(name){
   // S252 (Serhat 21 Kas 02:39 / 03:11, design D): four boxes — This week, Next week, Acquired (how he came: Draft $ / Waiver $ / Trade; a free
   // agent: History — Undrafted / Waiver ×n / Dropped), Rostered (ESPN %, every player); Acquired / History opens the roster timeline; ⇄ Compare is a chip in the band
   const pk = ST_.filter(x => x.k !== 'draft' && !x.tr).length, lastTo = ST_.length ? ST_[ST_.length - 1].to : '';
-  const kb2 = (l, v, sub) => `<div><small>${l}</small><b${String(v).replace(/<[^>]+>/g, '').length > 7 ? ' class="n1kl"' : ''}>${v}</b>${sub ? `<em class="n1ks">${sub}</em>` : ''}</div>`;
+  const kb2 = (l, v, sub) => `<div><small>${l}</small><b${String(v).replace(/<[^>]+>/g, '').length > 7 ? ' class="n1kl"' : ''}>${v}</b>${sub ? `<em class="n1ks${String(sub).length > 8 ? ' n1kx' : ''}">${sub}</em>` : ''}</div>`;
   const ptIn = (D.ptrades || []).map(t => { const e = Object.entries(t.teams || {}).find(([k, x]) => (x.in || []).includes(name)); return e ? {to: e[0], from: Object.keys(t.teams).find(k => k !== e[0]) || '', week: t.week} : null; }).find(Boolean);
   const ACQ = owner ? (ptIn && ptIn.to === owner ? kb2('Acquired', 'Trade', 'from ' + esc(((D.abbr || {})[ptIn.from] || SN(ptIn.from)).slice(0, 4).toUpperCase())) : CURS ? kb2('Acquired', 'Trade', CURS.price != null ? 'was $' + CURS.price : '') : tx ? kb2('Acquired', tx.faab != null ? '$' + tx.faab : '–', 'waiver') : dp != null && (!dby || dby === owner) ? kb2('Acquired', '$' + dp, 'draft') : kb2('Acquired', '–'))
-    : ST_.length ? kb2('History', pk ? 'Waiver' : 'Drafted', lastTo ? 'cut ' + dfmt(lastTo) : (pk > 1 ? pk + ' times' : '')) : dp != null ? kb2('History', '$' + dp, 'draft') : kb2('History', '—', 'undrafted');   // K516 (Serhat 22 Kas 00:53): "Undrafted" did not fit the box
+    : ST_.length ? (lastTo ? kb2('History', 'Cut', dfmt(lastTo)) : kb2('History', pk ? 'Waiver' : 'Drafted', pk > 1 ? pk + ' times' : '')) : dp != null ? kb2('History', '$' + dp, 'draft') : kb2('History', '—', 'undrafted');   // K516 (Serhat 22 Kas 00:53): "Undrafted" did not fit the box
   // F163 (Serhat 21 Kas 11:10, "next week sığmamış; this ve next week tek kutu, altındaki çizgi belirgin"): one box — this week's games (missed / proj under
   // them) and next week's on its own line; the box opens the next four weeks. Three boxes, so History / Acquired has room (K486: tablets overflowed too)
   const twV = nba && WN ? `${pldW}/${wk.length}` : '', twX = [MSW.length ? `${MSW.length} missed` : '', pjc != null && pldW + pjc < wk.length - .05 ? `<span class="pjv" title="Expected games this week: played so far + the chance of each game still to come">proj ${(pldW + pjc).toFixed(1)}</span>` : ''].filter(Boolean).join(' · ');
   const nxV = nba && (nx.length || (nxOut && U1)) ? (nx.length ? (pjn != null && pjn < nx.length - .05 ? pjq(pjn, nx.length) : String(nx.length)) : 'Out') : '';
   // F180 (design Q3): the box in two halves — This week | Next W<n> (its back-to-backs under it)
   const nxB2 = U1 && nba ? (ds => ds.filter((d, i) => i && addDay(ds[i - 1], 1) === d).length)(gIn(U1.start, U1.end).sort()) : 0;
-  const wkBox = twV ? `<div class="n1wkb"><div class="q3h"><small>This week</small><b>${twV}</b><em class="n1ks">${twX || 'GP'}</em></div>${nxV ? `<div class="q3h"><small>Next W${U1.week}</small><b>${nxV}</b><em class="n1ks">${nxV === 'Out' ? '&nbsp;' : nxB2 ? nxB2 + ' B2B' : 'GP'}</em></div>` : ''}</div>`
+  const wkBox = twV ? `<div class="n1wkb"><div class="q3h"><small>This week</small><b>${twV}${twX ? '' : '<i class="q3gp"> GP</i>'}</b><em class="n1ks">${twX || '&nbsp;'}</em></div>${nxV ? `<div class="q3h"><small>Next W${U1.week}</small><b>${nxV}</b><em class="n1ks">${nxV === 'Out' ? '&nbsp;' : nxB2 ? nxB2 + ' B2B' : 'GP'}</em></div>` : ''}</div>`
     : nxV ? `<div class="n1wkb"><small>Next week</small><b>${nxV}${nxV === 'Out' ? '' : '<i>GP</i>'}</b></div>` : '';
   const krow0 = `<div class="n1k${wkBox ? ' n1k3' : ''}">${wkBox}${ACQ}${ro ? kb2('Rostered', ro[0].toFixed(ro[0] < 10 ? 1 : 0) + '%', ro[1] != null && Math.abs(ro[1]) >= 0.05 ? `<span class="${ro[1] > 0 ? 'rup' : 'rdn'}">${ROCH(ro[1]).replace(/(\D)0\./, '$1.')}</span>` : 'ESPN') : ''}</div>`;
   const wdn = d => d === today ? 'Today' : d === addDay(today, 1) ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC'});
@@ -10945,7 +10955,7 @@ const cpkVV = () => { const v = window.visualViewport, r = document.documentElem
 if (window.visualViewport) { visualViewport.addEventListener('resize', cpkVV); visualViewport.addEventListener('scroll', cpkVV); } cpkVV();
 const vvSync = () => { const v = window.visualViewport, sh = $('#sheet'); if (!sh) return; sh.style.setProperty('--vvh', (v ? v.height : innerHeight) + 'px'); sh.style.setProperty('--vvt', (v ? Math.max(0, v.offsetTop) : 0) + 'px'); };
 if (window.visualViewport) { visualViewport.addEventListener('resize', () => { if ($('#sheet').classList.contains('pcs')) vvSync(); }); visualViewport.addEventListener('scroll', () => { if ($('#sheet').classList.contains('pcs')) vvSync(); }); }
-function openCard(name, el){ const y0 = scrollY; vvSync(); if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
+function openCard(name, el){ const y0 = scrollY; vvSync(); if (name !== CNAME) st.set('avgx', '0');   /* K527 (Serhat 22 Kas 01:20): a card opens with Averages closed */ if (el) CLIST = cardList(el); else if (!CLIST.includes(name)) CLIST = []; CNAME = name;
   $('#sheet').classList.toggle('pnl', CLIST.length > 1); const ci = CLIST.indexOf(name); $('#sheet').dataset.pfirst = ci <= 0 ? 1 : ''; $('#sheet').dataset.plast = ci < 0 || ci >= CLIST.length - 1 ? 1 : '';
   $('#help').innerHTML = pcard(name); freshNews(name); cardWire(name);
   document.body.classList.toggle('k291b', !!MUS || !!($('#tpage') && $('#tpage').classList.contains('on')));
