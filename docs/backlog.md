@@ -104,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K531 | P3 | **Games kutusu tek liste, aşağıdan yukarı kronolojik, başlıksız (Serhat 22 Kas 10:44).** S294. | Bitti | S294 | main |
 | K530 | P2 | **Box score'da benim yedeğim (Ware) rakamları parlak; Games listesinde "Herro 50 · Ware 6" puanları (Serhat 22 Kas 10:40):** yedek satırı tümüyle soluk; listede yalnız ad. | Bitti | S296, S300 | main |
 | F202 | P2 | **Averages paneline dakika / usage çubuğu (Serhat 22 Kas 10:39, V2b).** S306. | Bitti | S285 | main |
 | K529 | P2 | **Standings'te lidere fark (GB) telefonda kaybolmuştu (Serhat 22 Kas 10:29):** geri geldi; W-L-T küçük font. S298. | Bitti | S298 | main |
