@@ -524,6 +524,12 @@ PROBE = r"""
     const kb = document.querySelector('#cpk.on .cpkb'); if (kb && W < 700 && kb.getBoundingClientRect().top > 60) add('R153', `arama penceresi üstten başlamıyor (üst ${Math.round(kb.getBoundingClientRect().top)} px): az sonuçta klavyenin altında kalır`);
     if ([...document.querySelectorAll('.rd-sc .rd-sea')].some(vis)) add('R153', 'Team gün şeridinde Season kayan günlerin içinde (solda sabit olmalı)');
     if ([...document.querySelectorAll('#sheet.on .n1own')].some(vis)) add('R153', 'kartta ayrı Ownership satırı var (Draft / Waiver kutusunun içinde olmalı)'); }
+  // R180 (K530 / K557, Serhat 22 Kas 16:19: "3 kere düzelt dedim"): in a box score a bench row (tr.gbn) is faded all through — its numbers have the
+  // same colour and weight whether the player is mine, my opponent's or nobody's
+  { const bn = [...document.querySelectorAll('.gbx tbody tr.gbn')].filter(vis), ref = bn.find(r => !r.classList.contains('me') && !r.classList.contains('opw'));
+    if (ref) { const c0 = ref.querySelector('td:not(.gn)'), st = c0 && getComputedStyle(c0);
+      bn.filter(r => r.classList.contains('me') || r.classList.contains('opw')).forEach(r => { const c = r.querySelector('td:not(.gn)'); if (c && st) { const q = getComputedStyle(c);
+        if (q.color !== st.color || q.fontWeight !== st.fontWeight) add('R180', `yedek satırı soluk değil: ${(r.querySelector('td.gn b') || r).textContent.trim().slice(0, 20)}`); } }); } }
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();

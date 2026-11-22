@@ -7564,6 +7564,10 @@ html body .tpag.tpfh.tpfh3 span.fl10+span,html body :is(#out,#tpage) .tprs .tpag
   html body .tprs .tpsx .frleg:not(.frqo)>span{display:none !important}
   html body .tprs .tpsx .frleg:not(.frqo) .frq{top:0 !important;right:14px !important}
 }
+/* K557 (Serhat 22 Kas 16:19, 3rd time — "bunu 3 kere düzelt dedim hâlâ bozuk", Ware on the MIL bench): a bench row is faded all through, numbers too,
+   also when the player is mine or my opponent's — the mine / opponent bold-ink rules (tr.me td:not(.gn)) were stronger than K530's */
+html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *,html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *,
+html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:not(.gn),html body .gbx tbody tr.gbn td.gn b{color:color-mix(in srgb,var(--muted) 80%,transparent) !important;font-weight:400 !important}
 </style>
 </head>
 <body>
