@@ -7435,6 +7435,14 @@ html body .scht th.schT .schy,html body .scht th.schT .schsum{flex:none}
   html body #out .card.bud .stlg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--oc);color:#fff;font:800 8px Inter,sans-serif;font-style:normal;margin-right:8px;vertical-align:middle;flex:none}
   html body #out .card.bud td.t{white-space:nowrap}
 }
+/* K525 (Serhat 22 Kas 01:15): B3 band — the chips start under the team line (aligned with "Memphis Grizzlies"), the star sits beside ⇄ */
+.pfav.pfb3{display:none}
+@media (max-width:699px){
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1br{grid-column:2 !important;margin-top:6px !important}
+  html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .n1nl .pfav{display:none !important}
+  html:not(.favon) body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3{display:none !important}
+  html.favon body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3{order:3;display:inline-flex !important;width:30px;height:30px;margin:0 !important;border-radius:99px;background:rgba(255,255,255,.16);color:#fff}
+}
 </style>
 </head>
 <body>
@@ -9549,7 +9557,7 @@ function pcard(name){
   const outEta = (() => { const r = (D.injRet || {})[name]; if (!/^(O|Out|SUSP)$/i.test(inj || '') || !r || r <= today) return '';
     const n = nba ? Object.keys(NS).filter(d => d >= today && d < r && plays(d)).length : 0;
     return ` · <span class="oe1">back </span>~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}${n ? `<span class="oe2"> · ${n} game${n > 1 ? 's' : ''}</span>` : ''}`; })();   // K123: phones show the short form "Out · ~Dec 21" 
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b>${FAVB(name)}<em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}<button class="n1cmp2" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span class="n1cmpt"> Compare</span></button>${inj || MSL ? `<i class="pinj">${inj ? `<span class="ijL">${esc(INJW[inj] || inj)}</span><span class="ijS" title="${esc(INJW[inj] || inj)}">${esc({O: 'Out', DTD: 'DTD', Q: 'Q', D: 'D', SUSP: 'Susp'}[inj] || inj)}</span>` + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}<span class="ijL">missed</span><span class="ijS">DNP</span> ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b>${FAVB(name)}<em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}<button class="n1cmp2" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span class="n1cmpt"> Compare</span></button>${FAVB(name, 'pfb3')}${inj || MSL ? `<i class="pinj">${inj ? `<span class="ijL">${esc(INJW[inj] || inj)}</span><span class="ijS" title="${esc(INJW[inj] || inj)}">${esc({O: 'Out', DTD: 'DTD', Q: 'Q', D: 'D', SUSP: 'Susp'}[inj] || inj)}</span>` + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}<span class="ijL">missed</span><span class="ijS">DNP</span> ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   // F102 (E4, Serhat 13 Kas: "3.4/4 GP, 3.4 projeksiyon renginde"): expected games — played so far + the chance of each game still to come
   const PJ0 = XP() ? ((D.proj || {}).players || {})[name] : null, ptd = G.some(g => g.date === today && !g.live);
