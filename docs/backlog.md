@@ -72,6 +72,9 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
+| K567 | P3 | **Projected Today: satırlar yuvarlanmış, toplam yuvarlanmamış (Serhat 22 Kas 18:47, Y. Bloods ST):** satırlarda 0.6 top çalma "1" görünüyor, satırların toplamı 8, alttaki toplam 6 (gerçek beklenti). Öneri: Projected satırlarında sayma kategorileri bir ondalıkla (0.6) ya da toplam satırların görünen değerlerinden değil — ondalık gösterim. | açık | S275 | main |
+| K568 | P3 | **"0 + 7.0 GP" anlaşılmıyor (Serhat 22 Kas 18:47):** Projected Today altında oynanmış 0 maç + beklenen 7.0 maç. Öneri: maç başlamadıysa yalnız "7.0 GP", başladıysa "2 played + 5.0". | açık | K307 | main |
+| K569 | P2 | **D. White DTD ama Projected'da oynamıyor sayılıyor (Serhat 22 Kas 18:47):** ESPN sabah Out + dönüş 22 Kas ("Pazar dönebilir") diyordu; projections.py K439 kuralı geçmiş / bugünkü dönüş tarihini "2 gün daha out" sayıyor → bugün p = 0; görüşteki dtd çağrısı (questionable) Out yüzünden kullanılmıyor. Akşam ESPN DTD'ye çevirdi ama sitede sabahın p = 0'ı kalıyor (canlı durum yükselince olasılık yeniden hesaplanmıyor). Öneri: (1) Out + dönüş tarihi = bugün → questionable say; (2) pjLiveP canlı DTD / Q'da sabahın 0'ını dtd olasılığıyla değiştirsin. | açık | K439, K301 | main |
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev 19 Kas: CSS ile denendi, 1.14 zoom yüzünden tablo altı değişmedi; geri alındı, açık. |
 
 ## 3. Hatırlatmalar
