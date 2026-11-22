@@ -6,12 +6,12 @@ _Son maç günü: 2026-11-21_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Grayson Allen artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Jaxson Hayes). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-21); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-16); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-22)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns, Davion Mitchell, Kel'el Ware
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Davion Mitchell, Tyler Herro, Kel'el Ware, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
+- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 3 maç · son 3 maç: 29dk 14.0p 4.0r 1.0 3PM FG %60 — Neemias Queta'den iyi değil (görüşe göre)
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 4 maç · son 4 maç: 27dk 7.5p 3.5r 1.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · STASH · sakat ama ~23.11 dönüyor · görüş 2026-11-21 · H6 3 maç · son 1 maç: 18dk 11.0p 2.0r 4.0s 1.0b 1.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
-- **De'Andre Hunter (SAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-22 · H6 3 maç · son 3 maç: 38dk 19.0p 4.3r 2.7 3PM FG %53 — Neemias Queta'den iyi değil (görüşe göre)
 - **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-21 · H6 3 maç · son 3 maç: 31dk 5.3p 5.7r 1.0b FG %25 — Neemias Queta'den iyi değil (görüşe göre)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-11-18 · H6 3 maç · son 4 maç: 26dk 20.0p 6.0r 3.2 3PM FG %60 — Neemias Queta'den iyi değil (görüşe göre)
 - **Tre Jones (CHI)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 27) · görüş 2026-11-16 · H6 3 maç · son 3 maç: 21dk 12.7p 1.7r 1.7s FG %52 — Neemias Queta'den iyi değil (görüşe göre)
@@ -30,14 +30,11 @@ _Son maç günü: 2026-11-21_
 - 🆕 **Norman Powell** (CHI, BENİM) Day-To-Day: Powell is questionable for Sunday's game against the Nuggets due to a right hamstring strain. → dakika açılabilir: Isaac Okoro, Patrick Williams, Tre Jones
 - 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (illness) won't play in Saturday's game versus the Trail Blazers. → dakika açılabilir: Landry Shamet, Miles McBride, Mohamed Diawara
 - 🆕 **Grayson Allen** (CHA, BENİM) Day-To-Day: Allen (concussion) has been ruled out for Friday's game against Atlanta. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
-- 🆕 **Zion Williamson** (NOP, Roosters) Out: Williamson is out for Saturday's game against the Spurs due to a left thigh contusion. → dakika açılabilir: Herbert Jones, Jordan Poole, Trendon Watford
 - 🆕 **Trey Murphy III** (NOP, SRTKLR) Out: Murphy (knee) has been ruled out for Saturday's game against the Spurs. → dakika açılabilir: Herbert Jones, Jordan Poole, Trendon Watford
+- 🆕 **Zion Williamson** (NOP, Roosters) Out: Williamson is out for Saturday's game against the Spurs due to a left thigh contusion. → dakika açılabilir: Herbert Jones, Jordan Poole, Trendon Watford
 - Sakatlık listesinden çıkanlar (sahipli): Ty Jerome, Tyrese Maxey, Deni Avdija
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
-- **De'Andre Hunter (SAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-22 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 41dk (beklenen ~33); dakikası arttı: son 3 maç 40dk (önceki maçlar 32); Ben Simmons yokken 34dk (normalde 27); Ben Simmons sezonu kapattı — o maçta Maxime Raynaud, Ben Simmons, Jonathan Mogbo oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 38dk 19.0p 4.3r 2.7 3PM FG %53 · gelecek hafta 3 maç
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: düzenli ilk 5 oyuncusu (~29dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 4 maç: 27dk 7.5p 3.5r 1.0 3PM FG %50 · gelecek hafta 4 maç
@@ -62,6 +59,9 @@ _Son maç günü: 2026-11-21_
 - **Jaylon Tyson (CLE)** — ROS Top 150–150+ · görüş 2026-11-21
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi; Evan Mobley yokken 32dk (normalde 21); Evan Mobley dönüşü ~29.11 bekleniyor
   - son 8 maç: 24dk 9.5p 3.1r 1.6 3PM FG %41 · gelecek hafta 3 maç
+- **Mike Conley (BOS)** — ROS 150+ · görüş 2026-11-22
+  - Veride: beklenenden çok dakika aldı: 18dk (beklenen ~9); normalinin çok üstünde üretti (top çalma, FG%, üçlük); Derrick White yokken 18dk (normalde 9) ama o maçlarda Jayson Tatum da yoktu ve yakında dönüyor; Jayson Tatum yokken 18dk (normalde 9) ama o maçlarda Derrick White da yoktu ve yakında dönüyor — o maçta Derrick White, Jayson Tatum oynamadı → büyük ihtimalle onların dakikası
+  - son 1 maç: 18dk 19.0p 4.0r 3.0s 4.0 3PM FG %86 · gelecek hafta 3 maç
 
 ## 5. Kadrom
 - ⚠️ Norman Powell: gün gün: Powell is questionable for Sunday's game against the Nuggets due to a right hamstring strain.
@@ -73,11 +73,12 @@ _Son maç günü: 2026-11-21_
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, STL, FG%, FT%, TO · geride PTS, AST, BLK, 3PM · oynanan maç 22–24 · kalan maç 5–9
 - Gelecek hafta (H6, The Monk): benim ilk 10 32 maç vs The Monk 33
-- H6 önerilen ilk 10: Neemias Queta† 3, Tyler Herro 4, John Collins 3, Austin Reaves 3, Karl-Anthony Towns† 3, Jaxson Hayes 3, Davion Mitchell 3, Kel'el Ware 4, Matisse Thybulle 3, Zach LaVine 3 · yedek: Norman Powell† 3, Kevin Huerter† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Karl-Anthony Towns† 3, Davion Mitchell 3, Tyler Herro 4, Kel'el Ware 4, John Collins 3, Jaxson Hayes 3, Matisse Thybulle 3, Zach LaVine 3, Austin Reaves 3, Neemias Queta† 3 · yedek: Kevin Huerter† 3, Norman Powell† 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Neemias Queta C (bbm), Kevin Huerter G (espn), Norman Powell F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, FG%, FT%, TO · geride PTS, REB, 3PM · punt: AST (14%)
 - En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +12%, REB -8%, STL +6%, BLK -13%, 3PM +11%, FG% -19%, FT% +13%, TO -3%)
 
 ## Kontrol (docs/tavsiye.md)
-- ✅ 13/13 kural geçti
+- ❌ Uzun süreli açığı olan boştaki oyuncu radarda: De'Andre Hunter
+- Geçen: 12/13
 
