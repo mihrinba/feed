@@ -104,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K526 | P3 | **Outlook: tarih başlık satırında, until çipin yanında (Serhat 22 Kas 01:17).** S305. | Bitti | S305 | main |
 | K525 | P3 | **Oyuncu kartı bandı: çipler takım satırıyla hizalı, yıldız ⇄'nin yanında (Serhat 22 Kas 01:15).** S299. | Bitti | S299 | main |
 | K524 | P3 | **Budgets'ta takım adları Standings'teki gibi (Serhat 22 Kas 01:12):** renkli daire + iki harf. S298. | Bitti | S298 | main |
 | K523 | P2 | **NBA › Schedule'da hafta seçince sütunlar kayıyor (Serhat 22 Kas 01:11):** başlık tarihini korur ("● picked" yazısı yok, mor renk seçili der), tablo sabit sütun genişlikli. | Bitti | F141 | main |
