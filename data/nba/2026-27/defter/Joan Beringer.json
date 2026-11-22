@@ -1,0 +1,175 @@
+{
+ "team": "MIN",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A young, long rim-protecting center in his second season: rebounds, blocks and efficient finishing around the basket on very low volume, no threes and weak free throws. His value is all per minute; at backup minutes there is not enough of it. Fits a punt-FT build only if he ever starts.",
+   "at": "2026-11-22T08:00:48Z"
+  },
+  "role": {
+   "text": "Backup center behind Rudy Gobert, off the bench in every game but one this season. His minutes have barely moved: 18.7 in October, 15.6 in November, 16.8 over his last five games. They jump only when Gobert is off the floor: a start and 34 minutes on Oct 31 with Gobert (back) out, and 26 minutes on Nov 17 when Gobert had four fouls. Anthony Edwards's and Donte DiVincenzo's absences moved guard minutes, not his. Best guess: 16 minutes behind a healthy Gobert. Gobert has played 70 or more games four seasons running, so a long starting run is not the base case.",
+   "at": "2026-11-22T08:00:48Z"
+  },
+  "categories": {
+   "text": "Rebounds come at a high rate per minute and settle quickly, so this season's rate carries most of the weight. Blocks were higher per minute as a rookie than this season, but blocks need many more games to settle, so the rate sits between the two. Points per minute fell this season as he takes fewer shots; free throws are weak in both seasons.",
+   "rows": [
+    {
+     "cat": "reb",
+     "per30": 10.5,
+     "conf": "high",
+     "basis": "11.0 per 30 this season over 287 minutes (17 games); 8.7 per 30 as a rookie over 316 minutes"
+    },
+    {
+     "cat": "blk",
+     "per30": 2.3,
+     "conf": "medium",
+     "basis": "2.1 per 30 this season (20 blocks in 287 minutes), 2.7 per 30 as a rookie in fewer, scattered minutes"
+    },
+    {
+     "cat": "pts",
+     "per30": 10.0,
+     "conf": "medium",
+     "basis": "8.9 per 30 this season on fewer shots; 14.8 per 30 as a rookie in spot minutes"
+    },
+    {
+     "cat": "ast",
+     "per30": 0.8,
+     "conf": "medium",
+     "basis": "0.7 per 30 this season, about 1.1 as a rookie"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.65,
+     "conf": "low",
+     "basis": "0.6 per 30 this season, 0.8 as a rookie; steals need many games"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.0,
+     "conf": "high",
+     "basis": "no three-point attempts in his career"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.05,
+     "conf": "high",
+     "basis": "1.05 per 30 this season, 1.1 as a rookie"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.62,
+     "conf": "medium",
+     "basis": "59% this season on 54 shots; 66% as a rookie on about 100; nearly all at the rim"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.65,
+     "conf": "low",
+     "basis": "58% this season on 36 attempts, 70% as a rookie on a similar number"
+    }
+   ],
+   "at": "2026-11-22T08:00:48Z"
+  },
+  "health": {
+   "text": "Nasal fracture on Nov 6: left that game after 7 minutes and missed no games. Nothing else on record; his rookie-season absences were coach's decisions, not injuries.",
+   "at": "2026-11-22T08:00:48Z"
+  },
+  "schedule": {
+   "text": "Minnesota is a winning team that blows out opponents often; blowouts have not changed his minutes (16.4 in blowouts against 17.1 in close games). Gobert has not rested on back-to-backs this season; the next back-to-back is Dec 1-2.",
+   "at": "2026-11-22T08:00:48Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Rookie, deep reserve",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "40 games at 7.9 minutes, ranked 370th; 17 straight coach's-decision games early. His three starts came at about 25 minutes with a big per-minute line, and in the six games Gobert missed he played 25 minutes. April brought 17 minutes, 5.2 rebounds and 2.2 blocks.",
+   "lesson": "At 25 minutes as a starter he produced like a rosterable big; at bench minutes he has no value."
+  },
+  {
+   "id": "2026-27",
+   "title": "Gobert's backup",
+   "from": "2026-10-21",
+   "to": null,
+   "closed": false,
+   "text": "Backup center at about 16 minutes. Oct 31: started with Gobert (back) out, 34 minutes. Nov 6: nasal fracture, no games missed. Nov 17: 26 minutes, 13 rebounds and 4 blocks with Gobert in foul trouble. Nov 21: 16 minutes off the bench, 3 blocks.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Backup center behind a healthy Gobert at about 16 minutes; 8 blocks over his last five games without more minutes.",
+  "min": 16,
+  "available": true,
+  "at": "2026-11-22T08:00:48Z"
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes behind Gobert",
+   "value": 16,
+   "conf": "high",
+   "basis": "18.7 in October, 15.6 in November, 16.8 over the last five games",
+   "test": "5-game average; above 20 without a Gobert absence moves the view"
+  },
+  {
+   "id": "gobert",
+   "what": "Gobert stays healthy and starting",
+   "value": "yes",
+   "conf": "medium",
+   "basis": "70 or more games in four straight seasons; one back absence this season",
+   "test": "Gobert on the injury report for more than one game"
+  },
+  {
+   "id": "blk",
+   "what": "blocks per 30 minutes",
+   "value": 2.3,
+   "conf": "medium",
+   "basis": "2.1 this season, 2.7 as a rookie",
+   "test": "10-game average per 30 minutes"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 16,
+   "pts": 5.33,
+   "reb": 5.6,
+   "ast": 0.43,
+   "stl": 0.35,
+   "blk": 1.23,
+   "tpm": 0.0,
+   "tov": 0.56,
+   "fg": 0.62,
+   "ft": 0.65
+  },
+  "rank_est": 211
+ },
+ "scenarios": [
+  {
+   "id": "start",
+   "dir": "up",
+   "tier": "Top 100",
+   "if": "starts while Gobert is out",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "his rookie starts and Gobert-absence games came at about 25 minutes, a line near the Top 100; Gobert rarely misses time"
+  }
+ ],
+ "changes": [
+  {
+   "what": "notebook set up at 150+ (about 200th)",
+   "why": "16 minutes behind Gobert with this season's rates blended with his rookie year",
+   "event": "review:Joan Beringer:2026-11-22:due",
+   "at": "2026-11-22T08:00:48Z"
+  }
+ ],
+ "at": "2026-11-22T08:01:16Z",
+ "player": "Joan Beringer"
+}
