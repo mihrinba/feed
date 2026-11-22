@@ -104,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K523 | P2 | **NBA › Schedule'da hafta seçince sütunlar kayıyor (Serhat 22 Kas 01:11):** başlık tarihini korur ("● picked" yazısı yok, mor renk seçili der), tablo sabit sütun genişlikli. | Bitti | F141 | main |
 | K522 | P2 | **Edit lineup'ta mor şerit ve Done satırı (Serhat 22 Kas 01:08):** Edit yerinde Done'a dönüşür, açıklama yok. S303. | Bitti | S303 | main |
 | K521 | P3 | **Outlook kutusunun başlığı yoktu (Serhat 22 Kas 01:01).** S305. | Bitti | S294 | main |
 | K520 | P2 | **Players filtre çiplerinin eni seçime göre değişiyor, çipler satır içinde kayıyor (Serhat 22 Kas 00:58):** "Free agents / All players", "Last week / Last 2 weeks / Season", "View: Stats / Form", "Our view · 2" yazı uzunluğuna göre genişleyip daralıyor; yanındaki çipler ve ikinci satır yer değiştiriyor. Öneri: çipler iki satırda sabit ızgara (3 + 3, eşit genişlik, uzun yazı kısalır), seçim yazının rengini değiştirir, yerini değil. Önce çizim. | Bitti (S304) | S287, S289 | main |

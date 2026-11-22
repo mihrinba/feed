@@ -7426,6 +7426,10 @@ html body .olk.olk2:has(.olbh) .olh2{padding-top:6px !important}
   html body #mus .m2r .m2ed.m2rs{margin-left:auto;margin-right:6px;border-color:rgba(255,255,255,.3);opacity:.85}
   html body #mus .m2r .m2ed.m2rs + .m2ed{margin-left:0}
 }
+/* K523 (Serhat 22 Kas 01:11, "seçince oynamasın"): NBA › Schedule — picking a week keeps every column where it was: the header keeps its date
+   (purple says picked), the team column always keeps room for the yours / total pills */
+html body .scht th.schT{width:132px;min-width:132px;max-width:132px;box-sizing:border-box} html body .scht thead th[data-schwk],html body .scht td{min-width:56px;width:56px;box-sizing:border-box}
+html body .scht th.schT .schy,html body .scht th.schT .schsum{flex:none}
 </style>
 </head>
 <body>
@@ -8850,7 +8854,7 @@ function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : 
   const rows = T.slice().sort((a, b) => schAZ ? a.localeCompare(b) : bySum ? SUM(b) - SUM(a) || a.localeCompare(b) : C[b][k] - C[a][k] || nx(b) - nx(a) || a.localeCompare(b));   // F140 (Serhat 19 Kas): Team → A–Z; any week (the playoff weeks too) → most games
   const lv = n => n >= 5 ? 'g5' : n === 4 ? 'g4' : n === 3 ? 'g3' : n === 2 ? 'g2' : 'g1', isCur = w => w.start <= today && w.end >= today;
   const ON = i => i === k && !schAZ && !bySum;
-  const th = W.map((w, i) => `<th data-schs="${i}" data-schwk="${w.week}" class="${ON(i) ? 'on' : ''}${schPick.has(w.week) ? ' pk' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${ON(i) ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${schPick.has(w.week) ? '● picked' : isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
+  const th = W.map((w, i) => `<th data-schs="${i}" data-schwk="${w.week}" class="${ON(i) ? 'on' : ''}${schPick.has(w.week) ? ' pk' : ''}${isCur(w) ? ' cur' : ''}${w.po ? ' po' : ''}" aria-sort="${ON(i) ? 'descending' : 'none'}"${w.po ? ' title="Fantasy playoffs"' : ''}><b>W${w.week}${w.po ? '<i class="schp">P</i>' : ''}</b><small>${isCur(w) ? 'now' : schMd(w.start)}</small></th>`).join(''), tbd = W.some(w => Object.entries(D.nsched || {}).some(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g.includes('TBD'))));
   const tr = rows.map(t => `<tr><th class="schT" data-scht="${t}" data-schw="${W[k].week}">${tdot(t)}<b>${t}</b>${mine[t] ? `<i class="schy" title="${mine[t]} of your players">${mine[t]}</i>` : ''}${PK.length ? `<i class="schsum" title="Games in the picked weeks">${SUM(t)}</i>` : '<i class="schsum k471" aria-hidden="true">00</i>'}</th>${C[t].map((n, i) => `<td class="${lv(n)}${ON(i) ? ' on' : ''}${schPick.has(W[i].week) ? ' pk' : ''}${W[i].po ? ' po' : ''}" data-scht="${t}" data-schw="${W[i].week}">${n}</td>`).join('')}</tr>`).join('');
   return nbSw() + `<div class="card schc"><div class="nbh">Games per fantasy week</div><div class="schpkh">${PK.length ? `<b>${PK.map(i => 'W' + W[i].week).join(' + ')}</b> · purple = total${bySum ? ', sorted' : ''} · <button data-schclr>clear</button>` : `Long-press a week (⇧-click) to total it`}</div><div class="schsc"><table class="scht"><thead><tr><th class="schT${schAZ ? ' on' : ''}" data-schs="t" aria-sort="${schAZ ? 'ascending' : 'none'}">Team${schAZ ? ' ▴' : ''}</th>${th}</tr></thead><tbody>${tr}</tbody></table></div><div class="nbnote">Tap a week to sort · tap a number for the games and the best free agents${tbd ? ' · NBA Cup weeks (early Dec) are not final until the NBA sets the games' : ''}</div></div>`; }
 let schLP = null, schLPdone = false;
