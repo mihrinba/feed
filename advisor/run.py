@@ -57,7 +57,12 @@ def lineup_week(cal, ams_day):
     """Lineup Pazartesi (ABD maçları başlayınca) kilitlenir: Pazartesi sabahı kurulacak lineup BU haftanın,
     Salı–Pazar arası ise gelecek haftanın."""
     w = max(1, cal.week_of(ams_day))
-    return w if cal.week_range(w)[0] == ams_day else w + 1   # K575: the lock is the week's first day (a two-week matchup has none on its second Monday)
+    # K577 (Serhat 22 Kas 20:16): every Monday locks a lineup, also the second Monday of a two-week matchup (W7 7 Dec, W17 22 Feb):
+    # that Monday's lineup is this matchup's second half; Tuesday–Sunday the next lock's week
+    if ams_day.weekday() == 0:
+        return w
+    nm = ams_day + dt.timedelta(days=(7 - ams_day.weekday()) % 7 or 7)
+    return max(1, cal.week_of(nm))
 
 
 def offline_inputs(cal, today, far):

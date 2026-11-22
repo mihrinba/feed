@@ -70,8 +70,7 @@ def run(ctx, D, signals):
     # 6) Pazartesi sabahı lineup bu haftanın
     bad = []
     ams = ((getattr(ctx, "now", None) or dt.datetime.now(dt.timezone.utc)) + dt.timedelta(hours=1)).date()
-    _c = getattr(ctx, "cal", None)
-    if (_c.week_range(ctx.cur_week)[0] == ams if _c else ams.weekday() == 0) and D["next"]["week"] != ctx.cur_week:
+    if ams.weekday() == 0 and D["next"]["week"] != ctx.cur_week:   # K577: every Monday is a lock (also mid two-week matchup)
         bad = [f"Pazartesi ama lineup H{D['next']['week']} için"]
     add("lineup_haftasi", "Pazartesi sabahı önerilen lineup o haftanın", bad)
 

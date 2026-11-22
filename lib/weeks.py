@@ -66,11 +66,3 @@ def next_week(d):
         return c.week_range(c.week_of(d) + 1)
     s = d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)
     return s, s + dt.timedelta(days=6)
-
-
-def is_week_start(d):
-    """d is the first day of a fantasy week (the lineup locks that day). Without a calendar: Monday."""
-    c = _cal()
-    if c and d > c.week1_end:
-        return c.week_range(c.week_of(d))[0] == d
-    return d.weekday() == 0
