@@ -42,31 +42,31 @@
 - Ziaire Williams (LAL) · ROS Top 150–150+ · görüş 2026-11-19
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +3.6 Kentavious Caldwell-Pope (PHI) · son 4 maç: 30dk 7.0p 4.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 33dk (önceki maçlar 23) · ilk beşe girdi · Jaylen Brown yokken 29dk (normalde 23); Jaylen Brown dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · Dean Wade yokken 30dk (normalde 22); Dean Wade dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 35dk 11.0p 1.0r 3.0 3PM FG %67 (maç değeri -1.2)
-- +2.1 Anfernee Simons (PHI) · son 4 maç: 26dk 14.2p 0.8r 2.2 3PM FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · Jaylen Brown yokken 32dk (normalde 21); Jaylen Brown dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · Dean Wade yokken 26dk (normalde 22); Dean Wade dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
+- +3.6 Kentavious Caldwell-Pope (PHI) · son 4 maç: 30dk 7.0p 4.0r 1.8 3PM FG %47 · dakikası arttı: son 3 maç 33dk (önceki maçlar 23) · ilk beşe girdi · Dean Wade yokken 30dk (normalde 22); Dean Wade dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · Jaylen Brown yokken 29dk (normalde 23); Jaylen Brown dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 35dk 11.0p 1.0r 3.0 3PM FG %67 (maç değeri -1.2)
+- +2.1 Anfernee Simons (PHI) · son 4 maç: 26dk 14.2p 0.8r 2.2 3PM FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · Dean Wade yokken 26dk (normalde 22); Dean Wade dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · Jaylen Brown yokken 32dk (normalde 21); Jaylen Brown dönüşü ~23.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +1.5 De'Andre Hunter (SAC) · son 3 maç: 38dk 19.0p 4.3r 2.7 3PM FG %53 · dakikası arttı: son 3 maç 40dk (önceki maçlar 32) · Ben Simmons yokken 34dk (normalde 27); Ben Simmons sezonu kapattı · gelecek hafta 3 maç · dün gece ilk 5: 41dk 20.0p 6.0r 1.0b 2.0 3PM FG %45 (maç değeri +2.0)
-- +0.9 Allen Graves (TOR) · son 4 maç: 23dk 8.5p 5.2r 1.2s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 26dk (önceki maçlar 12) · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 16dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 3 maç
+- +0.9 Allen Graves (TOR) · son 4 maç: 23dk 8.5p 5.2r 1.2s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 26dk (önceki maçlar 12) · Kawhi Leonard yokken 16dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 3 maç
 - +0.8 Javonte Green (DET) · son 3 maç: 27dk 12.0p 4.7r 2.0 3PM FG %55 · dakikası arttı: son 3 maç 27dk (önceki maçlar 17) · Duncan Robinson yokken 27dk (normalde 17); Duncan Robinson dönüşü ~27.11 bekleniyor · gelecek hafta 3 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Johni Broome (MIN) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.5 Kenrich Williams (OKC) · son 3 maç: 23dk 8.7p 2.7r 2.0s 1.0b 1.0 3PM FG %58 · dakikası arttı: son 3 maç 29dk (önceki maçlar 19) · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 3 maç
 - +0.3 Derrick Jones Jr. (LAC) · son 4 maç: 27dk 7.5p 3.5r 1.0 3PM FG %50 · gelecek hafta 4 maç
 - +0.3 Grant Nelson (BKN) · gün gün: Nelson (ankle) has been ruled out for Friday's game against Orlando. · gelecek hafta 4 maç
-- +0.2 Trayce Jackson-Davis (TOR) · son 2 maç: 16dk 5.5p 4.5r 1.0s 1.0b FG %56 · dakikası arttı: son 3 maç 16dk (önceki maçlar 3) · RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 3 maç
+- +0.2 Trayce Jackson-Davis (TOR) · son 2 maç: 16dk 5.5p 4.5r 1.0s 1.0b FG %56 · dakikası arttı: son 3 maç 16dk (önceki maçlar 3) · Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 3 maç
 - -0.1 Ryan Conwell (MIA) · son 2 maç: 28dk 13.5p 2.5r 1.0s 1.0b 2.0 3PM FG %39 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · hücumda daha fazla top alıyor · gelecek hafta 3 maç
 - -0.2 Dean Wade (PHI) · son 2 maç: 34dk 10.0p 9.0r 1.0s 1.5b 2.0 3PM FG %58 · dakikası arttı: son 3 maç 34dk (önceki maçlar 26) · hücumda daha fazla top alıyor · Out: Wade (hamstring) won't play Saturday against the Bucks. · gelecek hafta 4 maç
-- -0.2 Michael Ajayi (CHA) · gelecek hafta 3 maç
-- -0.2 Harrison Ingram (UTA) · gelecek hafta 3 maç
-- -0.2 Quadir Copeland (HOU) · gelecek hafta 3 maç
-- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
+- -0.2 Amari Williams (BOS) · gelecek hafta 3 maç
 - -0.2 Kobe Bufkin (UTA) · gelecek hafta 3 maç
-- -0.2 Zack Austin (CLE) · gelecek hafta 3 maç
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
+- -0.2 Quadir Copeland (HOU) · gelecek hafta 3 maç
+- -0.2 Jonas Aidoo (UTA) · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
+- -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
 
 ## 2026-11-21 gecesi boştakilerden öne çıkanlar
 - Mike Conley (BOS) yedek: 18dk 19.0p 4.0r 3.0s 4.0 3PM FG %86
