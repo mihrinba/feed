@@ -11,20 +11,20 @@
    "at": "2026-11-21T07:56:36Z"
   },
   "categories": {
-   "text": "Rebounds and blocks have grown every season (blocks 1.5, then 2.3 per 30 minutes, and 4.0 in his first three games this season), but three games are too few to carry much weight, so the level stays close to last season's: about 9.6 rebounds and 2.4 blocks per 30. Field goals stay efficient; free throws stay bad.",
-   "at": "2026-11-16T07:16:03Z",
+   "text": "Seven games in, the rates are weighted the way the projection weights them: this season's minutes against his past seasons. Rebounds run above last season, blocks a little below, and the steals are mostly noise. Field goals stay efficient; free throws stay bad.",
+   "at": "2026-11-22T18:02:02Z",
    "rows": [
     {
      "cat": "reb",
-     "per30": 9.6,
+     "per30": 9.8,
      "conf": "high",
-     "basis": "9.2 (2024-25) and 8.9 (2025-26) per 30; 11.4 per 30 this season in 61 minutes, three games, so about a third of the weight"
+     "basis": "11.8 per 30 this season in 159 minutes (7 games), 8.9 last season and 9.2 as a rookie; weighted like the projection, season minutes against the past"
     },
     {
      "cat": "blk",
-     "per30": 2.4,
+     "per30": 2.2,
      "conf": "medium",
-     "basis": "rising every season: 1.5 per 30 as a rookie, 2.3 last season; 4.0 in 61 minutes this season is three games, so it nudges the rate only slightly above last season's"
+     "basis": "1.85 per 30 this season in 7 games, 2.3 last season, 1.5 as a rookie; blocks settle slowly, so last season still carries most of the weight"
     },
     {
      "cat": "fg",
@@ -40,21 +40,21 @@
     },
     {
      "cat": "pts",
-     "per30": 10.5,
+     "per30": 9.0,
      "conf": "medium",
-     "basis": "10.8 per 30 this season, 10.2 and 8.7 before; follows minutes"
+     "basis": "8.5 per 30 this season, 8.7 and 10.2 before; follows minutes"
     },
     {
      "cat": "stl",
-     "per30": 0.6,
+     "per30": 0.65,
      "conf": "medium",
-     "basis": "0.5 per 30 in both past seasons; 1.0 this season is noise (steals need ~12 games)"
+     "basis": "1.3 per 30 this season, 0.5 in both past seasons; steals need many games, so mostly the past"
     },
     {
      "cat": "ast",
-     "per30": 2.2,
+     "per30": 1.85,
      "conf": "medium",
-     "basis": "3.0 per 30 this season on a small sample, 1.6-2.0 before"
+     "basis": "1.85 per 30 this season, 1.6-2.0 before"
     },
     {
      "cat": "tpm",
@@ -64,9 +64,9 @@
     },
     {
      "cat": "tov",
-     "per30": 1.15,
+     "per30": 1.25,
      "conf": "high",
-     "basis": "1.2 per 30 in both seasons"
+     "basis": "1.3 per 30 this season, 1.2 in both past seasons"
     }
    ]
   },
@@ -118,8 +118,8 @@
   }
  ],
  "today": {
-  "text": "Starting center: started all four games back from the knee, as expected, and again on Nov 21, when 35 minutes came with Zion Williamson out and Queen starting beside him in a blowout. The estimate stays 24 as the starter.",
-  "at": "2026-11-22T06:57:45Z",
+  "text": "Starting center at about 24 minutes. The 35 on Nov 21 came in a 23-point loss with Zion Williamson out and does not move the estimate. At 24 minutes the line sits just outside the Top 150.",
+  "at": "2026-11-22T18:02:02Z",
   "min": 24,
   "available": true
  },
@@ -150,24 +150,24 @@
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "150+",
   "range": [
    "Top 150",
    "150+"
   ],
-  "rank_est": 131,
   "line": {
    "min": 24,
-   "pts": 8.4,
-   "reb": 7.68,
-   "ast": 1.76,
-   "stl": 0.48,
-   "blk": 1.92,
+   "pts": 7.2,
+   "reb": 7.84,
+   "ast": 1.48,
+   "stl": 0.52,
+   "blk": 1.76,
    "tpm": 0.0,
-   "tov": 0.92,
+   "tov": 1.0,
    "fg": 0.56,
    "ft": 0.58
-  }
+  },
+  "rank_est": 151
  },
  "scenarios": [
   {
@@ -237,8 +237,14 @@
    "what": "starter assumption: confidence medium -> high",
    "why": "started all four games back from the knee as expected (watch w1 hit), and again on Nov 21",
    "event": "watch:Yves Missi:w1:hit"
+  },
+  {
+   "at": "2026-11-22T18:02:02Z",
+   "what": "Top 150 -> 150+, range Top 150 - 150+",
+   "why": "with seven games of rates weighted like the projection, the 24-minute line ranks about 151st (the projection's line 161st); 26 minutes would put him back inside the Top 150",
+   "event": "review:Yves Missi:2026-11-22:due"
   }
  ],
  "player": "Yves Missi",
- "at": "2026-11-22T06:59:09Z"
+ "at": "2026-11-22T18:02:44Z"
 }

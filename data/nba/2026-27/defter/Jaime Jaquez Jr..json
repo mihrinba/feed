@@ -7,8 +7,8 @@
    "at": "2026-11-20T07:01:09Z"
   },
   "role": {
-   "text": "Milwaukee's second scorer behind Tyler Herro (about 20 usage per 36 against Herro's 24). He started the first 11 games, then moved to the bench on Nov 11 with no change in role: 27.5 minutes as a starter, 26.6 off the bench. The last two games ran 23 and 22 minutes, the second with Nate Ament starting at forward while Kyle Kuzma sat. Best guess: 28 minutes, his 2025-26 level (28.3) and this season's close-game average (28.2).",
-   "at": "2026-11-20T07:01:09Z"
+   "text": "Milwaukee's second scorer behind Tyler Herro (about 20 usage per 36 against Herro's 24). He started the first 11 games, moved to the bench on Nov 11 with no change at first (30 and 28 minutes), then fell to 23 and 22, and started again on Nov 21 with Kuzma and Turner back but played 25 while Brayden Burries took 26 off the bench. All three short nights were losses by 10 or fewer, so it is the rotation, not blowouts. Best guess: 26 minutes, between his season average (27.1) and the recent games.",
+   "at": "2026-11-22T18:06:32Z"
   },
   "categories": {
    "text": "The scoring and rebounding rates have been steady for three seasons. The change this season is threes: twice the attempts at a hot 42%, so the attempts stay and the makes come down. Assists fell with Herro handling the ball. The rates below blend this season's 435 minutes with the two Miami seasons.",
@@ -118,19 +118,19 @@
   }
  ],
  "today": {
-  "text": "Started on Nov 21 with Kuzma and Turner back, but played 25 minutes; three games in a row at 22 to 25 after 28 to 30 earlier in November. The 28-minute estimate is under pressure.",
-  "at": "2026-11-22T06:57:45Z",
-  "min": 28,
+  "text": "Started on Nov 21 with Kuzma and Turner back but played 25 minutes; three games in a row at 22 to 25, while Burries (26 off the bench) and Ament keep rotation roles. Estimate 26 minutes, which puts his line outside the Top 150.",
+  "at": "2026-11-22T18:06:32Z",
+  "min": 26,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes a game",
-   "value": 28,
+   "value": 26,
    "conf": "medium",
-   "basis": "27.2 this season, 28.2 in close games, 28.3 last season",
-   "test": "5-game average; under 26 drops him outside the Top 150"
+   "basis": "27.1 this season but 23, 22 and 25 in the last three close losses; 25.6 over the last five; Burries, Ament and Rollins all hold rotation roles",
+   "test": "5-game average; 30+ puts him back at the Top 150 edge"
   },
   {
    "id": "tpa",
@@ -150,24 +150,24 @@
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "150+",
   "range": [
    "Top 150",
    "150+"
   ],
   "line": {
-   "min": 28,
-   "pts": 14.65,
-   "reb": 5.23,
-   "ast": 3.64,
-   "stl": 0.75,
-   "blk": 0.19,
-   "tpm": 1.31,
-   "tov": 2.05,
+   "min": 26,
+   "pts": 13.61,
+   "reb": 4.85,
+   "ast": 3.38,
+   "stl": 0.69,
+   "blk": 0.17,
+   "tpm": 1.21,
+   "tov": 1.91,
    "fg": 0.465,
    "ft": 0.766
   },
-  "rank_est": 153
+  "rank_est": 177
  },
  "scenarios": [
   {
@@ -176,8 +176,17 @@
    "tier": "150+",
    "if": "minutes fall below 26",
    "p": "possible",
+   "status": "happened",
+   "why": "25 minutes of his line ranks about 186th; the last two games ran 23 and 22; Nov 18 to 21 ran 23, 22 and 25, and the view moved to 150+"
+  },
+  {
+   "id": "min30",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "minutes back to 30",
+   "p": "possible",
    "status": "waiting",
-   "why": "25 minutes of his line ranks about 186th; the last two games ran 23 and 22"
+   "why": "about 143rd to 149th at 30 minutes; he played 28 to 30 earlier in November"
   }
  ],
  "changes": [
@@ -186,8 +195,14 @@
    "what": "notebook set up at Top 150 (about 155th at 28 minutes, inside the 10-place margin of the tier), range Top 150 to 150+",
    "why": "second-scorer line at 28 minutes; the new three-point volume stays while the accuracy cools",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-22T18:06:32Z",
+   "what": "minutes 28 to 26; view Top 150 to 150+, range unchanged (Top 150 to 150+)",
+   "why": "three straight close games at 22 to 25 minutes with Burries and Ament in the rotation; 26 minutes ranks about 177th to 184th, well past the 10-place margin",
+   "event": "review:Jaime Jaquez Jr.:kr32_tier"
   }
  ],
  "player": "Jaime Jaquez Jr.",
- "at": "2026-11-22T06:59:09Z"
+ "at": "2026-11-22T18:09:47Z"
 }

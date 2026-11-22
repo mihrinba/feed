@@ -127,8 +127,8 @@
   }
  ],
  "today": {
-  "text": "Bench guard at about 21 minutes once the injured guards return, about 23 while Curry is out. Started Nov 19 only because Green sat (elbow, due back about Nov 22): 25 minutes, five fouls, a 28-point loss. Healthy.",
-  "at": "2026-11-20T06:58:42Z",
+  "text": "Healthy bench guard at about 21 minutes, about 23 while Curry is out; Cryer holds the open start and Melton starts only when Green sits. At 21 minutes the line ranks just outside the Top 150.",
+  "at": "2026-11-22T18:02:02Z",
   "min": 21,
   "available": true
  },
@@ -159,7 +159,7 @@
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "150+",
   "range": [
    "Top 150",
    "150+"
@@ -176,7 +176,7 @@
    "fg": 0.4,
    "ft": 0.82
   },
-  "rank_est": 147
+  "rank_est": 155
  },
  "scenarios": [
   {
@@ -185,8 +185,8 @@
    "tier": "Top 100",
    "if": "wins the open start back at about 26 minutes while Curry is out",
    "p": "possible",
-   "status": "waiting",
-   "why": "at 26 minutes the line ranks about 101st, at 27 about 88th"
+   "status": "dropped",
+   "why": "at 25 minutes as a starter the line ranks about 121st, Top 150 rather than Top 100 (new scenario start25)"
   },
   {
    "id": "min18",
@@ -194,8 +194,8 @@
    "tier": "150+",
    "if": "the returning guards hold him near 18 minutes",
    "p": "possible",
-   "status": "waiting",
-   "why": "at 18 minutes the line ranks about 185th"
+   "status": "dropped",
+   "why": "the view itself is now 150+ at 21 minutes; 18 minutes is inside it"
   },
   {
    "id": "health",
@@ -205,6 +205,15 @@
    "p": "possible",
    "status": "waiting",
    "why": "three straight seasons with long absences"
+  },
+  {
+   "id": "start25",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "wins the open start back at about 25 minutes",
+   "p": "possible",
+   "status": "waiting",
+   "why": "at 25 minutes the line ranks about 121st"
   }
  ],
  "changes": [
@@ -213,8 +222,14 @@
    "what": "notebook set up at Top 150 (about 149th), range Top 150 - 150+",
    "why": "the expected line at 21 minutes, with his high steal rate kept and the threes settling at about 36%, ranks about 149th, the edge of the Top 150",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-22T18:02:02Z",
+   "what": "Top 150 -> 150+, range Top 150 - 150+",
+   "why": "the 21-minute line now ranks about 155th in the notebook and 164th in the projection; the start would bring him back inside",
+   "event": "review:De'Anthony Melton:2026-11-22:due"
   }
  ],
  "player": "De'Anthony Melton",
- "at": "2026-11-20T07:02:05Z"
+ "at": "2026-11-22T18:02:44Z"
 }

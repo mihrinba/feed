@@ -104,13 +104,13 @@
    "from": "2026-10-22",
    "to": null,
    "closed": false,
-   "text": "11 minutes in the opener on Oct 22, then an ankle injury cost three games. Back on Oct 30 as the starter at 29 to 34 minutes, with usage up to 14.5 per 36, but 32% from three holds his season rank outside the Top 150. Nov 16: 27 minutes with five fouls in a 13-point loss at Phoenix. Nov 18: 26 minutes and no threes in a 4-point win over Boston.",
+   "text": "11 minutes in the opener on Oct 22, then an ankle injury cost three games. Back on Oct 30 as the starter at 29 to 34 minutes, with usage up to 14.5 per 36, but 32% from three holds his season rank outside the Top 150. Nov 16: 27 minutes with five fouls in a 13-point loss at Phoenix. Nov 18: 26 minutes and no threes in a 4-point win over Boston. Nov 20: 29 minutes and 19 points in a win over Houston.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Healthy starter; 27, 26 and 29 minutes over the last three games. Estimate 30 minutes. Julian Strawther's knee sprain does not touch his role.",
-  "at": "2026-11-22T09:59:12Z",
+  "text": "Healthy starter; 27, 26 and 29 minutes over the last three games, 30.1 as a starter since the ankle. Estimate 30 minutes, which ranks his line in the Top 150 rather than the Top 100.",
+  "at": "2026-11-22T18:06:32Z",
   "min": 30,
   "available": true
  },
@@ -120,8 +120,8 @@
    "what": "minutes as the starter",
    "value": 30,
    "conf": "medium",
-   "basis": "30.2 a game as a starter since Oct 30; 30.5 last season, 31.7 in last season's close games",
-   "test": "5-game average; under 28 moves the view to the Top 150"
+   "basis": "30.1 a game as a starter since Oct 30 (27 with five fouls and 26 in a close win among them); 30.5 last season",
+   "test": "5-game average; 33+ moves the view back to the Top 100, under 25 toward 150+"
   },
   {
    "id": "p3",
@@ -141,7 +141,7 @@
   }
  ],
  "view": {
-  "ros": "Top 100",
+  "ros": "Top 150",
   "range": [
    "Top 100",
    "Top 150"
@@ -158,7 +158,7 @@
    "fg": 0.47,
    "ft": 0.86
   },
-  "rank_est": 113
+  "rank_est": 120
  },
  "scenarios": [
   {
@@ -167,8 +167,17 @@
    "tier": "Top 150",
    "if": "minutes settle under 28",
    "p": "possible",
+   "status": "dropped",
+   "why": "about 131st at 28 minutes; dropped because the view itself is now Top 150 at 30 minutes (the line ranks about 120th)"
+  },
+  {
+   "id": "min33",
+   "dir": "up",
+   "tier": "Top 100",
+   "if": "minutes reach 33+",
+   "p": "possible",
    "status": "waiting",
-   "why": "about 131st at 28 minutes"
+   "why": "about 97th at 33 minutes; a Gordon or Braun absence gave him 32 to 35 last season"
   }
  ],
  "changes": [
@@ -177,8 +186,14 @@
    "what": "notebook set up at Top 100 (about 110th at 30 minutes), range Top 100 to Top 150",
    "why": "this season's blended rates at 30 minutes as the starter; the rank sits at the Top 100 edge, so the view holds there",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-22T18:06:32Z",
+   "what": "view Top 100 to Top 150, range unchanged (Top 100 to Top 150)",
+   "why": "the 30-minute line now ranks about 111th in the projection and about 120th from the notebook rates, more than 10 places past the Top 100 edge; minutes unchanged",
+   "event": "review:Cameron Johnson:kr32_tier"
   }
  ],
  "player": "Cameron Johnson",
- "at": "2026-11-22T09:59:43Z"
+ "at": "2026-11-22T18:09:47Z"
 }

@@ -1,0 +1,168 @@
+{
+ "player": "Alex Morales",
+ "team": "ORL",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 29-year-old journeyman guard on his second NBA stop, after four games for Orlando last season. He rebounds a little for a guard and takes under two shots a game; no category carries him.",
+   "at": "2026-11-22T18:06:00Z"
+  },
+  "role": {
+   "text": "Orlando's last guard, behind Jalen Suggs, Anthony Black, Desmond Bane, Jevon Carter and Jase Richardson. He played 29 minutes and then started for 18 only on Nov 10 and 11, when Suggs and Tristan da Silva were both out; since they returned he has been a coach's decision in all four games (Nov 13 to 20), even with Paolo Banchero out. Best guess: 5 minutes a game across the games he dresses for.",
+   "at": "2026-11-22T18:06:00Z"
+  },
+  "categories": {
+   "text": "About 125 minutes across two seasons, so the rates lean on a typical deep-bench guard: rebounds and a few steals, almost no threes or blocks.",
+   "at": "2026-11-22T18:06:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 5.5,
+     "conf": "low",
+     "basis": "5.0 per 30 this season in 102 minutes, 1.9 shots a game"
+    },
+    {
+     "cat": "reb",
+     "per30": 5.3,
+     "conf": "medium",
+     "basis": "5.6 per 30 this season; rebounds settle fastest"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.7,
+     "conf": "low",
+     "basis": "1.5 per 30 this season, 5.0 in 24 minutes last season"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.9,
+     "conf": "low",
+     "basis": "0.9 per 30 this season"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.1,
+     "conf": "medium",
+     "basis": "none in 126 career minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.7,
+     "conf": "low",
+     "basis": "0.6 per 30 this season, two threes in total"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.1,
+     "conf": "low",
+     "basis": "0.9 per 30 this season, 5.0 in 24 minutes last season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.45,
+     "conf": "low",
+     "basis": "7 of 15 this season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.7,
+     "conf": "low",
+     "basis": "1 of 2 this season, 2 of 2 last season"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record. His missed games are coach's decisions.",
+   "at": "2026-11-22T18:06:00Z"
+  },
+  "schedule": {
+   "text": "Orlando's guards are healthy after Suggs's return on Nov 13; only two absences at once open minutes for him.",
+   "at": "2026-11-22T18:06:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Late-season call-up",
+   "from": "2026-03-05",
+   "to": "2026-04-12",
+   "text": "Four games for Orlando at 6 minutes.",
+   "lesson": "A depth signing, not a rotation player.",
+   "closed": true
+  },
+  {
+   "id": "2026-27a",
+   "title": "Fill-in nights",
+   "from": "2026-10-21",
+   "to": "2026-11-11",
+   "text": "Eight games of 4 to 15 minutes with four coach's decisions, then 29 minutes on Nov 10 and a start at 18 minutes on Nov 11 with Suggs and da Silva both out: 12 points and 11 rebounds over the two games.",
+   "lesson": "Two rotation absences at once give him about 20 minutes, still no category.",
+   "closed": true
+  },
+  {
+   "id": "2026-27b",
+   "title": "Out of the rotation",
+   "from": "2026-11-13",
+   "to": null,
+   "text": "Coach's decision on Nov 13, 16, 18 and 20 since Suggs and da Silva returned; Banchero's absence has not changed it.",
+   "lesson": "",
+   "closed": false
+  }
+ ],
+ "today": {
+  "text": "Out of the rotation: coach's decisions in Orlando's last four games with the guards healthy. About 5 minutes on average when he dresses.",
+  "at": "2026-11-22T18:06:00Z",
+  "min": 5,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes a game",
+   "value": 5,
+   "conf": "medium",
+   "basis": "coach's decision in 8 of 15 games, 4 to 15 minutes in normal games he played; 29 and 18 only with two rotation players out",
+   "test": "plays 10+ minutes in 3 of the next 5 games"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 5,
+   "pts": 0.92,
+   "reb": 0.88,
+   "ast": 0.28,
+   "stl": 0.15,
+   "blk": 0.02,
+   "tpm": 0.12,
+   "tov": 0.18,
+   "fg": 0.45,
+   "ft": 0.7
+  },
+  "rank_est": 458
+ },
+ "scenarios": [
+  {
+   "id": "two_out",
+   "dir": "up",
+   "tier": "150+",
+   "if": "two guards or wings out at once for a long stretch, about 20 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "20 minutes ranks about 314th; no category at any minutes"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-22T18:06:00Z",
+   "what": "notebook set up at 150+ (about 458th), range 150+ - 150+",
+   "why": "at 5 minutes the line ranks about 458th; even 20 minutes ranks far outside the Top 150",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-22T18:09:47Z"
+}
