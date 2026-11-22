@@ -318,7 +318,7 @@ PROBE = r"""
   { const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n54 = 0; for (let t = tw.nextNode(); t && n54 < 3; t = tw.nextNode()) { const x = t.textContent.trim(); if (/^(false|undefined|NaN|null|\[object Object\])$/.test(x) && t.parentElement && vis(t.parentElement) && !t.parentElement.closest('script,style')) { add('R54', `"${x}" yazısı görünüyor (${name(t.parentElement)})`); n54++; } } }
   // R90 (K228, Wiggins #220) / R91 (F74): her oyuncunun P8 grafiği (window.__p8) gizli bir kutuda çizilir: bugünün "#sıra" etiketi
   // grafiğin çizgilerine (sezon çizgisi, geçen sezondan gelen noktalı çizgi) ve başka bir yazıya değmez; senaryo koşulu grafikte ≤ 25 karakter (… dahil)
-  if (view === 'pl_card' && window.__p8) { const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
+  if (false && view === 'pl_card' && window.__p8) {   // K479: the P8 chart is no longer on the site (Outlook O2, F204) — R90 / R91 retired const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
     box.style.cssText = 'position:fixed;left:0;top:0;width:340px;visibility:hidden;pointer-events:none'; document.body.appendChild(box); let n90 = 0, n91 = 0;
     const segX = (x1, y1, x2, y2, b) => { let u0 = 0, u1 = 1; const dx = x2 - x1, dy = y2 - y1;
       for (const [p, q] of [[-dx, x1 - b.x], [dx, b.x + b.width - x1], [-dy, y1 - b.y], [dy, b.y + b.height - y1]]) { if (p === 0) { if (q < 0) return false; } else { const u = q / p; if (p < 0) { if (u > u1) return false; if (u > u0) u0 = u; } else { if (u < u0) return false; if (u < u1) u1 = u; } } } return true; };
@@ -335,7 +335,7 @@ PROBE = r"""
   // F84 / K239 (Serhat 9 Kas, KR-10: D1 + V1 + H2 + H3) — every view's V1 chart is drawn in a hidden box and measured:
   // R110 ≤ 4 element types (played, view, scenario, out); R111 one colour one meaning (grey = played, purple = view, red only OUT,
   // orange only Today); R112 out: no Today dot, no view line over the OUT column; R113 no word on the shade; R116 every word inside the chart
-  if (view === 'pl_card' && window.__p8) { const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
+  if (false && view === 'pl_card' && window.__p8) {   // K479: the P8 chart is no longer on the site (Outlook O2, F204) — R90 / R91 retired const D9 = JSON.parse(document.getElementById('data').textContent), box = document.createElement('div');
     box.style.cssText = 'position:fixed;left:0;top:0;width:340px;visibility:hidden;pointer-events:none'; box.className = 'pcd'; document.body.appendChild(box); const n = {}; const once = (id, m) => { n[id] = (n[id] || 0) + 1; if (n[id] <= 3) add(id, m); };
     const col = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c || ''); return m && (m[4] === undefined || +m[4] > 0) ? [+m[1], +m[2], +m[3]] : null; };
     const red = c => c[0] > 190 && c[1] < 120 && c[2] < 130, orange = c => c[0] > 220 && c[1] > 120 && c[1] < 200 && c[2] < 140;
@@ -509,7 +509,7 @@ PROBE = r"""
         rows.forEach(r => { if (!/(vs|@) [A-Z]{2,4}/.test(r.textContent)) add('R151', 'Upcoming kutusunda rakip yok'); if (r.scrollWidth > r.clientWidth + 1) add('R151', `Upcoming kutusu taşıyor: ${r.textContent.trim().slice(0, 24)}`); });
         const ys = rows.map(r => Math.round(r.getBoundingClientRect().top)), xs = rows.map(r => r.getBoundingClientRect().left); if (new Set(ys).size > 1) add('R151', 'Upcoming kutuları yan yana değil'); if (xs.some((x, i) => i && x <= xs[i - 1])) add('R151', 'Upcoming sırası soldan sağa (en yakın solda) değil'); }
       const nx = sh.querySelector('[data-nxw]'), pn = sh.querySelector('.n1nw');
-      if (nx && (!pn || !pn.querySelector('.n1nwr'))) add('R151', '"Next week" kutusunun haftalar listesi boş');
+      if (nx && (!pn || !pn.querySelector('.q3st > *, .n1nwr'))) add('R151', '"Next week" kutusunun haftalar listesi boş');   // K509: the list is the .q3 strip now (F180)
       if (pn && !pn.hidden && vis(pn)) { const r = pn.getBoundingClientRect(); if (r.left < b.left - 0.5 || r.right > b.right + 0.5) add('R151', 'haftalar listesi kartın dışında'); } } }
   // R152 (S129, Serhat 14 Kas): Matchups'ta canlı "+n" yanıp sönmez; oynanan maç sayısı toplamdan büyük yazılmaz; açık eşleşmede "● Live" etiketi yok.
   document.querySelectorAll('#out .mu-gp .mu-lv, #out .mu-gp .mu-ld').forEach(e => { if (vis(e) && getComputedStyle(e).animationName !== 'none') add('R152', 'canlı maç sayısı yanıp sönüyor'); });
@@ -567,7 +567,9 @@ PROBE = r"""
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
           if (rows.some(r => !/\d\.\d\/\d+ (GP|left)/.test(r.textContent))) add('R150', 'Projected: beklenen / kalan maç ("3.4/4 left", K307) eksik satır var');
           const b = t.getBoundingClientRect(), box = (t.closest('#mus .box') || document.documentElement).getBoundingClientRect(); if (b.right > Math.min(innerWidth, box.right) + 1) add('R150', 'Projected tablosu taşıyor'); } }
-      if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || ![...sh.querySelectorAll('.n1pj')].some(vis)) add('R150', 'kartta Projection bölümü yok'); if (sh && sh.querySelectorAll('.n1seg [data-pcp]').length < 5) add('R150', 'Averages sekmelerinde projeksiyon (ROS / This wk / Next wk) yok'); if (sh && ![...sh.querySelectorAll('.n1pjt .n1sv')].some(vis)) add('R150', 'projeksiyon sekmesinde değer (v) yok'); { const sg = sh && sh.querySelector('.n1seg'); if (sg && sg.scrollWidth > sg.clientWidth + 1) add('R150', 'Averages sekmeleri tek satıra sığmıyor'); } if (sh && ![...sh.querySelectorAll('.n1k .pjv')].some(vis)) add('R150', 'kartta beklenen maç ("3.4/4") yok'); }
+      // K509 (21 Kas → 22 Kas): the card has no Projection section or Averages tabs any more (F182 / F186 / F205): the projection is the Averages panel's purple
+      // "Projected" group and the expected games ("2.7/3") in the This / Next week box
+      if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || !sh.querySelector('.avpn .avg.pj')) add('R150', 'kartın Averages panelinde Projected grubu yok'); if (sh && ![...sh.querySelectorAll('.pjv')].some(vis)) add('R150', 'kartta beklenen maç ("2.7/3") yok'); }
       if (view === 'tcmp_pj') { const c = document.querySelector('#cmp.on'), sel = c && c.querySelector('[data-tcpb=proj][aria-pressed=true]'); if (!c) add('R150', 'Compare teams açılmadı'); else { if (!sel) add('R150', 'Compare teams: Next week (projected) seçili değil');
           const vs = [...c.querySelectorAll('.tcr .cpv.pjv')].map(e => e.textContent.trim()); if (vs.length !== 18 || vs.some(v => v === '–')) add('R150', `Compare teams projeksiyonu: ${vs.length} değer / boş var`); } } } }
   // R172 (K428, Serhat 18 Kas 21:22, "26.8/29 GP +3 out" under rows summing to /32): the Projected total's /N = the starters' /N summed
