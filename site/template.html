@@ -7430,6 +7430,11 @@ html body .olk.olk2:has(.olbh) .olh2{padding-top:6px !important}
    (purple says picked), the team column always keeps room for the yours / total pills */
 html body .scht th.schT{width:132px;min-width:132px;max-width:132px;box-sizing:border-box} html body .scht thead th[data-schwk],html body .scht td{min-width:56px;width:56px;box-sizing:border-box}
 html body .scht th.schT .schy,html body .scht th.schT .schsum{flex:none}
+/* K524 (Serhat 22 Kas 01:12): Budgets — team names as in Standings (a small colour circle with two letters before the name) */
+@media (max-width:699px){
+  html body #out .card.bud .stlg{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--oc);color:#fff;font:800 8px Inter,sans-serif;font-style:normal;margin-right:8px;vertical-align:middle;flex:none}
+  html body #out .card.bud td.t{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -11456,7 +11461,7 @@ function budgetView(me){
     return {t, left: B - spent, spent, unk, wk, n: adds.length}; });
   // same order and rank as Standings (with its Completed / Incl. switch), not by money left
   const SS = played(LASTP()) ? standA().S : []; R.forEach(r => { const x = SS.find(y => y.team === r.t); r.rk = x ? x.rk : 99; }); R.sort((a, b) => a.rk - b.rk || a.t.localeCompare(b.t));
-  const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${r.rk < 99 ? r.rk : ''}</td><td class="t"><span>${esc(SN(r.t))}</span></td>
+  const rows = R.map((r, i) => `<tr data-tm="${esc(r.t)}" class="${r.t === me ? 'me' : ''}"><td class="rk">${r.rk < 99 ? r.rk : ''}</td><td class="t"><i class="stlg" style="--oc:${TCOL(r.t)}">${esc(((D.abbr || {})[r.t] || SN(r.t)).slice(0, 2).toUpperCase())}</i><span>${esc(SN(r.t))}</span></td>
     <td class="bl"><b>$${r.left}</b>${r.unk ? `<i class="bq" title="${r.unk} pick-up${r.unk > 1 ? 's' : ''} with unknown $: at most this much left">?</i>` : ''}</td><td class="bb"><span style="width:${Math.max(0, Math.min(100, r.left / B * 100)).toFixed(1)}%"></span></td><td class="ba bc" title="Pick-ups this season">${r.n}</td>${A && NOWW() ? `<td class="ba bc">${r.wk}<small>/${A}</small></td>` : ''}</tr>`).join('');
   return `<div class="card lg bud"><div class="chd2">${SEGH}</div>
     <table><thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th class="bhl">$ left</th><th></th><th class="bhc" title="Pick-ups this season">Moves</th>${A && NOWW() ? `<th class="bhc" title="Adds this week">W${NOWW().week} adds</th>` : ''}</tr></thead><tbody>${rows}</tbody></table></div>`;
