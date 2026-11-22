@@ -1232,6 +1232,14 @@ def view_extra(v, gp=0, name=None, cr=None):
         if lb != lb0:
             out["label0"] = lb0
         out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))
+    # K552 (BBM box 22 Kas: Fears 34 min / 29 points showed STASH): STASH means out now (KR-45) — a healthy player on a team is ROSTER, whatever the young-player rule said
+    if name and name in _owned() and lb and TR.label_parts(lb)[0] == "STASH" and v.get("role") != "out":
+        lb = TR.SEP.join(["ROSTER"] + TR.label_parts(lb)[1:])
+    # KR-50 (Serhat 22 Kas 16:24, Kuminga: "Drop dememiz lazım, yeni etiket lazım, eğer değerli görmüyorsak"): a player on a league team whom our view
+    # does not value — ROS 150+, not out (an injured one is STASH), no dated window still running — is DROP (the market part, if any, stays)
+    if name and name in _owned() and v.get("ros") == "150+" and v.get("role") != "out" and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):
+        ps0 = TR.label_parts(lb) if lb else []
+        lb = TR.SEP.join(["DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
     # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
     if name and name not in _owned():
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
