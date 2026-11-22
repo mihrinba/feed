@@ -7536,6 +7536,12 @@ html body .tn1 .tn1n .tcbtn span.tcbt{display:inline !important;font:inherit !im
 /* K543 (Serhat 22 Kas 12:59: "soldaki roster pozisyonunu satırda ortala"): the slot letter sits in the middle of the whole player card
    (name row + the stats / form row under it), not only of the name row */
 @media (max-width:699px){ html body .tprs tbody tr:has(+ tr.tpav) > td.sl{vertical-align:bottom !important;padding-bottom:0 !important;line-height:15px} }
+/* K544 (Serhat 22 Kas 13:10): History rows in aligned columns — sign · action · date · price */
+html body .pc1 .ow2r.ow3{grid-template-columns:12px minmax(0,1fr) 44px 34px !important;gap:8px !important;align-items:center !important}
+html body .pc1 .ow2r.ow3>i{width:9px;height:9px;border-radius:50%;justify-self:center}
+html body .pc1 .ow2r.ow3>i.ow3s{width:auto;height:auto;background:none !important;border-radius:0;font:800 16px/1 Inter,sans-serif;font-style:normal}
+html body .pc1 .ow2r.ow3 .ow3d{font:500 12px Inter,sans-serif;color:var(--muted);text-align:right;white-space:nowrap}
+html body .pc1 .ow2r.ow3>em{min-width:0 !important}
 </style>
 </head>
 <body>
@@ -9709,9 +9715,10 @@ function pcard(name){
   // K297 (Serhat 15 Kas: "yıl solda, drafted by X şu paraya / undrafted / picked up; yıla göre hizalanıp gruplanarak"): one group per season, the
   // season on the left; each line one action, newest on top, the season's draft at its foot; prices aligned on the right
   const EVS = []; ST_.forEach((x, i) => { const nx = ST_[i + 1];
-    EVS.push({d: x.from || '', t: x.team, txt: x.tr ? `Traded to ${esc(SN(x.team))}` : x.k === 'draft' ? `Drafted by ${esc(SN(x.team))}` : `Picked up by ${esc(SN(x.team))}`, pr: x.tr ? '' : x.price != null ? '$' + x.price : '', now: !x.to, tr: x.tr});
-    if (x.to && !(nx && nx.tr && nx.from === x.to)) EVS.push({d: x.to, t: x.team, txt: `Dropped by ${esc(SN(x.team))}`, pr: ''}); });
-  const owLine = e => `<div class="ow2r${e.now ? ' now' : ''}"${e.tr ? ` data-gotrade="${esc(nm(name))}" role="button"` : ''}><i style="background:${e.t ? TCOL(e.t) : 'transparent'}"></i><span class="ow2l"><span class="ow2t">${e.txt}</span>${e.d ? `<small>· ${sd(e.d)}</small>` : ''}${e.now ? '<b class="ow2n">now</b>' : ''}</span><em>${e.pr}</em></div>`;
+    EVS.push({d: x.from || '', t: x.team, k: x.tr ? 'tr' : x.k === 'draft' ? 'dr' : 'add', txt: x.tr ? `Traded to ${esc(SN(x.team))}` : x.k === 'draft' ? `Drafted by ${esc(SN(x.team))}` : `Picked up by ${esc(SN(x.team))}`, pr: x.tr ? '' : x.price != null ? '$' + x.price : '', now: !x.to, tr: x.tr});
+    if (x.to && !(nx && nx.tr && nx.from === x.to)) EVS.push({d: x.to, t: x.team, k: 'drop', txt: `Dropped by ${esc(SN(x.team))}`, pr: ''}); });
+  // K544 (Serhat 22 Kas 13:10): aligned columns — sign · action · date · price; draft and trade a dot, pick-up "+", drop "−"; no "now" chip
+  const owLine = e => `<div class="ow2r ow3${e.now ? ' now' : ''}"${e.tr ? ` data-gotrade="${esc(nm(name))}" role="button"` : ''}>${e.k === 'add' || e.k === 'drop' ? `<i class="ow3s" style="color:${e.t ? TCOL(e.t) : 'var(--muted)'}">${e.k === 'add' ? '+' : '−'}</i>` : `<i style="background:${e.t ? TCOL(e.t) : 'transparent'}"></i>`}<span class="ow2l"><span class="ow2t">${e.txt}</span></span><small class="ow3d">${e.d ? sd(e.d) : ''}</small><em>${e.pr}</em></div>`;
   const curRows = EVS.slice().reverse().map(owLine).join('') + (dNow ? '' : `<div class="ow2r"><i></i><span class="ow2u">Undrafted</span><em></em></div>`);
   const ownGroups = [`<div class="ow2g"><b class="ow2y">${yy(SZ)}</b><div>${curRows || `<div class="ow2r"><i></i><span class="ow2u">Free agent all season</span><em></em></div>`}</div></div>`]
     .concat(OLDD.map(h => `<div class="ow2g"><b class="ow2y">${yy(h[0])}</b><div>${owLine({t: h[1], txt: `Drafted by ${esc(SN(h[1]))}`, pr: h[2] != null ? '$' + h[2] : ''})}</div></div>`));
