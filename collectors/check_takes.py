@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -645,6 +645,13 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("HATA", "k368_watch", f"{player}: Watch ama alt satır değmez diyor; etiket Nobody (Opportunities'e girmez)")
             elif not re.search(r"(\b(Nov|Dec|Jan|Feb|Mar|Apr)\b\.? ?\d|~|\d+\+? minutes|\d+%|\bif (he )?(starts|minutes)|\bonce \w+ (returns|is back))", bt):
                 add("UYARI", "k368_watch", f"{player}: Watch'ın tetiği tarihli / ölçülebilir değil (\"{bt[:60]}\")")
+        # K549 (Serhat 22 Kas 14:46, K. Towns: "an illness kept him out… nothing about his role changed, so he stays a Top 20 center"): a note
+        # whose news is "nothing changed" is not written — a missed game or a quiet night that leaves the view as it was says nothing; a note
+        # explains a non-change only when the data looked like a change (e.g. two games at 20 minutes)
+        if x.get("at", "") >= "2026-11-22T14" and t and x.get("kind") in ("game", "injury", "news", "status", "review"):
+            if re.search(r"\b(nothing (about (his|the) role )?(has )?changed?|does(n't| not) change (his|the) (role|view|outlook)|no change (to|in) (his|the) (role|view)|(role|view) (is|stays) (the same|unchanged))\b", t, re.I) \
+                    and not re.search(r"\b\d{1,2} (minutes|min)\b.*\b(but|although|despite|even though)\b|\b(but|although|despite|even though)\b.*\b\d{1,2} (minutes|min)\b", t, re.I):
+                add("HATA", "k549_no_news", f"{player}: not \"değişen bir şey yok\" diyor; görüşü değiştirmeyen kaçırılmış maç / sakin gece için not yazılmaz (K549) — yalnız veri değişiklik gibi göründüyse (ör. iki maç 20 dk) neden değişmediği yazılır")
         # K545 (Serhat 22 Kas 13:35, Tre Jones: Watch "through Powell's Nov 22-23 back-to-back"): with the weekly lineup lock a free agent
         # added now plays next week, so a one- or two-game absence is no trigger; a Watch trigger lasts at least a fantasy week
         if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-22T13":
