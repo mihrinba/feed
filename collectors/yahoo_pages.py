@@ -400,6 +400,29 @@ def main():
         if new_week and not a.dry:      # yeni hafta: site maçlar sürerken doğru ilk 10'u göstersin diye iş akışı hattı bir kez başlatır
             open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a").write("hat=1\n")
 
+    # 3b) K577 (Serhat 22 Kas 20:16 / 22:18): a two-week matchup (W7, W17) locks again on its second Monday — that lineup is kept in the
+    #     week file as a segment ({"from": <Monday>, "lineups": …}); the first lineup stays as "lineups" (lib/weeks.merge_segments counts each
+    #     player only on the days he started)
+    seg_new = None
+    ws_, we_ = wb(cur_w)
+    for k in range(1, (we_ - ws_).days // 7 + 1):
+        m2 = ws_ + dt.timedelta(days=7 * k)
+        if m2 > today or now < lock_time(m2, a.dir) or not os.path.exists(wk_file):
+            continue
+        hw = load(wk_file) or {}
+        old = next((g for g in hw.get("segments") or [] if g.get("from") == m2.isoformat()), None)
+        if hw.get("final"):
+            continue
+        lk2 = parse_sr(fetch(f"startingrosters?date={m2.isoformat()}", a.dir, "sr_seg"), N)
+        if N.miss or len(lk2["teams"]) != len(N.teams) or any(sum(1 for sl, _, _ in rows if sl not in ("BN", "IL")) != 10 for rows in lk2["teams"].values()):
+            print(f"Hafta {cur_w} ikinci kilit ({m2}) okunamadı; segment yazılmadı"); continue
+        L2 = {t: [{"pos": sl, "player": p_, "nba": nb_ or N.nba.get(p_, ""), "starter": sl not in ("BN", "IL")} for sl, p_, nb_ in lk2["teams"][t]] for t in N.teams}
+        if old and old.get("lineups") == L2:
+            continue
+        segs = [g for g in hw.get("segments") or [] if g.get("from") != m2.isoformat()] + [{"from": m2.isoformat(), "lineups": L2, "at": stamp}]
+        hw["segments"] = sorted(segs, key=lambda g: g["from"]); seg_new = hw
+        changed.append(f"W{cur_w}b"); notes.append(f"Hafta {cur_w} ikinci yarı lineup'ları ({m2:%d %b})")
+
     # 4) gelecek haftanın (kilitlenmemiş) lineup'ı: site "Next week"te Yahoo'da o an dizili ilk 10'u göstersin (Serhat 13 Kas:
     #    "gelecek haftaki kadromda hâlâ Markkanen ilk 10'da"; eskiden bu haftanın dizilişi taşınıyordu). Kilide kadar değişebilir.
     nx_p = os.path.join(LEAGUE, "sources", "yahoo_next.json")
@@ -435,13 +458,19 @@ def main():
     dump(os.path.join(LEAGUE, "rosters.json"), R)
     if nx_new:
         dump(nx_p, nx)
+    keep_segs = (seg_new or load(wk_file, {}) or {}).get("segments") if os.path.exists(wk_file) else None
+    if seg_new is not None and not raw_path:
+        dump(wk_file, seg_new)
     if raw_path:
         r = subprocess.run([sys.executable, os.path.join(ROOT, "collectors", "manual.py"), raw_path, "--week", str(cur_w), "--snapshot", now.isoformat(timespec="minutes"),
                             "--start", mon.isoformat(), "--end", wb(cur_w)[1].isoformat()], capture_output=True, text=True)
         if r.returncode:
             os.remove(raw_path)
             raise Stop("manual.py hafta dosyasını kuramadı: " + (r.stderr or r.stdout)[-400:])
-        w = load(wk_file); w["source"] = f"manual · Yahoo Starting Rosters sayfası ({stamp}, GitHub toplayıcı); kilitli Hafta {cur_w} lineup'ları"; dump(wk_file, w)
+        w = load(wk_file); w["source"] = f"manual · Yahoo Starting Rosters sayfası ({stamp}, GitHub toplayıcı); kilitli Hafta {cur_w} lineup'ları"
+        if keep_segs:
+            w["segments"] = keep_segs   # K577: manual.py rebuilds the file from the first lineup; the second Monday's lineup stays
+        dump(wk_file, w)
     open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a").write("summary=" + "; ".join(notes)[:300].replace("\n", " ") + "\n")
     return 0
 

@@ -29,7 +29,8 @@ def weeks(source=None):
     src = source or active()
     files = glob.glob(os.path.join(LEAGUE, "sources", src, "weeks", "W*.json"))
     files.sort(key=lambda p: int(os.path.basename(p)[1:-5]))
-    return [json.load(open(f)) for f in files], src
+    from weeks import merge_segments   # K577: a two-week matchup's second lineup (lib/weeks.py)
+    return [merge_segments(json.load(open(f))) for f in files], src
 
 
 def set_active(src):

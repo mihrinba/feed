@@ -66,3 +66,52 @@ def next_week(d):
         return c.week_range(c.week_of(d) + 1)
     s = d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)
     return s, s + dt.timedelta(days=6)
+
+
+def merge_segments(w):
+    """K577 (Serhat 22 Kas): a two-week matchup can lock a second lineup on its second Monday (week file "segments": [{"from", "lineups"}]).
+    Returns the week with one merged lineup per team — the latest lineup, plus anyone who started in an earlier part (still a starter, with
+    "part": [first day, last day]) — and "seg_ranges": {player: [[from, to], …]} for every player whose starter days do not cover the whole
+    week, so totals count a player only on the days he started. A week without segments comes back unchanged."""
+    segs = sorted(w.get("segments") or [], key=lambda g: g["from"])
+    if not segs or not w.get("lineups"):
+        return w
+    import datetime as _d
+    day = lambda s: _d.date.fromisoformat(s)
+    parts = [(w["start"], w["lineups"])] + [(g["from"], g["lineups"]) for g in segs]
+    rng = []
+    for i, (a, L) in enumerate(parts):
+        b = (day(parts[i + 1][0]) - _d.timedelta(days=1)).isoformat() if i + 1 < len(parts) else w["end"]
+        rng.append((a, b, L))
+    started = {}
+    for a, b, L in rng:
+        for slots in L.values():
+            for sl in slots:
+                if sl.get("starter") and sl.get("pos") not in ("BN", "IL"):
+                    started.setdefault(sl["player"], []).append([a, b])
+    full = lambda r: len(r) == len(rng)
+    last = rng[-1][2]
+    merged = {}
+    for t in set().union(*[set(L) for _, _, L in rng]):
+        cur = [dict(sl) for sl in last.get(t, [])]
+        have = {sl["player"] for sl in cur}
+        for sl in cur:
+            r = started.get(sl["player"])
+            if r and not full(r):
+                if not sl.get("starter") or sl.get("pos") in ("BN", "IL"):   # benched now, started before: his earlier slot
+                    sl["pos"] = next((z["pos"] for _, _, L in rng for z in L.get(t, []) if z["player"] == sl["player"] and z.get("starter") and z.get("pos") not in ("BN", "IL")), sl["pos"])
+                sl["starter"] = True; sl["part"] = [r[0][0], r[-1][1]]
+        for a, b, L in rng[:-1]:
+            for sl in L.get(t, []):
+                p = sl["player"]
+                if p in have or not sl.get("starter") or sl.get("pos") in ("BN", "IL"):
+                    continue
+                r = started[p]; x = dict(sl, starter=True, part=[r[0][0], r[-1][1]]); have.add(p)
+                bi = next((i for i, z in enumerate(cur) if not z.get("starter") or z.get("pos") in ("BN", "IL")), len(cur)); cur.insert(bi, x)
+        merged[t] = cur
+    sr = {p: r for p, r in started.items() if not full(r)}
+    return dict(w, lineups=merged, lineups0=w["lineups"], seg_ranges=sr)
+
+
+def in_ranges(d, r):
+    return not r or any(a <= d <= b for a, b in r)

@@ -8257,11 +8257,12 @@ function curLine(name, scope){
   const k = nm(name), T = LV.today, out = {...zero(), gp: 0, team: ''};
   const add = l => { if (!l) return; out.gp++; out.team = l.team; KEYS.forEach(c => out[c] += l[c] || 0); };
   if (scope === 'today') { if (!T) return null; add(T.players[k]); return out.gp ? out : null; }
+  const SR = ((CUR || {}).seg_ranges || {})[name], okD = d => !SR || SR.some(([x, y]) => x <= d && d <= y);   // K577: the days he started (a two-week matchup's second lineup)
   for (const [d, ps] of Object.entries(CL.days)) { if (T && d === T.date) continue; if (LV.extra[d]) continue;
     add(clIdx(ps).get(k)); }
-  Object.values(LV.extra).forEach(x => add(x.players[k]));
+  Object.entries(LV.extra).forEach(([d, x]) => { if (okD(d)) add(x.players[k]); });
   // K188 (Serhat 8 Nov): 'done' = finished games only (averages, ranks, GP: a game still on would count half a game); 'week' keeps the live game (Matchups)
-  if (T) { const l = T.players[k], g = l && scope === 'done' ? (T.games || []).find(x => x.teams.includes(l.team)) : null; if (!(scope === 'done' && l && (!g || g.state !== 'post'))) add(l); }
+  if (T && okD(T.date)) { const l = T.players[k], g = l && scope === 'done' ? (T.games || []).find(x => x.teams.includes(l.team)) : null; if (!(scope === 'done' && l && (!g || g.state !== 'post'))) add(l); }
   return out.gp ? out : null;
 }
 function lineOf(w, name, scope){
@@ -8604,7 +8605,7 @@ function ptable(w, team, compact){
       const bz = XP() && w === CUR ? ((((D.proj || {}).players || {})[s.player] || {}).cur || {}).drop || [] : [], br = bz.filter(d => d[1] === 'b2b');
       if (!g && !L && !ms && w !== CUR && ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player))) gpH = 'out';   // K277: an upcoming week he misses whole (Markkanen)
       const nbx = false;   // S250 (Serhat 21 Kas 02:49, "Austin'in takımı yazmıyor"): the NBA team always stays (was dropped on phones when "+N out")   // K307: on a phone a row with "+2 out" drops the NBA team so the count fits (Serhat 16:37: player rows say "+1 out", teams "+3 missed")
-      sub = `${nbx ? '' : esc(s.nba)}<span class="sgp">${nbx ? '' : ' · '}${gpH}</span>${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l && l.gp ? cells(l) : dash; }   // K277: no game played yet → dashes, not a row of zeros
+      sub = `${nbx ? '' : esc(s.nba)}<span class="sgp">${nbx ? '' : ' · '}${gpH}</span>${s.part ? `<span class="sb2b"> · ${s.part[0] === w.start ? 'until ' + esc(V1D(s.part[1])) : 'from ' + esc(V1D(s.part[0]))}</span>` : ''}${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l && l.gp ? cells(l) : dash; }   // K277: no game played yet → dashes, not a row of zeros
     const gs = today ? (gameOf(s) ? (dimR ? ' g-x' : ' g-' + gameOf(s).state) : ' ng') : '';   // S250: an out player's live game gets no green bar
     return `<tr class="${l || PJM ? '' : 'dnp'}${gs}${today && dimR ? ' dimr' : ''}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; };
   const trs = ros.map(s => rowOf(s)).join('');
@@ -8856,6 +8857,7 @@ function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.p
           if (lv && g && g.state === 'in') { const left = g.per > 4 ? (g.clk || 0) / 2880 : Math.max(0, ((4 - (g.per || 1)) * 720 + (g.clk || 0)) / 2880), rm = Math.max(0, Math.min(m - (lv.min || 0), m * left));
             out.min += rm; out.live = rm; out.liveTot = zero(); KEYS.forEach(c => { const v = base[c] * (bm ? rm / bm : 1); out.tot[c] += v; out.liveTot[c] = v; }); return; }
           if (lv || (g && g.state === 'post')) return; } }
+    { const SR = (w.seg_ranges || {})[s.player]; if (SR && !SR.some(([x, y]) => x <= d && d <= y)) return; }   // K577: a day outside his starts in a two-week matchup
     out.sched++; p = pjLiveP(s.player, d, p);
     // K441: a game he is out for (the projection's own day list, after today's injury news) — the one count every GP / out number uses
     if (p <= 0) { if ((x.drop || []).some(z => z[0] === d && z[1] !== 'b2b') || (w === CUR && LIVEOK && d === today)) out.outd++; return; }   /* K565 (Serhat 22 Kas 18:42, Powell Out today, 22/27 over 0/4 GP): a game today he is out for by the live report drops too */ out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });

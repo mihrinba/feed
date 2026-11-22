@@ -133,6 +133,9 @@ def player_lines(weeks):
             continue
         names = {s["player"] for sl in w["lineups"].values() for s in sl} | rostered   # + everyone on a league roster (Player Stats)
         rows = [r for r in box if w["start"] <= r["date"] <= w["end"] and r["name"] in names and r.get("played")]
+        SR = w.get("seg_ranges") or {}   # K577: a two-week matchup with a second lineup — a player counts only on the days he started
+        if SR:
+            rows = [r for r in rows if r["name"] not in SR or any(x <= r["date"] <= y for x, y in SR[r["name"]])]
         if w.get("final"):
             tot = {}
             for r in rows:
