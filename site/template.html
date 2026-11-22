@@ -7603,6 +7603,27 @@ html body #out table.lgt td.t{padding-right:10px !important} @media (max-width:6
 }
 /* K576 (Serhat 22 Kas 19:55, Edit lineup: "o harfleri büyütme, sığmıyor; sadece bold yap"): the slot letters (G / F / C / Util) keep the normal size in edit mode, only bold */
 @media (max-width:699px){ html body #mus .ptb tbody tr td.rp .lus,html body #mus .ptb tbody tr.bn td.rp .lus,html body #mus .ptb tbody tr.il td.rp .lus{font-size:9.5px !important;font-weight:800 !important;letter-spacing:.02em !important;overflow:visible !important} html body #mus .ptb tbody tr:not(.bn):not(.il) td.rp .lus{color:var(--ink) !important} }
+/* N1 + I1 (Serhat 22 Kas 21:02): player card — Outlook date grey (an orange dot when outdated), Now → Rest of season without the white box,
+   the text 4 lines with Read more; Notes on one timeline: newest open, the rest one line, a tap opens; injury news a red node */
+html body .olk2 .olh2 .old2{font:500 12px Inter,sans-serif !important;color:var(--muted) !important}
+html body .olk2 .old2 .oldot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8833a;margin-right:6px;vertical-align:1px}
+html body .pc1 .olk.olk2 .olg2.olg3{background:none !important;padding:2px 0 0 !important;box-shadow:none !important;border:0 !important}
+html body .olk2 p.olp.olcl:not(.olopen){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+html body .olk2 .olmore{all:unset;cursor:pointer;display:inline-block;font:700 12.5px Inter,sans-serif;color:var(--acc);margin:4px 0 2px}
+html body .olk2 .olmore::after{content:" ▾"} html body .olk2 p.olopen+.olmore::after{content:" ▴"}
+html body .v3box .v1bh .v3n{font-weight:600;letter-spacing:0;color:var(--muted)}
+html body .v3box .v3tl{position:relative;padding-left:20px;margin-top:6px}
+html body .v3box .v3tl::before{content:"";position:absolute;left:5px;top:8px;bottom:10px;width:2px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+html body .v3box .v3it{position:relative;cursor:pointer;border:0 !important;padding:0 0 12px !important;margin:0 !important;background:none !important}
+html body .v3box .v3it::before{content:"";position:absolute;left:-20px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--soft);border:2px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+html body .v3box .v3it.v3o::before{background:var(--ink);border-color:var(--ink)}
+html body .v3box .v3it.i::before,html body .v3box .v3it.v1pair:has(.v1tg-i)::before{background:#d23a2a;border-color:#d23a2a}
+html body .v3box .v3it:not(.v3o) .v1one,html body .v3box .v3it:not(.v3o) .v1m,html body .v3box .v3it:not(.v3o) .v1un,html body .v3box .v3it:not(.v3o) .v1why{display:none !important}
+html body .v3box .v3it:not(.v3o)>p:not(.v1one){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 0;color:var(--muted)}
+html body .v3box .v3it .v1hd{padding-right:16px;position:relative}
+html body .v3box .v3it .v1hd::after{content:"▾";position:absolute;right:0;top:0;font:700 11px Inter,sans-serif;color:var(--muted)}
+html body .v3box .v3it.v3o .v1hd::after{content:"▴"}
+html body .v3box .v3it:last-child{padding-bottom:4px !important}
 </style>
 </head>
 <body>
@@ -10145,6 +10166,10 @@ const V1RULE = A => A.filter(x => V1KL(x) !== 'rule update');
 // S260 (Serhat 21 Kas 03:58, F158 "bu tarihlerin hangi haftaya denk geldiğini burada gösterebilsek"): a return date says its fantasy week
 const FWK = d => { try { const L = [...(typeof W !== 'undefined' ? W : []), ...(typeof UP !== 'undefined' ? UP : [])].filter(w => w && w.start); const w = L.find(w => w.start <= d && d <= w.end); if (w) return w.week; const c = L[L.length - 1]; return c && d > c.end ? c.week + Math.ceil((Date.parse(d) - Date.parse(c.end)) / 6048e5) : null; } catch (e) { return null; } };
 const V1DW = d => { const k = FWK(String(d).slice(0, 10)); return V1D(String(d).slice(0, 10)) + (k ? ` · W${k}` : ''); };
+const AGO = at => { const d = Math.floor((Date.now() - Date.parse(at)) / 864e5); return isNaN(d) || d < 0 ? '' : d === 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+/* N1 (Serhat 22 Kas 21:02): Outlook text opens with Read more; a closed note opens with a tap on it */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-olmore]'); if (b) { const p = b.previousElementSibling; if (p) { const op = p.classList.toggle('olopen'); b.textContent = op ? 'Less' : 'Read more'; } e.stopPropagation(); return; }
+  const n = e.target.closest && e.target.closest('[data-v3]'); if (n && !e.target.closest('a,[data-pc],.pln')) { n.classList.toggle('v3o'); e.stopPropagation(); } }, true);
 function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outlook) return '';
   const when = at => { try { const d = new Date(at), t = new Date(); return (d.toDateString() === t.toDateString() ? 'today' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})) + ' ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
   // KR-22 (Serhat 15 Kas, Hayes: "outlook görünsün ama başına outdated ya da before bir şey yazalım"; KR-19'un gizlemesi yerine): the reason on top,
@@ -10186,7 +10211,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // lines (chip · date, then the title). F167 / KR-43: an old outlook (5+ days, or a fact the pipeline flagged) says "outdated" by the date
   const hm = at => { try { return new Date(at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
   const olHead = (lab, x) => { const ud = (/<span class="vkd">([^<]*)<\/span>/.exec(lab || '') || [])[1] || '', lb = ud ? lab.replace(/ ?<span class="vkd">[^<]*<\/span>/, '') : lab, od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 5 * 864e5 ? `written ${sd(wAt)}, more than 5 days ago` : '');
-    return `<div class="olh2${lb ? '' : ' olh2n'}">${lb ? `<span class="ollb">${lb}${ud ? `<small class="ollbd">${esc(ud)}</small>` : ''}</span>` : ''}<b class="olt">${esc(olT || 'Outlook')}</b>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}">${od ? `<em class="olod" title="${esc(od)}">outdated</em>` : ''}${esc(sd(wAt))}${hm(wAt) ? ' · ' + esc(hm(wAt)) : ''}</span>` : ''}</div>${olGf(!!ud)}`; };
+    return `<div class="olh2${lb ? '' : ' olh2n'}">${lb ? `<span class="ollb">${lb}${ud ? `<small class="ollbd">${esc(ud)}</small>` : ''}</span>` : ''}<b class="olt">${esc(olT || 'Outlook')}</b>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${olGf(!!ud)}`; };
   if (ST) return `<div class="olsb"><b>${esc(stW.charAt(0).toUpperCase() + stW.slice(1))}.</b> The outlook below was written before that${wAt ? ` (${esc(when(wAt))})` : ''}; an update is on the way.</div><div class="olk olk2 olx"><div class="v1bh olbh">Outlook</div>${olHead('')}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}</div>`;
   // KR-25 / F113, profile (Serhat 15 Kas 16:32: "olsun ama düzgün yap, zaten roster olan adama yazmamıza gerek yok"): a free agent's card ends with the
   // newest result line (Add / Stream / Watch + one sentence) from a note of the last 7 days; rostered players never get one
@@ -10196,7 +10221,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // K492: the beige line goes when it only repeats the outlook (most of its words are in the outlook already)
   const wds = x => String(x || '').toLowerCase().match(/[a-z]{4,}/g) || [], olW = new Set(wds(T.outlook + ' ' + (T.now_why || ''))), rep = x => { const w = wds(x); return w.length && w.filter(y => olW.has(y)).length / w.length >= .6; };
   const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd"><span>${esc(vn.bottom)}</span></p>` : '';   // KR-37: the label sits in the Outlook's header
-  return `<div class="olk olk2 olo2"><div class="v1bh olbh">Outlook${olL ? ` · <span class="olbl">${olL}</span>` : ''}</div>${olHead('')}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
+  return `<div class="olk olk2 olo2"><div class="v1bh olbh">Outlook${olL ? ` · <span class="olbl">${olL}</span>` : ''}</div>${olHead('')}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
   const items = [];
@@ -10258,7 +10283,9 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   // K562 (Serhat 22 Kas 18:26, Powell: the 16:25 injury report sat under Older below the 10:58 analysis): news newer than the newest analysis is open on top of it
   const nwN = nw0 ? items.filter(i => !('old' in i) && (i.at || '') > (nw0.at || '')).sort(byAt)[0] : null;
   const open = nwN ? [nwN, nw0] : [nw0, nw1].filter(Boolean).sort(byAt).slice(0, 1), head = open.map(i => i.h).join(''), more = items.filter(i => !open.includes(i));
-  return `${OL}<div class="v1f v1box"><div class="v1bh">Notes</div>${head}${more.length ? `<details class="v1more"><summary>Older (${more.length})</summary>${more.map(i => i.h).join('')}</details>` : ''}</div>`; }
+  /* N1 + I1 (Serhat 22 Kas 21:02): every note on one timeline, newest first; the open ones (above) show everything, the rest one line — a tap opens it; injury news is a red node */
+  const v3 = (i, o) => i.h.replace(/^<div class="v1n/, `<div data-v3 class="v3it${o ? ' v3o' : ''} v1n`);
+  return `${OL}<div class="v1f v1box v3box"><div class="v1bh">Notes <span class="v3n">· ${items.length}</span></div><div class="v3tl">${items.map(i => v3(i, open.includes(i))).join('')}</div></div>`; }
 function takeBlock(name){ const xs = (D.advice || {})[name] || [], tg = TAGB(name, true);
   const owned = Object.values(D.rosters || {}).some(L => L.some(p => p.name === name));
   if (!xs.length) return tg || owned ? `<div class="pcl">Analysis</div>${tg ? `<div class="ptag">${tg}</div>` : ''}${owned ? '<div class="ptake"><div class="ptk ptnone">No take yet. The analysis covers a small test set first; this player gets one when the rules settle.</div></div>' : ''}` : '';   // K60
