@@ -7,8 +7,8 @@
    "at": "2026-11-18T10:00:00Z"
   },
   "role": {
-   "text": "Starting forward in all 13 games, fourth for shots behind Booker, Jalen Green and Brooks. He played 32 minutes a game through Nov 7, then 26, 18, 25, 24 and 29 as Phoenix spread wing time to Dunn, Kennard, Goodwin and Gillespie and played small lineups. Two of the short nights were blowouts. Best guess: 29 minutes. He has never been a foul or injury risk for minutes, he starts every game, and his last game was back to 29; but the coach's wider rotation since Goodwin returned on Nov 10 makes his 32-minute October unlikely to come back.",
-   "at": "2026-11-18T10:00:00Z"
+   "text": "Starting forward in every game, fourth for shots behind Booker, Jalen Green and Brooks. He played 32 minutes a game through Nov 7, then 26, 18, 25, 24, 29, 29 and 25 as Phoenix spread wing time to Dunn, Kennard, Goodwin and Gillespie and played small lineups; two of the short nights were blowouts. Best guess: 27 minutes, the close-game level since Nov 10. He has never been a foul or injury risk for minutes and starts every game, but the coach's wider rotation since Goodwin returned on Nov 10 makes his 32-minute October unlikely to come back.",
+   "at": "2026-11-22T06:56:56Z"
   },
   "categories": {
    "text": "Rebounds are back to his 2024-25 level (7.2 per 30) and settle fast. Points are below his Charlotte years because he takes fewer shots. The steals (1.1 per 30) and the very low turnovers (0.6) are far from his history (0.6 and 1.4 to 2.0); turnovers settle slowly and steals even slower, so both are expected to move part of the way back. Lower shot volume is a real reason for fewer turnovers, so they do not return all the way.",
@@ -127,19 +127,19 @@
   }
  ],
  "today": {
-  "text": "Starting forward and fourth option at about 29 minutes; 29 on Nov 18 and 25 on Nov 20 in two wins. Turnovers still near zero; steals cooled.",
-  "at": "2026-11-21T06:58:28Z",
-  "min": 29,
+  "text": "Starting forward at about 27 minutes in a deeper Phoenix rotation (25 to 29 since Nov 10); turnovers near zero, steals cooled.",
+  "at": "2026-11-22T06:56:56Z",
+  "min": 27,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game",
-   "value": 29,
-   "conf": "low",
-   "basis": "32.4 through Nov 7, 24.4 in the five games since with two blowouts; 29 in the latest game; 31 in each of his last two seasons",
-   "test": "8-game average; below 26 drops him to the Top 150, 31 or more lifts him to the Top 60"
+   "value": 27,
+   "conf": "medium",
+   "basis": "32.4 through Nov 7; 18, 25, 24, 29, 29 and 25 in the six games since, two of them blowouts, as Phoenix plays more wings; 31 in each of his last two seasons",
+   "test": "8-game average; below 24 drops him into the Top 150, 32 or more lifts him to the Top 60"
   },
   {
    "id": "tov",
@@ -165,8 +165,8 @@
    "tier": "Top 60",
    "if": "averages 31+ minutes over 8 games",
    "p": "possible",
-   "status": "waiting",
-   "why": "about 58th at 31 minutes, about 46th at 32"
+   "status": "dropped",
+   "why": "31 minutes now ranks about 63rd, still Top 100; the Top 60 line moved to 32 minutes (scenario min32)"
   },
   {
    "id": "min25",
@@ -185,27 +185,36 @@
    "p": "long shot",
    "status": "waiting",
    "why": "about 131st"
+  },
+  {
+   "id": "min32",
+   "dir": "up",
+   "tier": "Top 60",
+   "if": "averages 32+ minutes over 8 games",
+   "p": "possible",
+   "status": "waiting",
+   "why": "about 53rd at 32 minutes; he played 32.4 through Nov 7"
   }
  ],
  "view": {
   "ros": "Top 100",
   "range": [
-   "Top 60",
+   "Top 100",
    "Top 150"
   ],
   "line": {
-   "min": 29,
-   "pts": 14.69,
-   "reb": 6.86,
-   "ast": 2.99,
-   "stl": 0.83,
-   "blk": 0.64,
-   "tpm": 1.77,
-   "tov": 0.87,
+   "min": 27,
+   "pts": 13.68,
+   "reb": 6.39,
+   "ast": 2.78,
+   "stl": 0.77,
+   "blk": 0.59,
+   "tpm": 1.65,
+   "tov": 0.81,
    "fg": 0.455,
    "ft": 0.84
   },
-  "rank_est": 78
+  "rank_est": 94
  },
  "changes": [
   {
@@ -213,8 +222,14 @@
    "what": "notebook set up at Top 100, range Top 60 to Top 150",
    "why": "29 minutes with this season's rebounds and shooting, and steals and turnovers moved part of the way back to his history; that line ranks in the Top 100, and the range is the 26 to 31 minute band",
    "event": "defter kurulum"
+  },
+  {
+   "at": "2026-11-22T06:56:56Z",
+   "what": "minutes assumption 29 to 27; range Top 60 - Top 150 to Top 100 - Top 150",
+   "why": "six games since Nov 10 average about 25 (26 in close games) with Phoenix's deeper wing rotation; 27 minutes ranks about 97th, so Top 100 holds at its edge and 31 minutes no longer reaches the Top 60",
+   "event": "review:Miles Bridges:2026-11-22:due"
   }
  ],
  "player": "Miles Bridges",
- "at": "2026-11-21T07:02:48Z"
+ "at": "2026-11-22T06:59:09Z"
 }
