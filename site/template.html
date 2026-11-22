@@ -7494,6 +7494,26 @@ html body .olk2 .olg2.olg3 .olar{font-style:normal;color:var(--muted);font:600 1
 @media (max-width:699px){
   html body #mus .box .ptb tbody tr:not(.tot):not(.bnh) td.rp{font-size:9.5px !important;padding-left:9px !important;letter-spacing:.02em}
 }
+/* F205 (Serhat 22 Kas 11:06, design Q3): Averages rows and played games one layout — label on the numbers' line, rank / opponent on the bar's line,
+   nine plain coloured numbers, v as a small coloured pill in its own column (header "v"), the minutes · usage bar under the numbers */
+html body .pc1 .avr.q3r,html body .n1gw.gm1 .gm1r:not(.gup):not(.dnp),html body .n1gw.gm1 .gm1c{display:grid !important;grid-template-columns:58px minmax(0,1fr) 40px !important;column-gap:4px;row-gap:2px;align-items:center}
+html body .pc1 .avr.q3r .ql,html body .gm1r:not(.gup) .gm1d b{grid-column:1;grid-row:1;font:700 12px/1.2 Inter,sans-serif;color:var(--ink);white-space:nowrap}
+html body .pc1 .avr.q3r .qr,html body .gm1r:not(.gup) .gm1d small{grid-column:1;grid-row:2;font:600 9.5px/13px Inter,sans-serif;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .gm1r:not(.gup):not(.dnp) .gm1d{display:contents}
+html body .pc1 .avr.q3r>.n1c.avc,html body .gm1r:not(.gup) .gm1n{grid-column:2;grid-row:1}
+html body .pc1 .avr.q3r .qv,html body .gm1r:not(.gup) .gm1v{grid-column:3;grid-row:1;justify-self:end;font:600 12px Oswald,sans-serif;border-radius:6px;padding:1px 5px}
+html body .pc1 .avr.q3r .qv.p{background:color-mix(in srgb,#1e8a4c 14%,transparent);color:#1e8a4c} html body .pc1 .avr.q3r .qv.n{background:color-mix(in srgb,#c0392b 12%,transparent);color:#c0392b}
+html body .pc1 .avr.q3r .avmu,html body .gm1r:not(.gup) .avmu{grid-column:2 / 4;grid-row:2;width:auto !important;margin:0 !important}
+html body .pc1 .avr.q3r>.n1c.avc>div{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;min-height:0 !important}
+html body .pc1 .avr.q3r>.n1c.avc>div b{font:600 13.5px/1.3 Oswald,sans-serif !important}
+html body .pc1 .avr.q3r>.n1c.avc>div.g b{color:#1e8a4c} html body .pc1 .avr.q3r>.n1c.avc>div.r b{color:#c0392b}
+:root[data-theme="dark"] .pc1 .avr.q3r>.n1c.avc>div.g b{color:#5fd08e} :root[data-theme="dark"] .pc1 .avr.q3r>.n1c.avc>div.r b{color:#ff8a7a}
+html body .pc1 .avr.q3r.avhd>.n1c.avc>div small,html body .qvh{font:800 8px Inter,sans-serif;color:var(--muted);text-align:center}
+html body .qvh{grid-column:3;justify-self:end;padding-right:6px}
+html body .pc1 .avr.q3r{margin-top:6px}
+html body .gm1r:not(.gup){padding:6px 8px 7px !important}
+html body .pcd:not(.glall) .n1gw.gm1 .gm1r.glx{display:none !important}
+html body .pc1 .avr.q3r>.n1c.avc{gap:0 !important} html body .pc1 .avr.q3r>.n1c.avc>div b{font-size:12.5px !important;letter-spacing:-.02em}
 </style>
 </head>
 <body>
@@ -9511,7 +9531,7 @@ function pcard(name){
     const zc = k => { if (!NBq || !NBq.lg || ((k === 'fg' || k === 'ft') && l[k + 'a'] == null)) return null; const v = k === 'fg' ? l.fgm - NBq.lg.fg * l.fga : k === 'ft' ? l.ftm - NBq.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return (v - NBq[k][0]) / (NBq[k][1] || 1); };
     const Z = Object.fromEntries(CK.map(k => [k, zc(k)])), fv = (k, v) => v == null ? '–' : k === 'fg' || k === 'ft' ? (v >= 1 ? '1.0' : v.toFixed(2).replace(/^0/, '')) : v.toFixed(1);
     return {lab: tab === 'ros' ? 'ROS' : `Next W${x.week}`, rk: x.rank, z: Z, cells: `<div class="n1c avc">${CK.map(k => `<div class="${zcl(Z[k])}"><b>${fv(k, pg[k])}</b></div>`).join('')}</div>`}; };
-  const avRow = (lab, rk, z, cells, pj, v0) => { const v = v0 != null ? v0 : zt9(z); return `<div class="avr${pj ? ' pj' : ''}"><div class="avl"><b>${esc(lab)}</b><small>${rk ? '#' + rk : pj ? 'proj' : ''}${v != null ? ` <em class="${v >= 0 ? 'p' : 'n'}">${VF(v)}</em>` : ''}</small></div>${cells}</div>`; };
+  const avRow = (lab, rk, z, cells, pj, v0, bar = '') => { const v = v0 != null ? v0 : zt9(z); return `<div class="avr q3r${pj ? ' pj' : ''}"><b class="ql">${esc(lab)}</b>${cells}<span class="qv ${v == null ? '' : v >= 0 ? 'p' : 'n'}">${v == null ? '' : VF(v).replace(/^([+−-])0\./, '$1.')}</span><small class="qr">${rk ? '#' + rk : pj ? 'proj' : ''}</small>${bar}</div>`; };   // F205 (Serhat 22 Kas 11:06, design Q3)
   const SP = cpData('season').get(name);
   const avBox = `<div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}" aria-label="Averages: tap for recent, projected and past seasons"><div class="avh"><span class="avlab"><b>Averages</b> · ${yy(SEASON_ID)}${SP ? ' · ' + SP.t.gp + ' GP' + cmin(SP) : ''}</span>${SP ? `<span class="avrk">rank <b>#${SP.rk}</b><em class="n1sv ${SP.zt >= 0 ? 'p' : 'n'}">${VF(SP.zt)}<small>v</small></em></span>` : ''}</div>${SP ? strip(SP.t, SP.z, null, false, ' avc') : '<div class="avno">no games yet</div>'}</div>`;
   // F202 (Serhat 22 Kas 10:39, design V2b): under each Averages row a thin bar — length = minutes (of 40), "26 min" on the left, "usage 21%" on the right;
@@ -9519,10 +9539,10 @@ function pcard(name){
   const mub = (t, pj, n = 1, ut) => { if (!t) return ''; const m = (+t.min || 0) / (n || 1); if (!(m > 0)) return ''; const u0 = ut || t, um = +u0.min || 0;
     const u = um > 0 ? Math.round(100 * ((+u0.fga || 0) + .44 * (+u0.fta || 0) + (+u0.tov || 0)) * 48 / (um * 112)) : null;
     return `<div class="avmu${pj ? ' pj' : ''}"><i style="width:${Math.min(100, m / 40 * 100).toFixed(0)}%"></i><b>${Math.round(m)} min</b>${u != null && u > 0 ? `<em>usage ${u}%</em>` : ''}</div>`; };
-  const avPanel = !AVX ? '' : (() => { const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); return P ? avRow(k === 'l14' ? 'Last 14' : 'Last 7', P.rk, P.z, cell9(P.t, P.z, false), false, P.zt) + mub(P.t, false, P.t.gp) : ''; }).join('');
-    const pjr = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k), y = k === 'ros' ? PJc.ros : PJc[k]; return avRow(x.lab, x.rk, x.z, x.cells, true) + mub({...(y.pg || {}), min: (y.pg || {}).min || (PJc.ros.pg || {}).min || PJTABS.map(([kk]) => ((kk === 'ros' ? PJc.ros : PJc[kk]).pg || {}).min).find(v => v > 0), fga: (y.pg || {}).fga, fta: (y.pg || {}).fta, tov: (y.pg || {}).tov}, true, 1, (P0 => P0 ? P0.t : null)(cpData('season').get(name))); }).join('');
-    const old = (older('rows') || []).map(r => avRow(r.lab, r.rk, r.z, cell9(r.t, r.z, true)) + mub(r.t, false, r.t.gp && r.t.min > 60 ? r.t.gp : 1)).join('');
-    const hd = `<div class="avr avhd"><span></span><div class="n1c avc">${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div></div>`;
+  const avPanel = !AVX ? '' : (() => { const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); return P ? avRow(k === 'l14' ? 'Last 14' : 'Last 7', P.rk, P.z, cell9(P.t, P.z, false), false, P.zt, mub(P.t, false, P.t.gp)) : ''; }).join('');
+    const pjr = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k), y = k === 'ros' ? PJc.ros : PJc[k]; return avRow(x.lab, x.rk, x.z, x.cells, true, null, mub({...(y.pg || {}), min: (y.pg || {}).min || (PJc.ros.pg || {}).min || PJTABS.map(([kk]) => ((kk === 'ros' ? PJc.ros : PJc[kk]).pg || {}).min).find(v => v > 0), fga: (y.pg || {}).fga, fta: (y.pg || {}).fta, tov: (y.pg || {}).tov}, true, 1, (P0 => P0 ? P0.t : null)(cpData('season').get(name)))); }).join('');
+    const old = (older('rows') || []).map(r => avRow(r.lab, r.rk, r.z, cell9(r.t, r.z, true), false, null, mub(r.t, false, r.t.gp && r.t.min > 60 ? r.t.gp : 1))).join('');
+    const hd = `<div class="avr avhd q3r"><span></span><div class="n1c avc">${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div><span class="qvh">v</span></div>`;
     return `<div class="avpn">${hd}${rec ? `<div class="avg">Recent</div>${rec}` : ''}${pjr ? `<div class="avg pj">Projected</div>${pjr}` : ''}${old ? `<div class="avg">Past seasons</div>${old}` : ''}</div>`; })();
   const cats = `${avBox}${avPanel}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
@@ -9596,11 +9616,11 @@ function pcard(name){
   const mc = (g, k0) => { const k = k0 === 'tpm' ? 'tpm' : k0; if (!NB || !NB.lg || !NB[k] || !CW(k)) return ''; if ((k === 'fg' && !g.fga) || (k === 'ft' && !g.fta)) return '';
     const v = k === 'fg' ? g.fgm - NB.lg.fg * g.fga : k === 'ft' ? g.ftm - NB.lg.ft * g.fta : k === 'tov' ? -(+g.tov || 0) : (+g[k] || 0), z = (v - NB[k][0]) / (NB[k][1] || 1);
     return z >= 1 ? 'gup' : z <= -1 ? 'gdn' : ''; };
-  const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span></span></div>${RV.map((g, i) => {
-      const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d">${live ? '<i class="n1lv"></i>' : ''}${gMD(g.date)}<small>${ha(g.date, tm)} ${esc(g.opp)}${g.dnp ? '' : ' · ' + Math.round(g.min || 0) + 'm'}</small></span>`;
+  const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span class="qvh">v</span></div>${RV.map((g, i) => {
+      const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d">${live ? '<i class="n1lv"></i>' : ''}<b>${gMD(g.date)}</b><small>${ha(g.date, tm)} ${esc(g.opp)}</small></span>`, ub = USG(g), gbar = g.dnp ? '' : `<div class="avmu"><i style="width:${Math.min(100, (g.min || 0) / 40 * 100).toFixed(0)}%"></i><b>${Math.round(g.min || 0)} min</b>${ub != null && ub > 0 ? `<em>usage ${ub}%</em>` : ''}</div>`;
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
-      return `<div class="gm1r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<span class="gm1n">${V.map(([k, v]) => `<i class="${mc(g, k)}">${v}</i>`).join('')}</span><span class="gm1v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</span></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
+      return `<div class="gm1r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<span class="gm1n">${V.map(([k, v]) => `<i class="${mc(g, k)}">${v}</i>`).join('')}</span><span class="gm1v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</span>${gbar}</div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : (nextG ? UPG('rows') : '') + gm1;
   // head: round photo in the NBA team's colours, name, NBA team · position, the fantasy team with how he got there
   const CURS = ST_.length && !ST_[ST_.length - 1].to && ST_[ST_.length - 1].tr ? ST_[ST_.length - 1] : null;   // K283: he is here by trade
