@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** SELL HIGH calls are too optimistic: 21 of 33 measured played below the tier. → Lower the default tier for SELL HIGH by one unless the take names the reason.
 - **mid** Lint 'q_rotation_link' fired 35 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'num_not_in_data' fired 26 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'no_return_date' fired 17 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_min_range' fired 9 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
@@ -28,7 +28,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 73 | 69 | 37 | 12 | 7 | 4 | 2 / 2 |
+| bbm_box | 124 | 69 | 37 | 12 | 7 | 4 | 2 / 2 |
 | dan_x | 30 | 26 | 19 | 18 | 12 | 4 | 3 / 1 |
 
 ## En uzak 5 çağrı
