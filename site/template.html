@@ -7574,6 +7574,13 @@ html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:no
 /* K560 (Serhat 22 Kas 17:54): History — picked up a green "+", dropped a red "−" (not the team colour) */
 html body .pc1 .ow2r.ow3>i.ow3s.ow3p{color:#1e8a4c !important} html body .pc1 .ow2r.ow3>i.ow3s.ow3m{color:#c0392b !important}
 :root[data-theme="dark"] .pc1 .ow2r.ow3>i.ow3s.ow3p{color:#5fd08e !important} :root[data-theme="dark"] .pc1 .ow2r.ow3>i.ow3s.ow3m{color:#ff8a7a !important}
+/* K561 (Serhat 22 Kas 18:21: "bunlar açıkken o alttaki siyah vurgusuyla beraber siyah çerçeveye de alalım açılanı; bir de ufak üçgen vardı ne oldu o"):
+   an open panel (Next weeks, History, Averages) has a thin ink frame, and a small caret with the same frame points at the box that opened it */
+html body .pc1 .n1nw:not([hidden]),html body .pc1 .avpn{position:relative;box-shadow:inset 0 0 0 1.5px var(--ink) !important;border:0 !important}
+html body .pc1 .n1nw.n1owp{position:relative;background:var(--soft) !important;border-radius:14px;margin-top:10px !important}
+html body .pc1 .n1nw:not(.n1owp):has(.q3p)::before,html body .pc1 .n1nw.n1owp::before,html body .pc1 .avpn::before{content:"";position:absolute;top:-6.5px;width:12px;height:12px;background:var(--soft);transform:rotate(45deg);
+  box-shadow:-1.5px -1.5px 0 0 var(--ink);z-index:1}
+html body .pc1 .n1nw.n1owp::before{left:calc(62.5% - 6px)}
 </style>
 </head>
 <body>
