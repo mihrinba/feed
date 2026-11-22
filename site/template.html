@@ -7661,6 +7661,19 @@ html body .v3box .v3it:last-child{padding-bottom:4px !important}
 #tnews .tnnt{margin:8px 0 0;font:500 12px Inter,sans-serif;color:var(--muted)}
 /* K579 (Serhat 22 Kas 20:39, "Week 6 The Monk ve sonrası takım isimleri çok büyük"): the team page's coming weeks — the opponent's name smaller than a score */
 html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c.nx b{font-size:14.5px !important;font-weight:700 !important;margin:5px 0 3px !important;overflow:hidden;text-overflow:ellipsis;display:block !important}
+/* K572 / C1 (Serhat 22 Kas 22:24): Compare teams head — the teams at the two ends, the score big between them, the period as one full row of
+   equal tabs, the scale as small words on the right under it */
+html body #cmp .tchd.tchd2{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;align-items:center;gap:6px}
+html body #cmp .tchd2 .tcs{min-width:0} html body #cmp .tchd2 .tcs b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px !important}
+html body #cmp .tchd2 .tcs .tcav{width:38px !important;height:38px !important;flex:0 0 38px;font-size:11px !important}
+html body #cmp .tcsc2{text-align:center} html body #cmp .tcsc2>div{display:flex;align-items:center;gap:6px;justify-content:center;font:700 34px/1 Oswald,Inter,sans-serif}
+html body #cmp .tcsc2 b{color:var(--muted)} html body #cmp .tcsc2 b.w{color:var(--ink)} html body #cmp .tcsc2 i{font-style:normal;color:color-mix(in srgb,var(--muted) 45%,transparent);font-size:24px}
+html body #cmp .tcsc2 small{display:block;margin-top:3px;font:800 9px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html body #cmp .tcctl{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:6px !important;margin-top:12px}
+html body #cmp .tcctl .tcperb{display:flex !important;width:100% !important;box-sizing:border-box} html body #cmp .tcctl .tcperb button{flex:1 1 0;padding-left:0 !important;padding-right:0 !important}
+html body #cmp .tcctl .tcsc3{display:flex !important;justify-content:flex-end;gap:14px;background:none !important;padding:0 4px !important;box-shadow:none !important;width:auto !important}
+html body #cmp .tcctl .tcsc3 button{background:none !important;box-shadow:none !important;padding:2px 0 !important;font:600 12.5px Inter,sans-serif !important;color:var(--muted) !important;border:0 !important}
+html body #cmp .tcctl .tcsc3 button[aria-pressed="true"]{color:var(--ink) !important;font-weight:800 !important}
 </style>
 </head>
 <body>
@@ -11145,11 +11158,10 @@ function tcHTML(){ if (tcPer === 'proj' && !tcPW()) tcPer = 'season'; const PJW 
   const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)} <u>▾</u></b><small>${x && x.gp ? (PJW ? `<i class="pjv pjg">${x.gp.toFixed(1)}</i>${x.gs ? '/' + x.gs : ''} GP` : Math.round(x.gp) + ' GP') : 'no games'}</small></span>
     <select data-tcs="${i}" aria-label="Team ${i + 1}">${teams.map(o => `<option value="${esc(o)}"${o === t ? ' selected' : ''}${o === TCMP[1 - i] ? ' disabled' : ''}>${SN(o)}</option>`).join('')}</select></label>`;
   const PER = [['season', 'Season'], ['l7', 'Week'], ['l14', '2 wks'], ['l30', 'Month']].concat(tcPW() ? [['proj', 'Next wk']] : []), MODE = [['tot', 'Total'], ['pg', 'Per game'], ['p30', 'Per 30 GP']];
-  const ctl = `<div class="tcctl"><div class="tcmode tcperb" role="group" aria-label="Period">${PER.map(([k, l]) => `<button data-tcpb="${k}" aria-pressed="${tcPer === k}"${k === 'proj' ? ' class="pjv"' : ''}>${l}</button>`).join('')}</div><div class="tcmode" role="group" aria-label="Scale">${MODE.map(([k, l]) => `<button data-tcm="${k}" aria-pressed="${tcMode === k}">${l}</button>`).join('')}</div></div>`;
+  const ctl = `<div class="tcctl"><div class="tcmode tcperb" role="group" aria-label="Period">${PER.map(([k, l]) => `<button data-tcpb="${k}" aria-pressed="${tcPer === k}"${k === 'proj' ? ' class="pjv"' : ''}>${l}</button>`).join('')}</div><div class="tcmode tcsc3" role="group" aria-label="Scale">${MODE.map(([k, l]) => `<button data-tcm="${k}" aria-pressed="${tcMode === k}">${l}</button>`).join('')}</div></div>`;
   const note = PJW ? `Projected totals of Week ${PJW.week} for the lineups set on Yahoo now${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games' : ''}.` : `${tcPer === 'season' ? 'Everything the weekly lineups produced this season' : `What each week’s starters did in the last ${TCDAYS[tcPer]} days`}${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games (about one week)' : ''}.`;
   return `<div class="cpg tcg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare teams</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="cp2"><div class="tchd">${side(A, a, 0)}${side(B, b, 1)}</div>
-    <div class="tcscr"><b class="${wa > wb ? 'w' : ''}">${wa}</b><span>categories won</span><b class="${wb > wa ? 'w' : ''}">${wb}</b></div>${ctl}<div class="cprs">${rows}</div><p class="tcnote">${note}</p></div></div>`; }
+    <div class="cp2"><div class="tchd tchd2">${side(A, a, 0)}<div class="tcsc2"><div><b class="${wa > wb ? 'w' : ''}">${wa}</b><i>–</i><b class="${wb > wa ? 'w' : ''}">${wb}</b></div><small>categories</small></div>${side(B, b, 1)}</div>${ctl}<div class="cprs">${rows}</div><p class="tcnote">${note}</p></div></div>`; }
 function tcBind(el){ el.querySelector('.cpbk').onclick = el.querySelector('.cpx').onclick = () => history.back(); el.onclick = e => { if (e.target === el) history.back(); };
   el.querySelectorAll('[data-tcm]').forEach(b => b.onclick = e => { e.stopPropagation(); tcMode = b.dataset.tcm; st.set('tcm', tcMode); cpPaint(); });
   el.querySelectorAll('[data-tcpb]').forEach(b => b.onclick = e => { e.stopPropagation(); tcPer = b.dataset.tcpb; st.set('tcp', tcPer); cpPaint(); });   // K359
