@@ -7410,6 +7410,15 @@ html body .n1gw.gm1 .gm1m::before,html body .n1gw.gm1 .gm1m::after{display:none 
   html body #mus .pjbar:has(.lutb:not(.on)):not(:has([data-lud="reset"])){display:none !important}
   html body #mus .pjbar .lutb:not(.on) button.lup{display:none !important}
 }
+/* K521 (Serhat 22 Kas 01:01): the Outlook box gets its small title like Averages / Notes */
+html body .olk.olk2 .olbh{padding:12px 14px 0;background:var(--soft)}
+html body .olk.olk2:has(.olbh) .olh2{padding-top:6px !important}
+/* K520 (Serhat 22 Kas 00:58 / 01:01): Players filter chips in a fixed grid — three per row, equal width, long text cut; a choice changes the colour, never the place */
+@media (max-width:699px){
+  html body #out .pf2 .pfa2{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  html body #out .pf2 .pfa2 > .pch2{min-width:0;width:100%;font-size:13px !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:8px !important;padding-right:8px !important;text-align:center;box-sizing:border-box}
+  html body #out .pf2 .pfa2 > .pfpop{grid-column:1 / -1}
+}
 </style>
 </head>
 <body>
@@ -9970,7 +9979,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const hm = at => { try { return new Date(at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
   const olHead = (lab, x) => { const ud = (/<span class="vkd">([^<]*)<\/span>/.exec(lab || '') || [])[1] || '', lb = ud ? lab.replace(/ ?<span class="vkd">[^<]*<\/span>/, '') : lab, od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 5 * 864e5 ? `written ${sd(wAt)}, more than 5 days ago` : '');
     return `<div class="olh2${lb ? '' : ' olh2n'}">${lb ? `<span class="ollb">${lb}${ud ? `<small class="ollbd">${esc(ud)}</small>` : ''}</span>` : ''}<b class="olt">${esc(olT || 'Outlook')}</b>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}">${od ? `<em class="olod" title="${esc(od)}">outdated</em>` : ''}${esc(sd(wAt))}${hm(wAt) ? ' · ' + esc(hm(wAt)) : ''}</span>` : ''}</div>${olGf(!!ud)}`; };
-  if (ST) return `<div class="olsb"><b>${esc(stW.charAt(0).toUpperCase() + stW.slice(1))}.</b> The outlook below was written before that${wAt ? ` (${esc(when(wAt))})` : ''}; an update is on the way.</div><div class="olk olk2 olx">${olHead('')}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}</div>`;
+  if (ST) return `<div class="olsb"><b>${esc(stW.charAt(0).toUpperCase() + stW.slice(1))}.</b> The outlook below was written before that${wAt ? ` (${esc(when(wAt))})` : ''}; an update is on the way.</div><div class="olk olk2 olx"><div class="v1bh olbh">Outlook</div>${olHead('')}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}</div>`;
   // KR-25 / F113, profile (Serhat 15 Kas 16:32: "olsun ama düzgün yap, zaten roster olan adama yazmamıza gerek yok"): a free agent's card ends with the
   // newest result line (Add / Stream / Watch + one sentence) from a note of the last 7 days; rostered players never get one
   const vn = ownerOf(name) ? null : ((D.advice || {})[name] || []).filter(x => ['Add', 'Spec add', 'Stream', 'Watch'].includes(x.verdict) && x.at && Date.now() - Date.parse(x.at) < 7 * 864e5).sort((a, b) => b.at.localeCompare(a.at))[0];
@@ -9979,7 +9988,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // K492: the beige line goes when it only repeats the outlook (most of its words are in the outlook already)
   const wds = x => String(x || '').toLowerCase().match(/[a-z]{4,}/g) || [], olW = new Set(wds(T.outlook + ' ' + (T.now_why || ''))), rep = x => { const w = wds(x); return w.length && w.filter(y => olW.has(y)).length / w.length >= .6; };
   const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd"><span>${esc(vn.bottom)}</span></p>` : '';   // KR-37: the label sits in the Outlook's header
-  return `<div class="olk olk2">${olHead(olL)}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
+  return `<div class="olk olk2"><div class="v1bh olbh">Outlook</div>${olHead(olL)}<p>${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
   const items = [];
@@ -11372,8 +11381,8 @@ function playerView(w, me, season){
   // F150 (Serhat 20 Kas 00:43, design A "chip row"): no Filters panel — every setting is one chip showing its value; a tap opens a small picker under the row
   // (single-choice pickers close on a pick); the build chip ("9-cat ✎" / "Punt AST ✎") ranks by my build when a category is punted (as in Underwater)
   const PC = (k, l, on) => `<button class="pch2${on ? ' on' : ''}" data-pchip="${k}" aria-expanded="${pPop === k}">${l}</button>`, pjP = pPer === 'pnext' || pPer === 'pros';
-  const perL = pjP ? (pPer === 'pnext' ? 'Next week' : 'Rest of season') + ' <em>proj.</em>' : esc(per[1]), bl = D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ');
-  const chipRow = `<div class="pfa2">${PC('show', esc(fvOn ? 'Favorites' : pMine ? 'My players' : pFA ? 'Free agents' : 'All players') + ' ▾', pMine || pFA || fvOn)}${PC('per', perL + ' ▾', pPer !== 'season')}${PC('num', (pTot ? 'Total' : 'Per game') + ' ▾', pTot)}${PC('rank', (pK === 'adds' ? 'By adds' : buildOn() ? 'Punt ' + bl : '9-cat') + ' ✎', pK === 'adds' || buildOn())}${PC('view', 'View: ' + (pView === 'form' ? 'Form' : 'Stats') + ' ▾', pView === 'form')}${grpTags ? PC('ov', 'Our view' + (pTags.size ? ' · ' + pTags.size : '') + ' ✎', pTags.size > 0) : ''}</div>`;
+  const perL = pjP ? (pPer === 'pnext' ? 'Next wk' : 'ROS') + ' <em>proj.</em>' : esc(MUN() ? String(per[1]).replace(/^Last (\d+) weeks?$/, 'Last $1 wk').replace(/^Last week$/, 'Last wk').replace(/^Last month$/, 'Last 30 d') : per[1])   /* K520: short enough for the fixed chip grid */, bl = D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ');
+  const chipRow = `<div class="pfa2">${PC('show', esc(fvOn ? 'Favorites' : pMine ? 'My players' : pFA ? 'Free agents' : 'All players') + ' ▾', pMine || pFA || fvOn)}${PC('per', perL + ' ▾', pPer !== 'season')}${PC('num', (pTot ? 'Total' : 'Per game') + ' ▾', pTot)}${PC('rank', (pK === 'adds' ? 'By adds' : buildOn() ? 'Punt ' + bl : '9-cat') + ' ✎', pK === 'adds' || buildOn())}${PC('view', (MUN() ? '' : 'View: ') + (pView === 'form' ? 'Form' : 'Stats') + ' ▾', pView === 'form')}${grpTags ? PC('ov', (MUN() && pTags.size ? 'Ours' : 'Our view') + (pTags.size ? ' · ' + pTags.size : '') + ' ✎', pTags.size > 0) : ''}</div>`;
   const pb = (a, on, l, x = '') => `<button class="pfc" ${a} aria-pressed="${on}" data-pclose${x}>${l}</button>`;
   // S247 (Serhat 21 Kas 01:53, "bunları dropdown yap, season'ı da; ama amele olmasın, güzel bir dropdown"): single-choice chips open a menu —
   // one row per choice (label, a short hint, ✓ on the current one), small section titles; multi-choice pickers (build, Our view) stay panels
