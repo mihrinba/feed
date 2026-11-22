@@ -6,16 +6,15 @@ _Son maç günü: 2026-11-21_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Grayson Allen artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Jaxson Hayes). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-21); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-22); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-22)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Davion Mitchell, Austin Reaves, Karl-Anthony Towns, Kel'el Ware
+- Bırakılmaz (CORE / STASH): Kel'el Ware, Austin Reaves, Davion Mitchell, Norman Powell, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H6 değeri → ROS); hamle olmayanın nedeni
-- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-16 · H6 3 maç · son 3 maç: 29dk 14.0p 4.0r 1.0 3PM FG %60 — Neemias Queta'den iyi değil (görüşe göre)
+- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-22 · H6 3 maç · son 3 maç: 29dk 14.0p 4.0r 1.0 3PM FG %60 — Neemias Queta'den iyi değil (görüşe göre)
 - **Alex Caruso (OKC)** — ROS Top 150–150+ · STASH · sakat ama ~23.11 dönüyor · görüş 2026-11-21 · H6 3 maç · son 1 maç: 18dk 11.0p 2.0r 4.0s 1.0b 1.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-22 · H6 4 maç · son 4 maç: 27dk 7.5p 3.5r 1.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
 - **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-21 · H6 3 maç · son 3 maç: 31dk 5.3p 5.7r 1.0b FG %25 — Neemias Queta'den iyi değil (görüşe göre)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-11-18 · H6 3 maç · son 4 maç: 26dk 20.0p 6.0r 3.2 3PM FG %60 — Neemias Queta'den iyi değil (görüşe göre)
 - **Tre Jones (CHI)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-22 · H6 3 maç · son 3 maç: 21dk 12.7p 1.7r 1.7s FG %52 — Neemias Queta'den iyi değil (görüşe göre)
-- **Jay Huff (IND)** — ROS 150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-16 · H6 3 maç · son 3 maç: 11dk 5.3p 1.0r 1.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 11/12/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
@@ -26,8 +25,8 @@ _Son maç günü: 2026-11-21_
 - Board'dan çıkanlar: Mario Hezonja, Jordan Poole, Mo Bamba, Quenton Jackson
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (illness) is questionable to play in Sunday's game against the Pacers. → dakika açılabilir: Landry Shamet, Miles McBride, Mohamed Diawara
 - 🆕 **Norman Powell** (CHI, BENİM) Out: Powell has been diagnosed with a mild right hamstring strain and will be re-evaluated later this week. → dakika açılabilir: Isaac Okoro, Patrick Williams, Tre Jones
-- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (illness) won't play in Saturday's game versus the Trail Blazers. → dakika açılabilir: Landry Shamet, Miles McBride, Mohamed Diawara
 - 🆕 **Grayson Allen** (CHA, BENİM) Day-To-Day: Allen (concussion) has been ruled out for Friday's game against Atlanta. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - Sakatlık listesinden çıkanlar (sahipli): Ty Jerome, Tyrese Maxey, Deni Avdija
 
@@ -38,7 +37,7 @@ _Son maç günü: 2026-11-21_
 - **Dean Wade (PHI)** — ROS 150+ · görüş 2026-11-21
   - Veride: dakikası arttı: son 3 maç 34dk (önceki maçlar 26); hücumda daha fazla top alıyor
   - son 2 maç: 34dk 10.0p 9.0r 1.0s 1.5b 2.0 3PM FG %58 · gelecek hafta 4 maç
-- **Ryan Conwell (MIA)** — ROS Top 100–150+ · görüş 2026-11-16
+- **Ryan Conwell (MIA)** — ROS Top 150–150+ · görüş 2026-11-22
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 15); hücumda daha fazla top alıyor
   - son 2 maç: 28dk 13.5p 2.5r 1.0s 1.0b 2.0 3PM FG %39 · gelecek hafta 3 maç
 - **Kyle Kuzma (MIL)** — ROS 150+ · görüş 2026-11-22
@@ -54,7 +53,7 @@ _Son maç günü: 2026-11-21_
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 21); ilk beşe girdi; Evan Mobley yokken 32dk (normalde 21); Evan Mobley dönüşü ~29.11 bekleniyor
   - son 8 maç: 24dk 9.5p 3.1r 1.6 3PM FG %41 · gelecek hafta 3 maç
 - **Jahmai Mashack (MEM)** — ROS 150+ · görüş 2026-11-22
-  - Veride: beklenenden çok dakika aldı: 22dk (beklenen ~11); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 2) — o maçta Javon Small, Cameron Boozer, Jerami Grant oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 22dk (beklenen ~11); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 12dk (önceki maçlar 2) — o maçta Javon Small, Jerami Grant, Cameron Boozer oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 16dk 0.8p 1.8r · gelecek hafta 4 maç
 - **Sidy Cissoko (POR)** — ROS 150+ · görüş 2026-11-22
   - Veride: ilk beşe girdi
@@ -63,15 +62,15 @@ _Son maç günü: 2026-11-21_
 ## 5. Kadrom
 - ⚠️ Norman Powell: Out: Powell has been diagnosed with a mild right hamstring strain and will be re-evaluated later this week.
 - ⚠️ Austin Reaves: Out: Head coach JJ Redick said he expects Reaves (heel) to return for Monday's matchup with Utah or Friday's game i
-- ⚠️ Karl-Anthony Towns: gün gün: Towns (illness) won't play in Saturday's game versus the Trail Blazers.
+- ⚠️ Karl-Anthony Towns: gün gün: Towns (illness) is questionable to play in Sunday's game against the Pacers.
 - Dün gece iyi: Tyler Herro 40dk 50.0p 11.0r 1.0s 7.0 3PM FG %65
 - Dün gece kötü: Neemias Queta 30dk 15.0p 7.0r 2.0b 1.0 3PM FG %56
 
 ## 6. Hafta
 - Bu hafta vs Young Bloods (şimdiye kadar, kilitli ilk 10'larla): önde REB, STL, FG%, FT%, TO · geride PTS, AST, BLK, 3PM · oynanan maç 22–24 · kalan maç 5–9
 - Gelecek hafta (H6, The Monk): benim ilk 10 32 maç vs The Monk 33
-- H6 önerilen ilk 10: Zach LaVine 3, Tyler Herro 4, John Collins 3, Davion Mitchell 3, Austin Reaves 3, Karl-Anthony Towns† 3, Jaxson Hayes 3, Neemias Queta† 3, Matisse Thybulle 3, Kel'el Ware 4 · yedek: Norman Powell† 3, Kevin Huerter† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Neemias Queta C (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H6 önerilen ilk 10: Neemias Queta† 3, John Collins 3, Matisse Thybulle 3, Kel'el Ware 4, Austin Reaves 3, Davion Mitchell 3, Jaxson Hayes 3, Tyler Herro 4, Karl-Anthony Towns† 3, Zach LaVine 3 · yedek: Norman Powell† 3, Kevin Huerter† 3
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Karl-Anthony Towns C/F (bbm), Norman Powell F/G (bbm), Kevin Huerter G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - The Monk'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, FG%, FT%, TO · geride PTS, REB, 3PM · punt: AST (14%)
 - En yakın alternatif: Kevin Huerter ↔ Neemias Queta (REB -7%, STL +4%, BLK -3%, 3PM +7%, FG% -18%, FT% +15%)
 
