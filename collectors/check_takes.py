@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -649,6 +649,28 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
         # teammates' return dates belong to the Outlook (deps → the site's chips and Short term box)
         if x.get("kind") == "game" and x.get("at", "") >= "2026-11-21" and re.search(r"(\bback ~|\(~(Nov|Dec|Jan|Feb|Mar|Apr)\b)", t or ""):
             add("UYARI", "f161_dates", "maç notunda dönüş tarihi: tarih Outlook'un işi (deps / çip), not maçı anlatır")
+        # K537 / K539 (Serhat 22 Kas 12:39 / 12:41): the injury card already shows "Out · ESPN return ~Dec 3" — a note does not repeat the
+        # player's own return date, the ROSTER / ADD line says the decision, not "two more weeks out"; a teammate back long before the player is not named
+        if x.get("at", "") >= "2026-11-22T13":
+            own = ((view or {}).get("return") or "")[:10]
+            def _md(m, d):
+                mo = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].index(m[:3]) + 1
+                return f"{2026 if mo >= 9 else 2027}-{mo:02d}-{int(d):02d}"
+            MD = r"\b(Oct|Nov|Dec|Jan|Feb|Mar|Apr)[a-z]*\.? (\d{1,2})\b"
+            if own and t and x.get("kind") in ("injury", "news", "status", "review"):
+                if any(_md(m.group(1), m.group(2)) == own for m in re.finditer(MD, t)) or (own >= "2027-02-15" and re.search(r"\b(early|mid|late)-?\s?(March|April|Mar|Apr)\b", t) and re.search(r"\bESPN\b", t)):
+                    add("HATA", "k537_return_repeat", f"{player}: not oyuncunun kendi dönüş tarihini ({own[5:]}) tekrar ediyor; kartta durum satırı zaten gösteriyor: not yalnız etkisini söyler (K537)")
+            bt = str(x.get("bottom") or "")
+            if bt and re.search(r"\b(weeks? (more )?out|more weeks|out (into|until|through)|back (in|by|around) )|" + MD, bt):
+                add("UYARI", "k537_bottom_date", f"{player}: alt satır dönüş zamanını söylüyor (\"{bt[:50]}\"); alt satır karar söyler (K537)")
+            if own and t:
+                for m in re.finditer(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)+),? \(?(?:due back |back )?~" + MD, t):
+                    try:
+                        far = (dt.date.fromisoformat(own) - dt.date.fromisoformat(_md(m.group(2), m.group(3)))).days
+                    except ValueError:
+                        continue
+                    if far >= 14 and m.group(1) != player:
+                        add("HATA", "k539_far_mate", f"{player}: {m.group(1)} ({m.group(2)} {m.group(3)}) oyuncudan {far} gün önce dönüyor; rolünü etkilemeyen takım arkadaşı anılmaz (K539)")
         if re.search(r":v\d+[a-z]*$", x.get("id") or "") and len(sentences(t)) > 1:
             add("HATA", "rule_note", "kural güncellemesi notu: açıklama Outlook'ta; not ya boş ya tek cümle \"ne değişti\" (S147)")
         # K533 (Serhat 22 Kas 11:06, N. Traore: game note 08:01, Outlook + analysis 08:59): a review that rewrites the Outlook writes no separate note —
