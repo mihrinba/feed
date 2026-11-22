@@ -7511,6 +7511,28 @@ html body .pc1 .avr.q3r{margin-top:6px}
 html body .gm1r:not(.gup){padding:6px 8px 7px !important}
 html body .pcd:not(.glall) .n1gw.gm1 .gm1r.glx{display:none !important}
 html body .pc1 .avr.q3r>.n1c.avc{gap:0 !important} html body .pc1 .avr.q3r>.n1c.avc>div b{font-size:12.5px !important;letter-spacing:-.02em}
+/* F206 (Serhat 22 Kas 11:35, design T2, a little tighter): team page header on phones — like the player card band: a 56 px team circle, the name with #rank,
+   "W-L-T · 1st of 14" under it, ⇄ a round button under ×; the weeks one soft grey box with dividers (the live week green) */
+.tn1rk2,.tn1rk3{display:none}
+html body .tn1 .tn1n .tcbtn span.tcbt{display:inline !important;font:inherit !important;margin:0 !important;padding:0 !important;opacity:1 !important;color:inherit !important}
+@media (max-width:699px){
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h{display:grid !important;grid-template-columns:56px minmax(0,1fr) !important;column-gap:12px !important;align-items:center !important;min-height:0 !important;padding:14px 58px 14px 14px !important;position:relative}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h .tn1av{display:grid !important;width:56px !important;height:56px !important;font-size:15px !important;margin:0 !important;background:rgba(255,255,255,.16) !important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h .tn1rk{display:none !important}
+  html body #tpage>.tpg::before{z-index:3} html body #tpage .tn1.tph1 .tn1h{padding-top:22px !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h h2{font-size:24px !important;line-height:1.05 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h h2 .tn1rk3{display:inline;font-style:normal;opacity:.75;font-size:19px;margin-left:6px}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n>span{display:block !important;font:600 12px Inter,sans-serif !important;opacity:.85;margin-top:4px}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tn1rk2{display:inline;font-style:normal}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tcbtn{position:absolute !important;bottom:14px;right:14px;top:auto;width:30px !important;height:30px !important;min-height:0 !important;padding:0 !important;margin:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;font-size:14px !important;line-height:1 !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tcbtn span.tcbt{display:none !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w{display:flex !important;gap:0 !important;background:var(--soft) !important;border-radius:12px !important;margin:10px 12px 0 !important;padding:0 !important;scroll-snap-type:x mandatory;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--ink) 18%,transparent);overflow-x:auto;scrollbar-width:none}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c{flex:0 0 33.34% !important;scroll-snap-align:start;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:7px 10px 8px !important;margin:0 !important;min-height:0 !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c+.tn1c{border-left:1px solid var(--line) !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c.lv small,html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c.lv b{color:var(--g) !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c b{font-size:18px !important;margin:2px 0 1px !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c small{display:block;line-height:1.3 !important;margin:0 !important}
+}
 </style>
 </head>
 <body>
@@ -10691,7 +10713,7 @@ function teamPage(team, inline){
   const EST = !estW ? '' : estW.lineups_at ? `<div class="rd-est rd-ya" title="${estW.est ? "This week's" : "Next week's"} lineup as set on Yahoo when we last read it (${esc(V1D(estW.lineups_at.slice(0, 10)))} ${esc(estW.lineups_at.slice(11, 16))}); it can still change until Monday's lock">From Yahoo · ${esc(estW.lineups_at.slice(11, 16))}</div>`   // K325: next week read from Yahoo
     : (estW.est || (UP || []).includes(estW)) ? `<div class="rd-est">Estimated lineup · Yahoo lineup not in yet</div>` : '';
   return `<div class="tpg${TDARK(team) ? ' tcdk' : ''}" style="--tc:${TCOL(team)};--tpn:${starters.length + bench.length + il.length + nxg.length}">${inline ? '' : `<div class="tpmini" aria-hidden="true"><b>${esc(SN(team))}</b><span>${ST ? `${ST.W}-${ST.L}-${ST.T} · #${ST.rk}` : ''}</span><button class="tpmx" aria-label="Close" tabindex="-1">✕</button></div>`}${inline ? '' : '<button class="tpback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><button class="tpcl" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}
-    <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄ Compare</button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
+    <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}${ST ? `<em class="tn1rk3">#${ST.rk}</em>` : ''}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}<em class="tn1rk2"> · ${ST.rk === 1 ? '1st' : ST.rk === 2 ? '2nd' : ST.rk === 3 ? '3rd' : ST.rk + 'th'} of ${N}</em>` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄<span class="tcbt"> Compare</span></button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
     <div class="card tpr tprs${RXO ? ' rxo' : ''}"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RXC}${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
