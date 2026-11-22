@@ -893,7 +893,7 @@ def _last_rank():
     return _LR
 
 
-def _basis(eid, name, rows_by, inj, news):
+def _basis(eid, name, rows_by, inj, news, at=""):
     """F39 (Serhat 3 Nov): what a take is based on, as plain facts built here (never by Claude): the game line, the injury note,
     the stats at the time of a weekly review, or the trade; plus the newest headline about the player before the take."""
     import datetime as _dt
@@ -914,6 +914,12 @@ def _basis(eid, name, rows_by, inj, news):
                    f"{int(g['fgm'])}/{int(g['fga'])} FG, {int(g['ftm'])}/{int(g['fta'])} FT{' · ' + str(int(g['pf'])) + ' fouls' if (g.get('pf') or 0) >= 5 else ''}{res}"}
     elif kind in ("injury", "status"):   # K17: status = an injury report update between games (events.py, 4 Kas)
         i = inj.get(name)
+        # K582 (Serhat 22 Kas, Powell): the line is what was known when the note was written — the newest injury headline before the note;
+        # ESPN's entry is today's (it was rewritten at 16:25, the 07:56 note showed the later "diagnosed" sentence)
+        _hb = [x for x in (news.get(name) or []) if x.get("t") and at and x.get("at", "") <= at and x.get("ty") != "Story"]
+        if at and _hb and (not i or str(i.get("date") or "") >= at[:10]):
+            out = {"t": "injury", "x": _cut(_hb[0]["t"], 200)}
+            return out
         out = {"t": "injury", "x": (f"{i.get('status', 'Out')}: {_cut(i.get('short', ''), 150)}" + (f" · ESPN return ~{md(i['return'])}" if i.get("return") else "")) if i else f"{md(date)} · listed out"}
     elif kind == "news":
         h = next((x for x in (news.get(name) or []) if x.get("t")), None)
@@ -936,7 +942,7 @@ def _basis(eid, name, rows_by, inj, news):
         hi = (_dt.date.fromisoformat(date) + _dt.timedelta(days=1)).isoformat() + "T12:00"
         hl = [x for x in (news.get(name) or []) if x.get("t") and (not prev or x.get("at", "")[:10] > prev) and x.get("at", "") <= hi][:1]
     else:
-        hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game")][:1]
+        hl = [x for x in (news.get(name) or []) if x.get("t") and (not date or x.get("at", "")[:10] <= date or kind != "game") and (not at or x.get("at", "") <= at)][:1]   # K582: never a headline from after the note
     # K425 (Serhat 18 Kas, G. Allen): ESPN's injury note and the RotoWire headline are often the same sentence; show it once
     _nz = lambda z: __import__("re").sub(r"[^a-z0-9]", "", str(z).lower())
     if out is not None and hl and out.get("t") == "injury" and (k := _nz(hl[0]["t"])[:40]) and _nz(out.get("x", "").split(": ", 1)[-1])[:40] == k:
@@ -972,10 +978,20 @@ def advice():
     nw = news()
     tn = {x["id"]: x["text"] for v in (d.get("teams") or {}).values() for x in v if x.get("id")}
     TV = take_views()
+    # K582: a note's basis is frozen the first time it is built (data/nba/<season>/basis_frozen.json); later news never rewrites it
+    _bfp = os.path.join(NBA_SEASON, "basis_frozen.json"); BF = load_json(_bfp, {}) or {}; _bf0 = len(BF)
+    def _bz(x, n):
+        k = x.get("id") or ""
+        if k and k in BF:
+            return BF[k]
+        b = _basis(x.get("id"), n, rows_by, inj, nw, x.get("at") or "")
+        if k and b and x.get("at"):
+            BF[k] = b
+        return b
     out = {}
     for n in set(d.get("players") or {}) | set(au.get("players") or {}):
         cs = [dict(x, src="c", **({"team_text": tn[x["group"]], "team_of": x["group"].split(":")[1]} if x.get("group") in tn else {}),
-                   **({"basis": b} if (b := _basis(x.get("id"), n, rows_by, inj, nw)) else {})) for x in (d.get("players") or {}).get(n, [])]
+                   **({"basis": b} if (b := _bz(x, n)) else {})) for x in (d.get("players") or {}).get(n, [])]
         ids = {x.get("id") for x in cs}
         as_ = []   # Serhat 3 Nov: no template notes ("Quick note") on the site; only Claude's takes (auto_takes.json stays as a log)
         xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:4]
@@ -987,6 +1003,11 @@ def advice():
                     x["vw"] = v[2]
         if xs:
             out[n] = xs
+    if len(BF) != _bf0:
+        try:
+            json.dump(BF, open(_bfp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        except OSError:
+            pass
     return out
 
 

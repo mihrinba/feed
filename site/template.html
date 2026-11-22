@@ -7624,6 +7624,41 @@ html body .v3box .v3it .v1hd{padding-right:16px;position:relative}
 html body .v3box .v3it .v1hd::after{content:"▾";position:absolute;right:0;top:0;font:700 11px Inter,sans-serif;color:var(--muted)}
 html body .v3box .v3it.v3o .v1hd::after{content:"▴"}
 html body .v3box .v3it:last-child{padding-bottom:4px !important}
+/* K583 (Serhat 22 Kas 21:18): Roster › Form — the "?" right of the Stats / Avg / Form switch (not in the header row) */
+.frq2{display:none}
+@media (max-width:699px){
+  html body .tprs .rx-ctl .frq2{display:grid;place-items:center;flex:0 0 auto;width:26px;height:26px;margin-left:8px;align-self:center;border-radius:50%;border:0;padding:0;background:var(--soft);color:var(--muted);font:800 12px Inter,sans-serif;cursor:pointer}
+  html body .tprs .rx-ctl .frq2.on{background:var(--ink);color:var(--card)}
+  html body .tprs .rx-ctl:has(.frq2){flex-wrap:nowrap !important} html body .tprs .rx-ctl:has(.frq2) .rx-pen0{display:none !important}
+  html body .tprs .tpsx .frleg:not(.frqo) .frq{display:none !important}
+}
+/* K584 (Serhat 22 Kas 21:18, "sağda solda boşluk daha az, her grubu sağa sola yayalım"): player card groups 10 px from the edges on phones (was 18) */
+@media (max-width:699px){
+  html body .pc1 :is(.olk,.v1f.v1box,.n1gw.gm1,.avbx,.n1grp,.n1up,.n1nx,.n1g,.n1pj,.n1wk,.n1own,.n1nw,.n1uh2){margin-left:10px !important;margin-right:10px !important}
+  html body .pc1 .n1k{padding-left:10px !important;padding-right:10px !important}
+  html body .pc1 :is(.n1s,.pcl){padding-left:12px !important;padding-right:12px !important}
+  html body .pc1 .n1more{width:calc(100% - 20px) !important;margin-left:10px !important;margin-right:10px !important}
+  html body .pc1 table.n1gc{width:calc(100% - 20px) !important;margin-left:10px !important;margin-right:10px !important}
+  html body .pc1 .pnews{padding-left:10px !important;padding-right:10px !important}
+}
+/* K581 (Serhat 22 Kas 21:11): Roster › day picker — the open panel has the ink frame and caret like the other open panels (K561);
+   the chosen day is not a solid black block: a white day with an ink ring, the rest soft grey */
+@media (max-width:699px){
+  html body .tprs.rxo>.rd-strip{box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 28px rgba(0,0,0,.12) !important}
+  html body .tprs.rxo>.rd-strip::before{box-shadow:-1.5px -1.5px 0 0 var(--ink) !important;top:-6.5px !important;z-index:1}
+  html body .tprs .rd-strip .rd-c.on{background:var(--card) !important;box-shadow:inset 0 0 0 2px var(--ink) !important}
+  html body .tprs .rd-strip .rd-c.on b{color:var(--ink) !important} html body .tprs .rd-strip .rd-c.on em{color:var(--muted) !important}
+}
+/* K580 (Serhat 22 Kas 21:20): Team › News — one card per event (news / injury / game / weekly review), newest first; our take under it */
+#tnews .tne2 .tnch img,#tnews .tne2 .tnph{width:34px !important;height:34px !important} #tnews .tne2 .tnch b{font-size:14px !important} #tnews .tne2 .tnch small{font-size:11.5px !important}
+#tnews .tnev{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 12px Inter,sans-serif;color:var(--muted)} #tnews .tnev b{color:var(--ink);font-weight:700} #tnews .tnev time{margin-left:auto;white-space:nowrap}
+#tnews .tnet{font:800 9.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 6px;background:var(--soft);color:var(--muted);white-space:nowrap}
+#tnews .tnet-inj{background:#fbe3df;color:#b8321f} #tnews .tnet-game{background:#ece8fb;color:#5b45c4} #tnews .tnet-rev{background:#e6f0ea;color:#2f6b4b}
+:root[data-theme="dark"] #tnews .tnet-inj{background:rgba(210,58,42,.22);color:#ffb3a8} :root[data-theme="dark"] #tnews .tnet-game{background:rgba(124,92,230,.22);color:#cfc2ff} :root[data-theme="dark"] #tnews .tnet-rev{background:rgba(63,125,95,.25);color:#a8dcbf}
+#tnews .tne2 .tnhl{margin-top:6px !important;font-weight:600 !important}
+#tnews .tnln{margin:6px 0 0;font:600 13px Inter,sans-serif;color:var(--ink)}
+#tnews .tnrep{margin-top:10px !important;padding-left:10px;border-left:2px solid color-mix(in srgb,#6b46c1 35%,transparent)}
+#tnews .tnnt{margin:8px 0 0;font:500 12px Inter,sans-serif;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -10258,7 +10293,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     const one = gm ? bp.slice(2).filter((z, i) => i + 2 !== rsI).map(z => z.split(', ').map(k4).join('')).filter(Boolean).join('<i class="k4d">·</i>') : '';
     const un = UND[x.at + '|' + x.id], unH = un ? (() => { const ij = NJ.test(un.t), src_ = un.src === 'rw' || un.ty === 'Rotowire' ? 'RotoWire' : 'ESPN', u = un.url || '';
       return `<div class="v1un"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span></div><p>${esc(un.t)}</p><div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_} · ${day(un.at)}</div></div>`; })() : '';
-    items.push({at: x.at, old: x !== newest, na: un ? un.at : '', h: `<div class="v1n v1c v2n${un ? ' v1pair' : ''}" data-at="${esc(x.at)}">${unH}<div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Analysis'}</span><b>${esc(ttl)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
+    items.push({at: x.at, old: x !== newest, na: un ? un.at : '', h: `<div class="v1n v1c v2n${un ? ' v1pair' : ''}" data-at="${esc(x.at)}">${unH}<div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Our take'}</span><b>${esc(ttl)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
       ${one ? `<p class="v1one k400">${one}</p>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p><div class="v1m">${day(x.at)} · ${esc(KL(x))}</div></div>`}); });
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
@@ -10394,10 +10429,26 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   // K286 (Serhat 13 Kas, Markkanen): the injury line of an analysis note ("Out: <ESPN's note> · ESPN return ~Jan 4") and the RotoWire item often carry
   // the same sentence — the news line is dropped when it starts like an injury line of the same card (the injury line stays)
   const nrm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const body = G.map(g => { const IJT = g.cl.map(x => (x.b || {}).t === 'injury' ? nrm(String(x.b.x || '').replace(/^[A-Za-z-]+: /, '').replace(/ · ESPN return.*$/, '').replace(/…$/, '')) : '').filter(t => t.length > 30),
-      dupI = t => { const a = nrm(t); return IJT.some(b => a.startsWith(b.slice(0, 60)) || b.startsWith(a.slice(0, 60))); }, u = HSU(g.n), ij = (D.inj || {})[g.n], nb = cpNba(g.n), ps = cpPos(g.n), top = g.all[0], nw = [...g.nw, ...g.cl].some(x => x.at > seen);
-    return `<div class="tnc${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(g.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(g.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(g.n)}${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc([nb, ps].filter(Boolean).join(' · '))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
-      ${g.all.filter(x => x.k === 'c' || !dupI(x.t)).map(x => x.k !== 'c' ? `<p class="tnhl">${esc(x.t)}</p>` : `${BASIS(x, g.n)}<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${x.kind === 'game' ? ((m => m ? ` · after ${cpNba(g.n) || ''} ${m[1]} ${m[2]}` : ' · after the game')(((x.b || {}).x || '').match(/\b(vs|@) ([A-Z]{2,4})\b/))) : x.kind === 'injury' ? ' · injury' : x.kind === 'review' ? ' · weekly review' : ''}</span><p>${linkNames(x.t)}</p></div>`).join('')}</div>`; }).join('');
+  // K580 (Serhat 22 Kas 21:05 / 21:20 "yap"): one feed by the time of what happened, newest first, not grouped by player — every news item,
+  // game and weekly review is its own card; our take sits right under the event it answers ("Our take", not "Analysis"); an injury take finds
+  // its news by the note's frozen basis time (K582) or the newest news on him in the 24 h before it; the same injury sentence is shown once
+  const EV = [], NI = {};
+  xs.filter(x => x.k === 'n').forEach(x => { const e = {at: x.at, n: x.n, ty: /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i.test(x.t) ? 'inj' : 'news', t: x.t, src: SRC(x), takes: []}; EV.push(e); (NI[x.n] = NI[x.n] || []).push(e); });
+  xs.filter(x => x.k === 'c').forEach(x => { const bb = x.b || {}, gx = String(bb.x || '');
+    if (x.kind === 'game') { const bp = gx.split(' · '); EV.push({at: x.at, n: x.n, ty: 'game', t: bp.slice(0, 2).join(' · '), line: bp.slice(2).join(' · '), takes: [x]}); return; }
+    if (/^(injury|status|news)$/.test(x.kind || '')) { const L = NI[x.n] || [], t0 = Date.parse(x.at);
+      const m = (bb.na && L.find(e => e.at === bb.na)) || L.filter(e => { const d = t0 - Date.parse(e.at); return d >= 0 && d < 864e5; }).sort((p, q) => q.at.localeCompare(p.at))[0];
+      if (m) { m.takes.push(x); return; }
+      EV.push({at: x.at, n: x.n, ty: 'inj', t: gx.replace(/ · ESPN return.*$/, ''), src: 'Injury report', takes: [x]}); return; }
+    EV.push({at: x.at, n: x.n, ty: 'rev', t: '', takes: [x]}); });
+  EV.sort((p, q) => q.at.localeCompare(p.at));
+  const TAGL = {inj: 'Injury', news: 'News', game: 'Game', rev: 'Weekly review'};
+  const body = EV.map(e => { const u = HSU(e.n), ij = (D.inj || {})[e.n], nb = cpNba(e.n), ps = cpPos(e.n), nw = e.at > seen || e.takes.some(x => x.at > seen);
+    const tk = e.takes.map(x => `<div class="tnct tnrep"><span>${e.ty === 'rev' || e.ty === 'game' ? 'Our take' : '↳ Our take · ' + esc(tm(x.at))}</span><p>${linkNames(x.t, (D.nbaTeam || {})[e.n], e.n)}</p></div>`).join('');
+    const none = e.ty === 'inj' && !e.takes.length ? '<p class="tnnt">No take yet</p>' : '';
+    return `<div class="tnc tne2${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(e.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(e.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(e.n)}${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc([nb, ps].filter(Boolean).join(' · '))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
+      <div class="tnev"><span class="tnet tnet-${e.ty}">${TAGL[e.ty]}</span>${e.ty === 'game' ? `<b>${esc(e.t)}</b>` : e.src ? `<b>${esc(e.src)}</b>` : ''}<time>${esc(tm(e.ty === 'game' || e.ty === 'rev' ? e.takes[0].at : e.at))}</time></div>
+      ${e.ty === 'game' ? (e.line ? `<p class="tnln">${esc(e.line)}</p>` : '') : e.t ? `<p class="tnhl">${esc(e.t)}</p>` : ''}${tk}${none}</div>`; }).join('');
   // League tab: one card per item; an injury card carries the "Opportunity" lines (who in his team is free, our view of him)
   const LG = TNT !== 'team', lsn = TNG('tnews:lg', ''), LX = LG ? leagueNewsItems() : [], CH = lgChips(), CL = {inj: 'Injury', opp: 'Opportunity', fav: 'Favorite'};
   const VW = o => [o.tier, o.label].filter(Boolean).join(' · ');
@@ -10827,7 +10878,7 @@ function teamPage(team, inline){
   const RXS0 = tpStat !== 'day' ? '' : starters.filter(s => !s.gone && s.pos !== 'IL' && s.pos !== 'BN' && s.pos !== 'NX' && tGame(s)).map(s => { const g = tGame(s), l = tLine(s.player), out = tOut(s) && !l;
     const k = out ? 'o' : g.state === 'in' ? 'lv' : g.state === 'post' ? 'dn' : '', t = out ? 'out' : g.state === 'in' ? String(g.detail || 'live').split(' ')[0] : g.state === 'post' ? '✓' : tipAt(s.nba, TDD);
     return `<span class="${k}" data-pc="${esc(s.player)}">${rxPh(s)}<b>${esc(String(s.player).split(' ').slice(1).join(' ') || s.player)}</b>${t ? ` <em>${esc(t)}</em>` : ''}</span>`; }).join('');
-  const RXC = `<div class="rx-ctl${tpStat === 'day' ? '' : ' l'}"><button class="rx-dd" data-rxday aria-expanded="${RXO}"><b>${esc(rxL)}</b><small>${rxL === rdDay(TDD) ? '' : esc(rdDay(TDD)) + ' · '}${rxN} play</small></button><span class="rx-sg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">Stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span>${rxEd ? `<button class="rx-pen" data-lud="edit" data-luw="${wkD.week}" data-lut="${esc(team)}" aria-label="Edit lineup" title="Edit lineup">✎</button>` : '<span class="rx-pen0" aria-hidden="true"></span>'}</div>`;   /* K514: the ✎ place is kept, so the switch does not move */   // Serhat 21 Kas 22:30: no chips of who plays (the rows say it)
+  const RXC = `<div class="rx-ctl${tpStat === 'day' ? '' : ' l'}"><button class="rx-dd" data-rxday aria-expanded="${RXO}"><b>${esc(rxL)}</b><small>${rxL === rdDay(TDD) ? '' : esc(rdDay(TDD)) + ' · '}${rxN} play</small></button><span class="rx-sg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">Stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span>${rxEd ? `<button class="rx-pen" data-lud="edit" data-luw="${wkD.week}" data-lut="${esc(team)}" aria-label="Edit lineup" title="Edit lineup">✎</button>` : '<span class="rx-pen0" aria-hidden="true"></span>'}${tpStat === 'form' ? '<button class="frq2" data-frq2 aria-label="What the squares mean">?</button>' : ''}</div>`;   /* K583 (Serhat 22 Kas 21:18): with Form on, the "?" sits right of the Stats / Avg / Form switch */   /* K514: the ✎ place is kept, so the switch does not move */   // Serhat 21 Kas 22:30: no chips of who plays (the rows say it)
   // K212 (Serhat 8 Kas): a week without its Yahoo lineup yet shows our estimate (last lineup, a dropped starter's slot filled from the bench) — say so
   const estW = TDY ? wkD : (wkD && W.includes(wkD) && roster(wkD, team).length) ? wkD : lu ? U : CUR;
   const EST = !estW ? '' : estW.lineups_at ? `<div class="rd-est rd-ya" title="${estW.est ? "This week's" : "Next week's"} lineup as set on Yahoo when we last read it (${esc(V1D(estW.lineups_at.slice(0, 10)))} ${esc(estW.lineups_at.slice(11, 16))}); it can still change until Monday's lock">From Yahoo · ${esc(estW.lineups_at.slice(11, 16))}</div>`   // K325: next week read from Yahoo
@@ -10872,7 +10923,9 @@ let RDX = null, RXO = false;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-frq]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const l = b.closest('.frleg'); if (l) { l.classList.toggle('frqo'); b.setAttribute('aria-expanded', l.classList.contains('frqo')); } }, true);
 // K574 (Serhat 22 Kas 18:57, "basınca popup çıksın, ufak alta açılmasın"): the Form legend is a small popup now — a tap anywhere else closes it
-document.addEventListener('click', e => { if (e.target.closest && (e.target.closest('[data-frq]') || e.target.closest('.frleg.frqo'))) return;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-frq2]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+  const l = document.querySelector('.tprs .tpsx.on .frleg') || document.querySelector('.tprs .frleg'); if (l) { const o = l.classList.toggle('frqo'); b.classList.toggle('on', o); } }, true);   // K583
+document.addEventListener('click', e => { if (e.target.closest && (e.target.closest('[data-frq]') || e.target.closest('[data-frq2]') || e.target.closest('.frleg.frqo'))) return; document.querySelectorAll('[data-frq2].on').forEach(x => x.classList.remove('on'));
   document.querySelectorAll('.frleg.frqo').forEach(l => { l.classList.remove('frqo'); const q = l.querySelector('[data-frq]'); if (q) q.setAttribute('aria-expanded', 'false'); }); }, true);   // F193: the day strip open under the day button (phones)
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rxday]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   RXO = !RXO; const c = b.closest('.tprs'); if (c) c.classList.toggle('rxo', RXO); b.setAttribute('aria-expanded', RXO); if (RXO) { RDX = null; rdScroll(); } }, true);
