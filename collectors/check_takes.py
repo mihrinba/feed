@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -1656,6 +1656,16 @@ def main():
                 continue
             n += 1
             res = check_take(player, x, E, T, out_names, view=PS.get(player))
+            # K536 (Serhat 22 Kas 12:35, Queta / Herro: game note 07:56, "weekly review" note 09:00 told the same game): a review
+            # within 24 hours after the player's game note writes no note; the game note already says what happened
+            if x.get("kind") == "review" and (x.get("text") or "").strip() and x.get("at", "") >= "2026-11-22T12":
+                try:
+                    xa = dt.datetime.fromisoformat(x["at"].replace("Z", "+00:00"))
+                    gn = [g for g in L if g.get("kind") == "game" and g.get("at") and 0 <= (xa - dt.datetime.fromisoformat(g["at"].replace("Z", "+00:00"))).total_seconds() < 24 * 3600]
+                except ValueError:
+                    gn = []
+                if gn:
+                    res = list(res) + [("HATA", "k536_review_after_game", f"{player}: {gn[0]['at'][:16]} maç notu var; review not yazmaz, görüş / Outlook'u yeniler (K536)")]
             # K440 (19 Kas: notes stamped 07:20 in a run committed at 07:02): a note's time is when it was written, never ahead of now
             if (x.get("at") or "") > (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ"):
                 res = list(res) + [("HATA", "k440_future_at", f"saat {x.get('at')} ileride; `date -u` ile yazma anı")]

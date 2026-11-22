@@ -1071,6 +1071,11 @@ def main():
     played_last = {r["name"] for r in rows if r["date"] == last_d and (r.get("min") or 0) > 0}
     prio = lambda n: (0 if n in DUE else 1 if not PST.get(n) else 2 if n in OLD_SCALE else 3 if old_rules(n) else 4,
                       (PST.get(n) or {}).get("rv") or 0, n not in played_last, n not in PILOT, n not in owner, (RK.get(n) or {}).get("rank", 999))
+    # K536: a due player who also has a game event this run gets no review; the game note refreshes his view and Outlook
+    for e in ev:
+        if e.get("kind") == "game" and e["player"] in DUE:
+            e["must"] = True
+            e["why"] = list(e.get("why") or []) + [f"{DUE[e['player']]}: refresh the view and Outlook with this note; no separate review (K536)"]
     rev = []
     if BASELINE or REFRESH:            # 3 Kas: fresh start, one review per covered player, no game / injury events (the review covers them)
         ev = []
@@ -1104,13 +1109,18 @@ def main():
             continue
         # K262 (Serhat 10 Kas, John Collins): a note written in the last 24 hours under the current rules already brings the
         # view up to date; a rules rewrite / weekly review 40 minutes after the game note only repeats it without the game
-        if n not in DUE and not no_ol and any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, [])):
+        recent = any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))
+        if n not in DUE and not no_ol and recent:
             continue
+        # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
+        # without a note — the game note already told the game; the review rewrites only the view and the Outlook
+        quiet = n in DUE and any(x.get("kind") == "game" and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))
         eid = f"review:{n}:{today.isoformat()}" + (":due" if n in DUE else f":v{RV}" if old_rules(n) else "")   # F41: a rules rewrite is a new event
         if eid in done:
             continue
         rev.append({"id": eid, "kind": "review", "date": today.isoformat(), "player": n, "team": team_of(n),
-                    **({"must": True} if n in DUE else {}), "why": [reason], "ctx": ctx(n)})
+                    **({"must": True} if n in DUE else {}), **({"no_note": True} if quiet else {}),
+                    "why": [reason] + (["game note in the last 24 hours: refresh the view and Outlook only, write no note (K536)"] if quiet else []), "ctx": ctx(n)})
         if len(rev) >= rmax:
             break
     ev += rev

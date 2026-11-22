@@ -58,3 +58,7 @@ Ayrıntılı kurallar yerinde kalır (site: `tasarim.md` G / S / R; yorum: `clau
 ## KR-46 · Outlook'u yeniden yazan review ayrı not yazmaz (22 Kas)
 - **Karar (Serhat 22 Kas 11:06, "tamam"):** aynı turda Outlook yeniden yazıldıysa ayrı analysis / review notu yazılmaz; ne değiştiği `change_why`'da. Neden: N. Traore 21 Kas — 08:01 maç notu, 08:59 Outlook ve analysis notu aynı sakatlığı üç kez anlattı (K533).
 - **Reddedilen:** notu kısaltıp tutmak (yine Outlook'u tekrar ediyor).
+## KR-47 · Maç notu olan oyuncunun haftalık review'u not yazmaz (22 Kas)
+- **Karar (Serhat 22 Kas 12:38, "a yı yap"):** dönemi biten (haftalık review) oyuncunun aynı turda maç olayı varsa ayrı review yok; maç notu görüşü ve Outlook'u yeniler. Son 24 saatte maç notu yazılmışsa review yalnız görüş ve Outlook'u yeniler, not yazmaz. Neden: Queta / Herro 22 Kas — 07:56 maç notu, 09:00 "WEEKLY REVIEW" etiketli not aynı maçı anlattı (K536).
+- **Reddedilen:** (b) maçı anlatan review notunun etiketini "GAME" yapmak (aynı maç yine iki kez yazılır).
+
