@@ -7646,7 +7646,7 @@ html body .v3box .v3it:last-child{padding-bottom:4px !important}
 @media (max-width:699px){
   html body .tprs.rxo>.rd-strip{box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 28px rgba(0,0,0,.12) !important}
   html body .tprs.rxo>.rd-strip::before{box-shadow:-1.5px -1.5px 0 0 var(--ink) !important;top:-6.5px !important;z-index:1}
-  html body .tprs .rd-strip .rd-c.on{background:var(--card) !important;box-shadow:inset 0 0 0 2px var(--ink) !important}
+  html body .tprs .rd-strip .rd-c.on{background:var(--card) !important;box-shadow:inset 0 -3px 0 var(--ink),0 1px 3px rgba(0,0,0,.10) !important}   /* Serhat 22:20: no ring inside the framed panel — a white day with the ink bar under it (as the open button) */
   html body .tprs .rd-strip .rd-c.on b{color:var(--ink) !important} html body .tprs .rd-strip .rd-c.on em{color:var(--muted) !important}
 }
 /* K580 (Serhat 22 Kas 21:20): Team › News — one card per event (news / injury / game / weekly review), newest first; our take under it */
@@ -7659,6 +7659,8 @@ html body .v3box .v3it:last-child{padding-bottom:4px !important}
 #tnews .tnln{margin:6px 0 0;font:600 13px Inter,sans-serif;color:var(--ink)}
 #tnews .tnrep{margin-top:10px !important;padding-left:10px;border-left:2px solid color-mix(in srgb,#6b46c1 35%,transparent)}
 #tnews .tnnt{margin:8px 0 0;font:500 12px Inter,sans-serif;color:var(--muted)}
+/* K579 (Serhat 22 Kas 20:39, "Week 6 The Monk ve sonrası takım isimleri çok büyük"): the team page's coming weeks — the opponent's name smaller than a score */
+html body :is(#tpage,#out) .tn1.tph1 .tn1w .tn1c.nx b{font-size:14.5px !important;font-weight:700 !important;margin:5px 0 3px !important;overflow:hidden;text-overflow:ellipsis;display:block !important}
 </style>
 </head>
 <body>
