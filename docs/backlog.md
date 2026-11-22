@@ -104,6 +104,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K529 | P2 | **Standings'te lidere fark (GB) telefonda kaybolmuştu (Serhat 22 Kas 10:29):** geri geldi; W-L-T küçük font. S298. | Bitti | S298 | main |
 | K528 | P2 | **Maç satırları hizasız ve renk oyuncunun kendi ortalamasına göreydi (Serhat 22 Kas 01:22):** dokuz hücre eşit genişlik, renk ligin maç başı dağılımına göre (±1 sd); History "Cut / 20 Nov" sığıyor. | Bitti | S294 | main |
 | K527 | P3 | **Oyuncu kartı (Serhat 22 Kas 01:19–01:21):** Averages paneli kart açılınca kapalı (her kartta); This / Next week kutusunda "GP" sayının yanında küçük; maç satırında rakip · dakika sığıyor. | Bitti | S279, S294 | main |
 | K526 | P3 | **Outlook: tarih başlık satırında, until çipin yanında (Serhat 22 Kas 01:17).** S305. | Bitti | S305 | main |
