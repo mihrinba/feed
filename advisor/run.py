@@ -57,7 +57,7 @@ def lineup_week(cal, ams_day):
     """Lineup Pazartesi (ABD maçları başlayınca) kilitlenir: Pazartesi sabahı kurulacak lineup BU haftanın,
     Salı–Pazar arası ise gelecek haftanın."""
     w = max(1, cal.week_of(ams_day))
-    return w if ams_day.weekday() == 0 else w + 1
+    return w if cal.week_range(w)[0] == ams_day else w + 1   # K575: the lock is the week's first day (a two-week matchup has none on its second Monday)
 
 
 def offline_inputs(cal, today, far):
@@ -92,7 +92,7 @@ def main(argv=None):
             if _me in (_a, _b):
                 cfg.setdefault("opponents", {})[str(_w)] = _b if _a == _me else _a
     ros = load_json(os.path.join(LEAGUE, "rosters.json"))
-    cal = Calendar(dt.date.fromisoformat(cfg["season_start"]), dt.date.fromisoformat(cfg["week1_end"]))
+    cal = Calendar.from_settings(cfg)   # K575: Yahoo'nun iki haftalık eşleşmeleri (long_weeks)
     now = dt.datetime.fromisoformat(args.now.replace("Z", "+00:00")) if args.now else dt.datetime.now(dt.timezone.utc)
     today = (now - dt.timedelta(hours=5)).date()          # ABD doğu tarihi
     cur_w = max(1, cal.week_of(today))

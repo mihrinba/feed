@@ -24,7 +24,8 @@ HIST_DAYS = 4                      # son görüşte olmayan dönem bir önceki g
 def play_start(report_day):
     """Bugün (Amsterdam) yapılan eklemenin oynayacağı haftanın Pazartesi'si: Pazartesi yapılan ekleme bir sonraki Pazartesi
     (lineup o sabah kilitlenir), Pazar yapılan ertesi gün."""
-    return report_day + dt.timedelta(days=(7 - report_day.weekday()) % 7 or 7)
+    from weeks import next_week   # K575: a two-week matchup (W7, W17) has no lock on its second Monday
+    return next_week(report_day)[0]
 
 
 def _date(x):

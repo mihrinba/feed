@@ -238,8 +238,9 @@ def window_due(n, v, by, today):
         return f"window over: back on the court {back[0]['date'][5:]}" if back else None
     if tag == "Stream":
         a = dt.date.fromisoformat(at)
-        end = a + dt.timedelta(days=(7 - a.weekday()) % 7 or 7) + dt.timedelta(days=6)
-        return f"window over: the {end - dt.timedelta(days=6):%b %d} week ended" if today > end else None
+        from weeks import next_week   # K575
+        st_, end = next_week(a)
+        return f"window over: the {st_:%b %d} week ended" if today > end else None
     if tag == "Rental":
         d = window_date(w, today)
         if d and d <= today:
@@ -596,7 +597,8 @@ def main():
         return out
 
     today = dt.date.today()
-    nxt = today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)   # next Monday = next fantasy week
+    from weeks import next_week
+    nxt = next_week(today)[0]   # next fantasy week (K575: two-week matchups)
     teams = {}   # team context once (not repeated per player)
 
     def team_ctx(team):

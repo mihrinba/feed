@@ -55,9 +55,12 @@ def league_weeks(weeks):
             s, e = known[k]
         elif k == 1 and s0 and e1:
             s, e = s0, e1
-        elif prev_end:
-            s = (dt.date.fromisoformat(prev_end) + dt.timedelta(days=1)).isoformat()
-            e = (dt.date.fromisoformat(s) + dt.timedelta(days=6)).isoformat()
+        elif s0 and e1:   # K575: Yahoo's two-week matchups (settings.json → long_weeks)
+            import sys as _s, os as _o
+            _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "lib"))
+            from weeks import Calendar
+            a, b = Calendar.from_settings(st).week_range(k)
+            s, e = a.isoformat(), b.isoformat()
         else:
             continue
         out.append([k, s, e]); prev_end = e

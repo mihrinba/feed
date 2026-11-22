@@ -11,6 +11,8 @@ _sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
 sys.path.insert(0, HERE)
 import haram  # noqa: E402
+from weeks import Calendar as _Cal  # noqa: E402  K575
+CAL = _Cal.from_settings(json.load(open(os.path.join(LEAGUE, "settings.json"), encoding="utf-8")))
 
 
 # KR-23 (Serhat 15 Kas): turnovers count half in every value sum (ranks, free-agent pool, v); the site reads the same weight from D.cw
@@ -595,9 +597,9 @@ def upcoming_weeks(weeks):
         if k <= last["week"]:
             continue
         e = sch[str(k)]
-        end0 = _dt.date.fromisoformat(last["end"])
-        start = e.get("start") or (end0 + _dt.timedelta(days=1 + 7 * (k - last["week"] - 1))).isoformat()
-        end = e.get("end") or (_dt.date.fromisoformat(start) + _dt.timedelta(days=6)).isoformat()
+        cs, ce = CAL.week_range(k)   # K575: Yahoo's two-week matchups (settings.json → long_weeks)
+        start = e.get("start") or cs.isoformat()
+        end = e.get("end") or ce.isoformat()
         games = {}
         for d, gl in cache.items():
             iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"

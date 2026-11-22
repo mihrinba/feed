@@ -86,23 +86,7 @@ class NameIndex:
 
 
 # ---------- haftalar ----------
-@dataclass
-class Calendar:
-    season_start: dt.date
-    week1_end: dt.date
-
-    def week_of(self, d):
-        if d < self.season_start:
-            return 0
-        if d <= self.week1_end:
-            return 1
-        return 2 + (d - (self.week1_end + dt.timedelta(days=1))).days // 7
-
-    def week_range(self, w):
-        if w == 1:
-            return self.season_start, self.week1_end
-        s = self.week1_end + dt.timedelta(days=1 + 7 * (w - 2))
-        return s, s + dt.timedelta(days=6)
+from weeks import Calendar, calendar  # noqa: E402,F401  K575: hafta takvimi lib/weeks.py'de (hafif, site de kullanır)
 
 
 # ---------- değer ----------

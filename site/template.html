@@ -7601,6 +7601,8 @@ html body #out table.lgt td.t{padding-right:10px !important} @media (max-width:6
     box-shadow:0 10px 30px rgba(10,15,25,.22),0 0 0 1px var(--line) !important;padding:12px 40px 12px 14px !important;margin:0 !important}
   html body .tprs .tpsx .frleg.frqo .frq{top:10px !important;right:10px !important;left:auto !important}
 }
+/* K576 (Serhat 22 Kas 19:55, Edit lineup: "o harfleri büyütme, sığmıyor; sadece bold yap"): the slot letters (G / F / C / Util) keep the normal size in edit mode, only bold */
+@media (max-width:699px){ html body #mus .ptb tbody tr td.rp .lus,html body #mus .ptb tbody tr.bn td.rp .lus,html body #mus .ptb tbody tr.il td.rp .lus{font-size:9.5px !important;font-weight:800 !important;letter-spacing:.02em !important;overflow:visible !important} html body #mus .ptb tbody tr:not(.bn):not(.il) td.rp .lus{color:var(--ink) !important} }
 </style>
 </head>
 <body>
@@ -8527,7 +8529,7 @@ function ptable(w, team, compact){
       if (pj && pj.g > 0) { PDT.g += pj.g; KEYS.forEach(c => PDT[c] += pj.l[c]); sub += `<span class="sgp"> · <i class="pjv pjg">${pj.g >= .995 ? '1' : pj.g.toFixed(1)}</i> GP</span>`; }
       // K347 (Serhat 15 Kas 23:08, Allen at 7 minutes): Projected on and his game going on → his line so far + what is left of the game (K309's formula)
       let lr = null; if (PJD && l && g && g.state === 'in' && !bn) { const r = pjRest(w, s); if (r.liveTot) { PDT.live = 1; lr = {...l}; KEYS.forEach(c => { lr[c] = (l[c] || 0) + r.liveTot[c]; PDT[c] += r.liveTot[c]; }); } }
-      row = lr ? cells(pjInt(lr)) : l ? cells(l) : g && isO && g.state !== 'post' ? OUTR : pj && pj.g > 0 ? cells(pjInt(pj.l)) : (!g || g.state === 'pre') ? dash : cells({...zero(), gp: 0}); }
+      row = lr ? cells(pjDec(lr)) : l ? cells(l) : g && isO && g.state !== 'post' ? OUTR : pj && pj.g > 0 ? cells(pjDec(pj.l)) : (!g || g.state === 'pre') ? dash : cells({...zero(), gp: 0}); }
     // K324 (Serhat 15 Kas): a locked week's bench has no projection; a week not started yet projects the bench too (who to start)
     else if (PJM && (!bn || PRE)) { const x = pjLine(w, s), PG = false && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
@@ -8553,7 +8555,7 @@ function ptable(w, team, compact){
   // K390 (Serhat 17 Kas 18:38: "+15.92 sığmamış"): the value sits beside the label, the right side keeps games + the team's "+N out"
   // Serhat 17 Kas 22:46: "31.4/34 +4 out" — the confirmed outs are the +N, not inside the /N (as the team line "6 /34 +4 out")
   const tmo = teamMiss(w, team), totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${false && !isCur ? 'Per game' : 'Projected'}</span>${ZTAG(PJT.g ? ZT : null)}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${Math.max(0, PJT.sched - PJT.pms)} GP${tmo ? ` <span class="mu-ox">+${tmo} out</span>` : ''}</small></td>${PJT.g ? cells(false && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
-    : PJD && (PDT.g > 0 || PDT.live) ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp} + <i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjInt(T))}</tr>`; })()
+    : PJD && (PDT.g > 0 || PDT.live) ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp ? tot.gp + ' played + ' : ''}<i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjDec(T))}</tr>`; })()
     : `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? `${tot.gp}/${tot.gp + nTd} GP` : gpTxt(w, team, tot.gp)}</small></td>${tot.gp ? cells(tot) : dash}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = '';   // Week / Today now lives in a clear segmented control above the table
@@ -8783,7 +8785,7 @@ const pjKey0 = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) retur
 // return date → 0; otherwise the pipeline's number.
 const qRate = n => { const Q = D.qr || {}; return (Q.players || {})[n] != null ? Q.players[n]  : Q.league != null ? Q.league : .5; };
 function pjLiveP(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
-  if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD') ? Math.min(p || 1, qRate(n)) : (!tg || tg === 'P') ? 1 : p;
+  if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
   if (tg === 'O' && r && d < r) return 0; return p; }
 function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
   if (!x) { out.sched = leftOf(w, s); return out; }
@@ -8818,12 +8820,14 @@ const pjSW = () => `<div class="pjsw" role="group" aria-label="Projection as">${
 // 14 Kas (Serhat, Powell: the card said FT .81, the table .79 = 15/19): the percentage shown is the projected one (xfg / xft), never the one
 // recomputed from the rounded made / attempted beside it
 const pjPct = (o, l) => { o.xfg = l.fga > 0 ? l.fgm / l.fga : null; o.xft = l.fta > 0 ? l.ftm / l.fta : null; o.x1 = Object.fromEntries(['fgm', 'fga', 'ftm', 'fta'].map(k => [k, (+(l[k] || 0)).toFixed(1)])); return o; };
+/* K567 (Serhat 22 Kas 18:47, Y. Bloods ST): Projected today shows one decimal (0.6 steals, not "1"), so the rows add up to the total */
+const pjDec = l => { const o = Object.fromEntries(KEYS.map(c => [c, (+(l[c] || 0)).toFixed(1)])); return pjPct(o, l); };
 const pjInt = l => { const o = Object.fromEntries(KEYS.map(c => [c, Math.round(l[c] || 0)])); [['fgm', 'fga'], ['ftm', 'fta']].forEach(([m, a]) => { o[m] = l[a] > 0 ? Math.min(o[a], Math.round(l[m] / l[a] * o[a])) : 0; }); return pjPct(o, l); };
 function projectWeek(w, team){
   const now = {...zero(), gp: 0}, pr = {...zero(), gp: 0}; let left = 0;
   roster(w, team).filter(s => s.starter && s.player).forEach(s => { const x = pjLine(w, s), l = lineOf(w, s.player, 'week');
     if (l) { now.gp += l.gp; KEYS.forEach(k => now[k] += l[k] || 0); }
-    pr.gp += x.g; left += x.rest.g; KEYS.forEach(k => pr[k] += x.l[k]); });
+    pr.gp += x.g; pr.gs = (pr.gs || 0) + Math.max(0, (x.sched || 0) - ((x.rest || {}).outd || 0)); left += x.rest.g; KEYS.forEach(k => pr[k] += x.l[k]); });   // K571: pr.gs = the games the /N counts (as the Projected row)
   return {now, pr, left};
 }
 // projected final for a matchup still to play / in progress: per category the projected values and team A's chance (capped 5–95%)
@@ -11003,7 +11007,7 @@ function cpPJHTML(){ const tab = cpPer, [a, b] = CMP.map(n => ({n, r: PJL(n, tab
     <div class="cprk cpmn"><span>${mn(a)}</span><span>Minutes</span><span>${mn(b)}</span></div>${cpPerH()}<div class="cprs">${rows}</div>
     <p class="tcnote">Projected per game${wk ? '; the small number is the week total (per game × expected games)' : ''}.${note ? ' ' + note : ''}</p>
     <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`; }
-function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; if (TCMP) { el.innerHTML = tcHTML(); tcBind(el); return; } el.innerHTML = cpHTML(); cpBind(el); }
+function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; if (TCMP) { if (el.firstElementChild) { const t = document.createElement('div'); t.innerHTML = tcHTML(); patchDom(el, t); } else el.innerHTML = tcHTML(); tcBind(el); return; }   /* K570 (Serhat 22 Kas 18:51): a period / scale choice patches the sheet in place — a new sheet ran the opening slide-up (k430u) again, the page "jumped" */ el.innerHTML = cpHTML(); cpBind(el); }
 function cpBind(el){
   el.querySelector('.cpbk').onclick = () => history.back(); el.querySelector('.cpx').onclick = () => closeAll();
   el.onclick = e => { if (e.target === el) history.back(); };
@@ -11056,7 +11060,7 @@ function tcHTML(){ if (tcPer === 'proj' && !tcPW()) tcPer = 'season'; const PJW 
     const bar = (w, win, r) => `<span class="cpb${r ? ' r' : ''}"><i class="${win ? 'w' : ''}" style="width:${x == null || y == null ? 0 : Math.max(6, Math.min(100, (w - 30) * 2.5))}%"></i></span>`;
     return `<div class="cpr tcr"><b class="cpv${xa ? ' w' : ''}${PJW ? ' pjv' : ''}">${fmt(x, c.key)}</b>${bar(sh, xa, 0)}<span class="cpk">${c.short}</span>${bar(100 - sh, xb, 1)}<b class="cpv r${xb ? ' w' : ''}${PJW ? ' pjv' : ''}">${fmt(y, c.key)}</b></div>`; }).join('');
   const teams = Object.keys(D.rosters || {}).sort((p, q) => SN(p).localeCompare(SN(q)));
-  const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)} <u>▾</u></b><small>${x && x.gp ? (PJW ? `<i class="pjv pjg">${x.gp.toFixed(1)}</i> GP` : Math.round(x.gp) + ' GP') : 'no games'}</small></span>
+  const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)} <u>▾</u></b><small>${x && x.gp ? (PJW ? `<i class="pjv pjg">${x.gp.toFixed(1)}</i>${x.gs ? '/' + x.gs : ''} GP` : Math.round(x.gp) + ' GP') : 'no games'}</small></span>
     <select data-tcs="${i}" aria-label="Team ${i + 1}">${teams.map(o => `<option value="${esc(o)}"${o === t ? ' selected' : ''}${o === TCMP[1 - i] ? ' disabled' : ''}>${SN(o)}</option>`).join('')}</select></label>`;
   const PER = [['season', 'Season'], ['l7', 'Week'], ['l14', '2 wks'], ['l30', 'Month']].concat(tcPW() ? [['proj', 'Next wk']] : []), MODE = [['tot', 'Total'], ['pg', 'Per game'], ['p30', 'Per 30 GP']];
   const ctl = `<div class="tcctl"><div class="tcmode tcperb" role="group" aria-label="Period">${PER.map(([k, l]) => `<button data-tcpb="${k}" aria-pressed="${tcPer === k}"${k === 'proj' ? ' class="pjv"' : ''}>${l}</button>`).join('')}</div><div class="tcmode" role="group" aria-label="Scale">${MODE.map(([k, l]) => `<button data-tcm="${k}" aria-pressed="${tcMode === k}">${l}</button>`).join('')}</div></div>`;
@@ -11072,7 +11076,7 @@ function openTeamCmp(a, b){ const all = Object.keys(D.rosters || {}); if (all.le
   const me = (typeof sel !== 'undefined' && sel && sel.value) || all[0]; a = a || me; if (!b || b === a) b = (CUR && oppIn(CUR, a)) || all.find(t => t !== a);
   TCMP = [a, b]; let el = $('#cmp'); if (!el) { el = document.createElement('div'); el.id = 'cmp'; document.body.appendChild(el); }
   const hs = history.state || {}; if (hs.cp) history.replaceState({cp: 1}, ''); else history.pushState({cp: 1}, '');
-  el.classList.add('on'); document.body.classList.add('cpon'); el.scrollTop = 0; cpPaint(); }
+  el.innerHTML = ''; el.classList.add('on'); document.body.classList.add('cpon'); el.scrollTop = 0; cpPaint(); }
 
 // the "Compare … with" picker: search + suggestions (same position free agents, free agents, my team, everyone)
 function pickList(){

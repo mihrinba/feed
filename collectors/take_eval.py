@@ -60,7 +60,8 @@ def grade(d):
 
 
 def next_monday(d):
-    return d + dt.timedelta(days=(7 - d.weekday()) % 7 or 7)
+    from weeks import next_week   # K575: the next fantasy week (two-week matchups)
+    return next_week(d)[0]
 
 
 def window_ranks(rows, start, end):
@@ -147,8 +148,9 @@ def window_of(c, by, through):
         back = [r["date"] for r in by.get(c["player"], []) if r["date"] >= d0]
         return (back[0], through, "since his return") if back else (None, None, "not back yet")
     if tag == "Stream":
-        s = next_monday(dt.date.fromisoformat(d0))
-        return s.isoformat(), min(through, (s + dt.timedelta(days=6)).isoformat()), "the week it was for"
+        from weeks import next_week
+        s, e = next_week(dt.date.fromisoformat(d0))
+        return s.isoformat(), min(through, e.isoformat()), "the week it was for"
     if tag == "Rental":
         end, why = through, "while the window lasts"
         d = window_date(w, dt.date.fromisoformat(d0))

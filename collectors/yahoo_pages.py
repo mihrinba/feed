@@ -238,11 +238,11 @@ def parse_totals(body, N):
 
 # ---------- güncelleme
 def week_bounds():
-    """Kayıtlı en son hafta dosyasından: {hafta: (Pazartesi, Pazar)} üretici."""
+    """Kayıtlı hafta numaraları ve hafta → (ilk gün, son gün) (lib/weeks.py takvimi)."""
     ws = sorted(int(f[1:-5]) for f in os.listdir(WEEKS) if re.match(r"W\d+\.json$", f))
-    w = load(os.path.join(WEEKS, f"W{ws[-1]}.json"))
-    s0 = dt.date.fromisoformat(w["start"])
-    return ws, lambda n: (s0 + dt.timedelta(days=7 * (n - ws[-1])), s0 + dt.timedelta(days=7 * (n - ws[-1]) + 6))
+    from weeks import Calendar   # K575 (Serhat 22 Kas): Yahoo's two-week matchups (W7, W17) — settings.json → long_weeks
+    c = Calendar.from_settings(load(os.path.join(LEAGUE, "settings.json")))
+    return ws, c.week_range
 
 
 def week_of(day, wb, ws):

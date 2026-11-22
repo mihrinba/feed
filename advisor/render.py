@@ -32,12 +32,11 @@ def adds_left(team, day):
         mv = json.load(open(os.path.join(LEAGUE, "transactions.json"), encoding="utf-8")).get("moves") or []
     except (OSError, ValueError):
         return None
-    w1 = dt.date.fromisoformat(st["week1_end"])
-    if day <= w1:
-        wk, a, b = 1, None, w1
-    else:
-        wk = 2 + (day - w1 - dt.timedelta(days=1)).days // 7
-        a = w1 + dt.timedelta(days=1 + 7 * (wk - 2)); b = a + dt.timedelta(days=6)
+    from weeks import Calendar   # K575: two-week matchups
+    c = Calendar.from_settings(st)
+    wk = max(1, c.week_of(day)); a, b = c.week_range(wk)
+    if wk == 1:
+        a = None
     adds = [m for m in mv if m.get("team") == team and m.get("type") == "add"]
     used = sum(1 for m in adds if (a is None or m["date"] >= a.isoformat()) and m["date"] <= b.isoformat())
     lim, faab = st.get("adds_per_week"), st.get("faab_total")

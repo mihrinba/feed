@@ -57,18 +57,9 @@ def ymd(s):
 HZ = 4   # weeks ahead projected (next … next4); Serhat 19 Kas 21:29: Matchups shows further than two weeks
 
 def calendar():
-    s = load(os.path.join(LEAGUE, "settings.json"), {})
-    a, e = dt.date.fromisoformat(s["season_start"]), dt.date.fromisoformat(s["week1_end"])
-
-    def wk(d):
-        return 1 if d <= e else 2 + (d - (e + dt.timedelta(days=1))).days // 7
-
-    def rng(w):
-        if w == 1:
-            return a, e
-        x = e + dt.timedelta(days=1 + 7 * (w - 2))
-        return x, x + dt.timedelta(days=6)
-    return wk, rng
+    from weeks import Calendar   # K575: Yahoo's two-week matchups (settings.json → long_weeks)
+    c = Calendar.from_settings(load(os.path.join(LEAGUE, "settings.json"), {}))
+    return (lambda d: max(1, c.week_of(d))), c.week_range
 
 
 def read_box(p):
@@ -467,7 +458,8 @@ def project(today=None, version=None, asof=False):
             b = dt.date.fromisoformat(b[:10])
             # K439 (Serhat 19 Kas, Grimes / Reaves): a return date that has passed while ESPN still lists him Out is not a return —
             # he stays out a little longer (2 days, looked at again every run), so his teammates' dated windows do not close on the old date
-            return max(b, today + dt.timedelta(days=2)) if out_now and b <= today else b
+            # K569 (Serhat 22 Kas 18:47, D. White): a return date of today is today — he may play (the site's live tag decides tonight's chance)
+            return max(b, today + dt.timedelta(days=2)) if out_now and b < today else b
         return today + dt.timedelta(days=7) if out_now else None      # Out, dönüş tarihi yok: önümüzdeki 7 gün oynamaz sayılır (her çalışmada yeniden bakılır)
 
     # K502 (Serhat 22 Kas 13:45, BBM 21 Kas: Butler, Ingram, Raynaud, Nurkic, T. Harris, Lively, Barlow missing): a player with fewer than 2 games
