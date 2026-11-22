@@ -7590,7 +7590,17 @@ html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3[aria-pressed="true
 html body :is(#help,#sheet,.pslg) .pcd.pc1 .n1band .pfav.pfb3[aria-pressed="true"] svg{fill:#2a1d00 !important;stroke:#2a1d00 !important}
 /* K573 (Serhat 22 Kas 18:54, League › Team stats): a little room between the team and TOT; the TOT column on a soft grey band (it is the sum, not a category) */
 html body #out table.lgt td.tot,html body #out table.lgt th[data-k="gp"]{background:color-mix(in srgb,var(--ink) 7%,var(--card)) !important;color:color-mix(in srgb,var(--ink) 75%,transparent);padding-left:2px !important;padding-right:2px !important;text-align:center !important}
-html body #out table.lgt td.t{padding-right:4px !important}
+html body #out table.lgt td.t{padding-right:10px !important} @media (max-width:699px){ html body #out .card.lg:not(.plc) .lgt td.t{width:58px !important;max-width:58px !important} html body #out .card.lg:not(.plc) .lgt col.c-t,html body #out .card.lg:not(.plc) .lgt col:nth-child(2){width:58px !important} }   /* Serhat 18:58: "boşluk olsun, az sağdan kısamaz mısın" — the team column a little wider, the categories give it */
+/* K574 (Serhat 22 Kas 18:57: "soru işareti çok saçma bir yerde; basınca popup çıksın"): Roster › Form — the "?" sits in the empty left end of the
+   "last 10 · next 4" header row (no row of its own); a tap opens the legend as a small popup over the list */
+@media (max-width:699px){
+  html body .tprs .tpsx .frleg:not(.frqo){height:0 !important;min-height:0 !important;overflow:visible !important;padding:0 !important;margin:0 !important}
+  html body .tprs .tpsx .frleg:not(.frqo) .frq{top:3px !important;left:16px !important;right:auto !important;z-index:6}
+  html body .tprs .tpsx{position:relative} html body .tprs .tpsumw:has(.tpsx.on){position:relative;z-index:30;overflow:visible !important} html body .tprs .tpsumw .tpsx.on{overflow:visible !important;height:auto !important}
+  html body .tprs .tpsx .frleg.frqo{position:absolute !important;left:12px;right:12px;top:4px;z-index:40;background:var(--card) !important;border:0 !important;border-radius:14px;
+    box-shadow:0 10px 30px rgba(10,15,25,.22),0 0 0 1px var(--line) !important;padding:12px 40px 12px 14px !important;margin:0 !important}
+  html body .tprs .tpsx .frleg.frqo .frq{top:10px !important;right:10px !important;left:auto !important}
+}
 </style>
 </head>
 <body>
@@ -10831,7 +10841,10 @@ function tpRe(){ const tp = $('#tpage'); if (tp && tp.classList.contains('on') &
 // F92: a fresh strip (team opened, tab switched) is scrolled so Today is the first chip (this week's past days and Season to its left); a redraw keeps where the person scrolled
 let RDX = null, RXO = false;
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-frq]'); if (!b) return; e.stopPropagation(); e.preventDefault();
-  const l = b.closest('.frleg'); if (l) { l.classList.toggle('frqo'); b.setAttribute('aria-expanded', l.classList.contains('frqo')); } }, true);   // F193: the day strip open under the day button (phones)
+  const l = b.closest('.frleg'); if (l) { l.classList.toggle('frqo'); b.setAttribute('aria-expanded', l.classList.contains('frqo')); } }, true);
+// K574 (Serhat 22 Kas 18:57, "basınca popup çıksın, ufak alta açılmasın"): the Form legend is a small popup now — a tap anywhere else closes it
+document.addEventListener('click', e => { if (e.target.closest && (e.target.closest('[data-frq]') || e.target.closest('.frleg.frqo'))) return;
+  document.querySelectorAll('.frleg.frqo').forEach(l => { l.classList.remove('frqo'); const q = l.querySelector('[data-frq]'); if (q) q.setAttribute('aria-expanded', 'false'); }); }, true);   // F193: the day strip open under the day button (phones)
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rxday]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   RXO = !RXO; const c = b.closest('.tprs'); if (c) c.classList.toggle('rxo', RXO); b.setAttribute('aria-expanded', RXO); if (RXO) { RDX = null; rdScroll(); } }, true);
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.classList && t.classList.contains('rd-sc') && t.offsetParent) RDX = t.scrollLeft; }, {capture: true, passive: true});
