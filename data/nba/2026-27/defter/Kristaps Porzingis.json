@@ -1,0 +1,185 @@
+{
+ "team": "GSW",
+ "sections": {
+  "who": {
+   "text": "A stretch center who gives points, threes and blocks together, one of the scarcest combinations, with good free throws. When he plays he is a Top 60 player per game; the problem is how often he plays.",
+   "at": "2026-11-22T09:54:39Z"
+  },
+  "role": {
+   "text": "Has not played for Golden State this season. When healthy he is a starting center at 24 to 29 minutes (24 last season, 29 the year before). On Nov 6 he announced he is stepping away from basketball to focus on his health; the Warriors stopped his salary and retirement is possible. Best guess if he returns: about 25 minutes.",
+   "at": "2026-11-22T09:54:39Z"
+  },
+  "categories": {
+   "text": "No games this season, so the rates come from his last two seasons, trimmed slightly for age (31) and the long layoff: about 20 points, 2.2 threes and 1.45 blocks per 30, good free throws, ordinary field-goal percentage.",
+   "at": "2026-11-22T09:54:39Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 19.5,
+     "conf": "medium",
+     "basis": "20.8 per 30 in 2025-26, 20.3 in 2024-25; trimmed for age and layoff"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.6,
+     "conf": "medium",
+     "basis": "6.5 and 7.1 per 30"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.7,
+     "conf": "medium",
+     "basis": "3.1 and 2.2 per 30"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.7,
+     "conf": "medium",
+     "basis": "0.75 in both seasons"
+    },
+    {
+     "cat": "blk",
+     "per30": 1.45,
+     "conf": "medium",
+     "basis": "1.5 and 1.6 per 30; a 31-year-old's blocks rarely rise"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.2,
+     "conf": "medium",
+     "basis": "2.1 and 2.6 per 30"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.5,
+     "conf": "medium",
+     "basis": "1.6 and 1.35 per 30"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.455,
+     "conf": "medium",
+     "basis": "45% and 48%"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.83,
+     "conf": "high",
+     "basis": "84% and 81%"
+    }
+   ]
+  },
+  "health": {
+   "text": "Recurring symptoms of an autoimmune condition (POTS) kept him away from the team through October; he stepped away from basketball on Nov 6. His games played have fallen four seasons in a row: 65, 57, 42 and 32. The only return estimate (Jan 2) is not reliable.",
+   "at": "2026-11-22T09:54:39Z"
+  },
+  "schedule": {
+   "text": "Golden State is 8-7 and without Curry until about Dec 12; Green, Horford and Bassey cover center. Nobody's role depends on his return.",
+   "at": "2026-11-22T09:54:39Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2024-25",
+   "title": "Boston starter",
+   "from": "2024-10-23",
+   "to": "2025-04-13",
+   "closed": true,
+   "text": "42 games, all starts, 28.8 minutes, 19th per game.",
+   "lesson": "At 29 minutes he is a Top 20 player per game when he plays."
+  },
+  {
+   "id": "2025-26",
+   "title": "Atlanta, then Golden State",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "32 games, 23 starts, 24.1 minutes, 74th; the season ended early.",
+   "lesson": "At 24 minutes his per-game value drops to about the Top 75."
+  },
+  {
+   "id": "2026-27",
+   "title": "Away from the game",
+   "from": "2026-10-21",
+   "to": null,
+   "closed": false,
+   "text": "Never joined the team this season because of POTS symptoms; announced on Nov 6 that he is stepping away from basketball. Warriors stopped his salary; retirement reported as possible.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Away from basketball for his health, with retirement possible and no reliable return date. The view describes his value per game if he does come back.",
+  "at": "2026-11-22T09:54:39Z",
+  "min": null,
+  "available": false
+ },
+ "assumptions": [
+  {
+   "id": "return",
+   "what": "plays again this season",
+   "value": "no",
+   "conf": "medium",
+   "basis": "stepped away Nov 6, salary stopped, retirement reported as possible; the Jan 2 estimate has no news behind it",
+   "test": "any statement from him or the Warriors about a return"
+  },
+  {
+   "id": "min",
+   "what": "minutes a game if he returns",
+   "value": 25,
+   "conf": "low",
+   "basis": "24 last season, 29 the year before; a long layoff and a 31-year-old body point to the lower end",
+   "test": "first 5 games back"
+  }
+ ],
+ "view": {
+  "ros": "Top 60",
+  "range": [
+   "Top 35",
+   "Top 100"
+  ],
+  "line": {
+   "min": 25,
+   "pts": 16.25,
+   "reb": 5.5,
+   "ast": 2.25,
+   "stl": 0.58,
+   "blk": 1.21,
+   "tpm": 1.83,
+   "tov": 1.25,
+   "fg": 0.455,
+   "ft": 0.83
+  },
+  "rank_est": null
+ },
+ "scenarios": [
+  {
+   "id": "no_return",
+   "dir": "down",
+   "tier": "150+",
+   "if": "does not play again this season",
+   "p": "likely",
+   "status": "happening",
+   "why": "he has stepped away from basketball; every week without news makes it more likely"
+  },
+  {
+   "id": "back28",
+   "dir": "up",
+   "tier": "Top 35",
+   "if": "returns and starts at 28+ minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "at 29 minutes in 2024-25 he ranked 19th per game; with his age and layoff about Top 35"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-22T09:54:39Z",
+   "what": "notebook set up at Top 60, range Top 35 - Top 100 (the current view)",
+   "why": "no projection line exists, so the tier cannot be calculated; Top 60 is his per-game level at about 25 minutes (74th at 24 minutes last season, 19th at 29 the year before) and stays the current view; the bigger question, whether he plays at all, is the no_return scenario",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Kristaps Porzingis",
+ "rv": 13,
+ "at": "2026-11-22T09:59:43Z"
+}
