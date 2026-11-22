@@ -105,6 +105,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K535 | P3 | **Standings telefonda W-L-T tamamen kalktı (Serhat 22 Kas 11:20).** S298. | Bitti | S298 | main |
 | F205 | P2 | **Averages ve Games aynı satır düzeni (Serhat 22 Kas 11:06, Q3).** S307. | Bitti | S306 | main |
 | K533 | P2 | **Aynı sabah aynı oyuncu için üç yazı (Serhat 22 Kas 11:03, N. Traore, 21 Kas):** 08:01 GAME notu (maç sonrası), 08:59 hem yeni Outlook hem ANALYSIS notu; analysis, outlook'un söylediğini tekrar ediyor. Kural önerisi: outlook aynı turda yeniden yazıldıysa ayrı analysis notu yazılmaz (outlook'un değişiklik notu yeter); maç notu sakatlık / rol değişikliğini zaten söylüyorsa outlook aynı gün yalnız gerekirse. Onaylandı (KR-46); check_takes k533_review_note. | Bitti | KR-46 | main |
 | K532 | P3 | **Matchups penceresinde slot harfi soldaki çizginin üstünde (Serhat 22 Kas 10:59):** daha küçük, solunda boşluk. Favori yıldızı favori listesi yokken gizli (R148). | Bitti | S275 | main |
