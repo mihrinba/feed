@@ -661,7 +661,7 @@ Zorunlu olanlar `why`, `at` (ve dakika); diğerleri yalnız gerektiğinde.
   `["ft"]` (el / bilek sakatlığı serbest atışı gerçekten bozuyor), `["p3"]` / `["p2"]` (şut profili kalıcı değişti), `["vol"]` (hacim yeni rolden),
   `["all"]`. Rol de belirleyicidir: 3'lük atmaya başlayan uzunun FG'sinin düşmesi normaldir — bunu motor şut dağılımından (2'lik / 3'lük
   deneme oranı, `ctx.shooting` ve `zones`) kendisi hesaplar; sen yalnız dağılımın kalıcı olup olmadığına `w` ile karar verirsin.
-- **`min`:** olağan dakika (dönem bitince / tam sağlıkta). Yazmazsan pencerelerin ağırlıklı dakikası.
+- **`min`:** olağan dakika (dönem bitince / tam sağlıkta). Yazmazsan pencerelerin ağırlıklı dakikası. **Dakika bu sezonun maçlarından (K500, Serhat 22 Kas; BBM 21 Kas: 83 görüşte yazılan dakika sezonun 3+ altında):** (1) `mate.min_back` bu sezon o arkadaşla oynanan maçların dakikasından 4+ düşük olamaz (5+ maç varsa; `k500_min_back`); (2) "X dönünce / sağlıklıyken" diyen `why` `mate` ister, yoksa düşük dakika bugünden sezon sonuna uygulanır (`k500_no_mate`); (3) `min` hem sezonun hem son 5 maçın 4+ altındaysa ve `mate` / `ramp` yoksa tarihli olay ya da maçlarda görülen rotasyon değişikliği yazılır (`k500_min_low`); 8+ maçtan sonra "last season" çapa değildir (`k500_last_season`). Hepsi HATA.
 - **`ramp`:** sakatlıktan dönen ya da dakikası kademeli artacak oyuncunun **oynayacağı ilk maçlarının dakikaları**, sırayla (en çok 6);
   bitince `min` geçerli. Veriden / haberden: kısıtlama yoksa yazma.
 - **`mate`:** dakikası bir takım arkadaşının yokluğuna bağlıysa: o yokken (`min_out`) ve dönünce (`min_back`); `ctx.facts.opportunity`'deki

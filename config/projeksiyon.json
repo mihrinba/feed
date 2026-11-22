@@ -8,7 +8,8 @@
   "v4 (16 Kas 2026, KR-33 / K377): tek kural — oran = (bu dönemin sayısı + geçmiş oran × k_min) ÷ (bu dönemin dakikası + k_min); bu dönem = sezon ya da yazılı olaydan (proj.trust.since) sonraki maçlar; Claude'un pencere ağırlıkları (w) ve prev ÷ 0.25 çarpanı yok; sapma yalnız proj.trust {cats, since, now, why} ile; genç oyuncu (1 / 2 geçmiş sezon) k × 0.6 / 0.8 (kaba kural, backtest'le bakılacak).",
   "v4 etkin (16 Kas 2026): backtest W2–W4 (oynanan maç başı hata) v2 ile eşit ya da az iyi: PTS 3.70 vs 3.71, REB 1.30 vs 1.31, AST 1.06 vs 1.07, TPM / STL / BLK / TOV aynı, kategori kazananı 135/189 = 135/189. Backtest Claude'un oyuncu başına ağırlıklarını içermez (saklı değil): kaldırılan şey o. Genç kuralı (k × 0.6 / 0.8) etkisiz çıktı (0.4 / 0.6 ve yok ile aynı), kaba kural olarak kalır.",
   "v4 eki (16 Kas, BBM karşılaştırması: Boozer TOV 3.44 / 36, hiç çekilmiyordu): geçmiş sezonu olmayan oyuncu (rookie) pozisyonunun (players.json pos: G / F / C) lig dakika başı oranına k × 0.5 ile çekilir.",
-  "v4 eki K378 (16 Kas, Paul Reed: 10–14 dk'lık geçmiş sezonların 36'da 3.2 STL'si 26 dk'lık role taşınıyordu): her geçmiş sezon min(1, o sezonun dk/maç ÷ bu sezonun) ile sayılır, k o benzerlikle küçülür ve geçmişte gerçekten oynanan dakikayı aşmaz (250 dk geçmiş 700 dk değerinde değil). Backtest: PTS 3.67, REB 1.28 (sapma +0.11), AST 1.06, kategori 137/189 — öncekiyle aynı / az iyi."
+  "v4 eki K378 (16 Kas, Paul Reed: 10–14 dk'lık geçmiş sezonların 36'da 3.2 STL'si 26 dk'lık role taşınıyordu): her geçmiş sezon min(1, o sezonun dk/maç ÷ bu sezonun) ile sayılır, k o benzerlikle küçülür ve geçmişte gerçekten oynanan dakikayı aşmaz (250 dk geçmiş 700 dk değerinde değil). Backtest: PTS 3.67, REB 1.28 (sapma +0.11), AST 1.06, kategori 137/189 — öncekiyle aynı / az iyi.",
+  "v5 / v6 (22 Kas 2026, K501, ETKİN DEĞİL): yalnız STL / BLK k_min 700 → 1400 (v5) ve 350 (v6). Backtest W2–W4 (oynanan maç başı hata): STL 0.46 / 0.47 / 0.48, BLK 0.39 / 0.39 / 0.40, kategori kazananı 134 / 138 / 138 (v5 / v4 / v6). Daha güçlü çekme STL'de ancak 0.01 iyi, kategori kazananında 4 kötü: v4 kalır."
  ],
  "versions": {
   "v1": {
@@ -122,6 +123,100 @@
     "ast": 400,
     "stl": 700,
     "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   }
+  },
+  "v5": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 1400,
+    "blk": 1400,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   }
+  },
+  "v6": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 350,
+    "blk": 350,
     "tov": 400,
     "fga2": 300,
     "tpa": 300,

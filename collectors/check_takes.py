@@ -50,7 +50,7 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
 v8 (STRICT_V): bulanık görüş, dönen cümle, karışık cümle ve dönüş tarihi olmayan Out adı HATA olur (rv ≥ 8 yazılanlarda).
 Çıkış kodu: hata varsa 1 (--report ile her zaman 0). --json PATH: panel için kodlu özet (reports/lint.json).
 Fonksiyonlar: check_take / check_view (collectors/lab.py ve testler de kullanır)."""
-import datetime as dt, json, os, re, sys
+import collections, datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -1082,6 +1082,55 @@ def check_proj_gap(pn, v):
     return []
 
 
+_K500 = {}
+
+
+def _k500_box():
+    """K500: this season's played games per player (date, team, minutes) and who played each team-date."""
+    if not _K500:
+        by, on = collections.defaultdict(list), collections.defaultdict(set)
+        p = os.path.join(NBA_SEASON, "box.jsonl")
+        if os.path.exists(p):
+            for l in open(p):
+                try:
+                    r = json.loads(l)
+                except ValueError:
+                    continue
+                if r.get("played") and (r.get("min") or 0) > 0:
+                    by[r["name"]].append((r["date"], r["min"])); on[r["name"]].add(r["date"])
+        for v in by.values():
+            v.sort()
+        _K500.update(by=by, on=on)
+    return _K500
+
+
+def check_k500(pn, v):
+    """K500 (Serhat 22 Kas 13:54, "yap"; BBM 21 Kas: our written minutes 4–10 below the season for 30 players): the minutes in the view's
+    projection follow this season's games — (1) `mate.min_back` is not 4+ below his minutes in this season's games WITH that teammate (5+ games);
+    (2) a `why` that says the minutes drop when someone is back / healthy needs `mate` (else the low minutes start today, for the whole season);
+    (3) `min` 4+ below both the season and the last 5 games without `mate` / `ramp` needs a dated event, and "last season" is no anchor after 8+ games."""
+    pj = v.get("proj") or {}
+    if not pj.get("min") or (pj.get("at") or "") < "2026-11-22T14" or v.get("role") == "out":
+        return []
+    B = _k500_box(); g = B["by"].get(pn) or []
+    if len(g) < 5:
+        return []
+    out, sm, l5 = [], sum(m for _, m in g) / len(g), sum(m for _, m in g[-5:]) / len(g[-5:])
+    mt, why = pj.get("mate") or {}, str(pj.get("why") or "")
+    if mt.get("p") and mt.get("min_back") is not None:
+        w = [m for d, m in g if d in B["on"].get(mt["p"], set())]
+        if len(w) >= 5 and mt["min_back"] <= sum(w) / len(w) - 4:
+            out.append(("HATA", "k500_min_back", f"{pn}: mate.min_back {mt['min_back']} ama bu sezon {mt['p']} ile {len(w)} maçta {sum(w) / len(w):.1f} dk; dönüş dakikası bu maçlardan (K500)"))
+    elif re.search(r"\b(once|when|after|with) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (is |are )?(back|healthy|returns?)\b|\b(back|healthy) again\b", why):
+        out.append(("HATA", "k500_no_mate", f"{pn}: proj.why takım arkadaşının dönüşüyle düşen dakika diyor ama `mate` yok — düşük dakika bugünden sezon sonuna uygulanıyor; mate {{p, min_out, min_back}} yaz (K500)"))
+    if not mt and not pj.get("ramp") and pj["min"] <= sm - 4 and pj["min"] <= l5 - 4:
+        if len(g) >= 8 and re.search(r"\blast season|\bprevious season|\bcareer\b", why, re.I):
+            out.append(("HATA", "k500_last_season", f"{pn}: dakika {pj['min']}, bu sezon {sm:.1f} / son 5 maç {l5:.1f}; {len(g)} maçtan sonra geçen sezon çapa olmaz (K500)"))
+        elif not re.search(r"\b(Oct|Nov|Dec|Jan|Feb|Mar|Apr)\b\.? ?\d|\blast (two|three|four|\d) games\b|\bsince\b", why):
+            out.append(("HATA", "k500_min_low", f"{pn}: dakika {pj['min']}, bu sezon {sm:.1f} / son 5 maç {l5:.1f}; 4+ düşük dakika için tarihli olay ya da maçlarda görülen rotasyon değişikliği yaz (K500)"))
+    return out
+
+
 def check_dates(pn, v):
     """K299 / K300 (15 Kas): re-evaluation ≠ return; a long-absent teammate's stretch needs its own dated tier."""
     out = []
@@ -1162,6 +1211,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_outlook(pn, v)
     out += check_dates(pn, v)
     out += check_proj_gap(pn, v)
+    out += check_k500(pn, v)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
