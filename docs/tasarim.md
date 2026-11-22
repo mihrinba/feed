@@ -321,6 +321,12 @@ görüntülerden bakar.
 | S333 | İki haftalık eşleşmede ikinci lineup (K577, Serhat 22 Kas 22:18) | W7 / W17'de ikinci Pazartesi kilidi ayrı lineup; oyuncu yalnız ilk 10'da olduğu günlerle sayılır. Matchups'ta iki yarıdan birinde başlayan oyuncu ilk 10 satırında, altında "until Dec 6" ya da "from Dec 7". |
 | S334 | Compare teams üst kısmı (K572, Serhat 22 Kas 22:24, taslak C1) | Takımlar iki uçta (daire + ad ▾ + GP), skor ikisinin arasında büyük ("3 – 6", altında küçük "categories"); dönem tek satırda eşit sekmeler (Season / Week / 2 wks / Month / Next wk); ölçek onun altında sağda küçük yazı (Total · Per game · Per 30 GP, seçili koyu). |
 | S335 | Team › Waiver / Draft paneli (K587, Serhat 22 Kas 22:48) | Açılan panel öteki açık paneller gibi ince mürekkep çerçeveli, oku da çerçeveli (K561). |
+| S336 | Maç sayısı yazımı (K588, Serhat 22 Kas 22:54) | Matchups listesi ve takım penceresi oyuncu satırları: "22⁺²/30 GP" — sahadaki sayı küçük yeşil üs, boşluksuz, "GP" yazılır (oyuncuda "3⁺¹/4 GP", "2/3 GP +1 out"). |
+| S337 | Box score, sahadaki oyuncu (K589, Serhat 22 Kas 22:55) | Sahadaki oyuncunun satırı yeşil dolgu almaz; yalnız adı koyu. |
+| S338 | Team › Roster kontrol satırı (K590, Serhat 22 Kas 22:57) | ✎ ve "?" yokken Stats / Avg / Form anahtarı satırın kalanını doldurur; sağda boş yer kalmaz (K514'ün sabit ✎ yeri yalnız ✎ varken). |
+| S339 | Box score yedek satırı (K591, Serhat 22 Kas 23:03; K530 / R180'in tonu) | Yedek satırı baştan sona soluk ama okunur: mürekkebin ~%50'si (biten maç rakamları gibi), neredeyse görünmez değil. |
+| S340 | Box score dakika sütunu (K592, Serhat 22 Kas 23:04) | Dakika her satırda gri; benim / rakibimin oyuncusunda da koyu değil. |
+| S341 | Box score, canlı maç (K593, Serhat 22 Kas 23:07; S337'yi genişletir) | Sahada olup olmamak satırın görünüşünü değiştirmez: ilk 5'in hepsi aynı (soluk değil, kalın değil), yedeklerin hepsi aynı soluk gri. |
 | S154 | League › Standings (K362) | Haram anahtarının yanında (i) düğmesi: ▲▼ (geçen haftadan beri sıra değişimi) ve Haram'ın yeşil + / kırmızı − anlamı kısa açıklama olarak açılır / kapanır. |
 | S155 | Players (geniş) üst çubuk (K363) | Üst kartın iç boşluğu az (6 px); arama kutusu satırın kalanını alır. |
 | S156 | Gelecek hafta kadrosu (K365) | Pazartesi kilitten önce o sabahın waiver'ları W+1 kadrosunda; bırakılan oyuncu bu haftanın kadrosunda kalır; Yahoo'da henüz işlenmemiş takas (pending_trades) haftasından itibaren kadroda. Kart sahipliği güncel Yahoo kadrosundan (alınan oyuncu Free agent görünmez). |

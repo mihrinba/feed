@@ -7677,6 +7677,28 @@ html body #cmp .tcctl .tcsc3 button[aria-pressed="true"]{color:var(--ink) !impor
 /* K587 (Serhat 22 Kas 22:48): Team › Waiver / Draft — the open panel has the ink frame and framed caret like the other open panels (K561) */
 html body .tnwd .tnwp:not([hidden]){box-shadow:inset 0 0 0 1.5px var(--ink) !important}
 html body .tnwd .tnwp:not([hidden])::before{top:-6.5px !important;box-shadow:-1.5px -1.5px 0 0 var(--ink) !important;z-index:1}
+/* K588 (Serhat 22 Kas 22:54): games as "22⁺²/30 GP" — the on-court count a small green superscript, no gaps, "GP" written; player rows too */
+html body #out .mu-gp .mu-lv{align-self:flex-start !important;position:relative;top:-3px;font-size:.66em !important;line-height:1 !important;margin:0 1px 0 1px !important}
+html body #out .mu-gp .mu-lvw{display:none !important} html body #out .mu-gp .mu-of{margin-left:0 !important}
+html body #out .mu-gp .mu-of::after{content:" GP"}
+sup.gpsup{font-size:.72em;line-height:1;vertical-align:.45em;margin:0 1px}
+/* K589 (Serhat 22 Kas 22:55, "çok çirkin, kaldır o yeşilliği"): a box-score row of a player on court (tr.oc) caught the on-court dot's style
+   (.oc = the small green dot) and filled green; the row stays plain — the bold name says he is on court */
+html body tr.oc{background:none !important;animation:none !important;box-shadow:none !important;border-radius:0 !important;width:auto !important;height:auto !important}
+/* K590 (Serhat 22 Kas 22:57, "bu boşluklu hali çirkin"): Roster's control row — with no ✎ and no "?" the Stats / Avg / Form switch takes the
+   whole width (the empty 40 px place at the right end is gone; K514 kept it so the switch would not move — it only moves when ✎ is there) */
+@media (max-width:699px){ html body .tprs>.rx-ctl:has(.rx-pen0):not(:has(.frq2)){grid-template-columns:112px minmax(0,1fr) !important} html body .tprs>.rx-ctl:has(.rx-pen0):not(:has(.frq2)) .rx-pen0{display:none !important} }
+/* K591 (Serhat 22 Kas 23:03, "bench silik demiştim ama abartı silik olmuş; biten maçlar daha görünür, öyle yap"): a bench row is faded less —
+   the grey of a finished game's figures, not a near-invisible one (still all through the row, R180) */
+html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *,html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *,html body .gbx tbody tr.gbn td.gn b,html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:not(.gn){color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important}
+html body #out .gbx tbody tr.gbn td.gn small,html body #out .gbx tbody tr.gbn td.gn small *,html body .gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--ink) 45%,var(--card)) !important}
+/* K592 (Serhat 22 Kas 23:04, Herro's 40): minutes are grey in every row — my / my opponent's players too (they were ink) */
+html body #out .gbx tbody tr:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.me:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.opw:not(.gsec):not(.gbn) td.mn{color:color-mix(in srgb,var(--muted) 75%,transparent) !important;font-weight:400 !important}
+/* K593 (Serhat 22 Kas 23:07, "ilk 5 aynı görünmeli; benchte oyundakiler baskın"): during a live game who is on the floor changes nothing in
+   the box score — every starter looks the same, every bench row is the same soft grey (S339); no fade for the ones sitting, no bold for the ones playing */
+html body .gbx tbody tr.noc td{opacity:1 !important}
+html body .gbx tbody tr.oc:not(.gbn) td.gn b{font-weight:inherit !important}
+html body #out .gbx tbody tr.oc.gbn td,html body #out .gbx tbody tr.oc.gbn td *,html body .gbx tbody tr.oc.gbn td,html body .gbx tbody tr.oc.gbn td.gn b{color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important;font-weight:400 !important}
 </style>
 </head>
 <body>
@@ -8616,7 +8638,7 @@ function ptable(w, team, compact){
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}${ZTAG(zz)}${LUD(w, team, s)}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0, ms = missOf(w, s), MS = ms ? ` <span class="gpms">+${ms} out</span>` : '';   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
-      gpH = (lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`) + MS;   // K307: "1 +1 live /3", "0/0 +4 missed"
+      gpH = (lv ? `${g - 1}<sup class="gplv gpsup">+1</sup>/${g + L} GP` : `${g}/${g + L} GP`) + MS;   /* K588 (Serhat 22 Kas 22:54): "3⁺¹/4 GP", GP written */   // K307: "1 +1 live /3", "0/0 +4 missed"
       // F32 (a): the game count stays the schedule's; a B2B night we expect him to sit is named next to it (the projection uses one game less)
       const bz = XP() && w === CUR ? ((((D.proj || {}).players || {})[s.player] || {}).cur || {}).drop || [] : [], br = bz.filter(d => d[1] === 'b2b');
       if (!g && !L && !ms && w !== CUR && ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player))) gpH = 'out';   // K277: an upcoming week he misses whole (Markkanen)
@@ -11435,7 +11457,7 @@ function wtable(w, team){
       const pmw = x.rest.outd || 0; if (!bn) PJT.pms += pmw; const whyw = x.rest.drop.some(d => d[1] === 'b2b') ? 'B2B rest' : '';   // S196: outs as +N, not inside the /N
       sub = ld ? ld : `${ZTAG(zz).replace('pjz', 'pjz pjz0')}<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pmw)} GP${pmw ? ` <span class="gpms">+${pmw} out</span>` : ''} · ${esc(s.nba)}${whyw ? ' · ' + whyw : ''}`; zw = zz; row = x.g > 0 || x.gp ? cells(LL) : dash; soon = true; }
     else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0;
-      const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1} <span class="gplv">+1 live</span> /${g + L}` : `${g}/${g + L}`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l && (l.gp || !bn) ? cells(l) : bn ? dash : cells({...zero(), gp: 0}); }   // K307; K366: a bench row with no game played says – , not zeros
+      const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1}<sup class="gplv gpsup">+1</sup>/${g + L} GP` : `${g}/${g + L} GP`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l && (l.gp || !bn) ? cells(l) : bn ? dash : cells({...zero(), gp: 0}); }   // K307; K366: a bench row with no game played says – , not zeros
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
     return `<tr class="${l || soon ? '' : 'dnp'}${gst}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
