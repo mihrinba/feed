@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -645,6 +645,12 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("HATA", "k368_watch", f"{player}: Watch ama alt satır değmez diyor; etiket Nobody (Opportunities'e girmez)")
             elif not re.search(r"(\b(Nov|Dec|Jan|Feb|Mar|Apr)\b\.? ?\d|~|\d+\+? minutes|\d+%|\bif (he )?(starts|minutes)|\bonce \w+ (returns|is back))", bt):
                 add("UYARI", "k368_watch", f"{player}: Watch'ın tetiği tarihli / ölçülebilir değil (\"{bt[:60]}\")")
+        # K545 (Serhat 22 Kas 13:35, Tre Jones: Watch "through Powell's Nov 22-23 back-to-back"): with the weekly lineup lock a free agent
+        # added now plays next week, so a one- or two-game absence is no trigger; a Watch trigger lasts at least a fantasy week
+        if x.get("verdict") == "Watch" and player not in _owned() and x.get("at", "") >= "2026-11-22T13":
+            bt = str(x.get("bottom") or "")
+            if re.search(r"(back-to-back|\bB2B\b|\bquestionable\b|\bprobable\b|\bday-to-day\b|\bDTD\b|\btonight\b|\bthis weekend\b|\b(one|two|1|2)[- ]games?\b|\b(Oct|Nov|Dec|Jan|Feb|Mar|Apr) \d{1,2}[-–]\d{1,2}\b)", bt, re.I):
+                add("HATA", "k545_short_trigger", f"{player}: Watch tetiği bir haftadan kısa bir olay (\"{bt[:60]}\"); haftalık kilitte tetik en az bir fantasy haftası sürecek yokluk / rol değişikliği olur ve Outlook'taki senaryo koşuluyla aynıdır (K545)")
         # F161 (Serhat 21 Kas 04:55, J. Collins: "analiz maçı konuşmak yerine hâlâ sakatlık cart curt diyor"): a game note talks about the game;
         # teammates' return dates belong to the Outlook (deps → the site's chips and Short term box)
         if x.get("kind") == "game" and x.get("at", "") >= "2026-11-21" and re.search(r"(\bback ~|\(~(Nov|Dec|Jan|Feb|Mar|Apr)\b)", t or ""):
