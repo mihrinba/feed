@@ -9084,7 +9084,7 @@ function schOpen(t, wk){ const W = SCHW(), w = W.find(x => x.week === +wk); if (
   const SPR = {}; if (F.length) playerPool(LASTP(), true).forEach(r => { if (r.t && r.t.gp) SPR[r.name] = PJZ(Object.fromEntries(Object.entries(r.t).map(([c, y]) => [c, y / r.t.gp])), true); });
   const VC = (v, c) => `<span class="schv${c ? ' ' + c : ''}">${v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2)}</span>`;
   const fa = locked ? `<div class="schlk">Lineups are locked this week: an add plays from ${nxt ? `<button data-schj="${nxt.week}">W${nxt.week} ›</button>` : 'next week'}</div>`
-    : F.length ? `<div class="schfh"><span></span><em>Season</em><em class="pj">W${w.week} / g</em><em class="pj">W${w.week} total</em></div>` + '<div class="schfl">' + F.map(x => { const ij = (D.inj || {})[x.n], ro = RO[x.n] ? Math.round(RO[x.n][0]) : null, ad = XP() && /^ADD/.test(((D.tags || {})[x.n] || {}).label || '');   // KR-35's ADD (Experimental features)
+    : F.length ? `<div class="schfh"><span></span><em>Season</em><em class="pj">W${w.week} / g</em><em class="pj">W${w.week} total</em></div>` + '<div class="schfl">' + F.map(x => { const ij = (D.inj || {})[x.n], ro = RO[x.n] ? Math.round(RO[x.n][0]) : null, ad = XP() && /^ROSTER/.test(((D.tags || {})[x.n] || {}).label || '');   /* KR-52: a free agent's ROSTER = worth adding */   // KR-35's ADD (Experimental features)
         return `<div class="schf" data-pc="${esc(x.n)}"><span class="schfn"><b>${NMS(x.n)}${ij ? ` <i class="ijs">${esc(ij)}</i>` : ''}${ad ? ' <i class="schad">ADD</i>' : ''}</b><small>${x.rk ? '#' + x.rk + ' ROS · ' : ''}${x.g.toFixed(1)} GP${ro != null ? ' · ' + ro + '% ESPN' : ''}</small></span>${VC(SPR[x.n])}${VC(x.vg, 'pj')}${VC(x.v, 'pj tot')}</div>`; }).join('') + '</div>'
     : '<div class="tne">No free agent on this team projects to play.</div>';
   if (!el.classList.contains('on') && !(history.state || {}).sc) history.pushState({...(history.state || {}), sc: 1}, '');
@@ -9297,10 +9297,10 @@ function gamesView(me){
   const tkLab = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; return t && t.label && (t.rv || 0) >= 11 ? P8LP(t.label).map(x => `<span class="gl-lb ${P8LC(x)}"${t.lwhy ? ` title="${esc(t.label + ': ' + t.lwhy)}"` : ''}>${esc(x)}</span>`).join('') : ''; };   // K499: why, on hover / long press   // OD33: "CORE · SELL HIGH" = two chips
   // F127 (Serhat 17 Kas 19:24, drawing A): an owned player carries no label in a box score (the card keeps it); a free agent shows only a market call
   // (Add / Spec add / Stream / Stash / Watch) as a small chip right after the name, so the line under it always has room for "Pos · Owner"
-  const FAL = new Set(['ADD', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);
+  const FAL = new Set(['ROSTER', 'SPEC ADD', 'STREAM', 'STASH', 'WATCH']);   // KR-52: ROSTER replaces ADD
   const tkLabFA = n => { if (TKF === 'none' || !XP()) return ''; const t = (D.tags || {})[n]; if (!t || !t.label || (t.rv || 0) < 11) return '';
     // K421 (Serhat 18 Kas 07:46: "Sen… STREAM", the name did not fit): phones get a 3-letter chip (ADD, STR, WCH, STH, SPC); the date stays in the card
-    const AB = {ADD: 'ADD', 'SPEC ADD': 'SPC', STREAM: 'STR', WATCH: 'WCH', STASH: 'STH'}, ph = matchMedia('(max-width:699px)').matches;
+    const AB = {ROSTER: 'RST', 'SPEC ADD': 'SPC', STREAM: 'STR', WATCH: 'WCH', STASH: 'STH'}, ph = matchMedia('(max-width:699px)').matches;
     return P8LP(t.label).filter(x => FAL.has(x.toUpperCase()) || (!ph && /^until /i.test(x))).map(x => `<span class="gl-lb gfa ${P8LC(x)}" title="${esc(x)}">${esc(ph ? AB[x.toUpperCase()] || x : x)}</span>`).join(''); };
   const LBS = matchMedia('(max-width:699px)').matches;   // phones: the label sits on the small line under the name (the name keeps its room)
   const tkTx = tk => `${tk.ch}${tk.tx ? `<span class="gl-tx">${esc(tk.tx)}</span>` : ''}`;
@@ -10299,14 +10299,12 @@ const lgChips = () => ['inj', 'opp', 'fav'].includes(TNT) ? [TNT] : [];   // 2nd
 // ADD · until <date>, a rostered player KEEP / KEEP · until <date>; a note adds only WATCH / NOBODY. Old note words map: Add → ADD,
 // Stream → ADD · until, Hold → KEEP. → chip HTML ('' when there is nothing to say)
 const KLAB = (n, v) => { if (v === 'Watch') return '<i class="vk vk-watch">WATCH</i>'; if (v === 'Nobody') return '<i class="vk vk-nobody">NOBODY</i>';
-  const t = (D.tags || {})[n], own = !!ownerOf(n), W = own ? 'ROSTER' : 'ADD', L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [];
-  let w = L[0] === 'ADD' || (L[0] === 'ROSTER' || L[0] === 'DROP') && own ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';   // KR-50: DROP
-  if (!w && own && L.length && /^(CORE|ROSTER|KEEP)$/.test(L[0])) w = 'ROSTER';   // KR-40: every rostered player says ROSTER
-  // KR-49 (Serhat 22 Kas 14:01, Wiggins / Hunter ADD at 150+): a note's Add / Stream no longer makes ADD by itself — ADD comes from the projection (KR-45)
-  if (!w && v === 'Hold' && own) w = 'ROSTER';
-  if (!w && own) w = 'ROSTER';   // K491 (Serhat 21 Kas 11:15, Grayson Allen out: "tutayım mı belli değil"): KR-40 — every rostered player says ROSTER, an injured one (STASH) too
+  // KR-52 (Serhat 22 Kas 20:31, "kadro durumundan bağımsız olsun, oyuncu neyse o"): the player's own label whoever owns him —
+  // ROSTER (· until), DROP, STASH, STREAM, WATCH, SPEC ADD; no more "every rostered player says ROSTER" (KR-40) and no ADD
+  const t = (D.tags || {})[n], L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [], w = ['ROSTER', 'DROP', 'STASH', 'STREAM', 'WATCH', 'SPEC ADD'].includes(L[0]) ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';
   if (!w) return '';
-  return `<i class="vk vk-${w === 'ADD' ? 'add' : w === 'DROP' ? 'drop' : 'keep'}">${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
+  const cl = {ROSTER: 'keep', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SPEC ADD': 'spec'}[w];
+  return `<i class="vk vk-${cl}">${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
 const ownerOf = n => { for (const [t, ps] of Object.entries(D.rosters || {})) if ((ps || []).some(p => p.name === n)) return t; return null; };
 // Serhat 15 Kas 02:26 ("who gains olmamış, sadece isim veriyoruz; yorumun içinde gain'i anlatalım, isimler basılabilir olsun"): player names in a
 // Claude note open their card. Full names only (rostered, with a view or with news), longest first.
@@ -11519,7 +11517,7 @@ function playerView(w, me, season){
       const tierOk = (!V11T.length && !pTags.has('Out')) || (ti >= 0 && (ti <= t11 || (pTags.has('150+') && ti === 6))) || (pTags.has('Out') && out);
       // Serhat 20 Kas 08:44 (Ja'Kobe Walter: his card says ADD · until Dec 13, the ADD chip found nobody): the chip follows the card's word (KR-37):
       // ADD = a free agent the card calls ADD (his label ADD, or STREAM / a CORE-ROSTER-less add), KEEP = a rostered player the card calls KEEP
-      const kw = (KLAB(n, '') .match(/>(ADD|ROSTER)\b/) || [])[1] || ((t.label || '').startsWith('STREAM') ? (ownerOf(n) ? 'ROSTER' : 'ADD') : '');
+      const kw = '';   // KR-52: the chip matches the player's own label only (Serhat 22 Kas 20:31)
       return tierOk && (!V11L.length || P8LP(t.label).some(x => V11L.includes(x)) || (kw && V11L.includes(kw))); }   // OD33: either part of "CORE · SELL HIGH"
     if (!t.role) return pTags.has(g);
     return (tMax >= 0 && V9O.indexOf(t.tier) >= 0 && V9O.indexOf(t.tier) <= tMax) || (pTags.has('160+') && t.tier === '160+') || (pTags.has('Out') && t.role === 'out') || (pTags.has('Upside') && !!t.upside); };
@@ -11572,7 +11570,7 @@ function playerView(w, me, season){
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   // F119 (Serhat 16–17 Kas, drawing): two groups — Value (the tier, "this good or better") and Market (our call); CORE / ROSTER / BUBBLE went
   // (they told the same story as the tier). Add / Spec add join Market once views carry them.
-  const MKT = ['ADD', 'SPEC ADD', 'ROSTER', 'DROP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'];   // F191 (Serhat 21 Kas 20:44, "filtre yine de bütün her şeyi göstersin, 0 çıkacak olsa da"): every call, always
+  const MKT = ['SPEC ADD', 'ROSTER', 'DROP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'];   // F191 (Serhat 21 Kas 20:44, "filtre yine de bütün her şeyi göstersin, 0 çıkacak olsa da"): every call, always
   const MKTN = x => Object.values(D.tags || {}).filter(t => P8LP(t.label).includes(x)).length;
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`   /* S247 (Serhat 21 Kas 01:53, "our view'de value kalksın sadece market") */
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
@@ -11611,7 +11609,7 @@ function playerView(w, me, season){
   const PH = {season: 'all games this season', l30: 'last 30 days', l14: 'last 14 days', l7: 'last 7 days', yest: 'last night', today: 'games today'};
   const MENU = new Set(['show', 'per', 'num', 'view', 'rank', 'ov']);   // F188 (Serhat 21 Kas 20:31, "9-cat ve Our view diğerleri gibi olsun"): every panel is the same list menu
   const miM = (a, on, l, h = '') => `<button class="pmi${on ? ' on' : ''}" ${a} aria-pressed="${on}" role="menuitemcheckbox" aria-checked="${on}"><span><b>${l}</b>${h ? `<small>${h}</small>` : ''}</span><i aria-hidden="true">${on ? '✓' : ''}</i></button>`;   // several can be on; the menu stays open
-  const MKTH = {'DROP': 'on a team, not worth the spot', 'ADD': 'add now', 'SPEC ADD': 'speculative add', 'ROSTER': 'worth a roster spot', 'STREAM': 'pick up for the games', 'STASH': 'hold, his value comes later', 'WATCH': 'keep an eye on him', 'SELL HIGH': 'playing above his level', 'BUY LOW': 'playing below his level'};
+  const MKTH = {'DROP': 'on a team, not worth the spot', 'SPEC ADD': 'speculative add', 'ROSTER': 'worth a roster spot (a free agent: add him)', 'STREAM': 'pick up for the games', 'STASH': 'hold, his value comes later', 'WATCH': 'keep an eye on him', 'SELL HIGH': 'playing above his level', 'BUY LOW': 'playing below his level'};
   const pop = !pPop ? '' : `<div class="pfp2 pf3 pfpop${MENU.has(pPop) ? ' pmenu' : ''}" data-pop="${pPop}"${MENU.has(pPop) ? ' role="menu"' : ''}>${pPop === 'show' ? `${mi('data-pall2', !(pMine || pFA || fvOn), 'All players', 'everyone in the NBA')}${me ? mi('data-pm', pMine && !fvOn, 'My players', esc(me)) : ''}${mi('data-pfa', pFA && !fvOn, 'Free agents', 'not on a league roster')}${FAV ? mi('data-pfav', fvOn, 'Favorites', 'players you starred') : ''}`
     : pPop === 'per' ? `<div class="pmh">Played</div>${PERS.filter(x => !/^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l), PH[k] || '')).join('')}${PJON ? `<div class="pmh">Projected</div>${PERS.filter(x => /^p(next|ros)$/.test(x[0])).map(([k, l]) => mi(`data-pper="${k}"`, pPer === k, esc(l.replace(' · projected', '')), k === 'pnext' ? 'our projection, next fantasy week' : 'our projection, rest of season')).join('')}` : ''}`
     : pPop === 'num' ? `${mi('data-pavg="avg"', !pTot, 'Per game', 'average per game played')}${mi('data-pavg="tot"', pTot, 'Total', 'sum over the period')}`

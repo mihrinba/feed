@@ -291,10 +291,11 @@ def off_tiers(rank, v, key="ros_range"):
 
 # K499 (Serhat 21 Kas 20:44–20:46, "etiketler bir türlü olmuyor, hepsini yap"): the label the site shows is made HERE, once — the site used to
 # translate CORE / BUBBLE / KEEP in JavaScript on top of this module's label (KR-36, KR-40, KR-41 patches). One place, one rule set:
-#   rostered player (on a league team): ROSTER (· until <date> while a short window lasts) + market part (SELL HIGH / BUY LOW) as is
-#   free agent: ROS Top 100 or better → ADD; ROS Top 150 gray zone → ADD / WATCH / nothing by form (last 5, last 14, minutes trend, upside);
-#               a short window (STREAM) at Top 130 pace for 10+ more days → ADD · until <date>; STREAM / STASH / WATCH / SPEC ADD as made by label()
-#   CORE, KEEP and BUBBLE are never shown.
+#   KR-52 (Serhat 22 Kas 20:31, "kadro durumundan bağımsız olsun, oyuncu neyse o"): the same rules whoever owns him —
+#   ROS Top 100 or better → ROSTER; ROS Top 150 gray zone → ROSTER / WATCH / nothing by form (last 5, last 14, minutes trend, upside);
+#   a short window (STREAM) at Top 130 pace for 10+ more days → ROSTER · until <date>; STREAM / STASH / WATCH / SPEC ADD as made by label();
+#   the market part (SELL HIGH / BUY LOW) stays. ADD is gone (a free agent's ROSTER = worth adding). CORE, KEEP and BUBBLE are never shown.
+#   `owned` is kept in the signature for callers; only DROP (site/build.py, KR-50) still looks at who owns him.
 def _md(d):
     import datetime as _dt
     try:
@@ -314,8 +315,8 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
     t0 = today or _dt.date.today()
     rk = v.get("ros") or ""
     tN = int(rk.split()[1]) if rk.startswith("Top ") and rk.split()[1].isdigit() else 999
-    W = "ROSTER" if owned else "ADD"
-    base = ["BUBBLE", "STREAM"] if owned else ["CORE", "ROSTER", "BUBBLE", "STREAM"]
+    W = "ROSTER"   # KR-52: one word for everyone
+    base = ["CORE", "ROSTER", "BUBBLE", "STREAM"]
     days = None
     if we:
         try:
@@ -334,21 +335,19 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
 
     nw = None
     if m in base and tN <= 150:
-        nw = W if (owned or tN <= 100) else gray()
+        nw = W if tN <= 100 else gray()
         if nw is None:
             return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
     elif m == "STREAM" and (v.get("rank_now") or 999) <= 130 and days is not None and days >= 10:
         nw = f"{W} · until {_md(we)}"
     if nw:
-        return SEP.join([nw, *rest]) if owned else nw
+        return SEP.join([nw, *rest])
     # KR-45 (Serhat 21 Kas 20:55): STREAM only for a player who is at least Top 150 this season or over the last 14 days — a #203 / #245 player
     # is not worth starting even for a short window (Simons, Sensabaugh, Nesmith)
     if m == "STREAM" and not ((rank or 999) <= 150 or (l14 or 999) <= 150):
         return SEP.join(rest) or None
-    if owned and m in ("CORE", "KEEP", "BUBBLE"):
+    if m in ("CORE", "KEEP", "BUBBLE"):          # KR-52: never shown; worth a spot = ROSTER
         m = "ROSTER"
-    if m in ("CORE", "KEEP", "BUBBLE"):          # a free agent left with an old word: nothing (never BUBBLE / CORE on the site)
-        return SEP.join(rest) or None
     return SEP.join([m, *rest])
 
 
