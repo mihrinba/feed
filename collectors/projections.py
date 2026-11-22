@@ -470,11 +470,27 @@ def project(today=None, version=None, asof=False):
             return max(b, today + dt.timedelta(days=2)) if out_now and b <= today else b
         return today + dt.timedelta(days=7) if out_now else None      # Out, dönüş tarihi yok: önümüzdeki 7 gün oynamaz sayılır (her çalışmada yeniden bakılır)
 
+    # K502 (Serhat 22 Kas 13:45, BBM 21 Kas: Butler, Ingram, Raynaud, Nurkic, T. Harris, Lively, Barlow missing): a player with fewer than 2 games
+    # this season who is on a league roster or ESPN's injury list and played 20+ games before is projected from his past seasons (the same
+    # KR-33 rule with an empty "this period"); minutes = the view's proj.min or his past minutes per game; games after ESPN's return date
+    extra = {}
+    if not asof:
+        try:
+            rost = {(p["name"] if isinstance(p, dict) else p) for pl in (load(os.path.join(LEAGUE, "rosters.json"), {}) or {}).get("teams", {}).values() for p in (pl.get("players") if isinstance(pl, dict) else pl) or []}
+        except Exception:
+            rost = set()
+        TN = (load(os.path.join(NBA_SEASON, "team_notes.json"), {}) or {}).get("teams") or {}
+        nbat = {x["name"]: x.get("nba") for x in (load(os.path.join(NBA, "players.json"), {}) or {}).get("players") or []}
+        for n in rost | set(INJ):
+            if len(by.get(n, [])) >= 2 or not PRI.get(n) or PRI[n]["t"].get("gp", 0) < 20:
+                continue
+            tm = (allrows[n][-1]["team"] if allrows.get(n) else None) or nbat.get(n) or next((t for t, x in TN.items() if n in json.dumps(x.get("rotation") or "")), None)
+            if tm:
+                extra[n] = tm
     out = {}
-    for n, rows in by.items():
-        if len(rows) < 2:
-            continue
-        team = rows[-1]["team"]
+    for n in [m for m in list(by) if len(by[m]) >= 2] + sorted(extra):
+        rows = by.get(n, [])
+        team = rows[-1]["team"] if rows else extra[n]
         st = PST.get(n) or {}
         pj = st.get("proj") or {}
         pri = PRI.get(n) if n in PRI else None
@@ -488,6 +504,8 @@ def project(today=None, version=None, asof=False):
         if not pr:
             continue
         rate, pct, wmin, adj = pr
+        if not wmin and pri and pri["t"].get("gp"):
+            wmin = pri["t"]["min"] / pri["t"]["gp"]        # K502: no games this season — his past minutes per game
         base = float(pj.get("min") or wmin)
         pairs, rested = facts_b2b(rows, team_days[team])
         brate = rested / pairs if pairs else None
