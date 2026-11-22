@@ -10131,7 +10131,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // F165 (Serhat 21 Kas 11:15, Hayes): a short title — "at about 25 minutes" → "~25 min", "… while X is out" dropped (the Short term box says it);
   // K492 (Nesmith): no date in the title (the label's note and the Short term box carry it)
   const shortT = x => String(x || '').replace(/,? at about (\d+) minutes?/i, ', ~$1 min').replace(/,? (while|until) [A-Z][^,]*$/,'').replace(/\s+,/g, ',').trim();
-  const nw = shortT(String(T.now_why || '').split(/[;.]/)[0].split(/, (?=sharing|with|behind|a |an |the )/)[0]);
+  const nw = shortT(String(T.now_why || '').split(/;|\.(?!\d)/)[0].split(/, (?=sharing|with|behind|a |an |the |\d)/)[0]);   // K558 (Kuminga "…~31 min, 33"): a decimal is not a sentence end; a ", 33.5 in games…" tail goes
   const hdS = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} now, then ${V11N(T.ros)}` : hd;
   const otl = String(T.outlook || '').split(/[.;:]/)[0].split(/,| at about | beside | behind | with | in the /)[0].trim(), olT = T.role === 'out' ? (nw && nw.length <= 40 && !/^out\b/i.test(nw) ? nw : otl && otl.length <= 40 && !/^out\b/i.test(otl) ? otl : 'Injured') :   /* K513 (Serhat 22 Kas 00:07): the Short term box says "Out · back ~date" — the title does not repeat it */ nw && nw.length <= 40 ? nw : (hdS || '');
   // K492: the date is said once — when the label carries "until <date>" (its note under the chip) the Short term box keeps only the reason

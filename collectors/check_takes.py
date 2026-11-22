@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -645,6 +645,31 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
                 add("HATA", "k368_watch", f"{player}: Watch ama alt satır değmez diyor; etiket Nobody (Opportunities'e girmez)")
             elif not re.search(r"(\b(Nov|Dec|Jan|Feb|Mar|Apr)\b\.? ?\d|~|\d+\+? minutes|\d+%|\bif (he )?(starts|minutes)|\bonce \w+ (returns|is back))", bt):
                 add("UYARI", "k368_watch", f"{player}: Watch'ın tetiği tarihli / ölçülebilir değil (\"{bt[:60]}\")")
+        # K554 (BBM box 22 Kas: BOS 96 @ SAC 97 — four Sacramento notes said "one-point loss"): the game note's result matches the game's margin
+        if x.get("kind") == "game" and t and x.get("at", "") >= "2026-11-22T16":
+            mg = ((E.get(x.get("id")) or {}).get("line") or {}).get("margin")
+            if isinstance(mg, (int, float)) and mg != 0:
+                lost = re.search(r"\b(loss|lost|defeat)\b", t, re.I) and not re.search(r"\blost (the|his|a) (start|job|spot|minutes|role)\b", t, re.I)
+                won = re.search(r"\b(win|won|victory)\b", t, re.I)
+                if (mg > 0 and lost and not won) or (mg < 0 and won and not lost):
+                    add("HATA", "k554_result", f"{player}: not maçı {'kayıp' if mg > 0 else 'galibiyet'} diye yazıyor ama sonuç {'+' if mg > 0 else ''}{int(mg)} (K554)")
+        # K555 (BBM yorumları 22 Kas: "4-game week", "good schedule" as the reason to hold): with the weekly lock next week's game count decides a
+        # borderline player — a note on a borderline player (ROS Top 150 / 150+, or a free agent called Add / Watch) says it when the week is light or heavy
+        if x.get("kind") in ("game", "review") and t and x.get("at", "") >= "2026-11-22T16":
+            nw = (((E.get(x.get("id")) or {}).get("ctx") or {}).get("projection") or {}).get("next_week") or {}
+            sch, ros = nw.get("scheduled"), (view or {}).get("ros")
+            border = ros in ("Top 150", "150+") and (player in _owned() or x.get("verdict") in ("Add", "Watch"))
+            if border and isinstance(sch, int) and (sch >= 4 or sch <= 2) and not re.search(r"\b(next week|(two|three|four|five|2|3|4|5)[- ]game week|schedule|games? (next|this) week)\b", t, re.I):
+                add("UYARI", "k555_schedule", f"{player}: gelecek hafta {sch} maç; sınırdaki oyuncunun notu takvimi anmıyor (K555)")
+        # K553 (BBM box 22 Kas: NOR@SAS blowout — 5 of 15 notes silent; Wagler / Flagg foul trouble unmentioned): when the game's margin or the
+        # player's fouls explain his minutes, the game note says so
+        if x.get("kind") == "game" and t and x.get("at", "") >= "2026-11-22T16":
+            ev = E.get(x.get("id")) or {}; ln = ev.get("line") or {}; sm = ((ev.get("ctx") or {}).get("season") or {}).get("min")
+            mg, mn, pf = ln.get("margin"), ln.get("min"), ln.get("pf")
+            if isinstance(mg, (int, float)) and abs(mg) >= 20 and mn is not None and sm and abs(mn - sm) >= 5 and not re.search(r"\b(blowout|rout|lopsided|garbage|\d{2}-point (loss|win|game)|decided early|out of reach)\b", t, re.I):
+                add("UYARI", "k553_blowout", f"{player}: {int(abs(mg))} sayı farklı maçta {int(mn)} dk (ortalama {sm:.0f}); not farkı anmıyor (K553)")
+            if isinstance(pf, (int, float)) and pf >= 4 and mn is not None and sm and mn <= sm - 4 and not re.search(r"\bfoul", t, re.I):
+                add("UYARI", "k553_fouls", f"{player}: {int(pf)} faul ve {int(mn)} dk (ortalama {sm:.0f}); not faulü anmıyor (K553)")
         # K549 (Serhat 22 Kas 14:46, K. Towns: "an illness kept him out… nothing about his role changed, so he stays a Top 20 center"): a note
         # whose news is "nothing changed" is not written — a missed game or a quiet night that leaves the view as it was says nothing; a note
         # explains a non-change only when the data looked like a change (e.g. two games at 20 minutes)
