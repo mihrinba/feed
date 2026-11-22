@@ -1081,6 +1081,34 @@ def _gp():
 _CR = {}
 
 
+_ULG = {}
+def ulg():
+    """K485 (Serhat 22 Kas 13:55, Sam Hauser #162 on 0.1 turnovers): league usage per minute ((FGA + 0.44 FTA + TO) / min) of players
+    with 12+ minutes a game this season — a turnover bonus counts only as far as the player handles the ball (tof)."""
+    if "u" not in _ULG:
+        tot = {}
+        for r in _box():
+            if r.get("played") and (r.get("min") or 0) > 0:
+                t = tot.setdefault(r["name"], [0, 0.0, 0.0])
+                t[0] += 1; t[1] += r["min"]; t[2] += (r.get("fga") or 0) + .44 * (r.get("fta") or 0) + (r.get("tov") or 0)
+        P = [t for t in tot.values() if t[0] and t[1] / t[0] >= 12]
+        _ULG["u"] = round(sum(t[2] for t in P) / max(1.0, sum(t[1] for t in P)), 4) if P else 0
+    return _ULG["u"]
+
+
+def tof(t):
+    """K485: share of a positive turnover z that counts = min(1, his usage per minute ÷ the league's)."""
+    u, m = ulg(), t.get("min") or 0
+    return 1.0 if not u or not m else min(1.0, ((t.get("fga") or 0) + .44 * (t.get("fta") or 0) + (t.get("tov") or 0)) / m / u)
+
+
+def zw(k, zv, t):
+    """K485 / KR-23: a category's weighted z — turnovers count half, and a turnover bonus only as far as he handles the ball."""
+    if k != "tov":
+        return zv
+    return CW.get("tov", 1) * (zv * tof(t) if zv > 0 else zv)
+
+
 def card_ranks(weeks, norms):
     """OD22 (8 Kas review): the card's own per-game rank, computed the way the page does it (template pcard / cpData: playerPool +
     zScores, season) so the label and the card's "#N" say the same number. Season = every box game from Week 1 to the last week with
@@ -1111,7 +1139,7 @@ def card_ranks(weeks, norms):
             g = t["gp"]
             raw = {"fg": (t["fgm"] - N["lg"]["fg"] * t["fga"]) / g, "ft": (t["ftm"] - N["lg"]["ft"] * t["fta"]) / g, "tov": -t["tov"] / g,
                    **{c: t[c] / g for c in ("tpm", "pts", "reb", "ast", "stl", "blk")}}
-            return sum((raw[k] - N[k][0]) / (N[k][1] or 1) for k in K) / len(K)
+            return sum(zw(k, (raw[k] - N[k][0]) / (N[k][1] or 1), t) for k in K) / len(K)   # K485: weights as everywhere (KR-23 + usage)
         zs = {n: z(t) for n, t in tot.items()}
         return {n: [i + 1, tot[n]["gp"]] for i, n in enumerate(sorted(zs, key=lambda n: -zs[n]))}
 
@@ -1154,6 +1182,25 @@ def _inj_ret():
     return _INJR
 
 
+_LV = {}
+def last_verdict(name):
+    """KR-49 (Serhat 22 Kas 13:57): the newest note's call (Add / Spec add / Stream / Watch / Nobody) of the last 7 days, or None."""
+    if "d" not in _LV:
+        p = os.path.join(NBA_SEASON, "advice.json")
+        try:
+            pl = (json.load(open(p, encoding="utf-8")) or {}).get("players") or {}
+        except Exception:
+            pl = {}
+        lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M")
+        d = {}
+        for n, xs in pl.items():
+            ys = [x for x in xs or [] if x.get("verdict") in ("Add", "Spec add", "Stream", "Watch", "Nobody") and (x.get("at") or "") >= lim]
+            if ys:
+                d[n] = max(ys, key=lambda x: x.get("at") or "")["verdict"]
+        _LV["d"] = d
+    return _LV["d"].get(name)
+
+
 def view_extra(v, gp=0, name=None, cr=None):
     """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
     OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
@@ -1185,6 +1232,15 @@ def view_extra(v, gp=0, name=None, cr=None):
         if lb != lb0:
             out["label0"] = lb0
         out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))
+    # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
+    if name and name not in _owned():
+        lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
+        if ps and lv == "Nobody" and ps[0] in ("ADD", "WATCH", "STREAM"):
+            lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
+        elif ps and ps[0] == "WATCH" and lv != "Watch":
+            lb = TR.SEP.join(ps[1:]) or None
+        elif lv == "Watch" and not ps:
+            lb = "WATCH"
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]
@@ -1324,7 +1380,7 @@ def main():
         "ppos": ppos_all(set(_gl) | {n for pl in rosters().values() for n in [p["name"] for p in pl]}),
         "espnId": espn_ids(),
         "news": news(),
-        "cw": CW,
+        "cw": CW, "ulg": ulg(),   # K485
         "overnight": _overnight(),     # F112 (Serhat 15 Kas): important injuries + my roster status, last 72 h (lib/overnight.py, shared with the morning report)
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11

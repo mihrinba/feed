@@ -7912,6 +7912,10 @@ const pshort = (n, max = 14) => { const k = (D.pnames || {})[n]; if (k) return k
 const KEYS = ['min','pts','reb','ast','stl','blk','tpm','fgm','fga','ftm','fta','tov'];
 // KR-23 (Serhat 15 Kas 12:34): turnovers count half in every value sum (rank, v, the card's average); a single category's own z stays as it is
 const CW = k => k === 'tov' ? ((D.cw || {}).tov != null ? D.cw.tov : .5) : 1;
+// K485 (Serhat 22 Kas 13:55, Sam Hauser): a turnover bonus (positive TO z) counts only as far as he handles the ball — × min(1, his usage per minute ÷ the league's);
+// t = totals or a per-game line with min, fga, fta, tov. ZW = the weighted z of one category (turnovers half, KR-23) — the same as build.py's zw
+const TOF = t => { const u = D.ulg, m = t && t.min; return !u || !m ? 1 : Math.min(1, ((t.fga || 0) + .44 * (t.fta || 0) + (t.tov || 0)) / m / u); };
+const ZW = (k, z, t) => k !== 'tov' ? z : CW('tov') * (z > 0 ? z * TOF(t) : z);
 const zero = () => Object.fromEntries(KEYS.map(k => [k, 0]));
 
 // ---- Haram kontrol hesabı (site/haram.py'nin aynısı; süren hafta tarayıcıda canlı hesaplanır) ----
@@ -8786,7 +8790,7 @@ function luSwapped(w, t, p, q){ const base = roster(w, t).map(x => ({...x})), a 
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
 function PJZ(l, per){ const N = (D.norms || {})[LASTP().week] || {}, NB = per ? (N.season || {}).pg : (N.week || {}).tot; if (!NB || !NB.lg || !l) return null;
-  const CK = D.cats.map(c => c.key); return CK.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length; }
+  const CK = D.cats.map(c => c.key); return CK.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + ZW(k, (v - NB[k][0]) / (NB[k][1] || 1), l); }, 0) / CK.length; }
 const ZTAG = z => z == null ? '' : `<span class="pjz" title="Projected value (v: z-score)">${z >= 0 ? '+' : '−'}${Math.abs(z).toFixed(2)}<small class="pjzv">v</small></span>`;   // Serhat 17 Kas 22:42: "+0.29v" (the same v as the card)
 // the what-if of one swap: the projected score with it and the change in the starters' value
 function luTry(w, t, p, q){ const nb = luSwapped(w, t, p, q); if (!nb) return null; const k = LUK(w, t), old = LUE[k], o = oppIn(w, t);
@@ -9038,7 +9042,7 @@ function dayView(me){
   const opp = oppIn(CUR, me), own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[nm(p.name)] = t));
   const LP = LASTP(), pool = playerPool(LP, true); zScores(pool, LP, true); const RK = {}; [...pool].sort((a, b) => b.zt - a.zt).forEach((r, i) => RK[nm(r.name)] = i + 1);
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg, CK = D.cats.map(c => c.key);
-  const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
+  const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + ZW(k, (v - NB[k][0]) / (NB[k][1] || 1), l); }, 0) / CK.length;
   const PR = {PG: 0, SG: 1, G: 1.5, SF: 2, GF: 2.5, F: 3, PF: 3.5, FC: 4, C: 5}, SP = D.spos || {};
   const sPos = (k, l) => ((SP.by || {})[gDay] || {})[k] || (SP.last || {})[k] || (SP.depth || {})[k] || l.pos || '';
   const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
@@ -9582,7 +9586,7 @@ function pcard(name){
   const cats = `${avBox}${avPanel}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;
-  const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / CK.length;
+  const gz = l => !NB || !NB.lg ? null : CK.reduce((n, k) => { const v = k === 'fg' ? l.fgm - NB.lg.fg * l.fga : k === 'ft' ? l.ftm - NB.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return n + ZW(k, (v - NB[k][0]) / (NB[k][1] || 1), l); }, 0) / CK.length;
   const WX = CWX();
   const nums = g => `<div class="n1l${WX ? ' n1w' : ''}">${([['FG', `${g.fgm}/${g.fga}`], ['FT', `${g.ftm}/${g.fta}`]])   /* K313 (Serhat 15 Kas: "tablette game log FGM / FGA arada bölü tek kolon, FT de"): one m/a column on every width */
     .concat([['3PT', g.tpm], ['PTS', g.pts], ['REB', g.reb], ['AST', g.ast], ['ST', g.stl], ['BLK', g.blk], ['TO', g.tov]]).map(([h, v]) => `<div><small>${h}</small><b>${v}</b></div>`).join('')}</div>`;
@@ -10229,7 +10233,8 @@ const KLAB = (n, v) => { if (v === 'Watch') return '<i class="vk vk-watch">WATCH
   const t = (D.tags || {})[n], own = !!ownerOf(n), W = own ? 'ROSTER' : 'ADD', L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [];
   let w = L[0] === 'ADD' || L[0] === 'ROSTER' && own ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';
   if (!w && own && L.length && /^(CORE|ROSTER|KEEP)$/.test(L[0])) w = 'ROSTER';   // KR-40: every rostered player says ROSTER
-  if (!w && v) { w = v === 'Hold' ? (own ? 'ROSTER' : null) : /^(Add|Stream|Spec add)$/.test(v) ? W : null; if (w && v === 'Stream' && t && t.window_end) u = 'until ' + V1D(String(t.window_end).slice(0, 10)); }
+  // KR-49 (Serhat 22 Kas 14:01, Wiggins / Hunter ADD at 150+): a note's Add / Stream no longer makes ADD by itself — ADD comes from the projection (KR-45)
+  if (!w && v === 'Hold' && own) w = 'ROSTER';
   if (!w && own) w = 'ROSTER';   // K491 (Serhat 21 Kas 11:15, Grayson Allen out: "tutayım mı belli değil"): KR-40 — every rostered player says ROSTER, an injured one (STASH) too
   if (!w) return '';
   return `<i class="vk vk-${w === 'ADD' ? 'add' : 'keep'}">${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
@@ -10338,7 +10343,7 @@ let uwWin = ['1w', '2w', '1m'].includes(st.get('uwwin')) ? st.get('uwwin') : '2w
 const UWC = {};
 function uwZ(l, b){ const N = ((D.norms || {})[LASTP().week] || {}).season, NB = N && N.pg; if (!NB || !NB.lg || !l) return null;
   const K = D.cats.map(c => c.key).filter(k => !(b && BUILD.has(k)));
-  return K.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + CW(k) * (v - NB[k][0]) / (NB[k][1] || 1); }, 0) / (K.length || 1); }
+  return K.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + ZW(k, (v - NB[k][0]) / (NB[k][1] || 1), l); }, 0) / (K.length || 1); }
 const uwLine = r => Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2] || 0]));
 function uwAgg(n, lo, hi){ const t = {}; let gp = 0; ((D.glog || {})[n] || []).forEach(r => { if (r[0] >= lo && r[0] <= hi && (r[2] || 0) > 0) { gp++; KEYS.forEach((k, i) => t[k] = (t[k] || 0) + (r[i + 2] || 0)); } });
   if (!gp) return null; KEYS.forEach(k => t[k] = (t[k] || 0) / gp); return {gp, l: t}; }
@@ -11361,7 +11366,7 @@ function zScores(pool, w, season, tot){
     if (nb) { [m, sd] = nb[c.key]; }
     else { m = v.reduce((a, b) => a + b, 0) / (v.length || 1); sd = Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / (v.length || 1)) || 1; }
     pool.forEach((r, i) => { (r.z = r.z || {})[c.key] = (v[i] - m) / sd; }); });
-  pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + r.z[c.key], 0) / D.cats.length);      // average z over the 9 categories (like Basketball Monster's Value)
+  pool.forEach(r => r.zt = D.cats.reduce((n, c) => n + ZW(c.key, r.z[c.key], r.t), 0) / D.cats.length);      // average z over the 9 categories; K485: turnovers half and by usage (as build.py's card_ranks)
   return nb ? nb.n : 0;
 }
 // K205: a view's tier on the v11 scale, whatever scale it was written in (same as lib/tiers.idx: the middle of its range → v11 band)

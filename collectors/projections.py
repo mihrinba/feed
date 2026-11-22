@@ -728,7 +728,11 @@ def _score(names, pg, pool):
         m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
         for n in names:
             z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
-    return {n: sum(z[n][c] * (0.5 if c == "tov" else 1) for c in z[n]) for n in names}   # KR-23: turnovers count half
+    # K485 (Serhat 22 Kas 13:55, Sam Hauser): a turnover bonus counts only as far as he handles the ball — × min(1, usage per minute ÷ the pool's)
+    use = lambda q: (q.get("fga", 0) + .44 * q.get("fta", 0) + q.get("tov", 0)) / q["min"] if q.get("min") else None
+    us = [u for u in (use(pg[n]) for n in pool) if u]; ul = sum(us) / len(us) if us else None
+    tf = lambda n: 1.0 if not ul or not use(pg[n]) else min(1.0, use(pg[n]) / ul)
+    return {n: sum(z[n][c] * ((0.5 * (tf(n) if z[n][c] > 0 else 1)) if c == "tov" else 1) for c in z[n]) for n in names}   # KR-23: turnovers count half
 
 
 def _rank(out, names, pg, pool_n):
