@@ -7549,6 +7549,10 @@ html body .tprs .tpag.tpfg{margin:0 !important;height:20px} html body .tprs .tpf
 html body .pc1 .v1n.live{border-left:0 !important;padding-left:0 !important}
 html body .pc1 .v1n.live p.v1one{font-weight:400 !important}
 html body .pc1 .v1n.v1pair .v1un p{font-weight:400 !important}
+/* K508 (Serhat 21 Kas 22:10): Weekly totals ↔ Today's stats keep the same row height — the FG / FT cells hold room for the made / tried line even when it is empty */
+html body #mus .ptb td.sh.kp{height:40px;box-sizing:border-box}
+/* K548 (Serhat 22 Kas 14:09: "You 7'nin yanına Opp da yaz"): NBA › Games day row — "N games You n Opp n" on one line */
+html body .gl-all2 .gl-at b{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;white-space:nowrap} html body .gl-all2 .gl-at b .gtag{margin:0} html body .gl-all2 .glt2{display:inline-flex;gap:4px}
 </style>
 </head>
 <body>
@@ -8137,12 +8141,16 @@ window.__p8 = n => { const T = (D.tags || {})[n]; return T && (T.rv || 0) >= 11 
   ['pointerup', 'pointercancel'].forEach(k => document.addEventListener(k, off, {passive: true}));
   document.addEventListener('scroll', off, {capture: true, passive: true}); })();
 // oyuncunun süren haftadaki satırı: 'week' = gün gün toplam (bugün dahil), 'today' = sadece bugün
+// K505 (Serhat 21 Kas 21:44, Weekly totals ↔ Today slow): a day's players by normalized name, built once per day object (was a scan of every
+// player of every day for every player: ~0.8 s of a 1 s redraw)
+const CLIX = new WeakMap();
+function clIdx(ps){ let x = CLIX.get(ps); const n = Object.keys(ps).length; if (!x || x.n !== n) { x = {n, m: new Map()}; Object.entries(ps).forEach(([a, l]) => { const q = nm(a); if (!x.m.has(q)) x.m.set(q, l); }); CLIX.set(ps, x); } return x.m; }
 function curLine(name, scope){
   const k = nm(name), T = LV.today, out = {...zero(), gp: 0, team: ''};
   const add = l => { if (!l) return; out.gp++; out.team = l.team; KEYS.forEach(c => out[c] += l[c] || 0); };
   if (scope === 'today') { if (!T) return null; add(T.players[k]); return out.gp ? out : null; }
   for (const [d, ps] of Object.entries(CL.days)) { if (T && d === T.date) continue; if (LV.extra[d]) continue;
-    const l = Object.entries(ps).find(([n]) => nm(n) === k); add(l && l[1]); }
+    add(clIdx(ps).get(k)); }
   Object.values(LV.extra).forEach(x => add(x.players[k]));
   // K188 (Serhat 8 Nov): 'done' = finished games only (averages, ranks, GP: a game still on would count half a game); 'week' keeps the live game (Matchups)
   if (T) { const l = T.players[k], g = l && scope === 'done' ? (T.games || []).find(x => x.teams.includes(l.team)) : null; if (!(scope === 'done' && l && (!g || g.state !== 'post'))) add(l); }
@@ -9257,11 +9265,11 @@ function gamesView(me){
   const dayLine = sh => { const c = s_ => gs.filter(g => g.state === s_).length, a = [];
     if (c('in')) a.push(`${c('in')} live`); if (c('post')) a.push(c('post') === gs.length && !sh ? 'all final' : `${c('post')} final`); if (c('pre')) a.push(`${c('pre')} to come`); return a.join(' · '); };
   // K431 (Serhat 18 Kas 22:47, "9 games YOU 9 · 9 to come · 6 with your players" too much): only "N live · N final" under the count, nothing when all are to come
-  const allRow = () => { const I = gs.map(info), nM = I.reduce((a, d) => a + d.ps.filter(x => x.o.team === me).length, 0), gM = I.filter(d => d.ps.some(x => x.o.team === me)).length;
+  const allRow = () => { const I = gs.map(info), nM = I.reduce((a, d) => a + d.ps.filter(x => x.o.team === me).length, 0), nO = opp ? I.reduce((a, d) => a + d.ps.filter(x => x.o.team === opp).length, 0) : 0, gM = I.filter(d => d.ps.some(x => x.o.team === me)).length;
     // F98 (Serhat 10 Kas, phone): the row read like a heading — now the day in words on the left (YOU n beside it, not part of the button),
     // on the right a clear button: "Show all box scores ▾" / "Hide box scores ▴" (wide: "All box scores", the right column shows them)
     const on = gOpen === 'all', bt = wide ? 'All box scores' : on ? 'Hide box scores ▴' : 'Show all box scores ▾';
-    return `<div class="gl-all gl-all2${on ? ' on' : ''}"><span class="gl-at"><b>${gs.length} game${gs.length === 1 ? '' : 's'}${nM ? ` <span class="gtag me">You ${nM}</span>` : ''}</b>${(() => { const c = s_ => gs.filter(g => g.state === s_).length, t = [c('in') ? c('in') + ' live' : '', c('post') ? c('post') + ' final' : ''].filter(Boolean).join(' · '); return t ? `<small>${t}</small>` : ''; })()}</span><button class="gl-allb" data-gall aria-expanded="${on}">${bt}</button></div>`; };
+    return `<div class="gl-all gl-all2${on ? ' on' : ''}"><span class="gl-at"><b>${gs.length} game${gs.length === 1 ? '' : 's'}${nM || nO ? `<span class="glt2">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : ''}</b>${(() => { const c = s_ => gs.filter(g => g.state === s_).length, t = [c('in') ? c('in') + ' live' : '', c('post') ? c('post') + ' final' : ''].filter(Boolean).join(' · '); return t ? `<small>${t}</small>` : ''; })()}</span><button class="gl-allb" data-gall aria-expanded="${on}">${bt}</button></div>`; };
   const glGame = (g, d) => { const pre = g.state === 'pre', sa = (g.score || {})[d.aw], sh = (g.score || {})[d.hm], nM = d.ps.filter(x => x.o.team === me).length, nO = d.ps.filter(x => x.o.team === opp).length;
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : g.detail || 'Final')}</em>`;
     const hd = `<button class="gl-gh" data-g="${esc(g.id)}">${tdot(d.aw)}<b class="${!pre && sa < sh ? 'lo' : ''}">${d.aw}${pre ? '' : ' ' + sa}</b><i>${pre ? '@' : '–'}</i><b class="${!pre && sh < sa ? 'lo' : ''}">${pre ? '' : sh + ' '}${d.hm}</b>${tdot(d.hm)}${stt}<span class="gl-gt">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></button>`;
