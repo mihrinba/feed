@@ -35,7 +35,6 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 ## 2. Bilinen sorunlar
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
-| K533 | P2 | **Aynı sabah aynı oyuncu için üç yazı (Serhat 22 Kas 11:03, N. Traore, 21 Kas):** 08:01 GAME notu (maç sonrası), 08:59 hem yeni Outlook hem ANALYSIS notu; analysis, outlook'un söylediğini tekrar ediyor. Kural önerisi: outlook aynı turda yeniden yazıldıysa ayrı analysis notu yazılmaz (outlook'un değişiklik notu yeter); maç notu sakatlık / rol değişikliğini zaten söylüyorsa outlook aynı gün yalnız gerekirse. Karar bekliyor. | açık | KR-? | main |
 | K534 | P3 | **Notes'ta INJURY notu farklı görünüyor (Serhat 22 Kas 11:03, N. Traore):** solunda turuncu çizgi ve metnin tamamı kalın; diğer notlar gibi olmalı (çizgi yok, düz metin, başlık INJURY etiketiyle). | açık | S294 | main |
 | K509 | P3 | **Ekran testi R150 / R151 eski oyuncu kartını arıyor (21 Kas 22:45):** R150 Projection bölümü ve Averages sekmeleri, R151 Next week haftalar listesi — F180 (Q3) ve F186 (AVq1) sonrası kart değişti, kurallar güncellenmeli (sekmesiz Averages paneli, .q3 şeridi). | açık | R150, R151 | main |
 | K508 | P2 | **Matchups takım penceresinde Weekly totals ↔ Today's stats geçişinde satır boyu değişiyor (Serhat 21 Kas 22:10, iki ekran görüntüsü):** Today'de isabet / deneme satırı olmayınca kutular kısalıyor, liste kayıyor. İki sekmede satır yüksekliği aynı olmalı (boşsa yer tutsun). K505 ile birlikte. | açık | S275, K505 | main |
@@ -106,6 +105,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 | # | Öncelik | İş | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | F193 | P1 | **Team › Roster orta alanı X3 (Serhat 21 Kas 21:56 "uygula"):** telefonda tek kontrol satırı (gün ▾ · Stats / Avg / Form · ✎), bugün oynayan ilk 10 çiplerle (canlı / bitti ✓ / saat), gün şeridi gün düğmesinin altında oklu panel ("N play"), günün toplamı sütun adlarıyla tek gri şerit; From Yahoo satırı ve ayrı sekme satırı kalktı. S293. | Bitti | S291 | main |
+| K533 | P2 | **Aynı sabah aynı oyuncu için üç yazı (Serhat 22 Kas 11:03, N. Traore, 21 Kas):** 08:01 GAME notu (maç sonrası), 08:59 hem yeni Outlook hem ANALYSIS notu; analysis, outlook'un söylediğini tekrar ediyor. Kural önerisi: outlook aynı turda yeniden yazıldıysa ayrı analysis notu yazılmaz (outlook'un değişiklik notu yeter); maç notu sakatlık / rol değişikliğini zaten söylüyorsa outlook aynı gün yalnız gerekirse. Onaylandı (KR-46); check_takes k533_review_note. | Bitti | KR-46 | main |
 | K532 | P3 | **Matchups penceresinde slot harfi soldaki çizginin üstünde (Serhat 22 Kas 10:59):** daha küçük, solunda boşluk. Favori yıldızı favori listesi yokken gizli (R148). | Bitti | S275 | main |
 | F204 | P2 | **Outlook O2 (Serhat 22 Kas 10:54):** etiket başlık satırında, Now → Rest of season tek şerit. S305. | Bitti | S305 | main |
 | F203 | P2 | **Oyuncu kartı bandı P1 (Serhat 22 Kas 10:49):** fotoğraf 72 px, ⇄ ve ☆ çarpının altında alt alta. S299. | Bitti | S299 | main |
