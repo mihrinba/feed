@@ -2969,6 +2969,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* Games box score — one rule: starters in ink, bench muted; your and your opponent's players always marked (bar, tint, bold) */
 .gbx tbody tr.fa:not(.gbn) td.gn b{color:var(--ink) !important;font-weight:500 !important}
 .gbx tbody tr.gbn td,.gbx tbody tr.gbn td.gn b{color:color-mix(in srgb,var(--muted) 80%,transparent) !important;font-weight:400 !important}
+.gbx tbody tr.gbn td *{color:inherit !important;font-weight:inherit !important}   /* K530 (Serhat 22 Kas 10:40): a bench row is faded all through — numbers too, mine included */
 .gbx tbody tr.gbn td.gn small,.gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--muted) 70%,transparent) !important}
 /* wide standings: the 'Season points per category' label sits in the control row, centred over the category columns */
 .stc3{position:relative}
@@ -7464,6 +7465,10 @@ html body .pc1 .n1k em.n1ks.n1kx{font-size:11.5px !important;letter-spacing:-.01
 .gm1n i{display:block;text-align:center;min-width:0;margin:0 !important;padding:0 !important;font-size:12.5px !important;letter-spacing:-.02em}
 .gm1c,.gm1r{grid-template-columns:70px minmax(0,1fr) 38px;gap:2px} .gm1r.gup{grid-template-columns:70px minmax(0,1fr) auto}
 .stwl{display:none}
+/* F202 (design V2b): the minutes / usage bar under each Averages row */
+.avmu{position:relative;height:15px;margin:3px 0 6px auto;width:calc(100% - var(--avlw,64px) - 4px);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:4px;overflow:hidden}
+.avmu i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,var(--card))} .avmu.pj i{background:color-mix(in srgb,var(--pj,#6d4fd8) 22%,var(--card))}
+.avmu b{position:absolute;left:6px;top:0;font:600 10px/15px Inter,sans-serif;color:var(--ink)} .avmu em{position:absolute;right:6px;top:0;font:600 10px/15px Inter,sans-serif;font-style:normal;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -9050,7 +9055,7 @@ function gamesView(me){
     const tr = (t, sc, lo) => `<span class="g2t${lo ? ' lo' : ''}${on && bxOK && wide ? (gTm === t ? ' sel' : ' uns') : ''}" data-gt="${esc(g.id)}|${t}">${tdot(t)}<b>${t}</b><small>${REC[t] || ''}</small><em>${pre ? '' : sc}</em></span>`;
     const st = g.state === 'in' ? `<em class="g2lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : (g.detail || 'Final')) || '&nbsp;'}</em>`;   // the line is there before the tip-off time arrives → YOU / OPP don't move
     // F199 (Serhat 22 Kas 00:03, design N3): phones — the time / FINAL + score in a white box on the left, and by each team the names of my players (orange) and my opponent's (grey) in it
-    const wh = t => ps.filter(x => x.o.nba === t && (x.o.team === me || x.o.team === opp)).map(x => `<span class="${x.o.team === me ? 'me' : 'op'}">${esc(String(x.n).split(' ').slice(1).join(' ') || x.n)}${!pre && x.l ? ' ' + x.l.pts : ''}</span>`).join('<i> · </i>');
+    const wh = t => ps.filter(x => x.o.nba === t && (x.o.team === me || x.o.team === opp)).map(x => `<span class="${x.o.team === me ? 'me' : 'op'}">${esc(String(x.n).split(' ').slice(1).join(' ') || x.n)}</span>`).join('<i> · </i>');   /* K530: names only, no points */
     const g3t = `<span class="g3t">${g.state === 'in' ? `<b class="lv">${esc(String(g.detail || 'Live').replace(/ - /, ' '))}</b><small>${sa}–${sh}</small>` : pre ? `<b>${esc((() => { const ns = ((D.nsched || {})[gDay] || []).find(y => y[0] === aw || y[1] === aw), x = g.start ? new Date(g.start) : ns && ns[2] ? new Date(ns[2]) : null; return x && !isNaN(x) ? x.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : g.detail || ''; })())}</b>` : `<b>FINAL</b><small>${sa}–${sh}</small>`}</span>`;
     const tr3 = (t, sc, lo) => tr(t, sc, lo).replace(/<\/span>$/, `<span class="g3w">${wh(t)}</span></span>`);
     return `<button class="gh2${nM ? ' mine' : ''}${on ? ' on' : ''}" data-g="${esc(g.id)}">${g3t}<span class="g2rs">${tr3(aw, sa, !pre && sa < sh)}${tr3(hm, sh, !pre && sh < sa)}</span><span class="g2s">${st}<span class="g2b">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></span></button>`; };
@@ -9484,9 +9489,14 @@ function pcard(name){
   const avRow = (lab, rk, z, cells, pj, v0) => { const v = v0 != null ? v0 : zt9(z); return `<div class="avr${pj ? ' pj' : ''}"><div class="avl"><b>${esc(lab)}</b><small>${rk ? '#' + rk : pj ? 'proj' : ''}${v != null ? ` <em class="${v >= 0 ? 'p' : 'n'}">${VF(v)}</em>` : ''}</small></div>${cells}</div>`; };
   const SP = cpData('season').get(name);
   const avBox = `<div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}" aria-label="Averages: tap for recent, projected and past seasons"><div class="avh"><span class="avlab"><b>Averages</b> · ${yy(SEASON_ID)}${SP ? ' · ' + SP.t.gp + ' GP' + cmin(SP) : ''}</span>${SP ? `<span class="avrk">rank <b>#${SP.rk}</b><em class="n1sv ${SP.zt >= 0 ? 'p' : 'n'}">${VF(SP.zt)}<small>v</small></em></span>` : ''}</div>${SP ? strip(SP.t, SP.z, null, false, ' avc') : '<div class="avno">no games yet</div>'}</div>`;
-  const avPanel = !AVX ? '' : (() => { const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); return P ? avRow(k === 'l14' ? 'Last 14' : 'Last 7', P.rk, P.z, cell9(P.t, P.z, false), false, P.zt) : ''; }).join('');
-    const pjr = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k); return avRow(x.lab, x.rk, x.z, x.cells, true); }).join('');
-    const old = (older('rows') || []).map(r => avRow(r.lab, r.rk, r.z, cell9(r.t, r.z, true))).join('');
+  // F202 (Serhat 22 Kas 10:39, design V2b): under each Averages row a thin bar — length = minutes (of 40), "26 min" on the left, "usage 21%" on the right;
+  // usage = (FGA + 0.44 FTA + TO) × 48 / (min × 112) as in the games list; projected rows purple (their usage is his season's)
+  const mub = (t, pj, n = 1, ut) => { if (!t) return ''; const m = (+t.min || 0) / (n || 1); if (!(m > 0)) return ''; const u0 = ut || t, um = +u0.min || 0;
+    const u = um > 0 ? Math.round(100 * ((+u0.fga || 0) + .44 * (+u0.fta || 0) + (+u0.tov || 0)) * 48 / (um * 112)) : null;
+    return `<div class="avmu${pj ? ' pj' : ''}"><i style="width:${Math.min(100, m / 40 * 100).toFixed(0)}%"></i><b>${Math.round(m)} min</b>${u != null && u > 0 ? `<em>usage ${u}%</em>` : ''}</div>`; };
+  const avPanel = !AVX ? '' : (() => { const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); return P ? avRow(k === 'l14' ? 'Last 14' : 'Last 7', P.rk, P.z, cell9(P.t, P.z, false), false, P.zt) + mub(P.t, false, P.t.gp) : ''; }).join('');
+    const pjr = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k), y = k === 'ros' ? PJc.ros : PJc[k]; return avRow(x.lab, x.rk, x.z, x.cells, true) + mub({...(y.pg || {}), min: (y.pg || {}).min || (PJc.ros.pg || {}).min || PJTABS.map(([kk]) => ((kk === 'ros' ? PJc.ros : PJc[kk]).pg || {}).min).find(v => v > 0), fga: (y.pg || {}).fga, fta: (y.pg || {}).fta, tov: (y.pg || {}).tov}, true, 1, (P0 => P0 ? P0.t : null)(cpData('season').get(name))); }).join('');
+    const old = (older('rows') || []).map(r => avRow(r.lab, r.rk, r.z, cell9(r.t, r.z, true)) + mub(r.t, false, r.t.gp && r.t.min > 60 ? r.t.gp : 1)).join('');
     const hd = `<div class="avr avhd"><span></span><div class="n1c avc">${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div></div>`;
     return `<div class="avpn">${hd}${rec ? `<div class="avg">Recent</div>${rec}` : ''}${pjr ? `<div class="avg pj">Projected</div>${pjr}` : ''}${old ? `<div class="avg">Past seasons</div>${old}` : ''}</div>`; })();
   const cats = `${avBox}${avPanel}`;
