@@ -566,6 +566,11 @@ PROBE = r"""
   // R190 (K638): in a folded note no player name takes the tap; an upcoming game in the card is one line (K637)
   document.querySelectorAll('#sheet .v3it:not(.v3o) .pln').forEach(e => { if (vis(e) && getComputedStyle(e).pointerEvents !== 'none') add('R190', `kapalı notta tıklanır ad: ${e.textContent}`); });
   document.querySelectorAll('#sheet .gm1r.gup .gm1d').forEach(e => { if (vis(e) && e.getBoundingClientRect().height > 22) add('R190', `sıradaki maç iki satır: ${e.textContent.trim()}`); });
+  // R191 (K649 / K650): the card's Games and Averages panel — the category names sit over their cells (±3 px), the upcoming and played lines start at one edge
+  document.querySelectorAll('#sheet .g2g, #sheet .g2p').forEach(box => { if (!vis(box)) return; const hd = box.querySelector('.g2kh .n1c'), r1 = [...box.querySelectorAll('.g2s .n1c')].find(vis); if (!hd || !r1) return;
+    const a = [...hd.children].map(e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }), b = [...r1.children].map(e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; });
+    if (a.some((x, i) => b[i] != null && Math.abs(x - b[i]) > 3)) add('R191', 'kart: kategori başlığı kutuların üstünde değil');
+    const u = box.querySelector('.g2u b'), p = box.querySelector('.g2r .g2h b'); if (u && p && Math.abs(u.getBoundingClientRect().left - p.getBoundingClientRect().left) > 2) add('R191', 'kart: sıradaki / oynanan maç tarihleri aynı hizada değil'); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();
@@ -611,7 +616,7 @@ PROBE = r"""
           const b = t.getBoundingClientRect(), box = (t.closest('#mus .box') || document.documentElement).getBoundingClientRect(); if (b.right > Math.min(innerWidth, box.right) + 1) add('R150', 'Projected tablosu taşıyor'); } }
       // K509 (21 Kas → 22 Kas): the card has no Projection section or Averages tabs any more (F182 / F186 / F205): the projection is the Averages panel's purple
       // "Projected" group and the expected games ("2.7/3") in the This / Next week box
-      if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || !sh.querySelector('.avpn .avg.pj')) add('R150', 'kartın Averages panelinde Projected grubu yok'); if (sh && ![...sh.querySelectorAll('.pjv')].some(vis)) add('R150', 'kartta beklenen maç ("2.7/3") yok'); }
+      if (view === 'pl_card_pj') { const sh = document.querySelector('#sheet.on .box'); if (!sh || !sh.querySelector('.avpn .avg.pj, .avpn .g2r.pj')) add('R150', 'kartın Averages panelinde Projected grubu yok');   /* K649: the ROS row (purple) is the projected part */ if (sh && ![...sh.querySelectorAll('.pjv')].some(vis)) add('R150', 'kartta beklenen maç ("2.7/3") yok'); }
       if (view === 'tcmp_pj') { const c = document.querySelector('#cmp.on'), sel = c && c.querySelector('[data-tcpb=proj][aria-pressed=true]'); if (!c) add('R150', 'Compare teams açılmadı'); else { if (!sel) add('R150', 'Compare teams: Next week (projected) seçili değil');
           const vs = [...c.querySelectorAll('.tcr .cpv.pjv')].map(e => e.textContent.trim()); if (vs.length !== 18 || vs.some(v => v === '–')) add('R150', `Compare teams projeksiyonu: ${vs.length} değer / boş var`); } } } }
   // R172 (K428, Serhat 18 Kas 21:22, "26.8/29 GP +3 out" under rows summing to /32): the Projected total's /N = the starters' /N summed
