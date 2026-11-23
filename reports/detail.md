@@ -43,11 +43,11 @@
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +3.8 Buddy Hield (CHI) · son 4 maç: 25dk 16.2p 4.0r 4.0 3PM FG %53 · dakikası arttı: son 3 maç 27dk (önceki maçlar 16) · Norman Powell yokken 40dk (normalde 17); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · Caleb Wilson yokken 24dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç · dün gece ilk 5: 40dk 33.0p 7.0r 1.0s 7.0 3PM FG %68 (maç değeri +11.8)
-- +3.8 De'Andre Hunter (SAC) · son 3 maç: 38dk 19.0p 4.3r 2.7 3PM FG %53 · dakikası arttı: son 3 maç 40dk (önceki maçlar 32) · Ben Simmons yokken 34dk (normalde 27) ama o maçlarda Maxime Raynaud da yoktu ve yakında dönüyor · gelecek hafta 5 maç · diğer liglerde hızla ekleniyor (+%5, %13 sahipli)
+- +3.8 De'Andre Hunter (SAC) · son 3 maç: 38dk 19.0p 4.3r 2.7 3PM FG %53 · dakikası arttı: son 3 maç 40dk (önceki maçlar 32) · Ben Simmons yokken 34dk (normalde 27) ama o maçlarda Maxime Raynaud da yoktu ve yakında dönüyor · gelecek hafta 5 maç · diğer liglerde hızla ekleniyor (+%5, %14 sahipli)
 - +2.7 Kentavious Caldwell-Pope (PHI) · son 3 maç: 33dk 6.3p 3.7r 1.0s 1.7 3PM FG %50 · dakikası arttı: son 3 maç 33dk (önceki maçlar 23) · ilk beşe girdi · gelecek hafta 5 maç
 - +2.6 Trayce Jackson-Davis (TOR) · son 2 maç: 16dk 5.5p 4.5r 1.0s 1.0b FG %56 · dakikası arttı: son 3 maç 16dk (önceki maçlar 3) · RJ Barrett yokken 16dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 11dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 5 maç
 - +2.5 Landry Shamet (NYK) · son 4 maç: 30dk 14.8p 1.2r 3.2 3PM FG %52 · dakikası arttı: son 3 maç 33dk (önceki maçlar 26) · ilk beşe girdi · gelecek hafta 5 maç · dün gece ilk 5: 32dk 17.0p 2.0r 1.0s 3.0 3PM FG %47 (maç değeri +0.4)
-- +2.5 Bennett Stirtz (OKC) · son 3 maç: 25dk 15.0p 1.7r 3.7 3PM FG %59 · dakikası arttı: son 3 maç 25dk (önceki maçlar 14) · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 5 maç · dün gece yedekten: 32dk 21.0p 3.0r 5.0 3PM FG %50 (maç değeri +2.9)
+- +2.5 Bennett Stirtz (OKC) · son 3 maç: 25dk 15.0p 1.7r 3.7 3PM FG %59 · dakikası arttı: son 3 maç 25dk (önceki maçlar 14) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 5 maç · dün gece yedekten: 32dk 21.0p 3.0r 5.0 3PM FG %50 (maç değeri +2.9)
 - +2.5 Isaac Okoro (CHI) · son 4 maç: 32dk 11.2p 4.2r 1.8s 2.5 3PM FG %42 · dakikası arttı: son 3 maç 31dk (önceki maçlar 23) · ilk beşe girdi · Norman Powell yokken 30dk (normalde 23); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · Caleb Wilson yokken 33dk (normalde 19); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç · dün gece ilk 5: 42dk 11.0p 1.0r 1.0s 1.0b 2.0 3PM FG %30 (maç değeri -2.6)
 - +2.1 Allen Graves (TOR) · son 3 maç: 26dk 10.7p 5.3r 1.3s 1.3 3PM FG %58 · dakikası arttı: son 3 maç 26dk (önceki maçlar 12) · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 16dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 5 maç
 - +1.9 Mike Conley (BOS) · son 2 maç: 17dk 12.5p 3.0r 2.0s 3.0 3PM FG %67 · dakikası arttı: son 2 maç 17dk (önceki maçlar 9) · gelecek hafta 5 maç
@@ -56,17 +56,17 @@
 - +1.5 Anfernee Simons (PHI) · son 3 maç: 30dk 15.0p 1.0r 2.7 3PM FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gelecek hafta 5 maç
 - +1.5 Caleb Martin (DAL) · son 3 maç: 23dk 7.0p 5.0r 1.7s 1.7 3PM FG %44 · dakikası arttı: son 3 maç 27dk (önceki maçlar 18) · hücumda daha fazla top alıyor · gelecek hafta 4 maç · dün gece ilk 5: 29dk 13.0p 6.0r 4.0s 3.0 3PM FG %56 (maç değeri +7.5)
 - +1.5 Svi Mykhailiuk (UTA) · son 4 maç: 32dk 18.2p 5.5r 4.8 3PM FG %50 · dakikası arttı: son 3 maç 31dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~4.1 bekleniyor · gelecek hafta 5 maç · dün gece yedekten: 32dk 39.0p 5.0r 10.0 3PM FG %52 (maç değeri +11.7)
-- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
 - +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
+- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
+- +1.4 Michael Ajayi (CHA) · gelecek hafta 5 maç
+- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
+- +1.4 Jalen Wilson (ATL) · gelecek hafta 5 maç
 - +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
-- +1.4 Grant Nelson (BKN) · gelecek hafta 5 maç
-- +1.4 Otega Oweh (OKC) · gelecek hafta 5 maç
-- +1.4 Ernest Udeh Jr. (CLE) · gelecek hafta 5 maç
-- +1.4 Jonas Aidoo (UTA) · gelecek hafta 5 maç
-- +1.4 Adam Flagler (SAC) · gelecek hafta 5 maç
-- +1.4 Blake Hinson (UTA) · gelecek hafta 5 maç
-- +1.4 Sean Pedulla (SAC) · gelecek hafta 5 maç
+- +1.4 Kevin McCullar Jr. (TOR) · gelecek hafta 5 maç
+- +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
+- +1.4 Tyler Nickel (NYK) · gelecek hafta 5 maç
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç
+- +1.4 Kylan Boswell (CHA) · gelecek hafta 5 maç
 
 ## 2026-11-22 gecesi boştakilerden öne çıkanlar
 - Buddy Hield (CHI) ilk5: 40dk 33.0p 7.0r 1.0s 7.0 3PM FG %68
