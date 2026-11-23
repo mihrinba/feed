@@ -58,6 +58,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K197 | P2 | **Görüşü olmayan oyuncular: Alex Len, Christian Koloko** (8 Kas, Dan karşılaştırması). Len Davis yokken merkez (30 dk), Koloko Poeltl'le ilk beşte; player_state'te yoklar. events.py review havuzu: son 3 günde 25+ dk ya da ilk beş olan herkes görüş almalı (OD3 kapsamını kontrol et). | Bekliyor: kod hazır; Len ve Koloko bu sezon ESPN box verisinde yok (oynamadılar), oynayınca görüş alır | — | main  |
 | K646 | P2 | **Compare'da dönem sekmesi değişince sayfa zıplıyor** (Serhat 23 Kas 20:24, Ware–Barlow, telefon): Season / 7 days / 14 days'ten ROS / This wk / Next wk'ye geçince üst blok (rank / minutes) ~48 px uzuyor, sekmeler ve tablo aşağı kayıyor (ölçüm: sekmeler 320 → 369 px). Üst blok her dönemde aynı yükseklikte olmalı (R kuralı + qa). | açık | — | main |
 | K647 | P3 | **Oyuncu kartı Averages'ta games played eksik** (Serhat 23 Kas 20:44). Not: telefonda başlıkta "26-27 · 15 GP · 16 MIN" var, PC tablosunda GP sütunu var; eksik olan yer (dönem satırları / kategori şeridi / başka ekran) netleştirilecek. | açık | — | main |
+| K648 | P3 | **Oyuncu kartı Averages: bu sezonun satırında USG yok** (Serhat 23 Kas 20:48). Geçmiş sezon / dönem satırlarında var, This season (26-27) satırında eksik; K647 ile birlikte bakılacak. | açık | K647 | main |
 
 
 ### 9 Kas — main'de açılanlar (kart incelemesi, sabah raporu, iyileştirme turu; numaralar 9 Kas akşam tek listede yeniden verildi: main F79→F85, OD34→OD35, K203–K209→K234–K240)
