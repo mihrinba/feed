@@ -1,22 +1,21 @@
-Hafta 5 son gün (22 Kas): Young Bloods'a karşı %31 (+%13 berabere) · bugün: Allen bırak (IL donması), Hayes → DJJ ($1) · H6 rakibi The Monk
+Hafta 6 (23–29 Kas) vs The Monk: beklenen 3.3 / 9, kazanma %14 · bugün: Huerter → Bassey ($5) · 29 Kas'a kadar: Hayes bırak, Powell aktif · H7 (30 Kas–13 Ara, iki hafta) rakibi Emekli
 
-**Bu hafta:** H5 rakibi Young Bloods; beklenen 4.3 / 9. Önde FG%, REB, TO, FT%; çekişmeli STL, BLK; geride PTS, 3PM, AST. Lineup kilitli. Ekleme hakkı 2 kaldı (bugün biter), FAAB $15.
+**Bu hafta:** H6 rakibi The Monk; diziliş kilitli. Önde TO, BLK; başa baş FG%, FT%, STL; geride 3PM, PTS, REB, AST. Ekleme hakkı 3 kaldı, FAAB $15.
 
 **Verilen kararlar:**
 - 15 Kas: +Kevin Huerter ($0) −Brayden Burries.
 - 16 Kas: +Jordan Goodwin ($0) −Santi Aldama.
 - 17 Kas: Markkanen → LaVine takası.
 - 19–21 Kas: Wonderkid takası: +Davion Mitchell, Neemias Queta, Matisse Thybulle / −Chet Holmgren, Robert Williams III, Jordan Goodwin.
-- 21–22 Kas: Reaves IL'den döndü, Allen IL'e kondu.
-- 22 Kas (öneri): Allen'ı bırak. Yahoo'da O değilse IL'de kalması kadroyu donduruyor; H6'da da yedek kalırdı. +Derrick Jones Jr. ($1) −Jaxson Hayes.
+- 22 Kas: Powell IL'e kondu, Allen IL'den çıktı. 22 Kas'ta önerilen DJJ hamlesi yapılmadı.
+- 23 Kas (öneri): +Charles Bassey ($5) −Kevin Huerter. Bassey H7'de Top 100 ve REB / BLK getiriyor; Huerter'ın rolü Robinson dönünce bitiyor.
 
-**Pazartesi (23 Kas) kilidine kadar:**
-- 09:00'dan önce Allen'ı bırak, DJJ talebini kontrol et.
-- H6 dizilişi: yedekte Queta ve Collins; ilk 10'da Ware ve DJJ (4'er maç; 3PM ve STL için).
+**Pazartesi (30 Kas) kilidine kadar:**
+- En geç 29 Kas: Hayes'i bırak, Powell'ı IL'den aktif et. IL'de kalırsa iki haftalık H7'nin tamamını kaçırır.
+- H7 dizilişi: Reaves, Allen ve Powell'ın durumuna göre Pazar günü kurulur.
 
 **İzlenecekler:**
-- Powell: hamstring.
-- Reaves: Pazartesi UTA ya da Cuma SAS maçında dönüş.
-- Duncan Robinson ve Duren (~27–29 Kas): Huerter'ın H6'dan sonra bırakılması bunlara bağlı.
-- Nurkic (~27 Kas kontrol).
-- Ingram'ın dönüşü: DJJ'nin dakikası.
+- Reaves topuk (~27 Kas), Allen beyin sarsıntısı (~25 Kas), Powell hamstring (~28 Kas).
+- Curry (~26 Kas kontrolü): Bassey'nin rolü buna bağlı.
+- Nurkic (~29 Kas): Hayes'in rolü.
+- Duncan Robinson (~27 Kas): Huerter'ın dakikası.
