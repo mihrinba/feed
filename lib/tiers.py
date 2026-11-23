@@ -333,13 +333,28 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         sc += 1 if (v.get("upside") or "") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100") else 0
         return W if sc >= 2 else "WATCH" if sc >= 0 else None
 
+    def upside():   # K599 / KR-53: a better tier is in reach — the range's best end above Top 150, an up-scenario, or an upside tier
+        rr = v.get("ros_range") or []
+        best = rr[0] if rr and rr[0] in ORDER else None
+        return (best is not None and ORDER.index(best) < ORDER.index("Top 150")) \
+            or any(isinstance(x, dict) and x.get("dir") == "up" for x in v.get("scenarios") or []) \
+            or (v.get("upside") or "") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100")
+
+    nt = v.get("tier") or ""
+    nN = int(nt.split()[1]) if nt.startswith("Top ") and nt.split()[1].isdigit() else 999
     nw = None
     if m in base and tN <= 150:
-        nw = W if tN <= 100 else gray()
+        if tN <= 100:
+            nw = W
+        elif upside():
+            nw = gray()
+        else:   # K599 / KR-53 (Serhat 23 Kas 09:42): Top 150 at best, no upside — hot form = a stream, not a roster spot
+            sc = gray()
+            nw = "STREAM · while hot" if sc == W else sc
         if nw is None:
             return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
-    elif m == "STREAM" and (v.get("rank_now") or 999) <= 130 and days is not None and days >= 10:
-        nw = f"{W} · until {_md(we)}"
+    elif m == "STREAM" and ((v.get("rank_now") or 999) <= 130 or nN <= 100) and days is not None and days >= 10:
+        nw = f"{W} · until {_md(we)}"      # K599 / KR-53: the window's own tier counts (Bassey: #157 season with bench games, Top 100 as a starter)
     if nw:
         return SEP.join([nw, *rest])
     # KR-45 (Serhat 21 Kas 20:55): STREAM only for a player who is at least Top 150 this season or over the last 14 days — a #203 / #245 player
