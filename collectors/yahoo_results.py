@@ -47,18 +47,10 @@ def parse_home(body, N):
     return out, final
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int); ap.add_argument("--probe", action="store_true"); ap.add_argument("--dir")
-    a = ap.parse_args()
-    today = dt.datetime.now(YP.AMS).date()
-    w = a.week or last_final_week(today)
-    N = YP.Names()
-    try:
-        home = YP.fetch(f"?matchup_week={w}&module=matchups&lhst=matchups", a.dir, f"W{w}_home_w")
-        ms, final = parse_home(home, N)
-    except YP.Stop as e:
-        print(f"YAHOO_RESULTS: Hafta {w} okunamadı: {e}"); return 3
-    if a.probe:
+def one(w, N, d=None, probe=False):
+    home = YP.fetch(f"?matchup_week={w}&module=matchups&lhst=matchups", d, f"W{w}_home_w")
+    ms, final = parse_home(home, N)
+    if probe:
         os.makedirs(RAWD, exist_ok=True)
         x = ms[0]
         b = YP.fetch(f"matchup?week={w}&mid1={x['mid1']}&mid2={x['mid2']}")
@@ -71,7 +63,27 @@ def main():
     if {k: v for k, v in old.items() if k != "at"} != {k: v for k, v in o.items() if k != "at"}:
         YP.dump(p, o)
     print(f"YAHOO_RESULTS: Hafta {w} " + ("final" if final else "sürüyor") + " · " + " · ".join(f"{m['a']} {m['aw']}-{m['bw']}-{m['t']} {m['b']}" for m in ms))
-    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--week", type=int); ap.add_argument("--probe", action="store_true"); ap.add_argument("--dir")
+    ap.add_argument("--if-missing", action="store_true", help="yalnız sonucu (final) kayıtlı olmayan bitmiş haftaları oku (hat her çalışmada çağırır)")
+    a = ap.parse_args()
+    today = dt.datetime.now(YP.AMS).date()
+    last = last_final_week(today)
+    have = lambda w: (YP.load(os.path.join(OUT, f"W{w}.json"), {}) or {}).get("final")
+    if a.week:
+        todo = [a.week]
+    else:
+        todo = [w for w in range(1, last + 1) if not have(w)] + ([] if a.if_missing or not have(last) else [last])   # the last week again: Yahoo's stat corrections
+    N = YP.Names()
+    rc = 0
+    for w in todo:
+        try:
+            one(w, N, a.dir, a.probe)
+        except YP.Stop as e:
+            print(f"YAHOO_RESULTS: Hafta {w} okunamadı: {e}"); rc = 3
+    return rc
 
 
 if __name__ == "__main__":

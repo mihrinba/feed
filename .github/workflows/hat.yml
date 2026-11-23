@@ -44,6 +44,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 1
         run: python collectors/pending_trades.py
+      - name: "Yahoo'nun hafta sonuçları (F209, 23 Kas: yalnız sonucu kayıtlı olmayan bitmiş hafta)"
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python collectors/yahoo_results.py --if-missing
       - name: NBA.com ilk beş pozisyonları (PG/SG/SF/PF/C)
         continue-on-error: true
         run: python collectors/nba_pos.py

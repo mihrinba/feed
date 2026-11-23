@@ -21,7 +21,10 @@ Gözetimsiz çalıştırma: soru sorma. **Resim üretme**; yalnız öneri. Serha
    havuzuna yeni T satırı olarak ekle (kaynak "Claude (<tarih>)", durum "fikir"). Önceki hafta üretilenleri Serhat söylediyse yayın
    kaydına işle. Commit: "röntgen: hafta N önerileri, yeni konu T<n>"; `git pull -q --rebase && git push -q`.
 6. SendUserMessage ile Türkçe, kısa (telefon; en çok ~15 satır):
-   - Hafta N'nin 7 sonucu tek satırda ("Yahoo ile aynı mı?").
+   - Hafta N'nin 7 sonucu tek satırda. **Sonuç Yahoo'nunkidir (K601 / F209, 23 Kas):** `data/league/2026-27/sources/yahoo_results/W<N>.json`
+     varsa sonuçlar ondan; yoksa ESPN hesabını `sources/yahoo_totals/` ile kıyasla (hafta = haftadan sonraki Pazartesi − haftanın Pazartesi'si,
+     `collectors/checks.py` yahoo_week; yalnız sayı kategorileri): sayı kategorisinde fark varsa Yahoo'nunki esas, satırda "(Yahoo: …)" yaz;
+     FG% / FT% Yahoo'dan doğrulanamıyorsa ve fark ≤ .001 ise "FT% kıl payı, Yahoo ekranından teyit" de. "Yahoo skor tablosu yok" deme.
    - **Manşet adayı** (tek cümle, sayıyla).
    - **Bu haftanın ek önerileri (2–3):** her biri tek satır: konu + onu ilginç yapan sayı ("Sakatlık mağdurları: GTD planın %21'ini kaçırdı,
      ikinciye 2 kat fark") + hazır mı yoksa çizici mi lazım.

@@ -31,3 +31,4 @@ API gelirse bu sayfa okumaları da ona geçer. Yahoo entegrasyon dosyalarına (`
 - Haftanın kilitli ilk 10'u → `sources/manual/weeks/W<N>.json`
 - Gelecek haftanın dizilişi → `sources/yahoo_next.json`
 - Sezon kategori toplamları → `sources/yahoo_totals/<gün>.json` (headtoheadstats)
+- Hafta sonuçları (eşleşme başına W-L-T, Yahoo'nun kendi skoru) → `sources/yahoo_results/W<N>.json` (lig ana sayfası, F209, 23 Kas; `collectors/yahoo_results.py`)

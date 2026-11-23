@@ -327,6 +327,7 @@ görüntülerden bakar.
 | S339 | Box score yedek satırı (K591, Serhat 22 Kas 23:03; K530 / R180'in tonu) | Yedek satırı baştan sona soluk ama okunur: mürekkebin ~%50'si (biten maç rakamları gibi), neredeyse görünmez değil. |
 | S340 | Box score dakika sütunu (K592, Serhat 22 Kas 23:04) | Dakika her satırda gri; benim / rakibimin oyuncusunda da koyu değil. |
 | S341 | Box score, canlı maç (K593, Serhat 22 Kas 23:07; S337'yi genişletir) | Sahada olup olmamak satırın görünüşünü değiştirmez: ilk 5'in hepsi aynı (soluk değil, kalın değil), yedeklerin hepsi aynı soluk gri. |
+| S342 | Players › Ours › Market menüsü (F208, Serhat 23 Kas 09:40) | Her etiketin alt satırında, o anki listenin diğer filtreleriyle (Free agents / My players / Favorites) o etiketle kaç oyuncu kalacağı, satırın başında (dar ekranda açıklama kesilse de sayı görünür): "6 · pick up for the games"; 0 ise "none here · …". Sayı menü açılınca bir kez hesaplanır. |
 | S154 | League › Standings (K362) | Haram anahtarının yanında (i) düğmesi: ▲▼ (geçen haftadan beri sıra değişimi) ve Haram'ın yeşil + / kırmızı − anlamı kısa açıklama olarak açılır / kapanır. |
 | S155 | Players (geniş) üst çubuk (K363) | Üst kartın iç boşluğu az (6 px); arama kutusu satırın kalanını alır. |
 | S156 | Gelecek hafta kadrosu (K365) | Pazartesi kilitten önce o sabahın waiver'ları W+1 kadrosunda; bırakılan oyuncu bu haftanın kadrosunda kalır; Yahoo'da henüz işlenmemiş takas (pending_trades) haftasından itibaren kadroda. Kart sahipliği güncel Yahoo kadrosundan (alınan oyuncu Free agent görünmez). |

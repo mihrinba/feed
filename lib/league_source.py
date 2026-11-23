@@ -30,7 +30,14 @@ def weeks(source=None):
     files = glob.glob(os.path.join(LEAGUE, "sources", src, "weeks", "W*.json"))
     files.sort(key=lambda p: int(os.path.basename(p)[1:-5]))
     from weeks import merge_segments   # K577: a two-week matchup's second lineup (lib/weeks.py)
-    return [merge_segments(json.load(open(f))) for f in files], src
+    out = [merge_segments(json.load(open(f))) for f in files]
+    for w in out:   # F209 / K602 (Serhat 23 Kas): Yahoo's own final score of each matchup (collectors/yahoo_results.py) is the result
+        yp = os.path.join(LEAGUE, "sources", "yahoo_results", f"W{w.get('week')}.json")
+        if w.get("final") and os.path.exists(yp):
+            Y = json.load(open(yp, encoding="utf-8"))
+            if Y.get("final"):
+                w["yahoo_result"] = {**{m["a"]: [m["aw"], m["bw"], m["t"]] for m in Y["matchups"]}, **{m["b"]: [m["bw"], m["aw"], m["t"]] for m in Y["matchups"]}}
+    return out, src
 
 
 def set_active(src):

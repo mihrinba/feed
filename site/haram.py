@@ -25,11 +25,20 @@ def val(t, c):
     return t.get(c, 0)
 
 
+def xval(t, c):
+    """K602 (Yahoo W5: Y. Bloods FT% .7534 vs Underwood .7529 → Yahoo gave Y. Bloods the category): decided on the exact percentage."""
+    if c == "fg" and t.get("fga"):
+        return t["fgm"] / t["fga"]
+    if c == "ft" and t.get("fta"):
+        return t["ftm"] / t["fta"]
+    return val(t, c)
+
+
 def compare(a, b):
     """a'nın b'ye karşı kategori skoru (kazandı, kaybetti, berabere)."""
     w = l = d = 0
     for c, _, _, sign in CATS:
-        x, y = val(a, c), val(b, c)
+        x, y = xval(a, c), xval(b, c)
         if x == y:
             d += 1
         elif (x > y) == (sign > 0):
@@ -43,7 +52,7 @@ def cat_outcomes(a, b):
     """Kategori sırasıyla (CATS) her biri için 'G' kazandı / 'M' kaybetti / 'B' eşit."""
     out = ""
     for c, _, _, sign in CATS:
-        x, y = val(a, c), val(b, c)
+        x, y = xval(a, c), xval(b, c)
         out += "B" if x == y else ("G" if (x > y) == (sign > 0) else "M")
     return out
 
@@ -78,7 +87,10 @@ def week_table(wk):
         actual = None
         if n in opp:
             w, l, d = compare(teams[n], teams[opp[n]])
-            actual = {"opp": opp[n], "res": result(w, l), "score": f"{w}-{l}-{d}"}
+            yr = (wk.get("yahoo_result") or {}).get(n)
+            if yr and [w, l, d] != yr:   # F209 / K602: Yahoo's own score wins (its stat corrections; our ESPN totals can differ by one)
+                w, l, d = yr
+            actual = {"opp": opp[n], "res": result(w, l), "score": f"{w}-{l}-{d}", **({"yahoo": True} if yr else {})}
         rows.append({"team": n, "gp": teams[n].get("gp", 0), "vs": vs,
                      "vals": {c: val(teams[n], c) for c, *_ in CATS}, "ap": ap, "actual": actual})
     _ranks(rows)
