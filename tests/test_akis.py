@@ -6,7 +6,8 @@ import akis as A
 UTC = dt.timezone.utc
 
 
-def run(mp, D, when, hafta=None, kadro=None, yapildi=()):
+def run(mp, D, when, hafta=None, kadro=None, yapildi=(), gece=None):
+    mp.setattr(A, "gece_maclari", lambda n: gece)
     mp.setattr(A, "durum", lambda: D)
     mp.setattr(A, "now", lambda: when)
     mp.setattr(A, "hafta", lambda: hafta or {"no": 4, "son_biten": 3})
@@ -60,3 +61,42 @@ def test_rontgen_bir_kez_ve_yapildiysa_hic(monkeypatch):
     assert ("rontgen", "haber") in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}}, car, hafta=W)
     assert ("rontgen", "haber") not in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}}, car, hafta=W, yapildi=(4,))
     assert ("rontgen", "haber") not in run(monkeypatch, {"hat": H, "adimlar": {"rontgen": {"hafta": 3}}, "rontgen_bildirilen": 4}, car, hafta=W)
+
+
+def test_gece_maclari_bitince_hat_ve_yorum_k598(monkeypatch):
+    """K598 (Serhat 23 Kas): sabah verisi maçlar bitince gelsin; erken bittiyse yorumlar da erken."""
+    son = dt.datetime(2026, 11, 23, 1, 30, tzinfo=UTC)          # son maç 02:30 Amsterdam
+    G = {"son": son, "bitis": son + A.MAC_SURESI, "bitmemis": 7, "sayi": 7}
+    H = {"son_bitis": "2026-11-22T22:18:00Z", "veri_saati": "2026-11-22T22:18:00Z", "olaylar": {"sayi": 0}}
+    done = {"sabah_raporu": {"son_bitis": "2026-11-22T07:15:00Z", "kadro_hash": "k1"}, "yorumlar": {"girdi_veri_saati": H["veri_saati"], "durum": "ok"}}
+    erken = dt.datetime(2026, 11, 23, 4, 40, tzinfo=UTC)          # 05:40 Amsterdam
+    k = run(monkeypatch, {"hat": H, "adimlar": dict(done)}, erken, gece=G)
+    assert ("hat", "hat_iste") in k and ("yorumlar", "baslat") in k
+    # maçlar sürüyor (son maç 04:00'te başladı): hat istenmez, bayat kuralı da beklemez
+    son2 = dt.datetime(2026, 11, 23, 3, 0, tzinfo=UTC)
+    G2 = {"son": son2, "bitis": son2 + A.MAC_SURESI, "bitmemis": 10, "sayi": 10}
+    k = run(monkeypatch, {"hat": H, "adimlar": dict(done)}, dt.datetime(2026, 11, 23, 5, 10, tzinfo=UTC), gece=G2)
+    assert ("hat", "hat_iste") not in k and ("yorumlar", "baslat") not in k
+    # hat maçlardan sonra çalıştı, hepsi bitmiş → yeniden istenmez; bir maç bitmemişse (uzatma) bir kez daha
+    H2 = {**H, "son_bitis": "2026-11-23T04:50:00Z", "veri_saati": "2026-11-23T04:50:00Z"}
+    d2 = {**done, "yorumlar": {"girdi_veri_saati": H2["veri_saati"], "durum": "ok"}}
+    t = dt.datetime(2026, 11, 23, 5, 40, tzinfo=UTC)
+    assert ("hat", "hat_iste") not in run(monkeypatch, {"hat": H2, "adimlar": d2}, t, gece={**G, "bitmemis": 0})
+    assert ("hat", "hat_iste") in run(monkeypatch, {"hat": H2, "adimlar": d2}, t, gece={**G, "bitmemis": 1})
+    # akşam maçı sürerken (hafta sonu 19:00 maçı, 18:40 şef) hat istenmez
+    ak = dt.datetime(2026, 11, 21, 18, 0, tzinfo=UTC)
+    Ga = {"son": ak, "bitis": ak + A.MAC_SURESI, "bitmemis": 1, "sayi": 1}
+    Ha = {"son_bitis": "2026-11-21T14:00:00Z", "veri_saati": "2026-11-21T14:00:00Z", "olaylar": {"sayi": 0}}
+    run(monkeypatch, {"hat": Ha, "adimlar": {}}, dt.datetime(2026, 11, 21, 18, 40, tzinfo=UTC), gece=Ga)
+    assert not any("gece" in x["neden"] for x in A.karar())   # akşam hattı başka nedenle (bayat / Yahoo) istenebilir
+
+
+def test_gece_maclari_onbellekten(monkeypatch, tmp_path):
+    import json
+    raw = tmp_path / "raw"; raw.mkdir()
+    (raw / "espn_schedule_cache.json").write_text(json.dumps({"20261122": [
+        {"at": "2026-11-22T23:00Z", "done": True}, {"at": "2026-11-23T01:30Z", "done": False}],
+        "20261123": [{"at": "2026-11-24T00:00Z", "done": False}]}))
+    monkeypatch.setattr(A, "NBA_SEASON", str(tmp_path))
+    g = A.gece_maclari(dt.datetime(2026, 11, 23, 5, 0, tzinfo=UTC))
+    assert g["sayi"] == 2 and g["bitmemis"] == 1 and g["son"] == dt.datetime(2026, 11, 23, 1, 30, tzinfo=UTC)

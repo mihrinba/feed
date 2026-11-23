@@ -121,7 +121,7 @@ Take Tracker (özel claude.ai sayfası, `tools/take_tracker.html` + `take_export
 yapar ve dersleri talimata yazar.
 
 ### 3.6 Hat — `.github/workflows/`
-`hat.yml`: sabah 05:10–06:30 UTC (09:00 waiver'ından önce, 4 deneme) + 10:30 UTC (waiver sonrası) + 16:20 UTC (maç öncesi sakatlıklar,
+`hat.yml`: sabah verisini şef ister, gece maçları bitince (K598; GitHub'ın sabah zamanlamaları ~8 saat gecikiyordu, kaldırıldı) + 10:30 UTC (waiver sonrası) + 16:20 UTC (maç öncesi sakatlıklar,
 akşam Claude yorumundan önce) + elle + `data/run_request.txt` push'u (kod / kadro push'u hattı çalıştırmaz). Adımlar: `nba_pos.py` →
 `news.py` → `prev_avgs.py` → `career.py` → `advisor/run.py` (ESPN, Dan → tavsiye) → `events.py` → `experts.py` → `check_takes.py --store` → `take_export.py` (→ `take_eval.py`)
 → `collectors/checks.py` → `site/build.py` → `data/` ve `reports/` commit → canlı siteyi yayınla (`.prod-paused` yoksa) → `dev.yml`'i
@@ -147,8 +147,8 @@ Waiver raporu zamanlanmış değildir: Serhat'ın sohbetinde üretilir.
 
 ## 5. Günlük akış
 
-1. **05:10–06:30 UTC** hat çalışır: ESPN/Dan/haber verisi → tavsiye taslağı → olaylar → site.
-   **~07:30 Amsterdam** Claude yorum görevi gecenin olaylarını yorumlar → push → site.
+1. **Gece maçları bitince** (şef 05:40 / 06:40 / 07:40 Amsterdam bakar; son tip-off + 2 s 20 dk) şef hattı ister: ESPN/Dan/haber verisi → tavsiye taslağı → olaylar → site.
+   Aynı saatin :47'sinde Claude yorum görevi hattı bekler, gecenin olaylarını yorumlar → push → site (K598).
 2. **Sabah** Serhat skill'i çağırır → Claude hattı yeniden tetikler (taze veri), taslağı okur, haberle doğrular, kontrol eder, raporu yazar.
 3. **09:00 Amsterdam** Yahoo waiver'ları işler. Serhat Transactions ekran görüntüsü atar ya da hamlesini söyler → Claude kadroyu/hareketleri günceller → push → hat yeniden çalışır, site güncellenir.
 4. **10:30 UTC** hat waiver sonrası tekrar çalışır. **16:20 UTC** maç öncesi sakatlıklar için; ardından ~18:30 Amsterdam akşam yorumları.

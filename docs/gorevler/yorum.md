@@ -1,6 +1,6 @@
 # Görev: Claude yorumları (F22)
 
-Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saatleri var (07:47, 08:47, 10:47, 18:47; şef kontrolünden 7 dk sonra) ama **işi yalnız şefin kararı "yorumlar başlat" ise yapar** (K389, Serhat 17 Kas 14:20: şef başka görevi başlatma izni alamıyordu; yerine KR-34).
+Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saatleri var (05:47, 06:47, 07:47, 08:47, 10:47, 18:47; şef kontrolünden 7 dk sonra; K598: gece maçları erken biterse notlar da erken) ama **işi yalnız şefin kararı "yorumlar başlat" ise yapar** (K389, Serhat 17 Kas 14:20: şef başka görevi başlatma izni alamıyordu; yerine KR-34).
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").
 Bir adımı değiştirmek için bu dosyayı değiştir (main'e commit); göreve dokunmak gerekmez. Yorum kuralları `docs/claude_yorum.md`'de.
 
@@ -16,7 +16,7 @@ Tetikleyen metin "manual" / "elle" / iyileştirme turu diyorsa bu adımı atla. 
 5. adımdaki / son commit'e girer) ve devam et.
 
 ## 1. Taze veri
-Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **15 dakikadan** eskiyse hattı sen başlat: `data/run_request.txt`'e UTC zamanı yaz, commit ("yorum için veri isteği"), push. Sonra yeni bir "hat:" commit'i gelene kadar bekle: until-döngüsü, 20 sn'de bir `git fetch -q` ve `git log -1 --format=%ct --grep='^hat:' origin/main` (en çok 6 dk; gelmezse eldeki veriyle devam et). Sonra `git pull -q`.
+Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **K598:** `git log -1 --format=%ct -- data/run_request.txt` son "hat:" commit'inden yeni ve 15 dakikadan gençse hat zaten istenmiş (şef az önce istedi): yeni istek yazma, aşağıdaki gibi yalnız bekle (en çok 10 dk). Değilse ve "hat:" commit'i **15 dakikadan** eskiyse hattı sen başlat: `data/run_request.txt`'e UTC zamanı yaz, commit ("yorum için veri isteği"), push. Sonra yeni bir "hat:" commit'i gelene kadar bekle: until-döngüsü, 20 sn'de bir `git fetch -q` ve `git log -1 --format=%ct --grep='^hat:' origin/main` (en çok 6 dk; gelmezse eldeki veriyle devam et). Sonra `git pull -q`.
 
 ## 1b. Aynı veriyle yapıldı mı (görev akışı)
 `python3 tools/akis.py gerek yorumlar`: çıkış kodu 3 ise bu veriyle yorumlar zaten yazılmış; hiçbir şey yazmadan bitir ("manual" / iyileştirme turu sonrası başlatıldıysan — tetikleyen metinde yazar — bu adımı atla).

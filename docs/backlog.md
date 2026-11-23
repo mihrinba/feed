@@ -88,6 +88,12 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 ## Bitti
 
+### 23 Kas (main, sabah: "daha erken update"; "yap")
+
+| # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K598 | P1 | **Sabah verisi ve notlar maç bitişine göre** (Serhat 23 Kas 09:00: "daha erken update nasıl alırız maç bitiş saatlerine baksana"; 09:35 "yap, erken bittiğinde yorum görevi de erken çalışsın"). Ölçüm: GitHub'ın sabah zamanlamaları (05:10–06:30 UTC) ~8 saat geç (13:20–14:50 UTC) çalışıyordu; sabah verisi yalnız şefin 07:40 isteğiyle geliyordu. 23 Kas: son maç ~04:45 bitti, veri 07:48'de geldi. Yapılan: `tools/akis.py` `gece_maclari` (ESPN önbelleği tip-off + 2 s 20 dk): maç bitince ve hat ondan önceyse hat_iste + yorumlar baslat; maç sürerken sabah hattı istenmez; son hatta bitmemiş maç (uzatma) varsa bir kez daha. Şef 05:40 / 06:40 eklendi, yorum görevi 05:47 / 06:47. `hat.yml` sabah zamanlamaları kaldırıldı. `yorum.md` 1. adım: şef az önce istediyse ikinci istek yazmaz, bekler. Test `test_akis.py`. | yapıldı (23 Kas) | K389 (değişmedi) | main |
+
 ### 22 Kas (main, akşam: "seçim beklemeyen her şeyi yap")
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |

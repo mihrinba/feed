@@ -17,6 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import BOX, DATA, LEAGUE, NBA_SEASON  # noqa: E402
 
+MAC_SURESI = dt.timedelta(minutes=140)   # K598: tip-off → final ~2 s 15 dk; uzatmayı bir sonraki şef çalışması yakalar
+
 DURUM = os.path.join(DATA, "durum.json")
 CFG = os.path.join(ROOT, "config", "akis.json")
 WEEKS = os.path.join(LEAGUE, "sources", "manual", "weeks")
@@ -185,6 +187,25 @@ def cmd_goruldu():
     print("yahoo_bildirilen:", D.get("yahoo_bildirilen", ""))
 
 
+def gece_maclari(n):
+    """K598 (Serhat 23 Kas: "daha erken update nasıl alırız maç bitiş saatlerine baksana"): son 18 saatte başlamış maçlar
+    (ESPN takvim önbelleği, `at` = tip-off UTC; `done` son hat çalışmasındaki durum). → {"son", "bitis", "bitmemis", "sayi"} ya da None."""
+    C = load(os.path.join(NBA_SEASON, "raw", "espn_schedule_cache.json"), {}) or {}
+    xs = []
+    for v in C.values():
+        for e in v if isinstance(v, list) else []:
+            try:
+                t = dt.datetime.strptime(e.get("at") or "", "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+            except (ValueError, TypeError, AttributeError):
+                continue
+            if n - dt.timedelta(hours=18) <= t <= n and not e.get("tbd"):
+                xs.append((t, bool(e.get("done"))))
+    if not xs:
+        return None
+    son = max(t for t, _ in xs)
+    return {"son": son, "bitis": son + MAC_SURESI, "bitmemis": sum(1 for _, d in xs if not d), "sayi": len(xs)}
+
+
 def karar():
     """→ [{"adim", "ne": "baslat" | "haber" | "hat_iste", "neden", "trigger"}] — yalnız okur."""
     C, D = load(CFG, {}) or {}, durum()
@@ -204,8 +225,19 @@ def karar():
 
     if not hat_t:
         return [{"adim": "hat", "ne": "bekle", "neden": "durum.json'da hat kaydı yok (hat henüz bu sürümle çalışmadı)", "trigger": ""}]
+    # K598: gece maçları — şef 05:40 / 06:40 / 07:40'ta bakar; son maç bitmişse (tip-off + 2 s 20 dk) ve hat ondan önce çalıştıysa veri istenir,
+    # yorumlar da aynı anda başlatılır (yorum görevi :47'de hattı bekler); maç sürerken sabah hattı istenmez
+    G = gece_maclari(n)
+    gece_suruyor = bool(G and n < G["bitis"] and ams.hour < 10)
+    if gece_suruyor:
+        ekle("hat", "bekle", f"gece maçları sürüyor: son maç {G['son'].astimezone(AMS):%H:%M}'de başladı, ~{G['bitis'].astimezone(AMS):%H:%M}'te biter")
+    elif G and G["bitis"] <= n and hat_t < G["bitis"]:
+        ekle("hat", "hat_iste", f"gece maçları bitti ({G['sayi']} maç, sonuncusu {G['son'].astimezone(AMS):%H:%M}'de başladı)")
+    elif G and G["bitmemis"] and n - hat_t > dt.timedelta(minutes=30) and n < G["bitis"] + dt.timedelta(hours=4):
+        ekle("hat", "hat_iste", f"son hatta {G['bitmemis']} maç bitmemişti (uzatma?)")
+    gece_hat = any(x["adim"] == "hat" and x["ne"] == "hat_iste" for x in out)
     # hat bayat mı (gündüz saatlerinde)
-    if n - hat_t > dt.timedelta(hours=C.get("hat_bayat_saat", 7)) and 6 <= ams.hour <= 23:
+    if not gece_suruyor and not gece_hat and n - hat_t > dt.timedelta(hours=C.get("hat_bayat_saat", 7)) and 6 <= ams.hour <= 23:
         ekle("hat", "hat_iste", f"son hat {H['son_bitis']} ({(n - hat_t).total_seconds() / 3600:.1f} saat önce)")
     # Yahoo (Serhat 16 Kas 13:19: "tek yerden organize"): waivers are processed at 10:17 Amsterdam; if Yahoo was not read after that (GitHub's
     # scheduled read can be skipped) or the last read is older than 5 h in the daytime → ask for a run (the hat reads Yahoo first)
@@ -215,12 +247,14 @@ def karar():
     except ValueError:
         yt = dt.datetime(2000, 1, 1, tzinfo=AMS)
     wv = ams.replace(hour=10, minute=17, second=0, microsecond=0)
-    if not any(x["adim"] == "hat" for x in out) and 6 <= ams.hour <= 23 and ((ams >= wv and yt < wv) or (ams - yt) > dt.timedelta(hours=5)):
+    if not any(x["adim"] == "hat" for x in out) and not gece_suruyor and 6 <= ams.hour <= 23 and ((ams >= wv and yt < wv) or (ams - yt) > dt.timedelta(hours=5)):
         ekle("hat", "hat_iste", f"Yahoo en son {yt:%d %b %H:%M} okundu" + (" (bugünkü waiver'lardan önce)" if ams >= wv and yt < wv else ""))
     # yorumlar: bekleyen olay var ve bu veriyle henüz yazılmadı
     ev, y = H.get("olaylar") or {}, A.get("yorumlar") or {}
     if ev.get("sayi") and H.get("veri_saati", "") > y.get("girdi_veri_saati", "") and not calisiyor("yorumlar"):
         ekle("yorumlar", "baslat", f"{ev['sayi']} olay: {olay_ozeti() or '?'}")
+    elif gece_hat and G["bitis"] <= n and hat_t < G["bitis"] and not calisiyor("yorumlar"):   # K598: notlar sabah hattıyla aynı saatte (yorum görevi hattı bekler)
+        ekle("yorumlar", "baslat", "gece maçları bitti; hat bitince maç notları")
     # sabah raporu: günde bir kez, sabah hattından sonra; waiver'dan (09:00) önce kadro değiştiyse bir kez daha
     s = A.get("sabah_raporu") or {}
     sb = ts(s.get("son_bitis", ""))
@@ -278,7 +312,8 @@ def cmd_gerek(adim):
     return 0
 
 
-HAT_CRON_UTC = [(5, 10), (5, 40), (6, 10), (6, 30), (10, 30), (16, 20)]   # .github/workflows/hat.yml (aynı tutulmalı)
+SEF_AMS = [(5, 40), (6, 40), (7, 40), (8, 40), (10, 40), (18, 40)]   # şefin saatleri (zamanlanmış görev; K598); veri şef isteyince gelir
+# (K598, 23 Kas: GitHub'ın hat.yml zamanlamaları ~8 saat gecikiyordu, sabah zamanlamaları kaldırıldı)
 
 
 def plan():
@@ -295,8 +330,8 @@ def plan():
     if bug(ht): yap.append(f"veri {hm(ht)}")
     nx = None
     for d in range(0, 2):
-        for h, m in HAT_CRON_UTC:
-            c = dt.datetime.combine((n + dt.timedelta(days=d)).date(), dt.time(h, m), dt.timezone.utc)
+        for h, m in SEF_AMS:
+            c = dt.datetime.combine((ams + dt.timedelta(days=d)).date(), dt.time(h, m), AMS)
             if c > n and (nx is None or c < nx): nx = c
     W = hafta(); fin = W.get("son_biten")
     sira = [f"veri {'yarın ' if nx and nx.astimezone(AMS).date() != bugun else ''}{hm(nx)}",

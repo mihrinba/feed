@@ -15,7 +15,12 @@ OLAY: kadro değişti        (Yahoo sayfa toplayıcısı: yahoo_pages.yml, günd
   → bir sonraki hat veriyi işler (toplayıcı hattan önce çalışır); yeni hafta lineup'ında hattı kendisi başlatır
   → sabah raporu: rapordan sonra ve waiver'dan (09:00) önce kadro değiştiyse bir kez daha
 
-OLAY: hat bitti            (06:10–07:30, 11:30, 17:20 Amsterdam; projeksiyon ve olay tespiti hattın içinde)
+OLAY: gece maçları bitti   (K598, 23 Kas: son maçın tip-off'u + 2 s 20 dk; ESPN takvim önbelleği). Şef 05:40 / 06:40 / 07:40'ta bakar:
+  → maç sürüyorsa bekle (sabah hattı istenmez); bittiyse ve hat ondan önce çalıştıysa hat istenir VE yorumlar başlatılır
+    (yorum görevi :47'de hattın bitmesini bekler); son hatta biten olmayan maç kaldıysa (uzatma) bir sonraki şef bir kez daha ister
+  GitHub'ın sabah zamanlamaları kaldırıldı (~8 saat gecikiyordu); sabah verisini yalnız şef ister.
+
+OLAY: hat bitti            (gece maçlarından sonra ~05:45–07:50; öğlen ve akşam; projeksiyon ve olay tespiti hattın içinde)
   1. yorumlar              ← bekleyen olay var VE bu veriyle henüz yazılmadı
   2. sabah_raporu          ← günde bir kez, sabah hattı bittikten sonra (07:00–12:00)
      (1 ve 2 birbirini beklemez; rapor yorumların o anki hâlini okur)
