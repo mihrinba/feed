@@ -503,6 +503,14 @@ def main():
     adv = load(os.path.join(NBA_SEASON, "advice.json"), {}).get("players", {})
     done = set(st.get("done") or []) | {x.get("id") for v in adv.values() for x in v}   # already written by Claude
     pct = lambda n: (own.get(n) or {}).get("pct") or 0
+    # K600 (Serhat 23 Kas 10:22–10:23): a player whose newest note (last 7 days) says Watch is followed game by game — a short night or a
+    # coach's-decision DNP is an event too: the note says why (fouls, blowout, injury, out of the rotation) and renews the call
+    _lim = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M")
+    WATCHED = set()
+    for n, xs in adv.items():
+        ys = [x for x in xs or [] if x.get("verdict") in ("Add", "Spec add", "Stream", "Watch", "Nobody") and (x.get("at") or "") >= _lim]
+        if ys and max(ys, key=lambda x: x.get("at") or "")["verdict"] == "Watch":
+            WATCHED.add(n)
     # F37: ranks (season and last 14 days, the site's per-game method), game margins, last season, career shooting, Claude's saved view
     last_d = max((r["date"] for r in rows), default="")
     lo14 = (dt.date.fromisoformat(last_d) - dt.timedelta(days=13)).isoformat() if last_d else ""
@@ -709,9 +717,14 @@ def main():
             elif not g["starter"] and s_prev >= .5:
                 why.append("came off the bench")
         rest = g["team"] in rested
-        if g["min"] < GAME_MIN and not (rostered or view) or g["min"] < 6:
+        watched = name in WATCHED and name not in owner
+        if not watched and (g["min"] < GAME_MIN and not (rostered or view) or g["min"] < 6):
             continue                                     # a few garbage minutes of a player nobody follows: no note
-        if why and (g["min"] >= GAME_MIN or rostered or view):
+        if watched and g["min"] < GAME_MIN:              # K600: a Watch player's short night is a must — why, and is the Watch still on
+            why.append(f"on Watch but only {int(g['min'])} minutes: say why (fouls, blowout, injury, out of the rotation) and renew the call (Watch or Nobody)")
+        if watched and g["min"] < GAME_MIN:
+            tier = 1
+        elif why and (g["min"] >= GAME_MIN or rostered or view):
             tier = 1
         elif rk > 100 and g["min"] >= TIER2_MIN:
             tier = 2
@@ -754,6 +767,18 @@ def main():
                 "ts": tsp([g]), "season_ts": tsp(prv), "rest_night": rest}
         cand.append((score, dict(e, why=why, must=tier == 1, game=game,
                                  line={**{k: g[k] for k in KEYS + ["starter", "opp"]}, "pf": int(g.get("pf") or 0), "margin": margin(g)}, ctx=ctx(name))))
+
+    # K600: a Watch player's coach's-decision DNP on the last night → status event (must): the call is renewed (usually Nobody)
+    for r in dnps:
+        n = r["name"]
+        if r["date"] != last or n not in WATCHED or n in owner or "COACH" not in str(r.get("dnp") or "").upper():
+            continue
+        eid = f"status:{n}:dnp:{r['date']}"
+        if eid in done:
+            continue
+        cand.append((300, {"id": eid, "kind": "status", "must": True, "date": r["date"], "player": n, "team": r.get("team", ""),
+                           "why": [f"on Watch, did not play (coach's decision) on {r['date']}: renew the call — Nobody unless a named, current reason says otherwise"],
+                           "ctx": ctx(n)}))
 
     # 2) injuries: newly Out → the player + teammates whose minutes rise without him
     prev_inj = st.get("inj") or {}

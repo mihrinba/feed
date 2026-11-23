@@ -1222,9 +1222,28 @@ def last_verdict(name):
         for n, xs in pl.items():
             ys = [x for x in xs or [] if x.get("verdict") in ("Add", "Spec add", "Stream", "Watch", "Nobody") and (x.get("at") or "") >= lim]
             if ys:
-                d[n] = max(ys, key=lambda x: x.get("at") or "")["verdict"]
+                y = max(ys, key=lambda x: x.get("at") or "")
+                d[n] = (y["verdict"], (y.get("at") or "")[:10])
         _LV["d"] = d
-    return _LV["d"].get(name)
+    x = _LV["d"].get(name)
+    return x[0] if x else None
+
+
+_CD = {}
+def dnp_cd_since(name):
+    """K600 (Serhat 23 Kas 10:22: "watch dediğimiz adam coach's decision olduysa watch'tan çıkmamız lazım, niye 1 hafta bekledik"):
+    the date of a coach's-decision DNP on or after the newest note's day (the note is written in the morning; that night's game counts), or None."""
+    last_verdict(name)
+    x = _LV["d"].get(name)
+    if not x:
+        return None
+    if "d" not in _CD:
+        d = {}
+        for r in _box():
+            if not r.get("played") and "COACH" in str(r.get("dnp") or "").upper():
+                d.setdefault(r["name"], []).append(r["date"])
+        _CD["d"] = d
+    return next((g for g in sorted(_CD["d"].get(name, [])) if g >= x[1]), None)
 
 
 def view_extra(v, gp=0, name=None, cr=None):
@@ -1273,9 +1292,9 @@ def view_extra(v, gp=0, name=None, cr=None):
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
         if ps and lv == "Nobody" and ps[0] in ("ROSTER", "WATCH", "STREAM"):   # KR-52: a free agent's ROSTER is the old ADD
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
-        elif ps and ps[0] == "WATCH" and lv != "Watch":
+        elif ps and ps[0] == "WATCH" and (lv != "Watch" or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it
             lb = TR.SEP.join(ps[1:]) or None
-        elif lv == "Watch" and not ps:
+        elif lv == "Watch" and not ps and not dnp_cd_since(name):
             lb = "WATCH"
     if lb:
         out["label"] = lb
