@@ -26,6 +26,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | # | Öncelik | Sorun | Durum | Dal |
 |---|---|---|---|---|
 | F208 | P2 | **Market · our call menüsünde sayı** (Serhat 23 Kas 09:40: "filtrelendikten sonra kaç kalacağı görünebilir mi, çok mu yavaşlatır"). Her etiketin yanında, o anki görünümün diğer filtreleriyle (Free agents / takım, pozisyon…) kaç oyuncu kalacağı: "Stream · 6"; 0 ise bugünkü gibi "none today". Bugün `MKTN` (template.html) bütün oyuncuları sayıyor, görünüm filtresini değil. Maliyet: menü açılınca bir kez, ~500 satır × 8 etiket; fark edilmez. | açık (onay bekliyor) | F188 | main |
+| F209 | P1 | **Yahoo'nun kendi hafta sonuçları** (Serhat 23 Kas 11:04: "ana sayfada haftanın biten skorları var, onları almıyor muyuz"). Bugün `yahoo_pages.py` startingrosters, transactions, FAAB ve headtoheadstats (sezon toplamı) okuyor; lig ana sayfası / `matchup?week=N` okunmuyor. Eklenince her eşleşmenin Yahoo sonucu (W-L-T, kategori kategori; FG% / FT% dahil) `sources/yahoo_results/W<N>.json`'a yazılır; röntgen ve hafta dosyası sonucu ondan alır, ESPN hesabı yalnız yedek (K601). Önce sayfanın girişsiz açıldığı ve HTML'i görülmeli (bu ortamdan Yahoo'ya erişim yok: toplayıcı bir kez ham HTML'i kaydeder, ayrıştırıcı ondan yazılır). docs/yahoo_statik.md Y3 / Y11. | açık | K601, F118 | main |
 
 ## 2. Bilinen sorunlar
 
