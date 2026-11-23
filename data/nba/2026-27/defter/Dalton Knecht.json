@@ -1,0 +1,175 @@
+{
+ "team": "NYK",
+ "sections": {
+  "who": {
+   "text": "A third-year wing who scores a little and makes some threes, with almost nothing in steals, blocks or assists. He ranked 302nd as a rookie at 19 minutes and 410th last season at 10 minutes.",
+   "at": "2026-11-23T19:00:00Z"
+  },
+  "role": {
+   "text": "Two-way player at the end of New York's bench. The Lakers waived him on Oct 19 and New York signed him on Oct 23. Four appearances at 3 to 16 minutes, mostly with the game already decided. He did not play on Nov 22 against Indiana even with OG Anunoby, Miles McBride and Jordan Clarkson out. Best guess: 8 minutes on the nights he plays, and he plays in only about a third of games.",
+   "at": "2026-11-23T19:00:00Z"
+  },
+  "categories": {
+   "text": "32 minutes this season, so the rates come from his two past seasons, the closer one weighted more.",
+   "at": "2026-11-23T19:00:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 13.0,
+     "conf": "medium",
+     "basis": "12.4 per 30 last season, 14.2 as a rookie, 12.2 in 32 minutes this season"
+    },
+    {
+     "cat": "reb",
+     "per30": 4.3,
+     "conf": "medium",
+     "basis": "4.1 per 30 last season, 4.4 as a rookie"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.2,
+     "conf": "medium",
+     "basis": "1.2 and 1.3 per 30 in his two seasons"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.5,
+     "conf": "medium",
+     "basis": "0.6 and 0.5 per 30 in his two seasons"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.35,
+     "conf": "low",
+     "basis": "0.6 per 30 last season, 0.2 as a rookie"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.3,
+     "conf": "medium",
+     "basis": "2.1 per 30 last season, 2.5 as a rookie"
+    },
+    {
+     "cat": "tov",
+     "per30": 0.9,
+     "conf": "medium",
+     "basis": "1.2 per 30 last season, 0.8 as a rookie"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.46,
+     "conf": "medium",
+     "basis": ".455 last season, .462 as a rookie, 5 of 9 this season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.75,
+     "conf": "medium",
+     "basis": ".727 last season, .762 as a rookie"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record this season.",
+   "at": "2026-11-23T19:00:00Z"
+  },
+  "schedule": {
+   "text": "New York is 11-6 with a settled core of seven; as a two-way player he appears mostly in lopsided games. Three games this week, five next week, but he plays in only some of them.",
+   "at": "2026-11-23T19:00:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2024-25",
+   "title": "Lakers rookie",
+   "from": "2024-10-22",
+   "to": "2025-04-13",
+   "closed": true,
+   "text": "79 games, 17 starts, 19.0 minutes, 302nd. In his 12 games of 30 or more minutes his value was positive; off the bench at about 16 minutes it was not.",
+   "lesson": "Only starter minutes made him useful."
+  },
+  {
+   "id": "2025-26",
+   "title": "Lakers deep bench",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "54 games, 1 start, 10.2 minutes, 410th.",
+   "lesson": "Out of the rotation he has no value."
+  },
+  {
+   "id": "2026-11",
+   "title": "New York two-way",
+   "from": "2026-10-23",
+   "to": null,
+   "closed": false,
+   "text": "Signed a two-way contract with New York on Oct 23. Nov 4: 16 minutes, 10 points, 7 rebounds. Nov 7 and Nov 10: 5 and 8 minutes. Nov 21: 3 minutes, his only appearance since Nov 10. Nov 22: did not play against Indiana with three rotation players out.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Two-way wing at the end of New York's bench; about 8 minutes on the nights he plays, mostly in decided games. Available.",
+  "at": "2026-11-23T19:00:00Z",
+  "min": 8,
+  "available": true
+ },
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 8,
+   "pts": 3.47,
+   "reb": 1.15,
+   "ast": 0.32,
+   "stl": 0.13,
+   "blk": 0.09,
+   "tpm": 0.61,
+   "tov": 0.24,
+   "fg": 0.46,
+   "ft": 0.75
+  },
+  "rank_est": 410
+ },
+ "player": "Dalton Knecht",
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes on the nights he plays",
+   "value": 8,
+   "conf": "medium",
+   "basis": "16, 5, 8 and 3 minutes in four appearances",
+   "test": "10-game average; above 15 moves the view"
+  },
+  {
+   "id": "gp",
+   "what": "share of games he plays",
+   "value": 0.3,
+   "conf": "medium",
+   "basis": "four appearances in New York's games since he signed; not used on Nov 22 even with three rotation players out",
+   "test": "appearances over the next 10 games"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "rotation",
+   "dir": "up",
+   "tier": "150+",
+   "if": "New York's wings miss weeks and he plays 18 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "at 19 minutes as a rookie he ranked 302nd"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-23T19:00:00Z",
+   "what": "notebook set up at 150+ (~410th), range 150+ - 150+",
+   "why": "at 8 minutes this season's expected line ranks about 410th; at 12 minutes about 353th, at 3 about 477th",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-23T18:00:16Z"
+}
