@@ -570,6 +570,7 @@ PROBE = r"""
   document.querySelectorAll('#sheet .g2g, #sheet .g2p').forEach(box => { if (!vis(box)) return; const hd = box.querySelector('.g2kh .n1c'), r1 = [...box.querySelectorAll('.g2s .n1c')].find(vis); if (!hd || !r1) return;
     const a = [...hd.children].map(e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }), b = [...r1.children].map(e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; });
     if (a.some((x, i) => b[i] != null && Math.abs(x - b[i]) > 3)) add('R191', 'kart: kategori başlığı kutuların üstünde değil');
+    { const tp = document.querySelector('#sheet .g2top .n1c'); if (tp && box.classList.contains('g2p') && vis(tp)) { const t = [...tp.children].map(e => { const r = e.getBoundingClientRect(); return (r.left + r.right) / 2; }); if (t.some((x, i) => a[i] != null && Math.abs(x - a[i]) > 2)) add('R191', 'kart: sezon kutusu panelle hizalı değil'); } }
     const u = box.querySelector('.g2u b'), p = box.querySelector('.g2r .g2h b'); if (u && p && Math.abs(u.getBoundingClientRect().left - p.getBoundingClientRect().left) > 2) add('R191', 'kart: sıradaki / oynanan maç tarihleri aynı hizada değil'); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
