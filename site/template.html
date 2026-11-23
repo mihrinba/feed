@@ -7735,6 +7735,11 @@ html body .tprs .rd-row>.lutb.rlub>span:first-child{flex:1;min-width:0}
 html body .tprs .rd-row>.lutb.rlub.on{background:var(--soft) !important;border-radius:10px;padding:4px 6px 4px 10px !important}
 /* K609 / K610 (Serhat 23 Kas 13:41, wide Matchups): "Final" once under the score — no FINAL / UPCOMING label in the empty switch slot (it was not centred) */
 html body .mwh .psw.ph::after{content:none !important}
+/* K611 (Serhat 23 Kas 13:50, Games): the score in the middle of the game header; FINAL and the You / Opp tags on the right */
+html body .gl-gh{position:relative;justify-content:center}
+html body .gl-gh .gl-sc{display:inline-flex;align-items:center;gap:9px}
+html body .gl-gh>em{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
+html body .gl-gh>.gl-gt{position:absolute;left:16px;top:50%;transform:translateY(-50%);margin:0}
 </style>
 </head>
 <body>
@@ -8135,6 +8140,9 @@ const nbaDay = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterd
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'};
 const NBAC = {ATL:['#E03A3E','#C1D32F'],BOS:['#007A33','#BA9653'],BKN:['#000000','#FFFFFF'],CHA:['#1D1160','#00788C'],CHI:['#CE1141','#000000'],CLE:['#860038','#FDBB30'],DAL:['#00538C','#B8C4CA'],DEN:['#0E2240','#FEC524'],DET:['#C8102E','#1D42BA'],GSW:['#1D428A','#FFC72C'],HOU:['#CE1141','#C4CED4'],IND:['#002D62','#FDBB30'],LAC:['#C8102E','#1D428A'],LAL:['#552583','#FDB927'],MEM:['#5D76A9','#12173F'],MIA:['#98002E','#F9A01B'],MIL:['#00471B','#EEE1C6'],MIN:['#0C2340','#78BE20'],NOP:['#0C2340','#C8102E'],NYK:['#006BB6','#F58426'],OKC:['#007AC1','#EF3B24'],ORL:['#0077C0','#C4CED4'],PHI:['#006BB6','#ED174C'],PHX:['#1D1160','#E56020'],POR:['#E03A3E','#000000'],SAC:['#5A2D81','#63727A'],SAS:['#C4CED4','#000000'],TOR:['#CE1141','#000000'],UTA:['#002B5C','#F9A01B'],WAS:['#002B5C','#E31837']};
+// K612 (Serhat 23 Kas 13:50, DET–ATL both red): two teams of one game whose first colours are alike — the home team takes its second colour
+const CDIST = (a, b) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const [p, q] = [h(a), h(b)]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+const TCX = (t, o, second) => { const c = NBAC[t], k = NBAC[o]; if (!c) return ''; return second && k && CDIST(c[0], k[0]) < 110 && CDIST(c[1], k[0]) >= 110 && !/^#(FFFFFF|000000)$/i.test(c[1]) ? c[1] : c[0]; };
 const tdot = t => NBAC[t] ? `<i class="tdot" style="--c1:${NBAC[t][0]};--c2:${NBAC[t][1]}"></i>` : '';      // team colours: a small two-tone dot next to the abbreviation
 // fantasy teams: one made-up colour each (team page band, like the club colour on the player card) (S6)
 const TCOLS = {'Underwood':'#1f3b73','Roosters':'#a21caf','skynet':'#0284c7','Nevermind':'#4d7c0f','Adi':'#1c1c1c','TheHouseNegroCollective':'#78350f','Emekli':'#a16207','The Monk':'#0891b2','Game Time Decision':'#475569','UC':'#1e40af','SRTKLR':'#be185d','TEKGERÇEK':'#14254d','Wonderkid':'#d19a00','Young Bloods':'#0f766e'};
@@ -9368,7 +9376,7 @@ function gamesView(me){
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
     const SEC = t => `<tr class="gsec"><td colspan="${matchMedia('(max-width:699px)').matches ? 11 : 13}">${t}</td></tr>`;   // phones hide Pos / Team: a wider span would add empty columns
-    return `<table class="gbx"><thead><tr><th class="gp">${nS ? 'Pos' : ''}</th><th class="gn"></th><th class="go">Own</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l, st}, i) =>
+    return `<table class="gbx"><thead><tr><th class="gp"></th><th class="gn"></th><th class="go">Own</th>${HD}</tr></thead><tbody>${ps.map(({n, k, o, l, st}, i) =>
       (nS && i === 0 ? SEC('Starters') : '') + (nS && i === nS ? SEC('Bench') : '') + `<tr class="${o && o.team === me ? 'me' : ''}${o && o.team === opp ? ' opw' : ''}${o ? '' : ' fa'}${g.state === 'in' && g.oc ? (l.oc ? ' oc' : ' noc') : ''}${nS && i === nS ? ' bstart' : ''}${nS && i >= nS ? ' gbn' : ''}${nS && i < nS ? ' gst' : ''}${o && st === false ? ' bn' : ''}" data-pc="${esc(n)}"><td class="gp">${l.st ? esc(sPos(k, l)) : nS ? 'BN' : ''}</td><td class="gn"><b>${NMS(n)}${elig(n) ? `<em class="gel">${esc(elig(n))}</em>` : ''}${injT(n, k)}${l.ej ? '<i class="itag">EJ</i>' : ''}${o ? '' : tkLabFA(n)}</b><small class="gsm">${l.st ? esc(sPos(k, l)) + ' · ' : elig(n) ? esc(elig(n)) + ' · ' : ''}${o ? `<span class="gow${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${esc(SN(o.team))}</span>${o.team === opp ? '<i class="gopp">OPP</i>' : ''}` : 'Free agent'}</small></td><td class="go">${o ? `<span class="goa${o.team === me ? ' me' : o.team === opp ? ' op' : ''}">${ab(o.team)}${o.team === opp ? '<i class="gopp">OPP</i>' : ''}</span>` : '<span class="fat">–</span>'}</td>${cells(l)}</tr>${tkRow(n, k, l, seen)}`).join('')}</tbody></table>${dnpLine(T, tm, me, opp)}`; };   // F90 (Serhat 10 Kas): no Team totals row under a box score; Did not play stays
   const box = (g, d, seen) => { if (!gTm || !g.teams.includes(gTm)) gTm = pickT(g, d);
     const nmT = t => (g.names || {})[t] || '';
@@ -9392,7 +9400,7 @@ function gamesView(me){
   const VMK = x => { const TN = t => { const m = /Top (\d+)/.exec(t || ''); return m ? +m[1] : t === 'Out' ? 999 : 500; };
     return !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(x.pv)} → ${esc(x.vt)}</i>` : `<i class="fmk eq">= ${esc(x.vt)}</i>`; };
   const nt = ({n, x}) => `<div class="gnt gnt1"><div class="gnn"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${own[n] ? `<small class="${own[n].team === me ? 'me' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}${VMK(x)}</div><p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p></div>`;
-  const both = (g, d) => { const seen = new Set(), a = tbox(g, d.aw, seen), h = tbox(g, d.hm, seen), th = t => `<div class="gtt"${NBAC[t] ? ` style="--tc:${NBAC[t][0]}"` : ''}>${tdot(t)}<b>${esc(NBAN[t] || t)}</b>${REC[t] ? `<small>${REC[t]}</small>` : ''}</div>`;   // F95: the team's colour as a thin stripe on the left
+  const both = (g, d) => { const seen = new Set(), a = tbox(g, d.aw, seen), h = tbox(g, d.hm, seen), th = t => `<div class="gtt"${NBAC[t] ? ` style="--tc:${TCX(t, t === d.aw ? d.hm : d.aw, t === d.hm)}"` : ''}>${tdot(t)}<b>${esc(NBAN[t] || t)}</b>${REC[t] ? `<small>${REC[t]}</small>` : ''}</div>`;   // F95: the team's colour as a thin stripe on the left
     return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + tkBlock(g, g.teams, seen); };
   // ---- F70 (Serhat 8 Nov, drawing B): Claude's takes inside the box score + "All" (every game of the day, one under the other).
   // Each player: his label (CORE / WATCH …) next to the name; under the row (Inline) or under the game's tables (Below) the chips of what moved
@@ -9466,7 +9474,7 @@ function gamesView(me){
     return `<div class="gl-all gl-all2${on ? ' on' : ''}"><span class="gl-at"><b>${gs.length} game${gs.length === 1 ? '' : 's'}${nM || nO ? `<span class="glt2">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span>` : ''}</b>${(() => { const c = s_ => gs.filter(g => g.state === s_).length, t = [c('in') ? c('in') + ' live' : '', c('post') ? c('post') + ' final' : ''].filter(Boolean).join(' · '); return t ? `<small>${t}</small>` : ''; })()}</span><button class="gl-allb" data-gall aria-expanded="${on}">${bt}</button></div>`; };
   const glGame = (g, d) => { const pre = g.state === 'pre', sa = (g.score || {})[d.aw], sh = (g.score || {})[d.hm], nM = d.ps.filter(x => x.o.team === me).length, nO = d.ps.filter(x => x.o.team === opp).length;
     const stt = g.state === 'in' ? `<em class="lv"><i class="ld"></i>${esc(g.detail)}</em>` : `<em>${esc(pre ? g.detail : g.detail || 'Final')}</em>`;
-    const hd = `<button class="gl-gh" data-g="${esc(g.id)}">${tdot(d.aw)}<b class="${!pre && sa < sh ? 'lo' : ''}">${d.aw}${pre ? '' : ' ' + sa}</b><i>${pre ? '@' : '–'}</i><b class="${!pre && sh < sa ? 'lo' : ''}">${pre ? '' : sh + ' '}${d.hm}</b>${tdot(d.hm)}${stt}<span class="gl-gt">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></button>`;
+    const hd = `<button class="gl-gh" data-g="${esc(g.id)}"><span class="gl-sc">${tdot(d.aw)}<b class="${!pre && sa < sh ? 'lo' : ''}">${d.aw}${pre ? '' : ' ' + sa}</b><i>${pre ? '@' : '–'}</i><b class="${!pre && sh < sa ? 'lo' : ''}">${pre ? '' : sh + ' '}${d.hm}</b>${tdot(d.hm)}</span>${stt}<span class="gl-gt">${nM ? `<span class="gtag me">You ${nM}</span>` : ''}${nO ? `<span class="gtag op">Opp ${nO}</span>` : ''}</span></button>`;
     return `<div class="card gpane gl-gm">${hd}${both(g, d)}</div>`; };
   // K135 (Serhat 5 Kas): "Quick catch-up" (folds) — only what can move a fantasy decision tonight:
   // (1) injuries: tonight's headlines that sound serious (left the game, won't return, sprain, MRI…) for players who matter (rostered or 20+ min);
