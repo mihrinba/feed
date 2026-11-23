@@ -6457,7 +6457,7 @@ html body .tprs tr.pressed>td.sl,html body tr.pressed>td{box-shadow:inset 0 0 0 
 @media (prefers-reduced-motion:no-preference){
   html body #mus.musin{animation:k430f .28s ease-out}
   html body #cpk.on,html body #cmp.on,html body #tpage.on{animation:k430f .24s ease-out}
-  html body #cpk.on .cpkb,html body #cmp.on>*,html body #tpage.on>*{animation:k430u .28s cubic-bezier(.2,.7,.3,1)}
+  html body #cpk.on .cpkb,html body #cmp.on>*,html body #tpage.on.k430a>*{animation:k430u .28s cubic-bezier(.2,.7,.3,1)}   /* K620 (Serhat 23 Kas 14:24): the team window's content rose 28 px again on every redraw (Today's stats ↔ Season avg) — only when it opens */
 }
 @keyframes k430f{from{opacity:0}to{opacity:1}} @keyframes k430u{from{transform:translateY(28px)}to{transform:none}}
 html body #mus{background:rgba(3,5,10,.6) !important}
@@ -7800,6 +7800,27 @@ html body .scht tbody .schT b{vertical-align:middle}
   html body #sheet .pcd.pc1 table.wtt td.l small{font-size:clamp(11px,.78vw,12.5px) !important}
   html body #sheet .pcd.pc1 .n1{column-gap:14px !important}
 }
+/* K617 (Serhat 23 Kas 14:24, Team stats › Category wins): my team's row is not painted grey (it mixed with the red / green cells) — its cells keep
+   their own colours, the row is only framed */
+html body #out .lgt.heat tr.me td:not([style*="background"]):not(.tot){background:transparent !important;background-image:none !important}
+html body #out .lgt.heat tr.me td{background-image:none !important;border-top:0 !important;border-bottom:0 !important;box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat tr.me td:first-child{box-shadow:inset 2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat tr.me td:last-child{box-shadow:inset -2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat tr.me td:first-child::before{content:none !important}
+/* K618 (Serhat 23 Kas 14:24, wide League › Standings): places gained / lost in their own narrow column; the Haram column always on, its "i" in the header */
+html body #out .card.stand.stA .sthw.stw0{display:none !important}
+html body #out .card.stand.stA td.mvc,html body #out .card.stand.stA th.mvc{text-align:left !important;padding-left:2px !important;white-space:nowrap}
+html body #out .card.stand.stA td.mvc .mv{font:800 13px Inter,sans-serif !important;font-style:normal;margin:0 !important}
+html body #out .card.stand.stA th.hrmh .sti{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;box-shadow:inset 0 0 0 1.3px var(--muted);font:italic 700 9.5px Georgia,serif;color:var(--muted);vertical-align:1px}
+/* K621 (Serhat 23 Kas 14:26, PC Players): the search box, the filter chips and the player count on one centre line, chips as tall as the search box */
+@media (min-width:1080px){
+  html body #out .pf2 .pfr2{display:flex !important;align-items:center !important;gap:10px}
+  html body #out .pf2 .pfr2 .pq2r,html body #out .pf2 .pfr2 .pq{height:38px !important;box-sizing:border-box;margin:0 !important}
+  html body #out .pf2 .pfr2 .pfa2{display:flex !important;align-items:center !important;gap:8px;margin:0 !important}
+  html body #out .pf2 .pfr2 .pfa2 .pch2{height:38px !important;box-sizing:border-box;display:inline-flex !important;align-items:center !important;padding:0 14px !important;margin:0 !important}
+  html body #out .pf2 .pfr2 .pfz{align-self:center !important;margin:0 0 0 auto !important;display:flex;align-items:center}
+}
+@media (min-width:1080px){ html body #out > .card.stand:has(.sthw.stw0) .stc3{min-height:var(--stc3h,62px);align-items:center} }   /* K618: the control row keeps its height without the Haram switch — every League tab shares one row height (R41), the rows still reach the bottom (R29) */
 </style>
 </head>
 <body>
@@ -9238,7 +9259,7 @@ let schSort = null, schAZ = false;   // F140: Team header → A–Z
 let schPick = new Set((st.get('schpick') || '').split(',').filter(Boolean).map(Number)), schBy = schPick.size ? 'sum' : 'week';
 const schToggle = wk => { schPick.has(wk) ? schPick.delete(wk) : schPick.add(wk); st.set('schpick', [...schPick].join(',')); schBy = schPick.size ? 'sum' : 'week'; schAZ = false; paint(); };
 const schMd = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-function nbaSched(me){ const W = SCHW(), today = D.demoLive ? D.demoLive.date : nbaDay();
+function nbaSched(me){ const PL = Math.max(0, ...(D.pweeks || [])), W = SCHW().filter(w => !PL || w.week <= PL), today = D.demoLive ? D.demoLive.date : nbaDay();
   if (!W.length) return nbSw() + '<div class="card empty">No schedule yet.</div>';
   const T = Object.keys(NBAN).sort(), C = {}; T.forEach(t => C[t] = W.map(w => schGames(t, w).length));
   const k = schSort != null && schSort < W.length ? schSort : Math.max(0, W.findIndex(w => w.start > today));
@@ -11150,7 +11171,7 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
       go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }});
     dragClose(tp, {on: () => tp.classList.contains('on'), el: () => tp.querySelector('.tpg:not(.slgh)'), bg: tp, close: () => history.back()}); }   // K270
   if (!tp.classList.contains('on') || tp.dataset.tm !== t) { RDX = null; tpScope = 'day'; tpDay = null; }   // F92 / K358: a newly opened team page starts on Today; K495 (Serhat 21 Kas 13:36): a redraw of the same page (a day picked) keeps the day
-  tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
+  const wasOn = tp.classList.contains('on'); tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); if (!wasOn) { tp.classList.add('k430a'); setTimeout(() => tp.classList.remove('k430a'), 360); }   // K620: rise in only when it opens tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpmx').onclick = () => history.back(); tp.querySelector('.tpcl').onclick = () => closeAll();
   tpMini(); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
@@ -12017,7 +12038,7 @@ function standA(allIn){   // allIn: always count the live week (team page), what
 function tableView(w, me){
   // Standings, Yahoo style: W-L-T (category wins) and GB behind the leader; a switch for completed weeks only / this week included,
   // and a Haram checkbox; wide screens go on with the season category points
-  const OPW = oppIn(CUR, me), wide = WIDE.matches, LP = LASTP(), showH = st.get('sth') === '1';   // F52 (Serhat 3 Nov): the Haram column behind an on / off switch again, off by default (phones were cramped)
+  const OPW = oppIn(CUR, me), wide = WIDE.matches, LP = LASTP(), showH = WIDE.matches || st.get('sth') === '1';   // K618 (Serhat 23 Kas 14:24): wide screens always show the Haram column (no switch; an i in its header)   // F52 (Serhat 3 Nov): the Haram column behind an on / off switch again, off by default (phones were cramped)
   const {S, live, incl, ref, lead} = standA();
   const f1 = v => Number.isInteger(v) ? String(v) : n1(v);
   const CP = wide ? Object.fromEntries(seasonPts(ref).map(r => [r.team, r.vals])) : {};
@@ -12029,14 +12050,14 @@ function tableView(w, me){
   const A3 = t => t ? esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase()) : '', NX = wide ? (UP || [])[0] : null, nxCol = !!(NX && (NX.matchups || []).length);
   const nxOf = t => { const pr = NX ? (NX.matchups || []).find(p => p.includes(t)) : null; return pr ? pr.find(x => x !== t) : ''; };
   const lwCol = live, lwC = x => { const n = String(x || '').split(/[–-]/).map(Number); return n.length < 2 ? '' : n[0] > n[1] ? 'up' : n[0] < n[1] ? 'dn' : ''; }, hd = d => Math.abs(d) < 0.05 ? '0.0' : (d > 0 ? '+' : '') + n1(d);
-  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}${PLAYOFF && s.rk <= PLAYOFF && S[S.indexOf(s) + 1] && S[S.indexOf(s) + 1].rk > PLAYOFF ? ' pocut' : ''}"><td class="rk"><span class="rkb">${s.rk}</span></td><td class="t" title="${esc(s.team)}"><i class="stlg" style="--oc:${TCOL(s.team)}">${esc(((D.abbr || {})[s.team] || SN(s.team)).slice(0, 2).toUpperCase())}</i><span>${SN(s.team)}</span><small class="stwl">${s.W}–${s.L}–${s.T}</small>${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>
+  const rows = S.map(s => `<tr data-tm="${esc(s.team)}" class="${s.team === me ? 'me' : ''}${PLAYOFF && s.rk <= PLAYOFF ? ' po' : ''}${PLAYOFF && s.rk <= PLAYOFF && S[S.indexOf(s) + 1] && S[S.indexOf(s) + 1].rk > PLAYOFF ? ' pocut' : ''}"><td class="rk"><span class="rkb">${s.rk}</span></td><td class="t" title="${esc(s.team)}"><i class="stlg" style="--oc:${TCOL(s.team)}">${esc(((D.abbr || {})[s.team] || SN(s.team)).slice(0, 2).toUpperCase())}</i><span>${SN(s.team)}</span><small class="stwl">${s.W}–${s.L}–${s.T}</small>${wide ? '' : s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>${wide ? `<td class="mvc">${s.move > 0 ? `<i class="mv up" title="up ${s.move} since last week">▲${s.move}</i>` : s.move < 0 ? `<i class="mv dn" title="down ${-s.move} since last week">▼${-s.move}</i>` : ''}</td>` : ''}
       <td class="wlt">${s.W}–${s.L}–${s.T}</td><td class="gb">${s.gb < 0.05 ? '–' : f1(s.gb)}</td>${wide ? '' : `<td class="wlt2">${s.W}-${s.L}-${s.T}</td>`}${lwCol ? `<td class="lwc ${lwC(s.lw)}"><span class="lwp">${String(s.lw || '').split(/[–-]/).slice(0, 2).join('–')}</span>${wide && oppIn(CUR, s.team) ? `<small class="lwo">vs ${A3(oppIn(CUR, s.team))}</small>` : ''}</td>` : ''}${nxCol ? `<td class="nxw" title="Week ${NX.week}: vs ${esc(nxOf(s.team))}">${A3(nxOf(s.team))}</td>` : ''}${showH ? `<td class="hrm ${s.pdiff > 0.2 ? 'up' : s.pdiff < -0.2 ? 'dn' : ''}">${hd(s.pdiff)}</td>` : ''}${ck.map((k, i) => `<td class="cpt${i ? '' : ' cp0'}" style="${heatOn ? shade[s.team + k] : ''}">${f1((CP[s.team] || {})[k.slice(2)] || 0)}</td>`).join('')}</tr>`).join('');
   const nL = 4 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0);
   // controls: a plain segmented switch (which weeks count) and an on/off switch for the Haram column
   const Lw = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0);   // left block width (%), same as the colgroup below
   const sgl = wide && ck.length ? `<span class="sgl" style="left:${Lw}%">Season points per category</span>` : '';
-  const ctl = `<div class="stc3">${sgl}${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}<span class="sthw"><button class="tgl" data-sth role="switch" aria-checked="${showH}" aria-pressed="${showH}"><span>Haram</span><i></i></button><button class="sti" data-sti aria-expanded="${stInf}" aria-label="What the green and red numbers mean" title="What the green and red numbers mean">i</button></span></div>${stInf ? `<div class="stinf"><p><b class="up">▲</b><b class="dn">▼</b> next to a name: places gained or lost in the standings since last week.</p><p><b>Haram</b> (switch on): category points minus what the team would average against a random opponent each week. <b class="up">+</b> green = the schedule helped (more than earned), <b class="dn">−</b> red = it hurt (less than earned).</p></div>` : ''}`;   // K362 (Serhat 16 Kas)   // F36: no empty strip when there is no switch
-  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0), o = 13; return `<colgroup><col style="width:7%"><col style="width:${93 - n * o}%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th><th>W–L–T${incl ? '<i class="ld" title="Includes this week\'s live score"></i>' : ''}</th><th>GB</th>${wide ? '' : '<th class="wlt2">W–L–T</th>'}${lwCol ? `<th class="lwh" title="This week's score (category wins) and opponent">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${nxCol ? `<th class="nxh" title="Next week's opponent">W${NX.week}</th>` : ''}${showH ? '<th>Haram</th>' : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
+  const ctl = `<div class="stc3">${sgl}${live ? `<div class="pseg"><button data-stl="done" aria-pressed="${!incl}">Completed</button><button data-stl="live" aria-pressed="${incl}">Incl. W${CUR.week}</button></div>` : '<span></span>'}<span class="sthw${wide ? ' stw0' : ''}"><button class="tgl" data-sth role="switch" aria-checked="${showH}" aria-pressed="${showH}"><span>Haram</span><i></i></button><button class="sti" data-sti aria-expanded="${stInf}" aria-label="What the green and red numbers mean" title="What the green and red numbers mean">i</button></span></div>${stInf ? `<div class="stinf"><p><b class="up">▲</b><b class="dn">▼</b> next to a name: places gained or lost in the standings since last week.</p><p><b>Haram</b> (switch on): category points minus what the team would average against a random opponent each week. <b class="up">+</b> green = the schedule helped (more than earned), <b class="dn">−</b> red = it hurt (less than earned).</p></div>` : ''}`;   // K362 (Serhat 16 Kas)   // F36: no empty strip when there is no switch
+  return `<div class="card stand stA${wide ? ' stw' : ''}"><div class="chd2">${SEGH}</div>${ctl}<table>${wide && !ck.length ? (() => { const n = 2 + (lwCol ? 1 : 0) + (nxCol ? 1 : 0) + (showH ? 1 : 0), o = 13; return `<colgroup><col style="width:7%"><col style="width:${87 - n * o}%"><col style="width:6%">${`<col style="width:${o}%">`.repeat(n)}</colgroup>`; })() : ''}${wide && ck.length ? (() => { const L = 3.5 + 15 + 4 + 7.5 + 5 + (lwCol ? 5.5 : 0) + (showH ? 6 : 0); return `<colgroup><col style="width:3.5%"><col style="width:15%"><col style="width:4%"><col style="width:7.5%"><col style="width:5%">${lwCol ? '<col style="width:5.5%">' : ''}${showH ? '<col style="width:6%">' : ''}${ck.map(() => `<col style="width:${((100 - L) / ck.length).toFixed(2)}%">`).join('')}</colgroup>`; })() : ''}<thead><tr><th class="rk">#</th><th class="tl" style="text-align:left">Team</th>${wide ? '<th class="mvc" title="Places gained or lost since last week">±</th>' : ''}<th>W–L–T${incl ? '<i class="ld" title="Includes this week\'s live score"></i>' : ''}</th><th>GB</th>${wide ? '' : '<th class="wlt2">W–L–T</th>'}${lwCol ? `<th class="lwh" title="This week's score (category wins) and opponent">W${CUR.week}${incl ? '' : '<i class="ld"></i>'}</th>` : ''}${nxCol ? `<th class="nxh" title="Next week's opponent">W${NX.week}</th>` : ''}${showH ? `<th class="hrmh">Haram${wide ? `<button class="sti" data-sti aria-expanded="${stInf}" aria-label="What Haram means" title="What Haram means">i</button>` : ''}</th>` : ''}${D.cats.filter(c => ck.includes('c_' + c.key)).map((c, i) => `<th class="cpt${i ? '' : ' cp0'}">${c.short}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;   // Serhat 2 Nov: back to the green bars, no dashed line
 }
 const isLive = w => w === CUR && LIVEOK && !LV.err && LV.today && LV.today.games.some(g => g.state === 'in');
 const TABS = {week: [['mu','Matchups'],['stat','Team Stats'],['haram','Haram'],['pl','Player Stats']], season: [['table','Standings'],['sstat','Team Stats'],['spl','Player Stats']]};
@@ -12448,9 +12469,10 @@ function scrollKeep(){ if (WIDE.matches) document.querySelectorAll('.wchips .wcs
   // K82 (Serhat 3 Nov, phone: the strip jumped to centre the tapped day): a chip already in view stays where it is; one off screen glides in
   // K85 / K86 (Serhat 3 Nov): the strip is rebuilt on every tap; put it back where the finger left it first, then judge "in view"
   if (c) el.scrollLeft = c.x;
-  if (c && c.id === id) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return;
-    const inView = a.left >= b.left - 1 && a.right <= b.right + 1, first = !c;
-    if (!inView || first || WIDE.matches) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first || WIDE.matches) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }   // Serhat 4 Nov, PC: the arrow's pick off screen must come into view (a smooth scroll was undone by the next repaint)
+  const vis0 = (() => { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); return b.width && a.left >= b.left - 1 && a.right <= b.right + 1; })();   // K619: the picked week kept off screen (first measured at width 0) is brought in
+  if (c && c.id === id && vis0) el.scrollLeft = c.x; else { const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (!b.width) return;
+    const inView = a.left >= b.left - 1 && a.right <= b.right + 1, first = !c || c.id === id;
+    if (!inView || first) { const to = el.scrollLeft + a.left - b.left - (b.width - a.width) / 2; if (first || WIDE.matches) el.scrollLeft = to; else el.scrollTo({left: to, behavior: 'smooth'}); }   // K619 (Serhat 23 Kas 14:25, PC Haram: a click on a week in view re-centred the strip — it jumped): only a chip out of view is brought in · Serhat 4 Nov, PC: the arrow's pick off screen must come into view (a smooth scroll was undone by the next repaint)
     SCRK[k] = {id, x: el.scrollLeft}; }
   if (!el._sk) { el._sk = 1; el.addEventListener('scroll', () => { const o = el.querySelector('.wch.on, .gsd.on'); SCRK[k] = {id: o ? (o.dataset.wk || o.dataset.gday || o.textContent) : '', x: el.scrollLeft}; }, {passive: true}); } }); }
 let WBX = null;
