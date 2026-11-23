@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** Rental calls are too optimistic: 14 of 27 measured played below the tier. → Lower the default tier for Rental by one unless the take names the reason.
 - **high** SELL HIGH calls are too optimistic: 25 of 45 measured played below the tier. → Lower the default tier for SELL HIGH by one unless the take names the reason.
 - **mid** Lint 'q_rotation_link' fired 41 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'no_return_date' fired 36 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'no_return_date' fired 32 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'num_not_in_data' fired 28 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
