@@ -10012,8 +10012,8 @@ function pcard(name){
     // K449 (Serhat 19 Kas, Caruso "Tomorrow 02:00"): the day is the tip-off's own day in the viewer's time zone, like its clock time
     // (an NBA Friday-night game is "Sat 21 02:00" in Amsterdam); without a tip time, the NBA day
     const lk = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
-    const LDAY = (g, d) => { const t = g && g[2] ? new Date(g[2]) : null; if (!t || isNaN(t)) return wd(d) === 'Today' || wd(d) === 'Tomorrow' ? wd(d) : wd(d) + ' ' + new Date(d + 'T12:00:00Z').getUTCDate();
-      const n = new Date(), td = lk(n), tm = lk(new Date(n.getTime() + 864e5)), k = lk(t); return k === td ? 'Today' : k === tm ? 'Tomorrow' : t.toLocaleDateString('en-GB', {weekday: 'short'}) + ' ' + t.getDate(); };
+    // K635 (Serhat 23 Kas 17:06, Hayes "Tomorrow @ LAL 04:00" for tonight's game): the NBA day, as in Games — tonight's game is Today even when it tips after midnight here (K449 replaced)
+    const LDAY = (g, d) => wd(d) === 'Today' || wd(d) === 'Tomorrow' ? wd(d) : wd(d) + ' ' + new Date(d + 'T12:00:00Z').getUTCDate();
     let wp = wkOf(today);
     const rows = ds.map((d, i) => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], j = all.indexOf(d), b2 = (j > 0 && addDay(all[j - 1], 1) === d) || (all[j + 1] && addDay(d, 1) === all[j + 1]), x = pd[d];
       const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
