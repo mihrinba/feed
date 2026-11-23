@@ -7889,7 +7889,7 @@ html body #out .card.stand.stA th.hrmh .sti{all:unset;cursor:pointer;display:inl
 @media (hover:hover){ #tnews .wvc:hover,#tnews .wvr:hover{filter:brightness(.98)} }
 /* K634 (Serhat 23 Kas 15:46, design O1 a+c): Outlook — label as the title, the timeline under it */
 :root{--o1-g:#2f8f5b;--o1-o:#c9c5bd} :root[data-theme="dark"]{--o1-g:#3fae72;--o1-o:#4a505c}
-html body .olk.o1 .o1h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 14px}
+html body .olk.o1 .o1h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 14px 0}   /* K642 (Serhat 23 Kas 19:16): air above the heading */
 html body .olk.o1 .o1h .olbh{margin:0;padding:0}
 html body .olk.o1 .o1big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:6px 14px 0}
 html body .olk.o1 .o1big b{font:600 28px/1 Oswald,sans-serif;letter-spacing:.02em} html body .olk.o1 .o1big span{font:600 15px/1.2 Inter,sans-serif}
@@ -10633,7 +10633,10 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   const IC = (D.injC || {})[name], newsTxt = ((D.news || {})[name] || []).map(n => (n.t || '').trim());
   if (IC && IC.c && !newsTxt.includes(IC.c.trim())) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span><b>Injury report</b></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   const USED = new Set(Object.values(UND));
-  ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story' && !USED.has(n) && (FRESH(n.at) || (stillOut && n === injN))).forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
+  // K641 (Serhat 23 Kas 19:10, Bassey): a box-score recap ("recorded 13 points … during Sunday's win") of a game we wrote a game note on says nothing new — not shown; without our note it stays
+  const RECAP = /\b(recorded|ended with|finished with|posted|totaled|tallied|produced|logged|supplied|contributed|had)\b[^.]*\b(points?|rebounds?|assists?)\b/i, GN = adv.filter(x => x.kind === 'game' && x.date).map(x => x.date);
+  const dupRecap = n => !INJ.test(n.t) && RECAP.test(n.t) && GN.some(d => { const h = (Date.parse(n.at) - Date.parse(d + 'T12:00:00Z')) / 36e5; return h >= 11 && h <= 60; });   // after that night's game (≥ 23:00 UTC), within two days
+  ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story' && !USED.has(n) && !dupRecap(n) && (FRESH(n.at) || (stillOut && n === injN))).forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
     const ij = INJ.test(n.t), m1 = /^.*?[.!?](?=\s+["'(]?[A-Z0-9])/.exec(n.t), fs0 = m1 ? m1[0] : n.t, rs0 = n.t.slice(fs0.length).trim(), short = rs0 && rs0.split(/\s+/).length < 5, fs = short ? n.t : fs0, rest = short ? '' : rs0;   // K375: a sentence ends at . ! ? + space + a capital (not "DailyThunder.com", "Jr."); a stub of < 5 words joins the headline   // F122: the first sentence is the headline, the rest under it
     const hb = fs.split(/\s+/).length <= 10 && rest;   // K379 (Serhat 16 Kas 21:03): a bold headline only when it is short and something follows; else the tag and plain text
     items.push({at: n.at, na: n.at, h: `<div class="v1n${ij ? ' i' : ''} v2n" data-at="${esc(n.at)}"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span>${hb ? `<b>${esc(fs)}</b>` : ''}</div>
