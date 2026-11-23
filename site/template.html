@@ -7895,7 +7895,7 @@ html body .olk.o1 .o1big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4p
 html body .olk.o1 .o1big b{font:600 28px/1 Oswald,sans-serif;letter-spacing:.02em} html body .olk.o1 .o1big span{font:600 15px/1.2 Inter,sans-serif}
 .o1-keep{color:#1f6b3e} .o1-drop{color:#a3362a} .o1-hold{color:#4b3fa0} .o1-stream{color:#1d6fa8} .o1-watch{color:#946200} .o1-sell,.o1-buy{color:var(--ink)}
 :root[data-theme="dark"] .o1-keep{color:#62d394} :root[data-theme="dark"] .o1-drop{color:#ff8b7b} :root[data-theme="dark"] .o1-hold{color:#a99cf2} :root[data-theme="dark"] .o1-stream{color:#7cc0f2} :root[data-theme="dark"] .o1-watch{color:#f0b54a}
-html body .olk.o1 .o1tl{position:relative;height:66px;margin:12px 14px 2px}
+html body .olk.o1 .o1tl{position:relative;height:62px;margin:10px 14px 0}
 html body .olk.o1 .o1tl.o1ab{height:94px} html body .olk.o1 .o1tl.o1ab .o1ln{top:46px} html body .olk.o1 .o1tl.o1ab .o1n{top:36px}
 html body .olk.o1 .o1ln{position:absolute;left:12px;right:12px;top:18px;height:4px;border-radius:2px}
 html body .olk.o1 .o1n{position:absolute;top:8px;text-align:center;transform:translateX(-50%);white-space:nowrap}
@@ -10569,9 +10569,9 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'now' + (T.role === 'out' ? '' : mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
     const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
     const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
-    const after = end ? (good(T.ros) ? 'ROSTER' : 'DROP') : '', ab = after && after !== w0 ? `<span class="o1bl o1-${after === 'ROSTER' ? 'keep' : 'drop'}" style="left:${Math.round((mid + 100) / 2)}%">${after} <em>after</em></span>` : '';
+    const after = end ? (good(T.ros) ? 'ROSTER' : 'DROP') : '', ab = false && after && after !== w0 ? `<span class="o1bl o1-${after === 'ROSTER' ? 'keep' : 'drop'}" style="left:${Math.round((mid + 100) / 2)}%">${after} <em>after</em></span>` : '';
     const nd = (al, l, b, sm, c) => `<div class="o1n o1n-${al}"${al === 'm' ? ` style="left:${l}%"` : ''}><i class="o1d-${c}"></i><b>${esc(b)}</b><small>${esc(sm)}</small></div>`;
-    const rail = ros ? `<div class="o1tl${ab ? ' o1ab' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, V1D(end), mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
+    const rail = ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, V1D(end), mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 5 * 864e5 ? `written ${sd(wAt)}, more than 5 days ago` : '');
     return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>` : ''}${rail}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
