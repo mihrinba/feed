@@ -683,14 +683,15 @@ PROBE = r"""
   // R167 (K399, Serhat 17 Kas 19:49): kartta metindeki oyuncu adları tıklanır (o oyuncunun kartı)
   { const ln = [...document.querySelectorAll('#help .pln[data-pc]')].filter(vis); if (ln.some(e => !e.onclick)) add('R167', `${ln.filter(e => !e.onclick).length} oyuncu adı tıklanmıyor (${ln.find(e => !e.onclick).textContent})`); }
   // R129 (F97, Serhat 10 Kas): Experimental features kapalıyken (varsayılan) görüş etiketi çipi (CORE / WATCH …) hiçbir yerde görünmez, Players filtresinde
-  // Tier / Our view grupları yok; açıkken (pl_xp) gruplar var. Ayarlarda anahtar var (set).
+  // Tier / Our view grupları yok; açıkken (pl_xp) gruplar var. K622 (Serhat 23 Kas 14:48): Experimental hep açık, Ayarlarda anahtar yok.
   { const xp = document.documentElement.classList.contains('xp');
     if (!xp) { const ch = [...document.querySelectorAll('.tgb, .gl-lb, .p8lb, .p8tl, .f84lb, .xpo')].filter(vis); if (ch.length) add('R129', `${ch.length} etiket çipi görünüyor (${name(ch[0])})`);
       const g = [...document.querySelectorAll('#out .pfp2 .pft')].filter(vis).map(e => e.textContent.trim().toLowerCase()); if (g.some(t => /tier|view|tags/.test(t))) add('R129', `filtre grubu görünüyor: ${g.join(' / ')}`);
       if (localStorage.getItem('ptags')) add('R129', `gizli etiket filtresi uygulanıyor: ${localStorage.getItem('ptags')}`); }
     if (view === 'pl_xp' && !xp) add('R129', 'pl_xp: Experimental açılamadı');
     if (view === 'pl_xp' && xp && !document.querySelector('#out .pfp2 [data-ptag]')) add('R129', 'Experimental açıkken Tier / Our view grupları yok');
-    if (view === 'set' && !document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı yok'); }
+    if (!xp) add('R129', 'Experimental features kapalı (K622: hep açık olmalı)');
+    if (view === 'set' && document.querySelector('#setXp')) add('R129', 'Ayarlarda Experimental features anahtarı hâlâ var (K622: kaldırıldı)'); }
   // R147 (Serhat 13 Kas: Games'te maçın altında yalnız "Back" / "Bench → starter" çipli, yazısız satırlar): Analysis listesindeki her girdinin yazısı var
   document.querySelectorAll('.gl-tb .gl-ti, tr.gl-nt').forEach(e => { if (!e.querySelector('.gl-tx') || !e.querySelector('.gl-tx').textContent.trim()) add('R147', `yazısız analiz girdisi: ${(e.querySelector('[data-pc]') || e).textContent.trim().slice(0, 20)}`); });
   // R146 (F99, Serhat 12 Kas; ikinci tur: telefonda dönem satırı karttan taşmış, "vs" skora binmişti ve bu kural yakalamamıştı — kutu sığıyordu,

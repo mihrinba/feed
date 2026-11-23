@@ -7787,7 +7787,8 @@ html body #out .gfr .gtt[style]{margin:0 !important;border-left:0 !important;bac
   html body #sheet .pcd.pc1 table.wtt td.rs .n1wl{font-style:normal;font-weight:800;margin-right:4px}
   html body #sheet .pcd.pc1 table.wtt td.dn{color:var(--muted);font-style:italic;font-weight:500}
   html body #sheet .pcd.pc1 table.wtg tr.glx{display:none} html body #sheet .pcd.pc1 .wtb.wtall table.wtg tr.glx{display:table-row}
-  html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]{cursor:pointer} html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]:hover td{background:var(--card)}
+  html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]{cursor:pointer}
+  @media (hover:hover){ html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]:hover td{background:var(--card)} }
 }
 /* K615 (Serhat 23 Kas 14:14): Schedule — the team's dot on the name's centre line */
 html body .scht tbody .schT .tdot{vertical-align:middle;position:relative;top:-1px}
@@ -7821,6 +7822,19 @@ html body #out .card.stand.stA th.hrmh .sti{all:unset;cursor:pointer;display:inl
   html body #out .pf2 .pfr2 .pfz{align-self:center !important;margin:0 0 0 auto !important;display:flex;align-items:center}
 }
 @media (min-width:1080px){ html body #out > .card.stand:has(.sthw.stw0) .stc3{min-height:var(--stc3h,62px);align-items:center} }   /* K618: the control row keeps its height without the Haram switch — every League tab shares one row height (R41), the rows still reach the bottom (R29) */
+/* K623 (Serhat 23 Kas 14:58, design T1): the team page header on wide screens like the phone's — team circle, name with #rank, "W-L-T · 12th of 14"
+   under it, ⇄ a round button top right; no big separate rank */
+@media (min-width:700px){
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h{display:grid !important;grid-template-columns:72px minmax(0,1fr) !important;column-gap:16px !important;align-items:center !important;min-height:0 !important;padding:18px 64px 18px 18px !important;position:relative}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h .tn1av{display:grid !important;width:72px !important;height:72px !important;font-size:19px !important;margin:0 !important;background:rgba(255,255,255,.16) !important;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.35);font-family:Oswald,sans-serif !important;font-weight:600 !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h .tn1rk{display:none !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h h2{font-size:32px !important;line-height:1.05 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1h h2 .tn1rk3{display:inline;font-style:normal;opacity:.8;font-size:24px;margin-left:8px}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n>span{display:block !important;font:600 14px Inter,sans-serif !important;opacity:.85;margin-top:6px}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tn1rk2{display:inline;font-style:normal}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tcbtn{position:absolute !important;top:14px;right:14px;bottom:auto;width:38px !important;height:38px !important;min-height:0 !important;padding:0 !important;margin:0 !important;border-radius:50% !important;display:inline-flex !important;align-items:center;justify-content:center;font-size:17px !important;background:rgba(255,255,255,.16) !important;color:#fff !important;border:0 !important}
+  html body :is(#tpage,#out) .tn1.tph1 .tn1n .tcbtn span.tcbt{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -7871,7 +7885,7 @@ applyTheme(st.get('theme') || (sysDark() ? 'dark' : 'light'));
 // Off: no view-label chips anywhere (CORE / ROSTER / … — CSS: html:not(.xp) hides .xpo and the label classes) and no Tier / Our view
 // filters in Players. XP() is the one switch every renderer asks (t3: the card's notes use it too); new experimental bits get class "xpo".
 const XP = () => document.documentElement.classList.contains('xp');
-document.documentElement.classList.toggle('xp', st.get('xp') === '1');
+document.documentElement.classList.add('xp');   // K622 (Serhat 23 Kas 14:48): Experimental features always on — the Settings switch is gone
 // F101 (Serhat 13 Kas): favorite players, tied to the login (Cloudflare Access e-mail) — /api/fav on the site's Worker keeps the list, so it is
 // the same on every device. FAV = null until the list arrives (no login API: GitHub copy, local file) → no star, no filter. The star sits on the
 // player card; Players › Filters › Show has "Favorites". Screen test / local checks: localStorage 'favmock' ("A|B") stands in for the API.
@@ -8008,11 +8022,11 @@ function openSettings(){
     <div class="setg">Analysis</div>
     ${tkSet()}
     <div class="setg">Advanced</div>
-    <label class="set"><span>Experimental features<small>view labels (CORE, WATCH …) and the Tier / Our view filters in Players</small></span><input type="checkbox" id="setXp" ${XP() ? 'checked' : ''}><i></i></label>
+    
     <details class="dbgd"><summary>Data status${(D.checks || []).length ? ` <i class="cbadge cbin">${D.checks.length}</i>` : ''}</summary>${debugInfo()}</details>
     <details class="dbgd setr"><summary>How to read this page</summary><div class="hlp">${HELP[helpKey()] || ''}</div></details>`;
   $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); drawIcons(); };
-  $('#setXp').onchange = e => { st.set('xp', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('xp', e.target.checked); cache = {}; paint(); };
+  if ($('#setXp')) $('#setXp').onchange = e => { st.set('xp', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('xp', e.target.checked); cache = {}; paint(); };
   $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); };
   $('#help').querySelectorAll('[data-stk],[data-stp]').forEach(b => b.onclick = e => { e.stopPropagation();
     if (b.dataset.stk) { glTkF = b.dataset.stk; st.set('tkf', glTkF); } else { glTkP = b.dataset.stp; st.set('tkp', glTkP); }
@@ -12551,7 +12565,7 @@ async function meLoad(){ const M = await meCall(); if (!M) return; MEON = true; 
   if (M.team && teams.includes(M.team) && sel.value !== M.team) { sel.value = M.team; try { localStorage.setItem('me', M.team); } catch (e) {} showMe(); openMu = null; ch = true; }
   else if (!M.team && sel.value) meCall({team: sel.value});
   if (!ch) return;
-  applyTheme(st.get('theme') || (sysDark() ? 'dark' : 'light')); document.documentElement.classList.toggle('xp', st.get('xp') === '1');
+  applyTheme(st.get('theme') || (sysDark() ? 'dark' : 'light')); document.documentElement.classList.add('xp');
   heatOn = st.get('heat') !== '0'; glTkF = ['all', 'rel', 'none'].includes(st.get('tkf')) ? st.get('tkf') : 'rel'; glTkP = st.get('tkp') === 'in' ? 'in' : 'below'; pjOn = st.get('pjon') === '1';
   BUILD = new Set((st.get('build') || '').split(',').filter(Boolean)); pRank = st.get('prank') === 'my';
   cache = {}; drawIcons(); render(); }
