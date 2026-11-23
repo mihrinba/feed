@@ -33,6 +33,7 @@ jobs:
           python collectors/yahoo_pages.py | tee out.txt
           echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           python collectors/pending_trades.py || true   # Serhat 15 Kas: takas Yahoo'da işlenene kadar kadroya yeniden uygulanır
+          python collectors/yahoo_results.py --probe || true   # F209 (23 Kas): Yahoo'nun hafta sonuçları; --probe geçici (ayrıştırıcı yazılınca kalkar)
       - name: Commit
         run: |
           git config user.name "mihrinba-bot"; git config user.email "bot@users.noreply.github.com"
