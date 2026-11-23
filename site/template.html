@@ -9864,7 +9864,7 @@ function pcard(name){
   const q3c = (x, po) => { const ds = gIn(x.start, x.end).sort(), b2 = ds.filter((d, i) => i && addDay(ds[i - 1], 1) === d).length;
     const r = nxRet && nxRet !== '9999' ? nxRet : '', av = nxOut ? (r ? ds.filter(d => d >= r) : []) : ds, f = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
     const pj = !po && PJ0 && PJ0.next && PJ0.next.week === x.week ? pjG('next') : null;
-    const v = nxOut && !av.length ? 'out' : pj != null && pj < av.length - .05 ? `<span class="pjv pjg">${pj.toFixed(1)}</span>` : String(av.length);
+    const v = nxOut && !av.length ? 'out' : String(av.length);   // K605 (Serhat 23 Kas 12:29: "remove projected games from here"): scheduled games only, no purple expected count
     // K566 (Serhat 22 Kas 18:44, design G2, W6 too): the team's games against the league that week — the most a team plays: green line, the fewest: red line
     const lg = LGWK(x.start, x.end), gc = lg && lg.hi > lg.lo ? (ds.length >= lg.hi ? ' gmx' : ds.length <= lg.lo ? ' gmn' : '') : '';
     return `<div class="q3w${po ? ' po' : ''}${gc}" title="W${x.week}: ${f(x.start)} – ${f(x.end)} · ${av.length} game${av.length === 1 ? '' : 's'}${b2 ? ` · ${b2} back-to-back` : ''}${lg ? ` · teams play ${lg.lo}–${lg.hi}` : ''}"><small>W${x.week}</small><b>${v}</b><i>${b2 ? 'B2B' : ''}</i></div>`; };
