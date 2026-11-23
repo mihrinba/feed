@@ -25,6 +25,7 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 
 | # | Öncelik | Sorun | Durum | Dal |
 |---|---|---|---|---|
+| F208 | P2 | **Market · our call menüsünde sayı** (Serhat 23 Kas 09:40: "filtrelendikten sonra kaç kalacağı görünebilir mi, çok mu yavaşlatır"). Her etiketin yanında, o anki görünümün diğer filtreleriyle (Free agents / takım, pozisyon…) kaç oyuncu kalacağı: "Stream · 6"; 0 ise bugünkü gibi "none today". Bugün `MKTN` (template.html) bütün oyuncuları sayıyor, görünüm filtresini değil. Maliyet: menü açılınca bir kez, ~500 satır × 8 etiket; fark edilmez. | açık (onay bekliyor) | F188 | main |
 
 ## 2. Bilinen sorunlar
 
@@ -73,6 +74,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev 19 Kas: CSS ile denendi, 1.14 zoom yüzünden tablo altı değişmedi; geri alındı, açık. |
+| K599 | P1 | **Etiket ufku: Hunter ROSTER, Bassey STREAM** (Serhat 23 Kas 09:38: "Hunter'a ROSTER diyoruz ama 38 dakikayla bile zar zor Top 150, upside yok; Bassey'nin 2 haftası temiz belki Top 100, o daha zayıf STREAM alıyor"). Veri (proj_week): W7 (30 Kas–13 Ara, iki haftalık; bugün alınan ilk burada oynar) Bassey #98, Hunter #141; W8 Bassey #142, Hunter #138; ROS Hunter #141 (aralık Top 150–150+, senaryo yok), Bassey #167. Neden: (1) `final_label` "ROSTER · until" yükseltmesi sezon sırasına (`rank_now` 158, yedek maçları dahil) bakıyor, dönemin kademesine (Top 100) değil; (2) gri bölgede (ROS 101–150) ROSTER yalnız forma bakıyor, upside yoksa da veriliyor. Öneri: (1) dönem kademesi Top 100 ya da daha iyi ve dönem ≥ 10 gün → "ROSTER · until <tarih>"; (2) gri bölgede upside yoksa (aralığın iyi ucu Top 150, yukarı senaryo yok) en çok WATCH. KR-52'yi değiştirir, onay bekliyor. | açık (karar bekliyor) | KR-52, KR-45 | main |
 
 ## 3. Hatırlatmalar
 
