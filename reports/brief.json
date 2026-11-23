@@ -1,35 +1,9 @@
 {
  "source": "views",
- "play_week": 6,
- "play_start": "2026-11-23",
+ "play_week": 7,
+ "play_start": "2026-11-30",
  "moves": [],
  "pool": [
-  {
-   "name": "Aaron Gordon",
-   "team": "DEN",
-   "owner": "FA",
-   "pos": [
-    "C",
-    "F"
-   ],
-   "pos_verified": false,
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-22",
-    "window": null
-   },
-   "note": "Neemias Queta'den iyi değil (görüşe göre)"
-  },
   {
    "name": "Alex Caruso",
    "team": "OKC",
@@ -218,6 +192,34 @@
  ],
  "drops": [
   {
+   "name": "Kevin Huerter",
+   "team": "DET",
+   "owner": "Underwood",
+   "pos": [
+    "G"
+   ],
+   "pos_verified": false,
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "dönem ~1.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı",
+    "label": "STREAM",
+    "role": "borrowed",
+    "at": "2026-11-18",
+    "window": {
+     "tier": "Top 100",
+     "end": "2026-12-01",
+     "source": "görüş"
+    }
+   }
+  },
+  {
    "name": "Jaxson Hayes",
    "team": "UTA",
    "owner": "Underwood",
@@ -295,34 +297,6 @@
    }
   },
   {
-   "name": "Kevin Huerter",
-   "team": "DET",
-   "owner": "Underwood",
-   "pos": [
-    "G"
-   ],
-   "pos_verified": false,
-   "view": {
-    "week": "Top 100",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "dönem Top 100 ~1.12'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-11-18",
-    "window": {
-     "tier": "Top 100",
-     "end": "2026-12-01",
-     "source": "görüş"
-    }
-   }
-  },
-  {
    "name": "Matisse Thybulle",
    "team": "LAL",
    "owner": "Underwood",
@@ -374,14 +348,28 @@
   }
  ],
  "protected": [
-  "Tyler Herro",
-  "Kel'el Ware",
   "Austin Reaves",
+  "Kel'el Ware",
+  "Grayson Allen",
   "Karl-Anthony Towns",
   "Davion Mitchell",
-  "Grayson Allen"
+  "Tyler Herro"
  ],
  "alerts": [
+  {
+   "player": {
+    "name": "Jaxson Hayes",
+    "team": "UTA",
+    "owner": "Underwood",
+    "pos": [
+     "C"
+    ],
+    "pos_verified": true
+   },
+   "texts": [
+    "Out: Hayes (knee) has been ruled out for the remainder of Sunday's game against the Mavericks, Grant Afseth of Dall"
+   ]
+  },
   {
    "player": {
     "name": "Grayson Allen",
@@ -394,7 +382,7 @@
     "pos_verified": false
    },
    "texts": [
-    "Out: Allen (concussion) has been ruled out for Friday's game against Atlanta."
+    "Out: Allen (concussion) has been ruled out for Monday's game against the Grizzlies."
    ]
   },
   {
@@ -408,55 +396,17 @@
     "pos_verified": true
    },
    "texts": [
-    "Out: Reaves (heel) was a full participant in Sunday's practice, Thuc Nhi Nguyen of the Los Angeles Times reports."
-   ]
-  },
-  {
-   "player": {
-    "name": "Karl-Anthony Towns",
-    "team": "NYK",
-    "owner": "Underwood",
-    "pos": [
-     "C",
-     "F"
-    ],
-    "pos_verified": false
-   },
-   "texts": [
-    "gün gün: Towns (illness) is questionable to play in Sunday's game against the Pacers."
+    "Out: Reaves (heel) has been ruled out for Monday's game against the Jazz, Jovan Buha of The Athletic reports."
    ]
   }
  ],
- "matchup": {
-  "opp": "Young Bloods",
-  "lead": [
-   "REB",
-   "STL",
-   "FG%",
-   "FT%",
-   "TO"
-  ],
-  "trail": [
-   "PTS",
-   "AST",
-   "BLK",
-   "3PM"
-  ],
-  "gp": [
-   22,
-   24
-  ],
-  "left": [
-   5,
-   9
-  ]
- },
+ "matchup": null,
  "next": {
   "week": 6,
   "opp": "The Monk",
   "mine": 32,
   "theirs": 33,
-  "this_week": false
+  "this_week": true
  },
  "checks": [
   {
@@ -497,9 +447,7 @@
   {
    "code": "uzun_firsat_radarda",
    "text": "Uzun süreli açığı olan boştaki oyuncu radarda",
-   "bad": [
-    "De'Andre Hunter"
-   ]
+   "bad": []
   },
   {
    "code": "ust_aday_taslakta",
@@ -540,15 +488,15 @@
  },
  "lineup": {
   "start": [
-   "Tyler Herro",
-   "Kel'el Ware",
-   "Neemias Queta",
    "Austin Reaves",
+   "Kel'el Ware",
    "John Collins",
+   "Neemias Queta",
    "Karl-Anthony Towns",
-   "Davion Mitchell",
    "Matisse Thybulle",
+   "Davion Mitchell",
    "Zach LaVine",
+   "Tyler Herro",
    "Jaxson Hayes"
   ],
   "bench": [
@@ -594,42 +542,6 @@
    }
   },
   {
-   "name": "Tyler Herro",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 60",
-    "range": [
-     "Top 35",
-     "Top 100"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "CORE",
-    "role": "own",
-    "at": "2026-11-22",
-    "window": null
-   }
-  },
-  {
-   "name": "Neemias Queta",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-22",
-    "window": null
-   }
-  },
-  {
    "name": "Austin Reaves",
    "view": {
     "week": "Top 35",
@@ -640,7 +552,7 @@
     ],
     "up": null,
     "up_if": null,
-    "why": "sakat ama ~23.11 dönüyor",
+    "why": "sakat ama ~27.11 dönüyor",
     "label": "STASH",
     "role": "out",
     "at": "2026-11-19",
@@ -666,25 +578,39 @@
    }
   },
   {
-   "name": "Jaxson Hayes",
+   "name": "Tyler Herro",
    "view": {
-    "week": "Top 150",
-    "ros": "150+",
+    "week": "Top 60",
+    "ros": "Top 60",
     "range": [
-     "Top 150",
-     "150+"
+     "Top 35",
+     "Top 100"
     ],
     "up": null,
     "up_if": null,
-    "why": "dönem Top 150 ~4.12'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-11-21",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-12-04",
-     "source": "görüş"
-    }
+    "why": "",
+    "label": "CORE",
+    "role": "own",
+    "at": "2026-11-22",
+    "window": null
+   }
+  },
+  {
+   "name": "John Collins",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-22",
+    "window": null
    }
   },
   {
@@ -706,28 +632,6 @@
    }
   },
   {
-   "name": "Kevin Huerter",
-   "view": {
-    "week": "Top 100",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "dönem Top 100 ~1.12'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-11-18",
-    "window": {
-     "tier": "Top 100",
-     "end": "2026-12-01",
-     "source": "görüş"
-    }
-   }
-  },
-  {
    "name": "Grayson Allen",
    "view": {
     "week": "Top 150",
@@ -746,7 +650,29 @@
    }
   },
   {
-   "name": "John Collins",
+   "name": "Kevin Huerter",
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "dönem ~1.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı",
+    "label": "STREAM",
+    "role": "borrowed",
+    "at": "2026-11-18",
+    "window": {
+     "tier": "Top 100",
+     "end": "2026-12-01",
+     "source": "görüş"
+    }
+   }
+  },
+  {
+   "name": "Neemias Queta",
    "view": {
     "week": "Top 150",
     "ros": "Top 150",
@@ -779,6 +705,28 @@
     "role": "own",
     "at": "2026-11-20",
     "window": null
+   }
+  },
+  {
+   "name": "Jaxson Hayes",
+   "view": {
+    "week": "Top 150",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "dönem Top 150 ~4.12'e kadar",
+    "label": "STREAM",
+    "role": "borrowed",
+    "at": "2026-11-21",
+    "window": {
+     "tier": "Top 150",
+     "end": "2026-12-04",
+     "source": "görüş"
+    }
    }
   }
  ],
@@ -982,7 +930,7 @@
    }
   }
  ],
- "generated_utc": "2026-11-22T22:16:23+00:00",
- "last_game_date": "2026-11-21",
+ "generated_utc": "2026-11-23T06:46:04+00:00",
+ "last_game_date": "2026-11-22",
  "notes": []
 }
