@@ -10750,7 +10750,11 @@ function waiverPanel(me){
   const RU = D.rules || {}, adds = (D.moves || []).filter(m => m.team === me && m.type === 'add'), spent = adds.reduce((n, m) => n + (m.faab || 0), 0);
   const NW_ = NOWW(), wkAdds = NW_ ? adds.filter(m => m.date >= NW_.start && m.date <= NW_.end).length : 0, U = (UP || [])[0];
   const mine = (D.rosters || {})[me] || [], gpN = n => { const v = NXGW(cpNba(n)); return v == null ? null : v; };
-  const nxTot = U ? mine.reduce((k, p) => k + (gpN(p.name) || 0), 0) : null;
+  // K643 (Serhat 23 Kas 20:14): the next matchup's starters only (the locked / planned lineup), beside the opponent's
+  const stOf = t => ((U && U.lineups && U.lineups[t]) || []).filter(x => x.starter && x.player && !['BN', 'IL', 'IL+'].includes(x.pos)).map(x => x.player);
+  const oppT = U ? ((Array.isArray(U.matchups) ? U.matchups : []).find(m => Array.isArray(m) && m.includes(me)) || []).find(x => x !== me) || null : null;
+  const stGP = t => stOf(t).reduce((k, n) => k + (gpN(n) || 0), 0);
+  const nxTot = U && stOf(me).length ? stGP(me) : null, nxOpp = oppT && stOf(oppT).length ? stGP(oppT) : null;
   const L7 = cpData('l7'), L14 = cpData('l14'), lab = n => P8LP(((D.tags || {})[n] || {}).label), first = n => lab(n)[0] || '';
   const ORD = {ROSTER: 0, STREAM: 1, WATCH: 2};
   // my drop line: DROP first, then the weakest by the last 14 days' value (an injured STASH stays off it)
@@ -10762,7 +10766,7 @@ function waiverPanel(me){
   const stash = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && first(n) === 'STASH' && TOPN((D.tags[n] || {}).ros) <= 100).slice(0, 3);
   const H24 = new Date(Date.now() - 864e5).toISOString(), ny = [];
   Object.entries(D.advice || {}).forEach(([n, xs]) => (xs || []).forEach(x => { if (!x.at || x.at < H24 || x.src === 'a') return;
-    if (x.kind === 'watch' && (ownerOf(n) === me || (!ownerOf(n) && /:hit$/.test(x.id || '')))) ny.push({n, at: x.at, t: /:hit$/.test(x.id || '') ? 'watch hit' : /:miss$/.test(x.id || '') ? 'watch missed' : 'watch ended'});
+    if (x.kind === 'watch' && (ownerOf(n) === me || (!ownerOf(n) && /:hit$/.test(x.id || '') && ORD[first(n)] != null))) ny.push({n, at: x.at, t: /:hit$/.test(x.id || '') ? 'watch hit' : /:miss$/.test(x.id || '') ? 'watch missed' : 'watch ended'});
     else if (!ownerOf(n) && ORD[first(n)] != null && x.verdict) ny.push({n, at: x.at, t: '→ ' + first(n), c: first(n)}); }));
   const seenN = new Set(), nys = ny.sort((a, b) => b.at.localeCompare(a.at)).filter(x => !seenN.has(x.n) && seenN.add(x.n)).slice(0, 6);
   const SNm = n => { const p = n.split(' '); return p.length > 1 ? p.slice(1).join(' ') : n; };
@@ -10776,7 +10780,7 @@ function waiverPanel(me){
       ${t.now_why || t.lwhy ? `<p class="wvy">${esc(t.now_why || t.lwhy)}</p>` : ''}
       <div class="wvk">${num('Next wk', g == null ? '–' : g + ' GP')}${num('Last 7', x.r7 ? '#' + x.r7 : '–')}${num('ESPN', e == null ? '–' : (e > 0 ? '+' : e < 0 ? '−' : '') + Math.abs(e).toFixed(1), e > 0.05 ? 'up' : e < -0.05 ? 'dn' : '')}${num('vs ' + (weak ? esc(SNm(weak.n)) : 'drop'), sg(d), d == null ? '' : d >= 0 ? 'up' : 'dn')}</div></div>`; };
   const row = (n, r) => `<div class="wvr" data-pc="${esc(n)}"><b>${esc(n)}</b><small>${r}</small></div>`;
-  const head = `<div class="wvtop"><div class="wvkp">${num('Adds left', RU.adds ? `${Math.max(0, RU.adds - wkAdds)}<i>/ ${RU.adds}</i>` : '–')}${num('FAAB', RU.faab != null ? '$' + (RU.faab - spent) : '–')}${num(U ? 'Week ' + U.week : 'Next week', nxTot != null ? nxTot + '<i> GP</i>' : '–')}</div><p class="wvsub">Claims run every morning · a pick-up plays from the next Monday lock</p></div>`;
+  const head = `<div class="wvtop"><div class="wvkp">${num('Adds left', RU.adds ? `${Math.max(0, RU.adds - wkAdds)}<i>/ ${RU.adds}</i>` : '–')}${num('FAAB', RU.faab != null ? '$' + (RU.faab - spent) : '–')}${num(U ? 'Starters · W' + U.week : 'Next week', nxTot != null ? nxTot + '<i> GP' + (nxOpp != null ? ' · ' + esc((D.abbr || {})[oppT] || SN(oppT)) + ' ' + nxOpp : '') + '</i>' : '–')}</div><p class="wvsub">Claims run every morning · a pick-up plays from the next Monday lock</p></div>`;
   return `<div class="wvp">${head}
     ${nys.length ? `<div class="wvs">Since yesterday</div><div class="wvny">${nys.map(x => `<span data-pc="${esc(x.n)}">${esc(SNm(x.n))} <b class="${x.c ? 'c-' + x.c.toLowerCase() : ''}">${esc(x.t)}</b></span>`).join('')}</div>` : ''}
     <div class="wvs">Worth a claim<em>${fa.length}</em></div>${fa.length ? fa.map(card).join('') : '<p class="tne">No free agent is worth a claim today.</p>'}
@@ -10834,8 +10838,8 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
         return r ? `<p class="tnrt">${X.sev === 'long' ? 'Out · back' : 'Back'} ~${esc(V1D(r))}${X.return && our && X.return.slice(0, 10) !== our ? ` <small>(ESPN ${esc(V1D(X.return))})</small>` : ''}</p>` : '<p class="tnrt">No return date yet</p>'; })()}${cn ? `<div class="tnct${cn.at < X.at ? ' old' : ''}"><span>Analysis · ${esc(WHEN(cn.at))}${cn.at < X.at ? ' · <em>written before this news</em>' : ''}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom, x.n)}` : ''}</div>`; }   // K386: a note older than the injury news is marked and faded (Mobley: the note said back ~Nov 18, the news said ~Nov 29)
     return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt, x.n)}`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
-  const WVON = team === sel.value && !!sel.value; if (TNT === 'wv' && !WVON) TNT = 'team';
-  const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []).concat(WVON ? [['wv', 'Waivers']] : []);   // K633: Waivers last, my team only
+  const WVON = team === sel.value && !!sel.value; if (TNT === 'opp') TNT = WVON ? 'wv' : 'team'; if (TNT === 'wv' && !WVON) TNT = 'team';   // K645 (Serhat 23 Kas 20:14): no Opportunities tab (Waivers does it)
+  const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries']].concat(FAV ? [['fav', 'Favorites']] : []).concat(WVON ? [['wv', 'Waivers']] : []);   // K633: Waivers last, my team only
   const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}</div>`;
   const empty = LG ? 'Nothing important in the last 3 days.' : 'No news this week.';
   el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span title="Marked with an orange bar on the left: news since you last opened this">${(LG ? lNew : nNew) ? '<i class="tnnw"></i>' + (LG ? lNew : nNew) + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div>${tabs}<div class="tnb">${TNT === 'wv' ? waiverPanel(team) : (LG ? lbody : body) || `<div class="tne">${empty}</div>`}</div></div>`;
