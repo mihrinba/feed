@@ -7740,6 +7740,66 @@ html body .gl-gh{position:relative;justify-content:center}
 html body .gl-gh .gl-sc{display:inline-flex;align-items:center;gap:9px}
 html body .gl-gh>em{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
 html body .gl-gh>.gl-gt{position:absolute;left:16px;top:50%;transform:translateY(-50%);margin:0}
+/* K613 (Serhat 23 Kas 14:08, design A): a team's box score inside a thin frame of its colour; the team line a light tint of it */
+html body .gfr{border:2px solid var(--tc);border-radius:14px;overflow:hidden;margin:10px 8px 0}
+html body #out .gfr .gtt[style]{margin:0 !important;border-left:0 !important;background:color-mix(in srgb,var(--tc) 12%,var(--card)) !important}
+/* K614 (Serhat 23 Kas 14:08, designs H3 + A): the player card on wide screens (≥ 1080) — a wider card, the H3 header, full Averages / Game log tables */
+.n1hw,.wtb{display:none}
+@media (min-width:1080px){
+  html body #sheet .box:has(>#help>.pcd.pc1),html body #sheet .box:has(.pcd.pc1){max-width:min(1360px,94vw) !important;width:min(1360px,94vw) !important}
+  html body #sheet .pcd.pc1 .n1band,html body #sheet .pcd.pc1 .pmini{display:none !important}
+  html body #sheet .pcd.pc1 .n1hw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;position:relative;padding:24px 28px 22px;color:#fff;
+    background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 70%,#000) 0%,var(--tc) 55%,color-mix(in srgb,var(--tc) 70%,#fff) 100%);border-radius:inherit}
+  html body #sheet .pcd.pc1 .n1hw .pph{width:124px !important;height:124px !important;border-radius:50%;overflow:hidden;margin:0 !important;background:rgba(255,255,255,.14);box-shadow:0 0 0 4px rgba(255,255,255,.18);position:relative}
+  html body #sheet .pcd.pc1 .n1hw .pph img,html body #sheet .pcd.pc1 .n1hw .pph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  html body #sheet .pcd.pc1 .n1hwn{display:block;font:600 50px/1.02 Oswald,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+  html body #sheet .pcd.pc1 .n1hwt{display:block;font:500 17px Inter,sans-serif;opacity:.85;margin-top:6px}
+  html body #sheet .pcd.pc1 .n1hwc{display:flex;align-items:center;gap:10px;margin-top:12px}
+  html body #sheet .pcd.pc1 .n1hwc .n1tg{font:800 13px Inter,sans-serif;letter-spacing:.08em;padding:5px 12px;border-radius:10px;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+  html body #sheet .pcd.pc1 .n1hwj{font:800 12px Inter,sans-serif;font-style:normal;letter-spacing:.04em;background:#d23a2a;color:#fff;border-radius:7px;padding:4px 9px;text-transform:uppercase}
+  html body #sheet .pcd.pc1 .n1hwr{text-align:right;align-self:end;padding-top:40px}
+  html body #sheet .pcd.pc1 .n1hwr b{display:block;font:600 68px/1 Oswald,sans-serif}
+  html body #sheet .pcd.pc1 .n1hwr small{display:block;font:600 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-top:4px}
+  html body #sheet .pcd.pc1 .n1hwa{position:absolute;top:18px;right:72px;display:flex;gap:10px}
+  html body #sheet .pcd.pc1 .n1hwa>button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;font:600 19px Inter,sans-serif}
+  html:not(.favon) body #sheet .pcd.pc1 .n1hwa>.pfav{display:none !important}
+  html body #sheet .pcd.pc1 .n1hwa>button svg{width:20px;height:20px}
+  html body #sheet .pcd.pc1 .n1hwa .n1cmpt{display:none}
+  html body #sheet .pcd.pc1 .n1cat .avbx,html body #sheet .pcd.pc1 .n1cat .avpn{display:none !important}
+  html body #sheet .pcd.pc1 .n1gw.gm1 .gm1r:not(.gup),html body #sheet .pcd.pc1 .n1gw.gm1 .gm1c,html body #sheet .pcd.pc1 .n1gw.gm1 .gm1m{display:none !important}
+  html body #sheet .pcd.pc1 .wtb{display:block;background:var(--soft);border-radius:14px;padding:14px 12px;margin:0 0 14px;overflow-x:auto}
+  html body #sheet .pcd.pc1 .n1{grid-template-columns:minmax(0,370px) minmax(0,1fr) !important}
+  html body #sheet .pcd.pc1 .n1R{padding-right:18px !important;box-sizing:border-box}
+  html body #sheet .pcd.pc1 .wth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  html body #sheet .pcd.pc1 .wth b{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  html body #sheet .pcd.pc1 .wth em{font:500 12px Inter,sans-serif;font-style:normal;color:var(--muted)}
+  html body #sheet .pcd.pc1 table.wtt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font:600 13px Inter,sans-serif}
+  html body #sheet .pcd.pc1 table.wtt th{font:700 10px Inter,sans-serif;letter-spacing:.05em;color:var(--muted);text-align:right;padding:6px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+  html body #sheet .pcd.pc1 table.wtt td{text-align:right;padding:7px 5px;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);white-space:nowrap;color:var(--ink)}
+  html body #sheet .pcd.pc1 table.wtt td.s{color:var(--muted);font-weight:500}
+  html body #sheet .pcd.pc1 table.wtt .l{text-align:left}
+  html body #sheet .pcd.pc1 table.wtt td.l b{display:block;font-weight:700} html body #sheet .pcd.pc1 table.wtt td.l small{display:block;color:var(--muted);font:500 11.5px Inter,sans-serif}
+  html body #sheet .pcd.pc1 table.wtt tr.gh td{font:800 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 7px 4px;border-bottom:0;text-align:left}
+  html body #sheet .pcd.pc1 table.wtt tr.gh.pj td,html body #sheet .pcd.pc1 table.wtt tr.pj td{color:var(--pj,#6d4fd8)}
+  html body #sheet .pcd.pc1 table.wtt tr.past td:not(.v){color:color-mix(in srgb,var(--ink) 70%,var(--card))}
+  html body #sheet .pcd.pc1 table.wtt td.v .p{color:var(--g,#2f8f5b)} html body #sheet .pcd.pc1 table.wtt td.v .n{color:var(--r,#c6453a)}
+  html body #sheet .pcd.pc1 table.wtt td.gup{color:var(--g,#2f8f5b)} html body #sheet .pcd.pc1 table.wtt td.gdn{color:var(--r,#c6453a)}
+  html body #sheet .pcd.pc1 table.wtt td.rs .n1wl{font-style:normal;font-weight:800;margin-right:4px}
+  html body #sheet .pcd.pc1 table.wtt td.dn{color:var(--muted);font-style:italic;font-weight:500}
+  html body #sheet .pcd.pc1 table.wtg tr.glx{display:none} html body #sheet .pcd.pc1 .wtb.wtall table.wtg tr.glx{display:table-row}
+  html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]{cursor:pointer} html body #sheet .pcd.pc1 table.wtt tbody tr[data-gogame]:hover td{background:var(--card)}
+}
+/* K615 (Serhat 23 Kas 14:14): Schedule — the team's dot on the name's centre line */
+html body .scht tbody .schT .tdot{vertical-align:middle;position:relative;top:-1px}
+html body .scht tbody .schT b{vertical-align:middle}
+/* K614b (Serhat 23 Kas 14:14, "fontlar ve tablo biraz büyüsün, küçük ekranlar bozulmasın"): wide card tables grow with the screen (13 px at 1080 → 15.5 px at 1600+) */
+@media (min-width:1080px){
+  html body #sheet .pcd.pc1 table.wtt{font-size:clamp(13px,.98vw,15.5px) !important}
+  html body #sheet .pcd.pc1 table.wtt th{font-size:clamp(10px,.72vw,11.5px) !important;padding:7px clamp(5px,.45vw,9px) !important}
+  html body #sheet .pcd.pc1 table.wtt td{padding:clamp(7px,.6vw,10px) clamp(5px,.45vw,9px) !important}
+  html body #sheet .pcd.pc1 table.wtt td.l small{font-size:clamp(11px,.78vw,12.5px) !important}
+  html body #sheet .pcd.pc1 .n1{column-gap:14px !important}
+}
 </style>
 </head>
 <body>
@@ -7804,6 +7864,7 @@ async function favCall(body){ const m = st.get('favmock');
   try { const r = await fetch('/api/fav', body ? {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: c.signal, credentials: 'same-origin'} : {signal: c.signal, credentials: 'same-origin', cache: 'no-store'});
     if (!r.ok || !/json/.test(r.headers.get('content-type') || '')) return null; const j = await r.json(); return Array.isArray(j.favs) ? j.favs : null; } catch (e) { return null; } finally { clearTimeout(t); } }
 async function favLoad(){ const L = await favCall(); if (!L) return; FAV = new Set(L); favSync(); if (typeof tab !== 'undefined' && tab === 'pl' && typeof paint === 'function') paint(); }
+document.addEventListener('click', e => { const w = e.target.closest && e.target.closest('[data-wtm]'); if (w) { e.stopPropagation(); const c = w.closest('.wtb'); c.classList.toggle('wtall'); w.textContent = c.classList.contains('wtall') ? 'Fewer games ▴' : w.textContent.replace(/Fewer.*/, '').trim() || 'All games ▾'; } });   // K614: wide Game log, all games
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tnw]'); if (!b) return; e.stopPropagation(); const k = b.dataset.tnw, c = b.closest('.tnwd'); TNWO = TNWO === k ? '' : k;   // F192
   // K497 (Serhat 21 Kas 19:29): closing at the foot of the page does not jump — the boxes stay where they were on screen (room kept under the page until you scroll up)
   const top0 = b.getBoundingClientRect().top, open0 = c.querySelector('[data-tnwp]:not([hidden])'), h0 = open0 ? open0.offsetHeight : 0;
@@ -9401,7 +9462,8 @@ function gamesView(me){
     return !x.vt ? '' : x.pv && x.pv !== x.vt ? `<i class="fmk ${TN(x.vt) < TN(x.pv) ? 'up' : 'dn'}">${esc(x.pv)} → ${esc(x.vt)}</i>` : `<i class="fmk eq">= ${esc(x.vt)}</i>`; };
   const nt = ({n, x}) => `<div class="gnt gnt1"><div class="gnn"><b data-pc="${esc(n)}">${esc(pshort(n))}</b>${own[n] ? `<small class="${own[n].team === me ? 'me' : ''}">${esc(own[n].team === me ? 'yours' : SN(own[n].team))}</small>` : '<small>free agent</small>'}${VMK(x)}</div><p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p></div>`;
   const both = (g, d) => { const seen = new Set(), a = tbox(g, d.aw, seen), h = tbox(g, d.hm, seen), th = t => `<div class="gtt"${NBAC[t] ? ` style="--tc:${TCX(t, t === d.aw ? d.hm : d.aw, t === d.hm)}"` : ''}>${tdot(t)}<b>${esc(NBAN[t] || t)}</b>${REC[t] ? `<small>${REC[t]}</small>` : ''}</div>`;   // F95: the team's colour as a thin stripe on the left
-    return (a === h ? a : th(d.aw) + a + th(d.hm) + h) + tkBlock(g, g.teams, seen); };
+    const fr = (t, x) => NBAC[t] ? `<div class="gfr" style="--tc:${TCX(t, t === d.aw ? d.hm : d.aw, t === d.hm)}">${th(t)}${x}</div>` : th(t) + x;   // K613 (Serhat 23 Kas 14:08, design A): each team's list in a thin frame of its colour
+    return (a === h ? a : fr(d.aw, a) + fr(d.hm, h)) + tkBlock(g, g.teams, seen); };
   // ---- F70 (Serhat 8 Nov, drawing B): Claude's takes inside the box score + "All" (every game of the day, one under the other).
   // Each player: his label (CORE / WATCH …) next to the name; under the row (Inline) or under the game's tables (Below) the chips of what moved
   // tonight (view ▲▼ from the note / the view written that night, starter ↔ bench, back from an injury) and Claude's note on the game.
@@ -9871,6 +9933,28 @@ function pcard(name){
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
       return `<div class="gm1r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<span class="gm1n">${V.map(([k, v]) => `<i class="${mc(g, k)}">${v}</i>`).join('')}</span><span class="gm1v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</span>${gbar}</div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : (nextG ? UPG('rows') : '') + gm1;
+  // K614 (Serhat 23 Kas 13:41 / 14:08, design A): wide card (≥ 1080) — Averages and Game log as full tables: minutes, usage, makes-attempts, percentages,
+  // the nine categories and the value in columns (phones keep the strips with the minutes / usage bar under them)
+  const WTB = (() => {
+    const f1 = v => v == null || isNaN(v) ? '–' : (+v).toFixed(1), pc = (m, a, p) => a ? (m >= a ? '1.00' : (m / a).toFixed(3).replace(/^0/, '')) : p != null ? (p >= 1 ? '1.00' : (+p).toFixed(3).replace(/^0/, '')) : '–';
+    const vv = v => v == null ? '' : `<span class="${v >= 0 ? 'p' : 'n'}">${VF(v).replace(/^([+−-])0\./, '$1.')}</span>`;
+    const row = (lab, sub, t, n, cls, rk, v) => { if (!t) return ''; n = n || 1; const g = k => t[k] == null || t[k] === '' ? null : +t[k] / n, mm = g('min'), u = mm > 0 && t.fga != null ? Math.round(100 * ((g('fga') || 0) + .44 * (g('fta') || 0) + (g('tov') || 0)) * 48 / (mm * 112)) : null;
+      const gp0 = t.gp != null ? t.gp : t.g, gp = gp0 == null ? '–' : Number.isInteger(+gp0) ? gp0 : (+gp0).toFixed(1);
+      return `<tr class="${cls || ''}"><td class="l"><b>${esc(lab)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</td><td class="s">${gp}</td><td class="s">${f1(mm)}</td><td class="s">${u ? u + '%' : '–'}</td><td class="s">${t.fga != null ? f1(g('fgm')) + '-' + f1(g('fga')) : '–'}</td><td>${pc(+t.fgm, t.fga != null ? +t.fga : 0, t.fg)}</td><td class="s">${t.fta != null ? f1(g('ftm')) + '-' + f1(g('fta')) : '–'}</td><td>${pc(+t.ftm, t.fta != null ? +t.fta : 0, t.ft)}</td>${['tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'].map(k => `<td>${f1(g(k))}</td>`).join('')}<td class="v">${vv(v)}</td><td class="s">${rk ? '#' + rk : ''}</td></tr>`; };
+    const H = `<thead><tr><th class="l"></th><th>GP</th><th>MIN</th><th>USG</th><th>FGM-A</th><th>FG%</th><th>FTM-A</th><th>FT%</th><th>3PM</th><th>PTS</th><th>REB</th><th>AST</th><th>ST</th><th>BLK</th><th>TO</th><th>v</th><th>rank</th></tr></thead>`;
+    let rows = '';
+    if (SP) rows += `<tr class="gh"><td colspan="17">This season</td></tr>` + row('Season', yy(SEASON_ID), SP.t, SP.t.gp, '', SP.rk, SP.zt);
+    ['l14', 'l7'].forEach(k => { const P = cpData(k).get(name); if (P) rows += row(k === 'l14' ? 'Last 14 days' : 'Last 7 days', '', P.t, P.t.gp, '', P.rk, P.zt); });
+    try { const pj = PJTABS.slice().reverse().map(([k]) => { const x = pjV(k), y = k === 'ros' ? PJc.ros : PJc[k], pg = {...(y.pg || {})}; if (!pg.min) pg.min = y.min || (PJc.ros.pg || {}).min || PJc.ros.min; return row(x.lab === 'ROS' ? 'Rest of season' : x.lab, 'proj', {...pg, gp: y.g != null ? y.g : null}, 1, 'pj', x.rk, zt9(x.z)); }).join(''); if (pj) rows += `<tr class="gh pj"><td colspan="17">Projected</td></tr>` + pj; } catch (e) {}
+    const old = (older('rows') || []).map(r => row(r.lab, '', r.t, (r.t.gp || r.t.g) && r.t.min > 60 ? (r.t.gp || r.t.g) : 1, 'past', r.rk, zt9(r.z))).join('');
+    if (old) rows += `<tr class="gh"><td colspan="17">Past seasons</td></tr>` + old;
+    const av = rows ? `<div class="wtb"><div class="wth"><b>Averages</b><em>per game · USG = his share of the team's plays while he is on the court</em></div><table class="wtt">${H}<tbody>${rows}</tbody></table></div>` : '';
+    const GN = 15, gl = RV.length ? `<div class="wtb"><div class="wth"><b>Game log</b><em>${RV.length} games · newest first</em></div><table class="wtt wtg"><thead><tr><th class="l">Game</th><th class="l">Result</th><th>MIN</th><th>USG</th><th>FGM-A</th><th>FG%</th><th>FTM-A</th><th>FT%</th><th>3PM</th><th>PTS</th><th>REB</th><th>AST</th><th>ST</th><th>BLK</th><th>TO</th><th>v</th></tr></thead><tbody>${RV.map((g, i) => {
+        const x = i >= GN ? ' glx' : '', tm = g.team || nba, d0 = `<td class="l"><b>${gMD(g.date)}</b><small>${ha(g.date, tm)} ${esc(g.opp)}</small></td><td class="l rs">${res(g.date, tm).replace(/ · $/, '')}</td>`;
+        if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<tr class="dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<td colspan="14" class="l dn">did not play${why ? ' · ' + esc(why) : ''}</td></tr>`; }
+        const u = USG(g), z = gz(g);
+        return `<tr class="${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<td class="s">${Math.round(g.min || 0)}</td><td class="s">${u != null ? u + '%' : '–'}</td><td class="s">${g.fgm}-${g.fga}</td><td class="${mc(g, 'fg')}">${pc(g.fgm, g.fga)}</td><td class="s">${g.ftm}-${g.fta}</td><td class="${mc(g, 'ft')}">${pc(g.ftm, g.fta)}</td>${['tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'].map(k => `<td class="${mc(g, k)}">${g[k]}</td>`).join('')}<td class="v">${vv(z)}</td></tr>`; }).join('')}</tbody></table>${RV.length > GN ? `<button class="n1more wtm" data-wtm>All ${RV.length} games ▾</button>` : ''}</div>` : '';
+    return av + gl; })();
   // head: round photo in the NBA team's colours, name, NBA team · position, the fantasy team with how he got there
   const CURS = ST_.length && !ST_[ST_.length - 1].to && ST_[ST_.length - 1].tr ? ST_[ST_.length - 1] : null;   // K283: he is here by trade
   const how1 = CURS ? ` · trade ${dfmt(CURS.from)}` :   /* 13 Kas (Serhat): the price is said once, on the row of the team that paid it */ tx ? (tx.faab != null ? ` · $${tx.faab} waiver` : ' · waiver') + ' ' + dfmt(tx.date) : dp != null && (!dby || dby === owner) ? ` · $${dp} draft` : '';
@@ -9884,6 +9968,10 @@ function pcard(name){
     const n = nba ? Object.keys(NS).filter(d => d >= today && d < r && plays(d)).length : 0;
     return ` · <span class="oe1">back </span>~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}${n ? `<span class="oe2"> · ${n} game${n > 1 ? 's' : ''}</span>` : ''}`; })();   // K123: phones show the short form "Out · ~Dec 21" 
   const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b>${FAVB(name)}<em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}<button class="n1cmp2" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span class="n1cmpt"> Compare</span></button>${FAVB(name, 'pfb3')}${inj || MSL ? `<i class="pinj">${inj ? `<span class="ijL">${esc(INJW[inj] || inj)}</span><span class="ijS" title="${esc(INJW[inj] || inj)}">${esc({O: 'Out', DTD: 'DTD', Q: 'Q', D: 'D', SUSP: 'Susp'}[inj] || inj)}</span>` + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}<span class="ijL">missed</span><span class="ijS">DNP</span> ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  // K614 (Serhat 23 Kas 13:50 / 14:08, design H3): wide card header — the phone's band at full width: big round photo, big name, NBA team · position,
+  // the fantasy team chip and the injury tag under it, the per-game rank big on the right (and the ROS rank), ☆ and ⇄ top right beside ×
+  const headW = (() => { let rr = null; try { rr = pjV('ros').rk; } catch (e) {}
+    return `<div class="n1hw" style="--tc:${tc}">${ph}<div class="n1hwi"><b class="n1hwn">${esc(name)}</b><span class="n1hwt">${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1hwc">${chip}${inj ? `<i class="n1hwj">${esc(INJW[inj] || inj)}${outEta.replace(/<[^>]+>/g, '')}</i>` : ''}</div></div><div class="n1hwr"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game rank${rr ? ' · ROS #' + rr : ''}</small></div><div class="n1hwa">${FAVB(name, 'pfb3')}<button class="n1cmp2 n1hwx" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄</button></div></div>`; })();
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   // F102 (E4, Serhat 13 Kas: "3.4/4 GP, 3.4 projeksiyon renginde"): expected games — played so far + the chance of each game still to come
   const PJ0 = XP() ? ((D.proj || {}).players || {})[name] : null, ptd = G.some(g => g.date === today && !g.live);
@@ -9948,8 +10036,8 @@ function pcard(name){
   const ownP = ST_.length || OLDD.length || DH.length ? `<div class="n1nw n1owp" hidden><div class="ow2">${ownGroups.join('')}</div></div>` : '';
   const ownF0 = `<div class="n1own"><button class="n1ow" data-ow aria-expanded="false"><i style="background:${owner ? TCOL(owner) : 'var(--muted)'}"></i><b>Ownership</b><span>${owner ? esc(SN(owner)) + how1.replace(/ \d+ \w+$/, '') : 'Free agent'}</span><em>▾</em></button><div class="n1owb" hidden>${OWN.replace('<div class="pcl">Ownership</div>', '')}</div></div>`;
   return `<div class="pcd pc1"><div class="pmini" style="--tc:${tc}" aria-hidden="true"><b>${esc(sn)}</b><span>${esc(nba || '')}${R ? ' · #' + (ri + 1) : ''}</span>${FAVB(name, 'pfm')}<button class="pmx" aria-label="Close">✕</button></div>
-    ${head}<div class="n1"><div class="n1L">${krow0.replace(NXW ? '<div class="n1wkb">' : '\x00', '<div class="n1wkb" data-nxw role="button" tabindex="0" aria-expanded="false">').replace(ownP ? /<div><small>(Acquired|History)<\/small>/ : /\x00/, '<div data-nxw="own" role="button" tabindex="0" aria-expanded="false"><small>$1</small>')}${nxwP}${ownP}<div class="pnwrap" data-nw="${esc(name)}">${feedBlock(name)}</div></div>
-    <div class="n1R"><div class="n1cat">${cats}</div>${projB}<div class="n1gw gm1"><div class="n1s n1gs n1gs2"><span class="n1gst">Games</span></div>${gamesM}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
+    ${head}${headW}<div class="n1"><div class="n1L">${krow0.replace(NXW ? '<div class="n1wkb">' : '\x00', '<div class="n1wkb" data-nxw role="button" tabindex="0" aria-expanded="false">').replace(ownP ? /<div><small>(Acquired|History)<\/small>/ : /\x00/, '<div data-nxw="own" role="button" tabindex="0" aria-expanded="false"><small>$1</small>')}${nxwP}${ownP}<div class="pnwrap" data-nw="${esc(name)}">${feedBlock(name)}</div></div>
+    <div class="n1R"><div class="n1cat">${cats}</div>${WTB}${projB}<div class="n1gw gm1"><div class="n1s n1gs n1gs2"><span class="n1gst">Games</span></div>${gamesM}</div></div></div></div>`;   // wide (Serhat 2 Nov): stats on the right (categories, games), news / take / ownership on the left
 }
 // latest news: headline only (no story text), how long ago, where from; opens the source (S10)
 // K13: the card fetches the player's latest ESPN news in the browser (the pipeline's copy is from the morning), at most every 5 min per player
