@@ -164,7 +164,7 @@ söylemediğini söyler: **neden**.
   görürsek değişeceği `bottom`'da), `Hold` (sakat ama kısa ya da değeri yokluğa değer: kadrosunda tutmak normal), `Nobody` (sakatlıktan
   ligde kimse alınacak kadar yararlanmıyor). Injury notu için Hold / Nobody / Stream / Add (Stream ve Add: takımda kimin alınacağı
   `bottom`'da adıyla); fırsat notu için Add / Stream / Watch / Spec add.
-- **`Spec add` (KR-31):** önündeki oyuncu süresi belirsiz bir sakatlıkla (maç içinde çıktı, teşhis yok / görüntüleme bekleniyor / "re-evaluated")
+- **`Spec add` KALKTI (KR-56, 23 Kas): bu hüküm yazılmaz (`check_takes` HATA); senaryoyu Outlook'un yukarı senaryosu ve notun cümlesi söyler, hüküm Watch / Nobody. Eski kural (tarihçe):** önündeki oyuncu süresi belirsiz bir sakatlıkla (maç içinde çıktı, teşhis yok / görüntüleme bekleniyor / "re-evaluated")
   eksik kalabilecek ve **o eksik kalırsa** bu oyuncunun senaryo sırası (senaryo dakikası × oranlar, **kendin tahmin etme, hesapla:**
   `python3 tools/senaryo.py "<ad>" --min <senaryo dakikası>`; yapısal oran değişikliği varsa `--rate pts=15`) Top 100 içinde ve boşalan dakikayı büyük ölçüde o alacak. `bottom` senaryoyu değeriyle ve zamanlamayla söyler: "If Robinson
   misses games, Huerter plays at a Top 75 pace; a cheap add before Monday's lock." Outlook da aynı senaryoyu bir cümleyle anar.
@@ -627,6 +627,11 @@ Dosyanın `log`'unda olmayan önemli bir haber varsa (sakatlık, rol, koç açı
 "expired". Hat her çalışmada kontrol eder; karar çıkınca `watch` olayı gelir (`must`): `result.status` hit / miss / expired. O zaman
 yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes would come back to 34; they did: 35 over three games."),
 görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
+
+**K630 / K631 (Serhat 23 Kas 15:38–15:46, Burries: not "28+ dakika" dedi, kural 26+ ölçtü; hedef tuttu, görüş değişmedi, yeni kural "bench'te" diye yazıldı):**
+- Okura söylenen sayı makinenin ölçtüğü sayıdır: Watch notunun `bottom`'undaki "NN+ minutes" ile aynı gün yazılan `metric: "min"` kuralının `value`'su aynı (`check_takes` HATA `K630`).
+- Hedef **tuttuğunda** iki yol var: (a) görüş yükselir (kademe / etiket), ya da (b) not, hedef konduğundan beri **neyin değiştiğini** tek cümleyle adlandırır ("the start went to Rollins, so 26 off the bench is a different role") ve yeni kural bu değişikliği ölçer. Değişen bir şey yoksa (b) yoktur: hedef tuttu = yükselt. Kale direği sebepsiz kaydırılmaz.
+- Takımdaki 150+ bir oyuncunun son 7 günün son hükmü Watch ve izleme kuralı açıksa sitede etiketi DROP değil WATCH'tır (K627, KR-56); kural kapanınca (hit / miss / expired ve yenisi yok) DROP'a döner.
 
 ## Projeksiyon ağırlıkları (F32, v8 eki, 4 Kas; **F102, 13 Kas: v2 motoru**) — `player_state.json` → `players.<ad>.proj`
 Projeksiyon motoru (`collectors/projections.py`, her hat çalışmasında → `proj_week.json`; sürüm ayarları `config/projeksiyon.json`,

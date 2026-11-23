@@ -24,9 +24,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "tabL": (1024, 768, False),   # K398 (Serhat 17 Kas 19:48): a landscape tablet without the side menu (#out zoomed 1.14) — the Players head sat on row 2 here
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "team_form", "pl_form", "pl_build"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "team_form", "pl_form", "pl_build", "pl_lab", "tnews_wv"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "team_form": "team", "pl_form": "pl", "pl_build": "pl"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "team_form": "team", "pl_form": "pl", "pl_build": "pl", "pl_lab": "pl", "tnews_wv": "team"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -533,6 +533,33 @@ PROBE = r"""
   // R181 (K607, Serhat 23 Kas 13:41, PC: Waiver / Draft as bare browser buttons): no visible button keeps the browser's default look (grey face, outset border)
   document.querySelectorAll('button').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     if (/outset/.test(c.borderStyle) || ['rgb(239, 239, 239)', 'rgb(240, 240, 240)', 'rgb(233, 233, 237)'].includes(c.backgroundColor)) add('R181', `tarayıcı varsayılan düğmesi: ${name(e)} "${e.textContent.trim().slice(0, 24)}"`); });
+  // R182 (K624): matchup list separators are straight inset lines, not the rounded rows' shadow
+  document.querySelectorAll('#out .mw>.mwl>.mwi+.mwi').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e); if (c.boxShadow !== 'none' && !e.classList.contains('on') && !e.classList.contains('mine')) add('R182', `eşleşme satırı ayırıcısı gölge: ${e.textContent.trim().slice(0, 20)}`); });
+  // R183 (K625): Players › Draft $ holds the draft price only — no waiver price
+  document.querySelectorAll('#out .lgt td.dpc .wvt, #out .lgt td.dpv .wvt').forEach(e => { if (vis(e)) add('R183', `Draft $ sütununda waiver fiyatı: ${e.closest('tr').dataset.pc || ''}`); });
+  // R184 (K626): wide Players (several teams' players) has the short Team column, one cell a row
+  if (W >= 1080 && ['pl', 'pl_day'].includes(view)) { const t = document.querySelector('#out .lgt.pl2'); if (t && vis(t)) { const n = t.querySelectorAll('tbody tr[data-pc]').length, m = t.querySelectorAll('tbody td.tmc').length;
+    if (!t.querySelector('thead th.tmc') || m !== n) add('R184', `Team sütunu yok ya da eksik (${m}/${n})`);
+    t.querySelectorAll('tbody td.tmc').forEach(td => { if (td.scrollWidth > td.clientWidth + 1) add('R184', `Team hücresi taşıyor: ${td.textContent}`); }); } }
+  // R185 (K628): card notes — GAME and OUR TAKE tags have different colours
+  { const g = [...document.querySelectorAll('#sheet .v1tg-g')].find(vis), a = [...document.querySelectorAll('#sheet .v1tg-a')].find(vis);
+    if (g && a && getComputedStyle(g).color === getComputedStyle(a).color) add('R185', 'GAME ve OUR TAKE etiketleri aynı renkte'); }
+  // R186 (K629): Labels on — wide: an "Our call" column whose chips fit; narrow: chips by the names
+  if (view === 'pl_lab') { const t = document.querySelector('#out .lgt.pl2'); if (t && vis(t)) {
+    if (W >= 1080) { if (!t.querySelector('thead th.ocl')) add('R186', 'Labels açık ama Our call sütunu yok');
+      t.querySelectorAll('tbody td.ocl').forEach(td => { if (td.scrollWidth > td.clientWidth + 1) add('R186', `Our call hücresi taşıyor: ${td.closest('tr').dataset.pc}`); }); }
+    else if (!t.querySelector('tbody td.pn .tgb')) add('R186', 'Labels açık ama adların yanında çip yok'); } }
+  // R187 (K633): News › Waivers — every block on one left / right edge, the number boxes do not overflow
+  if (view === 'tnews_wv') { const P = document.querySelector('#tnews .wvp'); if (!P || !vis(P)) add('R187', 'Waivers sekmesi açılmadı');
+    else { const ref = P.querySelector('.wvtop').getBoundingClientRect();
+      P.querySelectorAll('.wvtop, .wvc, .wvl, .wvny').forEach(e => { const r = e.getBoundingClientRect(); if (Math.abs(r.left - ref.left) > 1 || Math.abs(r.right - ref.right) > 1) add('R187', `${e.className} kenarı hizasız (${Math.round(r.left - ref.left)} / ${Math.round(r.right - ref.right)})`); });
+      P.querySelectorAll('.wvk b, .wvkp b, .wvn b').forEach(b => { if (b.scrollWidth > b.parentElement.clientWidth + 1) add('R187', `kutu taşıyor: ${b.textContent.trim().slice(0, 20)}`); });
+      const ks = [...P.querySelectorAll('.wvc')].map(c => [...c.querySelectorAll('.wvk>div')].map(d => Math.round(d.getBoundingClientRect().left)).join(','));
+      if (new Set(ks).size > 1) add('R187', 'oyuncu kartlarındaki sayı kutuları aynı sütunlarda değil'); } }
+  // R188 (K634): Outlook timeline — the node labels never overlap, the balloon stays inside the box, the label title is one line on wide screens
+  document.querySelectorAll('.olk.o1 .o1tl').forEach(tl => { if (!vis(tl)) return; const q = tl.getBoundingClientRect(), ns = [...tl.querySelectorAll('.o1n')].map(n => [...n.children].filter(c => c.tagName !== 'I').map(c => c.getBoundingClientRect()));
+    for (let i = 0; i + 1 < ns.length; i++) ns[i].forEach(a => ns[i + 1].forEach(b => { if (a.right > b.left + 1 && a.bottom > b.top && b.bottom > a.top) add('R188', 'Outlook çizgisinde düğüm yazıları üst üste'); }));
+    tl.querySelectorAll('.o1n, .o1bl').forEach(e => { const r = e.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) add('R188', `Outlook çizgisi taşıyor: ${e.textContent.trim().slice(0, 20)}`); }); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();
@@ -849,6 +876,7 @@ def open_view(p, url, view, phone):
     if view in ("pl_fav", "pl_card", "pl_cv", "pl_co"):   # F101: favorites — the login API stands in as localStorage 'favmock' (two of my players + one more)
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), R = D.rosters || {}, t = Object.keys(R); localStorage.setItem('favmock', [...(R['Underwood'] || []).slice(0, 2), ...(R[t[1]] || []).slice(0, 1)].map(x => x.name).join('|')); }")
     if view == "pl_fav": p.evaluate("() => localStorage.setItem('pfav', '1')")
+    if view == "pl_lab": p.evaluate("() => localStorage.setItem('plab', '1')")   # K629: Players with the Labels switch on
     if view in ("pl_ol", "pl_ols"): p.evaluate("v => localStorage.setItem('olmock', v === 'pl_ols' ? 's' : '1')", view)   # F100: a sample outlook / the same one with a broken fact
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")
     if view in ("nba_sch", "nba_sch_cell"): p.evaluate("() => localStorage.setItem('nbv', 'w')")   # F134: NBA › Schedule   # K257: NBA › Standings (it failed to draw and no screen opened it)
@@ -922,6 +950,7 @@ def open_view(p, url, view, phone):
         p.evaluate("() => { const b = document.querySelector('#sheet [data-nxw]'); if (b) b.click(); }"); p.wait_for_timeout(200)
     if view == "nba_sch_cell": p.evaluate("() => { const c = document.querySelector('.scht td.on'); if (c) c.click(); }"); p.wait_for_timeout(500)   # F134: the sorted week's top team: games + best free agents
     if view == "tnews_inj": p.evaluate("() => { const b = [...document.querySelectorAll('[data-tnews]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#tnews [data-tnt=inj]'); if (b) b.click(); }"); p.wait_for_timeout(400)   # K426: the team's News, Injuries (long position · team · owner lines + status badges)
+    if view == "tnews_wv": p.evaluate("() => { const b = [...document.querySelectorAll('[data-tnews]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500); p.evaluate("() => { const b = document.querySelector('#tnews [data-tnt=wv]'); if (b) b.click(); }"); p.wait_for_timeout(400)   # K426: the team's News, Injuries (long position · team · owner lines + status badges)
     if view in ("uw", "uw_o"): p.evaluate("() => { const b = [...document.querySelectorAll('.tpkh [data-uw]')].find(x => x.offsetParent); if (b) b.click(); }"); p.wait_for_timeout(500)   # F135: Underwater from the Roster header
     if view == "pl_build": pfb() or pch('rank'); p.wait_for_timeout(300)
     if view in ("pl_flt", "pl_xp"): p.evaluate("() => document.querySelectorAll('#out details.pfov').forEach(d => d.open = true)")   # F139: Our view is folded by default   # F136: the Filters panel open (Rank by, the punt chips)

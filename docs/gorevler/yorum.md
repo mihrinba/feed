@@ -54,7 +54,7 @@ Görüş yazdığın her oyuncu için Claude'un işi **formülün bilemeyeceği 
    makul alt ve üst ucuyla aynı komut (ör. 24 ve 30). Senaryolar (`scenarios`) da senaryo dakikasıyla hesaplanır; kademeyi tahminle yazma.
 4. **Neyin değiştireceği:** her tahmin için somut gözlem ve yönü (senaryo `if`; yorumda tek cümle).
 5. **Outlook:** bu tahmini anlatır: rol, beklenen dakika, kategorilerde ne verir / neye mal olur, neyin değiştireceği. Sahipsiz oyuncuda
-   Spec add (KR-31: `tools/senaryo.py` ile senaryo sırası Top 100 ise) ve takvim bağlamı (K338: değeri başkasının B2B dinlenmesine bağlıysa
+   ~~Spec add~~ (KR-56, 23 Kas: kalktı, yazılmaz; eski KR-31: `tools/senaryo.py` ile senaryo sırası Top 100 ise) ve takvim bağlamı (K338: değeri başkasının B2B dinlenmesine bağlıysa
    sıradaki B2B tarihi). **Bizim lig haftalık kilitli:** kısa süreli kuyruk ancak haftanın beklenen değeri kadar işe yarar; zamanlamayı söyle.
 Dış kaynak sonucu yok (KR-28). Bu bölüm v11 / v12'deki "kademeyi ctx.rank üzerine kur" cümleleriyle çakışırsa bu bölüm kazanır.
 

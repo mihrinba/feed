@@ -1199,6 +1199,23 @@ def _owned():
     return _OWNED
 
 
+_WRUL = None
+def active_watch(name):
+    """K627 (Serhat 23 Kas 15:33, Burries): the player's open watch rule (player_notes.json watch_rules, not expired), or None."""
+    global _WRUL
+    if _WRUL is None:
+        try:
+            N = json.load(open(os.path.join(NBA_SEASON, "player_notes.json")))
+            N = N.get("players", N) if isinstance(N, dict) else {}
+        except Exception:
+            N = {}
+        today = dt.date.today().isoformat()
+        _WRUL = {n: [w for w in (x.get("watch_rules") or []) if isinstance(w, dict) and str(w.get("expires") or "9999")[:10] >= today]
+                 for n, x in N.items() if isinstance(x, dict)}
+    L = _WRUL.get(name) or []
+    return L[0] if L else None
+
+
 _INJR = None
 def _inj_ret():
     global _INJR
@@ -1286,7 +1303,8 @@ def view_extra(v, gp=0, name=None, cr=None):
     # does not value — ROS 150+, not out (an injured one is STASH), no dated window still running — is DROP (the market part, if any, stays)
     if name and name in _owned() and v.get("ros") == "150+" and v.get("role") != "out" and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):
         ps0 = TR.label_parts(lb) if lb else []
-        lb = TR.SEP.join(["DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
+        # K627 (Serhat 23 Kas 15:33, Burries "notumuz izle diyor, etiket bırak"): a Watch call (last 7 days) with its rule still open makes him WATCH, not DROP
+        lb = TR.SEP.join(["WATCH" if (last_verdict(name) == "Watch" and active_watch(name) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
     # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
     if name and name not in _owned():
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []

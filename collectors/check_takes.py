@@ -572,7 +572,7 @@ def check_style(player, x):
     return out
 
 
-VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody", "Spec add")   # Spec add: KR-31
+VERDICTS = ("Add", "Stream", "Watch", "Hold", "Nobody")   # KR-56 (23 Kas): "Spec add" went (KR-31 replaced) — the up-scenario says it
 
 
 def _scen_rank(player, proj):
@@ -1800,6 +1800,16 @@ def main():
             if bad_top_n(v.get(k)):
                 warn.append(f"{pn} dosya ({k}): kademe olmayan sıra ifadesi {', '.join(bad_top_n(v.get(k)))}")
         warn.extend(f"{pn} dosya: {m}" for m in check_dossier(v, FACTS.get(pn)))
+        # K630 (Serhat 23 Kas 15:38, Burries: the note said "28+ minutes", the rule measured 26+): the newest minutes watch rule matches the
+        # newest Watch note's own number — what we tell the reader is what the machine checks
+        mr = [w for w in v.get("watch_rules") or [] if isinstance(w, dict) and w.get("metric") == "min" and w.get("value") is not None]
+        wt = max((y for y in adv.get(pn) or [] if y.get("verdict") == "Watch"), key=lambda y: y.get("at", ""), default=None)
+        if mr and wt and wt.get("at", "") >= "2026-11-23T15":   # from this rule on (older notes stay as written)
+            w = max(mr, key=lambda w: str(w.get("since") or ""))
+            gap = abs((dt.date.fromisoformat(str(w.get("since") or wt["at"])[:10]) - dt.date.fromisoformat(wt["at"][:10])).days) if w.get("since") else 0
+            nums = {int(n) for n in re.findall(r"(\d{2})\+\s*(?:minutes|min)\b", str(wt.get("bottom") or ""))}
+            if gap <= 1 and nums and int(float(w["value"])) not in nums:
+                err.append(f"{pn} dosya: izleme kuralı {w.get('value')}+ dk ama Watch notu {'/'.join(map(str, sorted(nums)))}+ dk diyor; aynı sayı olmalı (K630)")
     views, seen = [], {}
     for lv, code, msg in capacity(PS.values()):
         warn.append(f"kademe kapasitesi: {msg}")

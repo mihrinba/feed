@@ -7852,6 +7852,64 @@ html body #out .card.stand.stA th.hrmh .sti{all:unset;cursor:pointer;display:inl
 .v1tg-g{background:color-mix(in srgb,#2f80c0 15%,transparent) !important;color:#2f80c0 !important}
 :root[data-theme="dark"] .v1tg-g{color:#6cb3ea !important;background:color-mix(in srgb,#6cb3ea 16%,transparent) !important}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .v1tg-g{color:#6cb3ea !important;background:color-mix(in srgb,#6cb3ea 16%,transparent) !important} }
+/* K629 (Serhat 23 Kas 15:28, LB2 + LB3): Players › Labels switch and the "Our call" column */
+#out .plsw{display:inline-flex;align-items:center;gap:8px;flex:none;margin-left:auto;height:32px;padding:0 4px 0 10px;border:0;background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#out .plsw i{position:relative;width:34px;height:20px;border-radius:999px;background:var(--line);transition:background .15s}
+#out .plsw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+#out .plsw[aria-checked="true"] i{background:var(--ink)} #out .plsw[aria-checked="true"] i::after{transform:translateX(14px)}
+#out .lgt.pl2 col.c-oc{width:118px} #out .plsw-n{display:none} @media (max-width:1079px){ #out .plsw-w{display:none} #out .plsw-n{display:inline-flex;margin:0 auto 0 0;height:28px;padding-left:2px} #out .pfz{display:flex;align-items:center} }
+#out .lgt.pl2 th.ocl,#out .lgt.pl2 td.ocl{text-align:left;white-space:nowrap;overflow:hidden} #out .lgt.pl2 td.ocl .tgb{margin:0}
+/* K633 (Serhat 23 Kas 15:50, drawing W1 / W2): News › Waivers — one grid for every block (14 px inner edge, 12 px gaps, the cards' 16 px radius) */
+#tnews .wvp{padding:0 0 8px}
+#tnews .wvtop{background:var(--ink);color:var(--card);border-radius:16px;padding:12px 14px 10px;margin:10px 0 0}
+:root[data-theme="dark"] #tnews .wvtop{background:color-mix(in srgb,#fff 9%,var(--card));color:var(--ink)}
+#tnews .wvkp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tnews .wvkp>div{background:color-mix(in srgb,#fff 10%,transparent);border-radius:10px;padding:7px 10px}
+#tnews .wvkp small,#tnews .wvk small{display:block;font:700 9.5px/1.2 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tnews .wvkp b{display:block;font:600 20px/1.15 Oswald,sans-serif;margin-top:2px;white-space:nowrap} #tnews .wvkp b i{font:500 12px Inter,sans-serif;font-style:normal;opacity:.7;margin-left:3px}
+#tnews .wvsub{margin:8px 0 0;font:500 11.5px/1.3 Inter,sans-serif;opacity:.7}
+#tnews .wvs{display:flex;align-items:baseline;gap:6px;font:800 10.5px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+#tnews .wvs em{font-style:normal;font-weight:700;letter-spacing:0}
+#tnews .wvny{display:flex;flex-wrap:wrap;gap:6px}
+#tnews .wvny span{background:var(--soft);border-radius:999px;padding:6px 11px;font:600 12.5px/1.2 Inter,sans-serif;color:var(--ink);cursor:pointer}
+#tnews .wvny b{font-weight:700;color:var(--muted)} #tnews .wvny b.c-roster{color:var(--g)}
+#tnews .wvc{background:var(--soft);border-radius:16px;padding:12px 14px;margin:0 0 8px;cursor:pointer}
+:root[data-theme="dark"] #tnews .wvc,:root[data-theme="dark"] #tnews .wvny span,:root[data-theme="dark"] #tnews .wvl{background:color-mix(in srgb,#fff 5%,var(--card))}
+#tnews .wvh{display:flex;align-items:center;gap:10px;min-width:0} #tnews .wvh .tnph{flex:none}
+#tnews .wvn{flex:1 1 auto;min-width:0} #tnews .wvn b{display:block;font:700 15px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #tnews .wvn small{display:block;font:500 11.5px/1.3 Inter,sans-serif;color:var(--muted)}
+#tnews .wvh>.vk,#tnews .wvh>.tgb{flex:none;margin:0 0 0 auto}
+#tnews .wvy{margin:8px 0 0;font:500 13px/1.45 Inter,sans-serif;color:var(--ink)}
+#tnews .wvk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#tnews .wvk>div{background:var(--card);border-radius:9px;padding:6px 8px;min-width:0}
+#tnews .wvk small{color:var(--muted);opacity:1} #tnews .wvk b{display:block;font:600 15px/1.2 Oswald,sans-serif;margin-top:2px;color:var(--ink);white-space:nowrap}
+#tnews .wvk b.up{color:var(--g)} #tnews .wvk b.dn{color:var(--m)}
+#tnews .wvl{background:var(--soft);border-radius:16px;overflow:hidden}
+#tnews .wvr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;cursor:pointer}
+#tnews .wvr+.wvr{border-top:1px solid var(--line)} #tnews .wvr b{font:600 14px/1.25 Inter,sans-serif;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #tnews .wvr small{flex:none;font:500 12px/1.25 Inter,sans-serif;color:var(--muted);text-align:right}
+@media (hover:hover){ #tnews .wvc:hover,#tnews .wvr:hover{filter:brightness(.98)} }
+/* K634 (Serhat 23 Kas 15:46, design O1 a+c): Outlook — label as the title, the timeline under it */
+:root{--o1-g:#2f8f5b;--o1-o:#c9c5bd} :root[data-theme="dark"]{--o1-g:#3fae72;--o1-o:#4a505c}
+html body .olk.o1 .o1h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 14px}
+html body .olk.o1 .o1h .olbh{margin:0;padding:0}
+html body .olk.o1 .o1big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:6px 14px 0}
+html body .olk.o1 .o1big b{font:600 28px/1 Oswald,sans-serif;letter-spacing:.02em} html body .olk.o1 .o1big span{font:600 15px/1.2 Inter,sans-serif}
+.o1-keep{color:#1f6b3e} .o1-drop{color:#a3362a} .o1-hold{color:#4b3fa0} .o1-stream{color:#1d6fa8} .o1-watch{color:#946200} .o1-sell,.o1-buy{color:var(--ink)}
+:root[data-theme="dark"] .o1-keep{color:#62d394} :root[data-theme="dark"] .o1-drop{color:#ff8b7b} :root[data-theme="dark"] .o1-hold{color:#a99cf2} :root[data-theme="dark"] .o1-stream{color:#7cc0f2} :root[data-theme="dark"] .o1-watch{color:#f0b54a}
+html body .olk.o1 .o1tl{position:relative;height:66px;margin:12px 14px 2px}
+html body .olk.o1 .o1tl.o1ab{height:94px} html body .olk.o1 .o1tl.o1ab .o1ln{top:46px} html body .olk.o1 .o1tl.o1ab .o1n{top:36px}
+html body .olk.o1 .o1ln{position:absolute;left:12px;right:12px;top:18px;height:4px;border-radius:2px}
+html body .olk.o1 .o1n{position:absolute;top:8px;text-align:center;transform:translateX(-50%);white-space:nowrap}
+html body .olk.o1 .o1n-l{left:0;transform:none;text-align:left} html body .olk.o1 .o1n-r{right:0;left:auto;transform:none;text-align:right}
+html body .olk.o1 .o1n i{display:block;width:24px;height:24px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 1px var(--line);margin:0 auto}
+html body .olk.o1 .o1n-l i{margin:0} html body .olk.o1 .o1n-r i{margin:0 0 0 auto}
+html body .olk.o1 .o1n i.o1d-g{background:var(--o1-g)} html body .olk.o1 .o1n i.o1d-o{background:var(--o1-o)} html body .olk.o1 .o1n i.o1d-w{background:var(--card)}
+html body .olk.o1 .o1n b{display:block;font:700 12.5px/1.2 Inter,sans-serif;margin-top:4px;color:var(--ink)} html body .olk.o1 .o1n small{display:block;font:500 11px/1.3 Inter,sans-serif;color:var(--muted)}
+html body .olk.o1 .o1bl{position:absolute;top:0;transform:translateX(-50%);font:800 10.5px/1 Inter,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:7px;white-space:nowrap}
+html body .olk.o1 .o1bl em{font-style:normal;font-weight:600;letter-spacing:0;opacity:.8}
+html body .olk.o1 .o1bl::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-5px;border:5px solid transparent}
+html body .olk.o1 .o1bl.o1-keep{background:color-mix(in srgb,#2f8f5b 18%,var(--card))} html body .olk.o1 .o1bl.o1-keep::after{border-top-color:color-mix(in srgb,#2f8f5b 18%,var(--card))}
+html body .olk.o1 .o1bl.o1-drop{background:color-mix(in srgb,#c6453a 16%,var(--card))} html body .olk.o1 .o1bl.o1-drop::after{border-top-color:color-mix(in srgb,#c6453a 16%,var(--card))}
+html body .olk.o1>.olp{margin-top:10px}
 </style>
 </head>
 <body>
@@ -10485,7 +10543,21 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // K492: the beige line goes when it only repeats the outlook (most of its words are in the outlook already)
   const wds = x => String(x || '').toLowerCase().match(/[a-z]{4,}/g) || [], olW = new Set(wds(T.outlook + ' ' + (T.now_why || ''))), rep = x => { const w = wds(x); return w.length && w.filter(y => olW.has(y)).length / w.length >= .6; };
   const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd"><span>${esc(vn.bottom)}</span></p>` : '';   // KR-37: the label sits in the Outlook's header
-  return `<div class="olk olk2 olo2"><div class="v1bh olbh">Outlook${olL ? ` · <span class="olbl">${olL}</span>` : ''}</div>${olHead('')}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
+  // K634 (Serhat 23 Kas 15:46, design O1 a+c): the label is the Outlook's title (big, with "until <date>" / "rest of season"), a timeline
+  // now → (the date the call runs to) → rest of season under it, the next call as a balloon over the part after the date; no second title line
+  const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L[1] && /^until /i.test(L[1]) ? L[1] : L[1] && /^while /i.test(L[1]) ? L[1] : '';
+    const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : mo && (D.injRet || {})[mo.p] && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? (D.injRet || {})[mo.p] : T.window_end ? String(T.window_end).slice(0, 10) : '';
+    const C = {ROSTER: 'keep', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
+    const sub = un || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
+    const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'now' + (T.role === 'out' ? '' : mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
+    const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
+    const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
+    const after = end ? (good(T.ros) ? 'ROSTER' : 'DROP') : '', ab = after && after !== w0 ? `<span class="o1bl o1-${after === 'ROSTER' ? 'keep' : 'drop'}" style="left:${Math.round((mid + 100) / 2)}%">${after} <em>after</em></span>` : '';
+    const nd = (al, l, b, sm, c) => `<div class="o1n o1n-${al}"${al === 'm' ? ` style="left:${l}%"` : ''}><i class="o1d-${c}"></i><b>${esc(b)}</b><small>${esc(sm)}</small></div>`;
+    const rail = ros ? `<div class="o1tl${ab ? ' o1ab' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, V1D(end), mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
+    const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 5 * 864e5 ? `written ${sd(wAt)}, more than 5 days ago` : '');
+    return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>` : ''}${rail}`; })();
+  return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };
   const items = [];
@@ -10639,6 +10711,46 @@ function ovnStrip(me){ const xs = ovnItems(me); if (!xs.length) return '';
     return tg === 'O' ? `out${rd ? ', back ~' + rd : ''}` : tg === 'D' ? 'doubtful' : tg === 'Q' || tg === 'GTD' ? 'questionable' : tg === 'P' ? 'probable' : String(x.t).split(/(?<=\.)\s/)[0].replace(/^[A-Z][a-z'.-]+ \([^)]*\) /, '').slice(0, 60); };
   const L = xs.slice(0, 3).map(x => `<div><b>${esc(nm(x.n))}</b>${x.m ? '<i>your team</i>' : ''}<span>${esc(what(x))}</span></div>`).join('');
   return `<button class="ovn" data-ovn="${xs.some(x => x.m) ? 'team' : 'inj'}"><div class="ovh"><b>Since your last visit</b><em>${xs.length > 3 ? '+' + (xs.length - 3) + ' more · ' : ''}See all ›</em></div>${L}</button>`; }
+// K633 (Serhat 23 Kas 15:28–15:52, drawing W1 / W2): the morning waiver check in one place — a "Waivers" tab in my team's News (the other tabs untouched).
+// Head: adds left this week, FAAB left, next week's games for my roster; "Since yesterday" (free-agent calls and watch results of the last 24 h);
+// free agents worth a claim (label ROSTER / STREAM / WATCH, best call first) with the label's reason, next week's games, last 7 days' rank,
+// ESPN % change and the gap (last 14 days' v) to the weakest player on my roster; my drop line; free stashes worth holding (Top 100 when back).
+function waiverPanel(me){
+  const RU = D.rules || {}, adds = (D.moves || []).filter(m => m.team === me && m.type === 'add'), spent = adds.reduce((n, m) => n + (m.faab || 0), 0);
+  const NW_ = NOWW(), wkAdds = NW_ ? adds.filter(m => m.date >= NW_.start && m.date <= NW_.end).length : 0, U = (UP || [])[0];
+  const mine = (D.rosters || {})[me] || [], gpN = n => { const v = NXGW(cpNba(n)); return v == null ? null : v; };
+  const nxTot = U ? mine.reduce((k, p) => k + (gpN(p.name) || 0), 0) : null;
+  const L7 = cpData('l7'), L14 = cpData('l14'), lab = n => P8LP(((D.tags || {})[n] || {}).label), first = n => lab(n)[0] || '';
+  const ORD = {ROSTER: 0, STREAM: 1, WATCH: 2};
+  // my drop line: DROP first, then the weakest by the last 14 days' value (an injured STASH stays off it)
+  const myRows = mine.map(p => p.name).filter(n => first(n) !== 'STASH').map(n => ({n, l: first(n), v: (L14.get(n) || {}).zt}));
+  const dropL = myRows.sort((a, b) => (b.l === 'DROP') - (a.l === 'DROP') || (a.v == null ? -9 : a.v) - (b.v == null ? -9 : b.v)).slice(0, 3);
+  const weak = dropL[0];
+  const fa = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && ORD[first(n)] != null).map(n => ({n, l: first(n), r7: (L7.get(n) || {}).rk, v: (L14.get(n) || {}).zt}))
+    .sort((a, b) => ORD[a.l] - ORD[b.l] || (a.r7 || 999) - (b.r7 || 999)).slice(0, 8);
+  const stash = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && first(n) === 'STASH' && TOPN((D.tags[n] || {}).ros) <= 100).slice(0, 3);
+  const H24 = new Date(Date.now() - 864e5).toISOString(), ny = [];
+  Object.entries(D.advice || {}).forEach(([n, xs]) => (xs || []).forEach(x => { if (!x.at || x.at < H24 || x.src === 'a') return;
+    if (x.kind === 'watch' && (ownerOf(n) === me || (!ownerOf(n) && /:hit$/.test(x.id || '')))) ny.push({n, at: x.at, t: /:hit$/.test(x.id || '') ? 'watch hit' : /:miss$/.test(x.id || '') ? 'watch missed' : 'watch ended'});
+    else if (!ownerOf(n) && ORD[first(n)] != null && x.verdict) ny.push({n, at: x.at, t: '→ ' + first(n), c: first(n)}); }));
+  const seenN = new Set(), nys = ny.sort((a, b) => b.at.localeCompare(a.at)).filter(x => !seenN.has(x.n) && seenN.add(x.n)).slice(0, 6);
+  const SNm = n => { const p = n.split(' '); return p.length > 1 ? p.slice(1).join(' ') : n; };
+  const vd = x => x == null || !weak || weak.v == null ? null : x - weak.v;
+  const sg = v => v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+  const es = n => { const x = RO(n); return x && x[1] != null ? x[1] : null; };
+  const num = (k, v, c = '') => `<div><small>${k}</small><b class="${c}">${v}</b></div>`;
+  const ph = n => { const u = HSU(n); return `<span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span>`; };
+  const card = x => { const t = (D.tags || {})[x.n] || {}, g = gpN(x.n), e = es(x.n), d = vd(x.v);
+    return `<div class="wvc" data-pc="${esc(x.n)}"><div class="wvh">${ph(x.n)}<div class="wvn"><b>${esc(x.n)}</b><small>${esc([cpPos(x.n), cpNba(x.n)].filter(Boolean).join(' · '))}</small></div>${KLAB(x.n) || TAGB(x.n)}</div>
+      ${t.now_why || t.lwhy ? `<p class="wvy">${esc(t.now_why || t.lwhy)}</p>` : ''}
+      <div class="wvk">${num('Next wk', g == null ? '–' : g + ' GP')}${num('Last 7', x.r7 ? '#' + x.r7 : '–')}${num('ESPN', e == null ? '–' : (e > 0 ? '+' : e < 0 ? '−' : '') + Math.abs(e).toFixed(1), e > 0.05 ? 'up' : e < -0.05 ? 'dn' : '')}${num('vs ' + (weak ? esc(SNm(weak.n)) : 'drop'), sg(d), d == null ? '' : d >= 0 ? 'up' : 'dn')}</div></div>`; };
+  const row = (n, r) => `<div class="wvr" data-pc="${esc(n)}"><b>${esc(n)}</b><small>${r}</small></div>`;
+  const head = `<div class="wvtop"><div class="wvkp">${num('Adds left', RU.adds ? `${Math.max(0, RU.adds - wkAdds)}<i>/ ${RU.adds}</i>` : '–')}${num('FAAB', RU.faab != null ? '$' + (RU.faab - spent) : '–')}${num(U ? 'Week ' + U.week : 'Next week', nxTot != null ? nxTot + '<i> GP</i>' : '–')}</div><p class="wvsub">Claims run every morning · a pick-up plays from the next Monday lock</p></div>`;
+  return `<div class="wvp">${head}
+    ${nys.length ? `<div class="wvs">Since yesterday</div><div class="wvny">${nys.map(x => `<span data-pc="${esc(x.n)}">${esc(SNm(x.n))} <b class="${x.c ? 'c-' + x.c.toLowerCase() : ''}">${esc(x.t)}</b></span>`).join('')}</div>` : ''}
+    <div class="wvs">Worth a claim<em>${fa.length}</em></div>${fa.length ? fa.map(card).join('') : '<p class="tne">No free agent is worth a claim today.</p>'}
+    <div class="wvs">Your drop line</div><div class="wvl">${dropL.map(x => row(x.n, [x.l || 'no label', (g => g == null ? '' : g + ' GP next wk')(gpN(x.n)), x.v == null ? '' : 'v ' + sg(x.v) + ' · 2 wks'].filter(Boolean).join(' · '))).join('')}</div>
+    ${stash.length ? `<div class="wvs">Stash · free</div><div class="wvl">${stash.map(n => row(n, esc(((D.tags[n] || {}).window || '').replace(/^out until /, 'back ') || 'out'))).join('')}</div>` : ''}</div>`; }
 function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (!el) { el = document.createElement('div'); el.id = 'tnews'; document.body.appendChild(el);
     el.addEventListener('click', e => { if (e.target.closest('.tntk') && !e.target.matches('input')) return; const tb = e.target.closest('[data-tnt],[data-tntk],[data-tnc]');
       if (tb) { if (tb.dataset.tnt) TNT = tb.dataset.tnt; if (tb.hasAttribute('data-tntk')) TNS('tntk', TNG('tntk', '1') === '1' ? '0' : '1');
@@ -10691,10 +10803,11 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
         return r ? `<p class="tnrt">${X.sev === 'long' ? 'Out · back' : 'Back'} ~${esc(V1D(r))}${X.return && our && X.return.slice(0, 10) !== our ? ` <small>(ESPN ${esc(V1D(X.return))})</small>` : ''}</p>` : '<p class="tnrt">No return date yet</p>'; })()}${cn ? `<div class="tnct${cn.at < X.at ? ' old' : ''}"><span>Analysis · ${esc(WHEN(cn.at))}${cn.at < X.at ? ' · <em>written before this news</em>' : ''}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom, x.n)}` : ''}</div>`; }   // K386: a note older than the injury news is marked and faded (Mobley: the note said back ~Nov 18, the news said ~Nov 29)
     return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<p class="tnhl">${esc(x.t)}</p>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt, x.n)}`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
-  const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []);
+  const WVON = team === sel.value && !!sel.value; if (TNT === 'wv' && !WVON) TNT = 'team';
+  const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries'], ['opp', 'Opportunities']].concat(FAV ? [['fav', 'Favorites']] : []).concat(WVON ? [['wv', 'Waivers']] : []);   // K633: Waivers last, my team only
   const tabs = `<div class="tnt2" role="tablist">${TB.map(([k, l]) => `<button data-tnt="${k}" aria-selected="${TNT === k}">${esc(l)}</button>`).join('')}</div>`;
   const empty = LG ? 'Nothing important in the last 3 days.' : 'No news this week.';
-  el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span title="Marked with an orange bar on the left: news since you last opened this">${(LG ? lNew : nNew) ? '<i class="tnnw"></i>' + (LG ? lNew : nNew) + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div>${tabs}<div class="tnb">${(LG ? lbody : body) || `<div class="tne">${empty}</div>`}</div></div>`;
+  el.innerHTML = `<div class="tnp"><div class="tng"></div><div class="tnh"><b>${esc(SN(team))} · News</b><span title="Marked with an orange bar on the left: news since you last opened this">${(LG ? lNew : nNew) ? '<i class="tnnw"></i>' + (LG ? lNew : nNew) + ' new' : ''}</span><button class="tnx" aria-label="Close">×</button></div>${tabs}<div class="tnb">${TNT === 'wv' ? waiverPanel(team) : (LG ? lbody : body) || `<div class="tne">${empty}</div>`}</div></div>`;
   if (!el.classList.contains('on') && !(history.state || {}).tn) history.pushState({...(history.state || {}), tn: 1}, '');   // K41: one history entry while open (Android back closes it)
   void el.offsetWidth; el.classList.add('on'); document.body.classList.add('tnon');   // K430: a first open slides up too (the new element needs a frame before .on)
   try { localStorage.setItem(LG ? 'tnews:lg' : 'tnews:' + team, new Date().toISOString()); } catch (e) {}
@@ -11713,7 +11826,7 @@ let BUILD = new Set((st.get('build') || '').split(',').filter(Boolean)), pRank =
 const buildOn = () => BUILD.size > 0 && BUILD.size < ((D.cats || []).length || 9);
 const buildV = z => { const K = (D.cats || []).filter(c => !BUILD.has(c.key)); return K.reduce((n, c) => n + (z[c.key] || 0), 0) / (K.length || 1); };
 const buildSet = k => { BUILD.has(k) ? BUILD.delete(k) : BUILD.add(k); if (BUILD.size >= ((D.cats || []).length || 9)) BUILD.delete(k); st.set('build', [...BUILD].join(',')); };
-let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1', pFav = st.get('pfav') === '1', pOwn = '', PLOWN = {};   // pOwn (K626): one fantasy team's players, from the search suggestion (not remembered)   // pFav (F101): Show › Favorites
+let pFA = st.get('pfa') === '1', pBasis = 'pg', pShow = 'stat', dF = ['draft','waiver'].includes(st.get('dfil')) ? st.get('dfil') : 'all', pK = 'z', pD = -1, pMine = st.get('pmine') === '1', pFav = st.get('pfav') === '1', pOwn = '', PLOWN = {}, pLab = st.get('plab') === '1';   // pLab (K629): the Labels switch   // pOwn (K626): one fantasy team's players, from the search suggestion (not remembered)   // pFav (F101): Show › Favorites
 function playerPool(w, season){
   const info = new Map();
   Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => info.set(p.name, {owner: t, nba: p.nba})));
@@ -11799,7 +11912,7 @@ function playerView(w, me, season){
     const pc = (m, a) => !a ? '–' : m === a ? (wide ? '1.00' : '1.0') : pct(m, a, 2);      // phone: two digits so the narrow columns fit
     if (k === 'fg') return pc(t.fgm, t.fga); if (k === 'ft') return pc(t.ftm, t.fta);
     return pTd ? String(Math.round(t[k] || 0)) : pg ? (t[k] / d).toFixed(1) : String(Math.round(t[k])); };   // tonight: whole numbers
-  const val = (r, k) => k === 'adds' ? (RO(r.name) && RO(r.name)[1] != null ? RO(r.name)[1] : -999) : k === 'own' ? 0 : k === 'z' ? r.zb : k === 'gp' ? r.t.gp : k === 'name' ? r.name : k === 'dp' ? dpv(r) : zm ? r.z[k] : k === 'fg' ? (r.t.fga ? r.t.fgm / r.t.fga : 0) : k === 'ft' ? (r.t.fta ? r.t.ftm / r.t.fta : 0) : r.t[k] / (pg ? r.t.gp : 1);
+  const val = (r, k) => k === 'lab' ? labV(r.name) : k === 'adds' ? (RO(r.name) && RO(r.name)[1] != null ? RO(r.name)[1] : -999) : k === 'own' ? 0 : k === 'z' ? r.zb : k === 'gp' ? r.t.gp : k === 'name' ? r.name : k === 'dp' ? dpv(r) : zm ? r.z[k] : k === 'fg' ? (r.t.fga ? r.t.fgm / r.t.fga : 0) : k === 'ft' ? (r.t.fta ? r.t.ftm / r.t.fta : 0) : r.t[k] / (pg ? r.t.gp : 1);
   const dp = D.draft && D.draft.prices || {}, dfb = !!(D.draft && D.draft.fallback), wv = r => { const x = (D.tx || {})[r.name]; return dp[r.name] == null && x && r.owner && x.team === r.owner ? x : null; },   // waiver pick-up still on the team that added him
     dpv = r => dp[r.name] != null ? dp[r.name] : -1,   // K625 (Serhat 23 Kas 15:31): Draft $ is the draft price only — no waiver price in this column
     dpH = r => dp[r.name] != null ? '$' + dp[r.name] : '<span class="mu">–</span>';   // on a team, not drafted, no logged move: an early pick-up we have no price for
@@ -11842,7 +11955,10 @@ function playerView(w, me, season){
   // (Rank) is by the target by itself — best target first, no target last, ties by Value; a column sort still wins
   if (pK === 'wt') { pK = 'z'; pD = -1; }
   if (pTags.has('WATCH') && pK === 'z' && pD === -1) rows.sort((a, b) => listWatchTarget(a.name).i - listWatchTarget(b.name).i || b.zt - a.zt);
-  const showTag = pFA || pTags.size > 0;
+  // K629 (Serhat 23 Kas 15:28, LB2 + LB3): the Labels switch — wide (≥ 1080 px) an "Our call" column after Player (sorts by the call), phones a chip by the name
+  const labCol = pLab && pView !== 'form' && WIDE.matches, LABO = ['ROSTER', 'SPEC ADD', 'STREAM', 'WATCH', 'STASH', 'BUY LOW', 'SELL HIGH', 'DROP'],
+    labV = n => { const L = P8LP(((D.tags || {})[n] || {}).label); const i = L.length ? Math.min(...L.map(x => LABO.indexOf(x)).filter(i => i >= 0)) : 99; return i === Infinity || i === 99 ? -99 : 50 - i; };
+  const showTag = (pFA || pTags.size > 0 || pLab) && !labCol;
   const TAGBL = n => { const h = TAGB(n), x = listWatchTarget(n); return x.s ? h.replace('>WATCH</span>', `>WATCH<span class="p8wt">↑${x.s}</span></span>`) : h; };   // OD29: "WATCH ↑60"
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
@@ -11853,10 +11969,10 @@ function playerView(w, me, season){
   const th = (k, l, cl = '') => `<th class="so${pK===k?' on':''} ${cl}" data-pk="${k}"><span>${l}<i>${pK===k ? (pD<0?'▼':'▲') : ''}</i></span></th>`;
   // K626 (Serhat 23 Kas 15:31): wide screens give the fantasy team its own short column (abbreviation) when the list holds several teams' players
   const tmCol = wide && !fmV && !pMine && !pFA && !pOwn, TMA = r => r.owner ? `<span title="${esc(r.owner)}">${esc((D.abbr || {})[r.owner] || SN(r.owner))}</span>` : '<span class="mu">FA</span>';
-  const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${tmCol ? th('own', 'Team', 'tmc') : ''}${th('gp','GP')}${wide && hasDp ? (pFA ? th('adds', 'Adds', 'dpc adc') : th('dp', dfb ? "'25 $" : 'Draft $', 'dpc')) : ''}${fmV ? `<th class="frh" colspan="${nRest}"><div class="tpag tpfh tpfh3"><span class="fl10">last 10</span><span>next 4</span></div></th>` : D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('') + th('z','Value','zt')}</tr>`;
+  const head = `<tr>${wide ? '<th class="rk">#</th>' : th('z', '#', 'rk')}${th('name','Player','t')}${labCol ? th('lab', 'Our call', 'ocl') : ''}${tmCol ? th('own', 'Team', 'tmc') : ''}${th('gp','GP')}${wide && hasDp ? (pFA ? th('adds', 'Adds', 'dpc adc') : th('dp', dfb ? "'25 $" : 'Draft $', 'dpc')) : ''}${fmV ? `<th class="frh" colspan="${nRest}"><div class="tpag tpfh tpfh3"><span class="fl10">last 10</span><span>next 4</span></div></th>` : D.cats.map(c => th(c.key, c.short) + (showMK && MK[c.key] ? `<th class="wx">${MK[c.key][0].toUpperCase()}</th><th class="wx">${MK[c.key][1].toUpperCase()}</th>` : '')).join('') + th('z','Value','zt')}</tr>`;
   const EL = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';   // Yahoo eligibility
   const PLIM = WIDE.matches ? 50 : 25, body = rows.map((r, i) => `<tr class="${r.owner === me && !pMine ? 'me' : ''}${i >= PLIM ? ' xtra' : ''}" data-pc="${esc(r.name)}" data-q="${esc((r.name + ' ' + (r.nba || '') + ' ' + (r.owner || '') + ' ' + ((D.short || {})[r.owner] || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="rk mu">${r.rk}${bOn && r.lrk !== r.rk ? `<i class="bkd ${r.lrk > r.rk ? 'up' : 'dn'}">${r.lrk > r.rk ? '▲' : '▼'}${Math.abs(r.lrk - r.rk)}</i>` : ''}</td>
-    <td class="t pn">${PLPH(r.name)}<span class="pnl"><b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b>${showTag ? TAGBL(r.name) : ''}${!wide && pK === 'adds' ? `<span class="adp">${ADV(r)}</span>` : ''}</span><small>${PINJ(r)}<span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA || pOwn || tmCol ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}${pFA && NXGW(r.nba) != null ? ` · <span class="nxg">${NXGW(r.nba)}</span> next wk` : ''}</span></small></td>${tmCol ? `<td class="tmc">${TMA(r)}</td>` : ''}<td class="mu">${r.t.gp}</td>${wide && hasDp ? `${pFA ? `<td class="dpc adc" title="Change in ESPN % rostered">${ADV(r)}</td>` : `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>`}` : ''}
+    <td class="t pn">${PLPH(r.name)}<span class="pnl"><b data-fit="${PLALT(r.name)}" data-full="${esc(PLFULL(r.name))}">${esc(PLNM(r.name))}</b>${showTag ? TAGBL(r.name) : ''}${!wide && pK === 'adds' ? `<span class="adp">${ADV(r)}</span>` : ''}</span><small>${PINJ(r)}<span class="gpm">${pTd && PGM(r) ? PGM(r) : `${r.t.gp} GP`}</span>${pMine || pFA ? '' : `<span class="abm"> · ${r.owner ? esc((D.abbr || {})[r.owner] || SN(r.owner)) : '–'}</span>`}<span class="nbo">${esc(r.nba || '')}${pMine || pFA || pOwn || tmCol ? '' : ' · ' + (r.owner ? SN(r.owner) : 'free agent')}</span><span class="pml">${pTd && PGM(r) ? `${[EL(r.name), r.nba].filter(Boolean).map(esc).join(' · ')} ${PGM(r)}${pMine || pFA ? '' : ' · ' + esc(r.owner ? SN(r.owner) : 'FA')}` : [EL(r.name), r.nba, pMine || pFA ? '' : r.owner ? SN(r.owner) : 'FA', pTd ? Math.round(r.t.min || 0) + ' min' : r.t.gp + ' GP'].filter(Boolean).map(esc).join(' · ')}${pFA && NXGW(r.nba) != null ? ` · <span class="nxg">${NXGW(r.nba)}</span> next wk` : ''}</span></small></td>${labCol ? `<td class="ocl">${TAGBL(r.name)}</td>` : ''}${tmCol ? `<td class="tmc">${TMA(r)}</td>` : ''}<td class="mu">${r.t.gp}</td>${wide && hasDp ? `${pFA ? `<td class="dpc adc" title="Change in ESPN % rostered">${ADV(r)}</td>` : `<td class="mu dpc" title="${dfb ? '2025 draft price (2026 results not loaded yet)' : 'Draft price'}">${dpH(r)}</td>`}` : ''}
     ${fmV ? `<td class="frtd" colspan="${nRest}"><div class="tpag tpfg">${FRM(r.name)}</div></td>` : `${D.cats.map(c => `<td style="${heatOn && !pTd ? heat(r.z[c.key]) : ''}">${zm ? ZF(r.z[c.key]) : stat(r, c.key)}</td>${showMK && MK[c.key] ? MK[c.key].map(k => `<td class="wx mu">${pTd ? r.t[k] : pg ? (r.t[k] / r.t.gp).toFixed(1) : r.t[k]}</td>`).join('') : ''}`).join('')}
     <td class="zt ${r.zt > 0.005 ? 'up' : r.zt < -0.005 ? 'dn' : ''}">${Math.abs(r.zt) < 0.005 ? '0.00' : (r.zt > 0 && wide ? '+' : '') + r.zt.toFixed(2)}</td>`}</tr>`).join('');
   const L2 = (a, b) => `<span class="tl">${a}</span><span class="tm">${b}</span>`;   // full label / phone label
@@ -11882,7 +11998,7 @@ function playerView(w, me, season){
   const chipsOf = (L, c = 'pg-tag') => `<div class="pchips ${c}">${L.map(t => pill(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t))).join('')}</div>`;
   // F119 (Serhat 16–17 Kas, drawing): two groups — Value (the tier, "this good or better") and Market (our call); CORE / ROSTER / BUBBLE went
   // (they told the same story as the tier). Add / Spec add join Market once views carry them.
-  const MKT = ['SPEC ADD', 'ROSTER', 'DROP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'];   // F191 (Serhat 21 Kas 20:44, "filtre yine de bütün her şeyi göstersin, 0 çıkacak olsa da"): every call, always
+  const MKT = [/* KR-56 (Serhat 23 Kas 15:46): SPEC ADD went — never used; the up-scenario line says it */ 'ROSTER', 'DROP', 'STREAM', 'STASH', 'WATCH', 'SELL HIGH', 'BUY LOW'];   // F191 (Serhat 21 Kas 20:44, "filtre yine de bütün her şeyi göstersin, 0 çıkacak olsa da"): every call, always
   const MKTN = x => rows0.filter(r => P8LP(((D.tags || {})[r.name] || {}).label).includes(x)).length;   // F208 (Serhat 23 Kas): counted in the current list (Free agents / My players …)
   const grpTags = !XP() ? '' /* F97: Tier / Our view only with Experimental features on */ : V11ON ? `<div class="pft">Market<em> · our call</em></div>${chipsOf(MKT)}`   /* S247 (Serhat 21 Kas 01:53, "our view'de value kalksın sadece market") */
     : `<div class="pft">${V9ON ? 'Our view (now)' : 'View tags'}</div>${chipsOf(TAGL)}`;
@@ -11913,7 +12029,8 @@ function playerView(w, me, season){
   // (single-choice pickers close on a pick); the build chip ("9-cat ✎" / "Punt AST ✎") ranks by my build when a category is punted (as in Underwater)
   const PC = (k, l, on) => `<button class="pch2${on ? ' on' : ''}" data-pchip="${k}" aria-expanded="${pPop === k}">${l}</button>`, pjP = pPer === 'pnext' || pPer === 'pros';
   const perL = pjP ? (pPer === 'pnext' ? 'Next wk' : 'ROS') + ' <em>proj.</em>' : esc(MUN() ? String(per[1]).replace(/^Last (\d+) weeks?$/, 'Last $1 wk').replace(/^Last week$/, 'Last wk').replace(/^Last month$/, 'Last 30 d') : per[1])   /* K520: short enough for the fixed chip grid */, bl = D.cats.filter(c => BUILD.has(c.key)).map(c => `<s>${esc(c.short)}</s>`).join(' ');
-  const chipRow = `<div class="pfa2">${PC('show', (pOwn ? SN(pOwn) : esc(fvOn ? 'Favorites' : pMine ? 'My players' : pFA ? 'Free agents' : 'All players')) + ' ▾', pMine || pFA || fvOn || !!pOwn)}${PC('per', perL + ' ▾', pPer !== 'season')}${PC('num', (pTot ? 'Total' : 'Per game') + ' ▾', pTot)}${PC('rank', (pK === 'adds' ? 'By adds' : buildOn() ? 'Punt ' + bl : '9-cat') + ' ✎', pK === 'adds' || buildOn())}${PC('view', (MUN() ? '' : 'View: ') + (pView === 'form' ? 'Form' : 'Stats') + ' ▾', pView === 'form')}${grpTags ? PC('ov', (MUN() && pTags.size ? 'Ours' : 'Our view') + (pTags.size ? ' · ' + pTags.size : '') + ' ✎', pTags.size > 0) : ''}</div>`;
+  const PLSW = c => `<button class="plsw ${c}" data-plab role="switch" aria-checked="${pLab}" aria-label="Show labels"><span>Labels</span><i></i></button>`;   // K629: wide in the chip row, narrow beside the count
+  const chipRow = `<div class="pfa2">${PC('show', (pOwn ? SN(pOwn) : esc(fvOn ? 'Favorites' : pMine ? 'My players' : pFA ? 'Free agents' : 'All players')) + ' ▾', pMine || pFA || fvOn || !!pOwn)}${PC('per', perL + ' ▾', pPer !== 'season')}${PC('num', (pTot ? 'Total' : 'Per game') + ' ▾', pTot)}${PC('rank', (pK === 'adds' ? 'By adds' : buildOn() ? 'Punt ' + bl : '9-cat') + ' ✎', pK === 'adds' || buildOn())}${PC('view', (MUN() ? '' : 'View: ') + (pView === 'form' ? 'Form' : 'Stats') + ' ▾', pView === 'form')}${grpTags ? PC('ov', (MUN() && pTags.size ? 'Ours' : 'Our view') + (pTags.size ? ' · ' + pTags.size : '') + ' ✎', pTags.size > 0) : ''}${grpTags && !VV ? PLSW('plsw-w') : ''}</div>`;
   const pb = (a, on, l, x = '') => `<button class="pfc" ${a} aria-pressed="${on}" data-pclose${x}>${l}</button>`;
   // S247 (Serhat 21 Kas 01:53, "bunları dropdown yap, season'ı da; ama amele olmasın, güzel bir dropdown"): single-choice chips open a menu —
   // one row per choice (label, a short hint, ✓ on the current one), small section titles; multi-choice pickers (build, Our view) stay panels
@@ -11929,10 +12046,10 @@ function playerView(w, me, season){
     : pPop === 'view' ? `${mi('data-pview="stats"', pView !== 'form', 'Stats', 'the nine categories')}${mi('data-pview="form"', pView === 'form', 'Form', 'last 10 games + next 4, coloured by rank')}`
     : pPop === 'ov' ? `<div class="pmh">Market · our call</div>${(V11ON ? MKT : TAGL).map(t => { const n = MKTN(t); return miM(`data-ptag="${esc(t)}"`, pTags.has(t), esc(t.charAt(0) + t.slice(1).toLowerCase()), (n ? `${n} · ` : 'none here · ') + (MKTH[t] || '')); }).join('')}` : ''}</div>`;   // F188: Our view as the same list menu (several calls can be on)
   const top = `<div class="card lg pf2${nF ? ' pfon' : ''}"><div class="pfr2"><div class="pq2r">${srch}</div>${chipRow.replace(/<\/div>$/, pop + '</div>')}
-      <div class="pfz"><span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
+      <div class="pfz">${grpTags && !VV ? PLSW('plsw-n') : ''}<span class="pfe">${cnt}${nF ? '<button class="pfclr" data-pclr>Reset</button>' : ''}</span></div></div></div>`;
   return `${top}
     ${fvOn && !rows.length && !(pTd && !pool.length) ? '<div class="card empty gmempty pfve">No favorites yet. Open a player and tap the star.</div>' : ''}
-    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}${pPer === 'pnext' || pPer === 'pros' ? ' plpj' : ''}${pView === 'form' ? ' plfm' : ''}">${VV && !fmV ? vtab : `<table class="lgt heat pl2${fmV ? ' plf2' : ''}"><colgroup><col class="c-rk"><col class="c-pn">${tmCol ? '<col class="c-tm">' : ''}<col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${fmV ? FORMLEG() : ''}${more}</div>${pTd ? '' : injList(injKeep)}`;
+    ${pTd && !pool.length ? `<div class="card empty gmempty">${TD ? (TD.err ? 'Scores unavailable right now.' : 'No one has played yet that night.') : 'Loading games…'}</div>` : ''}    <div class="card lg plc plt${pAll ? ' all' : ''}${pPer === 'pnext' || pPer === 'pros' ? ' plpj' : ''}${pView === 'form' ? ' plfm' : ''}">${VV && !fmV ? vtab : `<table class="lgt heat pl2${fmV ? ' plf2' : ''}"><colgroup><col class="c-rk"><col class="c-pn">${labCol ? '<col class="c-oc">' : ''}${tmCol ? '<col class="c-tm">' : ''}<col class="c-gp">${wide && hasDp ? '<col class="c-dp">' : ''}${D.cats.map(c => '<col>' + (showMK && MK[c.key] ? '<col class="wx"><col class="wx">' : '')).join('')}<col class="c-z"></colgroup><thead>${head}</thead><tbody>${body}</tbody></table>`}${fmV ? FORMLEG() : ''}${more}</div>${pTd ? '' : injList(injKeep)}`;
 }
 // Serhat 2 Nov: injured players who haven't played this season (Lively) — under Players: when ESPN expects them back, who owns them, last season's rank
 function injList(keep = () => true){ const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
@@ -12381,6 +12498,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('th.so[data-vk]').forEach(h => h.onclick = () => { const k = h.dataset.vk;
     if (vK === k) vD = -vD; else { vK = k; vD = k === 'name' ? 1 : -1; } paint(); });
   document.querySelectorAll('[data-df]').forEach(b => b.onclick = e => { e.stopPropagation(); dF = dF === b.dataset.df ? 'all' : b.dataset.df; st.set('dfil', dF); paint(); });
+  document.querySelectorAll('[data-plab]').forEach(b => b.onclick = e => { e.stopPropagation(); pLab = !pLab; st.set('plab', pLab ? '1' : '0'); if (!pLab && pK === 'lab') { pK = 'z'; pD = -1; } paint(); });
   document.querySelectorAll('[data-pm],[data-pall2],[data-pfa],[data-pfav],[data-pclr],[data-pfx="show"]').forEach(b => b.addEventListener('click', () => { pOwn = ''; }, true));
   document.querySelectorAll('[data-pselshow]').forEach(x => x.addEventListener('change', () => { pOwn = ''; }, true));
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = e => { e.stopPropagation(); pFav = false; st.set('pfav', '0'); pMine = true; pFA = false; st.set('pmine', pMine ? '1' : '0'); st.set('pfa', pFA ? '1' : '0'); paint(); });
