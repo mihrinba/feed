@@ -1,0 +1,175 @@
+{
+ "player": "Bryce Hopkins",
+ "team": "DEN",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 24-year-old first-year forward with no NBA games before this season. He finishes at the rim and draws some free throws, but takes about three shots a game and adds almost no passing, steals or blocks. Nothing in his game fits a fantasy roster.",
+   "at": "2026-11-23T08:30:00Z"
+  },
+  "role": {
+   "text": "Out of Denver's rotation since the frontcourt healed. He started Oct 24 and 26 with Cameron Johnson out (19 and 31 minutes) and played 28 on Nov 4 with DeRozan out. Since DeRozan and Spencer Jones returned on Nov 7 he has played 3, 3 and 4 minutes, was a coach's decision on Nov 11, 14 and 18, and does not appear in Denver's box scores for Nov 20 and Nov 22, when a nine-man rotation played without him. Jones and Brazile hold the backup forward minutes. Best guess: 4 minutes on the nights he plays.",
+   "at": "2026-11-23T08:30:00Z"
+  },
+  "categories": {
+   "text": "104 minutes this season and no earlier NBA seasons, so the rates come from this season alone and carry low confidence. His scoring rests on 9 of 14 at the rim and will cool; he has no blocks yet and few steals or assists.",
+   "at": "2026-11-23T08:30:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 9.5,
+     "conf": "low",
+     "basis": "11.0 per 30 this season in 104 minutes; his 58% shooting rests on 9 of 14 at the rim and is expected to cool, which takes some points off"
+    },
+    {
+     "cat": "reb",
+     "per30": 4.0,
+     "conf": "low",
+     "basis": "4.0 per 30 this season; no past seasons"
+    },
+    {
+     "cat": "ast",
+     "per30": 0.9,
+     "conf": "low",
+     "basis": "0.9 per 30 this season"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.6,
+     "conf": "low",
+     "basis": "0.6 per 30 this season (two steals in 104 minutes)"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.1,
+     "conf": "low",
+     "basis": "no blocks in 104 minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "0.6 per 30 this season, 2 of 5 from three"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.4,
+     "conf": "low",
+     "basis": "1.4 per 30 this season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.52,
+     "conf": "low",
+     "basis": "14 of 24 this season, 9 of 14 at the rim; expected to settle lower"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.73,
+     "conf": "low",
+     "basis": "8 of 11 this season"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record. Every absence this season has been a coach's decision; he is simply not in the box score for the last two games, with no injury listed.",
+   "at": "2026-11-23T08:30:00Z"
+  },
+  "schedule": {
+   "text": "Denver is 10-5 with the same five starters since Oct 30 (Jokic, Murray, Braun, Gordon, Johnson) and rare blowouts, so the end of the bench seldom plays. Strawther's knee (out to about early January) moved nobody's role. Only an injury to Gordon or Johnson, with Jones or Brazile also out, would reopen the minutes he had in October.",
+   "at": "2026-11-23T08:30:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "Spot starts while Johnson was out",
+   "from": "2026-10-22",
+   "to": "2026-11-04",
+   "closed": true,
+   "text": "2 minutes on opening night, then starts on Oct 24 and 26 with Cameron Johnson out (19 and 31 minutes, 13 points on Oct 26). Coach's decisions on Oct 30 and Nov 2, then 28 minutes and 18 points off the bench on Nov 4 with DeRozan out.",
+   "lesson": "He gets minutes only when a Denver forward sits, and even then the production is modest (5 points a game in the three games without Johnson)."
+  },
+  {
+   "id": "2026-11",
+   "title": "Out of the rotation",
+   "from": "2026-11-07",
+   "to": null,
+   "closed": false,
+   "text": "DeRozan and Spencer Jones returned on Nov 7: 3, 3 and 4 minutes since, coach's decisions on Nov 11, 14 and 18, and not in the box score for Nov 20 and Nov 22.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Out of Denver's rotation: 3 to 4 minutes in his last three games, coach's decisions around them, and absent from the last two box scores. No injury listed; no category value at the minutes he can reach.",
+  "at": "2026-11-23T08:30:00Z",
+  "min": 4,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes on the nights he plays",
+   "value": 4,
+   "conf": "medium",
+   "basis": "3, 3 and 4 minutes in the games he played since Jones and DeRozan returned; coach's decisions or absent in the other five",
+   "test": "5-game average; 12 or more moves the view"
+  },
+  {
+   "id": "frontcourt",
+   "what": "Jones and Brazile stay ahead of him for the backup forward minutes",
+   "value": "yes",
+   "conf": "high",
+   "basis": "Jones 20 to 22 and Brazile 13 to 23 minutes since Nov 7, while he played 4 minutes or less",
+   "test": "plays 10+ minutes with the five starters healthy"
+  },
+  {
+   "id": "fg",
+   "what": "field-goal rate",
+   "value": 0.52,
+   "conf": "low",
+   "basis": "58% on 24 shots this season, 9 of 14 at the rim; a sample this small is mostly luck",
+   "test": "next 20 shots"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 4,
+   "pts": 1.27,
+   "reb": 0.53,
+   "ast": 0.12,
+   "stl": 0.08,
+   "blk": 0.01,
+   "tpm": 0.07,
+   "tov": 0.19,
+   "fg": 0.52,
+   "ft": 0.73
+  },
+  "rank_est": 480
+ },
+ "scenarios": [
+  {
+   "id": "forward_injury",
+   "dir": "up",
+   "tier": "150+",
+   "if": "a long injury to Gordon or Johnson gives him 20 minutes again",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "even 21 minutes ranks about 340th; he needs a real role and more shots to matter"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-23T08:30:00Z",
+   "what": "notebook set up at 150+ (about 480th), range 150+ - 150+",
+   "why": "at 4 minutes, with rates from this season's 104 minutes and the rim finishing expected to cool, the line ranks about 480th; even 21 minutes ranks about 340th",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-23T08:02:02Z"
+}
