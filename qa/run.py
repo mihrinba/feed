@@ -563,6 +563,9 @@ PROBE = r"""
   // R189 (F210): a two-week matchup's banner fits its pane; each starter row says his games per half ("2+3")
   document.querySelectorAll('.f210b').forEach(b => { if (!vis(b)) return; const r = b.getBoundingClientRect(), q = b.parentElement.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) add('R189', 'iki haftalık eşleşme bandı taşıyor');
     const T = b.parentElement.querySelector('table.ptb, table.wt'); if (T && ![...T.querySelectorAll('tbody tr:not(.emp):not(.tt):not(.bn):not(.bnh)')].some(tr => tr.querySelector('.gph2'))) add('R189', 'iki haftalık eşleşmede yarı başına maç (2+3) yok'); });
+  // R190 (K638): in a folded note no player name takes the tap; an upcoming game in the card is one line (K637)
+  document.querySelectorAll('#sheet .v3it:not(.v3o) .pln').forEach(e => { if (vis(e) && getComputedStyle(e).pointerEvents !== 'none') add('R190', `kapalı notta tıklanır ad: ${e.textContent}`); });
+  document.querySelectorAll('#sheet .gm1r.gup .gm1d').forEach(e => { if (vis(e) && e.getBoundingClientRect().height > 22) add('R190', `sıradaki maç iki satır: ${e.textContent.trim()}`); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();

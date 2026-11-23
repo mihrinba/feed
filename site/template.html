@@ -7915,6 +7915,17 @@ html body .olk.o1>.olp{margin-top:10px}
 .gph2{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .ptb tr.f210o td.n b>span,.wt tr.f210o td.pn b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)} .ptb tr.f210o td:not(.n):not(.rp),.wt tr.f210o td:not(.pn):not(.ps){opacity:.65}
 .ptb tr.f210i td.n b>span,.wt tr.f210i td.pn b{color:var(--g)}
+/* K637 (Serhat 23 Kas 18:56 / 19:02, drawing): card › Games — an upcoming game on one line ("Wed 25 vs SAC · 04:00"), the played games' numbers a size up */
+#sheet .gm1r.gup{grid-template-columns:118px minmax(0,1fr) auto !important;padding-top:4px !important;padding-bottom:4px !important;min-height:0 !important}
+#sheet .gm1r.gup .gm1d{display:flex !important;align-items:baseline;gap:6px;white-space:nowrap}
+#sheet .gm1r.gup .gm1d small{display:inline !important;margin:0 !important;font-size:1em !important;font-weight:600 !important;overflow:visible}
+#sheet .gm1r:not(.gup) .gm1n i{font-size:14px !important} #sheet .gm1r:not(.gup) .gm1d b{font-size:13px !important} #sheet .gm1r:not(.gup) .gm1v{font-size:13px !important}
+/* K638 (Serhat 23 Kas 19:02, Draymond Green): in a folded note a player's name is plain text — the tap opens the note; open, the names link to their cards */
+.v3it:not(.v3o) .pln{pointer-events:none;text-decoration:none !important;border-bottom:0 !important;background-image:none !important}
+/* K639 (Serhat 23 Kas 19:06): a folded note's title line is faded like its text; open, it is ink again */
+.v3it:not(.v3o) .v1hd>b{color:var(--muted) !important}
+/* K640 (Serhat 23 Kas 19:07): the Outlook date in the OUTLOOK heading's own type (Inter 10 px, caps, tracked), muted */
+html body .olk.o1 .o1h .old2{font:700 10px/1 Inter,sans-serif !important;letter-spacing:.9px !important;text-transform:uppercase;color:var(--muted) !important}
 </style>
 </head>
 <body>
