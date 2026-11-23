@@ -3,19 +3,18 @@
 ## Kadrom (görüş + sinyal olguları)
 - Karl-Anthony Towns (NYK) · ROS Top 10–20 · CORE · görüş 2026-11-22 · son 3 maç: 33dk 22.7p 13.7r 1.3s 1.7b 2.3 3PM FG %58 · gelecek hafta 5 maç · dün gece ilk 5: 29dk 30.0p 13.0r 3.0s 2.0b 4.0 3PM FG %64 (maç değeri +14.8)
 - Zach LaVine (SAC) · ROS Top 60–100 · ROSTER · görüş 2026-11-22 · son 3 maç: 34dk 16.7p 5.0r 1.3s 2.0 3PM FG %49 · gelecek hafta 5 maç
-- Austin Reaves (LAL) · ROS Top 20–35 · STASH · sakat ama ~27.11 dönüyor · görüş 2026-11-19 · son 12 maç: 35dk 24.7p 3.3r 1.2s 2.2 3PM FG %51 · Out: Reaves (heel) has been ruled out for Monday's game against the Jazz, Jovan Buha of The Athletic reports. · gelecek hafta 4 maç
 - Matisse Thybulle (LAL) · ROS Top 100–150 · ROSTER · ↑ Top 60 (if minutes reach 27+) · görüş 2026-11-22 · son 3 maç: 26dk 7.7p 2.7r 2.7s 1.0b 2.0 3PM FG %44 · gelecek hafta 4 maç
+- Austin Reaves (LAL) · ROS Top 20–35 · STASH · sakat ama ~27.11 dönüyor · görüş 2026-11-19 · son 12 maç: 35dk 24.7p 3.3r 1.2s 2.2 3PM FG %51 · Out: Reaves (heel) has been ruled out for Monday's game against the Jazz, Jovan Buha of The Athletic reports. · gelecek hafta 4 maç
 - Tyler Herro (MIL) · ROS Top 35–100 · CORE · görüş 2026-11-22 · son 3 maç: 32dk 25.7p 5.7r 1.0s 3.7 3PM FG %55 · gelecek hafta 5 maç
 - John Collins (DET) · ROS Top 100–150 · BUBBLE · görüş 2026-11-22 · son 4 maç: 24dk 13.0p 5.0r 2.2 3PM FG %57 · gelecek hafta 5 maç · dün gece ilk 5: 22dk 18.0p 6.0r 1.0s 1.0b 4.0 3PM FG %67 (maç değeri +7.0)
 - Davion Mitchell (MIA) · ROS Top 60–100 · CORE · SELL HIGH · görüş 2026-11-23 · son 3 maç: 34dk 18.0p 3.0r 1.7s 2.7 3PM FG %56 · gelecek hafta 5 maç
 - Grayson Allen (CHA) · ROS Top 150–150+ · STASH · sakat ama ~25.11 dönüyor · görüş 2026-11-23 · son 13 maç: 27dk 14.9p 3.1r 3.4 3PM FG %45 · ilk beşe girdi · Out: Allen (concussion) has been ruled out for Monday's game against the Grizzlies. · gelecek hafta 5 maç
-- Kevin Huerter (DET) · ROS Top 150–150+ · STREAM · dönem ~1.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-11-18 · son 4 maç: 34dk 10.5p 3.5r 1.2 3PM FG %34 · dakikası arttı: son 3 maç 34dk (önceki maçlar 25) (ama bu dakikada üretimi zayıf) (değerinin %22'i punt kategoriden) · ilk beşe girdi (ama bu dakikada üretimi zayıf) (değerinin %22'i punt kategoriden) · Duncan Robinson yokken 34dk (normalde 24); Duncan Robinson dönüşü ~27.11 bekleniyor (gelecek haftadan önce) (değerinin %22'i punt kategoriden) · gelecek hafta 5 maç · dün gece kötü: 30dk 2.0p 3.0r 1.0s FG %12
 - Neemias Queta (BOS) · ROS Top 100–150 · BUBBLE · görüş 2026-11-22 · son 3 maç: 29dk 12.7p 9.0r FG %59 · gelecek hafta 5 maç
+- Charles Bassey (GSW) · ROS Top 150–150+ · STREAM · dönem Top 100 ~12.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-23 · son 4 maç: 22dk 10.8p 7.5r 1.2s 1.0b FG %75 · gelecek hafta 4 maç · dün gece ilk 5: 26dk 13.0p 9.0r 3.0s FG %86 (maç değeri +4.5)
 - Kel'el Ware (MIL) · ROS Top 100–150+ · STASH · ↑ Top 35 (if minutes reach 30) · görüş 2026-11-20 · son 3 maç: 22dk 9.3p 5.3r 1.3s 1.0 3PM FG %57 · gelecek hafta 5 maç
 - Jaxson Hayes (UTA) · ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23 · son 2 maç: 26dk 12.0p 10.5r 1.0s 1.0b FG %60 · hücumda daha fazla top alıyor · Out: Hayes (knee) has been ruled out for the remainder of Sunday's game against the Mavericks, Grant Afseth of Dall · gelecek hafta 5 maç
 
 ## Görüş arşivi: boştaki ilk 25 (oynayacağı hafta değeri → ROS)
-- Charles Bassey (GSW) · ROS Top 150–150+ · STREAM · dönem Top 100 ~12.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-23
 - Aaron Gordon (DEN) · ROS Top 150–150+ · BUBBLE · görüş 2026-11-22
 - De'Andre Hunter (SAC) · ROS Top 150–150+ · BUBBLE · görüş 2026-11-22 — Neemias Queta'den iyi değil (görüşe göre)
 - Alex Caruso (OKC) · ROS Top 150–150+ · STASH · sakat ama ~23.11 dönüyor · görüş 2026-11-23 — Neemias Queta'den iyi değil (görüşe göre)
@@ -37,6 +36,7 @@
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat ama ~1.12 dönüyor · görüş 2026-11-23
 - Herbert Jones (NOP) · ROS Top 150–150+ · görüş 2026-11-21
 - Santi Aldama (DAL) · ROS Top 150–150+ · görüş 2026-11-19
+- Kevin Huerter (DET) · ROS Top 150–150+ · STREAM · dönem ~1.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-11-18
 - Kingston Flemings (ATL) · ROS Top 100–150+ · görüş 2026-11-23
 - Bilal Coulibaly (WAS) · ROS Top 150–150+ · görüş 2026-11-23
 - Kyle Kuzma (MIL) · ROS 150+ · görüş 2026-11-22
@@ -54,31 +54,31 @@
 - +1.8 Javonte Green (DET) · son 4 maç: 25dk 10.5p 4.2r 2.0 3PM FG %52 · dakikası arttı: son 3 maç 25dk (önceki maçlar 18) · Duncan Robinson yokken 25dk (normalde 17); Duncan Robinson dönüşü ~27.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
 - +1.8 Dean Wade (PHI) · son 1 maç: 32dk 8.0p 11.0r 2.0s 1.0b 1.0 3PM FG %43 · dakikası arttı: son 3 maç 34dk (önceki maçlar 26) · hücumda daha fazla top alıyor · gün gün: Wade (hamstring) is listed as probable for Monday's game against Portland. · gelecek hafta 5 maç
 - +1.7 Ryan Conwell (MIA) · son 3 maç: 28dk 12.3p 2.0r 1.0s 2.0 3PM FG %44 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · Giannis Antetokounmpo yokken 29dk (normalde 19); Giannis Antetokounmpo dönüşü ~25.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
-- +1.5 Caleb Martin (DAL) · son 3 maç: 23dk 7.0p 5.0r 1.7s 1.7 3PM FG %44 · dakikası arttı: son 3 maç 27dk (önceki maçlar 18) · hücumda daha fazla top alıyor · gelecek hafta 4 maç · dün gece ilk 5: 29dk 13.0p 6.0r 4.0s 3.0 3PM FG %56 (maç değeri +7.5)
 - +1.5 Anfernee Simons (PHI) · son 3 maç: 30dk 15.0p 1.0r 2.7 3PM FG %52 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gelecek hafta 5 maç
+- +1.5 Caleb Martin (DAL) · son 3 maç: 23dk 7.0p 5.0r 1.7s 1.7 3PM FG %44 · dakikası arttı: son 3 maç 27dk (önceki maçlar 18) · hücumda daha fazla top alıyor · gelecek hafta 4 maç · dün gece ilk 5: 29dk 13.0p 6.0r 4.0s 3.0 3PM FG %56 (maç değeri +7.5)
 - +1.5 Svi Mykhailiuk (UTA) · son 4 maç: 32dk 18.2p 5.5r 4.8 3PM FG %50 · dakikası arttı: son 3 maç 31dk (önceki maçlar 15) · hücumda daha fazla top alıyor · Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~4.1 bekleniyor · gelecek hafta 5 maç · dün gece yedekten: 32dk 39.0p 5.0r 10.0 3PM FG %52 (maç değeri +11.7)
-- +1.4 Jalen Wilson (ATL) · gelecek hafta 5 maç
-- +1.4 CJ Huntley (PHX) · gelecek hafta 5 maç
-- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
-- +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
-- +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
-- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
 - +1.4 Rafael Castro (ATL) · gelecek hafta 5 maç
-- +1.4 Kam Jones (MIL) · gelecek hafta 5 maç
-- +1.4 Tyler Nickel (NYK) · gelecek hafta 5 maç
+- +1.4 Tyler Bilodeau (BKN) · gelecek hafta 5 maç
+- +1.4 Kobe Bufkin (UTA) · gelecek hafta 5 maç
 - +1.4 Julian Phillips (HOU) · gelecek hafta 5 maç
+- +1.4 Sean Pedulla (SAC) · gelecek hafta 5 maç
+- +1.4 Tyler Nickel (NYK) · gelecek hafta 5 maç
+- +1.4 Amari Williams (BOS) · gelecek hafta 5 maç
+- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
+- +1.4 Kam Jones (MIL) · gelecek hafta 5 maç
+- +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
 
 ## 2026-11-22 gecesi boştakilerden öne çıkanlar
 - Buddy Hield (CHI) ilk5: 40dk 33.0p 7.0r 1.0s 7.0 3PM FG %68
 - Svi Mykhailiuk (UTA) yedek: 32dk 39.0p 5.0r 10.0 3PM FG %52
 - Caleb Martin (DAL) ilk5: 29dk 13.0p 6.0r 4.0s 3.0 3PM FG %56
 - Isaiah Joe (DET) yedek: 26dk 19.0p 2.0r 3.0s 3.0 3PM FG %47
-- Charles Bassey (GSW) ilk5: 26dk 13.0p 9.0r 3.0s FG %86
 - Nikola Jovic (MIA) yedek: 19dk 15.0p 8.0r 1.0s 1.0b 3.0 3PM FG %50
 - Corey Kispert (ATL) yedek: 19dk 18.0p 4.0r 1.0s 4.0 3PM FG %54
 - Jalen Slawson (IND) yedek: 14dk 7.0p 3.0r 1.0s 3.0b FG %75
 - Aaron Gordon (DEN) ilk5: 33dk 18.0p 8.0r 2.0s 1.0b 1.0 3PM FG %42
 - Bennett Stirtz (OKC) yedek: 32dk 21.0p 3.0r 5.0 3PM FG %50
+- Tristan da Silva (ORL) yedek: 27dk 18.0p 3.0r 4.0 3PM FG %60
 
 ## Gelecek hafta (H7) takım maç sayıları
 - 72 maç: TBD
@@ -103,7 +103,7 @@
 - Quentin Grimes — 2 Burgers 🍔🍔 — sahibi: skynet
 - Ja'Kobe Walter — 1 Burger 🍔 — sahibi: Game Time Decision
 - Buddy Hield — 2 Burgers 🍔🍔 — sahibi: FA
-- Kevin Huerter — 1 Burger 🍔 — sahibi: Underwood
+- Kevin Huerter — 1 Burger 🍔 — sahibi: FA
 - Mo Bamba — 2 Burgers 🍔🍔 — sahibi: Emekli
 - Julian Champagnie — 1 Burger 🍔 — sahibi: UC
 - Devin Vassell — 1 Burger 🍔 — sahibi: Nevermind
