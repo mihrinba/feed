@@ -74,6 +74,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev 19 Kas: CSS ile denendi, 1.14 zoom yüzünden tablo altı değişmedi; geri alındı, açık. |
+| K601 | P1 | **Röntgen önerisi Yahoo'yla kıyaslamıyor** (Serhat 23 Kas 11:00: "bunu crawl ediyorduk, ne diyor bu"). Görev "repoda Yahoo skor tablosu yok" dedi; oysa `sources/yahoo_totals/<gün>.json` (headtoheadstats, her gün) var ve hafta = pazartesi − pazartesi farkı (`collectors/checks.py` yahoo_week). W5 kıyası (16 Kas 12:44 → 23 Kas 10:42): 7 eşleşmenin 6'sı sayı kategorilerinde aynı; **Nevermind–TEKGERÇEK TO: Yahoo 62–62 berabere, biz 63–61** → sonuç 5-4 değil 5-3-1. 11 takımda ±1–2 fark (ESPN ↔ Yahoo istatistik düzeltmesi). FG% / FT% haftalık doğrulanamıyor (Yahoo isabet / deneme göstermiyor; Y. Bloods–Underwood FT% .7534 / .7529 açık kalır). Öneri: `docs/gorevler/rontgen_oneri.md` 6. adım: sonuç satırı yahoo_week ile kıyaslanır, sayı kategorisinde fark varsa Yahoo'nunki esas alınır ve "Yahoo: …" diye yazılır; yüzdelik beraberlik / yakın fark ayrıca belirtilir. | açık | F118, Y11 | main |
 
 ## 3. Hatırlatmalar
 
