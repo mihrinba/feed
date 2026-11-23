@@ -7715,6 +7715,24 @@ html body #tnews .tnc.new{box-shadow:none !important}
    all 14 px from the card's left; the date and the Rest-of-season value end on the same right edge */
 html body .pc1 .olk.olk2 .olg2.olg3{margin-left:0 !important;margin-right:0 !important;padding-left:14px !important;padding-right:14px !important}
 html body .pc1 .olk.olk2 .olmore{margin-left:14px !important}
+/* K607 (Serhat 23 Kas 13:41, PC: "waiver ve draft olmamış"): the Waiver / Draft boxes were styled on phones only — the same boxes on every width */
+html body .tnwd{padding:10px !important}
+html body .tnwd .tnwr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .tnwd .tnwb{all:unset;box-sizing:border-box;background:var(--soft);border-radius:12px;padding:10px 11px;cursor:pointer;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ink) 22%,transparent);-webkit-tap-highlight-color:transparent}
+html body .tnwd .tnwb.on{box-shadow:inset 0 -3px 0 var(--ink)}
+html body .tnwd .tnwb small{display:block;font:700 9.5px/12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html body .tnwd .tnwb b{display:block;font:800 19px/24px Inter,sans-serif;color:var(--ink);margin-top:3px}
+html body .tnwd .tnwb em{display:block;font:600 11.5px Inter,sans-serif;font-style:normal;color:var(--muted)}
+html body .tnwd .tnwp{position:relative;background:var(--soft);border-radius:12px;padding:8px 10px;margin-top:10px}
+html body .tnwd .tnwp::before{content:"";position:absolute;top:-6px;left:calc(25% - 6px);width:12px;height:12px;background:var(--soft);transform:rotate(45deg)}
+html body .tnwd .tnwp.tnwpd::before{left:calc(75% - 6px)} html body .tnwd .tnwp.one::before{left:calc(25% - 6px)}
+html body .tnwd .tnwp .tpk{margin-left:0 !important;margin-right:0 !important}
+/* K608 (Serhat 23 Kas 13:41): wide screens — "From Yahoo · time" and Edit lineup in the row of the Today's stats | Season avg | Form switch */
+html body .tprs .rd-row>.lutb.rlub{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0 !important;padding:0 !important;background:none !important;border:0 !important}
+html body .tprs .rd-row>.lutb.rlub>span:first-child{flex:1;min-width:0}
+html body .tprs .rd-row>.lutb.rlub.on{background:var(--soft) !important;border-radius:10px;padding:4px 6px 4px 10px !important}
+/* K609 / K610 (Serhat 23 Kas 13:41, wide Matchups): "Final" once under the score — no FINAL / UPCOMING label in the empty switch slot (it was not centred) */
+html body .mwh .psw.ph::after{content:none !important}
 </style>
 </head>
 <body>
@@ -8456,7 +8474,7 @@ function alerts(w, team){
 function muWeekLine(){ const L = NW(), w = curW(), i = L.indexOf(w), nw = typeof NOWW === 'function' ? NOWW() : null, md = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
   if (!w) return ''; const tag = x => nw && x.week === nw.week ? 'now' : nw && x.week === nw.week + 1 ? 'next' : x.final ? 'final' : '';
   const sel = `<select class="mwws" data-muwk aria-label="Week">${L.map(x => `<option value="${x.week}"${x === w ? ' selected' : ''}>Week ${x.week}${tag(x) ? ' · ' + tag(x) : ''}</option>`).join('')}</select>`;
-  return `<div class="mwwk"><button class="mwar" data-muwk-go="${i > 0 ? L[i - 1].week : ''}"${i <= 0 ? ' disabled' : ''} aria-label="Previous week">‹</button><div class="mwwc">${sel}<small>${md(w.start)} – ${md(w.end)}${tag(w) ? ' · ' + tag(w) : ''}</small></div><button class="mwar" data-muwk-go="${i < L.length - 1 ? L[i + 1].week : ''}"${i >= L.length - 1 ? ' disabled' : ''} aria-label="Next week">›</button>${nw && w.week !== nw.week ? `<button class="mwnow" data-muwk-go="${nw.week}">Now</button>` : ''}</div>`; }
+  return `<div class="mwwk"><button class="mwar" data-muwk-go="${i > 0 ? L[i - 1].week : ''}"${i <= 0 ? ' disabled' : ''} aria-label="Previous week">‹</button><div class="mwwc">${sel}<small>${md(w.start)} – ${md(w.end)}</small></div><button class="mwar" data-muwk-go="${i < L.length - 1 ? L[i + 1].week : ''}"${i >= L.length - 1 ? ' disabled' : ''} aria-label="Next week">›</button></div>`; }   // K609 (Serhat 23 Kas 13:41): no Now button; the week's state once (in the week picker), not on the date line
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-muwk-go]'); if (b && b.dataset.muwkGo && window.__muGo) { e.stopPropagation(); window.__muGo(+b.dataset.muwkGo); } });
 document.addEventListener('change', e => { const x = e.target.closest && e.target.closest('[data-muwk]'); if (x && window.__muGo) window.__muGo(+x.value); });
 function pairsOf(rows, me){
@@ -10948,7 +10966,7 @@ function teamPage(team, inline){
     <div class="card tph1 tpfull tph3 tn1" style="--tc:${TCOL(team)}"><div class="tn1h"><i class="tn1av">${esc(((D.abbr || {})[team] || SN(team)).slice(0, 3).toUpperCase())}</i><div class="tn1n"><h2 class="${team.length > 19 ? 'tl3' : team.length > 15 ? 'tl2' : ''}" title="${esc(team)}">${esc(team)}${ST ? `<em class="tn1rk3">#${ST.rk}</em>` : ''}</h2><span>${ST ? `${ST.W}-${ST.L}-${ST.T}<em class="tn1rk2"> · ${ST.rk === 1 ? '1st' : ST.rk === 2 ? '2nd' : ST.rk === 3 ? '3rd' : ST.rk + 'th'} of ${N}</em>` : ''}<button class="tcbtn" data-tcmp="${esc(team)}" aria-label="Compare teams">⇄<span class="tcbt"> Compare</span></button></span></div>${ST ? `<div class="tn1rk" title="Rank in the standings"><b>#${ST.rk}</b><small>of ${N}</small></div>` : ''}</div>
       ${WIDE.matches ? '' : `<div class="tn1w">${WCARDS}</div>`}</div>${WIDE.matches ? `<div class="card tn1 tpmk"><div class="tpk tpkh"><b>Matchups</b></div><div class="tn1w">${WCARDS}</div></div>` : ''}
     ${cats ? `<div class="card tpr tpfull tpcc"><div class="tpk tpkh"><b>Category rank</b><span>season totals · 1 = best of ${N}</span></div>${cats}</div>` : ''}
-    <div class="card tpr tprs${RXO ? ' rxo' : ''}"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RXC}${RDS}<div class="rd-row">${RLU ? '<span></span>' : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU ? RLUB(wkD, team, EST) : ''}${TOT}
+    <div class="card tpr tprs${RXO ? ' rxo' : ''}"><div class="tpk tpkh"><b>Roster</b><button class="tnbtn${teamNewsNew(team) ? ' new' : ''}" data-tnews="${esc(team)}">News</button></div>${RXC}${RDS}<div class="rd-row">${RLU ? (WIDE.matches ? RLUB(wkD, team, EST) : '<span></span>') : EST || '<span></span>'}<span class="rd-tg" role="group" aria-label="Numbers"><button data-tpst="day" aria-pressed="${tpStat === 'day'}">${TDY && TDD !== TD0 ? esc(rdDay(TDD)) : "Today's"} stats</button><button data-tpst="avg" aria-pressed="${tpStat === 'avg'}">Season avg</button><button data-tpst="form" aria-pressed="${tpStat === 'form'}">Form</button></span></div>${RLU && !WIDE.matches ? RLUB(wkD, team, EST) : ''}${TOT}
       <table><colgroup><col style="width:44px"><col class="cpl">${WIDE.matches ? '<col class="cpi">' : ''}</colgroup><thead><tr><th></th><th class="l"></th><th class="tpi">${HDA()}</th></tr><tr class="tpah"><th colspan="${WIDE.matches ? 3 : 2}">${HDA()}</th></tr></thead><tbody>${sec('Starters', starters)}${sec('Bench', bench)}${sec('Injured list', il)}${sec('Next week', nxg)}</tbody></table></div>
       ${(() => {   // F192 (Serhat 21 Kas 20:46, design T3): Waiver and Draft as two boxes in one card (like the player card's This week): a tap opens its panel under the row with a small caret
         const hasW = !!(moves || budget), hasD = !!DRAFTC; if (!hasW && !hasD) return '';
@@ -11521,7 +11539,7 @@ function muWide(w, me){
     const SD = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';   // F69: the team whose players are shown (1080–1439, list open) = its row of the category table
     const ctr = (R, k) => `<tr class="${R.team === me ? 'me' : ''}${SD === k ? ' mu-sel' : ''}" data-wsd="${esc(R.team)}"><td class="t">${SN(R.team)}</td>${cat.map(x => x[k.toLowerCase()]).join('')}</tr>`;
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>${ctr(A, 'A')}${ctr(B, 'B')}</tbody></table>`;
-    const stL = isLive(w) ? '' : w.final ? 'Final' : played(w) ? 'In progress' : 'Not started', edg = gpEdge(w, A.team, B.team, me);
+    const stL = isLive(w) ? '' : w.final ? 'Final' : played(w) ? 'In progress' : '', edg = gpEdge(w, A.team, B.team, me);
     const sw = pjKey(w) && !(w === CUR && LIVEOK) && !w.final ? `<div class="pswr pswpj">${pjSW()}</div>` : `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${pjKey0(w) ? `<button class="pjsw${w === CUR && LIVEOK ? '' : ' ph'}" data-pjon role="switch" aria-checked="${pjOn}" title="Show projections"><span>Projected</span><i></i></button>` : ''}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
       <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-wsd="${esc(A.team)}">${SN(A.team)}</b>${TPL(A.team)}<small>${sub(A.team)}</small></div><div class="mid"><div class="sc${PJ && PJ.up ? ' pjsc' : ''}">${PJ && PJ.up ? sc(PJ.sc[0], PJ.sc[1]) : sc(s[0], s[1])}</div><div class="mu-st">${PJ && PJ.up ? '<span class="pjv">Projected</span>' : stL}${edg ? (stL || (PJ && PJ.up) ? ' · ' : '') + edg : ''}</div>${PJ && !PJ.up ? `<div class="pjs pjv">Projected final <b>${PJ.sc[0]} – ${PJ.sc[1]}</b></div>` : ''}${sw}</div><div class="tB"><b data-wsd="${esc(B.team)}">${SN(B.team)}</b>${TPL(B.team)}<small>${sub(B.team)}</small></div></div>

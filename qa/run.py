@@ -530,6 +530,9 @@ PROBE = r"""
     if (ref) { const c0 = ref.querySelector('td:not(.gn)'), st = c0 && getComputedStyle(c0);
       bn.filter(r => r.classList.contains('me') || r.classList.contains('opw')).forEach(r => { const c = r.querySelector('td:not(.gn)'); if (c && st) { const q = getComputedStyle(c);
         if (q.color !== st.color || q.fontWeight !== st.fontWeight) add('R180', `yedek satırı soluk değil: ${(r.querySelector('td.gn b') || r).textContent.trim().slice(0, 20)}`); } }); } }
+  // R181 (K607, Serhat 23 Kas 13:41, PC: Waiver / Draft as bare browser buttons): no visible button keeps the browser's default look (grey face, outset border)
+  document.querySelectorAll('button').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+    if (/outset/.test(c.borderStyle) || ['rgb(239, 239, 239)', 'rgb(240, 240, 240)', 'rgb(233, 233, 237)'].includes(c.backgroundColor)) add('R181', `tarayıcı varsayılan düğmesi: ${name(e)} "${e.textContent.trim().slice(0, 24)}"`); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();
