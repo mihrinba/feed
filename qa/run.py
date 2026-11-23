@@ -560,6 +560,9 @@ PROBE = r"""
   document.querySelectorAll('.olk.o1 .o1tl').forEach(tl => { if (!vis(tl)) return; const q = tl.getBoundingClientRect(), ns = [...tl.querySelectorAll('.o1n')].map(n => [...n.children].filter(c => c.tagName !== 'I').map(c => c.getBoundingClientRect()));
     for (let i = 0; i + 1 < ns.length; i++) ns[i].forEach(a => ns[i + 1].forEach(b => { if (a.right > b.left + 1 && a.bottom > b.top && b.bottom > a.top) add('R188', 'Outlook çizgisinde düğüm yazıları üst üste'); }));
     tl.querySelectorAll('.o1n, .o1bl').forEach(e => { const r = e.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) add('R188', `Outlook çizgisi taşıyor: ${e.textContent.trim().slice(0, 20)}`); }); });
+  // R189 (F210): a two-week matchup's banner fits its pane; each starter row says his games per half ("2+3")
+  document.querySelectorAll('.f210b').forEach(b => { if (!vis(b)) return; const r = b.getBoundingClientRect(), q = b.parentElement.getBoundingClientRect(); if (r.left < q.left - 1 || r.right > q.right + 1) add('R189', 'iki haftalık eşleşme bandı taşıyor');
+    const T = b.parentElement.querySelector('table.ptb, table.wt'); if (T && ![...T.querySelectorAll('tbody tr:not(.emp):not(.tt):not(.bn):not(.bnh)')].some(tr => tr.querySelector('.gph2'))) add('R189', 'iki haftalık eşleşmede yarı başına maç (2+3) yok'); });
   // R154 (K310, Serhat 15 Kas 02:52: "iPad yatay projected kesik"): görünen her anahtar / düğme (.psw / .pseg2 / .mps düğmeleri, Projected anahtarı)
   // taşmayı kesen (overflow hidden / clip) atasının içinde tam görünür; K311: geniş Matchups kategori tablosunda FG / FT üç hane; K323: katla düğmesi ilk ekranda
   document.querySelectorAll('#out .psw button, #out .pjsw, #out .pjpill, #out .pseg2 button, #out .mps button, #mus .pseg2 button, #mus .pjpill').forEach(bt => { if (!vis(bt)) return; const r = bt.getBoundingClientRect();

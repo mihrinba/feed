@@ -7910,6 +7910,11 @@ html body .olk.o1 .o1bl::after{content:"";position:absolute;left:50%;bottom:-9px
 html body .olk.o1 .o1bl.o1-keep{background:color-mix(in srgb,#2f8f5b 18%,var(--card))} html body .olk.o1 .o1bl.o1-keep::after{border-top-color:color-mix(in srgb,#2f8f5b 18%,var(--card))}
 html body .olk.o1 .o1bl.o1-drop{background:color-mix(in srgb,#c6453a 16%,var(--card))} html body .olk.o1 .o1bl.o1-drop::after{border-top-color:color-mix(in srgb,#c6453a 16%,var(--card))}
 html body .olk.o1>.olp{margin-top:10px}
+/* F210 (Serhat 23 Kas): two-week matchup — the banner, games per half, the slot pair (left after the 1st half: struck and faded; came in: green) */
+.f210b{margin:8px 10px;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:color-mix(in srgb,var(--you,#f26b1d) 9%,var(--card));font:500 12px/1.4 Inter,sans-serif;color:var(--ink)} .f210b b{font-weight:700}
+.gph2{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ptb tr.f210o td.n b>span,.wt tr.f210o td.pn b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)} .ptb tr.f210o td:not(.n):not(.rp),.wt tr.f210o td:not(.pn):not(.ps){opacity:.65}
+.ptb tr.f210i td.n b>span,.wt tr.f210i td.pn b{color:var(--g)}
 </style>
 </head>
 <body>
@@ -8569,6 +8574,13 @@ const LGWKC = {};
 function LGWK(a, b){ const k = a + b; if (k in LGWKC) return LGWKC[k]; const T = new Set(Object.values(D.nbaTeam || {})), c = {};
   Object.entries(D.nsched || {}).forEach(([d, gs]) => { if (d >= a && d <= b) (gs || []).forEach(g => [g[0], g[1]].forEach(t => { if (T.has(t)) c[t] = (c[t] || 0) + 1; })); });
   const v = Object.values(c); return (LGWKC[k] = v.length >= 20 ? {lo: Math.min(...v), hi: Math.max(...v)} : null); }
+// F210 (Serhat 23 Kas 14:14 / 15:28 "F210 yap"): a two-week matchup (Yahoo joins two weeks, a second lineup locks on the second Monday) —
+// the day the second half starts, each player's games per half ("2+3"), and the slot pairs (the player who left after the first half, the one who came in)
+const HALF2 = w => w && w.start && w.end && (Date.parse(w.end) - Date.parse(w.start)) / 864e5 > 7 ? addDay(w.start, 7) : null;
+function halfGP(w, s){ const h = HALF2(w); if (!h) return ''; const tm = (D.nbaTeam || {})[s.player] || s.nba; let a = 0, b = 0;
+  const lo = s.part ? s.part[0] : w.start, hi = s.part ? s.part[1] : w.end;
+  Object.entries(D.nsched || {}).forEach(([d, gs]) => { if (d < w.start || d > w.end || d < lo || d > hi || !(gs || []).some(g => g[0] === tm || g[1] === tm)) return; if (d < h) a++; else b++; });
+  return a + b ? `<span class="gph2" title="games in the 1st half + the 2nd half">${a}+${b}</span>` : ''; }
 function leftOf(w, s){
   // K441 (Serhat 19 Kas 08:53, Y. Bloods "14 /33" over a "31.2/31 GP" total): games left come from the projection's day list when there is one — the rows, the total and this count agree
   if (w.upcoming || (w === CUR && LIVEOK)) { const r = pjHas(w, s) ? pjRest(w, s) : null; if (r) return Math.max(0, r.sched - (r.outd || 0)); }
@@ -8798,6 +8810,8 @@ function slotFill(ros){ const SL = D.slots; if (!SL || !Object.keys(SL).length |
 const IJN = c => ({O: 'Out', D: 'Doubtful', Q: 'Questionable', DTD: 'Day-to-day', GTD: 'Game-time decision', P: 'Probable'})[c] || c;   // K405
 function ptable(w, team, compact){
   const ros = slotFill(roster(w, team).filter(s => s.starter)), isCur = w === CUR && LIVEOK;
+  const H2 = HALF2(w);   // F210: a starter who left after the first half sits right above the one who took his slot
+  if (H2) ros.filter(x => x.part && x.part[1] < w.end).forEach(x => { const y = ros.find(z => z !== x && z.part && z.part[0] > w.start && z.pos === x.pos && !z._pr); if (!y) return; y._pr = 1; ros.splice(ros.indexOf(x), 1); ros.splice(ros.indexOf(y), 0, x); });
   if (!ros.length) return `<div class="empty" style="padding:14px">No player data for this week.</div>`;
   if (!isCur) pScope = 'week';
   if (pScope === 'proj') { pScope = 'week'; pjOn = true; }
@@ -8863,7 +8877,9 @@ function ptable(w, team, compact){
       const nbx = false;   // S250 (Serhat 21 Kas 02:49, "Austin'in takımı yazmıyor"): the NBA team always stays (was dropped on phones when "+N out")   // K307: on a phone a row with "+2 out" drops the NBA team so the count fits (Serhat 16:37: player rows say "+1 out", teams "+3 missed")
       sub = `${nbx ? '' : esc(s.nba)}<span class="sgp">${nbx ? '' : ' · '}${gpH}</span>${s.part ? `<span class="sb2b"> · ${s.part[0] === w.start ? 'until ' + esc(V1D(s.part[1])) : 'from ' + esc(V1D(s.part[0]))}</span>` : ''}${br.length ? `<span class="sb2b" title="Projection drops ${br.length} back-to-back night${br.length > 1 ? 's' : ''} (he usually sits the second game)"> · B2B rest ${br.map(d => ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(d[0] + 'T12:00:00Z').getUTCDay()]).join(', ')}</span>` : ''}`; row = l && l.gp ? cells(l) : dash; }   // K277: no game played yet → dashes, not a row of zeros
     const gs = today ? (gameOf(s) ? (dimR ? ' g-x' : ' g-' + gameOf(s).state) : ' ng') : '';   // S250: an out player's live game gets no green bar
-    return `<tr class="${l || PJM ? '' : 'dnp'}${gs}${today && dimR ? ' dimr' : ''}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; };
+    if (H2 && sub && !today) { const hg = halfGP(w, s); if (hg) sub = sub.replace(/(<span class="sgp">.*?<\/span>)/, `$1<span class="sgp"> · ${hg}</span>`); }
+    const hf = H2 && s.part ? (s.part[1] < w.end ? ' f210o' : s.part[0] > w.start ? ' f210i' : '') : '';
+    return `<tr class="${l || PJM ? '' : 'dnp'}${hf}${gs}${today && dimR ? ' dimr' : ''}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; };
   const trs = ros.map(s => rowOf(s)).join('');
   const BNL = !today && (PJM || w.upcoming) ? roster(w, team).filter(s => !s.starter && s.player) : [];
   const bnr = BNL.length ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
@@ -8883,7 +8899,8 @@ function ptable(w, team, compact){
   const join = false ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
   // F157a (Serhat 21 Kas 03:38, "üst taraf çok dağınık butonlar"): Week total | Per game and Edit lineup on one row
   const pjb = `${LUTB(w, team)}`;   // F181 (Serhat 21 Kas 20:06, "weekly total'den per game'i kaldır"): no Week total | Per game switch on Matchups
-  return `${segP}${pjb ? `<div class="pjbar">${pjb}</div>` : ''}<table class="ptb${today ? ' td' : ''}${PJM ? ' pjt' : ''}${PJM && false && !isCur ? ' pjpg' : ''}">${head}<tbody>${trs}${totr}${bnr}</tbody></table>${join}`;
+  const f210b = H2 ? `<div class="f210b"><b>Two weeks</b> · new lineup Mon ${esc(V1D(H2))} · GP 1st+2nd half</div>` : '';
+  return `${f210b}${segP}${pjb ? `<div class="pjbar">${pjb}</div>` : ''}<table class="ptb${today ? ' td' : ''}${PJM ? ' pjt' : ''}${PJM && false && !isCur ? ' pjpg' : ''}">${head}<tbody>${trs}${totr}${bnr}</tbody></table>${join}`;
 }
 
 // ---- Stats: every team, sortable by any column ----
@@ -11726,6 +11743,8 @@ function seasonWide(me){
 // ---- Wide screens: matchups on the left (with scores), one fixed-size detail pane on the right (categories + both rosters) ----
 function wtable(w, team){
   const ros = slotFill(roster(w, team).filter(s => s.starter)), isCur = w === CUR && LIVEOK;
+  const H2 = HALF2(w);   // F210 (wide pane): the slot pairs and the games per half, as in ptable
+  if (H2) ros.filter(x => x.part && x.part[1] < w.end).forEach(x => { const y = ros.find(z => z !== x && z.part && z.part[0] > w.start && z.pos === x.pos && !z._pr); if (!y) return; y._pr = 1; ros.splice(ros.indexOf(x), 1); ros.splice(ros.indexOf(y), 0, x); });
   if (!ros.length) return `<div class="wtE">No player data for this week.</div>`;
   if (!isCur) pScope = 'week';
   if (pScope === 'proj') { pScope = 'week'; pjOn = true; }
@@ -11760,7 +11779,9 @@ function wtable(w, team){
       const ms = missOf(w, s); sub = `${esc(s.nba)} · ${lv ? `${g - 1}<sup class="gplv gpsup">+1</sup>/${g + L} GP` : `${g}/${g + L} GP`}${ms ? ` <span class="gpms">+${ms} out</span>` : ''}`; row = l && (l.gp || !bn) ? cells(l) : bn ? dash : cells({...zero(), gp: 0}); }   // K307; K366: a bench row with no game played says – , not zeros
     const inj = (D.inj || {})[s.player];
     const gst = today ? (gameOf(s) ? ' g-' + gameOf(s).state : ' ng') : '';   // K23: game state on the wide table too
-    return `<tr class="${l || soon ? '' : 'dnp'}${gst}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
+    if (H2 && sub && !today) { const hg = halfGP(w, s); if (hg) sub += ` · ${hg}`; }
+    const hf = H2 && s.part ? (s.part[1] < w.end ? ' f210o' : s.part[0] > w.start ? ' f210i' : '') : '';
+    return `<tr class="${l || soon ? '' : 'dnp'}${hf}${gst}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
   const BNL = !today && w !== CUR && (PJM || w.upcoming) ? roster(w, team).filter(s => !s.starter && s.player) : [];   // K366: bench under the total; Serhat 20 Kas 13:57: not in the live week (its weekly total is the starters only)
   const trs = ros.map(s => rowOf(s)).join(''), bnr = BNL.length ? `<tr class="bnh"><td colspan="12">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
   const totr = PJM ? `<tr class="tt pjr"><td class="ps"></td><td class="pn"><b>${pjPG && !isCur ? 'Per game' : 'Projected'}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${Math.max(0, PJT.sched - PJT.pms)} GP${teamMiss(w, team) ? ` <span class="mu-ox">+${teamMiss(w, team)} out</span>` : ''}${ZTAG(PJT.g ? ZT : null)}</small></td>${cells({...(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)), min: 0}).replace('<td class="mn">0</td>', '<td class="mn"></td>')}</tr>`
@@ -11768,7 +11789,7 @@ function wtable(w, team){
   const head = `<thead><tr><th class="ps"></th><th class="pn">${SN(team)}</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
   const pd = isCur ? (D.pending || {})[team] : null, mv = pd || {alindi: [], birakildi: []}, nm2 = a => a.map(n => esc(pshort(n))).join(', ');
   const moves = '';   // waiver moves: League → Moves and the team page
-  return `${LUTB(w, team)}<table class="wt${PJM ? ' pjt' : ''}"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot>${bnr ? `<tbody class="bnb">${bnr}</tbody>` : ''}</table>${moves}`;
+  return `${H2 ? `<div class="f210b"><b>Two weeks</b> · new lineup Mon ${esc(V1D(H2))} · GP 1st+2nd half</div>` : ''}${LUTB(w, team)}<table class="wt${PJM ? ' pjt' : ''}"><colgroup><col class="c-ps"><col class="c-pn"><col class="c-mn"><col class="c-p"><col class="c-p">${'<col>'.repeat(7)}</colgroup>${head}<tbody>${trs}</tbody><tfoot>${totr}</tfoot>${bnr ? `<tbody class="bnb">${bnr}</tbody>` : ''}</table>${moves}`;
 }
 function muWide(w, me){
   const rows = rowsOf(w), by = Object.fromEntries(rows.map(r => [r.team, r]));
