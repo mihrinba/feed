@@ -1,0 +1,167 @@
+{
+ "team": "LAL",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 22-year-old rookie center with no NBA games before this season. In 23 minutes he has rebounded and drawn fouls (8 free throws, 4 made) but taken two shots, with no steals, blocks or threes yet. Nothing in his game fits a fantasy roster at the minutes he gets.",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "role": {
+   "text": "Fourth center for the Lakers, behind Walker Kessler and Sandro Mamukelashvili, with Kevon Looney also ahead of him (17 minutes when Kessler sat on Nov 17). Memphis used him once, 3 minutes in a 31-point win on Oct 31, before he joined Los Angeles. His 18 minutes on Nov 17 came with Kessler and Austin Reaves out; he played 2 the next night and is not in the box score for Nov 20. Best guess: 6 minutes on the nights he plays, and he plays in fewer than half of the games.",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "categories": {
+   "text": "23 minutes and no past seasons, so every rate is this season's with low confidence, pulled back where three games say little: rebounds near 9 per 30, a few points mostly from the line, no threes.",
+   "at": "2026-11-23T09:59:30Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 8.0,
+     "conf": "low",
+     "basis": "6 points in 23 minutes (7.8 per 30), 4 of them from free throws"
+    },
+    {
+     "cat": "reb",
+     "per30": 9.0,
+     "conf": "low",
+     "basis": "7 rebounds in 23 minutes (9.1 per 30)"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.5,
+     "conf": "low",
+     "basis": "3 assists in 23 minutes (3.9 per 30); three games say little about a center's passing, so set lower"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.4,
+     "conf": "low",
+     "basis": "no steals in 23 minutes"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "no blocks in 23 minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.0,
+     "conf": "high",
+     "basis": "no three-point attempts"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.3,
+     "conf": "low",
+     "basis": "1 turnover in 23 minutes"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "1 of 2 this season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.62,
+     "conf": "low",
+     "basis": "4 of 8 this season; eight attempts say little, so pulled up a little from .500"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record. The games he missed were coach's decisions (Oct 25, Nov 2, Nov 11) or nights he was not in the box score (Nov 20).",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "schedule": {
+   "text": "The Lakers are 14-3 with a +6.2 margin and only two blowouts in 17 games, so garbage time is scarce. Reaves's heel (expected back about Nov 27) has not moved him; only Kessler's health opens center minutes. Five games from Nov 23 to Dec 2, with a back-to-back on Nov 29-30.",
+   "at": "2026-11-23T09:59:30Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "Memphis",
+   "from": "2026-10-25",
+   "to": "2026-11-02",
+   "closed": true,
+   "text": "Coach's decisions on Oct 25 and Nov 2; 3 minutes in a 31-point win over Sacramento on Oct 31.",
+   "lesson": "He played only in a decided game."
+  },
+  {
+   "id": "2026-11",
+   "title": "Lakers' fourth center",
+   "from": "2026-11-11",
+   "to": null,
+   "closed": false,
+   "text": "Coach's decision on Nov 11. Nov 17: 18 minutes against Charlotte with Kessler and Reaves out, 4 rebounds, 3 of 6 from the line. Nov 18: 2 minutes in a 12-point loss to Utah. Not in the box score on Nov 20.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Fourth center in Los Angeles at about 6 minutes on the nights he plays; no game since Nov 18. Healthy.",
+  "at": "2026-11-23T09:59:30Z",
+  "min": 6,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes on the nights he plays",
+   "value": 6,
+   "conf": "medium",
+   "basis": "18 minutes once with Kessler out, 3 and 2 in his other games; coach's decisions or absent from the box score in the rest",
+   "test": "plays 15+ minutes twice with Kessler available"
+  },
+  {
+   "id": "games",
+   "what": "share of games he plays",
+   "value": 0.4,
+   "conf": "low",
+   "basis": "3 appearances; 3 coach's decisions and one game outside the box score since Oct 25",
+   "test": "appearances over the next 10 Lakers games"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "Top 100",
+   "150+"
+  ],
+  "line": {
+   "min": 6,
+   "pts": 1.6,
+   "reb": 1.8,
+   "ast": 0.3,
+   "stl": 0.08,
+   "blk": 0.1,
+   "tpm": 0.0,
+   "tov": 0.26,
+   "fg": 0.5,
+   "ft": 0.62
+  },
+  "rank_est": 483
+ },
+ "scenarios": [
+  {
+   "id": "kessler",
+   "dir": "up",
+   "tier": "150+",
+   "if": "Kessler misses time and he plays 18 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "even 18 minutes ranks far outside the Top 150; he takes almost no shots"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-23T09:59:30Z",
+   "what": "notebook set up at 150+, range Top 100 - 150+",
+   "why": "at 6 minutes on the nights he plays the line ranks near the bottom of the pool; as a first-year player he keeps a three-tier range (K238)",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Carson Cooper",
+ "at": "2026-11-23T09:59:58Z"
+}

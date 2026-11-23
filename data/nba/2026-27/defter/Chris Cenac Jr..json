@@ -1,0 +1,167 @@
+{
+ "team": "BOS",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 19-year-old rookie forward with no NBA games before this season. He finishes at the rim (8 of 10 there) and rebounds in short stints, but takes few shots and has one steal and one block in 62 minutes. Nothing in his game fits a fantasy roster yet.",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "role": {
+   "text": "End of Boston's frontcourt behind Neemias Queta, Mitchell Robinson and Luka Garza, moving between Boston and the G League (recalled on Nov 15 and Nov 21). He played 2 to 7 minutes through Nov 15, then 12 on Nov 16 with Queta resting, 17 on Nov 18, 12 on Nov 21 with Robinson out and 5 on Nov 22 with Robinson still out. Best guess: 7 minutes on the nights he plays; his longer nights came when Boston was short a big.",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "categories": {
+   "text": "62 minutes and no past seasons, so the rates are this season's, pulled back where eight games say little: rebounds near 8.5 per 30, points mostly at the rim, turnovers high so far, few steals or blocks.",
+   "at": "2026-11-23T09:59:30Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 10.0,
+     "conf": "low",
+     "basis": "12.6 per 30 in 62 minutes; 8 of 10 at the rim will not hold"
+    },
+    {
+     "cat": "reb",
+     "per30": 8.5,
+     "conf": "low",
+     "basis": "19 rebounds in 62 minutes (9.2 per 30)"
+    },
+    {
+     "cat": "ast",
+     "per30": 0.6,
+     "conf": "low",
+     "basis": "1 assist in 62 minutes"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "1 steal in 62 minutes"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.6,
+     "conf": "low",
+     "basis": "1 block in 62 minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.8,
+     "conf": "low",
+     "basis": "2 of 9 from three (1.0 per 30)"
+    },
+    {
+     "cat": "tov",
+     "per30": 2.2,
+     "conf": "low",
+     "basis": "6 turnovers in 62 minutes (2.9 per 30); six is a small count, so pulled back"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "11 of 21 this season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.6,
+     "conf": "low",
+     "basis": "2 of 4 this season"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record. His missed games were coach's decisions (7) or nights he was not in the box score (Nov 6 and Nov 8).",
+   "at": "2026-11-23T09:59:30Z"
+  },
+  "schedule": {
+   "text": "Boston is 11-6 with a +9.1 margin; five of 17 games were blowouts, and two of his eight appearances came in wins by 35 and 37. Robinson (illness) and Paul George (rest) sat on Nov 22 and are expected back Nov 24. Boston rests veterans on single nights, which is when he plays more. Five games from Nov 24 to Dec 2, with a back-to-back on Nov 29-30.",
+   "at": "2026-11-23T09:59:30Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "Garbage time",
+   "from": "2026-10-20",
+   "to": "2026-11-15",
+   "closed": true,
+   "text": "Coach's decisions in 7 games and absent from two box scores; 2 to 7 minutes in his four appearances, two of them in wins by 35 and 37.",
+   "lesson": "With Boston's bigs available he plays only in decided games."
+  },
+  {
+   "id": "2026-11",
+   "title": "Short-handed minutes",
+   "from": "2026-11-16",
+   "to": null,
+   "closed": false,
+   "text": "Nov 16: 12 minutes with Queta resting. Nov 18: 17 minutes and 6 rebounds against Denver, four fouls. Nov 21: 12 minutes with Robinson out, 1 of 5. Nov 22: 5 minutes, Robinson still out.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Rookie forward at the end of Boston's bench; 5 minutes on Nov 22 with Robinson out. Healthy. About 7 minutes on the nights he plays.",
+  "at": "2026-11-23T09:59:30Z",
+  "min": 7,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes on the nights he plays",
+   "value": 7,
+   "conf": "medium",
+   "basis": "2 to 7 minutes with Boston's bigs available; 12 to 17 on short-handed nights; 5 on Nov 22",
+   "test": "5-game average; 10+ moves the view"
+  },
+  {
+   "id": "frontcourt",
+   "what": "Queta, Robinson and Garza stay ahead of him",
+   "value": "yes",
+   "conf": "high",
+   "basis": "Queta 23, Robinson 17.5 and Garza 13 minutes a game this season",
+   "test": "plays 12+ minutes with all three available"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "Top 100",
+   "150+"
+  ],
+  "line": {
+   "min": 7,
+   "pts": 2.33,
+   "reb": 1.98,
+   "ast": 0.14,
+   "stl": 0.12,
+   "blk": 0.14,
+   "tpm": 0.19,
+   "tov": 0.51,
+   "fg": 0.5,
+   "ft": 0.6
+  },
+  "rank_est": 434
+ },
+ "scenarios": [
+  {
+   "id": "frontcourt",
+   "dir": "up",
+   "tier": "150+",
+   "if": "a long injury to a Boston big gives him 17 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "17 minutes ranks about 341st"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-23T09:59:30Z",
+   "what": "notebook set up at 150+ (about 434th), range Top 100 - 150+",
+   "why": "at 7 minutes the line ranks about 434th and 17 minutes about 341st; as a first-year player he keeps a three-tier range (K238)",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Chris Cenac Jr.",
+ "at": "2026-11-23T09:59:58Z"
+}
