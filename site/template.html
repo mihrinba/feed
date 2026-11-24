@@ -578,8 +578,8 @@ table.dbg{font-size:12px} table.dbg td{text-align:left !important;white-space:no
 .ptb tr.tot td.n{background:var(--soft) !important} .ptb.td tr.tot td.n{background:color-mix(in srgb,var(--live) 12%,var(--card)) !important}
 
 /* v8 */
-:root{--hg:var(--gs);--hr:var(--ms);--hk:1}
-:root[data-theme="dark"]{--hg:#35d07f;--hr:#ff5b4d;--hk:1.45}
+:root{--hg:var(--gs);--hr:var(--ms);--hk:1;--hkr:.85}   /* --hkr: reds a step lighter (Serhat 24 Kas 22:05: "kırmızılar çok koyu") */
+:root[data-theme="dark"]{--hg:#35d07f;--hr:#ff5b4d;--hk:1.45;--hkr:1.05}
 header{position:static}
 .hin{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
 .logo{width:30px;height:30px} .logo svg{width:18px;height:18px}
@@ -8090,6 +8090,40 @@ html body #out .mwp .mnpw{display:inline-flex;align-items:center;margin:0 0 0 10
 html body #out .mwp .mnpw button{border:0;background:transparent;font:700 12px Inter,sans-serif;padding:6px 14px;border-radius:99px;color:var(--muted);cursor:pointer;min-height:32px}
 html body #out .mwp .mnpw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 html body #out .mwp .mnpw button[data-pjset="1"][aria-pressed="true"]{background:var(--pj);color:#fff}
+/* Serhat 24 Kas 22:17 (A, S384): one look for a player's nine figures — Players, Roster, card Averages and Games: plain Oswald figures in
+   touching cells, the v upright in the rank column's type; with Colors on (Settings) the cell is shaded in Players' four steps everywhere */
+html body #sheet .pcd .n1c.avc>div,html body #sheet .pcd .g2s .n1c>div{box-shadow:none !important}
+html body #sheet .pcd .n1c.avc>div b,html body #sheet .pcd .g2s .n1c>div b{font:400 15px/1.3 Oswald,sans-serif !important;color:var(--ink) !important}
+html body #sheet .pcd .g2h em{font:400 17px/1 Oswald,sans-serif !important;font-style:normal !important;width:54px;text-align:center;justify-self:end}
+html body #sheet .pcd .g2k b,html body #sheet .pcd .g2z b{font-weight:400 !important}
+html body #sheet .pcd .avh{display:flex;align-items:center} html body #sheet .pcd .avh .avrk{margin-left:auto;width:54px;text-align:center}
+html body #sheet .pcd .avrk .n1sv{margin:0 !important;padding:0 !important;background:none !important;font:400 17px/1 Oswald,sans-serif !important;font-style:normal !important}
+/* heat steps (Players' four) on the card */
+html.hton body #sheet .pcd .n1c>div.g{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 13%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.g2{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 26%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.g3{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 36%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.g4{background:color-mix(in srgb,var(--hg) calc(var(--hk) * 46%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.r{background:color-mix(in srgb,var(--hr) calc(var(--hkr) * 13%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.r2{background:color-mix(in srgb,var(--hr) calc(var(--hkr) * 26%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.r3{background:color-mix(in srgb,var(--hr) calc(var(--hkr) * 36%),var(--card)) !important}
+html.hton body #sheet .pcd .n1c>div.r4{background:color-mix(in srgb,var(--hr) calc(var(--hkr) * 46%),var(--card)) !important}
+/* touching cells, as on Players */
+html body #sheet .pcd .n1c.avc,html body #sheet .pcd .g2s .n1c{gap:0 !important}
+html body #sheet .pcd .n1c.avc>div,html body #sheet .pcd .g2s .n1c>div{border-radius:0 !important}
+html body #sheet .pcd .g2s .n1c>div:first-child,html body #sheet .pcd .n1c.avc>div:first-child{border-radius:8px 0 0 8px !important} html body #sheet .pcd .g2s .n1c>div:last-child,html body #sheet .pcd .n1c.avc>div:last-child{border-radius:0 8px 8px 0 !important}
+/* K682 (Serhat 24 Kas 22:05: "kırmızılar çok koyu, yazı okunmuyor"): injury tags (O / DTD / Q) — dark red letters on a pale red chip, never red on red */
+html body .itag{background:#fde4e1 !important;color:#b42318 !important;font-weight:800 !important}
+:root[data-theme="dark"] body .itag{background:color-mix(in srgb,#ff5b4d 24%,var(--card)) !important;color:#ffa79d !important}
+html body .pcd .pband .itag{background:#fff !important;color:#c8102e !important}
+/* K681 (Serhat 24 Kas 21:54: "hafta geçince skor zıplıyor"): the open matchup's head keeps one height every week — the team's games line
+   ("4/31 GP" big or "49 left" small) sits in a fixed-height row, the score label in one line */
+html body #out .mi2 .mh2 .mt2>small{display:flex !important;align-items:center;justify-content:center;height:30px;line-height:1;margin-top:2px}
+html body #out .mi2 .mh2 .mc2 .mst{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;margin:0 !important;text-align:center}
+/* K669 (Serhat 24 Kas 21:51: trackpad): on a computer the page and the windows do not rubber-band past their ends (the empty band over the team page) */
+@media (min-width:1080px) and (pointer:fine){ html,body{overscroll-behavior:none} #sheet .box,#tpage,#tpage *{overscroll-behavior:contain} }
+/* Serhat 24 Kas 22:34 ("soru işareti için ekstra satır yapma"): Form's ? sits in the same row as the day picker, the switch and the pencil */
+html body .tprs>.rx-ctl:has(.frq2){grid-template-columns:112px minmax(0,1fr) !important;grid-auto-flow:column !important;grid-auto-columns:auto !important}
+html body .tprs>.rx-ctl:has(.frq2) .frq2{margin-left:0 !important}
 </style>
 </head>
 <body>
@@ -8269,13 +8303,13 @@ const HELP = {
 let heatOn = st.get('heat') !== '0';
 // F144 (Serhat 19 Kas 14:35): the same shading in my roster (Team › Roster rows) — League Stats' cut-offs (|z| ≥ .5 / 1 / 1.5 / 2)
 const HEATS = z => { if (z == null || isNaN(z)) return ''; const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;
-  return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
+  return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(${z > 0 ? '--hk' : '--hkr'}) * ${a}%),var(--card))` : ''; };
 function openSettings(){
   const dark = document.documentElement.dataset.theme === 'dark';
   $('#help').innerHTML = `<h3>Settings</h3>
     <div class="setg">Display</div>
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
-    <label class="set"><span>Colors in League Stats<small>shade each column from best (green) to worst (red)</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
+    <label class="set"><span>Colors<small>shade each figure from best (green) to worst (red): Players, League Stats, rosters, player card</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
     <div class="setg">Analysis</div>
     ${tkSet()}
     <div class="setg">Advanced</div>
@@ -8311,6 +8345,7 @@ document.addEventListener('keydown', e => { if (e.key !== 'h' && e.key !== 'H') 
   if (!matchMedia('(min-width:1080px)').matches) return; hdrToggle(!document.documentElement.classList.contains('hdrh')); });
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#hdrshow')) hdrToggle(false); });
 function drawIcons(){
+  document.documentElement.classList.toggle('hton', heatOn);   // S384: Colors on → html.hton (player card cells shaded as on Players)
   const dark = document.documentElement.dataset.theme === 'dark';
   const b = (k, ic, t, on) => `<button class="ib hi${on ? ' on' : ''}" data-ic="${k}" title="${t}" aria-label="${t}"${on != null ? ` aria-pressed="${!!on}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></button>`;
   // F88 (Serhat 10 Kas): only Refresh + Settings in the header; dark mode, table colors, how to read and data status live in Settings (same functions)
@@ -9194,7 +9229,7 @@ function statView(w, me, season){
   const shade = {}; D.cats.forEach(c => { const vs = rows.map(r => dir(c) * r.vals[c.key]), m = vs.reduce((a, b) => a + b, 0) / vs.length,
       sd = Math.sqrt(vs.reduce((a, b) => a + (b - m) ** 2, 0) / vs.length) || 1;
     rows.forEach(r => { const z = (dir(c) * r.vals[c.key] - m) / sd, k = Math.min(1, (Math.abs(z) - 0.45) / 1.55);
-      shade[r.team + c.key] = rows.length > 6 && k > 0 ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${Math.round(8 + k * 42)}%),var(--card))` : ''; }); });
+      shade[r.team + c.key] = rows.length > 6 && k > 0 ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(${z > 0 ? '--hk' : '--hkr'}) * ${Math.round(8 + k * 42)}%),var(--card))` : ''; }); });
   if (!pts) rows.forEach(r => { r.gm = season ? W.filter(x => x.week <= w.week).reduce((n, x) => n + missedOf(x, r.team), 0) : missedOf(w, r.team); });   // before the sort (Serhat 3 Nov: sorting by GM did nothing)
   const sorted = [...rows].sort((a,b) => sK === 'team' ? sD * a.team.localeCompare(b.team) : sD * (v(a,sK) - v(b,sK)) || a.team.localeCompare(b.team));
   const th = (k,l,cl='') => `<th class="so${sK===k?' on':''} ${cl}" data-k="${k}" title="${esc(TTIP[k === 'gp' && pts ? 'tot' : k] || '')}"><span>${l}<i>${sK===k ? (sD<0?'▼':'▲') : ''}</i></span></th>`;
@@ -10136,7 +10171,7 @@ function pcard(name){
   // ---- N1' card (Serhat, 1 Nov): round photo, a rank strip, the next game, all nine categories (this season and last), news, games with a value, ownership folded ----
   const CL = {fg: 'FG', ft: 'FT', tpm: '3PT', pts: 'PTS', reb: 'REB', ast: 'AST', stl: 'ST', blk: 'BLK', tov: 'TO'}, CK = D.cats.map(c => c.key);
   const ORD = n => n + ([11, 12, 13].includes(n % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-  const zcl = z => z == null ? '' : z >= 0.5 ? 'g' : z <= -0.5 ? 'r' : '';
+  const zcl = z => z == null ? '' : z >= 2 ? 'g g4' : z >= 1.5 ? 'g g3' : z >= 1 ? 'g g2' : z >= 0.5 ? 'g' : z <= -2 ? 'r r4' : z <= -1.5 ? 'r r3' : z <= -1 ? 'r r2' : z <= -0.5 ? 'r' : '';
   const VF = z => (z < 0 ? '−' : '+') + Math.abs(z).toFixed(2);
   const yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2');
   // F107 (Serhat 14 Kas: "averages'ta ROS projeksiyon, this week, next week de olsun; z-score da gösterelim"): the projections are tabs of Averages
@@ -10321,7 +10356,7 @@ function pcard(name){
   // K528 (Serhat 22 Kas 01:22): coloured against the league per-game spread (as Players / Averages), not his own average
   const mc = (g, k0) => { const k = k0 === 'tpm' ? 'tpm' : k0; if (!NB || !NB.lg || !NB[k] || !CW(k)) return ''; if ((k === 'fg' && !g.fga) || (k === 'ft' && !g.fta)) return '';
     const v = k === 'fg' ? g.fgm - NB.lg.fg * g.fga : k === 'ft' ? g.ftm - NB.lg.ft * g.fta : k === 'tov' ? -(+g.tov || 0) : (+g[k] || 0), z = (v - NB[k][0]) / (NB[k][1] || 1);
-    return z >= 1 ? 'gup' : z <= -1 ? 'gdn' : ''; };
+    return z >= 1 ? 'gup' + (z >= 2 ? ' g4' : z >= 1.5 ? ' g3' : ' g2') : z <= -1 ? 'gdn' + (z <= -2 ? ' r4' : z <= -1.5 ? ' r3' : ' r2') : ''; };   // S384: Players' steps (1, 1.5, 2)
   const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span class="qvh">v</span></div>${RV.map((g, i) => {
       const x = i >= GLM ? ' glx' : '', tm = g.team || nba, /* K585 (Serhat 22 Kas 22:13): no green dot on a live game row, the green edge says it */ live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d"><b>${gMD(g.date)}</b><small>${ha(g.date, tm)} ${esc(g.opp)}</small></span>`, ub = USG(g), gbar = g.dnp ? '' : `<div class="avmu"><i style="width:${Math.min(100, (g.min || 0) / 40 * 100).toFixed(0)}%"></i><b>${Math.round(g.min || 0)} min</b>${ub != null && ub > 0 ? `<em>usage ${ub}%</em>` : ''}</div>`;
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
@@ -10338,7 +10373,7 @@ function pcard(name){
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="g2r g2d${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${hd('')}<p class="g2dnp">did not play${why ? ' · ' + esc(why) : ''}</p></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
       const rt = live ? `<i class="n1lv"></i>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}` : `<i class="g2mt">${Math.round(g.min || 0)} MIN${u != null && u > 0 ? ` · USG ${u}%` : ''}</i>`;
-      return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc"><div class="g2mn"><b>${Math.round(g.min || 0)}</b></div><div class="g2mn"><b>${u != null && u > 0 ? u + '%' : '–'}</b></div>${V.map(([k, v]) => `<div class="${({gup: 'g', gdn: 'r'})[mc(g, k)] || ''}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
+      return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc"><div class="g2mn"><b>${Math.round(g.min || 0)}</b></div><div class="g2mn"><b>${u != null && u > 0 ? u + '%' : '–'}</b></div>${V.map(([k, v]) => `<div class="${mc(g, k).replace('gup', 'g').replace('gdn', 'r')}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : `<div class="g2g">${g2Up}${g2Pl}</div>`;
   // K614 (Serhat 23 Kas 13:41 / 14:08, design A): wide card (≥ 1080) — Averages and Game log as full tables: minutes, usage, makes-attempts, percentages,
   // the nine categories and the value in columns (phones keep the strips with the minutes / usage bar under them)
@@ -10945,7 +10980,9 @@ function NEWSF(name){ const last = nm(pshort(name).replace(/^[A-Z]\. /, ''));
   const BOX = /\(\d+-\d+ FG|\d+ points?\b.*\b(rebounds?|assists?|FG)\b|\bstat line\b/i, fresh = x => x.at && Date.now() - Date.parse(x.at) < 7 * 864e5;
   const GDAY = /\b(won'?t|will|to) (start|play|suit up)|\b(available|questionable|probable|doubtful|out|game-time decision|starting|start)\b.*\b(for|against|vs\.?|at)\b.*\b(game|matchup|contest|tonight)|\b(mon|tues|wednes|thurs|fri|satur|sun)day'?s (game|matchup|contest)\b|\b(out|available|questionable|doubtful|probable|active|inactive)\b[^.]*\b(mon|tues|wednes|thurs|fri|satur|sun)day\b|\btonight\b/i;
   const live = x => !GDAY.test(x.t) || Date.now() - Date.parse(x.at) < 20 * 36e5;
-  return ((D.news || {})[name] || []).filter(x => fresh(x) && live(x) && !/preseason/i.test(x.t) && !BOX.test(x.t) && (x.ty !== 'Story' || nm(x.t).includes(last))); }
+  // K683 (Serhat 24 Kas 22:17, b): a story about several players (notebook, rankings, waiver lists: "Karabell on George, Herro, Fox, more") is not his news and not "new"
+  const ROUND = x => x.ty === 'Story' && (/,.*(,|\band\b)|\bmore\b|notebook|rankings?|waiver|risers|fallers|mock|trends|sleepers|start\/sit|start or sit|buy low|sell high|pickups?/i.test(x.t));
+  return ((D.news || {})[name] || []).filter(x => fresh(x) && live(x) && !/preseason/i.test(x.t) && !BOX.test(x.t) && (x.ty !== 'Story' || nm(x.t).includes(last)) && !ROUND(x)); }
 // F33 (Serhat chose A, 2 Nov): a team's news — Claude takes and headlines for its players, newest first; what came after the last look is "new" (per device)
 const TNSEEN = t => { try { return localStorage.getItem('tnews:' + t) || ''; } catch (e) { return ''; } };
 var F32ON = false;   // K105 (Serhat 4 Kas): F32 projection hidden on the site for now (card section + Matchups B2B note); the data keeps coming
@@ -11364,7 +11401,9 @@ function teamPage(team, inline){
     : (lu || (CUR && roster(CUR, team)) || (D.rosters[team] || []).map(p => ({player: p.name, nba: p.nba, pos: p.il ? 'IL' : 'BN'})));
   const slots = slots0
     // K494 (Serhat 21 Kas 13:22, Reaves): a week whose lineup is locked keeps its slots — a player put on IL after the lock still counts in that week (rosters.json note); today's IL only shapes an unlocked week
-    .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: LOCKW ? s.pos : (RO[s.player] || {}).il ? 'IL' : s.pos}));
+    .map(s => ({...s, nba: (D.nbaTeam || {})[s.player] || s.nba || (RO[s.player] || {}).nba || (D.fa || {})[s.player] || '', pos: LOCKW ? s.pos : (RO[s.player] || {}).il ? 'IL' : s.pos}))
+    // Serhat 24 Kas 22:34 (Thybulle "F" under the bench): a two-week matchup's one-half starter ("part") is a starter only on that half's days — on the other half's days he sits with the bench
+    .map(s => s.part && (DD < s.part[0] || DD > s.part[1]) ? {...s, pos: 'BN', starter: false} : s);
   // S244 (Serhat 20 Kas 15:19): next week's lineup can be played with right here (Monday's week only, my team) — the same what-if as Matchups' Edit lineup
   const RLU = !!sel && team === sel.value && !!wkD && wkD === (UP || [])[0] && roster(wkD, team).length > 0 && !wkD.final && !played(wkD);   // no projections needed (not Experimental)
   const gms = s => { if (!wkL || s.pos === 'IL') return null; return wkL === U ? (U.games || {})[s.nba] || 0 : null; };
@@ -11393,7 +11432,7 @@ function teamPage(team, inline){
   const VALS = n => tpStat === 'avg' ? avg(n) : tVals(n);
   // F144: z of each figure — Season avg: the player's season z (pool); a day: that game's line against the per-game spread
   const NBp = (((D.norms || {})[LP.week] || {}).season || {}).pg, lzOf = (l, c) => { if (!NBp || !NBp[c] || !l) return null; const v = c === 'fg' ? (+l.fgm || 0) - NBp.lg.fg * (+l.fga || 0) : c === 'ft' ? (+l.ftm || 0) - NBp.lg.ft * (+l.fta || 0) : c === 'tov' ? -(+l.tov || 0) : (+l[c] || 0); return (v - NBp[c][0]) / (NBp[c][1] || 1); };
-  const ZS = () => [];   // Serhat 19 Kas 21:27: roster rows are not coloured any more (S220 withdrawn)
+  const ZS = n => !heatOn ? [] : tpStat === 'avg' ? D.cats.map(c => ((PR[n] || {}).z || {})[c.key]) : (l => D.cats.map(c => l ? lzOf(l, c.key) : null))(tLine(n));   // S384 (Serhat 24 Kas 22:17): roster rows shaded again with Colors on (S220 restored, one Colors switch for every screen)   // Serhat 19 Kas 21:27: roster rows are not coloured any more (S220 withdrawn)
   // Serhat 20 Kas 15:17: Form keeps every row as it is — the strip sits where the numbers were (same start, same height), the header names its two parts
   const HDA = () => tpStat === 'form' ? '<div class="tpag tpfh tpfh3"><span class="fl10">last 10</span><span>next 4</span></div>' : `<div class="tpag">${D.cats.map(c => `<span>${c.short}</span>`).join('')}</div>`;
   const avgRow = s => tpStat === 'form' ? WIDE.matches ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}" data-pc="${esc(s.player)}"><td colspan="2"><div class="tpag tpfg">${FRM(s.player)}</div></td></tr>` : s.pos === 'IL' && !(PR[s.player] && PR[s.player].t.gp) ? '' : `<tr class="tpav${s.pos === 'BN' || s.pos === 'NX' ? ' bn' : s.pos === 'IL' ? ' il' : ''}${s.pos === 'NX' ? ' tnog' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}" data-pc="${esc(s.player)}"><td colspan="${WIDE.matches ? 3 : 2}"><div class="tpag">${(z => VALS(s.player).map((v, i) => `<span${z[i] != null ? ` style="${HEATS(z[i])}"` : ''}>${v}</span>`).join(''))(ZS(s.player))}</div></td></tr>`;   // season per game (or tonight, F5), same columns as the header
@@ -12016,7 +12055,7 @@ function seasonWide(me){
   const shade = {}; D.cats.forEach(c => { const vs = S.map(r => c.dir * r.v[c.key]);
     S.forEach(r => { const x = c.dir * r.v[c.key], top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, n = S.length,
         t = n > 1 ? ((top - 1) + (n - bot)) / 2 / (n - 1) : .5, d = Math.abs(t - .5) * 2, a = Math.round(Math.pow(d, 1.3) * 46);
-      shade[r.team + c.key] = a < 4 ? '' : `background:color-mix(in srgb,var(${t < .5 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))`; }); });
+      shade[r.team + c.key] = a < 4 ? '' : `background:color-mix(in srgb,var(${t < .5 ? '--hg' : '--hr'}) calc(var(${t < .5 ? '--hk' : '--hkr'}) * ${a}%),var(--card))`; }); });
   const kf = (k, x) => k !== 'fg' && k !== 'ft' && x >= 1000 ? (x / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : fv2(k, x);
   const sorted = [...S].sort((a, b) => sortK === 'rank' ? -sortD * (a.rank - b.rank) : sortK === 'team' ? sortD * a.team.localeCompare(b.team) : sortD * (val(a, sortK) - val(b, sortK)) || a.rank - b.rank);
   const th = (k, l, cl = '') => `<th class="so${sortK===k?' on':''} ${cl}" data-t="${k}"><span>${l}<i>${sortK===k ? (sortD<0?'▼':'▲') : ''}</i></span></th>`;
@@ -12275,7 +12314,7 @@ function playerView(w, me, season){
   const TAGBL = n => { const h = TAGB(n), x = listWatchTarget(n); return x.s ? h.replace('>WATCH</span>', `>WATCH<span class="p8wt">↑${x.s}</span></span>`) : h; };   // OD29: "WATCH ↑60"
   const ZF = x => Math.abs(x) < 0.05 ? '0.0' : (x > 0 ? '+' : '') + x.toFixed(1);
   const heat = z => { const x = Math.abs(z), a = x >= 2 ? 46 : x >= 1.5 ? 36 : x >= 1 ? 26 : x >= 0.5 ? 13 : 0;  /* four steps; same cut-offs as the card's grades (0.5 Good, 1.5 Elite) */     // colour only what stands out (|z| ≥ 1, stronger ≥ 2)
-    return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(--hk) * ${a}%),var(--card))` : ''; };
+    return a ? `background:color-mix(in srgb,var(${z > 0 ? '--hg' : '--hr'}) calc(var(${z > 0 ? '--hk' : '--hkr'}) * ${a}%),var(--card))` : ''; };
   const MK = {fg: ['fgm','fga'], ft: ['ftm','fta']}, showMK = wide && !zm, hasDp = !!Object.keys(dp).length;
   // S243 (Serhat 20 Kas 15:17): View › Form keeps the stats table — same rows, same head; the strip takes the stat cells' place
   const fmV = pView === 'form', nRest = D.cats.length + (showMK ? D.cats.filter(c => MK[c.key]).length * 2 : 0) + 1;
@@ -12509,7 +12548,7 @@ function tableView(w, me){
   const ck = [];   // season category points live in Team stats → Points (also on wide screens)
   const shade = {}; ck.forEach(k => { const vs = S.map(s => (CP[s.team] || {})[k.slice(2)] || 0);
     S.forEach(s => { const x = (CP[s.team] || {})[k.slice(2)] || 0, top = 1 + vs.filter(y => y > x).length, bot = 1 + vs.filter(y => y < x).length, A = [46, 30, 18];
-      const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(--hk) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });
+      const g = top <= 3, r = bot <= 3 && !g; shade[s.team + k] = g || r ? `background:color-mix(in srgb,var(${g ? '--hg' : '--hr'}) calc(var(${g ? '--hk' : '--hkr'}) * ${A[(g ? top : bot) - 1]}%),var(--card)) !important` : ''; }); });
   // F43 (Serhat 3 Nov): wide screens — under this week's score whom it is against, and next week's opponent in its own column (3 letters, like Transactions)
   const A3 = t => t ? esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase()) : '', NX = wide ? (UP || [])[0] : null, nxCol = !!(NX && (NX.matchups || []).length);
   const nxOf = t => { const pr = NX ? (NX.matchups || []).find(p => p.includes(t)) : null; return pr ? pr.find(x => x !== t) : ''; };
