@@ -1,0 +1,176 @@
+{
+ "player": "Jayson Kent",
+ "team": "POR",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 24-year-old end-of-bench guard in his second season. In short minutes he has given a few threes and steals and little else. He does not move any category at his workload.",
+   "at": "2026-11-24T17:55:07Z"
+  },
+  "role": {
+   "text": "Outside Portland's regular rotation: 8 of 17 games, 7 to 14 minutes off the bench, with coach's-decision benchings and a seven-game stretch out in late October and early November. He started twice, Nov 17 and 19, with Deni Avdija out (27 and 17 minutes), then went back to 3 and 14 bench minutes. Krejci's ankle surgery and Sharpe's knee have opened a few guard minutes, but Holiday and the starters take most of them, and Ja Morant's return (about Dec 1) pushes him further down. Best guess: 10 minutes on the nights he plays, about 17 in a game Avdija sits.",
+   "at": "2026-11-24T17:55:07Z"
+  },
+  "categories": {
+   "text": "Only 102 minutes this season and 23 last season, so every rate is a low-confidence guess. Per minute he has taken steals and made threes; both are small samples and pulled back toward a normal bench-guard level.",
+   "at": "2026-11-24T17:55:07Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 9.5,
+     "conf": "low",
+     "basis": "9.8 per 30 this season in 102 minutes (8 games)"
+    },
+    {
+     "cat": "reb",
+     "per30": 3.0,
+     "conf": "low",
+     "basis": "2.8 per 30 this season"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1.2 per 30 this season"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.4,
+     "conf": "low",
+     "basis": "1.9 per 30 this season (6 steals); steals need many games, pulled back"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.1,
+     "conf": "low",
+     "basis": "no blocks this season; 1 in 23 minutes last season"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.0,
+     "conf": "low",
+     "basis": "2.3 per 30 this season: 8 of 19 from three"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.5,
+     "conf": "low",
+     "basis": "1.9 per 30 this season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.42,
+     "conf": "low",
+     "basis": "13 of 31 this season (42%)"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.75,
+     "conf": "low",
+     "basis": "1 free-throw try this season, 1 of 1 last season; no real record"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injury on record. His absences have been coach's decisions or unlisted.",
+   "at": "2026-11-24T17:55:07Z"
+  },
+  "schedule": {
+   "text": "Portland is winning big often and plays through Avdija and Lillard; five of their first 12 games were blowouts, which is when the end of the bench plays. Avdija sitting is what gave him starts. Morant (about Dec 1) adds another guard ahead of him. Week 6: 3 games; Week 7: 5 games.",
+   "at": "2026-11-24T17:55:07Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Late-season call-up",
+   "from": "2026-03-16",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "5 games at about 4.6 minutes, ranked 412th.",
+   "lesson": "Not a rotation player."
+  },
+  {
+   "id": "2026-10",
+   "title": "End of the bench",
+   "from": "2026-10-21",
+   "to": "2026-11-16",
+   "closed": true,
+   "text": "7 minutes in the opener, then out for seven games; back Nov 7 at 12 minutes with 2 steals, then 11 and 11 (two threes on Nov 16), with coach's-decision benchings in between.",
+   "lesson": "Outside the rotation; plays mostly when Portland is short or the game is decided."
+  },
+  {
+   "id": "2026-11",
+   "title": "Fill-in starts",
+   "from": "2026-11-17",
+   "to": null,
+   "closed": false,
+   "text": "Nov 17 and 19: starts with Avdija out, 27 minutes (2 steals) and 17 minutes (2 points). Nov 21: 3 minutes. Nov 23: 14 minutes, 9 points with three threes against Philadelphia.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "End-of-bench guard: 14 minutes and three threes on Nov 23 after 3 on Nov 21. About 10 minutes on the nights he plays; more only when Avdija sits.",
+  "at": "2026-11-24T17:55:07Z",
+  "min": 10,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes per game when he plays",
+   "value": 10,
+   "conf": "medium",
+   "basis": "7 to 14 minutes in his bench games; the 27 and 17 came as fill-in starts with Avdija out",
+   "test": "plays 5 straight games at 10+ minutes"
+  },
+  {
+   "id": "morant",
+   "what": "Morant's return pushes him further down",
+   "value": "about Dec 1",
+   "conf": "medium",
+   "basis": "Morant's hamstring; another guard ahead of him once back",
+   "test": "Morant plays by Dec 5"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "fill17",
+   "dir": "up",
+   "tier": "150+",
+   "if": "Avdija sits several more games and he keeps filling in at about 17 minutes",
+   "p": "possible",
+   "status": "waiting",
+   "why": "at 17 minutes his line ranks about 305th, still outside the Top 150"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-24T17:55:07Z",
+   "what": "notebook set up at 150+ (~386th), range 150+ - 150+",
+   "why": "about 10 minutes on the nights he plays; the starts were fill-ins for Avdija; at 10 minutes the line ranks about 386th (8 minutes about 411th, 16 about 314th)",
+   "event": "defter kurulumu"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 10,
+   "pts": 3.17,
+   "reb": 1.0,
+   "ast": 0.4,
+   "stl": 0.47,
+   "blk": 0.03,
+   "tpm": 0.67,
+   "tov": 0.5,
+   "fg": 0.42,
+   "ft": 0.75
+  },
+  "rank_est": 386
+ },
+ "at": "2026-11-24T17:55:07Z"
+}
