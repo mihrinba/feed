@@ -64,7 +64,7 @@ def test_preview_standin_takes_the_dropped_slot():
     lu = weeks[-1].get("lineups") or {}
     for t, slots in up[0]["lineups"].items():
         want = [s["pos"] for s in lu.get(t, []) if s.get("starter") and s.get("pos") != "IL"]
-        got = [s["pos"] for s in slots if s.get("starter") and s.get("pos") != "IL"]
+        got = [s["pos"] for s in slots if s.get("starter") and s.get("pos") != "IL" and not s.get("part")]   # a one-half starter (two-week matchup) is extra
         it = iter(want)
         assert all(p in it for p in got), (t, got, want)   # same slot order as the last lineup (a subsequence: a slot nobody could fill drops out)
 

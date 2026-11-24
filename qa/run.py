@@ -627,7 +627,7 @@ PROBE = r"""
           { const D2 = JSON.parse(document.getElementById('data').textContent), fi = [...t.querySelectorAll('thead th')].findIndex(th => th.textContent.trim() === 'FT');
             rows.forEach(r => { const pj = ((D2.proj.players || {})[r.dataset.pc] || {}).next, c = fi >= 0 && r.children[fi] ? parseFloat('0' + (r.children[fi].childNodes[0] || {}).textContent) : NaN;
               if (pj && pj.pg && pj.pg.ft != null && pj.g > 0 && isFinite(c) && Math.abs(c - pj.pg.ft) > 0.0051) add('R150', `${r.dataset.pc}: tabloda FT ${c}, projeksiyonda ${pj.pg.ft}`); }); }
-          if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('.pjsw [data-pjpg]')].some(vis)) add('R150', 'Projected: Week total / Per game düğmesi yok (başlamamış hafta)');
+          if (!bn.length) add('R150', 'Projected: yedekler (Bench · not counted) yok'); if (![...document.querySelectorAll('[data-pjset="1"]')].some(vis)) add('R150', 'Projected: Now | Projected sekmesi yok (başlamamış hafta; S379, Per game 24 Kas kaldırıldı)');
           if (bn.some(r => r.getBoundingClientRect().top < (tot ? tot.getBoundingClientRect().top : 0) - 1 && !t.classList.contains('wt'))) add('R150', 'yedek satırı toplamın üstünde');
           if (tot && ci >= 0) { const sum = rows.reduce((n, r) => n + num(r.children[ci]), 0), tv = num(tot.children[ci]); if (Math.abs(sum - tv) > rows.length * 0.5 + 1) add('R150', `Projected toplamı (${tv}) satırların toplamına (${sum}) uymuyor`); }
           if (rows.some(r => !/\d\.\d\/\d+ (GP|left)/.test(r.textContent))) add('R150', 'Projected: beklenen / kalan maç ("3.4/4 left", K307) eksik satır var');
@@ -905,7 +905,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
-    if view.endswith("_pj"): p.evaluate("() => { localStorage.setItem('xp', '1'); localStorage.setItem('tcp', 'proj'); }"); (p.evaluate("() => localStorage.setItem('pjon', '1')") if view == 'mu_next_pj' else None)   # F102: projections live under Experimental features
+    if view.endswith("_pj"): p.evaluate("() => { localStorage.setItem('xp', '1'); localStorage.setItem('tcp', 'proj'); }"); (p.evaluate("() => localStorage.setItem('pjon', '1')") if view in ('mu_next_pj', 'mu_pt_pj') else None)   # F102: projections live under Experimental features
     if view == "pl_xp": p.evaluate("() => localStorage.setItem('xp', '1')")   # F97: Experimental features on — the Tier / Our view filters and the label chips (R121 still tested)
     if view in ("pl_fav", "pl_card", "pl_cv", "pl_co"):   # F101: favorites — the login API stands in as localStorage 'favmock' (two of my players + one more)
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), R = D.rosters || {}, t = Object.keys(R); localStorage.setItem('favmock', [...(R['Underwood'] || []).slice(0, 2), ...(R[t[1]] || []).slice(0, 1)].map(x => x.name).join('|')); }")

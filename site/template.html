@@ -8793,6 +8793,11 @@ function halfSeg(w){ const h = HALF2(w); if (!h) return ''; const k = phOf(w), t
 function halfDay(w){ const k = phOf(w), t = HTODAY(); if (!k || !(w === CUR && LIVEOK)) return ''; const R = HALFR(w, k); if (t < R[0] || t > R[1]) return '';
   return `<div class="phd"><button data-p="week" aria-pressed="${pScope !== 'today'}">Whole week</button><button data-p="today" aria-pressed="${pScope === 'today'}">Today · ${esc(new Date(t + 'T12:00:00Z').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC'}))}</button></div>`; }
 function leftOf(w, s){
+  // K680: a starter for one half only ("part", a two-week matchup) — only that half's games count
+  if (s.part && (w.upcoming || (w === CUR && LIVEOK))) { const tm = (D.nbaTeam || {})[s.player] || s.nba, r = (D.injRet || {})[s.player], out = (D.out || []).includes(s.player), today = D.demoLive ? D.demoLive.date : nbaDay();
+    if (out && !r && !w.upcoming) return 0;
+    return Object.entries(D.nsched || {}).filter(([d, gs]) => d >= s.part[0] && d <= s.part[1] && (gs || []).some(g => g[0] === tm || g[1] === tm) && !(r && d < r)
+      && (w.upcoming || d > today || (d === today && !(LV.today && LV.today.players[nm(s.player)]) && !((LV.today && LV.today.games.find(g => g.teams.includes(tm))) || {state: ''}).state.match(/post/)))).length; }
   // K441 (Serhat 19 Kas 08:53, Y. Bloods "14 /33" over a "31.2/31 GP" total): games left come from the projection's day list when there is one — the rows, the total and this count agree
   if (w.upcoming || (w === CUR && LIVEOK)) { const r = pjHas(w, s) ? pjRest(w, s) : null; if (r) return Math.max(0, r.sched - (r.outd || 0)); }
   if (w.upcoming) { const tm = (D.nbaTeam || {})[s.player] || s.nba, r = (D.injRet || {})[s.player];   // K31: out past this week (ESPN estimate) → no games; back mid-week → only the games from his return
@@ -9377,11 +9382,13 @@ function pjDayLine(w, s){ const x = ((D.proj.players || {})[s.player] || {}).cur
   KEYS.forEach(c => l[c] = p * base[c] * (bm ? dd[2] / bm : 1)); return {g: p, l}; }
 // a starter's projected week: real line so far + the rest. → {gp (played), g (expected in all), sched (played + scheduled), l (9 categories + makes / attempts), rest}
 // K667 (Serhat 24 Kas 19:58, "PC'de 1st wk / 2nd wk boş"): a half of an upcoming two-week matchup is projected too — the week's projection × his games in the half / in the week
-function pjLineH(w, s, R){ const x = pjLine(w, s); if (!R) return x; const tm = (D.nbaTeam || {})[s.player] || s.nba, P = s.part || [w.start, w.end];
-  const n = (a, b) => Object.entries(D.nsched || {}).filter(([d, gs]) => d >= a && d <= b && d >= P[0] && d <= P[1] && (gs || []).some(g => g[0] === tm || g[1] === tm)).length;
-  const gW = n(w.start, w.end), gH = n(R[0], R[1]), f = gW ? gH / gW : 0, l = zero(); KEYS.forEach(c => l[c] = (x.l[c] || 0) * f); l.min = (x.l.min || 0) * f;
+function pjLineH(w, s, R){ const x = pjLine0(w, s); if (!R) return x; const tm = (D.nbaTeam || {})[s.player] || s.nba, P = s.part || [w.start, w.end];
+  const n = (a, b, p) => Object.entries(D.nsched || {}).filter(([d, gs]) => d >= a && d <= b && (!p || (d >= P[0] && d <= P[1])) && (gs || []).some(g => g[0] === tm || g[1] === tm)).length;
+  const gW = n(w.start, w.end), gH = n(R[0], R[1], 1),   /* K680: the week's games over the ones in his half */ f = gW ? gH / gW : 0, l = zero(); KEYS.forEach(c => l[c] = (x.l[c] || 0) * f); l.min = (x.l.min || 0) * f;
   return {gp: 0, g: x.g * f, sched: gH, l, rest: {...x.rest, drop: x.rest.drop.filter(d => d[0] >= R[0] && d[0] <= R[1]), outd: 0}}; }
-function pjLine(w, s){ const l = lineOf(w, s.player, 'week'), r = pjRest(w, s), t = zero(); if (l) KEYS.forEach(c => t[c] += l[c] || 0); KEYS.forEach(c => t[c] += r.tot[c]);
+// K680 (Serhat 24 Kas 21:44: "52 left, ama 20 + 29"): a week to come where he starts in one half only ("part") — his projection covers that half
+function pjLine(w, s){ return s.part && w.upcoming && HALF2(w) ? pjLineH(w, s, [w.start, w.end]) : pjLine0(w, s); }
+function pjLine0(w, s){ const l = lineOf(w, s.player, 'week'), r = pjRest(w, s), t = zero(); if (l) KEYS.forEach(c => t[c] += l[c] || 0); KEYS.forEach(c => t[c] += r.tot[c]);
   t.min = (l ? l.min || 0 : 0) + r.min; const gp = l ? l.gp : 0; return {gp, g: gp + r.g, sched: gp + r.sched, l: t, rest: r}; }
 // projected rows show whole numbers; made / attempted are rounded together so the percentage beside them stays the projected one (not "10/10")
 // 14 Kas (Serhat: "projected weekly total yaparken bir de weekly per game yapalım; yedeklerin de projeksiyonunu göreyim"): the Projected table

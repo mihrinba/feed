@@ -636,7 +636,11 @@ def upcoming_weeks(weeks):
                 if sg:
                     from weeks import merge_segments
                     m = merge_segments({"start": start, "end": end, "lineups": {t: y}, "segments": [{"from": g["date"], "lineups": {t: g["lineups"][t]}} for g in sg]})
-                    lineups[t] = [dict(sl) for sl in m["lineups"][t]]
+                    po = [sl["pos"] for sl in y if sl.get("starter")]
+                    ml = [dict(sl) for sl in m["lineups"][t]]
+                    st_, bn_ = [sl for sl in ml if sl.get("starter") and sl.get("pos") not in ("BN", "IL")], [sl for sl in ml if not (sl.get("starter") and sl.get("pos") not in ("BN", "IL"))]
+                    st_.sort(key=lambda sl: po.index(sl["pos"]) if sl["pos"] in po else len(po))   # a one-half starter next to his slot (F among the F's)
+                    lineups[t] = st_ + bn_
                     lastL[t] = [dict(sl) for sl in sg[-1]["lineups"][t]]   # the weeks after start from the latest Monday's lineup
                     continue
                 lineups[t] = [dict(sl) for sl in y]

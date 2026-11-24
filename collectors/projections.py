@@ -637,7 +637,7 @@ def project(today=None, version=None, asof=False):
             res[key] = {"week": wno, "from": a.isoformat(), "g": round(g, 2), "g_sched": len(ds),
                         "drop": [[d.isoformat(), plan[d][2]] for d in ds if plan[d][2] in ("out", "b2b")],
                         "days": [[d.isoformat(), plan[d][0], round(plan[d][1], 1)] for d in ds],
-                        "pg": {**{x: round(pg[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov")}, "min": round(pg["min"], 1),
+                        "pg": {**{x: round(pg[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")}, "min": round(pg["min"], 1),   # K679: attempts too
                                "fg": round(pg["fgm"] / pg["fga"], 3) if pg["fga"] else None, "ft": round(pg["ftm"] / pg["fta"], 3) if pg["fta"] else None},
                         "tot": {x: round(tot[x], 1) for x in K}}
         # sezon sonu: olağan dakika (takım arkadaşına bağlıysa kalan maçlardaki payıyla) × oran × beklenen kalan maç — maç maç toplanmaz
