@@ -10276,7 +10276,8 @@ function pcard(name){
     const rec = ['l14', 'l7'].map(k => { const P = cpData(k).get(name); if (!P) return ''; const t = P.t, n = t.gp || 1;
       return row(k === 'l14' ? 'Last 14' : 'Last 7', meta(t.gp, (+t.min || 0) / n, usg(t)), P.zt, cell9(t, P.z, false), P.rk, false, [(+t.min || 0) / n, usg(t)]); }).join('');
     const ros = PJTABS.some(([k]) => k === 'ros') ? (() => { const x = pjV('ros'), y = PJc.ros || {}, pg = y.pg || {}, S0 = cpData('season').get(name);
-      const mR = pg.min || (S0 && S0.t.gp ? S0.t.min / S0.t.gp : 0), uR = S0 ? usg(S0.t) : null;
+      // Serhat 24 Kas 22:45 (DiVincenzo, no games yet): the projection's own minutes (ros.min) and usage from its per-game line, not this season's games
+      const mR = pg.min || y.min || (S0 && S0.t.gp ? S0.t.min / S0.t.gp : 0), uR = pg.fga != null && mR ? usg({fga: pg.fga, fta: pg.fta || 0, tov: pg.tov || 0, min: mR}) : S0 ? usg(S0.t) : null;
       return row('ROS', meta(y.g != null ? +y.g : null, mR, uR), zt9(x.z), x.cells, x.rk, true, [mR, uR]); })() : '';
     const O = (older('rows') || []).map(r => { const mO = r.t.gp && r.t.min > 60 ? r.t.min / r.t.gp : r.t.min, uO = usg(r.t); return row(r.lab, meta(r.t.gp != null ? r.t.gp : r.t.g, mO, uO), zt9(r.z), cell9(r.t, r.z, true), r.rk, false, [mO, uO]); });
     const more = O.length > 1 ? `<details class="g2more"><summary>More seasons<span>${(older('rows') || []).slice(1).map(r => esc(r.lab)).join(' · ')}</span></summary>${O.slice(1).join('')}</details>` : '';
