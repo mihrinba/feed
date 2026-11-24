@@ -560,6 +560,10 @@ PROBE = r"""
   if (view === 'nba_sch') { const hs = [...document.querySelectorAll('.scht th[data-schwk] b')].map(b => b.textContent.replace(/P$/, '').trim()); if (hs.includes('W7') || (hs.includes('W7-1') !== hs.includes('W7-2'))) add('R196', 'Schedule: W7 iki sütun değil (W7-1 / W7-2)'); }
   document.querySelectorAll('#sheet .q3w small, #sheet .q3h small').forEach(e => { if (/^(Next )?W7$/.test(e.textContent.trim())) add('R196', 'kart: W7 yerine W7-1 / W7-2 olmalı'); });
   { const m = document.querySelector('#mus'); if (m && vis(m) && /Week 7\b/.test((m.querySelector('.musn0 small') || {}).textContent || '') && m.querySelectorAll('[data-ph]').length !== 3) add('R196', 'Matchups W7: 1st wk / 2nd wk / Total yok'); }
+  // R197 (K666, K650 regression): one games list on the player card at every width; on wide screens no old Averages / Game log tables, minutes as the first column
+  { const pc = document.querySelector('#sheet .pcd'); if (pc && vis(pc)) { const gl = [...pc.querySelectorAll('.wtb')].filter(vis).length, g2 = [...pc.querySelectorAll('.g2g')].filter(vis).length;
+      if (gl) add('R197', `kartta eski tablo görünüyor (${gl})`); if (g2 > 1) add('R197', `kartta ${g2} maç listesi`);
+      if (W >= 1080) { const h = pc.querySelector('.g2kh .n1c small'); if (h && vis(h) && h.textContent.trim() !== 'MIN') add('R197', 'geniş kart: ilk sütun MIN değil'); const bx = document.querySelector('#sheet .box'); if (bx && bx.getBoundingClientRect().width > 1010) add('R197', `geniş kart ${Math.round(bx.getBoundingClientRect().width)} px (≤ 1000)`); } } }
   // R192 (K658): phone Games list — each team's score on its own row, none in the left box
   if ((view === 'games' || view === 'games_day') && W < 700) document.querySelectorAll('#out .gh2').forEach(h => { const sm = h.querySelector('.g3t small'); if (sm && vis(sm)) add('R192', 'Games: skor hâlâ sol kutuda');
     const fin = /FINAL/.test((h.querySelector('.g3t b') || {}).textContent || ''); if (fin) h.querySelectorAll('.g2t').forEach(t => { const e = t.querySelector('em'); if (!e || !vis(e) || !e.textContent.trim()) add('R192', `Games: ${(t.querySelector('b') || {}).textContent} satırında skor yok`); }); });
@@ -901,7 +905,7 @@ def open_view(p, url, view, phone):
     p.goto(url)
     p.evaluate("t => { localStorage.clear(); localStorage.setItem('v2','1'); localStorage.setItem('me','Underwood'); localStorage.setItem('tab', t); }", TAB[view])
     if view == "mu_cl": p.evaluate("() => { localStorage.setItem('railc', '1'); localStorage.setItem('mucl', '1'); }")   # F62 / F63: the left menu as an icon strip, the Matchups list folded (both remembered)
-    if view.endswith("_pj"): p.evaluate("() => { localStorage.setItem('xp', '1'); localStorage.setItem('tcp', 'proj'); }")   # F102: projections live under Experimental features
+    if view.endswith("_pj"): p.evaluate("() => { localStorage.setItem('xp', '1'); localStorage.setItem('tcp', 'proj'); }"); (p.evaluate("() => localStorage.setItem('pjon', '1')") if view == 'mu_next_pj' else None)   # F102: projections live under Experimental features
     if view == "pl_xp": p.evaluate("() => localStorage.setItem('xp', '1')")   # F97: Experimental features on — the Tier / Our view filters and the label chips (R121 still tested)
     if view in ("pl_fav", "pl_card", "pl_cv", "pl_co"):   # F101: favorites — the login API stands in as localStorage 'favmock' (two of my players + one more)
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), R = D.rosters || {}, t = Object.keys(R); localStorage.setItem('favmock', [...(R['Underwood'] || []).slice(0, 2), ...(R[t[1]] || []).slice(0, 1)].map(x => x.name).join('|')); }")

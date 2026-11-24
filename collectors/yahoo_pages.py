@@ -431,8 +431,32 @@ def main():
     if sa:   # K365: Pazartesi kilitten önce gelecek haftanın dizilişi de (o sabahki waiver'larla)
         nx["after"] = {"week": cur_w + 1, "date": sa["date"],
                        "lineups": {t: [{"pos": sl, "player": p, "nba": nb_ or N.nba.get(p, ""), "starter": sl not in ("BN", "IL")} for sl, p, nb_ in sa["teams"][t]] for t in N.teams}}
+    # 4b) Serhat 24 Kas 21:01 ("W7-1 ve 2, W8, W9 kadrolarımı Yahoo'da güncelledim, onları al"): the Mondays after that — a two-week
+    #     matchup's second Monday (W7-2) and the next two weeks — as "more": [{"week", "date", "lineups"}]. site/build.py uses each as that
+    #     week's (or that half's) lineup while it still matches the roster. A page that does not come back as asked is skipped.
+    mons = []
+    for k in range(tgt_w, tgt_w + 3):
+        a0, b0 = wb(k)
+        for m in (a0, a0 + dt.timedelta(days=7)):
+            if m <= b0 and m != next_mon and not (sa and m.isoformat() == sa["date"]) and (m - a0).days in (0, 7):
+                mons.append((k, m))
+    more = []
+    for k, m in mons[:4]:
+        try:
+            if a.dir and not os.path.exists(os.path.join(a.dir, f"sr_{m.isoformat()}.html")):
+                continue
+            pm = parse_sr(fetch(f"startingrosters?date={m.isoformat()}", a.dir, f"sr_{m.isoformat()}"), N)
+        except Stop as e:
+            print(f"{m} dizilişi okunamadı:", e); continue
+        if pm["date"] != m.isoformat() or len(pm["teams"]) != len(N.teams):
+            print(f"{m} sayfası beklenen gibi değil ({pm['date']!r}); atlandı"); continue
+        more.append({"week": k, "date": m.isoformat(),
+                     "lineups": {t: [{"pos": sl, "player": p, "nba": nb_ or N.nba.get(p, ""), "starter": sl not in ("BN", "IL")} for sl, p, nb_ in pm["teams"][t]] for t in N.teams}})
+    if more:
+        nx["more"] = more
     old_nx = load(nx_p, {}) or {}
-    nx_new = (old_nx.get("week"), old_nx.get("lineups"), (old_nx.get("after") or {}).get("lineups")) != (nx["week"], nx["lineups"], (nx.get("after") or {}).get("lineups"))
+    mkey = lambda x: [(g["date"], g["lineups"]) for g in x.get("more") or []]
+    nx_new = (old_nx.get("week"), old_nx.get("lineups"), (old_nx.get("after") or {}).get("lineups"), mkey(old_nx)) != (nx["week"], nx["lineups"], (nx.get("after") or {}).get("lineups"), mkey(nx))
     if nx_new:
         mine = [t for t in N.teams if [x["player"] for x in (old_nx.get("lineups") or {}).get(t, []) if x["starter"]] != [x["player"] for x in nx["lineups"][t] if x["starter"]]]
         changed.append("next"); notes.append(f"Hafta {tgt_w} dizilişi (kilit öncesi): {len(mine)} takımda değişti")

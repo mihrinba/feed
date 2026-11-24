@@ -117,3 +117,34 @@ def test_k365_roster_for_week(monkeypatch, tmp_path):
     r5, r6 = build._roster_for(5, ros, {}), build._roster_for(6, ros, {})
     assert set(r5["U"][0]) == {"Reaves", "Aldama", "Markkanen"} and set(r5["S"][0]) == {"LaVine"}
     assert set(r6["U"][0]) == {"Reaves", "Goodwin", "LaVine"} and set(r6["S"][0]) == {"Markkanen"}
+
+def test_later_mondays_from_yahoo(monkeypatch):
+    """Serhat 24 Kas 21:01: yahoo_next.json → "more": a two-week matchup's second Monday is a segment (players of one half get "part"),
+    and the following week's own Monday is that week's lineup."""
+    sys.path.insert(0, os.path.join(ROOT, "site"))
+    import build
+    weeks, _ = build.load_weeks()
+    nx0 = build.load_json(os.path.join(build.LEAGUE, "sources", "yahoo_next.json"), {}) or {}
+    up0 = build.upcoming_weeks(weeks)
+    if not nx0.get("lineups") or len(up0) < 2 or up0[0]["week"] != nx0.get("week"):
+        pytest.skip("no Yahoo lineup for the next week")
+    w1, w2 = up0[0], up0[1]
+    import datetime as dt
+    s1, e1 = dt.date.fromisoformat(w1["start"]), dt.date.fromisoformat(w1["end"])
+    t = next(t for t, L in nx0["lineups"].items() if any(not x["starter"] and x["pos"] == "BN" for x in L) and t in w1["lineups"])
+    L = [dict(x) for x in nx0["lineups"][t]]
+    i = next(i for i, x in enumerate(L) if x["starter"]); j = next(j for j, x in enumerate(L) if x["pos"] == "BN")
+    a, b = L[i]["player"], L[j]["player"]
+    L2 = [dict(x) for x in L]; L2[i], L2[j] = dict(L2[i], player=b, nba=L[j]["nba"]), dict(L2[j], player=a, nba=L[i]["nba"])
+    more = []
+    if (e1 - s1).days > 7:
+        more.append({"week": w1["week"], "date": (s1 + dt.timedelta(days=7)).isoformat(), "lineups": {**nx0["lineups"], t: L2}})
+    more.append({"week": w2["week"], "date": w2["start"], "lineups": {**nx0["lineups"], t: L2}})
+    real = build.load_json
+    monkeypatch.setattr(build, "load_json", lambda p, d=None: dict(nx0, more=more) if p.endswith("yahoo_next.json") else real(p, d))
+    up = build.upcoming_weeks(weeks)
+    if (e1 - s1).days > 7:
+        P = {x["player"]: x for x in up[0]["lineups"][t]}
+        assert P[a].get("part") and P[a]["part"][1] < w1["end"] and P[b].get("part") and P[b]["part"][0] > w1["start"]
+    S2 = [x["player"] for x in up[1]["lineups"][t] if x.get("starter")]
+    assert b in S2 and a not in S2 and not any(x.get("part") for x in up[1]["lineups"][t])

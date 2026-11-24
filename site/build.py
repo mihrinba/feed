@@ -617,11 +617,28 @@ def upcoming_weeks(weeks):
         nx0 = load_json(os.path.join(LEAGUE, "sources", "yahoo_next.json"), {}) or {}
         nx = nx0 if nx0.get("week") == k else (nx0.get("after") or {})   # K365: Monday before the lock, W+1 comes as "after"
         nxl = (nx.get("lineups") or {}) if nx.get("week") == k else {}
+        # Serhat 24 Kas 21:01: the later Mondays read from Yahoo (yahoo_next.json → "more"): a week's own Monday when nothing else has it,
+        # a two-week matchup's second Monday as a segment (lib/weeks.merge_segments: "part" for players of one half only)
+        mk = [g for g in nx0.get("more") or [] if g.get("week") == k]
+        if not nxl:
+            g0 = next((g for g in mk if g.get("date") == start), None)
+            if g0:
+                nxl, nx = g0["lineups"], {"week": k, "at": nx0.get("at", "")}
+        segs = [g for g in mk if g.get("date", "") > start]
+        lastL = {}
         rk = _roster_for(k, ros, il)
         for t, pl0 in ros.items():
             pl, ilt = rk[t]
             y = nxl.get(t) or []
-            if y and {sl["player"] for sl in y} == set(pl) | set(ilt) and sum(1 for sl in y if sl.get("starter")) <= 10:   # K325: an empty slot on Yahoo (9 starters) is real
+            okL = lambda y: y and {sl["player"] for sl in y} == set(pl) | set(ilt) and sum(1 for sl in y if sl.get("starter")) <= 10   # K325: an empty slot on Yahoo (9 starters) is real
+            if okL(y):
+                sg = [g for g in segs if okL((g.get("lineups") or {}).get(t))]
+                if sg:
+                    from weeks import merge_segments
+                    m = merge_segments({"start": start, "end": end, "lineups": {t: y}, "segments": [{"from": g["date"], "lineups": {t: g["lineups"][t]}} for g in sg]})
+                    lineups[t] = [dict(sl) for sl in m["lineups"][t]]
+                    lastL[t] = [dict(sl) for sl in sg[-1]["lineups"][t]]   # the weeks after start from the latest Monday's lineup
+                    continue
                 lineups[t] = [dict(sl) for sl in y]
                 continue
             kept = lambda sl: sl["player"] in pl or sl["player"] in ilt
@@ -647,7 +664,7 @@ def upcoming_weeks(weeks):
             lineups[t] = slots
         out.append({"week": k, "start": start, "end": end, "matchups": e.get("matchups", []), "games": games, "lineups": lineups,
                     **({"lineups_at": nx.get("at") or nx0.get("at", "")} if nxl else {})})
-        lu = lineups   # K325 (Serhat 15 Kas: "iki hafta sonraki hâlâ eski"): the weeks after start from this week's preview (Yahoo's lineup when known)
+        lu = {**lineups, **lastL}   # K325 (Serhat 15 Kas: "iki hafta sonraki hâlâ eski"): the weeks after start from this week's preview (Yahoo's lineup when known)
     return out
 
 def league_norms(weeks, top_n=None):
