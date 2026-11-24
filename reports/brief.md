@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-23_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-22); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-22)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Davion Mitchell, Tyler Herro, Karl-Anthony Towns, Kel'el Ware, Grayson Allen
+- Bırakılmaz (CORE / STASH): Austin Reaves, Kel'el Ware, Karl-Anthony Towns, Tyler Herro, Grayson Allen, Davion Mitchell
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-19 · H7 5 maç · son 3 maç: 16dk 5.3p 5.7r 1.0b — Jaxson Hayes yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: —)
@@ -22,8 +22,8 @@ _Son maç günü: 2026-11-23_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) has been ruled out for Monday's game against the Lakers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Coach JJ Redick stated Monday that the team is optimistic Reaves (heel) will return for Friday's game against San Antonio, Daniel Starkand of LakersNation.com r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Cameron Boozer** (MEM, Emekli — lineup haftasının rakibi) Out: Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
 - 🆕 **Tyrese Haliburton** (IND, Adi) Out: Haliburton (hamstring) was assigned to the G League's Noblesville Boom on Tuesday. → dakika açılabilir: Aaron Nesmith, Obi Toppin, Jarace Walker
+- 🆕 **Cameron Boozer** (MEM, Emekli — lineup haftasının rakibi) Out: Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
 - 🆕 **Jalen Williams** (OKC, FA) Out: Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report. → dakika açılabilir: Cason Wallace, Kenrich Williams, Alex Caruso
 - Sakatlık listesinden çıkanlar (sahipli): Paul George, Brandon Miller, Nic Claxton, Trey Murphy III, Zion Williamson, Shai Gilgeous-Alexander, Jaylen Brown, Collin Murray-Boyles
 
@@ -65,8 +65,8 @@ _Son maç günü: 2026-11-23_
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG%, FT%, TO · geride PTS, REB, AST, STL, 3PM · oynanan maç 4–9 · kalan maç 27–25
 - Gelecek hafta (H7, Emekli): benim ilk 10 48 maç vs Emekli 49
-- H7 önerilen ilk 10: Austin Reaves 4, Zach LaVine 5, Davion Mitchell 5, Jaxson Hayes 5, Tyler Herro 5, Karl-Anthony Towns† 5, Kel'el Ware 5, Grayson Allen† 5, Matisse Thybulle 4, John Collins 5 · yedek: Charles Bassey† 4, Neemias Queta† 5
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Charles Bassey C (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H7 önerilen ilk 10: Matisse Thybulle 4, Austin Reaves 4, John Collins 5, Kel'el Ware 5, Zach LaVine 5, Karl-Anthony Towns† 5, Tyler Herro 5, Grayson Allen† 5, Davion Mitchell 5, Jaxson Hayes 5 · yedek: Neemias Queta† 5, Charles Bassey† 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Neemias Queta C (bbm), Charles Bassey C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride REB · punt: AST (27%)
 - En yakın alternatif: Neemias Queta ↔ Jaxson Hayes (PTS +6%, REB +4%, STL -4%, FT% -10%, TO -3%)
 
