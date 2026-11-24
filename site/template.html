@@ -7975,6 +7975,23 @@ html body .olk.o1 .o1h .old2{font:700 10px/1 Inter,sans-serif !important;letter-
   html body .gh2 .g2t em:empty{display:none !important}
   html body .gh2 .g2t.lo em{font-weight:500 !important;color:var(--muted) !important}
 }
+/* K663 (Serhat 24 Kas 09:02–09:09, T1 + G1): last night's game — a green "LAST NIGHT" chip in the note header instead of the date;
+   in the card's Games list the row gets a soft green ground and a green date (the date stays: the column is too narrow for the chip) */
+.v1hd .v1ln{display:inline-block;font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#2e9e62;padding:3px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+:root[data-theme="dark"] .v1hd .v1ln{color:#0f131b;background:#3fae72}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .v1hd .v1ln{color:#0f131b;background:#3fae72} }
+html body .g2r.g2ln{background:color-mix(in srgb,#3fae72 12%,transparent);box-shadow:-8px 0 0 color-mix(in srgb,#3fae72 12%,transparent),8px 0 0 color-mix(in srgb,#3fae72 12%,transparent)}
+html body .g2r.g2ln .g2h b{color:#2e9e62 !important}
+:root[data-theme="dark"] .g2r.g2ln .g2h b{color:#3fae72 !important}
+/* K646 (Serhat 23 Kas 20:24): Compare — the block above the period switch is the same height on every period (the projected tabs have a games row, so the played ones get one too; the rank row a fixed height) */
+html body .cp2 > .cprk:not(.cpmn){min-height:53px;box-sizing:border-box} html body .cp2 > .cprk.cpmn{min-height:44px;box-sizing:border-box}
+/* K656 (Serhat 23 Kas 22:50): team News — the grip bar no longer shrinks with a long tab (it took the tab row up 3 px when switching) */
+#tnews .tng,#schs .tng{flex:none}
+/* K651 (Serhat 23 Kas 22:02): dark theme — drop-down menus (Players › Our view / Market, Filters) a shade lighter than the page with a visible edge and a deeper shadow */
+:root[data-theme="dark"] .pfpop{background:color-mix(in srgb,var(--ink) 9%,var(--card)) !important;border-color:color-mix(in srgb,var(--ink) 24%,transparent) !important;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4) !important}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .pfpop{background:color-mix(in srgb,var(--ink) 9%,var(--card)) !important;border-color:color-mix(in srgb,var(--ink) 24%,transparent) !important;box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4) !important} }
+/* K662: the left node's "next weeks" over its minutes on two lines (one line ran into the middle node on phones) */
+html body .olk.o1 .o1n-l small{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -8371,6 +8388,8 @@ function weekTable(T, pairs){
 
 // ---- Süren hafta: ESPN box score'ları (hat) + tarayıcıda bugünkü maçlar (canlı) ----
 const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+// K663 (Serhat 24 Kas 09:02–09:09): "last night" = the game whose NBA day (US Eastern) was yesterday; green from the final until ~06:00 Amsterdam the next morning
+const LNISO = () => { const d = new Date(etISO() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 // "Today" = the NBA game day, which flips at 10:00 New York (16:00 Amsterdam): last night's games stay "today" through the European morning
 const nbaDay = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(Date.now() - 13 * 3600e3));   // K26: one switch for the whole site — at 13:00 Amsterdam 'today' moves from last night's games to tonight's (Players Today, Games, team page)
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
@@ -8928,7 +8947,7 @@ function ptable(w, team, compact){
       const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
       const pms = x.rest.outd || 0;   // K307: projected "0.9/1 left", absences "+1 missed"
       if (!bn) PJT.pms += pms;   // K428: the total's /N = the rows' /N summed (only future outs leave it; past misses are not in sched)
-      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pms)} ${w.upcoming ? 'GP' : 'left'}${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
+      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pms)} GP${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
       const zz = x.g > 0 ? PJZ(PG ? pjPgL(x.l, x.g) : x.l, PG) : null; if (!bn && zz != null) ZT += zz;   // F124
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}${ZTAG(zz)}${LUD(w, team, s)}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
@@ -10145,7 +10164,7 @@ function pcard(name){
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="g2r g2d${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${hd('')}<p class="g2dnp">did not play${why ? ' · ' + esc(why) : ''}</p></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
       const rt = live ? `<i class="n1lv"></i>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}` : `${Math.round(g.min || 0)} MIN${u != null && u > 0 ? ` · USG ${u}%` : ''}`;
-      return `<div class="g2r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc">${V.map(([k, v]) => `<div class="${({gup: 'g', gdn: 'r'})[mc(g, k)] || ''}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
+      return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc">${V.map(([k, v]) => `<div class="${({gup: 'g', gdn: 'r'})[mc(g, k)] || ''}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : `<div class="g2g">${g2Up}${g2Pl}</div>`;
   // K614 (Serhat 23 Kas 13:41 / 14:08, design A): wide card (≥ 1080) — Averages and Game log as full tables: minutes, usage, makes-attempts, percentages,
   // the nine categories and the value in columns (phones keep the strips with the minutes / usage bar under them)
@@ -10653,7 +10672,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : mo && (D.injRet || {})[mo.p] && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? (D.injRet || {})[mo.p] : T.window_end ? String(T.window_end).slice(0, 10) : '';
     const C = {ROSTER: 'keep', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
     const sub = un || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
-    const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'now' + (T.role === 'out' ? '' : mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
+    const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'next weeks' + (T.role === 'out' ? '' : mn ? `\n${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
     const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
     const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
     const after = end ? (good(T.ros) ? 'ROSTER' : 'DROP') : '', ab = false && after && after !== w0 ? `<span class="o1bl o1-${after === 'ROSTER' ? 'keep' : 'drop'}" style="left:${Math.round((mid + 100) / 2)}%">${after} <em>after</em></span>` : '';
@@ -10691,14 +10710,16 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     const bp0 = bx ? bx.split(' · ') : [], bp = bp0.length > 2 && /^(bench|start(ed|er)?|starting)$/i.test(bp0[2]) ? [bp0[0], bp0[1] + ', ' + bp0[2]].concat(bp0.slice(3)) : bp0, gm = x.kind === 'game' && bp.length > 2;
     // K413 (Serhat 17 Kas 22:39): the result goes up next to the opponent ("Nov 16 @ CLE · L 11"), so the stat line gets bigger figures
     const rsI = gm ? bp.findIndex((z, i) => i > 1 && /^[WLT] by \d+$/.test(z)) : -1, rsM = rsI > 0 ? /^([WLT]) by (\d+)$/.exec(bp[rsI]) : null;
-    const ttl = gm ? bp[0] + (rsM ? ` · ${rsM[1]} ${rsM[1] === 'L' ? '−' : '+'}${rsM[2]}` : '') + ' · ' + bp[1] + (/, unchanged$/.test(hd) ? '' : ' · ' + hd) : hd.replace(/, unchanged$/, '');
+    const ln = gm && x.date === LNISO() && /^[A-Z][a-z]{2} \d{1,2}\b/.test(bp[0]);   // K663: LAST NIGHT chip in place of the date
+    const ttl = gm ? (ln ? bp[0].replace(/^[A-Z][a-z]{2} \d{1,2}\s*/, '') : bp[0]) + (rsM ? ` · ${rsM[1]} ${rsM[1] === 'L' ? '−' : '+'}${rsM[2]}` : '') + ' · ' + bp[1] + (/, unchanged$/.test(hd) ? '' : ' · ' + hd) : hd.replace(/, unchanged$/, '');
+    const ttl2 = ttl;
     // K400 (Serhat 17 Kas 19:51 / 19:53): one line, every category (zeros too), small tabular figures; cardWire shrinks it to fit
     const K4L = {'3s': '3PT', to: 'TO'}, k4 = y => { const r = /^([WL]) by (\d+)$/.exec(y); if (r) return `<span class="k4r">${r[1]} +${r[2]}</span>`;
       const m = /^(\S+) (.+)$/.exec(y); return m ? `<span class="k4s"><b>${esc(m[1])}</b>${esc(K4L[m[2]] || m[2].toUpperCase())}</span>` : `<span class="k4s">${esc(y)}</span>`; };
     const one = gm ? bp.slice(2).filter((z, i) => i + 2 !== rsI).map(z => z.split(', ').map(k4).join('')).filter(Boolean).join('<i class="k4d">·</i>') : '';
     const un = UND[x.at + '|' + x.id], unH = un ? (() => { const ij = NJ.test(un.t), src_ = un.src === 'rw' || un.ty === 'Rotowire' ? 'RotoWire' : 'ESPN', u = un.url || '';
       return `<div class="v1un"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span></div><p>${esc(un.t)}</p><div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_} · ${day(un.at)}</div></div>`; })() : '';
-    items.push({at: x.at, old: x !== newest, na: un ? un.at : '', h: `<div class="v1n v1c v2n${un ? ' v1pair' : ''}" data-at="${esc(x.at)}">${unH}<div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Our take'}</span><b>${esc(ttl)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
+    items.push({at: x.at, old: x !== newest, na: un ? un.at : '', h: `<div class="v1n v1c v2n${un ? ' v1pair' : ''}" data-at="${esc(x.at)}">${unH}<div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Our take'}</span>${ln ? '<span class="v1ln">Last night</span>' : ''}<b>${esc(ttl2)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
       ${one ? `<p class="v1one k400">${one}</p>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p><div class="v1m">${day(x.at)} · ${esc(KL(x))}</div></div>`}); });
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
   const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
@@ -11508,7 +11529,7 @@ function cpHTML(){
   return `<div class="cpg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="cp2"><div class="cph">${side(a, 0)}<span class="cpvs">vs</span>${side(b, 1)}</div>
     <div class="cprk"><b>${rk(a)}</b><span>Rank<br>per game</span><b>${rk(b)}</b></div>
-    <div class="cprk cpmn"><span>${mins(a)}</span><span>Minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
+    ${/cps6/.test(per) ? `<div class="cprk cpmn"><span>${a.r ? a.r.t.gp : 0} GP</span><span>Games</span><span>${b.r ? b.r.t.gp : 0} GP</span></div>` : ''}<div class="cprk cpmn"><span>${mins(a)}</span><span>Minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
     <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`;
 }
 // the period row: the same tabs as the card's Averages (S131); the projected ones in purple, with Experimental on

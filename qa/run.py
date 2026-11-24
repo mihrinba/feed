@@ -550,6 +550,12 @@ PROBE = r"""
       t.querySelectorAll('tbody td.ocl').forEach(td => { if (td.scrollWidth > td.clientWidth + 1) add('R186', `Our call hücresi taşıyor: ${td.closest('tr').dataset.pc}`); }); }
     else if (!t.querySelector('tbody td.pn .tgb')) add('R186', 'Labels açık ama adların yanında çip yok'); } }
   // R187 (K633): News › Waivers — every block on one left / right edge, the number boxes do not overflow
+  // R193 (K663): last night's note — chip instead of the date; card Games row green
+  document.querySelectorAll('#sheet .v1hd .v1ln').forEach(c => { const b = c.parentElement.querySelector('b'); if (b && /^[A-Z][a-z]{2} \d{1,2}\b/.test(b.textContent.trim())) add('R193', 'LAST NIGHT çipi var ama tarih de duruyor'); if (getComputedStyle(c).backgroundColor === 'rgba(0, 0, 0, 0)') add('R193', 'LAST NIGHT çipinin zemini yok'); });
+  document.querySelectorAll('#sheet .g2r.g2ln').forEach(r => { if (vis(r) && getComputedStyle(r).backgroundColor === 'rgba(0, 0, 0, 0)') add('R193', 'dün gecenin maç satırı yeşil değil'); });
+  // R195 (K651): dark theme — an open drop-down menu stands apart from the page (background differs, border visible)
+  if (document.documentElement.dataset.theme === 'dark') document.querySelectorAll('.pfpop').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), bg = getComputedStyle(document.body).backgroundColor, cd = getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
+    if (c.backgroundColor === bg || c.backgroundColor.replace(/\s/g, '') === cd.replace(/\s/g, '')) add('R195', 'koyu tema: açılır menü zemini sayfa / kartla aynı'); });
   // R192 (K658): phone Games list — each team's score on its own row, none in the left box
   if ((view === 'games' || view === 'games_day') && W < 700) document.querySelectorAll('#out .gh2').forEach(h => { const sm = h.querySelector('.g3t small'); if (sm && vis(sm)) add('R192', 'Games: skor hâlâ sol kutuda');
     const fin = /FINAL/.test((h.querySelector('.g3t b') || {}).textContent || ''); if (fin) h.querySelectorAll('.g2t').forEach(t => { const e = t.querySelector('em'); if (!e || !vis(e) || !e.textContent.trim()) add('R192', `Games: ${(t.querySelector('b') || {}).textContent} satırında skor yok`); }); });
@@ -802,6 +808,10 @@ STICKY = r"""() => { const t = document.querySelector('#out .lgt.pl2 thead'), r1
     scrollTo(0, 0); res(out); }, 300)); }"""
 
 
+TABJMP = r"""async ({sel, row}) => { const B = [...document.querySelectorAll(sel)].filter(b => b.offsetParent); if (B.length < 2) return []; const on = B.find(b => b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on')) || B[0], key = b => b.dataset.cpp || b.dataset.tnt;
+  const top = () => { const r = document.querySelector(row); return r ? Math.round(r.getBoundingClientRect().top + scrollY) : null; }, out = [], t0 = top();
+  for (const k of B.map(key)) { const b = document.querySelector(`${sel}[data-${sel.includes('cpp') ? 'cpp' : 'tnt'}="${k}"]`); if (!b) continue; b.click(); await new Promise(r => setTimeout(r, 120)); const t = top(); if (t0 != null && t != null && Math.abs(t - t0) > 1) out.push(`${k}: sekme satırı ${t - t0 > 0 ? '+' : ''}${t - t0} px`); }
+  const b = document.querySelector(`${sel}[data-${sel.includes('cpp') ? 'cpp' : 'tnt'}="${key(on)}"]`); if (b) b.click(); await new Promise(r => setTimeout(r, 120)); return out; }"""
 PJSW = r"""async () => { const q = s => document.querySelector(s), b0 = q('[data-pjset="0"]'); if (!b0) return [];
   const wait = () => new Promise(r => setTimeout(r, 350)), m = () => { const s = q('.mi.open .ms'), c = q('.mi.open'); return s && c ? [scrollY, Math.round(s.getBoundingClientRect().top), Math.round(s.getBoundingClientRect().height), Math.round(c.getBoundingClientRect().top), getComputedStyle(s.querySelector('b') || s).fontSize] : null; };
   const out = [], was = q('[data-pjset="1"]').getAttribute('aria-pressed') === 'true';
@@ -1055,6 +1065,12 @@ def shoot(url, tag, devices, views, themes):
                             for msg in p.evaluate(STICKY) or []: m["bad"].append(["R165", msg])
                         except Exception as e:
                             m["bad"].append(["R165", f"denenemedi: {str(e).splitlines()[0][:80]}"])
+                    if v in ("cmp2", "tnews_inj", "tnews_wv"):   # R194 (K646 / K656): switching period / tab does not move the switch row (after the shot)
+                        try:
+                            arg = {"sel": "[data-cpp]", "row": ".cpsw"} if v == "cmp2" else {"sel": "#tnews [data-tnt]", "row": "#tnews .tnt2"}
+                            for msg in p.evaluate(TABJMP, arg) or []: m["bad"].append(["R194", msg])
+                        except Exception as e:
+                            m["bad"].append(["R194", f"denenemedi: {str(e).splitlines()[0][:80]}"])
                     if v in ("games", "games_day"):   # t3 · R143 (K269) / R145 (F95): after the shot (scrolls; no effect on R0)
                         try:
                             for r_, msg in p.evaluate(T3POST, {"view": v}): m["bad"].append([r_, msg])

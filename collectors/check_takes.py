@@ -198,7 +198,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -1620,6 +1620,12 @@ def check_v121(pn, v, cx, text):
     if rookie and lo is not None and hi - lo < 2 and v.get("role") != "out":
         add("UYARI", "v11_rookie_range", f"çaylak (NBA'de ilk sezonu) ama ros_range {v.get('ros_range')} {hi - lo + 1} kademe: en az 3 kademe; "
             "belirsizlik bandla anlatılır, küçük tavan için ok değil (v11-9, K238)")
+    # K660 (Serhat 24 Kas, Lawal STASH): aralığın iyi ucu ROS'tan 2+ kademe yukarıdaysa bunu taşıyan yukarı senaryo gerekir
+    # (çaylak hariç: bandı geniş tutması kural, K238); yalnız bu kuraldan sonra yazılan görüşler
+    if not rookie and lo is not None and v.get("ros") in O and O.index(v["ros"]) - lo >= 2 and (v.get("at") or "") >= "2026-11-24T08" \
+            and not any((x or {}).get("dir") == "up" for x in (v.get("scenarios") or [])):
+        add("HATA", "k660_range_up", f"ros_range {v.get('ros_range')} iyi ucu ROS {v['ros']}'tan 2+ kademe yukarıda ama yukarı senaryo yok: "
+            "ya bandı daralt ya da o ucu taşıyan senaryoyu (koşuluyla) yaz (K660)")
     return out
 
 
