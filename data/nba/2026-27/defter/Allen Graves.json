@@ -8,8 +8,8 @@
    "at": "2026-11-22T18:06:00Z"
   },
   "role": {
-   "text": "Toronto's backup forward behind Scottie Barnes, RJ Barrett and Collin Murray-Boyles, with Kawhi Leonard still to return. About 14 minutes off the bench with the forwards healthy (13 to 16 in close games), 31 minutes on Nov 18 with Barrett and Barnes out and his first start, 33 minutes, on Nov 20 with Barrett and Murray-Boyles out. Barrett's hamstring keeps him out to about Dec 13: about 20 minutes while he is out, then about 14. Leonard's return adds another forward ahead of him.",
-   "at": "2026-11-22T18:06:00Z"
+   "text": "Toronto's starting forward while RJ Barrett and Kawhi Leonard are out: his first start came on Nov 20 with Collin Murray-Boyles concussed, and on Nov 23 he kept it with Murray-Boyles back and on the bench. 31.7 minutes in the three games without Barrett, about 14 off the bench before. Leonard (about Dec 3) is the likeliest to take the start. Best guess: 16 minutes for the rest of the season, about 30 until Leonard returns, about 18 while Barrett is still out, and about 14 once both are back.",
+   "at": "2026-11-24T05:01:42Z"
   },
   "categories": {
    "text": "256 minutes this season and no NBA history, so the rates blend this season with a typical rookie forward. Rebounds and the field goal are already close to settled; the very low turnover rate rises toward normal, and the steal rate settles a little lower.",
@@ -95,33 +95,33 @@
    "title": "Minutes while Barrett is out",
    "from": "2026-11-18",
    "to": null,
-   "text": "Barrett strained a hamstring (back about Dec 13). 31 minutes off the bench on Nov 18 with Barnes also out, then his first start on Nov 20 with Murray-Boyles out (concussion): 33 minutes, 20 points, 10 rebounds and 3 steals on 6 of 9 shooting.",
+   "text": "Barrett strained a hamstring (back about Dec 13). 31 minutes off the bench on Nov 18 with Barnes also out, then his first start on Nov 20 with Murray-Boyles out (concussion): 33 minutes, 20 points, 10 rebounds and 3 steals on 6 of 9 shooting. Nov 23: a second start, with Murray-Boyles back and on the bench: 31 minutes, two threes on five shots.",
    "lesson": "",
    "closed": false
   }
  ],
  "today": {
-  "text": "Rookie forward at about 20 minutes while Barrett is out, starting only when another forward sits; about 14 once Barrett is back. Even 20 minutes ranks outside the Top 150.",
-  "at": "2026-11-22T18:06:00Z",
-  "min": 14,
+  "text": "Rookie starter at about 30 minutes while Leonard and Barrett are out; kept the start with Murray-Boyles back. About 16 a game over the rest of the season once Leonard returns.",
+  "at": "2026-11-24T05:01:42Z",
+  "min": 16,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
-   "what": "minutes once the forwards are healthy",
-   "value": 14,
+   "what": "minutes per game over the rest of the season",
+   "value": 16,
    "conf": "medium",
-   "basis": "about 14 off the bench through Nov 17 with Barnes, Barrett and Murray-Boyles playing; Leonard's return adds another forward",
-   "test": "5-game average after Barrett returns; above 18 moves the view"
+   "basis": "about 18 while Barrett is still out after Leonard returns, about 14 with all forwards healthy, as through Nov 17",
+   "test": "5-game average after Leonard returns; above 20 moves the view"
   },
   {
    "id": "min_out",
-   "what": "minutes while Barrett is out",
-   "value": 20,
+   "what": "minutes until Leonard returns",
+   "value": 30,
    "conf": "medium",
-   "basis": "31 and 33 with a second forward also out; about 20 when only Barrett sits",
-   "test": "average over the next 5 games with Barnes and Murray-Boyles playing"
+   "basis": "33 and 31 in two starts, 31 off the bench on Nov 18; Toronto kept him starting with Murray-Boyles back",
+   "test": "average over the games before Leonard returns"
   },
   {
    "id": "tov",
@@ -135,22 +135,22 @@
  "view": {
   "ros": "150+",
   "range": [
-   "150+",
+   "Top 100",
    "150+"
   ],
   "line": {
-   "min": 14,
-   "pts": 5.04,
-   "reb": 2.8,
-   "ast": 0.75,
-   "stl": 0.49,
-   "blk": 0.37,
-   "tpm": 0.63,
-   "tov": 0.33,
+   "min": 16,
+   "pts": 5.76,
+   "reb": 3.2,
+   "ast": 0.85,
+   "stl": 0.56,
+   "blk": 0.43,
+   "tpm": 0.72,
+   "tov": 0.37,
    "fg": 0.46,
    "ft": 0.76
   },
-  "rank_est": 297
+  "rank_est": 265
  },
  "scenarios": [
   {
@@ -159,8 +159,8 @@
    "tier": "Top 150",
    "if": "holds a starting spot at about 30 minutes",
    "p": "long shot",
-   "status": "waiting",
-   "why": "at 30 minutes the line ranks about 119th; he has started only with two forwards out"
+   "status": "happening",
+   "why": "at 30 minutes the line ranks about 119th; he has started only with two forwards out; Nov 23: kept the start with Murray-Boyles back, 31 minutes; the question is whether it outlasts Leonard's return"
   }
  ],
  "changes": [
@@ -169,7 +169,13 @@
    "what": "notebook set up at 150+ (about 297th), range 150+ - 150+",
    "why": "at 14 minutes, the role once the forwards are healthy, the line ranks about 297th; 20 minutes while Barrett is out ranks about 213th",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-24T05:01:42Z",
+   "what": "a Top 150 stretch until Leonard returns; minutes 14 to 16, range Top 100 - 150+",
+   "why": "kept the start on Nov 23 with Murray-Boyles back; at 30 minutes his line ranks about 116th",
+   "event": "game:Allen Graves:2026-11-23"
   }
  ],
- "at": "2026-11-22T18:09:47Z"
+ "at": "2026-11-24T05:04:24Z"
 }

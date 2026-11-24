@@ -71,8 +71,8 @@
    ]
   },
   "health": {
-   "text": "Left hamstring strain from the Nov 16 game at Brooklyn (31 points in 33 minutes, also a head knock), out from Nov 18 and re-evaluated the weekend of Nov 21, so a return around Nov 28 is the best guess. Earlier this season a sore right knee cost him one game (Oct 30) and he played 38 minutes the next night. Last season he missed seven games in short absences (back spasms, knee contusions, hamstring management) with no lasting minutes loss; in 2024-25 a recurring right knee cost four separate absences.",
-   "at": "2026-11-19T07:00:00Z"
+   "text": "Left hamstring strain from the Nov 16 game at Brooklyn (31 points in 33 minutes, also a head knock), out from Nov 18 and re-evaluated the weekend of Nov 21, so a return around Nov 28 is the best guess. Earlier this season a sore right knee cost him one game (Oct 30) and he played 38 minutes the next night. Last season he missed seven games in short absences (back spasms, knee contusions, hamstring management) with no lasting minutes loss; in 2024-25 a recurring right knee cost four separate absences. He returned on Nov 23 after missing two games (Nov 18 and 21), earlier than the Nov 28 estimate.",
+   "at": "2026-11-24T05:02:22Z"
   },
   "schedule": {
    "text": "Philadelphia is 12-3 and manages two older stars: LeBron and Embiid miss single games, especially on back-to-backs (next: Nov 27 and 28). When either sits, Brown's shots go up a little. Seven games in the next 14 days; the hamstring likely costs him the first four, through the Nov 27 game.",
@@ -122,15 +122,15 @@
    "from": "2026-10-20",
    "to": null,
    "closed": false,
-   "text": "Started all 14 games at 34.7 minutes beside Maxey, Embiid and LeBron: about 23 points on 17 shots, 49% from the field, 70.5% at the line. Turnovers 3.0 a game over his last six. Nov 16: 31 points and 13 rebounds at Brooklyn, then a left hamstring strain. Nov 18: out at Orlando; the hamstring is re-evaluated the weekend of Nov 21. Nov 20: individual work in practice; re-evaluation this weekend.",
+   "text": "Started all 14 games at 34.7 minutes beside Maxey, Embiid and LeBron: about 23 points on 17 shots, 49% from the field, 70.5% at the line. Turnovers 3.0 a game over his last six. Nov 16: 31 points and 13 rebounds at Brooklyn, then a left hamstring strain. Nov 18: out at Orlando; the hamstring is re-evaluated the weekend of Nov 21. Nov 20: individual work in practice; re-evaluation this weekend. Nov 23: back from the hamstring after two missed games, 29 minutes with four fouls in a 17-point loss to Portland, 20 points and 2 steals.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Out with a left hamstring strain since the Nov 16 game; did individual work in Friday's practice (Nov 20) ahead of the weekend re-evaluation, still expected back around Nov 28 with a few shorter games first. His starting wing role comes back with him.",
-  "at": "2026-11-21T06:59:19Z",
+  "text": "Back from the left hamstring strain on Nov 23 after two missed games: started, 29 minutes with four fouls in a 17-point loss to Portland, 20 points on 14 shots. The estimate stays 34 minutes, a little less in the next game or two.",
+  "at": "2026-11-24T05:02:22Z",
   "min": 34,
-  "available": false
+  "available": true
  },
  "assumptions": [
   {
@@ -152,10 +152,10 @@
   {
    "id": "hamstring",
    "what": "games missed with the hamstring",
-   "value": "5",
-   "conf": "medium",
-   "basis": "out Nov 18 and re-evaluated the weekend of Nov 21; a strain re-checked after a few days usually needs about another week; Philadelphia plays Nov 18, 21, 23, 25 and 27 before Nov 28",
-   "test": "the weekend re-evaluation and his first game back"
+   "value": "2",
+   "conf": "high",
+   "basis": "missed Nov 18 and Nov 21, back Nov 23 at 29 minutes",
+   "test": "plays the next four games at 31+ minutes"
   }
  ],
  "view": {
@@ -176,7 +176,7 @@
    "fg": 0.48,
    "ft": 0.74
   },
-  "rank_est": 80
+  "rank_est": 78
  },
  "scenarios": [
   {
@@ -203,8 +203,8 @@
    "tier": "Top 150",
    "if": "the hamstring lingers or recurs and costs weeks, not days",
    "p": "long shot",
-   "status": "waiting",
-   "why": "a strained hamstring that recurs takes weeks; his history shows short absences, not long ones"
+   "status": "dropped",
+   "why": "back on Nov 23 after two missed games; the strain did not linger"
   }
  ],
  "changes": [
@@ -219,8 +219,14 @@
    "what": "hamstring games missed 2 to 5; view unchanged at Top 100",
    "why": "out Nov 18 with a re-evaluation only at the weekend, which points to a return around Nov 28, not Nov 21",
    "event": "status:Jaylen Brown:2026-11-18:134884"
+  },
+  {
+   "at": "2026-11-24T05:02:22Z",
+   "what": "hamstring games missed 5 to 2; view unchanged at Top 100",
+   "why": "back on Nov 23, five days before the estimate; at 34 minutes the line ranks about 60th, inside the 10-place margin of the Top 100 line",
+   "event": "game:Jaylen Brown:2026-11-23"
   }
  ],
- "player": "Jaylen Brown",
- "at": "2026-11-21T07:02:48Z"
+ "at": "2026-11-24T05:04:24Z",
+ "player": "Jaylen Brown"
 }

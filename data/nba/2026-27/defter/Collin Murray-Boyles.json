@@ -7,8 +7,8 @@
    "at": "2026-11-19T09:55:29Z"
   },
   "role": {
-   "text": "Toronto's starting forward since Nov 2, next to Scottie Barnes, with Jakob Poeltl moved to the bench when Barnes returned on Nov 15. As a starter he has played 30.0 minutes while Kawhi Leonard is out (40 on Nov 15 with Poeltl in foul trouble, 33 on Nov 17). Leonard (knee, about Nov 27) takes a starting spot when back, and Ja'Kobe Walter's is the likelier one to go, leaving Murray-Boyles near 26 minutes. Best guess: 26 minutes for the rest of the season. Why: about 31 while Leonard is out for roughly a week, then about 26 as a starter sharing the frontcourt with a healthy Leonard, Barnes and Poeltl; his rookie starts averaged 26.8. Fouls are what keep him below that.",
-   "at": "2026-11-19T09:55:29Z"
+   "text": "Toronto's starting forward from Nov 2 to Nov 18, next to Scottie Barnes. A concussion cost him the Nov 20 game, when Allen Graves and Jakob Poeltl started in a win at Detroit; on his return on Nov 23 Toronto kept that lineup and brought him off the bench for 24 minutes. As a starter he played about 30 minutes, off the bench 18 to 24. Best guess: 24 minutes for the rest of the season. Why: the bench role is new and may not last, and he can win the start back while Barrett is out; Leonard's return (about Dec 3) adds another forward. Fouls keep his nights short either way.",
+   "at": "2026-11-24T05:01:42Z"
   },
   "categories": {
    "text": "Steals and blocks hold at his rookie rates (1.3 and 1.4 per 30). The shot mix has changed: about a quarter of his shots are now threes, against very few as a rookie, so his field-goal rate (47%) stays below last season's 58% and only partly recovers. Free throws are up from 66% to 81% on 31 attempts; most of that fades. Turnovers have risen with the bigger role.",
@@ -71,8 +71,8 @@
    ]
   },
   "health": {
-   "text": "Left the Nov 18 game after five minutes with an illness and is day-to-day (Toronto's next game is Nov 20); an earlier illness on Nov 9 cost one game and he was back at 20, then 32 minutes. As a rookie he missed 23 games in short absences, the longest 11 games from Feb 28 to Mar 22, after which he lost his starting job; one lower back absence. Nothing chronic on record. The Nov 18 exit was later listed as a concussion: he missed Nov 20, ESPN about Nov 23. He practiced on Nov 22 and was listed probable for Nov 23: one game missed.",
-   "at": "2026-11-23T06:58:40Z"
+   "text": "Left the Nov 18 game after five minutes with an illness and is day-to-day (Toronto's next game is Nov 20); an earlier illness on Nov 9 cost one game and he was back at 20, then 32 minutes. As a rookie he missed 23 games in short absences, the longest 11 games from Feb 28 to Mar 22, after which he lost his starting job; one lower back absence. Nothing chronic on record. The Nov 18 exit was later listed as a concussion: he missed Nov 20, ESPN about Nov 23. He practiced on Nov 22 and was listed probable for Nov 23: one game missed. He returned on Nov 23 with no listed limit and played 24 minutes.",
+   "at": "2026-11-24T05:01:42Z"
   },
   "schedule": {
    "text": "Toronto is 6-10 with nine different starting fives. Leonard (knee) is due back about Dec 3 and Barrett (hamstring, re-evaluated in two weeks from Nov 19) about Dec 13, so Leonard returns into Barrett's spot first. Three games next week; no back-to-back in the next two weeks, and nobody has rested on the second night of one.",
@@ -102,34 +102,43 @@
    "id": "2026-11",
    "title": "Starter next to Barnes",
    "from": "2026-11-02",
+   "to": "2026-11-20",
+   "closed": true,
+   "text": "Started eight straight games he played from Nov 2, first with Poeltl out, then beside Poeltl while Barnes was out, then in Poeltl's place once Barnes returned on Nov 15 (40 minutes, 13 rebounds). Nov 12: 5 blocks in 32 minutes. Nov 17: 33 minutes, 3 blocks. Left Nov 18 after five minutes with an illness. Missed Nov 20 with a concussion; Allen Graves started in his place. Practiced Nov 22, probable for Nov 23. Missed Nov 20 with the concussion; Allen Graves and Poeltl started in a win at Detroit.",
+   "lesson": "As a starter next to Barnes he played about 30 minutes; he lost the start while out with a concussion, not on the court."
+  },
+  {
+   "id": "2026-11b",
+   "title": "Bench after the concussion",
+   "from": "2026-11-23",
    "to": null,
    "closed": false,
-   "text": "Started eight straight games he played from Nov 2, first with Poeltl out, then beside Poeltl while Barnes was out, then in Poeltl's place once Barnes returned on Nov 15 (40 minutes, 13 rebounds). Nov 12: 5 blocks in 32 minutes. Nov 17: 33 minutes, 3 blocks. Left Nov 18 after five minutes with an illness. Missed Nov 20 with a concussion; Allen Graves started in his place. Practiced Nov 22, probable for Nov 23.",
+   "text": "Back on Nov 23 off the bench, 24 minutes against Milwaukee: 10 rebounds and 3 steals, but 3 of 10 shooting and 4 turnovers, while Graves and Poeltl kept the starts.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Probable for Monday after missing one game with a concussion; practiced Sunday. Starting forward next to Barnes at about 30 minutes while Barrett is out, about 26 after; Leonard's return comes while Barrett is still out, so it need not cost him the start.",
-  "at": "2026-11-23T06:58:40Z",
-  "min": 26,
+  "text": "Back from the concussion off the bench at 24 minutes, with Graves and Poeltl starting. About 24 minutes as a bench forward; winning the start back would put him near 30.",
+  "at": "2026-11-24T05:01:42Z",
+  "min": 24,
   "available": true
  },
  "assumptions": [
   {
    "id": "starter",
-   "what": "keeps the start when Leonard returns",
-   "value": "yes",
-   "conf": "medium",
-   "basis": "Toronto moved Poeltl to the bench to keep him in; Walter's start is the likelier to go when Leonard returns",
-   "test": "first two games with Leonard back"
+   "what": "wins the start back while Barrett is out",
+   "value": "no",
+   "conf": "low",
+   "basis": "came off the bench on his return on Nov 23 with Graves and Poeltl starting, the lineup that won at Detroit on Nov 20",
+   "test": "starts in the next 4 games"
   },
   {
    "id": "min",
    "what": "minutes for the rest of the season",
-   "value": 26,
+   "value": 24,
    "conf": "medium",
-   "basis": "30.0 as a starter with Leonard out; rookie starts 26.8; Leonard's return takes some frontcourt minutes",
-   "test": "5-game average after Leonard returns; below 23 or above 29 moves the view"
+   "basis": "24 off the bench on his return; 19.9 in seven bench games and 26.9 in eight starts this season; Leonard's return adds a forward",
+   "test": "5-game average; above 27 or below 21 moves the view"
   },
   {
    "id": "ft",
@@ -147,18 +156,18 @@
    "150+"
   ],
   "line": {
-   "min": 26,
-   "pts": 10.23,
-   "reb": 5.37,
-   "ast": 2.08,
-   "stl": 1.08,
-   "blk": 1.17,
-   "tpm": 0.48,
-   "tov": 1.65,
+   "min": 24,
+   "pts": 9.44,
+   "reb": 4.96,
+   "ast": 1.92,
+   "stl": 1.0,
+   "blk": 1.08,
+   "tpm": 0.44,
+   "tov": 1.52,
    "fg": 0.52,
    "ft": 0.7
   },
-  "rank_est": 128
+  "rank_est": 143
  },
  "scenarios": [
   {
@@ -176,8 +185,8 @@
    "tier": "150+",
    "if": "goes back to the bench when Leonard returns",
    "p": "possible",
-   "status": "waiting",
-   "why": "at 19 minutes the line ranks about 198th; off the bench as a rookie he was far outside the Top 150"
+   "status": "happening",
+   "why": "at 19 minutes the line ranks about 198th; off the bench as a rookie he was far outside the Top 150; Nov 23: off the bench on his return from the concussion, before Leonard's return"
   }
  ],
  "changes": [
@@ -186,8 +195,14 @@
    "what": "notebook set up at Top 150 (about 122nd), range Top 100 - 150+",
    "why": "the expected line at 26 minutes, with steals and blocks at two seasons' rates and the free throws pulled back toward his rookie level, ranks about 122nd",
    "event": "defter kurulumu"
+  },
+  {
+   "at": "2026-11-24T05:01:42Z",
+   "what": "minutes 26 to 24; the start is no longer assumed",
+   "why": "came off the bench on his return from the concussion while Graves and Poeltl kept the starts",
+   "event": "game:Collin Murray-Boyles:2026-11-23"
   }
  ],
  "player": "Collin Murray-Boyles",
- "at": "2026-11-23T07:02:18Z"
+ "at": "2026-11-24T05:04:24Z"
 }
