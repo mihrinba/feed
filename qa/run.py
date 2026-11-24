@@ -556,6 +556,10 @@ PROBE = r"""
   // R195 (K651): dark theme — an open drop-down menu stands apart from the page (background differs, border visible)
   if (document.documentElement.dataset.theme === 'dark') document.querySelectorAll('.pfpop').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), bg = getComputedStyle(document.body).backgroundColor, cd = getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
     if (c.backgroundColor === bg || c.backgroundColor.replace(/\s/g, '') === cd.replace(/\s/g, '')) add('R195', 'koyu tema: açılır menü zemini sayfa / kartla aynı'); });
+  // R196 (F210): a two-week matchup is W7-1 / W7-2 in Schedule and on the card; its team screen has 1st wk / 2nd wk / Total
+  if (view === 'nba_sch') { const hs = [...document.querySelectorAll('.scht th[data-schwk] b')].map(b => b.textContent.replace(/P$/, '').trim()); if (hs.includes('W7') || (hs.includes('W7-1') !== hs.includes('W7-2'))) add('R196', 'Schedule: W7 iki sütun değil (W7-1 / W7-2)'); }
+  document.querySelectorAll('#sheet .q3w small, #sheet .q3h small').forEach(e => { if (/^(Next )?W7$/.test(e.textContent.trim())) add('R196', 'kart: W7 yerine W7-1 / W7-2 olmalı'); });
+  { const m = document.querySelector('#mus'); if (m && vis(m) && /Week 7\b/.test((m.querySelector('.musn0 small') || {}).textContent || '') && m.querySelectorAll('[data-ph]').length !== 3) add('R196', 'Matchups W7: 1st wk / 2nd wk / Total yok'); }
   // R192 (K658): phone Games list — each team's score on its own row, none in the left box
   if ((view === 'games' || view === 'games_day') && W < 700) document.querySelectorAll('#out .gh2').forEach(h => { const sm = h.querySelector('.g3t small'); if (sm && vis(sm)) add('R192', 'Games: skor hâlâ sol kutuda');
     const fin = /FINAL/.test((h.querySelector('.g3t b') || {}).textContent || ''); if (fin) h.querySelectorAll('.g2t').forEach(t => { const e = t.querySelector('em'); if (!e || !vis(e) || !e.textContent.trim()) add('R192', `Games: ${(t.querySelector('b') || {}).textContent} satırında skor yok`); }); });
@@ -642,8 +646,9 @@ PROBE = r"""
   { const tb = document.querySelector('.scht'); if (tb && vis(tb)) { const D = JSON.parse(document.getElementById('data').textContent), NS = D.nsched || {};
       const ws = [...tb.querySelectorAll('thead th[data-schs]:not([data-schs="t"])')]   /* F140: the Team header sorts A–Z */, rs = [...tb.querySelectorAll('tbody tr')]; if (rs.length !== 30) add('R173', `Schedule: ${rs.length} takım (30 olmalı)`);
       const W = [...(D.weeks || []).filter(w => !w.final), ...(D.upcoming || [])]; let bad = 0;
-      rs.forEach(r => [...r.querySelectorAll('td[data-schw]')].forEach(td => { const w = W.find(x => x.week === +td.dataset.schw), t = td.dataset.scht; if (!w) return;
-        const n = Object.entries(NS).filter(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g[0] === t || g[1] === t)).length; if (n !== +td.textContent && bad++ < 3) add('R173', `Schedule ${t} W${w.week}: ${td.textContent}, programda ${n}`); }));
+      rs.forEach(r => [...r.querySelectorAll('td[data-schw]')].forEach(td => { const [wk_, hf_] = String(td.dataset.schw).split('-'), w0 = W.find(x => x.week === +wk_), t = td.dataset.scht; if (!w0) return;   /* F210: W7-1 / W7-2 = the matchup's halves */
+        const h7 = new Date(Date.parse(w0.start + 'T12:00:00Z') + 7 * 864e5).toISOString().slice(0, 10), h6 = new Date(Date.parse(w0.start + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10), w = hf_ === '1' ? {...w0, end: h6} : hf_ === '2' ? {...w0, start: h7} : w0;
+        const n = Object.entries(NS).filter(([d, gs]) => d >= w.start && d <= w.end && gs.some(g => g[0] === t || g[1] === t)).length; if (n !== +td.textContent && bad++ < 3) add('R173', `Schedule ${t} W${td.dataset.schw}: ${td.textContent}, programda ${n}`); }));
       const k = ws.findIndex(h => h.classList.contains('on')), col = rs.map(r => +(r.querySelectorAll('td')[k] || {}).textContent);
       if (k < 0) add('R173', 'Schedule: sıralanan hafta (turuncu) yok'); else if (col.some((v, i) => i && v > col[i - 1])) add('R173', 'Schedule: satırlar turuncu haftaya göre sıralı değil'); } }
   // R174 (F134): the Schedule sheet — as many game tiles as the number tapped; free agents only (nobody on a MihriNBA roster), best value first
