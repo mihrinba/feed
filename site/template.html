@@ -7804,9 +7804,9 @@ html body .scht tbody .schT b{vertical-align:middle}
 /* K617 (Serhat 23 Kas 14:24, Team stats › Category wins): my team's row is not painted grey (it mixed with the red / green cells) — its cells keep
    their own colours, the row is only framed */
 html body #out .lgt.heat tr.me td:not([style*="background"]):not(.tot){background:transparent !important;background-image:none !important}
-html body #out .lgt.heat tr.me td{background-image:none !important;border-top:0 !important;border-bottom:0 !important;box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
-html body #out .lgt.heat tr.me td:first-child{box-shadow:inset 2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
-html body #out .lgt.heat tr.me td:last-child{box-shadow:inset -2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat:not(.pl2) tr.me td{background-image:none !important;border-top:0 !important;border-bottom:0 !important;box-shadow:inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat:not(.pl2) tr.me td:first-child{box-shadow:inset 2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
+html body #out .lgt.heat:not(.pl2) tr.me td:last-child{box-shadow:inset -2px 0 0 var(--ink),inset 0 2px 0 var(--ink),inset 0 -2px 0 var(--ink) !important}
 html body #out .lgt.heat tr.me td:first-child::before{content:none !important}
 /* K618 (Serhat 23 Kas 14:24, wide League › Standings): places gained / lost in their own narrow column; the Haram column always on, its "i" in the header */
 html body #out .card.stand.stA .sthw.stw0{display:none !important}
