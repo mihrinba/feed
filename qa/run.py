@@ -550,6 +550,9 @@ PROBE = r"""
       t.querySelectorAll('tbody td.ocl').forEach(td => { if (td.scrollWidth > td.clientWidth + 1) add('R186', `Our call hücresi taşıyor: ${td.closest('tr').dataset.pc}`); }); }
     else if (!t.querySelector('tbody td.pn .tgb')) add('R186', 'Labels açık ama adların yanında çip yok'); } }
   // R187 (K633): News › Waivers — every block on one left / right edge, the number boxes do not overflow
+  // R192 (K658): phone Games list — each team's score on its own row, none in the left box
+  if ((view === 'games' || view === 'games_day') && W < 700) document.querySelectorAll('#out .gh2').forEach(h => { const sm = h.querySelector('.g3t small'); if (sm && vis(sm)) add('R192', 'Games: skor hâlâ sol kutuda');
+    const fin = /FINAL/.test((h.querySelector('.g3t b') || {}).textContent || ''); if (fin) h.querySelectorAll('.g2t').forEach(t => { const e = t.querySelector('em'); if (!e || !vis(e) || !e.textContent.trim()) add('R192', `Games: ${(t.querySelector('b') || {}).textContent} satırında skor yok`); }); });
   if (view === 'tnews_wv') { const P = document.querySelector('#tnews .wvp'); if (!P || !vis(P)) add('R187', 'Waivers sekmesi açılmadı');
     else { const ref = P.querySelector('.wvtop').getBoundingClientRect();
       P.querySelectorAll('.wvtop, .wvc, .wvl, .wvny').forEach(e => { const r = e.getBoundingClientRect(); if (Math.abs(r.left - ref.left) > 1 || Math.abs(r.right - ref.right) > 1) add('R187', `${e.className} kenarı hizasız (${Math.round(r.left - ref.left)} / ${Math.round(r.right - ref.right)})`); });
