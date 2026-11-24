@@ -1,0 +1,158 @@
+{
+ "team": "SAC",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "Rookie guard, 22, who plays as a low-usage spot-up shooter off the bench: about two thirds of his shots are threes. Steals and a few threes are the line; his shooting has been poor and he adds little else.",
+   "at": "2026-11-24T05:57:27Z"
+  },
+  "role": {
+   "text": "Off the bench in all 17 games at 16.5 minutes behind Darius Acuff Jr., Zach LaVine and the forwards. His minutes follow the wings' health: 31 on Nov 6 with De'Andre Hunter and Keegan Murray out, 21 on Nov 15 with Hunter and LaVine out, and 10 to 16 with everyone healthy since Nov 18. Best guess: 14 minutes, his level with the regulars available.",
+   "at": "2026-11-24T05:57:27Z"
+  },
+  "categories": {
+   "text": "Only this season's 17 games exist, so the rates are his own shaded toward typical rookie guards where the sample is thin: steals and free throws.",
+   "at": "2026-11-24T05:57:27Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 8.2,
+     "conf": "medium",
+     "basis": "8.2 per 30 in 17 games, 280 minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 1.8,
+     "conf": "medium",
+     "basis": "1.8 per 30 on 6.0 attempts per 30, 30% from three"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1.45 per 30 this season; steals settle slowly, shaded down"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.45,
+     "conf": "medium",
+     "basis": "1.45 per 30 this season"
+    },
+    {
+     "cat": "reb",
+     "per30": 2.0,
+     "conf": "high",
+     "basis": "2.0 per 30 this season"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.35,
+     "conf": "low",
+     "basis": "0.36 per 30 this season"
+    },
+    {
+     "cat": "tov",
+     "per30": 0.9,
+     "conf": "medium",
+     "basis": "0.9 per 30 this season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.37,
+     "conf": "low",
+     "basis": ".333 on 82 attempts, mostly threes; shaded up a little"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.78,
+     "conf": "low",
+     "basis": "5 of 5 this season; too few attempts to read, typical guard rate"
+    }
+   ]
+  },
+  "health": {
+   "text": "No absences this season; he has played all 17 games.",
+   "at": "2026-11-24T05:57:27Z"
+  },
+  "schedule": {
+   "text": "Sacramento is 2-15 and rebuilding around Acuff; a losing team can give a rookie more minutes late in the season. Five games next week, with a back-to-back on Nov 29-30.",
+   "at": "2026-11-24T05:57:27Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-27",
+   "title": "Rookie bench guard",
+   "from": "2026-10-21",
+   "to": null,
+   "closed": false,
+   "text": "17 bench games at 16.5 minutes: 4.5 points and 1.0 three on 33% shooting. 31 minutes on Nov 6 and 21 on Nov 15 when two wings sat; since Nov 18, with the regulars back: 14, 10, 16 and 13 minutes. Nov 23: 13 minutes, 0 for 4, in a 16-point loss to San Antonio.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Bench guard at about 14 minutes with the wings healthy; 13 minutes and no made shots on Nov 23.",
+  "at": "2026-11-24T05:57:27Z",
+  "min": 14,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes with the regulars healthy",
+   "value": 14,
+   "conf": "medium",
+   "basis": "14, 10, 16, 13 since Nov 18 with Hunter, Murray and LaVine all playing",
+   "test": "5-game average"
+  },
+  {
+   "id": "fg",
+   "what": "field-goal percentage",
+   "value": 0.37,
+   "conf": "low",
+   "basis": "33% on 82 attempts, two thirds of them threes",
+   "test": "next 10 games"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 14,
+   "pts": 3.83,
+   "reb": 0.93,
+   "ast": 0.68,
+   "stl": 0.56,
+   "blk": 0.16,
+   "tpm": 0.84,
+   "tov": 0.42,
+   "fg": 0.37,
+   "ft": 0.78
+  },
+  "rank_est": 359
+ },
+ "scenarios": [
+  {
+   "id": "min25",
+   "dir": "up",
+   "tier": "150+",
+   "if": "plays 25+ minutes",
+   "p": "possible",
+   "status": "dropped",
+   "why": "25 minutes calculates to about 212th, still 150+; no realistic role moves the view"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-24T05:57:27Z",
+   "what": "notebook set up at 150+",
+   "why": "14 expected minutes calculate to about 324th; 25 minutes still about 212th",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Emanuel Sharp",
+ "at": "2026-11-24T05:59:05Z"
+}

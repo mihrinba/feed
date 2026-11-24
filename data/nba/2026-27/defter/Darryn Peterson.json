@@ -96,13 +96,13 @@
    "from": "2026-11-08",
    "to": null,
    "closed": false,
-   "text": "Markkanen sat from Nov 8 and was found to have a broken hand (out to about Jan 4). Peterson's shots jumped: 26, 25, 22, 28 and 17 points in 31 to 35 minutes, usage about 25 per 36, and his rank climbed to around 60th. Nov 15: 7 of 20 against San Antonio, an off night in the same role. Nov 17: 3 of 10 in 31 minutes in a 25-point win, same role. Nov 18: 19 minutes with four fouls in a 12-point win. Nov 20: first career double-double, 20 points, 10 rebounds and 8 assists on 7 of 20 in 32 minutes. Nov 22: 25 minutes in a two-point loss to Dallas, 3 of 9 with four turnovers; no foul trouble or injury behind it.",
+   "text": "Markkanen sat from Nov 8 and was found to have a broken hand (out to about Jan 4). Peterson's shots jumped: 26, 25, 22, 28 and 17 points in 31 to 35 minutes, usage about 25 per 36, and his rank climbed to around 60th. Nov 15: 7 of 20 against San Antonio, an off night in the same role. Nov 17: 3 of 10 in 31 minutes in a 25-point win, same role. Nov 18: 19 minutes with four fouls in a 12-point win. Nov 20: first career double-double, 20 points, 10 rebounds and 8 assists on 7 of 20 in 32 minutes. Nov 22: 25 minutes in a two-point loss to Dallas, 3 of 9 with four turnovers; no foul trouble or injury behind it. Nov 23: 13 points on 6 of 13 in 29 minutes; over the six games from Nov 15 he averaged 13.3 points on 37.7% shooting and his usage fell to about 21 per 36, so the second-option boost faded.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Healthy starting guard and Utah's second option at about 33 minutes while Markkanen is out. Nov 22: only 25 minutes in a two-point loss to Dallas with one foul and no injury news, as Mykhailiuk played 32 off the bench; one short night, the role unchanged. The season line uses 31 minutes for the games after Markkanen's return.",
-  "at": "2026-11-23T07:01:11Z",
+  "text": "Starting guard at about 31 minutes while Markkanen is out. Over the six games from Nov 15 he scored 13.3 points on 37.7% shooting and his usage fell back to about 21 per 36, so the second-option boost is no longer showing. Nov 23: 13 points, 6 rebounds and 5 assists in 29 minutes in a 15-point loss to the Lakers.",
+  "at": "2026-11-24T05:56:08Z",
   "min": 31,
   "available": true
  },
@@ -118,17 +118,17 @@
   {
    "id": "usage",
    "what": "second-option shot share while Markkanen is out",
-   "value": "usage about 25 per 36",
+   "value": "usage about 21 per 36",
    "conf": "medium",
-   "basis": "25.5 per 36 in the six games without him against 17.2 with him",
+   "basis": "25.5 per 36 in the first six games without Markkanen, 20.9 over the last five",
    "test": "usage over the next 6 games"
   },
   {
    "id": "fg",
    "what": "field-goal percentage",
-   "value": 0.44,
+   "value": 0.42,
    "conf": "low",
-   "basis": "36% in October, 43% in November, 40.5% overall; few shots at the rim",
+   "basis": "36% in October, 43% early in November, 37.7% over the six games from Nov 15; 40.1% overall",
    "test": "FG% over the next 10 games"
   }
  ],
@@ -150,17 +150,17 @@
    "fg": 0.44,
    "ft": 0.8
   },
-  "rank_est": 74
+  "rank_est": 73
  },
  "scenarios": [
   {
    "id": "markkanen_out",
    "dir": "up",
    "tier": "Top 60",
-   "if": "while Markkanen is out at 33 minutes and usage near 25",
+   "if": "while Markkanen is out at 34 minutes",
    "p": "likely",
-   "status": "happening",
-   "why": "at 33 minutes with the shot volume he has without Markkanen the line ranks about 43rd"
+   "status": "waiting",
+   "why": "needs the shot volume back: at 31 minutes without Markkanen the current line ranks about 80th, at 34 about 51st"
   },
   {
    "id": "min27",
@@ -178,7 +178,13 @@
    "what": "notebook set up at Top 100 (~75th), range Top 60 - Top 150; Top 60 while Markkanen is out",
    "why": "KR-32: the season tier comes from the 31-minute line; the second-option usage lasts only until Markkanen's return (about Jan 4)",
    "event": "review:Darryn Peterson:2026-11-17:due"
+  },
+  {
+   "at": "2026-11-24T05:56:08Z",
+   "what": "the Top 60 stretch while Markkanen is out dropped to Top 100; season view Top 100 unchanged",
+   "why": "13.3 points and 37.7% shooting over six games, usage down to about 21 per 36: at 31 minutes the line ranks about 80th",
+   "event": "watch:Darryn Peterson:w3:miss"
   }
  ],
- "at": "2026-11-23T07:02:18Z"
+ "at": "2026-11-24T05:59:05Z"
 }

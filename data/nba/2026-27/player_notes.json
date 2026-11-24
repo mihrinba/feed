@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24T05:04:24Z",
+ "updated": "2026-11-24T05:59:05Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -7784,6 +7784,11 @@
      "date": "2026-11-22",
      "kind": "foul",
      "text": "Fouled out in 23 minutes off the bench the night Hayes left with his knee; Bradley got 13 center minutes."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "Started for the sore-kneed Hayes against the Lakers: 29 minutes, 7 rebounds, 2 blocks, 3 of 7 in a 15-point loss; Filipowski backed him up."
     }
    ],
    "arc": {
@@ -7810,15 +7815,15 @@
      "a": "Yes: 26.6 a game over five, with three starts while Hayes was out or easing back."
     }
    ],
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13
   },
   "Ace Bailey": {
    "story": "Second-year forward, a high pick in 2025: 72 games as a rookie (61 starts), ranked 157th, with a stronger second half (value near the Top 100 line in 31 minutes from February). Utah exercised his 2027-28 option on Nov 2. This season he has started 12 straight games at 31 minutes; rebounds (6.4) and blocks (1.3) are up while his threes sit at 27%. Both frontcourt injuries feed him: 33 minutes without Jackson (MCL, ~Dec 14) against 27 with him, and 17.6 points in the five games without Markkanen (hand, ~Jan 4) against 11.6 with him. Peterson took most of Markkanen's shots; Bailey's gain is mostly minutes. When George or Markkanen sat last season he also gained 5-6 minutes.",
-   "question": "Do his minutes get back above 30, or stay in the mid-20s while Mykhailiuk and Green play more?",
+   "question": "Do his minutes stay near 29 while Jackson is out, or slip under 26 with Mykhailiuk on the wing?",
    "watch": [
     "1.0+ blocks a game over the next 8 games",
-    "threes 33%+ over 8 games"
+    "26+ minutes over 6 games"
    ],
    "watch_rules": [
     {
@@ -7832,14 +7837,14 @@
      "expires": "2026-12-10"
     },
     {
-     "id": "w4",
-     "text": "32+ minutes over 6 games",
+     "id": "w5",
+     "text": "26+ minutes over 6 games",
      "metric": "min",
      "op": ">=",
-     "value": 32,
+     "value": 26,
      "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "since": "2026-11-25",
+     "expires": "2026-12-14"
     }
    ],
    "profile": {
@@ -7963,38 +7968,43 @@
      "at": "2026-11-14T18:48:55Z",
      "q": "6.5+ rebounds over 8 games",
      "a": "not resolved; replaced in the Nov 14 full rewrite"
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "32+ minutes over 6 games",
+     "a": "No: 28.3 over six games (30, 23, 27, 24, 33, 33), close to the 29 the view assumes."
     }
    ],
-   "at": "2026-11-21T07:02:48Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13
   },
   "Keyonte George": {
    "story": "Utah's lead guard: ranked 243rd as a rookie and 177th in 2024-25, then broke out in 2025-26, ranked 41st with 89% free throws in 54 games before Utah ended his season on Mar 11. This season the role is the same (33 minutes, usage 24.3 against 24.5 last season) and points and assists match last year. What keeps him at 120th after 12 games is turnovers (3.6 against 3.1 last season), free throws at 81% and threes at 32%. The shooting should recover; the turnovers come with the usage and stay. Markkanen's broken hand (out to ~Jan 4) and Jackson's torn MCL (~Dec 14) have barely changed his usage (25.0 without Markkanen, 23.9 with him). He sprained his right ankle on Nov 8 and missed one game.",
-   "question": "Do the free throws and threes return to last season's level while the turnovers stay near 3.5?",
+   "question": "With the free throws back, do his threes and field-goal percentage follow toward last season's level?",
    "watch": [
-    "FT 85%+ over the next 6 games",
-    "turnovers 3.5 or fewer over 6 games"
+    "2.3+ threes a game over 8 games",
+    "FG 44%+ over 8 games"
    ],
    "watch_rules": [
     {
-     "id": "w3",
-     "text": "FT 85%+ over 6 games",
-     "metric": "ft",
+     "id": "w5",
+     "text": "2.3+ threes over 8 games",
+     "metric": "tpm",
      "op": ">=",
-     "value": 0.85,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "value": 2.3,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-15"
     },
     {
-     "id": "w4",
-     "text": "3.5 or fewer turnovers over 6 games",
-     "metric": "tov",
-     "op": "<=",
-     "value": 3.5,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "id": "w6",
+     "text": "FG 44%+ over 8 games",
+     "metric": "fg",
+     "op": ">=",
+     "value": 0.44,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-15"
     }
    ],
    "profile": {
@@ -8091,6 +8101,11 @@
      "date": "2026-11-15",
      "kind": "cold",
      "text": "5-of-17 with four turnovers in an 8-point loss to San Antonio; 34 minutes, role unchanged."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "news",
+     "text": "Watch results: free throws 85.7% and turnovers 3.0 over the six games from Nov 15, both on target; 10 shots in 33 minutes against the Lakers as Bailey took 16."
     }
    ],
    "arc": {
@@ -8103,7 +8118,7 @@
    "lessons": [
     "Nov 3-5 Top 150-160 took a cold free-throw month as his level."
    ],
-   "at": "2026-11-16T06:09:18Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13,
    "answered": [
     {
@@ -8125,36 +8140,46 @@
      "at": "2026-11-14T18:48:55Z",
      "q": "3.5 or fewer turnovers over 6 games",
      "a": "not resolved; replaced in the Nov 14 full rewrite"
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "FT 85%+ over 6 games",
+     "a": "Yes: 85.7% over six games, back near last season's 89%."
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "3.5 or fewer turnovers over 6 games",
+     "a": "Yes: 3.0 a game over six games."
     }
    ]
   },
   "Darryn Peterson": {
    "story": "Rookie guard, 19, who has started all 14 games for rebuilding Utah at 31 minutes. October was rough (13.3 points, FG 36%), November much better (20.0 points, 4.6 assists, FG 43%). The jump is tied to Lauri Markkanen: in the six games without him Peterson's usage is 25.5 per 36 and he scores 22.7 points, against 17.2 and 13.0 with him. Markkanen's broken hand keeps him out to about Jan 4, so the second-option role has weeks to run; Jackson (MCL, ~Dec 14) returning will take some shots first. Free throws (88%), steals and threes are in place; 41% shooting with 15% of his shots at the rim is the drag. He took a blow to the nose on Oct 29 and returned the same game.",
-   "question": "How much of the usage survives when Jackson (~Dec 14) and Markkanen (~Jan 4) return?",
+   "question": "Does his finishing recover enough for the extra shots to pay before Markkanen returns (~Jan 4)?",
    "watch": [
-    "usage holds: 20+ points over the next 6 games",
-    "FG 43%+ over 6 games"
+    "18+ points over 6 games",
+    "FG 42%+ over 8 games"
    ],
    "watch_rules": [
     {
-     "id": "w3",
-     "text": "20+ points over 6 games",
+     "id": "w5",
+     "text": "18+ points over 6 games",
      "metric": "pts",
      "op": ">=",
-     "value": 20,
+     "value": 18,
      "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "since": "2026-11-25",
+     "expires": "2026-12-14"
     },
     {
-     "id": "w4",
-     "text": "FG 43%+ over 6 games",
+     "id": "w6",
+     "text": "FG 42%+ over 8 games",
      "metric": "fg",
      "op": ">=",
-     "value": 0.43,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "value": 0.42,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-17"
     }
    ],
    "profile": {
@@ -8219,6 +8244,11 @@
      "date": "2026-11-17",
      "kind": "lesson",
      "text": "Nov 16 view had Top 60 for the season; at 31 minutes after Markkanen's return the line ranks 75th, so Top 60 holds only while Markkanen is out."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "cold",
+     "text": "Watch misses: 13.3 points and 37.7% shooting over the six games from Nov 15; usage back to about 21 per 36. Season view stays Top 100; the Top 60 stretch while Markkanen is out was dropped."
     }
    ],
    "arc": {
@@ -8228,7 +8258,11 @@
    "draft": "Rookie starter on a rebuilding team with a second-option stretch in his first month; his March minutes and shooting decide next year's price.",
    "lessons": [
     "Nov 3-5 Top 100-120 priced in a shooting fix that has not come yet.",
-    "Nov 16: the second-option usage is tied to Markkanen's absence; the season tier comes from the 31-minute line after his return."
+    "Nov 16: the second-option usage is tied to Markkanen's absence; the season tier comes from the 31-minute line after his return.",
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "text": "A rookie's usage jump without a teammate can fade within two weeks; the Top 60 stretch rested on 25 usage that fell to 21 by Nov 23."
+    }
    ],
    "answered": [
     {
@@ -8250,6 +8284,16 @@
      "at": "2026-11-14T18:48:55Z",
      "q": "4.5+ assists over 6 games",
      "a": "not resolved; replaced in the Nov 14 full rewrite"
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "20+ points over 6 games",
+     "a": "No: 13.3 over six games from Nov 15; the second-option shots stopped scoring."
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "FG 43%+ over 6 games",
+     "a": "No: 37.7% over the same six games."
     }
    ],
    "opportunity": [
@@ -8266,7 +8310,7 @@
     }
    ],
    "rv": 13,
-   "at": "2026-11-21T07:02:48Z"
+   "at": "2026-11-24T05:59:05Z"
   },
   "Jaren Jackson Jr.": {
    "story": "Shot-blocking scorer at forward/center: ranked 14th in 2022-23, then 52nd, 26th and 46th last season, with 63-74 games a year until 2025-26 (48 games, traded from Memphis to Utah in February, last game Feb 11). In Utah he played 28-33 minutes in the three games he finished, at the same usage as last season (22.6). He tore his right MCL on Oct 26 (out after 10 minutes) and is out 6-8 weeks, ESPN estimate Dec 14. Hayes and Bamba took the center minutes, Bailey went from 27 to 33 minutes, and Okogie and Green entered the rotation. Markkanen then broke his hand (out to ~Jan 4), so Jackson should return to a frontcourt without him for a few weeks. It hinges on the knee.",
@@ -8368,18 +8412,18 @@
    "story": "Scoring wing: ranked 259th, 236th and 197th the last three seasons, each time earning a late-season starting job and scoring more (19.2 points in 27 minutes from February 2026). This season Bailey, Peterson and George pushed him to 15 bench minutes, but Markkanen's broken hand (out to about Jan 4) and Jackson's torn MCL (~Dec 14) lifted him to 23 and then 27 minutes on Nov 11 and 13. Without Markkanen this season he averages 19 minutes and 9.8 points against 14 and 6.9 with him; last season the same absence meant 26 minutes and 19.7 points over 34 games. He gives points, threes and free throws but nothing on defense, and he is shooting 38%. His minutes then reached 30 on Nov 15 (14 points), a third straight rise, with nobody producing in the fifth starting spot. On Nov 17 he scored 40 in 35 minutes, the sixth straight game his minutes rose. After that the minutes fell back to 14, 26 and 17 as Mykhailiuk played 28 to 34 off the bench, which puts him just outside the Top 150 pace.",
    "question": "Does he win back the high-20s minutes from Mykhailiuk, or a starting job, while Markkanen is out (~Jan 4)?",
    "watch": [
-    "24+ minutes over 5 games"
+    "27+ minutes over 5 games"
    ],
    "watch_rules": [
     {
-     "id": "w3",
-     "text": "24+ minutes over 5 games",
+     "id": "w4",
+     "text": "27+ minutes over 5 games",
      "metric": "min",
      "op": ">=",
-     "value": 24,
+     "value": 27,
      "games": 5,
-     "since": "2026-11-23",
-     "expires": "2026-12-10"
+     "since": "2026-11-25",
+     "expires": "2026-12-14"
     }
    ],
    "profile": {
@@ -8459,6 +8503,11 @@
      "date": "2026-11-22",
      "kind": "minutes",
      "text": "17 minutes, 10 points on six shots, while Mykhailiuk played 32 and scored 39; second game in three under 20."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "17 bench minutes for a second straight night (2 steals, no threes) while Mykhailiuk played 25."
     }
    ],
    "arc": {
@@ -8483,9 +8532,14 @@
      "at": "2026-11-23T07:01:11Z",
      "q": "22+ minutes over 5 games",
      "a": "Yes: 24.4 a game over five, but 14, 26 and 17 in the last three as Mykhailiuk took more of the wing minutes."
+    },
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "24+ minutes over 5 games",
+     "a": "Replaced on Nov 24 by 27+: at 24 minutes his line still ranks just outside the Top 150, at 27 inside it."
     }
    ],
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13
   },
   "Norman Powell": {
@@ -10999,6 +11053,11 @@
      "date": "2026-11-21",
      "kind": "foul",
      "text": "Six fouls in 32 minutes of a one-point loss to Boston; 4.3 turnovers over the last three games."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "foul",
+     "text": "Fouled out again (six fouls, 30 minutes) in a 16-point loss to San Antonio; 30.6 minutes over the last five."
     }
    ],
    "arc": {
@@ -11009,7 +11068,7 @@
    },
    "draft": "A Top 35 center when healthy on rebounds and assists; 19 games in 2025-26 and this season's knee soreness are the risk to price in.",
    "rv": 13,
-   "at": "2026-11-22T08:01:16Z"
+   "at": "2026-11-24T05:59:05Z"
   },
   "Zach LaVine": {
    "story": "Volume scorer who ranked 49th, 85th (25 games), 63rd and 120th (39 games) over the last four seasons. His health swings his years: he missed 41 games in 2025-26, including a 27-game absence from February to April. This season he has started all 12 games at 33 minutes as the second option behind rookie Darius Acuff Jr. (usage 21.0 against 20.1 last season), scoring 21.4 with 2.8 threes on normal shooting (50% FG, 86% FT). The cost is turnovers (2.8 against 1.9 last season). He played through an elbow issue on Nov 2.",
@@ -11390,6 +11449,11 @@
      "date": "2026-11-20",
      "kind": "injury",
      "text": "Ruled out against the Lakers with a left lower leg bruise, the same leg he hurt on Nov 10; Murray played 40 minutes at forward in a two-point loss."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "10 minutes off the bench in a 16-point loss to San Antonio; 8, 22 and 10 in three bench games since Murray took the start. Minutes estimate 20 → 15."
     }
    ],
    "arc": {
@@ -11399,36 +11463,36 @@
     "2024-25": "NYK: 57 games, ranked 235th; starter in February"
    },
    "draft": "Not draftable; a short-term option only during frontcourt injuries.",
-   "at": "2026-11-21T07:02:48Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-24T05:59:05Z"
   },
   "Keegan Murray": {
    "story": "Starting forward who ranked 98th, 59th, 83rd and 73rd over the last four seasons on threes, rebounds, low turnovers and good free throws, with 1.6 blocks in 2025-26. He was durable until 2025-26, when he played only 23 games: a 20-game absence and then a left ankle sprain that ended his season. This season he played two poor games before left ankle capsulitis on Oct 25 and missed seven games. He came back off the bench for 23 and 24 minutes, then started on Nov 13 and played 40 minutes with Precious Achiuwa out. Through five games he shoots 38% with 0.8 threes and only 3.2 rebounds, all below his history. On Nov 15 he started again but played only 21 minutes in a 22-point loss to Oklahoma City. Achiuwa came back off the bench on Nov 18 and Nov 21, so the forward start is Murray's: 40 minutes in a close loss to the Lakers and a one-point win over Boston.",
-   "question": "Do the threes and rebounds return to his usual level now that the start is settled?",
+   "question": "Do his shooting, threes and rebounds return to his usual level now that the start and the minutes are settled?",
    "watch": [
-    "starts 4 of the next 5 games",
-    "30+ minutes over the next five games"
+    "FG 44%+ over the next 8 games",
+    "1.5+ threes a game over the next 8 games"
    ],
    "watch_rules": [
     {
-     "id": "w3",
-     "text": "starts 4 of the next 5 games",
-     "metric": "starts",
+     "id": "w5",
+     "text": "FG 44%+ over the next 8 games",
+     "metric": "fg",
      "op": ">=",
-     "value": 4,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-01"
+     "value": 0.44,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-20"
     },
     {
-     "id": "w4",
-     "text": "30+ minutes over the next 5 games",
-     "metric": "min",
+     "id": "w6",
+     "text": "1.5+ threes a game over the next 8 games",
+     "metric": "tpm",
      "op": ">=",
-     "value": 30,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-01"
+     "value": 1.5,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-20"
     }
    ],
    "profile": {
@@ -11554,6 +11618,11 @@
      "date": "2026-11-21",
      "kind": "role",
      "text": "40 minutes again against Boston with Achiuwa back off the bench; the forward start is his."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "39 minutes in a 16-point loss to San Antonio, his third straight game of 39+; both watch tests hit (five starts, 34.2 minutes over five). Minutes estimate 32 → 34; still Top 150."
     }
    ],
    "arc": {
@@ -11568,10 +11637,20 @@
      "at": "2026-11-13T12:00:00Z",
      "q": "plays 2 games by Nov 20",
      "a": "hit: played both games (Nov 8, Nov 10)"
+    },
+    {
+     "at": "2026-11-24T05:57:27Z",
+     "q": "starts 4 of the next 5 games",
+     "a": "Hit: started all five (Nov 15 to Nov 23)."
+    },
+    {
+     "at": "2026-11-24T05:57:27Z",
+     "q": "30+ minutes over the next 5 games",
+     "a": "Hit: 34.2 a game; 40, 40 and 39 in the last three. Estimate raised from 32 to 34, still a Top 150 line on cold shooting."
     }
    ],
    "rv": 13,
-   "at": "2026-11-22T08:01:16Z"
+   "at": "2026-11-24T05:59:05Z"
   },
   "Jonathan Mogbo": {
    "story": "Energy forward who played 20 minutes for Toronto as a rookie in 2024-25 (ranked 229th) and fell out of the rotation in 2025-26 (6 minutes, ranked 417th). With Sacramento he played four games at 17 minutes, then was a coach's decision in the last two games even with Keegan Murray out. He has no category strength at this level of minutes.",
@@ -11770,6 +11849,11 @@
      "date": "2026-11-21",
      "kind": "lesson",
      "text": "Nov 16 view set 30 minutes because Murray's return 'trimmed' him; the next five games ran 34-42, so Murray's return did not cut his minutes."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "38 minutes and 8 assists in a 16-point loss to San Antonio; sixth straight game of 34+. Minutes estimate 34 → 36."
     }
    ],
    "arc": {
@@ -11779,8 +11863,8 @@
     "2024-25": "ATL then CLE: 64 games, ranked 118th as a bench scorer"
    },
    "draft": "Not draftable unless he lands a bigger scoring role.",
-   "at": "2026-11-22T06:59:09Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-24T05:59:05Z"
   },
   "Dean Wade": {
    "story": "A low-usage forward who spent four seasons in Cleveland at 20-22 minutes, playing 44-59 games a year and never ranking better than 187th (223rd last season). In Philadelphia he has started six of his 13 games, every time because Embiid, LeBron or Edgecombe was out: 31 minutes in those starts, with value from steals and rebounds, and about 23 minutes off the bench, where his value disappears (usage 5 per 36). Three of his last four games went past 30 minutes (Nov 12 and Nov 16 starting for LeBron, Nov 15 off the bench with Embiid resting). His rank depends entirely on Embiid's and LeBron's health; Barlow is close to returning for the same bench minutes.",
@@ -15345,20 +15429,10 @@
    "story": "A starting wing whose value peaked in 2022-24 (ranked 68th and 69th) and slid to 77th in 2024-25 and 107th in 2025-26 as his shots fell (usage 18.7 to 15.4). He missed 13 games from Dec 31 to Jan 22 last season and one game with a right hamstring issue in March. This season he starts at 30 minutes as the fifth option (usage 13.7): 9.3 shots and 4.4 three-point attempts a game against 11.3 and 6.5 last season, at 41% from the field. Free throws (93% against a career 81%) and steals (1.5 against 0.9 last season) hold his rank near 90th; both should cool while the threes recover only partly. Left adductor tightness cost him two games (Nov 9 and 11); he returned Nov 13 as a starter.",
    "question": "Do the three-point attempts come back toward 6 a game, or is this the role?",
    "watch": [
-    "threes back to 2 a game",
+    "threes hold at 1.6 a game on the smaller role",
     "FG back to 43%+"
    ],
    "watch_rules": [
-    {
-     "id": "w1",
-     "text": "threes 2+ over 5 games",
-     "metric": "tpm",
-     "op": ">=",
-     "value": 2,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-01"
-    },
     {
      "id": "w2",
      "text": "FG 43%+ over 6 games",
@@ -15368,6 +15442,16 @@
      "games": 6,
      "since": "2026-11-15",
      "expires": "2026-12-03"
+    },
+    {
+     "id": "w3",
+     "text": "threes 1.6+ over 8 games",
+     "metric": "tpm",
+     "op": ">=",
+     "value": 1.6,
+     "games": 8,
+     "since": "2026-11-25",
+     "expires": "2026-12-20"
     }
    ],
    "profile": {
@@ -15480,6 +15564,11 @@
      "date": "2026-11-14",
      "kind": "return",
      "text": "Missed Nov 9 and 11 with left adductor tightness; back Nov 13 as a starter. Full rewrite: Top 150 (range Top 100 to Top 150): three-point attempts 4.4 against 6.5 last season, FT 93% and steals 1.5 should cool."
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "news",
+     "text": "Watch missed: 1.8 threes over five games against the 2 we set; attempts stay under five a game."
     }
    ],
    "arc": {
@@ -15491,27 +15580,24 @@
     "2026-11": "5 starts, 26.4 min, 10.8 pts, 1.4 threes, FG 42%; two games missed (adductor)"
    },
    "draft": "Value him as a Top 150 wing with a Top 100 best case; the 2023-24 level needs his old shot volume, which San Antonio no longer gives him.",
-   "at": "2026-11-20T07:57:57Z",
-   "rv": 13
+   "at": "2026-11-24T05:59:05Z",
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-24T05:58:45Z",
+     "q": "threes 2+ over 5 games",
+     "a": "Miss at 1.8: still under five attempts a game against 6.5 last season; the smaller shot role holds."
+    }
+   ]
   },
   "Stephon Castle": {
    "story": "A third-year guard who ranked 231st as a rookie and 123rd last season, when he started 68 games and averaged 7.4 assists with 3.2 turnovers. This season Harper starts beside him and the job changed: assists are down to 5.1, three-point attempts are up to 6.2 from 3.6, and free-throw attempts fell from 5.6 to 1.8. He is second on the team in usage (21.3, the same as last season) but shoots 42% on 14 attempts, 52% at the rim, so the extra threes are paid back in field-goal percentage. Turnovers are down to 2.0. Minutes (29) and shot share match last season, so there is no role growth to lift him. Durable enough: 1 missed game as a rookie, 14 last season (9 from Nov 18 to Dec 5), none this season.",
-   "question": "Does the finishing recover (52% at the rim) enough to make the shooter role worth more than last season's passer role?",
+   "question": "Does he keep running the offense once Harper is back, or return to the shooter role beside him?",
    "watch": [
     "FG back to 44%+",
-    "assists back to 6+"
+    "assists 6+ once Harper is back"
    ],
    "watch_rules": [
-    {
-     "id": "w1",
-     "text": "assists 6+ over 5 games",
-     "metric": "ast",
-     "op": ">=",
-     "value": 6,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-01"
-    },
     {
      "id": "w2",
      "text": "FG 44%+ over 6 games",
@@ -15521,6 +15607,16 @@
      "games": 6,
      "since": "2026-11-15",
      "expires": "2026-12-03"
+    },
+    {
+     "id": "w3",
+     "text": "assists 6+ over 5 games after Harper returns",
+     "metric": "ast",
+     "op": ">=",
+     "value": 6,
+     "games": 5,
+     "since": "2026-12-14",
+     "expires": "2027-01-10"
     }
    ],
    "profile": {
@@ -15622,6 +15718,16 @@
      "date": "2026-11-15",
      "kind": "role",
      "text": "Ran the offense with Fox out (hip): 35 minutes, 9 assists, 4 steals in an 8-point win over Utah."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "37 minutes, 23 shots and 11 assists in a 16-point win over Sacramento with Fox, Wembanyama and Harper all out; the busiest night of his season."
+    },
+    {
+     "date": "2026-11-24",
+     "kind": "news",
+     "text": "Watch hit: 9.0 assists over five games, all with Harper out; new test is 6+ after Harper returns."
     }
    ],
    "arc": {
@@ -15631,8 +15737,15 @@
     "2026-11": "7 starts, 28.1 min, 16.1 pts, 5.0 ast, 1.9 threes, FG 43%, 0.4 stl"
    },
    "draft": "Price him as a Top 150 guard until the finishing or the assists return; at 22 the threes are a real step, the FG% the cost.",
-   "at": "2026-11-20T07:02:05Z",
-   "rv": 13
+   "at": "2026-11-24T05:59:05Z",
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-24T05:58:45Z",
+     "q": "assists 6+ over 5 games",
+     "a": "Hit at 9.0, but all of it came with Dylan Harper out (hip) and Castle running the offense; the open question is whether the passing stays once Harper returns."
+    }
+   ]
   },
   "Keldon Johnson": {
    "story": "Johnson played 30+ minutes for San Antonio in 2022-24 (ranked 137th and 136th) and has been a bench forward since, at about 23 minutes and ranked 201st and 183rd. He is very durable: 77 and 82-83 games in the last two seasons, with no absence longer than two games. This season the minutes are similar (24, and 25 to 28 over the last five games) but his shots fell (usage 17.9 to 14.3, 7.2 attempts against 9.6) and the threes have disappeared (4 of 18), so he ranks 252nd. Tobias Harris (calf, out all season, ESPN ~Nov 19) returns to the same bench forward group and is more likely to take minutes from him than add any. He matters only when a starter misses real time: last season he gained 3 to 4 minutes when Vassell or Castle sat.",
@@ -31197,6 +31310,11 @@
      "date": "2026-11-18",
      "kind": "role",
      "text": "Started over LaRavia (also on Nov 9) but played only 18 minutes with four fouls; LaRavia played 30 off the bench."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "Lost the fifth starting spot back to LaRavia after two starts; 19 minutes off the bench."
     }
    ],
    "arc": {
@@ -31218,8 +31336,8 @@
      "a": "not resolved; replaced in the Nov 6 rewrite"
     }
    ],
-   "at": "2026-11-19T06:58:37Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-24T05:59:05Z"
   },
   "Jake LaRavia": {
    "story": "A role forward who ranked 245th in 2024-25 (Memphis, Sacramento) and 184th in 2025-26 with the Lakers, where he played all 82 games and started 43. He moved into the starting five on Oct 28 when Ziaire Williams hurt his foot and kept it through Nov 17, also after Williams returned. Williams started on Nov 18 and Nov 20, and LaRavia came off the bench at 30 and 24 minutes with Reaves out. His usage is the lowest in the rotation (8.9 per 36, against 11.8 last season), his free throws are poor and fouls (3.1 a game) cut his time. The early shooting and steals faded: 2.0 steals in October, 0.8 in November.",
@@ -31361,6 +31479,11 @@
      "date": "2026-11-20",
      "kind": "role",
      "text": "Second straight game off the bench as Williams started; 24 min with Reaves still out."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "Back in the starting five over Ziaire Williams: 37 minutes, 10 rebounds, with Mamukelashvili held to 13 and Reaves still out."
     }
    ],
    "arc": {
@@ -31390,8 +31513,8 @@
      "a": "Missed: 27.2 over 4 games, and he lost the start to Williams on Nov 18."
     }
    ],
-   "at": "2026-11-21T07:02:48Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-24T05:59:05Z"
   },
   "Matisse Thybulle": {
    "story": "A defensive specialist who barely played the last two seasons in Portland: 15 games in 2024-25 (right ankle sprain, 67 missed) and 30 in 2025-26 (left thumb, 51 missed), ranking 149th last season on 16 minutes. His last full season, 2023-24, ranked 113th. The Lakers have started him in all 13 games at 24 minutes and he ranks 97th (95th adjusted for luck). His value is steals (2.2; 2.0 last season in 16 minutes), blocks (0.8) and threes (1.7 on 4.2 attempts) on very low usage (10.1 per 36). The shooting cooled from 51% in October to 35% in November while the steals rose to 2.4. The projection ranks him 40th by scaling his bench steal rate. The role is real while he stays healthy; the injury record is the main risk.",
@@ -31830,20 +31953,9 @@
    "question": "Do his minutes rise above 20?",
    "watch": [
     "minutes 21+",
-    "FT% back to 80%+",
     "21+ minutes over 5 games with Reaves back"
    ],
    "watch_rules": [
-    {
-     "id": "w2",
-     "text": "FT 80%+ over 8 games",
-     "metric": "ft",
-     "op": ">=",
-     "value": 0.8,
-     "games": 8,
-     "since": "2026-11-07",
-     "expires": "2026-11-27"
-    },
     {
      "id": "w3",
      "text": "21+ minutes over 5 games with Reaves back",
@@ -31918,6 +32030,11 @@
      "date": "2026-10-23",
      "kind": "return",
      "text": "Debut off the bench; 14-21 min since."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "23 minutes off the bench with Reaves out again; FT 76.5% over his last eight games."
     }
    ],
    "arc": {
@@ -31928,7 +32045,6 @@
    },
    "draft": "Not draftable; a waiver scorer only when he starts.",
    "rv": 13,
-   "at": "2026-11-18T08:02:17Z",
    "answered": [
     {
      "at": "2026-11-06T19:45:00Z",
@@ -31944,8 +32060,14 @@
      "at": "2026-11-18T08:30:00Z",
      "q": "21+ minutes over 5 games",
      "a": "Hit: 22.6 minutes over five games, but three came with Reaves out; Reaves is due back Nov 18."
+    },
+    {
+     "at": "2026-11-24T05:56:27Z",
+     "q": "FT 80%+ over 8 games",
+     "a": "Miss: 76.5% over eight games, below last season's 85.5%."
     }
-   ]
+   ],
+   "at": "2026-11-24T05:59:05Z"
   },
   "Tyler Herro": {
    "story": "A scoring guard who ranked 36th in 2024-25 (78 games) and 53rd in 2025-26, when toe and other injuries held him to 33 games; he also played only 42 games in 2023-24. In Milwaukee he has started 12 of 13 games at 31 minutes as the first option, with more usage (23.9 per 36) than in either of the last two seasons (21.9 and 22.7). His free throws (81%) are below his career 90% and recover gradually; his threes ran 45% in October and 31% in November, 38% overall, right at his usual level. A knee listing cost him the Nov 10 game at New York and he played 35 and 34 minutes in the next two. Blowouts (27 minutes in each of three 20+ point losses) and health are the risks on a 1-12 team.",
@@ -40190,20 +40312,20 @@
   },
   "Dylan Cardwell": {
    "story": "Second-year center, 24, who ranked 147th last season over 44 games and 21 minutes, on rebounds (7.5 per game) and 1.5 blocks, with a weak FT% (51%) and 3.7 fouls a game. A left calf strain kept him out of the first seven games; he returned on Nov 4. With Maxime Raynaud (knee) out all season he has been Domantas Sabonis's backup at 17.6 minutes, with one start on Nov 8 when Sabonis sat and 29 minutes on Nov 10 after Precious Achiuwa left hurt. Last season Sabonis's long absence barely changed his minutes (21.0 without, 19.6 with) because Raynaud took the starting job. His value last season came in the 14 games with 24 or more minutes.",
-   "question": "How many minutes are left once Raynaud returns?",
+   "question": "Is there any rotation role left once Raynaud plays?",
    "watch": [
-    "13+ minutes after Raynaud returns"
+    "10+ minutes a game once Raynaud is back"
    ],
    "watch_rules": [
     {
-     "id": "w2",
-     "text": "13+ minutes over the next 5 games",
+     "id": "w3",
+     "text": "10+ minutes over the next 5 games",
      "metric": "min",
      "op": ">=",
-     "value": 13,
+     "value": 10,
      "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-04"
+     "since": "2026-11-25",
+     "expires": "2026-12-15"
     }
    ],
    "profile": {
@@ -40285,10 +40407,22 @@
      "date": "2026-11-15",
      "kind": "role",
      "text": "Started at center beside Sabonis with Hunter, LaVine and Achiuwa out: 19 minutes in a 22-point loss."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "Watch miss: 11.6 minutes over five games as Sabonis's backup, even with Raynaud out; 11 minutes and 7 rebounds in a 16-point loss to San Antonio."
     }
    ],
-   "at": "2026-11-16T06:09:18Z",
-   "rv": 13
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-24T05:57:27Z",
+     "q": "13+ minutes over the next 5 games",
+     "a": "Miss: 11.6 a game (19, 12, 10, 6, 11) with Raynaud still out."
+    }
+   ],
+   "at": "2026-11-24T05:59:05Z"
   },
   "Maxime Raynaud": {
    "story": "Second-year center, 23, who ranked 167th last season over 74 games, starting 56. He played 31 minutes from February on, when Domantas Sabonis was out, and produced at a Top 100 level then (16.4 points, 8.9 rebounds, 59% FG, 82% FT). With Sabonis he averaged 16 minutes. A knee injury has kept him out all of this season: Sacramento said on Oct 15 at least five or six games and on Oct 26 a re-evaluation in about two weeks, and he was ruled out again on Nov 10 with no update since. Sabonis plays 34.5 minutes, so his return is to a backup role unless Sabonis is hurt again.",
@@ -42376,7 +42510,7 @@
    ]
   },
   "Harrison Barnes": {
-   "story": "15-year veteran, a long-time starter (82 games a season as recently as 2023-24) now in a deep reserve role on a minimum contract with San Antonio. He has become a pure three-point specialist — 84% of his shots are threes — playing 8 to 21 minutes behind Champagnie and Keldon Johnson. He played 19 minutes in each of the last two blowouts (15 and 22 points) and about 10 in close games, which is not a role change; Tobias Harris (calf) is also due back ~Nov 9 as another bench forward.",
+   "story": "A 15-year veteran who started every game as recently as 2024-25 (82 games, 27 minutes, 166th) and slid to 229th last season, when he lost the starting job in February. In San Antonio he is now a deep reserve and a three-point specialist: about two thirds of his shots are threes, with almost nothing in rebounds, assists, steals or blocks. His minutes follow the score: 19.5 in blowouts against 12.9 in close games, with two coach's-decision DNPs in October. He made his first start of the season on Nov 23 only because Fox, Harper and Wembanyama were all out. Tobias Harris (calf, ~Dec 3) has not played yet and joins the same bench forward group.",
    "question": "Does Harris's return (~Dec 3) push his minutes down further?",
    "watch": [
     "minutes 15+ over 5 games once Harris plays"
@@ -42395,7 +42529,7 @@
    ],
    "profile": {
     "role": "deep bench three-point specialist",
-    "minutes": "4-21, inconsistent",
+    "minutes": "about 15: 19.5 in blowouts, 12.9 in close games; 26 in a fill-in start",
     "skills": "3PM, FT% on low volume; nothing else",
     "team": "SAS: crowded bench forward group (Champagnie, Keldon Johnson, soon Harris)",
     "age": 34
@@ -42412,6 +42546,17 @@
      ],
      "note": "11 points on 3 of 8, 2 threes",
      "again": "watch for a longer Vassell absence; one game so far"
+    },
+    {
+     "when": "Dylan Harper out (2026-27)",
+     "since": "2026-11-19",
+     "games": 3,
+     "min": [
+      14.1,
+      21.0
+     ],
+     "note": "21 and 26 came in a blowout and a night three starters sat; 16 in the closer game",
+     "again": "a few extra minutes, not a role"
     }
    ],
    "log": [
@@ -42434,13 +42579,18 @@
      "date": "2026-11-17",
      "kind": "news",
      "text": "Watch hit at 15.8 minutes over five games, with Harris still out (calf, ~Dec 3); 10 minutes in a 12-point loss to Detroit."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "First start of the season with Fox, Harper and Wembanyama out: 26 minutes, 3 of 10, one three, in a 16-point win over Sacramento."
     }
    ],
    "arc": {
     "2026-27": "7 games with SAS, 12.1 min, 5.1 pts"
    },
    "draft": "Not draftable; minimum-salary deep bench shooter.",
-   "at": "2026-11-18T07:01:57Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13,
    "answered": [
     {
@@ -44611,6 +44761,11 @@
      "date": "2026-10-23",
      "kind": "news",
      "text": "Healthy scratch (coach's decision), one of four in his first ten games."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "15 minutes off the bench with Wembanyama and Fox out: 7 rebounds, 2 blocks, 5 of 6 free throws in a 16-point win."
     }
    ],
    "arc": {
@@ -44618,8 +44773,21 @@
     "2026-11": "6 games, 6.8 min"
    },
    "draft": "Deep stash at best; no path to minutes while Wembanyama and Kornet are healthy. Worth a look only if the big rotation thins.",
-   "at": "2026-11-21T17:52:49Z",
-   "rv": 13
+   "at": "2026-11-24T05:59:05Z",
+   "rv": 13,
+   "opportunity": [
+    {
+     "when": "Wembanyama (and Fox) out",
+     "since": "2026-11-23",
+     "games": 1,
+     "min": [
+      6.0,
+      15.0
+     ],
+     "note": "7 rebounds, 2 blocks; Harper also out",
+     "again": "a Wembanyama absence gives him backup minutes behind Kornet, not a role"
+    }
+   ]
   },
   "Nate Ament": {
    "story": "Rookie wing, 19, with no NBA history before this season. He sat the first two games by coach's decision, played 16 minutes a night in October, and has settled at 22 to 23 minutes over his last four games, including his first start on Nov 11 when Jaquez moved to the bench; Dieng took that starting spot on Nov 13 and Ament went back to the bench at the same 22 minutes. He gives a little of everything (7.5 points, 1.1 threes, 0.6 steals on 46% shooting) without a standout category, and his free throws are at 60% on few attempts. Milwaukee is 1-12, which gives him room to keep growing into the rotation.",
@@ -46095,20 +46263,20 @@
   },
   "Svi Mykhailiuk": {
    "story": "Veteran shooting wing, 29, who ranked 228th, 285th, 324th and 250th over the last four seasons; last season he started 41 of 50 games at 23 minutes but missed 32. Utah used him off the bench at about 15 minutes, swinging from 6 to 21, until Markkanen's broken hand: from Nov 17 he played 33, 34, 28 and 32 minutes, and on Nov 22 he scored 39 with 10 threes against Dallas. Without Markkanen he averages about 22 minutes against 16 with him. Threes are his only category, so even 30 minutes leaves him just outside the Top 150.",
-   "question": "Does he ever get a steady 20 minutes, and do the threes come back toward his career level?",
+   "question": "Do the threes keep coming at about 30 minutes, the only way his line climbs?",
    "watch": [
-    "20+ minutes over 5 games"
+    "2.5+ threes a game over 6 games"
    ],
    "watch_rules": [
     {
-     "id": "w1",
-     "text": "20+ minutes over 5 games",
-     "metric": "min",
+     "id": "w2",
+     "text": "2.5+ threes over 6 games",
+     "metric": "tpm",
      "op": ">=",
-     "value": 20,
-     "games": 5,
-     "since": "2026-11-17",
-     "expires": "2026-12-08"
+     "value": 2.5,
+     "games": 6,
+     "since": "2026-11-25",
+     "expires": "2026-12-14"
     }
    ],
    "profile": {
@@ -46146,6 +46314,11 @@
      "date": "2026-11-22",
      "kind": "milestone",
      "text": "39 points, 10 threes in 32 bench minutes in a two-point loss to Dallas; George (26) and Peterson (25) played short nights."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "cold",
+     "text": "25 bench minutes, 1 of 7 with no threes in a 15-point loss to the Lakers, a night after 10 threes."
     }
    ],
    "arc": {
@@ -46154,8 +46327,15 @@
     "2025-26": "ranked 250th; 41 starts in 50 games at 23 min"
    },
    "draft": "Not draftable.",
-   "at": "2026-11-23T07:02:18Z",
-   "rv": 13
+   "at": "2026-11-24T05:59:05Z",
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-24T05:56:08Z",
+     "q": "20+ minutes over 5 games",
+     "a": "Yes: 30.4 a game over five with Markkanen out; the line at that load still projects outside the Top 150."
+    }
+   ]
   },
   "Oscar Tshiebwe": {
    "story": "Undersized rebounding center on the end of Houston's bench. He ranked 180th in 14 games in 2024-25 and 273rd in 27 games in 2025-26, both at 16 to 18 minutes. This season he plays about 6 minutes, mostly in decided games or when the backup centers are hurt. Rebounds per minute are his only skill; there is no shooting range and little scoring.",
@@ -47343,8 +47523,8 @@
    "at": "2026-11-24T05:04:24Z"
   },
   "Kyle Filipowski": {
-   "story": "Third-year forward who ranked 227th as a rookie and 141st last season, when he started 41 of 77 games at 23 minutes with rebounds and some passing. This season he has fallen out of Utah's rotation: 10 games, no starts, 7.8 minutes. Jackson's torn MCL and Markkanen's broken hand did not open time for him; the forward minutes went to Ace Bailey, Okogie, Green and Sensabaugh. He missed two games before returning for 6 minutes on Nov 18.",
-   "question": "Does he get back into the rotation while Jackson and Markkanen are out?",
+   "story": "Third-year forward who ranked 227th as a rookie and 141st last season, when he started 41 of 77 games at 23 minutes with rebounds and some passing. This season he has fallen to the fringe of Utah's rotation: 12 games, no starts, about 9 minutes. Jackson's torn MCL and Markkanen's broken hand did not open time for him; the forward minutes went to Ace Bailey, Okogie, Green and Sensabaugh. His only route to minutes is center: with Hayes's knee out on Nov 23 he backed up Bamba for 24 minutes, 21 points and 12 rebounds, with five fouls.",
+   "question": "How many backup-center nights does Hayes's knee give him before Nurkic returns, and does any forward time open?",
    "watch": [
     "15+ minutes over 5 games"
    ],
@@ -47361,8 +47541,8 @@
     }
    ],
    "profile": {
-    "role": "deep bench forward",
-    "minutes": "about 8; 23 last season",
+    "role": "fringe forward, backup center when Hayes sits",
+    "minutes": "about 8; 16 to 24 as the backup center when Hayes is out; 23 last season",
     "skills": "reb, some ast; weak threes this season",
     "team": "UTA: rebuilding, but the forward minutes go to Bailey and the wings",
     "age": 23
@@ -47372,14 +47552,19 @@
      "date": "2026-11-18",
      "kind": "minutes",
      "text": "Back after two missed games for 6 minutes in a 12-point win; still outside the rotation."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "minutes",
+     "text": "24 minutes as Bamba's backup at center with Hayes (knee) out: 21 points, 12 rebounds, five fouls in a 15-point loss to the Lakers."
     }
    ],
    "arc": {
     "2026-10": "4 games, 7.8 minutes, no starts",
-    "2026-11": "deep bench, 7.8 minutes"
+    "2026-11": "deep bench at about 8 minutes; 24 as backup center on Nov 23 with Hayes out"
    },
    "draft": "Ranked 141st last season as a part-time starter; this season's lost role makes him a late flier at best.",
-   "at": "2026-11-19T06:58:37Z",
+   "at": "2026-11-24T05:59:05Z",
    "rv": 13
   },
   "Isaiah Collier": {
@@ -48125,6 +48310,65 @@
    "draft": "Not draftable: a deep-bench rookie until the minutes say otherwise.",
    "at": "2026-11-24T05:04:24Z",
    "rv": 13
+  },
+  "Ja'Kobi Gillespie": {
+   "story": "A rookie guard who has been at the end of San Antonio's bench all season: 1 and 3 minutes in the first two games, then 14 straight team games without an appearance (no reason in the data) from Oct 27 to Nov 21. He came back on Nov 23 with Fox, Harper and Wembanyama all out and played 15 minutes, with 4 assists, a steal and one three on 3 shots. Castle, Fox and Harper hold the guard minutes, and McLaughlin is the backup guard ahead of him.",
+   "question": "Does he get regular minutes while Harper is out, or only on nights several guards sit?",
+   "watch": [
+    "minutes 10+ over 5 games"
+   ],
+   "watch_rules": [
+    {
+     "id": "w1",
+     "text": "minutes 10+ over 5 games",
+     "metric": "min",
+     "op": ">=",
+     "value": 10,
+     "games": 5,
+     "since": "2026-11-25",
+     "expires": "2026-12-20"
+    }
+   ],
+   "profile": {
+    "role": "end-of-bench rookie guard",
+    "minutes": "1 to 3 when the guards are healthy; 15 with three starters out",
+    "skills": "passing and threes on tiny volume; too few minutes to judge",
+    "team": "SAS: behind Castle, Fox, Harper (out) and McLaughlin",
+    "age": 22
+   },
+   "injuries": [],
+   "opportunity": [
+    {
+     "when": "Fox, Harper and Wembanyama out",
+     "since": "2026-11-23",
+     "games": 1,
+     "min": [
+      2.0,
+      15.0
+     ],
+     "note": "4 assists, a steal, one three",
+     "again": "only when several guards sit at once"
+    }
+   ],
+   "log": [
+    {
+     "date": "2026-10-27",
+     "kind": "news",
+     "text": "Began a 14-game stretch without an appearance; no reason in the data."
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "role",
+     "text": "Back with 15 minutes off the bench while Fox, Harper and Wembanyama sat; 4 assists, a steal, 1 of 3."
+    }
+   ],
+   "arc": {
+    "2026-10": "2 games, 2 min",
+    "2026-11": "1 game, 15 min with three starters out"
+   },
+   "draft": "Not draftable; an end-of-bench rookie with no role yet.",
+   "rv": 13,
+   "at": "2026-11-24T05:59:05Z"
   }
  }
 }
