@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-23_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-22); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-22)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Davion Mitchell, Kel'el Ware, Tyler Herro, Karl-Anthony Towns, Grayson Allen
+- Bırakılmaz (CORE / STASH): Davion Mitchell, Grayson Allen, Karl-Anthony Towns, Austin Reaves, Tyler Herro, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-19 · H7 5 maç · son 3 maç: 16dk 5.3p 5.7r 1.0b — Jaxson Hayes yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: —)
@@ -20,25 +20,25 @@ _Son maç günü: 2026-11-23_
 - **Kevin Huerter** — 1 Burger 🍔 (D. Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · STREAM · dönem ~1.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-11-24 · son 4 maç: 34dk 10.5p 3.5r 1.2 3PM FG %34
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) has been ruled out for Monday's game against the Lakers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Coach JJ Redick stated Monday that the team is optimistic Reaves (heel) will return for Friday's game against San Antonio, Daniel Starkand of LakersNation.com r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Cameron Boozer** (MEM, Emekli — lineup haftasının rakibi) Out: Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
+- 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) has been ruled out for Monday's game against the Lakers. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Tyrese Haliburton** (IND, Adi) Out: Haliburton (hamstring) was recalled from the G League's Noblesville Boom on Tuesday, Tony East of Forbes.com reports. → dakika açılabilir: Aaron Nesmith, Obi Toppin, Jarace Walker
+- 🆕 **Cameron Boozer** (MEM, Emekli — lineup haftasının rakibi) Out: Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Jaylen Wells, Jerami Grant, Javon Small
 - 🆕 **Jalen Williams** (OKC, FA) Out: Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report. → dakika açılabilir: Cason Wallace, Kenrich Williams, Alex Caruso
 - Sakatlık listesinden çıkanlar (sahipli): Paul George, Brandon Miller, Nic Claxton, Trey Murphy III, Zion Williamson, Shai Gilgeous-Alexander, Jaylen Brown, Collin Murray-Boyles
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Allen Graves (TOR)** — ROS Top 100–150+ · STREAM · dönem Top 150 ~3.12'e kadar · görüş 2026-11-24 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 32dk (önceki maçlar 12); ilk beşe girdi; Kawhi Leonard yokken 17dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor; RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor — o maçta Kawhi Leonard, RJ Barrett oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 32dk (önceki maçlar 12); ilk beşe girdi; RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 17dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor — o maçta RJ Barrett, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 27dk 9.8p 4.5r 1.2s 1.5 3PM FG %54 · gelecek hafta 5 maç
 - **Buddy Hield (CHI)** — ROS 150+ · görüş 2026-11-23
   - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~19); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, top çalma); dakikası arttı: son 3 maç 30dk (önceki maçlar 17); ilk beşe girdi; Norman Powell yokken 34dk (normalde 17); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 25dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor — o maçta Norman Powell, Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 27dk 19.0p 4.2r 1.0s 4.5 3PM FG %54 · gelecek hafta 5 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-24
-  - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 14); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 14); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 4 maç: 23dk 12.5p 3.5r 3.0 3PM FG %56 · gelecek hafta 5 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-24
-  - Veride: normalinin çok üstünde üretti (üçlük, FG%, ribaund); dakikası arttı: son 3 maç 27dk (önceki maçlar 21); hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — dakikası normal; isabet/şans kaynaklı olabilir
+  - Veride: normalinin çok üstünde üretti (üçlük, FG%, ribaund); dakikası arttı: son 3 maç 27dk (önceki maçlar 21); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — dakikası normal; isabet/şans kaynaklı olabilir
   - son 4 maç: 26dk 12.0p 5.0r 1.5s 1.0b 1.8 3PM FG %54 · gelecek hafta 5 maç
 - **Mike Conley (BOS)** — ROS 150+ · görüş 2026-11-22
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 9)
@@ -47,7 +47,7 @@ _Son maç günü: 2026-11-23_
   - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 18); Duncan Robinson yokken 25dk (normalde 17); Duncan Robinson dönüşü ~27.11 bekleniyor (gelecek haftadan önce)
   - son 4 maç: 25dk 10.5p 4.2r 2.0 3PM FG %52 · gelecek hafta 5 maç
 - **Trayce Jackson-Davis (TOR)** — ROS 150+ · görüş 2026-11-22
-  - Veride: dakikası arttı: son 3 maç 13dk (önceki maçlar 5); Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor; RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 13dk (önceki maçlar 5); RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor; Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor
   - son 3 maç: 13dk 3.7p 3.7r 1.0s · gelecek hafta 5 maç
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-11-23
   - Veride: beklenenden çok dakika aldı: 18dk (beklenen ~11); dakikası arttı: son 3 maç 19dk (önceki maçlar 8); Norman Powell yokken 18dk (normalde 6); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 16dk (normalde 10) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor — o maçta Norman Powell, Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
@@ -65,8 +65,8 @@ _Son maç günü: 2026-11-23_
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG%, FT%, TO · geride PTS, REB, AST, STL, 3PM · oynanan maç 4–9 · kalan maç 27–25
 - Gelecek hafta (H7, Emekli): benim ilk 10 48 maç vs Emekli 49
-- H7 önerilen ilk 10: Austin Reaves 4, Zach LaVine 5, Davion Mitchell 5, Matisse Thybulle 4, Kel'el Ware 5, John Collins 5, Tyler Herro 5, Jaxson Hayes 5, Karl-Anthony Towns† 5, Grayson Allen† 5 · yedek: Charles Bassey† 4, Neemias Queta† 5
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Charles Bassey C (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H7 önerilen ilk 10: Davion Mitchell 5, Grayson Allen† 5, Karl-Anthony Towns† 5, Austin Reaves 4, Tyler Herro 5, Kel'el Ware 5, Jaxson Hayes 5, Zach LaVine 5, Matisse Thybulle 4, John Collins 5 · yedek: Charles Bassey† 4, Neemias Queta† 5
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Charles Bassey C (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride REB · punt: AST (27%)
 - En yakın alternatif: Neemias Queta ↔ Jaxson Hayes (PTS +6%, REB +4%, STL -4%, FT% -10%, TO -3%)
 
