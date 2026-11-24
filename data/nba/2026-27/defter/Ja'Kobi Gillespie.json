@@ -1,0 +1,167 @@
+{
+ "team": "SAS",
+ "rv": 13,
+ "player": "Ja'Kobi Gillespie",
+ "sections": {
+  "who": {
+   "text": "A 22-year-old rookie guard at the end of San Antonio's bench. In 19 NBA minutes he has passed and taken threes (six of his seven shots), which is all there is to go on. No category is established and no fantasy fit yet.",
+   "at": "2026-11-24T07:00:55Z"
+  },
+  "role": {
+   "text": "Fourth or fifth guard at best: De'Aaron Fox, Dylan Harper and Stephon Castle start, Jordan McLaughlin is the backup guard ahead of him, and Julian Champagnie and Keldon Johnson take the wing minutes. He played 1 and 3 minutes in the first two games, then did not appear in 14 straight team games. His only real minutes came on Nov 23 with Fox, Harper and Victor Wembanyama all out (15 minutes). Best guess: 5 minutes for the rest of the season. Why: Fox and Wembanyama are due back Nov 25, Harper's absence (hip, about Dec 13) has gone to Castle, Champagnie and McLaughlin, and San Antonio's blowouts give the end of the bench only scraps.",
+   "at": "2026-11-24T07:00:55Z"
+  },
+  "categories": {
+   "text": "Only 19 minutes in three games, so every rate is a low-confidence guess built on a backup guard's usual profile and the little he has shown: passing and three-point attempts, few free throws, almost no blocks.",
+   "at": "2026-11-24T07:00:55Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 11.0,
+     "conf": "low",
+     "basis": "12.6 per 30 in 19 minutes (8 points); a backup guard's usual scoring rate"
+    },
+    {
+     "cat": "reb",
+     "per30": 3.5,
+     "conf": "low",
+     "basis": "3.2 per 30 in 19 minutes (2 rebounds)"
+    },
+    {
+     "cat": "ast",
+     "per30": 5.0,
+     "conf": "low",
+     "basis": "6.3 per 30 in 19 minutes (4 assists in his 15-minute game); trimmed because the sample is tiny"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1 steal in 19 minutes; a guard's typical rate"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.2,
+     "conf": "low",
+     "basis": "no blocks in 19 minutes; a guard's typical rate"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.2,
+     "conf": "low",
+     "basis": "2 of 6 from three in 19 minutes; six of his seven shots were threes"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.6,
+     "conf": "low",
+     "basis": "no turnovers in 19 minutes; a passing guard's usual rate, since none is not sustainable"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.4,
+     "conf": "low",
+     "basis": "3 of 7 this season, nearly all threes"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.75,
+     "conf": "low",
+     "basis": "no free-throw attempts yet; a guard's typical mark, and too few attempts to matter"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injury on record. The 14 straight games without an appearance (Oct 27 to Nov 21) have no reason in the data.",
+   "at": "2026-11-24T07:00:55Z"
+  },
+  "schedule": {
+   "text": "San Antonio is 15-3 and wins big often (five blowouts in its first 13 games), which is when the end of the bench plays. Fox and Wembanyama are due back Nov 25, Harper about Dec 13, Tobias Harris about Dec 3. Only nights with several guards out open real minutes, and a weekly lock cannot use single nights.",
+   "at": "2026-11-24T07:00:55Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "End of the bench",
+   "from": "2026-10-20",
+   "to": "2026-11-21",
+   "closed": true,
+   "text": "1 minute in the opener and 3 on Oct 24, then 14 straight team games without an appearance.",
+   "lesson": "With the guards healthy he is out of the rotation."
+  },
+  {
+   "id": "2026-11",
+   "title": "Short-handed night",
+   "from": "2026-11-23",
+   "to": null,
+   "closed": false,
+   "text": "Nov 23: 15 minutes off the bench in a 16-point win over Sacramento with Fox, Harper and Wembanyama all out; 3 points, 4 assists, a steal, one three on three shots.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Played 15 minutes on Nov 23 with three starters out. With Fox and Wembanyama due back Nov 25 he returns to the end of the bench at about 5 minutes, far outside the Top 150.",
+  "at": "2026-11-24T07:00:55Z",
+  "min": 5,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes for the rest of the season",
+   "value": 5,
+   "conf": "medium",
+   "basis": "1, 3 and 15 minutes in three appearances, 14 straight games without one; the 15 came with three starters out",
+   "test": "10+ minutes in 3 of 5 games with Fox back"
+  },
+  {
+   "id": "rotation",
+   "what": "in the regular rotation",
+   "value": "no",
+   "conf": "high",
+   "basis": "Harper's absence went to Castle, Champagnie and McLaughlin, not to him",
+   "test": "plays in a game with the guards healthy"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 5,
+   "pts": 1.83,
+   "reb": 0.58,
+   "ast": 0.83,
+   "stl": 0.2,
+   "blk": 0.03,
+   "tpm": 0.37,
+   "tov": 0.27,
+   "fg": 0.4,
+   "ft": 0.75
+  },
+  "rank_est": 432
+ },
+ "scenarios": [
+  {
+   "id": "guards",
+   "dir": "up",
+   "tier": "150+",
+   "if": "a run of guard injuries gives him about 18 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "even at 18 minutes his line ranks about 251st"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-24T07:00:55Z",
+   "what": "notebook set up at 150+ (about 432nd), range 150+ - 150+",
+   "why": "the expected line at 5 minutes ranks about 432nd; at 1 and 8 minutes about 483rd and 394th",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-24T07:03:36Z"
+}

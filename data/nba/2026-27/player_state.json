@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24T05:59:05Z",
+ "updated": "2026-11-24T07:03:36Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -20861,20 +20861,27 @@
   },
   "Collin Murray-Boyles": {
    "tier": "Top 150",
-   "ros": "Top 150",
+   "ros": "150+",
    "ros_range": [
-    "Top 100",
+    "Top 150",
     "150+"
    ],
-   "now_range": null,
-   "window": "",
-   "window_end": null,
-   "role": "own",
+   "now_range": [
+    "Top 150",
+    "150+"
+   ],
+   "window": "until Leonard back ~Dec 3",
+   "window_end": "2026-12-03",
+   "role": "borrowed",
    "scenarios": [],
-   "rank_now": 148,
-   "now_why": "Back from a concussion off the bench at 24 minutes, with Graves and Poeltl starting.",
-   "outlook": "Second-year forward who came back from his concussion as a bench player: RJ Barrett's absence has opened starts for Allen Graves at forward and Jakob Poeltl at center, not for him. Steals, blocks and rebounds carry him; fouls and turnovers cut his nights. Off the bench he plays about 24 minutes; winning back the start next to Scottie Barnes would put him near 30 and a tier higher.",
+   "rank_now": 149,
+   "now_why": "Bench forward at about 24 minutes while Leonard is out; Graves and Poeltl start.",
+   "outlook": "Second-year forward back from his concussion in a bench role: RJ Barrett's absence opened starts for Allen Graves and Jakob Poeltl, not for him. Kawhi Leonard's knee injury keeps forward minutes open, so he plays about 24 off the bench, against 19 in his two games beside Leonard. Steals, blocks and rebounds carry him; fouls cut his nights. When Leonard returns he settles near 21 minutes, just below the roster line.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Kawhi Leonard"
+    },
     {
      "k": "starter",
      "v": false
@@ -20882,7 +20889,7 @@
     {
      "k": "min",
      "lo": 20,
-     "hi": 28
+     "hi": 27
     },
     {
      "k": "team",
@@ -20890,15 +20897,38 @@
     }
    ],
    "proj": {
-    "min": 24,
-    "why": "Bench forward at about 24 minutes since his return from the concussion; about 30 if he wins the start back.",
-    "at": "2026-11-24T05:01:42Z"
+    "min": 21,
+    "mate": {
+     "p": "Kawhi Leonard",
+     "min_out": 24,
+     "min_back": 21,
+     "back_sure": false
+    },
+    "why": "About 24 minutes off the bench while Leonard is out, then about 21, near his 19.9 in seven bench games before.",
+    "at": "2026-11-24T07:03:36Z"
    },
-   "change_why": "came off the bench on his return",
    "tag": null,
    "rv": 13,
-   "at": "2026-11-24T05:04:24Z",
+   "change_why": "Leonard's return cuts his minutes",
+   "outlook_at": "2026-11-24T07:03:36Z",
+   "at": "2026-11-24T07:03:36Z",
    "history": [
+    {
+     "at": "2026-11-24T05:04:24Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 148,
+     "rv": 13,
+     "change_why": "came off the bench on his return",
+     "now_why": "Back from a concussion off the bench at 24 minutes, with Graves and Poeltl starting."
+    },
     {
      "at": "2026-11-23T07:02:18Z",
      "tier": "Top 100",
@@ -20995,20 +21025,6 @@
      "rank_now": 142,
      "rv": 12,
      "now_why": "Starting forward at 27 minutes next to Poeltl with Barnes out; steals and blocks carry him."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rank_now": 142,
-     "rv": 12,
-     "change_why": "Started 5 straight games, own role",
-     "now_why": "Starting forward over Poeltl; steals and blocks carry him, FT% must hold."
     }
    ]
   },
@@ -28508,8 +28524,8 @@
    "scenarios": [],
    "now_why": "Starting wing at about 34 minutes while Duncan Robinson's quadriceps heals.",
    "rank_now": 173,
-   "outlook": "Starts on the wing in Duncan Robinson's place while Robinson's strained quadriceps heals, at about 34 minutes against 24 with Robinson this season. The starts bring threes, assists and steals, with streaky shooting and more turnovers; Cade Cunningham's return does not change the job. Once Robinson is back Huerter returns to about 21 minutes off the bench, outside the Top 150.",
-   "outlook_at": "2026-11-24T05:56:50Z",
+   "outlook": "Starts on the wing while Duncan Robinson's strained quadriceps heals, at about 34 minutes against 24 with Robinson this season, ahead of Javonte Green. The starts bring threes, assists and steals, with streaky shooting. Jalen Duren's absence has not changed his role, and Cade Cunningham's return leaves the job alone. Once Robinson is back he returns to about 21 minutes off the bench, outside the Top 150.",
+   "outlook_at": "2026-11-24T07:03:36Z",
    "deps": [
     {
      "k": "mate_out",
@@ -28533,11 +28549,31 @@
      "min_back": 21
     },
     "why": "Starting wing at about 34 minutes until Robinson is back, then about 21 off the bench, close to his minutes with Robinson this season.",
-    "at": "2026-11-24T05:56:50Z"
+    "at": "2026-11-24T07:03:36Z"
    },
    "rv": 13,
-   "at": "2026-11-24T05:59:05Z",
+   "at": "2026-11-24T07:03:36Z",
    "history": [
+    {
+     "at": "2026-11-24T05:59:05Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until Robinson back ~Dec 1",
+     "window_end": "2026-12-01",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 173,
+     "rv": 13,
+     "now_why": "Starting wing at about 34 minutes while Duncan Robinson's quadriceps heals."
+    },
     {
      "at": "2026-11-18T07:01:57Z",
      "tier": "Top 100",
@@ -28639,31 +28675,6 @@
      "rank_now": 221,
      "rv": 12,
      "now_why": "Bench shooter at 20 minutes; FG 39% against 45% career, no free throws."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "rv": 11,
-     "role": "own",
-     "rank_now": 221,
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "ros": "150+",
-     "tier": "150+",
-     "now_why": "Bench shooter at 20 minutes; FG 39% against 45% career, no free throws.",
-     "proj": {
-      "w": {
-       "season": 0.5,
-       "l14": 0.2,
-       "l7": 0.1,
-       "prev": 0.2
-      },
-      "min": 20,
-      "why": "Bench minutes; the cold FG recovers slowly.",
-      "b2b": "plays",
-      "at": "2026-11-06T19:42:04Z"
-     }
     }
    ]
   },
@@ -31709,8 +31720,12 @@
    "window_end": null,
    "scenarios": [],
    "now_why": "Starting forward again; about 24 minutes with the guards healthy, near 30 while Reaves sits.",
-   "outlook": "Low-usage forward who won the fifth starting spot back from Ziaire Williams; the two have traded it, so the job is not settled. As a starter with the guards healthy he plays about 24 minutes, giving rebounds and a steal but few shots, weak free throws and frequent fouls. About 28 steady minutes would bring him to the roster line.",
+   "outlook": "Low-usage forward who won the fifth starting spot back from Ziaire Williams; the two have traded it, so the job is not settled. Austin Reaves's heel injury lifted him toward 30 minutes, against 24 with Reaves this season. Once Reaves is back he plays about 24 as a starter, giving rebounds and a steal but few shots, weak free throws and frequent fouls. About 28 steady minutes would bring him to the roster line.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Austin Reaves"
+    },
     {
      "k": "starter",
      "v": true
@@ -31727,13 +31742,33 @@
    ],
    "proj": {
     "min": 24,
-    "why": "Starting forward at about 24 minutes, his level in the starts beside Reaves this season.",
-    "at": "2026-11-24T05:56:27Z"
+    "why": "About 30 minutes while Reaves is out, then about 24 as the starting forward, his level in starts beside Reaves.",
+    "at": "2026-11-24T07:03:36Z",
+    "mate": {
+     "p": "Austin Reaves",
+     "min_out": 30,
+     "min_back": 24
+    }
    },
-   "change_why": "back in the starting five",
-   "at": "2026-11-24T05:59:05Z",
-   "outlook_at": "2026-11-24T05:56:27Z",
+   "outlook_at": "2026-11-24T07:03:36Z",
+   "at": "2026-11-24T07:03:36Z",
    "history": [
+    {
+     "at": "2026-11-24T05:59:05Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 164,
+     "rv": 13,
+     "change_why": "back in the starting five",
+     "now_why": "Starting forward again; about 24 minutes with the guards healthy, near 30 while Reaves sits."
+    },
     {
      "at": "2026-11-21T07:02:48Z",
      "tier": "150+",
@@ -31792,15 +31827,6 @@
     {
      "at": "2026-11-07T07:03:46Z",
      "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "rank_now": 133,
-     "rv": 10
-    },
-    {
-     "at": "2026-11-05T19:40:00Z",
-     "tier": "Top 160",
      "role": "own",
      "window": "",
      "ros": "160+",
@@ -32305,7 +32331,8 @@
      "rank_now": 265,
      "rv": 10
     }
-   ]
+   ],
+   "checked_at": "2026-11-24T07:03:40Z"
   },
   "Tyler Herro": {
    "tier": "Top 60",
@@ -45149,7 +45176,8 @@
      "rv": 11,
      "now_why": "Deep bench big who barely shoots; single-digit to low-teens minutes, boards his only asset."
     }
-   ]
+   ],
+   "checked_at": "2026-11-24T07:03:40Z"
   },
   "Terance Mann": {
    "tier": "150+",
@@ -49202,7 +49230,8 @@
     "why": "End-of-bench rookie at about 5 minutes; more only when guards sit.",
     "at": "2026-11-21T06:59:16Z"
    },
-   "history": []
+   "history": [],
+   "checked_at": "2026-11-24T07:03:40Z"
   },
   "James Wiseman": {
    "tier": "150+",

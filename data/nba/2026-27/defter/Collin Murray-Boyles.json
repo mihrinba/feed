@@ -7,8 +7,8 @@
    "at": "2026-11-19T09:55:29Z"
   },
   "role": {
-   "text": "Toronto's starting forward from Nov 2 to Nov 18, next to Scottie Barnes. A concussion cost him the Nov 20 game, when Allen Graves and Jakob Poeltl started in a win at Detroit; on his return on Nov 23 Toronto kept that lineup and brought him off the bench for 24 minutes. As a starter he played about 30 minutes, off the bench 18 to 24. Best guess: 24 minutes for the rest of the season. Why: the bench role is new and may not last, and he can win the start back while Barrett is out; Leonard's return (about Dec 3) adds another forward. Fouls keep his nights short either way.",
-   "at": "2026-11-24T05:01:42Z"
+   "text": "Toronto's starting forward from Nov 2 to Nov 18, next to Scottie Barnes. A concussion cost him the Nov 20 game, when Allen Graves and Jakob Poeltl started in a win at Detroit; on his return on Nov 23 Toronto kept that lineup and brought him off the bench for 24 minutes. As a starter he played about 30 minutes, off the bench 18 to 24. Best guess: about 24 minutes while Leonard is out, then 21 for the rest of the season. Why: he averaged 19.9 in seven bench games and 19 in his two games beside Leonard; Leonard's return (about Dec 3) adds another forward, and Graves goes back to the bench only when Barrett returns. Fouls keep his nights short either way.",
+   "at": "2026-11-24T07:03:36Z"
   },
   "categories": {
    "text": "Steals and blocks hold at his rookie rates (1.3 and 1.4 per 30). The shot mix has changed: about a quarter of his shots are now threes, against very few as a rookie, so his field-goal rate (47%) stays below last season's 58% and only partly recovers. Free throws are up from 66% to 81% on 31 attempts; most of that fades. Turnovers have risen with the bigger role.",
@@ -118,9 +118,9 @@
   }
  ],
  "today": {
-  "text": "Cleared from the concussion protocol; 24 minutes off the bench on Nov 23 with Graves and Poeltl starting. Winning the start back would put him near 30.",
-  "at": "2026-11-24T05:56:27Z",
-  "min": 24,
+  "text": "Back from the concussion off the bench, 24 minutes on Nov 23 with Graves and Poeltl starting. That load leans on Leonard's absence; with Leonard back, expect about 21.",
+  "at": "2026-11-24T07:03:36Z",
+  "min": 21,
   "available": true
  },
  "assumptions": [
@@ -135,10 +135,10 @@
   {
    "id": "min",
    "what": "minutes for the rest of the season",
-   "value": 24,
+   "value": 21,
    "conf": "medium",
-   "basis": "24 off the bench on his return; 19.9 in seven bench games and 26.9 in eight starts this season; Leonard's return adds a forward",
-   "test": "5-game average; above 27 or below 21 moves the view"
+   "basis": "24 off the bench on his return with Leonard and Barrett out; 19.9 in seven bench games and 19 in two games beside Leonard this season",
+   "test": "5-game average after Leonard returns; above 24 or below 18 moves the view"
   },
   {
    "id": "ft",
@@ -147,27 +147,35 @@
    "conf": "medium",
    "basis": ".806 on 31 attempts this season, .657 as a rookie",
    "test": "season rate after 60 attempts"
+  },
+  {
+   "id": "min_out",
+   "what": "minutes while Leonard is out",
+   "value": 24,
+   "conf": "medium",
+   "basis": "24 off the bench on Nov 23 with Leonard and Barrett out",
+   "test": "average until Leonard returns"
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "150+",
   "range": [
-   "Top 100",
+   "Top 150",
    "150+"
   ],
   "line": {
-   "min": 24,
-   "pts": 9.44,
-   "reb": 4.96,
-   "ast": 1.92,
-   "stl": 1.0,
-   "blk": 1.08,
-   "tpm": 0.44,
-   "tov": 1.52,
+   "min": 21,
+   "pts": 8.26,
+   "reb": 4.34,
+   "ast": 1.68,
+   "stl": 0.88,
+   "blk": 0.95,
+   "tpm": 0.39,
+   "tov": 1.33,
    "fg": 0.52,
    "ft": 0.7
   },
-  "rank_est": 144
+  "rank_est": 179
  },
  "scenarios": [
   {
@@ -186,7 +194,7 @@
    "if": "goes back to the bench when Leonard returns",
    "p": "possible",
    "status": "happening",
-   "why": "at 19 minutes the line ranks about 198th; off the bench as a rookie he was far outside the Top 150; Nov 23: off the bench on his return from the concussion, before Leonard's return"
+   "why": "at 19 minutes the line ranks about 198th; off the bench as a rookie he was far outside the Top 150; Nov 23: off the bench on his return from the concussion, before Leonard's return; Nov 24: the view now assumes about 21 once Leonard returns"
   }
  ],
  "changes": [
@@ -201,8 +209,14 @@
    "what": "minutes 26 to 24; the start is no longer assumed",
    "why": "came off the bench on his return from the concussion while Graves and Poeltl kept the starts",
    "event": "game:Collin Murray-Boyles:2026-11-23"
+  },
+  {
+   "at": "2026-11-24T07:03:36Z",
+   "what": "minutes 24 to 21 for the rest of the season; Top 150 to 150+, Top 150 only while Leonard is out",
+   "why": "his bench minutes were about 20 with Leonard and Barrett playing; the 24 leans on Leonard's absence",
+   "event": "review:Collin Murray-Boyles:2026-11-24:due"
   }
  ],
  "player": "Collin Murray-Boyles",
- "at": "2026-11-24T05:59:05Z"
+ "at": "2026-11-24T07:03:36Z"
 }
