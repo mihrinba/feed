@@ -1247,6 +1247,14 @@ def _inj_ret():
 
 
 _LV = {}
+def _watch_pays(v):
+    """KR-58 (Serhat 24 Kas 22:54): WATCH only when the trigger's payoff is worth it — the view has an up-scenario of Top 100 or better
+    (Sensabaugh: 27+ minutes would make him only Top 150 → no WATCH)."""
+    import tiers as TR
+    t = TR.label_target(v or {})
+    return t is not None and TR.ORDER.index(t) <= TR.ORDER.index("Top 100")
+
+
 def last_verdict(name):
     """KR-49 (Serhat 22 Kas 13:57): the newest note's call (Add / Spec add / Stream / Watch / Nobody) of the last 7 days, or None."""
     if "d" not in _LV:
@@ -1333,7 +1341,9 @@ def view_extra(v, gp=0, name=None, cr=None):
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
         elif ps and ps[0] == "WATCH" and (lv != "Watch" or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it
             lb = TR.SEP.join(ps[1:]) or None
-        elif lv == "Watch" and not ps and not dnp_cd_since(name):
+        elif ps and ps[0] == "WATCH" and not _watch_pays(v):   # KR-58: no Top 100 payoff — no WATCH
+            lb = TR.SEP.join(ps[1:]) or None
+        elif lv == "Watch" and not ps and not dnp_cd_since(name) and _watch_pays(v):
             lb = "WATCH"
     if lb:
         out["label"] = lb
