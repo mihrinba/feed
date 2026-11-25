@@ -8130,7 +8130,8 @@ html body #mus .m2r:has(.phs):has(.m2ed){gap:6px !important}
 html body #mus .m2r:has(.phs):has(.m2rs) .pjpill{font-size:0 !important;gap:0 !important}
 html body #mus .m2r:has(.phs):has(.m2rs) .m2ed{padding-left:11px !important;padding-right:11px !important}
 /* K694 (Serhat 25 Kas 10:40): SELL HIGH / BUY LOW chip after the Outlook title (S389) */
-html body .olk.o1 .o1big .o1mk{align-self:center;margin-left:2px;padding:3px 8px;border-radius:999px;font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em}
+html body .olk.o1 .o1big .o1mk{align-self:flex-end;position:relative;top:-4px;margin-left:auto;padding:2px 7px;border:1.5px solid currentColor;border-radius:5px;background:none;font:700 10.5px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.08em;white-space:nowrap}   /* Serhat 25 Kas 11:04: outlined (B), right-aligned; 11:05: its bottom on BUBBLE's baseline */
+.o1mk-sell{color:#a4461c} .o1mk-buy{color:#0e6b73} :root[data-theme="dark"] .o1mk-sell{color:#f0a17a} :root[data-theme="dark"] .o1mk-buy{color:#5fd0da}
 </style>
 </head>
 <body>
@@ -10888,7 +10889,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   // now → (the date the call runs to) → rest of season under it, the next call as a balloon over the part after the date; no second title line
   const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L.slice(1).find(x => /^(until|while) /i.test(x)) || '';
     // K694 (Serhat 25 Kas 10:40): the market part (SELL HIGH / BUY LOW) of a joined label is a chip after the title, as in Players (S53); why on hover
-    const mk = L.slice(1).find(x => x === 'SELL HIGH' || x === 'BUY LOW'), mkC = mk ? `<i class="gl-lb o1mk ${P8LC(mk)}"${T.lwhy ? ` title="${esc(mk + ': ' + T.lwhy)}"` : ''}>${esc(mk)}</i>` : '';
+    const mk = L.slice(1).find(x => x === 'SELL HIGH' || x === 'BUY LOW'), mkC = mk ? `<i class="o1mk o1mk-${mk === 'SELL HIGH' ? 'sell' : 'buy'}"${T.lwhy ? ` title="${esc(mk + ': ' + T.lwhy)}"` : ''}>${esc(mk)}</i>` : '';
     const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : mo && (D.injRet || {})[mo.p] && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? (D.injRet || {})[mo.p] : T.window_end ? String(T.window_end).slice(0, 10) : '';
     const C = {ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
     const sub = un || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');

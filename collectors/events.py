@@ -1107,6 +1107,19 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # K692 (Serhat 25 Kas 11:05, Jalen Smith): a view whose return minutes (proj.mate.min_back) are 4+ below his last 5 games with that
+    # teammate (blowouts out) → review, old views too (check_takes.check_k500 checked only views written after 22 Nov)
+    try:
+        import check_takes as CK
+        for n, v in PST.items():
+            if n in DUE:
+                continue
+            for lvl, code, msg in CK.check_k500(n, v):
+                if code == "k500_min_back":
+                    DUE[n] = "k692: " + msg.split(": ", 1)[-1]
+                    pool.add(n)
+    except Exception as e:                    # the check must never stop the event run
+        print("k692 check skipped:", e)
     # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
     LO = long_out(I, PST, by, today)
     for n, v in PST.items():

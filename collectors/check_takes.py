@@ -1131,7 +1131,8 @@ _K500 = {}
 def _k500_box():
     """K500: this season's played games per player (date, team, minutes) and who played each team-date."""
     if not _K500:
-        by, on = collections.defaultdict(list), collections.defaultdict(set)
+        by, on, rows = collections.defaultdict(list), collections.defaultdict(set), []
+        pts = collections.Counter()
         p = os.path.join(NBA_SEASON, "box.jsonl")
         if os.path.exists(p):
             for l in open(p):
@@ -1139,8 +1140,16 @@ def _k500_box():
                     r = json.loads(l)
                 except ValueError:
                     continue
+                pts[(r.get("gid"), r.get("team"))] += r.get("pts") or 0
                 if r.get("played") and (r.get("min") or 0) > 0:
-                    by[r["name"]].append((r["date"], r["min"])); on[r["name"]].add(r["date"])
+                    rows.append(r)
+        # K692 (Serhat 25 Kas, Jalen Smith): a blowout (25+ points) is not his role's minutes
+        tm = collections.defaultdict(list)
+        for (g, t), v in pts.items():
+            tm[g].append(v)
+        blow = {g for g, v in tm.items() if len(v) == 2 and abs(v[0] - v[1]) >= 25}
+        for r in rows:
+            by[r["name"]].append((r["date"], r["min"], r.get("gid") in blow)); on[r["name"]].add(r["date"])
         for v in by.values():
             v.sort()
         _K500.update(by=by, on=on)
@@ -1152,18 +1161,26 @@ def check_k500(pn, v):
     projection follow this season's games — (1) `mate.min_back` is not 4+ below his minutes in this season's games WITH that teammate (5+ games);
     (2) a `why` that says the minutes drop when someone is back / healthy needs `mate` (else the low minutes start today, for the whole season);
     (3) `min` 4+ below both the season and the last 5 games without `mate` / `ramp` needs a dated event, and "last season" is no anchor after 8+ games."""
+    # K692 (Serhat 25 Kas 11:05, Jalen Smith: min_back 22, the last five games with Wilson 27–30): (1) is checked on every view, old ones too
+    # (events.py makes a failing view a review), against the LAST 5 games with that teammate outside blowouts — his current role, not the
+    # season's average with a 7-minute blowout in it; the text rules (2), (3) stay for views written after them
     pj = v.get("proj") or {}
-    if not pj.get("min") or (pj.get("at") or "") < "2026-11-22T14" or v.get("role") == "out":
+    if not pj.get("min") or v.get("role") == "out":
         return []
     B = _k500_box(); g = B["by"].get(pn) or []
     if len(g) < 5:
         return []
-    out, sm, l5 = [], sum(m for _, m in g) / len(g), sum(m for _, m in g[-5:]) / len(g[-5:])
+    out, sm, l5 = [], sum(x[1] for x in g) / len(g), sum(x[1] for x in g[-5:]) / len(g[-5:])
     mt, why = pj.get("mate") or {}, str(pj.get("why") or "")
+    new = (pj.get("at") or "") >= "2026-11-22T14"
     if mt.get("p") and mt.get("min_back") is not None:
-        w = [m for d, m in g if d in B["on"].get(mt["p"], set())]
-        if len(w) >= 5 and mt["min_back"] <= sum(w) / len(w) - 4:
-            out.append(("HATA", "k500_min_back", f"{pn}: mate.min_back {mt['min_back']} ama bu sezon {mt['p']} ile {len(w)} maçta {sum(w) / len(w):.1f} dk; dönüş dakikası bu maçlardan (K500)"))
+        w = [x[1] for x in g if x[0] in B["on"].get(mt["p"], set()) and not x[2]][-5:]
+        if len(w) >= 4 and mt["min_back"] <= sum(w) / len(w) - 4:
+            out.append(("HATA", "k500_min_back", f"{pn}: mate.min_back {mt['min_back']} ama {mt['p']} ile oynadığı son {len(w)} maçta (fark maçları hariç) {sum(w) / len(w):.1f} dk; dönüş dakikası bu maçlardan (K500, K692)"))
+    if not new:
+        return out
+    if mt.get("p") and mt.get("min_back") is not None:
+        pass
     elif re.search(r"\b(once|when|after|with) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (is |are )?(back|healthy|returns?)\b|\b(back|healthy) again\b", why):
         out.append(("HATA", "k500_no_mate", f"{pn}: proj.why takım arkadaşının dönüşüyle düşen dakika diyor ama `mate` yok — düşük dakika bugünden sezon sonuna uygulanıyor; mate {{p, min_out, min_back}} yaz (K500)"))
     if not mt and not pj.get("ramp") and pj["min"] <= sm - 4 and pj["min"] <= l5 - 4:
