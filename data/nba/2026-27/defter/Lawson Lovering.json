@@ -1,0 +1,167 @@
+{
+ "player": "Lawson Lovering",
+ "team": "LAL",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A 23-year-old center with almost no NBA record: two games for Memphis in February 2026 and two minutes for the Lakers this season. In his two Memphis games he rebounded and finished at the rim and shot poorly from the line. With so little to go on, his rates are a typical backup center's, and nothing fits a fantasy roster yet.",
+   "at": "2026-11-25T09:50:00Z"
+  },
+  "role": {
+   "text": "Third-string center for the Lakers behind Walker Kessler, who starts, and Sandro Mamukelashvili, the backup at about 23 minutes. Kevon Looney also sits behind them. He played 1 minute in each of his first two Lakers games (Nov 2 and Nov 4), was a coach's decision on Nov 6, 8 and 9, and has not appeared on the Lakers' game list in the six games since; the reason is not in our data. Best guess: 2 minutes on the nights he dresses.",
+   "at": "2026-11-25T09:50:00Z"
+  },
+  "categories": {
+   "text": "Only 52 NBA minutes in his career, 50 of them in two Memphis games, so every rate is a low-confidence guess anchored on those games and a typical backup center: rebounds, a few blocks, efficient finishing, no threes, weak free throws.",
+   "at": "2026-11-25T09:50:00Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 9.0,
+     "conf": "low",
+     "basis": "8.4 per 30 in his two Memphis games (50 minutes); no points in 2 Lakers minutes"
+    },
+    {
+     "cat": "reb",
+     "per30": 9.0,
+     "conf": "low",
+     "basis": "9.0 per 30 in the two Memphis games; one rebound in 2 Lakers minutes"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.5,
+     "conf": "low",
+     "basis": "1.8 per 30 in the two Memphis games"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.9,
+     "conf": "low",
+     "basis": "three steals in 50 Memphis minutes is too few to trust; pulled toward a typical center"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.9,
+     "conf": "low",
+     "basis": "one block in 50 Memphis minutes and one in 2 Lakers minutes; a typical backup center's level"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.0,
+     "conf": "high",
+     "basis": "no three-point attempts in his NBA games"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1.2 per 30 in the two Memphis games"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.58,
+     "conf": "low",
+     "basis": "6 of 10 in the two Memphis games, all near the basket"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.5,
+     "conf": "low",
+     "basis": "2 of 5 in the two Memphis games"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injuries on record. His three missed Lakers games were coach's decisions; since Nov 9 he has not been on the game list, for a reason not in our data.",
+   "at": "2026-11-25T09:50:00Z"
+  },
+  "schedule": {
+   "text": "The Lakers are 15-3 and win by about seven a game, with an eight-man rotation; few blowouts (11%) means few garbage-time minutes. Five games in the next two weeks with a back-to-back on Nov 29-30. Austin Reaves's absence is in the backcourt and does not touch the centers.",
+   "at": "2026-11-25T09:50:00Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Two Memphis games",
+   "from": "2026-02-11",
+   "to": "2026-02-20",
+   "closed": true,
+   "text": "Two games, one start, 25 minutes a night: 7 points and 7.5 rebounds, 6 of 10 from the field and 2 of 5 from the line.",
+   "lesson": "Too small a sample to tell anything beyond a rim-running center's profile."
+  },
+  {
+   "id": "2026-11",
+   "title": "Third center in Los Angeles",
+   "from": "2026-11-02",
+   "to": null,
+   "closed": false,
+   "text": "Joined the Lakers: 1 minute in a 21-point win on Nov 2 and 1 minute (one block) on Nov 4. Coach's decisions on Nov 6, 8 and 9; not on the game list in the six games since.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Third-string center who has not played since Nov 4 and has not been on the Lakers' game list since Nov 9. Even with Kessler or Mamukelashvili out he would be a fill-in for a few minutes.",
+  "at": "2026-11-25T09:50:00Z",
+  "min": 2,
+  "available": false
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes on the nights he plays",
+   "value": 2,
+   "conf": "high",
+   "basis": "1 minute in each of his two Lakers games; three coach's decisions and six games off the game list since",
+   "test": "10+ minutes in any game moves the view"
+  },
+  {
+   "id": "depth",
+   "what": "stays behind Kessler, Mamukelashvili and Looney",
+   "value": "yes",
+   "conf": "high",
+   "basis": "Kessler has started 17 of 18 games and Mamukelashvili has played every game",
+   "test": "plays in 3 of the next 5 games"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "Top 100",
+   "150+"
+  ],
+  "line": {
+   "min": 2,
+   "pts": 0.6,
+   "reb": 0.6,
+   "ast": 0.1,
+   "stl": 0.06,
+   "blk": 0.06,
+   "tpm": 0.0,
+   "tov": 0.08,
+   "fg": 0.58,
+   "ft": 0.5
+  },
+  "rank_est": 481
+ },
+ "scenarios": [
+  {
+   "id": "min15",
+   "dir": "up",
+   "tier": "150+",
+   "if": "two centers out, 15 minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "Kessler and Mamukelashvili would both need to miss time; even 15 minutes ranks about 320th"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-11-25T09:50:00Z",
+   "what": "notebook set up at 150+ (about 481st), range Top 100 - 150+",
+   "why": "at 2 minutes with rates blended from this season and his past seasons, the line ranks about 481st",
+   "event": "defter kurulumu"
+  }
+ ],
+ "at": "2026-11-25T09:50:00Z"
+}
