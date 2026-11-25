@@ -62,7 +62,6 @@ Durum: `açık` · `dalda` (düzeltme bir dalda hazır, dev'e alınmadı) · `de
 | K694 | P2 | **Profilde SELL HIGH / BUY LOW görünmüyor** (Serhat 25 Kas 10:32): oyuncu kartının Outlook başlığı (K634 o1big) birleşik etiketin yalnız ilk parçasını (ROSTER / BUBBLE …) ve "until / while" parçasını gösteriyor; piyasa parçası düşüyor. Veri doğru (Jalen Smith "BUBBLE · SELL HIGH", McDaniels ve Braun "ROSTER · SELL HIGH"); Players listesi ve Games yorumları iki çipi gösteriyor, yalnız profil göstermiyor. Düzeltme: o1big'de ikinci çip (sell / buy rengi), site/template.html outlookBlock. | açık | — | dev |
 | K691 | P2 | **Rollins: görüş iyimser** (dış kaynak 25 Kas, reports/karsilastirma/2026-11-25-bbm-dan.md): BBM "Droppable 10", Dan "time to drop (#236)"; bizde ROS Top 150 (aralık Top 100–150), BUBBLE, sırası #223. Yorum turu görüşü yeniden yazmalı (rolü Herro + Burries yüzünden daralıyor). | açık | — | main |
 | K692 | P2 | **Jalen Smith: görüş kötümser** (dış kaynak 25 Kas): Dan 3 burger (#28), BBM "herkes kadroda tutar"; bizde ROS Top 150, BUBBLE · SELL HIGH, şimdi #37. Claxton dönüşünü ağır tartıyoruz; görüş yeniden yazılmalı (zaman paylaşımı Smith lehine). | açık | — | main |
-| K693 | P3 | **Görüşü olmayan adlar** (dış kaynak 25 Kas): Nicolas Claxton, Cam Johnson, Alexandre Sarr — görüş yok ya da ad eşleşmiyor (Nic Claxton / Cameron Johnson / Alex Sarr?). | açık | — | main |
 | F215 | P2 | **Çaylaklar için NBA öncesi veri (kolej / Avrupa / G League)** (Serhat 24 Kas 22:47–22:57): projeksiyon geçmiş sezonu olmayan oyuncuyu görünce `data/nba/prenba.json`'a bakar; yoksa o oyuncunun NBA öncesi son sezonunu (ESPN kolej, EuroLeague / EuroCup, NBA G League) bir kez çeker ve yazar (bulunamazsa "yok" kaydı, tekrar aranmaz). Çeviri oranları (lig → NBA, kategori başına) son 2–3 çaylak sınıfından bir kez. Çaylağın küçülme önceliği pozisyon ortalaması yerine çevrilmiş kendi rakamı. Dış kaynak örneği: Dan Burries'i kolej FT / rib ile okudu (25 Kas). | açık | — | main |
 | K660 | P2 | **Tobi Lawal STASH** (Serhat 24 Kas 08:47): 5 dk'lık derin yedek, ROS 150+, metin "his absence frees no minutes" diyor; ama görüşte ros_range [Top 100, 150+] (aralığın iyi ucu iki kademe yukarıda) ve lib/tiers final_label sakat oyuncuyu aralığın iyi ucu ≤ Top 150 ise STASH yapıyor (OD27). İki düzeltme: (1) check_takes: ros_range iyi ucu ROS'tan ≥ 2 kademe yukarıdaysa gerekçe (senaryo) yoksa HATA; (2) STASH için iyi uç yerine ROS ya da yazılı yukarı senaryo (KR değişikliği, onay). | (1) Bitti 24 Kas: check_takes k660_range_up (çaylak hariç, 24 Kas 08:00 sonrası görüşler); (2) açık (karar) | OD27 | main |
 
@@ -98,6 +97,12 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 |---|---|---|---|---|---|
 
 ## Bitti
+
+### 25 Kas (main)
+
+| # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+|---|---|---|---|---|---|
+| K693 | P3 | **Görüşü olmayan adlar — yanlış alarm** (dış kaynak 25 Kas): Claxton, Cam Johnson, Sarr'ın görüşü var (Nic Claxton, Cameron Johnson, Alex Sarr); experts.py adları zaten çeviriyor, eşlemeyi kaçıran karşılaştırma için yazdığım geçici betikti. Karşılaştırma: Claxton bizde ROS Top 150 / BBM "başlamıyor, 12'de bırakılabilir" (K692'yi destekler); Cam Johnson bizde ROS Top 150 / BBM "en çok akış" (biz iyimser); Sarr bizde ROS Top 150, #82 / BBM "tutulur" (aynı çizgi). | bitti 25 Kas | — | main |
 
 ### 24 Kas (main, "backlogdaki kalanları yap, karar gerektirmeyenleri")
 
