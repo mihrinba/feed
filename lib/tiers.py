@@ -352,6 +352,8 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         sc += 1 if c >= 3 else -1 if c <= -3 else 0
         if ceil_ok and plays:
             return W if sc >= 0 else "BUBBLE"
+        if not ceil_ok and sc >= 2:   # K599 / KR-53 kept (Serhat 25 Kas 05:03, Hunter: "tam ona uygundu"): Top 150 at best but hot — a stream while it lasts
+            return "STREAM · while hot"
         return "BUBBLE" if sc >= -1 else None
 
     def upside():   # K599 / KR-53: a better tier is in reach — the range's best end above Top 150, an up-scenario, or an upside tier
