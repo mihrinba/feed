@@ -43,30 +43,30 @@
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +4.8 Buddy Hield (CHI) · son 4 maç: 27dk 19.0p 4.2r 1.0s 4.5 3PM FG %54 · dakikası arttı: son 3 maç 30dk (önceki maçlar 17) · ilk beşe girdi · Caleb Wilson yokken 25dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor · Norman Powell yokken 34dk (normalde 17); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
-- +3.1 Allen Graves (TOR) · son 3 maç: 32dk 12.0p 5.3r 1.3s 1.7 3PM FG %57 · dakikası arttı: son 3 maç 32dk (önceki maçlar 12) · ilk beşe girdi · Kawhi Leonard yokken 17dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç
+- +3.1 Allen Graves (TOR) · son 3 maç: 32dk 12.0p 5.3r 1.3s 1.7 3PM FG %57 · dakikası arttı: son 3 maç 32dk (önceki maçlar 12) · ilk beşe girdi · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 17dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 5 maç
 - +2.9 Landry Shamet (NYK) · son 3 maç: 33dk 15.7p 1.3r 3.7 3PM FG %52 · dakikası arttı: son 3 maç 33dk (önceki maçlar 26) · ilk beşe girdi · OG Anunoby yokken 34dk (normalde 26); OG Anunoby dönüşü ~27.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
 - +2.7 Isaiah Joe (DET) · son 4 maç: 22dk 15.0p 2.2r 1.2s 3.0 3PM FG %47 · dakikası arttı: son 3 maç 25dk (önceki maçlar 18) · Jalen Duren yokken 22dk (normalde 18) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor · Duncan Robinson yokken 22dk (normalde 18) ama o maçlarda Jalen Duren da yoktu ve yakında dönüyor · gelecek hafta 5 maç · dün gece ilk 5: 30dk 21.0p 4.0r 1.0s 5.0 3PM FG %53 (maç değeri +3.9)
-- +2.4 Bennett Stirtz (OKC) · son 4 maç: 23dk 12.5p 3.5r 3.0 3PM FG %56 · dakikası arttı: son 3 maç 25dk (önceki maçlar 14) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 5 maç
-- +2.0 Kenrich Williams (OKC) · son 4 maç: 26dk 12.0p 5.0r 1.5s 1.0b 1.8 3PM FG %54 · dakikası arttı: son 3 maç 27dk (önceki maçlar 21) · hücumda daha fazla top alıyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 5 maç
+- +2.4 Bennett Stirtz (OKC) · son 4 maç: 23dk 12.5p 3.5r 3.0 3PM FG %56 · dakikası arttı: son 3 maç 25dk (önceki maçlar 14) · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 5 maç
+- +2.0 Kenrich Williams (OKC) · son 4 maç: 26dk 12.0p 5.0r 1.5s 1.0b 1.8 3PM FG %54 · dakikası arttı: son 3 maç 27dk (önceki maçlar 21) · hücumda daha fazla top alıyor · Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 5 maç
 - +1.9 Mike Conley (BOS) · son 2 maç: 17dk 12.5p 3.0r 2.0s 3.0 3PM FG %67 · dakikası arttı: son 2 maç 17dk (önceki maçlar 9) · gelecek hafta 5 maç
 - +1.8 Kevin Huerter (DET) · son 4 maç: 34dk 11.5p 3.2r 1.0s 1.5 3PM FG %38 · dakikası arttı: son 3 maç 33dk (önceki maçlar 26) (ama bu dakikada üretimi zayıf) · ilk beşe girdi (ama bu dakikada üretimi zayıf) · Duncan Robinson yokken 34dk (normalde 24); Duncan Robinson dönüşü ~27.11 bekleniyor (gelecek haftadan önce) · Cade Cunningham yokken 34dk (normalde 26) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor · gelecek hafta 5 maç · dün gece ilk 5: 32dk 13.0p 6.0r 1.0s 1.0 3PM FG %60 (maç değeri +0.1)
-- +1.8 Trayce Jackson-Davis (TOR) · son 3 maç: 13dk 3.7p 3.7r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç
+- +1.8 Trayce Jackson-Davis (TOR) · son 3 maç: 13dk 3.7p 3.7r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 5 maç
 - +1.5 Jordan Hawkins (CHI) · son 2 maç: 16dk 12.5p 1.0r 3.0 3PM FG %47 · dakikası arttı: son 3 maç 19dk (önceki maçlar 8) · Caleb Wilson yokken 16dk (normalde 10) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor · Norman Powell yokken 18dk (normalde 6); Norman Powell dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
-- +1.4 Otega Oweh (OKC) · gelecek hafta 5 maç
-- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
-- +1.4 Julian Phillips (HOU) · gelecek hafta 5 maç
-- +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç
 - +1.4 CJ Huntley (PHX) · gelecek hafta 5 maç
-- +1.4 Tyler Nickel (NYK) · gelecek hafta 5 maç
-- +1.4 Amari Williams (BOS) · gelecek hafta 5 maç
-- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
-- +1.4 Johnny Furphy (IND) · gelecek hafta 5 maç
-- +1.4 Koby Brea (PHX) · gelecek hafta 5 maç
-- +1.4 Blake Hinson (UTA) · gelecek hafta 5 maç
-- +1.4 Ernest Udeh Jr. (CLE) · gelecek hafta 5 maç
-- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
 - +1.4 Sean Pedulla (SAC) · gelecek hafta 5 maç
+- +1.4 Johnny Furphy (IND) · gelecek hafta 5 maç
+- +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
+- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
+- +1.4 Tyler Bilodeau (BKN) · gelecek hafta 5 maç
+- +1.4 Blake Hinson (UTA) · gelecek hafta 5 maç
+- +1.4 Quadir Copeland (HOU) · gelecek hafta 5 maç
+- +1.4 Kylan Boswell (CHA) · gelecek hafta 5 maç
+- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
+- +1.4 Julian Phillips (HOU) · gelecek hafta 5 maç
+- +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
+- +1.4 Otega Oweh (OKC) · gelecek hafta 5 maç
 - +1.4 Michael Ajayi (CHA) · gelecek hafta 5 maç
+- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
 
 ## 2026-11-24 gecesi boştakilerden öne çıkanlar
 - Caleb Martin (DAL) ilk5: 30dk 13.0p 4.0r 5.0s 2.0b 3.0 3PM FG %62
