@@ -8129,6 +8129,8 @@ html body .tprs>.rx-ctl:has(.frq2) .frq2{margin-left:0 !important}
 html body #mus .m2r:has(.phs):has(.m2ed){gap:6px !important}
 html body #mus .m2r:has(.phs):has(.m2rs) .pjpill{font-size:0 !important;gap:0 !important}
 html body #mus .m2r:has(.phs):has(.m2rs) .m2ed{padding-left:11px !important;padding-right:11px !important}
+/* K694 (Serhat 25 Kas 10:40): SELL HIGH / BUY LOW chip after the Outlook title (S389) */
+html body .olk.o1 .o1big .o1mk{align-self:center;margin-left:2px;padding:3px 8px;border-radius:999px;font:800 10.5px/1.2 Inter,sans-serif;letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -10884,7 +10886,9 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd"><span>${esc(vn.bottom)}</span></p>` : '';   // KR-37: the label sits in the Outlook's header
   // K634 (Serhat 23 Kas 15:46, design O1 a+c): the label is the Outlook's title (big, with "until <date>" / "rest of season"), a timeline
   // now → (the date the call runs to) → rest of season under it, the next call as a balloon over the part after the date; no second title line
-  const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L[1] && /^until /i.test(L[1]) ? L[1] : L[1] && /^while /i.test(L[1]) ? L[1] : '';
+  const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L.slice(1).find(x => /^(until|while) /i.test(x)) || '';
+    // K694 (Serhat 25 Kas 10:40): the market part (SELL HIGH / BUY LOW) of a joined label is a chip after the title, as in Players (S53); why on hover
+    const mk = L.slice(1).find(x => x === 'SELL HIGH' || x === 'BUY LOW'), mkC = mk ? `<i class="gl-lb o1mk ${P8LC(mk)}"${T.lwhy ? ` title="${esc(mk + ': ' + T.lwhy)}"` : ''}>${esc(mk)}</i>` : '';
     const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : mo && (D.injRet || {})[mo.p] && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? (D.injRet || {})[mo.p] : T.window_end ? String(T.window_end).slice(0, 10) : '';
     const C = {ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
     const sub = un || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
@@ -10895,7 +10899,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const nd = (al, l, b, sm, c) => `<div class="o1n o1n-${al}"${al === 'm' ? ` style="left:${l}%"` : ''}><i class="o1d-${c}"></i><b>${esc(b)}</b><small>${esc(sm)}</small></div>`;
     const rail = ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, V1D(end), mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 5 * 864e5 ? `written ${sd(wAt)}, more than 5 days ago` : '');
-    return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>` : ''}${rail}`; })();
+    return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };

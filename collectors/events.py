@@ -277,6 +277,31 @@ def proj_ctx(name):
 
 OUTLOOK_DAYS = 5   # KR-43 (Serhat 21 Kas 11:26): older than 5 days = outdated on the card and queued for a rewrite (was 14)
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
+BAND_DAYS, BAND_SLACK, BAND_AGE = 7, 10, 3     # K695 (Serhat 25 Kas 10:44, Rollins #223 with ROS Top 100–150): rank out of the band for 7+ days → review
+BAND_LIM = {"Top 10": 10, "Top 20": 20, "Top 35": 35, "Top 60": 60, "Top 100": 100, "Top 150": 150, "150+": 10 ** 6}
+
+
+def band_due(n, v, rk_now, rk_then, today):
+    """K695: the view's band (now_range during a dated window, else ros_range) and his season rank today and BAND_DAYS ago are both out of it
+    on the same side (BAND_SLACK places of slack) and the view is BAND_AGE+ days old → why, else None. Out players and short seasons skip;
+    a view rewritten that keeps its band waits BAND_AGE days before it is asked again (it must say why in the outlook)."""
+    if not v or v.get("role") == "out" or not rk_now or not rk_then or rk_now.get("gp", 0) < 8:
+        return None
+    win = v.get("window_end") and str(v["window_end"])[:10] >= today.isoformat() and v.get("now_range")
+    rg = v.get("now_range") if win else v.get("ros_range")
+    if not rg or len(rg) != 2 or rg[0] not in BAND_LIM or rg[1] not in BAND_LIM or (v.get("at") or "")[:10] > (today - dt.timedelta(days=BAND_AGE)).isoformat():
+        return None
+    order = list(BAND_LIM)
+    hi = BAND_LIM[rg[1]]
+    lo = ([0] + [BAND_LIM[t] for t in order])[order.index(rg[0])]
+    a, b = rk_now["rank"], rk_then["rank"]
+    side = "below" if a > hi + BAND_SLACK and b > hi + BAND_SLACK else "above" if a <= lo - BAND_SLACK and b <= lo - BAND_SLACK else ""
+    if not side:
+        return None
+    return (f"k695: season rank #{a} (#{b} {BAND_DAYS} days ago) has stayed {side} the view's {'now' if win else 'ROS'} band "
+            f"{rg[0]}–{rg[1]}; rewrite the band from his minutes and line, or say in the outlook why it holds")
+
+
 KR32_PER_RUN = 8                              # old views refreshed per run (KR-32)
 
 
@@ -516,6 +541,7 @@ def main():
     lo14 = (dt.date.fromisoformat(last_d) - dt.timedelta(days=13)).isoformat() if last_d else ""
     RK = ranks(rows, "0000", last_d) if last_d else {}
     RK14 = ranks(rows, lo14, last_d) if last_d else {}
+    RK7 = ranks(rows, "0000", (dt.date.fromisoformat(last_d) - dt.timedelta(days=BAND_DAYS)).isoformat()) if last_d else {}   # K695
     pts_g = {}
     for r in rows:
         pts_g.setdefault(r["gid"], {}).setdefault(r["team"], 0)
@@ -1075,6 +1101,12 @@ def main():
             pool.add(n)
     except Exception as e:                    # the check must never stop the event run
         print("kr32 check skipped:", e)
+    # K695 (Serhat 25 Kas): a band his rank has left for a week → review (rostered and pool players; the reason goes into the event)
+    for n, v in PST.items():
+        why_ = band_due(n, v, RK.get(n), RK7.get(n), today)
+        if why_:
+            DUE.setdefault(n, why_)
+            pool.add(n)
     # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
     LO = long_out(I, PST, by, today)
     for n, v in PST.items():

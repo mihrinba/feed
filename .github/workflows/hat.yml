@@ -77,6 +77,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 1
         run: python collectors/team_context.py
+      - name: "Çaylakların NBA öncesi sezonu (F215; eksik oyuncular, bir kez; bulunamayan 'yok' kaydıyla)"
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python collectors/prenba.py
       - name: Haftalık projeksiyon (F32; ağırlıklar Claude'un görüş kaydından, hesap yapay zekâsız)
         continue-on-error: true
         timeout-minutes: 2

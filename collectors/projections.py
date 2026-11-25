@@ -146,6 +146,20 @@ def priors(P):
 
 
 LGPCT = {}
+_PRE = {}
+
+
+def PRENBA(name):
+    """F215: his college season translated (collectors/prenba.translated), or None. The file is read once."""
+    if "d" not in _PRE:
+        try:
+            import importlib.util as iu
+            sp = iu.spec_from_file_location("prenba", os.path.join(os.path.dirname(os.path.abspath(__file__)), "prenba.py")); prenba = iu.module_from_spec(sp); sp.loader.exec_module(prenba)
+            _PRE["d"] = json.load(open(prenba.OUT, encoding="utf-8")) if os.path.exists(prenba.OUT) else {}
+            _PRE["f"] = prenba.translated
+        except Exception:
+            _PRE["d"], _PRE["f"] = {}, None
+    return _PRE["f"](name, _PRE["d"]) if _PRE.get("f") else None
 LGPOS = {}      # KR-33 / BBM check (16 Kas, Boozer TOV): a player with no past seasons is pulled toward his position's league rate per minute
 POSOF = {}
 
@@ -185,7 +199,14 @@ def simple_rates(rows, pri, P, pj):
     rate, adj = {}, {}
     if (pri or {}).get("t", {}).get("min", 0) < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
         L = LGPOS.get(POSOF.get(rows[-1]["name"], "")) if rows else None
-        if L and L["min"]:
+        C = PRENBA(rows[-1]["name"]) if rows and not P.get("prenba_off") else None
+        if C:   # F215 (Serhat 25 Kas): his last college season, translated to the NBA (collectors/prenba.py), instead of his position's average
+            PT = collections.Counter({x: C["rate"][x] * 1000 for x in CNT + VOL}); PT["min"] = 1000
+            for p, (mk, at) in {"p2": ("fgm2", "fga2"), "p3": ("tpm", "tpa"), "ft": ("ftm", "fta")}.items():
+                if p in C["pct"]:
+                    PTp[mk], PTp[at] = C["pct"][p] * 100, 100
+            young = (P.get("young") or {}).get("0", 1.0)
+        elif L and L["min"]:
             PT = collections.Counter({x: L[x] / L["min"] * 1000 for x in CNT + VOL}); PT["min"] = 1000
             young = (P.get("young") or {}).get("0", 1.0)
     for x in CNT + VOL:
