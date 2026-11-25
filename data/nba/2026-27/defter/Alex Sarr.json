@@ -7,8 +7,8 @@
    "at": "2026-11-18T08:00:00Z"
   },
   "role": {
-   "text": "Washington's starting center in every game he has played, at about 28 minutes next to Anthony Davis. Davis and Trae Young take the ball first, then AJ Dybantsa and Kyshawn George, so his shots fell from about 14 a game last season to 9. Minutes: 23-31 in every game but a 44-minute night in a long game at Detroit on Nov 12. Best guess: 28 minutes. A Davis absence brings his shots back.",
-   "at": "2026-11-18T08:00:00Z"
+   "text": "Washington's starting center in every game he has played, next to Anthony Davis. Davis and Trae Young take the ball first, then AJ Dybantsa and Kyshawn George, so his shots fell from about 14 a game last season to 9. Minutes: 23-31 through Nov 16 apart from a 44-minute night in a long game at Detroit on Nov 12, then 22, 20, 26 and 24. Best guess: 26 minutes, his season level. A Davis absence brings his shots back.",
+   "at": "2026-11-25T05:02:32Z"
   },
   "categories": {
    "text": "Rebounds and threes hold at last season's level. Points fell with the shots and that settles fast, so it stays near this season's rate. Blocks are the open question: 1.2 per 30 this season against 2.2 last season and 1.7 as a rookie; blocks settle in a few weeks, but a two-season record keeps the rate in between. The field goal (53%, on unusual finishing at the rim) should fall back toward last season's 48%, lower with more of his shots now threes.",
@@ -104,24 +104,24 @@
    "from": "2026-10-21",
    "to": null,
    "closed": false,
-   "text": "14 starts at 27.6 minutes: 11.8 points on 8.7 shots, 7.3 rebounds, 1.1 blocks, FG 52.5%. Missed Nov 2 (knee). Nov 12: 44 minutes and 30 points in a long game; Nov 15: 25 points in 27 minutes. Nov 18: only 22 minutes in a close win, three blocks.",
+   "text": "14 starts at 27.6 minutes: 11.8 points on 8.7 shots, 7.3 rebounds, 1.1 blocks, FG 52.5%. Missed Nov 2 (knee). Nov 12: 44 minutes and 30 points in a long game; Nov 15: 25 points in 27 minutes. Nov 18: only 22 minutes in a close win, three blocks. Nov 20: 20 minutes in a close win. Nov 22: 26 minutes in a 20-point win. Nov 24: 24 minutes with four fouls in a 15-point loss to Boston.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Starting center; 22 and 20 minutes in the last two close wins with no foul trouble or injury. Estimate trimmed to 27 minutes.",
-  "at": "2026-11-22T09:59:12Z",
-  "min": 27,
+  "text": "Starting center; four fouls held him to 24 minutes against Boston on Nov 24. Six games averaging 25 minutes without injury moved the estimate to 26 and the view to Top 150.",
+  "at": "2026-11-25T05:02:32Z",
+  "min": 26,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game",
-   "value": 27,
+   "value": 26,
    "conf": "medium",
-   "basis": "26.8 this season; 22 and 20 in the last two close wins without foul trouble; 27.2 and 27.1 the last two seasons",
-   "test": "10-game average; below 25 or above 31 moves the view"
+   "basis": "26.6 this season; 27, 31, 22, 20, 26 and 24 in the last six (25.0), no injury and foul trouble only on Nov 24; 27.2 and 27.1 the last two seasons",
+   "test": "6-game average; 28 or more lifts him back to the Top 100, below 22 drops him out of the Top 150"
   },
   {
    "id": "blk",
@@ -141,24 +141,24 @@
   }
  ],
  "view": {
-  "ros": "Top 100",
+  "ros": "Top 150",
   "range": [
    "Top 100",
    "Top 150"
   ],
   "line": {
-   "min": 27,
-   "pts": 11.97,
-   "reb": 7.11,
-   "ast": 1.67,
-   "stl": 0.83,
-   "blk": 1.44,
-   "tpm": 1.08,
-   "tov": 1.44,
+   "min": 26,
+   "pts": 11.53,
+   "reb": 6.85,
+   "ast": 1.6,
+   "stl": 0.8,
+   "blk": 1.39,
+   "tpm": 1.04,
+   "tov": 1.39,
    "fg": 0.47,
    "ft": 0.68
   },
-  "rank_est": 106
+  "rank_est": 117
  },
  "scenarios": [
   {
@@ -176,8 +176,26 @@
    "tier": "150+",
    "if": "minutes fall to 24 and the blocks stay near 1.2 per 30",
    "p": "long shot",
+   "status": "dropped",
+   "why": "at 25 minutes the line ranks about 127th, inside the Top 150; the view itself is now Top 150 at 26 minutes (new scenario min22)"
+  },
+  {
+   "id": "min22",
+   "dir": "down",
+   "tier": "150+",
+   "if": "minutes fall below 22",
+   "p": "possible",
    "status": "waiting",
-   "why": "about 127th at 25 minutes even with the blocks recovering"
+   "why": "about 159th at 22 minutes; 22 and 20 in two close wins show it can happen"
+  },
+  {
+   "id": "min28",
+   "dir": "up",
+   "tier": "Top 100",
+   "if": "minutes back to 28+",
+   "p": "possible",
+   "status": "waiting",
+   "why": "about 98th at 28 minutes; he played 27 to 31 before Nov 18"
   }
  ],
  "changes": [
@@ -192,8 +210,14 @@
    "what": "minutes 28 -> 27; Top 100 kept",
    "why": "22 and 20 minutes in two close wins with no foul trouble; the season average is 26.8",
    "event": "review:Alex Sarr:2026-11-22:due"
+  },
+  {
+   "at": "2026-11-25T05:02:32Z",
+   "what": "minutes 27 -> 26; Top 100 -> Top 150, range Top 100 to Top 150",
+   "why": "the 28+ minutes test missed at 25.0 over six games without injury; at 26 minutes, his season level, the line ranks about 115th",
+   "event": "watch:Alex Sarr:w4:miss"
   }
  ],
  "player": "Alex Sarr",
- "at": "2026-11-22T09:59:43Z"
+ "at": "2026-11-25T05:09:22Z"
 }
