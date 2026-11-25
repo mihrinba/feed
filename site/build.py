@@ -1292,6 +1292,13 @@ def dnp_cd_since(name):
     return next((g for g in sorted(_CD["d"].get(name, [])) if g >= x[1]), None)
 
 
+_PJ = {}
+def _PJW():
+    if "d" not in _PJ:
+        _PJ["d"] = load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}
+    return _PJ["d"]
+
+
 def view_extra(v, gp=0, name=None, cr=None):
     """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
     OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
@@ -1319,7 +1326,8 @@ def view_extra(v, gp=0, name=None, cr=None):
         if mo and v.get("role") != "out" and _inj_ret().get(mo["p"]):
             we = _inj_ret()[mo["p"]]   # K490: the window ends when the teammate is due back
         lb0 = lb
-        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"))
+        gpr = ((_PJW() or {}).get("players", {}).get(name) or {}).get("gp_rate")   # KR-59: does he play (rest nights)
+        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"), gp_rate=gpr)
         if lb != lb0:
             out["label0"] = lb0
         out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))
@@ -1328,6 +1336,9 @@ def view_extra(v, gp=0, name=None, cr=None):
     if lb and TR.label_parts(lb)[0] == "STASH" and v.get("role") != "out":
         _rk = str(v.get("ros") or "")
         lb = TR.SEP.join(["ROSTER" if _rk.startswith("Top ") else "WATCH"] + TR.label_parts(lb)[1:])
+        if _rk == "Top 150":   # KR-59 (R. Williams: a long-shot Top 35 made him a healthy STASH → ROSTER): the gray zone's own rule decides
+            lb = TR.final_label(lb, v, owned=name in _owned(), l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), rank=out.get("rk"),
+                                gp_rate=((_PJW() or {}).get("players", {}).get(name) or {}).get("gp_rate"))
     # KR-50 (Serhat 22 Kas 16:24, Kuminga: "Drop dememiz lazım, yeni etiket lazım, eğer değerli görmüyorsak"): a player on a league team whom our view
     # does not value — ROS 150+, not out (an injured one is STASH), no dated window still running — is DROP (the market part, if any, stays)
     if name and name in _owned() and v.get("ros") == "150+" and v.get("role") != "out" and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):

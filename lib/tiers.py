@@ -186,7 +186,7 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
         except ValueError:
             wk = None
         if wk is None or wk <= 3:
-            ok = lo <= O("Top 150") or (ti is not None and ti <= O(STASH_CEIL))
+            ok = (ros_i <= O("Top 150") and lo <= O("Top 150")) or (ti is not None and ti <= O(STASH_CEIL))   # Serhat 25 Kas 04:52 (Lawal #437: STASH from a Top 100–150+ range): the most likely ROS too
         elif wk <= 8:
             ok = ros_i <= O("Top 100") or (ti is not None and ti <= O(STASH_CEIL))
         else:
@@ -305,7 +305,7 @@ def _md(d):
         return ""
 
 
-def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None, rank=None):
+def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None, rank=None, gp_rate=None):
     """The shown label from label()'s output (lb). we = the window's end (the injury table's date when the window hangs on a teammate, K490)."""
     import datetime as _dt
     if not lb:
@@ -333,6 +333,27 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         sc += 1 if (v.get("upside") or "") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100") else 0
         return W if sc >= 2 else "WATCH" if sc >= 0 else None
 
+    def gray59():
+        # KR-59 (Serhat 24 Kas 22:48 "bağlayalım", 25 Kas 04:53 R. Williams: "konuşmuştuk, yapmamışsın"): the Top 101–150 zone by the role, not the
+        # form — ROSTER when a better tier is realistically in reach (the range's best end, an up-scenario that is not a long shot, or the
+        # upside tier at Top 100 or better) AND he plays (85%+ of his team's games); else BUBBLE (on the edge: holdable, replaceable),
+        # whoever owns him. The form only breaks ties: a cold one turns ROSTER into BUBBLE, a very cold one BUBBLE into nothing.
+        rr = v.get("ros_range") or []
+        best = [rr[0]] if rr and rr[0] in ORDER else []
+        best += [x.get("tier") for x in v.get("scenarios") or [] if isinstance(x, dict) and x.get("dir") == "up" and x.get("tier") in ORDER
+                 and "long" not in str(x.get("p") or "").lower()]
+        best += [v.get("upside")] if v.get("upside") in ORDER else []
+        ceil_ok = any(ORDER.index(b) <= ORDER.index("Top 100") for b in best)
+        plays = gp_rate is None or gp_rate >= .85
+        sc = 0
+        a, b, c = l5 or 999, l14 or 999, mt or 0
+        sc += 2 if a <= 100 else 1 if a <= 140 else -1 if a > 180 else 0
+        sc += 1 if b <= 110 else -1 if b > 180 else 0
+        sc += 1 if c >= 3 else -1 if c <= -3 else 0
+        if ceil_ok and plays:
+            return W if sc >= 0 else "BUBBLE"
+        return "BUBBLE" if sc >= -1 else None
+
     def upside():   # K599 / KR-53: a better tier is in reach — the range's best end above Top 150, an up-scenario, or an upside tier
         rr = v.get("ros_range") or []
         best = rr[0] if rr and rr[0] in ORDER else None
@@ -346,11 +367,8 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
     if m in base and tN <= 150:
         if tN <= 100:
             nw = W
-        elif upside():
-            nw = gray()
-        else:   # K599 / KR-53 (Serhat 23 Kas 09:42): Top 150 at best, no upside — hot form = a stream, not a roster spot
-            sc = gray()
-            nw = "STREAM · while hot" if sc == W else sc
+        else:   # KR-59 (replaces the form-only gray(): K599 / KR-53's "STREAM · while hot" and the gray WATCH)
+            nw = gray59()
         if nw is None:
             return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
     elif m == "STREAM" and ((v.get("rank_now") or 999) <= 130 or nN <= 100) and days is not None and days >= 10:
@@ -361,7 +379,7 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
     # is not worth starting even for a short window (Simons, Sensabaugh, Nesmith)
     if m == "STREAM" and not ((rank or 999) <= 150 or (l14 or 999) <= 150):
         return SEP.join(rest) or None
-    if m in ("CORE", "KEEP", "BUBBLE"):          # KR-52: never shown; worth a spot = ROSTER
+    if m in ("CORE", "KEEP"):          # KR-52: never shown; worth a spot = ROSTER (BUBBLE is shown since KR-59)
         m = "ROSTER"
     return SEP.join([m, *rest])
 

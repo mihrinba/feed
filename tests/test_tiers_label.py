@@ -183,16 +183,27 @@ def test_kr42_long_absence_needs_a_better_player():
     assert TR.label(V(("Top 150", "150+"), "150+", role="out", **{"return": "2027-02-25"}), today=t) is None
     assert TR.label(V(("Top 35", "Top 60"), "Top 60", role="out", **{"return": "2027-02-25"}), today=t) == "STASH"
     assert TR.label(V(("Top 100", "Top 150"), "Top 100", role="out", **{"return": "2026-12-20"}), today=t) == "STASH"     # ~4 weeks: Top 100 is enough
-    assert TR.label(V(("Top 150", "150+"), "150+", role="out", **{"return": "2026-12-01"}), today=t) == "STASH"         # short: as before
+    assert TR.label(V(("Top 150", "150+"), "150+", role="out", **{"return": "2026-12-01"}), today=t) is None             # short, but ROS 150+ (Serhat 25 Kas, Lawal: the most likely ROS counts too)
+    assert TR.label(V(("Top 150", "150+"), "Top 150", role="out", **{"return": "2026-12-01"}), today=t) == "STASH"     # short and ROS Top 150
 
 
 def test_k599_stream_while_hot_and_window_tier():
     """K599 / KR-53 (Serhat 23 Kas): Hunter (ROS Top 150, no upside, hot) → STREAM · while hot; Bassey (#157 season, Top 100 window to Dec 12) → ROSTER · until."""
     import datetime as dt
     hunter = {"rv": 13, "role": "own", "ros": "Top 150", "tier": "Top 150", "ros_range": ["Top 150", "150+"], "scenarios": [], "rank_now": 168}
-    assert TR.final_label("ROSTER", hunter, l5=52, l14=51, mt=4.2, rank=172) == "STREAM · while hot"
-    assert TR.final_label("ROSTER", hunter, l5=150, l14=150, mt=0, rank=172) == "WATCH"           # orta form
+    assert TR.final_label("ROSTER", hunter, l5=52, l14=51, mt=4.2, rank=172) == "BUBBLE"     # KR-59: no realistic ceiling above Top 150 → BUBBLE (was STREAM · while hot)
+    assert TR.final_label("ROSTER", hunter, l5=150, l14=150, mt=0, rank=172) == "BUBBLE"          # orta form (KR-59: was WATCH)
     assert TR.final_label("ROSTER", {**hunter, "ros_range": ["Top 100", "150+"]}, l5=52, l14=51, mt=4.2, rank=172) == "ROSTER"   # upside var
     bassey = {"rv": 13, "role": "borrowed", "ros": "150+", "tier": "Top 100", "ros_range": ["Top 150", "150+"], "rank_now": 158, "window_end": "2026-12-12"}
     assert TR.final_label("STREAM", bassey, we="2026-12-12", today=dt.date(2026, 11, 23), l5=121, l14=123, rank=157).startswith("ROSTER · until")
     assert TR.final_label("STREAM", {**bassey, "tier": "Top 150"}, we="2026-12-12", today=dt.date(2026, 11, 23), l5=121, l14=123, rank=157) == "STREAM"
+
+
+def test_kr59_gray_zone_by_role():
+    """KR-59 (Serhat 24–25 Kas): Top 101–150 — ROSTER when a Top 100 ceiling is realistic and he plays 85%+; else BUBBLE; the form breaks ties."""
+    ware = V(("Top 150", "Top 60"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "Turner out", "p": "possible"}])
+    assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.91) == "ROSTER"
+    rwill = V(("Top 150", "150+"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "24+ min", "p": "long shot"}])
+    assert TR.final_label("ROSTER", rwill, l5=150, l14=153, mt=0, rank=127, gp_rate=.77) == "BUBBLE"       # a long shot and rest nights
+    assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.70) == "BUBBLE"        # plays too little
+    assert TR.final_label("ROSTER", ware, l5=200, l14=190, mt=-4, rank=168, gp_rate=.91) == "BUBBLE"       # cold form: ROSTER → BUBBLE
