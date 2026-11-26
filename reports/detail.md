@@ -52,21 +52,21 @@
 - +1.8 Trayce Jackson-Davis (TOR) · son 2 maç: 10dk 4.0p 2.0r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç
 - +1.8 Christian Anderson (CHA) · son 3 maç: 25dk 14.7p 1.3r 3.0 3PM FG %62 · dakikası arttı: son 3 maç 25dk (önceki maçlar 12) · Dennis Schroder yokken 21dk (normalde 10); Dennis Schroder dönüşü ~12.12 bekleniyor · Grayson Allen yokken 22dk (normalde 13); Grayson Allen dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
 - +1.5 Isaiah Stewart (MEM) · son 4 maç: 18dk 9.8p 3.2r 1.2b FG %53 · dakikası arttı: son 3 maç 19dk (önceki maçlar 14) · gelecek hafta 5 maç · dün gece yedekten: 14dk 10.0p 3.0r 1.0s 2.0b 2.0 3PM FG %67 (maç değeri +3.1)
-- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
-- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
-- +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç
+- +1.4 Amari Williams (BOS) · gelecek hafta 5 maç
 - +1.4 Blake Hinson (UTA) · gelecek hafta 5 maç
-- +1.4 Otega Oweh (OKC) · gelecek hafta 5 maç
-- +1.4 Kam Jones (MIL) · gelecek hafta 5 maç
-- +1.4 Adam Flagler (SAC) · gelecek hafta 5 maç
-- +1.4 CJ Huntley (PHX) · gelecek hafta 5 maç
+- +1.4 Julian Phillips (HOU) · gelecek hafta 5 maç
 - +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
-- +1.4 Jalen Wilson (ATL) · gelecek hafta 5 maç
-- +1.4 Rafael Castro (ATL) · gelecek hafta 5 maç
+- +1.4 Julian Strawther (DEN) · gelecek hafta 5 maç
+- +1.4 Ernest Udeh Jr. (CLE) · gelecek hafta 5 maç
+- +1.4 Johnny Furphy (IND) · gelecek hafta 5 maç
+- +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç
+- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
 - +1.4 Tyler Bilodeau (BKN) · gelecek hafta 5 maç
-- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
-- +1.4 Kevin McCullar Jr. (TOR) · gelecek hafta 5 maç
+- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
+- +1.4 Quadir Copeland (HOU) · gelecek hafta 5 maç
+- +1.4 Michael Ajayi (CHA) · gelecek hafta 5 maç
 - +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
+- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
 
 ## 2026-11-25 gecesi boştakilerden öne çıkanlar
 - De'Anthony Melton (GSW) ilk5: 27dk 24.0p 4.0r 1.0s 1.0b 8.0 3PM FG %57
