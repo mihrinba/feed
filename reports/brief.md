@@ -4,18 +4,19 @@ _Son maç günü: 2026-11-25_
 **Ekleme hakkı:** H6 (2026-11-23 – 2026-11-29): 2/3 kullanıldı, **1 kaldı** · FAAB kalan $11 · hamle kaydı 2026-11-27 tarihine kadar (sonrası dosyada yoksa sayılmadı)
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
-- IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Neemias Queta).
-- Bırakma sırası (görüşe göre, en zayıftan): Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-25); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-25); Charles Bassey (ROS Top 150–150+ · STREAM · dönem Top 100 ~12.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-23)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves, Alex Caruso, Kel'el Ware, Grayson Allen, Davion Mitchell
+- IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Alex Caruso).
+- Bırakma sırası (görüşe göre, en zayıftan): Alex Caruso (ROS Top 150–150+ · BUBBLE · görüş 2026-11-27); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-25); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-25)
+- Bırakılmaz (CORE / STASH): Grayson Allen, Kel'el Ware, Karl-Anthony Towns, Austin Reaves, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
-- **Kevin Huerter (DET)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 · H7 5 maç · son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42 — John Collins'den iyi değil (görüşe göre)
-- **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 21dk 7.3p 5.3r 1.3s 1.7 3PM FG %35 — John Collins'den iyi değil (görüşe göre)
-- **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-25 · H7 5 maç · son 3 maç: 18dk 4.7p 4.0r 1.3b — John Collins'den iyi değil (görüşe göre)
-- **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-24 · H7 5 maç · son 2 maç: 30dk 5.5p 6.0r 1.0b FG %23 — John Collins'den iyi değil (görüşe göre)
-- **Jaxson Hayes (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23 · H7 5 maç · son 1 maç: 28dk 18.0p 14.0r FG %88 — John Collins'den iyi değil (görüşe göre)
-- **Tre Jones (CHI)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-22 · H7 5 maç · son 4 maç: 21dk 11.8p 2.8r 1.0s FG %37 — John Collins'den iyi değil (görüşe göre)
-- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 15dk 4.0p 2.0r FG %31 — John Collins'den iyi değil (görüşe göre)
+- **Allen Graves (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 100 ~3.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-25 · H7 5 maç · son 2 maç: 32dk 13.5p 6.0r 2.0s 2.0 3PM FG %57 — Alex Caruso yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: daha az top kaybı)
+- **Kevin Huerter (DET)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 · H7 5 maç · son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42 — Alex Caruso'den iyi değil (görüşe göre)
+- **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 21dk 7.3p 5.3r 1.3s 1.7 3PM FG %35 — Alex Caruso'den iyi değil (görüşe göre)
+- **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-25 · H7 5 maç · son 3 maç: 18dk 4.7p 4.0r 1.3b — Alex Caruso'den iyi değil (görüşe göre)
+- **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-24 · H7 5 maç · son 2 maç: 30dk 5.5p 6.0r 1.0b FG %23 — Alex Caruso'den iyi değil (görüşe göre)
+- **Jaxson Hayes (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23 · H7 5 maç · son 1 maç: 28dk 18.0p 14.0r FG %88 — Alex Caruso'den iyi değil (görüşe göre)
+- **Tre Jones (CHI)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-22 · H7 5 maç · son 4 maç: 21dk 11.8p 2.8r 1.0s FG %37 — Alex Caruso'den iyi değil (görüşe göre)
+- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 15dk 4.0p 2.0r FG %31 — Alex Caruso'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 11/23/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
@@ -28,17 +29,21 @@ _Son maç günü: 2026-11-25_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is questionable for Friday's game against the Spurs. → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is listed as out for Wednesday's game versus the Warriors. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
+- 🆕 **Tyrese Haliburton** (IND, Adi) Out: Haliburton (hamstring) has been ruled out per Scott Agness of FieldhouseFiles.com for Friday's game against the 76ers. The guard participated in practice activi → dakika açılabilir: Aaron Nesmith, Obi Toppin, Jarace Walker
 - 🆕 **Stephen Curry** (GSW, Wonderkid) Out: Curry (abdomen) will be re-evaluated Friday after Thanksgiving, Anthony Slater of ESPN.com reports. → dakika açılabilir: Draymond Green, Gui Santos, Will Richard
 - Sakatlık listesinden çıkanlar (sahipli): Yaxel Lendeborg, Victor Wembanyama
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
-- **Jaxson Hayes (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23 — John Collins'den iyi değil (görüşe göre)
+- **Allen Graves (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 100 ~3.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-25 — Alex Caruso yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: daha az top kaybı)
+  - Veride: dakikası arttı: son 3 maç 32dk (önceki maçlar 12); ilk beşe girdi; Kawhi Leonard yokken 17dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor; RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor
+  - son 2 maç: 32dk 13.5p 6.0r 2.0s 2.0 3PM FG %57 · gelecek hafta 5 maç
+- **Jaxson Hayes (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23 — Alex Caruso'den iyi değil (görüşe göre)
   - Veride: hücumda daha fazla top alıyor
   - son 1 maç: 28dk 18.0p 14.0r FG %88 · gelecek hafta 5 maç
-- **Kevin Huerter (DET)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 — John Collins'den iyi değil (görüşe göre)
+- **Kevin Huerter (DET)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 — Alex Caruso'den iyi değil (görüşe göre)
   - Veride: dakikası arttı: son 3 maç 33dk (önceki maçlar 26) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Duncan Robinson yokken 34dk (normalde 24); Duncan Robinson dönüşü ~29.11 bekleniyor (gelecek haftadan önce); Cade Cunningham yokken 34dk (normalde 26) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor
   - son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42 · gelecek hafta 5 maç
-- **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-24 — John Collins'den iyi değil (görüşe göre)
+- **Aaron Nesmith (IND)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-24 — Alex Caruso'den iyi değil (görüşe göre)
   - Veride: Tyrese Haliburton yokken 29dk (normalde 20); Tyrese Haliburton dönüşü ~13.12 bekleniyor
   - son 2 maç: 30dk 5.5p 6.0r 1.0b FG %23 · gelecek hafta 5 maç
 - **Jose Alvarado (NYK)** — ROS 150+ · görüş 2026-11-22
@@ -56,25 +61,22 @@ _Son maç günü: 2026-11-25_
 - **Zaccharie Risacher (DAL)** — ROS Top 150–150+ · görüş 2026-11-25
   - Veride: ilk beşe girdi
   - son 3 maç: 26dk 12.7p 7.0r FG %53 · gelecek hafta 4 maç
-- **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-25
-  - Veride: Kawhi Leonard yokken 19dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor; RJ Barrett yokken 22dk (normalde 18); RJ Barrett dönüşü ~13.12 bekleniyor
-  - son 2 maç: 16dk 11.5p 3.5r 2.5 3PM FG %69 · gelecek hafta 5 maç
 
 ## 5. Kadrom
 - ⚠️ Grayson Allen: Out: Allen (concussion) has been ruled out for Wednesday's game against Chicago.
 - ⚠️ Austin Reaves: Out: Reaves (heel) is questionable for Friday's game against the Spurs.
 - ⚠️ Zach LaVine: gün gün: LaVine (knee) is listed as out for Wednesday's game versus the Warriors.
 - Dün gece iyi: Karl-Anthony Towns 33dk 12.0p 10.0r 1.0s 3.0b 1.0 3PM FG %50 · Tyler Herro 37dk 28.0p 2.0r 3.0s 3.0 3PM FG %50 · Alex Caruso 26dk 11.0p 2.0r 2.0s 4.0b 3.0 3PM FG %44 · Kel'el Ware 22dk 13.0p 14.0r 2.0b 1.0 3PM FG %60
-- Dün gece kötü: Davion Mitchell 40dk 20.0p 4.0r 3.0 3PM FG %50
 
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG%, TO · geride PTS, REB, AST, STL, 3PM, FT% · oynanan maç 11–18 · kalan maç 19–16
 - Gelecek hafta (H7, Emekli): benim ilk 10 47 maç vs Emekli 49
-- H7 önerilen ilk 10: Tyler Herro 5, Karl-Anthony Towns† 5, Matisse Thybulle 4, Austin Reaves 4, Alex Caruso 5, Charles Bassey† 4, Zach LaVine 5, Grayson Allen† 5, John Collins 5, Davion Mitchell 5 · yedek: Neemias Queta† 5, Kel'el Ware 5
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Charles Bassey C (bbm), Grayson Allen F/G (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Emekli'a karşı tahmin (bu lineup'la): rahat önde FT% · çekişmeli STL, BLK, 3PM, FG%, TO · geride PTS, REB · punt: AST (31%)
-- En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +5%, BLK +5%, FT% -12%, TO -4%)
+- H7 önerilen ilk 10: John Collins 5, Charles Bassey† 4, Moussa Diabate† 5, Matisse Thybulle 4, Zach LaVine 5, Kel'el Ware 5, Karl-Anthony Towns† 5, Austin Reaves 4, Alex Caruso 5, Tyler Herro 5 · yedek: Grayson Allen† 5, Neemias Queta† 5
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Charles Bassey C (bbm), Moussa Diabate C (bbm), Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (1%)
+- En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +3%, REB +11%, BLK +6%, FT% -15%, TO -4%)
 
 ## Kontrol (docs/tavsiye.md)
-- ✅ 13/13 kural geçti
+- ❌ Bırakma sırasının başı kısa süreli sakatlık yüzünden orada değil: Alex Caruso (maç içi sakatlık)
+- Geçen: 12/13
 
