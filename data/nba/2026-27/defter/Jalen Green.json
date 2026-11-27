@@ -118,19 +118,19 @@
   }
  ],
  "today": {
-  "text": "Starting guard whose minutes are rising: 37 (overtime) and 35 in his last two, 30.8 over five. Even at 30 minutes the line ranks about 160th. Healthy.",
-  "at": "2026-11-27T12:41:47Z",
-  "min": 27,
+  "text": "Starting guard at about 30 minutes: 30.8 over his last five, with 37 and 35 in the last two. The shots have not followed, so the line sits just outside the Top 150. Healthy.",
+  "at": "2026-11-27T16:31:40Z",
+  "min": 30,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game over the rest of the season",
-   "value": 27,
+   "value": 30,
    "conf": "medium",
-   "basis": "27, 30, 25 and 37 (overtime) since Nov 16 after three games at 21; 28.0 over the last five and 27.4 for the season; Gillespie and Goodwin share guard time",
-   "test": "10-game average; above 30 with more shots moves the view"
+   "basis": "27, 30, 25, 37 (overtime) and 35 from Nov 16 to Nov 25, 30.8 over five games, after three games at 21 in mid-November; season 27.9",
+   "test": "10-game average; back under 27 returns the view to 150+ only; above 32 with more shots moves it up"
   },
   {
    "id": "usage",
@@ -144,22 +144,22 @@
  "view": {
   "ros": "150+",
   "range": [
-   "150+",
+   "Top 150",
    "150+"
   ],
   "line": {
-   "min": 27,
-   "pts": 13.05,
-   "reb": 3.69,
-   "ast": 3.15,
-   "stl": 0.9,
-   "blk": 0.32,
-   "tpm": 1.35,
-   "tov": 2.25,
+   "min": 30,
+   "pts": 14.5,
+   "reb": 4.1,
+   "ast": 3.5,
+   "stl": 1.0,
+   "blk": 0.35,
+   "tpm": 1.5,
+   "tov": 2.5,
    "fg": 0.42,
    "ft": 0.76
   },
-  "rank_est": 212
+  "rank_est": 190
  },
  "scenarios": [],
  "changes": [
@@ -174,8 +174,14 @@
    "what": "minutes assumption 24 -> 27; 150+ kept, range 150+",
    "why": "four of his last five games reached 25 minutes (28.0 average); at 27 minutes this line ranks about 208th (the projection's about 183rd) and even 30 about 158th, so the tier holds",
    "event": "game:Jalen Green:2026-11-23"
+  },
+  {
+   "at": "2026-11-27T16:31:40Z",
+   "what": "minutes assumption 27 -> 30; 150+ kept, range now Top 150 to 150+",
+   "why": "the 24-minute watch hit at 30.8 over five games; at 30 minutes the line ranks about 159th and at 33 about 139th, but usage stayed near 21 per 36",
+   "event": "watch:Jalen Green:w3:hit"
   }
  ],
  "player": "Jalen Green",
- "at": "2026-11-27T15:43:01Z"
+ "at": "2026-11-27T16:33:41Z"
 }
