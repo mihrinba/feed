@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25T18:02:36Z",
+ "updated": "2026-11-27T12:23:19Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -18154,48 +18154,65 @@
   },
   "Brandon Williams": {
    "role": "own",
-   "scenarios": [],
-   "window": "",
-   "window_end": null,
+   "tier": "150+",
    "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "tier": "150+",
-   "outlook": "Close to returning from a left hamstring strain; healthy, he is a bench scoring guard at about 15 minutes with points and free throws, little else. Stephen Curry's and Jimmy Butler III's long absences opened guard minutes, but De'Anthony Melton, Will Richard and LJ Cryer took them. Moses Moody's return from his knee would crowd the guard rotation further.",
+   "rank_now": 231,
+   "window": "",
+   "window_end": null,
+   "scenarios": [],
+   "now_why": "Back from a hamstring strain as a bench scoring guard at about 15 minutes.",
+   "changes": "Moses Moody's return (~Dec 1) crowds the guards",
+   "outlook": "Back from a left hamstring strain as a bench scoring guard at about 15 minutes, with points and free throws and little else. Without Stephen Curry he played about 21 before the injury, against 14 with Curry, but De'Anthony Melton and Will Richard now hold most of those guard minutes. Moses Moody's return from his knee would crowd the guards further. Jimmy Butler III's absence has not changed his role.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Stephen Curry"
+    },
     {
      "k": "starter",
      "v": false
     },
     {
      "k": "min",
-     "lo": 11,
-     "hi": 19
+     "lo": 12,
+     "hi": 20
     }
    ],
-   "changes": "Moses Moody's return (~Dec 1) crowds the guards",
    "proj": {
     "min": 15,
-    "ramp": [
-     11,
-     13
-    ],
-    "dtd": {
-     "call": "questionable",
-     "games": 1,
-     "why": "hamstring; the coach called him questionable for the Kings a day after saying he was on track"
+    "mate": {
+     "p": "Stephen Curry",
+     "min_out": 17,
+     "min_back": 15,
+     "back_sure": false
     },
-    "why": "Back from the hamstring as a bench guard at about 15 minutes after a couple of shorter games.",
-    "at": "2026-11-25T05:05:36Z"
+    "why": "A bench guard at about 17 minutes while Curry is out and 15 after, sharing the guard minutes with Melton and Richard.",
+    "at": "2026-11-27T12:22:18Z"
    },
-   "now_why": "Questionable to return from a hamstring strain; a 15-minute bench scorer when back.",
-   "rank_now": 228,
-   "checked_at": "2026-11-25T05:05:36Z",
-   "at": "2026-11-25T05:09:22Z",
+   "outlook_at": "2026-11-27T12:22:18Z",
+   "checked_at": "2026-11-27T12:22:18Z",
    "rv": 13,
+   "at": "2026-11-27T12:23:19Z",
    "history": [
+    {
+     "at": "2026-11-25T05:09:22Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 228,
+     "rv": 13,
+     "now_why": "Questionable to return from a hamstring strain; a 15-minute bench scorer when back."
+    },
     {
      "at": "2026-11-19T06:58:37Z",
      "tier": "150+",
@@ -18268,15 +18285,6 @@
      "rank_now": 192,
      "rv": 11,
      "now_why": "Bench scorer at 18 minutes; volume without efficiency."
-    },
-    {
-     "at": "2026-11-06T19:41:25Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "rank_now": 191,
-     "rv": 10
     }
    ]
   },
@@ -27418,9 +27426,6 @@
    ]
   },
   "Cade Cunningham": {
-   "rv": 13,
-   "at": "2026-11-25T05:54:15Z",
-   "tag": null,
    "role": "own",
    "tier": "Top 20",
    "ros": "Top 20",
@@ -27428,9 +27433,12 @@
     "Top 10",
     "Top 20"
    ],
-   "rank_now": 16,
-   "now_why": "First option and lead creator at about 34 minutes; the sore right knee has cost him two games.",
-   "outlook": "Detroit's first option and lead creator at about 34 minutes: points, assists, free throws, and steals and blocks for a guard, with three turnovers a night the cost. Neither absence beside him has changed the job: his assists held without Jalen Duren last season, and without Duncan Robinson he played the same minutes with more assists and fewer free throws. The sore right knee has cost single games, not the role.",
+   "rank_now": 15,
+   "window": "",
+   "window_end": null,
+   "scenarios": [],
+   "now_why": "First option and lead creator at about 34 minutes; the sore right knee keeps costing single games.",
+   "outlook": "Detroit's first option and lead creator at about 34 minutes: points, assists, free throws, and steals and blocks for a guard, with three turnovers a night the cost. His sore right knee keeps costing him single games, and he has played his full load in between. Neither Jalen Duren's nor Duncan Robinson's absence has changed the job. A longer knee absence, not the role, is the risk.",
    "deps": [
     {
      "k": "starter",
@@ -27444,19 +27452,33 @@
    "proj": {
     "min": 34,
     "dtd": {
-     "call": "questionable",
+     "call": "out",
      "games": 1,
-     "why": "right knee soreness; listed probable, then ruled out Nov 24, his second single-game absence in a week"
+     "why": "right knee soreness; ruled out for Friday against Milwaukee, his third single-game absence with it"
     },
-    "why": "Same first-option role at about 34 minutes; the hot November shooting is pulled toward his career rates.",
-    "at": "2026-11-25T05:54:15Z"
+    "why": "Same first-option role at about 34 minutes; the knee has cost single games, not minutes.",
+    "at": "2026-11-27T12:22:18Z"
    },
-   "window": "",
-   "window_end": null,
-   "scenarios": [],
-   "outlook_at": "2026-11-25T08:00:47Z",
-   "checked_at": "2026-11-25T08:00:47Z",
+   "outlook_at": "2026-11-27T12:22:18Z",
+   "checked_at": "2026-11-27T12:22:18Z",
+   "rv": 13,
+   "at": "2026-11-27T12:23:19Z",
    "history": [
+    {
+     "at": "2026-11-25T05:54:15Z",
+     "tier": "Top 20",
+     "role": "own",
+     "window": "",
+     "ros": "Top 20",
+     "ros_range": [
+      "Top 10",
+      "Top 20"
+     ],
+     "scenarios": [],
+     "rank_now": 16,
+     "rv": 13,
+     "now_why": "First option and lead creator at about 34 minutes; the sore right knee has cost him two games."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "Top 20",
@@ -27531,21 +27553,6 @@
      "rank_now": 7,
      "rv": 13,
      "now_why": "First option and lead creator at 35 minutes; more free throws, fewer assists than last season."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 20",
-     "role": "own",
-     "ros": "Top 20",
-     "ros_range": [
-      "Top 10",
-      "Top 20"
-     ],
-     "scenarios": [],
-     "rank_now": 10,
-     "rv": 12,
-     "change_why": "ranked 10th, projection 9th",
-     "now_why": "First option and lead creator at 34.6 minutes; ranked 10th, with 3.2 turnovers the cost."
     }
    ]
   },
@@ -28635,7 +28642,6 @@
    ]
   },
   "Javonte Green": {
-   "rank_now": 196,
    "role": "own",
    "tier": "150+",
    "ros": "150+",
@@ -28643,36 +28649,59 @@
     "150+",
     "150+"
    ],
+   "rank_now": 183,
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "now_why": "Bench wing at about 17 minutes with Robinson out; one start when Cunningham also sat.",
-   "outlook": "Veteran bench wing at about 17 minutes behind Ausar Thompson and Kevin Huerter while Duncan Robinson's quad keeps him out. He offers a steal and a three a game on weak shooting, which is not enough to roster; big minutes come only on nights Cade Cunningham or several wings sit. Jalen Duren's absence has not changed his role. Robinson's return takes him back to about 15.",
+   "now_why": "Bench wing at about 21 minutes while Robinson is out; about 15 once he is back.",
+   "changes": "Cunningham (~Nov 29) and Robinson returns cut his minutes",
+   "outlook": "Veteran bench wing filling Duncan Robinson's minutes while the quadriceps strain keeps Robinson out: about 21 a night, more when Cade Cunningham also sits. He brings a steal and a three a game on few shots, not enough to roster even at those minutes. When Robinson returns he goes back to about 15 behind Ausar Thompson and Kevin Huerter. Jalen Duren's absence has not changed his role.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Duncan Robinson"
     },
     {
+     "k": "starter",
+     "v": false
+    },
+    {
      "k": "min",
-     "lo": 12,
-     "hi": 20
+     "lo": 18,
+     "hi": 26
     }
    ],
    "proj": {
     "min": 15,
     "mate": {
      "p": "Duncan Robinson",
-     "min_out": 18,
+     "min_out": 21,
      "min_back": 15,
      "back_sure": false
     },
-    "why": "Bench wing at about 18 minutes while Robinson is out and 15 after.",
-    "at": "2026-11-20T06:58:48Z"
+    "why": "About 21 bench minutes while Robinson is out and about 15 after, as in his games with Robinson.",
+    "at": "2026-11-27T12:22:18Z"
    },
-   "at": "2026-11-20T07:02:05Z",
+   "outlook_at": "2026-11-27T12:22:18Z",
+   "checked_at": "2026-11-27T12:22:18Z",
    "rv": 13,
+   "at": "2026-11-27T12:23:19Z",
    "history": [
+    {
+     "at": "2026-11-20T07:02:05Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 196,
+     "rv": 13,
+     "now_why": "Bench wing at about 17 minutes with Robinson out; one start when Cunningham also sat."
+    },
     {
      "at": "2026-11-19T08:07:48Z",
      "tier": "150+",
@@ -28748,15 +28777,6 @@
      ],
      "rank_now": 213,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:42:04Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "rank_now": 208,
-     "rv": 10
     }
    ]
   },
@@ -46060,7 +46080,6 @@
    "history": []
   },
   "LJ Cryer": {
-   "rank_now": 320,
    "role": "own",
    "tier": "150+",
    "ros": "150+",
@@ -46068,45 +46087,54 @@
     "150+",
     "150+"
    ],
+   "rank_now": 328,
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "now_why": "Third-string guard at about 12 bench minutes; threes and little else.",
-   "outlook": "Third-string guard who has lost the open start to De'Anthony Melton: about 12 bench minutes while Stephen Curry is out, under 10 when the backcourt is healthy. His value is threes; he adds few rebounds, steals or assists, so even his 24-minute nights left him far outside standard rosters. Brandon Williams's return cuts the bench minutes further, and Jimmy Butler III's absence has not changed his role.",
-   "outlook_at": "2026-11-23T06:58:33Z",
+   "now_why": "Out of the rotation since Brandon Williams returned; threes only when the guards thin out.",
+   "changes": "Moses Moody's return (~Dec 1) crowds the guards",
+   "outlook": "Third-string guard who fell out of the rotation when Brandon Williams returned from his hamstring, after De'Anthony Melton had already taken the open start. His value is threes alone, and even his longer nights left him far outside standard rosters. Stephen Curry's absence is what kept him in the rotation; Curry's return buries him further. Jimmy Butler III's absence has not changed his role.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Stephen Curry"
     },
     {
-     "k": "mate_out",
-     "p": "Brandon Williams"
-    },
-    {
      "k": "starter",
      "v": false
-    },
-    {
-     "k": "min",
-     "lo": 8,
-     "hi": 16
     }
    ],
    "proj": {
-    "min": 8,
+    "min": 6,
     "mate": {
      "p": "Stephen Curry",
-     "min_out": 13,
-     "min_back": 8,
+     "min_out": 8,
+     "min_back": 6,
      "back_sure": false
     },
-    "why": "About 12 bench minutes while Curry is out now that Melton starts, under 10 with a healthy backcourt.",
-    "at": "2026-11-23T06:58:33Z"
+    "why": "Outside the rotation with the guards healthy; a few minutes on nights a guard sits, fewer once Curry is back.",
+    "at": "2026-11-27T12:22:18Z"
    },
+   "outlook_at": "2026-11-27T12:22:18Z",
+   "checked_at": "2026-11-27T12:22:18Z",
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-11-27T12:23:19Z",
    "history": [
+    {
+     "at": "2026-11-23T07:02:18Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 320,
+     "rv": 13,
+     "now_why": "Third-string guard at about 12 bench minutes; threes and little else."
+    },
     {
      "at": "2026-11-17T06:51:50Z",
      "tier": "150+",
