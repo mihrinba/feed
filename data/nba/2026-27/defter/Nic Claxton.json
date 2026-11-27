@@ -104,31 +104,31 @@
    "from": "2026-11-08",
    "to": null,
    "closed": false,
-   "text": "Debut Nov 8 off the bench on a minutes limit: 18, 16 and 22 minutes, a missed game on Nov 14, then 17 and 22. 9.0 points, 4.4 rebounds and 0.8 blocks in 19 minutes a game, 17 of 25 from the field. Jalen Smith has started every game at center. Nov 20: first start of the season, 29 minutes, with Smith out ill. Nov 22: missed the game against Denver with an illness. Nov 23: back from the illness off the bench, 23 minutes, 6 points and 6 rebounds in a 14-point win over Cleveland; Smith started. The 24-minute watch missed at 22.8 over four games, one of them still on the limit.",
+   "text": "Debut Nov 8 off the bench on a minutes limit: 18, 16 and 22 minutes, a missed game on Nov 14, then 17 and 22. 9.0 points, 4.4 rebounds and 0.8 blocks in 19 minutes a game, 17 of 25 from the field. Jalen Smith has started every game at center. Nov 20: first start of the season, 29 minutes, with Smith out ill. Nov 22: missed the game against Denver with an illness. Nov 23: back from the illness off the bench, 23 minutes, 6 points and 6 rebounds in a 14-point win over Cleveland; Smith started. The 24-minute watch missed at 22.8 over four games, one of them still on the limit. Nov 25: started with Smith ill again, 29 minutes, 10 points on 5 of 7 and 4 blocks in a two-point win over Charlotte.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Back from the illness on Nov 23 off the bench: 23 minutes while Smith kept the start. Backup center at about 26 minutes in a shared job; off the limit he has played 22, 29 (a start) and 23.",
-  "at": "2026-11-24T04:59:48Z",
-  "min": 26,
+  "text": "Backup center behind Smith at about 23 minutes, the starter when Smith sits. Nov 25: started for an ill Smith, 29 minutes and four blocks in a two-point win over Charlotte. Season estimate about 25 counting the spot starts.",
+  "at": "2026-11-27T12:43:32Z",
+  "min": 25,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
-   "what": "minutes once the limit is gone",
-   "value": 26,
+   "what": "minutes per game, counting spot starts",
+   "value": 25,
    "conf": "low",
-   "basis": "16 to 22 so far on a limit; 26.9 and 27.8 the last two seasons; Smith has started every game and played 21 to 32",
-   "test": "5-game average; below 23 or above 29 moves the view"
+   "basis": "22 and 23 off the bench behind Smith since the limit ended, 29 in both starts when Smith was ill; Smith has missed two of the last six games",
+   "test": "5-game average; below 23 moves the view to 150+"
   },
   {
    "id": "start",
    "what": "takes the starting job from Smith",
    "value": "no",
    "conf": "low",
-   "basis": "Smith has started every game, at 28 to 32 minutes before Nov 18; Claxton has come off the bench in all five",
+   "basis": "Smith started every game he was available for; Claxton's two starts (Nov 20 and Nov 25) both came with Smith ill",
    "test": "starts in 3 of the next 6"
   },
   {
@@ -147,18 +147,18 @@
    "150+"
   ],
   "line": {
-   "min": 26,
-   "pts": 10.83,
-   "reb": 6.41,
-   "ast": 2.77,
-   "stl": 0.69,
-   "blk": 1.08,
+   "min": 25,
+   "pts": 10.42,
+   "reb": 6.17,
+   "ast": 2.67,
+   "stl": 0.67,
+   "blk": 1.04,
    "tpm": 0.04,
-   "tov": 1.17,
+   "tov": 1.12,
    "fg": 0.58,
    "ft": 0.6
   },
-  "rank_est": 146
+  "rank_est": 157
  },
  "scenarios": [
   {
@@ -167,8 +167,8 @@
    "tier": "Top 100",
    "if": "he wins the start and plays 32+ minutes",
    "p": "possible",
-   "status": "waiting",
-   "why": "about 99th at 32 minutes on these rates"
+   "status": "dropped",
+   "why": "both of his starts came at 29 minutes, about 118th; 32+ as a starter is not in sight while Smith holds the job"
   },
   {
    "id": "bench22",
@@ -186,8 +186,14 @@
    "what": "notebook set up at Top 150 (about 146th at 26 minutes), range Top 150 to 150+",
    "why": "a shared 26-minute center role on his last two seasons' rates; blocks fading and free throws poor keep it at the edge of the Top 150",
    "event": "defter kurulumu (KR-30)"
+  },
+  {
+   "at": "2026-11-27T12:43:32Z",
+   "what": "minutes estimate 26 to 25; view stays Top 150 (about 157th, inside the 10-place margin); up scenario min32 dropped",
+   "why": "off the bench he has played 22 and 23 behind Smith; his two starts, both for a Smith illness, came at 29",
+   "event": "game:Nic Claxton:2026-11-25"
   }
  ],
  "player": "Nic Claxton",
- "at": "2026-11-24T05:04:24Z"
+ "at": "2026-11-27T15:44:52Z"
 }
