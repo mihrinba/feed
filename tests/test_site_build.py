@@ -131,7 +131,8 @@ def test_later_mondays_from_yahoo(monkeypatch):
     w1, w2 = up0[0], up0[1]
     import datetime as dt
     s1, e1 = dt.date.fromisoformat(w1["start"]), dt.date.fromisoformat(w1["end"])
-    t = next(t for t, L in nx0["lineups"].items() if any(not x["starter"] and x["pos"] == "BN" for x in L) and t in w1["lineups"])
+    t = next(t for t, L in nx0["lineups"].items() if any(not x["starter"] and x["pos"] == "BN" for x in L) and t in w1["lineups"]
+             and {x["player"] for x in L} == {x["player"] for x in w1["lineups"][t]})   # 27 Kas: bekleyen takası olan takım (Yahoo henüz işlemedi) bu testin konusu değil
     L = [dict(x) for x in nx0["lineups"][t]]
     i = next(i for i, x in enumerate(L) if x["starter"]); j = next(j for j, x in enumerate(L) if x["pos"] == "BN")
     a, b = L[i]["player"], L[j]["player"]
