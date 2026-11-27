@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T15:44:53Z",
+ "updated": "2026-11-27T16:17:12Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -34399,15 +34399,15 @@
   "Naz Reid": {
    "ros_range": [
     "Top 60",
-    "Top 100"
+    "Top 150"
    ],
    "ros": "Top 100",
    "tier": "Top 100",
    "window": "",
    "window_end": null,
    "role": "own",
-   "now_why": "Starting big and second option at about 30 minutes; 38% shooting holds him down.",
-   "outlook": "Charlotte's starting big and second option at about 30 minutes, taking far more shots than in Minnesota; Kon Knueppel's long injury leaves part of that volume with him. With Dennis Schroder and Grayson Allen out he has played close to 40 minutes, and he goes back toward 30 when they return. His shooting from the field and the line should recover toward last season's 46% and 73%, which keeps him in the Top 100.",
+   "now_why": "Starting big at about 36 minutes with guards out; 38% shooting holds his rank down.",
+   "outlook": "Charlotte's starting big and second option, taking far more shots than in Minnesota as Kon Knueppel's long injury leaves the volume with him. With Dennis Schroder out he plays about 34 minutes, and about 30 once Schroder is back. The minutes and shots are a Top 100 line; 38% from the field and 66% at the line, against 46% and 73% last season, explain his low rank. If that shooting lasts he is a Top 150 big.",
    "deps": [
     {
      "k": "starter",
@@ -34415,8 +34415,12 @@
     },
     {
      "k": "min",
-     "lo": 29,
-     "hi": 37
+     "lo": 30,
+     "hi": 38
+    },
+    {
+     "k": "mate_out",
+     "p": "Dennis Schroder"
     },
     {
      "k": "mate_out",
@@ -34426,24 +34430,36 @@
    "proj": {
     "min": 30,
     "mate": {
-     "p": "Kon Knueppel",
-     "min_out": 30,
+     "p": "Dennis Schroder",
+     "min_out": 34,
      "min_back": 30,
      "back_sure": false
     },
-    "fill": {
-     "p": "Grayson Allen",
-     "min": 38
-    },
-    "why": "Full-time starter at about 30 minutes, near 38 while Allen sits; his shooting drifts back toward last season.",
-    "at": "2026-11-24T05:00:09Z"
+    "why": "Starting big at about 34 minutes while Schroder is out and 30 after; his shooting drifts back toward last season.",
+    "at": "2026-11-27T16:16:18Z"
    },
    "scenarios": [],
-   "rank_now": 173,
-   "rv": 13,
-   "at": "2026-11-24T05:59:05Z",
+   "rank_now": 174,
    "outlook_at": "2026-11-24T05:56:27Z",
+   "change_why": "38% shooting widened the band",
+   "rv": 13,
+   "at": "2026-11-27T16:17:12Z",
    "history": [
+    {
+     "at": "2026-11-24T05:59:05Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 173,
+     "rv": 13,
+     "now_why": "Starting big and second option at about 30 minutes; 38% shooting holds him down."
+    },
     {
      "at": "2026-11-24T05:04:24Z",
      "tier": "Top 100",
@@ -34538,30 +34554,6 @@
      "rank_now": 168,
      "rv": 12,
      "now_why": "New starter at 27-36 min, 15+ shots; shooting/FT below last season despite the role."
-    },
-    {
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "ros": "Top 100",
-     "tier": "Top 100",
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 35",
-       "if": "if minutes reach 34+"
-      },
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if FG stays near 41%"
-      }
-     ],
-     "role": "own",
-     "rank_now": 172,
-     "rv": 11,
-     "at": "2026-11-08T23:11:14Z"
     }
    ]
   },
@@ -43987,9 +43979,9 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "rank_now": 378,
-   "now_why": "Backup guard at 22 minutes since losing the start on Nov 10; 32% shooting and turnovers.",
-   "outlook": "Backup guard at about 22 minutes after Sidy Cissoko took the starting spot Ja Morant left open; he played 35 with Deni Avdija and Robert Williams III sitting, a one-night bump. He takes plenty of shots but makes too few, and turnovers come with the volume, so the minutes produce no value. Shaedon Sharpe's season-long absence keeps him in the rotation without changing that; when Morant returns his minutes shrink.",
+   "rank_now": 369,
+   "now_why": "Backup guard at about 23 minutes behind starter Cissoko; poor shooting and turnovers.",
+   "outlook": "Backup guard at about 23 minutes while Sidy Cissoko holds the starting spot Ja Morant left open. He takes plenty of shots but makes too few, and turnovers come with the volume, so the minutes produce no value. Shaedon Sharpe's long absence keeps him in the rotation without changing that; when Morant returns his minutes fall to about 19.",
    "deps": [
     {
      "k": "mate_out",
@@ -44012,12 +44004,27 @@
      "min_out": 23,
      "min_back": 19
     },
-    "why": "Backup guard at about 22 minutes, closer to 19 once Morant is back; his shooting drifts only slightly toward his poor career level.",
-    "at": "2026-11-20T07:57:52Z"
+    "why": "Backup guard at about 23 minutes, about 19 once Morant is back, as in their games together.",
+    "at": "2026-11-27T16:16:18Z"
    },
-   "at": "2026-11-20T07:57:57Z",
    "rv": 13,
+   "at": "2026-11-27T16:17:12Z",
    "history": [
+    {
+     "at": "2026-11-20T07:57:57Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 378,
+     "rv": 13,
+     "now_why": "Backup guard at 22 minutes since losing the start on Nov 10; 32% shooting and turnovers."
+    },
     {
      "at": "2026-11-17T06:51:50Z",
      "tier": "150+",
@@ -44493,32 +44500,47 @@
    "window_end": null,
    "role": "own",
    "scenarios": [],
-   "rank_now": 337,
+   "rank_now": 380,
    "proj": {
-    "min": 10,
-    "fill": {
-     "p": "Deni Avdija",
-     "min": 17
-    },
-    "why": "End-of-bench guard at about 10 minutes; the starts are fill-ins while Avdija sits.",
-    "at": "2026-11-20T06:58:42Z"
+    "min": 9,
+    "why": "End-of-bench guard at about 9 minutes now that Avdija is back; the starts were fill-ins.",
+    "at": "2026-11-27T16:16:18Z"
    },
-   "outlook": "End-of-bench guard who plays about 10 minutes on the nights he plays, with a few threes and steals. His two recent starts, at 27 and 17 minutes, were one-night fills that did not change his role. Shaedon Sharpe's season-long absence has not changed it either.",
+   "outlook": "End-of-bench guard at about 10 minutes who started twice only while Deni Avdija sat; with Avdija back he is out of the regular rotation most nights. He adds a few threes and steals and nothing else. Shaedon Sharpe's long absence has not opened a role for him, and Ja Morant's return adds another guard ahead of him.",
    "deps": [
     {
+     "k": "starter",
+     "v": false
+    },
+    {
      "k": "min",
-     "lo": 8,
-     "hi": 16
+     "lo": 4,
+     "hi": 12
     },
     {
      "k": "team",
      "v": "POR"
     }
    ],
-   "now_why": "End-of-bench guard; two fill-in starts with Avdija out.",
+   "now_why": "End-of-bench guard at single-digit minutes since Avdija returned.",
    "rv": 13,
-   "at": "2026-11-20T07:02:05Z",
+   "at": "2026-11-27T16:17:12Z",
    "history": [
+    {
+     "at": "2026-11-20T07:02:05Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 337,
+     "rv": 13,
+     "now_why": "End-of-bench guard; two fill-in starts with Avdija out."
+    },
     {
      "at": "2026-11-18T08:02:17Z",
      "tier": "150+",
