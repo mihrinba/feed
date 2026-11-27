@@ -1,5 +1,4 @@
 {
- "player": "AJ Dybantsa",
  "team": "WAS",
  "sections": {
   "who": {
@@ -91,18 +90,18 @@
   }
  ],
  "today": {
-  "text": "Healthy rookie starter; 41 minutes against Boston on Nov 24 with the bench barely used, rebounds and assists up with the time. Five-game average 36.2 minutes, short of the 38 in the up scenario.",
-  "at": "2026-11-25T05:02:32Z",
-  "min": 34,
+  "text": "Healthy rookie starter: 36.2 minutes over his last five, 41 against Boston on Nov 24 with the bench barely used. Expect about 35.",
+  "at": "2026-11-27T12:22:48Z",
+  "min": 35,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game",
-   "value": 34,
+   "value": 35,
    "conf": "high",
-   "basis": "33.7 this season, 35.6 over the last five; no forward depth behind him",
+   "basis": "34.3 this season, 36.2 over the last five games as a starter",
    "test": "10-game average"
   },
   {
@@ -121,18 +120,18 @@
    "150+"
   ],
   "line": {
-   "min": 34,
-   "pts": 17.79,
-   "reb": 6.98,
-   "ast": 2.71,
-   "stl": 1.22,
-   "blk": 0.56,
-   "tpm": 1.42,
-   "tov": 2.19,
+   "min": 35,
+   "pts": 18.32,
+   "reb": 7.19,
+   "ast": 2.79,
+   "stl": 1.26,
+   "blk": 0.57,
+   "tpm": 1.46,
+   "tov": 2.25,
    "fg": 0.469,
    "ft": 0.767
   },
-  "rank_est": 86
+  "rank_est": 81
  },
  "scenarios": [
   {
@@ -141,8 +140,8 @@
    "tier": "Top 60",
    "if": "his minutes reach 38",
    "p": "possible",
-   "status": "waiting",
-   "why": "38 and 37 in the last two close games; 38 minutes ranks #57"
+   "status": "dropped",
+   "why": "38 minutes ranks about 83rd, still inside the Top 100 band, so it is not an up scenario (tools/senaryo.py)"
   },
   {
    "id": "shooting",
@@ -166,8 +165,15 @@
    "what": "Top 150 → Top 100",
    "why": "shooting assumption set to the projection's .469 (KR-32: the formula handles the small sample); 34-minute line #86",
    "event": "game:AJ Dybantsa:2026-11-20"
+  },
+  {
+   "at": "2026-11-27T12:22:48Z",
+   "what": "minutes assumption 34 → 35; the 38-minute Top 60 scenario dropped",
+   "why": "35 minutes ranks about 104th (Top 100 within the edge); 38 minutes only reaches about 83rd",
+   "event": "review:AJ Dybantsa:2026-11-27:due"
   }
  ],
  "rv": 13,
- "at": "2026-11-25T05:09:22Z"
+ "at": "2026-11-27T12:23:32Z",
+ "player": "AJ Dybantsa"
 }
