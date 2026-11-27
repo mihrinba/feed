@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T16:33:46Z",
+ "updated": "2026-11-27T16:33:51Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -765,36 +765,26 @@
    "story": "Rebounding and passing center with a strong field-goal mark and a weak free-throw mark. He ranked 71st and 72nd in 2023-24 and 2024-25, then 104th in 2025-26 (47 games, 33 missed, minutes down to 24). His value moves with Holmgren: this season 26 minutes, 11.6 rebounds and 4.4 assists in the ten games without him against 22 minutes and 7.0 rebounds in the three with him, the same pattern as the last two seasons. Holmgren is out until about Jan 2, so this is his window; he has started all 13 games and keeps starting afterwards at fewer minutes. Shooting is 54% against a 59% career mark, his 81% at the line against 68% career is hot, and blocks are 0.3 against 0.8 last season. He is injury-prone himself: 33 missed games last season, 16 of them in a row.",
    "question": "Do the 26 minutes and 11+ rebounds hold until Holmgren returns, and what is left afterwards?",
    "watch": [
-    "minutes 26+ while Holmgren is out",
-    "blocks back to 0.7+"
+    "blocks back to 0.7+",
+    "minutes 28+ while Holmgren is out"
    ],
    "watch_rules": [
     {
-     "id": "w3",
-     "text": "minutes 26+ over the next 6 games",
+     "id": "w5",
+     "text": "minutes 28+ while Holmgren is out",
      "metric": "min",
      "op": ">=",
-     "value": 26,
+     "value": 28,
      "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
-    },
-    {
-     "id": "w4",
-     "text": "rebounds 10+ over the next 6 games",
-     "metric": "reb",
-     "op": ">=",
-     "value": 10,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
+     "since": "2026-11-28",
+     "expires": "2026-12-24"
     }
    ],
    "profile": {
     "role": "starting center (13 of 13)",
     "minutes": "26 without Holmgren, 22 with him; Mara takes the rest",
     "skills": "reb, ast for a big, FG%, stl; hurts FT% (career 68%); few blk this year",
-    "team": "OKC: Holmgren out ~Jan 2; Mara is the other big, Jaylin Williams (back) and Sorber (~Nov 20) due back",
+    "team": "OKC: Holmgren out until about Jan 2, Sorber (knee procedure) until about Jan 31; Mara is the other big",
     "fit": "FT% punt big",
     "age": 28
    },
@@ -908,8 +898,20 @@
     "2024-25": "58 games, 28 min, Top 100"
    },
    "draft": "A mid-to-late big for FT% punt builds; his value depends on Holmgren's health, and he missed 33 games himself last season.",
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "minutes 26+ over the next 6 games",
+     "a": "Hit: 26.2 over six games. The view had already moved to Top 100 on Nov 16 for these minutes; at 26 the line ranks about 85th, so it stayed Top 100. The next step is 28 minutes (about 60th)."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "rebounds 10+ over the next 6 games",
+     "a": "Hit: 11.5 rebounds over six games, the usual jump without Holmgren."
+    }
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Cason Wallace": {
    "story": "Defensive guard who signed a five-year, $139 million extension in October. He ranked 108th in 2024-25 and 105th in 2025-26 (69 and 77 games), mostly on steals, with low usage and few points. He tore the labrum in his left shoulder on Oct 25 against the Clippers after 6 minutes and had surgery on Oct 30; OKC will re-evaluate him before the end of the regular season, and ESPN's early-March date is an estimate. The question is whether he plays meaningful games at all in 2026-27. McCain and Stirtz took his minutes. His steals (2.3 a game in three starts) were above last season's 1.9 and are not a signal.",
@@ -9100,20 +9102,9 @@
    "story": "Point forward who ranked 58th (2024-25, 70 games) and 49th (2025-26, 54 games) for Chicago, with 7-9 assists and 8 rebounds a night. In 2025-26 he had 12- and 8-game absences. This season his shot share is down by a fifth (usage 17 against 21 per 36 minutes) and his rebounds have fallen from 8.3 to 5.1 with Powell and rookie Caleb Wilson in the lineup. The minutes recovered in November (31 against 26.5 in October) and the assists are at 8.8, but turnovers are 3.3 and free throws 64%. Wilson's broken hand (out to about Dec 13) should return part of the ball to him for a month; the one game without Wilson was a 39-minute overtime night.",
    "question": "Do his minutes climb back toward 30 and last season's 32, or settle near 25?",
    "watch": [
-    "FG 44%+ over 6 games",
     "26+ minutes a night"
    ],
    "watch_rules": [
-    {
-     "id": "w2",
-     "text": "FG 44%+ over 6 games",
-     "metric": "fg",
-     "op": ">=",
-     "value": 0.44,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
-    },
     {
      "id": "w3",
      "text": "26+ minutes a night",
@@ -9276,30 +9267,24 @@
      "at": "2026-11-24T04:59:48Z",
      "q": "30+ minutes a night",
      "a": "Missed: 27.6 over five games (22 to 41), close to the 28 the Top 100 view assumes; the view held."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "FG 44%+ over 6 games",
+     "a": "Miss, narrowly: 43.5% over six games, above his 42.3% for the season. The projection already uses about 45%; at 43.5% his line ranks about 104th, so the Top 100 view held."
     }
    ],
-   "at": "2026-11-24T05:04:24Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-27T16:33:51Z"
   },
   "Matas Buzelis": {
    "story": "Third-year forward who jumped from 238th as a rookie to 60th in 2025-26, starting all 77 games at 29 minutes with 1.5 blocks and 2.2 threes. He still starts and uses as many possessions as last year, but his minutes fell to 26.5 next to rookie Caleb Wilson, and his blocks (0.8), shooting (42%) and turnovers (2.7) are all worse. His last three games ran 31, 31 and 29 minutes with Powell and then Wilson missing. Wilson's broken hand (out to about Dec 13) leaves him as the first forward for a month. Last season's last three months were 45% from the field and 1.8 blocks, so part of the drop should come back; the minutes decide whether he gets near last season.",
    "question": "Do his minutes stay near 30 while Wilson is out, and do the blocks come back with them?",
    "watch": [
     "29+ minutes a night while Wilson is out",
-    "blocks 1.0+ over 6 games",
     "27+ minutes after Wilson returns"
    ],
    "watch_rules": [
-    {
-     "id": "w2",
-     "text": "1.0+ blocks over 6 games",
-     "metric": "blk",
-     "op": ">=",
-     "value": 1.0,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
-    },
     {
      "id": "w3",
      "text": "27+ minutes after Wilson returns",
@@ -9428,10 +9413,15 @@
      "at": "2026-11-24T04:59:48Z",
      "q": "29+ minutes a night",
      "a": "Hit: 30.2 over five games while Wilson is out; the view already counted on those minutes, so it held at Top 100."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "1.0+ blocks over 6 games",
+     "a": "Miss: 0.7 blocks over six games at about 31 minutes, against 1.5 last season. The view held because blocks usually recover; at 0.7 the line ranks about 139th."
     }
    ],
-   "at": "2026-11-24T05:04:24Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-27T16:33:51Z"
   },
   "Nic Claxton": {
    "story": "Rim-running center who ranked 24th (2022-23), 73rd (2023-24), 112th (2024-25) and 129th (2025-26) as his minutes fell to 27-28 and his blocks to 1.1, then 0.6 from February. He played 69-76 games in each of the last four seasons. Chicago is his new team; a hamstring strain kept him out until Nov 8, and he has played three games off the bench on a 16-20 minute limit (18, 16 and 22 minutes) while Jalen Smith starts and produces. In 26 games of 30+ minutes last season he played at about a Top 35 level, but his value at 24-28 minutes was below the roster line and his free throws hurt.",
@@ -9742,20 +9732,9 @@
    "story": "Young forward who barely played in Minnesota (13 and 17 games of mop-up minutes) before a February 2026 trade to Chicago. Late in 2025-26 he started 12 games at 31 minutes, rebounding well on 55% shooting, as the Bulls played young players. This season he opened as a 17-minute bench forward with 43% shooting, and 51% of his shots are threes (38% last year, at 19% from three); he picks up 5.1 fouls per 36 minutes. Caleb Wilson's broken hand did not open minutes for him: Okoro started and Patrick Williams took the bench time, and by mid-November he was down to single digits. His path to value is a late-season youth push.",
    "question": "Does he get back into the rotation, or wait for a late-season youth push?",
    "watch": [
-    "starts a game",
     "15+ minutes a night"
    ],
    "watch_rules": [
-    {
-     "id": "w2",
-     "text": "starts at least 1 of the next 8 games",
-     "metric": "starts",
-     "op": ">=",
-     "value": 1,
-     "games": 8,
-     "since": "2026-11-06",
-     "expires": "2026-11-26"
-    },
     {
      "id": "w3",
      "text": "15+ minutes a night",
@@ -9866,10 +9845,15 @@
      "at": "2026-11-19T07:20:00Z",
      "q": "24+ minutes a night",
      "a": "No: 6.8 minutes over four games after Wilson's injury; Okoro started and Patrick Williams took the bench forward minutes."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "starts at least 1 of the next 8 games",
+     "a": "Expired: four games played before Nov 26, no starts, and no minutes since Nov 18."
     }
    ],
-   "at": "2026-11-19T06:58:37Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-27T16:33:51Z"
   },
   "Robert Williams III": {
    "story": "Elite per-minute shot blocker and rebounder whose left knee limits him to 16-18 minutes and costs him games: 35, 6, 20 and 59 games over the last four seasons. In 2025-26 he ranked 127th behind Clingan and missed 23 of 82, mostly single games for knee management. This season is the same job: 12 of 14 games off the bench at 16.2 minutes with 6.6 rebounds, 1.0 blocks and 65% FG, ranked 120th. Portland rests him about one night in five (Oct 29, Nov 7, Nov 19), always for a single game. His 86% on free throws is far above last season's 60% and will fall. His ceiling is a Clingan absence: 24 minutes and 12.3 rebounds in the three games Clingan missed last season.",
@@ -10406,22 +10390,11 @@
   },
   "Damian Lillard": {
    "story": "Star guard who ranked 7th, 22nd and 14th from 2022-23 to 2024-25 in Portland and Milwaukee on threes, points and elite free throws, and did not play in 2025-26. He is back in Portland in a smaller role: 30 minutes instead of 35 and 4.3 assists instead of 6.8, with Avdija running much of the offense. His shot volume is similar (14 a game, usage 23.4 per 36) and 63% of his shots are threes. October was cold (39% FG, 77% FT); November is 44% FG and 96% FT, and he ranks 80th for the season, 58th over the last 14 days. With Morant out his assists rose to 4.9 in November; his minutes did not. At 36, coming off a missed season, games missed and blowout minutes (25 against 33 in close games) are the risk.",
-   "question": "Does the November shooting hold and carry him to a Top 60 finish?",
+   "question": "Do his field goals recover toward 42% now that the free throws are back?",
    "watch": [
-    "FT 88%+ over 6 games",
     "FG 42%+ over 8 games"
    ],
    "watch_rules": [
-    {
-     "id": "w1",
-     "text": "FT 88%+ over 6 games",
-     "metric": "ft",
-     "op": ">=",
-     "value": 0.88,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-06"
-    },
     {
      "id": "w3",
      "text": "FG 42%+ over 8 games",
@@ -10503,15 +10476,20 @@
     "2024-25": "MIL: 58 games, ranked 14th"
    },
    "draft": "An older star coming off a missed season in a smaller role; next year's price should be Top 60, not Top 20.",
-   "at": "2026-11-24T05:04:24Z",
    "rv": 13,
    "answered": [
     {
      "at": "2026-11-24T04:56:58Z",
      "q": "30+ minutes over 5 games",
      "a": "Hit: 30.4 minutes over five games through Nov 23; the 30-minute starter's load holds."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "FT 88%+ over 6 games",
+     "a": "Hit: 95% over six games. November field goals fell to 39%, offsetting the gain, so the Top 60 view held."
     }
-   ]
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Toumani Camara": {
    "story": "Defensive forward who ranked 85th in 2024-25 (78 games, 1.5 steals) and 103rd in 2025-26 (all 82 games, 33 minutes). This season he has started all 12 games at 29 minutes, with rebounds down from 5.1 to 3.4 and 73% of his shots from three (66% last season). October was hot (58% FG, 51% from three, 4.0 threes, 1.4 steals); November is 47% FG, 2.0 threes and 0.4 steals. With Morant out his minutes rose from 25 to 31 over eight games, but his points fell from 15.5 to 12.0. He ranks 104th for the season and 153rd over the last 14 days.",
@@ -10762,23 +10740,11 @@
   },
   "Sidy Cissoko": {
    "story": "Defensive wing who barely played before 2025-26 (453rd in 2024-25), then got 19 minutes and 26 starts and ranked 349th; his best season is 262nd in 2023-24 (12 games). This season Sharpe's and Krejci's injuries keep him in the rotation at 21 minutes off the bench, and on Nov 10 he replaced Henderson in the starting five while Morant is out: 33, 29 and 26 minutes in three starts. He takes 5.3 shots a game (usage 10.8 per 36) and ranks 228th. More minutes did not make him useful before: with Holiday out last season he played 24 minutes and stayed far outside the Top 150.",
-   "question": "Does he keep the start until Morant returns, and does it ever produce a usable line?",
+   "question": "Does he ever shoot enough to matter, as a starter or off the bench?",
    "watch": [
-    "8+ shots a game as a starter",
-    "keeps starting over Henderson"
+    "8+ shots a game as a starter"
    ],
-   "watch_rules": [
-    {
-     "id": "w1",
-     "text": "starts 4 of the next 6 games",
-     "metric": "starts",
-     "op": ">=",
-     "value": 4,
-     "games": 6,
-     "since": "2026-11-15",
-     "expires": "2026-12-06"
-    }
-   ],
+   "watch_rules": [],
    "profile": {
     "role": "spot starter at guard, bench wing otherwise",
     "minutes": "29 as a starter, 21 off the bench",
@@ -10840,8 +10806,15 @@
     "2024-25": "22 games, garbage time"
    },
    "draft": "Not draftable.",
-   "at": "2026-11-14T19:28:40Z",
-   "rv": 12
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "starts 4 of the next 6 games",
+     "a": "Hit: six starts in six games at 28 minutes. The start did not make him useful: at 28 minutes his line ranks about 239th."
+    }
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Leaky Black": {
    "story": "Defensive wing, 27, on a two-way contract with Sacramento, signed Oct 15. He played 15 games for Washington late in 2025-26 (29 minutes, 9 starts). This season he sat five of the first seven games as a coach's decision, entered the rotation after Keegan Murray's ankle injury, and started on Nov 6 for 40 minutes with Murray and De'Andre Hunter both out. Since Murray returned on Nov 8 his minutes have gone 20, 18 and 12. His 144th rank rests on 1.4 steals and 40% from three on 3.6 attempts with almost no turnovers; last season's 1.2 steals in 29 minutes say the steals will fall.",
@@ -14679,21 +14652,9 @@
    "story": "A bench big who scores and rebounds: ranked 109th per game in 2024-25 and 138th in 2025-26 with Milwaukee, starting only when Giannis or other bigs sat (seven starts in December 2024 at 35 minutes were his best stretch). Now in Miami behind Giannis and Bam, his minutes fell from 23 in October to 17 in November, and his usage from 18.8 to 14.5 per 36. His FG (36%) is far below his career 49% and recovers, but at 17 minutes that does not make him rosterable. His value is tied to Giannis's health, as it was in Milwaukee: 26 minutes in the 32 games Giannis missed last season.",
    "question": "Does a Giannis or Adebayo absence bring back the 26 minutes he needs?",
    "watch": [
-    "20+ minutes over four games",
     "starts when Giannis or Adebayo sits"
    ],
-   "watch_rules": [
-    {
-     "id": "w1",
-     "text": "minutes 20+",
-     "metric": "min",
-     "op": ">=",
-     "value": 20,
-     "games": 4,
-     "since": "2026-11-15",
-     "expires": "2026-12-06"
-    }
-   ],
+   "watch_rules": [],
    "profile": {
     "role": "backup big",
     "minutes": "17 (23 in October)",
@@ -14792,28 +14753,21 @@
      "at": "2026-11-06T19:45:00Z",
      "q": "22+ minutes",
      "a": "not resolved; replaced in the Nov 6 rewrite (rules 10-12)"
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "minutes 20+",
+     "a": "Miss: 19.0 minutes over four games, including a 21-minute start for Giannis on Nov 22."
     }
    ],
-   "at": "2026-11-23T07:02:18Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-27T16:33:51Z"
   },
   "Klay Thompson": {
    "story": "Now 36, a threes-only scorer in decline: ranked 136th in 2024-25 as Dallas's 27-minute starter and 239th in 2025-26 off the bench at 22 minutes. Miami starts him; he played 21 minutes in October and 29 in November, with 4.6 threes a game this month. His threes are real (82% of his shots), but 1.4 blocks in November, a perfect free throw line and 43% from the field against 39% last season are above his level. An ankle injury cost him the Nov 13 game; he started on his return the next night. Holding about 29 minutes keeps him inside the Top 150; at October's minutes he is outside it.",
    "question": "Do the 29 minutes of November survive the ankle injury?",
-   "watch": [
-    "28+ minutes over four games after he returns"
-   ],
+   "watch": [],
    "watch_rules": [
-    {
-     "id": "w1",
-     "text": "minutes 28+",
-     "metric": "min",
-     "op": ">=",
-     "value": 28,
-     "games": 4,
-     "since": "2026-11-15",
-     "expires": "2026-12-06"
-    },
     {
      "id": "w2",
      "text": "FG at or under 42%",
@@ -14904,10 +14858,15 @@
      "at": "2026-11-06T19:45:00Z",
      "q": "28+ minutes",
      "a": "not resolved; replaced in the Nov 6 rewrite (rules 10-12)"
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "minutes 28+",
+     "a": "Miss: 24.8 over four games (22, 23, 23, 31), confirming the Nov 23 move to 150+."
     }
    ],
-   "at": "2026-11-23T07:02:18Z",
-   "rv": 13
+   "rv": 13,
+   "at": "2026-11-27T16:33:51Z"
   },
   "Victor Wembanyama": {
    "story": "San Antonio's franchise center and a top-three fantasy player in each of the last three seasons (ranked 7th in 2023-24, 2nd in 2024-25, 2nd in 2025-26). Games are the only question: 46 in 2024-25 with none after mid-February in our data, and 64 in 2025-26, including 12 straight missed from Nov 16 to Dec 10, after which he came off the bench for parts of December and January. This season he ranks first through 13 starts on a bigger share of the offense (usage 30.7 against 27.7 last season; 19.5 shots and 7.8 free throws a game) with fewer threes and 4.2 blocks. San Antonio is 11-2 and five of the games were blowouts, so he averages only 29 minutes: 24 in routs, 32.5 in close games. The blocks and the 77% at the rim should settle; the bigger offensive role should stay.",
@@ -25743,26 +25702,18 @@
   "Tyrese Proctor": {
    "story": "Second-year guard who was a deep reserve as a rookie: 50 games at 11 minutes, ranked 387th. His minutes track Cleveland's injuries: 15 with Sam Merrill playing against about 26 without him, and about 28 in the games without Evan Mobley against 17 with him. He has started in Mobley's spot since Nov 16, but with Merrill back on Nov 18 and Peyton Watson back on Nov 20 his minutes in those starts went 29, 26 and 24. At about 25 minutes the start was not a roster-level role, and on Nov 23, with Tyson back from his ankle, Merrill took it and Proctor came off the bench for 21 minutes. He is shooting far above his rookie marks, so the scoring overstates him, and with Mobley and Merrill both healthy he is back to about 16 minutes.",
    "question": "Does he win the forward start back from Merrill, and how many bench minutes are left once Mobley returns?",
-   "watch": [
-    "minutes 18+ over the next 5 games once Merrill is back"
-   ],
-   "watch_rules": [
-    {
-     "id": "w3",
-     "text": "minutes 18+",
-     "metric": "min",
-     "op": ">=",
-     "value": 18,
-     "games": 5,
-     "since": "2026-11-16",
-     "expires": "2026-12-06"
-    }
-   ],
+   "watch": [],
+   "watch_rules": [],
    "answered": [
     {
      "at": "2026-11-14T12:00:00Z",
      "q": "minutes 18+ over 5 games",
      "a": "Hit: 23.0 average, and the run held through Tyson's Nov 13 return."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "minutes 18+",
+     "a": "Hit, but from a lost role: 23.2 over five games came from three starts (29, 26, 24); after Merrill took the start he played 21 and 16 off the bench."
     }
    ],
    "profile": {
@@ -25907,26 +25858,15 @@
    },
    "draft": "Undraftable.",
    "rv": 13,
-   "at": "2026-11-24T05:04:24Z"
+   "at": "2026-11-27T16:33:51Z"
   },
   "Jaylon Tyson": {
    "story": "Third-year wing: barely played as a rookie (417th), then broke out in 2025-26 with 42 starts, 27 minutes and 132nd, his best season, missing 16 games. This season he is a bench wing at 21 minutes behind Watson, and the right ankle has cost him six games early and three more since Nov 16. He is shooting 41% from the field, against 49% last season. On Nov 13, with Mobley (toe) and Merrill (elbow) both out, he started at the four and played 30 minutes. Mobley's longer absence has not helped him since: Proctor took the forward start while Tyson's ankle kept him out, and on his Nov 23 return Merrill got the start while Tyson came off the bench for 12 minutes. His path back to real minutes needs that start or another injury to a starter.",
    "question": "Does the ankle hold, and can he win a start back from Sam Merrill and Tyrese Proctor?",
    "watch": [
-    "minutes 24+ over 5 games",
     "starts 2 of the next 5"
    ],
    "watch_rules": [
-    {
-     "id": "w2",
-     "text": "minutes 24+",
-     "metric": "min",
-     "op": ">=",
-     "value": 24,
-     "games": 5,
-     "since": "2026-11-06",
-     "expires": "2026-11-26"
-    },
     {
      "id": "w3",
      "text": "starts 2 of the next 5",
@@ -26091,14 +26031,19 @@
    },
    "draft": "A fringe wing; worth a look only if he wins a starting job by March.",
    "rv": 13,
-   "at": "2026-11-24T05:04:24Z",
    "answered": [
     {
      "at": "2026-11-24T04:58:44Z",
      "q": "plays 3 of the next 4",
      "a": "Hit on paper (4 of 4 counted games), but he missed Nov 16, 18 and 20 with the same ankle in between."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "minutes 24+",
+     "a": "Hit, but from fill-ins: 25.6 over five games included starts at 30 and 34 with several regulars out and 29 in a 19-point loss; the bench role is about 21."
     }
-   ]
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Paul George": {
    "story": "Ranked 11th in 2023-24 with 74 games, then 61st and 31st in two Philadelphia seasons cut to 41 and 37 games; last season's longest break was 25 straight games from Jan 31 to Mar 23. He moved to Boston for 2026-27 and the role grew: usage 24.6 per 36 against 19.9 last season, 16.4 shots a game against 13.9, 8.4 three-point attempts against 6.9. He ranks 14th after 10 games, but 2.1 steals (1.7 last season), 44% from three (39% last season) and FG 49% (44%) are all above his recent levels, and turnovers are up to 2.9 from 1.7. FT is 82%, the same as last season; the 87% career mark is not the target. Boston manages him: rested on the second night of a back-to-back on Nov 2, and an illness cost him the Nov 11 game. At 36 the games played decide his season.",
@@ -29220,33 +29165,9 @@
   },
   "Danny Wolf": {
    "story": "Second-year forward, 22, who ranked 258th as a rookie (57 games, 21 minutes, 15 starts, 41% shooting). He opened this season out of the rotation with five coach's-decision DNPs, went to the G League and was recalled on Oct 29, the same week Brooklyn exercised his team option. From Nov 7 he started four games (31, 36, 29, 28 minutes) while Demin and then Traore were hurt, with rebounds and threes but almost no steals or blocks. On Nov 16, the first game with Traore, Demin and Porter Jr. all available, Brooklyn started both guards and sent him to the bench for 11 minutes. His 47% from three is far above last season's 32%. Even as a starter last season (15 games, 26 minutes) he stayed outside the Top 150.",
-   "question": "Is he a 20-minute bench forward now that the guards are healthy, or does the start come back?",
-   "watch": [
-    "still starting over the next 5 games",
-    "28+ minutes over the next 5 games"
-   ],
-   "watch_rules": [
-    {
-     "id": "w1",
-     "text": "still starting",
-     "metric": "starts",
-     "op": ">=",
-     "value": 4,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
-    },
-    {
-     "id": "w2",
-     "text": "28+ minutes",
-     "metric": "min",
-     "op": ">=",
-     "value": 28,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-05"
-    }
-   ],
+   "question": "Does the start beside Demin grow past 23 minutes while Traore is out?",
+   "watch": [],
+   "watch_rules": [],
    "profile": {
     "role": "bench forward; started four games in November while the guards were hurt",
     "minutes": "about 30 as a starter, 11 to 19 off the bench",
@@ -29330,26 +29251,25 @@
      "text": "Back to the bench (11 minutes) in the first game with Traore, Demin and Porter Jr. all available; Traore took the start. His starts came during the guard injuries."
     }
    ],
-   "at": "2026-11-23T18:00:16Z"
+   "answered": [
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "still starting",
+     "a": "Miss: three starts in five games from Nov 16; the start came back only after Traore's hamstring injury on Nov 20."
+    },
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "28+ minutes",
+     "a": "Miss: 20.8 minutes over five games; the three starts ran 26, 25 and 19. At 24 minutes his line ranks about 208th."
+    }
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Moritz Wagner": {
    "story": "Veteran big, 29, who played no games between Dec 21, 2024 and Jan 11, 2026 (reason not in the data), then finished last season at 12 minutes off Orlando's bench (ranked 356th). Before that he ranked 199th in 30 games of 2024-25 and 186th in 2023-24. In Brooklyn he backs up Sharpe at 18 minutes in all 11 games, with efficient scoring (10.9 points, 58% from the field, 79% from the line) but rebound and block rates too low for a center. His 57% from three is on 23 attempts and sits far above his last two seasons (36% and 31%). Sharpe has started every game, so the role is fixed.",
-   "question": "Does a frontcourt injury push him past 24 minutes?",
-   "watch": [
-    "24+ minutes over the next 5 games"
-   ],
-   "watch_rules": [
-    {
-     "id": "w1",
-     "text": "24+ minutes",
-     "metric": "min",
-     "op": ">=",
-     "value": 24,
-     "games": 5,
-     "since": "2026-11-15",
-     "expires": "2026-12-08"
-    }
-   ],
+   "question": "How quickly does the knee let him back into the backup center minutes?",
+   "watch": [],
+   "watch_rules": [],
    "profile": {
     "role": "backup center",
     "minutes": "18, every night",
@@ -29427,8 +29347,15 @@
     "2024-25": "ranked 199th in 30 games before the long absence"
    },
    "draft": "Not draftable in a 14-team league.",
-   "at": "2026-11-27T12:23:32Z",
-   "rv": 13
+   "rv": 13,
+   "answered": [
+    {
+     "at": "2026-11-27T16:33:10Z",
+     "q": "24+ minutes",
+     "a": "Miss: 14.0 minutes over five games, the last cut to 4 by the knee injury on Nov 25. At 24 minutes his line ranks about 163rd."
+    }
+   ],
+   "at": "2026-11-27T16:33:51Z"
   },
   "Keon Ellis": {
    "story": "Defensive guard who ranked 105th in 2024-25 in Sacramento, where 28 starts at 31 minutes played at a Top 60 level, then 215th last season in a 20-minute bench role split between Sacramento and Cleveland. Durable: 80 and 72 games. He opened this season as a Brooklyn starter, but Traore took the spot on Oct 27 and he has played 21 minutes off the bench since, with a 10-minute night on Nov 4 and a coach's-decision DNP on Nov 7. Steals (1.2) and blocks (0.9, against 0.6 last season) are his skills. The shot is the problem: 37% from the field against 44% last season, 31% from three and 4 of 7 at the line over ten games. He played 26 minutes on Nov 11 with Traore and Brown both out. With Traore, Demin and Brown all available he has played 7, 20 and 6 minutes, so he is now at the edge of the rotation. The shot comes back gradually, but not far enough to matter without the starting job.",
