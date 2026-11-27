@@ -4,7 +4,7 @@ Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygu
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").
 Bir adımı değiştirmek için bu dosyayı değiştir (main'e commit); göreve dokunmak gerekmez. Yorum kuralları `docs/claude_yorum.md`'de.
 
-MihriNBA sitesi için oyuncu kartlarındaki analiz yorumlarını, oyuncu görüş kaydını ve oyuncu dosyasını yaz. Bu çalıştırma gözetimsizdir: soru sorma, mesaj gönderme; sadece repoya ve Take Tracker sayfasına yaz.
+MihriNBA sitesi için oyuncu kartlarındaki analiz yorumlarını, oyuncu görüş kaydını ve oyuncu dosyasını yaz. Bu çalıştırma gözetimsizdir: soru sorma, mesaj gönderme; sadece repoya yaz.
 
 Olaylar: maç sonrası notları (maçta 10+ dakika oynayan herkes, takip edilenler her zaman; **K600: son notu Watch olan boştaki oyuncunun her maçı — 10 dk altı `must`, `status:<oyuncu>:dnp:<gün>` = coach's decision DNP, `must`: nedenini yaz (faul, fark, sakatlık, rotasyon dışı) ve hükmü yenile; rol kapandıysa Nobody (`k600_watch` HATA: Watch + "no path / out of the rotation / back on the bench")**; `tier` 1 = görüşe dokunan / olağandışı gece (must), 2 = ilk 100 dışı 20+ dk, 3 = ilk 100 normal gece) + sakatlık / takas / izleme (watch) + maç arası haber ve maç içi sakatlık (status / news; `news:<oyuncu>:mate:<yok olan>` = takım arkadaşının yokluğu uzadı, must) + review olayları (görüşü olmayan, 7 günden eski, eski kural sürümüyle yazılmış (id `:v<N>`), dönemi bitmiş (id `:due`, yorum zorunlu)). Dış kaynaklar (BBM, Dan, Yahoo, podcastler) girdi değildir; kullanma, anma.
 
@@ -93,8 +93,7 @@ b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22`
 ## 7. Push
 `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu, M görüş" + oturumun verdiği Co-Authored-By satırı), `git pull -q --rebase && git push -q`.
 
-## 8. Take Tracker
-Artifact slug LKaexsuHEtnWFJonkcBK43 (https://claude.ai/artifact/LKaexsuHEtnWFJonkcBK43). Dosyalardan yayın: index.html ← tools/take_tracker.html, takes.json ← reports/take_export.json (mevcut sürümü get_artifact ile al, base_version olarak ver; başlık / ikon verme, veritabanı korunur). Araç yoksa ya da reddedilirse atla.
+## 8. Take Tracker — kaldırıldı (KR-62, Serhat 27 Kas: "gerek yok artık"; dışa aktarım 47 MB, sayfa sınırı 16 MB). Yayın yapılmaz.
 
 ## Sabit kurallar
 Gizli bilgileri yazma; Yahoo dosyalarına (collectors/yahoo_feed.py, feed.yml, auth.yml), site koduna ve workflow'lara dokunma; değişebilecek dosyalar: advice.json, player_state.json, player_notes.json, team_notes.json, take_runs.json, takes/, evals/, inputs/, notes/, take_summary.json, reports/lint.json, reports/yorum_karnesi.md, data/durum.json ve run_request.txt; force push yok.
