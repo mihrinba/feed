@@ -8770,7 +8770,7 @@ function lineOf(w, name, scope){
 let LUE = {}, LUED = '', LUSEL = '', LUEV = 0;
 // K518 (Serhat 22 Kas 00:42): while Edit lineup is on, a tap anywhere on a player's row picks him (his slot button) instead of opening his card
 document.addEventListener('click', e => { if (!LUED || !e.target.closest) return; if (e.target.closest('button.lus, [data-lud], a')) return;
-  const tr = e.target.closest('tr[data-pc]'); if (!tr) return; let b = tr.querySelector('button.lus');
+  const tr = e.target.closest('tr[data-pc], tr.emp'); if (!tr) return; let b = tr.querySelector('button.lus');
   if (!b && tr.classList.contains('tpav') && tr.previousElementSibling) b = tr.previousElementSibling.querySelector('button.lus');
   e.stopPropagation(); e.preventDefault(); if (b && !b.disabled) b.click(); }, true);   // a row that cannot take the swap does nothing (no card while editing)
 const LUK = (w, t) => w.week + '|' + t;
@@ -9113,7 +9113,7 @@ function ptable(w, team, compact){
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
   const OUTR = dash; let nTd = 0, dimR = false;   // S250 (Serhat 21 Kas 02:49): Today — no "OUT" across the row; dashes, and the row is faded
-  const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp"><td class="rp">${esc(s.pos)}</td><td class="n"><b><span>EMPTY</span></b><small>no player in this slot</small></td>${dash}</tr>`;
+  const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp${LUSEL === SID(s) && LUED === team ? ' lusel' : ''}">${LUPS(w, team, s, 'rp')}<td class="n"><b><span>EMPTY</span></b><small>no player in this slot</small></td>${dash}</tr>`;
     const PR = !today && H2 ? PARTR(w, s, HK ? HR : [w.start, w.end]) || (bn && HK ? HR : null) : null;   // F210: his days in the half (Total: his part of the matchup)
     const l = PR ? lineR(w, s.player, PR[0], PR[1]) : H2 && !today && s.part ? null : lineOf(w, s.player, today ? 'today' : 'week'), L = PR && (HK || s.part) ? leftR(w, s, PR[0], PR[1]) : leftOf(w, s);
     if (!bn) { left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); } }
@@ -9485,6 +9485,9 @@ const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && !played(w) && (w.upcomin
 function luSwapped(w, t, p, q){ const base = roster(w, t).map(x => ({...x})), a = base.find(x => x.player === p), b = base.find(x => x.player === q);
   // K480 (Serhat 21 Kas 03:48, "edit lineup'ta IL'i değiştiremiyorum"): an IL slot swaps too — the player going into IL must be out (O / IL / on the out list)
   /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league) */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : SLOTOK(slot, n);
+  // K718 / S397 (Serhat 27 Kas): an EMPTY starter slot is a target too ("∅Util"): the picked player moves into that slot (his old slot becomes the empty one)
+  const em = x => String(x).startsWith('∅'), ep = em(p) ? p : em(q) ? q : '', op = em(p) ? q : p;
+  if (ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || !SLOTOK(P, op)) return null; o.pos = P; o.starter = true; delete o.auto; return base; }
   if (!a || !b || !fit(a.pos, q) || !fit(b.pos, p)) return null;
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
@@ -9499,12 +9502,13 @@ function luTry(w, t, p, q){ const nb = luSwapped(w, t, p, q); if (!nb) return nu
   const z0 = zs(); LUE[k] = nb; LUEV++; const P = o ? projPair(w, t, o) : null, z1 = zs(); if (old) LUE[k] = old; else delete LUE[k]; LUEV++;
   return {sc: P ? P.sc : null, dz: z1 - z0}; }
 const LUTB = (w, t) => { if (!EDOK(w, t)) return ''; const on = LUED === t, ed = !!LUE[LUK(w, t)], d = `data-luw="${w.week}" data-lut="${esc(t)}"`;
-  return `<div class="lutb${on ? ' on' : ''}">${on ? `<span>${LUSEL ? `Swap <b>${esc(pshort(LUSEL))}</b> with…` : 'Tap a slot, then the player to swap with'}</span>${ed ? `<button data-lud="reset" ${d}>Reset</button>` : ''}<button data-lud="done" class="lup" ${d}>Done</button>`
+  return `<div class="lutb${on ? ' on' : ''}">${on ? `<span>${LUSEL ? `Swap <b>${esc(LUSEL.startsWith('∅') ? 'empty ' + LUSEL.slice(1) : pshort(LUSEL))}</b> with…` : 'Tap a slot, then the player to swap with'}</span>${ed ? `<button data-lud="reset" ${d}>Reset</button>` : ''}<button data-lud="done" class="lup" ${d}>Done</button>`
     : `${ed ? `<span class="luwf">What-if lineup</span><button data-lud="reset" ${d}>Reset</button>` : '<span></span>'}<button data-lud="edit" class="lup" ${d}>Edit lineup</button>`}</div>`; };
 // the slot cell while editing: a button; with a slot picked, the others say what the swap would do
-function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !s.player) return `<td class="${cls}">${esc(s.pos)}</td>`;
-  const me = LUSEL === s.player, tr = LUSEL && !me ? luTry(w, t, LUSEL, s.player) : null, no = LUSEL && !me && !tr;
-  return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(s.player)}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
+const SID = s => s.player || (s.empty ? '∅' + s.pos : '');   // K718: a slot's id — the player, or "∅<slot>" for an empty one
+function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !SID(s)) return `<td class="${cls}">${esc(s.pos)}</td>`;
+  const me = LUSEL === SID(s), tr = LUSEL && !me ? luTry(w, t, LUSEL, SID(s)) : null, no = LUSEL && !me && !tr;
+  return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(SID(s))}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
 function LUD(w, t, s){ if (LUED !== t || !LUSEL || LUSEL === s.player) return ''; const r = luTry(w, t, LUSEL, s.player); if (!r) return '';
   return `<span class="lud">${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span>`; }   // F189 (design E2): the score and the change, no arrow, no pill
 // S244: the roster's bar for next week — "Edit lineup"; once changed, just "Different from Yahoo" (Serhat: "uzun uzun yazma sadece farklı de")
@@ -9513,7 +9517,7 @@ function RLUPS(w, t, s){ if (LUED !== t || !s.player) return `<td class="sl">${e
   const me = LUSEL === s.player, no = LUSEL && !me && !luSwapped(w, t, LUSEL, s.player);
   return `<td class="sl"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(s.player)}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
 const RLUB = (w, t, est) => { const on = LUED === t, dif = LUDIF(w, t), d = `data-luw="${w.week}" data-lut="${esc(t)}"`;
-  return `<div class="lutb rlub${on ? ' on' : ''}">${on ? `<span>${LUSEL ? `Swap <b>${esc(pshort(LUSEL))}</b> with…` : 'Tap a slot, then the player to swap with'}</span>`
+  return `<div class="lutb rlub${on ? ' on' : ''}">${on ? `<span>${LUSEL ? `Swap <b>${esc(LUSEL.startsWith('∅') ? 'empty ' + LUSEL.slice(1) : pshort(LUSEL))}</b> with…` : 'Tap a slot, then the player to swap with'}</span>`
     : dif ? `<span class="rludf">${w.lineups_at ? 'Different from Yahoo' : 'Changed'}</span>` : `<span>${est ? est.replace(/^<div class="([^"]*)"/, '<span class="$1"').replace(/<\/div>$/, '</span>') : ''}</span>`}${dif || LUE[LUK(w, t)] ? `<button data-lud="reset" ${d}>Reset</button>` : ''}<button data-lud="${on ? 'done' : 'edit'}" class="lup" ${d}>${on ? 'Done' : 'Edit lineup'}</button></div>`; };
 // projected values + chance; your matchup: your chance coloured, others: the favourite's chance with an arrow
 function pjCell(k, q, mine, meIsA){
@@ -12113,7 +12117,7 @@ function wtable(w, team){
   const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${px(l.xfg, l.fgm, l.fga)}</td><td>${px(l.xft, l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
   const dash = '<td class="mn">–</td>' + '<td>–</td>'.repeat(9);
   const tot = {...zero(), gp: 0};
-  const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp"><td class="ps">${esc(s.pos)}</td><td class="pn"><b>EMPTY</b><small>no player in this slot</small></td>${dash}</tr>`;
+  const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp${LUSEL === SID(s) && LUED === team ? ' lusel' : ''}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>EMPTY</b><small>no player in this slot</small></td>${dash}</tr>`;
     const l = lineOf(w, s.player, today ? 'today' : 'week'), L = leftOf(w, s); let soon = false;
     if (l && !bn) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); }
     let sub, row, zw = null;
