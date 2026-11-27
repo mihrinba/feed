@@ -207,3 +207,13 @@ def test_kr59_gray_zone_by_role():
     assert TR.final_label("ROSTER", rwill, l5=150, l14=153, mt=0, rank=127, gp_rate=.77) == "BUBBLE"       # a long shot and rest nights
     assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.70) == "BUBBLE"        # plays too little
     assert TR.final_label("ROSTER", ware, l5=200, l14=190, mt=-4, rank=168, gp_rate=.91) == "BUBBLE"       # cold form: ROSTER → BUBBLE
+
+
+def test_short_absence_is_roster_not_stash():
+    """K698 / K596 (KR-62): back within 5 days → ROSTER; a longer absence stays STASH."""
+    import datetime as dt
+    today = dt.date(2026, 11, 27)
+    short = V(("Top 20", "Top 60"), "Top 35", role="out", **{"return": "2026-11-30"})
+    longer = V(("Top 20", "Top 60"), "Top 35", role="out", **{"return": "2026-12-12"})
+    assert TR.label(short, today=today) == "ROSTER"
+    assert TR.label(longer, today=today) == "STASH"

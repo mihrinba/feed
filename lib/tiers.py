@@ -94,6 +94,7 @@ LABEL_MIN_GP = 8         # OD22 (8 Kas): SELL HIGH / BUY LOW için sezon maç sa
 
 
 STASH_TOP = "Top 35"     # OD27 seçenek 2 (Serhat 8 Kas gece): sakat olmayana STASH yalnız hedef Top 35 ve üstüyse …
+SHORT_OUT_DAYS = 5      # K698 / K596 (KR-62): out for at most this many days (≈ 3 games) → ROSTER, not STASH
 YOUNG_AGE = 24           # … ya da oyuncu genç (≤ 24) ve hedef STASH_CEIL (Top 60) ve üstüyse
 WATCH_CEIL = "Top 100"   # OD32 (Hezonja "WATCH ↑ Top 150"): WATCH yalnız hedef Top 100 ve üstüyse
 MARKET = ("SELL HIGH", "BUY LOW")
@@ -191,6 +192,10 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
             ok = ros_i <= O("Top 100") or (ti is not None and ti <= O(STASH_CEIL))
         else:
             ok = ros_i <= O("Top 60") or (ti is not None and ti <= O(STASH_TOP))
+        # K698 / K596 (KR-62, Serhat 27 Kas): a short absence (return within SHORT_OUT_DAYS days, about 3 games) is no stash decision — the player is
+        # already on the roster and back soon: the label is ROSTER (the absence itself is shown by the O mark / return date), STASH only for long absences
+        if ok and wk is not None and wk * 7 <= SHORT_OUT_DAYS:
+            return "ROSTER"
         return "STASH" if ok else ("WATCH" if watch else None)
     mk = None
     if rank_now and gp >= LABEL_MIN_GP:
