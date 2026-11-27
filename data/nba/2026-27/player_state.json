@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T12:23:19Z",
+ "updated": "2026-11-27T12:23:28Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -20486,19 +20486,20 @@
    ]
   },
   "Immanuel Quickley": {
+   "role": "own",
    "tier": "Top 100",
    "ros": "Top 100",
    "ros_range": [
     "Top 60",
     "Top 100"
    ],
-   "now_range": null,
+   "scenarios": [],
    "window": "",
    "window_end": null,
-   "role": "own",
-   "scenarios": [],
-   "now_why": "Starting point guard at about 31 minutes; a cold three keeps his FG% under last season.",
-   "outlook": "Toronto's starting point guard and lead passer at about 31 minutes. Neither Kawhi Leonard's absence nor RJ Barrett's has changed his role: his 28.5 minutes in the two games with Leonard came in blowouts, and Leonard takes shots from Scottie Barnes and Barrett first. Assists, threes and free throws carry him with few turnovers; a cold three-point shot holds him below last season and should improve.",
+   "now_range": null,
+   "rank_now": 94,
+   "now_why": "Starting point guard at about 31 minutes; a cold three holds his FG% below last season's.",
+   "outlook": "Toronto's starting point guard and lead passer at about 31 minutes. RJ Barrett's absence has given him a few more minutes and shots, about 34 minutes lately, but not a bigger role; Kawhi Leonard's return takes shots from Scottie Barnes first. Assists, threes and free throws carry him with few turnovers. A cold three-point shot holds his field-goal percentage below last season's and should improve.",
    "deps": [
     {
      "k": "starter",
@@ -20508,18 +20509,42 @@
      "k": "min",
      "lo": 28,
      "hi": 35
+    },
+    {
+     "k": "mate_out",
+     "p": "RJ Barrett"
     }
    ],
    "proj": {
     "min": 31,
-    "why": "The same starting job as last season at about 31 minutes, with or without Leonard; his three-point shooting leans back toward his career.",
-    "at": "2026-11-21T07:56:34Z"
+    "mate": {
+     "p": "RJ Barrett",
+     "min_out": 34,
+     "min_back": 31,
+     "back_sure": false
+    },
+    "why": "Starting point guard at about 31 minutes, a few more while Barrett is out; his three-point shot leans back toward his career.",
+    "at": "2026-11-27T12:22:56Z"
    },
-   "rank_now": 71,
-   "tag": null,
+   "outlook_at": "2026-11-27T12:22:56Z",
+   "at": "2026-11-27T12:23:28Z",
    "rv": 13,
-   "at": "2026-11-21T07:59:01Z",
    "history": [
+    {
+     "at": "2026-11-21T07:59:01Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 71,
+     "rv": 13,
+     "now_why": "Starting point guard at about 31 minutes; a cold three keeps his FG% under last season."
+    },
     {
      "at": "2026-11-20T07:02:05Z",
      "tier": "Top 100",
@@ -20590,32 +20615,24 @@
      "rank_now": 59,
      "rv": 11,
      "now_why": "Starting point guard at 32 minutes; FG below last year's, turnovers very low."
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "Top 80",
-     "role": "own",
-     "window": "",
-     "ros": "Top 80",
-     "rank_now": 56,
-     "rv": 10
     }
    ]
   },
   "Scottie Barnes": {
+   "role": "own",
    "tier": "Top 20",
    "ros": "Top 20",
    "ros_range": [
     "Top 20",
     "Top 35"
    ],
-   "now_range": null,
+   "scenarios": [],
    "window": "",
    "window_end": null,
-   "role": "own",
-   "scenarios": [],
-   "now_why": "First option at about 34 minutes; Leonard and Barrett are also out.",
-   "outlook": "Toronto's first option at about 34 minutes, taking a much larger share of the shots than last season with Kawhi Leonard and now RJ Barrett out. Points, rebounds, assists and steals carry him; free throws and blocks sit below his norm and should recover. Leonard's return eases the shot share, less so while Barrett is still out; Toronto is managing a sore groin game to game.",
+   "now_range": null,
+   "rank_now": 36,
+   "now_why": "First option at about 34 minutes with a heavier shot load than last season; free throws below his norm.",
+   "outlook": "Toronto's first option at about 34 minutes, taking far more of the shots than last season while Kawhi Leonard and RJ Barrett are out. Points, rebounds, assists and steals carry him; his free throws sit well below his career mark and should recover. When Leonard returns the shots and turnovers ease back toward last season's level, and Barrett's later return trims them again. Neither return should cost him minutes.",
    "deps": [
     {
      "k": "mate_out",
@@ -20632,21 +20649,34 @@
    ],
    "proj": {
     "min": 34,
-    "b2b": "plays",
     "mate": {
      "p": "Kawhi Leonard",
      "min_out": 34,
      "min_back": 34,
      "back_sure": false
     },
-    "why": "The same 34-minute role as last season; this year's shot load comes from Leonard's and Barrett's absences, so his rates lean on last season.",
-    "at": "2026-11-20T07:01:06Z"
+    "why": "First option at about 34 minutes, as last season; the extra shots last while Leonard is out, and his free throws lean toward his career.",
+    "at": "2026-11-27T12:22:56Z"
    },
-   "rank_now": 54,
-   "tag": null,
+   "outlook_at": "2026-11-27T12:22:56Z",
+   "at": "2026-11-27T12:23:28Z",
    "rv": 13,
-   "at": "2026-11-20T07:02:05Z",
    "history": [
+    {
+     "at": "2026-11-20T07:02:05Z",
+     "tier": "Top 20",
+     "role": "own",
+     "window": "",
+     "ros": "Top 20",
+     "ros_range": [
+      "Top 20",
+      "Top 35"
+     ],
+     "scenarios": [],
+     "rank_now": 54,
+     "rv": 13,
+     "now_why": "First option at about 34 minutes; Leonard and Barrett are also out."
+    },
     {
      "at": "2026-11-18T08:02:17Z",
      "tier": "Top 20",
@@ -20716,18 +20746,6 @@
      "tier": "Top 35",
      "now_why": "Taking 20 shots a night with Leonard out; turnovers, FT% and blocks cost him.",
      "rank_now": 71
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 35",
-     "role": "own",
-     "ros": "Top 35",
-     "ros_range": [
-      "Top 20",
-      "Top 60"
-     ],
-     "rank_now": 71,
-     "rv": 11
     }
    ]
   },
@@ -20903,21 +20921,21 @@
    ]
   },
   "RJ Barrett": {
+   "role": "out",
    "tier": "Top 150",
    "ros": "Top 150",
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "role": "out",
-   "window": "out until ~Dec 13",
-   "window_end": "2026-12-13",
    "scenarios": [],
-   "rank_now": 188,
-   "now_why": "Out with a right hamstring strain, re-evaluated in two weeks; the same starting role when back.",
+   "window": "out ~Dec 13, after Leonard",
+   "window_end": "2026-12-13",
    "now_range": null,
    "return": "2026-12-13",
-   "outlook": "Out with a right hamstring strain that will be re-evaluated in two weeks. Kawhi Leonard is due back first, so Barrett returns to a starting wing job beside him at about 31 minutes, not the 35 he played while Leonard was out, and likely fewer in his first games. Points and rebounds are the value; poor free throws and almost no steals take most of it back, which keeps him at the roster line.",
+   "rank_now": 192,
+   "now_why": "Out with a right hamstring strain, re-evaluated in two weeks; the starting wing job waits for him.",
+   "outlook": "Out with a right hamstring strain that gets another check before he plays; Ja'Kobe Walter holds the wing start meanwhile. Kawhi Leonard should be back first, so Barrett returns beside him at about 31 minutes, below the 35 he played while Leonard was out, with shorter games at first. Points and rebounds are the value; poor free throws and almost no steals take most of it back.",
    "deps": [
     {
      "k": "out"
@@ -20934,12 +20952,29 @@
      27,
      30
     ],
-    "why": "Back in the starting wing role at about 31 minutes next to Leonard after a few shorter games; free throws lean on his career.",
-    "at": "2026-11-20T07:57:52Z"
+    "why": "Back as the starting wing at about 31 minutes beside Leonard after a few shorter games; free throws lean toward his career.",
+    "at": "2026-11-27T12:22:56Z"
    },
-   "at": "2026-11-20T07:57:57Z",
+   "outlook_at": "2026-11-27T12:22:56Z",
+   "at": "2026-11-27T12:23:28Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-20T07:57:57Z",
+     "tier": "Top 150",
+     "role": "out",
+     "window": "out until ~Dec 13",
+     "window_end": "2026-12-13",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 188,
+     "rv": 13,
+     "now_why": "Out with a right hamstring strain, re-evaluated in two weeks; the same starting role when back."
+    },
     {
      "at": "2026-11-20T07:02:05Z",
      "tier": "Top 150",
@@ -21011,18 +21046,6 @@
      "rank_now": 158,
      "rv": 12,
      "now_why": "Starting wing at 31-37 min; Leonard's return trims minutes some, not the starting job."
-    },
-    {
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "ros": "Top 150",
-     "tier": "Top 150",
-     "role": "own",
-     "rank_now": 152,
-     "rv": 11,
-     "at": "2026-11-08T23:11:14Z"
     }
    ]
   },
@@ -21403,19 +21426,20 @@
    ]
   },
   "Jamal Shead": {
+   "role": "own",
    "tier": "150+",
    "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "now_range": null,
+   "scenarios": [],
    "window": "",
    "window_end": null,
-   "role": "own",
-   "scenarios": [],
+   "now_range": null,
+   "rank_now": 220,
    "now_why": "Backup point guard at about 22 minutes behind Quickley; assists and steals, poor shooting.",
-   "outlook": "Toronto's backup point guard at about 22 minutes behind Immanuel Quickley: assists and steals, with poor shooting and little scoring. Neither Kawhi Leonard's absence nor RJ Barrett's has added to his role: 19.5 minutes in the two games without Barrett, as the spare minutes went to Allen Graves, Jamison Battle and Ja'Kobe Walter. He starts only when Quickley sits, and those games are far more productive.",
+   "outlook": "Toronto's backup point guard at about 22 minutes behind Immanuel Quickley: assists and steals, with poor shooting and little scoring. RJ Barrett's absence has not added to his minutes, since the spare wing time goes to Ja'Kobe Walter, Allen Graves and Jamison Battle. He starts only when Quickley sits, and at starter minutes his line reaches the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -21430,13 +21454,28 @@
    "proj": {
     "min": 22,
     "why": "Backup point guard at about 22 minutes; the two starts with Quickley out are set aside.",
-    "at": "2026-11-21T07:56:34Z"
+    "at": "2026-11-27T12:22:56Z"
    },
-   "rank_now": 226,
-   "tag": null,
+   "outlook_at": "2026-11-27T12:22:56Z",
+   "at": "2026-11-27T12:23:28Z",
    "rv": 13,
-   "at": "2026-11-21T07:59:01Z",
    "history": [
+    {
+     "at": "2026-11-21T07:59:01Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 226,
+     "rv": 13,
+     "change_why": "recalculated at 22 minutes",
+     "now_why": "Backup point guard at about 22 minutes behind Quickley; assists and steals, poor shooting."
+    },
     {
      "at": "2026-11-20T07:02:05Z",
      "tier": "150+",
@@ -21509,20 +21548,8 @@
      "ros": "160+",
      "rank_now": 175,
      "rv": 10
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "upside": "Top 160",
-     "upside_p": "mid",
-     "rank_now": 195,
-     "rv": 10
     }
-   ],
-   "change_why": "recalculated at 22 minutes"
+   ]
   },
   "Jamison Battle": {
    "tier": "150+",
@@ -41638,15 +41665,30 @@
    ]
   },
   "Jusuf Nurkic": {
-   "role": "out",
+   "role": "own",
+   "tier": "Top 150",
    "ros": "Top 150",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "tier": null,
-   "window": "out until ~Dec 4",
+   "scenarios": [],
+   "window": "",
+   "window_end": null,
    "rank_now": null,
+   "now_why": "Out since an Oct 4 foot injury; questionable to make his season debut against Denver.",
+   "change_why": "questionable to debut Nov 27",
+   "outlook": "Close to his season debut after a preseason right foot injury; last season he started at center for Utah at 26 minutes: rebounds, assists and steals, but poor free throws and turnovers. Expect eased minutes at first, then the starting job over Jaxson Hayes, with Lauri Markkanen and Jaren Jackson Jr. out long term and the frontcourt open. Off the bench near 20 minutes his line loses most of its value.",
+   "deps": [
+    {
+     "k": "starter",
+     "v": true
+    },
+    {
+     "k": "team",
+     "v": "UTA"
+    }
+   ],
    "proj": {
     "min": 25,
     "ramp": [
@@ -41654,26 +41696,33 @@
      20,
      23
     ],
-    "why": "Has not played this season; last season's rates as Utah's starting center at about 25 minutes, with eased minutes in his first games back.",
-    "at": "2026-11-21T07:02:13Z"
-   },
-   "return": "2026-12-04",
-   "window_end": "2026-12-04",
-   "now_why": "Out since an Oct 4 foot injury; cleared for on-court work Nov 20, next check about a week later.",
-   "outlook": "Out since a preseason right foot injury; cleared for on-court work, he faces another re-evaluation, a checkpoint rather than a return, then eased minutes. Last season he started at center for Utah at 26 minutes: rebounds, assists and steals, but poor free throws and turnovers. With Lauri Markkanen and Jaren Jackson Jr. out long term, he should take the starting center job from Jaxson Hayes.",
-   "deps": [
-    {
-     "k": "out"
+    "dtd": {
+     "call": "questionable",
+     "games": 1,
+     "why": "foot; cleared for on-court work a week ago and listed questionable for his first game of the season"
     },
-    {
-     "k": "team",
-     "v": "UTA"
-    }
-   ],
-   "scenarios": [],
-   "at": "2026-11-21T07:02:48Z",
+    "gap": "Not in the projection pool yet; the tier comes from last season's rates at about 25 minutes.",
+    "why": "Starting center at about 25 minutes once past a short ramp, on last season's rates in Utah.",
+    "at": "2026-11-27T12:22:56Z"
+   },
+   "outlook_at": "2026-11-27T12:22:56Z",
+   "at": "2026-11-27T12:23:28Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-21T07:02:48Z",
+     "role": "out",
+     "window": "out until ~Dec 4",
+     "window_end": "2026-12-04",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rv": 13,
+     "now_why": "Out since an Oct 4 foot injury; cleared for on-court work Nov 20, next check about a week later."
+    },
     {
      "at": "2026-11-16T11:57:22Z",
      "role": "out",
