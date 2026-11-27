@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-25_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Alex Caruso).
 - Bırakma sırası (görüşe göre, en zayıftan): Alex Caruso (ROS Top 150–150+ · BUBBLE · görüş 2026-11-27); Grayson Allen (ROS Top 150–150+ · ROSTER · sakat ama ~28.11 dönüyor · görüş 2026-11-25); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-25)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns, Kel'el Ware
+- Bırakılmaz (CORE / STASH): Tyler Herro, Kel'el Ware, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Allen Graves (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 100 ~3.12'e kadar · ↑ Top 100 (if he keeps the start) · görüş 2026-11-25 · H7 5 maç · son 2 maç: 32dk 13.5p 6.0r 2.0s 2.0 3PM FG %57 — Alex Caruso yerine güçlü kategorilerimizde kazanç yok (kazandırdığı: daha az top kaybı)
@@ -27,12 +27,12 @@ _Son maç günü: 2026-11-25_
 - **Kevin Huerter** — 1 Burger 🍔 (D. Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · BUBBLE · görüş 2026-11-27 · son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is listed as out for Wednesday's game versus the Warriors. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
 - 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns is questionable for Friday's game against the Heat due to a right abdominal contusion. → dakika açılabilir: Landry Shamet, Miles McBride, Andre Drummond
+- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is listed as out for Wednesday's game versus the Warriors. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
 - 🆕 **Stephen Curry** (GSW, Wonderkid) Out: Curry (abdomen) will be re-evaluated Friday after Thanksgiving, Anthony Slater of ESPN.com reports. → dakika açılabilir: Draymond Green, Gui Santos, Will Richard
 - 🆕 **Tyrese Haliburton** (IND, Adi) Out: Haliburton (hamstring) has been ruled out per Scott Agness of FieldhouseFiles.com for Friday's game against the 76ers. The guard participated in practice activi → dakika açılabilir: Aaron Nesmith, Obi Toppin, Jarace Walker
-- 🆕 **LaMelo Ball** (MIN, Emekli — lineup haftasının rakibi) Out: Ball (ankle) has been ruled out for Friday's game against the Grizzlies. The guard was previously questionable after spraining his left ankle during Wednesday's → dakika açılabilir: Trey Lyles, Jaylen Clark
 - 🆕 **Damian Lillard** (POR, Adi) Out: Lillard (calf) has been ruled out for Friday's game against the Warriors. The veteran guard is dealing with right calf tightness and soreness. → dakika açılabilir: Sidy Cissoko, Scoot Henderson, Chris Youngblood
+- 🆕 **LaMelo Ball** (MIN, Emekli — lineup haftasının rakibi) Out: Ball (ankle) has been ruled out for Friday's game against the Grizzlies. The guard was previously questionable after spraining his left ankle during Wednesday's → dakika açılabilir: Trey Lyles, Jaylen Clark
 - Sakatlık listesinden çıkanlar (sahipli): Yaxel Lendeborg, Austin Reaves, Victor Wembanyama
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -73,8 +73,7 @@ _Son maç günü: 2026-11-25_
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG%, TO · geride PTS, REB, AST, STL, 3PM, FT% · oynanan maç 11–18 · kalan maç 19–16
 - Gelecek hafta (H7, Emekli): benim ilk 10 47 maç vs Emekli 49
-- H7 önerilen ilk 10: Tyler Herro 5, Neemias Queta† 5, Alex Caruso 5, John Collins 5, Charles Bassey† 4, Austin Reaves 4, Moussa Diabate† 5, Matisse Thybulle 4, Karl-Anthony Towns† 5, Kel'el Ware 5 · yedek: Grayson Allen† 5, Zach LaVine 5
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Neemias Queta C (bbm), Charles Bassey C (bbm), Moussa Diabate C (bbm), Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H7 önerilen ilk 10: Matisse Thybulle 4, Tyler Herro 5, Kel'el Ware 5, Austin Reaves 4, John Collins 5, Charles Bassey 4, Karl-Anthony Towns 5, Alex Caruso 5, Neemias Queta 5, Moussa Diabate 5 · yedek: Grayson Allen 5, Zach LaVine 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (0%)
 - En yakın alternatif: Zach LaVine ↔ Charles Bassey (PTS +7%, REB -10%, STL +6%, BLK -7%, 3PM +14%, FG% -5%, FT% +10%, TO -11%)
 
