@@ -112,24 +112,24 @@
    "title": "Starting in Dunn's place",
    "from": "2026-11-19",
    "to": null,
-   "text": "Nov 19: first start, 32 minutes at San Antonio, five threes, five fouls. Nov 21: 29 minutes, 1 of 6 shooting, 6 rebounds in a loss to Dallas. Nov 23: back to the bench in Ingram's debut, still 26 minutes, one three in a 12-point loss to Houston.",
+   "text": "Nov 19: first start, 32 minutes at San Antonio, five threes, five fouls. Nov 21: 29 minutes, 1 of 6 shooting, 6 rebounds in a loss to Dallas. Nov 23: back to the bench in Ingram's debut, still 26 minutes, one three in a 12-point loss to Houston. Nov 25: second game off the bench, 21 minutes, 0 of 5 from the field, 6 rebounds, in an 18-point loss to Memphis.",
    "lesson": "",
    "closed": false
   }
  ],
  "today": {
-  "text": "Back to the bench as Ingram took a starting spot, but still 26 minutes in the debut game. The season estimate stays 24 minutes with Ingram and later Beal; that leaves him just outside the Top 150.",
-  "at": "2026-11-24T04:59:33Z",
-  "min": 24,
+  "text": "Bench shooting guard at about 22 minutes since Ingram took the start; 0 for 5 in 21 minutes on Nov 25. Beal's return adds another wing, so even 26 minutes leaves him outside the Top 150.",
+  "at": "2026-11-27T16:15:00Z",
+  "min": 22,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game over the season",
-   "value": 24,
+   "value": 22,
    "conf": "low",
-   "basis": "32 and 29 in two starts, 22 off the bench in seven games; Beal (listed around Nov 29) plays his position",
+   "basis": "26 and 21 off the bench since Ingram's Nov 23 debut, 22 off the bench earlier in the month; Beal (knee) plays the same wing spot when back",
    "test": "5-game average after Beal's return; above 27 moves the view up"
   },
   {
@@ -152,22 +152,22 @@
  "view": {
   "ros": "150+",
   "range": [
-   "Top 150",
+   "150+",
    "150+"
   ],
   "line": {
-   "min": 24,
-   "pts": 9.6,
-   "reb": 4.0,
-   "ast": 3.04,
-   "stl": 0.6,
-   "blk": 0.12,
-   "tpm": 2.28,
-   "tov": 0.92,
+   "min": 22,
+   "pts": 8.8,
+   "reb": 3.67,
+   "ast": 2.79,
+   "stl": 0.55,
+   "blk": 0.11,
+   "tpm": 2.09,
+   "tov": 0.84,
    "fg": 0.43,
    "ft": 0.8
   },
-  "rank_est": 178
+  "rank_est": 207
  },
  "scenarios": [],
  "changes": [
@@ -182,8 +182,14 @@
    "what": "start assumption from yes to no",
    "why": "Ingram took the starting spot in his Nov 23 debut; the view stays 150+ at 24 minutes",
    "event": "game:Max Strus:2026-11-23"
+  },
+  {
+   "at": "2026-11-27T16:15:00Z",
+   "what": "minutes estimate from 24 to 22; range from Top 150 - 150+ to 150+ - 150+",
+   "why": "two games back on the bench behind Ingram; even 26 minutes ranks about 166th",
+   "event": "game:Max Strus:2026-11-25"
   }
  ],
  "player": "Max Strus",
- "at": "2026-11-24T05:04:24Z"
+ "at": "2026-11-27T16:17:26Z"
 }
