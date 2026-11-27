@@ -51,7 +51,13 @@ def main():
             L = (W.get("lineups") or {}).get(t)
             if L is not None and (not tr.get("week") or W.get("week") == tr["week"]):
                 if (tr.get("next_lineup") or {}).get(t):
-                    W["lineups"][t] = [{**sl, "nba": nbaof.get(sl["player"], ""), "starter": sl["pos"] not in ("BN", "IL")} for sl in tr["next_lineup"][t]]
+                    # K716 (Serhat 27 Kas 21:20): a lineup we set by hand ("ed": the site marks it "Edited") — this week and every later Monday read
+                    # from Yahoo ("more": a two-week matchup's second half, the weeks after), so Yahoo's pre-trade lineup does not come back there
+                    NLt = [{**sl, "nba": nbaof.get(sl["player"], ""), "starter": sl["pos"] not in ("BN", "IL"), "ed": True} for sl in tr["next_lineup"][t]]
+                    W["lineups"][t] = [dict(sl) for sl in NLt]
+                    for g in (N.get("more") or []):
+                        if (g.get("week") or 0) >= (tr.get("week") or 0) and t in (g.get("lineups") or {}):
+                            g["lineups"][t] = [dict(sl) for sl in NLt]
                 else:
                     sw = dict(zip(x["out"], x["in"]))
                     for sl in L:
