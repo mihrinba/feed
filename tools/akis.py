@@ -4,7 +4,7 @@ Görevler saate göre değil, verinin hazır olup olmadığına göre çalışı
 kararı uygular (fire_trigger). Ortak durum `data/durum.json`:
 
   python3 tools/akis.py hat                 hat her çalışmanın sonunda: veri saati, son box score günü, hafta, kadro özeti (hat.yml)
-  python3 tools/akis.py iz <adım> [--not x] bir görev işini bitirince: hangi veriyle çalıştığı (yorumlar / sabah_raporu / iyilestirme / rontgen)
+  python3 tools/akis.py iz <adım> [--not x] [--kalan N] bir görev işini bitirince: hangi veriyle çalıştığı (yorumlar / sabah_raporu / iyilestirme / rontgen)
   python3 tools/akis.py baslat <adım>       şef bir adımı başlatınca (aynı adımı iki kez başlatmamak için)
   python3 tools/akis.py karar [--json]      şimdi ne başlatılmalı ve neden (şef bunu okur); hiçbir şey yazmaz
   python3 tools/akis.py gerek <adım>        çıkış kodu 0 = bu adımın girdisi değişti, çalış; 3 = aynı girdiyle zaten yapıldı, çık
@@ -101,13 +101,15 @@ def cmd_hat():
     print("durum:", json.dumps({k: D[k] for k in ("hat", "hafta")}, ensure_ascii=False)[:300])
 
 
-def cmd_iz(adim, note=None, ok=True):
+def cmd_iz(adim, note=None, ok=True, kalan=None):
     D = durum()
     a = D.setdefault("adimlar", {}).setdefault(adim, {})
     a.update({"son_bitis": now().strftime(ISO), "girdi_veri_saati": (D.get("hat") or {}).get("veri_saati", ""), "kadro_hash": kadro()["hash"],
               "hafta": (hafta() or {}).get("son_biten"), "durum": "ok" if ok else "hata"})
     if note:
         a["not"] = note[:200]
+    if kalan is not None:      # KR-61: parti sistemi — yazılmayan olay sayısı; >0 ise aynı veriyle yorumlar devam eder
+        a["kalan"] = int(kalan)
     yaz(D)
     print(f"iz: {adim} → {a['son_bitis']} (veri {a['girdi_veri_saati']})")
 
@@ -253,6 +255,8 @@ def karar():
     ev, y = H.get("olaylar") or {}, A.get("yorumlar") or {}
     if ev.get("sayi") and H.get("veri_saati", "") > y.get("girdi_veri_saati", "") and not calisiyor("yorumlar"):
         ekle("yorumlar", "baslat", f"{ev['sayi']} olay: {olay_ozeti() or '?'}")
+    elif y.get("kalan", 0) > 0 and y.get("durum") == "ok" and y.get("girdi_veri_saati") == H.get("veri_saati") and not calisiyor("yorumlar"):
+        ekle("yorumlar", "baslat", f"devam: {y['kalan']} olay kaldı (KR-61 parti)")
     elif gece_hat and G["bitis"] <= n and hat_t < G["bitis"] and not calisiyor("yorumlar"):   # K598: notlar sabah hattıyla aynı saatte (yorum görevi hattı bekler)
         ekle("yorumlar", "baslat", "gece maçları bitti; hat bitince maç notları")
     # sabah raporu: günde bir kez, sabah hattından sonra; waiver'dan (09:00) önce kadro değiştiyse bir kez daha
@@ -295,7 +299,7 @@ def karar():
 def cmd_gerek(adim):
     D = durum()
     a, H = (D.get("adimlar") or {}).get(adim) or {}, D.get("hat") or {}
-    if adim == "yorumlar" and a.get("girdi_veri_saati") and a["girdi_veri_saati"] >= H.get("veri_saati", "") and a.get("durum") == "ok":
+    if adim == "yorumlar" and a.get("girdi_veri_saati") and a["girdi_veri_saati"] >= H.get("veri_saati", "") and a.get("durum") == "ok" and not a.get("kalan"):
         print(f"{adim}: aynı veriyle ({a['girdi_veri_saati']}) zaten yapıldı")
         return 3
     if adim == "sabah_raporu":   # 15 Kas (şef gerçek moda): şef bugün raporu başlattıysa saatli çalışma ikinci kez yazmaz
@@ -347,12 +351,12 @@ def plan():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["hat", "iz", "baslat", "karar", "gerek", "plan", "goruldu"]); ap.add_argument("adim", nargs="?")
-    ap.add_argument("--not", dest="note"); ap.add_argument("--hata", action="store_true"); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--not", dest="note"); ap.add_argument("--kalan", type=int); ap.add_argument("--hata", action="store_true"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if a.cmd == "hat":
         cmd_hat()
     elif a.cmd == "iz":
-        cmd_iz(a.adim, a.note, not a.hata)
+        cmd_iz(a.adim, a.note, not a.hata, a.kalan)
     elif a.cmd == "baslat":
         cmd_baslat(a.adim)
     elif a.cmd == "gerek":

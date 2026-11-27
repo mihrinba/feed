@@ -30,7 +30,7 @@ Bu çalışmada **hepsini birden yazma.** `config/akis.json` → `yorum_parti` (
 2. `review` (`:due` ve `k695:` / `k692:` önce, sonra `:v<N>`, sonra görüşü olmayan / 7 günden eski),
 3. `watch` (K713 kararı verilmediyse bu parti atlanır: o görüşler tekrar yazılacak),
 4. `game` (önce Serhat'ın kadrosu ve favorileri, sonra `tier` 1, sonra ilk 100 dışı 20+ dk, `tier` 3'ü en sona; görüşü değişmeyen oyuncuya not zorunlu değil, K422).
-Her **parça (alt ajan) bitince hemen** merge et, `check_takes` çalıştır ve **commit + push et** (kota çalışma ortasında kesilse bile biten kısım kaybolmasın); 6. adımdaki tek-commit kuralı bu çalışmada parça başına commit olarak uygulanır. Yazılmayan olay `events.json`'da kalır, sonraki çalışma kaldığı yerden devam eder. Çalışma sonunda son satıra "kalan N olay" yaz (iz: `tools/akis.py iz`).
+Her **parça (alt ajan) bitince hemen** merge et, `check_takes` çalıştır ve **commit + push et** (kota çalışma ortasında kesilse bile biten kısım kaybolmasın); 6. adımdaki tek-commit kuralı bu çalışmada parça başına commit olarak uygulanır. Yazılmayan olay `events.json`'da kalır, sonraki çalışma kaldığı yerden devam eder. Yazılmayan olayların id'lerini `data/nba/2026-27/yorum_kalan.json`'a yaz (`{"veri_saati": <durum.json hat.veri_saati>, "ids": [...]}`); sonraki çalışma aynı `veri_saati` ile bu dosyayı bulursa yalnız onlardan devam eder (olaylar zaten yazılmışsa yeniden yazılmaz), farklı ise (yeni hat) siler. 6b'de iz'i `--kalan <N>` ile bırak: N > 0 ise şef aynı veriyle "devam" kararı verir, 0 ise iş biter.
 
 ## 3. Kuralları oku
 `docs/claude_yorum.md`'yi (etkin kurallar; `docs/claude_yorum_aday.md` laboratuvar içindir, onu kullanma) baştan sona oku: önce "## v11 — görüş kartı" (v10 ile çakışırsa v11 kazanır), v12 maddeleri (L, L2, M, N, **O**, **P**) ve "## v11.1 — yorum kalitesi" (Q1–Q14), sonra "v10 — önce bunlar", görüş kurgusu, "Maç sonrası notları: kademeler" ve "Projeksiyon ağırlıkları" (F102: v2). Sonra `docs/fantezi_bilgi.md`'yi oku. Özet:
@@ -88,7 +88,7 @@ b) 40 ve üstüyse paralel yaz: `python3 tools/event_chunks.py split /tmp/ev 22`
 `data/nba/2026-27/take_runs.json`'a bu çalıştırmanın satırını ekle (`docs/claude_yorum.md`'deki "Çalıştırma kaydı"; model: bu oturumun modeli; "rv"). Sonra: `python3 collectors/check_takes.py --all --store --report --json reports/lint.json` ve `python3 collectors/take_export.py`. `events.json`'ı değiştirdiysen geri al (`git checkout data/nba/2026-27/events.json`).
 
 ## 6b. İz bırak (görev akışı)
-`python3 tools/akis.py iz yorumlar --not "N oyuncu, M görüş"` (`data/durum.json`; 7. adımdaki commit'e girer).
+`python3 tools/akis.py iz yorumlar --not "N oyuncu, M görüş" --kalan <yazılmayan olay sayısı>` (`data/durum.json`; 7. adımdaki commit'e girer).
 
 ## 7. Push
 `data/run_request.txt`'e UTC zamanı yaz, commit ("claude yorumları: N oyuncu, M görüş" + oturumun verdiği Co-Authored-By satırı), `git pull -q --rebase && git push -q`.

@@ -27,6 +27,15 @@ def test_yorumlar_yeni_veriyle_baslar_ayni_veriyle_baslamaz(monkeypatch):
     assert ("yorumlar", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": {**done, "yorumlar": {"son_baslatma": "2026-11-14T06:33:00Z"}}}, t)
 
 
+def test_yorumlar_parti_kalan_olay_varsa_devam_eder(monkeypatch):      # KR-61
+    t = dt.datetime(2026, 11, 14, 6, 40, tzinfo=UTC)
+    H = {"son_bitis": "2026-11-14T06:31:00Z", "veri_saati": "2026-11-14T06:31:00Z", "olaylar": {"sayi": 300, "zorunlu": 5}}
+    done = {"sabah_raporu": {"son_bitis": "2026-11-14T06:35:00Z", "kadro_hash": "k1"}, "iyilestirme": {"hafta": 3}, "rontgen": {"hafta": 3}}
+    y = {"girdi_veri_saati": H["veri_saati"], "durum": "ok", "son_bitis": "2026-11-14T06:50:00Z"}
+    assert ("yorumlar", "baslat") in run(monkeypatch, {"hat": H, "adimlar": {**done, "yorumlar": {**y, "kalan": 247}}}, t)
+    assert ("yorumlar", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": {**done, "yorumlar": {**y, "kalan": 0}}}, t)
+
+
 def test_sabah_raporu_gunde_bir_kez(monkeypatch):
     t = dt.datetime(2026, 11, 14, 6, 40, tzinfo=UTC)
     H = {"son_bitis": "2026-11-14T06:31:00Z", "veri_saati": "2026-11-14T06:31:00Z", "olaylar": {"sayi": 0}}
