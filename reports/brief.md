@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-25_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~28.11): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Jaxson Hayes).
 - Bırakma sırası (görüşe göre, en zayıftan): Jaxson Hayes (ROS Top 150–150+ · STREAM · dönem Top 150 ~4.12'e kadar · görüş 2026-11-23); Neemias Queta (ROS Top 100–150 · BUBBLE · görüş 2026-11-25); John Collins (ROS Top 100–150 · BUBBLE · görüş 2026-11-25)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Davion Mitchell, Tyler Herro, Grayson Allen, Austin Reaves, Kel'el Ware
+- Bırakılmaz (CORE / STASH): Kel'el Ware, Grayson Allen, Austin Reaves, Davion Mitchell, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Kevin Huerter (DET)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 · H7 5 maç · son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42 — Neemias Queta'den iyi değil (görüşe göre)
@@ -24,8 +24,8 @@ _Son maç günü: 2026-11-25_
 - **Kevin Huerter** — 1 Burger 🍔 (D. Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · BUBBLE · görüş 2026-11-25 · son 3 maç: 33dk 11.7p 4.0r 1.0s 1.7 3PM FG %42
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is listed as out for Wednesday's game versus the Warriors. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
 - 🆕 **Austin Reaves** (LAL, BENİM) Out: Reaves (heel) is questionable for Friday's game against the Spurs. → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
+- 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is listed as out for Wednesday's game versus the Warriors. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
 - 🆕 **Jaxson Hayes** (UTA, BENİM) Day-To-Day: Hayes (knee) is questionable for Friday's game against the Nuggets. → dakika açılabilir: Brice Sensabaugh
 - 🆕 **Stephen Curry** (GSW, Wonderkid) Out: Curry (abdomen) will be re-evaluated Friday after Thanksgiving, Anthony Slater of ESPN.com reports. → dakika açılabilir: Draymond Green, De'Anthony Melton, Gui Santos
 - Sakatlık listesinden çıkanlar (sahipli): Yaxel Lendeborg, Victor Wembanyama
@@ -41,7 +41,7 @@ _Son maç günü: 2026-11-25_
   - Veride: beklenenden çok dakika aldı: 19dk (beklenen ~12); normalinin çok üstünde üretti (FG%, üçlük, top çalma); dakikası arttı: son 3 maç 19dk (önceki maçlar 10); OG Anunoby yokken 19dk (normalde 10); OG Anunoby dönüşü ~27.11 bekleniyor (gelecek haftadan önce) — o maçta OG Anunoby oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 17dk 10.5p 1.5r 2.5 3PM FG %59 · gelecek hafta 5 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-11-24
-  - Veride: normalinin çok üstünde üretti (top çalma, üçlük); hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — dakikası normal; isabet/şans kaynaklı olabilir
+  - Veride: normalinin çok üstünde üretti (top çalma, üçlük); hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor — dakikası normal; isabet/şans kaynaklı olabilir
   - son 4 maç: 26dk 12.8p 5.0r 2.0s 2.5 3PM FG %51 · gelecek hafta 5 maç
 - **Elijah Harkless (DET)** — ROS 150+ · görüş 2026-11-23
   - Veride: dakikası arttı: son 3 maç 11dk (önceki maçlar 2); Cade Cunningham yokken 14dk (normalde 3) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor; Duncan Robinson yokken 11dk (normalde 2); Duncan Robinson dönüşü ~29.11 bekleniyor (gelecek haftadan önce)
@@ -56,7 +56,7 @@ _Son maç günü: 2026-11-25_
   - Veride: ilk beşe girdi
   - son 3 maç: 26dk 12.7p 7.0r FG %53 · gelecek hafta 4 maç
 - **De'Anthony Melton (GSW)** — ROS Top 150–150+ · görüş 2026-11-22
-  - Veride: ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, FG%, sayı); ilk beşe girdi (değerinin %23'i punt kategoriden) — o maçta Stephen Curry, Jimmy Butler III, Kristaps Porzingis oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük, FG%, sayı); ilk beşe girdi (değerinin %23'i punt kategoriden) — o maçta Jimmy Butler III, Kristaps Porzingis, Stephen Curry oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 26dk 11.7p 2.7r 1.7s 1.0b 3.0 3PM FG %35 · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -70,8 +70,8 @@ _Son maç günü: 2026-11-25_
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG%, TO · geride PTS, REB, AST, STL, 3PM, FT% · oynanan maç 11–18 · kalan maç 19–16
 - Gelecek hafta (H7, Emekli): benim ilk 10 48 maç vs Emekli 49
-- H7 önerilen ilk 10: Karl-Anthony Towns† 5, Matisse Thybulle 4, Davion Mitchell 5, Jaxson Hayes 5, Tyler Herro 5, Grayson Allen† 5, Zach LaVine 5, John Collins 5, Austin Reaves 4, Kel'el Ware 5 · yedek: Neemias Queta† 5, Charles Bassey† 4
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Karl-Anthony Towns C/F (bbm), Grayson Allen F/G (bbm), Neemias Queta C (bbm), Charles Bassey C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- H7 önerilen ilk 10: Kel'el Ware 5, Matisse Thybulle 4, Grayson Allen† 5, Zach LaVine 5, Austin Reaves 4, Davion Mitchell 5, Jaxson Hayes 5, Tyler Herro 5, Karl-Anthony Towns† 5, John Collins 5 · yedek: Charles Bassey† 4, Neemias Queta† 5
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Grayson Allen F/G (bbm), Karl-Anthony Towns C/F (bbm), Charles Bassey C (bbm), Neemias Queta C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli STL, BLK, 3PM, FG%, FT%, TO · geride PTS, REB · punt: AST (24%)
 - En yakın alternatif: Charles Bassey ↔ Kel'el Ware (PTS -3%, STL -3%, BLK -4%, 3PM -8%, FG% +11%, TO +3%)
 
