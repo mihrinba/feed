@@ -349,7 +349,7 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
                  and "long" not in str(x.get("p") or "").lower()]
         best += [v.get("upside")] if v.get("upside") in ORDER else []
         ceil_ok = any(ORDER.index(b) <= ORDER.index("Top 100") for b in best)
-        plays = gp_rate is None or gp_rate >= .85
+        plays = gp_rate is None or gp_rate >= .80   # KR-66 (Serhat 28 Kas 00:41, Collins 0.84): 80–85% alone does not make ROSTER a BUBBLE
         sc = 0
         a, b, c = l5 or 999, l14 or 999, mt or 0
         sc += 2 if a <= 100 else 1 if a <= 140 else -1 if a > 180 else 0

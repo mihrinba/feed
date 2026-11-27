@@ -112,16 +112,28 @@ def ranks_tot(tot, top_n=168, z=False):
         lg = {"fg": sum(t["fgm"] for t in pool) / max(1, sum(t["fga"] for t in pool)),
               "ft": sum(t["ftm"] for t in pool) / max(1, sum(t["fta"] for t in pool))}
         R = [raw(t, lg, pg) for t in pool]
-        ent = {"lg": lg}
+        us = [u for u in (use(t) for t in pool) if u]
+        ent = {"lg": lg, "u": sum(us) / len(us) if us else None}
         for c in K9:
             v = [x[c] for x in R]
             m = sum(v) / max(1, len(v))
             ent[c] = (m, math.sqrt(sum((x - m) ** 2 for x in v) / max(1, len(v))) or 1)
         return ent
 
+    # KR-68 (Serhat 28 Kas 00:44, Graves: "Top 150 ancak, o da TO sayesinde"): turnovers count half, and a turnover bonus only as far as he
+    # handles the ball (× min(1, his usage per minute ÷ the pool's)) — the site's and the projection's rule (KR-23 / K485), here too
+    use = lambda t: (t["fga"] + .44 * t["fta"] + t["tov"]) / t["min"] if t.get("min") else None
+
     def val(t, ent, pg):
         r = raw(t, ent["lg"], pg)
-        return sum((r[c] - ent[c][0]) / ent[c][1] for c in K9) / len(K9)
+        s = 0.0
+        for c in K9:
+            zc = (r[c] - ent[c][0]) / ent[c][1]
+            if c == "tov":
+                u = use(t)
+                zc = 0.5 * (zc * (min(1.0, u / ent["u"]) if u and ent.get("u") and zc > 0 else 1))
+            s += zc
+        return s / len(K9)
     allp = list(tot.values()); pool = allp
     for _ in range(2):
         ent = norms(pool, False)

@@ -10,7 +10,8 @@
   "v4 eki (16 Kas, BBM karşılaştırması: Boozer TOV 3.44 / 36, hiç çekilmiyordu): geçmiş sezonu olmayan oyuncu (rookie) pozisyonunun (players.json pos: G / F / C) lig dakika başı oranına k × 0.5 ile çekilir.",
   "v4 eki K378 (16 Kas, Paul Reed: 10–14 dk'lık geçmiş sezonların 36'da 3.2 STL'si 26 dk'lık role taşınıyordu): her geçmiş sezon min(1, o sezonun dk/maç ÷ bu sezonun) ile sayılır, k o benzerlikle küçülür ve geçmişte gerçekten oynanan dakikayı aşmaz (250 dk geçmiş 700 dk değerinde değil). Backtest: PTS 3.67, REB 1.28 (sapma +0.11), AST 1.06, kategori 137/189 — öncekiyle aynı / az iyi.",
   "v4 eki F215 (25 Kas 2026, Serhat): NBA geçmişi olmayan oyuncu (rookie) pozisyon ortalaması yerine son kolej sezonuna çekilir (collectors/prenba.py; ESPN, oyuncu başına bir kez, bulunamayan 'yok' kaydıyla); kolej → NBA çevirisi kategori başına son çaylak sınıfının (2025-26, 300+ dk) medyan oranı. Kolej sezonu yoksa (Avrupa, G League) eskisi gibi pozisyon ortalaması. proj.prenba_off = true kapatır.",
-  "v5 / v6 (22 Kas 2026, K501, ETKİN DEĞİL): yalnız STL / BLK k_min 700 → 1400 (v5) ve 350 (v6). Backtest W2–W4 (oynanan maç başı hata): STL 0.46 / 0.47 / 0.48, BLK 0.39 / 0.39 / 0.40, kategori kazananı 134 / 138 / 138 (v5 / v4 / v6). Daha güçlü çekme STL'de ancak 0.01 iyi, kategori kazananında 4 kötü: v4 kalır."
+  "v5 / v6 (22 Kas 2026, K501, ETKİN DEĞİL): yalnız STL / BLK k_min 700 → 1400 (v5) ve 350 (v6). Backtest W2–W4 (oynanan maç başı hata): STL 0.46 / 0.47 / 0.48, BLK 0.39 / 0.39 / 0.40, kategori kazananı 134 / 138 / 138 (v5 / v4 / v6). Daha güçlü çekme STL'de ancak 0.01 iyi, kategori kazananında 4 kötü: v4 kalır.",
+  "v4 eki KR-67 (28 Kas 2026, Serhat; J. Collins 17 / 17 maçla 0.84): oynama oranında bu sezonun maçları geçmiş sezonlarınkinin 3 katı sayılır (gp_rate_cur_w = 3). Collins 0.84 → 0.86 (bir maç kaçırsa 0.85), Goodwin bu sezon 4 kaçırdı 0.89 → 0.87, Bassey 0.82 → 0.86; uçurum yok, her maç oranı biraz oynatır."
  ],
  "versions": {
   "v1": {
@@ -152,7 +153,8 @@
     "0": 0.5,
     "1": 0.6,
     "2": 0.8
-   }
+   },
+   "gp_rate_cur_w": 3
   },
   "v5": {
    "shrink": true,

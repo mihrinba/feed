@@ -536,6 +536,8 @@ def project(today=None, version=None, asof=False):
                 gpr = float(pj["gp_rate"])
             else:
                 gp, miss = short_absences(allrows[n], P.get("short_absence", 3), team_days)
+                cw = P.get("gp_rate_cur_w", 1)    # KR-67 (Serhat 28 Kas 00:43, Collins 17 / 17 but 0.84): this season's games count cw times past ones
+                gp, miss = gp * cw, miss * cw
                 if pri:
                     gp += pri["gp"]; miss += pri["miss"]
                 p0, k0 = P.get("gp_rate_prior", [.95, 40])

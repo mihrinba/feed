@@ -8152,6 +8152,11 @@ html body .olk.o1 .o1big .o1mk{align-self:flex-end;position:relative;top:-4px;ma
 .rd-est.rd-ed{color:var(--acc)}
 /* K699 / S402 (Serhat 25 Kas, Towns): the card's status chip for every ESPN status (Out, Doubtful, Questionable, Day-to-day, GTD, Probable); Probable faded */
 #sheet .pinj.ijp,#sheet .n1hwj.ijp{opacity:.55}
+/* S404 (Serhat 28 Kas 00:40, K713): Outlook — a newer note's watch line under the paragraph: no box, no tint, a small grey date in front */
+html body .olk2 > .olvd.olvd2,html body .olk .olvd.olvd2{margin:10px 14px 0;padding:0;border:0;background:none;font:500 13.5px/1.45 Inter,sans-serif;color:var(--ink)}
+html body .olvd2 .olvdt{font-weight:700;color:var(--muted);margin-right:2px}
+/* S405 (Serhat 28 Kas 00:42, K707 follow-up): the Averages box head — the value sits after USG in the same small font, colour kept */
+#sheet .avh .avlab .avvz{font-style:normal;text-transform:none} #sheet .avh .avlab .avvz.p{color:var(--g)} #sheet .avh .avlab .avvz.n{color:var(--m)}
 </style>
 </head>
 <body>
@@ -10294,7 +10299,7 @@ function pcard(name){
     return {lab: tab === 'ros' ? 'ROS' : `Next W${x.week}`, rk: x.rank, z: Z, cells: `<div class="n1c avc">${CK.map(k => `<div class="${zcl(Z[k])}"><b>${fv(k, pg[k])}</b></div>`).join('')}</div>`}; };
   const avRow = (lab, rk, z, cells, pj, v0, bar = '') => { const v = v0 != null ? v0 : zt9(z); return `<div class="avr q3r${pj ? ' pj' : ''}"><b class="ql">${esc(lab)}</b>${cells}<span class="qv ${v == null ? '' : v >= 0 ? 'p' : 'n'}">${v == null ? '' : VF(v).replace(/^([+−-])0\./, '$1.')}</span><small class="qr">${rk ? '#' + rk : pj ? 'proj' : ''}</small>${bar}</div>`; };   // F205 (Serhat 22 Kas 11:06, design Q3)
   const SP = cpData('season').get(name);
-  const avBox = `<div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}" aria-label="Averages: tap for recent, projected and past seasons"><div class="avh"><span class="avlab"><b>Averages</b> · ${yy(SEASON_ID)}${SP ? ' · ' + SP.t.gp + ' GP<i class="g2mt">' + cmin(SP) + (t => { const m = +t.min || 0; return m > 0 ? ' · ' + Math.round(100 * ((+t.fga || 0) + .44 * (+t.fta || 0) + (+t.tov || 0)) * 48 / (m * 112)) + '% usg' : ''; })(SP.t) + '</i>' : ''}</span>${SP ? `<span class="avrk"><em class="n1sv ${SP.zt >= 0 ? 'p' : 'n'}">${VF(SP.zt)}<small>v</small></em></span>` : ''}</div>${SP ? `<div class="g2s g2top">${MU(strip(SP.t, SP.z, null, false, ' avc'), SP.t.gp ? SP.t.min / SP.t.gp : 0, usgT(SP.t), true)}<div class="g2k"><small>RANK</small><b>#${SP.rk}</b></div></div>` : '<div class="avno">no games yet</div>'}</div>`;   // K655 (Serhat 23 Kas 22:18): the season's rank as its own column, over the panel's
+  const avBox = `<div class="avbx" data-avx role="button" tabindex="0" aria-expanded="${AVX}" aria-label="Averages: tap for recent, projected and past seasons"><div class="avh"><span class="avlab"><b>Averages</b> · ${yy(SEASON_ID)}${SP ? ' · ' + SP.t.gp + ' GP<i class="g2mt">' + cmin(SP) + (t => { const m = +t.min || 0; return m > 0 ? ' · ' + Math.round(100 * ((+t.fga || 0) + .44 * (+t.fta || 0) + (+t.tov || 0)) * 48 / (m * 112)) + '% usg' : ''; })(SP.t) + '</i>' : ''}${SP && SP.zt != null ? ` · <i class="avvz ${SP.zt >= 0 ? 'p' : 'n'}">${VF(SP.zt).replace(/^([+−-])0\./, '$1.')}v</i>` : ''}</span></div>${SP ? `<div class="g2s g2top">${MU(strip(SP.t, SP.z, null, false, ' avc'), SP.t.gp ? SP.t.min / SP.t.gp : 0, usgT(SP.t), true)}<div class="g2k"><small>RANK</small><b>#${SP.rk}</b></div></div>` : '<div class="avno">no games yet</div>'}</div>`;   // K655 (Serhat 23 Kas 22:18): the season's rank as its own column, over the panel's
   // F202 (Serhat 22 Kas 10:39, design V2b): under each Averages row a thin bar — length = minutes (of 40), "26 min" on the left, "usage 21%" on the right;
   // usage = (FGA + 0.44 FTA + TO) × 48 / (min × 112) as in the games list; projected rows purple (their usage is his season's)
   const mub = (t, pj, n = 1, ut) => { if (!t) return ''; const m = (+t.min || 0) / (n || 1); if (!(m > 0)) return ''; const u0 = ut || t, um = +u0.min || 0;
@@ -10908,7 +10913,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const vX = vn && vn.verdict === 'Add' && !vA;   // K412 (Serhat 17 Kas, Wiggins: Outlook 150+ but ADD): an Add the computed label does not back shows the label instead (or no chip)   // F130: Stream / Add note + computed ADD → ADD (· until …)
   // K492: the beige line goes when it only repeats the outlook (most of its words are in the outlook already)
   const wds = x => String(x || '').toLowerCase().match(/[a-z]{4,}/g) || [], olW = new Set(wds(T.outlook + ' ' + (T.now_why || ''))), rep = x => { const w = wds(x); return w.length && w.filter(y => olW.has(y)).length / w.length >= .6; };
-  const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd"><span>${esc(vn.bottom)}</span></p>` : '';   // KR-37: the label sits in the Outlook's header
+  const olL = KLAB(name, vn ? vn.verdict : ''), vl = vn && vn.bottom && !rep(vn.bottom) ? `<p class="olvd olvd2"><span>${vn.at ? `<b class="olvdt">${esc(V1D(String(vn.at).slice(0, 10)))} ·</b> ` : ''}${esc(vn.bottom)}</span></p>` : '';   // S404 (Serhat 28 Kas 00:40, K713): a newer note's watch line is a plain dated line under the Outlook, no box   // KR-37: the label sits in the Outlook's header
   // K634 (Serhat 23 Kas 15:46, design O1 a+c): the label is the Outlook's title (big, with "until <date>" / "rest of season"), a timeline
   // now → (the date the call runs to) → rest of season under it, the next call as a balloon over the part after the date; no second title line
   const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L.slice(1).find(x => /^(until|while) /i.test(x)) || '';
