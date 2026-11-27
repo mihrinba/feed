@@ -310,7 +310,7 @@ def _md(d):
         return ""
 
 
-def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None, rank=None, gp_rate=None):
+def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=None, rank=None, gp_rate=None, role=None):
     """The shown label from label()'s output (lb). we = the window's end (the injury table's date when the window hangs on a teammate, K490)."""
     import datetime as _dt
     if not lb:
@@ -378,6 +378,23 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
             nw = gray59()
         if nw is None:
             return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
+    elif m == "STREAM" and role is not None:
+        # KR-65 (Serhat 27 Kas 23:48, replaces KR-53 (2) for a window that hangs on a teammate): the role must be shown on the court —
+        # no role game yet → WATCH (the up-tier says what it may be worth); 1–3 role games → STREAM only if most of the nights were Top 100 of the night
+        # (one big night does not carry it: Graves #2 / #117 / #150), else WATCH; 4+ → ROSTER · until when his last 5 role games rank Top 130
+        # and the window runs 10+ more days, else STREAM on most such nights, else WATCH
+        n, good, r5 = role.get("n") or 0, role.get("good") or 0, role.get("r5")
+        most = n > 0 and good * 2 > n
+        if n == 0:
+            m = "WATCH"
+        elif n <= 3:
+            m = "STREAM" if most else "WATCH"
+        elif r5 is not None and r5 <= 130 and days is not None and days >= 10:
+            nw = f"{W} · until {_md(we)}"
+        else:
+            m = "STREAM" if most else "WATCH"
+        if m == "WATCH" and not nw:
+            return SEP.join(["WATCH", *rest])
     elif m == "STREAM" and ((v.get("rank_now") or 999) <= 130 or nN <= 100) and days is not None and days >= 10:
         nw = f"{W} · until {_md(we)}"      # K599 / KR-53: the window's own tier counts (Bassey: #157 season with bench games, Top 100 as a starter)
     if nw:

@@ -1293,6 +1293,42 @@ def dnp_cd_since(name):
 
 
 _PJ = {}
+_NIGHT = {}
+def _role_proof(name, v):
+    """KR-65 (Serhat 27 Kas 23:48, Graves / Bassey): a dated window's role as he has actually played it. Role games = his games after the
+    teammate he stands in for last played, at role minutes (the view's proj.mate.min_out − 6, at least 20). Returns {"n": role games,
+    "good": nights in the Top 100 of that night, "r5": per-game rank of his last 5 role games against everyone over the same dates}
+    or None when the view names no teammate (the old rule stays)."""
+    pm = ((v.get("proj") or {}).get("mate") or {})
+    mate = pm.get("p") or next((d.get("p") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out"), None)
+    if not mate:
+        return None
+    sys.path.insert(0, os.path.join(ROOT, "collectors"))
+    import events as EV
+    rows = [r for r in _box() if r.get("played") and (r.get("min") or 0) > 0]
+    last = max((r["date"] for r in rows if r["name"] == mate), default="")
+    mn = max(20, (pm.get("min_out") or 0) - 6)
+    G = sorted((r for r in rows if r["name"] == name and r["date"] > last and (r.get("min") or 0) >= mn), key=lambda r: r["date"])
+    if not G:
+        return {"n": 0, "good": 0, "r5": None}
+    good = 0
+    for r in G:
+        if r["date"] not in _NIGHT:
+            _NIGHT[r["date"]] = EV.ranks(rows, r["date"], r["date"])
+        good += ((_NIGHT[r["date"]].get(name) or {}).get("rank") or 999) <= 100   # Top 100 of that night (~200–280 played): about a Top 120 season pace
+    L5 = G[-5:]
+    lo, hi = L5[0]["date"], L5[-1]["date"]
+    tot = {}
+    for r in rows:
+        if lo <= r["date"] <= hi and (r["name"] != name or r in L5):
+            o = tot.setdefault(r["name"], {"gp": 0, **{k: 0 for k in EV.KEYS}})
+            o["gp"] += 1
+            for k in EV.KEYS:
+                o[k] += r[k] or 0
+    r5 = (EV.ranks_tot(tot).get(name) or {}).get("rank")
+    return {"n": len(G), "good": good, "r5": r5}
+
+
 def _PJW():
     if "d" not in _PJ:
         _PJ["d"] = load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}
@@ -1327,7 +1363,10 @@ def view_extra(v, gp=0, name=None, cr=None):
             we = _inj_ret()[mo["p"]]   # K490: the window ends when the teammate is due back
         lb0 = lb
         gpr = ((_PJW() or {}).get("players", {}).get(name) or {}).get("gp_rate")   # KR-59: does he play (rest nights)
-        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"), gp_rate=gpr)
+        rl = _role_proof(name, v) if TR.label_parts(lb)[0] == "STREAM" else None   # KR-65: a dated window's role, from his games in it
+        if rl:
+            out["role_g"] = rl
+        lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"), gp_rate=gpr, role=rl)
         if lb != lb0:
             out["label0"] = lb0
         out["lwhy"] = TR.label_why(lb, v, rank=out.get("rk"), l14=out.get("l14"), l5=out.get("l5"))
@@ -1350,6 +1389,8 @@ def view_extra(v, gp=0, name=None, cr=None):
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
         if ps and lv == "Nobody" and ps[0] in ("ROSTER", "WATCH", "STREAM"):   # KR-52: a free agent's ROSTER is the old ADD
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
+        elif ps and ps[0] == "WATCH" and out.get("role_g") is not None and not dnp_cd_since(name):
+            pass                                      # KR-65: a stand-in role not yet shown on the court is WATCH by rule (not by a note's call)
         elif ps and ps[0] == "WATCH" and (lv != "Watch" or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it
             lb = TR.SEP.join(ps[1:]) or None
         elif ps and ps[0] == "WATCH" and not _watch_pays(v):   # KR-58: no Top 100 payoff — no WATCH
