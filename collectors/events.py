@@ -527,6 +527,9 @@ def main():
     st = load(STATE, {"inj": {}, "team": {}, "done": []})
     adv = load(os.path.join(NBA_SEASON, "advice.json"), {}).get("players", {})
     done = set(st.get("done") or []) | {x.get("id") for v in adv.values() for x in v}   # already written by Claude
+    # KR-64 (Serhat 27 Kas 22:01): events folded into a game note are done once that note is written
+    FOLD = dict(st.get("folded") or {})
+    done |= {f for g, fs in FOLD.items() if g in done for f in fs}
     pct = lambda n: (own.get(n) or {}).get("pct") or 0
     # K600 (Serhat 23 Kas 10:22–10:23): a player whose newest note (last 7 days) says Watch is followed game by game — a short night or a
     # coach's-decision DNP is an event too: the note says why (fouls, blowout, injury, out of the rotation) and renews the call
@@ -748,6 +751,13 @@ def main():
             continue                                     # a few garbage minutes of a player nobody follows: no note
         if watched and g["min"] < GAME_MIN:              # K600: a Watch player's short night is a must — why, and is the Watch still on
             why.append(f"on Watch but only {int(g['min'])} minutes: say why (fouls, blowout, injury, out of the rotation) and renew the call (Watch or Nobody)")
+        # KR-63 (Serhat 27 Kas 22:01, kota): a free agent we see as 150+ (or unviewed and outside the Top 150) gets a game note only for a real
+        # change — moved into the starting five, back from missing games, or a minutes jump to 20+ — or when he is on Watch; a normal night is
+        # just his stat line (17–23 Kas: 281 of 513 free-agent game notes were 150+ players under 20 minutes)
+        if not rostered and not watched and (((view or {}).get("ros") or (view or {}).get("tier")) == "150+" or (not view and rk > 150)):
+            jump = len(prev) >= 3 and g["min"] >= 20 and g["min"] - avg(prev)["min"] >= MIN_DELTA
+            if not (jump or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
+                continue
         if watched and g["min"] < GAME_MIN:
             tier = 1
         elif why and (g["min"] >= GAME_MIN or rostered or view):
@@ -1120,6 +1130,18 @@ def main():
                     pool.add(n)
     except Exception as e:                    # the check must never stop the event run
         print("k692 check skipped:", e)
+    # K712 (Serhat 27 Kas, D. Robinson: chip "OUT · ~Nov 27", Outlook "until Dec 1"): an out player whose view's return is 2+ days from ESPN's
+    # current estimate → review (only players that matter: rostered or in the pool), so the card does not show two different dates for long
+    for n, v in PST.items():
+        if n in DUE or v.get("role") != "out" or not v.get("return") or n not in pool:
+            continue
+        er = (I.get(n) or {}).get("return")
+        try:
+            gap = abs((dt.date.fromisoformat(str(v["return"])[:10]) - dt.date.fromisoformat(str(er)[:10])).days) if er else 0
+        except ValueError:
+            gap = 0
+        if gap >= 2:
+            DUE[n] = f"k712: the view says back {str(v['return'])[:10]}, ESPN now {str(er)[:10]}: rewrite the return and the window from the newest report"
     # K293 (14 Kas): a long absence of a high-usage teammate the outlook does not speak of → must review ("say whether his role changes")
     LO = long_out(I, PST, by, today)
     for n, v in PST.items():
@@ -1220,6 +1242,24 @@ def main():
             groups.setdefault((e["team"], tuple(out)), []).append(e["player"])
     grp = [{"id": f"team:{t}:{last}:" + "+".join(last_name(x) for x in o), "team": t, "absent": list(o), "players": p}
            for (t, o), p in groups.items() if len(p) >= 2]
+
+    # KR-64 (Serhat 27 Kas 22:01, kota: 17–23 Kas'ta aynı gün aynı oyuncuya 330 fazladan yazı): a player with a game note and other events
+    # in the same run gets ONE event — the game note — carrying the others ("fold": their id, kind, why); one call answers all of them and
+    # updates the view / outlook once. The folded ids count as done when the game note is written (state "folded").
+    gm = {e["player"]: e for e in ev if e.get("kind") == "game"}
+    keep_ev = []
+    for e in ev:
+        g = gm.get(e.get("player"))
+        if g is not None and e is not g and e.get("kind") in ("review", "watch", "news", "status"):
+            g.setdefault("fold", []).append({"id": e["id"], "kind": e["kind"], "why": e.get("why") or []})
+            g["must"] = g.get("must") or e.get("must", False)
+            FOLD.setdefault(g["id"], [])
+            if e["id"] not in FOLD[g["id"]]:
+                FOLD[g["id"]].append(e["id"])
+            continue
+        keep_ev.append(e)
+    ev = keep_ev
+    st["folded"] = {k: v for k, v in FOLD.items() if k.rsplit(":", 1)[-1] >= (today - dt.timedelta(days=21)).isoformat()}
 
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     # compact (Claude reads this file: fewer tokens); one team / group / event per line

@@ -112,7 +112,11 @@ def important(hours=72, now=None, mine_too=True):
         if bad and MINOR.search(t) and not re.search(r"\b(MRI|X-rays?|fracture|torn|tear|surgery|stretcher|carted|helped off|weeks|months|re-?evaluated|indefinitely|concussion)\b", t, re.I):
             bad = False                    # K449 (Caruso / Topic, 19 Kas): "won't return due to hip soreness" — a short in-game exit, not a bad sign
         sv = S.get(n) or {}
-        matters = bool(owner.get(n)) or (sv.get("rank_now") or 999) <= 150 or mpg.get(n, 0) >= 24
+        matters = bool(owner.get(n)) or (sv.get("rank_now") or 999) <= 150
+        if not matters and mpg.get(n, 0) >= 24:
+            # K703 (Serhat 26 Kas, Schröder): 24+ minutes alone is not enough — an unrostered player outside the Top 150 is listed only when
+            # his absence opens something worth a pick-up (a teammate who gets a label: STREAM / WATCH / ROSTER …, or a Top 150 view)
+            matters = any(o.get("label") or o.get("tier") not in (None, "", "150+") for o in opportunities(n, S, owner, team, mpg, INJ=INJ))
         if not matters and not (mine_too and owner.get(n) == me):
             continue                       # K448 (Serhat 19 Kas, Nikola Topic): League › Injuries only for players who matter (rostered, top 150 or 24+ min)
         if bad and ret and ret < (now + dt.timedelta(days=5)).date().isoformat():

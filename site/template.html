@@ -7023,7 +7023,7 @@ html body .ptb.td tr.g-in td.rp,html body .wt tr.g-in td.ps{box-shadow:none !imp
 html body .ptb.td tr.g-in>td{background:color-mix(in srgb,var(--live) 9%,transparent) !important}
 html body .ptb.td .mtgx,html body .ptb.td .mtgx .gm{color:inherit !important;font-weight:inherit !important}
 html body .ptb.td td.n small em.in{color:inherit !important;font-weight:700 !important}
-html body .ptb.td tr.g-in td.n b{font-weight:inherit !important}
+html body .ptb.td tr.g-in td.n b{font-weight:700 !important}   /* K701 / S401 (Serhat 25 Kas): a live row's name keeps the same weight as the others (inherit made it 400) */
 /* F177 (Serhat 21 Kas 19:43): Matchups team sheet — the total (Total / Projected / Total today) back at the foot as a fixed strip in the team colour,
    with the GP there (not in the head); the column names stay pinned at the top in the darker team colour of the tab row */
 @media (max-width:699px){
@@ -8150,6 +8150,8 @@ html body .olk.o1 .o1big .o1mk{align-self:flex-end;position:relative;top:-4px;ma
 .tp10b p{margin:0 0 4px} .tp10b p b{font-weight:700;margin-right:4px} .tp10b .ad{color:var(--g);font-weight:700} .tp10b .tp10n{color:var(--muted);font-size:10.5px;margin:6px 0 0}
 /* K716 / S399 (Serhat 27 Kas 21:20): a lineup we set by hand (a trade Yahoo has not processed) — the Roster says "Edited" where it says "From Yahoo" */
 .rd-est.rd-ed{color:var(--acc)}
+/* K699 / S402 (Serhat 25 Kas, Towns): the card's status chip for every ESPN status (Out, Doubtful, Questionable, Day-to-day, GTD, Probable); Probable faded */
+#sheet .pinj.ijp,#sheet .n1hwj.ijp{opacity:.55}
 </style>
 </head>
 <body>
@@ -10095,7 +10097,7 @@ const NXC = () => { try { const t = D.demoLive ? D.demoLive.date : nbaDay(); ret
 const NXGW = tm => { try { const N = NXC(); if (!N || !tm) return null; return Object.entries(D.nsched || {}).filter(([d, gs]) => d >= N.start && d <= N.end && (gs || []).some(g => g[0] === tm || g[1] === tm)).length; } catch (e) { return null; } };
 const PLPH = n => { const hs = HSU(n); return `<span class="plph${hs && HSOK.has(hs) ? ' ok' : ''}">${HEAD}${hs ? `<img alt="" loading="lazy" src="${hs}" onload="HSOK.add(this.src);this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</span>`; };   // Players list: small round photo before the name (hotlinked, nothing stored)
 const GL5 = 5;   // game log: last five games, the rest behind a button
-const INJW = {O: 'Out', DTD: 'Day-to-day', Q: 'Questionable', D: 'Doubtful', SUSP: 'Suspended'};   // ESPN status, spelled out on the card
+const INJW = {O: 'Out', DTD: 'Day-to-day', Q: 'Questionable', D: 'Doubtful', P: 'Probable', GTD: 'Game-time decision', SUSP: 'Suspended'};   // K699: P / GTD spelled out too   // ESPN status, spelled out on the card
 // K259 (Serhat 10 Kas, Reaves; S92): the team games he missed — his NBA team played (a final in our results), he has no line. MISSD(name, a, b) = the dates in [a, b];
 // MISSL(name) = his team's last finished game if he missed it (after his first game of the season): the status chip says so until he plays again
 const MISSD = (n, a, b) => { const t = (D.nbaTeam || {})[n] || (D.fa || {})[n], G = (D.glog || {})[n] || []; if (!t || !G.length) return [];
@@ -10441,11 +10443,11 @@ function pcard(name){
   const outEta = (() => { const r = (D.injRet || {})[name]; if (!/^(O|Out|SUSP)$/i.test(inj || '') || !r || r <= today) return '';
     const n = nba ? Object.keys(NS).filter(d => d >= today && d < r && plays(d)).length : 0;
     return ` · <span class="oe1">back </span>~${new Date(r + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'})}${n ? `<span class="oe2"> · ${n} game${n > 1 ? 's' : ''}</span>` : ''}`; })();   // K123: phones show the short form "Out · ~Dec 21" 
-  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b>${FAVB(name)}<em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}<button class="n1cmp2" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span class="n1cmpt"> Compare</span></button>${FAVB(name, 'pfb3')}${inj || MSL ? `<i class="pinj">${inj ? `<span class="ijL">${esc(INJW[inj] || inj)}</span><span class="ijS" title="${esc(INJW[inj] || inj)}">${esc({O: 'Out', DTD: 'DTD', Q: 'Q', D: 'D', SUSP: 'Susp'}[inj] || inj)}</span>` + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}<span class="ijL">missed</span><span class="ijS">DNP</span> ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
+  const head = `<div class="pband n1band" style="--tc:${tc}"><div class="n1rkb" title="Per-game rank this season"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game</small></div><div class="pch"><div class="n1nl"><b class="n1nm ${name.length > 20 ? 'nl3' : name.length > 15 ? 'nl2' : ''}">${esc(name)}</b>${FAVB(name)}<em class="n1rkw" title="Per-game rank this season">${R ? '#' + (ri + 1) : '–'}<small>per game</small></em></div><span>${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1br"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game<br>rank</small><span class="ptg">${chip}<button class="n1cmp2" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄<span class="n1cmpt"> Compare</span></button>${FAVB(name, 'pfb3')}${inj || MSL ? `<i class="pinj${inj === 'P' ? ' ijp' : ''}">${inj ? `<span class="ijL">${esc(INJW[inj] || inj)}</span><span class="ijS" title="${esc(INJW[inj] || inj)}">${esc({O: 'Out', DTD: 'DTD', Q: 'Q', D: 'D', P: 'P', GTD: 'GTD', SUSP: 'Susp'}[inj] || inj)}</span>` + outEta : ''}${MSL ? `<span class="n1msd">${inj ? ' · ' : ''}<span class="ijL">missed</span><span class="ijS">DNP</span> ${MISSW(MSL)}</span>` : ''}</i>` : ''}${roT}</span></div></div>${ph}</div>`;   // Serhat 2 Nov: the injury tag sits beside the team chip, the band keeps its height
   // K614 (Serhat 23 Kas 13:50 / 14:08, design H3): wide card header — the phone's band at full width: big round photo, big name, NBA team · position,
   // the fantasy team chip and the injury tag under it, the per-game rank big on the right (and the ROS rank), ☆ and ⇄ top right beside ×
   const headW = (() => { let rr = null; try { rr = pjV('ros').rk; } catch (e) {}
-    return `<div class="n1hw" style="--tc:${tc}">${ph}<div class="n1hwi"><b class="n1hwn">${esc(name)}</b><span class="n1hwt">${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1hwc">${chip}${inj ? `<i class="n1hwj">${esc(INJW[inj] || inj)}${outEta.replace(/<[^>]+>/g, '')}</i>` : ''}</div></div><div class="n1hwr"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game rank${rr ? ' · ROS #' + rr : ''}</small></div><div class="n1hwa">${FAVB(name, 'pfb3')}<button class="n1cmp2 n1hwx" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄</button></div></div>`; })();
+    return `<div class="n1hw" style="--tc:${tc}">${ph}<div class="n1hwi"><b class="n1hwn">${esc(name)}</b><span class="n1hwt">${esc(NBAN[nba] || nba || 'No NBA team')}${pos ? ' · ' + esc(pos) : ''}</span><div class="n1hwc">${chip}${inj ? `<i class="n1hwj${inj === 'P' ? ' ijp' : ''}">${esc(INJW[inj] || inj)}${outEta.replace(/<[^>]+>/g, '')}</i>` : ''}</div></div><div class="n1hwr"><b>${R ? '#' + (ri + 1) : '–'}</b><small>per game rank${rr ? ' · ROS #' + rr : ''}</small></div><div class="n1hwa">${FAVB(name, 'pfb3')}<button class="n1cmp2 n1hwx" data-cmp="${esc(name)}" aria-label="Compare ${esc(name)}">⇄</button></div></div>`; })();
   const kb = (l, v, x) => `<div><small>${l}</small><b>${v}${x ? `<i>${x}</i>` : ''}</b></div>`;
   // F102 (E4, Serhat 13 Kas: "3.4/4 GP, 3.4 projeksiyon renginde"): expected games — played so far + the chance of each game still to come
   const PJ0 = XP() ? ((D.proj || {}).players || {})[name] : null, ptd = G.some(g => g.date === today && !g.live);
@@ -10971,7 +10973,10 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   const injN = ((D.news || {})[name] || []).filter(n => n.t && n.at && INJ.test(n.t)).sort(byAt)[0];
   // K301 (Serhat 15 Kas, Peyton Watson "O"): the live injury report changed after the last news → one line from the report itself
   const IC = (D.injC || {})[name], newsTxt = ((D.news || {})[name] || []).map(n => (n.t || '').trim());
-  if (IC && IC.c && !newsTxt.includes(IC.c.trim())) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span><b>${esc(IC.c.split(/[.·]/)[0].trim().slice(0, 70) || 'Out')}</b></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
+  // K696 / S403 (Serhat 25 Kas, Reaves): the live injury line is dropped when a news note already carries the same text (compared without
+  // punctuation / case / spacing, its first 80 letters either way) — the same ESPN item came twice, from the news feed and the injury report
+  const NRM = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), icN = IC && IC.c ? NRM(IC.c) : '', dupIC = !!icN && newsTxt.some(t => { const x = NRM(t); return x.includes(icN.slice(0, 80)) || icN.includes(x.slice(0, 80)); });
+  if (IC && IC.c && !dupIC) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span><b>${esc(IC.c.split(/[.·]/)[0].trim().slice(0, 70) || 'Out')}</b></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   const USED = new Set(Object.values(UND));
   // K641 (Serhat 23 Kas 19:10, Bassey): a box-score recap ("recorded 13 points … during Sunday's win") of a game we wrote a game note on says nothing new — not shown; without our note it stays
   const RECAP = /\b(recorded|ended with|finished with|posted|totaled|tallied|produced|logged|supplied|contributed|had)\b[^.]*\b(points?|rebounds?|assists?)\b/i, GN = adv.filter(x => x.kind === 'game' && x.date).map(x => x.date);
@@ -11593,7 +11598,9 @@ function teamPage(team, inline){
   if (RDD.length && RDD[0] > addDay(TD0, -1)) RDD.unshift(addDay(TD0, -1));   // K358 (Serhat 16 Kas): yesterday is always there (also on a Monday)
   while (RDD.length < 7) RDD.push(addDay(RDD.length ? RDD.at(-1) : addDay(TD0, -1), 1));   // no week data (or the season's last week): the next 7 days as before
   if (TDY && !RDD.includes(TDD)) { if (TDD < TD0) RDD.unshift(TDD); else RDD.push(TDD); }
-  const rdWk = d => RNX && d === RNX.start ? `<span class="rd-wk" aria-hidden="true"><small>Week ${RNX.week}</small></span>` : '';   // F92: a thin line with a small "WEEK 5" on top, not a chip
+  // K721 / K716 / S400 (Serhat 27 Kas 21:25): a two-part week (W7-1 / W7-2: two lineups) gets a line at each part's Monday, labelled with its part
+  const RPT = CALS([RWK, RNX].filter(Boolean)).filter(x => RWK && x.start > RWK.start);
+  const rdWk = d => { const x = RPT.find(x => x.start === d); return x ? `<span class="rd-wk" aria-hidden="true"><small>Week ${esc(x.cw)}</small></span>` : ''; };   // F92: a thin line with a small "WEEK 5" on top, not a chip
   const rdLab = d => d === TD0 ? 'Today' : d === addDay(TD0, 1) ? 'Tmrw' : d === addDay(TD0, -1) ? 'Yday' : '';
   const rdDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', timeZone: 'UTC'}).replace(',', '');
   const RDS = `<div class="rd-strip" role="group" aria-label="Roster day"><div class="rd-sc">${RDD.map(d => { const n = playN(d);
