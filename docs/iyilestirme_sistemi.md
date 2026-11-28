@@ -117,3 +117,32 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 - **Oynama oranı ay ay düşer:** ilk 150'nin takvim maçlarının %78–83'ü (Kas–Ara) → %74–77 (Oca–Şub) → %67–68 (Mar). Maç oranı kuralı (KR-66)
   ve projeksiyonun maç beklentisi Mart'ta bu düşüşü bilmeli.
 - **Şubat (takas ayı) en öngörülemez ay** (2025-26 ρ 0.52; 2024-25'te belirgin değil).
+
+## 10. Sapma ayrıştırması ve yorum puanı (F223, Serhat 29 Kas 00:00)
+> "Toplam rank işi çözmez, daha çok boyutlu olması lazım… ROS 150+ dediğimiz adam 120. oynuyor ve sebebi %80 üçlük atmasıysa bunun yorumlarda
+> olması lazım ve bizim tahminimizle ilgili bir düzeltmeye gitmememiz lazım."
+
+Sıra tek boyutlu bir sonuçtur; neden yanıldığımızı söylemez. Her oyuncu-dönem (hafta ya da görüşün dönemi) için:
+
+**1. Kategori kategori karşılaştırma:** projeksiyon ↔ gerçek; 9 kategori + **dakika** + **maç**. Fark değer (z) cinsinden.
+
+**2. Farkı nedenlerine böl** (sırayla, her adım bir öncekinden kalan farkı açıklar):
+
+| Neden | Ölçü | Kalıcı mı | Sonuç |
+|---|---|---|---|
+| Maç | oynanan − beklenen maç | sakatlık / dinlenme düzenliyse evet | maç oranı kuralı (L8) |
+| Dakika | maç başı dakika farkı | 5+ maçtır sürüyorsa evet | görüşün dakikası (L2), projeksiyon |
+| Kullanım / rol | dakika başı şut, asist, ribaund farkı | ilk beş / rol değiştiyse evet | rol varsayımı |
+| İsabet | FG / FT / 3P yüzdesi farkı (kariyerine göre) | çoğunlukla hayır (geri döner; §9) | **düzeltme yok**, yorumda anılmalı |
+| Gürültülü savunma | top çalma / blok farkı | çoğunlukla hayır | **düzeltme yok**, yorumda anılmalı |
+
+**3. Karar kuralı:** düzeltme hipotezi yalnız kalıcı nedenden ve en az N maç sürdüyse (N karnede ölçülerek seçilir; §9: seriler ~%70–80
+geri döner). İsabet ve savunma şansı projeksiyonu değiştirmez; geçen sezon testi (Set A) "bu sapma ne kadar sürer" sorusunun ölçüsünü verir.
+
+**4. Yorumun puanı** (o dönemde yazılmış notlar ve görüş):
+- **Doğruluk:** yorumdaki olgular (dakika, sayı, ilk beş, tarih) veriyle tutuyor mu (otomatik; check_takes'in genişlemesi).
+- **Kapsam:** dönemin asıl sapma nedeni (ör. %80 üçlük) yorumda anıldı mı (otomatik: neden → anahtar kavramlar).
+- **Tutarlılık:** not ↔ görüş ↔ etiket aynı şeyi söylüyor mu (otomatik kısmen; gerisi haftalık turda örneklemle).
+- **Öngörü:** görüşün koşulu / senaryosu olanı karşıladı mı ("Duren dönünce yedeğe" dendi, döndü, yedeğe geçti mi).
+Örnek: ROS 150+ dediğimiz oyuncu dönemde #120; ayrıştırma "isabet: 3P %80, kariyeri %36" der → projeksiyon düzeltilmez; notlar
+"sıcak üçlük, geri dönecek" demişse kapsam ve öngörü tam puan, hiç anmamışsa kapsam puanı düşer.
