@@ -27,7 +27,7 @@ lig kadroları (Yahoo / elle)  ┘                                              
 | Hat (veri) | 06:10, 06:40, 07:10, 07:30, 11:30, 17:20 | + her `data/run_request.txt` push'unda; siteyi de o yayınlar |
 | Claude yorum görevi | 06:50, 07:50, 18:50 | veri 15 dk'dan eskiyse önce hattı tetikler; olay yoksa hiçbir şey yazmaz |
 | Sabah raporu (Underwood'a özel, sitede değil) | 08:40 | |
-| Haftalık iyileştirme turu | Pazartesi 13:17 | kuralları puanlara göre düzeltir |
+| Haftalık iyileştirme turu | Salı 00:47 (Pazartesi gecesi) | kuralları puanlara göre düzeltir |
 
 Gece maçları ~04:00–06:30 arasında biter → sabah 06:50 / 07:50 koşuları gecenin notlarını yazar. Akşam 18:50 koşusu çoğu gün
 sadece maç öncesi sakatlık / haber olaylarını bulur.

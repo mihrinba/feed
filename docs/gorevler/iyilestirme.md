@@ -2,7 +2,7 @@
 
 **Önce: `docs/gorevler/ortak.md`** (kopyayı güncelle, mesaj biçimi). Tasarım: `docs/iyilestirme_sistemi.md`.
 
-Her Pazartesi 13:17 (Amsterdam). Amaç: haftanın karnesini çıkarmak, en zayıf ölçülerden **genel** kural hipotezi üretmek, hafta boyunca
+Her Salı 00:47 (Pazartesi gecesi) (Amsterdam). Amaç: haftanın karnesini çıkarmak, en zayıf ölçülerden **genel** kural hipotezi üretmek, hafta boyunca
 biriken yorum kuralı adaylarını (KR-74) vaka setinden geçirip etkin talimata almak. Ucuz kalır: karne düz Python; Claude yalnız okur ve yazar.
 
 ## 1. Karne

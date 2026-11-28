@@ -56,7 +56,7 @@ Tahmini büyüklük: ~15–20 bin yorum, düz ~15 MB, git'te sıkıştırılmı�
 | 06:10–07:30, 11:30, 17:20 | hat (`hat.yml`) | olaylar, haftalık lab anlık görüntüsü (haftada bir), Dan'in board'u, lint, değerlendirme |
 | 06:35, 07:35, 18:35 | **Yorum görevi** (`trig_019rNzphaJDvz3KGSY7uJt99`, Sonnet; 40+ olayda paralel Sonnet alt ajanlar) | 06:35: o saate kadar biten maçlar (14 maçlı gecede ~12 maç, ~200 not) + maç arası haberler; 07:35: geç biten batı maçları (gecenin seçimi büyür, aynı oyuncuya iki kez yazılmaz); 18:35: maç öncesi sakatlık / haber, tazeleme, dış kaynak ayrışması. Veri 45 dk'dan eskiyse hattı kendisi başlatır; bitince siteye yayın için hattı bir kez daha çalıştırır |
 | 08:40 | **Sabah raporu (Underwood)** (`trig_01PcW88T4f2pyUXyjikqjFnx`, Opus) | `mihrinba-waiver-raporu` skill'i + görüşler + dün gecenin notları (sadece kadrom değil, boştakiler de) + `reports/team_advice.json`; göndermeden önce kontrol listesi ve itiraz eden bir Opus alt ajanı (4 Kas: rapor itiraz edildikçe fikir değiştiriyordu); waiver 09:00 |
-| Pazartesi 13:17 | **İyileştirme turu, haftalık** (`trig_01UF1kiBhpiz2Tm2C8ADApYo` → bu dosya §5) | öneriler, gerekirse aday + laboratuvar |
+| Salı 00:47 (Pazartesi gecesi) | **İyileştirme turu, haftalık** (`trig_01UF1kiBhpiz2Tm2C8ADApYo` → bu dosya §5) | öneriler, gerekirse aday + laboratuvar |
 
 ## 3b. Günlük seçim: neye yorum yazılır (4 Kas)
 
@@ -154,7 +154,7 @@ Sabitler: gizli bilgi yazma; Yahoo dosyaları, site kodu ve workflow'lar değiş
 | Salı +30 dk | Tur (feedback): ifade dersi → aday v9 [ifade]; replay v8 / v9 aynı anlık görüntüde; denetçi; kapı | Kapı: ✓ ifade, ✓ mantık, ✓ kademeler sabit → terfi |
 | Çarşamba–Cumartesi | Hat: her çalışmada değerlendirme; görüşü dört maçı geçenler "provisional" | Takes: "checked …", Outcome notları |
 | Pazartesi (hat) | Yeni haftalık anlık görüntü (W46) | Lab'de yeni girdi |
-| Pazartesi 13:17 | Tur (weekly): sonuçlar ilk kez anlamlı; "Rental çağrıları iyimser" önerisi → aday v10 [mantık]; W45 anlık görüntüsü olgun: sonuç kontrolü çalışır | Suggestions + gate sonucu |
+| Salı 00:47 (Pazartesi gecesi) | Tur (weekly): sonuçlar ilk kez anlamlı; "Rental çağrıları iyimser" önerisi → aday v10 [mantık]; W45 anlık görüntüsü olgun: sonuç kontrolü çalışır | Suggestions + gate sonucu |
 | ~2 hafta sonra | İlk kesin (final) değerlendirmeler; sürüm başına Claude vs no-AI | Overview tablosu dolar |
 
 İlk gerçek koşu: W45 anlık görüntüsü (3 Kas, 30 oyuncu) ve v8 adayı hazır; replay + denetçi + kapı ilk iyileştirme turunda çalışır
