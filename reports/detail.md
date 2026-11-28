@@ -19,18 +19,18 @@
 - Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28 — Alex Caruso'den iyi değil (görüşe göre)
 - Robert Williams III (POR) · ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-25 — Alex Caruso'den iyi değil (görüşe göre)
 - Jared McCain (OKC) · ROS Top 150–150+ · STREAM · dönem Top 150 ~2.3'e kadar · görüş 2026-11-27 — Alex Caruso'den iyi değil (görüşe göre)
-- Aaron Nesmith (IND) · ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-27 — Alex Caruso'den iyi değil (görüşe göre)
+- Aaron Nesmith (IND) · ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-28 — Alex Caruso'den iyi değil (görüşe göre)
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Jalen Williams (OKC) · ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
-- Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-11-22
+- Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-11-28
 - Draymond Green (GSW) · ROS Top 150–150+ · görüş 2026-11-28
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat ama ~30.11 dönüyor · görüş 2026-11-27
 - Tre Jones (CHI) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-22 — Alex Caruso'den iyi değil (görüşe göre)
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-11-24
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-11-28
-- Jonathan Kuminga (MIN) · ROS Top 150–150+ · görüş 2026-11-22
+- Jonathan Kuminga (MIN) · ROS Top 150–150+ · görüş 2026-11-28
 - Keldon Johnson (SAS) · ROS Top 150–150+ · görüş 2026-11-27
 - Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 — Alex Caruso'den iyi değil (görüşe göre)
 - Derrick Jones Jr. (LAC) · ROS Top 150–150+ · görüş 2026-11-24
@@ -42,31 +42,31 @@
 - Allen Graves (TOR) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps the start) · görüş 2026-11-28 — Alex Caruso'den iyi değil (görüşe göre)
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +5.6 Buddy Hield (CHI) · son 3 maç: 31dk 19.7p 5.3r 1.3s 4.7 3PM FG %54 · dakikası arttı: son 3 maç 31dk (önceki maçlar 17) · ilk beşe girdi · Norman Powell yokken 31dk (normalde 17); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce) · Caleb Wilson yokken 25dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 6 maç
-- +4.6 Allen Graves (TOR) · son 2 maç: 32dk 8.0p 5.5r 1.5s 2.5 3PM FG %45 · dakikası arttı: son 3 maç 32dk (önceki maçlar 12) · ilk beşe girdi · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 18dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 6 maç (2 back-to-back) · dün gece ilk 5: 33dk 9.0p 9.0r 2.0s 3.0 3PM FG %50 (maç değeri +3.2)
+- +5.6 Buddy Hield (CHI) · son 3 maç: 31dk 19.7p 5.3r 1.3s 4.7 3PM FG %54 · dakikası arttı: son 3 maç 31dk (önceki maçlar 17) · ilk beşe girdi · Caleb Wilson yokken 25dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor · Norman Powell yokken 31dk (normalde 17); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 6 maç
+- +4.6 Allen Graves (TOR) · son 2 maç: 32dk 8.0p 5.5r 1.5s 2.5 3PM FG %45 · dakikası arttı: son 3 maç 32dk (önceki maçlar 12) · ilk beşe girdi · Kawhi Leonard yokken 18dk (normalde 12); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 32dk (normalde 14); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 6 maç (2 back-to-back) · dün gece ilk 5: 33dk 9.0p 9.0r 2.0s 3.0 3PM FG %50 (maç değeri +3.2)
 - +4.3 Kris Murray (MEM) · son 4 maç: 26dk 7.5p 3.2r 2.0s FG %61 · dakikası arttı: son 3 maç 31dk (önceki maçlar 13) · ilk beşe girdi · Cameron Boozer yokken 26dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor · gelecek hafta 6 maç · dün gece ilk 5: 29dk 6.0p 6.0r 3.0s 2.0b FG %60 (maç değeri +3.9)
 - +4.1 Landry Shamet (NYK) · son 4 maç: 34dk 15.2p 3.0r 3.2 3PM FG %51 · dakikası arttı: son 3 maç 33dk (önceki maçlar 27) · ilk beşe girdi · OG Anunoby yokken 34dk (normalde 26); OG Anunoby dönüşü ~29.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 6 maç · dün gece ilk 5: 38dk 13.0p 7.0r 2.0s 1.0 3PM FG %45 (maç değeri +1.2)
 - +3.0 Bennett Stirtz (OKC) · son 3 maç: 25dk 10.7p 4.3r 2.3 3PM FG %44 · dakikası arttı: son 3 maç 25dk (önceki maçlar 14) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 6 maç
 - +2.7 Mike Conley (BOS) · son 2 maç: 17dk 12.5p 3.0r 2.0s 3.0 3PM FG %67 · dakikası arttı: son 2 maç 17dk (önceki maçlar 9) · gelecek hafta 6 maç
-- +2.6 Trayce Jackson-Davis (TOR) · son 1 maç: 5dk 0.0p 2.0r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 6 maç (2 back-to-back)
+- +2.6 Trayce Jackson-Davis (TOR) · son 1 maç: 5dk 0.0p 2.0r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 6 maç (2 back-to-back)
 - +2.5 Christian Anderson (CHA) · son 2 maç: 26dk 20.0p 1.5r 1.0s 4.5 3PM FG %67 · dakikası arttı: son 3 maç 25dk (önceki maçlar 12) · Dennis Schroder yokken 21dk (normalde 10); Dennis Schroder dönüşü ~12.12 bekleniyor · Grayson Allen yokken 22dk (normalde 13); Grayson Allen dönüşü ~28.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 6 maç
-- +2.2 Svi Mykhailiuk (UTA) · son 3 maç: 28dk 20.3p 3.3r 4.7 3PM FG %48 · dakikası arttı: son 3 maç 28dk (önceki maçlar 18) · hücumda daha fazla top alıyor · Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor · Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~4.1 bekleniyor · gelecek hafta 6 maç
-- +2.2 Ernest Udeh Jr. (CLE) · gelecek hafta 6 maç
-- +2.2 Ugonna Onyenso (DET) · gelecek hafta 6 maç
-- +2.2 Julian Phillips (HOU) · gelecek hafta 6 maç
+- +2.2 Svi Mykhailiuk (UTA) · son 3 maç: 28dk 20.3p 3.3r 4.7 3PM FG %48 · dakikası arttı: son 3 maç 28dk (önceki maçlar 18) · hücumda daha fazla top alıyor · Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~4.1 bekleniyor · Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor · gelecek hafta 6 maç
 - +2.2 Tyler Bilodeau (BKN) · gelecek hafta 6 maç
-- +2.2 CJ Huntley (PHX) · gelecek hafta 6 maç
-- +2.2 Blake Hinson (UTA) · gelecek hafta 6 maç
+- +2.2 Vladislav Goldin (MIA) · gelecek hafta 6 maç
+- +2.2 Drew Timme (PHX) · gelecek hafta 6 maç
+- +2.2 Ernest Udeh Jr. (CLE) · gelecek hafta 6 maç
+- +2.2 Nate Bittle (TOR) · gelecek hafta 6 maç (2 back-to-back)
+- +2.2 Ugonna Onyenso (DET) · gelecek hafta 6 maç
+- +2.2 Cormac Ryan (MIL) · gelecek hafta 6 maç
 - +2.2 Johnny Furphy (IND) · gelecek hafta 6 maç (2 back-to-back)
 - +2.2 Khalifa Diop (CLE) · gelecek hafta 6 maç
-- +2.2 Kevin McCullar Jr. (TOR) · gelecek hafta 6 maç (2 back-to-back)
-- +2.2 Drew Timme (PHX) · gelecek hafta 6 maç
-- +2.2 Amari Williams (BOS) · gelecek hafta 6 maç
+- +2.2 Blake Hinson (UTA) · gelecek hafta 6 maç
 - +2.2 Zack Austin (CLE) · gelecek hafta 6 maç
-- +2.2 Sean Pedulla (SAC) · gelecek hafta 6 maç
-- +2.2 Koby Brea (PHX) · gelecek hafta 6 maç
-- +2.2 Vladislav Goldin (MIA) · gelecek hafta 6 maç
+- +2.2 Jalen Wilson (ATL) · gelecek hafta 6 maç
+- +2.2 Kevin McCullar Jr. (TOR) · gelecek hafta 6 maç (2 back-to-back)
+- +2.2 Orlando Robinson (CHI) · gelecek hafta 6 maç
 - +2.2 Quadir Copeland (HOU) · gelecek hafta 6 maç
+- +2.2 Kam Jones (MIL) · gelecek hafta 6 maç
 
 ## 2026-11-27 gecesi boştakilerden öne çıkanlar
 - Dominick Barlow (PHI) ilk5: 18dk 12.0p 8.0r 2.0s 2.0b FG %86
