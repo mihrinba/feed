@@ -408,11 +408,15 @@ def depth_charts(n_games=10):
         pos = (sp.get("depth") or {}).get(k) or (sp.get("last") or {}).get(k) or G2.get((x.get("pos") or "F")[:1], "SF")
         mn = round(sum(r["min"] for r in gs) / len(gs), 1) if gs else 0
         st5 = sum(1 for r in sorted(gs, key=lambda r: r["date"])[-5:] if r.get("starter"))   # his own last 5 games (a starter back from a few missed games stays a starter)
-        out.setdefault(t, {}).setdefault(pos, []).append([name, mn, st5, len(gs), 1 if o else 0, (o or {}).get("return", "")[:10] if o else ""])
+        sg = [r for r in by.get(name, []) if r["team"] == t and r.get("played") and (r.get("min") or 0) > 0]
+        smin = round(sum(r["min"] for r in sg) / len(sg), 1) if sg else 0
+        out.setdefault(t, {}).setdefault(pos, []).append([name, mn, st5, len(gs), 1 if o else 0, (o or {}).get("return", "")[:10] if o else "", smin])
+    # S415 (Serhat 29 Kas 00:32, "daha düzenli simetrik"): three per position — starters first, then minutes; an out player counts with his
+    # season minutes (a hurt starter keeps his place, a hurt deep bench player drops off)
     for t, P in out.items():
         for pos, L in P.items():
-            L.sort(key=lambda z: (-(z[2] >= 3 and not z[4]), z[4], -z[1]))
-            P[pos] = L[:4]
+            L.sort(key=lambda z: (-(z[2] >= 3 and not z[4]), -(z[6] if z[4] else z[1])))
+            P[pos] = L[:3]
     return out
 
 
