@@ -3,6 +3,7 @@
 Serhat dış kaynak attığında (BM box score PDF / ekran görüntüsü, Dan'in YouTube transkripti, Dan'in X "recap storm" tweeti, BBM sıralama dosyası, podcast)
 yapılacak karşılaştırma. Amaç: **bizim yorum ve görüşlerimizi denetlemek**, kim haklı çıkacak diye kayıt tutmak (OD20).
 Dış kaynaklar **kontroldür, girdi değildir** (KR-28, Serhat 15 Kas: "muhakemeyi alacağız, sonucu değil"): görüşü onlara göre değiştirmeyiz, hükümleri defterde / görüşte / Outlook'ta yer almaz; çıktı olarak yalnız **muhakeme dersi** (hangi soruyu sordular, biz neden sormadık) yorum kuralına ya da backlog'a girer; ayrışma bulursak gerekçeyi kendi verimizle kontrol eder, hata ise backlog'a yazarız.
+**KR-72 (Serhat 28 Kas):** kaynağı doğru kabul etmeyiz, kendi kuralımızı da doğru kabul etmeyiz. Her ayrışmada **farkın kaynağı** bulunur ve iki gerekçe kurallardan bağımsız, veriyle tartılır: kimin muhakemesi daha sağlam. Kazanan muhakemeden **genel** kural çıkar (karar kaydı + `docs/claude_yorum.md`); oyuncuya özel backlog maddesi açılmaz. Lig boyutu her seferinde not edilir: kaynak 10–12 takım diliyle konuşuyorsa ("droppable", "doesn't matter") 14 takımda #120–150 sınırdadır.
 
 ## 0. Hazırlık
 - `git pull`. Kaynakların hangi geceyi / tarihi anlattığını belirle (ABD maç günü). Dan YT "Friday recap" = cuma maçları; tweet "Saturday storm" = cumartesi maçları.
@@ -27,7 +28,7 @@ Dış kaynaklar **kontroldür, girdi değildir** (KR-28, Serhat 15 Kas: "muhakem
 3. **Gecenin sebebi (BM box'tan ölçülebilir):** BM "fouls" ve "Blowout" etiketleri, USG. Faul / fark işaretli oyuncunun notu bunu anıyor mu (OD17). Sayı olarak yaz: "faul işaretli 17 notun 7'si anıyor".
 4. **Metin ↔ görüş tutarlılığı:** notta yazan kademe görüşteki kademeyle aynı mı (K187).
 5. **Etiket:** kaynağın eylemiyle etiketimiz çelişiyor mu (ör. kaynak "waiver'da bırak", bizde SELL HIGH) → etiket kuralı sorunu (OD21).
-6. **Ayrışmalar:** biz iyimser / kötümser listeleri; her biri için tek cümle: bizim gerekçemiz ne, veride ne var. Gerekçemiz zayıfsa backlog'a "yorum" maddesi.
+6. **Ayrışmalar (KR-72):** her biri için tablo satırı: bizim gerekçe · kaynağın gerekçesi · farkın kaynağı (dakika / kullanım / rol bitişi / regresyon / ufuk / lig boyutu) · veriyle hangisi sağlam (sezon ve son 14 gün sırası, o roldeki maçlar). Sonuç üç grup: kaynak daha sağlam / biz daha sağlam / berabere. Kaynağın kazandığı muhakemeler genel kural önerisi olur, Serhat onaylar.
 7. **Kaynağın bizden iyi yaptığı:** atladığımız bağlam (rotasyon rakibi, takvim, back-to-back, punt / kurgu, piyasa / takas değeri). Tekrar edenler kural adayıdır.
 
 ## 4. Çıktı

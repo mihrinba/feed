@@ -8,6 +8,13 @@ Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: **en �
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
 
+## v13.1 (28 Kas, KR-72) — kural sürümü 13 kaldı (görüşler toplu yeniden yazılmaz), yeni yazılan her görüşe uygulanır
+Kaynak: 28 Kas Dan karşılaştırması (`reports/karsilastirma/2026-11-28-dan.md`); farkların çoğu kendi verimizle çelişen gerekçelerdendi.
+1. **Değer iddiasını kendi verisiyle sına.** "X dakikada Top N" yazmadan önce oyuncunun o rolde (aynı dakika bandı, aynı ilk beş / yedek durumu) oynadığı maçlardaki sırasına bak (sezon ve son 14 gün). İddia bundan iki kademe iyimserse tek gerekçe "şut / isabet düzelir" olamaz: kullanım (şut payı), rol değişikliği ya da yapısal bir neden yaz; yoksa veriye uy. Uzun süre çizginin altında kalan oyuncuyu düzelme beklentisi tek başına çizginin üstüne taşımaz.
+2. **Dakika varsayımını son maçlarla eşle.** `proj.min` ve `deps min` son 8 maç ortalamasından sapıyorsa nedeni yaz. Kısa kadro (sakatlık, takas isteği) süren bir durumsa istisna değil, varsayımdır.
+3. **Yer dolduran rol pencereyle yazılır.** Rol bir takım arkadaşının yokluğundan geliyorsa `mate_out` dep + `window` / `window_end` zorunlu; `ros` rolün bitişinden sonraki değerdir, `now_range` dönemin değeri. Yer dolduran oyuncu sakatlanırsa rol çoğu zaman biter: görüş bunu söyler.
+4. **Senaryo gerçekleştiyse görüşü güncelle.** `scenarios` içindeki koşul son maçlarda oluştuysa (ör. kullanım, ilk beş, dakika) ya da son 14 gün sırası senaryonun kademesine ulaştıysa senaryo görüşe dönüşür ya da neden dönüşmediği yazılır.
+
 ## v12 (9 Kas, haftalık iyileştirme turu) — v11 / v11.1'in üstünde, çakışırsa v12 kazanır
 İki [mantık] değişikliği; ifade kuralı yok. Kanıt: v11 görüşlerinin 339'unda 38 `v10_returning_mate` uyarısı (16'sı ROS 150+, 13'ü
 Top 150: rolü en hassas oyuncular), sabah raporu hata kaydı K236 (Ware).
@@ -817,7 +824,7 @@ push (site ~2 dk içinde güncellenir).
 Dan'in podcast görüşleri, BBM yorumları ve Yahoo tavsiyeleri bizim görüşlerimize ve tavsiyeye **girdi değildir**; sadece karşılaştırma içindir. Serhat ara sıra bir bölümün
 dökümünü sohbete atar. O zaman: Dan'in oyuncu görüşlerini çıkar, `player_state.json`'daki bizim görüşümüzle yan yana koy
 (aynı / ters / bizde yok) ve `reports/dan_karsilastirma.md`'ye tarihli bir bölüm olarak ekle. Ters gittiğimiz oyuncularda kimin haklı
-çıktığı karnede (2 hafta sonra) görülür. Döküm metni repoya konmaz. Zamanlanmış görev bu adımı yapmaz.
+çıktığı karnede (2 hafta sonra) görülür. KR-72 (28 Kas): sohbetteki karşılaştırma farkın kaynağını bulur, iki gerekçeyi veriyle tartar; kazanan muhakeme genel kurala (bu dosyaya) girer, sonuç girmez. Döküm metni repoya konmaz. Zamanlanmış görev bu adımı yapmaz.
 
 ## Çalıştırma kaydı ve Take Tracker (Serhat 3 Kas)
 Her çalıştırmanın sonunda `data/nba/<sezon>/take_runs.json` → `runs`'a bir satır ekle:
