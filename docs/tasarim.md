@@ -410,6 +410,7 @@ görüntülerden bakar.
 | S408 | Oyuncu kartı · THIS WEEK alt satırı (K725, Serhat 28 Kas 10:45) | Tek kısa öğe: maç kaçırdıysa "N missed" (beklenen maç sayısı ipucunda), kaçırmadıysa "proj N.N"; "…" ile kesilmez. |
 | S409 | League › Team stats / Standings · benim satırım son satırken (K724, Serhat 28 Kas 00:45) | Lacivert kutu kartın yuvarlak alt köşelerinin içinde kalır (kenarlardan 8 px içeride), köşeleri kesilmez. |
 | S410 | News → kart → maç (K722, Serhat 27 Kas 23:10) | Karttan bir maça geçince açık News penceresi ve Underwood panosu da kapanır; maç ekranı önde açılır. |
+| S411 | Oyuncu kartı · Outlook "outdated" (KR-71, 28 Kas) | Yaş yüzünden "outdated" 10 günden eski görüşte (5 yerine); boru hattının işaretlediği gerçek nedende hemen. |
 | S154 | League › Standings (K362) | Haram anahtarının yanında (i) düğmesi: ▲▼ (geçen haftadan beri sıra değişimi) ve Haram'ın yeşil + / kırmızı − anlamı kısa açıklama olarak açılır / kapanır. |
 | S155 | Players (geniş) üst çubuk (K363) | Üst kartın iç boşluğu az (6 px); arama kutusu satırın kalanını alır. |
 | S156 | Gelecek hafta kadrosu (K365) | Pazartesi kilitten önce o sabahın waiver'ları W+1 kadrosunda; bırakılan oyuncu bu haftanın kadrosunda kalır; Yahoo'da henüz işlenmemiş takas (pending_trades) haftasından itibaren kadroda. Kart sahipliği güncel Yahoo kadrosundan (alınan oyuncu Free agent görünmez). |
