@@ -9419,7 +9419,7 @@ function lgRate(){                     // average starter per-game line over the
 // the site only adds up: what a player has done this week + what is still expected = his projected week. Expected games are fractional (3.4 of 4).
 // F178 (Serhat 21 Kas 20:00, "bu haftayla birebir aynı olsun"): a week not started has the same Now | Projected switch — Now shows the real (empty) week
 const pjKey = w => w && w.upcoming && !pjOn ? '' : pjKey0(w);
-const pjKey0 = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.upcoming && ['next2', 'next3', 'next4'].find(k => P.weeks[k] === w.week) ? ['next2', 'next3', 'next4'].find(k => P.weeks[k] === w.week) : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };   // F117: W+2 on Matchups (current roster)
+const pjKey0 = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) return ''; return w.week === P.weeks.cur && w === CUR && LIVEOK ? 'cur' : w.week === P.weeks.next && w.upcoming ? 'next' : w.upcoming && Object.keys(P.weeks).find(k => /^next\d+$/.test(k) && P.weeks[k] === w.week) ? Object.keys(P.weeks).find(k => /^next\d+$/.test(k) && P.weeks[k] === w.week) : w.week === P.weeks.cur && w.upcoming ? 'cur' : ''; };   // F117: W+2 on Matchups (current roster)
 // K301 (Serhat 15 Kas): the chance he plays a game, from the live injury report. Today: not on the report or probable → 1, Out → 0,
 // Doubtful → .25, Questionable / GTD → his questionable rate (F111: player, else team, else league; q_rates.json). Later days: Out until a live
 // return date → 0; otherwise the pipeline's number.
@@ -9443,6 +9443,8 @@ function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.p
     // K441: a game he is out for (the projection's own day list, after today's injury news) — the one count every GP / out number uses
     if (p <= 0) { if ((x.drop || []).some(z => z[0] === d && z[1] !== 'b2b') || (w === CUR && LIVEOK && d === today)) out.outd++; return; }   /* K565 (Serhat 22 Kas 18:42, Powell Out today, 22/27 over 0/4 GP): a game today he is out for by the live report drops too */ out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
   out.drop = (x.drop || []).filter(d => !(w === CUR && LIVEOK) || d[0] >= today);
+  // Serhat 28 Kas 17:41 (S407): weeks past W+4 carry only the week's totals (no game-by-game list, to keep the page light) — use them as they are
+  if (!x.days && x.tot && x.g) { out.g = x.g; out.sched = Math.round(x.g_sched || x.g); out.tot = {...zero(), ...x.tot}; out.min = ((x.pg || {}).min || bm) * x.g; }
   return out; }
 // tonight's projected line for one player (Projected on, Today's stats): today's game only, with the live chance he plays (K301)
 function pjDayLine(w, s){ const x = ((D.proj.players || {})[s.player] || {}).cur; if (!x || !x.days) return null; const today = nbaDay(), dd = x.days.find(r => r[0] === today); if (!dd) return null;

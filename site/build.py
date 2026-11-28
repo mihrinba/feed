@@ -1553,8 +1553,8 @@ def main():
                  # career, the shot mix, the day-to-day call, how often he plays, the rest-of-season rank
                  **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg", "mate")}} if v.get("ros") else {}),
                  **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg", "tot", "days") if kk in v[k]} for k in ("cur", "next") if v.get(k)},
-                 # F117 (Serhat 16 Kas 08:42): the week after next for the Matchups tab; Serhat 19 Kas 21:29: up to W+4
-                 **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg", "tot", "days") if kk in v[k]} for k in ("next2", "next3", "next4") if v.get(k)}} for n, v in (P.get("players") or {}).items()}})(
+                 # F117 (Serhat 16 Kas 08:42): the week after next for the Matchups tab; Serhat 19 Kas 21:29: up to W+4; 28 Kas 17:41: every week to the playoffs
+                 **{k: {kk: v[k][kk] for kk in (("week", "g", "g_sched", "drop", "pg", "tot", "days") if int(k[4:]) <= 4 else ("week", "g", "tot")) if kk in v[k]} for k in v if k.startswith("next") and k[4:].isdigit() and v.get(k)}} for n, v in (P.get("players") or {}).items()}})(
                  load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}),   # F32: fantasy-week projection (collectors/projections.py)
         "rost": rostered(),   # F23
         "take_rules": (load_json(os.path.join(NBA_SEASON, "events.json"), {}) or {}).get("rules") or 0,   # F41: takes written under this rules version get "NEW"

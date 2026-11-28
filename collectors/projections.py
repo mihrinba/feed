@@ -431,6 +431,9 @@ def project(today=None, version=None, asof=False):
     pv, P = params(version)
     wk, rng = calendar()
     cur = wk(today)
+    # Serhat 28 Kas 17:41 ("W11 ve sonrası projeksiyon yok, Matchups'ta hepsi olsun"): every week up to the last playoff week
+    global HZ
+    HZ = max(4, max((load(os.path.join(LEAGUE, "settings.json"), {}) or {}).get("playoff_weeks") or [cur + 4]) - cur)
     box = read_box(BOX)
     if asof:
         box = [r for r in box if r["date"] < today.isoformat()]
