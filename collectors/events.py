@@ -1042,6 +1042,13 @@ def main():
     BUD = load(os.path.join(NBA_SEASON, "budget.json"), {})
     cmax = int(BUD.get("max_games", CLAUDE_MAX))
     rmax = int(BUD.get("max_reviews", REVIEW_MAX))
+    # KR-63 genişletme (Serhat 28 Kas 10:13, Konan Niederhauser: "lüzumsuz değil mi"): a free agent we see as 150+ (or unviewed and outside
+    # the projection's Top 150) gets no status / news event of his own — his injury or role news matters only through who gains (the
+    # ":mate:" news about the teammate stays) or when he is on Watch
+    def fa150(n):
+        v = PST.get(n) or {}
+        return n not in owner and n not in WATCHED and ((v.get("ros") or v.get("tier")) == "150+" or (not v and PRK.get(n, 999) > 150))
+    cand = [c for c in cand if not (c[1].get("kind") in ("status", "news") and ":mate:" not in str(c[1].get("id")) and fa150(c[1].get("player")))]
     cand.sort(key=lambda x: (not x[1].get("must"), -x[0]))
     # a night's pick only grows: games that end later (west coast) join the earlier pick until the budget is full (4 Kas: night runs)
     old_pick = picked.get(last, [])
