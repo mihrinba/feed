@@ -9,7 +9,7 @@ en yanıldıklarımız neler, bir örüntü var mı, bariz düzeltebileceğimiz 
 Haftalık ölçüm, hafta başlamadan önce saklanan projeksiyonu (data/nba/<sezon>/proj_hist/W<n>.json) gerçekleşenle karşılaştırır:
   oyuncu (ligde o hafta ilk 10'da olanlar): maç sayısı, dakika, 9 kategori toplamı;  takım: eşleşmelerde kategori kazananı tuttu mu.
 Çıktı: reports/proj_eval/W<n>.json + W<n>.md (özet, en çok yanılınanlar ve nedeni, örüntüler, bariz hatalar)."""
-import argparse, collections, datetime as dt, json, os, statistics, sys
+import argparse, collections, datetime as dt, json, math, os, statistics, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib")); sys.path.insert(0, os.path.join(ROOT, "collectors"))
@@ -21,6 +21,7 @@ WEEKS = os.path.join(LEAGUE, "sources", "manual", "weeks")
 CNT = ["tpm", "pts", "reb", "ast", "stl", "blk", "tov"]
 CATS = ["fg", "ft"] + CNT
 LOWER = {"tov"}
+SPREAD, PROBS, WINS = None, [], []   # KR-73 L4: set per evaluated week
 
 
 def actual(a, e):
@@ -68,6 +69,35 @@ def measure(pred, act, universe):
     return m
 
 
+def spread(n):
+    """KR-73 L4: the site's weekSpread — how much a team's week total varies per category over the finished weeks before n, and the
+    average games a team plays in a week (template weekSpread)."""
+    v, g = collections.defaultdict(list), []
+    for k in range(1, n):
+        wf = week_file(k)
+        if not wf or not wf.get("final"):
+            continue
+        for t, x in (wf.get("teams") or {}).items():
+            g.append(x.get("gp") or 0)
+            for c in CATS:
+                if x.get(c) is not None:
+                    v[c].append(x[c])
+    sd = {c: (statistics.stdev(v[c]) if len(v[c]) > 1 else (.03 if c in ("fg", "ft") else 10)) for c in CATS}
+    return sd, (statistics.mean(g) if g else 30)
+
+
+def phi(z):
+    return .5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def chance(pa, pb, ga, gb, c, sd, gavg):
+    """the site's category chance (template projPair): normal approximation, capped 5–95%"""
+    sig = sd[c] * math.sqrt((ga + gb) / (2 * gavg)) if gavg else 0
+    diff = (-1 if c in LOWER else 1) * (pa[c] - pb[c])
+    p = phi(diff / sig) if sig > 0 else (1 if diff > 0 else 0 if diff < 0 else .5)
+    return min(.95, max(.05, p))
+
+
 def matchups(lu_pred, pred, lu_act, act, pairs):
     """Eşleşmelerde kategori kazananı: projeksiyon (o günkü dizilişle) / gerçekleşen (kilitli dizilişle). → (tutan, toplam, beklenen skorlar)"""
     hit = n = 0
@@ -79,6 +109,21 @@ def matchups(lu_pred, pred, lu_act, act, pairs):
         aa, ab = (team_tot(lu_act[t], lambda p: act.get(p)) for t in (a, b))
         ws = [(winner(pa, pb, c), winner(aa, ab, c)) for c in CATS]
         hit += sum(1 for x, y in ws if x == y); n += len(ws)
+        if SPREAD:   # KR-73 L4: the chances the site showed, scored against the result
+            ga, gb = (sum((pred.get(p) or {}).get("g") or 0 for p in lu_pred[t]) for t in (a, b))
+            ps = [chance(pa, pb, ga, gb, c, *SPREAD) for c in CATS]
+            for q, (_, y) in zip(ps, ws):
+                if y:
+                    PROBS.append((q, 1 if y > 0 else 0))
+            dist = [1.0]
+            for q in ps:
+                nd = [0.0] * (len(dist) + 1)
+                for k, x in enumerate(dist):
+                    nd[k] += x * (1 - q); nd[k + 1] += x * q
+                dist = nd
+            wp = sum(x for k, x in enumerate(dist) if 2 * k > len(CATS))
+            ra = sum(1 for _, y in ws if y > 0); rb = sum(1 for _, y in ws if y < 0)
+            WINS.append((wp, 1 if ra > rb else 0 if rb > ra else .5, sum(ps), ra))
         detail.append({"a": a, "b": b, "proj": [sum(1 for x, _ in ws if x > 0), sum(1 for x, _ in ws if x < 0)], "real": [sum(1 for _, y in ws if y > 0), sum(1 for _, y in ws if y < 0)],
                        "miss": [c for c, (x, y) in zip(CATS, ws) if x != y]})
     return hit, n, detail
@@ -103,8 +148,20 @@ def evaluate(n):
         if "error" not in o:
             res["versions"][v] = measure(o, act, uni)
     sch = (PJ.load(os.path.join(LEAGUE, "schedule.json"), {}).get("weeks") or {}).get(str(n), {}).get("matchups") or []
+    global SPREAD
+    SPREAD = spread(n); PROBS.clear(); WINS.clear()
     hit, tot, det = matchups(snap.get("lineups") or lu_act, pred, lu_act, act, sch)
     res["matchups"] = {"hit": hit, "n": tot, "detail": det}
+    if PROBS:   # KR-73 L4 calibration: Brier (0 = perfect, 0.25 = coin flip), and per band how often the favourite won
+        bands = [(.5, .62), (.62, .85), (.85, 1.01)]
+        cal = []
+        for lo, hi in bands:
+            xs = [(max(q, 1 - q), y if q >= .5 else 1 - y) for q, y in PROBS if lo <= max(q, 1 - q) < hi]
+            cal.append({"band": f"{int(lo * 100)}–{min(100, int(hi * 100))}%", "n": len(xs), "said": round(statistics.mean(q for q, _ in xs), 3) if xs else None,
+                        "won": round(statistics.mean(y for _, y in xs), 3) if xs else None})
+        res["calib"] = {"brier": round(statistics.mean((q - y) ** 2 for q, y in PROBS), 4), "n": len(PROBS), "bands": cal,
+                        "win_brier": round(statistics.mean((w - y) ** 2 for w, y, _, _ in WINS), 4) if WINS else None,
+                        "exp_mae": round(statistics.mean(abs(e - r) for _, _, e, r in WINS), 2) if WINS else None, "matchups": len(WINS)}
     # en çok yanılınanlar: kategori hatalarının (oyuncular arası yayılıma göre ölçekli) toplamı; nedeni: maç sayısı / dakika / oran
     sd = {k: (statistics.pstdev([act[p][k] for p in uni]) or 1) for k in CNT}
     miss = []
@@ -149,6 +206,9 @@ def md(res):
          f"Sürüm **{res['pv']}** · projeksiyon {res['made']} (hafta başlamadan önceki son hâl) · {A['n']} oyuncu (o hafta ligde ilk 10'da olanlar)", "",
          "## Ne kadar tutturduk",
          f"- Eşleşmelerde kategori kazananı: **{res['matchups']['hit']} / {res['matchups']['n']}**" + (f" (%{100 * res['matchups']['hit'] / res['matchups']['n']:.0f})" if res["matchups"]["n"] else " (diziliş kaydı yok)"),
+         *([f"- Kategori olasılıkları (KR-73 L4): Brier **{res['calib']['brier']}** (0 = kusursuz, 0.25 = yazı tura; {res['calib']['n']} kategori) · "
+            + " · ".join(f"{b['band']} dediğimizde %{100 * b['won']:.0f} tuttu ({b['n']})" for b in res['calib']['bands'] if b['n'])
+            + f" · eşleşme kazananı Brier {res['calib']['win_brier']} · beklenen skor hatası {res['calib']['exp_mae']} kategori"] if res.get("calib") else []),
          f"- Maç sayısı: oyuncu başına ortalama hata {A['g_mae']} maç (yön {A['g_bias']:+})",
          "- Haftalık toplam, oyuncu başına ortalama mutlak hata: " + " · ".join(f"{k.upper()} {A['mae'][k]}" for k in ["pts", "reb", "ast", "tpm", "stl", "blk", "tov"]),
          "- Oynanan maç başına (maç sayısı hatası hariç): " + " · ".join(f"{k.upper()} {A['pg_mae'][k]} ({A['pg_bias'][k]:+})" for k in ["pts", "reb", "ast", "tpm", "stl", "blk", "tov"]), ""]

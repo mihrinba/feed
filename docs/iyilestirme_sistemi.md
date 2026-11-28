@@ -26,7 +26,7 @@ Var olan araçlar (proj_eval, take_eval, lab, check_takes, eval_rules) burada te
 | **L1 Oyuncu projeksiyonu** | haftalık maç, dakika, 9 kategori | `projections.py` (+ Claude'un dakika / rol ayarı) | L3, L4, site | biten haftanın box'ı | maç / dakika hatası, kategori hatası, değer (v) hatası | sezon ort. × takvim maçı | `tools/proj_eval.py` (var, haftalık) |
 | **L2 Görüş** | ROS kademesi, dönem (now_range, window), senaryo | Claude (yorum görevi) | L1 (dakika), L3, site | dönemdeki gerçek sıra | kademe uzaklığı | o günkü sezon / düzeltilmiş sıra | `take_eval.py` (var) |
 | **L3 Etiket** | ROSTER / BUBBLE / DROP / STREAM / WATCH / STASH, BUY LOW / SELL HIGH | `lib/tiers` + `site/build.py` | site (14 takım) | sonraki 14 günün sırası | TUT / AT isabeti, kaçan | sezon sırası ≤ 150 | `tools/eval_rules.py` (28 Kas) |
-| **L4 Eşleşme tahmini** | kategori olasılığı, beklenen skor, kazanma şansı | site (projPair) ← L1 | site, Serhat'ın kadro kararı | haftanın sonucu | Brier / kalibrasyon ("%70 dediklerimizin %70'i mi tuttu") | son 4 haftanın ortalaması | **yok** (tahmin saklanmıyor) |
+| **L4 Eşleşme tahmini** | kategori olasılığı, beklenen skor, kazanma şansı | site (projPair) ← L1 | site, Serhat'ın kadro kararı | haftanın sonucu | Brier / kalibrasyon ("%70 dediklerimizin %70'i mi tuttu") | yazı tura (0.25) | `tools/proj_eval.py` (28 Kas) |
 | **L5 Tetikler** | hangi görüş yeniden yazılmalı | `events.py` | yorum görevi (maliyet) | yeniden yazımda görüş değişti mi; tetiklenmeyen görüş sonradan tuttu mu | isabet (tetik → değişiklik), kaçırma, maliyet | – | **yok** |
 | **L6 Yorum metni** | okunur, veriyle tutarlı | Claude | site | Serhat'ın puanı, lint | lint hatası, altın set | – | `check_takes.py`, `lab.py golden` (var) |
 | **L7 Tavsiye** | al / bırak (yalnız Underwood) | `advisor/` | Serhat | önerilen oyuncunun sonraki 2 haftası | isabet | – | **yok** |
@@ -93,7 +93,7 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 | # | İş | Çıktı | Durum |
 |---|---|---|---|
 | 1 | **A seti: geçen sezon testi** — ay ay "sonraki 14 günü ne tahmin ediyor": sezon sırası, son 14, son 5, karışım; sıcak / soğuk seri ne kadar geri döner; maç oranı; gri bölge eşikleri | `tools/sezon_testi.py`, `reports/karne/sezon_testi.md` | ilk koşu 28 Kas (bulgular §9) |
-| 2 | **L4 tahmin kaydı + kalibrasyon** — her hat çalışmasında gelecek haftanın eşleşme tahmini saklanır; hafta bitince Brier ve kalibrasyon | `data/nba/<sezon>/mu_pred/`, karnede L4 | sırada |
+| 2 | **L4 tahmin kaydı + kalibrasyon** — hafta başlamadan önceki projeksiyon ve diziliş zaten `proj_hist/W<n>.json`'da saklı; `tools/proj_eval.py` sitedeki aynı formülle kategori olasılıklarını yeniden kurar ve hafta bitince Brier, bant bant kalibrasyon, eşleşme kazananı Brier ve beklenen skor hatasını yazar (hat her hafta kendiliğinden) | `reports/proj_eval/W<n>.md` | yapıldı 28 Kas (W5: Brier 0.13; %50–62 dediğimizde %69, %62–85'te %79, %85+'da %93 tuttu) |
 | 3 | **Karne birleştirici** — proj_eval + take_eval + eval_rules + L4 tek raporda; B setinde ayar / saklı ayrımı; C seti kendiliğinden | `tools/karne.py` | sırada |
 | 4 | **Kapı** — her katmanın çizgisi ve pytest; karar kaydına ölçü farkı | `reports/eval/baseline_*.json`, testler | kısmen (L3) |
 | 5 | **L5 tetik ölçümü** — tetiklenen gözden geçirmelerin kaçı görüşü değiştirdi; tetiklenmeyen kaç görüş sonradan bant dışına düştü | karnede L5 | sırada |
