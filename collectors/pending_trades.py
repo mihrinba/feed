@@ -6,6 +6,7 @@ data/league/2026-27/sources/manual/pending_trades.json → rosters.json (teams /
 takımında) takas "done" olur ve bir daha uygulanmaz. Hat'ta Yahoo okumasından sonra çalışır."""
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LG = os.path.join(ROOT, "data", "league", "2026-27")
@@ -40,7 +41,18 @@ def main():
             # Yahoo's own roster already has the new players. Before, a later read after our re-apply (applied stays the first time) made it "done"
             # with our own applied roster, and the next read put Yahoo's old roster back for good.
             fresh = yok >= (dt.datetime.now(dt.timezone(dt.timedelta(hours=1))) - dt.timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
-            if all(on(t, p) for t, x in T.items() for p in x["in"]) and fresh:
+            # K726 (Serhat 28 Kas: Diabaté takası 28 Kas 09:56'da "done" sayıldı, 13:41'deki Yahoo okuması eski kadroyu geri getirdi): a trade
+            # bound to a week is not taken as processed before the day before that week starts (Yahoo processes on Sunday at the earliest)
+            early = False
+            if tr.get("week"):
+                try:
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+                    from weeks import Calendar
+                    ws = Calendar.from_settings(json.load(open(os.path.join(LG, "settings.json"), encoding="utf-8"))).week_range(tr["week"])[0]
+                    early = now[:10] < (ws - dt.timedelta(days=1)).isoformat()
+                except Exception:
+                    early = False
+            if all(on(t, p) for t, x in T.items() for p in x["in"]) and fresh and not early:
                 tr["done"] = True; changed = True; notes.append(f"takas Yahoo'da işlendi ({tr['at']}); bundan sonra Yahoo'nun kadrosu ve dizilişi geçerli")
             continue                                                         # already applied, no Yahoo read since
         for t, x in T.items():

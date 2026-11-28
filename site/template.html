@@ -8157,6 +8157,10 @@ html body .olk2 > .olvd.olvd2,html body .olk .olvd.olvd2{margin:10px 14px 0;padd
 html body .olvd2 .olvdt{font-weight:700;color:var(--muted);margin-right:2px}
 /* S405 (Serhat 28 Kas 00:42, K707 follow-up): the Averages box head — the value sits after USG in the same small font, colour kept */
 #sheet .avh .avlab .avvz{font-style:normal;text-transform:none} #sheet .avh .avlab .avvz.p{color:var(--g)} #sheet .avh .avlab .avvz.n{color:var(--m)}
+/* K724 / S409 (Serhat 28 Kas 00:45, "UND köşeler kesik"): my row's box as the table's last row sits inside the card's rounded bottom corners */
+.lgt.heat tr.me:last-child td:first-child::before,.stand tr.me:last-child td:first-child::before{inset:0 8px 8px 8px;border-radius:7px 7px 16px 16px}
+.lgt.heat tr.me:last-child,.stand tr.me:last-child{clip-path:none}
+/* K725 / S408: the card's THIS WEEK small line is one short item */
 </style>
 </head>
 <body>
@@ -9566,6 +9570,9 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-gogame]'); if (!b) return; e.stopPropagation(); e.preventDefault();
   const [d, id, tm, pl] = b.dataset.gogame.split('|'), sh = $('#sheet');
   if (sh && sh.classList.contains('on')) { sh.classList.remove('on', 'pcs'); history.replaceState(null, ''); }
+  // K722 / S410 (Serhat 27 Kas 23:10): News → card → a game: the News sheet and the Underwood board close too, so the game is in front
+  if ($('#tnews') && $('#tnews').classList.contains('on')) { TNPOP = true; closeTeamNews(); }
+  if ($('#uw') && $('#uw').classList.contains('on') && typeof uwClose === 'function') { UWPOP = true; uwClose(); }
   closeTeam(); JUMP = tab !== 'games'; nbV = 'g'; st.set('nbv', 'g'); tab = 'games'; st.set('tab', tab); gSet(d); gOpen = id || ''; gTm = tm || ''; GOTM = id ? '' : (tm || '');   /* K21: his team's box score selected */ GOSC = {pl: pl || '', t0: Date.now()}; render(); scrollTo(0, 0); goScr(); }, true);
 // K269 (Serhat 10 Kas): from the card's game log the page also scrolls to that game — its card at the top of the screen (phones: the open game;
 // wide: the game's pane) — and his row lights up light grey for a moment. The day may still be loading (our copy first, then the fetched day
@@ -10484,7 +10491,7 @@ function pcard(name){
     : ST_.length ? (lastTo ? kb2('History', 'Cut', dfmt(lastTo)) : kb2('History', pk ? 'Waiver' : 'Drafted', pk > 1 ? pk + ' times' : '')) : dp != null ? kb2('History', '$' + dp, 'draft') : kb2('History', '—', 'undrafted');   // K516 (Serhat 22 Kas 00:53): "Undrafted" did not fit the box
   // F163 (Serhat 21 Kas 11:10, "next week sığmamış; this ve next week tek kutu, altındaki çizgi belirgin"): one box — this week's games (missed / proj under
   // them) and next week's on its own line; the box opens the next four weeks. Three boxes, so History / Acquired has room (K486: tablets overflowed too)
-  const twV = nba && WN ? `${pldW}/${wk.length}` : '', twX = [MSW.length ? `${MSW.length} missed` : '', pjc != null && pldW + pjc < wk.length - .05 ? `<span class="pjv" title="Expected games this week: played so far + the chance of each game still to come">proj ${(pldW + pjc).toFixed(1)}</span>` : ''].filter(Boolean).join(' · ');
+  const twV = nba && WN ? `${pldW}/${wk.length}` : '', twX = MSW.length ? `<span title="${pjc != null ? 'Expected games this week: ' + (pldW + pjc).toFixed(1) : ''}">${MSW.length} missed</span>` : pjc != null && pldW + pjc < wk.length - .05 ? `<span class="pjv" title="Expected games this week: played so far + the chance of each game still to come">proj ${(pldW + pjc).toFixed(1)}</span>` : '';   // K725 / S408 (Serhat 28 Kas 10:45): one short line — "1 missed" wins over the projection, which moves to the tooltip
   const nxV = nba && (nx.length || (nxOut && U1)) ? (nx.length ? (pjn != null && pjn < nx.length - .05 ? pjq(pjn, nx.length) : String(nx.length)) : 'Out') : '';
   // F180 (design Q3): the box in two halves — This week | Next W<n> (its back-to-backs under it)
   const nxB2 = U1 && nba ? (ds => ds.filter((d, i) => i && addDay(ds[i - 1], 1) === d).length)(gIn(U1.start, U1.end).sort()) : 0;
