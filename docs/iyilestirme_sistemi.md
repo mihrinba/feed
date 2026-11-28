@@ -86,7 +86,7 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 | Hipotez başına | ayar setinde dene → kapı → Serhat onayı → ana dal → ileri testte izle | sohbet |
 | Ay başı | A setinde o ayın geçen sezon dinamiği: eşikler bu aya uyuyor mu | zamanlanmış görev |
 | Hafta içinde | dış kaynak (Dan, BM), şikâyet, karne → yorum kuralı önerisi `docs/claude_yorum_aday.md`'ye; etkin talimat değişmez (KR-74) | sohbet |
-| **Pazartesi 13:17** (haftalık iyileştirme turu) | karne → biriken aday kurallar → **D seti bir parti** → kapı → geçerse talimatın yeni sürümü (KR-74) | zamanlanmış görev |
+| **Pazartesi 13:17** (haftalık iyileştirme turu, `docs/gorevler/iyilestirme.md`) | karne → biriken aday kurallar → **D seti bir parti** → kapı → geçerse talimatın yeni sürümü (KR-74) | zamanlanmış görev |
 | Dış kaynak geldiğinde | KR-72 yöntemi; kazanan muhakeme → aday kural (Pazartesi sürüme girer) | sohbet |
 
 ## 7. Plan (sıra)

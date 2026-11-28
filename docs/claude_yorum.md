@@ -831,9 +831,7 @@ Her çalıştırmanın sonunda `data/nba/<sezon>/take_runs.json` → `runs`'a bi
 `{"at": ISO, "kind": "morning|evening|manual", "model": "<çalışan model id>", "events": N, "comments": yazılan yorum, "views": güncellenen görüş,
 "in_tokens": tahmin, "out_tokens": tahmin, "minutes": süre}`. Tahmin: okuduğun dosyaların karakter toplamı ÷ 3.5 × 1.5 (tekrar okumalar) + 20000
 (talimat ve sistem) = in; yazdığın metin ve betiklerin karakter toplamı ÷ 3.5 × 2 (düşünme payı) = out. Kaba tahmin olduğu sayfada yazar.
-Sonra `python3 collectors/take_export.py` ve özel sayfayı güncelle: Artifact aracıyla publish, `url` https://claude.ai/artifact/LKaexsuHEtnWFJonkcBK43,
-`file_path` tools/take_tracker.html, `files` {"takes.json": "reports/take_export.json"} (capabilities verme: korunur). Sayfada her yorumun
-"Claude's score"u (kademe tuttu mu, 1–5) ve Serhat'ın ara sıra verdiği puanlar ("ratings" koleksiyonu) görünür.
+Sonra `python3 collectors/take_export.py` (arşiv ve değerlendirme). Take Tracker sayfası yok: KR-62 (27 Kas) yayını durdurdu, artifact 28 Kas'ta silindi; puan yedeği `tests/cases/take_tracker_ratings.json`.
 
 ## Haftalık öz değerlendirme (Pazartesi, ayrı zamanlanmış görev)
 `reports/take_export.json`'daki notlu yorumlar (grade ≤ 2 olanlar ve Serhat'ın "Wrong" / "Says nothing" işaretledikleri) okunur, ortak hata

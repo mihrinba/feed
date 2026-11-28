@@ -139,7 +139,7 @@ başlat. `tests.yml` / `qa.yml`: sadece elle ya da PR (testler yerelde koşar). 
 Zamanlanmış Claude görevleri (her biri yeni bir oturum, talimatı repoda):
 | Görev | Ne zaman (Amsterdam) | Ne yapar |
 |---|---|---|
-| Claude yorumları (sabah) | ~07:30 | `events.json` → yorumlar, görüşler, oyuncu dosyası; `check_takes.py`; push; Take Tracker'ı günceller (`docs/claude_yorum.md`) |
+| Claude yorumları (sabah) | ~07:30 | `events.json` → yorumlar, görüşler, oyuncu dosyası; `check_takes.py`; push (`docs/claude_yorum.md`) |
 | Claude yorumları (akşam) | ~18:30 | Aynısı; 16:20 UTC hattının bulduğu maç öncesi sakatlıklar. Olay yoksa hemen biter |
 | Haftalık öz değerlendirme | Pazartesi | Notlu yorumlardan ortak hatayı bulur, `docs/claude_yorum.md` → Dersler'e yazar |
 

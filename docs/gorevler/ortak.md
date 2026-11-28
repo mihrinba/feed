@@ -1,6 +1,6 @@
 # Bütün zamanlanmış görevler için ortak kurallar (K331, Serhat 15 Kas 19:21: "yap")
 
-Her görev (şef, sabah raporu, yorumlar, iyileştirme turu, röntgen önerisi, projeksiyon değerlendirmesi) kendi talimatından **önce** bunu uygular.
+Her görev (şef, sabah raporu, yorumlar, iyileştirme turu (`docs/gorevler/iyilestirme.md`), röntgen önerisi, projeksiyon değerlendirmesi) kendi talimatından **önce** bunu uygular.
 
 ## 1. Kopyayı güncelle (ilk adım)
 Görevin çalıştığı ortamdaki eski klon ayrışabiliyor ("yerel main 50 commit ayrışmış", 15 Kas) ve gözetimsiz oturum onu sıfırlamaya
