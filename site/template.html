@@ -8135,7 +8135,7 @@ html body .olk.o1 .o1big .o1mk{align-self:flex-end;position:relative;top:-4px;ma
 /* K704 / S390 (Serhat 26 Kas 00:00, 27 Kas 11:45): the news line is not bold — same type as the Analysis text, under a grey NEWS label */
 #tnews .tnct.tnnw span{color:var(--muted)} :root[data-theme="dark"] #tnews .tnct.tnnw span{color:var(--muted)} #tnews .tnct.tnnw{margin-top:12px}
 /* K714 / S391 (Serhat 27 Kas 11:57): Players list — the injury mark is on the name line, right of the name (before the label), like Team › Roster */
-.ptb td.pn .pnl .pjn{display:inline-block;flex:none;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--mbg);color:var(--m);font:800 9.5px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;align-self:center}
+html body #out table.pl2 td.pn .pnl .pjn,.ptb td.pn .pnl .pjn{display:inline-block;flex:none;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--mbg);color:var(--m);font:800 9.5px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;align-self:center}
 /* K710 / S394 (Serhat 27 Kas): Standings on phones with Haram on — team shown as its 3-letter code (like Team stats), no colour circle, so name / arrow / GB never overlap */
 @media (max-width:699px){html body #out .card.stand.stA.sth1 .stlg{display:none}}
 /* K707 / S395 (Serhat 27 Kas): Player card averages rows — the value ("-.16v") follows USG in the header line, same font, colour kept (KR-62); Games rows untouched */
@@ -10125,7 +10125,7 @@ function pcard(name){
   if (LIVEOK && LV.today && !G.some(g => g.date === LV.today.date)) { const l = LV.today.players[nm(name)];
     if (l) { const g = LV.today.games.find(x => x.teams.includes(l.team)); G.push({date: LV.today.date, opp: g ? g.teams.find(x => x !== l.team) : '', live: g && g.state === 'in', ...l}); } }
   // rank and value: the Players page's numbers (season, per game, z over the pool)
-  const pool = playerPool(LP, true); zScores(pool, LP, true); { const bo = buildOn(); pool.forEach(r => r.zb = bo && r.z ? buildV(r.z) : r.zt); } pool.sort((a, b) => b.zb - a.zb);   // Serhat 20 Kas 11:06: # by my build
+  const pool = playerPool(LP, true); zScores(pool, LP, true); pool.forEach(r => r.zb = r.zt); pool.sort((a, b) => b.zb - a.zb);   // S406 (Serhat 28 Kas 14:50, replaces 20 Kas 11:06): the card's # is the 9-cat rank; the punt build ranks the Players page only
   const ri = pool.findIndex(r => r.name === name), R = ri >= 0 ? pool[ri] : null;
   const GF = G.filter(g => !g.live);   // K188: averages from finished games only
   const t = R ? R.t : GF.reduce((a, g) => { a.gp++; KEYS.forEach(k => a[k] += g[k] || 0); return a; }, {...zero(), gp: 0});
@@ -11223,7 +11223,7 @@ const uwLine = r => Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2] || 0]));
 function uwAgg(n, lo, hi){ const t = {}; let gp = 0; ((D.glog || {})[n] || []).forEach(r => { if (r[0] >= lo && r[0] <= hi && (r[2] || 0) > 0) { gp++; KEYS.forEach((k, i) => t[k] = (t[k] || 0) + (r[i + 2] || 0)); } });
   if (!gp) return null; KEYS.forEach(k => t[k] = (t[k] || 0) / gp); return {gp, l: t}; }
 const uwF = v => v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
-function uwData(me){ const b = buildOn(), key = [me, uwWin, b ? [...BUILD].sort().join(',') : '', D.generated].join('|'); if (UWC[key]) return UWC[key];
+function uwData(me){ const b = buildOn() && uwB, key = [me, uwWin, b ? [...BUILD].sort().join(',') : '', D.generated].join('|'); if (UWC[key]) return UWC[key];
   const fin = (D.weeks || []).filter(w => w.final), ws = fin.slice(-({'1w': 1, '2w': 2, '1m': 4})[uwWin]); if (!ws.length || !me) return null;
   const d0 = ws[0].start, d1 = ws[ws.length - 1].end, before = addDay(d0, -1), rost = new Set(), today = D.demoLive ? D.demoLive.date : nbaDay();
   Object.keys(D.rosters || {}).forEach(t => rosterOn(t, before).forEach(x => rost.add(x)));
@@ -11253,12 +11253,12 @@ function uwProj(n, b){ const p = ((D.proj || {}).players || {})[n]; if (!p) retu
 // the projection ranked against those same season averages; the arrow compares last 5 with that #. The right side = the next 4 games from today (this week's
 // remaining ones too, a thin line where the fantasy week changes).
 const FRC = {};
-function frBase(){ const LP = LASTP(), k = [...BUILD].sort().join(',') + '|' + LP.week + '|' + D.generated; if (FRC[k]) return FRC[k];
-  const pool = playerPool(LP, true); zScores(pool, LP, true); const b = buildOn(); pool.forEach(r => r.zb = b && r.z ? buildV(r.z) : r.zt); pool.sort((x, y) => y.zb - x.zb);
+function frBase(){ const LP = LASTP(), k = (uwB ? [...BUILD].sort().join(',') : '') + '|' + LP.week + '|' + D.generated; if (FRC[k]) return FRC[k];
+  const pool = playerPool(LP, true); zScores(pool, LP, true); const b = buildOn() && uwB; pool.forEach(r => r.zb = b && r.z ? buildV(r.z) : r.zt);   // S406: the build only when the Team board's own "My build" is on pool.sort((x, y) => y.zb - x.zb);
   const N = (((D.norms || {})[LP.week] || {}).season || {}).pg || null;
   return FRC[k] = {zs: pool.map(r => r.zb), rk: Object.fromEntries(pool.map((r, i) => [r.name, i + 1])), N}; }
 const seasonRk = n => frBase().rk[n] || null;   // the # by the name (Team roster, player card, Compare)
-function frZ(l){ const B = frBase(), N = B.N; if (!N || !l) return null; const K = D.cats.filter(c => !(buildOn() && BUILD.has(c.key))), lg = N.lg || {};
+function frZ(l){ const B = frBase(), N = B.N; if (!N || !l) return null; const K = D.cats.filter(c => !(buildOn() && uwB && BUILD.has(c.key))), lg = N.lg || {};
   return K.reduce((s, c) => { const k = c.key, [m, sd] = N[k] || [0, 1]; const v = k === 'fg' ? (l.fgm || 0) - (lg.fg || 0) * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - (lg.ft || 0) * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return s + (v - m) / (sd || 1); }, 0) / (K.length || 1); }
 function frRank(z){ if (z == null) return null; const zs = frBase().zs; let lo = 0, hi = zs.length; while (lo < hi) { const m = (lo + hi) >> 1; if (zs[m] > z) lo = m + 1; else hi = m; } return lo + 1; }
 const frT = r => r == null ? 'n' : r <= 25 ? 't1' : r <= 75 ? 't2' : r <= 150 ? 't3' : r <= 250 ? 't4' : 't5';
@@ -11760,7 +11760,7 @@ function cpData(per = cpPer){
     Object.entries(D.glog || {}).forEach(([name, rows]) => { const t = {...zero(), gp: 0}; rows.forEach(r => { if (r[0] > lo && (r[2] || 0) > 0) { t.gp++; KEYS.forEach((k, i) => t[k] += r[i + 2] || 0); } });
       const i = info.get(name); if (t.gp > 0) pool.push({name, owner: i ? i.owner : '', nba: i ? i.nba : '', t}); }); }
   else pool = playerPool(LP, true);
-  zScores(pool, LP, true); { const bo = buildOn(); pool.forEach(r => r.zb = bo && r.z ? buildV(r.z) : r.zt); } [...pool].sort((a, b) => b.zb - a.zb).forEach((r, i) => r.rk = i + 1);   // # by my build
+  zScores(pool, LP, true); pool.forEach(r => r.zb = r.zt); [...pool].sort((a, b) => b.zb - a.zb).forEach((r, i) => r.rk = i + 1);   // S406: 9-cat # (the build is the Players page's)
   return new Map(pool.map(r => [r.name, r])); }
 const cpOwner = n => { let o = ''; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => { if (p.name === n) o = t; })); return o; };
 const cpNba = n => (D.nbaTeam || {})[n] || (D.fa || {})[n] || '';
