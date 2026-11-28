@@ -7,7 +7,7 @@ biriken yorum kuralı adaylarını (KR-74) vaka setinden geçirip etkin talimata
 
 ## 1. Karne
 `python3 tools/karne.py` (hat yazdıysa `reports/karne/latest.md` bugünün tarihini taşır; yine de yeniden koşmak saniyeler sürer).
-Ay başındaki ilk Pazartesi ayrıca `python3 tools/sezon_testi.py` (geçen sezonların o ayı).
+Ayın ilk turunda ayrıca `python3 tools/sezon_testi.py` (geçen sezonların o ayı).
 
 ## 2. Teşhis: en zayıf 3 ölçü
 Karnede referansın gerisinde kalan ya da geçen haftaya göre kötüleşen ölçüleri bul (L1 projeksiyon, L2 görüş, L3 etiket ayar / saklı, L4
