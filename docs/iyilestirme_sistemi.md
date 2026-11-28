@@ -94,7 +94,7 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 |---|---|---|---|
 | 1 | **A seti: geçen sezon testi** — ay ay "sonraki 14 günü ne tahmin ediyor": sezon sırası, son 14, son 5, karışım; sıcak / soğuk seri ne kadar geri döner; maç oranı; gri bölge eşikleri | `tools/sezon_testi.py`, `reports/karne/sezon_testi.md` | ilk koşu 28 Kas (bulgular §9) |
 | 2 | **L4 tahmin kaydı + kalibrasyon** — hafta başlamadan önceki projeksiyon ve diziliş zaten `proj_hist/W<n>.json`'da saklı; `tools/proj_eval.py` sitedeki aynı formülle kategori olasılıklarını yeniden kurar ve hafta bitince Brier, bant bant kalibrasyon, eşleşme kazananı Brier ve beklenen skor hatasını yazar (hat her hafta kendiliğinden) | `reports/proj_eval/W<n>.md` | yapıldı 28 Kas (W5: Brier 0.13; %50–62 dediğimizde %69, %62–85'te %79, %85+'da %93 tuttu) |
-| 3 | **Karne birleştirici** — proj_eval + take_eval + eval_rules + L4 tek raporda; B setinde ayar / saklı ayrımı; C seti kendiliğinden | `tools/karne.py` | sırada |
+| 3 | **Karne birleştirici** — proj_eval + take_eval + eval_rules + L4 tek raporda; B setinde ayar / saklı ayrımı; C seti kendiliğinden | `tools/karne.py` → reports/karne/latest.md | yapıldı 28 Kas (L1, L2, L3 ayar / saklı, L4, A bu ay); C seti: eval_rules kesitleri veri biriktikçe kendiliğinden uzar |
 | 4 | **Kapı** — her katmanın çizgisi ve pytest; karar kaydına ölçü farkı | `reports/eval/baseline_*.json`, testler | kısmen (L3) |
 | 5 | **L5 tetik ölçümü** — tetiklenen gözden geçirmelerin kaçı görüşü değiştirdi; tetiklenmeyen kaç görüş sonradan bant dışına düştü | karnede L5 | sırada |
 | 6 | **D seti** — vaka setini oyuncu değil durum olarak yaz; talimat değişince koş | `tests/cases/` | sırada |
