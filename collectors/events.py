@@ -791,6 +791,14 @@ def main():
             why.append(f"{g['team']} rested {len(rested[g['team']])} regulars ({', '.join(last_name(x) for x in rested[g['team']])}): minutes are not a role change")
         wo = with_without(name, g["team"], rs)
         e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"]}
+        # KR-70 (Serhat 28 Kas 12:21, "ayrımsız"; 27 Kas gecesi: 152 maç notundan 10'unda görüş değişti): for everyone alike, a game is no note
+        # of its own when nothing changed — a normal night, one big / bad night without a minutes or role change, or a return under 20
+        # minutes. Such an event is dropped at the end unless something else rides on it (a folded watch / review / news, an outlook refresh).
+        core = [w for w in why if not w.startswith(f"{g['team']} rested")]
+        back = any("missing games" in w for w in core)
+        if not watched and (core == ["normal night: short note, say whether anything changes"] or (core and set(core) <= {"big night", "bad night"})
+                            or (back and g["min"] < 20 and set(core) <= {"back after missing games", "season debut after missing games", "big night", "bad night"})):
+            e["quiet"] = True
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
         score = {1: 300, 2: 200, 3: 100}[tier] + (3 if rostered else 0) + (2 if view else 0) \
@@ -1278,6 +1286,9 @@ def main():
             continue
         keep_ev.append(e)
     ev = keep_ev
+    # KR-70: a quiet game note goes unless something rides on it
+    RIDE = ("outlook", "k6", "k7", "rules v", "on Watch")
+    ev = [e for e in ev if not (e.get("kind") == "game" and e.get("quiet") and not e.get("fold") and not any(str(w).startswith(RIDE) for w in (e.get("why") or [])))]
     st["folded"] = {k: v for k, v in FOLD.items() if k.rsplit(":", 1)[-1] >= (today - dt.timedelta(days=21)).isoformat()}
 
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
