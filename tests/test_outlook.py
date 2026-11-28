@@ -41,9 +41,9 @@ def test_yeni_out_haberi_ve_takas():
     assert chk(V([{"k": "team", "v": "DET"}]), ros={"A B": {"team": "UTA"}}) == ("now with UTA", True)
 
 
-def test_5_gunden_eski_metin_outdated_ama_gizlenmez():   # KR-43 (was 14 days)
-    assert chk(V([]), today=dt.date(2026, 11, 17)) is None
-    assert chk(V([]), today=dt.date(2026, 11, 18)) == ("outlook from Nov 12", False)
+def test_10_gunden_eski_metin_outdated_ama_gizlenmez():   # KR-71 (KR-43 was 5 days, before that 14)
+    assert chk(V([]), today=dt.date(2026, 11, 22)) is None
+    assert chk(V([]), today=dt.date(2026, 11, 23)) == ("outlook from Nov 12", False)
     assert chk(V([]), today=dt.date(2026, 11, 27)) == ("outlook from Nov 12", False)
 
 

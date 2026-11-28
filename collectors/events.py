@@ -287,7 +287,7 @@ def proj_ctx(name):
                            "ros": {k: x["ros"].get(k) for k in ("rank", "rank_tot", "g", "min", "pg")}}}
 
 
-OUTLOOK_DAYS = 5   # KR-43 (Serhat 21 Kas 11:26): older than 5 days = outdated on the card and queued for a rewrite (was 14)
+OUTLOOK_DAYS = 10  # KR-71 (Serhat 28 Kas 20:42, replaces KR-43 (c) 5 days): age alone queues a rewrite only after 10 days; a real reason (minutes, role, teammate, return date, band) rewrites at once
 OUTLOOK_F = os.path.join(NBA_SEASON, "outlook_stale.json")
 BAND_DAYS, BAND_SLACK, BAND_AGE = 7, 10, 3     # K695 (Serhat 25 Kas 10:44, Rollins #223 with ROS Top 100–150): rank out of the band for 7+ days → review
 BAND_LIM = {"Top 10": 10, "Top 20": 20, "Top 35": 35, "Top 60": 60, "Top 100": 100, "Top 150": 150, "150+": 10 ** 6}
