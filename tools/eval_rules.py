@@ -16,9 +16,9 @@ Kesit D (o günün 13:00'ü, Amsterdam; site günü G20):
   Kod: site/build.view_extra (etiketin sitede çıktığı yer) + card_ranks, saat freezegun ile D'ye dondurulur.
 Gerçek: D'den sonraki `horizon` gün (en az 10 gün veri) — maç başı 9-cat sıra (events.ranks, sitenin yöntemi), en az 3 maç.
 Puan (etiketin ilk parçası):
-  TUT  = ROSTER, STREAM, STASH (sağlıklı değil ise dışarıda) → doğru: 3+ maç ve sıra ≤ 150
+  TUT  = ROSTER, STREAM                                     → doğru: 3+ maç ve sıra ≤ 150
   AT   = DROP                                                  → doğru: < 3 maç ya da sıra > 150
-  BUBBLE, WATCH                                                → ayrı sayılır (sınır / izleme), isabete girmez
+  BUBBLE, WATCH, STASH                                         → ayrı sayılır (sınır / izleme / sakat), isabete girmez
   etiketsiz boştaki oyuncu → "kaçan": 5+ maç ve sıra ≤ 100
   Referans (naive): o günkü sezon sırası ≤ 150 → TUT, değilse AT; aynı oyuncularda. Kod ancak bundan iyiyse değer katar.
   BUY LOW / SELL HIGH: dönemdeki sıra kesitteki sezon sırasından iyi / kötü çıktı mı.
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import NBA_SEASON, LEAGUE, BOX, SEASON  # noqa: E402
 
-KEEP, CUT, SIDE = ("ROSTER", "STREAM", "STASH"), ("DROP",), ("BUBBLE", "WATCH")
+KEEP, CUT, SIDE = ("ROSTER", "STREAM"), ("DROP",), ("BUBBLE", "WATCH", "STASH")   # STASH = out now: a 14-day window cannot judge it (28 Kas: it cost 45 false misses)
 OUT_DIR = os.path.join(ROOT, "reports", "eval")
 
 
@@ -161,7 +161,7 @@ def score(L, O):
             row["naive_ok"] = nv == real
         elif h == "BUBBLE":
             c["bubble"] += 1
-        elif h == "WATCH":
+        elif h in ("WATCH", "STASH"):
             c["watch"] += 1
         elif not x["owned"] and o and o["gp"] >= 5 and o["rank"] and o["rank"] <= 100:
             c["missed"].append(n)
@@ -250,7 +250,7 @@ def report(res):
     T = lambda k, w="now": [sum(r[w][k][i] for r in res["cutoffs"].values() if w in r) for i in (0, 1)]
     L = [f"# Kural değerlendirmesi (F219) — {dt.date.today().isoformat()}", "",
          f"Kesitler: {', '.join(res['cutoffs'])} · ufuk {res['horizon']} gün · doğru = TUT etiketinde dönemde 3+ maç ve sıra ≤ 150, AT'ta değil.", "",
-         "| | TUT isabet | AT isabet | toplam | naive (sezon sırası) | BUBBLE | WATCH | kaçan (etiketsiz, ≤ 100) | BUY LOW | SELL HIGH |",
+         "| | TUT isabet | AT isabet | toplam | naive (sezon sırası) | BUBBLE | WATCH / STASH | kaçan (etiketsiz, ≤ 100) | BUY LOW | SELL HIGH |",
          "|---|---|---|---|---|---|---|---|---|---|"]
     for w in ("now", "before"):
         if not any(w in r for r in res["cutoffs"].values()):

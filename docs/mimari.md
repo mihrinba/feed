@@ -2,7 +2,7 @@
 
 Bu belge sistemin **büyük resmini** anlatır: hangi parça ne yapar, veri nereden gelir, nereye gider, kim neyi değiştirir.
 Ayrıntılar: veri biçimleri `docs/veri.md`, Actions `docs/hat.md`, site `docs/site.md`, site kuralları `docs/tasarim.md`,
-tavsiye kuralları `docs/tavsiye.md`, Claude yorumları `docs/claude_yorum.md`, iş listesi `docs/backlog.md`, yerelde çalıştırma `docs/gelistirme.md`.
+tavsiye kuralları `docs/tavsiye.md`, Claude yorumları `docs/claude_yorum.md`, ölçüm ve iyileştirme döngüsü `docs/iyilestirme_sistemi.md` (KR-73), iş listesi `docs/backlog.md`, yerelde çalıştırma `docs/gelistirme.md`.
 
 ## 1. Bir bakışta
 
