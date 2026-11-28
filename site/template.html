@@ -8180,6 +8180,20 @@ html body #out .nbp .dpn small{max-width:100%;font:500 10.5px/1.3 Inter,sans-ser
 html body #out .nbp .dpn small i{font-style:normal;font-weight:700}
 html body #out .nbp .dpn.out b{opacity:.5} html body #out .nbp .dpn .dpo{font-style:normal;font-weight:800;color:var(--m)}
 html body #out .nbp .dpr{margin-top:6px} html body #out .nbp .dpnote{margin-top:4px;font:500 10.5px Inter,sans-serif;color:var(--muted)}
+/* K739 / S417 (Serhat 29 Kas 00:41): the label on a news / analysis note (frozen when written), "OLD → NEW" when it changed */
+html body #tnews .tnct > span .tnlb{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:1px;text-transform:none;letter-spacing:0}
+html body #tnews .tnct > span .tnlb .gl-lb{margin:0;font:800 9.5px Inter,sans-serif;letter-spacing:.04em;padding:1px 5px;border-radius:4px;text-transform:uppercase}
+html body #tnews .tnct > span .tnlb i{font-style:normal;color:var(--muted);font-weight:700}
+html body #tnews .tnct > span .tnlbo{opacity:.6;display:inline-flex}
+/* K739: the label colours inside the note's head (the head's own colour must not reach them) */
+html body #tnews .tnlb .gl-lb.p8-core{background:#0f5b8f !important;color:#e0f1ff !important}
+html body #tnews .tnlb .gl-lb.p8-roster{background:#1f6f43 !important;color:#dff8e9 !important}
+html body #tnews .tnlb .gl-lb.p8-bubble{background:#5a4a12 !important;color:#ffefc2 !important}
+html body #tnews .tnlb .gl-lb.p8-stream{background:#7a5a12 !important;color:#fff1cf !important}
+html body #tnews .tnlb .gl-lb.p8-watch{background:#3b3f5a !important;color:#d7dbef !important}
+html body #tnews .tnlb .gl-lb.p8-stash{background:#3d2f6b !important;color:#e5dcff !important}
+html body #tnews .tnlb .gl-lb.p8-buylow{background:#0e6b73 !important;color:#d9fbff !important}
+html body #tnews .tnlb .gl-lb.p8-sellhigh{background:#8a3b14 !important;color:#ffe3d3 !important}
 </style>
 </head>
 <body>
@@ -11106,7 +11120,7 @@ const TNSEEN = t => { try { return localStorage.getItem('tnews:' + t) || ''; } c
 var F32ON = false;   // K105 (Serhat 4 Kas): F32 projection hidden on the site for now (card section + Matchups B2B note); the data keeps coming
 function teamNewsItems(team){ const wk = NOWW();   // the roster now + this week's locked lineup (dropped players still count this week; Serhat 3 Nov)
   const ps = [...new Set([...(D.rosters[team] || []).map(p => p.name), ...roster(wk, team).map(s => s.player)])], out = [];
-  ps.forEach(n => { ((D.advice || {})[n] || []).filter(x => x.src !== 'a').forEach(x => out.push({n, k: 'c', at: x.at || '', t: x.text, kind: x.kind, b: x.basis, tt: x.team_text, to: x.team_of}));
+  ps.forEach(n => { ((D.advice || {})[n] || []).filter(x => x.src !== 'a').forEach(x => out.push({n, k: 'c', at: x.at || '', t: x.text, kind: x.kind, b: x.basis, tt: x.team_text, to: x.team_of, lb: x.lb, lbp: x.lbp}));
     NEWSF(n).forEach(x => out.push({n, k: 'n', at: x.at, t: x.t, ty: x.ty})); });
   return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 const teamNewsNew = team => { const s = TNSEEN(team); return teamNewsItems(team).filter(x => x.at > s).length; };
@@ -11150,10 +11164,14 @@ function oppOK(n, vd){ if (vd === 'Nobody') return false;
   if (TOPN(t.ros) <= 150) return true;
   if (TOPN(t.tier) <= 150 && (!t.window || !we || !nx || we > addDay(nx, 2))) return true;   // a spell ending by next week's start is no use (weekly lock)
   return (t.scenarios || []).some(z => z.dir === 'up' && TOPN(z.tier) <= 100); }
+// K739 / S417 (Serhat 29 Kas 00:41): a note's label as it stood when the note was written; when the player's previous note had another one,
+// "OLD → NEW" (old: its first word). Labels are site-wide (same for every team), like everywhere else.
+const NLB = x => { if (!x || !x.lb) return ''; const ch = l => P8LP(l).map(z => `<span class="gl-lb ${P8LC(z)}">${esc(z)}</span>`).join('');
+  return `<span class="tnlb">${x.lbp ? `<span class="tnlbo">${ch(P8LP(x.lbp)[0])}</span><i>→</i>` : ''}${ch(x.lb)}</span>`; };
 function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
   if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
   if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; const ys = (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72); const lt = ys.slice().sort((a, b) => b.at.localeCompare(a.at))[0]; if (!lt || !oppOK(n, lt.verdict)) return; ys.forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind, vd: x.verdict, bt: x.bottom})); });
-  if (ch.includes('fav') && FAV) [...FAV].forEach(n => { NEWSF(n).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.t, k: 'n'})); ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.text, k: 'c'})); });
+  if (ch.includes('fav') && FAV) [...FAV].forEach(n => { NEWSF(n).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.t, k: 'n'})); ((D.advice || {})[n] || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72).forEach(x => out.push({c: 'fav', n, at: x.at, t: x.text, k: 'c', lb: x.lb, lbp: x.lbp})); });
   const seen = new Set(); return out.filter(x => { const k = x.c + x.n + x.at; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 // the "Overnight" strip (top of Matchups and Team): what is important and came after the last look — my roster's injury / status news and League › Injuries
 const OVNW = /\b(out|questionable|doubtful|ruled|injur|sprain|strain|surgery|MRI|fracture|torn|left .* game|won'?t return|day-to-day|sidelined|miss)\b/i;
@@ -11247,8 +11265,8 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   EV.sort((p, q) => q.at.localeCompare(p.at));
   const TAGL = {inj: 'Injury', news: 'News', game: 'Game', rev: 'Weekly review'};
   const body = EV.map(e => { const u = HSU(e.n), ij = (D.inj || {})[e.n], nb = cpNba(e.n), ps = cpPos(e.n), nw = e.at > seen || e.takes.some(x => x.at > seen);
-    const tk = e.takes.map(x => `<div class="tnct tnrep"><span>${e.ty === 'rev' || e.ty === 'game' ? 'Our take' : '↳ Our take · ' + esc(tm(x.at))}</span><p>${linkNames(x.t, (D.nbaTeam || {})[e.n], e.n)}</p></div>`).join('');
-    const none = e.ty === 'inj' && !e.takes.length ? '<p class="tnnt">No take yet</p>' : '';
+    const tk = e.takes.map(x => `<div class="tnct tnrep"><span>${e.ty === 'rev' || e.ty === 'game' ? 'Our take' : '↳ Our take · ' + esc(tm(x.at))}${NLB(x)}</span><p>${linkNames(x.t, (D.nbaTeam || {})[e.n], e.n)}</p></div>`).join('');
+    const none = '';   // S330 (Serhat 29 Kas 00:40, "remove no take yet"): an injury item without a take shows nothing in its place
     return `<div class="tnc tne2${nw ? ' new' : ''}"><div class="tnch" data-pc="${esc(e.n)}"><span class="tnph">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<em>${esc(e.n.split(' ').map(w => w[0]).join('').slice(0, 2))}</em></span><div><b>${esc(e.n)}${ij ? `<i class="itag">${esc(ij)}</i>` : ''}</b><small>${esc([nb, ps].filter(Boolean).join(' · '))}</small></div>${nw ? '<span class="tndot"></span>' : ''}</div>
       <div class="tnev"><span class="tnet tnet-${e.ty}">${TAGL[e.ty]}</span>${e.ty === 'game' ? `<b>${esc(e.t)}</b>` : e.src ? `<b>${esc(e.src)}</b>` : ''}<time>${esc(tm(e.ty === 'game' || e.ty === 'rev' ? e.takes[0].at : e.at))}</time></div>
       ${e.ty === 'game' ? (e.line ? `<p class="tnln">${esc(e.line)}</p>` : '') : e.t ? `<div class="tnct tnnw"><span>News${e.at ? ' · ' + esc(WHEN(e.at)) : ''}</span><p>${esc(e.t)}</p></div>` : ''}${tk}${none}</div>`; }).join('');
@@ -11263,7 +11281,7 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
     if (x.c === 'inj') { const X = x.x, cn0 = lastNote(x.n, new Date(Date.parse(X.at) - 2 * 864e5).toISOString()), cn = cn0 && cn0.at >= X.at ? cn0 : null;   // K424 (Serhat 18 Kas 11:27): an analysis older than the news is not shown here (it stays on the player card)   // Claude's latest note on him (it says who gains); no list under it
       return `<div class="tnc${nw ? ' new' : ''}">${head}<div class="tnct tnnw"><span>News · ${esc(WHEN(X.at))}</span><p>${esc(X.text)}</p></div>${(() => { const our = (D.injRet || {})[x.n], r = our || X.return;   /* K481 (Serhat 21 Kas 03:58, Huerter): one return date — ours (the Outlook's) when we have one, ESPN's beside it only when it differs */
         return r ? `<p class="tnrt">${X.sev === 'long' ? 'Out · back' : 'Back'} ~${esc(V1D(r))}${X.return && our && X.return.slice(0, 10) !== our ? ` <small>(ESPN ${esc(V1D(X.return))})</small>` : ''}</p>` : '<p class="tnrt">No return date yet</p>'; })()}${cn ? `<div class="tnct${cn.at < X.at ? ' old' : ''}"><span>Analysis · ${esc(WHEN(cn.at))}${cn.at < X.at ? ' · <em>written before this news</em>' : ''}</span><p>${linkNames(cn.text, (D.nbaTeam || {})[x.n] || X.team, x.n)}</p></div>${VDL(cn.verdict, cn.bottom, x.n)}` : ''}</div>`; }   // K386: a note older than the injury news is marked and faded (Mobley: the note said back ~Nov 18, the news said ~Nov 29)
-    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<div class="tnct tnnw"><span>News · ${esc(WHEN(x.at))}</span><p>${esc(x.t)}</p></div>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt, x.n)}`}</div>`; }).join('');
+    return `<div class="tnc${nw ? ' new' : ''}">${head}${x.k === 'n' ? `<div class="tnct tnnw"><span>News · ${esc(WHEN(x.at))}</span><p>${esc(x.t)}</p></div>` : `<div class="tnct"><span>Analysis · ${esc(WHEN(x.at))}${NLB(x)}</span><p>${linkNames(x.t)}</p></div>${VDL(x.vd, x.bt, x.n)}`}</div>`; }).join('');
   const lNew = LX.filter(x => x.at > lsn).length;
   const WVON = team === sel.value && !!sel.value; if (TNT === 'opp') TNT = WVON ? 'wv' : 'team'; if (TNT === 'wv' && !WVON) TNT = 'team';   // K645 (Serhat 23 Kas 20:14): no Opportunities tab (Waivers does it)
   const TB = [['team', team === sel.value ? 'My team' : SN(team)], ['inj', 'Injuries']].concat(FAV ? [['fav', 'Favorites']] : []).concat(WVON ? [['wv', 'Waivers']] : []);   // K633: Waivers last, my team only

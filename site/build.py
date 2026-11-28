@@ -1637,6 +1637,31 @@ def main():
     _ph = player_hist.build(weeks, norms, (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {},
                             today=max(r["date"] for r in _box()) if os.environ.get("DEMO_LIVE") and _box() else None)
     data.update({"lwk": _ph["lwk"], "wk": _ph["wk"], "vper": _ph["vper"]})
+    # K739 / S417 (Serhat 29 Kas 00:41, News: "want to see the label here, if changed show it also"): a note carries the label as it stood when
+    # it was written (frozen at the first build after it, like the note's basis, data/nba/<season>/label_frozen.json) and, if the player's
+    # previous note had another label, that one too (lbp). Notes older than 2 days when this started get no frozen label (no false history).
+    _lfp = os.path.join(NBA_SEASON, "label_frozen.json"); LF = load_json(_lfp, {}) or {}; _lf0 = len(LF)
+    _lim = (dt.datetime.utcnow() - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M")
+    for n, xs in data["advice"].items():
+        cur = ((data["tags"].get(n) or {}).get("label")) or ""
+        for x in xs:
+            k = x.get("id") or ""
+            if k and k not in LF and (x.get("at") or "") >= _lim:
+                LF[k] = cur
+        xs_old = sorted(xs, key=lambda x: x.get("at") or "")
+        for i, x in enumerate(xs_old):
+            lb = LF.get(x.get("id") or "")
+            if lb is None:
+                continue
+            x["lb"] = lb
+            pv = next((LF[y["id"]] for y in reversed(xs_old[:i]) if y.get("id") in LF), None)
+            if pv is not None and pv != lb:
+                x["lbp"] = pv
+    if len(LF) != _lf0:
+        try:
+            json.dump(LF, open(_lfp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        except OSError:
+            pass
     for n, xs in data["advice"].items():
         for x in xs:
             if x.get("at") and f"{n}|{x['at']}" in _ph["cw"]:
