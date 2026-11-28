@@ -24,9 +24,9 @@ DEVICES = {   # ad: (genişlik, yükseklik, dokunmatik telefon mu)
     "tabL": (1024, 768, False),   # K398 (Serhat 17 Kas 19:48): a landscape tablet without the side menu (#out zoomed 1.14) — the Players head sat on row 2 here
     "desk": (1440, 900, False),
 }
-VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "team_form", "pl_form", "pl_build", "pl_lab", "tnews_wv"]
+VIEWS = ["team", "mu", "mu_team", "mu_today", "games", "lg", "lg_stats", "lg_wk", "lg_moves", "haram", "pl", "pl_day", "pl_flt", "pl_card", "tpage", "mu_next", "lg_bud", "cmp_pick", "cmp2", "mu_cl", "games_day", "pl_cv", "pl_co", "nba_st", "nba_dp", "set", "pl_xp", "tcmp", "pl_fav", "pl_ol", "pl_ols", "mu_pj", "mu_next_pj", "mu_pt_pj", "pl_card_pj", "tcmp_pj", "pl_card_q", "mu_ed_pj", "mu_ed2_pj", "tnews_inj", "nba_sch", "nba_sch_cell", "team_form", "pl_form", "pl_build", "pl_lab", "tnews_wv"]
 TAB = {"team": "team", "mu": "mu", "mu_team": "mu", "mu_today": "mu", "games": "games", "lg": "lg", "lg_stats": "lg", "lg_wk": "lg",
-       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "team_form": "team", "pl_form": "pl", "pl_build": "pl", "pl_lab": "pl", "tnews_wv": "team"}
+       "lg_moves": "lg", "haram": "haram", "pl": "pl", "pl_day": "pl", "pl_flt": "pl", "pl_card": "pl", "tpage": "lg", "mu_next": "mu", "lg_bud": "lg", "cmp_pick": "pl", "cmp2": "pl", "mu_cl": "mu", "games_day": "games", "pl_cv": "pl", "pl_co": "pl", "nba_st": "games", "nba_dp": "games", "set": "mu", "pl_xp": "pl", "tcmp": "team", "pl_fav": "pl", "pl_ol": "pl", "pl_ols": "pl", "mu_pj": "mu", "mu_next_pj": "mu", "mu_pt_pj": "mu", "pl_card_pj": "pl", "tcmp_pj": "team", "pl_card_q": "pl", "mu_ed_pj": "mu", "mu_ed2_pj": "mu", "tnews_inj": "team", "nba_sch": "games", "nba_sch_cell": "games", "team_form": "team", "pl_form": "pl", "pl_build": "pl", "pl_lab": "pl", "tnews_wv": "team"}
 
 # ---- sayfa içinde çalışan ölçümler (kurallar docs/tasarim.md'de, kimlikleriyle) ----
 R126JS = r"""
@@ -913,6 +913,7 @@ def open_view(p, url, view, phone):
     if view == "pl_lab": p.evaluate("() => localStorage.setItem('plab', '1')")   # K629: Players with the Labels switch on
     if view in ("pl_ol", "pl_ols"): p.evaluate("v => localStorage.setItem('olmock', v === 'pl_ols' ? 's' : '1')", view)   # F100: a sample outlook / the same one with a broken fact
     if view == "nba_st": p.evaluate("() => localStorage.setItem('nbv', 's')")
+    if view == "nba_dp": p.evaluate("() => localStorage.setItem('nbv', 's')")   # F224 / S415: a tapped team's depth chart (opened after load, below)
     if view in ("nba_sch", "nba_sch_cell"): p.evaluate("() => localStorage.setItem('nbv', 'w')")   # F134: NBA › Schedule   # K257: NBA › Standings (it failed to draw and no screen opened it)
     if view == "team_form": p.evaluate("() => { localStorage.setItem('tpst', 'form'); localStorage.setItem('build', 'ast'); }")   # F150: Roster › Form (game strips), AST punted
     if view == "pl_form": p.evaluate("() => { localStorage.setItem('pview', 'form'); localStorage.setItem('pfa', '1'); }")   # F150: Players › View: Form, free agents
@@ -937,6 +938,7 @@ def open_view(p, url, view, phone):
     if view == "lg_bud": p.evaluate("() => { const b = [...document.querySelectorAll('[data-lv=\"bud\"]')].find(x => x.offsetParent); if (b) b.click(); }")   # League → FAAB / Budgets (F13)
     if view == "mu_today": (musZ() if narrow else tap('#out .mi.open [data-v="Z"]')); p.wait_for_timeout(300); p.evaluate("() => { const b = document.querySelector('#out .pseg2 [data-p=today], #out .pseg [data-p=today]'); if (b) b.click(); }")   # no week in progress (a finished week, the next not in yet): no Today
     if view == "games" and phone: tap('#out .gm .gh2, #out .gm .gh')
+    if view == "nba_dp": p.evaluate("() => { const r = document.querySelector('tr[data-nbt=DET]'); if (r) r.click(); }"); p.wait_for_timeout(300)   # F224
     if view == "games_day": p.evaluate("() => { const b = document.querySelector('#out [data-gall]'); if (b) b.click(); }"); p.wait_for_timeout(300)   # F70: Games → All (every game of the day; replaced F64's Box scores)
     wide = p.viewport_size["width"] >= 1080   # wide: League's sub tabs are the vertical menu on the left (S14)
     tapv = lambda n: p.evaluate("n => { const b = [...document.querySelectorAll(`#rail .rsl button:nth-child(${n}), #out .lgpills button:nth-child(${n}), #out .lgs button:nth-child(${n})`)].find(x => x.offsetParent); if (b) b.click(); }", n)   # 4A: wide = League's sections in the left menu; iPad / phones = the tabs on the page

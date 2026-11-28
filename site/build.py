@@ -372,6 +372,50 @@ def starter_pos():
     return {"by": by, "last": last, "depth": depth}
 
 
+def depth_charts(n_games=10):
+    """F224 (Serhat 29 Kas 00:01/00:06, NBA › Standings "her takımın depth chart'ını görmek istiyorum", "direk yap"): each NBA team's depth chart
+    from what was actually played — no outside chart. Players on the team now (ESPN rosters); per player over the team's last `n_games` games:
+    games, average minutes, starts in his last 5 games; position = ESPN depth position (PG / SG / SF / PF / C), else his latest NBA.com starting position,
+    else ESPN's G / F / C. Each position: starters first (3+ starts in the last 5), then by minutes; out players kept (with the expected return),
+    a player who has not played in the window and is not out is left off. → {team: {"PG": [[name, min, starts5, gp, out, ret], …], …}}"""
+    box = [r for r in _box()]
+    if not box:
+        return {}
+    ros = load_json(os.path.join(RAW, "espn_rosters.json"), {}) or {}
+    sp = starter_pos()
+    inj = {i["name"]: i for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) or [] if is_out(i)}
+    dates = {}
+    for r in box:
+        dates.setdefault(r["team"], set()).add(r["date"])
+    by = {}
+    for r in box:
+        by.setdefault(r["name"], []).append(r)
+    G2 = {"G": "SG", "F": "SF", "C": "C"}
+    out = {}
+    for name, x in ros.items():
+        t = x.get("team")
+        if not t or t not in dates:
+            continue
+        D = sorted(dates[t])[-n_games:]
+        D5 = set(D[-5:])
+        gs = [r for r in by.get(name, []) if r["team"] == t and r["date"] in D and r.get("played") and (r.get("min") or 0) > 0]
+        o = inj.get(name)
+        if not gs and not o:
+            continue
+        if not gs and o and not any(r.get("played") for r in by.get(name, [])):
+            continue   # out all season and never played: not part of the rotation picture
+        k = _jsn(name)
+        pos = (sp.get("depth") or {}).get(k) or (sp.get("last") or {}).get(k) or G2.get((x.get("pos") or "F")[:1], "SF")
+        mn = round(sum(r["min"] for r in gs) / len(gs), 1) if gs else 0
+        st5 = sum(1 for r in sorted(gs, key=lambda r: r["date"])[-5:] if r.get("starter"))   # his own last 5 games (a starter back from a few missed games stays a starter)
+        out.setdefault(t, {}).setdefault(pos, []).append([name, mn, st5, len(gs), 1 if o else 0, (o or {}).get("return", "")[:10] if o else ""])
+    for t, P in out.items():
+        for pos, L in P.items():
+            L.sort(key=lambda z: (-(z[2] >= 3 and not z[4]), z[4], -z[1]))
+            P[pos] = L[:4]
+    return out
+
+
 def game_turns():
     """F70 (Serhat 8 Kas, Games → Claude's takes "Interesting"): bir oyuncunun maçında durumu değişti mi — rolü (ilk 5 ↔ yedek: son iki
     oynadığı maçın ikisi de öteki roldeyse) ya da sakatlıktan dönüş (son oynadığı maçtan beri takımının 2+ maçını kaçırdı; koç kararları sayılmaz,
@@ -1540,6 +1584,7 @@ def main():
         "overnight": _overnight(),     # F112 (Serhat 15 Kas): important injuries + my roster status, last 72 h (lib/overnight.py, shared with the morning report)
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
+        "depth": depth_charts(),   # F224
         "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
                    **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
                       if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's

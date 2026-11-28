@@ -8168,6 +8168,19 @@ html body #out .mi.open .cmp .cr.pjb i{gap:2px !important;justify-content:center
 html body #out .mi.open .cmp .cr.pjb i .pp.pjp{display:inline-block;margin:0;padding:1px 7px;border-radius:99px;font:700 11.5px Inter,sans-serif !important;font-style:normal;letter-spacing:0;color:var(--muted);background:var(--bbg)}
 html body #out .mi.open .cmp .cr.pjb i .pp.pjp.g{color:var(--g) !important;background:var(--gbg)} html body #out .mi.open .cmp .cr.pjb i .pp.pjp.r{color:var(--m) !important;background:var(--mbg)}
 html body #out .mi.open .cmp .cr.pjb i .pp.pjp.tu{color:color-mix(in srgb,#9a6a00 85%,var(--ink)) !important;background:color-mix(in srgb,#f0b400 20%,var(--card))}
+/* F224 / S415 (Serhat 29 Kas 00:01): NBA › Standings — a tapped team's depth chart */
+html body #out .nbp .dpg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:2px 0 6px}
+html body #out .nbp .dpc{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-width:0;text-align:left}
+html body #out .nbp .dph{font:800 10.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);text-align:left;margin-bottom:1px}
+html body #out .nbp .dpn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;max-width:100%;cursor:pointer;margin:0 !important;padding:0 !important;background:none !important}
+html body #out .nbp .dpn b,html body #out .nbp .dpn small{max-width:100%;display:block;text-align:left}
+html body #out .nbp .dpn b{font:600 12.5px/1.25 Inter,sans-serif !important;letter-spacing:0 !important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #out .nbp .dpn.dst b{color:var(--ink);font-weight:700 !important}
+html body #out .nbp .dpn.me b{color:var(--acc)}
+html body #out .nbp .dpn small{font:500 10.5px/1.3 Inter,sans-serif !important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #out .nbp .dpn small i{font-style:normal;font-weight:700}
+html body #out .nbp .dpn.out{opacity:.55} html body #out .nbp .dpn.out small{color:var(--m)}
+html body #out .nbp .dpr{margin-top:6px} html body #out .nbp .dpnote{margin-top:6px;font:500 10.5px Inter,sans-serif;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -9696,13 +9709,23 @@ const nbHead = () => WIDE.matches ? (nbV === 's' || nbV === 'w' ? '' : gStrip())
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nbj]'); if (!b) return; const t = document.getElementById(b.dataset.nbj); if (!t) return;
   const y = t.getBoundingClientRect().top + scrollY - (($('#nav') || {}).offsetHeight || 0) - 8; scrollTo({top: Math.max(0, y), behavior: 'smooth'}); });
 const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV === 'g'}">Games</button><button data-nbv="s" aria-pressed="${nbV === 's'}">Standings</button><button data-nbv="w" aria-pressed="${nbV === 'w'}">Schedule</button></div>`;   // F64: Box scores = the whole day on one page
+// F224 / S415 (Serhat 29 Kas 00:01, "her takımın depth chart'ı"): the tapped team's depth chart from its last 10 games (build.py depth_charts):
+// five columns PG SG SF PF C, starters first (3+ starts in the last 5), then by minutes; minutes and the MihriNBA owner under each name; out players
+// faded with the expected return. Owned players the chart leaves out (not played lately) follow as before.
+function nbDepth(t, ps, me){ const P = (D.depth || {})[t], lnm = n => { const w = String(n).split(' '), l = w[w.length - 1]; return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(l) && w.length > 2 ? w[w.length - 2] : l; }; const ow = Object.fromEntries(ps.map(([n, tm]) => [n, tm]));
+  if (!P) return ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>';
+  const md = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : '';
+  const shown = new Set(), cols = ['PG', 'SG', 'SF', 'PF', 'C'].map(pos => `<div class="dpc"><b class="dph">${pos}</b>${(P[pos] || []).map(([n, mn, s5, gp, out, ret]) => { shown.add(n); const tm = ow[n];
+    return `<span class="dpn${s5 >= 3 && !out ? ' dst' : ''}${out ? ' out' : ''}${tm === me ? ' me' : ''}" data-pc="${esc(n)}" title="${esc(n)}: ${out ? 'out' + (ret ? ', back ~' + md(ret) : '') : mn + ' min over his games in the last 10, started ' + s5 + ' of his last 5'}${tm ? ' · ' + esc(SN(tm)) : ''}"><b>${esc(lnm(n))}</b><small>${out ? 'OUT' + (ret ? ' ' + md(ret) : '') : Math.round(mn) + 'm'}${tm ? ` · <i>${AB3(tm)}</i>` : ''}</small></span>`; }).join('')}</div>`).join('');
+  const rest = ps.filter(([n]) => !shown.has(n));
+  return `<div class="dpg">${cols}</div>${rest.length ? `<div class="dpr">${rest.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('')}</div>` : ''}<div class="dpnote">Last 10 games: minutes a game; dark = starter (3+ of his last 5)</div>`; }
 function nbaStand(me){ const S = D.nstand || {}, own = {}, L10 = matchMedia('(min-width:700px)').matches;   // F94 (Serhat 10 Nov): no L10 column; "Owned" = that NBA team's players on MihriNBA rosters (14 teams, IL included)
   Object.entries(D.rosters || {}).forEach(([tm, pl]) => pl.forEach(p => { const t = (D.nbaTeam || {})[p.name] || p.nba; if (t) (own[t] = own[t] || []).push([p.name, tm]); }));
   const pc = x => { const n = x.w + x.l; return !n ? '–' : (x.w / n).toFixed(3).replace(/^0/, ''); };
   // F30 (Serhat chose A, no East / West switch): one table style, East then West (side by side on wide screens): #, team (YOU when one of yours plays there), W-L, GB, Owned (F94; was L10), streak
   const conf = (k, title) => `<div class="card nbst nbs2" id="nb${k}"><div class="nbh">${title}</div><table class="nbt"><colgroup><col style="width:30px"><col><col style="width:46px"><col style="width:40px"><col style="width:54px"><col style="width:44px"></colgroup><thead><tr><th class="r">#</th><th class="tn">Team</th><th>W-L</th><th>GB</th><th class="nbown" title="Players on MihriNBA rosters (IL included)">Owned</th><th>Strk</th></tr></thead><tbody>${(S[k] || []).map((x, i) => {
       const ps = (own[x.t] || []).sort((a, b) => (a[1] === me ? 0 : 1) - (b[1] === me ? 0 : 1) || a[0].localeCompare(b[0])), mine = ps.some(p => p[1] === me);
-      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td><td class="nbown${ps.length ? '' : ' z'}">${ps.length}</td><td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="6">${ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>'}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
+      return `<tr class="${i === 5 ? 'pi6' : i === 9 ? 'pi10' : ''}${i >= 10 ? ' out' : ''}${nbOpen === x.t ? ' on' : ''}" data-nbt="${x.t}"><td class="r">${i + 1}</td><td class="tn">${tdot(x.t)}<b>${esc(L10 ? NBAN[x.t] || x.t : x.t)}</b>${mine ? '<i class="nbyou">You</i>' : ''}</td><td>${x.w}-${x.l}</td><td>${x.gb ? x.gb.toFixed(1).replace(/\.0$/, '') : '–'}</td><td class="nbown${ps.length ? '' : ' z'}">${ps.length}</td><td class="${x.st[0] === 'W' ? 'nbw' : 'nbl'}">${x.st}</td></tr>${nbOpen === x.t ? `<tr class="nbp"><td colspan="6">${nbDepth(x.t, ps, me)}</td></tr>` : ''}`; }).join('')}</tbody></table></div>`;
   const thru = S.through ? new Date(S.through + 'T12:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}) : '';
   return `${nbSw()}<div class="nbgrid">${conf('E', 'East')}${conf('W', 'West')}</div><div class="nbnote">Through ${thru} · tap a team for its players in MihriNBA</div>`; }
 
