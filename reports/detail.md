@@ -3,7 +3,7 @@
 ## Kadrom (görüş + sinyal olguları)
 - Karl-Anthony Towns (NYK) · ROS Top 10–20 · CORE · görüş 2026-11-28 · son 3 maç: 32dk 20.3p 11.0r 1.3s 2.0b 2.0 3PM FG %59 · gelecek hafta 5 maç
 - Austin Reaves (LAL) · ROS Top 20–35 · CORE · görüş 2026-11-28 · son 1 maç: 36dk 21.0p 8.0r 5.0 3PM FG %53 · gelecek hafta 4 maç
-- Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-11-24 · son 2 maç: 36dk 12.0p 12.0r 1.5s 1.0b FG %62 · Dennis Schroder yokken 33dk (normalde 29); Dennis Schroder dönüşü ~12.12 bekleniyor · gün gün: Diabate (illness) did not play in Saturday's 118-116 loss to Brooklyn. · gelecek hafta 5 maç
+- Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-11-24 · son 2 maç: 36dk 12.0p 12.0r 1.5s 1.0b FG %62 · Dennis Schroder yokken 33dk (normalde 29); Dennis Schroder dönüşü ~12.12 bekleniyor · gelecek hafta 5 maç
 - Charles Bassey (GSW) · ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28 · son 3 maç: 24dk 11.7p 7.0r 1.0s FG %64 · dakikası arttı: son 3 maç 20dk (önceki maçlar 13) · ilk beşe girdi · gelecek hafta 4 maç
 - Matisse Thybulle (LAL) · ROS Top 100–150 · ROSTER · ↑ Top 60 (if minutes reach 27+) · görüş 2026-11-28 · son 2 maç: 24dk 7.0p 3.0r 3.0s 1.5b 1.0 3PM FG %46 · gelecek hafta 4 maç
 - Tyler Herro (MIL) · ROS Top 20–60 · CORE · BUY LOW · görüş 2026-11-28 · son 3 maç: 36dk 26.7p 3.7r 1.3s 3.0 3PM FG %53 · gün gün: Herro (foot) has been ruled out for Saturday's game against the Thunder. · gelecek hafta 5 maç
@@ -44,29 +44,29 @@
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +5.2 Buddy Hield (CHI) · son 4 maç: 32dk 19.5p 5.5r 1.2s 4.8 3PM FG %52 · dakikası arttı: son 3 maç 29dk (önceki maçlar 20) · ilk beşe girdi · Norman Powell yokken 32dk (normalde 17); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce) · Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç · dün gece ilk 5: 32dk 19.0p 6.0r 1.0s 1.0b 5.0 3PM FG %47 (maç değeri +5.5)
 - +3.2 Kris Murray (MEM) · son 3 maç: 31dk 7.7p 4.3r 2.3s 1.0b FG %58 · dakikası arttı: son 3 maç 31dk (önceki maçlar 13) · ilk beşe girdi · Cameron Boozer yokken 26dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor · gelecek hafta 5 maç
-- +3.0 Landry Shamet (NYK) · son 3 maç: 33dk 13.7p 3.7r 1.0s 2.3 3PM FG %52 · dakikası arttı: son 3 maç 33dk (önceki maçlar 27) · ilk beşe girdi · OG Anunoby yokken 34dk (normalde 26); OG Anunoby dönüşü ~29.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 5 maç
+- +2.3 Landry Shamet (NYK) · son 3 maç: 33dk 13.7p 3.7r 1.0s 2.3 3PM FG %52 · dakikası arttı: son 3 maç 33dk (önceki maçlar 27) · ilk beşe girdi · gelecek hafta 5 maç
 - +1.9 Mike Conley (BOS) · son 1 maç: 16dk 6.0p 2.0r 1.0s 2.0 3PM FG %40 · dakikası arttı: son 2 maç 17dk (önceki maçlar 9) · gelecek hafta 5 maç
-- +1.8 Trayce Jackson-Davis (TOR) · son 1 maç: 5dk 0.0p 2.0r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · gelecek hafta 5 maç
+- +1.8 Trayce Jackson-Davis (TOR) · son 1 maç: 5dk 0.0p 2.0r 1.0s · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · Kawhi Leonard yokken 10dk (normalde 6); Kawhi Leonard dönüşü ~3.12 bekleniyor · RJ Barrett yokken 13dk (normalde 8); RJ Barrett dönüşü ~13.12 bekleniyor · gelecek hafta 5 maç
 - +1.6 Bennett Stirtz (OKC) · son 4 maç: 23dk 9.5p 3.5r 2.2 3PM FG %45 · dakikası arttı: son 3 maç 23dk (önceki maçlar 15) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 5 maç
-- +1.4 Quadir Copeland (HOU) · gelecek hafta 5 maç
-- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
-- +1.4 Jalen Wilson (ATL) · gelecek hafta 5 maç
-- +1.4 Kevin McCullar Jr. (TOR) · gelecek hafta 5 maç
-- +1.4 Sean Pedulla (SAC) · gelecek hafta 5 maç
 - +1.4 CJ Huntley (PHX) · gelecek hafta 5 maç
-- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
-- +1.4 Nate Bittle (TOR) · gelecek hafta 5 maç
-- +1.4 Michael Ajayi (CHA) · gelecek hafta 5 maç
-- +1.4 Kam Jones (MIL) · gelecek hafta 5 maç
-- +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
-- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
-- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
-- +1.4 Koby Brea (PHX) · gelecek hafta 5 maç
-- +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
+- +1.4 Kevin McCullar Jr. (TOR) · gelecek hafta 5 maç
+- +1.4 Adam Flagler (SAC) · gelecek hafta 5 maç
+- +1.4 Quadir Copeland (HOU) · gelecek hafta 5 maç
 - +1.4 Blake Hinson (UTA) · gelecek hafta 5 maç
+- +1.4 Koby Brea (PHX) · gelecek hafta 5 maç
 - +1.4 Otega Oweh (OKC) · gelecek hafta 5 maç
-- +1.4 Amari Williams (BOS) · gelecek hafta 5 maç
+- +1.4 Cormac Ryan (MIL) · gelecek hafta 5 maç
+- +1.4 Rafael Castro (ATL) · gelecek hafta 5 maç
+- +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç
+- +1.4 Julian Phillips (HOU) · gelecek hafta 5 maç
+- +1.4 Zack Austin (CLE) · gelecek hafta 5 maç
+- +1.4 Kam Jones (MIL) · gelecek hafta 5 maç
+- +1.4 Khalifa Diop (CLE) · gelecek hafta 5 maç
+- +1.4 Vladislav Goldin (MIA) · gelecek hafta 5 maç
+- +1.4 Drew Timme (PHX) · gelecek hafta 5 maç
 - +1.4 Tyler Bilodeau (BKN) · gelecek hafta 5 maç
+- +1.4 Ugonna Onyenso (DET) · gelecek hafta 5 maç
+- +1.4 Kylan Boswell (CHA) · gelecek hafta 5 maç
 
 ## 2026-11-28 gecesi boştakilerden öne çıkanlar
 - Ousmane Dieng (MIL) yedek: 28dk 13.0p 9.0r 1.0s 2.0b 3.0 3PM FG %71
