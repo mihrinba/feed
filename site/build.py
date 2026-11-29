@@ -1428,7 +1428,8 @@ def view_extra(v, gp=0, name=None, cr=None):
                                 gp_rate=((_PJW() or {}).get("players", {}).get(name) or {}).get("gp_rate"))
     # KR-50 (Serhat 22 Kas 16:24, Kuminga: "Drop dememiz lazım, yeni etiket lazım, eğer değerli görmüyorsak"): a player on a league team whom our view
     # does not value — ROS 150+, not out (an injured one is STASH), no dated window still running — is DROP (the market part, if any, stays)
-    if name and name in _owned() and v.get("ros") == "150+" and v.get("role") != "out" and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):
+    # K748 (Serhat 29 Kas, Jenkins): a borrowed role is a running window even without a date (until X returns) — no DROP while it runs
+    if name and name in _owned() and v.get("ros") == "150+" and v.get("role") not in ("out", "borrowed") and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):
         ps0 = TR.label_parts(lb) if lb else []
         # K627 (Serhat 23 Kas 15:33, Burries "notumuz izle diyor, etiket bırak"): a Watch call (last 7 days) with its rule still open makes him WATCH, not DROP
         lb = TR.SEP.join(["WATCH" if (last_verdict(name) == "Watch" and active_watch(name) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])

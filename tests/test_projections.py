@@ -67,6 +67,23 @@ def test_cup_fill_k290():
     assert not any(e.get("tbd") for v in c.values() for e in v)
 
 
+def test_cup_fill_season_82_k751():
+    """K751 (BBM grid, 29 Kas): a team whose season already has 82 listed games gets no placeholder; 81 → one; the real cache sums to 82."""
+    import datetime as dt, json, os, collections
+    from collectors import espn
+    c = {f"2026{m:02d}{d:02d}": [] for m in (10, 11) for d in range(1, 29)}
+    days = sorted(c)
+    for i in range(81):
+        c.setdefault(f"2027{i:04d}", []).append({"id": f"a{i}", "home": "AAA", "away": "BBB" if i < 80 else "CCC"})
+    c["20261210"] = [{"id": "x", "home": "AAA", "away": "CCC"}]           # AAA 82 listed (one in the window), BBB 80, CCC 2
+    espn.cup_fill(c, dt.date(2026, 11, 29))
+    tbd = collections.Counter(e["home"] for v in c.values() for e in v if e.get("tbd"))
+    assert tbd["AAA"] == 0 and tbd["BBB"] == 2 and tbd["CCC"] == 1
+    p = os.path.join(os.path.dirname(__file__), "..", "data", "nba", "2026-27", "raw", "espn_schedule_cache.json")
+    n = collections.Counter(t for v in json.load(open(p)).values() for e in v for t in (e["home"], e["away"]) if t != "TBD")
+    assert set(n.values()) == {82}, collections.Counter(n.values())
+
+
 def test_team_absences_f129():
     """F129 / K396: the team file's absences — open trade absence never sure, past dates dropped."""
     import datetime as _dt

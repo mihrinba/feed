@@ -429,6 +429,39 @@ def state_stale(n, v, by, I, today):
     return None
 
 
+RETURN_SHIFT_DAYS = 7
+WATCH_SILENT_RANK = 200
+MATE_HURT_MPG = 24
+K748_PER_RUN = 8
+
+
+def return_shift(v, i, today):
+    """K745 (Serhat 29 Kas 10:31: 7 of 40 notes said only "ESPN moved the date two days, the view stands"): an out player, still Out on
+    ESPN, whose estimate moved by at most a week and still lies ahead → the date is updated here without Claude. A status change
+    (Out → Day-To-Day), news and a longer move still make a review. Returns (old, new) or None."""
+    if not v or v.get("role") != "out" or not v.get("return") or (i or {}).get("status") != "Out" or not i.get("return"):
+        return None
+    old, new = str(v["return"])[:10], str(i["return"])[:10]
+    try:
+        o, w = dt.date.fromisoformat(old), dt.date.fromisoformat(new)
+    except ValueError:
+        return None
+    if o == w or w < today or abs((w - o).days) >= RETURN_SHIFT_DAYS:
+        return None
+    return old, new
+
+
+def apply_return_shift(v, old, new, today):
+    import re
+    md = lambda d: f"{dt.date.fromisoformat(d):%b} {int(d[8:10])}"
+    v["return"] = new
+    if str(v.get("window_end") or "")[:10] == old:
+        v["window_end"] = new
+    if v.get("window"):
+        v["window"] = re.sub(re.escape(md(old)) + r"\b", md(new), v["window"])
+    v["return_auto"] = {"from": old, "on": today.isoformat()}
+
+
 WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
 
 
@@ -537,6 +570,7 @@ def main():
         for n in pl:
             owner[n] = t
     st = load(STATE, {"inj": {}, "team": {}, "done": []})
+    PREV_INJT = dict(st.get("inj_t") or {})        # K742: last run's ESPN blurbs (st["inj_t"] is overwritten during this run)
     adv = load(os.path.join(NBA_SEASON, "advice.json"), {}).get("players", {})
     done = set(st.get("done") or []) | {x.get("id") for v in adv.values() for x in v}   # already written by Claude
     # KR-64 (Serhat 27 Kas 22:01): events folded into a game note are done once that note is written
@@ -1039,6 +1073,15 @@ def main():
             eid = f"watch:{n}:{w.get('id', w.get('text', '')[:20])}:{stt}"
             if eid in done or not by.get(n):
                 continue
+            # K746 (Serhat 29 Kas 10:31: 9 watch results on free agents ranked 220–436, all "150+ stands"): a free agent outside the
+            # season's top 200 gets no note for a watch result; the result is kept (events_state watch_silent, take_eval) and the event closed
+            if n not in owner and ((RK.get(n) or {}).get("rank") or 999) > WATCH_SILENT_RANK:
+                st.setdefault("watch_silent", []).append({"id": eid, "player": n, "date": today.isoformat(), "watch": w,
+                                                          "result": {"status": stt, "value": x, "games": gp_}})
+                st["watch_silent"] = st["watch_silent"][-300:]
+                st.setdefault("done", []).append(eid)
+                done.add(eid)
+                continue
             cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
                               "why": [f"watch {stt}: {w.get('text', '')} ({w.get('metric')} {w.get('op', '>=')} {w.get('value')} over {w.get('games')} games"
                                       + (f"; got {x}" if x is not None else f"; only {gp_} games before {w.get('expires')}") + ")"],
@@ -1110,6 +1153,13 @@ def main():
         OST[n] = {"why": oc[0], "hide": bool(oc[1]), "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     # 14 Kas (rapor hataları: Tobias Harris return=11 Kas geçti, ESPN 19 Kas; Ware "day-to-day" yazıyor ama oynadı ve listede yok):
     # a view whose injury facts went stale → must review
+    # K745: a small move of ESPN's estimate is applied to the view here (no review, no Claude); saved to player_state.json at the end
+    SHIFTED = {}
+    for n, v in PST.items():
+        sh = return_shift(v, I.get(n) or {}, today)
+        if sh:
+            apply_return_shift(v, *sh, today)
+            SHIFTED[n] = sh
     for n, v in PST.items():
         why_ = state_stale(n, v, by, I, today)
         if why_:
@@ -1157,6 +1207,19 @@ def main():
                     pool.add(n)
     except Exception as e:                    # the check must never stop the event run
         print("k692 check skipped:", e)
+    # K748 (Serhat 29 Kas, Jenkins): role own while the projection hangs on a teammate who is still Out → review, a few a run, rostered first
+    try:
+        c748 = []
+        for n, v in PST.items():
+            if n in DUE:
+                continue
+            for lvl, code, msg in CK.check_k748(n, v, I):
+                c748.append((n not in owner, (RK.get(n) or {}).get("rank") or 999, n, "k748: " + msg))
+        for _, _, n, why_ in sorted(c748)[:K748_PER_RUN]:
+            DUE[n] = why_
+            pool.add(n)
+    except Exception as e:                    # the check must never stop the event run
+        print("k748 check skipped:", e)
     # K712 (Serhat 27 Kas, D. Robinson: chip "OUT · ~Nov 27", Outlook "until Dec 1"): an out player whose view's return is 2+ days from ESPN's
     # current estimate → review (only players that matter: rostered or in the pool), so the card does not show two different dates for long
     for n, v in PST.items():
@@ -1180,6 +1243,33 @@ def main():
             DUE.setdefault(n, "outlook: teammate " + ", ".join(f"{p} is out" + (f" to about {dt.date.fromisoformat(r):%b} {int(r[8:10])}" if r else "") for p, r in mm)
                            + ": say how his role, minutes or shots change, or that they do not, and name him")
             pool.add(n)
+    # K742 / K750 (Serhat 29 Kas, Turner left with a knee injury after 15 minutes, Ware scored 30, Ware's note never named it): a rotation
+    # player newly on the injury report (or worse than last run) → the teammates linked to him are reviewed in the same run: ESPN's report
+    # names them, their view / outlook / deps name him, or his view names them. The reason carries the injury, so both notes tell the same night.
+    prev_inj = st.get("inj") or {}
+    worse = {"Day-To-Day": 1, "Questionable": 1, "Doubtful": 2, "Out": 3, "Suspension": 3}
+    for t_, i_ in I.items():
+        s_ = (i_ or {}).get("status") or ""
+        newer = worse.get(s_, 0) > worse.get(prev_inj.get(t_, ""), 0)
+        blurb = (i_ or {}).get("short", "").strip() != PREV_INJT.get(t_, (i_ or {}).get("short", "").strip())       # a new ESPN blurb on him since last run
+        if not by.get(t_) or not worse.get(s_) or not (newer or blurb):
+            continue
+        rs_ = [x for x in by[t_] if (x.get("min") or 0) > 0][-10:]
+        if not rs_ or sum(x["min"] for x in rs_) / len(rs_) < MATE_HURT_MPG:
+            continue
+        team_ = by[t_][-1]["team"]
+        lt = [w for w in t_.split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]
+        txt_t = " ".join(str((i_ or {}).get(k) or "") for k in ("short", "long")) + " " + str((PST.get(t_) or {}).get("outlook") or "")
+        when = f", ESPN back ~{dt.date.fromisoformat(i_['return'][:10]):%b} {int(i_['return'][8:10])}" if (i_ or {}).get("return") else ""
+        for n, v in PST.items():
+            if n == t_ or n in DUE or not by.get(n) or by[n][-1]["team"] != team_:
+                continue
+            ln = [w for w in n.split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]
+            mine = " ".join(str(v.get(k) or "") for k in ("outlook", "now_why", "window")) + " " + json.dumps(v.get("deps") or []) + " " + json.dumps((v.get("proj") or {}).get("mate") or {})
+            if (newer and (lt in mine or ln in txt_t)) or (blurb and ln in " ".join(str((i_ or {}).get(k) or "") for k in ("short", "long"))):
+                DUE[n] = (f"teammate {t_} hurt ({s_}{when}): say how {n}'s minutes and role change while he is out and name him; "
+                          f"{t_}'s own note this run says the same")
+                pool.add(n)
     # 4 Kas (Serhat: Dan / BBM / Yahoo karşılaştırması): an outside source newer than our view that covers a player we have
     # no view of, or sits 2+ tiers away from ours, makes a must review (once: after the review our view is newer than the source)
     for n, why_ in (expert_due(PST, by, today).items() if EXPERT_TRIGGER else []):   # 5 Kas (Serhat): BBM / Dan sadece kontrol, girdi değil
@@ -1320,6 +1410,13 @@ def main():
     st["team"] = {n: v.get("team") for n, v in ros.items()}
     st["picked"] = picked
     json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if SHIFTED:                                   # K745: write the moved return dates into the views (only those fields changed)
+        full = load(STATE_F, {})
+        for n, (old, new) in SHIFTED.items():
+            if n in (full.get("players") or {}):
+                apply_return_shift(full["players"][n], old, new, today)
+        json.dump(full, open(STATE_F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("dönüş tarihi kendiliğinden güncellendi (K745):", ", ".join(f"{n} {o[5:]}→{w[5:]}" for n, (o, w) in SHIFTED.items()))
     print("olaylar:", len(ev), "·", ", ".join(f"{k}={sum(1 for e in ev if e['kind'] == k)}" for k in ("game", "injury", "trade", "review")),
           "· gruplar:", len(grp), f"· dönemi biten: {len(DUE)} · pilot {len(PILOT)} oyuncu · kural v{RV} (eski kuralla yazılmış görüş: {sum(1 for n in PST if (PST[n].get('rv') or 0) < RV)}, bu tur: {sum(1 for e in rev if e['id'].endswith(f':v{RV}'))})")
 

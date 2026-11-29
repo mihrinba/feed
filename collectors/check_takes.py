@@ -1263,6 +1263,29 @@ def check_outlook(pn, v):
     return out
 
 
+_INJ748 = None
+
+
+def check_k748(pn, v, inj=None):
+    """K748 (Serhat 29 Kas, D. Jenkins: 36 minutes as a starter while Duren is out, written role own / 150+, label DROP): a view whose
+    projection hangs on a teammate (proj.mate, min_out 6+ above min_back) while that teammate is still Out is a borrowed role with a window —
+    now is the min_out line, rest of season the min_back line. Role own there makes the card say "150+ next weeks" at 36 minutes."""
+    global _INJ748
+    m = (v.get("proj") or {}).get("mate")
+    if v.get("role") != "own" or not isinstance(m, dict) or not m.get("p"):
+        return []
+    if inj is None:
+        if _INJ748 is None:
+            _INJ748 = {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+        inj = _INJ748
+    ps = [m["p"]] if isinstance(m["p"], str) else list(m["p"])
+    out_ = [x for x in ps if (inj.get(x) or {}).get("status") == "Out"]
+    if out_ and (m.get("min_out") or 0) - (m.get("min_back") or 0) >= 6:
+        return [("HATA", "k748_own_mate", f"rol own ama projeksiyon {', '.join(out_)} yokluğuna bağlı ({m.get('min_out')} dk → dönünce {m.get('min_back')}) "
+                 f"ve o hâlâ Out: role borrowed + window (\"until {out_[0].split()[-1]} returns\"), Şimdi min_out çizgisinden, ROS min_back çizgisinden")]
+    return []
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1272,6 +1295,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_dates(pn, v)
     out += check_proj_gap(pn, v)
     out += check_k500(pn, v)
+    out += check_k748(pn, v)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below

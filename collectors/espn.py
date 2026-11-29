@@ -16,7 +16,7 @@ def tri(a):
 # K290 (Serhat 14 Kas): NBA Cup week (7–13 Dec). ESPN lists only the 12–13 Dec games plus "TBD v TBD"; every team's two Cup-week games are
 # announced when the group stage ends (late Nov). Until then each team gets placeholder games ("TBD" opponent, tbd=True) up to CUP["n"] games in
 # the 8–11 Dec window, so weekly game counts (Matchups, the card's coming weeks, projections) say 3, not 1. Real games replace them as ESPN lists them.
-CUP = {"from": "20261208", "to": "20261211", "days": ["20261208", "20261210"], "n": 2}
+CUP = {"from": "20261208", "to": "20261211", "days": ["20261208", "20261210"], "n": 2, "season": 82}
 
 
 def cup_fill(cache, today=None):
@@ -30,9 +30,12 @@ def cup_fill(cache, today=None):
     for t in sorted(teams):
         real = sum(1 for k, v in cache.items() if CUP["from"] <= k <= CUP["to"] for e in v
                    if isinstance(e, dict) and t in (e.get("home"), e.get("away")))
+        # K751 (Serhat 29 Kas, BBM grid): once ESPN lists the Cup-week games, the window rule over-filled every team to 83 games.
+        # A team never gets more placeholders than its season is short of 82 (ESPN's "TBD v TBD" knockout games carry no team).
+        season = sum(1 for v in cache.values() for e in v if isinstance(e, dict) and t in (e.get("home"), e.get("away")))
         busy = {k for k, v in cache.items() for e in v if isinstance(e, dict) and t in (e.get("home"), e.get("away"))}
         free = [d for d in CUP["days"] + ["20261209", "20261211"] if d >= today and d not in busy]   # never two games on one day
-        for d in free[:max(0, CUP["n"] - real)]:
+        for d in free[:max(0, min(CUP["n"] - real, CUP["season"] - season))]:
             cache.setdefault(d, []).append({"id": f"tbd-{t}-{d}", "home": t, "away": "TBD", "done": False, "at": "", "tbd": True})
     return cache
 
