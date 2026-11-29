@@ -8199,6 +8199,8 @@ html body .lud.inel b, html body .lud.inel em, html body #mus .lud.inel b, html 
 html body button.lus.no.inel{opacity:1 !important;border-color:#c27c0e !important;color:#c27c0e !important}
 /* K744 / S420: Waivers — last update line */
 html body .wvtop .wvupd{margin:4px 0 0;font:500 12px Inter,sans-serif;opacity:.7}
+/* K740 (Serhat 29 Kas 10:14, "hala mor çizgi çıkıyor izin verilmeyenlerde"): the purple bar marks a swap you can make; a blocked what-if has none */
+html body #mus .box .ptb tbody tr:has(.lud.inel){box-shadow:none !important}
 </style>
 </head>
 <body>
@@ -9574,6 +9576,9 @@ function luSwapped(w, t, p, q, any){ const base = rosterRaw(w, t).map(x => ({...
   const setDays = (x, ds, pos) => { delete x.auto; if (!ds.length) { x.pos = 'BN'; x.starter = false; delete x.part; return; } x.starter = true; if (pos) x.pos = pos;
     if (ds.length === 2) delete x.part; else x.part = ds[0] === HK ? [HR[0], HR[1]] : [OR[0], OR[1]]; };
   if (HK && ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op)) || inR(o)) return null; setDays(o, [...new Set([...days(o), HK])], P); return base; }
+  // Serhat 29 Kas 10:14 (Collins ↔ Bassey on 2nd wk): two players who both start this half (or both sit) only trade slots — nobody's days change
+  if (HK && a && b && inR(a) === inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { if (!any && (!SLOTOK(a.pos, q) || !SLOTOK(b.pos, p))) return null;
+    if (inR(a)) { const t0 = a.pos; a.pos = b.pos; b.pos = t0; } delete a.auto; delete b.auto; return base; }
   if (HK && a && b && inR(a) !== inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { const S = inR(a) ? a : b, B = S === a ? b : a, pos = S.pos;
     if (!any && !SLOTOK(pos, B.player)) return null;
     setDays(S, days(S).filter(d => d !== HK), pos); setDays(B, [...new Set([...days(B), HK])], pos); return base; }
