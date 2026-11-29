@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-28_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~1.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem Top 150 ~12.12'e kadar · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28); Alex Caruso (ROS Top 150–150+ · BUBBLE · görüş 2026-11-27); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-11-29)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Kel'el Ware, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns, Kel'el Ware
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28 · H7 6 maç · son 3 maç: 20dk 8.3p 3.7r 2.0 3PM FG %36 — Alex Caruso'den iyi değil (görüşe göre)
@@ -33,8 +33,8 @@ _Son maç günü: 2026-11-28_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Tyler Herro** (MIL, BENİM) Day-To-Day: Herro (foot) has been ruled out for Saturday's game against the Thunder. → dakika açılabilir: Kyle Kuzma, Pete Nance, Nate Ament
 - 🆕 **Zach LaVine** (SAC, BENİM) Day-To-Day: LaVine (knee) is questionable for Sunday's game against the Timberwolves. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
-- 🆕 **Moussa Diabate** (CHA, BENİM) Day-To-Day: Diabate (illness) did not play in Saturday's 118-116 loss to Brooklyn. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) is out for Saturday's game against the Pacers. → dakika açılabilir: Isaac Okoro, Patrick Williams, Buddy Hield
+- 🆕 **Moussa Diabate** (CHA, BENİM) Day-To-Day: Diabate (illness) did not play in Saturday's 118-116 loss to Brooklyn. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - 🆕 **Tyrese Haliburton** (IND, Adi) Out: The Pacers recalled Haliburton (hamstring) from the G League's Noblesville Boom on Friday, per the NBA G League transaction report. → dakika açılabilir: Aaron Nesmith, Obi Toppin, Jarace Walker
 - Sakatlık listesinden çıkanlar (sahipli): Grayson Allen, Ryan Kalkbrenner, Jalen Smith, Dylan Harper, De'Aaron Fox, Jusuf Nurkic
 
@@ -43,10 +43,10 @@ _Son maç günü: 2026-11-28_
   - Veride: beklenenden çok dakika aldı: 35dk (beklenen ~27); Tyrese Haliburton yokken 29dk (normalde 20); Tyrese Haliburton dönüşü ~13.12 bekleniyor — o maçta Quenton Jackson, Tyrese Haliburton oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 30dk 11.3p 4.0r 1.3s 1.0 3PM FG %29 · gelecek hafta 6 maç (2 back-to-back)
 - **Buddy Hield (CHI)** — ROS 150+ · görüş 2026-11-23
-  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük); dakikası arttı: son 3 maç 29dk (önceki maçlar 20); ilk beşe girdi; Norman Powell yokken 32dk (normalde 17); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor — o maçta Josh Giddey, Norman Powell, Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~20); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (üçlük); dakikası arttı: son 3 maç 29dk (önceki maçlar 20); ilk beşe girdi; Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor; Norman Powell yokken 32dk (normalde 17); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce) — o maçta Caleb Wilson, Josh Giddey, Norman Powell oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 32dk 19.5p 5.5r 1.2s 4.8 3PM FG %52 · gelecek hafta 6 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-11-29
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 15); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Jaylin Williams, Chet Holmgren, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 15); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Aday Mara, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 23dk 9.5p 3.5r 2.2 3PM FG %45 · gelecek hafta 6 maç
 - **Svi Mykhailiuk (UTA)** — ROS 150+ · görüş 2026-11-28
   - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~4.1 bekleniyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor
@@ -61,7 +61,7 @@ _Son maç günü: 2026-11-28_
   - Veride: dakikası arttı: son 3 maç 19dk (önceki maçlar 14)
   - son 2 maç: 18dk 10.5p 3.5r 1.0b 1.5 3PM FG %60 · gelecek hafta 6 maç
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-11-23
-  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Norman Powell yokken 18dk (normalde 5); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 17dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Caleb Wilson yokken 17dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor; Norman Powell yokken 18dk (normalde 5); Norman Powell dönüşü ~1.12 bekleniyor (gelecek haftadan önce)
   - son 4 maç: 17dk 11.2p 2.0r 2.5 3PM FG %45 · gelecek hafta 6 maç
 - **Jaxson Hayes (UTA)** — ROS Top 150–150+ · görüş 2026-11-28
   - Veride: hücumda daha fazla top alıyor
@@ -76,7 +76,7 @@ _Son maç günü: 2026-11-28_
 ## 6. Hafta
 - Bu hafta vs The Monk (şimdiye kadar, kilitli ilk 10'larla): önde BLK, FG% · geride PTS, REB, AST, STL, 3PM, FT%, TO · oynanan maç 21–26 · kalan maç 8–7
 - Gelecek hafta (H7, Emekli): benim ilk 10 57 maç vs Emekli 59
-- H7 önerilen ilk 10: Neemias Queta 6, Moussa Diabate 6, Alex Caruso 6, Charles Bassey 5, Austin Reaves 5, Grayson Allen 6, Kel'el Ware 6, John Collins 6, Karl-Anthony Towns 6, Matisse Thybulle 5 · yedek: Tyler Herro 6, Zach LaVine 6
+- H7 önerilen ilk 10: Austin Reaves 5, Alex Caruso 6, Charles Bassey 5, Karl-Anthony Towns 6, Grayson Allen 6, Neemias Queta 6, Moussa Diabate 6, John Collins 6, Matisse Thybulle 5, Kel'el Ware 6 · yedek: Zach LaVine 6, Tyler Herro 6
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (0%)
 - En yakın alternatif: Tyler Herro ↔ Charles Bassey (REB -6%, STL +6%, BLK -9%, 3PM +12%, FG% -6%, FT% +13%, TO -11%)
 
