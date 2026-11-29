@@ -111,6 +111,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 
 ### 27 Kas (main, canlıya 27 Kas 20:xx)
 
+| K743 | P3 | **Outlook altındaki koşul çipleri kalksın** (Serhat 29 Kas 10:03). S419 (S121'in çipleri yerine). | yapıldı 29 Kas | — | main |
 | K740 | P2 | **Kadro düzenleme: uygun olmayan değişikliğin de skoru görünsün, değişiklik yapılmasın** (Serhat 29 Kas 00:48 / 00:55). S418: luSwapped(…, any) what-if, luTry inel, düğme kapalı + amber. | yapıldı 29 Kas | — | main |
 | K739 | P2 | **News notlarında etiket ve değişimi** (Serhat 29 Kas 00:41). S417: build.py label_frozen.json (not başına donmuş etiket, lb / lbp), template NLB. | yapıldı 29 Kas | — | main |
 | K738 | P3 | **News › My team: "No take yet" satırı gereksiz** (Serhat 29 Kas 00:40, "remove no take yet"). S330: kaldırıldı. | yapıldı 29 Kas | — | main |
