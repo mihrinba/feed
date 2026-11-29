@@ -1589,6 +1589,7 @@ def main():
         **injury_openings(),   # K196: who gains when a player is out (Quick catch-up)
         "nstand": nba_standings(),   # F11
         "depth": depth_charts(),   # F224
+        "rosAt": str((load_json(os.path.join(LEAGUE, "rosters.json"), {}) or {}).get("processed") or "")[:16],   # K744: Yahoo rosters as of (Amsterdam)
         "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
                    **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
                       if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's

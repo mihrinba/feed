@@ -8197,6 +8197,8 @@ html body #tnews .tnlb .gl-lb.p8-sellhigh{background:#8a3b14 !important;color:#f
 /* K740 / S418 (Serhat 29 Kas 00:48 / 00:55): a swap Yahoo would not allow (slot eligibility) stays blocked, but its what-if score shows, amber */
 html body .lud.inel b, html body .lud.inel em, html body #mus .lud.inel b, html body #mus .lud.inel em, html body #out .lud.inel b, html body #out .lud.inel em, html body #sheet .lud.inel b, html body #sheet .lud.inel em, html body #mus tr .lud.inel b, html body #out tr .lud.inel b, html body #mus .box .ptb tbody tr td.n .lud.inel b, html body #mus .ptb tbody tr .lud.inel b{color:#c27c0e !important}
 html body button.lus.no.inel{opacity:1 !important;border-color:#c27c0e !important;color:#c27c0e !important}
+/* K744 / S420: Waivers — last update line */
+html body .wvtop .wvupd{margin:4px 0 0;font:500 12px Inter,sans-serif;opacity:.7}
 </style>
 </head>
 <body>
@@ -11173,6 +11175,11 @@ function oppOK(n, vd){ if (vd === 'Nobody') return false;
 // "OLD → NEW" (old: its first word). Labels are site-wide (same for every team), like everywhere else.
 const NLB = x => { if (!x || !x.lb) return ''; const ch = l => P8LP(l).map(z => `<span class="gl-lb ${P8LC(z)}">${esc(z)}</span>`).join('');
   return `<span class="tnlb">${x.lbp ? `<span class="tnlbo">${ch(P8LP(x.lbp)[0])}</span><i>→</i>` : ''}${ch(x.lb)}</span>`; };
+// K744 / S420 (Serhat 29 Kas 10:13, Waivers: "burda last update time lazım"): when the free-agent list was last right — the Yahoo rosters'
+// time (who is free) and the build's time (ranks, notes)
+const WVUPD = () => { const f = x => { try { const d = new Date(x); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
+  const r = D.rosAt ? D.rosAt.replace(' ', 'T') : '', a = r ? (() => { const d = new Date(r); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + ', ' + r.slice(11, 16); })() : '', g = D.generated ? f(D.generated) : '';
+  return a || g ? `<p class="wvupd">${a ? `Rosters from Yahoo ${esc(a)}` : ''}${a && g ? ' · ' : ''}${g ? `updated ${esc(g)}` : ''}</p>` : ''; };
 function leagueNewsItems(){ const ch = lgChips(), out = [], H72 = Date.now() - 72 * 36e5;
   if (ch.includes('inj')) (D.overnight || []).filter(x => x.sev !== 'status').forEach(x => out.push({c: 'inj', n: x.player, at: x.at, x}));
   if (ch.includes('opp')) Object.entries(D.advice || {}).forEach(([n, xs]) => { if (ownerOf(n)) return; const ys = (xs || []).filter(x => x.src !== 'a' && x.at && Date.parse(x.at) > H72); const lt = ys.slice().sort((a, b) => b.at.localeCompare(a.at))[0]; if (!lt || !oppOK(n, lt.verdict)) return; ys.forEach(x => out.push({c: 'opp', n, at: x.at, t: x.text, kind: x.kind, vd: x.verdict, bt: x.bottom})); });
@@ -11230,7 +11237,7 @@ function waiverPanel(me){
       ${t.now_why || t.lwhy ? `<p class="wvy">${esc(t.now_why || t.lwhy)}</p>` : ''}
       <div class="wvk">${num('Next wk', g == null ? '–' : g + ' GP')}${num('Last 7', x.r7 ? '#' + x.r7 : '–')}${num('ESPN', e == null ? '–' : (e > 0 ? '+' : e < 0 ? '−' : '') + Math.abs(e).toFixed(1), e > 0.05 ? 'up' : e < -0.05 ? 'dn' : '')}${num('vs ' + (weak ? esc(SNm(weak.n)) : 'drop'), sg(d), d == null ? '' : d >= 0 ? 'up' : 'dn')}</div></div>`; };
   const row = (n, r) => `<div class="wvr" data-pc="${esc(n)}"><b>${esc(n)}</b><small>${r}</small></div>`;
-  const head = `<div class="wvtop"><div class="wvkp">${num('Adds left', RU.adds ? `${Math.max(0, RU.adds - wkAdds)}<i>/ ${RU.adds}</i>` : '–')}${num('FAAB', RU.faab != null ? '$' + (RU.faab - spent) : '–')}${num(NC ? 'W' + NC.cw + ' starters' : U ? 'W' + U.week + ' starters' : 'Next week', nxTot != null ? nxTot + (nxOpp != null ? `<i class="wvop">vs ${esc((D.abbr || {})[oppT] || SN(oppT))} ${nxOpp}</i>` : '<i> GP</i>') : '–')}</div><p class="wvsub">Claims run every morning · a pick-up plays from the next Monday lock</p></div>`;
+  const head = `<div class="wvtop"><div class="wvkp">${num('Adds left', RU.adds ? `${Math.max(0, RU.adds - wkAdds)}<i>/ ${RU.adds}</i>` : '–')}${num('FAAB', RU.faab != null ? '$' + (RU.faab - spent) : '–')}${num(NC ? 'W' + NC.cw + ' starters' : U ? 'W' + U.week + ' starters' : 'Next week', nxTot != null ? nxTot + (nxOpp != null ? `<i class="wvop">vs ${esc((D.abbr || {})[oppT] || SN(oppT))} ${nxOpp}</i>` : '<i> GP</i>') : '–')}</div><p class="wvsub">Claims run every morning · a pick-up plays from the next Monday lock</p>${WVUPD()}</div>`;
   return `<div class="wvp">${head}
     ${nys.length ? `<div class="wvs">Since yesterday</div><div class="wvny">${nys.map(x => `<span data-pc="${esc(x.n)}">${esc(SNm(x.n))} <b class="${x.c ? 'c-' + x.c.toLowerCase() : ''}">${esc(x.t)}</b></span>`).join('')}</div>` : ''}
     <div class="wvs">Worth a claim<em>${fa.length}</em></div>${fa.length ? fa.map(card).join('') : '<p class="tne">No free agent is worth a claim today.</p>'}
