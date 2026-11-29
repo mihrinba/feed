@@ -93,6 +93,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 | # | Öncelik | Sorun / istek | Durum | Bağımlılık | Dal |
 |---|---|---|---|---|---|
 | K406 | P3 | **Yan menüsüz yatay tablet (1024×768): League tabloları (Standings, Team stats, Week, Budgets) ve Matchups takım penceresi ekrana sığmıyor** (17 Kas, K398 ile eklenen `tabL` cihazında R5). Önceden de böyleydi; `qa/known.json`'da istisna. Satır yüksekliği tablette ekran yüksekliğine göre (telefondaki gibi clamp). | açık | — | dev 19 Kas: CSS ile denendi, 1.14 zoom yüzünden tablo altı değişmedi; geri alındı, açık. |
+| K741 | P3 | **Dönüş tarihi tahmini iki oyuncuda tutmadı (Banchero ~22 Kas, Murray ~20 Kas)** (Dan takibi 29 Kas, `reports/karsilastirma/takip/2026-11-29_sonuc.md`). Banchero 23 Ekim'den beri box'ta yok, Murray 11 Kas'tan beri yok (takas talebi, sakatlık değil). Görüş `window_end` tarihleri geçince pencere kendiliğinden güncellenmiyor; Wagner ölçümü bu yüzden hiç açılmadı. **Fikir:** `check_takes` UYARI: `window_end` geçmiş ve oyuncu hâlâ dönmediyse görüşü yenile. Murray: ayrılık / takas talebi durumu not çerçevesinde yok. | | main |
 
 ## 3. Hatırlatmalar
 
