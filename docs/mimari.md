@@ -147,7 +147,7 @@ Waiver raporu zamanlanmış değildir: Serhat'ın sohbetinde üretilir.
 
 ## 5. Günlük akış
 
-1. **Gece maçları bitince** (şef 05:40 / 06:40 / 07:40 Amsterdam bakar; son tip-off + 2 s 20 dk) şef hattı ister: ESPN/Dan/haber verisi → tavsiye taslağı → olaylar → site.
+1. **Gece maçları bitince** (şef 05:40 / 10:40 / 18:40 Amsterdam bakar, KR-75; 10:40 waiver sonrası Yahoo + hat; son tip-off + 2 s 20 dk) şef hattı ister: ESPN/Dan/haber verisi → tavsiye taslağı → olaylar → site.
    Aynı saatin :47'sinde Claude yorum görevi hattı bekler, gecenin olaylarını yorumlar → push → site (K598).
 2. **Sabah** Serhat skill'i çağırır → Claude hattı yeniden tetikler (taze veri), taslağı okur, haberle doğrular, kontrol eder, raporu yazar.
 3. **09:00 Amsterdam** Yahoo waiver'ları işler. Serhat Transactions ekran görüntüsü atar ya da hamlesini söyler → Claude kadroyu/hareketleri günceller → push → hat yeniden çalışır, site güncellenir.
