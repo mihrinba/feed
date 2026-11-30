@@ -1469,6 +1469,13 @@ def view_extra(v, gp=0, name=None, cr=None):
         ps0 = TR.label_parts(lb) if lb else []
         # K627 (Serhat 23 Kas 15:33, Burries "notumuz izle diyor, etiket bırak"): a Watch call (last 7 days) with its rule still open makes him WATCH, not DROP
         lb = TR.SEP.join(["WATCH" if (last_verdict(name) == "Watch" and active_watch(name) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
+    # K728 (KR-72 d, 28 Kas): an injured player on a league team, back within three weeks, who was producing (season or last 14 days Top 100)
+    # is STASH even when the view's ROS is 150+ — no label branch caught him (KR-50 DROP leaves injured players out, STASH wanted Top 150)
+    if name and name in _owned() and v.get("role") == "out" and not lb:
+        rt = str(v.get("return") or "")[:10]
+        good = min(x for x in (out.get("rk") or 999, out.get("l14") or 999))
+        if rt and dt.date.today().isoformat() <= rt <= (dt.date.today() + dt.timedelta(days=21)).isoformat() and good <= 100:
+            lb = "STASH"
     # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
     if name and name not in _owned():
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []

@@ -433,6 +433,7 @@ RETURN_SHIFT_DAYS = 7
 WATCH_SILENT_RANK = 200
 MATE_HURT_MPG = 24
 K748_PER_RUN = 8
+K730_PER_RUN = 6                              # K730 / K732 (KR-72): reviews opened per run each, rostered first
 
 
 def return_shift(v, i, today):
@@ -1194,6 +1195,52 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # K730 (KR-72 a, 28 Kas): the value a view claims is tested against his own games — season and last-14 rank both two tiers or more
+    # away from the view's band on the same side → review at once (K695 waits a week for one tier); rostered / Top 200 / watched only
+    T2 = list(BAND_LIM)
+    def tier_of(r):
+        return next(i for i, t in enumerate(T2) if r <= BAND_LIM[t])
+    c730 = []
+    for n, v in PST.items():
+        if n in DUE or v.get("role") in ("out",) or not (n in owner or PRK.get(n, 999) <= 200 or n in WATCHED):
+            continue
+        a, b = (RK.get(n) or {}), (RK14.get(n) or {})
+        if a.get("gp", 0) < 8 or not a.get("rank") or not b.get("rank") or (v.get("at") or "")[:10] > (today - dt.timedelta(days=BAND_AGE)).isoformat():
+            continue
+        win = v.get("window_end") and str(v["window_end"])[:10] >= today.isoformat() and v.get("now_range")
+        rg = v.get("now_range") if win else v.get("ros_range")
+        if not rg or len(rg) != 2 or rg[0] not in BAND_LIM or rg[1] not in BAND_LIM:
+            continue
+        i0, i1 = T2.index(rg[0]), T2.index(rg[1])
+        ta, tb = tier_of(a["rank"]), tier_of(b["rank"])
+        gap = min(ta - i1, tb - i1) if ta > i1 and tb > i1 else min(i0 - ta, i0 - tb) if ta < i0 and tb < i0 else 0
+        if gap >= 2:
+            side = "below" if ta > i1 else "above"
+            c730.append((n not in owner, -gap, n, f"k730: season #{a['rank']} and last 14 days #{b['rank']} are {gap} tiers {side} the view's band "
+                                                   f"{rg[0]}–{rg[1]}; rebuild the band from his games in this role, or name the reason (usage, role, structural) in the outlook"))
+    for _, _, n, why_ in sorted(c730)[:K730_PER_RUN]:
+        DUE[n] = why_
+        pool.add(n)
+    # K732 (KR-72 b, 28 Kas): the view's minutes (proj.min) against his last 8 games — 4+ apart, and the last 14 days agree (it lasts) → review
+    c732 = []
+    for n, v in PST.items():
+        pm = (v.get("proj") or {}).get("min")
+        if n in DUE or not pm or v.get("role") in ("out", "borrowed") or not (n in owner or PRK.get(n, 999) <= 200 or n in WATCHED):
+            continue
+        if (v.get("at") or "")[:10] > (today - dt.timedelta(days=7)).isoformat():
+            continue
+        g = [r for r in by.get(n) or [] if r.get("played", True) and (r.get("min") or 0) > 0 and abs(r.get("margin") or 0) < 25]
+        last8 = g[-8:]
+        g14 = [r for r in g if r["date"] >= (today - dt.timedelta(days=14)).isoformat()]
+        if len(last8) < 6 or len(g14) < 4:
+            continue
+        m8 = sum(r["min"] for r in last8) / len(last8); m14 = sum(r["min"] for r in g14) / len(g14)
+        if abs(m8 - float(pm)) >= 4 and (m14 - float(pm)) * (m8 - float(pm)) > 0 and abs(m14 - float(pm)) >= 3:
+            c732.append((n not in owner, -abs(m8 - float(pm)), n, f"k732: the view assumes {float(pm):g} minutes, his last 8 games average {m8:.1f} "
+                                                                  f"(last 14 days {m14:.1f}); rewrite the minutes and the tier from them, or say why they return"))
+    for _, _, n, why_ in sorted(c732)[:K730_PER_RUN]:
+        DUE[n] = why_
+        pool.add(n)
     # K692 (Serhat 25 Kas 11:05, Jalen Smith): a view whose return minutes (proj.mate.min_back) are 4+ below his last 5 games with that
     # teammate (blowouts out) → review, old views too (check_takes.check_k500 checked only views written after 22 Nov)
     try:

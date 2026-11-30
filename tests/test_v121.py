@@ -31,7 +31,8 @@ def test_sell_high_season_value_mcdaniels():
     assert TR.label(mc, 48, 10, 70, today=TODAY) == "ROSTER"                # son 14 gün de değerden iyi olmalı
     nodate = {k: v for k, v in mc.items() if k not in ("now_range", "window_end")}
     assert TR.season_value(nodate, TODAY) is None
-    assert TR.label(nodate, 48, 10, 45, today=TODAY) == "ROSTER"            # dönemsiz: eski kural (bandın iyi ucu)
+    assert TR.label(nodate, 48, 10, 45, today=TODAY) == "ROSTER · SELL HIGH"   # K727 (30 Kas): dönemsiz referans en olası ROS (Top 100), bandın iyi ucu değil
+    assert TR.label(nodate, 48, 10, 70, today=TODAY) == "ROSTER"            # son 14 gün de ROS'tan iyi olmalı
     over = dict(mc, window_end="2026-11-01")
     assert TR.season_value(over, TODAY) is None                             # dönem bitti
 

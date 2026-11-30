@@ -203,7 +203,12 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
         r14 = O(band(rank_l14)) if rank_l14 else None
         sv = season_value(v, today)                                     # OD35: dönem + sonrası, ağırlıklı
         ref = int(sv + .5) if sv is not None else lo
-        if ri < ref and rank_now <= BOUNDS["Top 60"][1] and (r14 is None or r14 < ref):
+        # K727 (KR-72, 28 Kas: #62, last 14 days #20, ROS Top 150 had no SELL HIGH): the reference is the most likely ROS tier, not the range's
+        # best end; a player just past Top 60 counts when the last 14 days are Top 40 (the market sees the hot run)
+        if sv is None:
+            ref = ros_i
+        sellable = rank_now <= BOUNDS["Top 60"][1] or (rank_l14 is not None and rank_l14 <= 40 and rank_now <= BOUNDS["Top 100"][1])
+        if ri < ref and sellable and (r14 is None or r14 < ref):
             mk = "SELL HIGH"
         elif ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
             mk = "BUY LOW"
@@ -356,6 +361,8 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         sc += 1 if b <= 110 else -1 if b > 180 else 0
         sc += 1 if c >= 3 else -1 if c <= -3 else 0
         if ceil_ok and plays:
+            # K727 tried (30 Kas): requiring the season rank ≤ 160 for ROSTER moved 51 labels and 16 of them away from what happened, none
+            # closer (eval_rules --before) — the form-based upgrade was right; kept as it was
             return W if sc >= 0 else "BUBBLE"
         if not ceil_ok and sc >= 2:   # K599 / KR-53 kept (Serhat 25 Kas 05:03, Hunter: "tam ona uygundu"): Top 150 at best but hot — a stream while it lasts
             return "STREAM · while hot"

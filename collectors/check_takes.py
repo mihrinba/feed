@@ -1286,6 +1286,38 @@ def check_k748(pn, v, inj=None):
     return []
 
 
+_K729 = re.compile(r"\bwhile [A-Z][\w'.-]+(?: [A-Z][\w'.-]+)? (?:is|remains|stays) out\b|\bstarts while\b|\buntil [A-Z][\w'.-]+(?: [A-Z][\w'.-]+)? (?:is back|returns)\b")
+
+
+def check_k729(pn, v):
+    """K729 (KR-72 c, 28 Kas): a view whose outlook ties the role to an absence ("while X is out", "starts while", "until X returns") is a
+    borrowed role with a window; role own without window_end there is the Jenkins case (K748) in words."""
+    o = str(v.get("outlook") or "") + " " + str(v.get("now_why") or "")
+    if v.get("role") in ("borrowed", "out") or v.get("window_end") or not _K729.search(o):
+        return []
+    return [("UYARI", "k729_window", "outlook ties the role to an absence (" + _K729.search(o).group(0) + ") but role is own and there is no window_end: "
+             "role borrowed + window, Now from this role, ROS from after")]
+
+
+_TIERS = ["Top 10", "Top 20", "Top 35", "Top 60", "Top 100", "Top 150", "150+"]
+_TLIM = [10, 20, 35, 60, 100, 150, 10 ** 6]
+
+
+def check_k731(pn, v, cx):
+    """K731 (KR-72 a): a rewritten view whose band is still 2+ tiers from his season and last-14 rank (ctx) needs the reason in the outlook."""
+    rk = (cx or {}).get("rank") or {}
+    a, b = rk.get("season"), rk.get("last14")
+    rg = v.get("now_range") if v.get("window_end") and v.get("now_range") else v.get("ros_range")
+    if not a or not b or not rg or len(rg) != 2 or rg[0] not in _TIERS or rg[1] not in _TIERS:
+        return []
+    t = lambda r: next(i for i, x in enumerate(_TLIM) if r <= x)
+    i0, i1, ta, tb = _TIERS.index(rg[0]), _TIERS.index(rg[1]), t(a), t(b)
+    gap = min(ta - i1, tb - i1) if ta > i1 and tb > i1 else min(i0 - ta, i0 - tb) if ta < i0 and tb < i0 else 0
+    if gap < 2 or re.search(r"usage|role|minutes|structural|injur|shooting|returns?|back from|trade", str(v.get("outlook") or ""), re.I):
+        return []
+    return [("UYARI", "k731_band", f"season #{a}, last 14 days #{b}: {gap} tiers from the band {rg[0]}–{rg[1]}; the outlook must say why the band holds")]
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1296,6 +1328,8 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_proj_gap(pn, v)
     out += check_k500(pn, v)
     out += check_k748(pn, v)
+    out += check_k729(pn, v)
+    out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9
     OR = TR.order(v.get("rv"))
     if v9:     # v9 (4 Kas): no tags; role own / borrowed / out stands in for the old Lock / Rental / Stash in the checks below
