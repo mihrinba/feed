@@ -271,6 +271,42 @@ def dnp_reasons(names):
                 wd = _re.findall(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", t)
                 if lo <= at <= hi and m and OUTW.search(t) and (not wd or day in wd):
                     out.setdefault(n, {}).setdefault(d, m.group(1).strip().capitalize()); break
+    # K752 (Serhat 29 Kas 21:23, N. Powell: only the latest missed game kept "Hamstring"): news.json keeps a few items per player and
+    # ESPN only today's note, so a reason found once is written to dnp_log.json and never lost; and a run of missed games with no game
+    # played in between is one absence — the reason known for one of them is the reason for the others
+    logp = os.path.join(NBA_SEASON, "dnp_log.json")
+    log = load_json(logp, {}) or {}
+    changed = False
+    for n, ds in out.items():
+        for d, t in ds.items():
+            if log.get(n, {}).get(d) != t:
+                log.setdefault(n, {})[d] = t; changed = True
+    for n in names:
+        for d, t in (log.get(n) or {}).items():
+            out.setdefault(n, {}).setdefault(d, t)
+    for n in list(out):
+        if n not in pteam:
+            continue
+        team = pteam[n][-1][1]
+        games = sorted(d for d in tdays.get(team, ()) if d > pteam[n][0][0])
+        missed = [d not in pdays[n] for d in games]
+        known = out[n]
+        for i, d in enumerate(games):
+            if not missed[i] or d in known:
+                continue
+            j = i                                  # nearest reason inside the same run of missed games (later first: the newest news)
+            while j + 1 < len(games) and missed[j + 1] and games[j + 1] not in known:
+                j += 1
+            r = known.get(games[j + 1]) if j + 1 < len(games) and missed[j + 1] else None
+            if not r:
+                k = i
+                while k - 1 >= 0 and missed[k - 1] and games[k - 1] not in known:
+                    k -= 1
+                r = known.get(games[k - 1]) if k - 1 >= 0 and missed[k - 1] else None
+            if r:
+                known[d] = r
+    if changed:
+        json.dump(log, open(logp, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     return out
 
 

@@ -1330,6 +1330,11 @@ def main():
         recent = any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))
         if n not in DUE and not no_ol and recent:
             continue
+        # K754 (Serhat 30 Kas 12:30, şef analizi: 30 review'ın 14'ü sırası 250–370 boştaki oyunculara — Dieng, Sims, Nance, Kent, Maluach…):
+        # a review is written only for a rostered player, one inside the projection's Top 200 or one Serhat watches; a
+        # no-outlook first view (F100) is still written so the card is never empty
+        if not no_ol and not (n in owner or PRK.get(n, 999) <= 200 or n in WATCHED):
+            continue
         # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
         # without a note — the game note already told the game; the review rewrites only the view and the Outlook
         quiet = n in DUE and any(x.get("kind") == "game" and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))
@@ -1378,7 +1383,16 @@ def main():
     ev = keep_ev
     # KR-70: a quiet game note goes unless something rides on it
     RIDE = ("outlook", "k6", "k7", "rules v", "on Watch")
-    ev = [e for e in ev if not (e.get("kind") == "game" and e.get("quiet") and not e.get("fold") and not any(str(w).startswith(RIDE) for w in (e.get("why") or [])))]
+    # K753 (Nurkić's view kept "questionable to make his season debut" two games after it): a review held back because the player has a game
+    # note (in_ev) rides on that note — a quiet note of a player with a due view is kept, else the due review is lost with it
+    ev = [e for e in ev if not (e.get("kind") == "game" and e.get("quiet") and not e.get("fold") and e["player"] not in DUE
+                                and not any(str(w).startswith(RIDE) for w in (e.get("why") or [])))]
+    # K754 (Serhat 30 Kas 12:30: 81 game notes, 27 of them free agents ranked past 150 — Lovering 13 min, Ejiofor 21, Mashack 19 …):
+    # a free agent outside the projection's Top 150 gets a game note only for a real role that night (30+ minutes) or when Serhat watches him
+    def game_min(e):
+        return next((r.get("min") or 0 for r in by.get(e["player"], []) if r["date"] == e.get("date")), 0)
+    ev = [e for e in ev if not (e.get("kind") == "game" and e["player"] not in owner and e["player"] not in WATCHED
+                                and PRK.get(e["player"], 999) > 150 and game_min(e) < 30)]
     st["folded"] = {k: v for k, v in FOLD.items() if k.rsplit(":", 1)[-1] >= (today - dt.timedelta(days=21)).isoformat()}
 
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

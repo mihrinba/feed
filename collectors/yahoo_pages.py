@@ -99,7 +99,9 @@ class Names:
         for m in (load(os.path.join(LEAGUE, "transactions.json"), {}) or {}).get("moves", []):
             pool.add(m["player"])
         self.by, self.by2 = {}, {}
-        for n in list(pool) + list(esp):          # ligdeki ad önce (aynı ada iki yazım varsa ligdeki kazanır)
+        # K753 (Serhat 30 Kas, Nurkić): ESPN's spelling first — every other file (projection, views, the site's owner lookup) keys on it;
+        # a league spelling that differs only by accents ("Nurkić") made an owned player show as a free agent for two weeks
+        for n in list(esp) + list(pool):
             self.by.setdefault(norm(n), n)
             self.by2.setdefault(nsuf(n), n)
         self.miss = []

@@ -120,7 +120,8 @@ def test_k365_roster_for_week(monkeypatch, tmp_path):
 
 def test_later_mondays_from_yahoo(monkeypatch):
     """Serhat 24 Kas 21:01: yahoo_next.json → "more": a two-week matchup's second Monday is a segment (players of one half get "part"),
-    and the following week's own Monday is that week's lineup."""
+    and the following week's own Monday is that week's lineup. (30 Kas: the real file's "after" — K365, next week read before the lock —
+    is cleared here, it would stand in for the test's own Monday.)"""
     sys.path.insert(0, os.path.join(ROOT, "site"))
     import build
     weeks, _ = build.load_weeks()
@@ -142,7 +143,7 @@ def test_later_mondays_from_yahoo(monkeypatch):
         more.append({"week": w1["week"], "date": (s1 + dt.timedelta(days=7)).isoformat(), "lineups": {**nx0["lineups"], t: L2}})
     more.append({"week": w2["week"], "date": w2["start"], "lineups": {**nx0["lineups"], t: L2}})
     real = build.load_json
-    monkeypatch.setattr(build, "load_json", lambda p, d=None: dict(nx0, more=more) if p.endswith("yahoo_next.json") else real(p, d))
+    monkeypatch.setattr(build, "load_json", lambda p, d=None: dict(nx0, more=more, after={}) if p.endswith("yahoo_next.json") else real(p, d))
     up = build.upcoming_weeks(weeks)
     if (e1 - s1).days > 7:
         P = {x["player"]: x for x in up[0]["lineups"][t]}
