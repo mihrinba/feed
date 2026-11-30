@@ -12689,15 +12689,26 @@ function standA(allIn){   // allIn: always count the live week (team page), what
     if (live && !incl) { const a = (rowsOf(CUR).find(y => y.team === t) || {}).actual; if (a && a.score) { const [ww, ll, tt] = a.score.split('-').map(Number); r.lw = `${ww}–${ll}${tt ? '–' + tt : ''}`; } }
     return r; };
   const S = S0.map(s => ({...s, ...recOf(s.team)})); S.forEach(s => s.p = s.W + s.T / 2);
-  S.sort((a, b) => b.p - a.p || a.L - b.L || a.team.localeCompare(b.team)); const lead = S.length ? S[0].p : 0;
-  S.forEach(s => { s.rk = 1 + S.filter(x => x.p > s.p).length; s.gb = lead - s.p; });
+  // K755 (Serhat 30 Kas 13:54, "eşitlik olmasın"): Yahoo's tiebreak for H2H categories (basketball, help.yahoo.com SLN35744):
+  // winning percentage first, then the winning percentage of the latest counted week, then the week before, and so on
+  const wkP = (t, upto) => W.filter(x => x.week <= upto && played(x) && (x.final || incl)).sort((a, b) => b.week - a.week).map(x => {
+    const a = (rowsOf(x).find(y => y.team === t) || {}).actual; if (!a || !a.score) return 0; const [ww, ll, tt] = a.score.split('-').map(Number), n = (ww || 0) + (ll || 0) + (tt || 0);
+    return n ? ((ww || 0) + (tt || 0) / 2) / n : 0; });
+  const pctOf = s => { const n = s.W + s.L + s.T; return n ? s.p / n : 0; };
+  const tieCmp = (a, b, upto) => { const A = wkP(a.team, upto), B = wkP(b.team, upto); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (B[i] || 0) - (A[i] || 0); if (Math.abs(d) > 1e-9) return d; } return a.team.localeCompare(b.team); };
+  S.sort((a, b) => (pctOf(b) - pctOf(a)) || (b.p - a.p) || tieCmp(a, b, LP.week)); const lead = S.length ? S[0].p : 0;
+  S.forEach((s, i) => { s.rk = i + 1; s.gb = lead - s.p; });
   // F4: places gained / lost against the standings one week earlier (live week included → after the last completed week; completed only → the week before it)
   const prevK = lastF ? (incl ? lastF.week : lastF.week - 1) : 0;
   if (prevK >= 1) { const P = S.map(s => { let w = 0, l = 0, t = 0;
       W.filter(x => x.final && x.week <= prevK && played(x)).forEach(x => { const a = (rowsOf(x).find(y => y.team === s.team) || {}).actual; if (!a || !a.score) return;
         const [ww, ll, tt] = a.score.split('-').map(Number); w += ww || 0; l += ll || 0; t += tt || 0; });
-      return {team: s.team, p: w + t / 2}; });
-    S.forEach(s => { const q = P.find(x => x.team === s.team); s.move = q ? (1 + P.filter(x => x.p > q.p).length) - s.rk : 0; }); }
+      return {team: s.team, p: w + t / 2, n: w + l + t}; });
+    // K755: the earlier standings get the same tiebreak (weeks up to prevK), so a tie does not show as a move
+    P.sort((a, b) => ((b.n ? b.p / b.n : 0) - (a.n ? a.p / a.n : 0)) || (b.p - a.p) || (() => { const A = W.filter(x => x.final && x.week <= prevK && played(x)).sort((p, q) => q.week - p.week);
+      for (const x of A) { const f = t => { const r = (rowsOf(x).find(y => y.team === t) || {}).actual; if (!r || !r.score) return 0; const [ww, ll, tt] = r.score.split('-').map(Number), m = (ww || 0) + (ll || 0) + (tt || 0); return m ? ((ww || 0) + (tt || 0) / 2) / m : 0; };
+        const d = f(b.team) - f(a.team); if (Math.abs(d) > 1e-9) return d; } return a.team.localeCompare(b.team); })());
+    S.forEach(s => { const qi = P.findIndex(x => x.team === s.team); s.move = qi >= 0 ? (qi + 1) - s.rk : 0; }); }
   return {S, live, incl, ref, lead};
 }
 function tableView(w, me){
