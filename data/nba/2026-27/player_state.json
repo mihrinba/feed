@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:57:27Z",
+ "updated": "2026-11-30T18:02:07Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -171,20 +171,23 @@
    ]
   },
   "Jared McCain": {
-   "role": "own",
+   "role": "borrowed",
    "tier": "150+",
-   "now_range": null,
-   "window": "",
-   "window_end": null,
-   "ros": "150+",
-   "ros_range": [
+   "now_range": [
     "Top 150",
     "150+"
    ],
-   "rank_now": 211,
+   "window": "until Jalen Williams returns",
+   "window_end": "2027-03-02",
+   "ros": "150+",
+   "ros_range": [
+    "150+",
+    "150+"
+   ],
+   "rank_now": 208,
    "scenarios": [],
-   "now_why": "Guard at about 30 minutes with Jalen Williams out, now off the bench; threes and points on a cold shot.",
-   "outlook": "Plays about 30 minutes, now as a sixth man after Kenrich Williams took the starting spot back, because Jalen Williams is out; before the injuries it was about 20 off the bench. Threes, points and free throws on a shot still below his history, with little on defense, make a borderline line. When Williams returns the minutes fall to about 20. Chet Holmgren's absence added a few minutes too.",
+   "now_why": "Guard at about 30 minutes with Jalen Williams out, off the bench; threes and points on a cold shot.",
+   "outlook": "Plays about 30 minutes as a guard because Jalen Williams is out, now off the bench after Kenrich Williams took the starting spot back. Threes, points and free throws on a shot still below his history make a line at the edge of the Top 150. When Williams returns the minutes fall to about 20 and he sits well outside it. Chet Holmgren's long absence added a few minutes as well.",
    "deps": [
     {
      "k": "mate_out",
@@ -201,7 +204,7 @@
     }
    ],
    "proj": {
-    "min": 27,
+    "min": 20,
     "mate": {
      "p": "Jalen Williams",
      "min_out": 30,
@@ -209,13 +212,29 @@
      "back_sure": false
     },
     "why": "About 30 minutes, starting or off the bench, until Jalen Williams returns, then about 20 off the bench.",
-    "at": "2026-11-27T12:43:44Z"
+    "at": "2026-11-30T18:05:00Z"
    },
-   "outlook_at": "2026-11-29T04:52:02Z",
-   "at": "2026-11-29T04:52:02Z",
-   "change_why": "bench role, same minutes",
+   "change_why": "role tied to Williams being out",
+   "outlook_at": "2026-11-30T18:05:00Z",
+   "at": "2026-11-30T18:02:07Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-29T04:52:02Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 211,
+     "rv": 13,
+     "change_why": "bench role, same minutes",
+     "now_why": "Guard at about 30 minutes with Jalen Williams out, now off the bench; threes and points on a cold shot."
+    },
     {
      "at": "2026-11-27T15:43:00Z",
      "tier": "Top 150",
@@ -315,26 +334,6 @@
      "rank_now": 191,
      "rv": 13,
      "now_why": "Starting guard at about 31 minutes with Jalen Williams out; threes and points on a cold shot."
-    },
-    {
-     "at": "2026-11-16T06:09:18Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until J. Williams returns",
-     "window_end": "2027-03-02",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "rank_now": 193,
-     "rv": 13,
-     "change_why": "starting next to Mitchell",
-     "now_why": "Starting guard at about 29 minutes with Jalen Williams out; threes and points."
     }
    ]
   },
@@ -1670,19 +1669,23 @@
    ]
   },
   "Bennett Stirtz": {
+   "role": "borrowed",
    "tier": "150+",
+   "now_range": [
+    "150+",
+    "150+"
+   ],
+   "window": "until Jalen Williams returns",
+   "window_end": "2027-03-02",
    "ros": "150+",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "role": "own",
-   "window": "",
-   "window_end": null,
+   "rank_now": 210,
    "scenarios": [],
-   "rank_now": 213,
-   "now_why": "Rookie guard at about 20 minutes, starting while three regulars are out.",
-   "outlook": "Rookie guard in Oklahoma City's rotation because Jalen Williams, Cason Wallace and Chet Holmgren are out: about 20 minutes, with starts in the last two games. He makes threes and adds little else, so even 24 minutes calculates far outside the Top 150. His minutes stay while those three stay out and drop when Williams and Wallace return.",
+   "now_why": "Rookie guard at about 20 minutes with Williams, Wallace and Holmgren out; threes and little else.",
+   "outlook": "Rookie guard playing about 20 minutes, with starts in the last two games, because Jalen Williams, Cason Wallace and Chet Holmgren are out. He makes threes and adds little else, so even 24 minutes calculates far outside the Top 150. Shai Gilgeous-Alexander and Ajay Mitchell take the shots first. When Williams and Wallace return his minutes fall to single digits.",
    "deps": [
     {
      "k": "mate_out",
@@ -1703,21 +1706,36 @@
     }
    ],
    "proj": {
-    "min": 20,
+    "min": 5,
     "mate": {
      "p": "Jalen Williams",
      "min_out": 20,
      "min_back": 5,
      "back_sure": false
     },
-    "why": "About 20 minutes over his last five games with Williams, Wallace and Holmgren out.",
-    "at": "2026-11-29T17:55:56Z"
+    "why": "About 20 minutes over his last five games with Williams, Wallace and Holmgren out; single digits once they return.",
+    "at": "2026-11-30T18:05:00Z"
    },
-   "checked_at": "2026-11-29T17:55:56Z",
+   "change_why": "role tied to Williams being out",
+   "outlook_at": "2026-11-30T18:05:00Z",
+   "at": "2026-11-30T18:02:07Z",
    "rv": 13,
-   "outlook_at": "2026-11-29T17:55:56Z",
-   "at": "2026-11-29T17:55:57Z",
    "history": [
+    {
+     "at": "2026-11-29T17:55:57Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 213,
+     "rv": 13,
+     "now_why": "Rookie guard at about 20 minutes, starting while three regulars are out."
+    },
     {
      "at": "2026-11-27T16:17:22Z",
      "tier": "150+",
@@ -1809,26 +1827,6 @@
      "rank_now": 234,
      "rv": 13,
      "now_why": "Bench guard at about 17 minutes while Jalen Williams and Wallace are out; threes only."
-    },
-    {
-     "at": "2026-11-16T06:09:18Z",
-     "tier": "150+",
-     "role": "borrowed",
-     "window": "until J. Williams returns",
-     "window_end": "2027-03-02",
-     "ros": "150+",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "now_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 229,
-     "rv": 13,
-     "change_why": "Topic and Mitchell back in the rotation",
-     "now_why": "Bench guard at about 17 minutes while OKC's guards are out; threes only."
     }
    ]
   },
