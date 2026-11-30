@@ -78,6 +78,16 @@ def main():
     if not W:
         L.append("| – | henüz ölçülmüş hafta yok | | | | | | | |")
     L.append("")
+    # F223: miss decomposition — what share of the projection error is fixable (games, minutes, role) vs luck (shooting, steals / blocks)
+    Dw = [(w["week"], w["decomp"]) for w in W if w.get("decomp")]
+    K["F223"] = {f"W{k}": d["share"] for k, d in Dw}
+    if Dw:
+        L += ["**Sapma ayrıştırması (F223):** projeksiyon hatasının nedenleri; düzeltme yalnız kalıcı nedenlerde (maç, dakika, rol), isabet ve savunma şanstır.", "",
+              "| hafta | maç | dakika | rol | isabet | savunma | düzeltilebilir |", "|---|---|---|---|---|---|---|"]
+        for k, d in Dw:
+            sh = d["share"]
+            L.append(f"| W{k} | %{100 * sh['maç']:.0f} | %{100 * sh['dakika']:.0f} | %{100 * sh['rol']:.0f} | %{100 * sh['isabet']:.0f} | %{100 * sh['savunma']:.0f} | %{100 * d['fixable_share']:.0f} |")
+        L.append("")
 
     # L2
     ts = load(os.path.join(NBA_SEASON, "take_summary.json"), {}) or {}
@@ -93,18 +103,58 @@ def main():
     l3r = l3(a.before)
     K["L3"] = l3r
     L += ["## L3 Etiket (B seti; ayar = tek sıradaki kesitler, saklı = çift sıradaki)", "",
-          "| set | kesitler | etiket isabeti | sezon sırası (referans) | kaçan (etiketsiz → ≤ 100) |" + (" önce | değişen |" if a.before else ""),
-          "|---|---|---|---|---|" + ("---|---|" if a.before else "")]
+          "| set | kesitler | etiket isabeti | toplam değerle (F222) | sezon sırası (referans) | kaçan (etiketsiz → ≤ 100) |" + (" önce | değişen |" if a.before else ""),
+          "|---|---|---|---|---|---|" + ("---|---|" if a.before else "")]
     for k, x in l3r.items():
         if "err" in x:
             L.append(f"| {k} | hata: {x['err'][:80]} | | | |")
             continue
         t = x["now"]
-        row = f"| {k} | {', '.join(c[5:] for c in x['cutoffs'])} | **{pct(t['ok'], t['n'])}** | {pct(t['naive_ok'], t['n'])} | {t['missed']} |"
+        row = f"| {k} | {', '.join(c[5:] for c in x['cutoffs'])} | **{pct(t['ok'], t['n'])}** | {pct(t.get('total_ok', 0), t['n'])} | {pct(t['naive_ok'], t['n'])} | {t['missed']} |"
         if a.before:
             b = x["before"]
             row += f" {pct(b['ok'], b['n'])} | {x['changed']} |"
         L.append(row)
+    L.append("")
+
+    # F222 · kararlılık: görüş kademesi (tier / ros) değişimleri ve geri dönenler (flip-flop), son 14 gün
+    PS = (load(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players", {})
+    since = (today - dt.timedelta(days=14)).isoformat()
+    ch = ff = rewrites = 0; flip = []
+    for n, v in PS.items():
+        seq = [(h.get("at") or "", h.get("tier"), h.get("ros")) for h in reversed(v.get("history") or [])] + [(v.get("at") or "", v.get("tier"), v.get("ros"))]
+        seq = [x for x in seq if x[0]]
+        rw = [x for x in seq if x[0][:10] >= since]
+        rewrites += len(rw)
+        st = [(x[1], x[2]) for x in seq]
+        for i in range(1, len(seq)):
+            if seq[i][0][:10] < since or st[i] == st[i - 1]:
+                continue
+            ch += 1
+            if i >= 2 and st[i] == st[i - 2]:
+                ff += 1; flip.append(n)
+    K["stability"] = {"rewrites": rewrites, "changes": ch, "flipflop": ff, "flip_players": sorted(set(flip))[:10]}
+    L += ["## Kararlılık (F222; son 14 gün, görüş kademesi)", "",
+          f"- Yazılan görüş: **{rewrites}**; kademe ya da ROS değişen: **{ch}** (%{100 * ch / max(1, rewrites):.0f}); değişip geri dönen (flip-flop): **{ff}**"
+          + (f" — {', '.join(sorted(set(flip))[:8])}" if flip else ""), ""]
+    # F222 · maliyet: take_runs haftalık
+    RUNS = (load(os.path.join(NBA_SEASON, "take_runs.json"), {}) or {}).get("runs", [])
+    wk = {}
+    for r in RUNS:
+        try:
+            d = dt.date.fromisoformat(r["at"][:10])
+        except Exception:
+            continue
+        k = f"{d.isocalendar()[0]}-H{d.isocalendar()[1]:02d}"
+        x = wk.setdefault(k, {"runs": 0, "events": 0, "comments": 0, "views": 0, "in": 0, "out": 0, "min": 0})
+        x["runs"] += 1; x["events"] += r.get("events") or 0; x["comments"] += r.get("comments") or 0; x["views"] += r.get("views") or 0
+        x["in"] += r.get("in_tokens") or 0; x["out"] += r.get("out_tokens") or 0; x["min"] += r.get("minutes") or 0
+    K["cost"] = wk
+    L += ["## Maliyet (F222; yorum çalışmaları, take_runs)", "", "| hafta | çalışma | olay | not | görüş | girdi token | çıktı token | dakika | not başına token |", "|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(wk)[-4:]:
+        x = wk[k]
+        L.append(f"| {k} | {x['runs']} | {x['events']} | {x['comments']} | {x['views']} | {x['in'] / 1e6:.2f} M | {x['out'] / 1e3:.0f} k | {x['min']} | "
+                 f"{(x['in'] + x['out']) / max(1, x['comments'] + x['views']) / 1e3:.0f} k |")
     L.append("")
 
     # A
@@ -120,7 +170,7 @@ def main():
         L.append(f"| {s} | {mean([c['sezon']['rho'] for c in cs if c['sezon']['rho'] is not None]):.2f} | {mean([c['son14']['rho'] for c in cs if c['son14']['rho'] is not None]):.2f} | "
                  f"%{100 * mean([c['sezon']['acc'] for c in cs]):.0f} | {mean([c['sicak_donus'][0] for c in cs if c['sicak_donus'][0] is not None]):.2f} | "
                  f"%{100 * mean([c['sinir'][0] for c in cs if c['sinir'][0] is not None]):.0f} | %{100 * mean([c['oynama'] for c in cs]):.0f} |")
-    L += ["", "## Henüz ölçülmeyenler (plan §7)", "- L5 tetikler, L6 yorum vaka seti, L7 tavsiye, L8 oynama olasılığı kalibrasyonu.", ""]
+    L += ["", "## Henüz ölçülmeyenler (plan §7)", "- L5 tetikler, L7 tavsiye, L8 oynama olasılığı kalibrasyonu. L6 vaka seti: `tests/cases/` (haftalık turda, talimat değişince).", ""]
     md = "\n".join(L) + "\n"
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, "latest.md"), "w").write(md)

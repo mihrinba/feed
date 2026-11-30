@@ -132,7 +132,10 @@ def outcome(day, horizon):
     for r in rows:
         if day <= r["date"] <= hi:
             gp[r["name"]] = gp.get(r["name"], 0) + 1
-    return {n: {"rank": (R.get(n) or {}).get("rank"), "gp": g} for n, g in gp.items()}, hi
+    # F222 (Serhat 29 Kas): total value = per-game value × games in the window — what a player gave a H2H week, missed games included
+    tv = {n: (R.get(n) or {}).get("v", 0) * g for n, g in gp.items() if (R.get(n) or {}).get("rank")}
+    trk = {n: i + 1 for i, n in enumerate(sorted(tv, key=lambda n: -tv[n]))}
+    return {n: {"rank": (R.get(n) or {}).get("rank"), "gp": g, "trank": trk.get(n)} for n, g in gp.items()}, hi
 
 
 def head(lb):
@@ -159,6 +162,10 @@ def score(L, O):
             c["naive"][1] += 1
             row["ok"] = ok
             row["naive_ok"] = nv == real
+            realt = bool(o) and o.get("trank") is not None and o["trank"] <= 150     # F222: by total value (games count)
+            c.setdefault("total", [0, 0])
+            c["total"][0] += (realt if h in KEEP else not realt)
+            c["total"][1] += 1
         elif h == "BUBBLE":
             c["bubble"] += 1
         elif h in ("WATCH", "STASH"):
@@ -243,7 +250,8 @@ def totals(res, w="now"):
     """{"ok", "n", "naive_ok"} over all cutoffs (TUT + AT)"""
     rs = [r[w] for r in res["cutoffs"].values() if w in r]
     return {"ok": sum(r["keep"][0] + r["cut"][0] for r in rs), "n": sum(r["keep"][1] + r["cut"][1] for r in rs),
-            "naive_ok": sum(r["naive"][0] for r in rs), "missed": sum(len(r["missed"]) for r in rs)}
+            "naive_ok": sum(r["naive"][0] for r in rs), "missed": sum(len(r["missed"]) for r in rs),
+            "total_ok": sum((r.get("total") or [0, 0])[0] for r in rs)}
 
 
 def report(res):

@@ -129,6 +129,44 @@ def matchups(lu_pred, pred, lu_act, act, pairs):
     return hit, n, detail
 
 
+GROUP = {"pts": "rol", "reb": "rol", "ast": "rol", "tov": "rol", "tpm": "isabet", "stl": "savunma", "blk": "savunma"}
+SHARE_ORDER = ["maç", "dakika", "rol", "isabet", "savunma"]
+
+
+def decomp(pred, act, uni, sd):
+    """F223 (Serhat 29 Kas, docs/iyilestirme_sistemi.md §10): split each player's miss into causes, in the scale of the category spread:
+    maç = (g_act − g_proj) × proj per game; dakika = g_act × (min_act − min_proj) × proj per minute; the rest is per-minute rate:
+    rol (pts / reb / ast / tov: usage), isabet (3PM and FG% / FT%), savunma (stl / blk: noisy, regresses). Kalıcı nedenler (maç, dakika, rol)
+    düzeltme hipotezi olabilir; isabet ve savunma düzeltilmez, yalnız yorumda anılır (§10 karar kuralı)."""
+    tot = collections.Counter(); rows = []
+    for p in uni:
+        pr, ac = pred.get(p) or {}, act.get(p) or collections.Counter()
+        gp, mp, T = pr.get("g") or 0, pr.get("min") or 0, pr.get("tot") or {}
+        ga = ac["g"]; ma = ac["min"] / ga if ga else 0
+        if not gp and not ga:
+            continue
+        eff = collections.Counter()
+        for k in CNT:
+            pk = T.get(k) or 0
+            per_g = pk / gp if gp else 0; per_m = per_g / mp if mp else 0
+            sgn = -1 if k == "tov" else 1
+            e_g = (ga - gp) * per_g
+            e_m = ga * (ma - mp) * per_m
+            e_r = (ac[k] - pk) - e_g - e_m
+            eff["maç"] += sgn * e_g / sd[k]; eff["dakika"] += sgn * e_m / sd[k]; eff[GROUP[k]] += sgn * e_r / sd[k]
+        for m_, a_, k_ in (("fgm", "fga", "fg"), ("ftm", "fta", "ft")):   # percentage: made above / below projection at the shots he took
+            if ac[a_] and (T.get(a_) or 0):
+                eff["isabet"] += (ac[m_] - ac[a_] * (T.get(m_) or 0) / T[a_]) / max(1.0, sd.get("pts", 1) / 3)
+        for c, v in eff.items():
+            tot[c] += abs(v)
+        main = max(eff, key=lambda c: abs(eff[c]))
+        rows.append({"player": p, "main": main, "eff": {c: round(eff[c], 2) for c in SHARE_ORDER}, "size": round(sum(abs(v) for v in eff.values()), 2)})
+    rows.sort(key=lambda r: -r["size"])
+    S = sum(tot.values()) or 1
+    return {"share": {c: round(tot[c] / S, 3) for c in SHARE_ORDER}, "top": rows[:15],
+            "fixable_share": round(sum(tot[c] for c in ("maç", "dakika", "rol")) / S, 3)}
+
+
 def week_file(n):
     return PJ.load(os.path.join(WEEKS, f"W{n}.json"), None)
 
@@ -176,6 +214,7 @@ def evaluate(n):
                      "tags": [x for x in ("dtd", "mate", "ramp") if pr.get(x)] + [pr.get("src") or "?"]})
     miss.sort(key=lambda x: -x["score"])
     res["misses"] = miss[:12]
+    res["decomp"] = decomp(pred, act, uni, sd)
     # örüntüler: hata nedenlerinin dağılımı, gruplar
     res["patterns"] = {"why": dict(collections.Counter(x["why"] for x in miss[:30])),
                        "zero_games": [x["player"] for x in miss if x["g"][0] >= 1 and x["g"][1] == 0],
@@ -219,6 +258,13 @@ def md(res):
     L += ["## En çok yanıldıklarımız", "| oyuncu | neden | maç (bek. / oyn.) | dakika | sayı | ribaund | asist | ayar |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {x['player']} | {x['why']} | {x['g'][0]} / {x['g'][1]} | {x['min'][0]} / {x['min'][1]} | {x['pts'][0]:.0f} / {x['pts'][1]:.0f} | {x['reb'][0]:.0f} / {x['reb'][1]:.0f} | {x['ast'][0]:.0f} / {x['ast'][1]:.0f} | {', '.join(x['tags'])} |" for x in res["misses"]]
     P = res["patterns"]
+    if res.get("decomp"):
+        D = res["decomp"]
+        L += ["", "## Sapma ayrıştırması (F223)", "",
+              "Hatanın nedenlere dağılımı (kategori yayılımına göre ölçekli): " + ", ".join(f"{c} %{100 * v:.0f}" for c, v in D["share"].items())
+              + f". Düzeltilebilir (maç + dakika + rol): %{100 * D['fixable_share']:.0f}; isabet ve savunma şans / geri dönüş, düzeltme yok.", "",
+              "| oyuncu | asıl neden | maç | dakika | rol | isabet | savunma |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {r['player']} | {r['main']} | " + " | ".join(f"{r['eff'][c]:+.1f}" for c in SHARE_ORDER) + " |" for r in D["top"][:10]]
     L += ["", "## Örüntüler", "- En büyük 30 hatanın nedeni: " + ", ".join(f"{k} {v}" for k, v in P["why"].items()),
           "- Beklenirken hiç oynamayan: " + (", ".join(P["zero_games"]) or "yok"), "- Beklenmezken oynayan: " + (", ".join(P["unexpected"]) or "yok")]
     L += [f"- {g} ({m['n']} oyuncu): maç {m['g_mae']} ({m['g_bias']:+}) · sayı {m['mae']['pts']} ({m['bias']['pts']:+})" for g, m in P["groups"].items() if m["n"]]
