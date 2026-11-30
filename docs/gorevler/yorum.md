@@ -1,6 +1,6 @@
 # Görev: Claude yorumları (F22)
 
-Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saatleri var (05:47, 06:47, 07:47, 08:47, 10:47, 18:47; şef kontrolünden 7 dk sonra; K598: gece maçları erken biterse notlar da erken) ama **işi yalnız şefin kararı "yorumlar başlat" ise yapar** (K389, Serhat 17 Kas 14:20: şef başka görevi başlatma izni alamıyordu; yerine KR-34).
+Zamanlanmış görev "MihriNBA Claude yorumları (F22)" bu dosyayı okur ve uygular. Kendi saatleri var (05:47, 10:47, 18:47 — KR-76; şef kontrolünden 7 dk sonra; K598: gece maçları erken biterse notlar da erken) ama **işi yalnız şefin kararı "yorumlar başlat" ise yapar** (K389, Serhat 17 Kas 14:20: şef başka görevi başlatma izni alamıyordu; yerine KR-34).
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").
 Bir adımı değiştirmek için bu dosyayı değiştir (main'e commit); göreve dokunmak gerekmez. Yorum kuralları `docs/claude_yorum.md`'de.
 
