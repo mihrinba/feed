@@ -8201,6 +8201,8 @@ html body button.lus.no.inel{opacity:1 !important;border-color:#c27c0e !importan
 html body .wvtop .wvupd{margin:4px 0 0;font:500 12px Inter,sans-serif;opacity:.7}
 /* K740 (Serhat 29 Kas 10:14, "hala mor çizgi çıkıyor izin verilmeyenlerde"): the purple bar marks a swap you can make; a blocked what-if has none */
 html body #mus .box .ptb tbody tr:has(.lud.inel){box-shadow:none !important}
+/* S423 (K757, Serhat 30 Kas 21:15): Compare — the row above Minutes (Games / Week n) sits tighter, so Minutes moves up; same in every tab (no jump) */
+html body #cmp .cp2 .cpmn:has(+ .cpmn){padding-bottom:0 !important;min-height:30px}
 </style>
 </head>
 <body>
@@ -11930,7 +11932,7 @@ function cpPJHTML(){ const tab = cpPer, [a, b] = CMP.map(n => ({n, r: PJL(n, tab
   const note = [a, b].map(p => p.r && tab === 'ros' && p.r.ret ? `${ln(p)} is out, back ~${pd(p.r.ret)}: his line is for the games after he returns.` : p.r && p.r.mate && p.r.mate.back ? `${ln(p)}: role changes when ${esc(p.r.mate.p.split(' ').slice(-1)[0])} is back ~${pd(p.r.mate.back)}; both stretches are in the line.` : '').filter(Boolean).join(' ');
   return `<div class="cpg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="cp2 cppj"><div class="cph">${side(a, 0)}<span class="cpvs">vs</span>${side(b, 1)}</div>
-    <div class="cprk"><b class="pjv">${top(a)}</b><span>${tab === 'ros' ? 'Projected rank<br>per game' : 'Projected value<br>per game (v)'}</span><b class="pjv">${top(b)}</b></div>
+    <div class="cprk"><b class="pjv">${top(a)}</b><span>Projected</span><b class="pjv">${top(b)}</b></div>
     <div class="cprk cpmn"><span>${gm(a)}</span><span>${ttl}</span><span>${gm(b)}</span></div>
     <div class="cprk cpmn"><span>${mn(a)}</span><span>Minutes</span><span>${mn(b)}</span></div>${cpPerH()}<div class="cprs">${rows}</div>
     <p class="tcnote">Projected per game${wk ? '; the small number is the week total (per game × expected games)' : ''}.${note ? ' ' + note : ''}</p>
