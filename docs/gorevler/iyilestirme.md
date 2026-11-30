@@ -23,7 +23,7 @@ olabilir ama hipotez **genel kural** olur (KR-72 f). Gürültü bandının için
 ## 4. Adaylar → vaka seti → sürüm (KR-74)
 `docs/claude_yorum_aday.md`'de aday yoksa bu adımı atla.
 - **Vaka seti yoksa** (`tests/cases/vaka.json` yok; planın 6. adımı): adayları **terfi ettirme**; mesajda "N aday bekliyor, vaka seti hazır değil".
-- Vaka seti varsa: `tests/cases/README.md`'deki koşuyu uygula (aday kurallarla vakalara görüş yazdır, kabul ölçütleriyle puanla). Kapı: önceki
+- Vaka seti var (30 Kas): `tests/cases/README.md`'deki koşuyu uygula (aday kurallarla vakalara görüş yazdır, kabul ölçütleriyle puanla). Kapı: önceki
   sürümün geçtiği hiçbir vaka bozulmaz ve adayın hedeflediği vakalar geçer. Geçen adaylar `docs/claude_yorum.md`'ye taşınır (kural sürümü:
   tek tek görüşleri yeniden yazdırmak gerekmiyorsa ek sürüm, ör. v13.2; Sürüm geçmişi satırı), aday dosyasından silinir. Kalan aday kalır, nedeni yazılır.
 - `docs/kararlar.md`'deki bir kararla çelişen aday terfi etmez: mesajda "KR-n ile çelişiyor, Serhat'ın kararı gerekir".

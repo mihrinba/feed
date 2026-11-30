@@ -98,7 +98,7 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 | 3 | **Karne birleştirici** — proj_eval + take_eval + eval_rules + L4 tek raporda; B setinde ayar / saklı ayrımı; C seti kendiliğinden | `tools/karne.py` → reports/karne/latest.md | yapıldı 28 Kas (L1, L2, L3 ayar / saklı, L4, A bu ay); C seti: eval_rules kesitleri veri biriktikçe kendiliğinden uzar |
 | 4 | **Kapı** — her katmanın çizgisi ve pytest; karar kaydına ölçü farkı | `reports/eval/baseline_*.json`, testler | kısmen (L3) |
 | 5 | **L5 tetik ölçümü** — tetiklenen gözden geçirmelerin kaçı görüşü değiştirdi; tetiklenmeyen kaç görüş sonradan bant dışına düştü | karnede L5 | sırada |
-| 6 | **D seti** — vaka setini oyuncu değil durum olarak yaz; talimat değişince koş | `tests/cases/` | sırada |
+| 6 | **D seti** — vaka setini oyuncu değil durum olarak yaz; talimat değişince koş | `tests/cases/vaka.json`, `tools/vaka.py`, `tests/cases/README.md` | hazır (30 Kas, 10 vaka) |
 | 7 | **İyileştirme kuyruğu** — K727–K733 ve gri bölge ayarı bu döngüyle, ölçerek | backlog | 1–4'ten sonra |
 
 ## 8. Bilinen sınırlar
