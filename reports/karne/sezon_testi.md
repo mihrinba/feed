@@ -1,4 +1,4 @@
-# Set A · geçen sezonlar ay ay (KR-73) — 2026-11-28
+# Set A · geçen sezonlar ay ay (KR-73) — 2026-12-01
 
 Soru: bir günden sonraki 14 günün maç başı sırasını ne tahmin ediyor? ρ = sıra korelasyonu (1 = mükemmel), isabet = "Top 150 içinde / dışında" doğru mu. Oyuncular: o güne kadar sezon sırası ilk 250, dönemde 3+ maç.
 

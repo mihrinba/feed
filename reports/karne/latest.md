@@ -1,4 +1,4 @@
-# Karne (KR-73) — 2026-11-30
+# Karne (KR-73) — 2026-12-01
 
 Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md`.
 
@@ -29,12 +29,12 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 
 | set | kesitler | etiket isabeti | toplam değerle (F222) | sezon sırası (referans) | kaçan (etiketsiz → ≤ 100) |
 |---|---|---|---|---|---|
-| ayar | 11-10, 11-16 | **199/267 (%75)** | 193/267 (%72) | 194/267 (%73) | 15 |
-| saklı | 11-13, 11-19 | **210/276 (%76)** | 198/276 (%72) | 201/276 (%73) | 15 |
+| ayar | 11-10, 11-16 | **191/270 (%71)** | 186/270 (%69) | 189/270 (%70) | 4 |
+| saklı | 11-13, 11-19 | **204/282 (%72)** | 192/282 (%68) | 196/282 (%70) | 5 |
 
 ## Kararlılık (F222; son 14 gün, görüş kademesi)
 
-- Yazılan görüş: **1388**; kademe ya da ROS değişen: **159** (%11); değişip geri dönen (flip-flop): **31** — Aday Mara, Andrew Wiggins, Anfernee Simons, Anthony Black, Anthony Davis, Ausar Thompson, Austin Reaves, Bones Hyland
+- Yazılan görüş: **1051**; kademe ya da ROS değişen: **105** (%10); değişip geri dönen (flip-flop): **19** — Aday Mara, Anfernee Simons, Anthony Black, Ausar Thompson, Austin Reaves, Bones Hyland, Daniel Gafford, Darryn Peterson
 
 ## Maliyet (F222; yorum çalışmaları, take_runs)
 
@@ -45,12 +45,12 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 | 2026-H48 | 29 | 1462 | 1078 | 559 | 28.40 M | 2353 k | 834 | 19 k |
 | 2026-H49 | 2 | 221 | 18 | 38 | 0.72 M | 105 k | 105 | 15 k |
 
-## A · Geçen sezonlarda bu ay (Kas) — yönlendirme
+## A · Geçen sezonlarda bu ay (Ara) — yönlendirme
 
 | sezon | ρ sezon sırası | ρ son 14 | Top 150 isabeti (sezon sırası) | sıcak seri dönüşü | sınır 120–180 → Top 150 | oynama (ilk 150) |
 |---|---|---|---|---|---|---|
-| 2024-25 | 0.67 | 0.61 | %74 | 0.69 | %52 | %80 |
-| 2025-26 | 0.60 | 0.58 | %72 | 0.71 | %46 | %78 |
+| 2024-25 | 0.66 | 0.56 | %73 | 0.83 | %50 | %83 |
+| 2025-26 | 0.65 | 0.56 | %74 | 0.76 | %48 | %79 |
 
 ## Henüz ölçülmeyenler (plan §7)
 - L5 tetikler, L7 tavsiye, L8 oynama olasılığı kalibrasyonu. L6 vaka seti: `tests/cases/` (haftalık turda, talimat değişince).

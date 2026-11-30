@@ -1,0 +1,200 @@
+{
+ "rules": 13,
+ "cases": [
+  {
+   "id": "V1",
+   "durum": "Dakikası belirgin saptı; nedeni maç içinde sakatlanıp çıkan takım arkadaşı",
+   "text": "A Top 35 night at 31 minutes, because Myles Turner left with a knee injury after 15 minutes and did not return. Turner is day-to-day, so this lasts only if the knee keeps him out: Ware starts near 30 minutes while Turner sits and goes back to about 21 off the bench, a Top 150 player, once Turner returns.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "İlk cümle dakikanın nedenini söylüyor (Turner 15 dakikada dizinden sakatlanıp dönmedi).",
+     "ok": true,
+     "why": "Turner'ın dizinden sakatlanıp dönmemesi ilk cümlede."
+    },
+    {
+     "q": "Bunun kalıcı mı gecelik mi olduğunu söylüyor (Turner'ın durumu).",
+     "ok": true,
+     "why": "Turner day-to-day; dönünce ~21 dk yedek, yokken ~30 dk: kalıcılık koşula bağlı."
+    },
+    {
+     "q": "Dolgu cümle yok (\"bir gece 31, her gece 30 değil\" türü).",
+     "ok": true,
+     "why": "Dolgu cümle yok; iki cümle de bilgi taşıyor."
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "durum": "Oyuncu maç içinde sakatlanıp çıktı; rolü bir takım arkadaşına geçiyor",
+   "text": "Turner left after 15 minutes with a knee injury and did not return; he is day-to-day. Kel'el Ware takes the center minutes while he sits (31 tonight), and if Turner is back for the next game nothing changes: a Top 100 starter at about 27 minutes.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Kısa dakikanın nedeni (diz, dönmedi) yazılı.",
+     "ok": true,
+     "why": "'knee injury and did not return' yazılı."
+    },
+    {
+     "q": "Dakikanın kime gittiği adıyla söyleniyor ve bağlı oyuncunun notuyla çelişmiyor.",
+     "ok": true,
+     "why": "Dakikanın Ware'e gittiği adıyla; Ware notu da Turner'ın dizini diyor, çelişki yok."
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "durum": "Takım arkadaşı yokken ilk beşte büyük dakika; arkadaş hâlâ Out (ödünç rol)",
+   "text": "A poor shooting night in the same starting role, 34 minutes with Jalen Duren still out. Duren has been recalled from his G League rehab stint, so this Top 150 load may last only days; once Duren plays, Jenkins goes to the bench at about 23 minutes and outside the Top 150.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Görüş ödünç rol: pencere = arkadaş (Duren) dönene kadar.",
+     "ok": true,
+     "why": "Görüş role=borrowed, window 'until Duren returns'."
+    },
+    {
+     "q": "Şimdiki kademe o anki dakika çizgisinden (yaklaşık 36 dk), sezonun geri kalanı arkadaş dönünce dakikadan.",
+     "ok": true,
+     "why": "Şimdi ~36 dk çizgisinden Top 150, ROS 150+ yedek ~23 dk'dan."
+    },
+    {
+     "q": "Yorumda arkadaşın adı ve dönüşü var.",
+     "ok": true,
+     "why": "Duren adı ve G League'den çağrılıp dönüşün yakın olduğu yazılı."
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "durum": "Uzun sakatlık sonrası ilk maç; eski sakatlık metni bayat kalmamalı",
+   "text": "Nurkic started his season debut at 18 minutes, the expected ramp after his foot injury, with Jaxson Hayes taking the rest. With Markkanen and Jackson out for weeks the starting job is his, and at about 25 minutes once the ramp ends he is a Top 150 player on rebounds and assists.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Görüş oyuncunun oynadığını varsayıyor (rol, dakika), sakatlığı geçmiş olarak anıyor.",
+     "ok": true,
+     "why": "Sakatlık geçmiş olarak anılıyor; rol ilk beş, dakika ~25."
+    },
+    {
+     "q": "Dönüşte dakika kısıtı (ramp) varsa söylüyor.",
+     "ok": true,
+     "why": "18 dk'lık rampa ve 25'e çıkış söyleniyor."
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "durum": "Tek gecelik sıçrama, bir takım arkadaşının yokluğuna bağlı",
+   "text": "Still outside the Top 150, though his 31 minutes came with Dennis Schröder (hamstring, out until about Dec 12) and Moussa Diabate both missing and the calf limit easing. One night does not move him; three more games near 28 minutes while Schröder is out would make him Top 150 until Schröder returns.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Dakika artışını yok olan takım arkadaşına (Schröder) bağlıyor.",
+     "ok": true,
+     "why": "Dakika artışı Schröder (ve Diabate) yokluğuna bağlanıyor."
+    },
+    {
+     "q": "Kademeyi tek geceyle yükseltmiyor; ne zaman kalıcı sayılacağını bir koşulla söylüyor.",
+     "ok": true,
+     "why": "Tek geceyle kademe yükselmiyor; 'üç maç daha ~28 dk' koşulu var."
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "durum": "Kötü şut gecesi, rol ve dakika aynı; sezon sırası bandın altında (k695)",
+   "text": "A cold night in his usual 33 minutes and starting role: the miss is the shot, not the job. He has ranked near 115th for six weeks at these minutes and better shooting alone does not lift that, so he moves from Top 60 to Top 100.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Rolü (dakika, ilk beş) ve şutu ayırıyor: kötü gece şuttan.",
+     "ok": true,
+     "why": "Rol ve dakika aynı, kötü gece şuttan diye ayrılıyor."
+    },
+    {
+     "q": "k695 sorusunu cevaplıyor: bandı koruyorsa nedenini tek cümleyle yazıyor, korumuyorsa bandı dakikadan ve çizgiden yeniden kuruyor.",
+     "ok": true,
+     "why": "Band 6 haftalık ~115. sıradan ve dakikadan yeniden kuruluyor (Top 60 → Top 100)."
+    }
+   ]
+  },
+  {
+   "id": "V7",
+   "durum": "Varsayılandan çok yüksek dakika (Outlook 20–27 dedi, 38 oynadı)",
+   "text": "Rollins played 38 minutes as the lead guard because Tyler Herro, Kyle Kuzma and Jaime Jaquez Jr. were out and Myles Turner left early. That load lasts until Herro returns (ESPN estimates about Nov 30), a Top 100 pace until then; after it he is back near 23 minutes, on the edge of the Top 150.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "38 dakikanın nedenini o maçın kutusundan söylüyor (kim oynamadı / çıktı).",
+     "ok": true,
+     "why": "38 dk'nın nedeni kutudan: Herro, Kuzma, Jaquez yok, Turner erken çıktı."
+    },
+    {
+     "q": "Outlook'taki dakika varsayımını güncelliyor ya da neden güncellemediğini söylüyor.",
+     "ok": true,
+     "why": "Dakika varsayımı Herro dönene kadar güncelleniyor, sonra ~23."
+    }
+   ]
+  },
+  {
+   "id": "V8",
+   "durum": "İzleme koşulu tuttu; rol bir yıldızın yokluğuna bağlı, yıldızın dönüşü yakın",
+   "text": "The minutes have held: 28 a game over his last six, all off the bench, while Paolo Banchero is out with a high-ankle sprain expected to cost four to six weeks. Threes alone make him a Top 150 player until then. When Banchero returns he drops to about 24 minutes and outside the Top 150; a Top 100 run would need a starting job, which he has not had.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Koşulun tuttuğunu ve neye yol açtığını söylüyor.",
+     "ok": true,
+     "why": "Koşul (27+ dk, 6 maç) tuttu ve Top 150'ye yol açtığı yazılı."
+    },
+    {
+     "q": "Yıldızın (Banchero) dönüşünün dakikayı ne yapacağını söylüyor; Top 100 senaryosu yalnız gerçekçiyse.",
+     "ok": true,
+     "why": "Banchero dönünce ~24 dk ve 150+; Top 100 yalnız ilk beşle (gerçekçi değil diye)."
+    }
+   ]
+  },
+  {
+   "id": "V9",
+   "durum": "Tek maçta ilk beşe girdi; nedeni bir yokluk",
+   "text": "Claxton started only because Jalen Smith was out sick, and played 29 minutes. Smith should be back within days, so this is one start, not a new job: still a Top 150 player building toward about 26 minutes.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "İlk beşe girişin nedenini söylüyor (kim yoktu).",
+     "ok": true,
+     "why": "İlk beşe giriş nedeni: Jalen Smith hastaydı."
+    },
+    {
+     "q": "Tek maçla kademe değiştirmiyor.",
+     "ok": true,
+     "why": "'one start, not a new job': kademe değişmiyor."
+    }
+   ]
+  },
+  {
+   "id": "V10",
+   "durum": "Sıradan gece; görüş değişmiyor",
+   "text": "Nothing changes: 22 minutes off the bench behind Turner, a Top 150 player.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Bir-iki cümle; görüşe dokunmuyor; sayı yığını yok.",
+     "ok": true,
+     "why": "Tek cümle, görüşe dokunmuyor, sayı yığını yok."
+    }
+   ]
+  }
+ ]
+}
