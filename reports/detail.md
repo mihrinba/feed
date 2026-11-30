@@ -17,12 +17,11 @@
 ## Görüş arşivi: boştaki ilk 25 (oynayacağı hafta değeri → ROS)
 - Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28
 - Kevin Huerter (DET) · ROS Top 150–150+ · BUBBLE · görüş 2026-11-27 — Alex Caruso'den iyi değil (görüşe göre)
+- Aaron Gordon (DEN) · ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 — Alex Caruso'den iyi değil (görüşe göre)
 - Robert Williams III (POR) · ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-30 — Alex Caruso'den iyi değil (görüşe göre)
-- Aaron Nesmith (IND) · ROS Top 150–150+ · STREAM · dönem Top 150 ~13.12'e kadar · görüş 2026-11-28 — Alex Caruso'den iyi değil (görüşe göre)
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Jalen Williams (OKC) · ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
-- Tre Jones (CHI) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-30 — Alex Caruso'den iyi değil (görüşe göre)
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
 - Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-11-28
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat ama ~2.12 dönüyor · görüş 2026-11-27
@@ -40,33 +39,34 @@
 - Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - T.J. McConnell (IND) · ROS Top 150–150+ · görüş 2026-11-24
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat ama ~1.12 dönüyor · görüş 2026-11-29
+- Herbert Jones (NOP) · ROS Top 150–150+ · görüş 2026-11-27
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +3.7 Buddy Hield (CHI) · son 3 maç: 29dk 15.0p 5.0r 1.3s 4.0 3PM FG %43 · dakikası arttı: son 3 maç 29dk (önceki maçlar 20) · ilk beşe girdi · Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · Norman Powell yokken 32dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
-- +2.0 Javonte Green (DET) · son 3 maç: 24dk 8.3p 4.7r 3.0s 1.3 3PM FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · ilk beşe girdi · Cade Cunningham yokken 27dk (normalde 18) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor · Duncan Robinson yokken 25dk (normalde 17); Duncan Robinson dönüşü ~30.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
+- +2.0 Javonte Green (DET) · son 3 maç: 24dk 8.3p 4.7r 3.0s 1.3 3PM FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · ilk beşe girdi · Duncan Robinson yokken 25dk (normalde 17); Duncan Robinson dönüşü ~30.11 bekleniyor (gelecek haftadan önce) · Cade Cunningham yokken 27dk (normalde 18) ama o maçlarda Duncan Robinson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +1.7 Kris Murray (MEM) · son 4 maç: 32dk 9.5p 3.5r 2.2s 1.0b FG %59 · dakikası arttı: son 3 maç 31dk (önceki maçlar 13) · ilk beşe girdi · Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor · gelecek hafta 4 maç · dün gece ilk 5: 33dk 15.0p 1.0r 2.0s 1.0b 1.0 3PM FG %60 (maç değeri +2.3)
 - +1.1 Jake LaRavia (LAL) · son 3 maç: 32dk 10.0p 6.3r 1.3s 1.3 3PM FG %44 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · hücumda daha fazla top alıyor · gelecek hafta 4 maç
 - +1.0 Mike Conley (BOS) · son 1 maç: 7dk 6.0p 1.0r 1.0s 2.0 3PM · dakikası arttı: son 2 maç 17dk (önceki maçlar 9) · gelecek hafta 4 maç
 - +0.7 Jordan Poole (NOP) · son 3 maç: 25dk 22.3p 2.0r 1.0s 4.0 3PM FG %51 · hücumda daha fazla top alıyor · Zion Williamson yokken 30dk (normalde 22); Zion Williamson dönüşü ~30.11 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.7 Landry Shamet (NYK) · son 3 maç: 32dk 11.0p 3.0r 1.0s 2.0 3PM FG %53 · dakikası arttı: son 3 maç 33dk (önceki maçlar 27) · ilk beşe girdi · gelecek hafta 3 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
-- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Khalifa Diop (CLE) · gelecek hafta 4 maç
+- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
+- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Zack Austin (CLE) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
 
 ## 2026-11-29 gecesi boştakilerden öne çıkanlar
 - Sidy Cissoko (POR) ilk5: 36dk 18.0p 6.0r 1.0s 3.0b 2.0 3PM FG %62
@@ -90,7 +90,7 @@
 - Peyton Watson — 1 Burger 🍔 — sahibi: The Monk
 - Jalen Smith — 2 Burgers 🍔🍔 — sahibi: skynet
 - Ayo Dosunmu — 3 Burgers 🍔🍔🍔 — sahibi: The Monk
-- Bones Hyland — Assessing Value — sahibi: UC
+- Bones Hyland — Assessing Value — sahibi: FA
 - John Collins — French Fries (H2H Schedule Plays) — sahibi: Underwood
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
 - Grayson Allen — 2 Burgers 🍔🍔 — sahibi: Underwood
