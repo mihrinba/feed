@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:55:48Z",
+ "updated": "2026-11-30T04:56:28Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -9869,7 +9869,7 @@
     }
    ],
    "now_why": "Backup center at 16 minutes; rebounds, blocks and FG% per minute, with single rest nights for the knee.",
-   "outlook": "Backs up Donovan Clingan at about 16 minutes, and his value is rebounds, blocks and field-goal percentage per minute. Portland sits him for single nights to protect his left knee, so he plays roughly three of every four games. Shaedon Sharpe's long absence has not changed his role. Only a Clingan absence opens starter minutes: at 24 he would play like a Top 35 big.",
+   "outlook": "Backs up Donovan Clingan at about 16 minutes, and his value is rebounds, blocks and field-goal percentage per minute. Portland sits him for single nights to protect his left knee, and an illness cost him the latest game. Shaedon Sharpe's long absence has not changed his role. Expect about 16 minutes; only a Clingan absence opens starter minutes, and at 24 he would play like a Top 35 big.",
    "deps": [
     {
      "k": "starter",
@@ -9888,14 +9888,34 @@
    "proj": {
     "min": 16,
     "why": "The same 16-minute backup job behind Clingan with single rest nights; his free throws fall back toward his career 65%.",
-    "at": "2026-11-25T05:03:37Z"
+    "at": "2026-11-30T04:56:28Z"
    },
    "window": "",
-   "window_end": null,
    "tier": "Top 150",
-   "outlook_at": "2026-11-25T05:03:37Z",
-   "at": "2026-11-25T05:09:22Z",
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-25T05:09:22Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if minutes reach 24+",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 112,
+     "rv": 13,
+     "now_why": "Backup center at 16 minutes; rebounds, blocks and FG% per minute, with single rest nights for the knee."
+    },
     {
      "at": "2026-11-19T06:58:37Z",
      "tier": "Top 150",
@@ -10012,25 +10032,6 @@
      },
      "rv": 11,
      "at": "2026-11-08T23:11:14Z"
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if Clingan is out and he gets 24+ min"
-      }
-     ],
-     "rank_now": 83,
-     "rv": 11
     }
    ]
   },
@@ -10479,7 +10480,7 @@
    "scenarios": [],
    "rank_now": 96,
    "now_why": "Starting guard at 30 minutes; sat Friday with right calf tightness.",
-   "outlook": "Starting guard at about 30 minutes and second on the team in usage behind Deni Avdija, a smaller job than in his Milwaukee years: fewer minutes and assists, the same threes and free throws. Right calf tightness has him out for now. Ja Morant's absence has added a few assists but no minutes. At 36, health is the risk.",
+   "outlook": "Starting guard at about 30 minutes, second in usage behind Deni Avdija: fewer minutes and assists than in Milwaukee, the same threes and free throws. He ranked 14th last season, and the smaller role and his age keep him lower now. A calf problem has him out for now; if Avdija sits, expect more: 33 minutes without him this season, against 29.6 with him.",
    "deps": [
     {
      "k": "starter",
@@ -10498,14 +10499,28 @@
    "proj": {
     "min": 30,
     "why": "Starting guard at about 30 minutes; his field-goal and free-throw percentages drift toward his career.",
-    "at": "2026-11-22T07:59:40Z"
+    "at": "2026-11-30T04:56:28Z"
    },
-   "at": "2026-11-29T04:52:02Z",
    "return": "2026-12-01",
-   "outlook_at": "2026-11-29T04:52:02Z",
-   "change_why": "calf, out again",
    "rv": 13,
+   "window": "while Avdija is hurt",
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-29T04:52:02Z",
+     "tier": "Top 60",
+     "role": "own",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 96,
+     "rv": 13,
+     "change_why": "calf, out again",
+     "now_why": "Starting guard at 30 minutes; sat Friday with right calf tightness."
+    },
     {
      "at": "2026-11-28T08:55:00Z",
      "tier": "Top 60",
@@ -10575,19 +10590,6 @@
      "rank_now": 88,
      "rv": 12,
      "now_why": "Starting guard at 29 minutes; free throws at 87% vs 92% career."
-    },
-    {
-     "rv": 11,
-     "at": "2026-11-08T07:02:37Z",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "ros": "Top 60",
-     "tier": "Top 60",
-     "role": "own",
-     "now_why": "Starting guard at 29 minutes; free throws at 84% vs 92% career.",
-     "rank_now": 105
     }
    ]
   },
@@ -30793,7 +30795,6 @@
    ],
    "rank_now": 135,
    "window": "",
-   "window_end": null,
    "scenarios": [
     {
      "dir": "up",
@@ -30809,7 +30810,7 @@
     }
    ],
    "now_why": "Starting wing at about 30 minutes on few shots; rebounds, assists and steals, cold shooting.",
-   "outlook": "Starting wing whose value is rebounds, assists and steals on very few shots. He has played 36 minutes a game over his last three, up from the high 20s earlier this month; about 30 is the planning number, and that is a Top 100 line. Most of his shots are threes, so his field-goal percentage recovers only partway; 34 minutes would lift him to the Top 60.",
+   "outlook": "Starting wing whose value is rebounds, assists and steals on very few shots. A calf problem has him out for now, with the role unchanged when he is back. He has played 36 minutes a game over his last three, up from the high 20s earlier this month; expect about 30, a Top 100 line. 34 would lift him to the Top 60 and near 22 he falls outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -30828,14 +30829,40 @@
    "proj": {
     "min": 30,
     "why": "Starter at about 30 minutes after three games at 36; his cold shooting recovers only partway within a three-heavy shot mix.",
-    "at": "2026-11-28T10:13:57Z"
+    "at": "2026-11-30T04:56:28Z"
    },
-   "change_why": "36 minutes a game over three",
-   "outlook_at": "2026-11-28T10:13:57Z",
-   "checked_at": "2026-11-28T10:13:57Z",
-   "at": "2026-11-28T10:13:57Z",
    "rv": 13,
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-28T10:13:57Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 34+",
+       "p": "possible"
+      },
+      {
+       "dir": "down",
+       "tier": "150+",
+       "if": "if minutes fall to 22",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 135,
+     "rv": 13,
+     "change_why": "36 minutes a game over three",
+     "now_why": "Starting wing at about 30 minutes on few shots; rebounds, assists and steals, cold shooting."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "Top 150",
@@ -30920,30 +30947,6 @@
      "rank_now": 78,
      "rv": 11,
      "now_why": "Out with right ankle soreness since Nov 4 (ESPN ~Nov 10); steals run hot, FG runs cold."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 100",
-     "role": "out",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 35",
-       "if": "if Anunoby misses time"
-      },
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if he moves to the bench"
-      }
-     ],
-     "rank_now": 78,
-     "rv": 11
     }
    ]
   },
@@ -45189,17 +45192,16 @@
    ],
    "ros": "150+",
    "tier": "150+",
-   "window": "",
-   "window_end": null,
+   "window": "Lillard, Avdija hurt",
    "role": "own",
    "scenarios": [],
    "rank_now": 380,
    "proj": {
     "min": 9,
     "why": "End-of-bench guard at about 9 minutes now that Avdija is back; the starts were fill-ins.",
-    "at": "2026-11-27T16:16:18Z"
+    "at": "2026-11-30T04:56:28Z"
    },
-   "outlook": "End-of-bench guard at about 10 minutes who started twice only while Deni Avdija sat; with Avdija back he is out of the regular rotation most nights. He adds a few threes and steals and nothing else. Shaedon Sharpe's long absence has not opened a role for him, and Ja Morant's return adds another guard ahead of him.",
+   "outlook": "End-of-bench guard at about 10 minutes who started twice only while Deni Avdija sat. Avdija's quad contusion could bring that back: Kent played 22 minutes in the two games without him, against 9.9 with him. He adds a few threes and steals and nothing else. Shaedon Sharpe's long absence has not opened a role for him, and Ja Morant's return adds another guard ahead of him.",
    "deps": [
     {
      "k": "starter",
@@ -45217,8 +45219,23 @@
    ],
    "now_why": "End-of-bench guard at single-digit minutes since Avdija returned.",
    "rv": 13,
-   "at": "2026-11-27T16:17:12Z",
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-27T16:17:12Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 380,
+     "rv": 13,
+     "now_why": "End-of-bench guard at single-digit minutes since Avdija returned."
+    },
     {
      "at": "2026-11-20T07:02:05Z",
      "tier": "150+",
@@ -51362,11 +51379,9 @@
    ]
   },
   "Pacome Dadiet": {
-   "at": "2026-11-28T17:53:32Z",
    "rv": 13,
    "rank_now": 375,
    "window": "",
-   "window_end": null,
    "scenarios": [],
    "role": "own",
    "ros": "150+",
@@ -51374,8 +51389,8 @@
     "150+",
     "150+"
    ],
-   "now_why": "End-of-bench wing at about 5 minutes; real minutes only when several rotation players sit.",
-   "outlook": "Young wing at the end of New York's bench who gets real minutes only when several rotation players sit at once: 11, 17 and 21 in his last three games, the last against Miami. Miles McBride, OG Anunoby, Jordan Clarkson and Andre Drummond are due back within days, which sends him to a few minutes a night. He adds a few points and little else, and his shooting in few attempts will cool.",
+   "now_why": "End-of-bench wing; 19 minutes in the latest game with Hart and Drummond out.",
+   "outlook": "Young wing at the end of New York's bench who gets real minutes only when rotation players sit: 17, 21 and 19 in his last three games, with Josh Hart or Andre Drummond out. He played 20 in the two games without Drummond, against 8.4 with him. When they return he goes to about 9 minutes. He adds a few points and little else, and his shooting in few attempts will cool.",
    "deps": [
     {
      "k": "starter",
@@ -51383,8 +51398,8 @@
     },
     {
      "k": "min",
-     "lo": 2,
-     "hi": 10
+     "lo": 6,
+     "hi": 14
     },
     {
      "k": "team",
@@ -51394,10 +51409,26 @@
    "proj": {
     "min": 9,
     "why": "About 9 minutes at the end of the bench; the 17 and 21 came with several rotation players out.",
-    "at": "2026-11-28T17:53:32Z"
+    "at": "2026-11-30T04:56:28Z"
    },
    "tier": "150+",
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-28T17:53:32Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 375,
+     "rv": 13,
+     "now_why": "End-of-bench wing at about 5 minutes; real minutes only when several rotation players sit."
+    },
     {
      "at": "2026-11-22T06:59:09Z",
      "tier": "150+",
@@ -51413,9 +51444,7 @@
      "rv": 13,
      "now_why": "End-of-bench wing at about 5 minutes; 11 against Portland with two starters out."
     }
-   ],
-   "outlook_at": "2026-11-28T17:53:32Z",
-   "checked_at": "2026-11-28T17:53:32Z"
+   ]
   },
   "Jose Alvarado": {
    "tier": "150+",
@@ -51424,20 +51453,13 @@
     "150+",
     "150+"
    ],
-   "now_range": null,
-   "window": "",
-   "window_end": null,
+   "window": "Hart, Drummond out",
    "role": "own",
    "scenarios": [],
    "rank_now": 393,
-   "tag": null,
-   "now_why": "Deep-bench guard; 22, 19 and 15 minutes while McBride, Clarkson and Anunoby were out.",
-   "outlook": "Deep-bench guard who played 22, 19 and 15 minutes in the last three games with Miles McBride, Jordan Clarkson and OG Anunoby all out. Their returns should send him back to about 10 minutes. Even 15 a night leaves him far from a roster spot. He ranked 144th two seasons ago at 24 minutes, a role he does not have here.",
+   "now_why": "Deep-bench guard; 15 minutes in the latest game.",
+   "outlook": "Deep-bench guard who played 22, 19 and 15 minutes with Miles McBride, Jordan Clarkson and OG Anunoby out. McBride's return did not cost him: he still played 15 in the latest game, with Josh Hart and Andre Drummond out. When they are back he goes to about 10 minutes. Even 15 a night leaves him far from a roster spot, and he ranked 144th two seasons ago at 24 minutes, a role he does not have here.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Miles McBride"
-    },
     {
      "k": "starter",
      "v": false
@@ -51446,17 +51468,36 @@
      "k": "min",
      "lo": 7,
      "hi": 15
+    },
+    {
+     "k": "team",
+     "v": "NYK"
     }
    ],
    "proj": {
     "min": 10,
     "why": "Deep-bench guard at about 10 minutes; a little more when Clarkson sits.",
-    "at": "2026-11-22T06:55:55Z"
+    "at": "2026-11-30T04:56:28Z"
    },
    "rv": 13,
-   "change_why": "19 minutes over the last three",
-   "at": "2026-11-28T08:55:00Z",
+   "at": "2026-11-30T04:56:28Z",
    "history": [
+    {
+     "at": "2026-11-28T08:55:00Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 393,
+     "rv": 13,
+     "change_why": "19 minutes over the last three",
+     "now_why": "Deep-bench guard; 22, 19 and 15 minutes while McBride, Clarkson and Anunoby were out."
+    },
     {
      "at": "2026-11-22T06:59:09Z",
      "tier": "150+",
