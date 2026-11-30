@@ -11,8 +11,9 @@ content.json (Claude yazar; sayılar yahoo_results, facts_v2, draft_value ve pla
               "notes": [{"tone": "g|r|b", "k": "…", "line": "…"}], "foot": "…"},
   "karne": {"headline": "…", "rows": [{"grade": "A", "team": "Wonderkid", "rec": "5–1", "ap": "%84", "draft": 1, "waiver": 1, "trade": "kazandı",
             "line": "…"}], "foot": "…"},
-  "takas": {"headline": "…", "rows": [{"date": "10 Kas", "a": "UC", "a_got": "F. Wagner, Champagnie", "b": "The Monk", "b_got": "Turner, Watson",
-            "a_val": "81", "b_val": "35", "winner": "a|b|=", "verdict": "…"}], "foot": "…"}
+  "takas": {"headline": "…", "rows": [{"date": "10 Kas", "a": "UC", "a_got": [["F. Wagner", "maç başı #10 · 9 maç"], ...], "b": "The Monk",
+            "b_got": [...], "a_val": "", "b_val": "", "winner": "a|b|=", "verdict": "…"}], "foot": "…"}
+  Sakat oyuncuyla yapılan takasta sakat dönmediyse kazanan / kaybeden yazılmaz (winner "=", Serhat 30 Kas 18:06).
 }
 Tasarım render_v2 ile aynı (dikey 1080 px, lacivert + turuncu, yeşil iyi / kırmızı kötü).
 """
@@ -56,6 +57,7 @@ CSS = CSS2 + f"""
 .tk .s{{border-radius:18px;padding:14px 18px;background:#f4f6fa;border:3px solid transparent}} .tk .s.w{{background:#e9f7ef;border-color:{GREEN}}} .tk .s.l{{background:#fbefed}}
 .tk .s .t{{font-family:Oswald;font-size:30px;font-weight:700}} .tk .s .g{{font-size:19px;color:#3d4350;white-space:normal;line-height:1.3;margin-top:4px}} .tk .s .g b{{color:#15171d}}
 .tk .s .v{{font-family:Oswald;font-size:24px;font-weight:600;color:{NAVY};margin-top:8px}} .tk .s.w .v{{color:{GREEN}}}
+.tk .pl{{display:flex;justify-content:space-between;gap:10px;font-size:19px;line-height:1.5}} .tk .pl b{{color:#15171d;overflow:hidden;text-overflow:ellipsis}} .tk .pl span{{font-family:Oswald;font-size:21px;font-weight:600;color:{NAVY};flex:0 0 auto}} .tk .s.w .pl span{{color:{GREEN}}} .tk .pl span.inj{{font-family:Inter;font-size:16px;font-weight:700;color:{RED}}}
 .tk .x{{display:grid;place-items:center;font-family:Oswald;font-size:34px;color:{ORANGE}}}
 .tk .vd{{font-size:21px;color:#3d4350;white-space:normal;line-height:1.35;margin-top:14px}} .tk .vd b{{color:#15171d}}
 """
@@ -127,10 +129,12 @@ def karne(c):
 def takas(c):
     k = c["takas"]
     def side(t, g, v, st):
-        return f'<div class="s {st}"><div class="t">{E(t)}</div><div class="g">aldı: <b>{E(g)}</b></div><div class="v">{E(v)}</div></div>'
+        # g: [[oyuncu, "maç başı #10 · 9 maç"], ...] — takastan beri maç başı sıra; sakat dönmediyse sıra yok (Serhat 30 Kas 18:06)
+        ps = ''.join(f'<div class="pl"><b>{E(n)}</b><span class="{"inj" if "sakat" in i else ""}">{E(i)}</span></div>' for n, i in g)
+        return f'<div class="s {st}"><div class="t">{E(t)}</div><div class="g">{ps}</div></div>'
     cards = ''.join(f'<div class="tk"><div class="dt">{E(r["date"])}</div><div class="sd">'
-                    f'{side(r["a"], r["a_got"], r["a_val"], "w" if r["winner"] == "a" else "l" if r["winner"] == "b" else "")}<div class="x">⇄</div>'
-                    f'{side(r["b"], r["b_got"], r["b_val"], "w" if r["winner"] == "b" else "l" if r["winner"] == "a" else "")}</div><div class="vd">{r["verdict"]}</div></div>' for r in k["rows"])
+                    f'{side(r["a"], r["a_got"], r.get("a_val", ""), "w" if r["winner"] == "a" else "l" if r["winner"] == "b" else "")}<div class="x">⇄</div>'
+                    f'{side(r["b"], r["b_got"], r.get("b_val", ""), "w" if r["winner"] == "b" else "l" if r["winner"] == "a" else "")}</div><div class="vd">{r["verdict"]}</div></div>' for r in k["rows"])
     body = head(c, k["headline"], k.get("deck")) + f'<div class="wrap"><h3>TAKAS KARNESİ</h3>{cards}<div class="foot">{k["foot"]}</div></div>'
     return doc(body)
 
