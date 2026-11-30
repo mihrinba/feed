@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:54:51Z",
+ "updated": "2026-11-30T04:55:48Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -33212,7 +33212,7 @@
     "Top 100",
     "150+"
    ],
-   "window": "",
+   "window": "while Turner is out",
    "window_end": null,
    "scenarios": [
     {
@@ -33223,8 +33223,8 @@
     }
    ],
    "rank_now": 155,
-   "now_why": "Backup center, up to 22 or 23 minutes off the bench in his last three games.",
-   "outlook": "Backup center behind Myles Turner whose bench minutes have grown to the low 20s, even on nights Turner plays his full workload. Rebounds and blocks carry him, and his shooting should keep climbing toward 50% after a cold start. At about 21 minutes he is a Top 150 player; back at 18 he would slip outside it. A start at 30 minutes would make him Top 35, a long shot behind a durable Turner.",
+   "now_why": "Backup center at about 21 minutes; more with Turner out briefly, shooting still cold.",
+   "outlook": "Backup center behind Myles Turner whose bench minutes have grown to the low 20s. While Turner is out for a short stretch he takes more, 24.5 in the two games without him this season. Rebounds and blocks carry him, and his shooting should climb toward 50%. Expect about 21 minutes; a start at 30 would make him Top 35, a long shot behind a durable Turner.",
    "deps": [
     {
      "k": "starter",
@@ -33236,7 +33236,7 @@
      "hi": 25
     },
     {
-     "k": "b2b_rest",
+     "k": "mate_out",
      "p": "Myles Turner"
     },
     {
@@ -33247,11 +33247,33 @@
    "proj": {
     "min": 21,
     "why": "Backup center at about 21 minutes, between his season average and his recent bench games; his shooting climbs back toward his past level.",
-    "at": "2026-11-27T12:42:14Z"
+    "at": "2026-11-30T04:55:44Z"
    },
    "rv": 13,
-   "at": "2026-11-27T15:42:59Z",
+   "at": "2026-11-30T04:55:48Z",
    "history": [
+    {
+     "at": "2026-11-27T15:42:59Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if minutes reach 30",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 155,
+     "rv": 13,
+     "now_why": "Backup center, up to 22 or 23 minutes off the bench in his last three games."
+    },
     {
      "at": "2026-11-20T07:57:57Z",
      "tier": "Top 150",
@@ -33343,30 +33365,6 @@
      "rank_now": 224,
      "rv": 12,
      "at": "2026-11-10T18:04:28Z"
-    },
-    {
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "ros": "150+",
-     "tier": "150+",
-     "role": "own",
-     "now_why": "Minutes keep falling (17 to 9) as Burries runs the point in frequent blowouts; fouls cap it.",
-     "rank_now": 224,
-     "proj": {
-      "w": {
-       "season": 0.4,
-       "l14": 0.2,
-       "prev": 0.4
-      },
-      "min": 19,
-      "b2b": "plays",
-      "why": "Same bench role; last season pulls his FG% back up, fouls cap the minutes.",
-      "at": "2026-11-06T19:45:00Z"
-     },
-     "rv": 12,
-     "at": "2026-11-09T18:40:00Z"
     }
    ]
   },
@@ -33387,8 +33385,8 @@
      "p": "possible"
     }
    ],
-   "now_why": "Starting center at about 27 minutes; fouls cut his nights short, FG 38% with most shots from three.",
-   "outlook": "Milwaukee's starting center at about 27 minutes, held there because he collects four or five fouls most nights; Kel'el Ware takes the rest. Blocks and assists are up from last season, but most of his shots are threes and he makes 38% from the field, which should climb toward last season's 44%. At 30 minutes he plays like a Top 60 big; if fouls push him toward 24, he slides into the Top 150.",
+   "now_why": "Starting center at about 27 minutes; a short knee absence, fouls cut his nights short.",
+   "outlook": "Milwaukee's starting center at about 27 minutes, held there because he collects four or five fouls most nights; Kel'el Ware takes the rest. A knee problem has him out for a short stretch and the role is the same when he is back. His 38% from the field should climb toward last season's 44%. Expect about 26 minutes; at 30 he plays like a Top 60 big, and if fouls push him toward 24 he slides into the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -33407,14 +33405,35 @@
    "proj": {
     "min": 27,
     "why": "Starting center at about 27 minutes because fouls cut him short; his field goals and threes climb back toward last season.",
-    "at": "2026-11-25T05:03:37Z"
+    "at": "2026-11-30T04:55:44Z"
    },
    "window": "",
    "window_end": null,
    "tier": "Top 100",
-   "outlook_at": "2026-11-25T05:03:37Z",
-   "at": "2026-11-25T05:09:22Z",
+   "at": "2026-11-30T04:55:48Z",
    "history": [
+    {
+     "at": "2026-11-25T05:09:22Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 30+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 83,
+     "rv": 13,
+     "now_why": "Starting center at about 27 minutes; fouls cut his nights short, FG 38% with most shots from three."
+    },
     {
      "at": "2026-11-19T06:58:37Z",
      "tier": "Top 100",
@@ -33503,25 +33522,6 @@
        "dir": "down",
        "tier": "Top 150",
        "if": "if blocks fall to 1.6"
-      }
-     ],
-     "rank_now": 86,
-     "rv": 11
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if blocks fall to 1.6 and FG stays low"
       }
      ],
      "rank_now": 86,
@@ -46154,7 +46154,7 @@
    ],
    "rank_now": 322,
    "now_why": "End-of-rotation forward at about 12 minutes; 28 in his first game back with three regulars out.",
-   "outlook": "Back from surgery on a fractured left finger, he is an end-of-rotation forward at about 12 minutes who sometimes does not play, with no category he carries. He played 28 in his first game back, but Kyle Kuzma, Jaime Jaquez Jr. and Tyler Herro were all out, and he averages 12 with them in the lineup. Their return sends him back to the end of the bench.",
+   "outlook": "Back from surgery on a fractured left finger, he is an end-of-rotation forward at about 12 minutes who sometimes does not play, with no category he carries. He played 28 in his first game back, but Kyle Kuzma, Jaime Jaquez Jr. and Tyler Herro were all out, and he averages 12 with them in the lineup. Myles Turner's short absence opens center minutes mostly for Kel'el Ware, so it changes little for him.",
    "deps": [
     {
      "k": "starter",
@@ -46174,7 +46174,7 @@
    "proj": {
     "min": 12,
     "why": "Back from finger surgery to an end-of-bench role at about 12 minutes.",
-    "at": "2026-11-23T08:01:58Z",
+    "at": "2026-11-30T04:55:44Z",
     "dtd": {
      "call": "questionable",
      "games": 1,
@@ -46183,11 +46183,23 @@
    },
    "tier": "150+",
    "rv": 13,
-   "changes": "Kuzma and Jaquez return first",
-   "checked_at": "2026-11-29T17:55:56Z",
-   "outlook_at": "2026-11-29T17:55:56Z",
-   "at": "2026-11-29T17:55:57Z",
+   "at": "2026-11-30T04:55:48Z",
    "history": [
+    {
+     "at": "2026-11-29T17:55:57Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 322,
+     "rv": 13,
+     "now_why": "End-of-rotation forward at about 12 minutes; 28 in his first game back with three regulars out."
+    },
     {
      "at": "2026-11-23T08:02:02Z",
      "tier": "150+",
@@ -46249,7 +46261,7 @@
    ]
   },
   "Jericho Sims": {
-   "window": "",
+   "window": "while Turner is out",
    "window_end": null,
    "role": "own",
    "ros": "150+",
@@ -46259,7 +46271,7 @@
    ],
    "rank_now": 424,
    "now_why": "Third center off the bench at about 10 minutes behind Turner and Ware.",
-   "outlook": "Third center who briefly opened games while Ousmane Dieng was out, then went back to the bench; Dieng is now close to returning. Myles Turner and Kel'el Ware take the center minutes, leaving him about 10 a night. He finishes at the rim and rebounds on tiny volume, with no threes or free throws, so even his 18-minute nights stay far outside the Top 150.",
+   "outlook": "Third center off the bench at about 10 minutes behind Myles Turner and Kel'el Ware. In the two games without Turner he played 14, and the short absence points to a similar bump. He finishes at the rim and rebounds on tiny volume, with no threes or free throws, so even 18-minute nights stay far outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -46279,12 +46291,27 @@
    "proj": {
     "min": 10,
     "why": "Third center off the bench at about 10 minutes.",
-    "at": "2026-11-23T08:01:58Z"
+    "at": "2026-11-30T04:55:44Z"
    },
    "tier": "150+",
-   "at": "2026-11-23T08:02:02Z",
    "rv": 13,
+   "at": "2026-11-30T04:55:48Z",
    "history": [
+    {
+     "at": "2026-11-23T08:02:02Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 424,
+     "rv": 13,
+     "now_why": "Third center off the bench at about 10 minutes behind Turner and Ware."
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "150+",
@@ -51020,7 +51047,7 @@
    "rank_now": 342,
    "scenarios": [],
    "now_why": "End-of-bench forward; out of the rotation since Kuzma and Turner returned.",
-   "outlook": "An end-of-bench forward whose only real minutes this season came in a fill-in start at forward while Kyle Kuzma and Myles Turner were out. Since they returned he has not played. He ranked 328th last season at 16 minutes, with a little passing and few threes, steals or blocks. Even a regular 25 minutes would leave him outside the Top 150, so only a run of frontcourt injuries brings him back into view.",
+   "outlook": "An end-of-bench forward whose real minutes this season came in fill-in games while Kyle Kuzma and Myles Turner were out. He played 28 in the latest game, with Turner down to 15 minutes. Turner's short absence gives him a chance only behind Kel'el Ware, so even a run of 25 minutes would leave him outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -51035,11 +51062,26 @@
     "min": 8,
     "gp_rate": 0.4,
     "why": "End-of-bench forward at about 8 minutes when he plays, and out of the rotation since Kuzma and Turner returned on Nov 21.",
-    "at": "2026-11-27T12:20:06Z"
+    "at": "2026-11-30T04:55:44Z"
    },
    "rv": 13,
-   "at": "2026-11-27T12:23:39Z",
+   "at": "2026-11-30T04:55:48Z",
    "history": [
+    {
+     "at": "2026-11-27T12:23:39Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 342,
+     "rv": 13,
+     "now_why": "End-of-bench forward; out of the rotation since Kuzma and Turner returned."
+    },
     {
      "at": "2026-11-20T07:02:05Z",
      "tier": "150+",
