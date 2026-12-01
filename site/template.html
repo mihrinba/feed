@@ -8840,7 +8840,10 @@ function lineOf(w, name, scope){
 let LUE = {}, LUED = '', LUSEL = '', LUEV = 0;
 // K518 (Serhat 22 Kas 00:42): while Edit lineup is on, a tap anywhere on a player's row picks him (his slot button) instead of opening his card
 document.addEventListener('click', e => { if (!LUED || !e.target.closest) return; if (e.target.closest('button.lus, [data-lud], a')) return;
-  const tr = e.target.closest('tr[data-pc], tr.emp'); if (!tr) return; let b = tr.querySelector('button.lus');
+  const tr = e.target.closest('tr[data-pc], tr.emp'); if (!tr) return;
+  // K778 (Serhat 1 Ara 15:36, "matchup edit sonra roster, player list vb. ekranlarda oyunculara basınca popup çıkmıyor"): only the matchup being edited
+  if (!tr.closest('#mus') && !(tab === 'mu' && tr.closest('#out'))) return;
+  let b = tr.querySelector('button.lus');
   if (!b && tr.classList.contains('tpav') && tr.previousElementSibling) b = tr.previousElementSibling.querySelector('button.lus');
   e.stopPropagation(); e.preventDefault(); if (b && !b.disabled) b.click(); }, true);   // a row that cannot take the swap does nothing (no card while editing)
 const LUK = (w, t) => w.week + '|' + t;
@@ -9090,7 +9093,8 @@ function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outN
 let MUSY = 0, MUSH = false;   // K332 (Serhat 15 Kas 19:21: "kapatırken en sonda arka ekrana geçerken zıplama"): the page's scroll while the sheet is open
 // K393 (Serhat 17 Kas 18:41: "arkadaki ekranın gelişi şık değil"): closing the sheet does not redraw Matchups — the sheet slides down and is removed,
 // the page under it stays exactly as it was (no flash, same scroll)
-function musDrop(){ MUS = null; MUSH = false; const el = $('#mus'); if (!el) return; el.classList.remove('musin'); el.classList.add('musout'); setTimeout(() => el.remove(), 230); }
+function musDrop(){ MUS = null; MUSH = false; if (LUED) { LUED = ''; LUSEL = ''; }   // K778: closing the team sheet ends Edit (the swaps stay)
+  const el = $('#mus'); if (!el) return; el.classList.remove('musin'); el.classList.add('musout'); setTimeout(() => el.remove(), 230); }
 function musClose(){ if ((history.state || {}).mus) history.back(); else musDrop(); }
 function detailCat(w, A, B){
   if (false) {      // (average-week view before a week starts: removed)       // nothing played yet: show each team's season all-play record per category
