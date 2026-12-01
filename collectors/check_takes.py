@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_min_cause": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -415,6 +415,15 @@ def check_quality(player, x, cx, view, ev=None):
         exit_ = line["min"] < (avg_b or 0) and re.search(r"\b(left|exited|ended his night|injur\w*|hurt|ejected)\b", t, re.I)   # erken çıkış: sebep yeter
         if avg_b is not None and (cx.get("gp") or 0) >= 4 and abs(line["min"] - avg_b) >= 8 and not MIN_EXPECT.search(t) and not exit_:
             add("UYARI", "q_min_range", f"{int(line['min'])} dk (ortalama {avg_b:.1f}): sebep ve bundan sonra beklenen dakika (\"expect 26 to 30 minutes\") yok")
+    # K770 (Serhat 1 Ara 12:15, Collins 30 Kas: 30 dk / 33 sayı, Reed DNP + Cunningham yok; not yalnız istatistik sayıyordu): dakika ya da sayı
+    # belirgin saptıysa ve o gece oynamayan bir rotasyon oyuncusu varsa (game.absent_tonight) notta en az birinin adı geçer — neden önce
+    if x.get("kind") == "game" and gm.get("absent_tonight") and line.get("min") is not None:
+        avg_b = gm.get("min_avg_before")
+        sp = (cx.get("season") or {}).get("pts")
+        odd = (avg_b is not None and abs(line["min"] - avg_b) >= 4) or (sp is not None and (line.get("pts") or 0) >= sp + 10)
+        if odd and not any(re.search(r"\b" + re.escape(a_[0].split()[-1]) + r"\b", t) for a_ in gm["absent_tonight"]):
+            add("HATA" if str(x.get("at") or "") >= "2026-12-01" else "UYARI", "q_min_cause",
+                f"{int(line['min'])} dk / {int(line.get('pts') or 0)} sayı olağandışı; o gece yoktu: {', '.join(a_[0] for a_ in gm['absent_tonight'][:4])} — nedeni (kimin dakikası / şutu) ilk cümlede yaz (K770)")
     # K187: hüküm cümlesindeki kademe, o anki görüşle çelişmesin
     if view and (view.get("rv") or 0) >= TR.V11:
         O = TR.ORDER

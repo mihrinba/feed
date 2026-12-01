@@ -213,3 +213,13 @@ def test_internal_words_k766():   # K766 (Serhat 1 Ara): "watch hit", "we wanted
     assert {c: lv for lv, c, _ in C.check_quality("Tyler Herro", x, {}, None, None)}["q_internal"] == "HATA"
     assert codes("The five-game average of 35 minutes clears the 30 we wanted.")["q_internal"] == "UYARI"
     assert "q_internal" not in codes("He has made 92% of his free throws over eight games; the thing to watch is his minutes.")
+
+
+def test_min_cause_k770():   # K770 (Serhat 1 Ara, Collins / Reed): an odd night with a missing rotation player names him
+    ev = {"game": {"min_avg_before": 25.5, "absent_tonight": [["Cade Cunningham", 34.9, "Out"], ["Paul Reed", 25.9, "Day-To-Day"]]},
+          "line": {"min": 30, "pts": 33}}
+    x = {"id": "game:John Collins:2026-11-30", "kind": "game", "rv": 13, "at": "2026-12-01T05:03:00Z",
+         "text": "Thirty-three points with six threes is one big shooting night, not a new share of the shots."}
+    assert {c: lv for lv, c, _ in C.check_quality("John Collins", x, {"season": {"pts": 13.6}}, None, ev)}["q_min_cause"] == "HATA"
+    x["text"] = "With Paul Reed out and Cade Cunningham sitting, he took 30 minutes and the shots: a one-night bump until they return."
+    assert "q_min_cause" not in {c for _, c, _ in C.check_quality("John Collins", x, {"season": {"pts": 13.6}}, None, ev)}

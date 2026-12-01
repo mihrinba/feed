@@ -670,6 +670,23 @@ def main():
     for r in rows:
         by_game.setdefault((r["team"], r["date"]), []).append(r)
     I = {i["name"]: i for i in inj}
+    _team_pl = {}
+    for r in rows:
+        _team_pl.setdefault(r["team"], set()).add(r["name"])
+
+    def absent_tonight(team, date, name):
+        """K770 (Serhat 1 Ara 12:15, Collins / Reed): the team's rotation players (15+ min a game over 3+ games before this night, on this team)
+        who did not play this game — [name, their minutes a game, injury status]; the first thing a note on an odd night must look at."""
+        here = {r["name"] for r in by_game.get((team, date), []) if (r.get("min") or 0) > 0}
+        out = []
+        for p in _team_pl.get(team, ()):
+            if p == name or p in here:
+                continue
+            pm = [r["min"] for r in by.get(p, []) if r["date"] < date and r["team"] == team and (r.get("min") or 0) > 0]
+            last_team = next((r["team"] for r in reversed(by.get(p, [])) if r["date"] <= date), team)
+            if len(pm) >= 3 and sum(pm) / len(pm) >= 15 and last_team == team:
+                out.append([p, round(sum(pm) / len(pm), 1), (I.get(p) or {}).get("status", "")])
+        return sorted(out, key=lambda x: -x[1])
 
     def week_games(team, start):
         a = dt.date.fromisoformat(start); out = []
@@ -825,13 +842,20 @@ def main():
         if rest:
             why.append(f"{g['team']} rested {len(rested[g['team']])} regulars ({', '.join(last_name(x) for x in rested[g['team']])}): minutes are not a role change")
         wo = with_without(name, g["team"], rs)
+        absent = absent_tonight(g["team"], g["date"], name)
+        prv0 = [r for r in prev if r.get("played", True)]
+        mavg = sum(r["min"] for r in prv0) / len(prv0) if prv0 else None
+        odd = (mavg is not None and abs(g["min"] - mavg) >= 4) or "big night" in why
+        if absent and odd:     # K770: the cause first — who was missing tonight
+            why.append("absent tonight: " + ", ".join(f"{a_[0]} ({a_[1]:.0f} min{', ' + a_[2] if a_[2] else ''})" for a_ in absent[:4])
+                       + " — open the note with the cause (whose minutes / shots he took) and whether it lasts")
         e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"]}
         # KR-70 (Serhat 28 Kas 12:21, "ayrımsız"; 27 Kas gecesi: 152 maç notundan 10'unda görüş değişti): for everyone alike, a game is no note
         # of its own when nothing changed — a normal night, one big / bad night without a minutes or role change, or a return under 20
         # minutes. Such an event is dropped at the end unless something else rides on it (a folded watch / review / news, an outlook refresh).
-        core = [w for w in why if not w.startswith(f"{g['team']} rested")]
+        core = [w for w in why if not w.startswith(f"{g['team']} rested") and not w.startswith("absent tonight:")]
         back = any("missing games" in w for w in core)
-        if not watched and (core == ["normal night: short note, say whether anything changes"] or (core and set(core) <= {"big night", "bad night"})
+        if not watched and not (absent and odd) and (core == ["normal night: short note, say whether anything changes"] or (core and set(core) <= {"big night", "bad night"})
                             or (back and g["min"] < 20 and set(core) <= {"back after missing games", "season debut after missing games", "big night", "bad night"})):
             e["quiet"] = True
         explained = any(w["without"] - w["with"] >= 4 for w in wo
@@ -852,7 +876,7 @@ def main():
             avg_m = round(sum(pm) / len(pm), 1) if pm else None
             if r["min"] >= 10 or (avg_m or 0) >= 15:
                 game_box.append([r["name"], int(r["min"]), avg_m, int(r.get("pf") or 0), int(r.get("tov") or 0), "S" if r["starter"] else "B"])
-        game = {"team_box": game_box,
+        game = {"team_box": game_box, "absent_tonight": absent,
                 "min_avg_before": round(sum(r["min"] for r in prv) / len(prv), 1) if prv else None, "margin": margin(g), "blowout": abs(margin(g)) >= BLOWOUT, "usage36": usage(g),
                 "season_usage36": round(sum(usage(r) * r["min"] for r in prv) / max(1, sum(r["min"] for r in prv)), 1) if prv else None,
                 "ts": tsp([g]), "season_ts": tsp(prv), "rest_night": rest}
