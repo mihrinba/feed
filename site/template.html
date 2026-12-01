@@ -8205,6 +8205,9 @@ html body #mus .box .ptb tbody tr:has(.lud.inel){box-shadow:none !important}
 html body #cmp .cp2 .cpmn:has(+ .cpmn){padding-bottom:0 !important;min-height:30px}
 /* K756 (Serhat 1 Ara): Compare — the note under the categories keeps two lines on every period tab (empty on Season), so the sheet height does not change */
 html body #cmp .cp2 .tcnote{min-height:28px}
+/* K775 (Serhat 1 Ara 14:35 / 14:41, UC › Avg: "üst bar gidip geliyor, Starting 10 yazan kutucuk hep üstte"): on phones the Starting 10 box (z 30, for its (i) box)
+   scrolled over the sticky team strip (z 5) — it now passes under the strip; its (i) box still sits above the rows below */
+@media (max-width:699px){ html body #tpage .tprs .tpsumw:has(.tpsx.on){z-index:4} }
 </style>
 </head>
 <body>
