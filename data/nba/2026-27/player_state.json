@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T09:55:49Z",
+ "updated": "2026-12-01T17:57:51Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -6958,7 +6958,7 @@
     "at": "2026-11-23T06:57:37Z"
    },
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-12-01T17:57:52Z",
    "history": [
     {
      "at": "2026-11-21T07:02:48Z",
@@ -7056,7 +7056,8 @@
      "rv": 11,
      "now_why": "Rookie starting guard for three games; passes well but adds little else."
     }
-   ]
+   ],
+   "checked_at": "2026-12-01T17:57:52Z"
   },
   "Luguentz Dort": {
    "rank_now": 207,
@@ -8815,7 +8816,7 @@
     "at": "2026-11-23T06:59:19Z"
    },
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-12-01T17:57:52Z",
    "history": [
     {
      "at": "2026-11-17T06:51:50Z",
@@ -8926,7 +8927,7 @@
      "rv": 11
     }
    ],
-   "checked_at": "2026-12-01T09:55:49Z"
+   "checked_at": "2026-12-01T17:57:52Z"
   },
   "Jalen Smith": {
    "rank_now": 37,
@@ -10259,17 +10260,13 @@
     "Top 150"
    ],
    "scenarios": [],
-   "rank_now": 77,
-   "now_why": "Sixth man at 26 to 31 minutes; threes, steals and assists off the bench.",
-   "outlook": "Starts and plays 31 to 34 minutes while Damian Lillard and Ja Morant are both out; with both back he is the sixth man at about 29. Threes, steals, assists and free throws keep him near roster level on a much smaller shot share than as a starter last season. Shaedon Sharpe's season-long absence has not changed his role.",
+   "rank_now": 69,
+   "now_why": "Sixth man still playing 34 minutes while Lillard is out.",
+   "outlook": "Plays 31 to 34 minutes while Damian Lillard is out. Ja Morant's return moved him back to the bench, yet he still played 34 minutes; with Lillard back he settles near 29 as the sixth man. Threes, steals, assists and free throws keep him near roster level on a much smaller shot share than as a starter last season.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Damian Lillard"
-    },
-    {
-     "k": "mate_out",
-     "p": "Ja Morant"
     },
     {
      "k": "min",
@@ -10284,12 +10281,26 @@
      "min_out": 33,
      "min_back": 29
     },
-    "why": "Starting about 32 minutes with Lillard and Morant out, about 29 as sixth man once both are back; threes drift to his career mark.",
-    "at": "2026-11-28T09:34:40Z"
+    "why": "About 33 minutes while Lillard is out, about 29 as sixth man once he is back; threes drift to his career mark."
    },
-   "at": "2026-11-28T09:34:40Z",
+   "outlook_at": null,
+   "at": "2026-12-01T17:57:51Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-28T09:34:40Z",
+     "tier": "Top 150",
+     "role": "own",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 77,
+     "rv": 13,
+     "now_why": "Sixth man at 26 to 31 minutes; threes, steals and assists off the bench."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "Top 150",
@@ -10358,19 +10369,9 @@
      "role": "own",
      "now_why": "Sixth man at 26 minutes: threes, steals, few turnovers; shooting 51% vs 46.5% career.",
      "rank_now": 70
-    },
-    {
-     "at": "2026-11-07T07:03:46Z",
-     "tier": "Top 80",
-     "role": "own",
-     "window": "",
-     "ros": "Top 80",
-     "upside": "Top 50",
-     "upside_p": "mid",
-     "rank_now": 48,
-     "rv": 10
     }
-   ]
+   ],
+   "window": "until Lillard returns"
   },
   "Ja Morant": {
    "rank_now": 81,
@@ -10638,14 +10639,10 @@
     "Top 150"
    ],
    "scenarios": [],
-   "rank_now": 122,
-   "now_why": "Starting forward at 33 minutes with Morant out; threes but few steals this month.",
-   "outlook": "Starting forward at about 29 minutes whose value is threes and some steals on low usage. Ja Morant's absence pushed him into the low 30s, but the extra minutes added rebounds and fouls rather than value, and when Morant returns a few minutes go back to the guards. Shaedon Sharpe's season-long absence keeps the wing rotation thin but has not changed his role. Steals back near last season's rate would lift him.",
+   "rank_now": 135,
+   "now_why": "Starting forward at about 30 minutes; Morant's return did not cut his minutes.",
+   "outlook": "Starting forward at about 29 minutes whose value is threes and some steals on low usage. Ja Morant is back and he still played 33 minutes in that game, but the extra minutes while Morant was out added rebounds and fouls rather than value. Shaedon Sharpe's season-long absence keeps the wing rotation thin but has not changed his role. Steals back near last season's rate would lift him.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Ja Morant"
-    },
     {
      "k": "starter",
      "v": true
@@ -10654,23 +10651,35 @@
      "k": "min",
      "lo": 27,
      "hi": 35
+    },
+    {
+     "k": "team",
+     "v": "POR"
     }
    ],
    "proj": {
     "min": 29,
-    "mate": {
-     "p": "Ja Morant",
-     "min_out": 33,
-     "min_back": 29
-    },
-    "why": "Starter at about 29 minutes, more while Morant is out; past seasons pull his steals and rebounds back toward normal.",
-    "at": "2026-11-22T07:59:40Z"
+    "why": "Starter at about 29 minutes; past seasons pull his steals and rebounds back toward normal."
    },
-   "rv": 13,
-   "at": "2026-11-28T09:50:42Z",
-   "outlook_at": "2026-11-28T09:50:41Z",
+   "outlook_at": null,
    "checked_at": "2026-11-28T09:50:41Z",
+   "at": "2026-12-01T17:57:51Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-28T09:50:42Z",
+     "tier": "Top 150",
+     "role": "own",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 122,
+     "rv": 13,
+     "now_why": "Starting forward at 33 minutes with Morant out; threes but few steals this month."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "Top 150",
@@ -10739,30 +10748,12 @@
      ],
      "rank_now": 133,
      "rv": 11
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if he holds 31+ minutes"
-      }
-     ],
-     "rank_now": 133,
-     "rv": 11
     }
-   ]
+   ],
+   "window": "Avdija questionable"
   },
   "Deni Avdija": {
-   "rank_now": 79,
+   "rank_now": 58,
    "tier": "Top 60",
    "role": "own",
    "window": "",
@@ -10773,13 +10764,9 @@
     "Top 100"
    ],
    "scenarios": [],
-   "now_why": "First option at about 33 minutes, back from a short foot absence.",
-   "outlook": "Portland's first option: he starts, plays about 33 minutes and leads the team in usage and assists, the job that ranked him 66th last season. With Ja Morant out more of the ball is his, which lifts assists and turnovers until Morant returns; Shaedon Sharpe's season-long absence has not changed his role. Free throws are the swing number: 70% this season against 80% last season.",
+   "now_why": "First option at about 33 minutes; a quad bruise ended his last game early.",
+   "outlook": "Portland's first option: he starts, plays about 33 minutes and leads the team in usage and assists, the job that ranked him 66th last season. Ja Morant is back, so the extra ball handling that lifted his assists and turnovers fades. A quad contusion ended his last game after 15 minutes; a short absence would not change his role. Free throws are the swing: 70% against 80% last season.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Ja Morant"
-    },
     {
      "k": "starter",
      "v": true
@@ -10788,6 +10775,10 @@
      "k": "min",
      "lo": 30,
      "hi": 36
+    },
+    {
+     "k": "team",
+     "v": "POR"
     }
    ],
    "proj": {
@@ -10796,10 +10787,26 @@
     "at": "2026-11-28T17:53:32Z"
    },
    "tag": null,
-   "outlook_at": "2026-11-28T17:53:32Z",
-   "at": "2026-11-28T17:53:32Z",
+   "outlook_at": null,
+   "checked_at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-01T17:57:51Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-28T17:53:32Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 79,
+     "rv": 13,
+     "now_why": "First option at about 33 minutes, back from a short foot absence."
+    },
     {
      "at": "2026-11-18T07:01:57Z",
      "tier": "Top 60",
@@ -10881,28 +10888,8 @@
      "rank_now": 119,
      "rv": 12,
      "now_why": "Lead scorer and ball-handler at 32+ minutes; a cold 70% FT mark is already climbing."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if minutes fall below 26"
-      }
-     ],
-     "rank_now": 168,
-     "rv": 11
     }
-   ],
-   "checked_at": "2026-11-28T17:53:32Z"
+   ]
   },
   "Sidy Cissoko": {
    "role": "own",
@@ -27071,29 +27058,18 @@
    "rank_now": 176,
    "window": "",
    "window_end": null,
-   "scenarios": [
-    {
-     "dir": "up",
-     "tier": "Top 100",
-     "if": "if minutes reach 28+",
-     "p": "possible"
-    }
-   ],
-   "now_why": "Starting center at about 24 minutes; season rank 176th, below the old Top 100 band.",
-   "outlook": "Starting center for Boston at about 24 minutes over the season and 26 over his last five, for rebounds, blocks and field-goal percentage. His season rank of 176th sits below the old Top 100 to Top 150 band because free throws and turnovers cost him. Top 100 needs about 28 minutes, and Mitchell Robinson's return from his absence would end the start.",
+   "scenarios": [],
+   "now_why": "Starting center at about 23 minutes; Robinson is back off the bench.",
+   "outlook": "Starting center for Boston at about 24 minutes over the season, for rebounds, blocks and field-goal percentage. Mitchell Robinson is back and took 20 bench minutes, while Queta kept the start and played 21 in each of the last two games. Free throws and turnovers hold him near the Top 150 line, and Top 100 would need about 28 minutes.",
    "deps": [
     {
      "k": "starter",
      "v": true
     },
     {
-     "k": "mate_out",
-     "p": "Mitchell Robinson"
-    },
-    {
      "k": "min",
      "lo": 19,
-     "hi": 27
+     "hi": 26
     },
     {
      "k": "team",
@@ -27101,16 +27077,37 @@
     }
    ],
    "proj": {
-    "min": 24,
-    "why": "Starting center at about 24 minutes; 26 over five games, 21 in each of the last two.",
-    "at": "2026-12-01T09:55:49Z"
+    "min": 23,
+    "why": "Starting center at about 23 minutes now that Robinson is back; 21 in each of the last two games."
    },
-   "outlook_at": "2026-11-25T18:01:17Z",
+   "outlook_at": null,
    "checked_at": "2026-12-01T09:55:49Z",
+   "at": "2026-12-01T17:57:51Z",
    "rv": 13,
-   "change_why": "season rank #176, below old band",
-   "at": "2026-12-01T09:55:49Z",
    "history": [
+    {
+     "at": "2026-12-01T09:55:49Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if minutes reach 28+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 176,
+     "rv": 13,
+     "change_why": "season rank #176, below old band",
+     "now_why": "Starting center at about 24 minutes; season rank 176th, below the old Top 100 band."
+    },
     {
      "at": "2026-11-28T08:55:00Z",
      "tier": "Top 150",
@@ -27221,27 +27218,6 @@
      "rv": 12,
      "change_why": "7 straight starts; FG due back to 65%",
      "now_why": "Starting center since Nov 1 at 25 minutes; FG 56% against 65% career and 0.2 steals are due to recover."
-    },
-    {
-     "at": "2026-11-13T23:50:00Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if minutes reach 28+",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 180,
-     "rv": 12,
-     "now_why": "Starting center since moving into the five Nov 1; minutes swing 15 to 31 with foul trouble."
     }
    ]
   },
@@ -35171,9 +35147,9 @@
    },
    "rank_now": 469,
    "rv": 13,
-   "checked_at": "2026-12-01T09:55:49Z",
+   "checked_at": "2026-12-01T17:57:52Z",
    "scenarios": [],
-   "at": "2026-11-22T09:59:43Z",
+   "at": "2026-12-01T17:57:52Z",
    "history": [
     {
      "at": "2026-11-16T07:17:08Z",
@@ -35320,8 +35296,8 @@
    "window": "",
    "window_end": null,
    "role": "own",
-   "now_why": "Out with a sore left hip; a backup center at about 16 minutes behind Diabate when healthy.",
-   "outlook": "Backs up Moussa Diabate at about 16 minutes, with blocks and finishing near the rim his only categories; he started Saturday with Diabate out and played 26. The long absences of guards Kon Knueppel and Dennis Schroder have not changed his role. He starts only when Diabate sits, then plays close to 28 minutes at a Top 100 pace; as the backup he stays outside the Top 150.",
+   "now_why": "Backup center at about 16 minutes behind Diabate; started once while Diabate was out.",
+   "outlook": "Backs up Moussa Diabate at about 16 minutes, with blocks and finishing near the rim his only categories. He started once with Diabate out and played 26, then went back to the bench for 18. The long absences of Kon Knueppel and Dennis Schroder have not changed his role. He plays close to 28 minutes only when Diabate sits; as the backup he stays outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -35343,13 +35319,28 @@
     "at": "2026-11-25T18:01:17Z"
    },
    "scenarios": [],
-   "rank_now": 196,
+   "rank_now": 191,
    "return": null,
-   "outlook_at": "2026-11-29T04:55:35Z",
-   "at": "2026-11-29T04:55:36Z",
-   "change_why": "back from hip, started once",
+   "outlook_at": null,
+   "at": "2026-12-01T17:57:51Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-29T04:55:36Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 196,
+     "rv": 13,
+     "change_why": "back from hip, started once",
+     "now_why": "Out with a sore left hip; a backup center at about 16 minutes behind Diabate when healthy."
+    },
     {
      "at": "2026-11-25T18:01:28Z",
      "tier": "150+",
@@ -35424,20 +35415,6 @@
      "rank_now": 162,
      "rv": 12,
      "now_why": "Backup center at 17 minutes behind Diabate; starts only when Diabate sits."
-    },
-    {
-     "at": "2026-11-13T06:30:22Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 182,
-     "rv": 12,
-     "change_why": "back to bench, Diabate/Williams active",
-     "now_why": "Back to the bench at 16 minutes now that Diabate and Williams are both active again."
     }
    ]
   },
