@@ -6,7 +6,7 @@ _Son maç günü: 2026-11-30_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~3.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Alex Caruso (ROS Top 150–150+ · BUBBLE · görüş 2026-11-27)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 28dk 7.3p 4.7r FG %38 — Grayson Allen'den iyi değil (görüşe göre)
@@ -23,13 +23,13 @@ _Son maç günü: 2026-11-30_
 - 🆕 **Kel'el Ware** — 3 Burgers 🍔🍔🍔 (Myles yerine; dönüşten sonra da değerli olabilir) · sahibi: Underwood · karar: ligimizde sahipli · son 4 maç: 26dk 17.5p 11.2r 1.8b 1.5 3PM FG %61
 - 🆕 **Goga Bitadze** — Assessing Value (Paolo, *Black yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-29 · son 3 maç: 24dk 3.3p 9.3r 2.3b
 - **Jonathan Kuminga** — 1 Burger 🍔 (Ant yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-28 · son 3 maç: 35dk 13.3p 5.3r 1.0s 1.0 3PM FG %44
+- 🆕 **Jrue Holiday** — 2 Burgers 🍔🍔 (Dame, Deni yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 3 maç: 33dk 14.3p 4.3r 1.7s 2.3 3PM FG %38
 - 🆕 **Sidy Cissoko** — Assessing Value (Dame, Deni yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 3 maç: 32dk 12.7p 4.3r 1.3s 1.3b 2.0 3PM FG %45
 - 🆕 **Kevin Huerter** — French Fries (H2H Schedule Plays) (Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · dönem ~2.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · görüş 2026-12-01 · son 3 maç: 28dk 10.3p 3.3r 1.0b 1.0 3PM FG %46
-- 🆕 **Jrue Holiday** — 2 Burgers 🍔🍔 (Dame, Deni yerine) · sahibi: Nevermind · karar: ligimizde sahipli · son 3 maç: 33dk 14.3p 4.3r 1.7s 2.3 3PM FG %38
-- 🆕 **Javonte Green** — French Fries (H2H Schedule Plays) (Cade yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 4 maç: 23dk 9.8p 4.2r 2.5s 1.5 3PM FG %41
 - 🆕 **Tre Jones** — 2 Burgers 🍔🍔 (Giddey yerine; dönüşten sonra da değerli olabilir) · sahibi: Nevermind · karar: ligimizde sahipli · son 2 maç: 28dk 14.5p 3.0r 1.0s FG %50
-- 🆕 **Terrence Shannon Jr** — French Fries (H2H Schedule Plays) (LaMelo yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 3 maç: 27dk 11.3p 4.0r FG %47
+- 🆕 **Javonte Green** — French Fries (H2H Schedule Plays) (Cade yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 4 maç: 23dk 9.8p 4.2r 2.5s 1.5 3PM FG %41
 - 🆕 **Alex Caruso** — 2 Burgers 🍔🍔 (Half the Team yerine; dönüşten sonra da değerli olabilir) · sahibi: Underwood · karar: ligimizde sahipli · son 3 maç: 25dk 13.3p 2.7r 2.0s 1.7b 3.0 3PM FG %56
+- 🆕 **Terrence Shannon Jr** — French Fries (H2H Schedule Plays) (LaMelo yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 3 maç: 27dk 11.3p 4.0r FG %47
 - 🆕 **Jordan Poole** — French Fries (H2H Schedule Plays) (Dejounte yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · son 3 maç: 22dk 16.3p 2.7r 1.0s 2.7 3PM FG %39
 - 🆕 **Kelly Oubre** — French Fries (H2H Schedule Plays) (Hali yerine) · sahibi: Game Time Decision · karar: ligimizde sahipli · son 2 maç: 27dk 13.5p 3.5r 2.0s 1.0b 1.0 3PM FG %50
 - 🆕 **Saddiq Bey** — 1 Burger 🍔 (Dejounte yerine) · sahibi: Emekli · karar: ligimizde sahipli · son 3 maç: 28dk 8.7p 5.3r FG %21
@@ -45,26 +45,26 @@ _Son maç günü: 2026-11-30_
 - 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Tuesday's game against the Knicks. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
 - 🆕 **Evan Mobley** (CLE, TEKGERÇEK) Out: Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks. → dakika açılabilir: Jaylon Tyson, Sam Merrill, Meleek Thomas
 - 🆕 **Myles Turner** (MIL, The Monk) Out: The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma → dakika açılabilir: Kyle Kuzma, Pete Nance, Nate Ament
-- Sakatlık listesinden çıkanlar (sahipli): Daniel Gafford, Duncan Robinson, Quenton Jackson, Zion Williamson, LeBron James, Joel Embiid
+- Sakatlık listesinden çıkanlar (sahipli): Josh Giddey, Daniel Gafford, Duncan Robinson, Quenton Jackson, Zion Williamson, LeBron James, Joel Embiid
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: hücumda daha fazla top alıyor
   - son 3 maç: 22dk 16.3p 2.7r 1.0s 2.7 3PM FG %39 · gelecek hafta 4 maç
 - **Buddy Hield (CHI)** — ROS 150+ · görüş 2026-11-30
-  - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 20); ilk beşe girdi; Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce); Norman Powell yokken 32dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 20); ilk beşe girdi; Norman Powell yokken 32dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor; Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce); diğer liglerde hızla ekleniyor (+%4, %12 sahipli) — nedeni veride yok, habere bak
   - son 2 maç: 30dk 14.0p 5.0r 1.0s 4.0 3PM FG %45 · gelecek hafta 4 maç
 - **Javonte Green (DET)** — ROS 150+ · görüş 2026-11-28
   - Veride: ilk beşe girdi; hücumda daha fazla top alıyor; Cade Cunningham yokken 26dk (normalde 18); Cade Cunningham dönüşü ~2.12 bekleniyor (gelecek haftadan önce)
   - son 4 maç: 23dk 9.8p 4.2r 2.5s 1.5 3PM FG %41 · gelecek hafta 4 maç
 - **Bryce McGowens (NOP)** — ROS 150+ · görüş 2026-12-01
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~10); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 17dk (önceki maçlar 4) — o maçta Trey Murphy III, Dejounte Murray, Yves Missi oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~10); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 17dk (önceki maçlar 4) — o maçta Yves Missi, Herbert Jones, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
   - son 2 maç: 22dk 10.5p 2.5r 1.0s 2.0 3PM FG %62 · gelecek hafta 4 maç
 - **Mike Conley (BOS)** — ROS 150+ · görüş 2026-11-22
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 12)
   - son 2 maç: 9dk 5.5p 0.5r 1.0s 1.5 3PM · gelecek hafta 4 maç
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-11-23
-  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Caleb Wilson yokken 17dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor; Norman Powell yokken 18dk (normalde 5); Norman Powell dönüşü ~3.12 bekleniyor (gelecek haftadan önce)
+  - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 13); Norman Powell yokken 18dk (normalde 5); Norman Powell dönüşü ~3.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 17dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor
   - son 2 maç: 18dk 10.0p 3.0r 2.0 3PM FG %43 · gelecek hafta 4 maç
 - **Sidy Cissoko (POR)** — ROS 150+ · görüş 2026-11-28
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 25); Damian Lillard yokken 33dk (normalde 25); Damian Lillard dönüşü ~3.12 bekleniyor (gelecek haftadan önce)
@@ -84,7 +84,7 @@ _Son maç günü: 2026-11-30_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, BLK, 3PM, FG% · geride FT%, TO · oynanan maç 9–4 · kalan maç 39–44
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 49
-- H7 önerilen ilk 10: Kel'el Ware 5, Moussa Diabate 5, Austin Reaves 4, Grayson Allen 5, Tyler Herro 5, Charles Bassey 4, Alex Caruso 5, John Collins 5, Matisse Thybulle 4, Karl-Anthony Towns 5 · yedek: Neemias Queta 5, Zach LaVine 5
+- H7 önerilen ilk 10: Alex Caruso 5, Moussa Diabate 5, Tyler Herro 5, Matisse Thybulle 4, Charles Bassey 4, Austin Reaves 4, Kel'el Ware 5, Grayson Allen 5, Karl-Anthony Towns 5, John Collins 5 · yedek: Neemias Queta 5, Zach LaVine 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (1%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +4%, REB +10%, BLK +5%, FT% -15%, TO -6%)
 

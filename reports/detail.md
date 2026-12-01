@@ -28,8 +28,8 @@
 - Jalen Green (PHX) · ROS Top 150–150+ · görüş 2026-11-27
 - Draymond Green (GSW) · ROS Top 150–150+ · görüş 2026-11-28
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-11-28
-- Jonathan Kuminga (MIN) · ROS Top 150–150+ · görüş 2026-11-28
 - Kevin Huerter (DET) · ROS Top 150–150+ · dönem ~2.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · görüş 2026-12-01
+- Jonathan Kuminga (MIN) · ROS Top 150–150+ · görüş 2026-11-28
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-11-24
 - Derrick Jones Jr. (LAC) · ROS Top 150–150+ · görüş 2026-11-24
 - Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 — Grayson Allen'den iyi değil (görüşe göre)
@@ -42,31 +42,31 @@
 - Herbert Jones (NOP) · ROS 150+ · görüş 2026-12-01
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +3.7 Buddy Hield (CHI) · son 2 maç: 30dk 14.0p 5.0r 1.0s 4.0 3PM FG %45 · dakikası arttı: son 3 maç 29dk (önceki maçlar 20) · ilk beşe girdi · Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · Norman Powell yokken 32dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- +4.5 Buddy Hield (CHI) · son 2 maç: 30dk 14.0p 5.0r 1.0s 4.0 3PM FG %45 · dakikası arttı: son 3 maç 29dk (önceki maçlar 20) · ilk beşe girdi · Norman Powell yokken 32dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor · Caleb Wilson yokken 26dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %12 sahipli)
 - +1.4 Kris Murray (MEM) · son 3 maç: 31dk 9.7p 3.7r 1.7s 1.0b FG %57 · dakikası arttı: son 3 maç 31dk (önceki maçlar 13) · ilk beşe girdi · Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +1.0 Javonte Green (DET) · son 4 maç: 23dk 9.8p 4.2r 2.5s 1.5 3PM FG %41 · ilk beşe girdi · hücumda daha fazla top alıyor · Cade Cunningham yokken 26dk (normalde 18); Cade Cunningham dönüşü ~2.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.7 Landry Shamet (NYK) · son 3 maç: 32dk 11.0p 3.0r 1.0s 2.0 3PM FG %53 · dakikası arttı: son 3 maç 33dk (önceki maçlar 27) · ilk beşe girdi · gelecek hafta 3 maç
-- +0.6 Zack Austin (CLE) · gelecek hafta 4 maç
-- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
-- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
-- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
 - +0.6 Cam Thomas (UTA) · gelecek hafta 4 maç
-- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
+- +0.6 Zack Austin (CLE) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
 - +0.6 Khalifa Diop (CLE) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
 
 ## 2026-11-30 gecesi boştakilerden öne çıkanlar
 - Max Christie (DAL) ilk5: 22dk 17.0p 4.0r 2.0b 5.0 3PM FG %71
@@ -89,27 +89,26 @@
 - Scoot Henderson — Assessing Value — sahibi: FA
 - Jared McCain — French Fries (H2H Schedule Plays) — sahibi: FA
 - Peyton Watson — 1 Burger 🍔 — sahibi: The Monk
-- Grayson Allen — 2 Burgers 🍔🍔 — sahibi: Underwood
+- Daniss Jenkins — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
 - Buddy Hield — 3 Burgers 🍔🍔🍔 — sahibi: FA
 - Kris Murray — Assessing Value — sahibi: FA
 - John Collins — French Fries (H2H Schedule Plays) — sahibi: Underwood
 - Andrew Nembhard — 1 Burger 🍔 — sahibi: Young Bloods
-- Daniss Jenkins — 2 Burgers 🍔🍔 — sahibi: TEKGERÇEK
+- De'Anthony Melton — 2 Burgers 🍔🍔 — sahibi: Wonderkid
 - Kel'el Ware — 3 Burgers 🍔🍔🍔 — sahibi: Underwood
 - Goga Bitadze — Assessing Value — sahibi: FA
 - Mikel Brown Jr — French Fries (H2H Schedule Plays) — sahibi: SRTKLR
 - Jonathan Kuminga — 1 Burger 🍔 — sahibi: FA
-- De'Anthony Melton — 2 Burgers 🍔🍔 — sahibi: Wonderkid
+- Jrue Holiday — 2 Burgers 🍔🍔 — sahibi: Nevermind
 - Sidy Cissoko — Assessing Value — sahibi: FA
 - Kevin Huerter — French Fries (H2H Schedule Plays) — sahibi: FA
 - Ace Bailey — 1 Burger 🍔 — sahibi: skynet
-- Jrue Holiday — 2 Burgers 🍔🍔 — sahibi: Nevermind
+- Tre Jones — 2 Burgers 🍔🍔 — sahibi: Nevermind
 - Javonte Green — French Fries (H2H Schedule Plays) — sahibi: FA
 - Aday Mara — 1 Burger 🍔 — sahibi: TheHouseNegroCollective
-- Tre Jones — 2 Burgers 🍔🍔 — sahibi: Nevermind
+- Alex Caruso — 2 Burgers 🍔🍔 — sahibi: Underwood
 - Terrence Shannon Jr — French Fries (H2H Schedule Plays) — sahibi: FA
 - Ja'Kobe Walter — 1 Burger 🍔 — sahibi: Game Time Decision
-- Alex Caruso — 2 Burgers 🍔🍔 — sahibi: Underwood
 - Jordan Poole — French Fries (H2H Schedule Plays) — sahibi: FA
 - Paul Reed — 1 Burger 🍔 — sahibi: Wonderkid
 - Kelly Oubre — French Fries (H2H Schedule Plays) — sahibi: Game Time Decision
@@ -118,5 +117,6 @@
 - Isaiah Joe — 1 Burger 🍔 — sahibi: skynet
 - Bones Hyland — Graduates — sahibi: FA
 - Ajay Mitchell — Graduates — sahibi: SRTKLR
+- Grayson Allen — Graduates — sahibi: Underwood
 - Jalen Smith — Graduates — sahibi: skynet
 - Ayo Dosunmu — Graduates — sahibi: The Monk
