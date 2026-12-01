@@ -1,5 +1,12 @@
 # Claude yorumları (F22) — zamanlanmış görev talimatı
 
+
+> **Önce bunu oku: okuyucu bizim defterimizi görmez (K766 / K774, Serhat 1 Ara).** Girdide "watch", "watch_rules", "open question answered", "the bar", görüşün dakika hedefi gibi iç kavramlar var; bunlar senin için, metin için değil. Metinde **yazma**: watch / watches, condition, met / hit / trigger(ed), "the bar", "we wanted", "as we asked", "the view", "our view", "the question". **Olguyu yaz:**
+> - "Both watches are met (67.2% FG, eight starts)" → "He has started all eight games since Nov 15 and made 67% of his shots, up from 56% before."
+> - "The 1.8-steals watch is met at 2.4" → "2.4 steals a game over his last eight."
+> - "clears the 30 we wanted" → "35 minutes a night, enough for his Top 35 line."
+> Kontrol (`check_takes` `q_internal`) bunları HATA sayar ama yeniden yazmak kotadan yer; ilk seferde doğru yaz.
+
 **Kural sürümü: 13** (15 Kas 2026, Serhat: KR-32 "Claude tahmin eder, algoritma hesaplar" büyük kural değişikliği; önceki v12 9 Kas). Talimat her değiştiğinde bu sayı 1 artar ve aşağıdaki "Sürüm geçmişi"ne bir satır yazılır; events.py eski sürümle
 yazılmış pilot görüşlerini yeniden ister. Yazdığın her yorum ve görüş kaydına `"rv": <sürüm>` koy.
 

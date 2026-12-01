@@ -466,6 +466,36 @@ def apply_return_shift(v, old, new, today):
 WATCH_METRICS = ("min", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg", "ft", "starts", "gp")
 
 
+_WM = {"fg": "FG%", "ft": "FT%", "min": "minutes a game", "pts": "points a game", "reb": "rebounds a game", "ast": "assists a game",
+       "stl": "steals a game", "blk": "blocks a game", "tpm": "threes a game", "tov": "turnovers a game", "starts": "starts", "gp": "games played"}
+
+
+def watch_fact(w, stt, x, gp_, rs):
+    """K774 (Serhat 1 Ara 14:09: "ana kaynağı değiştirmemiz gerekmiyor mu?" — the notes said "the watch is met" because our input did):
+    the result of an open question, said as the fact a reader can use, with the instruction to write it that way."""
+    m, n = w.get("metric"), int(w.get("games") or 3)
+    if x is None:
+        fact = f"only {gp_} games played since {w.get('since')} ({w.get('text', '')} could not be judged)"
+    else:
+        v = f"{x * 100:.0f}%" if m in ("fg", "ft") else (f"{int(x)} of his last {n} games" if m in ("starts", "gp") else f"{x}")
+        g = [r for r in rs if r["date"] < (w.get("since") or "")]
+        if m in ("fg", "ft"):
+            a_ = sum(r[m + "a"] for r in g)
+            before = f"{sum(r[m + 'm'] for r in g) / a_ * 100:.0f}%" if a_ else None
+        elif m in ("starts", "gp"):
+            before = None
+        else:
+            pl = [r for r in g if r.get("played", True)]
+            before = f"{sum(r[m] or 0 for r in pl) / len(pl):.1f}" if pl else None
+        bar = f"{w.get('value') * 100:.0f}%" if m in ("fg", "ft") and isinstance(w.get("value"), (int, float)) else f"{w.get('value')}"
+        fact = (f"{_WM.get(m, m)}: {v}" if m in ("starts", "gp") else f"{_WM.get(m, m)}: {v} over his last {n} games") + \
+               (f" (before that: {before})" if before else "") + ("; the bar was " if stt == "hit" else "; short of the bar of ") + \
+               ("at least " if w.get("op", ">=") == ">=" else "at most ") + bar
+    return (f"open question answered ({'yes' if stt == 'hit' else 'no' if stt == 'miss' else 'not enough games'}): " + fact +
+            " — write the fact and what it means for his line (e.g. \"92% from the line over eight games, back to his career level\"); "
+            "never the words watch / condition / met / hit / trigger / 'we wanted'")
+
+
 def watch_status(w, rs, today):
     """A machine-checkable watch item (player_notes → watch_rules) against the player's games since `since`.
     {"id", "text", "metric": min|pts|…|fg|ft|starts|gp, "op": ">="|"<=", "value", "games": N, "since": date, "expires": date}
@@ -1108,8 +1138,7 @@ def main():
                 done.add(eid)
                 continue
             cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
-                              "why": [f"watch {stt}: {w.get('text', '')} ({w.get('metric')} {w.get('op', '>=')} {w.get('value')} over {w.get('games')} games"
-                                      + (f"; got {x}" if x is not None else f"; only {gp_} games before {w.get('expires')}") + ")"],
+                              "why": [watch_fact(w, stt, x, gp_, by.get(n, []))],
                               "watch": w, "result": {"status": stt, "value": x, "games": gp_}, "ctx": ctx(n)}))
 
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)
