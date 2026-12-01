@@ -227,3 +227,11 @@ def test_k769_until_only_when_not_rosterable_after():   # KR-78 (Serhat 1 Ara 11
     assert TR.final_label("STREAM", ware, l5=30, l14=46, mt=4, rank=119, we="2027-01-12", today=dt.date(2026, 12, 1), gp_rate=.95) == "ROSTER"
     bassey = {**ware, "ros": "150+", "ros_range": ["Top 150", "150+"], "tier": "Top 100", "now_range": ["Top 100", "Top 150"]}
     assert TR.final_label("STREAM", bassey, l5=60, l14=80, mt=4, rank=157, we="2027-01-12", today=dt.date(2026, 12, 1)).startswith("ROSTER · until")
+
+
+def test_k779_borrowed_role_streams():   # KR-79 (Serhat 1 Ara 15:49, Hield): a well-played borrowed role → a short stream, whatever the return date
+    hield = {"rv": 13, "role": "borrowed", "tier": "150+", "ros": "150+", "ros_range": ["150+", "150+"], "window_end": "2026-12-13", "scenarios": [],
+             "deps": [{"k": "mate_out", "p": "Caleb Wilson"}, {"k": "mate_out", "p": "Norman Powell"}], "proj": {"fill": {"p": "Norman Powell", "min": 28}}}
+    assert TR.final_label("", hield, l5=36, l14=39, mt=10, rank=147) == "STREAM · until Powell back"
+    assert TR.final_label("", hield, l5=160, l14=150, mt=0, rank=147) == ""
+    assert TR.final_label("", {**hield, "role": "out"}, l5=36, l14=39, mt=10, rank=147) == ""

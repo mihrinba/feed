@@ -1439,7 +1439,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name))   # OD27: young (≤ 24) STASH rule
     except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)
         lb = TR.label(v, cur, gp)
-    if lb and hasattr(TR, "final_label"):   # K499: the shown label is made here (no translation on the site)
+    if (lb or v.get("deps")) and hasattr(TR, "final_label"):   # K499: the shown label is made here (no translation on the site); K779: no label + a borrowed role → may stream
         owned = name in _owned()
         we = str(v.get("window_end") or "")[:10]
         mo = next((d for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
@@ -1447,7 +1447,7 @@ def view_extra(v, gp=0, name=None, cr=None):
             we = _inj_ret()[mo["p"]]   # K490: the window ends when the teammate is due back
         lb0 = lb
         gpr = ((_PJW() or {}).get("players", {}).get(name) or {}).get("gp_rate")   # KR-59: does he play (rest nights)
-        rl = _role_proof(name, v) if TR.label_parts(lb)[0] == "STREAM" else None   # KR-65: a dated window's role, from his games in it
+        rl = _role_proof(name, v) if lb and TR.label_parts(lb)[0] == "STREAM" else None   # KR-65: a dated window's role, from his games in it
         if rl:
             out["role_g"] = rl
         lb = TR.final_label(lb, v, owned=owned, l5=out.get("l5"), l14=out.get("l14"), mt=out.get("mt"), we=we or None, rank=out.get("rk"), gp_rate=gpr, role=rl)
@@ -1479,7 +1479,10 @@ def view_extra(v, gp=0, name=None, cr=None):
     # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
     if name and name not in _owned():
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
-        if ps and lv == "Nobody" and ps[0] in ("ROSTER", "WATCH", "STREAM"):   # KR-52: a free agent's ROSTER is the old ADD
+        k779 = bool(ps) and ps[0] == "STREAM" and not out.get("label0") and str(lb).startswith("STREAM · until ") and v.get("role") == "borrowed"
+        if k779:
+            pass                                      # KR-79 (Serhat 1 Ara 15:49, Hield): a well-played borrowed role streams even if the last note said nobody
+        elif ps and lv == "Nobody" and ps[0] in ("ROSTER", "WATCH", "STREAM"):   # KR-52: a free agent's ROSTER is the old ADD
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
         elif ps and ps[0] == "WATCH" and out.get("role_g") is not None and not dnp_cd_since(name):
             pass                                      # KR-65: a stand-in role not yet shown on the court is WATCH by rule (not by a note's call)
@@ -1489,6 +1492,8 @@ def view_extra(v, gp=0, name=None, cr=None):
             lb = TR.SEP.join(ps[1:]) or None
         elif lv == "Watch" and not ps and not dnp_cd_since(name) and _watch_pays(v):
             lb = "WATCH"
+    if lb and TR.label_parts(lb)[0].lower().startswith(("until ", "while ")):   # K779: a suffix left without its word is no label
+        lb = None
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]

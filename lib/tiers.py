@@ -319,6 +319,14 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
     """The shown label from label()'s output (lb). we = the window's end (the injury table's date when the window hangs on a teammate, K490)."""
     import datetime as _dt
     if not lb:
+        # K779 / KR-79 (Serhat 1 Ara 15:49, Hield: "önündeki adamların dönüş tarihi belirsizken ve bu adam çok iyi oynarken oraya bir stream gibi
+        # bir şey koymamız lazım"): a borrowed role (a teammate out) played well (last 5 in the Top 100) gets a short stream label, whatever the
+        # return date says (ESPN's dates have no source) — named after the teammate whose absence gave the role (the fill, else the first)
+        mates = [d.get("p") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")]
+        if mates and v.get("role") != "out" and (v.get("role") == "borrowed" or v.get("window_end")) and l5 is not None and l5 <= 100:
+            fill = ((v.get("proj") or {}).get("fill") or {}).get("p")
+            who = fill if fill in mates else mates[0]
+            return f"STREAM · until {who.split()[-1]} back"
         return lb
     ps = label_parts(lb)
     m, rest = ps[0], ps[1:]
