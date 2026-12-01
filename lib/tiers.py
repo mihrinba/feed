@@ -378,6 +378,9 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
             or any(isinstance(x, dict) and x.get("dir") == "up" for x in v.get("scenarios") or []) \
             or (v.get("upside") or "") in ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100")
 
+    # K769 (Serhat 1 Ara 11:50, Ware "dönem bitince de rosterable ise roster olsun"; KR-52'nin "uzun dönem ROSTER · until"ini daraltır, KR-78):
+    # "· until <date>" only when he is not worth a spot once the window is over — rest of season Top 100, or Top 101–150 that KR-59 keeps as ROSTER
+    after_ok = lambda: tN <= 100 or (tN <= 150 and gray59() == W)
     nt = v.get("tier") or ""
     nN = int(nt.split()[1]) if nt.startswith("Top ") and nt.split()[1].isdigit() else 999
     nw = None
@@ -400,13 +403,13 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         elif n <= 3:
             m = "STREAM" if most else "WATCH"
         elif r5 is not None and r5 <= 130 and days is not None and days >= 10:
-            nw = f"{W} · until {_md(we)}"
+            nw = W if after_ok() else f"{W} · until {_md(we)}"
         else:
             m = "STREAM" if most else "WATCH"
         if m == "WATCH" and not nw:
             return SEP.join(["WATCH", *rest])
     elif m == "STREAM" and ((v.get("rank_now") or 999) <= 130 or nN <= 100) and days is not None and days >= 10:
-        nw = f"{W} · until {_md(we)}"      # K599 / KR-53: the window's own tier counts (Bassey: #157 season with bench games, Top 100 as a starter)
+        nw = W if after_ok() else f"{W} · until {_md(we)}"      # K599 / KR-53: the window's own tier counts (Bassey: #157 season with bench games, Top 100 as a starter)
     if nw:
         return SEP.join([nw, *rest])
     # KR-45 (Serhat 21 Kas 20:55): STREAM only for a player who is at least Top 150 this season or over the last 14 days — a #203 / #245 player

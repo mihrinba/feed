@@ -218,3 +218,12 @@ def test_short_absence_is_roster_not_stash():
     longer = V(("Top 20", "Top 60"), "Top 35", role="out", **{"return": "2026-12-12"})
     assert TR.label(short, today=today) == "ROSTER"
     assert TR.label(longer, today=today) == "STASH"
+
+
+def test_k769_until_only_when_not_rosterable_after():   # KR-78 (Serhat 1 Ara 11:50, Ware)
+    import datetime as dt
+    ware = {"rv": 13, "role": "own", "tier": "Top 60", "ros": "Top 150", "ros_range": ["Top 100", "150+"], "now_range": ["Top 60", "Top 100"],
+            "window_end": "2027-01-12", "scenarios": [], "rank_now": 119}
+    assert TR.final_label("STREAM", ware, l5=30, l14=46, mt=4, rank=119, we="2027-01-12", today=dt.date(2026, 12, 1), gp_rate=.95) == "ROSTER"
+    bassey = {**ware, "ros": "150+", "ros_range": ["Top 150", "150+"], "tier": "Top 100", "now_range": ["Top 100", "Top 150"]}
+    assert TR.final_label("STREAM", bassey, l5=60, l14=80, mt=4, rank=157, we="2027-01-12", today=dt.date(2026, 12, 1)).startswith("ROSTER · until")
