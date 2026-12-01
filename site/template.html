@@ -9213,7 +9213,7 @@ function ptable(w, team, compact){
       // K277 (Serhat 10–12 Kas): before tip-off nobody has numbers — a Q / DTD player shows dashes like the rest, a player who is Out says "Out" across the row
       const isO = (D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player);
       dimR = !g || (isO && !l);   // S250: not playing today (no game / out) → faded
-      if (g && g.state !== 'post' && !isO && !l) nTd++;
+      if (g && g.state !== 'post' && !isO && !l && !bn) nTd++;   // K776 (Serhat 1 Ara 14:55, "0/2 GP, Bassey benchte"): only the starting 10's games count today
       const pj = PJD && !l && g && g.state === 'pre' && !isO && !bn ? pjDayLine(w, s) : null;
       if (pj && pj.g > 0) { PDT.g += pj.g; KEYS.forEach(c => PDT[c] += pj.l[c]); sub += `<span class="sgp"> · <i class="pjv pjg">${pj.g >= .995 ? '1' : pj.g.toFixed(1)}</i> GP</span>`; }
       // K347 (Serhat 15 Kas 23:08, Allen at 7 minutes): Projected on and his game going on → his line so far + what is left of the game (K309's formula)
