@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_min_cause": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -449,6 +449,16 @@ def check_view_quality(pn, v, cx, last_text):
     if ros not in O:
         return out
     ri = O.index(ros)
+    # K772 (Serhat 1 Ara 12:25, Dieng: Turner ~6 hafta yok, iki maçtır 28 / 31 dk; görüş 150+ / 150+, senaryo yok → etiket yok): bir takım
+    # arkadaşı uzun süre yokken (team_ctx.out_long, 20+ dk) son iki maçın dakikası sezon ortalamasının 8+ üstündeyse görüş bu dönemi
+    # tarihli dönem (now_range / window_end) ya da yukarı senaryoyla söyler; "iki maç trend değil" deyip geçmek yetmez
+    ol_ = [x for x in ((cx.get("team_ctx") or {}).get("out_long") or []) if isinstance(x, (list, tuple)) and len(x) >= 5 and (x[4] or 0) >= 20]
+    mins_ = [m_[1] for m_ in (cx.get("minutes") or [])[-2:] if isinstance(m_, (list, tuple)) and len(m_) > 1]
+    smin_ = (cx.get("season") or {}).get("min")
+    if ol_ and len(mins_) == 2 and smin_ and sum(mins_) / 2 - smin_ >= 8 and not v.get("now_range") and not v.get("window_end") \
+            and not any((sc or {}).get("dir") == "up" for sc in v.get("scenarios") or []):
+        add("HATA" if str(v.get("at") or "") >= "2026-12-01" else "UYARI", "q_long_absence_role",
+            f"{', '.join(x[0] for x in ol_[:2])} uzun süre yok ve son iki maç {mins_} dk (sezon {smin_:.0f}): görüşe tarihli dönem (now_range, window_end, mate_out) ya da yukarı senaryo yaz (K772)")
     # OD14: önceki görüş ayrıksa (Şimdi ≠ ROS) ve yeni görüş tek kademeyse, varsayılan ROS; ROS'tan aşağı inmek veri ister
     pv = cx.get("view") or {}
     if pv.get("tier") and pv.get("ros") and pv["tier"] != pv["ros"] and not v.get("now_range") and (pv.get("rv") or 0) < TR.V11:

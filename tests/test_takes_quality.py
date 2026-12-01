@@ -223,3 +223,12 @@ def test_min_cause_k770():   # K770 (Serhat 1 Ara, Collins / Reed): an odd night
     assert {c: lv for lv, c, _ in C.check_quality("John Collins", x, {"season": {"pts": 13.6}}, None, ev)}["q_min_cause"] == "HATA"
     x["text"] = "With Paul Reed out and Cade Cunningham sitting, he took 30 minutes and the shots: a one-night bump until they return."
     assert "q_min_cause" not in {c for _, c, _ in C.check_quality("John Collins", x, {"season": {"pts": 13.6}}, None, ev)}
+
+
+def test_long_absence_role_k772():   # K772 (Serhat 1 Ara, Dieng): a long absence + two big-minute games → a window or an up scenario
+    cx = {"team_ctx": {"out_long": [["Myles Turner", "Out", "2027-01-12", "C", 27.6]]}, "minutes": [["11-28", 28, "OKC", "B", 3, 2], ["11-30", 31, "SAS", "B", 7, 1]],
+          "season": {"min": 14.0}}
+    v = {"rv": 13, "at": "2026-12-01T05:03:46Z", "tier": "150+", "ros": "150+", "ros_range": ["150+", "150+"], "scenarios": [], "role": "borrowed"}
+    assert ("HATA", "q_long_absence_role") in {(lv, c) for lv, c, _ in C.check_view_quality("Ousmane Dieng", v, cx, "")}
+    v2 = {**v, "scenarios": [{"dir": "up", "tier": "Top 100", "if": "if minutes stay 28+"}]}
+    assert "q_long_absence_role" not in {c for _, c, _ in C.check_view_quality("Ousmane Dieng", v2, cx, "")}
