@@ -27,7 +27,7 @@
     "at": "2026-11-27",
     "window": null
    },
-   "note": "Alex Caruso'den iyi değil (görüşe göre)"
+   "note": "Grayson Allen'den iyi değil (görüşe göre)"
   },
   {
    "name": "Aaron Gordon",
@@ -53,7 +53,7 @@
     "at": "2026-11-28",
     "window": null
    },
-   "note": "Alex Caruso'den iyi değil (görüşe göre)"
+   "note": "Grayson Allen'den iyi değil (görüşe göre)"
   },
   {
    "name": "Robert Williams III",
@@ -78,7 +78,7 @@
     "at": "2026-11-30",
     "window": null
    },
-   "note": "Alex Caruso'den iyi değil (görüşe göre)"
+   "note": "Grayson Allen'den iyi değil (görüşe göre)"
   },
   {
    "name": "Reed Sheppard",
@@ -103,7 +103,7 @@
     "at": "2026-11-22",
     "window": null
    },
-   "note": "Alex Caruso'den iyi değil (görüşe göre)"
+   "note": "Grayson Allen'den iyi değil (görüşe göre)"
   }
  ],
  "stash": [
@@ -186,31 +186,6 @@
    }
   },
   {
-   "name": "Alex Caruso",
-   "team": "OKC",
-   "owner": "Underwood",
-   "pos": [
-    "F",
-    "G"
-   ],
-   "pos_verified": true,
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-27",
-    "window": null
-   }
-  },
-  {
    "name": "Grayson Allen",
    "team": "CHA",
    "owner": "Underwood",
@@ -232,6 +207,31 @@
     "label": "BUBBLE",
     "role": "own",
     "at": "2026-11-29",
+    "window": null
+   }
+  },
+  {
+   "name": "Alex Caruso",
+   "team": "OKC",
+   "owner": "Underwood",
+   "pos": [
+    "F",
+    "G"
+   ],
+   "pos_verified": true,
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-27",
     "window": null
    }
   },
@@ -361,10 +361,10 @@
   }
  ],
  "protected": [
-  "Karl-Anthony Towns",
   "Kel'el Ware",
-  "Austin Reaves",
-  "Tyler Herro"
+  "Tyler Herro",
+  "Karl-Anthony Towns",
+  "Austin Reaves"
  ],
  "alerts": [
   {
@@ -383,7 +383,30 @@
    ]
   }
  ],
- "matchup": null,
+ "matchup": {
+  "opp": "Emekli",
+  "lead": [
+   "PTS",
+   "REB",
+   "AST",
+   "STL",
+   "BLK",
+   "3PM",
+   "FG%"
+  ],
+  "trail": [
+   "FT%",
+   "TO"
+  ],
+  "gp": [
+   9,
+   3
+  ],
+  "left": [
+   39,
+   44
+  ]
+ },
  "next": {
   "week": 7,
   "opp": "Emekli",
@@ -471,20 +494,20 @@
  },
  "lineup": {
   "start": [
-   "John Collins",
-   "Karl-Anthony Towns",
-   "Charles Bassey",
    "Kel'el Ware",
-   "Austin Reaves",
-   "Moussa Diabate",
+   "Alex Caruso",
+   "Charles Bassey",
+   "John Collins",
    "Tyler Herro",
    "Grayson Allen",
-   "Alex Caruso",
-   "Matisse Thybulle"
+   "Karl-Anthony Towns",
+   "Moussa Diabate",
+   "Matisse Thybulle",
+   "Austin Reaves"
   ],
   "bench": [
-   "Zach LaVine",
-   "Neemias Queta"
+   "Neemias Queta",
+   "Zach LaVine"
   ]
  },
  "my_roster": [
@@ -507,20 +530,20 @@
    }
   },
   {
-   "name": "Austin Reaves",
+   "name": "Kel'el Ware",
    "view": {
-    "week": "Top 35",
-    "ros": "Top 35",
+    "week": "Top 150",
+    "ros": "Top 150",
     "range": [
-     "Top 20",
-     "Top 35"
+     "Top 100",
+     "150+"
     ],
-    "up": null,
-    "up_if": null,
+    "up": "Top 35",
+    "up_if": "if minutes reach 30",
     "why": "",
-    "label": "CORE",
+    "label": "STASH",
     "role": "own",
-    "at": "2026-11-28",
+    "at": "2026-11-30",
     "window": null
    }
   },
@@ -547,38 +570,20 @@
    }
   },
   {
-   "name": "Kel'el Ware",
+   "name": "Austin Reaves",
    "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
+    "week": "Top 35",
+    "ros": "Top 35",
     "range": [
-     "Top 100",
-     "150+"
-    ],
-    "up": "Top 35",
-    "up_if": "if minutes reach 30",
-    "why": "",
-    "label": "STASH",
-    "role": "own",
-    "at": "2026-11-30",
-    "window": null
-   }
-  },
-  {
-   "name": "Moussa Diabate",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
+     "Top 20",
+     "Top 35"
     ],
     "up": null,
     "up_if": null,
     "why": "",
-    "label": "ROSTER · SELL HIGH",
+    "label": "CORE",
     "role": "own",
-    "at": "2026-11-24",
+    "at": "2026-11-28",
     "window": null
    }
   },
@@ -601,6 +606,24 @@
    }
   },
   {
+   "name": "Moussa Diabate",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "ROSTER · SELL HIGH",
+    "role": "own",
+    "at": "2026-11-24",
+    "window": null
+   }
+  },
+  {
    "name": "Matisse Thybulle",
    "view": {
     "week": "Top 100",
@@ -615,6 +638,42 @@
     "label": "ROSTER",
     "role": "own",
     "at": "2026-11-28",
+    "window": null
+   }
+  },
+  {
+   "name": "John Collins",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-25",
+    "window": null
+   }
+  },
+  {
+   "name": "Alex Caruso",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-11-27",
     "window": null
    }
   },
@@ -655,24 +714,6 @@
    }
   },
   {
-   "name": "Alex Caruso",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-27",
-    "window": null
-   }
-  },
-  {
    "name": "Neemias Queta",
    "view": {
     "week": "Top 150",
@@ -687,24 +728,6 @@
     "label": "BUBBLE",
     "role": "own",
     "at": "2026-11-28",
-    "window": null
-   }
-  },
-  {
-   "name": "John Collins",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-25",
     "window": null
    }
   }
@@ -905,7 +928,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-01T01:03:04+00:00",
- "last_game_date": "2026-11-29",
+ "generated_utc": "2026-12-01T04:51:13+00:00",
+ "last_game_date": "2026-11-30",
  "notes": []
 }
