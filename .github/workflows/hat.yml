@@ -107,6 +107,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python collectors/checks.py
+      - name: "Karne: haftada bir (F221, KR-73; Pazartesi ilk çalışma ya da 7+ gün bayat; ay başında geçen sezon testi; yapay zekâ yok)"
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import json, datetime as dt, subprocess, sys
+          from zoneinfo import ZoneInfo
+          today = dt.datetime.now(ZoneInfo("Europe/Amsterdam")).date()
+          try:
+              last = dt.date.fromisoformat(json.load(open("reports/karne/latest.json"))["date"])
+          except Exception:
+              last = dt.date(2000, 1, 1)
+          if (today.weekday() == 0 and last != today) or (today - last).days >= 7:
+              try:
+                  ay = open("reports/karne/sezon_testi_ay.txt").read().strip()
+              except Exception:
+                  ay = ""
+              if ay != today.strftime("%Y-%m"):
+                  if subprocess.call([sys.executable, "tools/sezon_testi.py"]) == 0:
+                      open("reports/karne/sezon_testi_ay.txt", "w").write(today.strftime("%Y-%m") + "\n")
+              sys.exit(subprocess.call([sys.executable, "tools/karne.py"]))
+          print(f"karne {last} tarihli, bugün gerek yok")
+          PY
       - name: Lig sitesi
         run: python site/build.py
       - name: "Durum dosyası (görev akışı, docs/gorevler/akis.md)"
