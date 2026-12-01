@@ -310,7 +310,7 @@ def next_opponent(team, day):
 def _last(n):
     q = n.split(); return q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
 
-Q_INTERNAL = re.compile(r"\b(?:watch(?:\s+condition)?\s+(?:hit|held|holds|triggered|fired|came true)|(?:the|our|his|that)\s+(?:[\w%-]+\s+){0,2}(?<!\bto )watch\b(?!\s+(?:list|him|for))|trigger(?:ed)?\b|we wanted|as we asked|our view|the view\b|the condition\b)", re.I)
+Q_INTERNAL = re.compile(r"\b(?:watch(?:es)?(?:\s+condition)?\s+(?:(?:is|are|was|were|has been|have been)\s+)?(?:met|hit|held|holds|reached|triggered|fired|came true)|(?:the|our|his|that|both|two|all)\s+(?:[\w.%-]+\s+){0,2}(?<!\bto )watch(?:es)?\b(?!\s+(?:list|him|for))|trigger(?:ed)?\b|we wanted|as we asked|our view|the view\b|the condition\b)", re.I)
 
 
 def check_quality(player, x, cx, view, ev=None):

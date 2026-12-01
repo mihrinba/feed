@@ -213,6 +213,8 @@ def test_internal_words_k766():   # K766 (Serhat 1 Ara): "watch hit", "we wanted
     assert {c: lv for lv, c, _ in C.check_quality("Tyler Herro", x, {}, None, None)}["q_internal"] == "HATA"
     assert codes("The five-game average of 35 minutes clears the 30 we wanted.")["q_internal"] == "UYARI"
     assert "q_internal" not in codes("He has made 92% of his free throws over eight games; the thing to watch is his minutes.")
+    assert "q_internal" in codes("Both watches are met (67.2% from the field and eight starts in eight games).")   # Queta, 1 Ara 10:55
+    assert "q_internal" in codes("The 1.8-steals watch is met at 2.4 over eight games.")                           # Thybulle
 
 
 def test_min_cause_k770():   # K770 (Serhat 1 Ara, Collins / Reed): an odd night with a missing rotation player names him
