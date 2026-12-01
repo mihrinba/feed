@@ -365,7 +365,10 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
             # closer (eval_rules --before) — the form-based upgrade was right; kept as it was
             return W if sc >= 0 else "BUBBLE"
         if not ceil_ok and sc >= 2:   # K599 / KR-53 kept (Serhat 25 Kas 05:03, Hunter: "tam ona uygundu"): Top 150 at best but hot — a stream while it lasts
-            return "STREAM · while hot"
+            # K768 / KR-77 (Serhat 1 Ara 11:12–11:18, Caruso / Allen: "sebebi while hot değil, 25 dakika oynaması"): the suffix names what caps him —
+            # the projected minutes of his role — not the form that only decides STREAM over WATCH
+            pm = (v.get("proj") or {}).get("min")
+            return f"STREAM · {round(pm)}-min role" if isinstance(pm, (int, float)) and pm > 0 else "STREAM · while hot"
         return "BUBBLE" if sc >= -1 else None
 
     def upside():   # K599 / KR-53: a better tier is in reach — the range's best end above Top 150, an up-scenario, or an upside tier
@@ -424,5 +427,8 @@ def label_why(lb, v, rank=None, l14=None, l5=None):
     if l14: bits.append(f"#{l14} last 14 days")
     if l5: bits.append(f"#{l5} last 5")
     if v.get("ros"): bits.append(f"ROS {v['ros']}")
+    if lb.startswith("STREAM") and not v.get("window_end"):   # K768: why only a stream — the range's best end is Top 150 (no upside)
+        rr = v.get("ros_range") or []
+        bits.append(f"ceiling {rr[0] if rr else v.get('ros')}" + (f" at ~{round(v['proj']['min'])} min" if isinstance((v.get('proj') or {}).get('min'), (int, float)) else ""))
     if v.get("window_end") and "until" not in lb: bits.append(f"window to {_md(v['window_end'])}")
     return " · ".join(bits)

@@ -206,3 +206,10 @@ def test_k439_return_stale():
     inj = [{"name": "Austin Reaves", "status": "Out", "return": "2026-11-20"}, {"name": "Duncan Robinson", "status": "Out"}]
     r = CT.return_stale(PS, inj, "2026-11-19")
     assert [c for _, c, _ in r] == ["ps_return_stale"] and "Reaves" in r[0][2]
+
+
+def test_internal_words_k766():   # K766 (Serhat 1 Ara): "watch hit", "we wanted" — HATA from 1 Dec, UYARI before
+    x = {"id": "game:Tyler Herro:2026-11-30", "kind": "game", "rv": 13, "at": "2026-12-01T05:03:00Z", "text": "The free-throw watch hit at 92% over eight games."}
+    assert {c: lv for lv, c, _ in C.check_quality("Tyler Herro", x, {}, None, None)}["q_internal"] == "HATA"
+    assert codes("The five-game average of 35 minutes clears the 30 we wanted.")["q_internal"] == "UYARI"
+    assert "q_internal" not in codes("He has made 92% of his free throws over eight games; the thing to watch is his minutes.")

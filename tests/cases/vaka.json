@@ -1,7 +1,7 @@
 {
  "_": "KR-74 vaka seti (D seti, docs/iyilestirme_sistemi.md §4 / plan 6). Her vaka bir DURUM; oyuncu yalnız örnek. Girdi = o gecenin kayıtlı olayı (data/nba/2026-27/inputs/*.jsonl, ctx dahil). Kabul: 'oto' satırları tools/vaka.py denetler; 'hakem' satırlarını koşan Claude evet / hayır diye puanlar. Koşu: tests/cases/README.md.",
  "global": {
-  "must_not": ["\\bwe wanted\\b", "\\bthe question\\b", "\\bthe path\\b", "\\bour view\\b", "\\bthe view\\b", "\\bas we asked\\b"],
+  "must_not": ["\\bwe wanted\\b", "\\bthe question\\b", "\\bthe path\\b", "\\bour view\\b", "\\bthe view\\b", "\\bas we asked\\b", "\\bwatch (hit|held|holds|triggered)\\b", "\\bthe [\\w%-]+ watch\\b", "\\btrigger(ed)?\\b"],
   "max_chars_game": 420,
   "max_chars_review": 600
  },

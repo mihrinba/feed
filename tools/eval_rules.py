@@ -239,6 +239,10 @@ def main():
     res["total"] = totals(res)
     json.dump(res, open(os.path.join(a.out, "latest.json"), "w"), ensure_ascii=False, indent=0)
     if a.baseline:
+        # K762 (1 Ara): a baseline only from cutoffs whose window is over — the 28 Kas line had a window still running and its accuracy fell as it filled
+        bad = [d for d, r in res["cutoffs"].items() if r["through"] < (dt.date.fromisoformat(d) + dt.timedelta(days=a.horizon - 1)).isoformat()]
+        if bad:
+            sys.exit(f"çizgi yenilenmedi: penceresi bitmemiş kesit(ler) {', '.join(bad)} (ufuk {a.horizon} gün); daha eski kesit seç ya da pencere dolunca yenile")
         json.dump({"date": dt.date.today().isoformat(), "cutoffs": cuts, "horizon": a.horizon, "total": res["total"]},
                   open(os.path.join(OUT_DIR, "baseline.json"), "w"), ensure_ascii=False, indent=1)
     md = report(res)

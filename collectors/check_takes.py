@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -310,12 +310,21 @@ def next_opponent(team, day):
 def _last(n):
     q = n.split(); return q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
 
+Q_INTERNAL = re.compile(r"\b(?:watch(?:\s+condition)?\s+(?:hit|held|holds|triggered|fired|came true)|(?:the|our|his|that)\s+(?:[\w%-]+\s+){0,2}(?<!\bto )watch\b(?!\s+(?:list|him|for))|trigger(?:ed)?\b|we wanted|as we asked|our view|the view\b|the condition\b)", re.I)
+
+
 def check_quality(player, x, cx, view, ev=None):
     """v11.1 yorum metni kontrolleri (rv ≥ 11). cx: olayın ctx'i (yazıldığı an), view: o anki görüş (view_at), ev: olay (game / line)."""
     out = []
     add = lambda lv, code, msg: out.append((lv, code, msg))
     t = x.get("text") or ""
     ev, cx = ev or {}, cx or {}
+    # K766 (Serhat 1 Ara 10:54, Herro "the free-throw watch hit": "it does not mean anything for the user"; Reaves "the 30 we wanted"):
+    # our own bookkeeping (watch / trigger / condition / "we wanted", "the view") is not what the reader knows — write the fact itself.
+    # HATA for texts written from 1 Dec on, UYARI for older ones (the archive is not rewritten).
+    m_ = Q_INTERNAL.search(t)
+    if m_:
+        add("HATA" if str(x.get("at") or "") >= "2026-12-01" else "UYARI", "q_internal", f"\"{m_.group(0)}\": iç kavram; okuyucu bilmez, olgunun kendisini yaz (K766)")
     # K273 (v12-M, 10 Kas, Jenkins "not listed starting the next game against the Knicks"): ilk beş listesi verimizde yok;
     # sıradaki maçın rakibi ESPN programından denetlenir.
     if FUT_LIST.search(t):
@@ -1258,8 +1267,10 @@ def check_outlook(pn, v):
         add("HATA", "f100_out", "oyuncu out (role) ama deps'te {\"k\": \"out\"} yok: dönünce metin bayat kalır")
     if v.get("role") != "out" and "out" in ks:
         add("HATA", "f100_out", "deps'te out var ama role out değil")
-    if re.search(r"\b(?i:while|until|with|because|as long as) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (is|are|remains?) (out|sidelined|away)|\b(?i:when|once) [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)* (returns|is back|comes back)", ol) and "mate_out" not in ks and v.get("role") != "out":
-        add("UYARI", "f100_mate", "outlook bir takım arkadaşının yokluğuna bağlanıyor ama deps'te mate_out yok")
+    NM = r"[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)*(?: and [A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+)*)?"
+    if re.search(r"\b(?i:while|until|with|because|as long as) " + NM + r" (is|are|remains?|remain) (out|sidelined|away)|\b(?i:when|once|until) " + NM + r" (returns?|is back|are back|comes? back)|" + NM + r"'s (?:long |extended )?(?:\w+ )?absence (?:keeps|gives|opens|pushes|lifts|raises|means)", ol) and "mate_out" not in ks and v.get("role") != "out":
+        # KR-77 / K768 (Serhat 1 Ara, Allen: "stream until Kon is back mi?"): without mate_out + a dated window the label cannot see the borrowed role
+        add("HATA" if str(v.get("at") or "") >= "2026-12-01" else "UYARI", "f100_mate", "outlook bir takım arkadaşının yokluğuna bağlanıyor ama deps'te mate_out (ve tarihli dönem) yok: etiket süreli rolü göremez (KR-77)")
     return out
 
 

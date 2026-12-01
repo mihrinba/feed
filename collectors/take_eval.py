@@ -325,11 +325,13 @@ def main():
         else:
             gp = sum(1 for r in by.get(c["player"], []) if start <= r["date"] <= end)
             e.update(start=start, end=end, gp=gp)
-            if gp < MIN_GP:
+            q = None
+            if gp >= MIN_GP:
+                W = RW.setdefault((start, end), window_ranks(rows, start, end))
+                q = W.get(c["player"])     # K759: None = under the window's games threshold (window_ranks) — waiting, never a crash of the whole run
+            if q is None:
                 e["status"] = "waiting"
             else:
-                W = RW.setdefault((start, end), window_ranks(rows, start, end))
-                q = W.get(c["player"])
                 closed = end < through
                 e["status"] = "final" if gp >= FINAL_GP or closed else "provisional"
                 e["rank"] = q["rank"]

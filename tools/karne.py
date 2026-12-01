@@ -93,7 +93,10 @@ def main():
     ts = load(os.path.join(NBA_SEASON, "take_summary.json"), {}) or {}
     br = ((ts.get("summary") or {}).get("by_rv")) or {}
     K["L2"] = br
-    L += ["## L2 Görüş (kural sürümüne göre; take_eval)", "", "| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |", "|---|---|---|---|---|"]
+    up = (ts.get("updated") or "")[:10]
+    K["L2_updated"] = up
+    bayat = up and (dt.date.today() - dt.date.fromisoformat(up)).days >= 2
+    L += ["## L2 Görüş (kural sürümüne göre; take_eval)", ""] + ([f"**UYARI: ölçü {up} tarihli, bayat** (take_eval hatta düşüyor olabilir: `python3 collectors/take_export.py`; K759).", ""] if bayat or not up else []) + ["", "| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |", "|---|---|---|---|---|"]
     for rv, x in sorted(br.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)[-4:]:
         vn = x.get("vs_naive") or {}
         L.append(f"| v{rv} | {x.get('measured')} | %{x.get('hit_pct', '–')} | {vn.get('better', 0)} / {vn.get('same', 0)} / {vn.get('worse', 0)} | {x.get('optimistic')} / {x.get('pessimistic')} |")

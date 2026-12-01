@@ -8203,6 +8203,8 @@ html body .wvtop .wvupd{margin:4px 0 0;font:500 12px Inter,sans-serif;opacity:.7
 html body #mus .box .ptb tbody tr:has(.lud.inel){box-shadow:none !important}
 /* S423 (K757, Serhat 30 Kas 21:15): Compare — the row above Minutes (Games / Week n) sits tighter, so Minutes moves up; same in every tab (no jump) */
 html body #cmp .cp2 .cpmn:has(+ .cpmn){padding-bottom:0 !important;min-height:30px}
+/* K756 (Serhat 1 Ara): Compare — the note under the categories keeps two lines on every period tab (empty on Season), so the sheet height does not change */
+html body #cmp .cp2 .tcnote{min-height:28px}
 </style>
 </head>
 <body>
@@ -8470,7 +8472,8 @@ $('#pback').onclick = e => { e.stopPropagation(); history.back(); };
   // F155 (Serhat 21 Kas 03:06, "yukarı kaydırınca takım penceresindeki gibi önce sınırına kadar çıkıp sonra kapanması"): on a phone the card's
   // box grows up to the screen's top edge over the first 16 px of scrolling, then the band folds into the thin strip as before
   const rise = () => { if (innerWidth >= 700 || !$('#sheet').classList.contains('pcs')) { bx.style.removeProperty('height'); bx.style.removeProperty('max-height'); return; }
-    const up = Math.min(16, Math.max(0, bx.scrollTop)), h = `calc(100dvh - 16px - env(safe-area-inset-top, 0px) + ${up}px)`; bx.style.setProperty('height', h, 'important'); bx.style.setProperty('max-height', h, 'important'); };
+    if (!$('#sheet').classList.contains('on') || bx.scrollTop > 16) bx._risen = 0;   // K767: a card swiped in from a risen one stays risen until it is scrolled / closed
+    const up = bx._risen ? 16 : Math.min(16, Math.max(0, bx.scrollTop)), h = `calc(100dvh - 16px - env(safe-area-inset-top, 0px) + ${up}px)`; bx.style.setProperty('height', h, 'important'); bx.style.setProperty('max-height', h, 'important'); };
   bx.addEventListener('scroll', rise, {passive: true}); new MutationObserver(rise).observe($('#sheet'), {attributes: true, attributeFilter: ['class']});
   new MutationObserver(pmSync).observe($('#help'), {childList: true, subtree: true});   // K100: a tab inside the card (Last 7 days, Week 4) redraws it — keep the strip while scrolled
   bx.addEventListener('click', e => { if (e.target.closest('.pmx')) { e.stopPropagation(); $('#sheet').classList.remove('on', 'pcs'); } }); })();
@@ -8505,7 +8508,9 @@ let cardSlide = () => {}, teamSlide = () => {};
   const nb = d => { const i = CLIST.indexOf(CNAME); return i >= 0 && CLIST[i + d] ? CLIST[i + d] : ''; };
   cardSlide = slider(bx, {on: () => sh.classList.contains('pcs'), cur: () => help, html: d => nb(d) ? pcard(nb(d)) : '',
     ghost: h => { const g = document.createElement('div'); g.className = 'pslg'; g.innerHTML = h; g.style.setProperty('--pslbg', getComputedStyle(bx).backgroundColor); g.style.top = (bx.scrollTop + help.offsetTop) + 'px'; g.style.left = help.offsetLeft + 'px'; g.style.width = help.offsetWidth + 'px'; bx.appendChild(g); return g; },
-    go: d => { const n = nb(d); if (n) { openCard(n); bx.scrollTop = 0; } }});
+    // K767 (Serhat 1 Ara 11:00, "sol swipe yapınca Herro aynı yerden başlıyor, sonra aşağı kısalıyor"): the next card opens at its top inside the same
+    // (risen, F155) window the swipe showed it in — the window no longer drops 16 px when the new card lands
+    go: d => { const n = nb(d); if (n) { bx._risen = bx.scrollTop >= 16 || bx._risen ? 1 : 0; openCard(n); bx.scrollTop = 0; } }});
   sh.querySelectorAll('.pnav').forEach(b => b.onclick = e => { e.stopPropagation(); cardSlide(+b.dataset.pn); });
   document.addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,select,textarea')) return; const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
     if (sh.classList.contains('on') && sh.classList.contains('pcs')) cardSlide(k); else if ($('#tpage') && $('#tpage').classList.contains('on')) teamSlide(k); });
@@ -8603,7 +8608,7 @@ function weekTable(T, pairs){
 // ---- Süren hafta: ESPN box score'ları (hat) + tarayıcıda bugünkü maçlar (canlı) ----
 const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 // K663 (Serhat 24 Kas 09:02–09:09): "last night" = the game whose NBA day (US Eastern) was yesterday; green from the final until ~06:00 Amsterdam the next morning
-const LNISO = () => { const d = new Date(etISO() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
+const LNISO = () => nbaDay();   // K702 (Serhat 25 Kas 23:58): 'last night' follows the site's one day switch (G20, 13:00 Amsterdam) — before it, last night's games; after it, tonight's once played (was: the US day before, so yesterday's game kept the chip all evening)
 // "Today" = the NBA game day, which flips at 10:00 New York (16:00 Amsterdam): last night's games stay "today" through the European morning
 const nbaDay = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(Date.now() - 13 * 3600e3));   // K26: one switch for the whole site — at 13:00 Amsterdam 'today' moves from last night's games to tonight's (Players Today, Games, team page)
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
@@ -9060,7 +9065,7 @@ function catRec(team){ const R = D.cats.map(() => [0, 0]);
 function catAvg(team){ const ws = W.filter(x => x.week <= LASTP().week && played(x)).map(x => rowsOf(x).find(y => y.team === team)).filter(Boolean);
   return D.cats.map(c => ws.length ? ws.reduce((n, r) => n + r.vals[c.key], 0) / ws.length : 0); }
 function detail(w, A, B){ const cat = detailCat(w, A, B), team = dView === 'Z' ? B.team : A.team, isCur = w === CUR && LIVEOK;
-  const seg = HALF2(w) ? halfSeg(w) + (phOf(w) && !w.upcoming ? '' : pjPill(w)) : isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey(w) ? '<b class="mpst pjv">Projected weekly totals</b>' : '<b class="mpst">Weekly totals</b>';   // K101 (Serhat 4 Kas): the switch is the title, centred
+  const seg = HALF2(w) ? halfSeg(w) + pjPill(w) : isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey(w) ? '<b class="mpst pjv">Projected weekly totals</b>' : '<b class="mpst">Weekly totals</b>';   // K101 (Serhat 4 Kas): the switch is the title, centred
   const tabs = `<div class="mtabs">${[[A, 'A'], [B, 'Z']].map(([r, k]) => `<button data-v="${k}" aria-pressed="${team === r.team}"><i style="background:${TCOL(r.team)}"></i><b>${esc(SN(r.team))}</b><small>${r.gp || 0} GP</small></button>`).join('')}</div>`;
   if (MUN()) return cat;   // F93: phones — the players live in the team's bottom sheet (tap the team at the top)
   return `${cat}<div class="mps mpsc">${seg}</div>${HALF2(w) ? halfDay(w) : ''}${tabs}<div class="md pl md2">${ptable(w, team)}</div>`; }
@@ -9073,7 +9078,7 @@ document.addEventListener('click', e => { if (typeof pPop === 'undefined' || !pP
   e.stopPropagation(); e.preventDefault(); pPop = ''; const y = scrollY; paint(); scrollTo(0, y); }, true);   // the tap only closes the picker
 let TNWO = '';   // F192: which of Waiver / Draft is open on the team page
 function musHTML(w, R){ const t = R.team, isCur = w === CUR && LIVEOK, on = outNote(w, t);
-  const seg = HALF2(w) ? halfSeg(w) + (phOf(w) && !w.upcoming ? '' : pjPill(w)) : isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey0(w) && w.upcoming ? `<span class="pseg2 mpsg" role="group"><button data-p="week" aria-pressed="true">Weekly totals</button></span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F178: a week not started — Weekly totals + the Projected switch, like this week; F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
+  const seg = HALF2(w) ? halfSeg(w) + pjPill(w) : isCur ? `<span class="pseg2 mpsg" role="group">${[['week', 'Weekly totals'], ['today', "Today's stats"]].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</span>${pjPill(w)}` : pjKey0(w) && w.upcoming ? `<span class="pseg2 mpsg" role="group"><button data-p="week" aria-pressed="true">Weekly totals</button></span>${pjPill(w)}` : pjKey(w) ? '' : '<b class="mpst">Weekly totals</b>';   // F178: a week not started — Weekly totals + the Projected switch, like this week; F157a: a week not started — no "Projected weekly totals" title (the purple numbers and the switch row say it)
   const nt = on.length ? `<div class="musn">${on.map(x => esc(x.replace(/ out(, |$)/, ' out — not counted$1'))).join('<br>')}</div>` : '';
   return `<div class="sheet on mus${MUSIN ? ' musin' : ''}" id="mus" role="dialog" aria-label="${esc(SN(t))} players"><div class="box" style="--mtc:${TCOL(t)}"><div class="mush m2a" style="--tc:${TCOL(t)}"><i class="tav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span class="musn0"><b data-tm="${esc(t)}" title="Team page">${esc(SN(t))} <i class="m2ar">›</i></b><small>${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return o ? `vs ${esc(SN(o))} · Week ${w.week}` : `Week ${w.week}`; })()}</small></span><span class="m2rt">${(() => { const o = (R.actual || {}).opp, v = o && (R.vs || {})[o]; return v && !w.upcoming && played(w) && (v[0] || v[1] || v[2]) ? `<b class="m2sc">${v[0]}–${v[1]}${v[2] ? '–' + v[2] : ''}</b>` : ''; })()}<span class="m2gp">${gpBar(w, t, R.gp)}</span></span><button class="x" data-musx aria-label="Close">✕</button></div>
     <div class="mps mpsc m2r">${seg || ''}${EDOK(w, t) ? `${LUE[LUK(w, t)] ? `<button class="m2ed m2rs" data-lud="reset" data-luw="${w.week}" data-lut="${esc(t)}">Reset</button>` : ''}<button class="m2ed${LUED === t ? ' on' : ''}" data-lud="${LUED === t ? 'done' : 'edit'}" data-luw="${w.week}" data-lut="${esc(t)}" aria-label="${LUED === t ? 'Done editing' : 'Edit lineup'}">${LUED === t ? 'Done' : '✎ Edit'}</button>` : ''}</div>${HALF2(w) ? halfDay(w) : ''}<div class="md pl md2">${ptable(w, t)}</div>${nt}</div></div>`; }
@@ -9167,7 +9172,7 @@ function ptable(w, team, compact){
   if (pScope === 'proj') { pScope = 'week'; pjOn = true; }
   if (H2 && pScope === 'today' && (!HK || HTODAY() < HR[0] || HTODAY() > HR[1])) pScope = 'week';   // F210: Today only inside the half we are in
   // F102 (docs/projeksiyon.md E3): Projected — every starter's projected week (done so far + still expected), the team total under them
-  const PJM = (!HK || w.upcoming) && !!pjKey(w) && ((pjOn && pScope !== 'today') || !isCur), PJT = {g: 0, sched: 0, pms: 0, l: zero()};
+  const PJM = !!pjKey(w) && ((pjOn && pScope !== 'today') || !isCur), PJT = {g: 0, sched: 0, pms: 0, l: zero()};
   const PRE = w.upcoming || !played(w);   // K366
   const today = pScope === 'today';
   const PJD = today && isCur && pjOn && !!pjKey(w), PDT = {...zero(), gp: 0, g: 0};   // tonight's projection for games not started (Projected on)
@@ -9212,7 +9217,7 @@ function ptable(w, team, compact){
       let lr = null; if (PJD && l && g && g.state === 'in' && !bn) { const r = pjRest(w, s); if (r.liveTot) { PDT.live = 1; lr = {...l}; KEYS.forEach(c => { lr[c] = (l[c] || 0) + r.liveTot[c]; PDT[c] += r.liveTot[c]; }); } }
       row = lr ? cells(pjDec(lr)) : l ? cells(l) : g && isO && g.state !== 'post' ? OUTR : pj && pj.g > 0 ? cells(pjDec(pj.l)) : (!g || g.state === 'pre') ? dash : cells({...zero(), gp: 0}); }
     // K324 (Serhat 15 Kas): a locked week's bench has no projection; a week not started yet projects the bench too (who to start)
-    else if (PJM && (!bn || PRE)) { const x = HK ? pjLineH(w, s, HR) : pjLine(w, s), PG = false && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
+    else if (PJM && (!bn || PRE)) { const x = HK ? (w.upcoming ? pjLineH(w, s, HR) : pjLineL(w, s, HR)) : pjLine(w, s), PG = false && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
       const pms = x.rest.outd || 0;   // K307: projected "0.9/1 left", absences "+1 missed"
@@ -9489,11 +9494,12 @@ const qRate = n => { const Q = D.qr || {}; return (Q.players || {})[n] != null ?
 function pjLiveP(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
   if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
   if (tg === 'O' && r && d < r) return 0; return p; }
-function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
+function pjRest(w, s, R){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
   if (!x) { out.sched = leftOf(w, s); return out; }
   out.outd = 0; const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay(), base = x.g ? Object.fromEntries(KEYS.map(c => [c, (x.tot[c] || 0) / x.g])) : zero(), bm = (x.pg || {}).min || 1;
   if (x.pg && x.pg.fg != null) base.fgm = base.fga * x.pg.fg; if (x.pg && x.pg.ft != null) base.ftm = base.fta * x.pg.ft;   // the week totals are rounded to one decimal: makes come from the exact projected percentage
-  (x.days || []).forEach(([d, p, m]) => { if (w === CUR && LIVEOK) { if (d < today) return;      // a day already played is in his real line, never twice
+  (x.days || []).forEach(([d, p, m]) => { if (R && (d < R[0] || d > R[1])) return;   // K763: one half of a two-week matchup
+    if (w === CUR && LIVEOK) { if (d < today) return;      // a day already played is in his real line, never twice
         if (d === today) { const g = LV.today && LV.today.games.find(g => g.teams.includes(team)), lv = LV.today && LV.today.players[nm(s.player)];
           // K309 (Serhat 15 Kas 02:20, Powell: Projected = Weekly total while his game was on): a game in progress adds what is left of it —
           // the minutes left = min(expected − played, expected × share of the game left), at the projected per-minute rate; he is on the floor, so p = 1
@@ -9504,7 +9510,7 @@ function pjRest(w, s){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.p
     out.sched++; p = pjLiveP(s.player, d, p);
     // K441: a game he is out for (the projection's own day list, after today's injury news) — the one count every GP / out number uses
     if (p <= 0) { if ((x.drop || []).some(z => z[0] === d && z[1] !== 'b2b') || (w === CUR && LIVEOK && d === today)) out.outd++; return; }   /* K565 (Serhat 22 Kas 18:42, Powell Out today, 22/27 over 0/4 GP): a game today he is out for by the live report drops too */ out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
-  out.drop = (x.drop || []).filter(d => !(w === CUR && LIVEOK) || d[0] >= today);
+  out.drop = (x.drop || []).filter(d => (!(w === CUR && LIVEOK) || d[0] >= today) && (!R || (d[0] >= R[0] && d[0] <= R[1])));
   // Serhat 28 Kas 17:41 (S407): weeks past W+4 carry only the week's totals (no game-by-game list, to keep the page light) — use them as they are
   if (!x.days && x.tot && x.g) { out.g = x.g; out.sched = Math.round(x.g_sched || x.g); out.tot = {...zero(), ...x.tot}; out.min = ((x.pg || {}).min || bm) * x.g; }
   return out; }
@@ -9519,8 +9525,13 @@ function pjLineH(w, s, R){ const x = pjLine0(w, s); if (!R) return x; const tm =
   const n = (a, b, p) => Object.entries(D.nsched || {}).filter(([d, gs]) => d >= a && d <= b && (!p || (d >= P[0] && d <= P[1])) && (gs || []).some(g => g[0] === tm || g[1] === tm)).length;
   const gW = n(w.start, w.end), gH = n(R[0], R[1], 1),   /* K680: the week's games over the ones in his half */ f = gW ? gH / gW : 0, l = zero(); KEYS.forEach(c => l[c] = (x.l[c] || 0) * f); l.min = (x.l.min || 0) * f;
   return {gp: 0, g: x.g * f, sched: gH, l, rest: {...x.rest, drop: x.rest.drop.filter(d => d[0] >= R[0] && d[0] <= R[1]), outd: 0}}; }
+// K763 (Serhat 1 Ara 10:50, "projected açıkken sadece total görünüyor"): a half of a two-week matchup that is going on — his real line in that
+// half so far + the projection of the half's days still to come (the 2nd half before it starts = projection only); his own starter days only ("part")
+function pjLineL(w, s, R){ const P = PARTR(w, s, R); if (!P) return {gp: 0, g: 0, sched: 0, l: {...zero(), min: 0}, rest: {g: 0, sched: 0, min: 0, tot: zero(), drop: [], outd: 0, has: true}};
+  const l = lineR(w, s.player, P[0], P[1]), r = pjRest(w, s, P), t = zero(); if (l) KEYS.forEach(c => t[c] += l[c] || 0); KEYS.forEach(c => t[c] += r.tot[c]);
+  t.min = (l ? l.min || 0 : 0) + r.min; const gp = l ? l.gp : 0; return {gp, g: gp + r.g, sched: gp + r.sched, l: t, rest: r}; }
 // K680 (Serhat 24 Kas 21:44: "52 left, ama 20 + 29"): a week to come where he starts in one half only ("part") — his projection covers that half
-function pjLine(w, s){ return s.part && w.upcoming && HALF2(w) ? pjLineH(w, s, [w.start, w.end]) : pjLine0(w, s); }
+function pjLine(w, s){ return s.part && w.upcoming && HALF2(w) ? pjLineH(w, s, [w.start, w.end]) : s.part && HALF2(w) && w === CUR && LIVEOK ? pjLineL(w, s, [w.start, w.end]) : pjLine0(w, s); }   // K764: a starter of one half only, during the matchup
 function pjLine0(w, s){ const l = lineOf(w, s.player, 'week'), r = pjRest(w, s), t = zero(); if (l) KEYS.forEach(c => t[c] += l[c] || 0); KEYS.forEach(c => t[c] += r.tot[c]);
   t.min = (l ? l.min || 0 : 0) + r.min; const gp = l ? l.gp : 0; return {gp, g: gp + r.g, sched: gp + r.sched, l: t, rest: r}; }
 // projected rows show whole numbers; made / attempted are rounded together so the percentage beside them stays the projected one (not "10/10")
@@ -9563,7 +9574,10 @@ function projPair(w, a, b){
 // F124: who may play which slot (Yahoo eligibility, else ESPN's position); BN / Util take anyone; IL is not edited
 const ELIG = n => String((D.yelig || {})[n] || (D.ppos || {})[n] || '').split(/[\/,]/).map(x => x.trim()).filter(Boolean);
 const SLOTOK = (pos, n) => pos === 'Util' || pos === 'BN' || ELIG(n).includes(pos);
-const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && !played(w) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || (w.upcoming && t === oppIn(w, sel.value)));   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
+const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && (!played(w) || H2PRE(w)) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || (w.upcoming && t === oppIn(w, sel.value)));   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
+// K764 (Serhat 1 Ara 10:50, "2nd week'i edit edemiyorum"): a two-week matchup going on — its 2nd half can be edited on the 2nd wk tab until that half starts
+// (Yahoo locks it on its own Monday); the 1st half and Total stay locked once games are played
+const H2PRE = w => { const h = HALF2(w); return !!h && phOf(w) === 2 && HTODAY() < h; };
 function luSwapped(w, t, p, q, any){ const base = rosterRaw(w, t).map(x => ({...x})), a = base.find(x => x.player === p), b = base.find(x => x.player === q);
   // K480 (Serhat 21 Kas 03:48, "edit lineup'ta IL'i değiştiremiyorum"): an IL slot swaps too — the player going into IL must be out (O / IL / on the out list)
   /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league) */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : any || SLOTOK(slot, n);   // K740: any = a what-if that ignores Yahoo eligibility
@@ -10418,7 +10432,7 @@ function pcard(name){
       // Serhat 24 Kas 22:45 (DiVincenzo, no games yet): the projection's own minutes (ros.min) and usage from its per-game line, not this season's games
       const mR = pg.min || y.min || (S0 && S0.t.gp ? S0.t.min / S0.t.gp : 0), uR = pg.fga != null && mR ? usg({fga: pg.fga, fta: pg.fta || 0, tov: pg.tov || 0, min: mR}) : S0 ? usg(S0.t) : null;
       return row('ROS', meta(y.g != null ? +y.g : null, mR, uR), zt9(x.z), x.cells, x.rk, true, [mR, uR]); })() : '';
-    const O = (older('rows') || []).map(r => { const mO = r.t.gp && r.t.min > 60 ? r.t.min / r.t.gp : r.t.min, uO = usg(r.t); return row(r.lab, meta(r.t.gp != null ? r.t.gp : r.t.g, mO, uO), zt9(r.z), cell9(r.t, r.z, true), r.rk, false, [mO, uO]); });
+    const O = (older('rows') || []).map(r => { const mO = r.t.gp && r.t.min > 60 ? r.t.min / r.t.gp : r.t.min, uO = usg(r.t), tmO = (SFX[String(r.t.y || QY)] || [])[1];   /* K706 (Serhat 27 Kas 11:47): the team he played for that season, when we know it */ return row(r.lab + (tmO ? ' · ' + tmO : ''), meta(r.t.gp != null ? r.t.gp : r.t.g, mO, uO), zt9(r.z), cell9(r.t, r.z, true), r.rk, false, [mO, uO]); });
     const more = O.length > 1 ? `<details class="g2more"><summary>More seasons<span>${(older('rows') || []).slice(1).map(r => esc(r.lab)).join(' · ')}</span></summary>${O.slice(1).join('')}</details>` : '';
     const hd = `<div class="g2kh"><div class="n1c avc">${MUH}${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div><span>RANK</span></div>`;
     return `<div class="avpn g2p">${hd}${rec}${ros}${O[0] || ''}${more}</div>`; })();
@@ -10508,12 +10522,16 @@ function pcard(name){
   const g2V = z => z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.');
   const g2Up = nextG ? UPG('g2') : '';
   const g2Pl = !RV.length ? '' : `<div class="g2kh g2gk"><div class="n1c avc">${MUH}${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div><span>v</span></div>${RV.map((g, i) => {
-      const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), u = USG(g), r = (res(g.date, tm) || '').replace(/<\/i>/, ' ').replace(/<[^>]+>/g, '').replace(/ · $/, '');
+      const x = i >= GLM ? ' glx' : '', tm = g.team || nba, live = g.live || (LIVEG && g.date === LV.today.date), u = USG(g);
+      // K700 (Serhat 25 Kas 23:40, D. Mitchell "Q3 8:05", no score): a game going on shows the score so far (his team first, ahead / behind) and his minutes;
+      // when it is over the row turns into the usual W / L line
+      const lsc = live && LIVEG && LIVEG.score ? (() => { const o = LIVEG.teams.find(t => t !== tm) || '', a = LIVEG.score[tm], b = LIVEG.score[o]; return a != null && b != null ? `${a > b ? 'up' : a < b ? 'down' : 'tied'} ${a}–${b}` : ''; })() : '';
+      const r = lsc || (res(g.date, tm) || '').replace(/<\/i>/, ' ').replace(/<[^>]+>/g, '').replace(/ · $/, '');
       const hd = (rt) => `<div class="g2h"><b>${esc(gMD(g.date))}</b><span>${ha(g.date, tm)} ${esc(g.opp)}${r ? ' · ' + esc(r) : ''}</span><i>${rt}</i></div>`;
       if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="g2r g2d${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${hd('')}<p class="g2dnp">did not play${why ? ' · ' + esc(why) : ''}</p></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
-      const rt = live ? `<i class="n1lv"></i>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}` : `<i class="g2mt">${Math.round(g.min || 0)} MIN${u != null && u > 0 ? ` · USG ${u}%` : ''}</i>`;
-      return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() || g.date === etISO() || live ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc"><div class="g2mn"><b>${Math.round(g.min || 0)}</b></div><div class="g2mn"><b>${u != null && u > 0 ? u + '%' : '–'}</b></div>${V.map(([k, v]) => `<div class="${mc(g, k).replace('gup', 'g').replace('gdn', 'r')}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
+      const rt = live ? `<i class="n1lv"></i>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}${g.min > 0 ? ` · ${Math.round(g.min)} MIN` : ''}` : `<i class="g2mt">${Math.round(g.min || 0)} MIN${u != null && u > 0 ? ` · USG ${u}%` : ''}</i>`;
+      return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() || live ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc"><div class="g2mn"><b>${Math.round(g.min || 0)}</b></div><div class="g2mn"><b>${u != null && u > 0 ? u + '%' : '–'}</b></div>${V.map(([k, v]) => `<div class="${mc(g, k).replace('gup', 'g').replace('gdn', 'r')}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   const gamesM = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : `<div class="g2g">${g2Up}${g2Pl}</div>`;
   // K614 (Serhat 23 Kas 13:41 / 14:08, design A): wide card (≥ 1080) — Averages and Game log as full tables: minutes, usage, makes-attempts, percentages,
   // the nine categories and the value in columns (phones keep the strips with the minutes / usage bar under them)
@@ -11152,7 +11170,7 @@ const KLAB = (n, v) => { if (v === 'Watch') return '<i class="vk vk-watch">WATCH
   const t = (D.tags || {})[n], L = t && (t.rv || 0) >= 11 ? P8LP(t.label) : [], w = ['ROSTER', 'BUBBLE', 'DROP', 'STASH', 'STREAM', 'WATCH', 'SPEC ADD'].includes(L[0]) ? L[0] : null, u = w && L[1] && /^until /i.test(L[1]) ? L[1] : '';
   if (!w) return '';
   const cl = {ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SPEC ADD': 'spec'}[w];
-  return `<i class="vk vk-${cl}">${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
+  return `<i class="vk vk-${cl}"${t.lwhy ? ` title="${esc(w + ': ' + t.lwhy)}"` : ''}>${w}${u ? ` <span class="vkd">${esc(u)}</span>` : ''}</i>`; };
 const ownerOf = n => { for (const [t, ps] of Object.entries(D.rosters || {})) if ((ps || []).some(p => p.name === n)) return t; return null; };
 // Serhat 15 Kas 02:26 ("who gains olmamış, sadece isim veriyoruz; yorumun içinde gain'i anlatalım, isimler basılabilir olsun"): player names in a
 // Claude note open their card. Full names only (rostered, with a view or with news), longest first.
@@ -11908,6 +11926,7 @@ function cpHTML(){
     <div class="cp2"><div class="cph">${side(a, 0)}<span class="cpvs">vs</span>${side(b, 1)}</div>
     <div class="cprk"><b>${rk(a)}</b><span>Rank<br>per game</span><b>${rk(b)}</b></div>
     ${/cps6/.test(per) ? `<div class="cprk cpmn"><span>${a.r ? a.r.t.gp : 0} GP</span><span>Games</span><span>${b.r ? b.r.t.gp : 0} GP</span></div>` : ''}<div class="cprk cpmn"><span>${mins(a)}</span><span>Minutes</span><span>${mins(b)}</span></div>${per}<div class="cprs">${rows}</div>
+    <p class="tcnote" aria-hidden="true"></p>
     <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`;
 }
 // the period row: the same tabs as the card's Averages (S131); the projected ones in purple, with Experimental on
@@ -11937,7 +11956,9 @@ function cpPJHTML(){ const tab = cpPer, [a, b] = CMP.map(n => ({n, r: PJL(n, tab
     <div class="cprk cpmn"><span>${mn(a)}</span><span>Minutes</span><span>${mn(b)}</span></div>${cpPerH()}<div class="cprs">${rows}</div>
     <p class="tcnote">Projected per game${wk ? '; the small number is the week total (per game × expected games)' : ''}.${note ? ' ' + note : ''}</p>
     <div class="cpact"><button class="cpadd" data-cpch="0">⇄ Change ${ln(a)}</button><button class="cpadd" data-cpch="1">⇄ Change ${ln(b)}</button></div></div></div>`; }
-function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; if (TCMP) { if (el.firstElementChild) { const t = document.createElement('div'); t.innerHTML = tcHTML(); patchDom(el, t); } else el.innerHTML = tcHTML(); tcBind(el); return; }   /* K570 (Serhat 22 Kas 18:51): a period / scale choice patches the sheet in place — a new sheet ran the opening slide-up (k430u) again, the page "jumped" */ el.innerHTML = cpHTML(); cpBind(el); }
+function cpPaint(){ const el = $('#cmp'); if (!el || !el.classList.contains('on')) return; if (TCMP) { if (el.firstElementChild) { const t = document.createElement('div'); t.innerHTML = tcHTML(); patchDom(el, t); } else el.innerHTML = tcHTML(); tcBind(el); return; }   /* K570 (Serhat 22 Kas 18:51): a period / scale choice patches the sheet in place — a new sheet ran the opening slide-up (k430u) again, the page "jumped" */   // K756 (Serhat 30 Kas 21:13 / 1 Ara 10:59, "season ros arası zıplıyor"): the player compare is patched in place too — a rebuilt sheet
+  // reloaded the photos and lost the scroll; the period note line is always there (empty on Season) so the sheet keeps its height
+  if (el.firstElementChild) { const t = document.createElement('div'); t.innerHTML = cpHTML(); patchDom(el, t); } else el.innerHTML = cpHTML(); cpBind(el); }
 function cpBind(el){
   el.querySelector('.cpbk').onclick = () => history.back(); el.querySelector('.cpx').onclick = () => closeAll();
   el.onclick = e => { if (e.target === el) history.back(); };
@@ -12319,7 +12340,7 @@ function muWide(w, me){
     const ctab = `<table class="mwct"><thead><tr><th class="t"></th>${cat.map(x => `<th>${x.c.short}</th>`).join('')}</tr></thead><tbody>${ctr(A, 'A')}${ctr(B, 'B')}</tbody></table>`;
     const stL = isLive(w) ? '' : w.final ? 'Final' : played(w) ? 'In progress' : '', edg = gpEdge(w, A.team, B.team, me);
     const NPW = pjKey0(w) && ((w === CUR && LIVEOK) || w.upcoming) && !w.final ? `<div class="mnp mnpw" role="group"><button data-pjset="0" aria-pressed="${!pjOn}">Now</button><button data-pjset="1" aria-pressed="${pjOn}">Projected</button></div>` : '';   // Serhat 24 Kas 20:54: the phone's Now | Projected tabs on computers too (no Per game, no switch)
-    const sw = HALF2(w) ? `<div class="pswr">${halfSeg(w)}${phOf(w) && !w.upcoming ? '' : NPW}</div>${halfDay(w)}` : pjKey(w) && !(w === CUR && LIVEOK) && !w.final ? `<div class="pswr pswpj">${NPW}</div>` : `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${NPW}</div>`;   // always there (hidden when not the live week) so the pane never changes height
+    const sw = HALF2(w) ? `<div class="pswr">${halfSeg(w)}${NPW}</div>${halfDay(w)}` : pjKey(w) && !(w === CUR && LIVEOK) && !w.final ? `<div class="pswr pswpj">${NPW}</div>` : `<div class="pswr"><div class="psw${w === CUR && LIVEOK ? '' : ' ph'}" data-st="${w.final ? 'Final' : w.upcoming ? 'Upcoming' : ''}">${[['week','Week total'],['today','Today']].map(([k, l]) => `<button data-p="${k}" aria-pressed="${pScope === k}">${l}</button>`).join('')}</div>${NPW}</div>`;   // always there (hidden when not the live week) so the pane never changes height
     pane = `${REC ? `<div class="crh mwkh">avg = average week so far (${W.filter(x => x.week <= LASTP().week && played(x)).length > 1 ? `Weeks 1–${LASTP().week}` : 'Week 1'})</div>` : ''}<div class="mwk2">${ctab}</div>
       <div class="mwh" data-sd="${wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A'}"><div class="tA"><b data-wsd="${esc(A.team)}">${SN(A.team)}</b>${TPL(A.team)}<small>${sub(A.team)}</small></div><div class="mid"><div class="sc${PJF ? ' pjsc' : ''}">${PJF ? sc(...XSC(PJ)) : sc(s[0], s[1])}</div><div class="mu-st">${PJF ? `<span class="pjv" title="Expected categories: the sum of the nine category chances">${PJ.up ? 'Projected' : 'Projected final'}</span>` : stL}${edg ? (stL || PJF ? ' · ' : '') + edg : ''}</div>${PJ && !PJF ? `<div class="pjs pjv">Projected final <b>${XSC(PJ)[0]} – ${XSC(PJ)[1]}</b></div>` : ''}${sw}</div><div class="tB"><b data-wsd="${esc(B.team)}">${SN(B.team)}</b>${TPL(B.team)}<small>${sub(B.team)}</small></div></div>
       <div class="mwr">${(() => { const sd = wSide === B.team || (wSide !== A.team && B.team === me) ? 'B' : 'A';

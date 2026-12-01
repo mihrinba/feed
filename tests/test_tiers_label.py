@@ -192,6 +192,7 @@ def test_k599_stream_while_hot_and_window_tier():
     import datetime as dt
     hunter = {"rv": 13, "role": "own", "ros": "Top 150", "tier": "Top 150", "ros_range": ["Top 150", "150+"], "scenarios": [], "rank_now": 168}
     assert TR.final_label("ROSTER", hunter, l5=52, l14=51, mt=4.2, rank=172) == "STREAM · while hot"     # KR-59 keeps K599: no ceiling, hot
+    assert TR.final_label("ROSTER", {**hunter, "proj": {"min": 20}}, l5=52, l14=51, mt=4.2, rank=172) == "STREAM · 20-min role"   # K768 / KR-77: the role caps him
     assert TR.final_label("ROSTER", hunter, l5=150, l14=150, mt=0, rank=172) == "BUBBLE"          # orta form (KR-59: was WATCH)
     assert TR.final_label("ROSTER", {**hunter, "ros_range": ["Top 100", "150+"]}, l5=52, l14=51, mt=4.2, rank=172) == "ROSTER"   # upside var
     bassey = {"rv": 13, "role": "borrowed", "ros": "150+", "tier": "Top 100", "ros_range": ["Top 150", "150+"], "rank_now": 158, "window_end": "2026-12-12"}
