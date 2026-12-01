@@ -5,14 +5,14 @@ _Son maç günü: 2026-11-30_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~3.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
-- Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Alex Caruso (ROS Top 150–150+ · BUBBLE · görüş 2026-11-27)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
+- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
-- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 28dk 7.3p 4.7r FG %38 — Grayson Allen'den iyi değil (görüşe göre)
-- **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · H7 5 maç · son 3 maç: 22dk 16.3p 2.7r 1.0s 2.7 3PM FG %39 — Grayson Allen'den iyi değil (görüşe göre)
-- **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-30 · H7 5 maç · son 2 maç: 18dk 8.0p 5.5r 1.0b FG %78 — Grayson Allen'den iyi değil (görüşe göre)
-- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 17dk 9.7p 1.7r 2.0 3PM FG %48 — Grayson Allen'den iyi değil (görüşe göre)
+- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 28dk 7.3p 4.7r FG %38 — Neemias Queta'den iyi değil (görüşe göre)
+- **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · H7 5 maç · son 3 maç: 22dk 16.3p 2.7r 1.0s 2.7 3PM FG %39 — Neemias Queta'den iyi değil (görüşe göre)
+- **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-11-30 · H7 5 maç · son 2 maç: 18dk 8.0p 5.5r 1.0b FG %78 — Neemias Queta'den iyi değil (görüşe göre)
+- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 17dk 9.7p 1.7r 2.0 3PM FG %48 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 11/30/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
@@ -42,13 +42,13 @@ _Son maç günü: 2026-11-30_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Zach LaVine** (SAC, BENİM) Out: LaVine (knee) has been ruled out for Monday's game against the Pelicans. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
-- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Tuesday's game against the Knicks. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
-- 🆕 **Evan Mobley** (CLE, TEKGERÇEK) Out: Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks. → dakika açılabilir: Jaylon Tyson, Sam Merrill, Meleek Thomas
+- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Tuesday's game against the Knicks. → dakika açılabilir: Isaac Okoro, Patrick Williams, Buddy Hield
 - 🆕 **Myles Turner** (MIL, The Monk) Out: The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma → dakika açılabilir: Kyle Kuzma, Pete Nance, Nate Ament
+- 🆕 **Evan Mobley** (CLE, TEKGERÇEK) Out: Mobley (toe) has been cleared for full basketball activities and is expected to progress toward a return to play over the next 1-2 weeks. → dakika açılabilir: Jaylon Tyson, Sam Merrill, Meleek Thomas
 - Sakatlık listesinden çıkanlar (sahipli): Josh Giddey, Daniel Gafford, Duncan Robinson, Quenton Jackson, Zion Williamson, LeBron James, Joel Embiid
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
-- **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 — Grayson Allen'den iyi değil (görüşe göre)
+- **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: hücumda daha fazla top alıyor
   - son 3 maç: 22dk 16.3p 2.7r 1.0s 2.7 3PM FG %39 · gelecek hafta 4 maç
 - **Buddy Hield (CHI)** — ROS 150+ · görüş 2026-11-30
@@ -58,7 +58,7 @@ _Son maç günü: 2026-11-30_
   - Veride: ilk beşe girdi; hücumda daha fazla top alıyor; Cade Cunningham yokken 26dk (normalde 18); Cade Cunningham dönüşü ~2.12 bekleniyor (gelecek haftadan önce)
   - son 4 maç: 23dk 9.8p 4.2r 2.5s 1.5 3PM FG %41 · gelecek hafta 4 maç
 - **Bryce McGowens (NOP)** — ROS 150+ · görüş 2026-12-01
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~10); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 17dk (önceki maçlar 4) — o maçta Yves Missi, Herbert Jones, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~10); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 17dk (önceki maçlar 4) — o maçta Dejounte Murray, Yves Missi, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
   - son 2 maç: 22dk 10.5p 2.5r 1.0s 2.0 3PM FG %62 · gelecek hafta 4 maç
 - **Mike Conley (BOS)** — ROS 150+ · görüş 2026-11-22
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 12)
@@ -70,7 +70,7 @@ _Son maç günü: 2026-11-30_
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 25); Damian Lillard yokken 33dk (normalde 25); Damian Lillard dönüşü ~3.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 32dk 12.7p 4.3r 1.3s 1.3b 2.0 3PM FG %45 · gelecek hafta 3 maç
 - **Svi Mykhailiuk (UTA)** — ROS 150+ · görüş 2026-11-30
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce)
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor
   - son 1 maç: 28dk 18.0p 2.0r 4.0 3PM FG %58 · gelecek hafta 4 maç
 - **Jonathan Kuminga (MIN)** — ROS Top 150–150+ · görüş 2026-11-28
   - Veride: LaMelo Ball yokken 36dk (normalde 31); LaMelo Ball dönüşü ~2.12 bekleniyor (gelecek haftadan önce)
@@ -84,7 +84,7 @@ _Son maç günü: 2026-11-30_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, BLK, 3PM, FG% · geride FT%, TO · oynanan maç 9–4 · kalan maç 39–44
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 49
-- H7 önerilen ilk 10: Alex Caruso 5, Moussa Diabate 5, Tyler Herro 5, Matisse Thybulle 4, Charles Bassey 4, Austin Reaves 4, Kel'el Ware 5, Grayson Allen 5, Karl-Anthony Towns 5, John Collins 5 · yedek: Neemias Queta 5, Zach LaVine 5
+- H7 önerilen ilk 10: Moussa Diabate 5, Grayson Allen 5, Matisse Thybulle 4, Kel'el Ware 5, John Collins 5, Austin Reaves 4, Alex Caruso 5, Karl-Anthony Towns 5, Charles Bassey 4, Tyler Herro 5 · yedek: Zach LaVine 5, Neemias Queta 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (1%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +4%, REB +10%, BLK +5%, FT% -15%, TO -6%)
 
