@@ -47,26 +47,26 @@
 - +1.6 Kris Murray (MEM) · son 4 maç: 31dk 9.0p 4.5r 1.8s 1.0b FG %57 · dakikası arttı: son 3 maç 30dk (önceki maçlar 15) · ilk beşe girdi · Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +1.6 Jordan Hawkins (CHI) · son 3 maç: 23dk 12.7p 3.3r 3.0 3PM FG %44 · dakikası arttı: son 3 maç 23dk (önceki maçlar 14) · Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor · Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~3.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece yedekten: 31dk 18.0p 4.0r 2.0s 5.0 3PM FG %46 (maç değeri +4.9)
 - +1.0 Javonte Green (DET) · son 3 maç: 22dk 11.0p 5.0r 2.0s 1.3 3PM FG %41 · ilk beşe girdi · hücumda daha fazla top alıyor · Cade Cunningham yokken 26dk (normalde 18); Cade Cunningham dönüşü ~2.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
-- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-04), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
-- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 Khalifa Diop (CLE) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.8 Svi Mykhailiuk (UTA) · son 1 maç: 28dk 18.0p 2.0r 4.0 3PM FG %58 · dakikası arttı: son 3 maç 28dk (önceki maçlar 18) · hücumda daha fazla top alıyor · Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce) · Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor · gün gün: Mykhailiuk (calf) has been ruled out for Tuesday's game against Golden State. · gelecek hafta 4 maç
 - +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
+- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
+- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-04), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
 - +0.6 Zack Austin (CLE) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Nate Bittle (TOR) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 
 ## 2026-12-01 gecesi boştakilerden öne çıkanlar
 - Sam Merrill (CLE) ilk5: 29dk 20.0p 5.0r 1.0b 6.0 3PM FG %58
@@ -107,16 +107,16 @@
 - Javonte Green — French Fries (H2H Schedule Plays) — sahibi: FA
 - Aday Mara — 1 Burger 🍔 — sahibi: TheHouseNegroCollective
 - Terrence Shannon Jr — French Fries (H2H Schedule Plays) — sahibi: FA
-- Ja'Kobe Walter — 1 Burger 🍔 — sahibi: Game Time Decision
-- Jordan Poole — French Fries (H2H Schedule Plays) — sahibi: FA
 - Paul Reed — 1 Burger 🍔 — sahibi: Wonderkid
-- Kelly Oubre — French Fries (H2H Schedule Plays) — sahibi: Game Time Decision
+- Jordan Poole — French Fries (H2H Schedule Plays) — sahibi: FA
 - Saddiq Bey — 1 Burger 🍔 — sahibi: Emekli
+- Kelly Oubre — French Fries (H2H Schedule Plays) — sahibi: Game Time Decision
 - Anthony Black — 1 Burger 🍔 — sahibi: Roosters
+- Ja'Kobe Walter — French Fries (H2H Schedule Plays) — sahibi: Game Time Decision
 - Isaiah Joe — 1 Burger 🍔 — sahibi: skynet
-- Bones Hyland — Graduates — sahibi: FA
-- Ajay Mitchell — Graduates — sahibi: SRTKLR
+- Bones Hyland — 1 Burger 🍔 — sahibi: FA
 - Grayson Allen — Graduates — sahibi: Underwood
-- Jalen Smith — Graduates — sahibi: skynet
+- Ajay Mitchell — Graduates — sahibi: SRTKLR
 - Kris Murray — Graduates — sahibi: FA
+- Jalen Smith — Graduates — sahibi: skynet
 - Ayo Dosunmu — Graduates — sahibi: The Monk
