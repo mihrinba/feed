@@ -182,3 +182,22 @@ def test_check_view_v9():
     assert not codes({**base, "tier": None, "role": "out", "window": "out until ~Jan 2"})
     assert "v9_upside_p" in codes({**base, "upside": "Top 50"})
     assert "v9_upside_low" in codes({**base, "upside": "Top 120", "upside_p": "low", "upside_if": "x"})
+
+
+def test_k785_fold_into_review_without_game():
+    # LaVine 2 Ara: the watch note and the due review (Outlook after "listed out") are one note
+    ev = [{"id": "review:L:2026-12-02:due", "kind": "review", "player": "L", "must": True},
+          {"id": "watch:L:w4:hit", "kind": "watch", "player": "L", "must": True, "why": ["x"]},
+          {"id": "news:M:1", "kind": "news", "player": "M"},
+          {"id": "game:N:2026-12-01", "kind": "game", "player": "N"},
+          {"id": "review:N:2026-12-02:due", "kind": "review", "player": "N"}]
+    F = {}
+    out = events.fold_events(ev, F)
+    assert [e["id"] for e in out] == ["review:L:2026-12-02:due", "news:M:1", "game:N:2026-12-01"]
+    assert F == {"review:L:2026-12-02:due": ["watch:L:w4:hit"], "game:N:2026-12-01": ["review:N:2026-12-02:due"]}
+
+
+def test_k785_expired_and_gp_watch_are_silent():
+    import inspect
+    src = inspect.getsource(events)
+    assert 'stt == "expired" or w.get("metric") == "gp"' in src

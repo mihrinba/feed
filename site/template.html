@@ -10782,7 +10782,7 @@ const labelTarget = T => (T.scenarios || []).filter(s => s.dir === 'up' && P8T.i
 // F68: the take the view was written with (same time as the view; a weekly review before a game / injury note)
 const P8KP = {review: 0, status: 1, injury: 1, trade: 2, news: 2, watch: 3, game: 4};
 const P8SRC = (name, T) => !T || !T.at ? null : ((D.advice || {})[name] || []).filter(x => x.src !== 'a' && x.at === T.at && x.text).sort((a, b) => (P8KP[a.kind] ?? 5) - (P8KP[b.kind] ?? 5))[0] || null;
-const P8KL = {review: 'weekly review', game: 'after the game', injury: 'injury note', status: 'injury note', trade: 'trade', news: 'news', watch: 'watch'};
+const P8KL = {review: 'weekly review', game: 'after the game', injury: 'injury note', status: 'injury note', trade: 'trade', news: 'news', watch: ''};   /* K785 / S440: the follow-up's source is not named ("watch" is our notebook word) */
 // F74 (Serhat 8 Kas gece): the scenario's condition on the chart is at most ~24 characters — cut at a word, without a dangling
 // "and / his / is …", with "…"; the whole sentence is the title (hover) and is in the take under the chart
 const P8IF = s => { s = String(s || '').trim(); if (s.length <= 24) return s; const w = s.split(/\s+/), o = [];
@@ -11299,7 +11299,7 @@ function waiverPanel(me){
   const stash = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && first(n) === 'STASH' && TOPN((D.tags[n] || {}).ros) <= 100).slice(0, 3);
   const H24 = new Date(Date.now() - 864e5).toISOString(), ny = [];
   Object.entries(D.advice || {}).forEach(([n, xs]) => (xs || []).forEach(x => { if (!x.at || x.at < H24 || x.src === 'a') return;
-    if (x.kind === 'watch' && (ownerOf(n) === me || (!ownerOf(n) && /:hit$/.test(x.id || '') && ORD[first(n)] != null))) ny.push({n, at: x.at, t: /:hit$/.test(x.id || '') ? 'watch hit' : /:miss$/.test(x.id || '') ? 'watch missed' : 'watch ended'});
+    if (x.kind === 'watch' && (ownerOf(n) === me || (!ownerOf(n) && /:hit$/.test(x.id || '') && ORD[first(n)] != null))) ny.push({n, at: x.at, t: 'new note'});   /* K785 / S440: no "watch hit / missed / ended" */
     else if (!ownerOf(n) && ORD[first(n)] != null && x.verdict) ny.push({n, at: x.at, t: '→ ' + first(n), c: first(n)}); }));
   const seenN = new Set(), nys = ny.sort((a, b) => b.at.localeCompare(a.at)).filter(x => !seenN.has(x.n) && seenN.add(x.n)).slice(0, 6);
   const SNm = n => { const p = n.split(' '); return p.length > 1 ? p.slice(1).join(' ') : n; };

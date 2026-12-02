@@ -649,6 +649,12 @@ Dosyanın `log`'unda olmayan önemli bir haber varsa (sakatlık, rol, koç açı
 yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes would come back to 34; they did: 35 over three games."),
 görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
 
+**K785 (Serhat 2 Ara 16:44, LaVine: "bu our take neyin nesi … herhangi bir faydası yok"):** kural yalnız **etiketi değiştirecek** bir şeyi
+ölçer (dakika, ilk 5, kullanım, isabet, kategori). `gp` ("plays 6 of the next 6") yazma: oynayıp oynamadığını sakatlık raporu zaten söyler,
+sağlık sorusu sakatlık olayıyla cevaplanır. Maç yetmeden süresi dolan (`expired`) ve `gp` kuralları hat **sessizce** kapatır (not gelmez,
+karneye `watch_silent` ile girer). Aynı çalışmada oyuncunun maç notu yoksa izleme / haber olayları onun sakatlık / status / review olayına
+`fold` olarak biner (tek not, Outlook bir kez yenilenir).
+
 **K630 / K631 (Serhat 23 Kas 15:38–15:46, Burries: not "28+ dakika" dedi, kural 26+ ölçtü; hedef tuttu, görüş değişmedi, yeni kural "bench'te" diye yazıldı):**
 - Okura söylenen sayı makinenin ölçtüğü sayıdır: Watch notunun `bottom`'undaki "NN+ minutes" ile aynı gün yazılan `metric: "min"` kuralının `value`'su aynı (`check_takes` HATA `K630`).
 - Hedef **tuttuğunda** iki yol var: (a) görüş yükselir (kademe / etiket), ya da (b) not, hedef konduğundan beri **neyin değiştiğini** tek cümleyle adlandırır ("the start went to Rollins, so 26 off the bench is a different role") ve yeni kural bu değişikliği ölçer. Değişen bir şey yoksa (b) yoktur: hedef tuttu = yükselt. Kale direği sebepsiz kaydırılmaz.

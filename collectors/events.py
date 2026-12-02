@@ -496,6 +496,30 @@ def watch_fact(w, stt, x, gp_, rs):
             "never the words watch / condition / met / hit / trigger / 'we wanted'")
 
 
+def fold_events(ev, FOLD):
+    """KR-64 / K785: one event per player per run; the others ride on it as `fold` (FOLD: host id → folded ids)."""
+    HOST = ("game", "injury", "status", "review")
+    gm = {}
+    for e in ev:
+        k = e.get("kind")
+        if k in HOST:
+            h = gm.get(e.get("player"))
+            if h is None or HOST.index(k) < HOST.index(h.get("kind")):
+                gm[e["player"]] = e
+    keep_ev = []
+    for e in ev:
+        g = gm.get(e.get("player"))
+        if g is not None and e is not g and e.get("kind") in ("review", "watch", "news", "status", "injury"):
+            g.setdefault("fold", []).append({"id": e["id"], "kind": e["kind"], "why": e.get("why") or []})
+            g["must"] = g.get("must") or e.get("must", False)
+            FOLD.setdefault(g["id"], [])
+            if e["id"] not in FOLD[g["id"]]:
+                FOLD[g["id"]].append(e["id"])
+            continue
+        keep_ev.append(e)
+    return keep_ev
+
+
 def watch_status(w, rs, today):
     """A machine-checkable watch item (player_notes → watch_rules) against the player's games since `since`.
     {"id", "text", "metric": min|pts|…|fg|ft|starts|gp, "op": ">="|"<=", "value", "games": N, "since": date, "expires": date}
@@ -1130,7 +1154,11 @@ def main():
                 continue
             # K746 (Serhat 29 Kas 10:31: 9 watch results on free agents ranked 220–436, all "150+ stands"): a free agent outside the
             # season's top 200 gets no note for a watch result; the result is kept (events_state watch_silent, take_eval) and the event closed
-            if n not in owner and ((RK.get(n) or {}).get("rank") or 999) > WATCH_SILENT_RANK:
+            # K785 (Serhat 2 Ara 16:44, LaVine "bu our take neyin nesi … herhangi bir faydası yok"): a condition that ran out of time
+            # before enough games ("expired") and a games-played condition ("plays 6 of the next 6": the injury report already answers it)
+            # close silently — kept for the report card (watch_silent), no note
+            if stt == "expired" or w.get("metric") == "gp" or \
+                    (n not in owner and ((RK.get(n) or {}).get("rank") or 999) > WATCH_SILENT_RANK):
                 st.setdefault("watch_silent", []).append({"id": eid, "player": n, "date": today.isoformat(), "watch": w,
                                                           "result": {"status": stt, "value": x, "games": gp_}})
                 st["watch_silent"] = st["watch_silent"][-300:]
@@ -1468,19 +1496,10 @@ def main():
     # KR-64 (Serhat 27 Kas 22:01, kota: 17–23 Kas'ta aynı gün aynı oyuncuya 330 fazladan yazı): a player with a game note and other events
     # in the same run gets ONE event — the game note — carrying the others ("fold": their id, kind, why); one call answers all of them and
     # updates the view / outlook once. The folded ids count as done when the game note is written (state "folded").
-    gm = {e["player"]: e for e in ev if e.get("kind") == "game"}
-    keep_ev = []
-    for e in ev:
-        g = gm.get(e.get("player"))
-        if g is not None and e is not g and e.get("kind") in ("review", "watch", "news", "status"):
-            g.setdefault("fold", []).append({"id": e["id"], "kind": e["kind"], "why": e.get("why") or []})
-            g["must"] = g.get("must") or e.get("must", False)
-            FOLD.setdefault(g["id"], [])
-            if e["id"] not in FOLD[g["id"]]:
-                FOLD[g["id"]].append(e["id"])
-            continue
-        keep_ev.append(e)
-    ev = keep_ev
+    # K785 (LaVine 2 Ara: the watch note was written at 10:55, the due review that refreshes the Outlook after "listed out" waited for a
+    # later run): with no game note the host is the player's injury / status / review event, so one call answers all and the Outlook
+    # is refreshed in the same note
+    ev = fold_events(ev, FOLD)
     # KR-70: a quiet game note goes unless something rides on it
     RIDE = ("outlook", "k6", "k7", "rules v", "on Watch")
     # K753 (Nurkić's view kept "questionable to make his season debut" two games after it): a review held back because the player has a game

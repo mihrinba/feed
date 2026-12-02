@@ -1919,6 +1919,9 @@ def main():
         warn.extend(f"{pn} dosya: {m}" for m in check_dossier(v, FACTS.get(pn)))
         # K630 (Serhat 23 Kas 15:38, Burries: the note said "28+ minutes", the rule measured 26+): the newest minutes watch rule matches the
         # newest Watch note's own number — what we tell the reader is what the machine checks
+        # K785 (Serhat 2 Ara, LaVine "plays 6 of the next 6"): a games-played rule repeats the injury report; it is closed silently
+        if any(isinstance(w, dict) and w.get("metric") == "gp" and str(w.get("since") or "") >= "2026-12-03" for w in v.get("watch_rules") or []):
+            warn.append(f"{pn} dosya: oynadığı maç sayısını ölçen izleme kuralı (gp) yazılmaz; sağlığı sakatlık raporu söyler, kural etiketi değiştirecek bir şeyi ölçer (K785)")
         mr = [w for w in v.get("watch_rules") or [] if isinstance(w, dict) and w.get("metric") == "min" and w.get("value") is not None]
         wt = max((y for y in adv.get(pn) or [] if y.get("verdict") == "Watch"), key=lambda y: y.get("at", ""), default=None)
         if mr and wt and wt.get("at", "") >= "2026-11-23T15":   # from this rule on (older notes stay as written)
