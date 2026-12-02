@@ -376,6 +376,13 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
             # K768 / KR-77 (Serhat 1 Ara 11:12–11:18, Caruso / Allen: "sebebi while hot değil, 25 dakika oynaması"): the suffix names what caps him —
             # the projected minutes of his role — not the form that only decides STREAM over WATCH
             pm = (v.get("proj") or {}).get("min")
+            # K791 (Serhat 2 Ara 21:34, Poole "24-min role" while the view says "until Murray returns"): a role borrowed from a teammate's absence
+            # (mate_out + a window) names him — the role ends with his return (KR-77's dated period), the minutes are not the cap
+            ms = [d.get("p") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")]
+            if ms and (v.get("window") or v.get("window_end") or v.get("role") == "borrowed"):
+                fill = ((v.get("proj") or {}).get("fill") or {}).get("p") or ((v.get("proj") or {}).get("mate") or {}).get("p")
+                who = fill if fill in ms else ms[0]
+                return f"STREAM · until {who.split()[-1]} back"
             return f"STREAM · {round(pm)}-min role" if isinstance(pm, (int, float)) and pm > 0 else "STREAM · while hot"
         return "BUBBLE" if sc >= -1 else None
 

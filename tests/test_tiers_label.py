@@ -235,3 +235,13 @@ def test_k779_borrowed_role_streams():   # KR-79 (Serhat 1 Ara 15:49, Hield): a 
     assert TR.final_label("", hield, l5=36, l14=39, mt=10, rank=147) == "STREAM · until Powell back"
     assert TR.final_label("", hield, l5=160, l14=150, mt=0, rank=147) == ""
     assert TR.final_label("", {**hield, "role": "out"}, l5=36, l14=39, mt=10, rank=147) == ""
+
+
+def test_k791_borrowed_stream_names_the_teammate():
+    import tiers as TR
+    v = {"ros": "Top 150", "ros_range": ["Top 150", "150+"], "window": "until Murray returns", "proj": {"min": 24},
+         "deps": [{"k": "mate_out", "p": "Dejounte Murray"}, {"k": "min", "lo": 20, "hi": 28}]}
+    lb = TR.final_label("BUBBLE", v, owned=False, l5=90, l14=100, mt=3)
+    assert lb == "STREAM · until Murray back"
+    v2 = dict(v); v2.pop("window"); v2["deps"] = v["deps"][1:]
+    assert "until" not in (TR.final_label("BUBBLE", v2, owned=False, l5=90, l14=100, mt=3) or "")

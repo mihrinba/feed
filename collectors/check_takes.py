@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -1329,6 +1329,43 @@ def check_k748(pn, v, inj=None):
     return []
 
 
+_ROS791 = None
+
+
+def check_k791(pn, v, inj=None, team=None):
+    """K791 (Serhat 2 Ara 21:34, Poole "STREAM · 24-min role" while the view says "until Murray returns"): a window that names a teammate who is
+    on the injury report, without a mate_out for him in deps, is a borrowed role the label cannot see (KR-77: it shows the minutes cap
+    instead of "until <ad> back"). Names are matched by full name or by a last name unique on his team."""
+    global _INJ748, _ROS791
+    w = str(v.get("window") or "")
+    if not w or v.get("role") == "out":
+        return []
+    if inj is None:
+        if _INJ748 is None:
+            _INJ748 = {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+        inj = _INJ748
+    if team is None:
+        if _ROS791 is None:
+            _ROS791 = {k: (x or {}).get("team") for k, x in (load(os.path.join(RAW, "espn_rosters.json"), {}) or {}).items()}
+        team = _ROS791
+    tm = team.get(pn) or next((d.get("v") for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "team"), None)
+    if not tm:
+        return []
+    mates = [m for m, t in team.items() if t == tm and m != pn]
+    have = {d.get("p") for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "mate_out"}
+    miss = []
+    for m in mates:
+        last = m.split()[-1]
+        uniq = sum(1 for x in mates if x.split()[-1] == last) == 1
+        if (m in w or (uniq and re.search(r"\b" + re.escape(last) + r"\b", w))) and m in inj and m not in have:
+            miss.append(m)
+    if miss:
+        return [("HATA" if str(v.get("at") or "") >= "2026-12-03" else "UYARI", "k791_window_mate",
+                 f"window \"{w}\" {', '.join(miss)} adını veriyor (sakatlık raporunda) ama deps'te onun için mate_out yok: etiket ödünç rolü göremez, "
+                 f"dakika ekini gösterir (KR-77). deps'e {{\"k\": \"mate_out\", \"p\": \"{miss[0]}\"}} ekle")]
+    return []
+
+
 _K729 = re.compile(r"\bwhile [A-Z][\w'.-]+(?: [A-Z][\w'.-]+)? (?:is|remains|stays) out\b|\bstarts while\b|\buntil [A-Z][\w'.-]+(?: [A-Z][\w'.-]+)? (?:is back|returns)\b")
 
 
@@ -1371,6 +1408,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_proj_gap(pn, v)
     out += check_k500(pn, v)
     out += check_k748(pn, v)
+    out += check_k791(pn, v)
     out += check_k729(pn, v)
     out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9

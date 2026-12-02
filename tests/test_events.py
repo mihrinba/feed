@@ -224,3 +224,16 @@ def test_v132_quality_patterns():
     assert q("Top 100 if usage climbs back to 16.") == []
     assert q("Eight assists in 28 minutes. Top 100 stays.".replace("2026", "")) and \
         [c for _, c, _ in C.check_quality("X", {"text": "Top 100 stays.", "at": "2026-12-01"}, {}, {})] == []
+
+
+def test_k791_window_mate_and_notebook_outlook():
+    import check_takes as C, collections, datetime as dt
+    inj = {"Dejounte Murray": {"status": "Out"}}
+    team = {"Jordan Poole": "NO", "Dejounte Murray": "NO", "Zion Williamson": "NO"}
+    v = {"role": "own", "window": "until Murray returns", "deps": [], "at": "2026-12-03T05:00:00Z"}
+    r = C.check_k791("Jordan Poole", v, inj, team)
+    assert r and r[0][0] == "HATA" and "Dejounte Murray" in r[0][2]
+    v["deps"] = [{"k": "mate_out", "p": "Dejounte Murray"}]
+    assert C.check_k791("Jordan Poole", v, inj, team) == []
+    rs = collections.defaultdict(list)
+    assert "notebook" in events.claim_check("P", {"outlook": "He plays 24, above the 20 the view assumed."}, rs, {}, dt.date(2026, 12, 2))

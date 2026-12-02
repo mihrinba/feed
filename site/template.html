@@ -7547,7 +7547,7 @@ html body .pc1 .ow2r.ow3>em{min-width:0 !important}
 html body .tprs .tpag.tpfg{margin:0 !important;height:20px} html body .tprs .tpfg .frm.fr3b{display:flex !important;flex-direction:column;justify-content:center;height:20px;padding:0 !important} html body .tprs .frs.frs3b{height:auto;margin:0 !important;align-items:center !important} html body .tprs .frs3b .fgp{padding:0 !important}
 /* K534 (Serhat 22 Kas 11:03, N. Traore): the live injury-report note looks like the other notes — no orange line on the left, plain text; the INJURY tag says what it is */
 html body .pc1 .v1n.live{border-left:0 !important;padding-left:0 !important}
-html body .pc1 .v1n.live p.v1one{font-weight:400 !important}
+html body .pc1 .v1n.live p.v1one,html body .pc1 .v1n.live p.v1icl{font-weight:400 !important}
 html body .pc1 .v1n.v1pair .v1un p{font-weight:400 !important}
 /* K508 (Serhat 21 Kas 22:10): Weekly totals ↔ Today's stats keep the same row height — the FG / FT cells hold room for the made / tried line even when it is empty */
 html body #mus .ptb td.sh.kp{height:40px;box-sizing:border-box}
@@ -11090,9 +11090,16 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const o1 = (() => { const L = P8LP(T.label), w0 = (L[0] || '').toUpperCase(), un = L.slice(1).find(x => /^(until|while) /i.test(x)) || '';
     // K694 (Serhat 25 Kas 10:40): the market part (SELL HIGH / BUY LOW) of a joined label is a chip after the title, as in Players (S53); why on hover
     const mk = L.slice(1).find(x => x === 'SELL HIGH' || x === 'BUY LOW'), mkC = mk ? `<i class="o1mk o1mk-${mk === 'SELL HIGH' ? 'sell' : 'buy'}"${T.lwhy ? ` title="${esc(mk + ': ' + T.lwhy)}"` : ''}>${esc(mk)}</i>` : '';
-    const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : mo && (D.injRet || {})[mo.p] && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? (D.injRet || {})[mo.p] : T.window_end ? String(T.window_end).slice(0, 10) : '';
+    // K790 / S442 (Serhat 2 Ara 21:32, I. Joe "SELL HIGH until Dec 2 · ~Nov 30–Dec 5 Robinson, Cunningham back"): a teammate already back (off the
+    // injury report, or his date passed) is not a point on the line; a date already past is no "until"; the title's date and the line's point are one date
+    const TD = nbaDay(), onRep = p => !!(D.inj || {})[p], mDate = p => { const r = (D.injRet || {})[p]; return r && r > TD && onRep(p) ? r : ''; };
+    const MS = T.role !== 'out' ? (T.deps || []).filter(d => d && d.k === 'mate_out' && d.p && mDate(d.p)).sort((x, y) => mDate(x.p) < mDate(y.p) ? -1 : 1) : [];
+    const fut = x => x && x > TD ? x : '';   // a window that ends today is over (tonight's game is the first back)
+    const good = x => TOPN(V11N(x || '')) <= 150, end = T.role === 'out' && T.return ? String(T.return).slice(0, 10) : MS.length >= 2 ? mDate(MS[MS.length - 1].p) : mo && mDate(mo.p) && T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? mDate(mo.p) : fut(T.window_end ? String(T.window_end).slice(0, 10) : '');
     const C = {ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
-    const sub = un || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
+    const unD = (/^until ([A-Z][a-z]{2} \d+)$/.exec(un) || [])[1], unISO = unD ? (() => { const d = new Date(`${unD} 2000 12:00 UTC`), m = d.getUTCMonth() + 1, y0 = +TD.slice(0, 4) - (+TD.slice(5, 7) < 8 ? 1 : 0);
+      return `${m >= 8 ? y0 : y0 + 1}-${String(m).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; })() : '', unPast = !!unISO && unISO <= TD;
+    const sub = (un && !unPast ? (end && unD ? 'until ' + V1D(end) : un) : '') || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
     const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'next weeks' + (T.role === 'out' ? '' : mn ? `\n${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
     const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
     const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
@@ -11100,8 +11107,8 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const nd = (al, l, b, sm, c) => `<div class="o1n o1n-${al}"${al === 'm' ? ` style="left:${l}%"` : ''}><i class="o1d-${c}"></i><b>${esc(b)}</b><small>${esc(sm)}</small></div>`;
     // K779 / KR-79 (Serhat 1 Ara 15:49, Hield: Powell ~Dec 3, Wilson Dec 13): two (or more) teammates whose absence the role hangs on are one point
     // on the line — their return dates as a range ("~Dec 3–13"), both names — not two points (the line stays light)
-    const mR = T.role !== 'out' ? (() => { const ms = (T.deps || []).filter(d => d && d.k === 'mate_out' && d.p && (D.injRet || {})[d.p]).sort((x, y) => D.injRet[x.p] < D.injRet[y.p] ? -1 : 1); if (ms.length < 2) return null;
-      const ds = ms.map(d => D.injRet[d.p]).sort(), a = ds[0], z = ds[ds.length - 1], f = x => new Date(x + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+    const mR = T.role !== 'out' ? (() => { const ms = MS; if (ms.length < 2) return null;
+      const ds = ms.map(d => mDate(d.p)).sort(), a = ds[0], z = ds[ds.length - 1], f = x => new Date(x + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
       return {d: a === z ? '~' + f(a) : a.slice(0, 7) === z.slice(0, 7) ? `~${f(a)}–${+z.slice(8)}` : `~${f(a)}–${f(z)}`, who: ms.map(d => ln(d.p)).join(', ') + ' back'}; })() : null;
     const rail = ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
@@ -11157,6 +11164,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   // K696 / S403 (Serhat 25 Kas, Reaves): the live injury line is dropped when a news note already carries the same text (compared without
   // punctuation / case / spacing, its first 80 letters either way) — the same ESPN item came twice, from the news feed and the injury report
   const NRM = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), icN = IC && IC.c ? NRM(IC.c) : '', dupIC = !!icN && newsTxt.some(t => { const x = NRM(t); return x.includes(icN.slice(0, 80)) || icN.includes(x.slice(0, 80)); });
+  // K789 (Serhat 2 Ara 21:26, Powell: a closed live Injury row was empty — .v1one is hidden when closed): its text is a plain paragraph (v1icl)
   // K736 / S414 (Serhat 28 Kas 23:04, Herro): the live injury note has no title — it was the text's first sentence cut at 70 characters, the same words twice
   // K788 / S441 (Serhat 2 Ara 20:39 Thybulle, 20:53 Edey): a note that says he is cleared ("not listed on the injury report", "will play",
   // "available") is tagged Cleared, not Injury; and when his newest injury note (≤ 4 days) said questionable / doubtful / out but the injury
@@ -11165,7 +11173,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   if (injNew && !(name in (D.inj || {})) && /\b(questionable|doubtful|out|game-time|day-to-day|probable)\b/i.test(injNew.t) && Date.now() - Date.parse(injNew.at) < 4 * 864e5 && !(clrNew && clrNew.at >= injNew.at))
     { const ca = D.injAt ? new Date(D.injAt).toISOString() : new Date().toISOString();
     items.push({at: ca, h: `<div class="v1n clr v2n" data-at="${esc(ca)}"><div class="v1hd"><span class="v1tg v1tg-c">Cleared</span></div><p>No longer on the injury report.</p><div class="v1m">ESPN injury report${D.injAt ? ' (live) · ' + day(ca) : ''}</div></div>`}); }
-  if (IC && IC.c && !dupIC) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
+  if (IC && IC.c && !dupIC) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span></div><p class="v1icl">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   const USED = new Set(Object.values(UND));
   // K641 (Serhat 23 Kas 19:10, Bassey): a box-score recap ("recorded 13 points … during Sunday's win") of a game we wrote a game note on says nothing new — not shown; without our note it stays
   const RECAP = /\b(recorded|ended with|finished with|posted|totaled|tallied|produced|logged|supplied|contributed|had)\b[^.]*\b(points?|rebounds?|assists?)\b/i, GN = adv.filter(x => x.kind === 'game' && x.date).map(x => x.date);

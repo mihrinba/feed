@@ -377,6 +377,10 @@ def claim_check(n, v, by, hist, today):
     the outlook's category claims are tested against his games — "X, Y and Z hold" (this season's per-game against last season's),
     "efficient finishing" (FG%), "free throws / threes above his past seasons" (last 14 days against last season). → reason or None."""
     t = str(v.get("outlook") or "")
+    # K791 (Serhat 2 Ara, Poole "above the 20 the view assumed"): our notebook words in the outlook → rewrite (K766 checks notes, this the outlook)
+    m = re.search(r"\b(?:the|our) view (?:assumed|expected|set|wanted|had)\b|\bthe \d+(?:\.\d+)? we set\b|\bwatch(?:es)? (?:is |are |was |were )?(?:met|hit|missed)\b", t, re.I)
+    if m:
+        return f"the outlook uses our notebook words (\"{m.group(0)}\")"
     rs = [r for r in by.get(n) or [] if r.get("played", True) and (r.get("min") or 0) > 0]
     if len(rs) < 6:
         return None
