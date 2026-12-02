@@ -8977,6 +8977,18 @@ function leftOf(w, s){
 const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => n + leftOf(w, s), 0);
 // K307 (Serhat 15 Kas, taslak onaylandı 16:27): games a starter misses through absence this week — outside the "/28" total, shown as "+3 missed".
 // Upcoming week: his team's games minus the ones from his return. This week (live): finished team games he did not play + games left he is out for.
+// K783 (Serhat 2 Ara 16:33, "out calculation and representation in players and also totals is weird"): one count for every view of a range
+// (a half, Total): his team's games in the range = played + out + still to play. Out = games already gone he did not play + games to come the
+// projection has him out for (its own day list; without a projection: Out and before his return date). Both Projected on and off, rows and totals.
+function gpR(w, s, R){ const P = s.part ? PARTR(w, s, R) : R; if (!P) return {gp: 0, out: 0, n: 0};
+  const tm = (D.nbaTeam || {})[s.player] || s.nba, t = HTODAY(), T = LV.today; if (!tm) return {gp: 0, out: 0, n: 0};
+  const l = lineR(w, s.player, P[0], P[1]), gp = l ? l.gp : 0;
+  const days = Object.entries(D.nsched || {}).filter(([d, gs]) => d >= P[0] && d <= P[1] && (gs || []).some(g => g[0] === tm || g[1] === tm)).map(([d]) => d);
+  const gone = d => d < t || (d === t && T && T.date === t && (((T.games || []).find(x => x.teams.includes(tm)) || {}).state || 'pre') !== 'pre');
+  const past = days.filter(gone).length;
+  let fo; if (pjHas(w, s)) fo = pjRest(w, s, P).outd || 0;
+  else { const isO = (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O', ret = (D.injRet || {})[s.player]; fo = isO ? days.filter(d => !gone(d) && (!ret || d < ret)).length : 0; }
+  const out = Math.max(0, past - gp) + fo; return {gp, out, n: Math.max(0, days.length - out)}; }
 function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D.out || []).includes(s.player) || (D.inj || {})[s.player] === 'O';
   if (w.upcoming) { const r = pjHas(w, s) ? pjRest(w, s) : null; if (r) return r.outd || 0;
     return out ? Math.max(0, ((w.games || {})[tm] || 0) - leftOf(w, s)) : 0; }
@@ -8984,6 +8996,7 @@ function missOf(w, s){ const tm = (D.nbaTeam || {})[s.player] || s.nba, out = (D
   if (w.final) { let g = 0; Object.entries(D.nsched || {}).forEach(([d, gs]) => { if (d >= w.start && d <= w.end && gs.some(x => x[0] === tm || x[1] === tm)) g++; });
     const l = lineOf(w, s.player, 'week'); return Math.max(0, g - (l ? l.gp : 0)); }
   if (!(w === CUR && LIVEOK)) return 0;
+  if (D.nsched) return gpR(w, s, [w.start, w.end]).out;   // K783: the same count as the rows
   const today = D.demoLive ? D.demoLive.date : nbaDay(), ret = (D.injRet || {})[s.player], l = lineOf(w, s.player, 'week'), gp = l ? l.gp : 0;
   let past = 0, fut = 0;
   Object.entries(D.schedule || {}).forEach(([d, ts]) => { if (!ts.includes(tm)) return;
@@ -9213,7 +9226,7 @@ function ptable(w, team, compact){
   // F179 (Serhat 21 Kas 20:01, "gösterim şeklimiz rosterdaki ile neredeyse aynı olmalı"): on phones the sheet's rows carry the per-game rank like Team › Roster
   const RKM = MUN() ? (() => { const LP = LASTP(), pool = playerPool(LP, true); zScores(pool, LP, true); pool.sort((a, b) => b.zt - a.zt); const m = {}; pool.forEach((r, i) => { m[r.name] = i + 1; }); return m; })() : null;
   let rpM = '', ZT = 0; const nameCell = (s, sub, gpH) => `${LUED === team && EDOK(w, team) && s.player ? LUPS(w, team, s, 'rp') : `<td class="rp">${esc(s.pos)}${rpM !== '' ? `<small class="rpm" title="Minutes played tonight">${rpM}m</small>` : ''}</td>`}<td class="n">${PLPH(s.player)}<b${s.af ? ' class="af" title="Filled from the bench: an empty starting slot"' : ''}><span data-s="${esc(pshort(s.player).replace(/^[A-Z]\. /, ''))}|${esc(pshort(s.player, 0))}">${esc(pshort(s.player))}</span>${s._tg || ''}${RKM && s.player ? `<em class="tprk">${RKM[s.player] ? '#' + RKM[s.player] : '–'}</em>` : ''}${gpH ? `<em class="ngp">${gpH}</em>` : ''}${(D.inj || {})[s.player] ? `<sup class="ijx" title="${esc(IJN(D.inj[s.player]))}" aria-label="${esc(IJN(D.inj[s.player]))}">${esc(D.inj[s.player])}</sup>` : ''}</b><small>${sub}${(D.inj || {})[s.player] ? `<span class="ijw"> · <i class="ijs">${esc(D.inj[s.player])}</i></span>` : ''}</small></td>`;   // injury goes on the small line, so the name has room
-  const tot = {...zero(), gp: 0}; let left = 0;
+  const tot = {...zero(), gp: 0}; let left = 0, OUTT = 0, NT = 0;   // K783: the total out and /N = the rows summed
   // Today shows the same players in the same order as Total; only the cells change
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
   const OUTR = dash; let nTd = 0, dimR = false;   // S250 (Serhat 21 Kas 02:49): Today — no "OUT" across the row; dashes, and the row is faded
@@ -9243,14 +9256,15 @@ function ptable(w, team, compact){
     else if (PJM && (!bn || PRE)) { const x = HK ? (w.upcoming ? pjLineH(w, s, HR) : pjLineL(w, s, HR)) : pjLine(w, s), PG = false && !isCur, LL = PG ? pjPgL(x.l, x.g) : pjInt(x.l);
       if (!bn) { PJT.g += x.g; PJT.sched += x.sched; KEYS.forEach(c => PJT.l[c] += x.l[c]); }
       const why = x.rest.drop.filter(d => d[1] === 'b2b').length ? 'B2B rest' : '';   // K374: "out" is already in "+N out" (no "+4 out · out · O")
-      const pms = x.rest.outd || 0;   // K307: projected "0.9/1 left", absences "+1 missed"
-      if (!bn) PJT.pms += pms;   // K428: the total's /N = the rows' /N summed (only future outs leave it; past misses are not in sched)
-      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${Math.max(0, x.sched - pms)} GP${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
+      const q = (w === CUR && LIVEOK) ? gpR(w, s, HK ? HR : [w.start, w.end]) : null, pms = q ? q.out : x.rest.outd || 0, pN = q ? q.n : Math.max(0, x.sched - pms);   // K783: past misses in the range + the projection's outs; /N = the range's games − out
+      if (!bn) { PJT.pms += pms; OUTT += pms; NT += pN; }
+      gpH = `<i class="pjv pjg">${x.g.toFixed(1)}</i>/${pN} GP${pms ? ` <span class="gpms">+${pms} out</span>` : ''}`;   // S196 (Serhat 22:52): outs not inside the /N
       const zz = x.g > 0 ? PJZ(PG ? pjPgL(x.l, x.g) : x.l, PG, MUB) : null; if (!bn && zz != null) ZT += zz;   // F124
       sub = `${esc(s.nba)}<span class="sgp"> · ${gpH}</span>${why ? `<span class="sb2b"> · ${why}</span>` : ''}${x.rest.has || !x.rest.sched ? '' : '<span class="sb2b"> · no projection yet</span>'}${ZTAG(zz)}${LUD(w, team, s)}`;
       row = x.g > 0 || x.gp ? cells(LL) : dash; }
-    else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0 && (!PR || (HTODAY() >= PR[0] && HTODAY() <= PR[1])), ms = missOf(w, s), MS = ms ? ` <span class="gpms">+${ms} out</span>` : '';   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
-      gpH = (lv ? `${g - 1}<sup class="gplv gpsup">+1</sup>/${g + L} GP` : `${g}/${g + L} GP`) + MS;   /* K588 (Serhat 22 Kas 22:54): "3⁺¹/4 GP", GP written */   // K307: "1 +1 live /3", "0/0 +4 missed"
+    else { const g = l ? l.gp : 0, lv = onCourt(s) && g > 0 && (!PR || (HTODAY() >= PR[0] && HTODAY() <= PR[1])), q = (w === CUR && LIVEOK) && !today ? gpR(w, s, HK ? HR : [w.start, w.end]) : null, ms = q ? q.out : missOf(w, s), MS = ms ? ` <span class="gpms">+${ms} out</span>` : '';   // K783: out in this view's range   // live game: not counted as played yet; GP stays plain, the green dot by the name says he is on court (K1)
+      const nN = q ? q.n : g + L; if (!bn && q) { OUTT += ms; NT += nN; }
+      gpH = (lv ? `${g - 1}<sup class="gplv gpsup">+1</sup>/${nN} GP` : `${g}/${nN} GP`) + MS;   /* K588 (Serhat 22 Kas 22:54): "3⁺¹/4 GP", GP written */   // K307: "1 +1 live /3", "0/0 +4 missed"
       // F32 (a): the game count stays the schedule's; a B2B night we expect him to sit is named next to it (the projection uses one game less)
       const bz = XP() && w === CUR ? ((((D.proj || {}).players || {})[s.player] || {}).cur || {}).drop || [] : [], br = bz.filter(d => d[1] === 'b2b');
       if (!g && !L && !ms && w !== CUR && ((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player))) gpH = 'out';   // K277: an upcoming week he misses whole (Markkanen)
@@ -9266,9 +9280,9 @@ function ptable(w, team, compact){
   const bnr = BNL.length ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
   // K390 (Serhat 17 Kas 18:38: "+15.92 sığmamış"): the value sits beside the label, the right side keeps games + the team's "+N out"
   // Serhat 17 Kas 22:46: "31.4/34 +4 out" — the confirmed outs are the +N, not inside the /N (as the team line "6 /34 +4 out")
-  const tmo = teamMiss(w, team), totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${false && !isCur ? 'Per game' : 'Projected'}</span>${ZTAG(PJT.g ? ZT : null)}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${Math.max(0, PJT.sched - PJT.pms)} GP${tmo ? ` <span class="mu-ox">+${tmo} out</span>` : ''}</small></td>${PJT.g ? cells(false && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
+  const LV7 = w === CUR && LIVEOK && !today, tmo = LV7 ? OUTT : teamMiss(w, team), totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${false && !isCur ? 'Per game' : 'Projected'}</span>${ZTAG(PJT.g ? ZT : null)}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${LV7 ? NT : Math.max(0, PJT.sched - PJT.pms)} GP${tmo ? ` <span class="mu-ox">+${tmo} out</span>` : ''}</small></td>${PJT.g ? cells(false && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
     : PJD && (PDT.g > 0 || PDT.live) ? (() => { const T = {...zero()}; KEYS.forEach(c => T[c] = (tot[c] || 0) + PDT[c]); return `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>Projected today</span></b><small>${tot.gp ? tot.gp + ' played + ' : ''}<i class="pjv pjg">${PDT.g.toFixed(1)}</i> GP</small></td>${cells(pjDec(T))}</tr>`; })()
-    : `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? `${tot.gp}/${tot.gp + nTd} GP` : HK ? `${tot.gp}/${tot.gp + left} GP` : gpTxt(w, team, tot.gp)}</small></td>${tot.gp ? cells(tot) : dash}</tr>`;
+    : `<tr class="tot"><td class="rp"></td><td class="n"><b><span>${today ? 'Total today' : 'Total'}</span></b><small>${today ? `${tot.gp}/${tot.gp + nTd} GP` : HK ? `${tot.gp}/${LV7 ? NT : tot.gp + left} GP${LV7 && OUTT ? ` <span class="mu-ox">+${OUTT} out</span>` : ''}` : gpTxt(w, team, tot.gp)}</small></td>${tot.gp ? cells(tot) : dash}</tr>`;
   // Total / Today: a small switch in the table's empty top-left corner (same look as Team Stats' Totals / Points)
   const sw = '';   // Week / Today now lives in a clear segmented control above the table
   const segP = isCur && !H2 ? `<div class="pseg" role="group">${[['week','This week'],['today','Today']].map(([k,l]) => `<button data-p="${k}" aria-pressed="${pScope===k}">${l}</button>`).join('')}</div>` : '';
