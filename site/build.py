@@ -1391,10 +1391,13 @@ def _role_proof(name, v):
     import events as EV
     rows = [r for r in _box() if r.get("played") and (r.get("min") or 0) > 0]
     last = max((r["date"] for r in rows if r["name"] == mate), default="")
-    mn = max(20, (pm.get("min_out") or 0) - 6)
-    G = sorted((r for r in rows if r["name"] == name and r["date"] > last and (r.get("min") or 0) >= mn), key=lambda r: r["date"])
+    # K782 / KR-65 değişikliği (Serhat 2 Ara 11:49 "kabul", Sensabaugh: 14 / 17 / 17 dakikalık geceler atılıp 40 sayılık gece sayılıyordu):
+    # every night of the window counts — short nights and nights he did not play (n = his team's games), not only 20+ minute ones
+    G = sorted((r for r in rows if r["name"] == name and r["date"] > last), key=lambda r: r["date"])
+    tm = G[-1]["team"] if G else next((r["team"] for r in reversed(rows) if r["name"] == name), None)
+    nT = len({r["date"] for r in rows if r["team"] == tm and r["date"] > last}) if tm else len(G)
     if not G:
-        return {"n": 0, "good": 0, "r5": None}
+        return {"n": nT, "good": 0, "r5": None}
     good = 0
     for r in G:
         if r["date"] not in _NIGHT:
@@ -1410,7 +1413,7 @@ def _role_proof(name, v):
             for k in EV.KEYS:
                 o[k] += r[k] or 0
     r5 = (EV.ranks_tot(tot).get(name) or {}).get("rank")
-    return {"n": len(G), "good": good, "r5": r5}
+    return {"n": max(nT, len(G)), "good": good, "r5": r5}
 
 
 def _PJW():
