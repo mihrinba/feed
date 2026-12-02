@@ -8224,6 +8224,10 @@ html body .mus .m2r + .phd{margin:0 !important;padding:8px 12px 8px !important}
   html body #sheet .box.n1mini .pcd.pc1 .n1hwa{top:50% !important;transform:translateY(-50%) !important;right:64px !important;flex-direction:row !important}
   html body #sheet .box.n1mini .pcd.pc1 .n1hwr{margin-right:110px !important}
 }
+/* K788 / S441: Cleared note — green tag, green dot on the notes line */
+.v1tg-c{background:color-mix(in srgb,#2e8b57 16%,transparent);color:#1f7a49}
+html.dark .v1tg-c{color:#5fcf8f}
+html body .v3box .v3it.clr::before,html body .v3box .v3it.v1pair:has(.v1tg-c)::before{background:#2e8b57;border-color:#2e8b57}
 </style>
 </head>
 <body>
@@ -8721,6 +8725,8 @@ async function fetchDay(iso){
 // K13: ESPN's injury report straight from the browser (on load and with every live refresh, at most every 2 min); the pipeline's copy is from the morning.
 // Tags for every player on the report (Players shows them, K20); the 'out' list (games not counted) only for lineup players; Yahoo NA (manual week file) stays out. If ESPN doesn't answer, the morning copy stays.
 const LNAMES = new Set(W.flatMap(w => Object.values(w.lineups || {}).flat().map(s => s.player)));
+// K788 / S441: a note that clears him (he plays) — not an injury note
+const CLR = t => /\b(not listed on the injury report|no longer (?:on|listed on) the injury report|off the injury report|removed from the injury report|cleared to play|has been cleared|(?:is|was|been) upgraded to available|will be available|is available|available to play|will play|(?:is|was) not on the injury report)\b/i.test(t || '') && !/\b(not be available|won'?t play|will not play|unavailable|not available)\b/i.test(t || '');
 const ITAG = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P', Suspension: 'SUSP'};
 // K261 (Serhat 10 Kas, Markkanen "0 GP · O" while ESPN's note said "questionable for Tuesday"): the note decides for the next game —
 // questionable → Q, doubtful → D, probable → P, game-time decision → GTD, also when the status still says Out (unless the note says he is out / will miss it).
@@ -11152,16 +11158,23 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   // punctuation / case / spacing, its first 80 letters either way) — the same ESPN item came twice, from the news feed and the injury report
   const NRM = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ''), icN = IC && IC.c ? NRM(IC.c) : '', dupIC = !!icN && newsTxt.some(t => { const x = NRM(t); return x.includes(icN.slice(0, 80)) || icN.includes(x.slice(0, 80)); });
   // K736 / S414 (Serhat 28 Kas 23:04, Herro): the live injury note has no title — it was the text's first sentence cut at 70 characters, the same words twice
+  // K788 / S441 (Serhat 2 Ara 20:39 Thybulle, 20:53 Edey): a note that says he is cleared ("not listed on the injury report", "will play",
+  // "available") is tagged Cleared, not Injury; and when his newest injury note (≤ 4 days) said questionable / doubtful / out but the injury
+  // report no longer lists him, one line says so — the newest note is not a stale "questionable"
+  const injNew = ((D.news || {})[name] || []).filter(n => n.t && n.at && INJ.test(n.t) && !CLR(n.t)).sort(byAt)[0], clrNew = ((D.news || {})[name] || []).filter(n => n.t && n.at && CLR(n.t)).sort(byAt)[0];
+  if (injNew && !(name in (D.inj || {})) && /\b(questionable|doubtful|out|game-time|day-to-day|probable)\b/i.test(injNew.t) && Date.now() - Date.parse(injNew.at) < 4 * 864e5 && !(clrNew && clrNew.at >= injNew.at))
+    { const ca = D.injAt ? new Date(D.injAt).toISOString() : new Date().toISOString();
+    items.push({at: ca, h: `<div class="v1n clr v2n" data-at="${esc(ca)}"><div class="v1hd"><span class="v1tg v1tg-c">Cleared</span></div><p>No longer on the injury report.</p><div class="v1m">ESPN injury report${D.injAt ? ' (live) · ' + day(ca) : ''}</div></div>`}); }
   if (IC && IC.c && !dupIC) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span></div><p class="v1one">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   const USED = new Set(Object.values(UND));
   // K641 (Serhat 23 Kas 19:10, Bassey): a box-score recap ("recorded 13 points … during Sunday's win") of a game we wrote a game note on says nothing new — not shown; without our note it stays
   const RECAP = /\b(recorded|ended with|finished with|posted|totaled|tallied|produced|logged|supplied|contributed|had)\b[^.]*\b(points?|rebounds?|assists?)\b/i, GN = adv.filter(x => x.kind === 'game' && x.date).map(x => x.date);
   const dupRecap = n => !INJ.test(n.t) && RECAP.test(n.t) && GN.some(d => { const h = (Date.parse(n.at) - Date.parse(d + 'T12:00:00Z')) / 36e5; return h >= 11 && h <= 60; });   // after that night's game (≥ 23:00 UTC), within two days
   ((D.news || {})[name] || []).filter(n => n.t && n.at && n.ty !== 'Story' && !USED.has(n) && !dupRecap(n) && (FRESH(n.at) || (stillOut && n === injN))).forEach(n => { const u = n.url || pg, src_ = n.src === 'rw' || n.ty === 'Rotowire' ? 'RotoWire' : 'ESPN';
-    const ij = INJ.test(n.t), m1 = /^.*?[.!?](?=\s+["'(]?[A-Z0-9])/.exec(n.t), fs0 = m1 ? m1[0] : n.t, rs0 = n.t.slice(fs0.length).trim(), short = rs0 && rs0.split(/\s+/).length < 5, fs = short ? n.t : fs0, rest = short ? '' : rs0;   // K375: a sentence ends at . ! ? + space + a capital (not "DailyThunder.com", "Jr."); a stub of < 5 words joins the headline   // F122: the first sentence is the headline, the rest under it
+    const cl = CLR(n.t), ij = !cl && INJ.test(n.t), m1 = /^.*?[.!?](?=\s+["'(]?[A-Z0-9])/.exec(n.t), fs0 = m1 ? m1[0] : n.t, rs0 = n.t.slice(fs0.length).trim(), short = rs0 && rs0.split(/\s+/).length < 5, fs = short ? n.t : fs0, rest = short ? '' : rs0;   // K375: a sentence ends at . ! ? + space + a capital (not "DailyThunder.com", "Jr."); a stub of < 5 words joins the headline   // F122: the first sentence is the headline, the rest under it
     const hb = fs.split(/\s+/).length <= 10 && rest;   // K379 (Serhat 16 Kas 21:03): a bold headline only when it is short and something follows; else the tag and plain text
-    items.push({at: n.at, na: n.at, h: `<div class="v1n${ij ? ' i' : ''} v2n" data-at="${esc(n.at)}"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : 'n'}">${ij ? 'Injury' : 'News'}</span>${hb ? `<b>${esc(fs)}</b>` : ''}</div>
-      ${hb ? (rest ? `<p>${esc(rest)}</p>` : '') : `<p>${esc(n.t)}</p>`}<div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : src_} · ${day(n.at)}</div></div>`}); });
+    items.push({at: n.at, na: n.at, h: `<div class="v1n${ij ? ' i' : cl ? ' clr' : ''} v2n" data-at="${esc(n.at)}"><div class="v1hd"><span class="v1tg v1tg-${ij ? 'i' : cl ? 'c' : 'n'}">${ij ? 'Injury' : cl ? 'Cleared' : 'News'}</span>${hb ? `<b>${esc(fs)}</b>` : ''}</div>
+      ${hb ? (rest ? `<p>${esc(rest)}</p>` : '') : `<p>${esc(n.t)}</p>`}<div class="v1m">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${src_}</a>` : n.src === 'report' ? 'ESPN injury report' : src_} · ${day(n.at)}</div></div>`}); });
   if (!items.length) return OL;
   items.sort(byAt);
   // 10 Kas (Serhat): the newest 3 open, the rest under "Older (n)"; 12 Kas: only the newest analysis note is open — earlier ones wait under Older

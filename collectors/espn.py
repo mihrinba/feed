@@ -221,8 +221,31 @@ def injuries():
                         "short": it.get("shortComment", ""), "long": it.get("longComment", ""),
                         "date": (it.get("date") or "")[:10],
                         "return": ((it.get("details") or {}).get("returnDate") or "")[:10]})
+    if out:
+        cleared(out)
     save_json(os.path.join(RAW, "espn_injuries.json"), out)
     return out
+
+
+def cleared(out):
+    """K788 (Serhat 2 Ara 20:39, Thybulle: "questionable" stayed the newest note after he was made available): a player who was on the
+    previous report and is not on this one gets a news_log line "… is no longer on the injury report." (src "report"), so the card's
+    notes say it; build.news() shows it beside the headlines."""
+    try:
+        old = json.load(open(os.path.join(RAW, "espn_injuries.json"), encoding="utf-8")) or []
+    except Exception:
+        return
+    now_n = {i["name"] for i in out if i.get("name")}
+    gone = sorted({i["name"] for i in old if i.get("name") and i["name"] not in now_n})
+    if not gone or len(gone) > 60:            # a broken / partial report would "clear" half the league
+        return
+    at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    d = os.path.join(os.path.dirname(RAW), "news_log")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, f"{at[:7]}.jsonl"), "a", encoding="utf-8") as fh:
+        for n in gone:
+            fh.write(json.dumps({"player": n, "t": f"{n} is no longer on the injury report.", "at": at, "src": "report", "url": ""},
+                                ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def team_rosters():

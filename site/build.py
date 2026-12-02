@@ -1517,9 +1517,24 @@ def news():
     """Son haber başlıkları (collectors/news.py): sadece başlık + tarih + kaynak; metin yok."""
     p = os.path.join(RAW, "news.json")
     try:
-        return (json.load(open(p, encoding="utf-8")) or {}).get("players") or {}
+        out = (json.load(open(p, encoding="utf-8")) or {}).get("players") or {}
     except Exception:
-        return {}
+        out = {}
+    # K788 (Serhat 2 Ara 20:39, Thybulle): "no longer on the injury report" lines (collectors/espn.py cleared) of the last 4 days, while he is
+    # still off the report — the card's newest injury note is no longer a stale "questionable"
+    on = {i.get("name") for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) or []}
+    cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(RAW), "news_log", "*.jsonl")))[-2:]:
+        for l in open(f, encoding="utf-8"):
+            try:
+                x = json.loads(l)
+            except Exception:
+                continue
+            if x.get("src") == "report" and (x.get("at") or "") >= cut and x.get("player") not in on:
+                out.setdefault(x["player"], []).insert(0, {"t": x["t"], "at": x["at"], "src": "report", "ty": "Report", "url": ""})
+    for k in out:
+        out[k].sort(key=lambda n: n.get("at") or "", reverse=True)
+    return out
 
 
 def injury_openings():
