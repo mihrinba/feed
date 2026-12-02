@@ -425,8 +425,10 @@ def team_absences(teams, today):
     return out
 
 
-def project(today=None, version=None, asof=False):
-    """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil)."""
+def project(today=None, version=None, asof=False, inputs=None):
+    """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil).
+    inputs (K784, tools/proj_replay.py): o günün girdileri git geçmişinden {"pst", "inj", "teams"} — yalnız `today`'den önceki maçlar,
+    o günkü sakatlık raporu ve Claude ayarıyla tam yeniden oynatma; dosya yazılmaz."""
     today = today or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=10)).date()   # the NBA (US) day
     pv, P = params(version)
     wk, rng = calendar()
@@ -435,7 +437,7 @@ def project(today=None, version=None, asof=False):
     global HZ
     HZ = max(4, max((load(os.path.join(LEAGUE, "settings.json"), {}) or {}).get("playoff_weeks") or [cur + 4]) - cur)
     box = read_box(BOX)
-    if asof:
+    if asof or inputs is not None:
         box = [r for r in box if r["date"] < today.isoformat()]
     _L = agg([r for r in box if r.get("played") and (r.get("min") or 0) > 0])
     LGPCT.update({"p2": _L["fgm2"] / _L["fga2"] if _L["fga2"] else None, "p3": _L["tpm"] / _L["tpa"] if _L["tpa"] else None, "ft": _L["ftm"] / _L["fta"] if _L["fta"] else None})
@@ -464,8 +466,12 @@ def project(today=None, version=None, asof=False):
     PST = {} if asof else load(os.path.join(NBA_SEASON, "player_state.json"), {}).get("players") or {}
     INJ = {} if asof else {i["name"]: i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
     ABS = {} if asof else team_absences(load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}, today)
+    if inputs is not None:
+        PST = inputs.get("pst") or {}
+        INJ = {i["name"]: i for i in inputs.get("inj") or [] if isinstance(i, dict)}
+        ABS = team_absences(inputs.get("teams") or {}, today)
     QR = {} if asof else q_rates(box)
-    if QR:
+    if QR and inputs is None:
         json.dump(QR, open(os.path.join(NBA_SEASON, "q_rates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     PRI = priors(P) if (P.get("shrink") or P.get("prev_window") or P.get("gp_rate")) else {}
 
@@ -619,6 +625,10 @@ def project(today=None, version=None, asof=False):
             return base
 
         upcoming = sorted(d for d in games.get(team, []) if d >= today)
+        # K784 (Serhat 2 Ara): ESPN's own return date (no date in the view, no team absence) slips often — the games in the first
+        # `ret_slip` [factor, days] after it count with that factor (Mathurin, Boozer, GG Jackson: dated back in the week, still out)
+        slip = P.get("ret_slip")
+        espn_back = back if (slip and back and not st.get("return") and n not in ABS and (INJ.get(n) or {}).get("return")) else None
         plan, keep, i = {}, [], 0                 # date → (p, min, drop reason)
         tg = set(games.get(team, []))
         for d in upcoming:
@@ -634,6 +644,8 @@ def project(today=None, version=None, asof=False):
                 p = 1.0
             if i < dn:
                 p, why = dp * (gpr if dp >= 1 else 1.0), ("dtd" if dp < 1 else "")
+            if espn_back and (d - espn_back).days < slip[1]:
+                p, why = p * slip[0], "slip"
             plan[d] = (round(p, 3), minutes(d, i), why)
             keep.append(d); i += 1
         S_ = agg(rows)

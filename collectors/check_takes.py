@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -310,6 +310,10 @@ def next_opponent(team, day):
 def _last(n):
     q = n.split(); return q[-1] if q[-1] not in ("Jr.", "Sr.", "II", "III") else q[-2]
 
+# v13.2 (2 Ara): okur için yazım kalıpları
+TAIL_REPEAT = re.compile(r"^(?:(?:the\s+)?(?:top \d+|150\+)(?:\s+view)?\s+(?:holds|stays|stands|remains)|nothing changes(?:\s+at\s+(?:top \d+|150\+))?|(?:he|it)\s+stays\s+(?:a\s+)?(?:top \d+|150\+)(?:\s+player)?)\.?$", re.I)
+JARGON = re.compile(r"\b(?:usage\s+(?:of\s+)?\d+(?:\.\d+)?|\d+(?:\.\d+)?\s+usage)\b|\bper 36\b", re.I)
+VAGUE_LEVER = re.compile(r"\bif (?:his )?(?:usage|role|shot share|minutes) (?:climbs?|grows?|rises?|increases?|improves?)\b(?!\s+(?:to|toward|back to)\s+\d)|\bmore shots would lift\b", re.I)
 Q_INTERNAL = re.compile(r"\b(?:watch(?:es)?(?:\s+condition)?\s+(?:(?:is|are|was|were|has been|have been)\s+)?(?:met|hit|held|holds|reached|triggered|fired|came true)|(?:the|our|his|that|both|two|all)\s+(?:[\w.%-]+\s+){0,2}(?<!\bto )watch(?:es)?\b(?!\s+(?:list|him|for))|trigger(?:ed)?\b|we wanted|as we asked|our view|the view\b|the condition\b)", re.I)
 
 
@@ -325,6 +329,15 @@ def check_quality(player, x, cx, view, ev=None):
     m_ = Q_INTERNAL.search(t)
     if m_:
         add("HATA" if str(x.get("at") or "") >= "2026-12-01" else "UYARI", "q_internal", f"\"{m_.group(0)}\": iç kavram; okuyucu bilmez, olgunun kendisini yaz (K766)")
+    # v13.2 (2 Ara, Dan karşılaştırması "nasıl söylüyoruz"; claude_yorum.md kural 11–15): okur için yazım — UYARI, 3 Ara'dan sonraki metinler
+    if str(x.get("at") or "") >= "2026-12-03":
+        last = [z for z in re.split(r"(?<=[.!?])\s+", t.strip()) if z][-1:] or [""]
+        if TAIL_REPEAT.match(last[0].strip()):
+            add("UYARI", "q_tail_repeat", f"\"{last[0].strip()[:60]}\": değişmeyen kademeyi tekrar ederek bitiyor; ya anma ya neyin değiştireceğini söyle (v13.2-12)")
+        if JARGON.search(t):
+            add("UYARI", "q_jargon", f"\"{JARGON.search(t).group(0)}\": jargon; sonucunu yaz (\"smallest shot share of the season\") (v13.2-15)")
+        if VAGUE_LEVER.search(t):
+            add("UYARI", "q_vague_lever", f"\"{VAGUE_LEVER.search(t).group(0)}\": gözlenemeyen tetik; olay ya da sayıyla yaz (v13.2-11)")
     # K273 (v12-M, 10 Kas, Jenkins "not listed starting the next game against the Knicks"): ilk beş listesi verimizde yok;
     # sıradaki maçın rakibi ESPN programından denetlenir.
     if FUT_LIST.search(t):

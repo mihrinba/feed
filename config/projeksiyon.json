@@ -11,7 +11,8 @@
   "v4 eki K378 (16 Kas, Paul Reed: 10–14 dk'lık geçmiş sezonların 36'da 3.2 STL'si 26 dk'lık role taşınıyordu): her geçmiş sezon min(1, o sezonun dk/maç ÷ bu sezonun) ile sayılır, k o benzerlikle küçülür ve geçmişte gerçekten oynanan dakikayı aşmaz (250 dk geçmiş 700 dk değerinde değil). Backtest: PTS 3.67, REB 1.28 (sapma +0.11), AST 1.06, kategori 137/189 — öncekiyle aynı / az iyi.",
   "v4 eki F215 (25 Kas 2026, Serhat): NBA geçmişi olmayan oyuncu (rookie) pozisyon ortalaması yerine son kolej sezonuna çekilir (collectors/prenba.py; ESPN, oyuncu başına bir kez, bulunamayan 'yok' kaydıyla); kolej → NBA çevirisi kategori başına son çaylak sınıfının (2025-26, 300+ dk) medyan oranı. Kolej sezonu yoksa (Avrupa, G League) eskisi gibi pozisyon ortalaması. proj.prenba_off = true kapatır.",
   "v5 / v6 (22 Kas 2026, K501, ETKİN DEĞİL): yalnız STL / BLK k_min 700 → 1400 (v5) ve 350 (v6). Backtest W2–W4 (oynanan maç başı hata): STL 0.46 / 0.47 / 0.48, BLK 0.39 / 0.39 / 0.40, kategori kazananı 134 / 138 / 138 (v5 / v4 / v6). Daha güçlü çekme STL'de ancak 0.01 iyi, kategori kazananında 4 kötü: v4 kalır.",
-  "v4 eki KR-67 (28 Kas 2026, Serhat; J. Collins 17 / 17 maçla 0.84): oynama oranında bu sezonun maçları geçmiş sezonlarınkinin 3 katı sayılır (gp_rate_cur_w = 3). Collins 0.84 → 0.86 (bir maç kaçırsa 0.85), Goodwin bu sezon 4 kaçırdı 0.89 → 0.87, Bassey 0.82 → 0.86; uçurum yok, her maç oranı biraz oynatır."
+  "v4 eki KR-67 (28 Kas 2026, Serhat; J. Collins 17 / 17 maçla 0.84): oynama oranında bu sezonun maçları geçmiş sezonlarınkinin 3 katı sayılır (gp_rate_cur_w = 3). Collins 0.84 → 0.86 (bir maç kaçırsa 0.85), Goodwin bu sezon 4 kaçırdı 0.89 → 0.87, Bassey 0.82 → 0.86; uçurum yok, her maç oranı biraz oynatır.",
+  "v7–v13 (2 Ara 2026, K784, ETKİN DEĞİL): tam yeniden oynatma W3–W6 (tools/proj_replay.py: o haftanın başındaki görüş, ESPN raporu, takım notları git geçmişinden) → reports/proj_eval/replay.md. v7 k_att p2 250→150; v8 + ret_slip [0.6, 7] (ESPN'in kendi dönüş tarihinden sonraki 7 günün maçları ×0.6); v9 + FT 150; v10 p2 100; v11 yalnız ret_slip 0.6; v12 ret_slip 0.8; v13 0.7 / 4 gün. Sonuç: p2 / FT çekmesini zayıflatmak FG% / FT% hatasını değiştirmiyor (kalan FG% 4.10 → 4.11, yön +0.30 → +0.24; FT 6.72 → 6.68). ret_slip ESPN tarihli 15+ dk oyuncuların maç sayısını düzeltiyor (W3–W6 toplam 140 beklenen / 90 oynadı → 0.6 ile 84, 0.8 ile 112) ama eşleşme kadrolarında bu oyuncular tarihte dönüyor: kategori kazananı 183 → 180–181 / 252. Hiçbiri v4'ü geçmedi; v4 kalır. K784'ün '%30 fazla maç' bulgusu çoğunlukla 15 dk altı, sakat olmayan rotasyon dışı oyunculardan (W5 +63, W6 +86 maç): eşleşmeyi etkilemiyor."
  ],
  "versions": {
   "v1": {
@@ -249,6 +250,366 @@
     "1": 0.6,
     "2": 0.8
    }
+  },
+  "v7": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 150
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3
+  },
+  "v8": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 150
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.6,
+    7
+   ]
+  },
+  "v9": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 150,
+    "p3": 300,
+    "p2": 150
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.6,
+    7
+   ]
+  },
+  "v10": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 100
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.6,
+    7
+   ]
+  },
+  "v11": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.6,
+    7
+   ]
+  },
+  "v12": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.8,
+    7
+   ]
+  },
+  "v13": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    40
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 10,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "ret_slip": [
+    0.7,
+    4
+   ]
   }
  }
 }

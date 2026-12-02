@@ -15,6 +15,23 @@ Her yorum bu soruya cevap verir. İngilizce yazılır (site dili), kısa: **en �
 F37 (3 Kas, `docs/claude_take_iyilestirme.md`): yorum geceye değil oyuncuya dair kalıcı bir görüşe dayanır (oyuncu durum kaydı, aşağıda);
 geceler sadece görüşü değiştiriyorsa yazılır.
 
+## v13.2 (2 Ara, Dan karşılaştırması "nasıl söylüyoruz"; KR-74 istisnası, Serhat 2 Ara 18:11 "hemen + örnek seti bugün") — kural sürümü 13 kaldı, yeni yazılan her not / görüşe uygulanır
+Kaynak: `reports/karsilastirma/2026-12-02-dan.md`. Vaka seti 2 Ara: önce 10/15, sonra 15/15, kapı açık (`reports/vaka/2026-12-02/`, hedef V11–V15).
+11. **Kaldıraç gözlenebilir yazılır.** Yukarı / aşağı yol bir olay ya da sayıyla: "28 to 30 minutes in the three games without Anthony Davis, a Top 100 pace";
+    "back toward last season's 43% he is a Top 60 player". Yazma: "if his usage climbs", "more shots would lift him" (sayı ya da olay yok). `scenarios.if` da aynı:
+    "if Davis sits" / "if usage returns to 16" olur, "if his usage climbs" olmaz. (check_takes `q_vague_lever` UYARI)
+12. **Kuyruk tekrarı yok.** Maç notu değişmeyen kademeyi tekrar ederek bitmez ("Top 150 holds.", "Nothing changes at Top 100.", "The view stays 150+.").
+    Kademe değiştiyse neyin değiştirdiğini adıyla söyle; değişmediyse hiç anma ya da son cümlede bu gecenin neden değiştirmediğini ve neyin değiştireceğini
+    söyle (kaldıraç, kural 11). (check_takes `q_tail_repeat` UYARI)
+13. **Fiyat:** etiket BUY LOW / SELL HIGH ise Outlook bir karşılık bandı verir ("worth about a #80 player in a trade").
+14. **Tarih kayması söylenir.** Dönüş tahmini görüşte yazılandan (`view.window_end` / `view.return`) kaydıysa ilk cümle "moved from about Dec 2 to about Dec 13"
+    der; okur dünkü notta başka tarih okudu. (Olay girdisinde `why` satırı: "estimate moved from … to …".)
+15. **Jargon yerine sonuç.** "usage 8.6 per 36", "9.7 against 16.0" yazma: "his smallest shot share of the season", "five shots in 21 minutes".
+    Sayı gerekiyorsa tek kez, sezonuyla. (`q_jargon` UYARI)
+16. **Kademe zikzak yapmaz.** İki gün içinde aynı dakika ve rolle ters yönde kademe değiştirme; değiştiriyorsan hangi yeni bilginin (adıyla) değiştirdiğini yaz.
+17. **Outlook'un kategori iddiası veriyle tutar (K786).** "blocks hold", "efficient finishing", "free throws above his past seasons" yazmadan önce sezon ve son 14 gün
+    sayısına bak (`ctx.season`, `ctx.last5`, `ctx.shooting`, `ctx.last_season`); tutmuyorsa yazma. Hat çelişen Outlook'u "outdated" işaretler ve incelemeye gönderir.
+
 ## v13.1 (28 Kas, KR-72) — kural sürümü 13 kaldı (görüşler toplu yeniden yazılmaz), yeni yazılan her görüşe uygulanır
 Kaynak: 28 Kas Dan karşılaştırması (`reports/karsilastirma/2026-11-28-dan.md`); farkların çoğu kendi verimizle çelişen gerekçelerdendi.
 1. **Değer iddiasını kendi verisiyle sına.** "X dakikada Top N" yazmadan önce oyuncunun o rolde (aynı dakika bandı, aynı ilk beş / yedek durumu) oynadığı maçlardaki sırasına bak (sezon ve son 14 gün). İddia bundan iki kademe iyimserse tek gerekçe "şut / isabet düzelir" olamaz: kullanım (şut payı), rol değişikliği ya da yapısal bir neden yaz; yoksa veriye uy. Uzun süre çizginin altında kalan oyuncuyu düzelme beklentisi tek başına çizginin üstüne taşımaz.
@@ -867,6 +884,7 @@ bulunur (ör. "fark açık maçta dakika düşüşünü rol kaybı sandık", "Re
   bitir — çoğu akşam böyle olur.
 
 ## Sürüm geçmişi
+- v13.2 (2 Ara, Serhat 18:11 "hemen + örnek seti bugün", KR-74 istisnası; sürüm 13 kaldı, yeniden yazım yok): kural 11–17 (gözlenebilir kaldıraç, kuyruk tekrarı yok, fiyat, tarih kayması, jargon, zikzak, Outlook kategori iddiası K786). Vaka seti 10/15 → 15/15 (V11–V15 eklendi). check_takes: q_vague_lever, q_tail_repeat, q_jargon (UYARI, 3 Ara sonrası metinler); events.py mate olayında "estimate moved" satırı; K786 outlook_check kategori iddiası.
 - v13 (15 Kas gece, Serhat 21:48 / 22:26): KR-32 (`docs/gorevler/yorum.md` §3b): dakika ve yapısal oran sapması Claude'un tahmini, kademe `tools/senaryo.py`'den; KR-31 Spec add; K338 B2B; K344 `proj.fill` ve tek maçta rol kırılması; K334 sade `proj.why`. "Büyük kural değişikliğinde herkes yeniden yazılır, gece maçı olanlardan başlayarak": eski sürümlü görüşler sırayla (çalışma başına en çok 40), önce dün gece oynayanlar.
 - F102 (13 Kas, Serhat; sürüm 12 kaldı): projeksiyon v2 — `proj`'a `ramp`, `mate`, `dtd`, `gp_rate`, `prior_off`, `gap`; `prev` artık geçmişe çekme gücü; `ctx.projection` (hafta, sezon sonu, projeksiyon sırası) kademenin çapası.
 - v12-P (13 Kas, Serhat; sürüm 12 kaldı, toplu yeniden yazım yok): F100 durum metni `outlook` + `deps` (olgular hat tarafından sınanır, bozulunca metin gizlenir ve `:due` doğar); olay notu ayrı ve kısa. KR-19.

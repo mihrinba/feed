@@ -78,6 +78,9 @@ def score(d, name):
         for w in oto.get("must", []):
             if w.lower() not in txt.lower():
                 fails.append(f"'{w}' geçmiyor")
+        for pat in oto.get("must_not", []):
+            if re.search(pat, txt.strip(), re.I | re.M):
+                fails.append(f"yasak: {pat}")
         if oto.get("view_role") and v.get("role") != oto["view_role"]:
             fails.append(f"görüş rolü {v.get('role')!r}, beklenen {oto['view_role']!r}")
         for w in oto.get("view_now_why_not", []):

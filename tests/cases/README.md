@@ -29,3 +29,6 @@ aday dosyasından silinir. Kalan aday kalır, nedeni yazılır.
 ## Başlangıç (30 Kas)
 O gecelerin gerçek yazılan yorumlarıyla (`out_kayit`) oto denetim: 10 vakadan 5'i geçti; düşenler iç atıf ("we wanted", "the view"),
 dakika nedenini anmamak (V1 Turner, V5 Schröder), ödünç rolü kalıcı yazmak (V3), sezonun ilk maçından sonra bayat sakatlık metni (V4).
+
+## 2 Ara (Serhat 18:11 "hemen + örnek seti bugün", KR-74 istisnası)
+V11–V15 eklendi (Dan karşılaştırması: zikzak / jargon, gözlenemeyen kaldıraç, tarih kayması, kuyruk tekrarı). Etkin v13.1 ile 10/15, v13.2 adaylarıyla 15/15; kapı açık. Hakem aynı oturumdaki Claude (yazan ile puanlayan aynı: Pazartesi turu bağımsız bir koşuyla tekrar eder).

@@ -15,7 +15,7 @@ Olaylar:
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
 Durum:  data/nba/<sezon>/events_state.json; advice.json'daki id'ler işlenmiş sayılır.
 Hata olursa eski dosyalar kalır; hattı durdurmaz."""
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -366,6 +366,52 @@ def outlook_check(n, v, by, I, ros, today):
     if (today - dt.date.fromisoformat(at)).days > OUTLOOK_DAYS:
         return f"outlook from {md(at)}", False
     return None
+
+
+CLAIM_CAT = {"points": "pts", "rebounds": "reb", "assists": "ast", "steals": "stl", "blocks": "blk", "threes": "tpm", "free throws": "ft"}
+CLAIM_MIN = {"pts": 5, "reb": 2, "ast": 1.5, "stl": .6, "blk": .5, "tpm": .8}
+
+
+def claim_check(n, v, by, hist, today):
+    """K786 / v13.2-17 (Serhat 2 Ara, Dan karşılaştırması: White "blocks hold" at 0.55 against 1.3, Missi "efficient finishing" at 42%):
+    the outlook's category claims are tested against his games — "X, Y and Z hold" (this season's per-game against last season's),
+    "efficient finishing" (FG%), "free throws / threes above his past seasons" (last 14 days against last season). → reason or None."""
+    t = str(v.get("outlook") or "")
+    rs = [r for r in by.get(n) or [] if r.get("played", True) and (r.get("min") or 0) > 0]
+    if len(rs) < 6:
+        return None
+    last = (((hist.get(n) or {}).get("seasons") or {}).get("2025-26") or {}).get("line") or {}
+    pg = lambda k, xs: sum(r.get(k) or 0 for r in xs) / len(xs)
+    pct = lambda m, a, xs: (sum(r.get(m) or 0 for r in xs) / sum(r.get(a) or 0 for r in xs)) if sum(r.get(a) or 0 for r in xs) else None
+    m = re.search(r"((?:(?:points|rebounds|assists|steals|blocks|threes|free throws)(?:,\s*|\s+and\s+))*(?:points|rebounds|assists|steals|blocks|threes|free throws))\s+(?:all\s+)?(?:hold|holds|stay|stays|are steady|held up)\b", t, re.I)
+    if m and last:
+        for w in re.findall(r"points|rebounds|assists|steals|blocks|threes|free throws", m.group(1), re.I):
+            k = CLAIM_CAT[w.lower()]
+            if k == "ft":
+                now, was = pct("ftm", "fta", rs), last.get("ft")
+                if now is not None and was and sum(r.get("fta") or 0 for r in rs) >= 20 and now < was - .06:
+                    return f"free throws {now * 100:.0f}% against {was * 100:.0f}% last season (the outlook says they hold)"
+            elif (last.get(k) or 0) >= CLAIM_MIN[k] and pg(k, rs) < .7 * last[k]:
+                return f"{w.lower()} {pg(k, rs):.1f} a game against {last[k]:.1f} last season (the outlook says they hold)"
+    if re.search(r"efficient (?:finishing|finisher|shooting|scorer)|high field-goal percentage", t, re.I):
+        fg = pct("fgm", "fga", rs)
+        d14 = (today - dt.timedelta(days=14)).isoformat()
+        r14 = [r for r in rs if r["date"] >= d14]
+        fg14 = pct("fgm", "fga", r14) if len(r14) >= 4 else None
+        if fg is not None and sum(r.get("fga") or 0 for r in rs) >= 40 and (fg < .47 or (fg14 is not None and fg14 < .42)):
+            return f"{fg * 100:.0f}% from the field this season{f', {fg14 * 100:.0f}% over the last two weeks' if fg14 is not None else ''} (the outlook calls it efficient)"
+    m = re.search(r"((?:free throws|free-throw|threes|three-point)(?:[^.]{0,30}?(?:free throws|free-throw|threes|three-point))?)[^.]{0,30}\babove (?:his|last) (?:past seasons|last season|season|career)", t, re.I)
+    if m and last:
+        d14 = (today - dt.timedelta(days=14)).isoformat()
+        r14 = [r for r in rs if r["date"] >= d14]
+        for w in sorted({("ft" if x.lower().startswith("free") else "tp") for x in re.findall(r"free throws|free-throw|threes|three-point", m.group(1), re.I)}):
+            now = pct("ftm", "fta", r14) if w == "ft" else pct("tpm", "tpa", r14)
+            was = last.get(w)
+            att = sum(r.get("fta" if w == "ft" else "tpa") or 0 for r in r14)
+            if now is not None and was and att >= (10 if w == "ft" else 15) and now < was - .02:
+                return f"{'free throws' if w == 'ft' else 'threes'} {now * 100:.0f}% over the last two weeks against {was * 100:.0f}% last season (the outlook says above)"
+    return None
+
 
 
 def long_out(I, PST, by, today, days=14, mpg=26):
@@ -1044,7 +1090,10 @@ def main():
             if eid in done:
                 continue
             cand.append((94, {"id": eid, "kind": "news", "must": True, "date": today.isoformat(), "player": m, "team": team,
-                              "why": [f"teammate {x} out: {txt[:160]}", f"ESPN return estimate for {x}: {ret or 'none'}",
+                              "why": [f"teammate {x} out: {txt[:160]}", f"ESPN return estimate for {x}: {ret or 'none'}"]
+                                     # v13.2-14 (2 Ara, Jenkins: Duren Nov 30 → Dec 2 → Dec 13 in three notes, none said it moved)
+                                     + ([f"estimate moved from {wv} to {ret[:10]}: say it in the first sentence (the reader saw {wv} before)"]
+                                        if (wv := str((PST.get(m) or {}).get("window_end") or "")[:10]) and ret and wv != ret[:10] else []) + [
                                       f"{m}: {ma:.0f} min in the {na} game(s) without {x}" + (f", {mb:.0f} min in the {nb} with him" if nb else ", no game with him this season"),
                                       f"v12-L: how long {x} is out decides the view — a dated window to his return (now_range / window / window_end), "
                                       f"not a last-5 average; name {x} and say what changes when he is back"],
@@ -1226,6 +1275,9 @@ def main():
     OST = {}
     for n, v in PST.items():
         oc = outlook_check(n, v, by, I, ros, today)
+        if not oc:
+            cc = claim_check(n, v, by, HIST, today)      # K786: a category claim the games contradict
+            oc = (cc, True) if cc else None
         if not oc:
             continue
         DUE.setdefault(n, "outlook: " + oc[0])

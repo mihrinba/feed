@@ -201,3 +201,26 @@ def test_k785_expired_and_gp_watch_are_silent():
     import inspect
     src = inspect.getsource(events)
     assert 'stt == "expired" or w.get("metric") == "gp"' in src
+
+
+def test_k786_claim_check():
+    import collections, datetime as dt
+    rows = [dict(_row("W", f"2026-11-{d:02d}", "BOS", "X", f"2026-11-{d:02d}", min=30.0, fgm=4, fga=10), blk=0.0 if d % 3 else 1.0, ftm=1, fta=4)
+            for d in range(10, 28, 2)]
+    by = collections.defaultdict(list); by["W"] = rows
+    H = {"W": {"seasons": {"2025-26": {"line": {"blk": 1.3, "ft": .90, "tp": .35}}}}}
+    v = {"outlook": "Starting guard: assists, steals, blocks and free throws hold."}
+    assert "blocks" in events.claim_check("W", v, by, H, dt.date(2026, 11, 28))
+    assert events.claim_check("W", {"outlook": "Efficient finishing on low volume."}, by, H, dt.date(2026, 11, 28)).startswith("40%")
+    assert events.claim_check("W", {"outlook": "A starting guard at 30 minutes."}, by, H, dt.date(2026, 11, 28)) is None
+
+
+def test_v132_quality_patterns():
+    import check_takes as C
+    q = lambda t: [c for _, c, _ in C.check_quality("X", {"text": t, "at": "2026-12-04"}, {}, {})]
+    assert "q_tail_repeat" in q("Eight assists in 28 minutes. Top 100 stays.")
+    assert "q_jargon" in q("His usage was 9.7 per 36 against 16.0.")
+    assert "q_vague_lever" in q("Top 60 if his usage climbs.")
+    assert q("Top 100 if usage climbs back to 16.") == []
+    assert q("Eight assists in 28 minutes. Top 100 stays.".replace("2026", "")) and \
+        [c for _, c, _ in C.check_quality("X", {"text": "Top 100 stays.", "at": "2026-12-01"}, {}, {})] == []

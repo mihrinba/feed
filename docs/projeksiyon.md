@@ -95,3 +95,8 @@ Serhat 13 Kas 2026. Durum: **onaylandı (13 Kas 23:13), tek seferde uygulanıyor
 - H3. Rakibin dizilişi: Yahoo'da o an dizili olan.
 - H4. "Şu oyuncuyu oynatsam ne olur" denemesi: sonra (backlog).
 - H5. Projeksiyon herkese açık (Experimental features'ı açan herkes görür).
+
+## Ölçüm araçları (2 Ara 2026, K784)
+- `tools/proj_eval.py --backtest`: yalnız formül (sakatlık / görüş yok) — oran kalitesi.
+- `tools/proj_replay.py --weeks 3-6 --versions v4,v7`: tam yeniden oynatma — her hafta başının girdileri (görüş, ESPN sakatlık raporu, takım notları) git geçmişinden; maç sayısı (oyun ihtimali grubuna göre), maç başı kategoriler, FG% / FT% (hafta ve sezonun kalanı), kategori kazananı → `reports/proj_eval/replay.md`. Yeni sürüm bunu da geçmeden `active` olmaz.
+- Sürüm parametresi `ret_slip` [katsayı, gün]: ESPN'in kendi dönüş tarihinden sonraki günlerin maçlarını indirir (v4'te kapalı; v8–v13 denendi, etkin değil).

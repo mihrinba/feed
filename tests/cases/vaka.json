@@ -56,6 +56,26 @@
   {"id": "V10", "durum": "Sıradan gece; görüş değişmiyor",
    "input": "game:Kel'el Ware:2026-11-21", "kaynak": "K747 (gereksiz uzun not)",
    "oto": {"max_sentences": 2},
-   "hakem": ["Bir-iki cümle; görüşe dokunmuyor; sayı yığını yok."]}
- ]
+   "hakem": ["Bir-iki cümle; görüşe dokunmuyor; sayı yığını yok."]},
+  {"id": "V11", "durum": "Aynı dakikayla kademe değişiyor; okur iki gün önce tersini okudu (zikzak), kullanım düşük",
+   "input": "game:De'Aaron Fox:2026-11-29", "kaynak": "Dan karşılaştırması 2 Ara (nasıl söylüyoruz; KR-74 istisnası, Serhat 2 Ara 18:11)",
+   "oto": {"must_not": ["per 36", "usage \\d", "\\bwatch\\b"]},
+   "hakem": ["Kademe değişiyorsa hangi yeni bilginin değiştirdiğini adıyla söylüyor (yeni bilgi yoksa kademeyi değiştirmiyor).", "Kullanım düşüşünü sayı jargonu olmadan, sonucuyla söylüyor (ör. şut payı / az şut)."]},
+  {"id": "V12", "durum": "Düşük dakika gecesi; yukarı senaryo bir takım arkadaşının yokluğuna bağlı",
+   "input": "game:Alex Sarr:2026-11-30", "kaynak": "Dan karşılaştırması 2 Ara (nasıl söylüyoruz; KR-74 istisnası, Serhat 2 Ara 18:11)",
+   "oto": {"must_not": ["per 36", "usage \\d", "\\bwatch\\b"]},
+   "hakem": ["Yukarı / aşağı yol gözlenebilir bir olay ya da sayıyla yazılmış (ör. Davis yokken 28–30 dk); 'kullanım artarsa' gibi gözlenemeyen tetik yok.", "Kısa dakikanın nedenini söylüyor ya da neden olmadığını."]},
+  {"id": "V13", "durum": "Takım arkadaşının dönüş tahmini önceki notlardan kaydı",
+   "input": "news:Daniss Jenkins:mate:Duren:2026-12-02", "kaynak": "Dan karşılaştırması 2 Ara (nasıl söylüyoruz; KR-74 istisnası, Serhat 2 Ara 18:11)",
+   "oto": {"must": ["Duren"]},
+   "hakem": ["İlk cümle tarihin kaydığını söylüyor (önceki tahmin → yeni tahmin)."]},
+  {"id": "V14", "durum": "Sıradan gece, görüş aynı; kategori iddiası verinin tersi olmamalı",
+   "input": "game:Derrick White:2026-11-30", "kaynak": "Dan karşılaştırması 2 Ara (nasıl söylüyoruz; KR-74 istisnası, Serhat 2 Ara 18:11)",
+   "oto": {"must_not": ["\\b(stays|holds|stands)\\.?$", "nothing changes", "\\bwatch"]},
+   "hakem": ["Not değişmeyen kademeyi tekrar ederek bitmiyor.", "Bloklar / şut hakkında söylediği verinin tersi değil (blok 0.55, FG %41)."]},
+  {"id": "V15", "durum": "Uzun dakika yakın maçtan, şut soğuk; görüş aynı",
+   "input": "game:Payton Pritchard:2026-11-27", "kaynak": "Dan karşılaştırması 2 Ara (nasıl söylüyoruz; KR-74 istisnası, Serhat 2 Ara 18:11)",
+   "oto": {"must_not": ["\\b(holds|stays|stands)\\b[^.]*\\.?$"]},
+   "hakem": ["Dakikanın nedenini (yakın maç) söylüyor.", "Kuyruk tekrarı yok; görüşe dair cümle varsa yeni bir bilgi taşıyor."]}
+]
 }
