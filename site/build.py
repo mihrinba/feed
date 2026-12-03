@@ -1495,6 +1495,26 @@ def view_extra(v, gp=0, name=None, cr=None):
             lb = TR.SEP.join(ps[1:]) or None
         elif lv == "Watch" and not ps and not dnp_cd_since(name) and _watch_pays(v):
             lb = "WATCH"
+    # KR-83 (Serhat 3 Ara 23:29 / 23:37, Isaiah Joe: "2 haftadır hayvan gibi oynuyor niye drop diyoruz, gittiği yere kadar roster ya da stream
+    # olmalı"; K806): a player whose last 14 days rank in the Top 100 (and the last 5 games still in the Top 150) is never DROP / WATCH / nothing —
+    # a role borrowed from a teammate streams until that teammate is back; otherwise Top 60 form is ROSTER, Top 61–100 STREAM while hot. The market
+    # part (SELL HIGH / BUY LOW) stays. When the form goes (last 14 outside the Top 100), the view's own label comes back.
+    l14_, l5_ = out.get("l14"), out.get("l5")
+    if l14_ and l14_ <= 100 and (l5_ or 999) <= 100 and (out.get("rk") or 999) <= 200 and v.get("role") != "out":
+        ps_ = TR.label_parts(lb) if lb else []
+        mk_ = [x for x in ps_ if x in TR.MARKET]
+        main_ = next((x for x in ps_ if x not in TR.MARKET), None)
+        if main_ is None or main_.split(" · ")[0] in ("DROP", "WATCH", "BUBBLE"):
+            mates_ = [d.get("p") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")]
+            if mates_ and (v.get("role") == "borrowed" or v.get("window_end")):
+                fill_ = ((v.get("proj") or {}).get("fill") or {}).get("p")
+                who_ = fill_ if fill_ in mates_ else mates_[0]
+                new_ = f"STREAM · until {who_.split()[-1]} back"
+            else:
+                new_ = "ROSTER" if l14_ <= 60 else "STREAM · while hot"
+            if not (main_ == "BUBBLE" and new_.startswith("STREAM")):   # a BUBBLE keeps its spot; only Top 60 form lifts it to ROSTER
+                out["label_kr83"] = lb or ""
+                lb = TR.SEP.join([new_] + mk_)
     if lb and TR.label_parts(lb)[0].lower().startswith(("until ", "while ")):   # K779: a suffix left without its word is no label
         lb = None
     if lb:
