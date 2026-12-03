@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-02_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~10.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro, Zach LaVine
+- Bırakılmaz (CORE / STASH): Zach LaVine, Tyler Herro, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · H7 5 maç · son 4 maç: 21dk 13.8p 2.0r 2.2 3PM FG %38 — Neemias Queta'den iyi değil (görüşe göre)
@@ -33,8 +33,8 @@ _Son maç günü: 2026-12-02_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Zach LaVine** (SAC, BENİM) Out: LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James Ham of ESPN 1320 Sacramento reports. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
-- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
 - 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
+- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
 - 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - Sakatlık listesinden çıkanlar (sahipli): Christian Braun, Paul Reed, Zach Edey, Jaime Jaquez Jr., Yves Missi, Trey Murphy III, Josh Hart, Julian Champagnie
 
@@ -52,10 +52,10 @@ _Son maç günü: 2026-12-02_
   - Veride: normalinin çok üstünde üretti (üçlük, FG%, sayı) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 3 maç: 29dk 18.0p 5.3r 5.3 3PM FG %60 · gelecek hafta 4 maç
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · görüş 2026-11-24
-  - Veride: beklenenden çok dakika aldı: 25dk (beklenen ~16); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 24dk (önceki maçlar 15); Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~6.12 bekleniyor (gelecek haftadan önce) — o maçta Anthony Edwards, LaMelo Ball, Rudy Gobert oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 25dk (beklenen ~16); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 24dk (önceki maçlar 15); Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~6.12 bekleniyor (gelecek haftadan önce) — o maçta Anthony Edwards, Rudy Gobert, LaMelo Ball oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 19.8p 3.8r 4.5 3PM FG %51 · gelecek hafta 3 maç
 - **Terrence Shannon Jr. (MIN)** — ROS 150+ · görüş 2026-11-28
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~24); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 24); ilk beşe girdi; LaMelo Ball yokken 30dk (normalde 23); LaMelo Ball dönüşü ~6.12 bekleniyor (gelecek haftadan önce) — o maçta Anthony Edwards, LaMelo Ball, Rudy Gobert oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~24); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 24); ilk beşe girdi; LaMelo Ball yokken 30dk (normalde 23); LaMelo Ball dönüşü ~6.12 bekleniyor (gelecek haftadan önce) — o maçta Anthony Edwards, Rudy Gobert, LaMelo Ball oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 30dk 16.0p 3.2r 1.8 3PM FG %61 · gelecek hafta 3 maç
 - **Derrick Jones Jr. (LAC)** — ROS Top 150–150+ · görüş 2026-12-02
   - Veride: normalinin çok üstünde üretti (FG%, üçlük, sayı); düzenli ilk 5 oyuncusu (~28dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-02_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG% · geride BLK, FT%, TO · oynanan maç 19–13 · kalan maç 28–31
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 48 maç vs Emekli 48
-- H7 önerilen ilk 10: Austin Reaves 4, Moussa Diabate 5, Alex Caruso 5, Karl-Anthony Towns 5, John Collins 5, Tyler Herro 5, Grayson Allen 5, Kel'el Ware 5, Neemias Queta 5, Matisse Thybulle 4 · yedek: Charles Bassey 4, Zach LaVine 5
+- H7 önerilen ilk 10: Grayson Allen 5, Moussa Diabate 5, Matisse Thybulle 4, Kel'el Ware 5, Neemias Queta 5, Alex Caruso 5, John Collins 5, Tyler Herro 5, Austin Reaves 4, Karl-Anthony Towns 5 · yedek: Charles Bassey 4, Zach LaVine 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (9%)
 - En yakın alternatif: Charles Bassey ↔ Neemias Queta (PTS -9%, REB -8%, BLK -5%, FT% +13%, TO +6%)
 
