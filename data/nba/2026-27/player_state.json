@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:52:39Z",
+ "updated": "2026-12-03T09:54:32Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -173,11 +173,7 @@
   "Jared McCain": {
    "role": "borrowed",
    "tier": "150+",
-   "now_range": [
-    "Top 150",
-    "150+"
-   ],
-   "window": "until Jalen Williams returns",
+   "window": "Williams out, Mitchell back",
    "window_end": "2027-03-02",
    "ros": "150+",
    "ros_range": [
@@ -186,17 +182,21 @@
    ],
    "rank_now": 208,
    "scenarios": [],
-   "now_why": "Guard at about 28 minutes with Jalen Williams out, off the bench after Kenrich Williams took the start back.",
-   "outlook": "Plays about 28 minutes as a guard because Jalen Williams is out, off the bench since Kenrich Williams took the starting spot back. Threes, points and free throws on a shot still below his history put the line outside the Top 150. When Williams returns the minutes fall to about 20. Chet Holmgren's long absence added a few minutes as well.",
+   "now_why": "Bench guard at about 28 minutes; Jalen Williams' long absence keeps the minutes up.",
+   "outlook": "Bench guard at about 28 minutes since Kenrich Williams took the starting spot back. Jalen Williams' long absence is what keeps those minutes up (28 with Ajay Mitchell out, 31 against 28 with him), and when Williams returns they fall to about 20. Threes, points and free throws on a shot still below his history put the line outside the Top 150 even at 28 minutes.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Jalen Williams"
     },
     {
+     "k": "mate_out",
+     "p": "Ajay Mitchell"
+    },
+    {
      "k": "min",
-     "lo": 26,
-     "hi": 33
+     "lo": 25,
+     "hi": 32
     },
     {
      "k": "team",
@@ -214,11 +214,29 @@
     "why": "About 28 minutes, starting or off the bench, while Jalen Williams is out, then about 20 off the bench.",
     "at": "2026-12-01T05:03:43Z"
    },
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-01T05:03:46Z",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Jalen Williams returns",
+     "window_end": "2027-03-02",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 208,
+     "rv": 13,
+     "now_why": "Guard at about 28 minutes with Jalen Williams out, off the bench after Kenrich Williams took the start back."
+    },
     {
      "at": "2026-11-30T18:02:07Z",
      "tier": "150+",
@@ -316,26 +334,6 @@
      "rv": 13,
      "change_why": "27-minute season line ranks 161st",
      "now_why": "Starting guard at about 30 minutes with Jalen Williams out; threes and points on a cold shot."
-    },
-    {
-     "at": "2026-11-21T07:59:01Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until Jalen W. returns",
-     "window_end": "2027-03-02",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 182,
-     "rv": 13,
-     "now_why": "Starting guard at about 31 minutes with Jalen Williams out; threes and points on a cold shot."
     }
    ]
   },
@@ -5462,8 +5460,6 @@
    ]
   },
   "Amen Thompson": {
-   "at": "2026-11-22T06:59:09Z",
-   "rv": 13,
    "rank_now": 80,
    "tag": null,
    "role": "own",
@@ -5475,7 +5471,7 @@
    ],
    "scenarios": [],
    "now_why": "Starts at about 33 minutes but off the ball next to VanVleet; about three assists a game.",
-   "outlook": "Starts on the wing at about 33 minutes but no longer runs the offense: with Fred VanVleet playing he is third on the team in usage and averages about three assists. Rebounds, steals and a high field-goal mark carry him, and he makes almost no threes. He ranked 36th last season running the offense at 37 minutes; 35 or more minutes now would be a Top 60 level.",
+   "outlook": "Starts on the wing at about 33 minutes but no longer runs the offense: with Fred VanVleet playing he is third on the team in usage and averages about three assists. Rebounds, steals and a high field-goal mark carry him, and he makes almost no threes. He ranked 36th last season running the offense at 37 minutes, and 35 or more minutes now would be a Top 60 level.",
    "deps": [
     {
      "k": "starter",
@@ -5492,7 +5488,23 @@
     "why": "Off-ball starter next to VanVleet at about 33 minutes; last season's assist load is not expected back.",
     "at": "2026-11-22T06:58:34Z"
    },
+   "at": "2026-12-03T09:54:32Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-22T06:59:09Z",
+     "tier": "Top 100",
+     "role": "own",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 80,
+     "rv": 13,
+     "now_why": "Starts at about 33 minutes but off the ball next to VanVleet; about three assists a game."
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "Top 100",
@@ -5587,17 +5599,6 @@
      ],
      "rank_now": 90,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "Top 80",
-     "role": "own",
-     "window": "",
-     "ros": "Top 80",
-     "upside": "Top 50",
-     "upside_p": "mid",
-     "rank_now": 106,
-     "rv": 10
     }
    ]
   },
@@ -5609,14 +5610,18 @@
     "150+"
    ],
    "tier": "150+",
-   "window": "",
+   "window": "VanVleet back ~Dec 6",
    "window_end": null,
-   "now_why": "Bench guard at about 19 minutes behind VanVleet and Thompson; 38% from the field.",
-   "outlook": "Bench guard at about 19 minutes behind Fred VanVleet and Amen Thompson, splitting the guard bench with Marcus Smart. Threes and steals are his categories; his shot is well below last season, when he ranked 58th at 26 minutes with VanVleet out all year. When VanVleet sits he plays about 28 minutes at a Top 100 pace, and Houston rests VanVleet on one night of each back-to-back.",
+   "now_why": "Bench guard at about 18 minutes behind VanVleet and Thompson; 38% from the field.",
+   "outlook": "Bench guard at about 18 minutes behind Fred VanVleet and Amen Thompson, splitting the guard bench with Marcus Smart. Threes and steals are his categories, and his shot is well below last season, when he ranked 58th at 26 minutes with VanVleet out all year. When VanVleet sits he plays about 26 minutes at a Top 100 pace, and Houston rests VanVleet on one night of each back-to-back.",
    "deps": [
     {
      "k": "starter",
      "v": false
+    },
+    {
+     "k": "mate_out",
+     "p": "Fred VanVleet"
     },
     {
      "k": "min",
@@ -5642,10 +5647,31 @@
     "at": "2026-11-22T09:59:12Z"
    },
    "rank_now": 174,
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
-   "checked_at": "2026-12-03T04:57:43Z",
-   "at": "2026-11-22T09:59:43Z",
    "history": [
+    {
+     "at": "2026-11-22T09:59:43Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if he starts",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 174,
+     "rv": 13,
+     "now_why": "Bench guard at about 19 minutes behind VanVleet and Thompson; 38% from the field."
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "150+",
@@ -5737,17 +5763,6 @@
      "upside": "Top 50",
      "upside_p": "mid",
      "rank_now": 129,
-     "rv": 10
-    },
-    {
-     "at": "2026-11-05T19:40:04Z",
-     "tier": "Top 120",
-     "role": "own",
-     "window": "",
-     "ros": "Top 120",
-     "upside": "Top 50",
-     "upside_p": "mid",
-     "rank_now": 127,
      "rv": 10
     }
    ]
@@ -10469,17 +10484,12 @@
    ],
    "scenarios": [],
    "rank_now": 96,
-   "now_why": "Starting guard at about 30 minutes; out a second straight game with calf tightness.",
-   "outlook": "Starting guard at about 30 minutes, second in usage behind Deni Avdija: fewer minutes and assists than in Milwaukee, the same threes and free throws. He ranked 14th last season, and the smaller role and his age keep him lower now. A calf problem has him out a second straight game; if Avdija sits, expect more: 33 minutes without him this season, against 29.6 with him.",
+   "now_why": "Starting guard at about 30 minutes; out with calf tightness.",
+   "outlook": "Starting guard at about 30 minutes, second in usage behind Deni Avdija: fewer minutes and assists than in Milwaukee, the same threes and free throws. He ranked 14th last season, and the smaller role and his age keep him lower now. A calf problem has him out for now; if Avdija sits, expect more: 33 minutes without him this season, against 29.6 with him.",
    "deps": [
     {
      "k": "starter",
      "v": true
-    },
-    {
-     "k": "min",
-     "lo": 27,
-     "hi": 34
     },
     {
      "k": "team",
@@ -10491,12 +10501,24 @@
     "why": "Starting guard at about 30 minutes; his field-goal and free-throw percentages drift toward his career.",
     "at": "2026-11-30T04:56:28Z"
    },
-   "return": "2026-12-02",
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-01T05:03:46Z",
+   "return": "2026-12-05",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "Top 60",
+     "role": "own",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 96,
+     "rv": 13,
+     "now_why": "Starting guard at about 30 minutes; out a second straight game with calf tightness."
+    },
     {
      "at": "2026-11-30T04:56:28Z",
      "tier": "Top 60",
@@ -10568,20 +10590,6 @@
      "scenarios": [],
      "rank_now": 77,
      "rv": 13,
-     "now_why": "Starting guard at 30 minutes; November FT 96% and FG 44% after a cold October."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 60",
-     "role": "own",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 80,
-     "rv": 12,
      "now_why": "Starting guard at 30 minutes; November FT 96% and FG 44% after a cold October."
     }
    ]
@@ -18947,8 +18955,8 @@
     "Top 60",
     "Top 100"
    ],
-   "role": "out",
-   "window": "out, no return date",
+   "role": "own",
+   "window": "Jalen Green swapped",
    "scenarios": [
     {
      "dir": "up",
@@ -18957,15 +18965,12 @@
      "p": "long shot"
     }
    ],
-   "now_why": "Out (ankle) with his trade request pending; a 30-minute starter beside Fears when he plays.",
-   "outlook": "Out with an ankle injury after asking New Orleans for a trade, and the team has given no date for his return. When he plays he is a 30-minute starting guard who shares the ball with Jeremiah Fears and Zion Williamson: usage and assists well below last season, with steals and free throws carrying him. A trade to a team that gives him the ball would lift him toward the Top 35.",
+   "now_why": "Traded to Phoenix; out with an ankle injury, a 30-minute starting guard when back.",
+   "outlook": "Out with an ankle injury and now a Sun after Phoenix traded Jalen Green for him. When he plays he is a 30-minute starting guard: steals, assists and free throws with few threes, and Green's starting minutes next to Devin Booker are open. Usage and assists have run well below last season, so he is a Top 100 player; a Phoenix role that gives him the ball would lift him.",
    "deps": [
     {
-     "k": "out"
-    },
-    {
      "k": "team",
-     "v": "NOP"
+     "v": "PHX"
     }
    ],
    "proj": {
@@ -18973,10 +18978,33 @@
     "why": "A 30-minute starting guard beside Fears whenever he plays again; his free throws drift back toward his career rate.",
     "at": "2026-11-27T12:22:48Z"
    },
+   "return": "2026-12-06",
+   "change_why": "traded to Phoenix",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
-   "at": "2026-11-27T12:23:32Z",
-   "outlook_at": "2026-11-27T12:22:48Z",
    "history": [
+    {
+     "at": "2026-11-27T12:23:32Z",
+     "tier": "Top 100",
+     "role": "out",
+     "window": "out, no return date",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if his usage returns",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 77,
+     "rv": 13,
+     "now_why": "Out (ankle) with his trade request pending; a 30-minute starter beside Fears when he plays."
+    },
     {
      "at": "2026-11-21T07:02:48Z",
      "tier": "Top 100",
@@ -19073,30 +19101,6 @@
      "rv": 12,
      "change_why": "ankle, out until ~Nov 20",
      "now_why": "Out since Friday with a right ankle injury; was the clear lead guard at 31 minutes when last healthy."
-    },
-    {
-     "rank_now": 85,
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "ros": "Top 60",
-     "tier": "Top 60",
-     "role": "own",
-     "now_why": "Lead guard at 31 minutes; steals and free throws run above his norms, threes run cold.",
-     "rv": 12,
-     "at": "2026-11-13T07:05:00Z",
-     "proj": {
-      "w": {
-       "season": 0.35,
-       "l14": 0.1,
-       "l7": 0.05,
-       "prev": 0.5
-      },
-      "min": 33,
-      "why": "Role is real but steals and FT% sit far above norms; weight last season and his 2023-24 form.",
-      "at": "2026-11-06T19:41:37Z"
-     }
     }
    ]
   },
@@ -20457,44 +20461,53 @@
     "150+"
    ],
    "tier": "150+",
-   "role": "borrowed",
+   "role": "own",
    "scenarios": [],
    "rank_now": 262,
-   "now_why": "Starting wing while Murray is away; about 27 minutes that produce little.",
-   "outlook": "Defensive wing who starts while Dejounte Murray is away, at about 27 minutes, and comes off the bench at 17 to 21 once he is back: 28 minutes without Murray against 21 with him this season. A knee problem kept him out Monday, and Trey Murphy III's return would trim the wing minutes. Even the starts produce little, because his shooting has been poor for two seasons and his steals are below his career rate.",
+   "now_why": "Starting wing at about 29 minutes that produce little; a knee problem has him out.",
+   "outlook": "Defensive wing who has started since early November at about 29 minutes, with steals and rebounds but almost no scoring: 6.4 points on poor shooting for two seasons, and his steals sit below his career rate. A knee problem has him out for now. Even the starter's minutes leave him outside the Top 150.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Dejounte Murray"
-    },
     {
      "k": "starter",
      "v": true
     },
     {
      "k": "min",
-     "lo": 22,
-     "hi": 30
+     "lo": 24,
+     "hi": 32
+    },
+    {
+     "k": "team",
+     "v": "NOP"
     }
    ],
    "proj": {
-    "min": 27,
-    "mate": {
-     "p": "Dejounte Murray",
-     "min_out": 27,
-     "min_back": 19
-    },
-    "why": "Starts at about 27 minutes while Dejounte Murray is away, about 19 once he is back.",
-    "at": "2026-12-01T09:55:49Z"
+    "min": 28,
+    "why": "Starting wing at about 29 minutes in the last five; Murray was traded to Phoenix, so the starting job is not on loan.",
+    "at": "2026-12-03T10:30:00Z"
    },
-   "window": "until Murray, Murphy return",
-   "rv": 13,
-   "outlook_at": "2026-11-27T12:22:48Z",
-   "window_end": "2026-12-07",
-   "checked_at": "2026-12-01T09:55:49Z",
+   "window": "",
    "change_why": "role tied to Murray absence",
-   "at": "2026-12-01T09:55:49Z",
+   "at": "2026-12-03T09:54:32Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T09:55:49Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Murray, Murphy return",
+     "window_end": "2026-12-07",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 262,
+     "rv": 13,
+     "change_why": "role tied to Murray absence",
+     "now_why": "Starting wing while Murray is away; about 27 minutes that produce little."
+    },
     {
      "at": "2026-11-27T12:23:32Z",
      "tier": "150+",
@@ -20567,22 +20580,6 @@
      "rank_now": 301,
      "rv": 13,
      "now_why": "Starting wing while Murphy and Murray are out; about 21 bench minutes after."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 288,
-     "rv": 12,
-     "change_why": "ranks 288th with seven starts",
-     "now_why": "Spot starter at 29 minutes while Murphy and Murray are out; ranks 288th on 37% shooting."
     }
    ]
   },
@@ -24361,15 +24358,14 @@
   },
   "Jalen Green": {
    "rank_now": 234,
-   "window": "",
-   "window_end": null,
+   "window": "Murray swapped",
    "ros": "150+",
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "now_why": "Starting guard at about 30 minutes; usage still down from 27 to 21 per 36.",
-   "outlook": "Starts next to Devin Booker and is back to about 30 minutes a night. The shots have not returned: usage near 21 per 36 against 27 last season, so his points come with weak shooting percentages and few steals. That leaves the line just outside the Top 150; only his Houston-level shot volume would put him clearly inside it.",
+   "now_why": "Traded to New Orleans; Murray's starting guard minutes are open, usage is the question.",
+   "outlook": "Traded to New Orleans for Dejounte Murray and day to day with an illness. He steps into Murray's starting guard minutes next to Jeremiah Fears, about 30 minutes, but his usage fell from 27 per 36 last season to about 21 in Phoenix, so the points come with weak shooting and few steals. Even at 30 minutes the line sits just outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -24382,7 +24378,7 @@
     },
     {
      "k": "team",
-     "v": "PHX"
+     "v": "NOP"
     }
    ],
    "proj": {
@@ -24393,11 +24389,26 @@
    "tier": "150+",
    "role": "own",
    "scenarios": [],
+   "change_why": "traded to New Orleans",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
-   "at": "2026-11-27T16:33:41Z",
-   "change_why": "minutes up to 31 over five games",
-   "outlook_at": "2026-11-27T16:31:40Z",
    "history": [
+    {
+     "at": "2026-11-27T16:33:41Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 234,
+     "rv": 13,
+     "change_why": "minutes up to 31 over five games",
+     "now_why": "Starting guard at about 30 minutes; usage still down from 27 to 21 per 36."
+    },
     {
      "at": "2026-11-24T05:04:24Z",
      "tier": "150+",
@@ -24470,25 +24481,6 @@
      "rank_now": 275,
      "rv": 11,
      "now_why": "Starting 29 minutes, but usage fell from 27 to 19 and his shot volume is down by a third."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 150",
-       "if": "if he takes 15+ shots a game"
-      }
-     ],
-     "rank_now": 275,
-     "rv": 11
     }
    ]
   },
@@ -27833,8 +27825,8 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "now_why": "First option and lead creator at about 34 minutes; the sore right knee keeps costing single games.",
-   "outlook": "Detroit's first option and lead creator at about 34 minutes: points, assists, free throws, and steals and blocks for a guard, with three turnovers a night the cost. His sore right knee keeps costing him single games, a fifth now, and he has played his full load in between. Neither Jalen Duren's nor Duncan Robinson's absence changed the job. A longer knee absence, not the role, is the risk.",
+   "now_why": "First option and lead creator at about 34 minutes; a sore knee costs him single games.",
+   "outlook": "Detroit's first option and lead creator at about 34 minutes: points, assists, free throws, and steals and blocks for a guard, with three turnovers a night the cost. His sore right knee keeps costing him single games, the latest this week, and he has played his full load in between. Neither Jalen Duren's nor Duncan Robinson's absence changed the job. A longer knee absence, not the role, is the risk.",
    "deps": [
     {
      "k": "starter",
@@ -27855,11 +27847,24 @@
     "why": "Same first-option role at about 34 minutes; the knee has cost single games, not minutes.",
     "at": "2026-11-27T12:22:18Z"
    },
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-01T05:03:46Z",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "Top 20",
+     "role": "own",
+     "window": "",
+     "ros": "Top 20",
+     "ros_range": [
+      "Top 10",
+      "Top 20"
+     ],
+     "scenarios": [],
+     "rank_now": 15,
+     "rv": 13,
+     "now_why": "First option and lead creator at about 34 minutes; the sore right knee keeps costing single games."
+    },
     {
      "at": "2026-11-29T04:52:02Z",
      "tier": "Top 20",
@@ -27935,21 +27940,6 @@
      "rank_now": 10,
      "rv": 13,
      "now_why": "First option and lead creator at about 34 minutes; expected back from a sore knee Friday."
-    },
-    {
-     "at": "2026-11-19T06:58:37Z",
-     "tier": "Top 20",
-     "role": "own",
-     "window": "",
-     "ros": "Top 20",
-     "ros_range": [
-      "Top 10",
-      "Top 20"
-     ],
-     "scenarios": [],
-     "rank_now": 10,
-     "rv": 13,
-     "now_why": "First option and lead creator at about 34 minutes; a sore knee cost him one game."
     }
    ]
   },
@@ -38814,7 +38804,7 @@
    ],
    "rank_now": 86,
    "now_why": "Starting point guard at about 30 minutes with Edwards out; ankle has kept him out several games.",
-   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. An ankle sprain has kept him out three straight games, still day to day. With Anthony Edwards out for weeks he plays about 30 minutes, a Top 35 line, though free throws at 77% against 90% last season hold his rank lower. When Edwards returns, expect about 27 minutes.",
+   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. An ankle sprain has kept him out several games, still day to day. With Anthony Edwards out for weeks he plays about 30 minutes, a Top 35 line, and Donte DiVincenzo's long absence leaves the backcourt thin, so the starting job is safe. When Edwards returns, expect about 27 minutes.",
    "deps": [
     {
      "k": "mate_out",
@@ -38823,11 +38813,6 @@
     {
      "k": "starter",
      "v": true
-    },
-    {
-     "k": "min",
-     "lo": 26,
-     "hi": 34
     },
     {
      "k": "team",
@@ -38850,12 +38835,37 @@
     "why": "About 30 minutes running the offense while Edwards is out, then about 27 beside him; free throws back toward his career mark.",
     "at": "2026-12-02T09:55:35Z"
    },
-   "return": "2026-12-02",
-   "outlook_at": "2026-12-02T09:55:35Z",
-   "checked_at": "2026-12-02T09:55:35Z",
-   "at": "2026-12-02T09:55:40Z",
+   "return": "2026-12-06",
+   "at": "2026-12-03T09:54:32Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-02T09:55:40Z",
+     "tier": "Top 35",
+     "role": "borrowed",
+     "window": "until Edwards back ~Dec 21",
+     "window_end": "2026-12-21",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 100",
+       "if": "if minutes fall to 25",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 86,
+     "rv": 13,
+     "now_why": "Starting point guard at about 30 minutes with Edwards out; ankle has kept him out several games."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 35",
@@ -38984,26 +38994,6 @@
      "rank_now": 77,
      "rv": 13,
      "now_why": "Starting point guard at about 28 minutes and first on the team in assists."
-    },
-    {
-     "at": "2026-11-16T06:56:15Z",
-     "tier": "Top 35",
-     "role": "borrowed",
-     "window": "until Edwards back ~Dec 21",
-     "window_end": "2026-12-21",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "now_range": [
-      "Top 20",
-      "Top 35"
-     ],
-     "rank_now": 53,
-     "rv": 13,
-     "change_why": "29 min without Edwards, 25 with him",
-     "now_why": "Starting point guard at 29 minutes with Edwards out; first on the team in assists."
     }
    ]
   },
