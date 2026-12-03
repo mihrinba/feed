@@ -938,6 +938,13 @@ def main():
             continue
         if rest and tier == 1 and not any(w.startswith("back") or w.endswith("bad night") for w in why):
             tier = 2                                     # a rest night inflates bench minutes: still a note, not a must
+        # K795 (Serhat 3 Ara 14:48 / 14:53, Maluach: first start at 26 minutes, the note waited for the evening run behind routine "big night"
+        # notes — "waiver'da hızlı davranmak için kritik"; "Underwood'a özel kural olmasın"): a role change — into / out of the starting
+        # five, or minutes 8+ off his average — is written first, for everyone alike; a big / bad night alone is no longer a must
+        role_change = any(w in why for w in ("moved into the starting five", "came off the bench")) or \
+            (len(prev) >= 3 and abs(g["min"] - avg(prev)["min"]) >= 8 and not rest)
+        if tier == 1 and not role_change and not watched and why and set(why) <= {"big night", "bad night"}:
+            tier = 2
         eid = f"game:{name}:{g['date']}"
         if eid in done:
             continue
@@ -953,7 +960,7 @@ def main():
         if absent and odd:     # K770: the cause first — who was missing tonight
             why.append("absent tonight: " + ", ".join(f"{a_[0]} ({a_[1]:.0f} min{', ' + a_[2] if a_[2] else ''})" for a_ in absent[:4])
                        + " — open the note with the cause (whose minutes / shots he took) and whether it lasts")
-        e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"]}
+        e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"], **({"role_change": True} if role_change else {})}
         # KR-70 (Serhat 28 Kas 12:21, "ayrımsız"; 27 Kas gecesi: 152 maç notundan 10'unda görüş değişti): for everyone alike, a game is no note
         # of its own when nothing changed — a normal night, one big / bad night without a minutes or role change, or a return under 20
         # minutes. Such an event is dropped at the end unless something else rides on it (a folded watch / review / news, an outlook refresh).
@@ -964,7 +971,7 @@ def main():
             e["quiet"] = True
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
-        score = {1: 300, 2: 200, 3: 100}[tier] + (3 if rostered else 0) + (2 if view else 0) \
+        score = {1: 300, 2: 200, 3: 100}[tier] + (1000 if role_change else 0) + (3 if rostered else 0) + (2 if view else 0) \
             + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (2 if missed >= MISS_MUST and any("missing games" in w for w in why) else 0) \
@@ -1076,7 +1083,9 @@ def main():
         dates = sorted({r["date"] for rs in by.values() for r in rs if r["team"] == team and r.get("played")})
         with_ = {r["date"] for r in by.get(x, []) if r.get("played") and r["team"] == team}
         wo = [d for d in dates if d not in with_]
-        if not wo:
+        # K793 (Serhat 3 Ara 14:40, Herro ← Cormac Ryan, who had not played for Milwaukee this season): a teammate who has not been in the
+        # rotation this season (under 5 games with this team at 15+ minutes) changes nobody's role by being out — no event
+        if not wo or sum(1 for r in by.get(x, []) if r.get("played") and r["team"] == team and (r.get("min") or 0) >= 15) < 5:
             return
         found = []
         for m, rs in by.items():

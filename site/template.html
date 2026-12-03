@@ -8226,8 +8226,11 @@ html body .mus .m2r + .phd{margin:0 !important;padding:8px 12px 8px !important}
 }
 /* K788 / S441: Cleared note — green tag, green dot on the notes line */
 .v1tg-c{background:color-mix(in srgb,#2e8b57 16%,transparent);color:#1f7a49}
-html.dark .v1tg-c{color:#5fcf8f}
+:root[data-theme="dark"] .v1tg-c{color:#5fcf8f}
 html body .v3box .v3it.clr::before,html body .v3box .v3it.v1pair:has(.v1tg-c)::before{background:#2e8b57;border-color:#2e8b57}
+/* K794 / S443: Cleared in the News feed */
+#tnews .tnet-clr{background:color-mix(in srgb,#2e8b57 16%,transparent);color:#1f7a49}
+:root[data-theme="dark"] #tnews .tnet-clr{color:#5fcf8f;background:rgba(46,139,87,.22)}
 </style>
 </head>
 <body>
@@ -8725,6 +8728,8 @@ async function fetchDay(iso){
 // K13: ESPN's injury report straight from the browser (on load and with every live refresh, at most every 2 min); the pipeline's copy is from the morning.
 // Tags for every player on the report (Players shows them, K20); the 'out' list (games not counted) only for lineup players; Yahoo NA (manual week file) stays out. If ESPN doesn't answer, the morning copy stays.
 const LNAMES = new Set(W.flatMap(w => Object.values(w.lineups || {}).flat().map(s => s.player)));
+// K794 (Serhat 3 Ara 14:40, Towns "won't play" shown as News): one injury classifier for the card and the News feed
+const NINJ = t => !CLR(t) && /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|return|won'?t play|will not play|sit(?:s|ting)? out|rest(?:ing)?\b|day-to-day|sidelined|miss(?:es|ed)?\b)/i.test(t || '');
 // K788 / S441: a note that clears him (he plays) — not an injury note
 const CLR = t => /\b(not listed on the injury report|no longer (?:on|listed on) the injury report|off the injury report|removed from the injury report|cleared to play|has been cleared|(?:is|was|been) upgraded to available|will be available|is available|available to play|will play|(?:is|was) not on the injury report)\b/i.test(t || '') && !/\b(not be available|won'?t play|will not play|unavailable|not available)\b/i.test(t || '');
 const ITAG = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P', Suspension: 'SUSP'};
@@ -10993,7 +10998,7 @@ function feedBlockF84(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b
       const ch = F84CH(x.pv, x.vt), why = moved && x.cw ? ` <span class="f84cw">(${esc(x.cw)})</span>` : '';
       items.push({at: x.at, wk: F84WK(F84SD(x.at)), h: `<details class="f84e f84c" data-at="${esc(x.at)}"><summary><span class="f84cl">Analysis · ${day(x.at)}</span>${ch ? ch.replace('>unchanged<', '>checked, unchanged<') : `<i class="fmk eq">${esc(P8KL[x.kind] || 'note')}</i>`}${why}</summary><p>${esc(x.text)}</p></details>`}); } });
   // headlines: an injury story's newer headline replaces the older on the same row (≤ 4 days apart)
-  const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
+  const INJ = {test: t => NINJ(t) || CLR(t)};   // K794: shared; CLR picks Cleared first where it is checked
   const nw = ((D.news || {})[name] || []).slice(0, 20).filter(n => n.t && n.at).sort(byAt), grp = [];
   nw.forEach(n => { const inj = INJ.test(n.t) && n.ty !== 'Story', g0 = inj && grp.find(gg => gg.inj && Date.parse(gg.olds.length ? gg.olds[gg.olds.length - 1].at : gg.n.at) - Date.parse(n.at) <= 4 * 864e5);
     if (g0) g0.olds.push(n); else grp.push({n, inj, olds: []}); });
@@ -11155,7 +11160,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     items.push({at: x.at, old: x !== newest, na: un ? un.at : '', h: `<div class="v1n v1c v2n${un ? ' v1pair' : ''}" data-at="${esc(x.at)}">${unH}<div class="v1hd"><span class="v1tg v1tg-${gm ? 'g' : 'a'}">${gm ? 'Game' : 'Our take'}</span>${ln ? '<span class="v1ln">Last night</span>' : ''}<b>${esc(ttl2)}</b>${why}${lab ? `<span class="f84lb v1lb xpo">${lab}</span>` : ''}</div>
       ${one ? `<p class="v1one k400">${one}</p>` : ''}<p>${linkNames(x.text, (D.nbaTeam || {})[name], name)}</p><div class="v1m">${day(x.at)} · ${esc(KL(x))}</div></div>`}); });
   const id = (D.espnId || {})[name], pg = id ? `https://www.espn.com/nba/player/news/_/id/${id}` : '';
-  const INJ = /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i;
+  const INJ = {test: t => NINJ(t) || CLR(t)};   // K794: shared; CLR picks Cleared first where it is checked
   // K298 (Serhat 15 Kas, Nurkic): while he is still Out / Doubtful and the return date has not passed, his newest injury news stays, whatever its age
   const tagNow = (D.inj || {})[name], retNow = (D.injRet || {})[name], stillOut = (tagNow === 'O' || tagNow === 'D') && (!retNow || retNow >= nbaDay());
   const injN = ((D.news || {})[name] || []).filter(n => n.t && n.at && INJ.test(n.t)).sort(byAt)[0];
@@ -11224,7 +11229,7 @@ const TNSEEN = t => { try { return localStorage.getItem('tnews:' + t) || ''; } c
 var F32ON = false;   // K105 (Serhat 4 Kas): F32 projection hidden on the site for now (card section + Matchups B2B note); the data keeps coming
 function teamNewsItems(team){ const wk = NOWW();   // the roster now + this week's locked lineup (dropped players still count this week; Serhat 3 Nov)
   const ps = [...new Set([...(D.rosters[team] || []).map(p => p.name), ...roster(wk, team).map(s => s.player)])], out = [];
-  ps.forEach(n => { ((D.advice || {})[n] || []).filter(x => x.src !== 'a').forEach(x => out.push({n, k: 'c', at: x.at || '', t: x.text, kind: x.kind, b: x.basis, tt: x.team_text, to: x.team_of, lb: x.lb, lbp: x.lbp}));
+  ps.forEach(n => { ((D.advice || {})[n] || []).filter(x => x.src !== 'a').forEach(x => out.push({n, k: 'c', id: x.id || '', at: x.at || '', t: x.text, kind: x.kind, b: x.basis, tt: x.team_text, to: x.team_of, lb: x.lb, lbp: x.lbp}));
     NEWSF(n).forEach(x => out.push({n, k: 'n', at: x.at, t: x.t, ty: x.ty})); });
   return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 40); }
 const teamNewsNew = team => { const s = TNSEEN(team); return teamNewsItems(team).filter(x => x.at > s).length; };
@@ -11363,16 +11368,23 @@ function openTeamNews(team, tnt){ if (tnt) TNT = tnt; let el = $('#tnews'); if (
   // game and weekly review is its own card; our take sits right under the event it answers ("Our take", not "Analysis"); an injury take finds
   // its news by the note's frozen basis time (K582) or the newest news on him in the 24 h before it; the same injury sentence is shown once
   const EV = [], NI = {};
-  xs.filter(x => x.k === 'n').forEach(x => { const e = {at: x.at, n: x.n, ty: /\b(out|injur|questionable|doubtful|probable|sprain|strain|surgery|mri|ruled|available|cleared|return)/i.test(x.t) ? 'inj' : 'news', t: x.t, src: SRC(x), takes: []}; EV.push(e); (NI[x.n] = NI[x.n] || []).push(e); });
+  xs.filter(x => x.k === 'n').forEach(x => { const e = {at: x.at, n: x.n, ty: CLR(x.t) ? 'clr' : NINJ(x.t) ? 'inj' : 'news', t: x.t, src: SRC(x), takes: []}; EV.push(e); (NI[x.n] = NI[x.n] || []).push(e); });
   xs.filter(x => x.k === 'c').forEach(x => { const bb = x.b || {}, gx = String(bb.x || '');
     if (x.kind === 'game') { const bp = gx.split(' · '); EV.push({at: x.at, n: x.n, ty: 'game', t: bp.slice(0, 2).join(' · '), line: bp.slice(2).join(' · '), takes: [x]}); return; }
+    // K792 (Serhat 3 Ara 14:40, Herro: a take on Cormac Ryan's return sat under Herro's 29 Nov "not listed" news, dated today): a teammate
+    // take shows the teammate's own news, at its own time, headed "Teammate · <name>" — never his own older news re-dated
+    const mt = /:mate:([^:]+):/.exec(x.id || '');
+    if (mt) { const tm = (D.nbaTeam || {})[x.n], t0 = Date.parse(x.at);
+      const who = Object.keys(D.nbaTeam || {}).find(m => m !== x.n && D.nbaTeam[m] === tm && m.split(' ').slice(-1)[0] === mt[1]) || '';
+      const nn = who ? ((D.news || {})[who] || []).filter(e => e.at && t0 - Date.parse(e.at) >= 0 && t0 - Date.parse(e.at) < 2 * 864e5).sort((p, q) => q.at.localeCompare(p.at))[0] : null;
+      EV.push({at: nn ? nn.at : x.at, n: x.n, ty: nn && CLR(nn.t) ? 'clr' : 'inj', t: nn ? nn.t : '', src: 'Teammate · ' + (who || (new RegExp(`[A-Z][\\w'.-]+ ${mt[1].replace(/[^\w'-]/g, '')}\\b`).exec(x.t || '') || [])[0] || mt[1]), takes: [x]}); return; }
     if (/^(injury|status|news)$/.test(x.kind || '')) { const L = NI[x.n] || [], t0 = Date.parse(x.at);
       const m = (bb.na && L.find(e => e.at === bb.na)) || L.filter(e => { const d = t0 - Date.parse(e.at); return d >= 0 && d < 864e5; }).sort((p, q) => q.at.localeCompare(p.at))[0];
       if (m) { m.takes.push(x); return; }
       EV.push({at: x.at, n: x.n, ty: 'inj', t: gx.replace(/ · ESPN return.*$/, ''), src: 'Injury report', takes: [x]}); return; }
     EV.push({at: x.at, n: x.n, ty: 'rev', t: '', takes: [x]}); });
   EV.sort((p, q) => q.at.localeCompare(p.at));
-  const TAGL = {inj: 'Injury', news: 'News', game: 'Game', rev: 'Weekly review'};
+  const TAGL = {inj: 'Injury', clr: 'Cleared', news: 'News', game: 'Game', rev: 'Weekly review'};
   const body = EV.map(e => { const u = HSU(e.n), ij = (D.inj || {})[e.n], nb = cpNba(e.n), ps = cpPos(e.n), nw = e.at > seen || e.takes.some(x => x.at > seen);
     const tk = e.takes.map(x => `<div class="tnct tnrep"><span>${e.ty === 'rev' || e.ty === 'game' ? 'Our take' : '↳ Our take · ' + esc(tm(x.at))}${NLB(x)}</span><p>${linkNames(x.t, (D.nbaTeam || {})[e.n], e.n)}</p></div>`).join('');
     const none = '';   // S330 (Serhat 29 Kas 00:40, "remove no take yet"): an injury item without a take shows nothing in its place
