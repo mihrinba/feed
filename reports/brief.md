@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-02_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~10.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Zach LaVine, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Zach LaVine, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 27dk 8.0p 4.3r FG %41 — Neemias Queta'den iyi değil (görüşe göre)
@@ -33,9 +33,9 @@ _Son maç günü: 2026-12-02_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Zach LaVine** (SAC, BENİM) Out: LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James Ham of ESPN 1320 Sacramento reports. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
+- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
 - 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
-- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
 - Sakatlık listesinden çıkanlar (sahipli): Christian Braun, Paul Reed, Zach Edey, Jaime Jaquez Jr., Yves Missi, Trey Murphy III, Josh Hart, Julian Champagnie
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -46,7 +46,7 @@ _Son maç günü: 2026-12-02_
   - Veride: düzenli ilk 5 oyuncusu (~29dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 3 maç: 27dk 8.0p 4.3r FG %41 · gelecek hafta 3 maç
 - **Kris Murray (MEM)** — ROS 150+ · görüş 2026-12-03
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~17); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 17); ilk beşe girdi; Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor — o maçta Jerami Grant, Cameron Boozer oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~17); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 17); ilk beşe girdi; Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor — o maçta Cameron Boozer, Jerami Grant oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 30dk 7.8p 5.2r 2.2s 1.0b FG %52 · gelecek hafta 4 maç
 - **Tristan da Silva (ORL)** — ROS 150+ · görüş 2026-11-30
   - Veride: normalinin çok üstünde üretti (üçlük, FG%, sayı) — dakikası normal; isabet/şans kaynaklı olabilir
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-02_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG% · geride BLK, FT%, TO · oynanan maç 19–13 · kalan maç 28–31
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 48 maç vs Emekli 48
-- H7 önerilen ilk 10: Neemias Queta 5, Karl-Anthony Towns 5, Austin Reaves 4, Moussa Diabate 5, John Collins 5, Alex Caruso 5, Matisse Thybulle 4, Tyler Herro 5, Grayson Allen 5, Kel'el Ware 5 · yedek: Zach LaVine 5, Charles Bassey 4
+- H7 önerilen ilk 10: Tyler Herro 5, Austin Reaves 4, John Collins 5, Moussa Diabate 5, Neemias Queta 5, Kel'el Ware 5, Alex Caruso 5, Karl-Anthony Towns 5, Grayson Allen 5, Matisse Thybulle 4 · yedek: Zach LaVine 5, Charles Bassey 4
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (9%)
 - En yakın alternatif: Charles Bassey ↔ Neemias Queta (PTS -9%, REB -8%, BLK -5%, FT% +13%, TO +6%)
 
