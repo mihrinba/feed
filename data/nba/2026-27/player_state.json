@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:57:43Z",
+ "updated": "2026-12-03T09:52:39Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -8571,9 +8571,9 @@
     "Top 100"
    ],
    "tier": "Top 100",
-   "role": "own",
-   "window": "until Giddey, Wilson back",
-   "window_end": "2026-12-13",
+   "role": "out",
+   "window": "out until ~Dec 10",
+   "window_end": "2026-12-10",
    "scenarios": [
     {
      "dir": "down",
@@ -8583,8 +8583,11 @@
     }
    ],
    "now_why": "Out with a mild hamstring strain; first scorer at about 30 minutes when back.",
-   "outlook": "Out with a mild right hamstring strain, his first on record: getting better but not yet practicing, so a few more games. When back he is Chicago's first scorer at about 30 minutes while Caleb Wilson is out with a broken hand: usage 26 per 36 without Wilson against 23 with him. Josh Giddey's return does not change that. Below 26 minutes, as in blowouts, he slips to the Top 150.",
+   "outlook": "Out with a mild right hamstring strain, his first on record, and not yet practicing. When back he is Chicago's first scorer at about 30 minutes while Caleb Wilson is out with a broken hand: usage 26 per 36 without Wilson against 23 with him. Josh Giddey's return does not change that. Below 26 minutes, as in blowouts, he slips to the Top 150.",
    "deps": [
+    {
+     "k": "out"
+    },
     {
      "k": "mate_out",
      "p": "Caleb Wilson"
@@ -8609,13 +8612,34 @@
     "at": "2026-11-28T09:31:11Z"
    },
    "tag": null,
-   "return": "2026-12-03",
+   "return": "2026-12-10",
    "rank_now": 118,
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-01T05:03:46Z",
+   "at": "2026-12-03T09:52:39Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "until Giddey, Wilson back",
+     "window_end": "2026-12-13",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 150",
+       "if": "if minutes fall below 26",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 118,
+     "rv": 13,
+     "now_why": "Out with a mild hamstring strain; first scorer at about 30 minutes when back."
+    },
     {
      "at": "2026-11-28T09:31:11Z",
      "tier": "Top 100",
@@ -8733,27 +8757,6 @@
      "rv": 12,
      "change_why": "Wilson out, first option",
      "now_why": "First scorer with Wilson out at the same 30 minutes; 43% shooting should rise toward last season's 47%."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if minutes fall below 26",
-       "p": "long shot"
-      }
-     ],
-     "rank_now": 125,
-     "rv": 12,
-     "now_why": "Starts at 29 minutes with last year's shot volume; 40% FG should rise, extra free throws should fall."
     }
    ]
   },
@@ -11274,15 +11277,14 @@
    ]
   },
   "Zach LaVine": {
-   "tier": "Top 100",
    "ros": "Top 100",
    "ros_range": [
     "Top 60",
     "Top 100"
    ],
-   "role": "own",
-   "window": "",
-   "window_end": null,
+   "role": "out",
+   "window": "out until ~Dec 23",
+   "window_end": "2026-12-23",
    "scenarios": [
     {
      "dir": "down",
@@ -11292,29 +11294,49 @@
     }
    ],
    "rank_now": 59,
-   "outlook": "Sacramento's second option behind Darius Acuff Jr., starting at about 33 minutes when he plays: points, threes and free throws, with turnovers as the cost and little rebounding or passing. His shooting sits at his career level, so the scoring line is real. The sore knee has him listed out for Wednesday's game against Phoenix; below 29 minutes he falls to the Top 150, and health is the risk.",
+   "outlook": "Sacramento's second option behind Darius Acuff Jr., a 33-minute starter when healthy with points, threes and free throws, and turnovers as the cost. His shooting sits at his career level, so the scoring line is real. The knee has an MRI diagnosis of patellofemoral pain and a re-evaluation is pending, so expect a minutes limit at first. Below 29 minutes he falls to the Top 150.",
    "deps": [
     {
-     "k": "starter",
-     "v": true
+     "k": "out"
     },
     {
-     "k": "min",
-     "lo": 29,
-     "hi": 37
+     "k": "team",
+     "v": "SAC"
     }
    ],
-   "now_why": "Second option at about 33 minutes when healthy; listed out for Wednesday with a sore knee.",
+   "now_why": "Patellofemoral knee pain; a 33-minute second option when back.",
    "proj": {
     "min": 33,
     "why": "Starting second option at about 33 minutes, his season average, with shooting at his career level.",
     "at": "2026-12-02T18:01:54Z"
    },
+   "return": "2026-12-23",
+   "change_why": "MRI shows knee pain, out weeks",
+   "at": "2026-12-03T09:52:39Z",
    "rv": 13,
-   "outlook_at": "2026-12-02T18:01:54Z",
-   "checked_at": "2026-12-02T18:01:54Z",
-   "at": "2026-12-02T18:01:54Z",
    "history": [
+    {
+     "at": "2026-12-02T18:01:54Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 150",
+       "if": "if minutes fall below 29",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 59,
+     "rv": 13,
+     "now_why": "Second option at about 33 minutes when healthy; listed out for Wednesday with a sore knee."
+    },
     {
      "at": "2026-11-30T04:57:27Z",
      "tier": "Top 100",
@@ -11423,27 +11445,6 @@
      "rank_now": 61,
      "rv": 12,
      "now_why": "Second option at 33 minutes: 21.4 points on normal shooting, 2.8 turnovers the cost."
-    },
-    {
-     "at": "2026-11-13T06:30:22Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if minutes fall below 29",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 63,
-     "rv": 12,
-     "now_why": "Lead scorer at 33 minutes; shooting is normal, turnovers are up with the bigger role."
     }
    ]
   },
@@ -28089,8 +28090,6 @@
    ]
   },
   "Jalen Duren": {
-   "at": "2026-12-02T09:55:40Z",
-   "rv": 13,
    "tag": null,
    "scenarios": [],
    "window": "out until ~Dec 13",
@@ -28103,8 +28102,8 @@
     "Top 35",
     "Top 100"
    ],
-   "now_why": "Hamstring strain since Oct 23; G League work continues, a 27-minute starting center when back.",
-   "outlook": "Out with a right hamstring strain and now practicing with the G League team as he ramps up. Healthy, he is Detroit's starting center at about 27 minutes: points, double-digit rebounds, an elite field-goal rate and some blocks, with shorter minutes in his first games back. Duncan Robinson's absence does not touch his center role. His return sends Paul Reed back to a backup role and Daniss Jenkins to the bench.",
+   "now_why": "Hamstring strain since Oct 23, then an ankle sprain in rehab; a 27-minute starting center when back.",
+   "outlook": "Out with a right hamstring strain, and a left ankle sprain during rehab has delayed the return, so his first game back is still not set. Healthy, he is Detroit's starting center at about 27 minutes with points, double-digit rebounds, an elite field-goal rate and some blocks, on shorter minutes at first. His return sends Paul Reed back to a backup role and Daniss Jenkins to the bench.",
    "deps": [
     {
      "k": "out"
@@ -28125,13 +28124,30 @@
     "at": "2026-12-02T09:55:35Z"
    },
    "return": "2026-12-13",
-   "outlook_at": "2026-11-25T05:54:15Z",
-   "checked_at": "2026-12-02T09:55:35Z",
    "return_auto": {
     "from": "2026-11-30",
     "on": "2026-12-01"
    },
+   "change_why": "ankle sprain in rehab",
+   "at": "2026-12-03T09:52:39Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-02T09:55:40Z",
+     "tier": "Top 60",
+     "role": "out",
+     "window": "out until ~Dec 13",
+     "window_end": "2026-12-13",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 40,
+     "rv": 13,
+     "now_why": "Hamstring strain since Oct 23; G League work continues, a 27-minute starting center when back."
+    },
     {
      "at": "2026-11-25T05:54:15Z",
      "tier": "Top 60",
@@ -28207,19 +28223,6 @@
      "rank_now": 36,
      "rv": 12,
      "now_why": "Out with a right hamstring strain; on-court work begun, re-evaluation due, a starter when back."
-    },
-    {
-     "at": "2026-11-10T18:04:28Z",
-     "tier": "Top 60",
-     "role": "own",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "rank_now": 41,
-     "rv": 12,
-     "now_why": "Hamstring strain; on-court work begun, ESPN now ~Nov 24 (from ~Nov 12), a starter when back."
     }
    ]
   },
