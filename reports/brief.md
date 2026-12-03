@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-02_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~10.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Zach LaVine, Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro, Zach LaVine
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · H7 5 maç · son 4 maç: 21dk 13.8p 2.0r 2.2 3PM FG %38 — Neemias Queta'den iyi değil (görüşe göre)
@@ -16,13 +16,14 @@ _Son maç günü: 2026-12-02_
 - **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-03 · H7 5 maç · son 3 maç: 19dk 11.3p 1.7r 1.3s 2.3 3PM FG %53 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
-## 2. Dan'in Injury Replacement Board'u (Updated 11/30/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
+## 2. Dan'in Injury Replacement Board'u (Updated 12/3/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
 - **Jared McCain** — French Fries (H2H Schedule Plays) (Cason, J-Dub, Chet yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-03 · son 3 maç: 28dk 13.7p 2.3r 1.7 3PM FG %44
 - **Buddy Hield** — 3 Burgers 🍔🍔🍔 (Norm yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-30 · son 2 maç: 24dk 12.5p 3.5r 3.5 3PM FG %47
 - **Kris Murray** — Assessing Value (Edey, Grant, Boozer yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-24 · son 4 maç: 30dk 7.8p 5.2r 2.2s 1.0b FG %52
 - **Goga Bitadze** — Assessing Value (Paolo, *Black yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-29 · son 3 maç: 25dk 4.3p 7.0r 2.7b
 - **Jonathan Kuminga** — 1 Burger 🍔 (Ant yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-11-28 · son 4 maç: 35dk 17.2p 6.8r 1.2s 1.8 3PM FG %44
 - **Kevin Huerter** — French Fries (H2H Schedule Plays) (Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-12-01 · son 3 maç: 26dk 8.0p 4.0r 1.0b FG %38
+- **Tristan da Silva** — Assessing Value (Paolo yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-30 · son 3 maç: 29dk 18.0p 5.3r 5.3 3PM FG %60
 - **Javonte Green** — French Fries (H2H Schedule Plays) (Cade yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 4 maç: 18dk 8.2p 4.5r 1.5s 1.0 3PM FG %39
 - **Terrence Shannon Jr** — French Fries (H2H Schedule Plays) (LaMelo yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 4 maç: 30dk 16.0p 3.2r 1.8 3PM FG %61
 - **Jordan Poole** — French Fries (H2H Schedule Plays) (Dejounte yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · son 4 maç: 21dk 13.8p 2.0r 2.2 3PM FG %38
@@ -32,9 +33,9 @@ _Son maç günü: 2026-12-02_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Zach LaVine** (SAC, BENİM) Out: LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James Ham of ESPN 1320 Sacramento reports. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
-- 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
 - 🆕 **Karl-Anthony Towns** (NYK, BENİM) Day-To-Day: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
+- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
+- 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
 - Sakatlık listesinden çıkanlar (sahipli): Christian Braun, Paul Reed, Zach Edey, Jaime Jaquez Jr., Yves Missi, Trey Murphy III, Josh Hart, Julian Champagnie
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -76,7 +77,7 @@ _Son maç günü: 2026-12-02_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG% · geride BLK, FT%, TO · oynanan maç 19–13 · kalan maç 28–31
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 48 maç vs Emekli 48
-- H7 önerilen ilk 10: Tyler Herro 5, John Collins 5, Matisse Thybulle 4, Grayson Allen 5, Kel'el Ware 5, Austin Reaves 4, Neemias Queta 5, Alex Caruso 5, Karl-Anthony Towns 5, Moussa Diabate 5 · yedek: Zach LaVine 5, Charles Bassey 4
+- H7 önerilen ilk 10: Austin Reaves 4, Moussa Diabate 5, Alex Caruso 5, Karl-Anthony Towns 5, John Collins 5, Tyler Herro 5, Grayson Allen 5, Kel'el Ware 5, Neemias Queta 5, Matisse Thybulle 4 · yedek: Charles Bassey 4, Zach LaVine 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (9%)
 - En yakın alternatif: Charles Bassey ↔ Neemias Queta (PTS -9%, REB -8%, BLK -5%, FT% +13%, TO +6%)
 
