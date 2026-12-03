@@ -1,5 +1,5 @@
-W7 (30 Kas–13 Ara, iki hafta) vs Emekli: kazanma %67 · bugün hamle yok · Powell dönünce Bassey'yi bırak
-**Bu hafta:** Rakip Emekli (Duren ~13 Ara'ya kadar out). Önde FG%, REB, STL, BLK, PTS; çekişmeli FT%; geride 3PM, TO, AST (punt). Ekleme hakkı 3, FAAB $11.
-**Verilen kararlar:** 27 Kas +Caruso −Hayes; 29 Kas takas Mitchell → Emekli, Diabate bizde; 2 Ara: hamle yok (Goodwin 20 dk altına indi).
-**Pazartesi kilidine kadar (7 Ara):** Powell (~3 Ara) dönünce aktif et, Bassey'yi bırak; LAL tek maç (Reaves, Thybulle), CHA / CHI / GSW 3 maç: Pazar dizilişi kur; 1 ekleme hakkı sakla.
-**İzlenecekler:** Curry dönüşü ~7 Ara, LaVine ~6 Ara, Goodwin dakikası (23+), R. Williams III (Clingan), Queta rolü.
+H7 (30 Kas–13 Ara) vs Emekli: kazanma %45 · bugün hamle yok · Pazar 6 Ara'da Towns / Thybulle / Curry'ye göre Bassey→Poole bak
+**Bu hafta:** Rakip Emekli (Duren ~13 Ara'ya kadar out). Önde FG%, REB; çekişmeli FT%, PTS, TO, STL, BLK; geride 3PM, AST (punt). Ekleme hakkı 3, FAAB $11.
+**Verilen kararlar:** 27 Kas +Caruso −Hayes; 29 Kas takas Mitchell → Emekli, Diabate bizde; 2–3 Ara: hamle yok (boştakiler eşik altı).
+**Pazartesi kilidine kadar (7 Ara):** Pazar gecesi Towns / Thybulle durumu; LAL 7–13 Ara'da tek maç; Bassey yerine 3 maçlı biri (Poole) değerlendir; en az 1 hak sakla.
+**İzlenecekler:** Powell dönüşü ~10 Ara (LaVine IL ya da Bassey bırak), LaVine ~16 Ara, Curry dönüşü ~7 Ara, Towns ~6 Ara.
