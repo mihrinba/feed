@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -329,6 +329,13 @@ def check_quality(player, x, cx, view, ev=None):
     m_ = Q_INTERNAL.search(t)
     if m_:
         add("HATA" if str(x.get("at") or "") >= "2026-12-01" else "UYARI", "q_internal", f"\"{m_.group(0)}\": iç kavram; okuyucu bilmez, olgunun kendisini yaz (K766)")
+    # K799 (Thybulle 2 Ara: "back trouble ended his night"; the exit came from a Zion elbow to the ribs, the report only said "won't return"):
+    # a note that gives a body part as the cause of an in-game exit needs a news line about that exit naming the same part; the pre-game
+    # status line ("(back) questionable") is not the cause of the exit. UYARI, texts from 3 Dec on.
+    if str(x.get("at") or "") >= "2026-12-03" and ev.get("date"):
+        c = check_k799(player, t, ev.get("date"))
+        if c:
+            add("UYARI", "k799_exit_cause", c)
     # v13.2 (2 Ara, Dan karşılaştırması "nasıl söylüyoruz"; claude_yorum.md kural 11–15): okur için yazım — UYARI, 3 Ara'dan sonraki metinler
     if str(x.get("at") or "") >= "2026-12-03":
         last = [z for z in re.split(r"(?<=[.!?])\s+", t.strip()) if z][-1:] or [""]
@@ -1330,6 +1337,56 @@ def check_k748(pn, v, inj=None):
 
 
 _ROS791 = None
+
+
+K799_EXIT = re.compile(r"\b(ended his (?:night|game)|left (?:the game|after|early|in the)|did not return|didn't return|won't return|did not finish|exited|forced him out|knocked him out)\b", re.I)
+K799_PART = ("ankle", "knee", "back", "rib", "ribs", "hamstring", "calf", "groin", "hip", "foot", "shoulder", "wrist", "hand", "finger", "thumb",
+             "elbow", "neck", "head", "concussion", "achilles", "quad", "quadriceps", "toe", "eye", "illness", "abdominal", "oblique", "chest", "heel", "shin")
+_NEWS799 = None
+_INJ799 = None
+
+
+def check_k799(pn, text, date, news=None, inj=None):
+    """K799: the in-game exit's cause in a note must come from a news line about the exit (not the pre-game status). Returns a message or ''."""
+    global _NEWS799
+    if not K799_EXIT.search(text or ""):
+        return ""
+    low = (text or "").lower()
+    parts = [w for w in K799_PART if re.search(r"\b" + w + r"\b", low)]
+    if not parts:
+        return ""
+    if news is None:
+        if _NEWS799 is None:
+            _NEWS799 = {}
+            d0 = os.path.join(os.path.dirname(RAW), "news_log")
+            for f in sorted(os.listdir(d0)) if os.path.isdir(d0) else []:
+                for line in open(os.path.join(d0, f), encoding="utf-8"):
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        continue
+                    _NEWS799.setdefault(r.get("player"), []).append(r)
+        news = _NEWS799.get(pn, [])
+    nxt = (dt.date.fromisoformat(date) + dt.timedelta(days=2)).isoformat()
+    ex = [str(r.get("t") or "") for r in news if date <= str(r.get("at") or "")[:10] <= nxt and K799_EXIT.search(str(r.get("t") or ""))]
+    if not ex and inj is None:   # the exit line often lives only in the injury report's note (news_log keeps the pre-game status)
+        global _INJ799
+        if _INJ799 is None:
+            _INJ799 = {i.get("name"): i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+        inj = _INJ799
+    if not ex and inj:
+        i = inj.get(pn) or {}
+        nt = " ".join(str(i.get(k) or "") for k in ("short", "long", "note", "comment")) if date <= str(i.get("date") or "")[:10] <= nxt else ""
+        if K799_EXIT.search(nt):
+            ex = [nt]
+    if not ex:
+        return ""
+    said = " ".join(ex).lower()
+    bad = [w for w in parts if not re.search(r"\b" + w.rstrip("s") + r"s?\b", said)]
+    if len(bad) == len(parts):
+        return (f"oyundan çıkışın nedeni \"{bad[0]}\" yazılmış, çıkış haberi bunu söylemiyor (\"{ex[0][:80]}\"): maç öncesi durum çıkışın nedeni değil; "
+                "haber neden vermiyorsa \"left after N minutes, cause not reported\" yaz (K799)")
+    return ""
 
 
 def check_k791(pn, v, inj=None, team=None):

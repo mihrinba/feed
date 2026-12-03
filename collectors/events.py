@@ -1377,6 +1377,29 @@ def main():
     for _, _, n, why_ in sorted(c730)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
+    # K733 (KR-72 e, 28 Kas; Serhat 3 Ara 21:56 "yap"): a scenario the view wrote ("↑ Top 60 if he starts") has come true when his last-14-day
+    # rank has reached its tier (up) or fallen into it (down) → review: the scenario is now the view, or the outlook says why not
+    c733 = []
+    for n, v in PST.items():
+        if n in DUE or v.get("role") == "out" or not v.get("scenarios") or not (n in owner or PRK.get(n, 999) <= 200 or n in WATCHED):
+            continue
+        b = RK14.get(n) or {}
+        if not b.get("rank") or (b.get("gp") or 0) < 4 or (v.get("at") or "")[:10] > (today - dt.timedelta(days=3)).isoformat():
+            continue
+        tb = tier_of(b["rank"])
+        for sc in v.get("scenarios") or []:
+            t = (sc or {}).get("tier")
+            if t not in BAND_LIM:
+                continue
+            up, it = (sc.get("dir") == "up"), T2.index(t)
+            if (up and tb <= it) or (not up and tb >= it):
+                c733.append((n not in owner, b["rank"] if up else -b["rank"], n,
+                             f"k733: scenario {'↑' if up else '↓'} {t} ({sc.get('if') or 'no trigger'}) has come true: last 14 days #{b['rank']}; "
+                             f"make it the view if the trigger is real, or say in the outlook why it does not last"))
+                break
+    for _, _, n, why_ in sorted(c733)[:K730_PER_RUN]:
+        DUE[n] = why_
+        pool.add(n)
     # K732 (KR-72 b, 28 Kas): the view's minutes (proj.min) against his last 8 games — 4+ apart, and the last 14 days agree (it lasts) → review
     c732 = []
     for n, v in PST.items():

@@ -237,3 +237,13 @@ def test_k791_window_mate_and_notebook_outlook():
     assert C.check_k791("Jordan Poole", v, inj, team) == []
     rs = collections.defaultdict(list)
     assert "notebook" in events.claim_check("P", {"outlook": "He plays 24, above the 20 the view assumed."}, rs, {}, dt.date(2026, 12, 2))
+
+
+def test_k799_exit_cause():
+    import check_takes as C
+    t = "Back trouble ended his night after 11 minutes, so the short line says nothing about his role."
+    inj = {"X": {"short": "X won't return to Wednesday's game against the Pelicans.", "long": "", "date": "2026-12-03"}}
+    assert "K799" in C.check_k799("X", t, "2026-12-02", news=[], inj=inj)
+    ok = {"X": {"short": "X (back) won't return to Wednesday's game.", "long": "", "date": "2026-12-03"}}
+    assert C.check_k799("X", t, "2026-12-02", news=[], inj=ok) == ""
+    assert C.check_k799("X", "He left after 11 minutes and did not return; the cause was not reported.", "2026-12-02", news=[], inj=inj) == ""

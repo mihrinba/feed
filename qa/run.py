@@ -530,6 +530,11 @@ PROBE = r"""
     if (ref) { const c0 = ref.querySelector('td:not(.gn)'), st = c0 && getComputedStyle(c0);
       bn.filter(r => r.classList.contains('me') || r.classList.contains('opw')).forEach(r => { const c = r.querySelector('td:not(.gn)'); if (c && st) { const q = getComputedStyle(c);
         if (q.color !== st.color || q.fontWeight !== st.fontWeight) add('R180', `yedek satırı soluk değil: ${(r.querySelector('td.gn b') || r).textContent.trim().slice(0, 20)}`); } }); } }
+  // R198 (K781, Serhat 2 Ara 11:45: "bench'teki oyuncuları silik yapıyoruz, tagleri okunmuyor"): a label chip / injury tag in a bench row has
+  // the same colour as the same chip in a starter row
+  { const chipC = sel => { const m = {}; document.querySelectorAll(sel).forEach(e => { if (vis(e)) { const k = e.className.replace(/\s+/g, ' ').trim(); m[k] = m[k] || getComputedStyle(e).color; } }); return m; };
+    const st = chipC('.gbx tbody tr:not(.gbn) td.gn .gl-lb, .gbx tbody tr:not(.gbn) td.gn .itag'), bn = chipC('.gbx tbody tr.gbn td.gn .gl-lb, .gbx tbody tr.gbn td.gn .itag');
+    Object.keys(bn).forEach(k => { if (st[k] && st[k] !== bn[k]) add('R198', `yedek satırındaki etiket soluk: ${k}`); }); }
   // R181 (K607, Serhat 23 Kas 13:41, PC: Waiver / Draft as bare browser buttons): no visible button keeps the browser's default look (grey face, outset border)
   document.querySelectorAll('button').forEach(e => { if (!vis(e)) return; const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     if (/outset/.test(c.borderStyle) || ['rgb(239, 239, 239)', 'rgb(240, 240, 240)', 'rgb(233, 233, 237)'].includes(c.backgroundColor)) add('R181', `tarayıcı varsayılan düğmesi: ${name(e)} "${e.textContent.trim().slice(0, 24)}"`); });

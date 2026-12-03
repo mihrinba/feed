@@ -2969,7 +2969,7 @@ html,body,*{-webkit-tap-highlight-color:transparent}
 /* Games box score — one rule: starters in ink, bench muted; your and your opponent's players always marked (bar, tint, bold) */
 .gbx tbody tr.fa:not(.gbn) td.gn b{color:var(--ink) !important;font-weight:500 !important}
 .gbx tbody tr.gbn td,.gbx tbody tr.gbn td.gn b{color:color-mix(in srgb,var(--muted) 80%,transparent) !important;font-weight:400 !important}
-.gbx tbody tr.gbn td *{color:inherit !important;font-weight:inherit !important}   /* K530 (Serhat 22 Kas 10:40): a bench row is faded all through — numbers too, mine included */
+.gbx tbody tr.gbn td *:not(.gl-lb):not(.itag){color:inherit !important;font-weight:inherit !important}   /* K530 (Serhat 22 Kas 10:40): a bench row is faded all through — numbers too, mine included */
 .gbx tbody tr.gbn td.gn small,.gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--muted) 70%,transparent) !important}
 /* wide standings: the 'Season points per category' label sits in the control row, centred over the category columns */
 .stc3{position:relative}
@@ -7566,7 +7566,7 @@ html body .tpag.tpfh.tpfh3 span.fl10+span,html body :is(#out,#tpage) .tprs .tpag
 }
 /* K557 (Serhat 22 Kas 16:19, 3rd time — "bunu 3 kere düzelt dedim hâlâ bozuk", Ware on the MIL bench): a bench row is faded all through, numbers too,
    also when the player is mine or my opponent's — the mine / opponent bold-ink rules (tr.me td:not(.gn)) were stronger than K530's */
-html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *,html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *,
+html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *:not(.gl-lb):not(.itag),
 html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:not(.gn),html body .gbx tbody tr.gbn td.gn b{color:color-mix(in srgb,var(--muted) 80%,transparent) !important;font-weight:400 !important}
 /* KR-50 (Serhat 22 Kas 16:24): DROP — on a team but not worth the spot; a quiet red chip */
 .vk-drop,.p8lb.p8-drop{background:color-mix(in srgb,#c0392b 14%,var(--card)) !important;color:#b03a2e !important}
@@ -7690,7 +7690,7 @@ html body tr.oc{background:none !important;animation:none !important;box-shadow:
 @media (max-width:699px){ html body .tprs>.rx-ctl:has(.rx-pen0):not(:has(.frq2)){grid-template-columns:112px minmax(0,1fr) !important} html body .tprs>.rx-ctl:has(.rx-pen0):not(:has(.frq2)) .rx-pen0{display:none !important} }
 /* K591 (Serhat 22 Kas 23:03, "bench silik demiştim ama abartı silik olmuş; biten maçlar daha görünür, öyle yap"): a bench row is faded less —
    the grey of a finished game's figures, not a near-invisible one (still all through the row, R180) */
-html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *,html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *,html body .gbx tbody tr.gbn td.gn b,html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:not(.gn){color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important}
+html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.gbn td:not(.gn),html body .gbx tbody tr.gbn td:not(.gn) *:not(.gl-lb):not(.itag),html body .gbx tbody tr.gbn td.gn b,html body .gbx tbody tr.me.gbn td:not(.gn),html body .gbx tbody tr.opw.gbn td:not(.gn){color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important}
 html body #out .gbx tbody tr.gbn td.gn small,html body #out .gbx tbody tr.gbn td.gn small *,html body .gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--ink) 45%,var(--card)) !important}
 /* K592 (Serhat 22 Kas 23:04, Herro's 40): minutes are grey in every row — my / my opponent's players too (they were ink) */
 html body #out .gbx tbody tr:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.me:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.opw:not(.gsec):not(.gbn) td.mn{color:color-mix(in srgb,var(--muted) 75%,transparent) !important;font-weight:400 !important}
@@ -7698,7 +7698,7 @@ html body #out .gbx tbody tr:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.
    the box score — every starter looks the same, every bench row is the same soft grey (S339); no fade for the ones sitting, no bold for the ones playing */
 html body .gbx tbody tr.noc td{opacity:1 !important}
 html body .gbx tbody tr.oc:not(.gbn) td.gn b{font-weight:inherit !important}
-html body #out .gbx tbody tr.oc.gbn td,html body #out .gbx tbody tr.oc.gbn td *,html body .gbx tbody tr.oc.gbn td,html body .gbx tbody tr.oc.gbn td.gn b{color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important;font-weight:400 !important}
+html body #out .gbx tbody tr.oc.gbn td,html body #out .gbx tbody tr.oc.gbn td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.oc.gbn td,html body .gbx tbody tr.oc.gbn td.gn b{color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important;font-weight:400 !important}
 /* K594 (Serhat 23 Kas 08:02): the panel that opens under Averages is as wide as the Averages box (10 px from the edges on phones, K584) */
 @media (max-width:699px){ html body .pc1 .avpn{margin-left:10px !important;margin-right:10px !important} }
 /* S298 / K603 (Serhat 23 Kas 12:22, K535'in yerine): phones — W-L-T in a narrow column after GB, small grey figures */
@@ -8231,6 +8231,9 @@ html body .v3box .v3it.clr::before,html body .v3box .v3it.v1pair:has(.v1tg-c)::b
 /* K794 / S443: Cleared in the News feed */
 #tnews .tnet-clr{background:color-mix(in srgb,#2e8b57 16%,transparent);color:#1f7a49}
 :root[data-theme="dark"] #tnews .tnet-clr{color:#5fcf8f;background:rgba(46,139,87,.22)}
+/* K654 / S445: Outlook with no change (same tier now and rest of season, no date): one small line, no timeline */
+html body .olk.o1 .o1same{font:500 12.5px Inter,sans-serif;color:var(--muted);margin:6px 14px 2px} html body .olk.o1 .o1same b{font-weight:700;color:var(--ink)}
+/* K781 / S446: a bench row in a box score stays faded, but its label chips and injury tag keep full colour (their own rules) */
 </style>
 </head>
 <body>
@@ -11115,7 +11118,10 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const mR = T.role !== 'out' ? (() => { const ms = MS; if (ms.length < 2) return null;
       const ds = ms.map(d => mDate(d.p)).sort(), a = ds[0], z = ds[ds.length - 1], f = x => new Date(x + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
       return {d: a === z ? '~' + f(a) : a.slice(0, 7) === z.slice(0, 7) ? `~${f(a)}–${+z.slice(8)}` : `~${f(a)}–${f(z)}`, who: ms.map(d => ln(d.p)).join(', ') + ' back'}; })() : null;
-    const rail = ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
+    // K654 / S445 (Serhat 23 Kas 22:11, Herro: "Top 60 now → Top 60 rest of season", a flat line): with no dated call and the same tier now
+    // and for the rest of the season the line says nothing — one small line instead
+    const same = ros && !end && nowT === ros;
+    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · now and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
     return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }

@@ -31,6 +31,7 @@ Kaynak: `reports/karsilastirma/2026-12-02-dan.md`. Vaka seti 2 Ara: önce 10/15,
 16. **Kademe zikzak yapmaz.** İki gün içinde aynı dakika ve rolle ters yönde kademe değiştirme; değiştiriyorsan hangi yeni bilginin (adıyla) değiştirdiğini yaz.
 17. **Outlook'un kategori iddiası veriyle tutar (K786).** "blocks hold", "efficient finishing", "free throws above his past seasons" yazmadan önce sezon ve son 14 gün
     sayısına bak (`ctx.season`, `ctx.last5`, `ctx.shooting`, `ctx.last_season`); tutmuyorsa yazma. Hat çelişen Outlook'u "outdated" işaretler ve incelemeye gönderir.
+18. **Oyundan çıkışın nedeni çıkış haberinden gelir (K799, Serhat 3 Ara 21:56; Thybulle 2 Ara).** Maç içinde çıkan oyuncuda neden ("ankle", "back") yalnız o çıkışı anlatan haber satırında (`ctx.news`, sakatlık raporunun notu: "won't return", "left the game") yazıyorsa yazılır. Maç öncesi durum ("(back) questionable") çıkışın nedeni değildir. Haber neden vermiyorsa: "He left after 11 minutes and did not return; the cause was not reported." (check_takes `k799_exit_cause` UYARI)
 
 ## v13.1 (28 Kas, KR-72) — kural sürümü 13 kaldı (görüşler toplu yeniden yazılmaz), yeni yazılan her görüşe uygulanır
 Kaynak: 28 Kas Dan karşılaştırması (`reports/karsilastirma/2026-11-28-dan.md`); farkların çoğu kendi verimizle çelişen gerekçelerdendi.
