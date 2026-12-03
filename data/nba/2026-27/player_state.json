@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:56:25Z",
+ "updated": "2026-12-03T09:58:05Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -33229,7 +33229,7 @@
   },
   "Kel'el Ware": {
    "role": "borrowed",
-   "tier": "Top 60",
+   "tier": "Top 35",
    "ros": "Top 150",
    "ros_range": [
     "Top 100",
@@ -33237,17 +33237,10 @@
    ],
    "window": "until Turner returns",
    "window_end": "2027-01-12",
-   "scenarios": [
-    {
-     "dir": "up",
-     "tier": "Top 35",
-     "if": "if minutes reach 30+",
-     "p": "long shot"
-    }
-   ],
+   "scenarios": [],
    "rank_now": 155,
-   "now_why": "Starting center at about 26 minutes while Myles Turner is out with a sprained MCL.",
-   "outlook": "Starts at center while Myles Turner is out with a sprained MCL, at about 26 minutes against the 20 he played as the backup: rebounds, blocks and steals carry him, and his shooting should climb toward 50%. Dieng and Nance take the rest of the frontcourt minutes. When Turner returns he goes back to about 21 off the bench. At 30 minutes as the starter he would be a Top 35 player.",
+   "now_why": "Starting center at about 29 minutes while Myles Turner is out; rebounds, steals and blocks.",
+   "outlook": "Starts at center while Myles Turner is out with a sprained MCL, at 29 to 31 minutes in each of the last three games against 20 as the backup. Rebounds, blocks and steals carry him, and his shooting should climb toward 50%. Dieng and Nance take the rest of the frontcourt minutes. When Turner returns he goes back to about 21 off the bench, a Top 150 line.",
    "deps": [
     {
      "k": "mate_out",
@@ -33269,25 +33262,52 @@
    ],
    "proj": {
     "min": 21,
-    "why": "Starts at about 26 minutes while Turner is out, back to about 21 off the bench after.",
+    "why": "Starts at about 29 minutes while Turner is out, 30 in the latest game; back to about 21 off the bench after.",
     "at": "2026-12-01T05:03:43Z",
     "mate": {
      "p": "Myles Turner",
-     "min_out": 26,
+     "min_out": 29,
      "min_back": 21,
      "back_sure": false
     }
    },
    "now_range": [
-    "Top 60",
-    "Top 100"
+    "Top 35",
+    "Top 60"
    ],
-   "change_why": "starting while Turner is out",
+   "change_why": "29+ minutes as the starter",
    "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-01T05:03:46Z",
+   "at": "2026-12-03T09:58:05Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "Top 60",
+     "role": "borrowed",
+     "window": "until Turner returns",
+     "window_end": "2027-01-12",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if minutes reach 30+",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 155,
+     "rv": 13,
+     "change_why": "starting while Turner is out",
+     "now_why": "Starting center at about 26 minutes while Myles Turner is out with a sprained MCL."
+    },
     {
      "at": "2026-11-30T04:55:48Z",
      "tier": "Top 150",
@@ -33398,19 +33418,6 @@
      "rv": 12,
      "change_why": "FG recovery, proj rank 129",
      "now_why": "Backup center at 17 minutes behind Turner; fouls cap the minutes and the 41% shooting should recover."
-    },
-    {
-     "at": "2026-11-14T14:12:34Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rank_now": 203,
-     "rv": 12,
-     "now_why": "Backup center behind Turner, back to the mid-teens after one spot start on Nov 11; no injury concern now."
     }
    ]
   },
@@ -39132,9 +39139,16 @@
    "rank_now": 246,
    "window": "",
    "window_end": null,
-   "scenarios": [],
-   "now_why": "Backup center at about 16 minutes behind Gobert; blocks and rebounds per minute, no volume.",
-   "outlook": "Backup center behind Rudy Gobert at about 15 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. At those minutes the line sits well outside the roster range. His one real opening is a Gobert absence, which gave him a 34-minute start earlier this season; Gobert is healthy. Neither Anthony Edwards's absence nor Donte DiVincenzo's has changed his role.",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 60",
+     "if": "if minutes reach 28+",
+     "p": "long shot"
+    }
+   ],
+   "now_why": "Backup center at about 15 minutes; starts and plays big only when Gobert sits.",
+   "outlook": "Backup center behind Rudy Gobert at about 15 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. His one real opening is a Gobert absence, which gave him a 34-minute start earlier this season and 40 minutes in the latest game; Gobert is day to day. Anthony Edwards's and Donte DiVincenzo's long absences have not changed his role.",
    "deps": [
     {
      "k": "starter",
@@ -39151,11 +39165,25 @@
     "why": "Steady backup center minutes behind Gobert; rates blend this season with his rookie year.",
     "at": "2026-11-22T08:00:48Z"
    },
-   "at": "2026-11-28T10:22:12Z",
-   "rv": 13,
    "outlook_at": "2026-11-28T10:22:12Z",
-   "checked_at": "2026-11-28T10:22:12Z",
+   "at": "2026-12-03T09:58:05Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-28T10:22:12Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 246,
+     "rv": 13,
+     "now_why": "Backup center at about 16 minutes behind Gobert; blocks and rebounds per minute, no volume."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "150+",
@@ -39252,17 +39280,6 @@
      ],
      "rank_now": 190,
      "rv": 11
-    },
-    {
-     "at": "2026-11-07T06:37:00Z",
-     "tier": "Top 160",
-     "role": "own",
-     "window": "",
-     "ros": "Top 160",
-     "upside": "Top 80",
-     "upside_p": "low",
-     "rank_now": 190,
-     "rv": 10
     }
    ]
   },
