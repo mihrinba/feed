@@ -8,9 +8,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 257 | 224 | 3.59 | 46% | 65/151/41 | 27/195/35 |
 | v9 | 389 | 366 | 318 | 3.57 | 47% | 73/235/55 | 33/281/47 |
 | v10 | 664 | 584 | 501 | 3.72 | 50% | 131/375/71 | 79/411/87 |
-| v11 | 633 | 550 | 411 | 4.33 | 72% | 175/349/22 | 131/390/25 |
+| v11 | 633 | 550 | 411 | 4.32 | 72% | 175/349/22 | 130/392/24 |
 | v12 | 652 | 539 | 181 | 4.31 | 68% | 196/313/27 | 171/341/24 |
-| v13 | 1276 | 772 | 22 | 4.3 | 72% | 235/504/28 | 196/550/21 |
+| v13 | 1297 | 772 | 22 | 4.3 | 72% | 235/504/28 | 196/550/21 |
 
 ## Öneriler (otomatik)
 
@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Radar calls are too cautious: 8 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **mid** Lint 'q_internal' fired 181 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'k555_schedule' fired 132 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 131 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
@@ -30,7 +30,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
 | bbm_box | 192 | 156 | 99 | 88 | 60 | 27 | 11 / 16 |
-| dan_x | 30 | 26 | 20 | 9 | 7 | 0 | 0 / 0 |
+| dan_x | 30 | 26 | 20 | 8 | 6 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
