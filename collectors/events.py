@@ -921,11 +921,21 @@ def main():
             why.append(f"on Watch but only {int(g['min'])} minutes: say why (fouls, blowout, injury, out of the rotation) and renew the call (Watch or Nobody)")
         # KR-63 (Serhat 27 Kas 22:01, kota): a free agent we see as 150+ (or unviewed and outside the Top 150) gets a game note only for a real
         # change — moved into the starting five, back from missing games, or a minutes jump to 20+ — or when he is on Watch; a normal night is
-        # just his stat line (17–23 Kas: 281 of 513 free-agent game notes were 150+ players under 20 minutes)
+        # just his stat line (17–23 Kas: 281 of 513 free-agent game notes were 150+ players under 20 minutes); K801: also a 20+ minute run
+        fa_change = False
         if not rostered and not watched and (((view or {}).get("ros") or (view or {}).get("tier")) == "150+" or (not view and rk > 150)):
             jump = len(prev) >= 3 and g["min"] >= 20 and g["min"] - avg(prev)["min"] >= MIN_DELTA
-            if not (jump or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
+            # K801 (Serhat 3 Ara 21:49, Bones Hyland: 28 / 24 / 22 / 25 minutes with LaMelo Ball out, against about 16 before): a run of 20+
+            # minute games is a new role even when tonight's minutes are no jump over an average the run itself has lifted
+            older = [r for r in prev[:-2] if r.get("played", True)]
+            streak = len(prev) >= 5 and all((r.get("min") or 0) >= 20 for r in [g] + prev[-2:]) and bool(older) \
+                and sum(r["min"] for r in older) / len(older) <= g["min"] - MIN_DELTA
+            if not (jump or streak or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
                 continue
+            # K801: only a role change survives the 30-minute bar below; a return at 13 minutes (Jaden Bradley) stays an ordinary night
+            fa_change = jump or streak or "moved into the starting five" in why
+            if streak and not jump:
+                why.append(f"third straight game at 20+ minutes ({', '.join(str(int(r['min'])) for r in prev[-2:] + [g])}) against {sum(r['min'] for r in older) / len(older):.1f} before: a new role, say whose absence opened it and how long it lasts")
         if watched and g["min"] < GAME_MIN:
             tier = 1
         elif why and (g["min"] >= GAME_MIN or rostered or view):
@@ -960,7 +970,7 @@ def main():
         if absent and odd:     # K770: the cause first — who was missing tonight
             why.append("absent tonight: " + ", ".join(f"{a_[0]} ({a_[1]:.0f} min{', ' + a_[2] if a_[2] else ''})" for a_ in absent[:4])
                        + " — open the note with the cause (whose minutes / shots he took) and whether it lasts")
-        e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"], **({"role_change": True} if role_change else {})}
+        e = {"id": eid, "kind": "game", "tier": tier, "date": g["date"], "player": name, "team": g["team"], **({"role_change": True} if role_change else {}), **({"fa_change": True} if fa_change else {})}
         # KR-70 (Serhat 28 Kas 12:21, "ayrımsız"; 27 Kas gecesi: 152 maç notundan 10'unda görüş değişti): for everyone alike, a game is no note
         # of its own when nothing changed — a normal night, one big / bad night without a minutes or role change, or a return under 20
         # minutes. Such an event is dropped at the end unless something else rides on it (a folded watch / review / news, an outlook refresh).
@@ -1575,8 +1585,10 @@ def main():
     # a free agent outside the projection's Top 150 gets a game note only for a real role that night (30+ minutes) or when Serhat watches him
     def game_min(e):
         return next((r.get("min") or 0 for r in by.get(e["player"], []) if r["date"] == e.get("date")), 0)
+    # K801 (Serhat 3 Ara 21:49, Wagler 29 min / Bones 25 min: picked as KR-63 real changes, then dropped here): the 30-minute bar is for
+    # ordinary nights only; a real change (into the starting five, a minutes jump to 20+, a 20+ minute run, a return) keeps its note
     ev = [e for e in ev if not (e.get("kind") == "game" and e["player"] not in owner and e["player"] not in WATCHED
-                                and PRK.get(e["player"], 999) > 150 and game_min(e) < 30)]
+                                and PRK.get(e["player"], 999) > 150 and game_min(e) < 30 and not e.get("fa_change"))]
     st["folded"] = {k: v for k, v in FOLD.items() if k.rsplit(":", 1)[-1] >= (today - dt.timedelta(days=21)).isoformat()}
 
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
