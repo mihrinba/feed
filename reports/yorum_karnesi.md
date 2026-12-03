@@ -8,9 +8,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 257 | 223 | 3.58 | 46% | 65/150/42 | 27/195/35 |
 | v9 | 389 | 366 | 317 | 3.58 | 47% | 72/235/56 | 33/281/47 |
 | v10 | 664 | 584 | 501 | 3.7 | 48% | 126/376/75 | 77/411/89 |
-| v11 | 633 | 550 | 411 | 4.32 | 71% | 172/353/21 | 128/394/24 |
+| v11 | 633 | 550 | 411 | 4.32 | 71% | 172/352/22 | 128/393/25 |
 | v12 | 652 | 539 | 169 | 4.32 | 69% | 194/316/26 | 170/344/22 |
-| v13 | 1273 | 767 | 17 | 4.3 | 73% | 235/499/28 | 195/546/21 |
+| v13 | 1276 | 767 | 17 | 4.3 | 73% | 235/499/28 | 195/546/21 |
 
 ## Öneriler (otomatik)
 
@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Radar calls are too cautious: 8 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **mid** Lint 'q_internal' fired 181 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'k555_schedule' fired 131 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 133 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
