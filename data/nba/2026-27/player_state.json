@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:58:05Z",
+ "updated": "2026-12-03T09:58:44Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -1110,7 +1110,7 @@
   },
   "Aday Mara": {
    "rank_now": 133,
-   "role": "out",
+   "role": "borrowed",
    "tier": "Top 150",
    "now_range": [
     "Top 100",
@@ -1123,15 +1123,17 @@
     "Top 150",
     "150+"
    ],
-   "now_why": "Out with a shin injury; starts next to Hartenstein at about 25 minutes while Holmgren is out.",
-   "outlook": "Rookie center whose role comes from Chet Holmgren's absence: he starts next to Isaiah Hartenstein at about 25 minutes, against 13 beside Holmgren, and a shin injury has him out for now. Blocks, rebounds and a high field-goal mark are his skills; steals, threes and free throws are weak. Jalen Williams's absence has not changed his role. When Holmgren returns he is a short-minute backup again.",
+   "now_why": "Center covering for Holmgren; off the bench for 21 minutes in his return from the shin.",
+   "outlook": "Rookie center whose role comes from Chet Holmgren's absence: he started next to Isaiah Hartenstein at about 25 minutes, against 13 beside Holmgren, and came off the bench for 21 in his first game back from a shin injury. Blocks, rebounds and a high field-goal mark are his skills; steals, threes and free throws are weak. When Holmgren returns he is a short-minute backup again.",
    "deps": [
-    {
-     "k": "out"
-    },
     {
      "k": "mate_out",
      "p": "Chet Holmgren"
+    },
+    {
+     "k": "min",
+     "lo": 18,
+     "hi": 26
     },
     {
      "k": "team",
@@ -1156,10 +1158,33 @@
    },
    "scenarios": [],
    "outlook_at": "2026-11-25T05:03:37Z",
-   "return": "2026-12-02",
-   "at": "2026-11-29T04:52:02Z",
+   "return_auto": {
+    "from": "2026-11-30",
+    "on": "2026-11-29"
+   },
+   "at": "2026-12-03T09:58:44Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-11-29T04:52:02Z",
+     "tier": "Top 150",
+     "role": "out",
+     "window": "until Holmgren returns",
+     "window_end": "2027-01-02",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 133,
+     "rv": 13,
+     "now_why": "Out with a shin injury; starts next to Hartenstein at about 25 minutes while Holmgren is out."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "Top 150",
@@ -1254,32 +1279,8 @@
      "rv": 12,
      "change_why": "ROS now the backup role after Holmgren",
      "now_why": "24 minutes with Holmgren out, 13 before; four starts, 1.8 blocks."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until Holmgren returns",
-     "window_end": "2027-01-02",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "rank_now": 161,
-     "rv": 12,
-     "change_why": "first NBA start, 26.5 min avg",
-     "now_why": "First start with Holmgren out long-term; 20+ minutes in four straight games."
     }
-   ],
-   "return_auto": {
-    "from": "2026-11-30",
-    "on": "2026-11-29"
-   }
+   ]
   },
   "Jaylin Williams": {
    "rank_now": 390,
@@ -20024,7 +20025,6 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "rv": 13,
    "role": "own",
    "tier": "Top 100",
    "ros": "Top 100",
@@ -20032,14 +20032,10 @@
     "Top 100",
     "Top 150"
    ],
-   "change_why": "Murray away; 32-minute lead role",
-   "now_why": "Lone lead guard at about 32 minutes since Murray went away; usage leader, turnovers the cost.",
-   "outlook": "New Orleans' lead guard and usage leader at about 32 minutes since Dejounte Murray went away with his trade request: scoring and assists, offset by turnovers and poor three-point shooting. A Murray trade would make the lone-guard role permanent; a return would cut him to about 28 minutes and the edge of the Top 150. Zion Williamson and Trey Murphy III share the shots but do not change his role.",
+   "change_why": "Murray traded to Phoenix",
+   "now_why": "Lead guard and usage leader at about 34 minutes; Jalen Green replaces Murray.",
+   "outlook": "New Orleans' lead guard and usage leader at about 35 minutes over his last five games: scoring and assists, offset by turnovers and poor three-point shooting. Dejounte Murray has been traded to Phoenix, so the lone-guard role holds, with Jalen Green arriving as a second guard who could take some shots. Zion Williamson and Trey Murphy III share the shots but do not change his role.",
    "deps": [
-    {
-     "k": "mate_out",
-     "p": "Dejounte Murray"
-    },
     {
      "k": "starter",
      "v": true
@@ -20048,6 +20044,10 @@
      "k": "min",
      "lo": 29,
      "hi": 36
+    },
+    {
+     "k": "team",
+     "v": "NOP"
     }
    ],
    "proj": {
@@ -20061,8 +20061,25 @@
     "at": "2026-11-23T07:01:45Z"
    },
    "outlook_at": "2026-11-23T07:01:45Z",
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-12-03T09:58:44Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-23T07:02:18Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 118,
+     "rv": 13,
+     "change_why": "Murray away; 32-minute lead role",
+     "now_why": "Lone lead guard at about 32 minutes since Murray went away; usage leader, turnovers the cost."
+    },
     {
      "at": "2026-11-17T13:28:36Z",
      "tier": "Top 150",
@@ -20169,20 +20186,8 @@
      "tier": "Top 150",
      "role": "own",
      "now_why": "Starting guard at 29 minutes, 36 in the last three; field goals and threes still cold."
-    },
-    {
-     "at": "2026-11-07T06:37:44Z",
-     "tier": "Top 160",
-     "role": "own",
-     "window": "",
-     "ros": "Top 160",
-     "upside": "Top 120",
-     "upside_p": "mid",
-     "rank_now": 165,
-     "rv": 10
     }
-   ],
-   "checked_at": "2026-12-03T04:57:43Z"
+   ]
   },
   "Jordan Poole": {
    "tier": "Top 150",
@@ -51040,16 +51045,12 @@
     "150+"
    ],
    "rank_now": 211,
-   "now_why": "Started and played 31 minutes with Cunningham and Duren out; about 20 once they return.",
-   "outlook": "Started at guard and played 31 minutes on a night Cade Cunningham and Jalen Duren were out, after growing to about 23 with Duncan Robinson out. Threes, steals and free throws are his value, with heat on both that should cool, so he stays outside the Top 150. With Cunningham back, Robinson in the lineup and Kevin Huerter returning, expect about 20 minutes off the bench.",
+   "now_why": "Bench guard at about 20 minutes; starts only when Cunningham sits.",
+   "outlook": "Guard who started and played 36 minutes with Cade Cunningham out, after growing to about 23 with Duncan Robinson out. Threes, steals and free throws are his value, with heat on both that should cool, so he stays outside the Top 150. With Cunningham back, Robinson in the lineup and Kevin Huerter returning, expect about 20 minutes off the bench.",
    "deps": [
     {
-     "k": "mate_out",
-     "p": "Cade Cunningham"
-    },
-    {
-     "k": "mate_out",
-     "p": "Duncan Robinson"
+     "k": "starter",
+     "v": false
     },
     {
      "k": "min",
@@ -51059,10 +51060,6 @@
     {
      "k": "team",
      "v": "DET"
-    },
-    {
-     "k": "mate_out",
-     "p": "Kevin Huerter"
     }
    ],
    "proj": {
@@ -51076,15 +51073,30 @@
     "why": "About 22 minutes while Robinson is out and about 17 off the bench once he is back; his three-point shooting returns toward his usual level.",
     "at": "2026-12-01T05:03:43Z"
    },
-   "window": "Huerter, Cunningham back",
-   "window_end": "2026-12-02",
+   "window": "",
    "scenarios": [],
    "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
    "change_why": "started, Cunningham and Duren out",
-   "at": "2026-12-01T05:03:46Z",
+   "at": "2026-12-03T09:58:44Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "Huerter, Cunningham back",
+     "window_end": "2026-12-02",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 211,
+     "rv": 13,
+     "change_why": "started, Cunningham and Duren out",
+     "now_why": "Started and played 31 minutes with Cunningham and Duren out; about 20 once they return."
+    },
     {
      "at": "2026-11-25T05:54:15Z",
      "tier": "150+",
