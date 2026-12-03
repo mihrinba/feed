@@ -11919,6 +11919,12 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   tpScope = b.dataset.tps; if (tpScope !== 'day') tpDay = null; const tp = $('#tpage');
   if (tp && tp.classList.contains('on') && tp.dataset.tm) { const y = tp.scrollTop; openTeam(tp.dataset.tm); tp.scrollTop = y; } else { const y = scrollY; paint(); scrollTo(0, y); } }, true);
 let TLIST = [];
+// K797 / S444: on phones this week sits in the middle of every week strip (Team tab and the team sheet)
+function wkCenter(root){ if (WIDE.matches) return; (root || document).querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return;
+    const go = () => { if (r._wc || !r.clientWidth) return false; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) { r._wc = 1; return true; }
+      const R = r.getBoundingClientRect(), C = c.getBoundingClientRect();
+      r.scrollLeft = Math.max(0, r.scrollLeft + (C.left + C.width / 2) - (R.left + R.width / 2)); r._wc = 1; return true; };   // the card's middle on the strip's middle
+    requestAnimationFrame(() => { if (!go() && window.ResizeObserver) { const ro = new ResizeObserver(() => { if (go()) ro.disconnect(); }); ro.observe(r); } }); }); }
 function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closest('.card') || $('#out'); TLIST = [...new Set([...box.querySelectorAll('[data-tm]')].filter(x => x.offsetParent !== null).map(x => x.dataset.tm))]; } else if (!TLIST.includes(t)) TLIST = [];
   let tp = $('#tpage'); if (!tp) { tp = document.createElement('div'); tp.id = 'tpage'; document.body.appendChild(tp);
     const nb = d => { const i = TLIST.indexOf(tp.dataset.tm); return i >= 0 && TLIST[i + d] ? TLIST[i + d] : ''; };
@@ -11930,7 +11936,7 @@ function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closes
   const wasOn = tp.classList.contains('on'); tp.dataset.tm = t; tp.innerHTML = teamPage(t, false); tp.classList.add('on'); if (!wasOn) { tp.classList.add('k430a'); setTimeout(() => tp.classList.remove('k430a'), 360); }   // K620: rise in only when it opens tp.scrollTop = 0; document.body.classList.add('tpon'); tnScroll(); rdScroll();
   if (!(history.state && (history.state.tp || history.state.sh))) history.pushState({tp: 1}, ''); else history.replaceState({tp: 1}, '');   // from a player card: the team page takes the card's place in history
   tp.querySelector('.tpback').onclick = tp.querySelector('.tpmx').onclick = () => history.back(); tp.querySelector('.tpcl').onclick = () => closeAll();
-  tpMini(); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
+  tpMini(); wkCenter(tp); try { fitMiss(); requestAnimationFrame(() => { try { fitMiss(); } catch (e) {} }); } catch (e) {}   // K263: "missed Mon" → "miss Mon" when the line is short
   const sh = $('#sheet'); if (sh && sh.classList.contains('on')) sh.classList.remove('on', 'pcs');   // from a player card: the card closes, the team opens
   tp.onclick = e => { if (e.target === tp) history.back(); };   // wide screens: click outside the popup closes it
   tp.querySelectorAll('[data-pc]').forEach(el => { el.onpointerenter = el.onpointerdown = () => preHS(el.dataset.pc); el.onclick = e => { e.stopPropagation(); openCard(el.dataset.pc, el); }; });
@@ -13280,7 +13286,9 @@ function tnScroll(){
   // under the left column, no team-colour line above the roster) — the page box is made at least as tall as the roster card
   if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('#out .tpg, #tpage .tpg').forEach(g => { const r = g.querySelector(':scope > .tprs'); if (!r) return;
     g.style.minHeight = ''; const R = r.getBoundingClientRect(), G = g.getBoundingClientRect(), need = Math.ceil(R.bottom - G.top + parseFloat(getComputedStyle(g).paddingBottom || 0)); if (need > G.height + 1) g.style.minHeight = need + 'px'; }));
-  if (!WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const e = c.nextElementSibling || c; r.scrollLeft = Math.max(0, r.scrollLeft + e.getBoundingClientRect().right - r.getBoundingClientRect().right + 16); }));   // K87: phones — live + next at the right edge, the rest a swipe away
+  // K797 / S444 (Serhat 3 Ara 14:59 / 15:13, K87 changed): on phones this week is in the middle of the week strip (last week left, next week
+  // right), whole cards (R42); a strip that is not on screen yet (the team page opening as a sheet) is centred when it gets its width
+  wkCenter();
   if (WIDE.matches) requestAnimationFrame(() => document.querySelectorAll('.tn1 .tn1w').forEach(r => { if (r._wc) return; r._wc = 1; const c = r.querySelector('.tn1c.lv') || r.querySelector('.tn1c.nx'); if (!c) return; const cs = [...r.children], i = cs.indexOf(c), n = +getComputedStyle(r).getPropertyValue('--wcn') || 4; const st = cs[Math.max(0, i - n + 2)]; if (st) r.scrollLeft = st.offsetLeft - r.firstElementChild.offsetLeft; }));   // the current week second from the right
 }
 function navHost(){
