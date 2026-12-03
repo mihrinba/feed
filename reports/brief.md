@@ -9,8 +9,8 @@ _Son maç günü: 2026-12-02_
 - Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
-- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 27dk 8.0p 4.3r FG %41 — Neemias Queta'den iyi değil (görüşe göre)
 - **Jordan Poole (NOP)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · H7 5 maç · son 4 maç: 21dk 13.8p 2.0r 2.2 3PM FG %38 — Neemias Queta'den iyi değil (görüşe göre)
+- **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 3 maç: 27dk 8.0p 4.3r FG %41 — Neemias Queta'den iyi değil (görüşe göre)
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-02 · H7 5 maç · son 1 maç: 16dk 12.0p 8.0r 1.0b FG %71 — Neemias Queta'den iyi değil (görüşe göre)
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~4.1'e kadar · görüş 2026-12-02 · H7 5 maç · son 3 maç: 27dk 14.0p 3.0r 2.7 3PM FG %47 — Neemias Queta'den iyi değil (görüşe göre)
 - **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-11-22 · H7 5 maç · son 3 maç: 19dk 11.3p 1.7r 1.3s 2.3 3PM FG %53 — Neemias Queta'den iyi değil (görüşe göre)
@@ -32,15 +32,15 @@ _Son maç günü: 2026-12-02_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Zach LaVine** (SAC, BENİM) Out: LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James Ham of ESPN 1320 Sacramento reports. → dakika açılabilir: Precious Achiuwa, Jonathan Mogbo, Leaky Black
-- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Out: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
-- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
 - 🆕 **Matisse Thybulle** (LAL, BENİM) Out: Thybulle won't return to Wednesday's game against the Pelicans, Mike Trudell of Spectrum SportsNet reports. He finished with two points (1-3 FG, 0-2 3Pt), one r → dakika açılabilir: Jake LaRavia, Ziaire Williams, Collin Sexton
-- 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (hamstring) is out for Wednesday's game against the Timberwolves, NBA writer Justin Russo reports. → dakika açılabilir: Derrick Jones Jr., Max Strus, Keaton Wagler
-- 🆕 **Collin Murray-Boyles** (TOR, SRTKLR) Out: Murray-Boyles (shin) is out for Wednesday against the Spurs, Josh Lewenberg of TSN.ca reports. → dakika açılabilir: Jamal Shead, Jamison Battle, Alijah Martin
-- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (foot) is listed as out for Wednesday's game versus Denver. → dakika açılabilir: Dean Wade, Dominick Barlow, Jabari Walker
-- 🆕 **Immanuel Quickley** (TOR, Wonderkid) Out: Quickley (foot) has been ruled out for Wednesday's game against San Antonio due to right plantar fasciitis injury management, Esfandiar Baraheni of The Athletic → dakika açılabilir: Jamal Shead, Jamison Battle, Alijah Martin
+- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Thursday's game against the Cavaliers. → dakika açılabilir: Isaac Okoro, Buddy Hield, Patrick Williams
+- 🆕 **Karl-Anthony Towns** (NYK, BENİM) Out: Towns (Achilles) won't play in Wednesday's game against the Bucks, Fred Katz reports. → dakika açılabilir: Landry Shamet, Miles McBride, Pacome Dadiet
 - 🆕 **Brandon Ingram** (LAC, Adi) Out: Ingram (Achilles) is out for Wednesday's game against Minnesota, per NBA writer Justin Russo. → dakika açılabilir: Derrick Jones Jr., Max Strus, Keaton Wagler
+- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (foot) is listed as out for Wednesday's game versus Denver. → dakika açılabilir: Dean Wade, Dominick Barlow, Jabari Walker
+- 🆕 **Rui Hachimura** (LAC, TheHouseNegroCollective) Out: Hachimura (hamstring) is out for Wednesday's game against the Timberwolves, NBA writer Justin Russo reports. → dakika açılabilir: Derrick Jones Jr., Max Strus, Keaton Wagler
+- 🆕 **Rudy Gobert** (MIN, Roosters) Out: Gobert (foot) has been ruled out for Wednesday's game against the Clippers, Law Murray of The Athletic reports. → dakika açılabilir: Jonathan Kuminga, Terrence Shannon Jr., Trey Lyles
 - 🆕 **LeBron James** (PHI, Game Time Decision) Out: James (back) won't play in Wednesday's game against the Nuggets, Adam Aaronson of PhillyVoice.com reports. → dakika açılabilir: Dean Wade, Kentavious Caldwell-Pope, Anfernee Simons
+- 🆕 **Immanuel Quickley** (TOR, Wonderkid) Out: Quickley (foot) has been ruled out for Wednesday's game against San Antonio due to right plantar fasciitis injury management, Esfandiar Baraheni of The Athletic → dakika açılabilir: Jamal Shead, Jamison Battle, Alijah Martin
 - Sakatlık listesinden çıkanlar (sahipli): Christian Braun, Paul Reed, Zach Edey, Jaime Jaquez Jr., Yves Missi, Trey Murphy III, Josh Hart, Julian Champagnie
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -57,10 +57,10 @@ _Son maç günü: 2026-12-02_
   - Veride: normalinin çok üstünde üretti (üçlük, FG%, sayı) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 3 maç: 29dk 18.0p 5.3r 5.3 3PM FG %60 · gelecek hafta 4 maç
 - **Bryce McGowens (NOP)** — ROS 150+ · görüş 2026-12-01
-  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FG%, top çalma, üçlük); dakikası arttı: son 3 maç 16dk (önceki maçlar 4) (ama bu dakikada üretimi zayıf); Dejounte Murray yokken 19dk (normalde 12); Dejounte Murray dönüşü ~7.12 bekleniyor (gelecek haftadan önce) — o maçta Dejounte Murray, Herbert Jones oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~14); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FG%, top çalma, üçlük); dakikası arttı: son 3 maç 16dk (önceki maçlar 4) (ama bu dakikada üretimi zayıf); Dejounte Murray yokken 19dk (normalde 12); Dejounte Murray dönüşü ~7.12 bekleniyor (gelecek haftadan önce) — o maçta Herbert Jones, Dejounte Murray oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 25dk 14.3p 3.7r 1.3s 2.3 3PM FG %63 · gelecek hafta 4 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-25
-  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~19); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 25dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf); Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~7.12 bekleniyor (gelecek haftadan önce); RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor; Immanuel Quickley yokken 27dk (normalde 18) ama o maçlarda Kawhi Leonard, Scottie Barnes da yoktu ve yakında dönüyor; Scottie Barnes yokken 27dk (normalde 17) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor — o maçta Kawhi Leonard, RJ Barrett, Collin Murray-Boyles oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~19); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 25dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf); Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~7.12 bekleniyor (gelecek haftadan önce); RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor; Scottie Barnes yokken 27dk (normalde 17) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor; Immanuel Quickley yokken 27dk (normalde 18) ama o maçlarda Kawhi Leonard, Scottie Barnes da yoktu ve yakında dönüyor — o maçta Kawhi Leonard, Collin Murray-Boyles, RJ Barrett oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 25dk 6.8p 4.5r 1.0 3PM FG %42 · gelecek hafta 4 maç
 - **Kyle Kuzma (MIL)** — ROS 150+ · görüş 2026-12-02
   - Veride: normalinin çok üstünde üretti (blok, FG%, üçlük); düzenli ilk 5 oyuncusu (~28dk rol); hücumda daha fazla top alıyor — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -82,7 +82,7 @@ _Son maç günü: 2026-12-02_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG% · geride BLK, FT%, TO · oynanan maç 19–13 · kalan maç 28–31
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 48 maç vs Emekli 48
-- H7 önerilen ilk 10: Moussa Diabate 5, Karl-Anthony Towns 5, Grayson Allen 5, Alex Caruso 5, Austin Reaves 4, Neemias Queta 5, Tyler Herro 5, John Collins 5, Charles Bassey 4, Kel'el Ware 5 · yedek: Zach LaVine 5, Matisse Thybulle 4
+- H7 önerilen ilk 10: Alex Caruso 5, Kel'el Ware 5, Moussa Diabate 5, Neemias Queta 5, John Collins 5, Karl-Anthony Towns 5, Austin Reaves 4, Charles Bassey 4, Tyler Herro 5, Grayson Allen 5 · yedek: Zach LaVine 5, Matisse Thybulle 4
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (5%)
 - En yakın alternatif: Matisse Thybulle ↔ Charles Bassey (PTS -7%, REB -19%, STL +5%, BLK -7%, 3PM +4%, FT% +5%, TO +6%)
 
