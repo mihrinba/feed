@@ -71,6 +71,23 @@ def fval(r):   # rough fantasy value of one game line (9-cat feel), only to spot
     return r["pts"] + 1.2 * r["reb"] + 1.5 * r["ast"] + 3 * r["stl"] + 3 * r["blk"] + r["tpm"] - r["tov"]
 
 
+
+_SEN805 = []
+
+
+def sen805():
+    """tools/senaryo.py, imported on first use with sys.path restored after (it puts collectors/ first, which shadows advisor/checks.py)"""
+    if not _SEN805:
+        keep = list(sys.path)
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        try:
+            import senaryo
+        finally:
+            sys.path[:] = keep
+        _SEN805.append(senaryo)
+    return _SEN805[0]
+
+
 def avg(rs):
     n = len(rs)
     return {k: round(sum(r[k] for r in rs) / n, 1) for k in KEYS} if n else {}
@@ -911,11 +928,13 @@ def main():
             s_prev = sum(1 for r in prev if r["starter"]) / len(prev)
             if g["starter"] and s_prev < .5:
                 why.append("moved into the starting five")
+                if ((view or {}).get("ros") or "150+") in ("150+", "Top 150") and not any((x or {}).get("dir") == "up" for x in (view or {}).get("scenarios") or []):
+                    why.append(f"K804: the view has no up scenario — add one for the start (\"if he keeps starting\") with the tier of his line at {int(g['min'])} minutes (tools/senaryo.py)")
             elif not g["starter"] and s_prev >= .5:
                 why.append("came off the bench")
         rest = g["team"] in rested
         watched = name in WATCHED and name not in owner
-        if not watched and (g["min"] < GAME_MIN and not (rostered or view) or g["min"] < 6):
+        if not watched and (g["min"] < GAME_MIN and not view or g["min"] < 6):   # KR-82: who owns him in our league does not matter
             continue                                     # a few garbage minutes of a player nobody follows: no note
         if watched and g["min"] < GAME_MIN:              # K600: a Watch player's short night is a must — why, and is the Watch still on
             why.append(f"on Watch but only {int(g['min'])} minutes: say why (fouls, blowout, injury, out of the rotation) and renew the call (Watch or Nobody)")
@@ -923,22 +942,45 @@ def main():
         # change — moved into the starting five, back from missing games, or a minutes jump to 20+ — or when he is on Watch; a normal night is
         # just his stat line (17–23 Kas: 281 of 513 free-agent game notes were 150+ players under 20 minutes); K801: also a 20+ minute run
         fa_change = False
-        if not rostered and not watched and (((view or {}).get("ros") or (view or {}).get("tier")) == "150+" or (not view and rk > 150)):
+        # K805 / KR-82 (Serhat 3 Ara 23:07: "son maçında oynadığı dakika bir adamı potaya sokacaksa ona yorum yapmalıyız"; Maluach 26, Bones 25,
+        # Wagler 29, Hield 17): his own line at tonight's minutes (tools/senaryo.py, the projection's ranking) — into the Top 150 while the view
+        # says 150+, or out of it while the view says Top 150 (not a rest / foul / blowout night) — is a note, whoever owns him
+        vt = (view or {}).get("tier") or (view or {}).get("ros") or ("150+" if rk > 150 else None)
+        pool_r = None
+        if vt and g["min"] >= GAME_MIN and len(prev) >= 3 and not rest:
+            a_min = avg(prev)["min"]
+            try:
+                if (vt == "150+" and g["min"] >= a_min + 3) or (vt != "150+" and g["min"] <= a_min - 5 and (g.get("pf") or 0) < 5 and abs(margin(g)) < BLOWOUT):
+                    pool_r = sen805().scenario(name, float(g["min"]))
+            except Exception:
+                pool_r = None
+        pool_in = bool(pool_r) and vt == "150+" and pool_r[0] <= 150
+        pool_out = bool(pool_r) and vt != "150+" and pool_r[0] > 150
+        if pool_in or pool_out:
+            why.append(f"at tonight's {int(g['min'])} minutes his line ranks #{pool_r[0]} ({'inside' if pool_in else 'outside'} the Top 150; the view says {vt}): "
+                       f"say why the minutes moved and whether they last; one game changes the view only with a cause that lasts (K805)")
+        if not watched and not (pool_in or pool_out) and (((view or {}).get("ros") or (view or {}).get("tier")) == "150+" or (not view and rk > 150)):
             jump = len(prev) >= 3 and g["min"] >= 20 and g["min"] - avg(prev)["min"] >= MIN_DELTA
             # K801 (Serhat 3 Ara 21:49, Bones Hyland: 28 / 24 / 22 / 25 minutes with LaMelo Ball out, against about 16 before): a run of 20+
             # minute games is a new role even when tonight's minutes are no jump over an average the run itself has lifted
             older = [r for r in prev[:-2] if r.get("played", True)]
             streak = len(prev) >= 5 and all((r.get("min") or 0) >= 20 for r in [g] + prev[-2:]) and bool(older) \
                 and sum(r["min"] for r in older) / len(older) <= g["min"] - MIN_DELTA
-            if not (jump or streak or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
+            # K803 (Serhat 3 Ara 23:01, Hield 1 Ara: started, 17 minutes after 27–40 while Powell was out, Giddey back): in a borrowed role a
+            # minutes drop is the role ending — a note, not an ordinary night
+            role_drop = (view or {}).get("role") == "borrowed" and len(prev) >= 3 and g["min"] <= avg(prev)["min"] - 8 and not rest
+            if role_drop:
+                why.append(f"minutes {int(g['min'])} against {avg(prev)['min']} in the role borrowed from {(view or {}).get('window') or 'a teammate'}: is the role over? (K803)")
+            if not (jump or streak or role_drop or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
                 continue
             # K801: only a role change survives the 30-minute bar below; a return at 13 minutes (Jaden Bradley) stays an ordinary night
-            fa_change = jump or streak or "moved into the starting five" in why
+            fa_change = jump or streak or role_drop or "moved into the starting five" in why
             if streak and not jump:
                 why.append(f"third straight game at 20+ minutes ({', '.join(str(int(r['min'])) for r in prev[-2:] + [g])}) against {sum(r['min'] for r in older) / len(older):.1f} before: a new role, say whose absence opened it and how long it lasts")
+        fa_change = fa_change or pool_in or pool_out
         if watched and g["min"] < GAME_MIN:
             tier = 1
-        elif why and (g["min"] >= GAME_MIN or rostered or view):
+        elif why and (g["min"] >= GAME_MIN or view):   # KR-82
             tier = 1
         elif rk > 100 and g["min"] >= TIER2_MIN:
             tier = 2
@@ -981,7 +1023,7 @@ def main():
             e["quiet"] = True
         explained = any(w["without"] - w["with"] >= 4 for w in wo
                         if (I.get(w["teammate"]) or {}).get("status") in ("Out", "Day-To-Day", "Suspension"))
-        score = {1: 300, 2: 200, 3: 100}[tier] + (1000 if role_change else 0) + (3 if rostered else 0) + (2 if view else 0) \
+        score = {1: 300, 2: 200, 3: 100}[tier] + (1000 if role_change else 0) + (2 if view else 0) \
             + (2 if any(w in why for w in ("moved into the starting five", "came off the bench")) else 0) \
             + (2 if explained else 0) + (1 if any(w in why for w in ("big night", "bad night")) else 0) \
             + (2 if missed >= MISS_MUST and any("missing games" in w for w in why) else 0) \
@@ -1400,6 +1442,19 @@ def main():
     for _, _, n, why_ in sorted(c733)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
+    # K802 (Serhat 3 Ara 23:01, Hield: "niye hem stream diyip hem 150+ dedik" — the label read his form (last 14 days #48), the view kept 150+ for
+    # the Powell window): the view's tier for now is 150+ while his last 14 days are Top 100 → review, even when the season rank sits in the band
+    c802 = []
+    for n, v in PST.items():
+        if n in DUE or v.get("role") == "out" or (v.get("tier") or v.get("ros")) != "150+":   # KR-82: no ownership / projection-rank gate; the form is the reason
+            continue
+        b = RK14.get(n) or {}
+        if b.get("rank") and b["rank"] <= 100 and (b.get("gp") or 0) >= 4 and (v.get("at") or "")[:10] <= (today - dt.timedelta(days=2)).isoformat():
+            c802.append((b["rank"], n, f"k802: last 14 days #{b['rank']} while the view says 150+ for now: if a teammate's absence or a new role explains it, "
+                                       f"write the window's tier (now_range + window_end) from his line in that role; if it is heat, say which number cools"))
+    for _, n, why_ in sorted(c802)[:K730_PER_RUN]:
+        DUE[n] = why_
+        pool.add(n)
     # K732 (KR-72 b, 28 Kas): the view's minutes (proj.min) against his last 8 games — 4+ apart, and the last 14 days agree (it lasts) → review
     c732 = []
     for n, v in PST.items():
@@ -1559,7 +1614,7 @@ def main():
         # K754 (Serhat 30 Kas 12:30, şef analizi: 30 review'ın 14'ü sırası 250–370 boştaki oyunculara — Dieng, Sims, Nance, Kent, Maluach…):
         # a review is written only for a rostered player, one inside the projection's Top 200 or one Serhat watches; a
         # no-outlook first view (F100) is still written so the card is never empty
-        if not no_ol and not (n in owner or PRK.get(n, 999) <= 200 or n in WATCHED):
+        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over"))):   # KR-82: not ownership; K802: the form is the reason
             continue
         # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
         # without a note — the game note already told the game; the review rewrites only the view and the Outlook
@@ -1610,7 +1665,7 @@ def main():
         return next((r.get("min") or 0 for r in by.get(e["player"], []) if r["date"] == e.get("date")), 0)
     # K801 (Serhat 3 Ara 21:49, Wagler 29 min / Bones 25 min: picked as KR-63 real changes, then dropped here): the 30-minute bar is for
     # ordinary nights only; a real change (into the starting five, a minutes jump to 20+, a 20+ minute run, a return) keeps its note
-    ev = [e for e in ev if not (e.get("kind") == "game" and e["player"] not in owner and e["player"] not in WATCHED
+    ev = [e for e in ev if not (e.get("kind") == "game" and e["player"] not in WATCHED   # KR-82: ownership in our league no longer matters
                                 and PRK.get(e["player"], 999) > 150 and game_min(e) < 30 and not e.get("fa_change"))]
     st["folded"] = {k: v for k, v in FOLD.items() if k.rsplit(":", 1)[-1] >= (today - dt.timedelta(days=21)).isoformat()}
 

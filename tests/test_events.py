@@ -247,3 +247,13 @@ def test_k799_exit_cause():
     ok = {"X": {"short": "X (back) won't return to Wednesday's game.", "long": "", "date": "2026-12-03"}}
     assert C.check_k799("X", t, "2026-12-02", news=[], inj=ok) == ""
     assert C.check_k799("X", "He left after 11 minutes and did not return; the cause was not reported.", "2026-12-02", news=[], inj=inj) == ""
+
+
+def test_k802_k804_view_checks():
+    import check_takes as C
+    v = {"proj": {"min": 14, "fill": {"p": "Norman Powell", "min": 28}}, "window_end": "2026-12-13", "at": "2026-12-04T05:00:00Z", "tier": "150+"}
+    assert C.check_k802("X", v)[0][0] == "HATA"
+    assert C.check_k802("X", dict(v, now_range=["Top 100", "Top 150"])) == []
+    o = {"outlook": "One start does not make a role; only a repeat with 25-plus minutes would change that.", "scenarios": [], "at": "2026-12-04"}
+    assert C.check_k804("X", o)[0][1] == "k804_lever_scenario"
+    assert C.check_k804("X", dict(o, scenarios=[{"dir": "up", "tier": "Top 100", "if": "if he keeps starting"}])) == []

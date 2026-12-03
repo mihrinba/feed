@@ -19,12 +19,24 @@ import projections as PJ  # noqa: E402
 CNT = ("tpm", "pts", "reb", "ast", "stl", "blk", "tov", "fgm", "fga", "ftm", "fta")
 
 
+_PC = {}
+
+
+def _proj():
+    """proj_week.json once per process (K805: events.py asks for every player who played last night)"""
+    f = os.path.join(ROOT, "data", "nba", "2026-27", "proj_week.json")
+    m = os.path.getmtime(f)
+    if _PC.get("m") != m:
+        _PC.update(m=m, P=json.load(open(f, encoding="utf-8"))["players"])
+    return _PC["P"]
+
+
 def scenario(name, mins, rates=None, period="ros"):
     """K407 (Serhat 17 Kas 22:18–22:25, Okoro: this tool said #144, the site's projection #179 for the same 30 minutes): one calculation —
     the projection's own ranking (projections._score: the same pool of 168, the same values, TO at half). The player's line is his projection
     line scaled to `mins`: period "ros" = his season-to-go line (ros.pg at ros.min); period "now" = his line while the teammate in proj.mate is
     out (ros.mate.now at mate.min_out; the rest of the league as the projection's "now" side). --rate kat=değer (per 30 minutes) overrides."""
-    P = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "proj_week.json"), encoding="utf-8"))["players"]
+    P = _proj()
     x = P.get(name)
     R = (x or {}).get("ros") or {}
     if not R.get("pg") or not R.get("min"):

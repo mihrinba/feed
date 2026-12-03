@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -1455,6 +1455,41 @@ def check_k731(pn, v, cx):
     return [("UYARI", "k731_band", f"season #{a}, last 14 days #{b}: {gap} tiers from the band {rg[0]}–{rg[1]}; the outlook must say why the band holds")]
 
 
+def check_k802(pn, v):
+    """K802 (Serhat 3 Ara 23:01, Hield: STREAM label, "150+ next weeks"): a view that projects a different role for a teammate's absence
+    (proj.fill minutes or proj.mate.min_out 5+ above proj.min) that runs 7+ days must give that window its own tier (now_range +
+    window_end); HATA for views written from 4 Dec on, UYARI before."""
+    pr = v.get("proj") or {}
+    pm = pr.get("min")
+    alt = max([x for x in (((pr.get("fill") or {}).get("min")), ((pr.get("mate") or {}).get("min_out"))) if isinstance(x, (int, float))] or [0])
+    we, at = str(v.get("window_end") or "")[:10], str(v.get("at") or "")[:10]
+    if not isinstance(pm, (int, float)) or alt < pm + 5 or not we or not at or v.get("now_range") or v.get("role") == "out":
+        return []
+    try:
+        days = (dt.date.fromisoformat(we) - dt.date.fromisoformat(at)).days
+    except ValueError:
+        return []
+    if days < 7:
+        return []
+    return [("HATA" if at >= "2026-12-04" else "UYARI", "k802_window_tier",
+             f"görüş {alt:g} dakikalık bir dönem rolü yazıyor ({days} gün, {we}'e kadar) ama now_range yok: dönemin kademesini o dakikadaki çizgiden yaz (tools/senaryo.py), "
+             f"yoksa etiket formdan başka şey söyler (K802)")]
+
+
+K804_LEVER = re.compile(r"\b(a repeat|another start|if he keeps (?:starting|the start|that role)|keeps the start|(?:would|could) (?:lift|move|push|bring|change|put) (?:him|that|it))\b", re.I)
+
+
+def check_k804(pn, v):
+    """K804 (Serhat 3 Ara 23:02, Maluach: "only a repeat with 25-plus minutes would change that", no scenario, no label): an outlook that
+    names what would change the view needs that path as a scenario (the label reads scenarios, not text)."""
+    m = K804_LEVER.search(str(v.get("outlook") or ""))
+    if not m or v.get("scenarios"):
+        return []
+    at = str(v.get("at") or "")[:10]
+    return [("HATA" if at >= "2026-12-04" else "UYARI", "k804_lever_scenario",
+             f"Outlook \"{m.group(0)}\" ile bir yol söylüyor ama scenarios boş: aynı yolu senaryo olarak yaz (dir, tier, if) ya da Outlook'tan çıkar (K804)")]
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1466,6 +1501,8 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_k500(pn, v)
     out += check_k748(pn, v)
     out += check_k791(pn, v)
+    out += check_k802(pn, v)
+    out += check_k804(pn, v)
     out += check_k729(pn, v)
     out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9
