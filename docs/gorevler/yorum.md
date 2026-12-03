@@ -24,8 +24,8 @@ Başlangıç saatini not et. `git log -1 --format=%ct --grep='^hat:'`. **K598:**
 ## 2. Say
 `python3 -c "import json;print(len(json.load(open('data/nba/2026-27/events.json'))['events']))"`. 0 ise hiçbir şey yazmadan bitir.
 
-## 2b. Parti sırası ve kısmi kayıt (KR-61, Serhat 27 Kas 13:03: kota düşük, 307 olay bir anda başlayıp yarım kaldı)
-Bu çalışmada **hepsini birden yazma.** `config/akis.json` → `yorum_parti` (`en_fazla`: bir çalışmada en çok olay, şimdi **60**). Olayları şu sırayla al, sıra bitince bir sonrakine geç, `en_fazla`'ya ulaşınca dur:
+## 2b. Sıra ve kısmi kayıt (KR-61 sırası; sınır KR-81 ile kalktı)
+**KR-81 (Serhat 3 Ara 21:17: "60 kuralını kaldıralım şimdilik, kaç tane yazılması gerekiyorsa yazalım"):** bu çalışmada bekleyen olayların **hepsini** yaz; `config/akis.json` → `yorum_parti.en_fazla` = null (sınır yok; bir sayı konursa ona ulaşınca dur). Gerçek bir kota / sınır hatası almadan erken durma; durursan nedenini `take_runs.json`'a ve `yorum_kalan.json`'a yaz (K800: 3 Ara akşam çalışması 74 olayın 19'unda "kota nedeniyle" kendini kesti). 60'tan fazla olayda "Ajan sayısı" bölümündeki iki parça kuralı (KR-69) geçerli. Olayları şu sırayla al:
 0. **`role_change` olan `game` olayları (K795, Serhat 3 Ara 14:53, Maluach: ilk beşe girdi / çıktı ya da dakika ortalamadan 8+ farklı; waiver'da hız için kritik) — hepsi, bu çalışmada, kimin kadrosunda olduğuna bakmadan,**
 1. `status` + `news` (sakatlık, takas, dönüş tarihi, haber: kartta yanlış görünen şeyler),
 2. `review` (`:due` ve `k695:` / `k692:` önce, sonra `:v<N>`, sonra görüşü olmayan / 7 günden eski),
@@ -70,7 +70,7 @@ Görüş yazdığın her oyuncu için Claude'un işi **formülün bilemeyeceği 
 Dış kaynak sonucu yok (KR-28). Bu bölüm v11 / v12'deki "kademeyi ctx.rank üzerine kur" cümleleriyle çakışırsa bu bölüm kazanır.
 
 ## 4. Yaz
-**Ajan sayısı (KR-69, Serhat 28 Kas 09:24, kota):** her alt ajan `docs/claude_yorum.md`'yi, `docs/fantezi_bilgi.md`'yi ve olayları baştan okur; 5 ajan aynı uzun metni 5 kez okumak demek. Bu yüzden: parti **60 olaya kadar alt ajan yok, kendin yaz (a)**; 60'tan fazlaysa **en çok 2 parça (b)**. Partiler zaten en çok 60 olay (KR-61), yani normalde hiç ajan başlatılmaz.
+**Ajan sayısı (KR-69, Serhat 28 Kas 09:24, kota):** her alt ajan `docs/claude_yorum.md`'yi, `docs/fantezi_bilgi.md`'yi ve olayları baştan okur; 5 ajan aynı uzun metni 5 kez okumak demek. Bu yüzden: parti **60 olaya kadar alt ajan yok, kendin yaz (a)**; 60'tan fazlaysa **en çok 2 parça (b)**. KR-81'den beri parti sınırı yok: 60'tan fazla olayda iki parça normaldir.
 
 a) Olay 60'a kadarsa kendin yaz: events.json'u (satır başına bir olay; hepsini), `player_state.json`, `player_notes.json` ve `team_notes.json`'ı oku (yoksa {"teams": {}}); yorumları Python betiğiyle `data/nba/2026-27/advice.json`'a ekle (players: oyuncu başına en yeni 5; teams: takım başına en yeni 3; sitede kaç tanesinin görüneceğine site karar verir, buradan eski yorum silme), `player_state.json`, `player_notes.json` ve gerekiyorsa `team_notes.json`'ı yaz (indent=1, ensure_ascii=False). Görüş değişirken eskisini `history`'nin başına at / ros_range / ros / now_range / tier / window / window_end / scenarios / role / rank_now / rv ile ekle (en çok 6).
 
