@@ -179,7 +179,9 @@ def _ol_stale(n, v):
     if _OLS is None:
         _OLS = (load_json(os.path.join(NBA_SEASON, "outlook_stale.json"), {}) or {}).get("players") or {}
     x = _OLS.get(n)
-    if not (x and v.get("outlook") and (v.get("outlook_at") or v.get("at") or "") <= (x.get("since") or "9")):
+    # K811 (Serhat 4 Ara 22:29, Sensabaugh: "outlook before that diyor ama today"): the view was rewritten after the flag (at 09:54 > since 07:16)
+    # but outlook_at kept the old date (Dec 2) — the later of the two counts
+    if not (x and v.get("outlook") and max(v.get("outlook_at") or "", v.get("at") or "") <= (x.get("since") or "9")):
         return {}
     if x.get("hide", True):
         return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}}

@@ -827,12 +827,12 @@ TABJMP = r"""async ({sel, row}) => { const B = [...document.querySelectorAll(sel
   for (const k of B.map(key)) { const b = document.querySelector(`${sel}[data-${sel.includes('cpp') ? 'cpp' : 'tnt'}="${k}"]`); if (!b) continue; b.click(); await new Promise(r => setTimeout(r, 120)); const t = top(); if (t0 != null && t != null && Math.abs(t - t0) > 1) out.push(`${k}: sekme satırı ${t - t0 > 0 ? '+' : ''}${t - t0} px`); }
   const b = document.querySelector(`${sel}[data-${sel.includes('cpp') ? 'cpp' : 'tnt'}="${key(on)}"]`); if (b) b.click(); await new Promise(r => setTimeout(r, 120)); return out; }"""
 PJSW = r"""async () => { const q = s => document.querySelector(s), b0 = q('[data-pjset="0"]'); if (!b0) return [];
-  const wait = () => new Promise(r => setTimeout(r, 350)), m = () => { const s = q('.mi.open .ms'), c = q('.mi.open'); return s && c ? [scrollY, Math.round(s.getBoundingClientRect().top), Math.round(s.getBoundingClientRect().height), Math.round(c.getBoundingClientRect().top), getComputedStyle(s.querySelector('b') || s).fontSize] : null; };
+  const wait = () => new Promise(r => setTimeout(r, 350)), m = () => { const s = q('.mi.open .ms'), c = q('.mi.open'), h = q('.mi.open .mh2'); if (!(s && c)) return null; const r = s.getBoundingClientRect(), t = h ? [...h.children].filter(x => !x.classList.contains('mc2')).map(x => { const k = x.getBoundingClientRect(); return Math.round(k.left) + ',' + Math.round(k.right) + ',' + Math.round(k.top); }).join('|') : ''; return [scrollY, Math.round((r.top + r.bottom) / 2), Math.round(r.height), Math.round(c.getBoundingClientRect().top), t]; };
   const out = [], was = q('[data-pjset="1"]').getAttribute('aria-pressed') === 'true';
   q('[data-pjset="0"]').click(); await wait(); const a = m(); q('[data-pjset="1"]').click(); await wait(); const b = m();
   if (a && b) { if (Math.abs(a[0] - b[0]) > 1) out.push(`Now → Projected sayfa kaydı (${a[0]} → ${b[0]})`);
-    if (Math.abs(a[1] - b[1]) > 1 || Math.abs(a[3] - b[3]) > 1) out.push(`skor / kart yer değiştirdi (${a[1]} → ${b[1]})`);
-    if (a[4] !== b[4]) out.push(`skor yazı boyu değişti (${a[4]} → ${b[4]})`);
+    if (Math.abs(a[1] - b[1]) > 2 || Math.abs(a[3] - b[3]) > 1) out.push(`skor / kart yer değiştirdi (${a[1]} → ${b[1]})`);
+    if (a[4] !== b[4]) out.push(`takım adları / logoları kaydı (${a[4]} → ${b[4]})`);   // S449 (K812, Serhat 4 Ara 22:27): the names stay put; the projected score may be smaller
     const pf = q('.mi.open .mst.pjf'), sc = q('.mi.open .ms'); if (pf && sc) { const r1 = pf.getBoundingClientRect(), r2 = sc.getBoundingClientRect(); if (Math.abs((r1.left + r1.right) / 2 - (r2.left + r2.right) / 2) > 2) out.push('"projected final" skora göre ortalı değil'); } }
   if (!was) { q('[data-pjset="0"]').click(); await wait(); } return out; }"""
 
@@ -1071,7 +1071,7 @@ def shoot(url, tag, devices, views, themes):
                             if r: m["bad"].append(["R131", r])
                         except Exception as e:
                             m["bad"].append(["R131", f"denenemedi: {str(e).splitlines()[0][:80]}"])
-                    if v == "mu_pj":   # R168 (K402–K404): Now ↔ Projected leaves the page, the score and its size in place; "projected final" centred under the score (after the shot)
+                    if v == "mu_pj":   # R168 (K402–K404, S449): Now ↔ Projected leaves the page, the score's middle and the team names in place; "projected final" centred under the score (after the shot)
                         try:
                             for msg in p.evaluate(PJSW) or []: m["bad"].append(["R168", msg])
                         except Exception as e:

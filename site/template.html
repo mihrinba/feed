@@ -8236,6 +8236,14 @@ html body .olk.o1 .o1same{font:500 12.5px Inter,sans-serif;color:var(--muted);ma
 /* K781 / S446: a bench row in a box score stays faded, but its label chips and injury tag keep full colour (their own rules) */
 /* K809 / S448: "ESPN est." next to a return date whose only source is ESPN's injury table */
 .ij2 small.est{font:500 10.5px Inter,sans-serif;color:var(--muted);margin-left:3px}
+/* K812 / S449 (Serhat 4 Ara 22:27: "now projected geçişinde projected skoru küsuratlı olduğu için takım isimleri sola sağa kayıyor; yerinde sabit
+   dursun, projected skorun gerekirse fontunu küçült"): the score column has a fixed width, so the team names never move; the projected score
+   (one decimal, "4.3–4.7") is set smaller to fit it (R168 changed: same size only within Now) */
+html body #out .mi2 .mh2{grid-template-columns:minmax(0,1fr) 124px minmax(0,1fr) !important}
+@media (min-width:700px){ html body #out .mi2 .mh2{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr) !important} }
+html body #out .mi2 .mc2{min-width:0} html body #out .mi2 .mc2 .ms{white-space:nowrap}
+html body #out .mi2 .mc2 .ms.pjs{font-size:30px !important}
+@media (min-width:700px){ html body #out .mi2 .mc2 .ms.pjs{font-size:34px !important} }
 </style>
 </head>
 <body>
