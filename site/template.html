@@ -8234,6 +8234,8 @@ html body .v3box .v3it.clr::before,html body .v3box .v3it.v1pair:has(.v1tg-c)::b
 /* K654 / S445: Outlook with no change (same tier now and rest of season, no date): one small line, no timeline */
 html body .olk.o1 .o1same{font:500 12.5px Inter,sans-serif;color:var(--muted);margin:6px 14px 2px} html body .olk.o1 .o1same b{font-weight:700;color:var(--ink)}
 /* K781 / S446: a bench row in a box score stays faded, but its label chips and injury tag keep full colour (their own rules) */
+/* K809 / S448: "ESPN est." next to a return date whose only source is ESPN's injury table */
+.ij2 small.est{font:500 10.5px Inter,sans-serif;color:var(--muted);margin-left:3px}
 </style>
 </head>
 <body>
@@ -11022,9 +11024,11 @@ function feedBlockF84(name){ const T = (D.tags || {})[name], byAt = (a, b) => (b
 // (tier until window_end) in brackets: "Top 60 (Top 100 until ~Nov 20)"; out: "Out until ~Dec 6, then Top 60"; Up to / Down to by ros vs the previous take's
 const V1D = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
 const V1MV = v => !!(v.pm && v.ros && V11N(v.pm) !== V11N(v.ros));
+// K809: "ESPN est." after a return date whose only source is ESPN's injury table (D.retEst: player → that date)
+const ESTS = (n, d) => n && d && (D.retEst || {})[n] === String(d).slice(0, 10) ? ' (ESPN est.)' : '';
 const V1HD = v => { const r = V11N(v.ros), t = v.tier ? V11N(v.tier) : '', mv = V1MV(v), up = mv && P8N(r) < P8N(V11N(v.pm)), ch = mv ? (up ? 'Up to ' : 'Down to ') : '';
-  if (v.role === 'out') return `Out${v.we ? ' until ~' + V1D(v.we) : ''}, then ${ch.toLowerCase()}${r}`;
-  const per = t && t !== r ? ` (${t}${v.we ? ' until ~' + V1D(v.we) : ' now'})` : '';
+  if (v.role === 'out') return `Out${v.we ? ' until ~' + V1D(v.we) + ESTS(v.n, v.we) : ''}, then ${ch.toLowerCase()}${r}`;
+  const per = t && t !== r ? ` (${t}${v.we ? ' until ~' + V1D(v.we) + ESTS(v.mp || v.n, v.we) : ' now'})` : '';
   return `${ch}${r}${per}${!mv && v.pm ? ', unchanged' : ''}`; };
 // 10 Kas (Serhat, S83 / K262): the card's flow helpers (tests/test_t3_feed.py) — a note is fresh for 7 days; a review's kind from its id;
 // a rule update within 24 h of a game note on the same player is dropped
@@ -11049,11 +11053,11 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
   const ST = T.ol_stale, stD = ST && ST.since ? new Date(ST.since).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : '', stW = ST ? String(ST.why || 'something changed') : '';
   const we = String(T.window_end || T.return || '').slice(0, 10), mo = (T.deps || []).find(d => d && d.k === 'mate_out' && d.p);
   // Serhat 15 Kas: a role that hangs on a teammate says both levels in time order — "Top 60 until ~Dec 13, then Top 100"
-  const hd = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} until ~${V1D(String(we || (D.injRet || {})[mo.p]).slice(0, 10))}, then ${V11N(T.ros)}` : T.ros ? V1HD({ros: T.ros, tier: T.tier, we, role: T.role, pm: ''}) : '';
+  const hd = T.ros && mo && T.tier && V11N(T.tier) !== V11N(T.ros) && T.role !== 'out' ? `${V11N(T.tier)} until ~${V1D(String(we || (D.injRet || {})[mo.p]).slice(0, 10))}${ESTS(mo.p, String(we || (D.injRet || {})[mo.p]))}, then ${V11N(T.ros)}` : T.ros ? V1HD({ros: T.ros, tier: T.tier, we, role: T.role, pm: '', n: name}) : '';
   const ln = n => { const w = String(n).split(' '), l = w[w.length - 1]; return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(l) && w.length > 2 ? w[w.length - 2] : l; };
   const dpH = L => L.map(d => { if (!d) return '';
-    if (d.k === 'mate_out' && d.p) { const r = (D.injRet || {})[d.p]; return `<i>${T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? `<b>${esc(V11N(T.tier))}</b> while` : 'depends on'} <b class="pln" data-pc="${esc(d.p)}">${esc(ln(d.p))}</b> <b>out</b>${r ? ` · back ~${esc(V1DW(r))}` : ''}</i>`; }
-    if (d.k === 'out') return `<i><b>out</b>${T.return ? ` · back ~${esc(V1DW(T.return))}` : ''}</i>`;
+    if (d.k === 'mate_out' && d.p) { const r = (D.injRet || {})[d.p]; return `<i>${T.tier && T.ros && V11N(T.tier) !== V11N(T.ros) ? `<b>${esc(V11N(T.tier))}</b> while` : 'depends on'} <b class="pln" data-pc="${esc(d.p)}">${esc(ln(d.p))}</b> <b>out</b>${r ? ` · back ~${esc(V1DW(r))}${ESTS(d.p, r)}` : ''}</i>`; }
+    if (d.k === 'out') return `<i><b>out</b>${T.return ? ` · back ~${esc(V1DW(T.return))}${ESTS(name, T.return)}` : ''}</i>`;
     if (d.k === 'b2b_rest' && d.p) return `<i>when <b class="pln" data-pc="${esc(d.p)}">${esc(ln(d.p))}</b> rests on back-to-backs</i>`;   // K338
     if (d.k === 'starter') return `<i><b>${d.v ? 'starting' : 'off the bench'}</b></i>`;
     if (d.k === 'min' && d.lo != null && d.hi != null) return `<i><b>${Math.round(d.lo)}–${Math.round(d.hi)} min</b></i>`;
@@ -11121,7 +11125,7 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     // K654 / S445 (Serhat 23 Kas 22:11, Herro: "Top 60 now → Top 60 rest of season", a flat line): with no dated call and the same tier now
     // and for the rest of the season the line says nothing — one small line instead
     const same = ros && !end && nowT === ros;
-    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' : T.role === 'out' ? 'back' : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
+    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' + (ESTS(mo.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
     return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
@@ -11147,7 +11151,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
     const addX = x.verdict === 'Add' && !(T && /^ADD/.test(T.label || ''));   // K412: an unbacked Add falls back to the label
     const olV = /class="olvd"/.test(OL);   // K418 (Serhat 18 Kas 07:43): the Outlook already ends with the verdict — the note does not repeat it
     const lab = (olV || true) ? '' : x === newest && x.verdict && !addUp && !addX ? `<i class="vk vk-${x.verdict.toLowerCase().split(' ')[0]}">${esc(x.verdict)}</i>` : x === newest && T && (T.rv || 0) >= 11 && T.label ? P8LP(T.label).map(l => `<span class="p8lb ${P8LC(l)}">${esc(l)}</span>`).join('') : '';   // F97: the label chips are an experimental feature (.xpo / .f84lb: shown only with Experimental features on, t1)
-    const hd = x.vw ? V1HD({...x.vw, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
+    const hd = x.vw ? V1HD({...x.vw, n: name, we: x.vw.we || (x === newest && T && T.return ? String(T.return).slice(0, 10) : '')}) : moved ? `${P8N(b) < P8N(a) ? 'Up' : 'Down'} to ${b}` : b ? `${b}${a ? ', unchanged' : ''}` : (P8KL[x.kind] || 'note');
     const why = (x.vw ? V1MV(x.vw) : moved) && x.cw ? ` <span class="v1why">(${esc(x.cw)})</span>` : '';
     // F122 (Serhat 16 Kas 15:44 / 15:59, approved mock; replaces S119's quiet line): like Yahoo — a tag and what happened as the headline
     // ("GAME · Nov 14 vs BKN · 15 min"), one line of what he did (the box score, zeros dropped), the analysis under it; who · when at the bottom
@@ -12690,7 +12694,7 @@ function injList(keep = () => true){ const own = {}; Object.entries(D.rosters ||
   const PV = D.prev || {}, yy = s => String(s || '').replace(/^20(\d\d)-(\d\d)$/, '$1-$2'), rk = n => { const q = PV.players ? PV.players[nm(n)] : null; return q && q.rank ? q.rank : 999; };
   const rows = [...xs].sort((a, b) => rk(a.n) - rk(b.n)).map(x => { const r = rk(x.n), o = own[x.n];
     return `<tr data-pc="${esc(x.n)}" data-q="${esc((x.n + ' ' + x.t + ' ' + (o || 'free agent')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''))}"><td class="ij1"><b>${esc(pshort(x.n))}</b><small>${esc(x.t)}${x.p ? ' · ' + esc(x.p) : ''} · ${o ? esc(SN(o)) : 'Free agent'}</small></td>
-      <td class="ij2"><i class="itag">${esc((D.inj || {})[x.n] || (x.s === 'Out' ? 'O' : 'DTD'))}</i>${x.r ? `<span>back ~${fd(x.r)}</span>` : ''}</td><td class="ij3">${r < 999 ? `#${r}<small>${yy(PV.season)}</small>` : (c => c ? `<em>${c}</em><small>${yy(PV.season)}</small>` : '<em>–</em>')(lastLine(x.n))}</td></tr>`; }).join('');
+      <td class="ij2"><i class="itag">${esc((D.inj || {})[x.n] || (x.s === 'Out' ? 'O' : 'DTD'))}</i>${x.r ? `<span>back ~${fd(x.r)}${ESTS(x.n, x.r) ? ' <small class="est">ESPN est.</small>' : ''}</span>` : ''}</td><td class="ij3">${r < 999 ? `#${r}<small>${yy(PV.season)}</small>` : (c => c ? `<em>${c}</em><small>${yy(PV.season)}</small>` : '<em>–</em>')(lastLine(x.n))}</td></tr>`; }).join('');
   return `<div class="card lg pinj"><div class="pinjh"><b>Not played yet</b><span>injured, no games this season (so not in the list above) · ESPN return estimate · last season</span></div><table class="ijt"><tbody>${rows}</tbody></table></div>`; }
 // K40: last season in a few numbers when he has no rank (outside the ranked pool)
 function lastLine(n){ const r = ((D.career || {})[nm(n)] || []).slice(-1)[0]; if (!r) return ''; const K = ['g', 'min', 'fgm', 'fga', 'ftm', 'fta', 'tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'], o = Object.fromEntries(K.map((k, i) => [k, r[i + 1]]));

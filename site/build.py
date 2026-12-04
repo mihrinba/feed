@@ -1097,9 +1097,23 @@ def advice():
             BF[k] = b
         return b
     out = {}
+    # K793 / K810 (Serhat 4 Ara 19:12, Herro ← Cormac Ryan: "herro comment is ridiculous"): a teammate note written before K793 about a
+    # teammate who was not in the team's rotation (under 5 games at 15+ minutes for that team before the note) is not shown — the same
+    # rule events.py now applies before such a note is ever asked for
+    def _ln(m):   # last name as events.py writes it in the id ("Jimmy Butler III" → Butler)
+        w = [t for t in m.split() if t.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")]
+        return w[-1] if w else m
+    def _mate_ok(n, x):
+        i = x.get("id") or ""
+        if ":mate:" not in i or not rows_by.get(n):
+            return True
+        last, d0 = i.split(":mate:")[1].split(":")[0], (x.get("at") or "9999")[:10]
+        tm = rows_by[n][-1]["team"]
+        return any(sum(1 for r in rs if r["team"] == tm and r["date"] <= d0 and (r.get("min") or 0) >= 15) >= 5
+                   for m, rs in rows_by.items() if m != n and _ln(m) == last)
     for n in set(d.get("players") or {}) | set(au.get("players") or {}):
         cs = [dict(x, src="c", **({"team_text": tn[x["group"]], "team_of": x["group"].split(":")[1]} if x.get("group") in tn else {}),
-                   **({"basis": b} if (b := _bz(x, n)) else {})) for x in (d.get("players") or {}).get(n, [])]
+                   **({"basis": b} if (b := _bz(x, n)) else {})) for x in (d.get("players") or {}).get(n, []) if _mate_ok(n, x)]
         ids = {x.get("id") for x in cs}
         as_ = []   # Serhat 3 Nov: no template notes ("Quick note") on the site; only Claude's takes (auto_takes.json stays as a log)
         xs = sorted(cs + as_, key=lambda x: (x.get("date", ""), x.get("src") == "c", x.get("at", "")), reverse=True)[:4]
@@ -1661,6 +1675,11 @@ def main():
         "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
                    **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
                       if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's
+        # K809 (Serhat 4 Ara 16:25 / 19:12, Powell ~Dec 10: "nereden geliyor?" → "düzelt"): a return date whose only source is ESPN's injury
+        # table (the view's date is ESPN's and the view names no other source, return_src) — the site marks it "ESPN est."
+        "retEst": {i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")
+                   and (lambda v: (not v.get("return") or str(v["return"])[:10] == i["return"][:10]) and v.get("return_src") in (None, "", "espn"))(
+                       (((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).get(i["name"]) or {}))},
         "inj0": [{"n": i["name"], "s": i.get("status", ""), "r": i.get("return") or "", "t": (_er.get(i["name"]) or {}).get("team", ""), "p": (_er.get(i["name"]) or {}).get("pos", "")}
                  for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if i.get("status") in ("Out", "Day-To-Day") and i["name"] not in _gl],   # Serhat 2 Nov: injured players who haven't played yet (Lively) — Players lists them with ESPN's return estimate   # K31: ESPN return estimate of players who are out
         "nres": game_results(),   # F24

@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -329,6 +329,12 @@ def check_quality(player, x, cx, view, ev=None):
     m_ = Q_INTERNAL.search(t)
     if m_:
         add("HATA" if str(x.get("at") or "") >= "2026-12-01" else "UYARI", "q_internal", f"\"{m_.group(0)}\": iç kavram; okuyucu bilmez, olgunun kendisini yaz (K766)")
+    # K809 (Serhat 4 Ara 19:12, Powell: "keeps him out another week" from ESPN's ~Dec 10 alone): a return date whose only source is ESPN's
+    # injury table is an estimate — say "ESPN estimates a return around …", not a firm "another week" / "out until". UYARI, texts from 5 Dec on.
+    if str(x.get("at") or "") >= "2026-12-05":
+        c = check_k809(player, t)
+        if c:
+            add("UYARI", "k809_espn_date", c)
     # K799 (Thybulle 2 Ara: "back trouble ended his night"; the exit came from a Zion elbow to the ribs, the report only said "won't return"):
     # a note that gives a body part as the cause of an in-game exit needs a news line about that exit naming the same part; the pre-game
     # status line ("(back) questionable") is not the cause of the exit. UYARI, texts from 3 Dec on.
@@ -1387,6 +1393,27 @@ def check_k799(pn, text, date, news=None, inj=None):
         return (f"oyundan çıkışın nedeni \"{bad[0]}\" yazılmış, çıkış haberi bunu söylemiyor (\"{ex[0][:80]}\"): maç öncesi durum çıkışın nedeni değil; "
                 "haber neden vermiyorsa \"left after N minutes, cause not reported\" yaz (K799)")
     return ""
+
+
+K809_FIRM = re.compile(r"\b(another (?:week|two weeks|few days)|keeps? him out (?:until|through|for)|out until|(?:will|should) be back (?:on|by)|returns? on)\b", re.I)
+K809_EST = re.compile(r"\b(ESPN (?:estimates?|projects?|lists?)|estimated|estimate)\b", re.I)
+_K809 = {}
+
+
+def check_k809(pn, text):
+    """K809: a firm return phrase while the date's only source is ESPN's injury table (view return == ESPN return, no return_src)."""
+    if not K809_FIRM.search(text or "") or K809_EST.search(text or ""):
+        return ""
+    if not _K809:
+        _K809["inj"] = {i.get("name"): i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+        _K809["pst"] = (load(os.path.join(os.path.dirname(RAW), "player_state.json"), {}) or {}).get("players") or {}
+    i, v = _K809["inj"].get(pn) or {}, _K809["pst"].get(pn) or {}
+    er = str(i.get("return") or "")[:10]
+    if not er or v.get("return_src") not in (None, "", "espn") or (v.get("return") and str(v["return"])[:10] != er):
+        return ""
+    m = K809_FIRM.search(text)
+    return (f"\"{m.group(0)}\" kesin bir dönüş diyor ama tarihin tek kaynağı ESPN'in tahmini ({er}): "
+            f"\"ESPN estimates a return around …\" yaz ya da haberdeki kaynağı `return_src`'e koy (K809)")
 
 
 def check_k791(pn, v, inj=None, team=None):
