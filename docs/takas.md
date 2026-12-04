@@ -51,6 +51,7 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 - Karşı takımın kategori sıralarından ihtiyacını çıkar. Zayıf kategorilerinin ağırlığını artır (0.6–1.4); kendi değerini o ağırlıkla hesapla.
 - **İki taraf da kazanmalı**, yoksa takas olmaz. Karşı tarafın bizden çok kazandığı teklifte yanına ek iste.
 - **Değerli varlığı ucuza satma.** Takas değerine (standart sıra) bak: Top 35'lik bir oyuncu Top 100'lük birine bire bir verilmez (Herro ↔ Jabari).
+- **Karşı tarafın gözünden de adil olmalı (Serhat 4 Ara 15:38: "bu çok kötü onun için, önerilerin berbat").** İhtiyaç ağırlığı (0.6–1.4) karşı tarafın kazancını abartır: güçlü olduğu kategorileri neredeyse yok sayar, o yüzden Sabonis'i (#40) onun için az değerli gösterdi ve "Thybulle (#68) ↔ Jabari (#107) + Sabonis (#40)" teklifini "Erkan da kazanır" diye listeledim. İnsan sıralamaya ve standart değere bakar. Kural: karşı taraf standart değerde (ve sıralarda) belirgin kaybediyorsa o teklif listelenmez; her teklifte iki tarafın da standart değer farkını ve sıraları yan yana yaz.
 - **Karşı tarafın düşük değer verdiği oyuncumuzu "ekstra" diye sunma.** Diabate bizim için +0.72, Erkan'ın kadrosu (ribaund 2., FG 3.) için yaklaşık sıfır.
 
 ## 8. Çıktı biçimi
