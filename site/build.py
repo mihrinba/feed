@@ -1438,6 +1438,20 @@ def _PJW():
     return _PJ["d"]
 
 
+
+def _concrete_up(v):
+    """KR-86 (Serhat 4 Ara 22:32–22:53: "watch etiketinde kimse yok niye" → "yap"): the view has an up scenario worth watching — a Top 100 or
+    better tier with a stated trigger ("if he starts", "if minutes reach 25+"). Such a player is WATCH even without a note's Watch call (KR-49)
+    and even on a league team with a 150+ view (KR-50 DROP)."""
+    import tiers as TR
+    top = TR.ORDER.index("Top 100") if "Top 100" in TR.ORDER else None
+    for x in v.get("scenarios") or []:
+        t = (x or {}).get("tier")
+        if (x or {}).get("dir") == "up" and str((x or {}).get("if") or "").strip() and t in TR.ORDER and top is not None and TR.ORDER.index(t) <= top:
+            return True
+    return False
+
+
 def view_extra(v, gp=0, name=None, cr=None):
     """P8 (v11): label from the view (lib/tiers.label) and the previous view if it changed in the last 7 days (the "Last view" box).
     OD22: the label is worked out at every build from today's numbers (card_ranks: the card's season rank and games, the last-14-days
@@ -1487,7 +1501,8 @@ def view_extra(v, gp=0, name=None, cr=None):
     if name and name in _owned() and v.get("ros") == "150+" and v.get("role") not in ("out", "borrowed") and not (v.get("window_end") and str(v["window_end"])[:10] >= dt.date.today().isoformat()):
         ps0 = TR.label_parts(lb) if lb else []
         # K627 (Serhat 23 Kas 15:33, Burries "notumuz izle diyor, etiket bırak"): a Watch call (last 7 days) with its rule still open makes him WATCH, not DROP
-        lb = TR.SEP.join(["WATCH" if (last_verdict(name) == "Watch" and active_watch(name) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
+        # KR-86 (Serhat 4 Ara 22:53 "yap"): a concrete up scenario in the view (Top 100 or better, with its trigger) is WATCH too, not DROP
+        lb = TR.SEP.join(["WATCH" if (((last_verdict(name) == "Watch" and active_watch(name)) or _concrete_up(v)) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
     # K728 (KR-72 d, 28 Kas): an injured player on a league team, back within three weeks, who was producing (season or last 14 days Top 100)
     # is STASH even when the view's ROS is 150+ — no label branch caught him (KR-50 DROP leaves injured players out, STASH wanted Top 150)
     if name and name in _owned() and v.get("role") == "out" and not lb:
@@ -1505,7 +1520,7 @@ def view_extra(v, gp=0, name=None, cr=None):
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
         elif ps and ps[0] == "WATCH" and out.get("role_g") is not None and not dnp_cd_since(name):
             pass                                      # KR-65: a stand-in role not yet shown on the court is WATCH by rule (not by a note's call)
-        elif ps and ps[0] == "WATCH" and (lv != "Watch" or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it
+        elif ps and ps[0] == "WATCH" and ((lv != "Watch" and not _concrete_up(v)) or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it; KR-86: a concrete up scenario keeps WATCH without a Watch call
             lb = TR.SEP.join(ps[1:]) or None
         elif ps and ps[0] == "WATCH" and not _watch_pays(v):   # KR-58: no Top 100 payoff — no WATCH
             lb = TR.SEP.join(ps[1:]) or None
