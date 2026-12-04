@@ -322,7 +322,9 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
         # K779 / KR-79 (Serhat 1 Ara 15:49, Hield: "önündeki adamların dönüş tarihi belirsizken ve bu adam çok iyi oynarken oraya bir stream gibi
         # bir şey koymamız lazım"): a borrowed role (a teammate out) played well (last 5 in the Top 100) gets a short stream label, whatever the
         # return date says (ESPN's dates have no source) — named after the teammate whose absence gave the role (the fill, else the first)
-        mates = [d.get("p") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")]
+        # K814 / KR-87 (Serhat 4 Ara 23:45 "tamam", C. Anderson: view 150+ in the role, last 5 #87 → STREAM): the form trigger is gone — the label
+        # comes from the view (KR-84/85); a borrowed role played better than the view says opens a review (events.py k802), the new view labels him
+        mates = []
         if mates and v.get("role") != "out" and (v.get("role") == "borrowed" or v.get("window_end")) and l5 is not None and l5 <= 100:
             fill = ((v.get("proj") or {}).get("fill") or {}).get("p")
             who = fill if fill in mates else mates[0]
@@ -395,15 +397,18 @@ def final_label(lb, v, owned=False, l5=None, l14=None, mt=None, we=None, today=N
 
     # K769 (Serhat 1 Ara 11:50, Ware "dönem bitince de rosterable ise roster olsun"; KR-52'nin "uzun dönem ROSTER · until"ini daraltır, KR-78):
     # "· until <date>" only when he is not worth a spot once the window is over — rest of season Top 100, or Top 101–150 that KR-59 keeps as ROSTER
-    after_ok = lambda: tN <= 100 or (tN <= 150 and gray59() == W)
+    after_ok = lambda: tN <= 150   # KR-78 / KR-88: a Top 101–150 rest of season (BUBBLE) is still holdable — no "· until"
     nt = v.get("tier") or ""
     nN = int(nt.split()[1]) if nt.startswith("Top ") and nt.split()[1].isdigit() else 999
     nw = None
     if m in base and tN <= 150:
         if tN <= 100:
             nw = W
-        else:   # KR-59 (replaces the form-only gray(): K599 / KR-53's "STREAM · while hot" and the gray WATCH)
-            nw = gray59()
+        else:   # K815 / K597 / KR-88 (Serhat 4 Ara 23:45 "tamam yap", Burries ROSTER at #181 last 5): the gray zone (ROS Top 101–150) is BUBBLE,
+            # from the view alone — the form no longer turns it into ROSTER / STREAM / nothing (KR-59's tie-break, KR-53); replaces gray59()
+            # a dated window better than that (the view's tier Top 100 or better) makes him ROSTER (Ware, Spencer)
+            # (KR-78: still holdable after the window — BUBBLE — so no "· until")
+            nw = W if m == "STREAM" and nN <= 100 and we and (days or 0) > 0 else "BUBBLE"
         if nw is None:
             return SEP.join(rest) or None          # a gray-zone free agent the form does not back: no word (KR-41)
     elif m == "STREAM" and role is not None:

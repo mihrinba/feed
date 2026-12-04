@@ -172,6 +172,9 @@ _INACT = None
 _OLS = None
 
 
+_ADV808 = None
+
+
 def _ol_stale(n, v):
     """F100: durum metninin bir olgusu bozulduysa (events.py → outlook_stale.json) ve metin o zamandan beri yeniden yazılmadıysa
     site metni gizler: {"ol_stale": {"why", "since"}}. Görüş sonradan yazıldıysa (at > since) bayat sayılmaz."""
@@ -183,6 +186,13 @@ def _ol_stale(n, v):
     # but outlook_at kept the old date (Dec 2) — the later of the two counts
     if not (x and v.get("outlook") and max(v.get("outlook_at") or "", v.get("at") or "") <= (x.get("since") or "9")):
         return {}
+    # K808 (Serhat 4 Ara 13:07, Barlow: "Started on Dec 1 … an update is on the way", the Dec 2 note had already judged that start and kept the
+    # view): a Claude note written after the flag answered it — the outlook did not need rewriting; no banner (the date dot still says how old it is)
+    global _ADV808
+    if _ADV808 is None:
+        _ADV808 = (load_json(os.path.join(NBA_SEASON, "advice.json"), {}) or {}).get("players") or {}
+    if any((t.get("at") or "") > (x.get("since") or "9") for t in _ADV808.get(n) or [] if t.get("kind") in ("game", "review", "news", "status", "injury")):
+        return {"ol_old": x.get("why", "")}
     if x.get("hide", True):
         return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}}
     return {"ol_old": x.get("why", "")}   # KR-43: only old — the card marks it "outdated", the text stays
@@ -1376,11 +1386,13 @@ def last_verdict(name):
 
 
 _CD = {}
-def dnp_cd_since(name):
+def dnp_cd_since(name, v=None):
     """K600 (Serhat 23 Kas 10:22: "watch dediğimiz adam coach's decision olduysa watch'tan çıkmamız lazım, niye 1 hafta bekledik"):
     the date of a coach's-decision DNP on or after the newest note's day (the note is written in the morning; that night's game counts), or None."""
     last_verdict(name)
     x = _LV["d"].get(name)
+    if not x and (v or {}).get("at"):
+        x = (None, str(v["at"])[:10])   # K816 (Serhat 4 Ara 23:43, Bamba: "bütün sene watch mı, son iki maçı koç hiç oynatmamış"): no note — a WATCH from the view (KR-86) ends at a coach's-decision DNP after the view
     if not x:
         return None
     if "d" not in _CD:
@@ -1502,7 +1514,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         ps0 = TR.label_parts(lb) if lb else []
         # K627 (Serhat 23 Kas 15:33, Burries "notumuz izle diyor, etiket bırak"): a Watch call (last 7 days) with its rule still open makes him WATCH, not DROP
         # KR-86 (Serhat 4 Ara 22:53 "yap"): a concrete up scenario in the view (Top 100 or better, with its trigger) is WATCH too, not DROP
-        lb = TR.SEP.join(["WATCH" if (((last_verdict(name) == "Watch" and active_watch(name)) or _concrete_up(v)) and not dnp_cd_since(name)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
+        lb = TR.SEP.join(["WATCH" if (((last_verdict(name) == "Watch" and active_watch(name)) or _concrete_up(v)) and not dnp_cd_since(name, v)) else "DROP"] + [x for x in ps0 if x in ("SELL HIGH", "BUY LOW")])
     # K728 (KR-72 d, 28 Kas): an injured player on a league team, back within three weeks, who was producing (season or last 14 days Top 100)
     # is STASH even when the view's ROS is 150+ — no label branch caught him (KR-50 DROP leaves injured players out, STASH wanted Top 150)
     if name and name in _owned() and v.get("role") == "out" and not lb:
@@ -1518,13 +1530,13 @@ def view_extra(v, gp=0, name=None, cr=None):
             pass                                      # KR-79 (Serhat 1 Ara 15:49, Hield): a well-played borrowed role streams even if the last note said nobody
         elif ps and lv == "Nobody" and ps[0] in ("ROSTER", "WATCH", "STREAM"):   # KR-52: a free agent's ROSTER is the old ADD
             lb = TR.SEP.join(ps[1:]) or None          # KR-49: the newest note says nobody — no ADD / WATCH against it
-        elif ps and ps[0] == "WATCH" and out.get("role_g") is not None and not dnp_cd_since(name):
+        elif ps and ps[0] == "WATCH" and out.get("role_g") is not None and not dnp_cd_since(name, v):
             pass                                      # KR-65: a stand-in role not yet shown on the court is WATCH by rule (not by a note's call)
-        elif ps and ps[0] == "WATCH" and ((lv != "Watch" and not _concrete_up(v)) or dnp_cd_since(name)):   # K600: a coach's-decision DNP after the Watch note ends it; KR-86: a concrete up scenario keeps WATCH without a Watch call
+        elif ps and ps[0] == "WATCH" and ((lv != "Watch" and not _concrete_up(v)) or dnp_cd_since(name, v)):   # K600: a coach's-decision DNP after the Watch note ends it; KR-86: a concrete up scenario keeps WATCH without a Watch call
             lb = TR.SEP.join(ps[1:]) or None
         elif ps and ps[0] == "WATCH" and not _watch_pays(v):   # KR-58: no Top 100 payoff — no WATCH
             lb = TR.SEP.join(ps[1:]) or None
-        elif lv == "Watch" and not ps and not dnp_cd_since(name) and _watch_pays(v):
+        elif lv == "Watch" and not ps and not dnp_cd_since(name, v) and _watch_pays(v):
             lb = "WATCH"
     # KR-83 (form floor on the label) was replaced by KR-84 (4 Ara): the label comes from the view; a view the form disagrees with gets a review (events.py k802)
     if lb and TR.label_parts(lb)[0].lower().startswith(("until ", "while ")):   # K779: a suffix left without its word is no label

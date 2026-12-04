@@ -191,10 +191,11 @@ def test_k599_stream_while_hot_and_window_tier():
     """K599 / KR-53 (Serhat 23 Kas): Hunter (ROS Top 150, no upside, hot) → STREAM · while hot; Bassey (#157 season, Top 100 window to Dec 12) → ROSTER · until."""
     import datetime as dt
     hunter = {"rv": 13, "role": "own", "ros": "Top 150", "tier": "Top 150", "ros_range": ["Top 150", "150+"], "scenarios": [], "rank_now": 168}
-    assert TR.final_label("ROSTER", hunter, l5=52, l14=51, mt=4.2, rank=172) == "STREAM · while hot"     # KR-59 keeps K599: no ceiling, hot
-    assert TR.final_label("ROSTER", {**hunter, "proj": {"min": 20}}, l5=52, l14=51, mt=4.2, rank=172) == "STREAM · 20-min role"   # K768 / KR-77: the role caps him
-    assert TR.final_label("ROSTER", hunter, l5=150, l14=150, mt=0, rank=172) == "BUBBLE"          # orta form (KR-59: was WATCH)
-    assert TR.final_label("ROSTER", {**hunter, "ros_range": ["Top 100", "150+"]}, l5=52, l14=51, mt=4.2, rank=172) == "ROSTER"   # upside var
+    # KR-88 (Serhat 4 Ara 23:45): the gray zone is BUBBLE from the view — hot form, a role cap or an upside no longer change it
+    assert TR.final_label("ROSTER", hunter, l5=52, l14=51, mt=4.2, rank=172) == "BUBBLE"
+    assert TR.final_label("ROSTER", {**hunter, "proj": {"min": 20}}, l5=52, l14=51, mt=4.2, rank=172) == "BUBBLE"
+    assert TR.final_label("ROSTER", hunter, l5=150, l14=150, mt=0, rank=172) == "BUBBLE"
+    assert TR.final_label("ROSTER", {**hunter, "ros_range": ["Top 100", "150+"]}, l5=52, l14=51, mt=4.2, rank=172) == "BUBBLE"
     bassey = {"rv": 13, "role": "borrowed", "ros": "150+", "tier": "Top 100", "ros_range": ["Top 150", "150+"], "rank_now": 158, "window_end": "2026-12-12"}
     assert TR.final_label("STREAM", bassey, we="2026-12-12", today=dt.date(2026, 11, 23), l5=121, l14=123, rank=157).startswith("ROSTER · until")
     assert TR.final_label("STREAM", {**bassey, "tier": "Top 150"}, we="2026-12-12", today=dt.date(2026, 11, 23), l5=121, l14=123, rank=157) == "STREAM"
@@ -203,7 +204,7 @@ def test_k599_stream_while_hot_and_window_tier():
 def test_kr59_gray_zone_by_role():
     """KR-59 (Serhat 24–25 Kas): Top 101–150 — ROSTER when a Top 100 ceiling is realistic and he plays 85%+; else BUBBLE; the form breaks ties."""
     ware = V(("Top 150", "Top 60"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "Turner out", "p": "possible"}])
-    assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.91) == "ROSTER"
+    assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.91) == "BUBBLE"   # KR-88: the gray zone is BUBBLE
     rwill = V(("Top 150", "150+"), "Top 150", scenarios=[{"dir": "up", "tier": "Top 35", "if": "24+ min", "p": "long shot"}])
     assert TR.final_label("ROSTER", rwill, l5=150, l14=153, mt=0, rank=127, gp_rate=.77) == "BUBBLE"       # a long shot and rest nights
     assert TR.final_label("ROSTER", ware, l5=120, l14=118, mt=1, rank=168, gp_rate=.70) == "BUBBLE"        # plays too little
@@ -232,7 +233,7 @@ def test_k769_until_only_when_not_rosterable_after():   # KR-78 (Serhat 1 Ara 11
 def test_k779_borrowed_role_streams():   # KR-79 (Serhat 1 Ara 15:49, Hield): a well-played borrowed role → a short stream, whatever the return date
     hield = {"rv": 13, "role": "borrowed", "tier": "150+", "ros": "150+", "ros_range": ["150+", "150+"], "window_end": "2026-12-13", "scenarios": [],
              "deps": [{"k": "mate_out", "p": "Caleb Wilson"}, {"k": "mate_out", "p": "Norman Powell"}], "proj": {"fill": {"p": "Norman Powell", "min": 28}}}
-    assert TR.final_label("", hield, l5=36, l14=39, mt=10, rank=147) == "STREAM · until Powell back"
+    assert TR.final_label("", hield, l5=36, l14=39, mt=10, rank=147) == ""   # KR-87 (4 Ara): no stream from the form; a review updates the view
     assert TR.final_label("", hield, l5=160, l14=150, mt=0, rank=147) == ""
     assert TR.final_label("", {**hield, "role": "out"}, l5=36, l14=39, mt=10, rank=147) == ""
 
@@ -242,6 +243,6 @@ def test_k791_borrowed_stream_names_the_teammate():
     v = {"ros": "Top 150", "ros_range": ["Top 150", "150+"], "window": "until Murray returns", "proj": {"min": 24},
          "deps": [{"k": "mate_out", "p": "Dejounte Murray"}, {"k": "min", "lo": 20, "hi": 28}]}
     lb = TR.final_label("BUBBLE", v, owned=False, l5=90, l14=100, mt=3)
-    assert lb == "STREAM · until Murray back"
+    assert lb == "BUBBLE"   # KR-88: ROS Top 150 with no dated window better than it
     v2 = dict(v); v2.pop("window"); v2["deps"] = v["deps"][1:]
     assert "until" not in (TR.final_label("BUBBLE", v2, owned=False, l5=90, l14=100, mt=3) or "")

@@ -197,15 +197,22 @@ def simple_rates(rows, pri, P, pj):
     nowm = float(tr.get("now") or 1.0) if tr.get("why") else 1.0
     off = set(pj.get("prior_off") or [])          # kept: a pull switched off with its reason (hand injury → FT, a new shot profile → p3 / vol)
     rate, adj = {}, {}
+    rookie_k = 1.0
     if (pri or {}).get("t", {}).get("min", 0) < 200 and not old:      # no past (a rookie): his position's league rate, pulled less (young "0")
         L = LGPOS.get(POSOF.get(rows[-1]["name"], "")) if rows else None
         C = PRENBA(rows[-1]["name"]) if rows and not P.get("prenba_off") else None
         if C:   # F215 (Serhat 25 Kas): his last college season, translated to the NBA (collectors/prenba.py), instead of his position's average
-            PT = collections.Counter({x: C["rate"][x] * 1000 for x in CNT + VOL}); PT["min"] = 1000
+            # K798 (Serhat 3 Ara 19:11, Lendeborg "çok geldi bana"): the translated college line is kind — 2s and FT too high, turnovers too low
+            # (Lendeborg, Boozer, Queen, Wilson, Jakucionis); "rookie" in the version: {"p2": −x, "ft": −x, "tov": ×m, "k_after": [games, ×k]}
+            RK = P.get("rookie") or {}
+            PT = collections.Counter({x: C["rate"][x] * 1000 * (RK.get("tov", 1.0) if x == "tov" else 1.0) for x in CNT + VOL}); PT["min"] = 1000
             for p, (mk, at) in {"p2": ("fgm2", "fga2"), "p3": ("tpm", "tpa"), "ft": ("ftm", "fta")}.items():
                 if p in C["pct"]:
-                    PTp[mk], PTp[at] = C["pct"][p] * 100, 100
+                    PTp[mk], PTp[at] = max(0.0, C["pct"][p] + RK.get(p, 0.0)) * 100, 100
             young = (P.get("young") or {}).get("0", 1.0)
+            ka = RK.get("k_after")
+            if ka and A["gp"] >= ka[0]:   # his own NBA games now say more than the college season
+                young *= ka[1]; rookie_k = ka[1]
         elif L and L["min"]:
             PT = collections.Counter({x: L[x] / L["min"] * 1000 for x in CNT + VOL}); PT["min"] = 1000
             young = (P.get("young") or {}).get("0", 1.0)
@@ -219,7 +226,7 @@ def simple_rates(rows, pri, P, pj):
     pct = {}
     for p, (mk, at) in {"p2": ("fgm2", "fga2"), "p3": ("tpm", "tpa"), "ft": ("ftm", "fta")}.items():
         now = S[mk] / S[at] if S[at] else None
-        k = P["k_att"][p] * (nowm if p in cats else 1.0)
+        k = P["k_att"][p] * (nowm if p in cats else 1.0) * rookie_k
         if p in off or "all" in off:
             pct[p] = now or 0
         elif PTp[at] >= 30 and PTp[mk]:
@@ -426,6 +433,7 @@ def team_absences(teams, today):
 
 
 def project(today=None, version=None, asof=False, inputs=None):
+    TEAMOF = {}
     """asof=True (geriye dönük ölçüm): yalnız `today`'den önceki maçlar, sakatlık / Claude ayarı yok (o günkü hâli saklı değil).
     inputs (K784, tools/proj_replay.py): o günün girdileri git geçmişinden {"pst", "inj", "teams"} — yalnız `today`'den önceki maçlar,
     o günkü sakatlık raporu ve Claude ayarıyla tam yeniden oynatma; dosya yazılmaz."""
@@ -644,6 +652,10 @@ def project(today=None, version=None, asof=False, inputs=None):
                 p = 1.0
             if i < dn:
                 p, why = dp * (gpr if dp >= 1 else 1.0), ("dtd" if dp < 1 else "")
+            elif dfrom == "data" and P.get("dtd_tail") and i - dn < len(P["dtd_tail"]):
+                # K760 (iyileştirme turu 1 Ara: day-to-day players played ~0.3 games a week fewer than expected): ESPN's day-to-day often lasts
+                # past the next game — the games after it get a falling discount ("dtd_tail": [p for the 2nd game, 3rd, …])
+                p, why = p * P["dtd_tail"][i - dn], "dtd"
             if espn_back and (d - espn_back).days < slip[1]:
                 p, why = p * slip[0], "slip"
             plan[d] = (round(p, 3), minutes(d, i), why)
@@ -721,9 +733,49 @@ def project(today=None, version=None, asof=False, inputs=None):
                       "pg": {**{x: round(L[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")},
                              "fg": round(L["fgm"] / L["fga"], 3) if L["fga"] else None, "ft": round(L["ftm"] / L["fta"], 3) if L["fta"] else None}}
         out[n] = res
+        TEAMOF[n] = team
+    if P.get("team_min"):
+        team_minutes(out, TEAMOF, P["team_min"])
     rank_ros(out)
     return {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "today": today.isoformat(), "pv": pv, "weeks": {"cur": cur, "next": cur + 1, **{f"next{k}": cur + k for k in range(2, HZ + 1)}},
             "players": out}
+
+
+def team_minutes(out, teamof, clip):
+    """K749 / K787 (Serhat 29 Kas, analiz; replay 2 Ara: points +0.41 a game): a team's projected minutes add up to far more than 240 a game
+    (PHI 294, NOP 297) or less (MIN 193), so counting stats run high. Each team's minutes per game (week: Σ p·min over its games; rest of
+    season: Σ min·g / team games) are scaled to 240 within `clip` [lo, hi]; counts follow the minutes, percentages do not change."""
+    lo, hi = clip
+    KS = ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")
+    by = collections.defaultdict(list)
+    for n, t in teamof.items():
+        if n in out:
+            by[t].append(n)
+    for t, ns in by.items():
+        for key in [k for k in out[ns[0]] if k == "cur" or k.startswith("next")]:
+            gs = max((out[n][key]["g_sched"] for n in ns if isinstance(out[n].get(key), dict)), default=0)
+            tm = sum(out[n][key]["pg"]["min"] * out[n][key]["g"] for n in ns if isinstance(out[n].get(key), dict))
+            if not gs or not tm:
+                continue
+            f = max(lo, min(hi, 240.0 * gs / tm))
+            for n in ns:
+                x = out[n].get(key)
+                if not isinstance(x, dict):
+                    continue
+                for k in KS:
+                    x["tot"][k] = round(x["tot"].get(k, 0) * f, 1) if k in x["tot"] else x["tot"].get(k)
+                    x["pg"][k] = round(x["pg"][k] * f, 2)
+                x["pg"]["min"] = round(x["pg"]["min"] * f, 1); x["tmf"] = round(f, 3)
+        G = max((out[n]["ros"]["g"] for n in ns), default=0)
+        tm = sum(out[n]["ros"]["min"] * out[n]["ros"]["g"] for n in ns)
+        tg = max(1.0, max((out[n]["ros"]["g"] / max(out[n].get("gp_rate") or 1, .01) for n in ns), default=1.0))
+        if G and tm:
+            f = max(lo, min(hi, 240.0 * tg / tm))
+            for n in ns:
+                r = out[n]["ros"]
+                for k in KS:
+                    r["pg"][k] = round(r["pg"][k] * f, 2)
+                r["min"] = round(r["min"] * f, 1); r["tmf"] = round(f, 3)
 
 
 def rank_ros(out, pool_n=168):

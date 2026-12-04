@@ -19,7 +19,11 @@ def test_week_files_have_required_shape():
             for a, b in w["matchups"]:
                 assert a in w["teams"] and b in w["teams"]
             for t, slots in (w.get("lineups") or {}).items():
-                assert sum(s["starter"] for s in slots) <= 10, t   # haftalık lineup: ilk 10 (Yahoo'da boş bırakılan yer olabilir: "(Empty)")
+                # haftalık lineup: ilk 10 (Yahoo'da boş bırakılan yer olabilir: "(Empty)"); K577 iki haftalık eşleşme: birleşik dizilişte
+                # her parçanın oyuncusu ("part") yalnız kendi günlerinde sayılır — her gün en çok 10 (K813, 4 Ara: ikinci pazartesi kilitten önce)
+                days = sorted({x for s in slots if s.get("part") for x in s["part"]}) or [None]
+                for d in days:
+                    assert sum(1 for s in slots if s["starter"] and (not s.get("part") or d is None or s["part"][0] <= d <= s["part"][1])) <= 10, (t, d)
 
 
 def test_roster_names_match_player_data_k753():

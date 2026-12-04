@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -1517,6 +1517,22 @@ def check_k804(pn, v):
              f"Outlook \"{m.group(0)}\" ile bir yol söylüyor ama scenarios boş: aynı yolu senaryo olarak yaz (dir, tier, if) ya da Outlook'tan çıkar (K804)")]
 
 
+K796_PRON = re.compile(r"\bthe (?:veteran|starting|young|rookie|lead|backup|other|injured|star|regular|usual|second-year|first-option)? ?(?:guard|forward|center|big|wing|starter|point guard|scorer)'s (?:absence|return|injury)\b", re.I)
+
+
+def check_k796(pn, v):
+    """K796 (Serhat 3 Ara 14:53, S. Henderson: "The veteran guard's absence lifted him" — meant Lillard, read as Ja): an absence or return
+    names the teammate. UYARI when the Outlook speaks of "the <role>'s absence / return" and a teammate the view depends on (mate_out) is not named."""
+    ol = str(v.get("outlook") or "")
+    m = K796_PRON.search(ol)
+    if not m:
+        return []
+    mates = [d.get("p") for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")]
+    if mates and all(str(x).split()[-1] in ol for x in mates):
+        return []
+    return [("UYARI", "k796_absence_name", f"Outlook \"{m.group(0)}\" diyor, kimin olduğu yazmıyor{(' (' + ', '.join(mates) + ')') if mates else ''}: yokluğu / dönüşü adıyla söyle (K796)")]
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1530,6 +1546,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_k791(pn, v)
     out += check_k802(pn, v)
     out += check_k804(pn, v)
+    out += check_k796(pn, v)
     out += check_k729(pn, v)
     out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9

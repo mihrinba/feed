@@ -910,13 +910,19 @@ def main():
         p_last = prev[-1]["date"] if prev else ""
         missed = sum(1 for d in tdates if d > p_last)
         why = []
+        expl_ = False
         if len(prev) < 3:
             # short sample (late start / long absence): no average to compare with; only the return itself is news (3 Kas: Strus, C. Johnson were skipped)
             if missed >= 1:
                 why.append("back after missing games" if prev else "season debut after missing games")
         else:
             a = avg(prev)
-            if abs(g["min"] - a["min"]) >= MIN_DELTA:
+            # K747 (Serhat 29 Kas 10:31: 12 notes ended "view unchanged" after blowouts / normal nights): minutes the game itself explains are
+            # no trigger — fewer minutes in a blowout or with 5+ fouls, more minutes off the bench in a blowout (garbage time). Such a night
+            # falls back to "normal / big / bad night" and KR-70 drops it unless something else rides on it.
+            blow_ = abs(margin(g)) >= BLOWOUT
+            expl_ = (g["min"] < a["min"] and (blow_ or (g.get("pf") or 0) >= 5)) or (g["min"] > a["min"] and blow_ and not g.get("starter"))
+            if abs(g["min"] - a["min"]) >= MIN_DELTA and not expl_:
                 why.append(f"minutes {int(g['min'])} vs {a['min']} avg")
             fv, fa = fval(g), sum(fval(r) for r in prev) / len(prev)
             if fv - fa >= VAL_DELTA:
@@ -960,7 +966,7 @@ def main():
         T2_ = list(BAND_LIM)
         lo_, hi_ = (sorted((T2_.index(rr[0]), T2_.index(rr[-1]))) if rr else (0, 0))
         tt_ = next((k for k, t in enumerate(T2_) if pool_r and pool_r[0] <= BAND_LIM[t]), None)
-        pool_in = tt_ is not None and tt_ < lo_
+        pool_in = tt_ is not None and tt_ < lo_ and not (abs(margin(g)) >= BLOWOUT and not g.get("starter"))   # K747: garbage time is no role
         pool_out = tt_ is not None and tt_ > hi_ and (g.get("pf") or 0) < 6 and abs(margin(g)) < BLOWOUT
         if pool_in or pool_out:
             why.append(f"at tonight's {int(g['min'])} minutes his line ranks #{pool_r[0]} ({T2_[tt_]}), {'above' if pool_in else 'below'} the view's range "
@@ -1000,7 +1006,7 @@ def main():
         # notes — "waiver'da hızlı davranmak için kritik"; "Underwood'a özel kural olmasın"): a role change — into / out of the starting
         # five, or minutes 8+ off his average — is written first, for everyone alike; a big / bad night alone is no longer a must
         role_change = any(w in why for w in ("moved into the starting five", "came off the bench")) or \
-            (len(prev) >= 3 and abs(g["min"] - avg(prev)["min"]) >= 8 and not rest)
+            (len(prev) >= 3 and abs(g["min"] - avg(prev)["min"]) >= 8 and not rest and not (len(prev) >= 3 and expl_))
         if tier == 1 and not role_change and not watched and why and set(why) <= {"big night", "bad night"}:
             tier = 2
         eid = f"game:{name}:{g['date']}"

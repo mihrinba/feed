@@ -8244,6 +8244,10 @@ html body #out .mi2 .mh2{grid-template-columns:minmax(0,1fr) 124px minmax(0,1fr)
 html body #out .mi2 .mc2{min-width:0} html body #out .mi2 .mc2 .ms{white-space:nowrap}
 html body #out .mi2 .mc2 .ms.pjs{font-size:30px !important}
 @media (min-width:700px){ html body #out .mi2 .mc2 .ms.pjs{font-size:34px !important} }
+/* F214 / S453 (KR-62): a teammate's return on an out player's line — a small mark on the line, its label above */
+html body .olk.o1 .o1tl .o1dep{position:absolute;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+html body .olk.o1 .o1tl .o1dep small{font:600 11px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+html body .olk.o1 .o1tl .o1dep i{display:block;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--muted);margin-top:17px}
 </style>
 </head>
 <body>
@@ -8535,10 +8539,10 @@ function slider(host, opt){ let x0 = null, y0 = 0, t0 = 0, lock = null, gh = nul
     else { c.style.transform = 'translateX(0)'; if (gh) gh.style.transform = `translateX(${d * w}px)`; setTimeout(clear, 230); } };
   host.addEventListener('touchstart', e => { x0 = null; if (!opt.on() || e.touches.length > 1 || ZOOMED() || hScroll(e.target)) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); lock = null; dx = 0; }, {passive: true});
   host.addEventListener('touchmove', e => { if (x0 == null) return; const ddx = e.touches[0].clientX - x0, ddy = e.touches[0].clientY - y0;
-    if (!lock) { if (Math.abs(ddx) < 8 && Math.abs(ddy) < 8) return; lock = Math.abs(ddx) > Math.abs(ddy) * .9 ? 'h' : 'v'; /* F155 (Serhat 21 Kas 03:16, "çok kasmak gerekiyor"): a sideways swipe locks sooner */ if (lock === 'h') { host.classList.add('sliding'); host._hx = 1; } }
+    if (!lock) { const lk = opt.strict ? 14 : 8; if (Math.abs(ddx) < lk && Math.abs(ddy) < lk) return; lock = Math.abs(ddx) > Math.abs(ddy) * (opt.strict ? 2 : .9) ? 'h' : 'v';   /* K595 / K720 (S452): the team page asks for a clearly sideways swipe */ /* F155 (Serhat 21 Kas 03:16, "çok kasmak gerekiyor"): a sideways swipe locks sooner */ if (lock === 'h') { host.classList.add('sliding'); host._hx = 1; } }
     if (lock !== 'h') return; e.preventDefault(); dx = ddx; place(); }, {passive: false});
   host.addEventListener('touchend', () => { if (x0 == null) return; x0 = null; host._hx = 0; if (lock !== 'h') return; const d = dx < 0 ? 1 : -1, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
-    finish(Math.abs(dx) > W() * .2 || (v > .3 && Math.abs(dx) > 28), d); });   // F155: a shorter / slower swipe is enough
+    finish(opt.strict ? (Math.abs(dx) > W() * .3 || (v > .45 && Math.abs(dx) > 70)) : (Math.abs(dx) > W() * .2 || (v > .3 && Math.abs(dx) > 28)), d); });   // F155: a shorter / slower swipe is enough
   host.addEventListener('touchcancel', () => { if (x0 != null && lock === 'h') finish(false, gd || 1); x0 = null; host._hx = 0; });
   return d => { if (!opt.html(d) || host.classList.contains('sliding')) return; host.classList.add('sliding'); dx = -d; place(); requestAnimationFrame(() => finish(true, d)); };   // arrows / keys: the same slide
 }
@@ -11133,7 +11137,11 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     // K654 / S445 (Serhat 23 Kas 22:11, Herro: "Top 60 now → Top 60 rest of season", a flat line): with no dated call and the same tier now
     // and for the rest of the season the line says nothing — one small line instead
     const same = ros && !end && nowT === ros;
-    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' + (ESTS(mo.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}</div>` : '';
+    // F214 / KR-62 (Serhat 24 Kas 22:37 / 27 Kas 19:13, G. Allen: "Out · Nov 25 back · Top 150", Knueppel back Dec 12): an out player whose role
+    // also hangs on a teammate gets that teammate's return as a small mark on the line, its label above (one mark at most)
+    const depD = mo && T.role === 'out' && end ? mDate(mo.p) : '', depL = depD && depD > String(end).slice(0, 10) && depD < SE ? Math.max(mid + 10, Math.min(90, Math.round(mid + (100 - mid) * dd(depD) / Math.max(1, dd(SE))))) : 0;
+    const depM = depL ? `<div class="o1dep" style="left:${depL}%"><small>${esc(V1D(depD))} · ${esc(ln(mo.p))} back</small><i></i></div>` : '';
+    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl${depM ? ' o1ab o1dp' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' + (ESTS(mo.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}${depM}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
     return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
@@ -11946,7 +11954,7 @@ function wkCenter(root){ if (WIDE.matches) return; (root || document).querySelec
 function openTeam(t, el){ if (el) { const box = el.closest('table') || el.closest('.card') || $('#out'); TLIST = [...new Set([...box.querySelectorAll('[data-tm]')].filter(x => x.offsetParent !== null).map(x => x.dataset.tm))]; } else if (!TLIST.includes(t)) TLIST = [];
   let tp = $('#tpage'); if (!tp) { tp = document.createElement('div'); tp.id = 'tpage'; document.body.appendChild(tp);
     const nb = d => { const i = TLIST.indexOf(tp.dataset.tm); return i >= 0 && TLIST[i + d] ? TLIST[i + d] : ''; };
-    teamSlide = slider(tp, {on: () => tp.classList.contains('on'), cur: () => tp.querySelector('.tpg:not(.slgh)'), html: d => nb(d) ? teamPage(nb(d), false) : '',
+    teamSlide = slider(tp, {strict: 1, on: () => tp.classList.contains('on'), cur: () => tp.querySelector('.tpg:not(.slgh)'), html: d => nb(d) ? teamPage(nb(d), false) : '',
       ghost: h => { const w = document.createElement('div'); w.innerHTML = h; const g = w.firstElementChild; const c = tp.querySelector('.tpg'); g.style.position = 'absolute'; g.style.top = (tp.scrollTop + c.offsetTop) + 'px'; g.style.left = c.offsetLeft + 'px'; g.style.width = c.offsetWidth + 'px'; g.style.margin = '0'; tp.appendChild(g); return g; },
       go: d => { const n = nb(d); if (n) { openTeam(n); history.replaceState({tp: 1}, ''); } }});
     dragClose(tp, {on: () => tp.classList.contains('on'), el: () => tp.querySelector('.tpg:not(.slgh)'), bg: tp, close: () => history.back()}); }   // K270
@@ -12984,6 +12992,7 @@ let tabDir = 0, tabFade = false;
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, {passive: true});
   document.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2 || Date.now() - t0 > 700) return;
+    if (tab === 'lg' && scrollY > 160) return;   // K720 / S452 (Serhat 27 Kas): scrolled down in a League table, a sideways swipe does not change the section (it jumped the page to the top)
     // K18: in League, a swipe first walks its own sections (Standings ↔ Team stats ↔ Moves ↔ FAAB); past the ends it moves to the next tab
     const isS = v => ['week', 'season', 'pts'].includes(v), SEC = ['stand', 'stats', 'moves', 'bud'], sec = v => isS(v) ? 'stats' : v;
     if (tab === 'lg') { const k = SEC.indexOf(sec(lgV)) + (dx < 0 ? 1 : -1);
