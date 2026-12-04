@@ -1442,16 +1442,27 @@ def main():
     for _, _, n, why_ in sorted(c733)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
-    # K802 (Serhat 3 Ara 23:01, Hield: "niye hem stream diyip hem 150+ dedik" — the label read his form (last 14 days #48), the view kept 150+ for
-    # the Powell window): the view's tier for now is 150+ while his last 14 days are Top 100 → review, even when the season rank sits in the band
+    # K802 / KR-84 (Serhat 4 Ara 13:11–13:15: "bu şekildeki hard limitler çok zor ayarlaması" — the label comes from the view only; the code
+    # opens a review when the data leaves the view's own range): last 14 days ranked outside the range the view gives for now (now_range during
+    # a window, else ros_range; the tier alone if no range) → review. The only fixed numbers are the tier bounds the view itself uses and
+    # the 3 games a 14-day rank needs; a wrong call costs one review, not a wrong label.
     c802 = []
     for n, v in PST.items():
-        if n in DUE or v.get("role") == "out" or (v.get("tier") or v.get("ros")) != "150+":   # KR-82: no ownership / projection-rank gate; the form is the reason
+        if n in DUE or v.get("role") == "out":
             continue
+        rr = v.get("now_range") or v.get("ros_range") or ([v.get("tier") or v.get("ros")] * 2)
+        rr = [x for x in rr if x in BAND_LIM]
         b = RK14.get(n) or {}
-        if b.get("rank") and b["rank"] <= 100 and (b.get("gp") or 0) >= 4 and (v.get("at") or "")[:10] <= (today - dt.timedelta(days=2)).isoformat():
-            c802.append((b["rank"], n, f"k802: last 14 days #{b['rank']} while the view says 150+ for now: if a teammate's absence or a new role explains it, "
-                                       f"write the window's tier (now_range + window_end) from his line in that role; if it is heat, say which number cools"))
+        if len(rr) < 2 or not b.get("rank") or (b.get("gp") or 0) < 3 or (v.get("at") or "")[:10] > (today - dt.timedelta(days=2)).isoformat():
+            continue
+        lo, hi = sorted((T2.index(rr[0]), T2.index(rr[1])))
+        tb = tier_of(b["rank"])
+        if tb < lo or tb > hi:
+            up = tb < lo
+            c802.append((-(lo - tb) if up else -(tb - hi), n,
+                         f"k802: last 14 days #{b['rank']} ({T2[tb]}) is {'above' if up else 'below'} the view's range for now ({rr[0]} – {rr[1]}): "
+                         f"if a teammate's absence or a new role explains it, write that window's tier (now_range + window_end); "
+                         f"if it is heat or a slump, say which number turns and keep the range"))
     for _, n, why_ in sorted(c802)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
