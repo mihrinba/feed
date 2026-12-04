@@ -1,0 +1,63 @@
+# Takas değerlendirmesi: kontrol listesi
+
+Serhat bir takas sorduğunda bu listeye göre bak. Listeyi Serhat 4 Ara 2026'da istedi: "bir takasa bakılırken nelere dikkat edilmeli … başka sorularımda buna göre bakarsın".
+Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını yaz.
+
+## 1. Değeri neyle ölçüyoruz
+- **Sezonun kalanı projeksiyonu** (`data/nba/2026-27/proj_week.json` → `players[n].ros`: `pg`, `g`, `rank`). Maç başı değeri, kalan maç sayısıyla çarp.
+- **Sezon ortalaması tek başına ölçü değildir.** 4 Ara'da Herro + Diabate ↔ Jabari + Bridges önerildi, çünkü sezon ortalamasıyla bizim için +0.69 görünüyordu. Projeksiyonla ölçünce 2.01 verip 0.12 alıyorduk. Jabari kariyer yılını oynuyor, Herro kariyerinin altında; projeksiyon ikisini de kendi seviyesine döndürüyor.
+- **İki değeri de göster:**
+  - standart 9 kategori: karşı tarafın ve piyasanın gözündeki değer;
+  - bizim ağırlıklar (`advisor/strategy.json`: AST 0, STL 0.8, TOV 0.5).
+- **Bu sezonu kariyerle karşılaştır.** Bu sezon kariyerinin belirgin üstündeyse büyük ihtimalle aşağı döner; altındaysa yukarı.
+
+## 2. Rolün sağlamlığı ve takımın durumu
+- **İyi takımın iyi oyuncusu ile kötü takımda dakika toplayan oyuncu aynı şey değildir.** Kötü bir takımda 30 küsur dakika alarak iyi görünen oyuncu (4 Ara örneği: Diabate) şu durumlarda dakikasını kaybeder:
+  - takım takas yapar;
+  - takım gençlere şans vermek ister;
+  - takım tanka girer.
+- **Nereye gitse iyi oynayacak bir oyuncuyu, ortalaması eşit olsa bile daha değerli say.** Bunun işaretleri:
+  - verimli şut;
+  - kariyer boyunca aynı çizgi;
+  - rolün kendisine ait olması, takım arkadaşının yokluğundan gelmemesi (görüşte `role` ve `deps`).
+- **Takımın durumunu kontrol et:**
+  - puan durumu ve tank riski;
+  - NBA takas tarihi (15 Ara'dan sonra takaslar açılıyor, Şubat'ta son tarih);
+  - aynı pozisyonda dönen ya da gelecek oyuncular.
+- **Ödünç rol, dönem bitince değerini kaybeder.** Rolü bir takım arkadaşının yokluğundan geliyorsa (Bassey: Curry, Bones: Ball ve Edwards) değer yalnız o dönem için geçerli.
+
+## 3. Playoff fikstürü
+- Takasla gelen oyuncunun NBA takımının bizim playoff haftalarımızdaki maç sayısına bak (`data/nba/2026-27/raw/espn_schedule_cache.json`). Aynı değerdeki iki oyuncudan playoff haftalarında daha çok maçı olan önde.
+- Playoff haftaları repoda kayıtlı değil. İlk takasta Serhat'a sor ve buraya yaz: `Playoff: Hafta __–__ (tarihler)`.
+
+## 4. Kategori uyumu
+- Takım kategori sıralarını **şu anki kadrolardan** hesapla: her takımın en iyi 10 oyuncusu, ROS maç başı çizgisi, uzun süre sakat olanlar hariç.
+  - Geçmiş haftaların toplamlarını kullanma; o kadrolar takaslardan önceki kadrolar (4 Ara: "bizim toplamlara bakıyorsun ama bir sürü takas yaptık").
+- Takastan sonra sıralarımızın nasıl değiştiğini göster: hangi kategoride kaç sıra kazanılıyor, kaç sıra kaybediliyor.
+- **FG% ve FT% için hacim önemli.** Yüksek yüzdeyi çok atışla tutan bir oyuncu, düşük yüzdeli diğer oyuncuları dengeler (Serhat 4 Ara: Herro'nun FT'si, Austin'le birlikte). Takımın yüzdesini takastan önce ve sonra hesapla.
+- **Tek kategoriye dayanan oyuncu risklidir.** Değerinin çoğu tek bir kategoriden geliyorsa, özellikle hafta hafta çok oynayan top çalmadan (Thybulle: +3.1 top çalma, diğer kategorilerde eksi), kötü bir haftada hiçbir şey vermez.
+
+## 5. Sağlık
+- Şu anki sakatlık ve tahmini dönüş tarihi (ESPN tahminleri kaynaksız, "~" ile yaz).
+- Geçmişteki sakatlıklar ve sık maç kaçırma; maç sayısına yansıt.
+- Bizim haftalık kilitli lineup'ımızda sakat oyuncu, döneceği haftaya kadar kadroda boş bir yerdir.
+
+## 6. Kadro ve haftalık kilit
+- **2'ye 1 takas:** bir oyuncuyu bırakmak gerekir. Bırakılacak oyuncunun değerini hesaba kat (Serhat: "Gillespie gibi sınırda çok adamım var, anlamı olmuyor").
+- Lineup her pazartesi kilitlenir, iki haftalık eşleşmelerde de. Yeni oyuncu en erken bir sonraki pazartesi oynar; o haftanın maç sayısına bak.
+- Pozisyon uygunluğu: 3G, 3F, 1C, 3UTIL; C yerini dolduracak kimse kalıyor mu?
+
+## 7. Karşı taraf ve pazarlık
+- Karşı takımın kategori sıralarından ihtiyacını çıkar. Zayıf kategorilerinin ağırlığını artır (0.6–1.4); kendi değerini o ağırlıkla hesapla.
+- **İki taraf da kazanmalı**, yoksa takas olmaz. Karşı tarafın bizden çok kazandığı teklifte yanına ek iste.
+- **Değerli varlığı ucuza satma.** Takas değerine (standart sıra) bak: Top 35'lik bir oyuncu Top 100'lük birine bire bir verilmez (Herro ↔ Jabari).
+- **Karşı tarafın düşük değer verdiği oyuncumuzu "ekstra" diye sunma.** Diabate bizim için +0.72, Erkan'ın kadrosu (ribaund 2., FG 3.) için yaklaşık sıfır.
+
+## 8. Çıktı biçimi
+- Bir tablo: teklif · bizim değerimiz · karşı tarafın değeri · bizim kategori sıralarımız (önce → sonra) · FT% ve FG%.
+- Sonra kısa bir karar: yap / yapma / şu karşı teklifi ver. Gerekirse karşı tarafa gönderilecek tek satırlık mesaj.
+- Hangi veriyle hesaplandığını tek satırda yaz: ROS projeksiyonu, kimler dahil, kimler sakat sayıldı.
+- Dış kaynak (Dan) yalnız kontrol içindir, görüşü değiştirmez (KR-28).
+
+## Henüz eklenmeyenler
+Serhat "başka bir sürü şey var" dedi. Yeni madde geldikçe buraya, tarihiyle yaz.

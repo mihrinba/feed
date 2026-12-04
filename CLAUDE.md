@@ -15,6 +15,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
   "Düzelt" dediğinde varsayılan hattı çalıştırmamaktır: `data/run_request.txt` yazılmaz, `dev.yml` elle başlatılmaz; mesajın sonunda tek satır "Hattı çalıştırmadım (değişiklik bir sonraki çalışmada görünür)." denir.
   Hat yalnızca Serhat "hattı çalıştır" (ya da açıkça hemen görünsün) dediğinde çalıştırılır. Kadro / veri güncellemeleri de bu kurala uyar.
 - Serhat "known issues'a ekle" derse iş hemen yapılmaz: `docs/backlog.md`'ye yazılır (özellik → F, sorun → K/B; öncelik, bağımlılık, dal). Dev'e alınmamış bir özelliğin dalındaki hata o özelliğin altına; düzeltme bir daldaysa dal adı yazılır. Toplu halledilince "Bitti"ye taşınır.
+- **Takas sorularında önce `docs/takas.md`'yi oku ve ona göre bak** (Serhat 4 Ara: değer = sezonun kalanı projeksiyonu, rolün sağlamlığı ve takımın durumu, playoff fikstürü, şu anki kadrolardan kategori uyumu, FT / FG hacmi, karşı tarafın ihtiyacı). Yeni ders çıkınca o dosyaya eklenir.
 - Serhat'ın her site isteği `docs/tasarim.md`'ye kural olarak yazılır (genel → G, ekran → S, ölçülebilir → R + `qa/run.py`), aynı commit'te.
 - Yeni istek mevcut bir kuralı bozuyorsa **değiştirmeden önce** söyle: "bu, S6'yı bozar (…); kuralı şöyle değiştirelim mi?" — onay gelince kural da değişir.
 
