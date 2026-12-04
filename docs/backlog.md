@@ -112,6 +112,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 ### 29–30 Kas (main)
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K813 | P1 | **İki haftalık eşleşmenin ikinci yarısının dizilişi kilitten önce okunmuyordu (Serhat 4 Ara 22:37: "pazartesi kadromda Thybulle yerine Bassey var niye update olmamış")** — yahoo_pages.py kilitlenmemiş dizilişleri yalnız gelecek haftalar için okuyordu (W8–W10); W7'nin 7 Ara'sı yalnız kilitten sonra segment oluyordu, o zamana kadar site 2nd wk'da 1. haftanın kadrosunu gösteriyordu | bitti (4 Ara 23:25: ikinci pazartesi kilitten önce de okunur, hafta dosyasına `pre: true` segment; kilitli okuma onu değiştirir) | K577 | main |
 | K811 | P2 | **"Outlook written before that" bandı bugün yazılmış Outlook'ta (Serhat 4 Ara 22:29, Sensabaugh)** — bayatlık karşılaştırması `outlook_at`'i (2 Ara) kullanıyordu, görüş 4 Ara 09:54'te yeniden yazılmıştı | bitti (4 Ara 22:45: site/build.py `outlook_at` ile `at`'in sonrakine bakar) | K808 | main |
 | K812 | P2 | **Matchups Now ↔ Projected'da takım adları kayıyor (Serhat 4 Ara 22:27)** | bitti (4 Ara 22:45: skor sütunu sabit genişlik, Projected skoru küçük; S449, R168 güncellendi) | — | main |
 | K810 | P2 | **K793 öncesi yazılmış takım arkadaşı notları sitede kalıyordu (Serhat 4 Ara 19:12: "herro comment is ridiculous", Herro ← Cormac Ryan)** | bitti (4 Ara 19:40: site/build.py takım arkadaşı rotasyonda değilse (o takımla 15+ dk'lık 5 maçtan az, notun tarihinden önce) notu göstermez; 29 eski not gizlendi; advice.json olduğu gibi kalır) | K793 | main |

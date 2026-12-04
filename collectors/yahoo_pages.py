@@ -409,21 +409,28 @@ def main():
     ws_, we_ = wb(cur_w)
     for k in range(1, (we_ - ws_).days // 7 + 1):
         m2 = ws_ + dt.timedelta(days=7 * k)
-        if m2 > today or now < lock_time(m2, a.dir) or not os.path.exists(wk_file):
+        if not os.path.exists(wk_file):
             continue
+        # K813 (Serhat 4 Ara 22:37 / 23:16: "pazartesi kadromda Thybulle yerine Bassey var, niye update olmamış"): before the second lock the
+        # half's lineup as it is set on Yahoo now is kept too, marked "pre" (it can still change); the locked read replaces it
+        pre = m2 > today or now < lock_time(m2, a.dir)
         hw = load(wk_file) or {}
         old = next((g for g in hw.get("segments") or [] if g.get("from") == m2.isoformat()), None)
-        if hw.get("final"):
+        if hw.get("final") or (pre and old and not old.get("pre")):
             continue
-        lk2 = parse_sr(fetch(f"startingrosters?date={m2.isoformat()}", a.dir, "sr_seg"), N)
-        if N.miss or len(lk2["teams"]) != len(N.teams) or any(sum(1 for sl, _, _ in rows if sl not in ("BN", "IL")) != 10 for rows in lk2["teams"].values()):
-            print(f"Hafta {cur_w} ikinci kilit ({m2}) okunamadı; segment yazılmadı"); continue
+        try:
+            lk2 = parse_sr(fetch(f"startingrosters?date={m2.isoformat()}", a.dir, "sr_seg_pre" if pre else "sr_seg"), N)
+        except Stop as e:
+            print(f"Hafta {cur_w} ikinci yarı ({m2}) okunamadı:", e); continue
+        bad = (lambda n: n > 10) if pre else (lambda n: n != 10)   # before the lock an empty slot is possible
+        if N.miss or lk2.get("date") not in (None, "", m2.isoformat()) or len(lk2["teams"]) != len(N.teams) or any(bad(sum(1 for sl, _, _ in rows if sl not in ("BN", "IL"))) for rows in lk2["teams"].values()):
+            print(f"Hafta {cur_w} ikinci {'yarı (kilit öncesi)' if pre else 'kilit'} ({m2}) okunamadı; segment yazılmadı"); continue
         L2 = {t: [{"pos": sl, "player": p_, "nba": nb_ or N.nba.get(p_, ""), "starter": sl not in ("BN", "IL")} for sl, p_, nb_ in lk2["teams"][t]] for t in N.teams}
-        if old and old.get("lineups") == L2:
+        if old and old.get("lineups") == L2 and bool(old.get("pre")) == pre:
             continue
-        segs = [g for g in hw.get("segments") or [] if g.get("from") != m2.isoformat()] + [{"from": m2.isoformat(), "lineups": L2, "at": stamp}]
+        segs = [g for g in hw.get("segments") or [] if g.get("from") != m2.isoformat()] + [{"from": m2.isoformat(), "lineups": L2, "at": stamp, **({"pre": True} if pre else {})}]
         hw["segments"] = sorted(segs, key=lambda g: g["from"]); seg_new = hw
-        changed.append(f"W{cur_w}b"); notes.append(f"Hafta {cur_w} ikinci yarı lineup'ları ({m2:%d %b})")
+        changed.append(f"W{cur_w}b"); notes.append(f"Hafta {cur_w} ikinci yarı lineup'ları ({m2:%d %b}{', kilit öncesi' if pre else ''})")
 
     # 4) gelecek haftanın (kilitlenmemiş) lineup'ı: site "Next week"te Yahoo'da o an dizili ilk 10'u göstersin (Serhat 13 Kas:
     #    "gelecek haftaki kadromda hâlâ Markkanen ilk 10'da"; eskiden bu haftanın dizilişi taşınıyordu). Kilide kadar değişebilir.
