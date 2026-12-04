@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:54:38Z",
+ "updated": "2026-12-04T09:56:15Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -9275,7 +9275,7 @@
     "Top 60",
     "Top 150"
    ],
-   "now_why": "Starting forward at about 31 minutes while Caleb Wilson is out with a broken hand.",
+   "now_why": "Starting forward at about 31 minutes while Wilson is out; off the injury report.",
    "outlook": "Chicago's starting forward, at about 31 minutes while Caleb Wilson is out with a broken hand, against 26 next to him; without Wilson he scores and rebounds more at the same shot share. Norman Powell's short absence adds a few more (33 minutes without him, 27 with him). When Wilson returns he settles near 27. His blocks and field goals should come back part of the way.",
    "deps": [
     {
@@ -9310,9 +9310,24 @@
     "Top 100"
    ],
    "outlook_at": "2026-12-02T10:00:10Z",
-   "at": "2026-12-02T10:00:10Z",
+   "at": "2026-12-04T09:55:56Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-02T10:00:10Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until Wilson returns",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 133,
+     "rv": 13,
+     "now_why": "Starting forward at about 31 minutes while Caleb Wilson is out with a broken hand."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 100",
@@ -9398,38 +9413,6 @@
      "rank_now": 226,
      "rv": 12,
      "now_why": "Still starts with last year's usage; four fewer minutes, blocks and shooting well below his norm."
-    },
-    {
-     "role": "own",
-     "proj": {
-      "w": {
-       "season": 0.4,
-       "l14": 0.2,
-       "l7": 0.1,
-       "prev": 0.3
-      },
-      "min": 26,
-      "b2b": "plays",
-      "why": "Minutes are down for real; prev for the blocks and shooting that should return.",
-      "at": "2026-11-06T21:10:00Z"
-     },
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "ros": "Top 100",
-     "now_why": "Still starts with last year's usage; four fewer minutes, blocks and shooting well below his norm.",
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if blocks stay near 0.6"
-      }
-     ],
-     "at": "2026-11-08T23:11:14Z",
-     "rank_now": 226,
-     "tier": "Top 100",
-     "rv": 11
     }
    ]
   },
@@ -10087,7 +10070,7 @@
    ],
    "rank_now": 29,
    "now_why": "Starting center at 27 minutes: rebounds, two blocks and a three a game.",
-   "outlook": "Starting center at about 28 minutes: double-digit rebounds, two blocks and a three a game, the job that ranked him 33rd last season. He has played 34 a night over his last three, but Damian Lillard missed those games (34 minutes without him, 26 with him) and is due back about Dec 5. Fouls and blowouts are what cut his minutes; 30 or more a night would make him a Top 35 player.",
+   "outlook": "Starting center at about 28 minutes: double-digit rebounds, two blocks and a three a game, the job that ranked him 33rd last season. He has averaged 31 over his last five games, but those came while Damian Lillard and Robert Williams III were out, so the Top 35 case needs 30 minutes to last once they return. Fouls and blowouts are what cut his minutes.",
    "deps": [
     {
      "k": "starter",
@@ -10109,10 +10092,31 @@
     "at": "2026-11-22T07:59:40Z"
    },
    "rv": 13,
-   "at": "2026-11-28T09:50:42Z",
+   "at": "2026-12-04T09:56:15Z",
    "outlook_at": "2026-12-04T04:57:21Z",
    "checked_at": "2026-12-04T04:57:21Z",
    "history": [
+    {
+     "at": "2026-11-28T09:50:42Z",
+     "tier": "Top 60",
+     "role": "own",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if minutes reach 30+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 29,
+     "rv": 13,
+     "now_why": "Starting center at 27 minutes: rebounds, two blocks and a three a game."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "Top 60",
@@ -10229,25 +10233,6 @@
      },
      "rv": 11,
      "at": "2026-11-08T23:11:14Z"
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 60",
-     "role": "own",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 20",
-       "if": "if he plays 30+ minutes a night"
-      }
-     ],
-     "rank_now": 38,
-     "rv": 11
     }
    ]
   },
@@ -10403,8 +10388,23 @@
    "change_why": "Lillard also out; Morant questionable",
    "rv": 13,
    "checked_at": "2026-12-02T18:01:54Z",
-   "at": "2026-12-02T18:01:54Z",
+   "at": "2026-12-04T09:55:56Z",
    "history": [
+    {
+     "at": "2026-12-02T18:01:54Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 92,
+     "rv": 13,
+     "now_why": "Starting guard at about 26 minutes; off the injury report after the hamstring strain."
+    },
     {
      "at": "2026-11-29T04:52:02Z",
      "tier": "Top 150",
@@ -10484,19 +10484,6 @@
      "rank_now": 64,
      "rv": 12,
      "now_why": "Out with a Grade 2 hamstring strain; 26 minutes and usage 19.3 in four games before it."
-    },
-    {
-     "at": "2026-11-13T07:05:00Z",
-     "tier": "Top 150",
-     "role": "out",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rank_now": 65,
-     "rv": 12,
-     "now_why": "Grade 2 hamstring strain, about four weeks; smaller role in Portland."
     }
    ]
   },
@@ -10631,7 +10618,7 @@
    "scenarios": [],
    "rank_now": 135,
    "now_why": "Starting forward at about 30 minutes; Morant's return did not cut his minutes.",
-   "outlook": "Starting forward at about 29 minutes whose value is threes and some steals on low usage. Ja Morant is back and he still played 33 minutes in that game, but the extra minutes while Morant was out added rebounds and fouls rather than value. Shaedon Sharpe's season-long absence keeps the wing rotation thin but has not changed his role. Steals back near last season's rate would lift him.",
+   "outlook": "Starting forward at about 29 minutes whose value is threes and some steals on low usage. Ja Morant is back and he still played 33 minutes in that game, but the extra minutes while Morant was out added rebounds and fouls rather than value. Shaedon Sharpe's season-long absence keeps the wing rotation thin but has not changed his role.",
    "deps": [
     {
      "k": "starter",
@@ -10652,10 +10639,25 @@
     "why": "Starter at about 29 minutes; past seasons pull his steals and rebounds back toward normal."
    },
    "outlook_at": null,
-   "checked_at": "2026-11-28T09:50:41Z",
-   "at": "2026-12-01T17:57:51Z",
+   "checked_at": "2026-12-04T09:55:56Z",
+   "at": "2026-12-04T09:56:01Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-04T09:55:56Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "Avdija questionable",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 135,
+     "rv": 13,
+     "now_why": "Starting forward at about 30 minutes; Morant's return did not cut his minutes."
+    },
     {
      "at": "2026-11-28T09:50:42Z",
      "tier": "Top 150",
@@ -10726,18 +10728,6 @@
      "rank_now": 114,
      "rv": 12,
      "now_why": "Starter at 27-30 minutes; an inflated 54% true shooting is cooling, boards and assists are down."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 133,
-     "rv": 11
     }
    ],
    "window": "Avdija questionable"
@@ -12365,10 +12355,10 @@
     "at": "2026-11-27T12:41:47Z"
    },
    "outlook_at": "2026-11-27T12:41:47Z",
-   "checked_at": "2026-11-27T12:41:47Z",
+   "checked_at": "2026-12-04T09:55:15Z",
    "rv": 13,
    "change_why": "MRI clean, two more games out",
-   "at": "2026-11-28T08:55:00Z",
+   "at": "2026-12-04T09:55:15Z",
    "history": [
     {
      "at": "2026-11-27T15:43:01Z",
@@ -12966,7 +12956,7 @@
    "window_end": null,
    "scenarios": [],
    "rv": 13,
-   "at": "2026-11-24T05:04:24Z",
+   "at": "2026-12-04T09:55:15Z",
    "outlook_at": "2026-11-24T05:02:22Z",
    "history": [
     {
@@ -13064,7 +13054,8 @@
      "rv": 11,
      "now_why": "Bench guard whose minutes have cooled to the high teens (10, 19, 16) behind a deep Philadelphia backcourt."
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:55:15Z"
   },
   "Kentavious Caldwell-Pope": {
    "rank_now": 214,
@@ -14659,7 +14650,7 @@
    ]
   },
   "Bam Adebayo": {
-   "at": "2026-11-28T10:22:12Z",
+   "at": "2026-12-04T09:55:56Z",
    "role": "own",
    "tier": "Top 35",
    "ros": "Top 35",
@@ -14690,7 +14681,7 @@
    },
    "rv": 13,
    "outlook_at": "2026-11-28T10:22:12Z",
-   "checked_at": "2026-11-28T10:22:12Z",
+   "checked_at": "2026-12-04T09:55:56Z",
    "history": [
     {
      "at": "2026-11-22T06:59:09Z",
@@ -15216,7 +15207,7 @@
    "scenarios": [],
    "change_why": "20-23 minutes since the ankle injury",
    "outlook_at": "2026-12-03T09:56:25Z",
-   "at": "2026-12-03T09:56:25Z",
+   "at": "2026-12-04T09:55:15Z",
    "rv": 13,
    "history": [
     {
@@ -15313,7 +15304,8 @@
      "change_why": "minutes up to ~29 over last 3 games",
      "now_why": "Starter averaging 29 minutes the last 3 games, up from 25; threes are 82% of his shots."
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:55:15Z"
   },
   "Victor Wembanyama": {
    "tag": null,
@@ -25544,7 +25536,7 @@
     "Top 60",
     "Top 100"
    ],
-   "outlook": "Cleveland's starting center: about 30 minutes as the lone starting big while Evan Mobley's toe heals, about 28 beside him. Rebounds, blocks and field-goal percentage with no threes are his value. Without Mobley he gets a few more shots, but 30 minutes still projects as a Top 60 line, the same tier as with him.",
+   "outlook": "Cleveland's starting center at about 32 minutes a night over the last five games while Evan Mobley is out with a toe injury, and about 28 beside him. Rebounds, blocks and field-goal percentage with no threes are his value. Thirty minutes projects as a Top 60 line, the same tier as with Mobley.",
    "deps": [
     {
      "k": "mate_out",
@@ -25572,9 +25564,22 @@
     "at": "2026-11-23T07:01:45Z"
    },
    "outlook_at": "2026-11-23T07:01:45Z",
-   "at": "2026-11-27T15:45:32Z",
+   "at": "2026-12-04T09:55:15Z",
    "change_why": "K407: 30-min line is #48, not Top 35",
    "history": [
+    {
+     "at": "2026-11-27T15:45:32Z",
+     "tier": "Top 60",
+     "role": "own",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 60,
+     "rv": 13
+    },
     {
      "at": "2026-11-23T07:02:18Z",
      "tier": "Top 35",
@@ -25673,26 +25678,6 @@
      "rank_now": 59,
      "rv": 12,
      "now_why": "Back from the right knee injury; played 19 cautious minutes in his first game back."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "Top 100",
-     "role": "out",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 35",
-       "if": "if usage reaches 19"
-      }
-     ],
-     "rank_now": 62,
-     "rv": 11,
-     "now_why": "Starting center, out with a right knee injury since Nov 4; ESPN lists Nov 9."
     }
    ]
   },
@@ -25707,7 +25692,7 @@
    "window": "",
    "window_end": null,
    "change_why": "Mobley back within a week",
-   "outlook": "Cleveland's co-lead guard next to Donovan Mitchell, in a smaller role than with the Clippers. With Evan Mobley out until about Dec 10 he plays about 36 minutes with more assists; when Mobley returns he settles near 33. His season rank still carries a cold October, but his last two weeks rank 11th.",
+   "outlook": "Cleveland's co-lead guard next to Donovan Mitchell, in a smaller role than with the Clippers. With Evan Mobley out he plays about 36 minutes with more assists, and he settles near 33 once Mobley returns. His season rank still carries a cold October, but his last two weeks rank 11th.",
    "deps": [
     {
      "k": "mate_out",
@@ -25738,10 +25723,25 @@
    "rank_now": 47,
    "now_why": "Co-lead guard at about 36 minutes while Mobley is out, about 33 with him; shot back near his career level.",
    "outlook_at": "2026-12-04T04:57:21Z",
-   "checked_at": "2026-12-04T04:57:21Z",
-   "at": "2026-11-25T18:01:28Z",
+   "checked_at": "2026-12-04T09:55:15Z",
+   "at": "2026-12-04T09:55:20Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-04T09:55:15Z",
+     "tier": "Top 35",
+     "role": "own",
+     "window": "",
+     "ros": "Top 35",
+     "ros_range": [
+      "Top 20",
+      "Top 60"
+     ],
+     "scenarios": [],
+     "rank_now": 47,
+     "rv": 13,
+     "now_why": "Co-lead guard at about 36 minutes while Mobley is out, about 33 with him; shot back near his career level."
+    },
     {
      "at": "2026-11-21T09:51:26Z",
      "tier": "Top 20",
@@ -25843,25 +25843,6 @@
      "rank_now": 111,
      "rv": 12,
      "now_why": "Starting next to Mitchell at 33 minutes; a cold 39% shot is climbing toward his 43% history."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if FG stays under 40%"
-      }
-     ],
-     "rank_now": 125,
-     "rv": 11
     }
    ]
   },
@@ -36048,8 +36029,8 @@
     "why": "First option at about 34 minutes all season; free throws drift toward his usual rate and the blocks edge back up.",
     "at": "2026-11-28T09:31:11Z"
    },
-   "checked_at": "2026-11-23T18:00:17Z",
-   "at": "2026-11-28T09:31:11Z",
+   "checked_at": "2026-12-04T09:56:15Z",
+   "at": "2026-12-04T09:56:15Z",
    "rv": 13,
    "history": [
     {
@@ -36188,7 +36169,7 @@
     "why": "Lead guard at about 35 minutes next to Davis; his shooting climbs from 37% toward his usual level.",
     "at": "2026-11-28T09:31:11Z"
    },
-   "at": "2026-11-28T09:31:11Z",
+   "at": "2026-12-04T09:56:15Z",
    "rv": 13,
    "history": [
     {
@@ -36293,7 +36274,8 @@
      "rank_now": 77,
      "rv": 11
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:56:15Z"
   },
   "Kyshawn George": {
    "rank_now": 52,
@@ -36324,8 +36306,8 @@
     "why": "Starting forward at about 34 minutes; his shooting cools toward last season's level.",
     "at": "2026-11-28T09:31:11Z"
    },
-   "checked_at": "2026-11-23T18:00:17Z",
-   "at": "2026-11-28T09:31:11Z",
+   "checked_at": "2026-12-04T09:55:56Z",
+   "at": "2026-12-04T09:55:56Z",
    "rv": 13,
    "history": [
     {
@@ -36665,8 +36647,8 @@
    "rv": 13,
    "outlook_at": "2026-11-27T12:22:48Z",
    "change_why": "line at 35 min ranks #116",
-   "checked_at": "2026-12-01T09:55:49Z",
-   "at": "2026-12-01T09:55:49Z",
+   "checked_at": "2026-12-04T09:55:56Z",
+   "at": "2026-12-04T09:55:56Z",
    "history": [
     {
      "at": "2026-11-27T12:23:32Z",
@@ -52425,9 +52407,10 @@
    "now_why": "Backup center at about 15 minutes; starts and plays 24 or more when Embiid sits.",
    "rank_now": 284,
    "outlook_at": "2026-12-03T21:03:14Z",
-   "at": "2026-12-03T21:03:14Z",
+   "at": "2026-12-04T09:55:15Z",
    "rv": 13,
-   "history": []
+   "history": [],
+   "checked_at": "2026-12-04T09:55:15Z"
   },
   "Noa Essengue": {
    "at": "2026-12-04T09:54:38Z",
