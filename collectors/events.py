@@ -15,7 +15,7 @@ Olaylar:
                     events_state.json'da saklanır) + takım bağlamı bir kez (`teams`) + aynı eksikten etkilenen gruplar (`groups`).
 Durum:  data/nba/<sezon>/events_state.json; advice.json'daki id'ler işlenmiş sayılır.
 Hata olursa eski dosyalar kalır; hattı durdurmaz."""
-import datetime as dt, json, os, re, sys
+import collections, datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
@@ -934,7 +934,7 @@ def main():
                 why.append("came off the bench")
         rest = g["team"] in rested
         watched = name in WATCHED and name not in owner
-        if not watched and (g["min"] < GAME_MIN and not view or g["min"] < 6):   # KR-82: who owns him in our league does not matter
+        if not watched and g["min"] < GAME_MIN and not view:   # KR-82 / KR-85: a player with a view is always checked (a 4-minute night is news too); without one, under 10 minutes cannot reach the Top 150
             continue                                     # a few garbage minutes of a player nobody follows: no note
         if watched and g["min"] < GAME_MIN:              # K600: a Watch player's short night is a must — why, and is the Watch still on
             why.append(f"on Watch but only {int(g['min'])} minutes: say why (fouls, blowout, injury, out of the rotation) and renew the call (Watch or Nobody)")
@@ -945,20 +945,26 @@ def main():
         # K805 / KR-82 (Serhat 3 Ara 23:07: "son maçında oynadığı dakika bir adamı potaya sokacaksa ona yorum yapmalıyız"; Maluach 26, Bones 25,
         # Wagler 29, Hield 17): his own line at tonight's minutes (tools/senaryo.py, the projection's ranking) — into the Top 150 while the view
         # says 150+, or out of it while the view says Top 150 (not a rest / foul / blowout night) — is a note, whoever owns him
-        vt = (view or {}).get("tier") or (view or {}).get("ros") or ("150+" if rk > 150 else None)
+        # KR-85 (Serhat 4 Ara 13:33: "bir adam bir maçta bir sebepten daha çok dakika aldıysa … radarımıza girmiyor"): no minutes thresholds —
+        # every game is checked: his line at tonight's minutes (tools/senaryo.py) against the range the view gives for now (now_range in a
+        # window, else ros_range, else the tier; no view: 150+). Outside the range → a note. Only a foul-out or a blowout explains a low
+        # night by itself (those minutes say nothing about his role).
+        rr = [x for x in ((view or {}).get("now_range") or (view or {}).get("ros_range") or [((view or {}).get("tier") or (view or {}).get("ros") or "150+")] * 2) if x in BAND_LIM]
+        vt = rr[0] if rr else None
         pool_r = None
-        if vt and g["min"] >= GAME_MIN and len(prev) >= 3 and not rest:
-            a_min = avg(prev)["min"]
+        if rr and not rest and (g.get("min") or 0) > 0:
             try:
-                if (vt == "150+" and g["min"] >= a_min + 3) or (vt != "150+" and g["min"] <= a_min - 5 and (g.get("pf") or 0) < 5 and abs(margin(g)) < BLOWOUT):
-                    pool_r = sen805().scenario(name, float(g["min"]))
+                pool_r = sen805().scenario(name, float(g["min"]))
             except Exception:
                 pool_r = None
-        pool_in = bool(pool_r) and vt == "150+" and pool_r[0] <= 150
-        pool_out = bool(pool_r) and vt != "150+" and pool_r[0] > 150
+        T2_ = list(BAND_LIM)
+        lo_, hi_ = (sorted((T2_.index(rr[0]), T2_.index(rr[-1]))) if rr else (0, 0))
+        tt_ = next((k for k, t in enumerate(T2_) if pool_r and pool_r[0] <= BAND_LIM[t]), None)
+        pool_in = tt_ is not None and tt_ < lo_
+        pool_out = tt_ is not None and tt_ > hi_ and (g.get("pf") or 0) < 6 and abs(margin(g)) < BLOWOUT
         if pool_in or pool_out:
-            why.append(f"at tonight's {int(g['min'])} minutes his line ranks #{pool_r[0]} ({'inside' if pool_in else 'outside'} the Top 150; the view says {vt}): "
-                       f"say why the minutes moved and whether they last; one game changes the view only with a cause that lasts (K805)")
+            why.append(f"at tonight's {int(g['min'])} minutes his line ranks #{pool_r[0]} ({T2_[tt_]}), {'above' if pool_in else 'below'} the view's range "
+                       f"({rr[0]} – {rr[-1]}): say why the minutes moved and whether it lasts; one game changes the view only with a cause that lasts (KR-85)")
         if not watched and not (pool_in or pool_out) and (((view or {}).get("ros") or (view or {}).get("tier")) == "150+" or (not view and rk > 150)):
             jump = len(prev) >= 3 and g["min"] >= 20 and g["min"] - avg(prev)["min"] >= MIN_DELTA
             # K801 (Serhat 3 Ara 21:49, Bones Hyland: 28 / 24 / 22 / 25 minutes with LaMelo Ball out, against about 16 before): a run of 20+
@@ -1442,28 +1448,38 @@ def main():
     for _, _, n, why_ in sorted(c733)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
-    # K802 / KR-84 (Serhat 4 Ara 13:11–13:15: "bu şekildeki hard limitler çok zor ayarlaması" — the label comes from the view only; the code
-    # opens a review when the data leaves the view's own range): last 14 days ranked outside the range the view gives for now (now_range during
-    # a window, else ros_range; the tier alone if no range) → review. The only fixed numbers are the tier bounds the view itself uses and
-    # the 3 games a 14-day rank needs; a wrong call costs one review, not a wrong label.
-    c802 = []
+    # K802 / KR-84 / KR-85 (Serhat 4 Ara 13:11–13:33: no hard limits): the label comes from the view; the code opens a review when his games
+    # SINCE THE VIEW WAS WRITTEN rank outside the range the view gives for now (now_range in a window, else ros_range, else the tier). No
+    # 14-day window, no game minimum beyond "more than one game" (one game is the game note's job, KR-85), no per-run cap (KR-81).
+    by_day = collections.defaultdict(list)
     for n, v in PST.items():
-        if n in DUE or v.get("role") == "out":
+        if n in DUE or v.get("role") == "out" or not v.get("at"):
             continue
-        rr = v.get("now_range") or v.get("ros_range") or ([v.get("tier") or v.get("ros")] * 2)
-        rr = [x for x in rr if x in BAND_LIM]
-        b = RK14.get(n) or {}
-        if len(rr) < 2 or not b.get("rank") or (b.get("gp") or 0) < 3 or (v.get("at") or "")[:10] > (today - dt.timedelta(days=2)).isoformat():
+        by_day[str(v["at"])[:10]].append(n)
+    c802 = []
+    for d0, names in by_day.items():
+        try:
+            d1 = (dt.date.fromisoformat(d0) + dt.timedelta(days=1)).isoformat()
+        except ValueError:
             continue
-        lo, hi = sorted((T2.index(rr[0]), T2.index(rr[1])))
-        tb = tier_of(b["rank"])
-        if tb < lo or tb > hi:
-            up = tb < lo
-            c802.append((-(lo - tb) if up else -(tb - hi), n,
-                         f"k802: last 14 days #{b['rank']} ({T2[tb]}) is {'above' if up else 'below'} the view's range for now ({rr[0]} – {rr[1]}): "
-                         f"if a teammate's absence or a new role explains it, write that window's tier (now_range + window_end); "
-                         f"if it is heat or a slump, say which number turns and keep the range"))
-    for _, n, why_ in sorted(c802)[:K730_PER_RUN]:
+        if not last_d or d1 > last_d:
+            continue
+        RS = ranks(rows, d1, last_d)
+        for n in names:
+            v = PST[n]
+            rr = [x for x in (v.get("now_range") or v.get("ros_range") or [v.get("tier") or v.get("ros")] * 2) if x in BAND_LIM]
+            b = RS.get(n) or {}
+            if len(rr) < 2 or not b.get("rank") or (b.get("gp") or 0) < 2:
+                continue
+            lo, hi = sorted((T2.index(rr[0]), T2.index(rr[-1])))
+            tb = tier_of(b["rank"])
+            if tb < lo or tb > hi:
+                up = tb < lo
+                c802.append((-(lo - tb) if up else -(tb - hi), n,
+                             f"k802: since the view ({d0}) his {b['gp']} games rank #{b['rank']} ({T2[tb]}), {'above' if up else 'below'} the view's range for now "
+                             f"({rr[0]} – {rr[-1]}): if a teammate's absence or a new role explains it, write that window's tier (now_range + window_end); "
+                             f"if it is heat or a slump, say which number turns and keep the range"))
+    for _, n, why_ in sorted(c802):
         DUE[n] = why_
         pool.add(n)
     # K732 (KR-72 b, 28 Kas): the view's minutes (proj.min) against his last 8 games — 4+ apart, and the last 14 days agree (it lasts) → review
