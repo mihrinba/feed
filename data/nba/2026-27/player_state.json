@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:57:11Z",
+ "updated": "2026-12-04T09:54:38Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -7894,7 +7894,7 @@
     "at": "2026-11-27T18:19:08Z"
    },
    "rv": 13,
-   "at": "2026-11-27T18:20:38Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
     {
      "at": "2026-11-21T07:02:48Z",
@@ -8003,7 +8003,8 @@
      "rank_now": 102,
      "rv": 10
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:54:38Z"
   },
   "Keyonte George": {
    "ros_range": [
@@ -8036,7 +8037,7 @@
     "at": "2026-11-27T18:19:08Z"
    },
    "rv": 13,
-   "at": "2026-11-27T18:20:38Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
     {
      "at": "2026-11-21T07:59:01Z",
@@ -8129,10 +8130,11 @@
      "rank_now": 134,
      "rv": 11
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:54:38Z"
   },
   "Darryn Peterson": {
-   "at": "2026-11-24T05:59:05Z",
+   "at": "2026-12-04T09:54:38Z",
    "rv": 13,
    "rank_now": 107,
    "role": "own",
@@ -8144,7 +8146,7 @@
    ],
    "scenarios": [],
    "now_why": "Starting guard at about 31 minutes; the extra shots without Markkanen are not scoring lately.",
-   "outlook": "Rookie starter behind Keyonte George at about 32 minutes, with more shots while Lauri Markkanen is out until about Jan 4. That has not turned into points: he shoots 41% this season and his last two weeks rank 143rd, so the line projects as Top 100. Free throws, steals and assists carry him. Jaren Jackson Jr., out until about Dec 14, takes a few shots first when he returns.",
+   "outlook": "Rookie starter behind Keyonte George at about 32 minutes, with more shots while Lauri Markkanen is out for weeks. That has not turned into points: he shoots 41% this season and his last two weeks rank 143rd, so the line projects as Top 100. Free throws, steals and assists carry him, and Jaren Jackson Jr. takes a few shots first when he returns.",
    "deps": [
     {
      "k": "mate_out",
@@ -8176,6 +8178,21 @@
    "window_end": null,
    "change_why": "second-option shots stopped scoring",
    "history": [
+    {
+     "at": "2026-11-24T05:59:05Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 107,
+     "rv": 13,
+     "now_why": "Starting guard at about 31 minutes; the extra shots without Markkanen are not scoring lately."
+    },
     {
      "at": "2026-11-21T07:59:01Z",
      "tier": "Top 60",
@@ -8270,19 +8287,6 @@
      "rank_now": 75,
      "rv": 12,
      "now_why": "Rookie starter at 31 minutes; steals and assists are in place, 41% shooting is the drag."
-    },
-    {
-     "rv": 11,
-     "role": "own",
-     "at": "2026-11-08T07:02:37Z",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "ros": "Top 100",
-     "now_why": "Rookie starter at 30 minutes; steals and assists are in place, 37% shooting is the drag.",
-     "rank_now": 89,
-     "tier": "Top 100"
     }
    ],
    "checked_at": "2026-12-04T04:57:21Z",
@@ -8431,10 +8435,17 @@
     "Top 150",
     "150+"
    ],
-   "scenarios": [],
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "if minutes reach 32+",
+     "p": "possible"
+    }
+   ],
    "rank_now": 212,
    "now_why": "Bench scorer at about 26 minutes with Lauri Markkanen and Jaren Jackson Jr. out.",
-   "outlook": "Bench scorer whose minutes climbed to 26 and 34 in the last two games with Lauri Markkanen and Jaren Jackson Jr. out. At about 26 minutes his points, threes and free throws land in the Top 150, and a starting job would lift him further. When Markkanen returns he drops back near 15, sooner if Jackson is back.",
+   "outlook": "Starting wing who played 26, 34 and 28 minutes in the last three games with Lauri Markkanen and Jaren Jackson Jr. out. At about 28 minutes he is a Top 150 player, and at 32 a Top 100 player. When Markkanen returns he drops back near 15 minutes, sooner if Jackson is back.",
    "deps": [
     {
      "k": "mate_out",
@@ -8465,7 +8476,7 @@
     "why": "About 26 minutes while Markkanen is out, back near 15 after.",
     "at": "2026-12-02T10:00:10Z"
    },
-   "change_why": "26 and 34 minutes in last two",
+   "change_why": "started three straight with frontcourt out",
    "window": "Markkanen, Jackson back",
    "window_end": "2027-01-04",
    "now_range": [
@@ -8474,9 +8485,24 @@
    ],
    "outlook_at": "2026-12-02T10:00:10Z",
    "checked_at": "2026-12-02T10:00:10Z",
-   "at": "2026-12-02T10:00:10Z",
+   "at": "2026-12-04T09:54:38Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-02T10:00:10Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "Markkanen, Jackson back",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 212,
+     "rv": 13,
+     "now_why": "Bench scorer at about 26 minutes with Lauri Markkanen and Jaren Jackson Jr. out."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "150+",
@@ -8576,26 +8602,6 @@
      "rv": 12,
      "change_why": "19 min without Markkanen, FG 38%",
      "now_why": "Bench scorer; minutes up to 23 and 27 with Markkanen out, no value yet on 38% shooting."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until Markkanen returns",
-     "window_end": "2027-01-04",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 150",
-      "Top 150"
-     ],
-     "rank_now": 275,
-     "rv": 12,
-     "change_why": "Markkanen out to Jan 4, minutes up",
-     "now_why": "Bench scorer whose minutes climbed to 27 with Markkanen and Jackson both out long-term."
     }
    ]
   },
@@ -14917,7 +14923,7 @@
     "150+"
    ],
    "now_why": "Starting wing at about 28 minutes on 7 shots; hot free throws, threes and steals carry him.",
-   "outlook": "Starting wing at about 28 minutes since he took Andrew Wiggins's spot in the first five, on a low seven shots a game. His value has come from free throws, threes and steals all running well above his past levels, and those fade toward his career marks. Fouls are a recurring cap on his minutes. Only a steady 32 minutes would lift him into the Top 150.",
+   "outlook": "Starting wing at about 28 minutes since he took Andrew Wiggins's spot in the first five, on a low seven shots a game. Free throws, threes and steals have run well above his past levels and should fade toward his career marks, and fouls cap his minutes. Even a steady 32 minutes leaves him just outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -14943,8 +14949,23 @@
    "scenarios": [],
    "tier": "150+",
    "outlook_at": "2026-11-25T05:03:37Z",
-   "at": "2026-11-25T05:09:22Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
+    {
+     "at": "2026-11-25T05:09:22Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 130,
+     "rv": 13,
+     "now_why": "Starting wing at about 28 minutes on 7 shots; hot free throws, threes and steals carry him."
+    },
     {
      "at": "2026-11-19T08:07:48Z",
      "tier": "150+",
@@ -15012,15 +15033,6 @@
      ],
      "rank_now": 124,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "rank_now": 126,
-     "rv": 10
     }
    ],
    "checked_at": "2026-12-04T04:57:21Z"
@@ -26423,13 +26435,25 @@
    },
    "rv": 13,
    "change_why": "starts with Harden, Mobley out",
-   "now_range": [
-    "Top 150",
-    "150+"
-   ],
+   "now_range": null,
    "checked_at": "2026-12-02T18:01:54Z",
-   "at": "2026-12-02T18:01:54Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
+    {
+     "at": "2026-12-02T18:01:54Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Mobley back ~Dec 10",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 234,
+     "rv": 13,
+     "now_why": "Starting wing at about 27 minutes while Mobley is out; ankle history."
+    },
     {
      "at": "2026-11-24T05:59:05Z",
      "tier": "150+",
@@ -26504,21 +26528,6 @@
      "rank_now": 229,
      "rv": 13,
      "now_why": "Bench wing at about 21 minutes; a sore ankle has cost him the last two games."
-    },
-    {
-     "at": "2026-11-16T07:57:39Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 220,
-     "rv": 13,
-     "now_why": "Bench wing near 21 minutes; starts only when several Cleveland regulars sit."
     }
    ]
   },
@@ -40089,7 +40098,7 @@
     "at": "2026-11-28T17:53:32Z"
    },
    "rv": 13,
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-04T09:54:38Z",
    "change_why": "range narrowed by the 24-minute line",
    "history": [
     {
@@ -40152,7 +40161,7 @@
      "rv": 10
     }
    ],
-   "checked_at": "2026-11-28T17:53:32Z"
+   "checked_at": "2026-12-04T09:54:38Z"
   },
   "Nikola Jovic": {
    "rank_now": 308,
@@ -44970,8 +44979,8 @@
    "rv": 13,
    "change_why": "Morant back; Lillard due soon",
    "outlook_at": "2026-12-02T18:01:54Z",
-   "checked_at": "2026-12-02T18:01:54Z",
-   "at": "2026-12-02T18:01:54Z",
+   "checked_at": "2026-12-04T09:54:38Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
     {
      "at": "2026-11-27T16:17:12Z",
@@ -46037,29 +46046,50 @@
     "150+",
     "150+"
    ],
-   "scenarios": [],
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 150",
+     "if": "if minutes reach 30+",
+     "p": "long shot"
+    }
+   ],
    "rank_now": 433,
    "now_why": "Deep bench at about 8 minutes; his bigger nights come in blowouts.",
-   "outlook": "Second-year guard at the end of the bench, about 8 minutes a night, with real minutes mainly in blowouts. When Tre Johnson fell out of the rotation the backup wing minutes went to Khris Middleton, not to him. Last spring he started at 30-plus minutes and still ranked outside the Top 150, so only a rotation spot in close games would make him worth watching.",
+   "outlook": "Second-year wing who has moved into the rotation: 16, 17 and 21 minutes in the last three games with Justin Champagnie out for months and Bub Carrington missing a game. At 18 minutes his line ranks near 318th, well outside the Top 150, so the role is worth a note rather than a roster spot.",
    "deps": [
+    {
+     "k": "min",
+     "lo": 12,
+     "hi": 20
+    },
     {
      "k": "starter",
      "v": false
-    },
-    {
-     "k": "min",
-     "lo": 4,
-     "hi": 12
     }
    ],
    "proj": {
-    "min": 8,
-    "why": "End-of-bench guard at about 8 minutes; blowout minutes are not counted as a role.",
-    "at": "2026-11-23T07:00:05Z"
+    "min": 15,
+    "why": "Reserve wing at about 15 to 18 minutes while Champagnie is out for months, a 150+ line.",
+    "at": "now"
    },
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
+    {
+     "at": "2026-11-23T07:02:18Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 433,
+     "rv": 13,
+     "now_why": "Deep bench at about 8 minutes; his bigger nights come in blowouts."
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "150+",
@@ -46087,7 +46117,8 @@
      "rv": 11,
      "now_why": "Deep bench at 7 minutes; Nov 7 was blowout minutes with Davis out."
     }
-   ]
+   ],
+   "change_why": "18 minutes over three games"
   },
   "Riley Minix": {
    "rank_now": 441,
@@ -47426,7 +47457,7 @@
     "at": "2026-11-23T06:59:19Z"
    },
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
     {
      "at": "2026-11-09T06:29:15Z",
@@ -47442,7 +47473,8 @@
      "rv": 11,
      "now_why": "Deep bench wing getting extra run only because Powell is out; little playing time otherwise."
     }
-   ]
+   ],
+   "checked_at": "2026-12-04T09:54:38Z"
   },
   "Malevy Leons": {
    "ros_range": [
@@ -49105,13 +49137,20 @@
     "150+",
     "150+"
    ],
-   "tier": "150+",
+   "tier": "Top 150",
    "role": "borrowed",
-   "window": "Wilson out, Giddey back",
+   "window": "until Wilson back ~Dec 13",
    "window_end": "2026-12-13",
-   "scenarios": [],
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 150",
+     "if": "if he keeps starting",
+     "p": "possible"
+    }
+   ],
    "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits.",
-   "outlook": "Bench shooter at about 21 minutes while Caleb Wilson is out with a broken hand, against 13 with him. He starts on the wing at closer to 28 minutes while Norman Powell or Josh Giddey sits, but both are close to returning. Threes are almost all he offers, so the bench minutes leave him short of roster value. When Wilson returns he falls back to the low teens.",
+   "outlook": "Bench shooter at about 21 minutes while Caleb Wilson is out with a broken hand, against 13 with him. He starts at 28 to 30 minutes in games where Norman Powell also sits, and Josh Giddey is back in the lineup. Threes are almost all he offers, so he has roster value only while he starts.",
    "deps": [
     {
      "k": "mate_out",
@@ -49142,8 +49181,23 @@
    },
    "rank_now": 186,
    "rv": 13,
-   "at": "2026-11-30T04:54:51Z",
+   "at": "2026-12-04T09:54:38Z",
    "history": [
+    {
+     "at": "2026-11-30T04:54:51Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "Wilson out, Giddey back",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 186,
+     "rv": 13,
+     "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits."
+    },
     {
      "at": "2026-11-23T07:02:18Z",
      "tier": "150+",
@@ -49216,7 +49270,12 @@
      "rv": 12,
      "now_why": "Bench sharpshooter at 13-15 minutes for Chicago; tonight's 25 came with everyone else healthy."
     }
-   ]
+   ],
+   "now_range": [
+    "Top 150",
+    "150+"
+   ],
+   "change_why": "started with Powell and Wilson out"
   },
   "Tony Bradley": {
    "role": "own",
@@ -52369,6 +52428,10 @@
    "at": "2026-12-03T21:03:14Z",
    "rv": 13,
    "history": []
+  },
+  "Noa Essengue": {
+   "at": "2026-12-04T09:54:38Z",
+   "checked_at": "2026-12-04T09:54:38Z"
   }
  }
 }
