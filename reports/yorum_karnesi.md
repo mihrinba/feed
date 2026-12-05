@@ -8,9 +8,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 258 | 224 | 3.61 | 47% | 65/151/42 | 26/196/36 |
 | v9 | 389 | 367 | 320 | 3.58 | 47% | 75/236/53 | 34/282/46 |
 | v10 | 664 | 584 | 503 | 3.73 | 50% | 129/375/73 | 80/411/86 |
-| v11 | 633 | 551 | 418 | 4.3 | 71% | 169/356/21 | 124/396/26 |
+| v11 | 633 | 551 | 418 | 4.28 | 70% | 167/355/24 | 121/398/27 |
 | v12 | 652 | 543 | 207 | 4.32 | 70% | 197/316/26 | 173/344/22 |
-| v13 | 1369 | 792 | 27 | 4.32 | 72% | 246/510/28 | 205/558/21 |
+| v13 | 1394 | 792 | 27 | 4.32 | 72% | 246/510/28 | 205/558/21 |
 
 ## Öneriler (otomatik)
 
@@ -19,9 +19,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Radar calls are too cautious: 8 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **high** On Radar, the luck-adjusted rank alone beat our tier 5 times vs 2. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **mid** Lint 'q_internal' fired 181 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'k555_schedule' fired 164 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 114 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_internal' fired 147 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 142 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 104 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
@@ -30,8 +30,8 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 161 | 102 | 91 | 60 | 28 | 12 / 16 |
-| dan_x | 30 | 26 | 20 | 6 | 4 | 0 | 0 / 0 |
+| bbm_box | 192 | 161 | 102 | 90 | 60 | 28 | 12 / 16 |
+| dan_x | 30 | 26 | 20 | 5 | 4 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
