@@ -11123,7 +11123,9 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const C = {ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[w0] || 'none';
     const unD = (/^until ([A-Z][a-z]{2} \d+)$/.exec(un) || [])[1], unISO = unD ? (() => { const d = new Date(`${unD} 2000 12:00 UTC`), m = d.getUTCMonth() + 1, y0 = +TD.slice(0, 4) - (+TD.slice(5, 7) < 8 ? 1 : 0);
       return `${m >= 8 ? y0 : y0 + 1}-${String(m).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; })() : '', unPast = !!unISO && unISO <= TD;
-    const sub = (un && !unPast ? (end && unD ? 'until ' + V1D(end) : un) : '') || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
+    const sub0 = (un && !unPast ? (end && unD ? 'until ' + V1D(end) : un) : '') || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
+    // K817 / S454 (Serhat 5 Ara, Banchero "ROSTER until Dec 6"): an out player's date is his return, not the end of the keep — "back Dec 6"
+    const sub = T.role === 'out' && w0 !== 'STASH' && /^until /.test(sub0) ? sub0.replace(/^until /, 'back ') : sub0;
     const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'next weeks' + (T.role === 'out' ? '' : mn ? `\n${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
     const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
     const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
