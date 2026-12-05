@@ -659,26 +659,37 @@
    ]
   },
   "Alex Caruso": {
-   "role": "own",
+   "role": "borrowed",
    "tier": "Top 150",
    "ros": "Top 150",
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "rank_now": 96,
-   "scenarios": [],
-   "now_why": "Bench defender at about 20 minutes, back from the hip; steals and threes, hot shooting due to cool.",
-   "outlook": "Bench defender at about 20 minutes behind Shai Gilgeous-Alexander and Ajay Mitchell, healthy again after the right hip impingement. Chet Holmgren's and Jalen Williams's long absences have not added to his minutes; Jared McCain and Bennett Stirtz absorbed them. Steals, a few threes and low turnovers carry him, and his hot shooting from three and the line should cool. Nights without Mitchell push him toward 28.",
+   "rank_now": 94,
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "24+ min with Williams",
+     "p": "possible"
+    }
+   ],
+   "now_why": "Backup guard at 24 to 27 minutes while Jaylin Williams is out; about 21 once he is back.",
+   "outlook": "He has played 24 to 27 minutes in all four games since his hip healed, because Oklahoma City is short of bigs with Jaylin Williams out and plays smaller. Once Williams is back expect about 21 minutes and a Top 150 line; 24 or more would keep his steals and threes in the Top 100. That is possible: he still played 27 with Aday Mara back.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Jaylin Williams"
+    },
     {
      "k": "starter",
      "v": false
     },
     {
      "k": "min",
-     "lo": 16,
-     "hi": 24
+     "lo": 21,
+     "hi": 27
     },
     {
      "k": "team",
@@ -686,17 +697,38 @@
     }
    ],
    "proj": {
-    "min": 20,
-    "why": "Same 20-minute bench role now that the hip has settled; his steals hold while the hot shooting cools.",
-    "at": "2026-11-27T12:43:44Z"
+    "min": 22,
+    "why": "About 25 minutes while Jaylin Williams is out, near 21 once he is back; the hot shooting cools.",
+    "at": "2026-12-05T16:03:03Z",
+    "mate": {
+     "p": "Jaylin Williams",
+     "min_out": 25,
+     "min_back": 21,
+     "back_sure": false
+    }
    },
-   "window": "",
-   "window_end": null,
-   "outlook_at": "2026-11-27T12:43:44Z",
-   "checked_at": "2026-12-05T05:04:21Z",
-   "at": "2026-12-05T05:04:21Z",
+   "window": "Jaylin Williams back",
+   "window_end": "2026-12-10",
+   "outlook_at": "2026-12-05T16:03:03Z",
+   "checked_at": "2026-12-05T16:03:03Z",
+   "at": "2026-12-05T16:03:03Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 96,
+     "rv": 13,
+     "now_why": "Bench defender at about 20 minutes, back from the hip; steals and threes, hot shooting due to cool."
+    },
     {
      "at": "2026-11-27T15:43:00Z",
      "tier": "Top 150",

@@ -665,6 +665,7 @@ def check_take(player, x, E, T, out_names, strict=None, view=None):
     add = lambda lv, code, msg: out.append((lv, code, msg))
     t, rv = x.get("text", ""), x.get("rv") or 0
     hard = (strict if strict is not None else rv) >= STRICT_V
+    out += check_k819(player, x)
     # F113 / KR-25 (Serhat 15 Kas): the News card's result line: verdict (one of five) + bottom (one sentence, ≤ 20 words)
     if x.get("verdict") is not None and x.get("verdict") not in VERDICTS:
         add("HATA", "f113_verdict", f"verdict {x.get('verdict')!r} ({' / '.join(VERDICTS)})")
@@ -1763,6 +1764,41 @@ def _box_rows(player):
         except OSError:
             pass
     return _BOX.get(player) or []
+
+
+K819_WO = re.compile(r"\b(?:games?|nights?) without ((?:[A-Z][\w'.-]+ ?){1,3}|him)|\bwith ((?:[A-Z][\w'.-]+ ?){1,3}) (?:out|sidelined|missing)\b")
+K819_NM = re.compile(r"\b([A-Z][\w'.-]+ [A-Z][\w'.-]+(?: Jr\.)?)")
+
+
+def check_k819(player, x):
+    """K819 (Serhat 5 Ara 16:58, Caruso: "in the two games without Mitchell he played 28" — Mitchell played all four recent games; the 2 games
+    were Nov 11 / 13, a season split read as the last games): a note that says he played "without X" / "with X out" needs X to have sat at
+    least one of the player's last 4 games before the note (box.jsonl). UYARI (a coming game or one X left early reads the same)."""
+    t, at = str(x.get("text") or ""), str(x.get("at") or "")[:10]
+    if not t or not at:
+        return []
+    mine = [r["date"] for r in _box_rows(player) if r["date"] <= at][-4:]
+    if len(mine) < 2:
+        return []
+    out = []
+    for m in K819_WO.finditer(t):
+        nm = (m.group(1) or m.group(2) or "").strip()
+        if nm == "him":   # "without him": the last full name before it that is not the player (Caruso: "Ajay Mitchell is day to day, … without him")
+            nms = [n for n in K819_NM.findall(t[:m.start()]) if n.split()[-1] != player.split()[-1]]
+            nm = nms[-1] if nms else ""
+        last = nm.split()[-1] if nm else ""
+        if not last or last == player.split()[-1]:
+            continue
+        team = (_box_rows(player)[-1] or {}).get("team")
+        mates = {r["name"] for L in _BOX.values() for r in L[-30:] if r.get("team") == team and r["name"].split()[-1] == last and r["name"] != player}
+        if len(mates) != 1:
+            continue
+        md = {r["date"] for r in _box_rows(mates.pop())}
+        if all(d in md for d in mine):
+            out.append(("UYARI", "k819_without_played",   # UYARI: "with X out" is also said of a coming game or a game X left early
+                        f"\"{m.group(0).strip()}\" ama {nm} oyuncunun son {len(mine)} maçının hepsinde oynadı ({mine[0][5:]}–{mine[-1][5:]}): "
+                        f"onsuz maçlar başka tarihteyse tarihini yaz (ctx.with_without.without_dates), yoksa cümleyi çıkar (K819)"))
+    return out
 
 
 def start_facts(player, x, cx):

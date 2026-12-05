@@ -841,8 +841,13 @@ def main():
             w = [r["min"] for r in rs if r["date"] in mate]
             x = [r["min"] for r in rs if r["date"] in dates - mate]
             if w and x:
+                # K819 (Serhat 5 Ara 16:58, Caruso: "Mitchell'siz 28 dk" were Nov 11 / 13, read as the last games): the games without him by date,
+                # and how many of his last 4 the teammate sat — a season split is not a statement about tonight
+                last4 = [r["date"] for r in rs[-4:]]
                 wo.append({"teammate": i["name"], "with": round(sum(w) / len(w), 1), "without": round(sum(x) / len(x), 1),
-                           "games_with": len(w), "games_without": len(x)})
+                           "games_with": len(w), "games_without": len(x),
+                           "without_dates": [r["date"][5:] for r in rs if r["date"] in dates - mate][-6:],
+                           "missed_of_last4": sum(1 for d in last4 if d in dates - mate)})
         return wo
 
     def ctx(name):
