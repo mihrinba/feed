@@ -2,7 +2,7 @@
 
 ## Kadrom (görüş + sinyal olguları)
 - Kel'el Ware (MIL) · ROS Top 100–150+ · STREAM · dönem Top 35 ~12.1'e kadar · görüş 2026-12-03 · son 3 maç: 30dk 22.7p 12.3r 2.0s 1.7b 1.3 3PM FG %68 · dakikası arttı: son 3 maç 30dk (önceki maçlar 20) · ilk beşe girdi · Myles Turner yokken 27dk (normalde 19); Myles Turner dönüşü ~12.1 bekleniyor · gelecek hafta 4 maç
-- Karl-Anthony Towns (NYK) · ROS Top 10–20 · CORE · görüş 2026-11-28 · son 2 maç: 32dk 25.0p 12.0r 1.0b 2.0 3PM FG %51 · gün gün: Towns (Achilles) participated in Saturday's practice, Jared Schwartz of the New York Post reports. · gelecek hafta 3 maç
+- Karl-Anthony Towns (NYK) · ROS Top 10–20 · CORE · görüş 2026-11-28 · son 2 maç: 32dk 25.0p 12.0r 1.0b 2.0 3PM FG %51 · gelecek hafta 3 maç
 - Charles Bassey (GSW) · ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30 · son 2 maç: 22dk 12.0p 9.0r 1.0s FG %65 · dakikası arttı: son 3 maç 22dk (önceki maçlar 15) · ilk beşe girdi · gelecek hafta 4 maç
 - Austin Reaves (LAL) · ROS Top 20–35 · CORE · görüş 2026-12-05 · son 3 maç: 38dk 21.3p 4.0r 2.7 3PM FG %35 · gelecek hafta 4 maç
 - Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-12-05 · son 2 maç: 30dk 8.5p 8.0r 1.5s FG %78 · gelecek hafta 4 maç
@@ -47,26 +47,26 @@
 - +1.4 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 4 maç
 - +1.2 Dominick Barlow (PHI) · son 2 maç: 28dk 12.0p 7.0r 1.0s 1.5b FG %67 · dakikası arttı: son 3 maç 24dk (önceki maçlar 14) · Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor · Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor · gelecek hafta 2 maç
 - +0.9 Tristan da Silva (ORL) · son 3 maç: 29dk 18.0p 5.3r 5.3 3PM FG %60 · gelecek hafta 4 maç
-- +0.8 Bones Hyland (MIN) · son 3 maç: 24dk 21.0p 3.7r 1.0s 4.7 3PM FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 15) · Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor · LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~6.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
-- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.8 Bones Hyland (MIN) · son 3 maç: 24dk 21.0p 3.7r 1.0s 4.7 3PM FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 15) · LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor · gelecek hafta 3 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Tyler Bilodeau (BKN) · gelecek hafta 4 maç
 - +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
-- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
 - +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
+- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
 - +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Ernest Udeh Jr. (CLE) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
 
 ## 2026-12-04 gecesi boştakilerden öne çıkanlar
 - Dominick Barlow (PHI) ilk5: 25dk 8.0p 5.0r 2.0b FG %67
