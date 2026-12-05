@@ -15,7 +15,7 @@ concurrency: hat
 jobs:
   hat:
     runs-on: ubuntu-latest
-    timeout-minutes: 10      # takılan bir iş kotayı yemesin
+    timeout-minutes: 15      # takılan bir iş kotayı yemesin (5 Ara: 10 dk yetmedi — Yahoo sayfaları bayatken hat içinde 2,5 dk okuyor, normal çalışma 8,5 dk; 4 çalışma 10. dakikada kesildi)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
