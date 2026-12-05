@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-04_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~10.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Zach LaVine, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Tyler Herro, Zach LaVine, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-11-28 · H7 5 maç · son 2 maç: 26dk 8.0p 3.5r 1.0 3PM FG %41 — Neemias Queta'den iyi değil (görüşe göre)
@@ -52,14 +52,14 @@ _Son maç günü: 2026-12-04_
 - **Kyle Kuzma (MIL)** — ROS 150+ · görüş 2026-12-02
   - Veride: hücumda daha fazla top alıyor
   - son 2 maç: 28dk 20.5p 8.5r 1.5b 2.5 3PM FG %55 · gelecek hafta 4 maç
-- **Jordan Poole (NOP)** — ROS Top 150–150+ · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · görüş 2026-12-03
-  - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf)
-  - son 3 maç: 21dk 13.0p 1.0r 2.0 3PM FG %37 · gelecek hafta 4 maç
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · görüş 2026-11-24
   - Veride: hücumda daha fazla top alıyor
   - son 3 maç: 21dk 10.7p 4.3r 1.0s 2.3 3PM FG %50 · gelecek hafta 4 maç
+- **Jordan Poole (NOP)** — ROS Top 150–150+ · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · görüş 2026-12-03
+  - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf)
+  - son 3 maç: 21dk 13.0p 1.0r 2.0 3PM FG %37 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-12-03
-  - Veride: hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
+  - Veride: hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
   - son 3 maç: 22dk 9.0p 3.7r 2.0 3PM FG %42 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -70,7 +70,7 @@ _Son maç günü: 2026-12-04_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, FG%, FT% · geride AST, BLK, 3PM · oynanan maç 20–18 · kalan maç 31–26
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 48
-- H7 önerilen ilk 10: Charles Bassey 4, Tyler Herro 5, Kel'el Ware 5, Grayson Allen 5, Moussa Diabate 5, Austin Reaves 4, Matisse Thybulle 4, John Collins 5, Karl-Anthony Towns 5, Alex Caruso 5 · yedek: Neemias Queta 5, Zach LaVine 5
+- H7 önerilen ilk 10: Grayson Allen 5, Alex Caruso 5, John Collins 5, Tyler Herro 5, Kel'el Ware 5, Moussa Diabate 5, Matisse Thybulle 4, Charles Bassey 4, Karl-Anthony Towns 5, Austin Reaves 4 · yedek: Neemias Queta 5, Zach LaVine 5
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, FT%, TO · geride PTS, 3PM · punt: AST (3%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +6%, REB +6%, BLK +5%, FT% -15%, TO -7%)
 
