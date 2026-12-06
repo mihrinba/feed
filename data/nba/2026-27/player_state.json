@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:56:16Z",
+ "updated": "2026-12-06T12:57:07Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -841,20 +841,27 @@
    }
   },
   "Isaiah Hartenstein": {
-   "at": "2026-12-02T09:55:40Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
-   "rank_now": 83,
+   "rank_now": 107,
    "tag": null,
-   "role": "own",
-   "tier": "Top 100",
-   "ros": "Top 100",
+   "role": "borrowed",
+   "tier": "Top 150",
+   "ros": "Top 150",
    "ros_range": [
     "Top 100",
     "Top 150"
    ],
-   "scenarios": [],
-   "now_why": "Starting center at about 26 minutes beside Mara; rebounds, assists and field goals.",
-   "outlook": "Starts at center next to Aday Mara while Chet Holmgren is out: about 26 minutes without Holmgren against 22 beside him. Rebounds, assists and a strong field-goal mark carry him; free throws and few blocks cost him, and Jalen Williams's absence has not changed his role. When Holmgren returns he keeps starting at about 23 minutes, close to the Top 100 line.",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 60",
+     "if": "if minutes reach 30+",
+     "p": "possible"
+    }
+   ],
+   "now_why": "Starting center at about 26 minutes beside Mara; rebounds and assists carry a thin scoring line.",
+   "outlook": "Starting center beside Aday Mara while Chet Holmgren is out, an absence ESPN puts around the new year: about 26 minutes against 22 beside him. Rebounds and assists carry the line, but points, threes and blocks are thin, which keeps him outside the Top 100 even then. Once Holmgren is back he drops to about 23; Jalen Williams's long absence has not changed his role. Thirty minutes would make him a Top 60 player.",
    "deps": [
     {
      "k": "mate_out",
@@ -879,9 +886,23 @@
      "back_sure": false
     },
     "why": "Starting center at about 26 minutes until Holmgren is back and about 23 after; blowouts trim a few nights.",
-    "at": "2026-11-22T06:58:34Z"
+    "at": "2026-12-06T12:57:07Z"
    },
    "history": [
+    {
+     "tier": "Top 100",
+     "role": "own",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 83,
+     "rv": 13,
+     "now_why": "Starting center at about 26 minutes beside Mara; rebounds, assists and field goals.",
+     "at": "2026-12-02T09:55:40Z"
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "Top 100",
@@ -1013,20 +1034,17 @@
      ],
      "rank_now": 106,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "Top 80",
-     "role": "borrowed",
-     "window": "until Holmgren back ~Jan 2",
-     "ros": "Top 120",
-     "upside": "Top 80",
-     "upside_p": "mid",
-     "rank_now": 107,
-     "rv": 10
     }
    ],
-   "checked_at": "2026-12-02T09:55:40Z"
+   "checked_at": "2026-12-06T12:57:07Z",
+   "outlook_at": "2026-12-06T12:57:07Z",
+   "change_why": "24-minute line ranks near 111th",
+   "trigger": {
+    "if": "minutes stay under 22 over five games",
+    "then": "DROP"
+   },
+   "window": "until Holmgren back ~Jan 2",
+   "window_end": "2027-01-02"
   },
   "Cason Wallace": {
    "role": "out",
@@ -5373,7 +5391,7 @@
    "outlook_at": "2026-12-04T04:57:21Z"
   },
   "Fred VanVleet": {
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "rank_now": 65,
    "tag": null,
@@ -5386,7 +5404,7 @@
    ],
    "scenarios": [],
    "now_why": "Starting point guard at 30 managed minutes; sits one night of each back-to-back.",
-   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sits one night of each back-to-back and plays fewer minutes than two seasons ago. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. Minutes back near 34 would make him a safe Top 100 player; a drop toward 28 would push him into the Top 150.",
+   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sits one night of each back-to-back and plays fewer minutes than two seasons ago. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. At 34 minutes he ranks about 72nd; at 28 he falls to about 123rd, in the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -5510,8 +5528,8 @@
      "rv": 10
     }
    ],
-   "outlook_at": "2026-12-02T09:55:40Z",
-   "checked_at": "2026-12-06T09:56:16Z"
+   "outlook_at": "2026-12-06T12:58:18Z",
+   "checked_at": "2026-12-06T12:57:07Z"
   },
   "Tari Eason": {
    "rank_now": 118,
@@ -10281,9 +10299,9 @@
     "at": "2026-11-22T07:59:40Z"
    },
    "rv": 13,
-   "at": "2026-12-04T09:56:15Z",
+   "at": "2026-12-06T12:57:07Z",
    "outlook_at": "2026-12-04T04:57:21Z",
-   "checked_at": "2026-12-04T04:57:21Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-28T09:50:42Z",
@@ -14595,9 +14613,9 @@
    },
    "rank_now": 193,
    "rv": 13,
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "scenarios": [],
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-16T07:57:39Z",
@@ -16480,7 +16498,7 @@
    ]
   },
   "Nikola Jokic": {
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "rank_now": 3,
    "tag": null,
@@ -16588,11 +16606,11 @@
      "rv": 10
     }
    ],
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "outlook_at": "2026-11-28T17:53:32Z"
   },
   "Jamal Murray": {
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "rank_now": 6,
    "tag": null,
@@ -16715,7 +16733,7 @@
      "rv": 10
     }
    ],
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "outlook_at": "2026-11-28T17:53:32Z"
   },
   "Christian Braun": {
@@ -16896,7 +16914,7 @@
     "at": "2026-11-28T17:53:32Z"
    },
    "rv": 13,
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-16T07:17:08Z",
@@ -17016,7 +17034,7 @@
      "rv": 10
     }
    ],
-   "checked_at": "2026-12-06T09:56:16Z"
+   "checked_at": "2026-12-06T12:57:07Z"
   },
   "Cameron Johnson": {
    "role": "own",
@@ -17027,7 +17045,7 @@
    ],
    "tier": "Top 150",
    "now_why": "Starting forward at about 30 minutes; cold threes keep his line just outside the Top 100.",
-   "outlook": "Denver's starting forward at about 30 minutes, a low-usage shooter beside Nikola Jokic and Jamal Murray who gives threes, steals and few turnovers. His three-point shot runs well below his past and should recover part of the way, but even then that line sits in the Top 150, not the Top 100. Low-30s minutes, as when Aaron Gordon or Christian Braun sat last season, would lift him back. Ankle trouble is the risk.",
+   "outlook": "Denver's starting forward at about 30 minutes, a low-usage shooter beside Nikola Jokic and Jamal Murray who gives threes, steals and few turnovers. His three-point shot runs well below his past and should recover part of the way, but even then that line sits in the Top 150, not the Top 100. He played low-30s minutes when Aaron Gordon or Christian Braun sat last season, his only route back toward the Top 100.",
    "deps": [
     {
      "k": "starter",
@@ -17049,12 +17067,12 @@
     "at": "2026-11-28T17:53:32Z"
    },
    "rank_now": 159,
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "scenarios": [],
    "change_why": "30-minute line ranks about 111th",
-   "outlook_at": "2026-11-28T17:53:32Z",
+   "outlook_at": "2026-12-06T12:58:18Z",
    "rv": 13,
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-22T09:59:43Z",
@@ -17867,7 +17885,7 @@
    ]
   },
   "Brandin Podziemski": {
-   "at": "2026-11-28T10:22:12Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "rank_now": 87,
    "tag": null,
@@ -17909,7 +17927,7 @@
     "at": "2026-11-22T06:58:34Z"
    },
    "outlook_at": "2026-11-28T10:22:12Z",
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-22T06:59:09Z",
@@ -18413,7 +18431,7 @@
    "window": "",
    "window_end": null,
    "now_why": "Starter and lead passer at about 26 minutes on half of last season's shots.",
-   "outlook": "Starts and runs Golden State's offense at about 26 minutes: assists, steals and blocks with almost no scoring, on half of last season's shots. Stephen Curry, Jimmy Butler III and Kristaps Porzingis being out has not changed his role or his shots. Blowouts cut his minutes, and free throws and turnovers hurt; his elbow is off the injury report. Last season's shot volume would lift him into the Top 150.",
+   "outlook": "Starts and runs Golden State's offense at about 26 minutes: assists, steals and blocks with almost no scoring, on half of last season's shots. Stephen Curry, Jimmy Butler III and Kristaps Porzingis being out has not changed his role or his shots. Blowouts cut his minutes, and free throws and turnovers hurt; his elbow is off the injury report. The gap to the Top 150 is last season's shot volume.",
    "deps": [
     {
      "k": "starter",
@@ -18438,9 +18456,9 @@
     "at": "2026-11-28T09:31:11Z"
    },
    "rank_now": 177,
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "scenarios": [],
-   "at": "2026-11-28T09:31:11Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "history": [
     {
@@ -18543,7 +18561,8 @@
      "rank_now": 186,
      "rv": 11
     }
-   ]
+   ],
+   "outlook_at": "2026-12-06T12:58:18Z"
   },
   "Brandon Williams": {
    "role": "own",
@@ -20958,7 +20977,7 @@
    "outlook_at": "2026-11-27T12:22:56Z",
    "rv": 13,
    "change_why": "projection puts him at Top 60",
-   "at": "2026-11-28T08:55:00Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-27T12:23:28Z",
@@ -21049,7 +21068,7 @@
      "now_why": "Starting point guard at 32 minutes; FG below last year's, turnovers very low."
     }
    ],
-   "checked_at": "2026-12-06T09:56:16Z"
+   "checked_at": "2026-12-06T12:57:07Z"
   },
   "Scottie Barnes": {
    "role": "own",
@@ -24132,7 +24151,7 @@
    ]
   },
   "Dillon Brooks": {
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "rank_now": 199,
    "window": "",
    "window_end": null,
@@ -24162,7 +24181,7 @@
    "tier": "150+",
    "role": "own",
    "scenarios": [],
-   "at": "2026-11-28T09:31:11Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "history": [
     {
@@ -25539,8 +25558,8 @@
     "at": "2026-11-27T15:43:53Z"
    },
    "outlook_at": "2026-11-27T15:43:53Z",
-   "checked_at": "2026-12-06T09:56:16Z",
-   "at": "2026-11-27T15:44:53Z",
+   "checked_at": "2026-12-06T12:57:07Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "history": [
     {
@@ -29671,9 +29690,9 @@
    },
    "rank_now": 108,
    "rv": 13,
-   "checked_at": "2026-12-06T09:56:16Z",
+   "checked_at": "2026-12-06T12:57:07Z",
    "scenarios": [],
-   "at": "2026-11-28T10:22:12Z",
+   "at": "2026-12-06T12:57:07Z",
    "outlook_at": "2026-11-28T10:22:12Z",
    "history": [
     {
@@ -30889,7 +30908,7 @@
    },
    "rv": 13,
    "change_why": "projection puts him at Top 10",
-   "at": "2026-11-28T08:55:00Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-22T06:59:09Z",
@@ -31006,7 +31025,7 @@
      "rv": 11
     }
    ],
-   "checked_at": "2026-12-06T09:56:16Z"
+   "checked_at": "2026-12-06T12:57:07Z"
   },
   "Josh Hart": {
    "role": "own",
@@ -32113,7 +32132,7 @@
    "checked_at": "2026-12-03T10:01:30Z"
   },
   "Luka Doncic": {
-   "at": "2026-11-28T17:53:32Z",
+   "at": "2026-12-06T12:57:07Z",
    "role": "own",
    "tier": "Top 10",
    "ros": "Top 10",
@@ -32226,7 +32245,7 @@
     }
    ],
    "outlook_at": "2026-11-28T17:53:32Z",
-   "checked_at": "2026-12-06T09:56:16Z"
+   "checked_at": "2026-12-06T12:57:07Z"
   },
   "Walker Kessler": {
    "ros_range": [
@@ -37649,8 +37668,8 @@
    "return": "2026-12-21",
    "rv": 13,
    "outlook_at": "2026-11-28T17:53:32Z",
-   "checked_at": "2026-12-06T09:56:16Z",
-   "at": "2026-11-28T17:53:32Z",
+   "checked_at": "2026-12-06T12:57:07Z",
+   "at": "2026-12-06T12:57:07Z",
    "history": [
     {
      "at": "2026-11-28T09:50:42Z",
@@ -38534,8 +38553,8 @@
     "at": "2026-11-28T09:31:11Z"
    },
    "tag": null,
-   "checked_at": "2026-12-06T09:56:16Z",
-   "at": "2026-11-28T09:31:11Z",
+   "checked_at": "2026-12-06T12:57:07Z",
+   "at": "2026-12-06T12:57:07Z",
    "rv": 13,
    "history": [
     {
@@ -45164,17 +45183,27 @@
     "150+",
     "150+"
    ],
-   "role": "own",
-   "window": "",
-   "window_end": null,
-   "scenarios": [],
-   "rank_now": 294,
-   "now_why": "Backup guard at about 22 minutes; extra minutes while Lillard is out do not lift his line.",
-   "outlook": "Backup guard behind Ja Morant. The veteran guard's absence lifted him to 31 minutes a night in three games, against 23 with him playing, but he is due back soon and Henderson makes too few shots, so at 22 minutes he sits outside the Top 150. Robert Williams III is out too, and Shaedon Sharpe's long absence keeps the guard rotation short.",
+   "role": "borrowed",
+   "window": "until Lillard back ~Dec 12",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "if 34 min at 46% FG",
+     "p": "possible"
+    }
+   ],
+   "rank_now": 269,
+   "now_why": "Backup guard playing 33 minutes with Lillard and Holiday out; still outside the Top 150 at those rates.",
+   "outlook": "Backup guard behind Ja Morant, playing 33 to 34 minutes lately with Damian Lillard and Jrue Holiday out; ESPN expects both back within about a week. Shaedon Sharpe's long absence keeps the guard group short. At 31 minutes and his usual shooting he ranks around 176th, and with the guards back he returns to about 22 minutes. Only 34 minutes at his recent 46% shooting reaches the Top 100.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Damian Lillard"
+    },
+    {
+     "k": "mate_out",
+     "p": "Jrue Holiday"
     },
     {
      "k": "starter",
@@ -45182,21 +45211,43 @@
     },
     {
      "k": "min",
-     "lo": 19,
-     "hi": 27
+     "lo": 24,
+     "hi": 32
     }
    ],
    "proj": {
     "min": 22,
-    "why": "Backup guard at about 22 minutes with the full guard group; his shooting stays poor.",
-    "at": "2026-12-02T18:01:54Z"
+    "mate": {
+     "p": "Damian Lillard",
+     "min_out": 31,
+     "min_back": 22,
+     "back_sure": false
+    },
+    "why": "Backup guard at about 22 minutes with the full guard group; about 31 while Lillard and Holiday are out.",
+    "at": "2026-12-06T12:58:18Z"
    },
    "rv": 13,
-   "change_why": "Morant back; Lillard due soon",
-   "outlook_at": "2026-12-02T18:01:54Z",
-   "checked_at": "2026-12-04T09:54:38Z",
-   "at": "2026-12-04T09:54:38Z",
+   "outlook_at": "2026-12-06T12:58:18Z",
+   "checked_at": "2026-12-06T12:58:18Z",
+   "at": "2026-12-06T12:58:18Z",
    "history": [
+    {
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 294,
+     "rv": 13,
+     "now_why": "Backup guard at about 22 minutes; extra minutes while Lillard is out do not lift his line.",
+     "window": "",
+     "window_end": null,
+     "change_why": "Morant back; Lillard due soon",
+     "at": "2026-12-06T12:57:07Z"
+    },
     {
      "at": "2026-11-27T16:17:12Z",
      "tier": "150+",
@@ -45271,7 +45322,13 @@
      "rank_now": 429,
      "rv": 10
     }
-   ]
+   ],
+   "trigger": {
+    "if": "Lillard and Holiday are back and minutes fall under 24",
+    "then": "DROP"
+   },
+   "change_why": "33-34 minutes with guards out",
+   "window_end": "2026-12-12"
   },
   "Larry Nance Jr.": {
    "ros": "150+",
