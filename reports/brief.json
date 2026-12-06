@@ -5,31 +5,6 @@
  "moves": [],
  "pool": [
   {
-   "name": "Jordan Goodwin",
-   "team": "PHX",
-   "owner": "FA",
-   "pos": [
-    "G"
-   ],
-   "pos_verified": false,
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes reach 26+",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-11-28",
-    "window": null
-   },
-   "note": "Neemias Queta'den iyi değil (görüşe göre)"
-  },
-  {
    "name": "Aaron Gordon",
    "team": "DEN",
    "owner": "FA",
@@ -209,6 +184,31 @@
     "window": null
    },
    "note": "Neemias Queta'den iyi değil (görüşe göre)"
+  },
+  {
+   "name": "Will Riley",
+   "team": "WAS",
+   "owner": "FA",
+   "pos": [
+    "G"
+   ],
+   "pos_verified": false,
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "150+",
+     "150+"
+    ],
+    "up": "Top 150",
+    "up_if": "if minutes reach 30+",
+    "why": "",
+    "label": null,
+    "role": "own",
+    "at": "2026-12-04",
+    "window": null
+   },
+   "note": "Neemias Queta'den iyi değil (görüşe göre)"
   }
  ],
  "stash": [
@@ -286,6 +286,35 @@
     "window": {
      "tier": "Top 150",
      "end": "2026-12-07",
+     "source": "görüş"
+    }
+   }
+  },
+  {
+   "name": "Norman Powell",
+   "team": "CHI",
+   "owner": "Underwood",
+   "pos": [
+    "F",
+    "G"
+   ],
+   "pos_verified": true,
+   "view": {
+    "week": "150+",
+    "ros": "Top 100",
+    "range": [
+     "Top 60",
+     "Top 100"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "sakat, dönüş ~10.12 (oynayacağı haftadan sonra)",
+    "label": "ROSTER",
+    "role": "out",
+    "at": "2026-12-03",
+    "window": {
+     "tier": "Top 100",
+     "end": "2026-12-10",
      "source": "görüş"
     }
    }
@@ -476,12 +505,26 @@
   }
  ],
  "protected": [
-  "Zach LaVine",
   "Austin Reaves",
-  "Tyler Herro",
-  "Karl-Anthony Towns"
+  "Karl-Anthony Towns",
+  "Tyler Herro"
  ],
  "alerts": [
+  {
+   "player": {
+    "name": "Norman Powell",
+    "team": "CHI",
+    "owner": "Underwood",
+    "pos": [
+     "F",
+     "G"
+    ],
+    "pos_verified": true
+   },
+   "texts": [
+    "Out: Head coach Tiago Splitter said Saturday that Powell (hamstring) has resumed participating in portions of pract"
+   ]
+  },
   {
    "player": {
     "name": "Matisse Thybulle",
@@ -496,21 +539,6 @@
    "texts": [
     "dakikası düştü: son 3 maç 19dk (önceki maçlar 25)"
    ]
-  },
-  {
-   "player": {
-    "name": "Zach LaVine",
-    "team": "SAC",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "Out: LaVine (knee) remains sidelined for at least two more weeks after an MRI revealed patellofemoral pain, James H"
-   ]
   }
  ],
  "matchup": {
@@ -522,18 +550,19 @@
   ],
   "trail": [
    "AST",
+   "STL",
    "BLK",
    "3PM",
    "FT%",
    "TO"
   ],
   "gp": [
-   22,
-   20
+   24,
+   22
   ],
   "left": [
-   29,
-   24
+   32,
+   27
   ]
  },
  "next": {
@@ -623,20 +652,20 @@
  },
  "lineup": {
   "start": [
-   "Matisse Thybulle",
    "Austin Reaves",
-   "Kel'el Ware",
-   "Alex Caruso",
-   "Tyler Herro",
-   "Karl-Anthony Towns",
-   "Buddy Hield",
-   "Moussa Diabate",
    "Grayson Allen",
-   "Charles Bassey"
+   "Karl-Anthony Towns",
+   "Charles Bassey",
+   "Kel'el Ware",
+   "Moussa Diabate",
+   "Matisse Thybulle",
+   "Buddy Hield",
+   "Alex Caruso",
+   "Tyler Herro"
   ],
   "bench": [
-   "Zach LaVine",
-   "Neemias Queta"
+   "Neemias Queta",
+   "Norman Powell"
   ]
  },
  "my_roster": [
@@ -819,24 +848,6 @@
    }
   },
   {
-   "name": "Zach LaVine",
-   "view": {
-    "week": "150+",
-    "ros": "Top 100",
-    "range": [
-     "Top 60",
-     "Top 100"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "sakat, dönüş ~16.12 (oynayacağı haftadan sonra)",
-    "label": "STASH",
-    "role": "out",
-    "at": "2026-12-03",
-    "window": null
-   }
-  },
-  {
    "name": "Neemias Queta",
    "view": {
     "week": "Top 150",
@@ -870,6 +881,28 @@
     "role": "own",
     "at": "2026-12-05",
     "window": null
+   }
+  },
+  {
+   "name": "Norman Powell",
+   "view": {
+    "week": "150+",
+    "ros": "Top 100",
+    "range": [
+     "Top 60",
+     "Top 100"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "sakat, dönüş ~10.12 (oynayacağı haftadan sonra)",
+    "label": "ROSTER",
+    "role": "out",
+    "at": "2026-12-03",
+    "window": {
+     "tier": "Top 100",
+     "end": "2026-12-10",
+     "source": "görüş"
+    }
    }
   }
  ],
@@ -1073,7 +1106,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-06T13:03:59+00:00",
+ "generated_utc": "2026-12-06T17:51:48+00:00",
  "last_game_date": "2026-12-05",
  "notes": []
 }
