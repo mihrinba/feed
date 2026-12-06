@@ -9289,8 +9289,11 @@ function ptable(w, team, compact){
   const dash = '<td class="sh kp">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="sh kp kp2">–</td>' + (wide ? '<td class="wx">–</td><td class="wx">–</td>' : '') + '<td class="kc">–</td>'.repeat(6) + '<td class="kt">–</td>';
   const OUTR = dash; let nTd = 0, dimR = false;   // S250 (Serhat 21 Kas 02:49): Today — no "OUT" across the row; dashes, and the row is faded
   const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp${LUSEL === SID(s) && LUED === team ? ' lusel' : ''}">${LUPS(w, team, s, 'rp')}<td class="n"><b><span>EMPTY</span></b><small>no player in this slot</small></td>${dash}</tr>`;
-    const PR = !today && H2 ? PARTR(w, s, HK ? HR : [w.start, w.end]) || (bn && HK ? HR : null) : null;   // F210: his days in the half (Total: his part of the matchup)
-    const l = PR ? lineR(w, s.player, PR[0], PR[1]) : H2 && !today && s.part ? null : lineOf(w, s.player, today ? 'today' : 'week'), L = PR && (HK || s.part) ? leftR(w, s, PR[0], PR[1]) : leftOf(w, s);
+    // K840 (Serhat 6 Ara 16:38 "düzelt her şeyi"): the other half's starter on this half's bench (OFFH: "STARTS WK 2" / "WK 1 ONLY") has no games
+    // here — an auto-filled pick-up showed "2/0 GP" with his free-agent games of the 1st half; the Yahoo lineup shows 0/0 (seg_ranges)
+    const OH = bn && HK && s.part && !PARTR(w, s, HR);
+    const PR = OH ? null : !today && H2 ? PARTR(w, s, HK ? HR : [w.start, w.end]) || (bn && HK ? HR : null) : null;   // F210: his days in the half (Total: his part of the matchup)
+    const l = OH ? null : PR ? lineR(w, s.player, PR[0], PR[1]) : H2 && !today && s.part ? null : lineOf(w, s.player, today ? 'today' : 'week'), L = OH ? 0 : PR && (HK || s.part) ? leftR(w, s, PR[0], PR[1]) : leftOf(w, s);
     if (!bn) { left += L; if (l) { tot.gp += l.gp; KEYS.forEach(c => tot[c] += l[c]); } }
     let sub, row, gpH = ""; rpM = ''; dimR = false;
     if (today) { const g = gameOf(s), lm = l && LV.today && LV.today.players ? LV.today.players[nm(s.player)] : null; if (lm && lm.min > 0) rpM = Math.round(lm.min);   // Serhat 14 Kas: tonight's minutes, under the slot (the numbers keep their room)
@@ -9357,7 +9360,7 @@ function ptable(w, team, compact){
   const f210b = !H2 ? '' : HK ? (() => { const R = HR, done = w.final || t0 > R[1], live = !done && t0 >= R[0] && isCur, dl = live ? Object.keys(D.nsched || {}).filter(d => d > t0 && d <= R[1]).length : 0;
       return `<div class="phb">${done ? '<i class="phf">FINAL</i>' : live ? '<i class="phv">LIVE</i>' : ''}<span>${HK === 1 ? '1st' : '2nd'} week · <b>${fmR(R)}</b> · ${done ? 'counts toward the total' : live ? (today ? 'today' : dl ? `${dl} day${dl > 1 ? 's' : ''} left` : 'last day') : HK === 1 ? 'lineup locks Mon ' + esc(V1D(R[0])) : 'new lineup Mon ' + esc(V1D(R[0]))}</span></div>`; })()
     : `<div class="phb"><span>Both weeks · <b>${fmR([w.start, w.end])}</b> · this decides the matchup</span></div>`;
-  const NCX = H2 && !HK && !today ? roster(w, team).filter(x => x.part && x.player).map(x => { const o = x.part[0] > w.start ? [w.start, addDay(x.part[0], -1)] : [addDay(x.part[1], 1), w.end], l = lineR(w, x.player, o[0], o[1]);
+  const NCX = H2 && !HK && !today ? roster(w, team).filter(x => x.part && x.player && !x.af).map(x => { const o = x.part[0] > w.start ? [w.start, addDay(x.part[0], -1)] : [addDay(x.part[1], 1), w.end], l = lineR(w, x.player, o[0], o[1]);
       return l ? `<b>${esc(pshort(x.player).replace(/^[A-Z]\. /, ''))} wk ${o[0] < H2 ? 1 : 2}</b> · ${l.gp} GP, ${l.pts} PTS` : ''; }).filter(Boolean) : [];
   // F157c (Serhat 21 Kas 03:52, "kadro değiştirirken / istatistiklere bakarken eşleşme skoru ve rakibin toplamı git-gel yapmadan görünsün"): the opponent's
   // totals for the same view (week / half / today) right under ours, each category green where we lead, red where they lead

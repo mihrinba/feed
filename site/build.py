@@ -48,7 +48,7 @@ def pending(wk):
     ros, il = _r["teams"], _r.get("il") or {}
     out = {}
     for t, slots in wk["lineups"].items():
-        locked = {s["player"] for s in slots}
+        locked = {s["player"] for s in slots if s.get("player")}   # K840: an empty slot (player None) is not a player
         cur = set(ros.get(t, [])) | set(il.get(t, []))          # IL players are still on the roster (not a drop)
         add, drop = sorted(cur - locked), sorted(locked - cur)
         if add or drop:

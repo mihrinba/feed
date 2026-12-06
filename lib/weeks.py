@@ -73,7 +73,11 @@ def merge_segments(w):
     Returns the week with one merged lineup per team — the latest lineup, plus anyone who started in an earlier part (still a starter, with
     "part": [first day, last day]) — and "seg_ranges": {player: [[from, to], …]} for every player whose starter days do not cover the whole
     week, so totals count a player only on the days he started. A week without segments comes back unchanged."""
-    segs = sorted(w.get("segments") or [], key=lambda g: g["from"])
+    # K840: a slot Yahoo shows empty (player None, e.g. a dropped starter) is no player — the site counts the open slot itself (slotFill)
+    clean = lambda L: {t: [s for s in sl if s.get("player")] for t, sl in (L or {}).items()}
+    if any(not s.get("player") for L in [w.get("lineups")] + [g.get("lineups") for g in (w.get("segments") or [])] for sl in (L or {}).values() for s in sl):
+        w = {**w, "lineups": clean(w.get("lineups"))} if w.get("lineups") else dict(w)
+    segs = sorted([{**g, "lineups": clean(g.get("lineups"))} for g in (w.get("segments") or [])], key=lambda g: g["from"])
     if not segs or not w.get("lineups"):
         return w
     import datetime as _d
