@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-05_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Norman Powell (ROS Top 60–100 · ROSTER · sakat, dönüş ~10.12 (oynayacağı haftadan sonra) · görüş 2026-12-03); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-06 · H7 5 maç · son 2 maç: 26dk 8.0p 3.5r 1.0 3PM FG %41 — Neemias Queta'den iyi değil (görüşe göre)
@@ -46,10 +46,10 @@ _Son maç günü: 2026-12-05_
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 12)
   - son 2 maç: 9dk 5.5p 0.5r 1.0s 1.5 3PM · gelecek hafta 4 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-11-25
-  - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf); Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce); RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf); RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor; Kawhi Leonard yokken 20dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 25dk 6.0p 5.0r 1.0 3PM FG %41 · gelecek hafta 4 maç
 - **Svi Mykhailiuk (UTA)** — ROS 150+ · görüş 2026-11-30
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce)
   - son 20 maç: 20dk 7.2p 2.5r 1.6 3PM FG %39 · gelecek hafta 4 maç
 - **Jaylen Wells (MEM)** — ROS 150+ · görüş 2026-12-05
   - Veride: düzenli ilk 5 oyuncusu (~26dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -57,9 +57,9 @@ _Son maç günü: 2026-12-05_
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-12-04
   - Veride: dakikası arttı: son 3 maç 23dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~10.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor
   - son 2 maç: 26dk 9.0p 2.5r 1.0s 2.5 3PM FG %32 · gelecek hafta 4 maç
-- **Landry Shamet (NYK)** — ROS 150+ · görüş 2026-11-23
-  - Veride: ilk beşe girdi
-  - son 3 maç: 28dk 9.0p 2.7r 1.0s 2.0 3PM FG %47 · gelecek hafta 3 maç
+- **Corey Kispert (ATL)** — ROS 150+ · görüş 2026-11-25
+  - Veride: CJ McCollum yokken 16dk (normalde 12); CJ McCollum dönüşü ~19.12 bekleniyor
+  - son 4 maç: 17dk 9.5p 4.5r 2.0 3PM FG %45 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Norman Powell: Out: Head coach Tiago Splitter said Saturday that Powell (hamstring) has resumed participating in portions of pract
@@ -68,7 +68,7 @@ _Son maç günü: 2026-12-05_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, FG% · geride AST, STL, BLK, 3PM, FT%, TO · oynanan maç 24–22 · kalan maç 32–27
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 48
-- H7 önerilen ilk 10: Austin Reaves 4, Grayson Allen 5, Karl-Anthony Towns 5, Charles Bassey 4, Kel'el Ware 5, Moussa Diabate 5, Matisse Thybulle 4, Buddy Hield† 5, Alex Caruso 5, Tyler Herro 5 · yedek: Neemias Queta 5, Norman Powell 5
+- H7 önerilen ilk 10: Matisse Thybulle 4, Tyler Herro 5, Karl-Anthony Towns 5, Kel'el Ware 5, Grayson Allen 5, Buddy Hield† 5, Alex Caruso 5, Austin Reaves 4, Charles Bassey 4, Moussa Diabate 5 · yedek: Norman Powell 5, Neemias Queta 5
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +6%, REB +7%, BLK +5%, FT% -14%, TO -7%)
