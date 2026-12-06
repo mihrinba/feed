@@ -7694,11 +7694,9 @@ html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *:not(.g
 html body #out .gbx tbody tr.gbn td.gn small,html body #out .gbx tbody tr.gbn td.gn small *,html body .gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--ink) 45%,var(--card)) !important}
 /* K592 (Serhat 22 Kas 23:04, Herro's 40): minutes are grey in every row — my / my opponent's players too (they were ink) */
 html body #out .gbx tbody tr:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.me:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.opw:not(.gsec):not(.gbn) td.mn{color:color-mix(in srgb,var(--muted) 75%,transparent) !important;font-weight:400 !important}
-/* K593 (Serhat 22 Kas 23:07, "ilk 5 aynı görünmeli; benchte oyundakiler baskın"): during a live game who is on the floor changes nothing in
-   the box score — every starter looks the same, every bench row is the same soft grey (S339); no fade for the ones sitting, no bold for the ones playing */
-html body .gbx tbody tr.noc td{opacity:1 !important}
-html body .gbx tbody tr.oc:not(.gbn) td.gn b{font-weight:inherit !important}
-html body #out .gbx tbody tr.oc.gbn td,html body #out .gbx tbody tr.oc.gbn td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.oc.gbn td,html body .gbx tbody tr.oc.gbn td.gn b{color:color-mix(in srgb,var(--ink) 52%,var(--card)) !important;font-weight:400 !important}
+/* K593 (22 Kas, S341) kaldırıldı — S456 (Serhat 6 Ara 03:31, "eski hal olsun"): a live game's box shows the five on court at full ink, everyone else faded (S292, K484) */
+html body #out .gbx tbody tr.oc td,html body #out .gbx tbody tr.oc td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.oc td,html body .gbx tbody tr.oc td.gn b{color:var(--ink) !important;opacity:1 !important}
+html body .gbx tbody tr.noc td{opacity:.42 !important}
 /* K594 (Serhat 23 Kas 08:02): the panel that opens under Averages is as wide as the Averages box (10 px from the edges on phones, K584) */
 @media (max-width:699px){ html body .pc1 .avpn{margin-left:10px !important;margin-right:10px !important} }
 /* S298 / K603 (Serhat 23 Kas 12:22, K535'in yerine): phones — W-L-T in a narrow column after GB, small grey figures */
