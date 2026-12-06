@@ -57,9 +57,9 @@ _Son maç günü: 2026-12-05_
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-12-04
   - Veride: dakikası arttı: son 3 maç 23dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~10.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor
   - son 2 maç: 26dk 9.0p 2.5r 1.0s 2.5 3PM FG %32 · gelecek hafta 4 maç
-- **Corey Kispert (ATL)** — ROS 150+ · görüş 2026-11-25
-  - Veride: CJ McCollum yokken 16dk (normalde 12); CJ McCollum dönüşü ~19.12 bekleniyor
-  - son 4 maç: 17dk 9.5p 4.5r 2.0 3PM FG %45 · gelecek hafta 4 maç
+- **Landry Shamet (NYK)** — ROS 150+ · görüş 2026-11-23
+  - Veride: ilk beşe girdi
+  - son 3 maç: 28dk 9.0p 2.7r 1.0s 2.0 3PM FG %47 · gelecek hafta 3 maç
 
 ## 5. Kadrom
 - ⚠️ Norman Powell: Out: Head coach Tiago Splitter said Saturday that Powell (hamstring) has resumed participating in portions of pract
@@ -68,7 +68,7 @@ _Son maç günü: 2026-12-05_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, FG% · geride AST, STL, BLK, 3PM, FT%, TO · oynanan maç 24–22 · kalan maç 32–27
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 48
-- H7 önerilen ilk 10: Matisse Thybulle 4, Tyler Herro 5, Karl-Anthony Towns 5, Kel'el Ware 5, Grayson Allen 5, Buddy Hield† 5, Alex Caruso 5, Austin Reaves 4, Charles Bassey 4, Moussa Diabate 5 · yedek: Norman Powell 5, Neemias Queta 5
+- H7 önerilen ilk 10: Tyler Herro 5, Matisse Thybulle 4, Buddy Hield† 5, Kel'el Ware 5, Moussa Diabate 5, Alex Caruso 5, Karl-Anthony Towns 5, Austin Reaves 4, Grayson Allen 5, Charles Bassey 4 · yedek: Norman Powell 5, Neemias Queta 5
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +6%, REB +7%, BLK +5%, FT% -14%, TO -7%)
