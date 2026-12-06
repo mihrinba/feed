@@ -7694,8 +7694,9 @@ html body #out .gbx tbody tr.gbn td,html body #out .gbx tbody tr.gbn td *:not(.g
 html body #out .gbx tbody tr.gbn td.gn small,html body #out .gbx tbody tr.gbn td.gn small *,html body .gbx tbody tr.gbn .gow{color:color-mix(in srgb,var(--ink) 45%,var(--card)) !important}
 /* K592 (Serhat 22 Kas 23:04, Herro's 40): minutes are grey in every row — my / my opponent's players too (they were ink) */
 html body #out .gbx tbody tr:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.me:not(.gsec):not(.gbn) td.mn,html body .gbx tbody tr.opw:not(.gsec):not(.gbn) td.mn{color:color-mix(in srgb,var(--muted) 75%,transparent) !important;font-weight:400 !important}
+/* K830 (Serhat 6 Ara 04:03, Collins "Underwood" black on court): the owner label keeps its colour (mine orange) — only the numbers and the name go full ink */
 /* K593 (22 Kas, S341) kaldırıldı — S456 (Serhat 6 Ara 03:31, "eski hal olsun"): a live game's box shows the five on court at full ink, everyone else faded (S292, K484) */
-html body #out .gbx tbody tr.oc td,html body #out .gbx tbody tr.oc td *:not(.gl-lb):not(.itag),html body .gbx tbody tr.oc td,html body .gbx tbody tr.oc td.gn b{color:var(--ink) !important;opacity:1 !important}
+html body #out .gbx tbody tr.oc td,html body #out .gbx tbody tr.oc td *:not(.gl-lb):not(.itag):not(.gow):not(.goa):not(.gopp),html body .gbx tbody tr.oc td,html body .gbx tbody tr.oc td.gn b{color:var(--ink) !important;opacity:1 !important}
 html body .gbx tbody tr.noc td{opacity:.42 !important}
 /* K594 (Serhat 23 Kas 08:02): the panel that opens under Averages is as wide as the Averages box (10 px from the edges on phones, K584) */
 @media (max-width:699px){ html body .pc1 .avpn{margin-left:10px !important;margin-right:10px !important} }
@@ -8901,7 +8902,7 @@ const rosterRaw = (w, t) => (w && LUE[LUK(w, t)]) || ((w && w.lineups) || {})[t]
 // lineup (alerts reads rosterRaw); a week already locked (in progress / finished) is never filled. Cached per week, team and lineup edit.
 const roster = (w, t) => { const R = rosterRaw(w, t); if (!w || !w.upcoming || !R.length) return R;
   const need = (D.settings && D.settings.starters) || 10, st = R.filter(s => s.starter && s.player && s.pos !== 'IL'); if (st.length >= need) return R;
-  const key = 'af' + w.week + '|' + t + '|' + LUEV; if (cache[key]) return cache[key];
+  const key = 'af' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];   // K831 (Serhat 6 Ara 04:09–04:10, Wonderkid W8 EMPTY until a refresh): the live injury report changes who can fill
   const SL = D.slots || {}, want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = st.map(s => s.pos);
   const miss = []; want.forEach(q => { const i = have.findIndex(h => (h || '').toLowerCase() === q.toLowerCase()); if (i >= 0) have.splice(i, 1); else miss.push(q); });
   while (miss.length < need - st.length) miss.push('Util');
@@ -9649,7 +9650,7 @@ const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && (!played(w) || H2PRE(w))
 // K764 (Serhat 1 Ara 10:50, "2nd week'i edit edemiyorum"): a two-week matchup going on — its 2nd half can be edited on the 2nd wk tab until that half starts
 // (Yahoo locks it on its own Monday); the 1st half and Total stay locked once games are played
 const H2PRE = w => { const h = HALF2(w); return !!h && phOf(w) === 2 && HTODAY() < h; };
-function luSwapped(w, t, p, q, any){ const base = rosterRaw(w, t).map(x => ({...x})), a = base.find(x => x.player === p), b = base.find(x => x.player === q);
+function luSwapped(w, t, p, q, any){ const base = roster(w, t).map(x => { const y = {...x}; delete y.af; return y; }),   /* K832 (Serhat 6 Ara 04:10, Wonderkid W8 Curry ↔ Dieng "basıyorum bir şey olmuyor"): edits start from the auto-filled lineup (K734), not the raw one where Curry is still on the bench */ a = base.find(x => x.player === p), b = base.find(x => x.player === q);
   // K480 (Serhat 21 Kas 03:48, "edit lineup'ta IL'i değiştiremiyorum"): an IL slot swaps too — the player going into IL must be out (O / IL / on the out list)
   /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league) */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : any || SLOTOK(slot, n);   // K740: any = a what-if that ignores Yahoo eligibility
   // K718 / S397 (Serhat 27 Kas): an EMPTY starter slot is a target too ("∅Util"): the picked player moves into that slot (his old slot becomes the empty one)
