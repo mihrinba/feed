@@ -49205,28 +49205,25 @@
     "150+",
     "150+"
    ],
-   "tier": "150+",
+   "tier": "Top 100",
    "role": "borrowed",
-   "window": "until Wilson back ~Dec 13",
-   "window_end": "2026-12-13",
-   "scenarios": [
-    {
-     "dir": "up",
-     "tier": "Top 150",
-     "if": "if he keeps starting",
-     "p": "possible"
-    }
-   ],
-   "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits.",
-   "outlook": "Bench shooter at about 21 minutes while Caleb Wilson is out with a broken hand, against 13 with him. He starts at 28 to 30 minutes in games where Norman Powell also sits, and Josh Giddey is back in the lineup. Threes are almost all he offers, so he has roster value only while he starts.",
+   "window": "Powell back",
+   "window_end": "2026-12-10",
+   "scenarios": [],
+   "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after.",
+   "outlook": "He has started every game since Norman Powell hurt his hamstring, at about 29 minutes, and his threes make that a Top 100 line. Powell's return has slipped game by game, so the role may run longer than the date says. Once Powell is back he goes to the bench at about 21 minutes while Caleb Wilson is out, then the low teens.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Norman Powell"
+    },
     {
      "k": "mate_out",
      "p": "Caleb Wilson"
     },
     {
-     "k": "mate_out",
-     "p": "Norman Powell"
+     "k": "starter",
+     "v": true
     },
     {
      "k": "team",
@@ -49236,21 +49233,44 @@
    "proj": {
     "min": 14,
     "mate": {
-     "p": "Caleb Wilson",
-     "min_out": 21,
-     "min_back": 14
-    },
-    "fill": {
      "p": "Norman Powell",
-     "min": 28
+     "min_out": 29,
+     "min_back": 21,
+     "back_sure": false
     },
-    "why": "About 21 bench minutes while Wilson is out, near 28 as a starter while Powell sits, and the low teens after.",
-    "at": "2026-11-30T04:54:51Z"
+    "why": "About 29 minutes as a starter while Powell is out, near 21 off the bench while Wilson is still out, low teens after both are back.",
+    "at": "2026-12-06T03:37:25Z"
    },
    "rank_now": 186,
    "rv": 13,
-   "at": "2026-12-04T09:58:27Z",
+   "at": "2026-12-06T03:37:25Z",
    "history": [
+    {
+     "at": "2026-12-04T09:58:27Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Wilson back ~Dec 13",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 150",
+       "if": "if he keeps starting",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 186,
+     "rv": 13,
+     "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits."
+    },
     {
      "at": "2026-12-04T09:54:38Z",
      "tier": "Top 150",
@@ -49349,10 +49369,16 @@
     }
    ],
    "now_range": [
-    "Top 150",
-    "150+"
+    "Top 100",
+    "Top 150"
    ],
-   "change_why": "started with Powell and Wilson out"
+   "change_why": "Powell out since Nov 20",
+   "trigger": {
+    "if": "he goes back to the bench once Powell returns",
+    "then": "DROP"
+   },
+   "outlook_at": "2026-12-06T03:37:25Z",
+   "checked_at": "2026-12-06T03:37:25Z"
   },
   "Tony Bradley": {
    "role": "own",

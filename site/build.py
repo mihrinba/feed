@@ -1525,6 +1525,11 @@ def view_extra(v, gp=0, name=None, cr=None):
     # KR-49 (Serhat 22 Kas 13:57, K478): a free agent's WATCH comes from the newest note's call, not from an up-scenario alone
     if name and name not in _owned():
         lv, ps = last_verdict(name), TR.label_parts(lb) if lb else []
+        # K834 (Serhat 6 Ara, Hield: the Dec 4 note said "Nobody", the Dec 6 view puts him in a Top 100 window): a note's call older than the
+        # view no longer speaks for it — the label comes from the view (KR-84); only a note written after the view can overrule it (KR-49)
+        lvd = (_LV.get("d") or {}).get(name)
+        if lv and lvd and lvd[1] < str(v.get("at") or "")[:10]:
+            lv = None
         k779 = bool(ps) and ps[0] == "STREAM" and not out.get("label0") and str(lb).startswith("STREAM · until ") and v.get("role") == "borrowed"
         if k779:
             pass                                      # KR-79 (Serhat 1 Ara 15:49, Hield): a well-played borrowed role streams even if the last note said nobody

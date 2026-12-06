@@ -825,8 +825,18 @@ def main():
 
     def team_ctx(team):
         if team and team not in teams:
+            # K834 (Serhat 6 Ara 04:35, Hield: Powell out since Nov 20 read as a one-game absence): ESPN rolls the return date forward a game at
+            # a time (Dec 1 → Dec 3 → Dec 10), so each day's report looks short. How long he has really been gone: the team's games he has
+            # missed in a row and his last game; 4+ in a row is a long absence (proj.mate), whatever today's return date says
+            def streak(n):
+                td = sorted(d for d in team_dates.get(team, set()) if d <= today.isoformat())
+                pl = {r["date"] for r in by.get(n, []) if (r.get("min") or 0) > 0}
+                last = max(pl, default="")
+                miss = sum(1 for d in td if d > last)
+                return miss, last
             teams[team] = {"injuries": [{"name": i["name"], "status": i["status"], "return": i.get("return", ""),
-                                         "note": i.get("short", "")[:160]}
+                                         "note": i.get("short", "")[:160],
+                                         **(lambda m: {"missed_in_row": m[0], "last_game": m[1], **({"long_absence": True} if m[0] >= 4 else {})})(streak(i["name"]))}
                                         for i in inj if (ros.get(i["name"]) or {}).get("team") == team],
                            "next_week": week_games(team, nxt.isoformat())}
         return teams.get(team, {"injuries": [], "next_week": []})
@@ -1478,6 +1488,21 @@ def main():
     for _, _, n, why_ in sorted(c733)[:K730_PER_RUN]:
         DUE[n] = why_
         pool.add(n)
+    # K834 (Serhat 6 Ara 04:35, Hield: "bir oyuncuyu düzeltmek saçma, hatanın kaynağını bul"): a view that wrote a teammate's absence as a
+    # short fill (proj.fill: "the games he also sits") while that teammate has now missed 4+ of his team's games in a row is out of date by
+    # construction — ESPN rolls a long absence forward one game at a time. Review it: the absence is a dated window (proj.mate + window_end)
+    for n, v in PST.items():
+        f = (v.get("proj") or {}).get("fill") or {}
+        if n in DUE or not f.get("p") or v.get("role") == "out":
+            continue
+        tm = next((d.get("v") for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "team"), None) or ((by.get(n) or [{}])[-1].get("team"))
+        lastp = max((r["date"] for r in by.get(f["p"], []) if (r.get("min") or 0) > 0), default="")
+        miss = sum(1 for d in team_dates.get(tm, ()) if d > lastp)
+        if miss >= 4 and (I.get(f["p"]) or {}).get("status") in ("Out", "Day-To-Day"):
+            DUE[n] = (f"k834: the view counts {f['p']}'s absence as a short fill (games he also sits), but he has missed {miss} straight games "
+                      f"(last {lastp[5:] or 'none'}; ESPN now ~{str((I.get(f['p']) or {}).get('return') or '?')[5:10]}): write it as a dated window — "
+                      f"proj.mate with min_out / min_back, now_range and window_end — and the tier for that window")
+            pool.add(n)
     # K802 / KR-84 / KR-85 (Serhat 4 Ara 13:11–13:33: no hard limits): the label comes from the view; the code opens a review when his games
     # SINCE THE VIEW WAS WRITTEN rank outside the range the view gives for now (now_range in a window, else ros_range, else the tier). No
     # 14-day window, no game minimum beyond "more than one game" (one game is the game note's job, KR-85), no per-run cap (KR-81).

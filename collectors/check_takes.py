@@ -914,7 +914,7 @@ def check_v11(pn, v, cx, last_text):
             d = None
         if d is None:
             add("HATA", "v11_window_date", "now_range var ama window_end yok: kısa dönem sadece tarihli olayla")
-        elif d < TR.WINDOW_MIN_DAYS:
+        elif d < TR.WINDOW_MIN_DAYS and not _k834_long(v):   # K834: a long absence whose ESPN date rolls a game at a time is no "one or two games"
             add("HATA", "v11_window_short", f"kısa dönem {d} gün (en az {TR.WINDOW_MIN_DAYS}): bir iki maçlık yokluk grafiğe girmez, now_range yazma")
     # senaryolar: en çok 2, hedef bandın dışında ve yönüne uygun, koşul maç başı değeri değiştirebilecek bir şey
     sc = v.get("scenarios") or []
@@ -1557,6 +1557,40 @@ def check_k823(pn, v):
     return out
 
 
+def _k834_long(v):
+    """K834: a mate_out teammate who had missed 4+ of the team's games in a row when the view was written."""
+    at = str(v.get("at") or "")[:10]
+    team = next((d.get("v") for d in v.get("deps") or [] if isinstance(d, dict) and d.get("k") == "team"), None)
+    for d in v.get("deps") or []:
+        if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p") and team:
+            lastp = max((r["date"] for r in _box_rows(d["p"]) if r["date"] <= at and (r.get("min") or 0) > 0), default="")
+            td = {r["date"] for L in _BOX.values() for r in L if r.get("team") == team and lastp < r["date"] <= at}
+            if len(td) >= 4:
+                return True
+    return False
+
+
+def check_k834(pn, v):
+    """K834 (Serhat 6 Ara 04:35, Hield / Powell): `proj.fill` is a short absence (the games a teammate also sits). A teammate who had missed
+    4+ of the team's games in a row when the view was written is a long absence — ESPN rolls his return a game at a time — and goes in
+    `proj.mate` with a window. HATA from 6 Dec."""
+    f = (v.get("proj") or {}).get("fill") or {}
+    at = str(v.get("at") or "")[:10]
+    if not f.get("p") or at < "2026-12-06":
+        return []
+    mine = _box_rows(pn)
+    team = (mine[-1] if mine else {}).get("team")
+    if not team:
+        return []
+    tdates = sorted({r["date"] for L in _BOX.values() for r in L if r.get("team") == team and r["date"] <= at})
+    lastp = max((r["date"] for r in _box_rows(f["p"]) if r["date"] <= at and (r.get("min") or 0) > 0), default="")
+    miss = sum(1 for d in tdates if d > lastp)
+    if miss >= 4:
+        return [("HATA", "k834_fill_long", f"{pn}: proj.fill {f['p']} ama {f['p']} görüş yazıldığında üst üste {miss} maçtır yoktu (son maçı {lastp[5:] or '—'}): "
+                                         f"uzun yokluk — proj.mate (min_out / min_back) + now_range + window_end yaz (K834)")]
+    return []
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1572,6 +1606,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_k804(pn, v)
     out += check_k796(pn, v)
     out += check_k823(pn, v)
+    out += check_k834(pn, v)
     out += check_k729(pn, v)
     out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9
