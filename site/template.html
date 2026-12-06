@@ -8908,7 +8908,7 @@ function rosterH2(w, t, R){ const h = HALF2(w), SL = D.slots || {}, need = Objec
   const want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = in2.map(s => s.pos), miss = [];
   want.forEach(q => { const i = have.findIndex(x => (x || '').toLowerCase() === q.toLowerCase()); if (i >= 0) have.splice(i, 1); else miss.push(q); });
   const E = miss.map(q => ({pos: q, starter: true, part: [h, w.end], empty: true}));
-  const key = 'af2' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];
+  const key = 'af2' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key]; if (cache[key + '…']) return R; cache[key + '…'] = 1;   // K839: no re-entry while scoring the bench
   const OUT = new Set(D.out || []), P = [h, w.end], sc = s => { try { const x = pjLine(w, {...s, starter: true, part: P}); return x.g < .5 ? null : (PJZ(x.l, false) ?? -9); } catch (e) { return -9; } };
   const C = R.filter(s => !s.starter && s.player && s.pos !== 'IL' && !OUT.has(s.player)).map(s => [s, sc(s)]).filter(x => x[1] != null).sort((x, y) => y[1] - x[1]).slice(0, E.length);
   const used = new Set(C.map(x => x[0].player)); let i = 0;
@@ -8918,7 +8918,7 @@ function rosterH2(w, t, R){ const h = HALF2(w), SL = D.slots || {}, need = Objec
 // K734 / S412 (Serhat 28 Kas 22:35): a week still to start — empty starting slots are filled from the bench, best projected week first, whatever
 // the position (as if the manager shuffled the lineup so the player fits); filled players carry af (red name). The EMPTY tag still counts the real
 // lineup (alerts reads rosterRaw); a week already locked (in progress / finished) is never filled. Cached per week, team and lineup edit.
-const roster = (w, t) => { const R = rosterRaw(w, t); if (w && !w.upcoming && R.length && typeof H2PRE === 'function' && H2PRE(w)) return rosterH2(w, t, R); if (!w || !w.upcoming || !R.length) return R;
+const roster = (w, t) => { const R = rosterRaw(w, t); if (w && !w.upcoming && !w.final && R.length && typeof HALF2 === 'function' && HALF2(w) && HTODAY() < HALF2(w)) return rosterH2(w, t, R);   /* K839 (Serhat 6 Ara 15:55, "1+2 tutmuyor"): the 2nd half's auto-fill counts on every tab and the matchup card, not only on the 2nd wk tab (H2PRE needs that tab) */ if (!w || !w.upcoming || !R.length) return R;
   const need = (D.settings && D.settings.starters) || 10, st = R.filter(s => s.starter && s.player && s.pos !== 'IL'); if (st.length >= need) return R;
   const key = 'af' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];   // K831 (Serhat 6 Ara 04:09–04:10, Wonderkid W8 EMPTY until a refresh): the live injury report changes who can fill
   const SL = D.slots || {}, want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = st.map(s => s.pos);
