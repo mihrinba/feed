@@ -8901,10 +8901,24 @@ document.addEventListener('click', e => { if (!LUED || !e.target.closest) return
   e.stopPropagation(); e.preventDefault(); if (b && !b.disabled) b.click(); }, true);   // a row that cannot take the swap does nothing (no card while editing)
 const LUK = (w, t) => w.week + '|' + t;
 const rosterRaw = (w, t) => (w && LUE[LUK(w, t)]) || ((w && w.lineups) || {})[t] || [];
+// K837 (Serhat 6 Ara 12:00, Underwood W7-2: Collins dropped, Hield on the bench, no F slot to put him in): before the second half's lock an
+// empty slot of that half (lib/weeks keeps it, "empty") is filled from the bench like K734, for the half's days only; the filled player is red
+function rosterH2(w, t, R){ const h = HALF2(w), SL = D.slots || {}, need = Object.values(SL).reduce((a, b) => a + b, 0) || 10;
+  const in2 = R.filter(s => s.starter && s.player && !['BN', 'IL', 'IL+'].includes(s.pos) && (!s.part || s.part[1] >= h)); if (in2.length >= need) return R;
+  const want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = in2.map(s => s.pos), miss = [];
+  want.forEach(q => { const i = have.findIndex(x => (x || '').toLowerCase() === q.toLowerCase()); if (i >= 0) have.splice(i, 1); else miss.push(q); });
+  const E = miss.map(q => ({pos: q, starter: true, part: [h, w.end], empty: true}));
+  const key = 'af2' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];
+  const OUT = new Set(D.out || []), P = [h, w.end], sc = s => { try { const x = pjLine(w, {...s, starter: true, part: P}); return x.g < .5 ? null : (PJZ(x.l, false) ?? -9); } catch (e) { return -9; } };
+  const C = R.filter(s => !s.starter && s.player && s.pos !== 'IL' && !OUT.has(s.player)).map(s => [s, sc(s)]).filter(x => x[1] != null).sort((x, y) => y[1] - x[1]).slice(0, E.length);
+  const used = new Set(C.map(x => x[0].player)); let i = 0;
+  const F = C.map((x, j) => ({...x[0], pos: (E[j] || {}).pos || 'Util', starter: true, part: P, af: true}));
+  const out = R.filter(s => s.starter).concat(F, R.filter(s => !s.starter && !used.has(s.player)));
+  return cache[key] = out; }
 // K734 / S412 (Serhat 28 Kas 22:35): a week still to start — empty starting slots are filled from the bench, best projected week first, whatever
 // the position (as if the manager shuffled the lineup so the player fits); filled players carry af (red name). The EMPTY tag still counts the real
 // lineup (alerts reads rosterRaw); a week already locked (in progress / finished) is never filled. Cached per week, team and lineup edit.
-const roster = (w, t) => { const R = rosterRaw(w, t); if (!w || !w.upcoming || !R.length) return R;
+const roster = (w, t) => { const R = rosterRaw(w, t); if (w && !w.upcoming && R.length && typeof H2PRE === 'function' && H2PRE(w)) return rosterH2(w, t, R); if (!w || !w.upcoming || !R.length) return R;
   const need = (D.settings && D.settings.starters) || 10, st = R.filter(s => s.starter && s.player && s.pos !== 'IL'); if (st.length >= need) return R;
   const key = 'af' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];   // K831 (Serhat 6 Ara 04:09–04:10, Wonderkid W8 EMPTY until a refresh): the live injury report changes who can fill
   const SL = D.slots || {}, want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = st.map(s => s.pos);
@@ -9241,7 +9255,9 @@ function ptable(w, team, compact){
   let ros = slotFill(roster(w, team).filter(s => s.starter)).map(x => ({...x})), isCur = w === CUR && LIVEOK;
   const H2 = HALF2(w), HK = H2 ? phOf(w) : 0, HR = HK ? HALFR(w, HK) : null;   // F210: the half shown (0 = Total)
   const OFFH = HK ? ros.filter(x => x.player && !PARTR(w, x, HR)) : [];   // F210: a starter of the other half sits on this half's bench
-  if (HK) { ros = ros.filter(x => !OFFH.includes(x)); OFFH.forEach(x => { x._tg = `<i class="phtg ${x.part && x.part[1] < HR[0] ? 'pho' : 'phn'}">${x.part && x.part[1] < HR[0] ? 'WK 1 ONLY' : 'STARTS WK 2'}</i>`; });
+  // K837 (Serhat 6 Ara 12:00, Underwood W7-2: Collins dropped, Edit had no empty F for Hield): a half's empty slots are counted on that
+  // half's starters — over the whole matchup Thybulle (1st half only) still filled the third F
+  if (HK) { ros = slotFill(ros.filter(x => !OFFH.includes(x) && !x.empty)).map(x => x.empty ? {...x, part: [HR[0], HR[1]]} : x); OFFH.forEach(x => { x._tg = `<i class="phtg ${x.part && x.part[1] < HR[0] ? 'pho' : 'phn'}">${x.part && x.part[1] < HR[0] ? 'WK 1 ONLY' : 'STARTS WK 2'}</i>`; });
     ros.forEach(x => { if (x.part && x.part[0] > w.start && HK === 2) x._tg = '<i class="phtg phi">IN</i>'; }); }
   else if (H2) ros.forEach(x => { if (x.part) x._tg = x.part[1] < w.end ? '<i class="phtg pho">WK 1</i>' : x.part[0] > w.start ? '<i class="phtg phi">WK 2</i>' : ''; });
   if (H2 && !HK) ros.filter(x => x.part && x.part[1] < w.end).forEach(x => { const y = ros.find(z => z !== x && z.part && z.part[0] > w.start && z.pos === x.pos && !z._pr); if (!y) return; y._pr = 1; ros.splice(ros.indexOf(x), 1); ros.splice(ros.indexOf(y), 0, x); });

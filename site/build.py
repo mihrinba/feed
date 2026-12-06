@@ -1348,6 +1348,19 @@ def active_watch(name):
 
 
 _INJR = None
+def _ret_merge():
+    """injRet: ESPN's return for players really out (K261); Claude's view return (player_state "return", F45) wins — unless ESPN, still
+    listing him out, now gives a later date (K836, Serhat 6 Ara 11:58, LaMelo: the Nov 30 view said Dec 6, ESPN had moved to Dec 10 and
+    the site counted Sunday's game: a long absence rolls forward, K834)."""
+    esp = {i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")}
+    out = dict(esp)
+    for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items():
+        r = str(v.get("return") or "")[:10]
+        if r:
+            out[n] = max(r, esp[n]) if n in esp else r
+    return out
+
+
 def _inj_ret():
     global _INJR
     if _INJR is None:
@@ -1716,9 +1729,7 @@ def main():
         "nstand": nba_standings(),   # F11
         "depth": depth_charts(),   # F224
         "rosAt": str((load_json(os.path.join(LEAGUE, "rosters.json"), {}) or {}).get("processed") or "")[:16],   # K744: Yahoo rosters as of (Amsterdam)
-        "injRet": {**{i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")},   # K261: only players really out
-                   **{n: v["return"][:10] for n, v in ((load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}).items()
-                      if v.get("return")}},   # F45: Claude's expected return (player_state "return") wins over ESPN's
+        "injRet": _ret_merge(),   # K261 + F45 + K836
         # K809 (Serhat 4 Ara 16:25 / 19:12, Powell ~Dec 10: "nereden geliyor?" → "düzelt"): a return date whose only source is ESPN's injury
         # table (the view's date is ESPN's and the view names no other source, return_src) — the site marks it "ESPN est."
         "retEst": {i["name"]: i["return"][:10] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) if is_out(i) and i.get("return")
