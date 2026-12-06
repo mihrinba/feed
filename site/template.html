@@ -10507,10 +10507,18 @@ function pcard(name){
       // Serhat 24 Kas 22:45 (DiVincenzo, no games yet): the projection's own minutes (ros.min) and usage from its per-game line, not this season's games
       const mR = pg.min || y.min || (S0 && S0.t.gp ? S0.t.min / S0.t.gp : 0), uR = pg.fga != null && mR ? usg({fga: pg.fga, fta: pg.fta || 0, tov: pg.tov || 0, min: mR}) : S0 ? usg(S0.t) : null;
       return row('ROS', meta(y.g != null ? +y.g : null, mR, uR), zt9(x.z), x.cells, x.rk, true, [mR, uR]); })() : '';
+    // F226 / S457 (Serhat 6 Ara 02:56 / 03:33, Bassey: "ara dönem varsa ara projeksiyonu da göstermeliyiz"): a dated stretch in the projection
+    // (a teammate out until ~date: ros.mate.now, its minutes and rank) gets its own purple row above ROS — "Until Dec 7 · Curry out"
+    const win = (() => { const M = ((PJc || {}).ros || {}).mate; if (!PJTABS.some(([k]) => k === 'ros') || !M || !M.now || !M.back || M.back <= nbaDay()) return '';
+      const l = M.now, zc = k => { if (!NBq || !NBq.lg || ((k === 'fg' || k === 'ft') && l[k + 'a'] == null)) return null; const v = k === 'fg' ? l.fgm - NBq.lg.fg * l.fga : k === 'ft' ? l.ftm - NBq.lg.ft * l.fta : k === 'tov' ? -l.tov : l[k]; return (v - NBq[k][0]) / (NBq[k][1] || 1); };
+      const Z = Object.fromEntries(CK.map(k => [k, zc(k)])), fv = (k, v) => v == null ? '–' : k === 'fg' || k === 'ft' ? (v >= 1 ? '1.0' : (+v).toFixed(2).replace(/^0/, '')) : (+v).toFixed(1);
+      const cells = `<div class="n1c avc">${CK.map(k => `<div class="${zcl(Z[k])}"><b>${fv(k, l[k])}</b></div>`).join('')}</div>`, mW = +M.min_out || 0, uW = l.fga != null && mW ? usg({fga: l.fga, fta: l.fta || 0, tov: l.tov || 0, min: mW}) : null;
+      const bk = new Date(M.back + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+      return row('Until ' + bk, `<i class="g2mt">${esc(lnm(M.p))} out · </i>` + meta(null, mW, uW), zt9(Z), cells, M.rank_now, true, [mW, uW]); })();
     const O = (older('rows') || []).map(r => { const mO = r.t.gp && r.t.min > 60 ? r.t.min / r.t.gp : r.t.min, uO = usg(r.t), tmO = (SFX[String(r.t.y || QY)] || [])[1];   /* K706 (Serhat 27 Kas 11:47): the team he played for that season, when we know it */ return row(r.lab + (tmO ? ' · ' + tmO : ''), meta(r.t.gp != null ? r.t.gp : r.t.g, mO, uO), zt9(r.z), cell9(r.t, r.z, true), r.rk, false, [mO, uO]); });
     const more = O.length > 1 ? `<details class="g2more"><summary>More seasons<span>${(older('rows') || []).slice(1).map(r => esc(r.lab)).join(' · ')}</span></summary>${O.slice(1).join('')}</details>` : '';
     const hd = `<div class="g2kh"><div class="n1c avc">${MUH}${CK.map(k => `<div><small>${CL[k]}</small></div>`).join('')}</div><span>RANK</span></div>`;
-    return `<div class="avpn g2p">${hd}${rec}${ros}${O[0] || ''}${more}</div>`; })();
+    return `<div class="avpn g2p">${hd}${rec}${win}${ros}${O[0] || ''}${more}</div>`; })();
   const cats = `${avBox}${avPanel}`;
   // a game's value: the per-game z-score on the Players page's scale (same means / spreads), averaged over the 9 categories
   const NB = (((D.norms || {})[LP.week] || {}).season || {}).pg;

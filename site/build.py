@@ -2,7 +2,7 @@
 Veri: data/league/<sezon>/sources/<kaynak>/weeks/*.json. Yoksa site/mock/weeks/ (ÖRNEK veri, sitede belirtilir).
 Bu betik advisor/ klasörünü ve strategy.json'u okumaz: site herkese eşit.
 """
-import datetime as dt, glob, json, os, shutil, sys
+import datetime as dt, glob, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -1557,6 +1557,10 @@ def view_extra(v, gp=0, name=None, cr=None):
     return out
 
 
+K825_CLR = re.compile(r"\b(not listed on the injury report|no longer (?:on|listed on) the injury report|off the injury report|removed from the injury report|"
+                      r"cleared to play|has been cleared|upgraded to available|will be available|is available|available to play|will play)\b", re.I)
+
+
 def news():
     """Son haber başlıkları (collectors/news.py): sadece başlık + tarih + kaynak; metin yok."""
     p = os.path.join(RAW, "news.json")
@@ -1575,6 +1579,12 @@ def news():
             except Exception:
                 continue
             if x.get("src") == "report" and (x.get("at") or "") >= cut and x.get("player") not in on:
+                # K825 (Serhat 6 Ara 02:57 / 03:34, Towns: "üstteki iki yorumu aynı"): no ESPN "no longer on the injury report" line when a
+                # RotoWire / ESPN news item within 12 hours already says he is cleared
+                t0 = dt.datetime.strptime(x["at"][:19], "%Y-%m-%dT%H:%M:%S")
+                near = lambda a: abs((dt.datetime.strptime(str(a)[:19], "%Y-%m-%dT%H:%M:%S") - t0).total_seconds()) <= 12 * 3600 if a else False
+                if any(n.get("src") != "report" and K825_CLR.search(n.get("t") or "") and near(n.get("at")) for n in out.get(x["player"], [])):
+                    continue
                 out.setdefault(x["player"], []).insert(0, {"t": x["t"], "at": x["at"], "src": "report", "ty": "Report", "url": ""})
     for k in out:
         out[k].sort(key=lambda n: n.get("at") or "", reverse=True)
