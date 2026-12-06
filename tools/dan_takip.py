@@ -32,6 +32,18 @@ CLAIMS = [
     ("Andrew Wiggins", "iyimser", "Bir şey yapmıyor, waiver", [151, 9999], None, "ROS"),
     ("Julian Champagnie", "iyimser", "Vassell döndü, yedeğe düşer, değeri gider", [151, 9999], None, "ROS"),
 ]
+# 6 Ara (Serhat 03:29 "değiştirmeyelim kalsın bakarız kim haklı sonra"; KR-58 aynı kaldı): Dan 5 Ara "Add, Drop or Hold" ile ayrıştıklarımız
+CLAIMS_1206 = [
+    ("Khaman Maluach", "kotumser", "Al: 26 dk ile ilk 5, 25+ dk'da Top 90 (FT %77, FG ~%60)", [61, 100], None, "ROS"),
+    ("Duncan Robinson", "iyimser", "Bırak: üçlük uzmanı, ~27 dk tavan, geçen yıl 27 dk'da #191", [151, 9999], None, "ROS"),
+    ("Brayden Burries", "iyimser", "6-8 hafta sürer, şimdilik tutulmaz", [151, 9999], None, "ROS"),
+    ("Isaiah Joe", "kotumser", "Cade ve Duren dönünce üçlük uzmanı, 24 dk'da ~130-150", [101, 150], "Cade Cunningham", "Cunningham döndükten sonra"),
+    ("Neemias Queta", "kotumser", "Savunma istatistiği / FT / top kaybı döner, bir dönem ~Top 80", [61, 100], None, "ROS"),
+]
+SETS = {"2026-11-15": dict(claims=None, eval_on="2026-11-29", start="2026-11-14", source="dan_youtube (Friday recap, 14 Kas; 13 Kas maçları)",
+                           report="reports/karsilastirma/2026-11-15.md", rv=12),
+        "2026-12-06": dict(claims=CLAIMS_1206, eval_on="2026-12-20", start="2026-12-05", source="dan_youtube (Add, Drop or Hold, 5 Ara)",
+                           report="reports/karsilastirma/2026-12-05-dan.md", rv=13)}
 FACTS = [("Dejounte Murray", "Takas olana kadar evine gönderildi; başka takımda iyi olur (buy low)",
           "Bizde yok (haberlerde 'ankle, out' + takas isteği; dönüş ~20 Kas). Kontrol: 29 Kas'a kadar NOP'ta oynadı mı, takas oldu mu?")]
 KEEP = ("tier", "ros", "ros_range", "now_range", "window", "window_end", "role", "rank_now", "now_why", "outlook", "change_why",
@@ -46,7 +58,9 @@ def our_range(v, after_window=False):
     return v.get("tier"), B(v["tier"]) if v.get("tier") in ("Top 20", "Top 35", "Top 60", "Top 100", "Top 150", "150+") else None
 
 
-def snapshot():
+def snapshot(key="2026-11-15"):
+    if key != "2026-11-15":
+        return snapshot_set(key)
     st = json.load(open(os.path.join(NBA_SEASON, "player_state.json"), encoding="utf-8"))
     P = st["players"]
     head = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
@@ -70,6 +84,28 @@ def snapshot():
     out["facts"] = [{"player": p, "dan": d, "check": c} for p, d, c in FACTS]
     os.makedirs(DIR, exist_ok=True)
     f = os.path.join(DIR, "2026-11-15_dan_youtube.json")
+    json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f)
+
+
+def snapshot_set(key):
+    """Later comparisons (SETS): same file shape, no FACTS."""
+    S_ = SETS[key]
+    st = json.load(open(os.path.join(NBA_SEASON, "player_state.json"), encoding="utf-8"))
+    P = st["players"]
+    head = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
+    out = {"created": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "eval_on": S_["eval_on"], "measure_start": S_["start"],
+           "source": S_["source"], "comparison_report": S_["report"],
+           "logic": {"rule_version": S_["rv"], "doc": "docs/claude_yorum.md", "notes": [], "commit": head, "player_state_updated": st.get("updated")},
+           "players": [], "facts": []}
+    for name, side, dan, rng, start, scope in S_["claims"]:
+        v = P.get(name, {})
+        t, r = our_range(v, bool(start) and start != "@self")
+        out["players"].append({"player": name, "we_are": side, "dan": dan, "dan_range": rng, "scope": scope, "measure_from": start,
+                               "ours_tier": t, "ours_range": r, "ours_ros": v.get("ros"), "ours_comment_at": v.get("at"),
+                               "ours_view": {k: v.get(k) for k in KEEP if k in v}, "ours_previous_view": (v.get("history") or [{}])[0]})
+    os.makedirs(DIR, exist_ok=True)
+    f = os.path.join(DIR, f"{key}_dan_youtube.json")
     json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f)
 
@@ -125,7 +161,7 @@ def evaluate(f, through):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "snapshot":
-        snapshot()
+        snapshot(a[1] if len(a) > 1 else "2026-11-15")
     else:
         th = a[a.index("--through") + 1] if "--through" in a else dt.date.today().isoformat()
         fs = [x for x in a[1:] if x.endswith(".json")] or [os.path.join(DIR, "2026-11-15_dan_youtube.json")]
