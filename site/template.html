@@ -8254,6 +8254,10 @@ html body .olk.o1 .o1trg b{font:700 12px/1 Inter,sans-serif;letter-spacing:.06em
    one piece — name, photo, slot and numbers at the same strength (box score bench tone, S339) */
 html body .ptb tr.bn td, html body .wt tr.bn td, html body .ptb tr.il td, html body .wt tr.il td{opacity:.5 !important}
 html body .ptb tr.bn td.n, html body .ptb tr.il td.n{opacity:1 !important} html body .ptb tr.bn td.n>*, html body .ptb tr.il td.n>*{opacity:.5 !important}
+/* F227 / S465: Edit's "Bench" target — a dashed card at the top of the bench while a starter is picked */
+html body .ptb tr.lubn td,html body .ptb tr.bn.lubn td,html body tr.lubn,html body tr.lubn *{opacity:1 !important}
+html body tr.lubn td.n b span,html body tr.lubn td.pn b{color:var(--pj, #6d4fd8)}
+html body tr.lubn{outline:1.5px dashed var(--pj, #6d4fd8);outline-offset:-2px;border-radius:16px}
 </style>
 </head>
 <body>
@@ -8904,8 +8908,9 @@ const rosterRaw = (w, t) => (w && LUE[LUK(w, t)]) || ((w && w.lineups) || {})[t]
 // K837 (Serhat 6 Ara 12:00, Underwood W7-2: Collins dropped, Hield on the bench, no F slot to put him in): before the second half's lock an
 // empty slot of that half (lib/weeks keeps it, "empty") is filled from the bench like K734, for the half's days only; the filled player is red
 function rosterH2(w, t, R){ const h = HALF2(w), SL = D.slots || {}, need = Object.values(SL).reduce((a, b) => a + b, 0) || 10;
-  const in2 = R.filter(s => s.starter && s.player && !['BN', 'IL', 'IL+'].includes(s.pos) && (!s.part || s.part[1] >= h)); if (in2.length >= need) return R;
-  const want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = in2.map(s => s.pos), miss = [];
+  const H2L = (R.hold || []).filter(x => !x.part || x.part[1] >= h);   // F227: a 2nd-half slot emptied in Edit is held
+  const in2 = R.filter(s => s.starter && s.player && !['BN', 'IL', 'IL+'].includes(s.pos) && (!s.part || s.part[1] >= h)); if (in2.length + H2L.length >= need) return R;
+  const want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = in2.map(s => s.pos).concat(H2L.map(x => x.pos)), miss = [];
   want.forEach(q => { const i = have.findIndex(x => (x || '').toLowerCase() === q.toLowerCase()); if (i >= 0) have.splice(i, 1); else miss.push(q); });
   const E = miss.map(q => ({pos: q, starter: true, part: [h, w.end], empty: true}));
   const key = 'af2' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key]; if (cache[key + '…']) return R; cache[key + '…'] = 1;   // K839: no re-entry while scoring the bench
@@ -8919,9 +8924,9 @@ function rosterH2(w, t, R){ const h = HALF2(w), SL = D.slots || {}, need = Objec
 // the position (as if the manager shuffled the lineup so the player fits); filled players carry af (red name). The EMPTY tag still counts the real
 // lineup (alerts reads rosterRaw); a week already locked (in progress / finished) is never filled. Cached per week, team and lineup edit.
 const roster = (w, t) => { const R = rosterRaw(w, t); if (w && !w.upcoming && !w.final && R.length && typeof HALF2 === 'function' && HALF2(w) && HTODAY() < HALF2(w)) return rosterH2(w, t, R);   /* K839 (Serhat 6 Ara 15:55, "1+2 tutmuyor"): the 2nd half's auto-fill counts on every tab and the matchup card, not only on the 2nd wk tab (H2PRE needs that tab) */ if (!w || !w.upcoming || !R.length) return R;
-  const need = (D.settings && D.settings.starters) || 10, st = R.filter(s => s.starter && s.player && s.pos !== 'IL'); if (st.length >= need) return R;
+  const HL = R.hold || [], need = ((D.settings && D.settings.starters) || 10) - HL.length, st = R.filter(s => s.starter && s.player && s.pos !== 'IL'); if (st.length >= need) return R;   // F227: a slot emptied in Edit is held
   const key = 'af' + w.week + '|' + t + '|' + LUEV + '|' + (D.out || []).join(','); if (cache[key]) return cache[key];   // K831 (Serhat 6 Ara 04:09–04:10, Wonderkid W8 EMPTY until a refresh): the live injury report changes who can fill
-  const SL = D.slots || {}, want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = st.map(s => s.pos);
+  const SL = D.slots || {}, want = Object.entries(SL).flatMap(([q, n]) => Array(n).fill(q.toUpperCase() === 'UTIL' ? 'Util' : q)), have = st.map(s => s.pos).concat(HL.map(h => h.pos));
   const miss = []; want.forEach(q => { const i = have.findIndex(h => (h || '').toLowerCase() === q.toLowerCase()); if (i >= 0) have.splice(i, 1); else miss.push(q); });
   while (miss.length < need - st.length) miss.push('Util');
   const OUT = new Set(D.out || []), sc = s => { try { const x = pjLine(w, {...s, starter: true}); return x.g < .5 ? null : (PJZ(x.l, false) ?? -9); } catch (e) { return -9; } };
@@ -9347,7 +9352,7 @@ function ptable(w, team, compact){
     return `<tr class="${l || PJM ? '' : 'dnp'}${hf}${gs}${today && dimR ? ' dimr' : ''}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${nameCell(s, sub, gpH)}${row}</tr>`; };
   const trs = ros.map(s => rowOf(s)).join('');
   const BNL = (!today || HK) && (PJM || w.upcoming || HK) ? OFFH.concat(roster(w, team).filter(s => !s.starter && s.player).map(x => ({...x}))) : [];   // F210: a half shows its bench (with the other half's starter)
-  const bnr = BNL.length ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
+  const LB = LUBN(w, team, 'rp', 'n', dash), bnr = BNL.length || LB ? `<tr class="bnh"><td colspan="${wide ? 15 : 11}">Bench · not counted</td></tr>` + LB + BNL.map(s => rowOf(s, 1)).join('') : '';
   // K390 (Serhat 17 Kas 18:38: "+15.92 sığmamış"): the value sits beside the label, the right side keeps games + the team's "+N out"
   // Serhat 17 Kas 22:46: "31.4/34 +4 out" — the confirmed outs are the +N, not inside the /N (as the team line "6 /34 +4 out")
   const LV7 = w === CUR && LIVEOK && !today, tmo = LV7 ? OUTT : teamMiss(w, team), totr = PJM ? `<tr class="tot pjr"><td class="rp"></td><td class="n"><b><span>${false && !isCur ? 'Per game' : 'Projected'}</span>${ZTAG(PJT.g ? ZT : null)}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${LV7 ? NT : Math.max(0, PJT.sched - PJT.pms)} GP${tmo ? ` <span class="mu-ox">+${tmo} out</span>` : ''}</small></td>${PJT.g ? cells(false && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)) : dash}</tr>`
@@ -9698,14 +9703,21 @@ function luSwapped(w, t, p, q, any){ const base = roster(w, t).map(x => { const 
   const days = x => !STR(x) ? [] : !x.part ? [1, 2] : [PARTR(w, x, HALFR(w, 1)) ? 1 : 0, PARTR(w, x, HALFR(w, 2)) ? 2 : 0].filter(Boolean);
   const setDays = (x, ds, pos) => { delete x.auto; if (!ds.length) { x.pos = 'BN'; x.starter = false; delete x.part; return; } x.starter = true; if (pos) x.pos = pos;
     if (ds.length === 2) delete x.part; else x.part = ds[0] === HK ? [HR[0], HR[1]] : [OR[0], OR[1]]; };
-  if (HK && ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op)) || inR(o)) return null; setDays(o, [...new Set([...days(o), HK])], P); return base; }
+  // F227 / S465 (Serhat 6 Ara 20:27 / 21:46, "bir adamı benche de atabilmek istiyorum"): a starter dropped on the "Bench" target goes to the
+  // bench and his slot stays EMPTY — it is held (base.hold: [{pos, part}]) so the auto-fill (K734 / K837) does not fill it again
+  base.hold = (rosterRaw(w, t).hold || []).map(h => ({...h}));
+  const BNT = '⤓BN'; if (p === BNT || q === BNT) { const S = base.find(x => x.player === (p === BNT ? q : p)); if (!S || !STR(S) || S.pos === 'IL' || (HK && !inR(S))) return null;
+    const pos = S.pos; if (HK) setDays(S, days(S).filter(d => d !== HK), pos); else setDays(S, []);
+    base.hold.push(HK ? {pos, part: [HR[0], HR[1]]} : {pos}); return base; }
+  const unhold = P => { const i = base.hold.findIndex(h => (h.pos || '').toLowerCase() === (P || '').toLowerCase() && (!HK || !h.part || PARTR(w, h, HR))); if (i >= 0) base.hold.splice(i, 1); };
+  if (HK && ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op)) || inR(o)) return null; setDays(o, [...new Set([...days(o), HK])], P); unhold(P); return base; }
   // Serhat 29 Kas 10:14 (Collins ↔ Bassey on 2nd wk): two players who both start this half (or both sit) only trade slots — nobody's days change
   if (HK && a && b && inR(a) === inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { if (!any && (!SLOTOK(a.pos, q) || !SLOTOK(b.pos, p))) return null;
     if (inR(a)) { const t0 = a.pos; a.pos = b.pos; b.pos = t0; } delete a.auto; delete b.auto; return base; }
   if (HK && a && b && inR(a) !== inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { const S = inR(a) ? a : b, B = S === a ? b : a, pos = S.pos;
     if (!any && !SLOTOK(pos, B.player)) return null;
     setDays(S, days(S).filter(d => d !== HK), pos); setDays(B, [...new Set([...days(B), HK])], pos); return base; }
-  if (ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op))) return null; o.pos = P; o.starter = true; delete o.auto; return base; }
+  if (ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op))) return null; o.pos = P; o.starter = true; delete o.auto; unhold(P); return base; }
   if (!a || !b || !fit(a.pos, q) || !fit(b.pos, p)) return null;
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
@@ -9731,6 +9743,10 @@ function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !SID(s)) return `<
   return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}${tr && tr.inel ? ' inel' : ''}"${tr && tr.inel ? ' title="Not eligible for this slot on Yahoo: the score is a what-if"' : ''} data-lus="${esc(SID(s))}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
 function LUD(w, t, s){ if (LUED !== t || !LUSEL || LUSEL === s.player) return ''; const r = luTry(w, t, LUSEL, s.player); if (!r) return '';
   return `<span class="lud${r.inel ? ' inel' : ''}"${r.inel ? ' title="Not eligible for this slot on Yahoo: what-if only"' : ''}>${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span>`; }   // F189 (design E2): the score and the change, no arrow, no pill
+// F227 / S465 (Serhat 6 Ara 20:27): with a starter picked in Edit, the bench gets a target — "Bench": he sits, his slot stays EMPTY (held,
+// not auto-filled), with the what-if score like every other target
+function LUBN(w, t, sc, nc, dash){ if (LUED !== t || !EDOK(w, t) || !LUSEL || LUSEL.startsWith('∅')) return ''; const r = luTry(w, t, LUSEL, '⤓BN'); if (!r) return '';
+  return `<tr class="dnp bn lubn"><td class="${sc}"><button class="lus lubnb" data-lus="⤓BN" data-luw="${w.week}" data-lut="${esc(t)}">BN</button></td><td class="${nc}"><b><span>To the bench</span></b><small>${esc(pshort(LUSEL))} sits · his slot stays empty</small><span class="lud">${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span></td>${dash}</tr>`; }
 // S244: the roster's bar for next week — "Edit lineup"; once changed, just "Different from Yahoo" (Serhat: "uzun uzun yazma sadece farklı de")
 const LUDIF = (w, t) => { const e = LUE[LUK(w, t)]; if (!e) return false; const y = ((w.lineups || {})[t] || []), m = x => x.map(s => s.pos + ':' + s.player).sort().join('|'); return m(e) !== m(y); };
 function RLUPS(w, t, s){ if (LUED !== t || !s.player) return `<td class="sl">${esc(s.pos)}</td>`;
@@ -12469,7 +12485,7 @@ function wtable(w, team){
     const hf = H2 && s.part ? (s.part[1] < w.end ? ' f210o' : s.part[0] > w.start ? ' f210i' : '') : '';
     return `<tr class="${l || soon ? '' : 'dnp'}${hf}${gst}${PJM && (!bn || PRE) ? ' pjr' : ''}${bn ? ' bn' : ''}${LUSEL === s.player && LUED === team ? ' lusel' : ''}" data-pc="${esc(s.player)}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>${onCourt(s) ? '<i class="oc"></i>' : ''}${NMS(s.player)}</b><small>${sub}${inj ? ` · <i class="ijs">${esc(inj)}</i>` : ''}</small></td>${row}</tr>`; };
   const BNL = !today && w !== CUR && (PJM || w.upcoming) ? roster(w, team).filter(s => !s.starter && s.player) : [];   // K366: bench under the total; Serhat 20 Kas 13:57: not in the live week (its weekly total is the starters only)
-  const trs = ros.map(s => rowOf(s)).join(''), bnr = BNL.length ? `<tr class="bnh"><td colspan="12">Bench · not counted</td></tr>` + BNL.map(s => rowOf(s, 1)).join('') : '';
+  const trs = ros.map(s => rowOf(s)).join(''), LB = LUBN(w, team, 'ps', 'pn', dash), bnr = BNL.length || LB ? `<tr class="bnh"><td colspan="12">Bench · not counted</td></tr>` + LB + BNL.map(s => rowOf(s, 1)).join('') : '';
   const totr = PJM ? `<tr class="tt pjr"><td class="ps"></td><td class="pn"><b>${pjPG && !isCur ? 'Per game' : 'Projected'}</b><small><i class="pjv pjg">${PJT.g.toFixed(1)}</i>/${Math.max(0, PJT.sched - PJT.pms)} GP${teamMiss(w, team) ? ` <span class="mu-ox">+${teamMiss(w, team)} out</span>` : ''}${ZTAG(PJT.g ? ZT : null)}</small></td>${cells({...(pjPG && !isCur ? pjPgL(PJT.l, PJT.g) : pjInt(PJT.l)), min: 0}).replace('<td class="mn">0</td>', '<td class="mn"></td>')}</tr>`
     : `<tr class="tt"><td class="ps"></td><td class="pn"><b>${today ? 'Today' : 'Total'}</b><small>${today ? tot.gp + ' GP' : gpTxt(w, team, tot.gp)}</small>${today ? '' : ''}</td>${cells(tot)}</tr>`;
   const head = `<thead><tr><th class="ps"></th><th class="pn">${SN(team)}</th><th class="mn">Min</th>${['FG','FT','3PT','PTS','REB','AST','ST','BLK','TO'].map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
