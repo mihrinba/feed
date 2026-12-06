@@ -1,4 +1,4 @@
-# Karne (KR-73) — 2026-12-01
+# Karne (KR-73) — 2026-12-06
 
 Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md`.
 
@@ -18,23 +18,28 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 
 ## L2 Görüş (kural sürümüne göre; take_eval)
 
+
 | kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |
 |---|---|---|---|---|
-| v10 | 578 | %39 | 127 / 379 / 66 | 171 / 180 |
-| v11 | 538 | %70 | 189 / 331 / 17 | 65 / 97 |
-| v12 | 441 | %63 | 198 / 217 / 26 | 86 / 77 |
-| v13 | 118 | %64 | 40 / 70 / 8 | 16 / 26 |
+| v10 | 584 | %50 | 129 / 375 / 73 | 139 / 154 |
+| v11 | 552 | %71 | 172 / 349 / 26 | 66 / 96 |
+| v12 | 523 | %72 | 195 / 302 / 22 | 71 / 74 |
+| v13 | 826 | %72 | 240 / 541 / 37 | 90 / 143 |
 
 ## L3 Etiket (B seti; ayar = tek sıradaki kesitler, saklı = çift sıradaki)
 
 | set | kesitler | etiket isabeti | toplam değerle (F222) | sezon sırası (referans) | kaçan (etiketsiz → ≤ 100) |
 |---|---|---|---|---|---|
-| ayar | 11-10, 11-16 | **191/270 (%71)** | 186/270 (%69) | 189/270 (%70) | 4 |
-| saklı | 11-13, 11-19 | **204/282 (%72)** | 192/282 (%68) | 196/282 (%70) | 5 |
+| ayar | hata: 2026-11-10: kesit hesaplanamadı
+Traceback (most recent call last):
+  File "<stri | | | |
+| saklı | hata: 2026-11-13: kesit hesaplanamadı
+Traceback (most recent call last):
+  File "<stri | | | |
 
 ## Kararlılık (F222; son 14 gün, görüş kademesi)
 
-- Yazılan görüş: **1051**; kademe ya da ROS değişen: **105** (%10); değişip geri dönen (flip-flop): **19** — Aday Mara, Anfernee Simons, Anthony Black, Ausar Thompson, Austin Reaves, Bones Hyland, Daniel Gafford, Darryn Peterson
+- Yazılan görüş: **1036**; kademe ya da ROS değişen: **115** (%11); değişip geri dönen (flip-flop): **13** — Allen Graves, Anfernee Simons, Anthony Black, Ausar Thompson, Buddy Hield, Daniel Gafford, Franz Wagner, Jordan Poole
 
 ## Maliyet (F222; yorum çalışmaları, take_runs)
 
@@ -43,7 +48,7 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 | 2026-H46 | 15 | 976 | 943 | 378 | 15.19 M | 2524 k | 678 | 13 k |
 | 2026-H47 | 23 | 1763 | 1726 | 843 | 37.28 M | 3037 k | 430 | 16 k |
 | 2026-H48 | 29 | 1462 | 1078 | 559 | 28.40 M | 2353 k | 834 | 19 k |
-| 2026-H49 | 2 | 221 | 18 | 38 | 0.72 M | 105 k | 105 | 15 k |
+| 2026-H49 | 24 | 933 | 434 | 454 | 9.31 M | 987 k | 1030 | 12 k |
 
 ## A · Geçen sezonlarda bu ay (Ara) — yönlendirme
 
