@@ -10,7 +10,7 @@ aynı hesabın iki tarih aralığıdır:
              ~%88. FG% ayrı tahmin edilmez: 2'lik ve 3'lük denemelerin dağılımından çıkar (3'lük atmaya başlayan uzunun FG'si düşer).
              Sayı = 2 × 2'lik isabet + 3 × 3'lük isabet + serbest atış isabeti. `proj.prior_off` (["ft"], ["p2"], ["p3"], ["vol"], ["all"]) çekmeyi kapatır.
   dakika   = maç maç: `proj.min` (olağan), `proj.ramp` ([18, 22, 26]: oynayacağı ilk maçlar), `proj.mate` ({"p", "min_out", "min_back"}: o takım
-             arkadaşı yokken / dönünce; dönüş tarihi sakatlık verisinden).
+             arkadaşı yokken / dönünce; dönüş tarihi sakatlık verisinden), `proj.mate2` ({"p", "min_back"}: ikinci arkadaş da dönünce; K834c).
   maç      = takvim − sakat günler (görüşteki `return`, yoksa ESPN) − B2B dinlenmesi; kalan her maç bir OLASILIKLA sayılır: day-to-day kararı
              (`proj.dtd` {"call": probable / questionable / doubtful / out, "games": n}; Claude yazmadıysa ESPN day-to-day → ilk maç `dtd.default`),
              sık kısa yokluk (`proj.gp_rate`, yoksa son iki sezonun ≤ 10 maçlık yokluklarından). Beklenen maç kesirlidir (4 → 3,4).
@@ -592,6 +592,19 @@ def project(today=None, version=None, asof=False, inputs=None):
                 if ABS[mate["p"]]["open"] and ABS[mate["p"]]["reason"] in ABS_GONE:
                     mback = None          # a trade request / leaving basketball with no date: for his teammates he does not come back
                                           # (the role they play now is the one to project; a written date brings the return back)
+        # K834(c) (Serhat 6 Ara 15:37, Hield: Powell ~10 Ara, Wilson ~13 Ara): a second teammate whose return takes minutes too —
+        # proj.mate2 {"p", "min_back"}: his minutes once both are back (mate.min_back = only the first one back)
+        mate2 = pj.get("mate2") if mate and isinstance(pj.get("mate2"), dict) and pj["mate2"].get("p") and pj["mate2"].get("min_back") is not None else None
+        m2back, m2sure = None, True
+        if mate2:
+            mi2 = INJ.get(mate2["p"]) or {}
+            m2out = mi2.get("status") == "Out" or (PST.get(mate2["p"]) or {}).get("role") == "out" or mate2["p"] in ABS
+            m2back = back_of(mate2["p"]) if m2out else today
+            m2sure = (not m2out) or (mate2.get("back_sure") is not False and bool((PST.get(mate2["p"]) or {}).get("return") or mi2.get("return")))
+            if mate2["p"] in ABS:
+                m2sure = ABS[mate2["p"]]["sure"]
+                if ABS[mate2["p"]]["open"] and ABS[mate2["p"]]["reason"] in ABS_GONE:
+                    m2back = None
         ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
         mu = mate_usg(box, mate, team) if mate and (mback is None or mback > today) else 1.0
         if mate and mu != 1.0:
@@ -622,13 +635,20 @@ def project(today=None, version=None, asof=False, inputs=None):
                 return float(fill["min"])
             if mate:
                 mo, mb = float(mate.get("min_out") or base), float(mate.get("min_back") or base)
-                if mback is None or d < mback:
-                    return mo
-                # K380: the returning teammate plays limited minutes at first — the first 3 games after his return step down from min_out to min_back
-                k = sum(1 for x in upcoming if mback <= x < d)
-                m = mo + (mb - mo) * (k + 1) / 4 if k < 3 else mb
-                if not msure and d < mback + dt.timedelta(days=7):
-                    m = (mo + m) / 2
+                # each returning teammate takes his own share of the minutes (mate: min_out − min_back; mate2: min_back − mate2.min_back)
+                steps = [(mback, msure, mo - mb)] + ([(m2back, m2sure, mb - float(mate2["min_back"]))] if mate2 else [])
+                m = mo
+                for b, sure, share in steps:
+                    if b is None or d < b:
+                        continue
+                    # K380: the returning teammate plays limited minutes at first — his first 3 games step the share in (1/4, 2/4, 3/4)
+                    k = sum(1 for x in upcoming if b <= x < d)
+                    f = (k + 1) / 4 if k < 3 else 1.0
+                    # K838 (Serhat 6 Ara 15:37, Hield 28 / 27 / 26 after Powell's guessed return): an uncertain date is half a return on its
+                    # first game and fades out by his 4th (½, ⅓, ⅙) — it was half for a full week, so the step-down barely showed
+                    if not sure and k < 3:
+                        f *= 1 - .5 * (3 - k) / 3
+                    m -= share * f
                 return round(m, 1)
             return base
 
@@ -669,7 +689,8 @@ def project(today=None, version=None, asof=False, inputs=None):
                "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "p_rest": round(b2r, 2),
                        "prev": [round(pp, 1), round(prr, 1)], "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
-               **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {})}
+               **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {}),
+               **({"mate2": {**mate2, "back": m2back.isoformat() if m2back else None, **({} if m2sure else {"back_sure": False})}} if mate2 else {})}
         for key, wno in [("cur", cur), ("next", cur + 1)] + [(f"next{k}", cur + k) for k in range(2, HZ + 1)]:   # F117: W+2; Serhat 19 Kas 21:29: up to W+4 for Matchups
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
@@ -710,15 +731,17 @@ def project(today=None, version=None, asof=False, inputs=None):
             ext = 1.5 + (0 if msure else 0.5 * 7 * dens)
             sh = 1.0 if mback is None else min(1.0, (max(0, before(mback) - before(back)) + ext) / max(1, left_all - before(back)))
             mo = float(mate.get("min_out") or base)
+            # K834(c): with a second teammate (proj.mate2) the role after both are back is his min_back
+            mb2 = float(mate2["min_back"]) if mate2 and m2back is not None else None
             La = usg_boost(line(rate, pct, mo), mu)
             PT = pri["t"] if pri else None
             if PT and PT["min"] > 0 and PT["gp"] >= 10:
                 pr = {x: PT[x] / PT["min"] for x in CNT + VOL}
                 pp = {"p2": PT["fgm2"] / PT["fga2"] if PT["fga2"] else pct["p2"], "p3": PT["tpm"] / PT["tpa"] if PT["tpa"] else pct["p3"], "ft": PT["ftm"] / PT["fta"] if PT["fta"] else pct["ft"]}
-                mb = float(mate.get("min_back") or PT["min"] / PT["gp"])
+                mb = float(mb2 if mb2 is not None else mate.get("min_back") or PT["min"] / PT["gp"])
                 Lb = line(pr, pp, mb)
             else:
-                mb = float(mate.get("min_back") or base)
+                mb = float(mb2 if mb2 is not None else mate.get("min_back") or base)
                 Lb = line(rate, pct, mb)
             L = {k: sh * La[k] + (1 - sh) * Lb[k] for k in La}
             rmin = sh * mo + (1 - sh) * mb

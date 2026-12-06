@@ -730,7 +730,8 @@ Zorunlu olanlar `why`, `at` (ve dakika); diğerleri yalnız gerektiğinde.
 - **`mate`:** dakikası bir takım arkadaşının yokluğuna bağlıysa: o yokken (`min_out`) ve dönünce (`min_back`); `ctx.facts.opportunity`'deki
   "X yokken" dakikaları. Dönüş tarihini motor sakatlık verisinden alır, sen yazmazsın. Motor dönüşten sonraki ilk 3 maçı kademeli
   indirir (`min_out` → `min_back`; dönen oyuncu kısıtlı oynar, K380). Dönüş tarihi kesin değilse ("X tarihinde yeniden değerlendirilecek",
-  tahmini tarih) `"back_sure": false` yaz: tahmini tarihten sonraki bir hafta yarı yarıya sayılır. Değerlendirme tarihi dönüş tarihi değildir. Aynı oyuncu `deps`'te `mate_out` olarak da durur
+  tahmini tarih) `"back_sure": false` yaz: dönüşün ilk maçı yarım, sonra ⅓, ⅙ sayılır, 4. maçta tam (K838). İkinci bir takım arkadaşının dönüşü de
+  dakika alıyorsa `"mate2": {"p", "min_back", "back_sure"}` yaz: `mate.min_back` = yalnız ilki dönünce, `mate2.min_back` = ikisi de dönünce (K834c). Değerlendirme tarihi dönüş tarihi değildir. Aynı oyuncu `deps`'te `mate_out` olarak da durur
   (Outlook ile projeksiyon aynı olguya bağlanır; olgu bozulunca ikisi birlikte yeniden yazdırılır).
 - **`dtd` (day-to-day kararı; Serhat 13 Kas: "probable mı doubtful mu, Claude belirlemeli"):** oyuncu day-to-day / questionable ise
   sıradaki `games` maç için çağrını yaz: `probable` (≈ %90 oynar), `questionable` (≈ %55), `doubtful` (≈ %15), `out` (0). Neye bak:
