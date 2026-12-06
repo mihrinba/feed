@@ -973,6 +973,11 @@ def main():
         tt_ = next((k for k, t in enumerate(T2_) if pool_r and pool_r[0] <= BAND_LIM[t]), None)
         pool_in = tt_ is not None and tt_ < lo_ and not (abs(margin(g)) >= BLOWOUT and not g.get("starter"))   # K747: garbage time is no role
         pool_out = tt_ is not None and tt_ > hi_ and (g.get("pf") or 0) < 6 and abs(margin(g)) < BLOWOUT
+        # K820 (Serhat 6 Ara 02:40, Ejiofor #305: 20 minutes against 13.5, a note; at 20 minutes his line is still #229): a minutes jump or a
+        # run of 20-minute games is news only when tonight's minutes move him out of the view's range — the line at those minutes decides (KR-85)
+        in_rng = pool_r is not None and not (pool_in or pool_out)
+        if in_rng:
+            why[:] = [w for w in why if not w.startswith("minutes ")]
         if pool_in or pool_out:
             why.append(f"at tonight's {int(g['min'])} minutes his line ranks #{pool_r[0]} ({T2_[tt_]}), {'above' if pool_in else 'below'} the view's range "
                        f"({rr[0]} – {rr[-1]}): say why the minutes moved and whether it lasts; one game changes the view only with a cause that lasts (KR-85)")
@@ -988,6 +993,8 @@ def main():
             role_drop = (view or {}).get("role") == "borrowed" and len(prev) >= 3 and g["min"] <= avg(prev)["min"] - 8 and not rest
             if role_drop:
                 why.append(f"minutes {int(g['min'])} against {avg(prev)['min']} in the role borrowed from {(view or {}).get('window') or 'a teammate'}: is the role over? (K803)")
+            if in_rng:
+                jump = streak = False   # K820
             if not (jump or streak or role_drop or any(w in why for w in ("moved into the starting five", "back after missing games", "season debut after missing games"))):
                 continue
             # K801: only a role change survives the 30-minute bar below; a return at 13 minutes (Jaden Bradley) stays an ordinary night
@@ -1026,6 +1033,18 @@ def main():
         prv0 = [r for r in prev if r.get("played", True)]
         mavg = sum(r["min"] for r in prv0) / len(prv0) if prv0 else None
         odd = (mavg is not None and abs(g["min"] - mavg) >= 4) or "big night" in why
+        # K821 (Serhat 6 Ara, Ejiofor: "the box score does not say why the big-man minutes opened" — Landale 4 min against 15, Dort 4 against 25):
+        # rotation players who played far below their minutes tonight (left early: injury, fouls, ejection) are a cause too
+        left = []
+        for r_ in by_game.get((g["team"], g["date"]), []):
+            if r_["name"] == name or not (r_.get("min") or 0) > 0:
+                continue
+            pm_ = [x["min"] for x in by.get(r_["name"], []) if x["date"] < g["date"] and (x.get("min") or 0) > 0][-10:]
+            if len(pm_) >= 3 and sum(pm_) / len(pm_) >= 12 and r_["min"] <= .4 * sum(pm_) / len(pm_):
+                left.append([r_["name"], int(r_["min"]), round(sum(pm_) / len(pm_), 1), int(r_.get("pf") or 0), bool(r_.get("ejected"))])
+        if left and odd and not abs(margin(g)) >= BLOWOUT:
+            why.append("left early tonight: " + ", ".join(f"{x[0]} ({x[1]} min against {x[2]:.0f}{', ' + str(x[3]) + ' fouls' if x[3] >= 5 else ''}{', ejected' if x[4] else ''})" for x in left[:3])
+                       + " — check the news (injury?) and say it was their minutes he took (K821)")
         if absent and odd:     # K770: the cause first — who was missing tonight
             why.append("absent tonight: " + ", ".join(f"{a_[0]} ({a_[1]:.0f} min{', ' + a_[2] if a_[2] else ''})" for a_ in absent[:4])
                        + " — open the note with the cause (whose minutes / shots he took) and whether it lasts")
@@ -1056,7 +1075,7 @@ def main():
             avg_m = round(sum(pm) / len(pm), 1) if pm else None
             if r["min"] >= 10 or (avg_m or 0) >= 15:
                 game_box.append([r["name"], int(r["min"]), avg_m, int(r.get("pf") or 0), int(r.get("tov") or 0), "S" if r["starter"] else "B"])
-        game = {"team_box": game_box, "absent_tonight": absent,
+        game = {"team_box": game_box, "absent_tonight": absent, **({"left_early": left} if left else {}),
                 "min_avg_before": round(sum(r["min"] for r in prv) / len(prv), 1) if prv else None, "margin": margin(g), "blowout": abs(margin(g)) >= BLOWOUT, "usage36": usage(g),
                 "season_usage36": round(sum(usage(r) * r["min"] for r in prv) / max(1, sum(r["min"] for r in prv)), 1) if prv else None,
                 "ts": tsp([g]), "season_ts": tsp(prv), "rest_night": rest}
@@ -1484,6 +1503,19 @@ def main():
                 continue
             lo, hi = sorted((T2.index(rr[0]), T2.index(rr[-1])))
             tb = tier_of(b["rank"])
+            if (tb < lo or tb > hi) and (b.get("gp") or 0) < 5:
+                # K824 (Serhat 6 Ara 02:57 / 03:32, Reaves: 3 games #105 on 35% shooting at his usual 38 minutes — "görüş açmaya gerek var mı, bunu
+                # maç sonrası yorumu ile söylesek"): the same minutes and the same starting role → only the shooting moved; the game notes say it,
+                # no review (from 5 games on it is reviewed anyway)
+                gs = [r for r in rows if r["name"] == n and d1 <= r["date"] <= last_d and (r.get("min") or 0) > 0]
+                dm = next((d for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "min"), None)
+                st_ = next((d.get("v") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") == "starter"), None)
+                pm = ((v.get("proj") or {}).get("min"))
+                am = sum(r["min"] for r in gs) / len(gs) if gs else None
+                same_min = am is not None and ((dm and dm.get("lo") is not None and dm["lo"] - 2 <= am <= (dm.get("hi") or 99) + 2) or (pm and abs(am - pm) <= 3))
+                same_role = st_ is None or sum(1 for r in gs if bool(r.get("starter")) == bool(st_)) >= len(gs) - 0
+                if same_min and same_role:
+                    continue
             if tb < lo or tb > hi:
                 up = tb < lo
                 c802.append((-(lo - tb) if up else -(tb - hi), n,
