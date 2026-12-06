@@ -8248,6 +8248,9 @@ html body #out .mi2 .mc2 .ms.pjs{font-size:30px !important}
 html body .olk.o1 .o1tl .o1dep{position:absolute;top:8px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
 html body .olk.o1 .o1tl .o1dep small{font:600 11px Inter,sans-serif;color:var(--muted);white-space:nowrap}
 html body .olk.o1 .o1tl .o1dep i{display:block;width:8px;height:8px;border-radius:50%;background:var(--card);border:2px solid var(--muted);margin-top:17px}
+/* K823 / S455: the trigger line — what changes the call (target label in its colour, then the condition) */
+html body .olk.o1 .o1trg{margin:22px 14px 0;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,var(--card));font:500 14px/1.35 Inter,sans-serif;color:var(--ink)}
+html body .olk.o1 .o1trg b{font:700 12px/1 Inter,sans-serif;letter-spacing:.06em;margin-right:4px}
 </style>
 </head>
 <body>
@@ -11145,7 +11148,10 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
     const depM = depL ? `<div class="o1dep" style="left:${depL}%"><small>${esc(V1D(depD))} · ${esc(ln(mo.p))} back</small><i></i></div>` : '';
     const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl${depM ? ' o1ab o1dp' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' + (ESTS(mo.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}${depM}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
-    return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}`; })();
+    // K823 / S455 (Serhat 6 Ara 02:51, Dan's "what changes the call"): the view's trigger — the one observable thing that changes this label — under the rail
+    const TG = T.trigger && T.trigger.if && T.trigger.then ? T.trigger : null, TGC = TG ? ({ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[String(TG.then).toUpperCase()] || 'none') : '';
+    const trg = TG ? `<div class="o1trg"><b class="o1-${TGC}">${esc(String(TG.then).toUpperCase())}</b> ${esc(/^(if|once|when|unless)\b/i.test(TG.if) ? TG.if : 'if ' + TG.if)}</div>` : '';
+    return `<div class="o1h"><span class="v1bh olbh">Outlook</span>${wAt ? `<span class="old2" title="written ${esc(when(wAt))}${od ? ' · ' + esc(od) : ''}">${od ? '<i class="oldot" aria-label="outdated"></i>' : ''}${esc(sd(wAt))}${AGO(wAt) ? ' · ' + esc(AGO(wAt)) : ''}</span>` : ''}</div>${w0 ? `<div class="o1big o1-${C}"><b>${esc(w0)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}${mkC}</div>` : ''}${rail}${trg}`; })();
   return `<div class="olk olk2 olo2 o1">${o1}<p class="olp${String(T.outlook).length > 230 ? ' olcl' : ''}">${linkNames(T.outlook, (D.nbaTeam || {})[name], name)}</p>${String(T.outlook).length > 230 ? '<button class="olmore" type="button" data-olmore>Read more</button>' : ''}${dps2 ? `<div class="old">${dps2}</div>` : ''}${vl}</div>`; }
 function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {})[name], byAt = (a, b) => (b.at || '').localeCompare(a.at || '');
   const day = at => { const d = F84LD(at), h = F84HM(at); return esc(h ? `${new Date(at).toLocaleDateString('en-US', {weekday: 'short'})} ${d}, ${h}` : fd(at.slice(0, 10))); };

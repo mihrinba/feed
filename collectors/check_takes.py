@@ -1534,6 +1534,29 @@ def check_k796(pn, v):
     return [("UYARI", "k796_absence_name", f"Outlook \"{m.group(0)}\" diyor, kimin olduğu yazmıyor{(' (' + ', '.join(mates) + ')') if mates else ''}: yokluğu / dönüşü adıyla söyle (K796)")]
 
 
+K823_LAB = {"ROSTER", "BUBBLE", "DROP", "STASH", "STREAM", "WATCH", "SELL HIGH", "BUY LOW"}
+K823_EVT = re.compile(r"\d|\b(start|starts|starting|bench|back|return|returns|traded|trade|sits|out)\b|[A-Z][a-z]+", re.I)
+
+
+def check_k823(pn, v):
+    """K823 (Serhat 6 Ara 02:51, Dan "what changes the call"): every view written from 6 Dec carries `trigger` {"if", "then"}: the one
+    observable thing (a number or a named event) that changes the call, and the label it changes to (not the current one)."""
+    if str(v.get("at") or "") < "2026-12-06":
+        return []
+    t = v.get("trigger")
+    if not t:
+        return [("UYARI", "k823_trigger", f"{pn}: görüşte `trigger` yok — kararı neyin değiştireceği: {{\"if\": \"falls under 22 min once Duren is back\", \"then\": \"DROP\"}} (K823)")]
+    out = []
+    th, cond = str(t.get("then") or "").upper(), str(t.get("if") or "")
+    if th not in K823_LAB:
+        out.append(("HATA", "k823_trigger", f"{pn}: trigger.then \"{th}\" etiket değil ({', '.join(sorted(K823_LAB))})"))
+    if not cond or len(cond) > 70:
+        out.append(("UYARI", "k823_trigger", f"{pn}: trigger.if boş ya da uzun ({len(cond)} > 70 karakter): tek gözlenebilir koşul"))
+    elif not re.search(r"\d", cond) and not re.search(r"\b[A-Z][a-z]+\b", cond[1:]) and not re.search(r"\b(start|bench|back|return|traded|sits)\w*", cond, re.I):
+        out.append(("UYARI", "k823_trigger", f"{pn}: trigger.if \"{cond}\" ölçülebilir değil: sayı (dakika, yüzde) ya da adlı olay (dönüş, ilk beş, takas) yaz"))
+    return out
+
+
 def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     """One saved view (player_state.json) → [(level, code, message)]. cx: the player's event ctx (or {}), last_text: his newest take."""
     out = []
@@ -1548,6 +1571,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     out += check_k802(pn, v)
     out += check_k804(pn, v)
     out += check_k796(pn, v)
+    out += check_k823(pn, v)
     out += check_k729(pn, v)
     out += check_k731(pn, v, cx)
     v9 = (v.get("rv") or 0) >= 9
