@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-05_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Norman Powell (dönüşü ~10.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~7.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01); Grayson Allen (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
-- Bırakılmaz (CORE / STASH): Zach LaVine, Karl-Anthony Towns, Austin Reaves, Tyler Herro
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns, Zach LaVine
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H7 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-28 · H7 5 maç · son 3 maç: 22dk 6.0p 4.3r 1.3s 1.3 3PM FG %33 — Neemias Queta'den iyi değil (görüşe göre)
@@ -35,7 +35,7 @@ _Son maç günü: 2026-12-05_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Kris Murray (MEM)** — ROS 150+ · görüş 2026-12-03
-  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~18); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 29dk (önceki maçlar 18); ilk beşe girdi; Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor — o maçta Jerami Grant, Cameron Boozer oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 27dk (beklenen ~18); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 29dk (önceki maçlar 18); ilk beşe girdi; Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor — o maçta Cameron Boozer, Jerami Grant oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 30dk 8.5p 5.5r 1.8s FG %48 · gelecek hafta 4 maç
 - **Mo Bamba (UTA)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-29 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: ilk beşe girdi
@@ -58,9 +58,9 @@ _Son maç günü: 2026-12-05_
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-12-04
   - Veride: dakikası arttı: son 3 maç 23dk (önceki maçlar 15) (ama bu dakikada üretimi zayıf); Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~10.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor
   - son 2 maç: 26dk 9.0p 2.5r 1.0s 2.5 3PM FG %32 · gelecek hafta 4 maç
-- **Landry Shamet (NYK)** — ROS 150+ · görüş 2026-11-23
-  - Veride: ilk beşe girdi
-  - son 3 maç: 28dk 9.0p 2.7r 1.0s 2.0 3PM FG %47 · gelecek hafta 3 maç
+- **Corey Kispert (ATL)** — ROS 150+ · görüş 2026-11-25
+  - Veride: CJ McCollum yokken 16dk (normalde 12); CJ McCollum dönüşü ~19.12 bekleniyor
+  - son 4 maç: 17dk 9.5p 4.5r 2.0 3PM FG %45 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Matisse Thybulle: dakikası düştü: son 3 maç 19dk (önceki maçlar 25)
@@ -69,7 +69,7 @@ _Son maç günü: 2026-12-05_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 22–20 · kalan maç 29–24
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 48
-- H7 önerilen ilk 10: Alex Caruso 5, Karl-Anthony Towns 5, Austin Reaves 4, Grayson Allen 5, Buddy Hield† 5, Moussa Diabate 5, Tyler Herro 5, Charles Bassey 4, Kel'el Ware 5, Matisse Thybulle 4 · yedek: Zach LaVine 5, Neemias Queta 5
+- H7 önerilen ilk 10: Moussa Diabate 5, Buddy Hield† 5, Grayson Allen 5, Austin Reaves 4, Alex Caruso 5, Tyler Herro 5, Charles Bassey 4, Karl-Anthony Towns 5, Kel'el Ware 5, Matisse Thybulle 4 · yedek: Zach LaVine 5, Neemias Queta 5
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (7%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +7%, REB +5%, BLK +5%, FT% -14%, TO -7%)
