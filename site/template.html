@@ -8767,7 +8767,11 @@ const espTag = (x, sh, lg) => { sh = sh || '';
 const outUntil = it => { const r = ((it.details || {}).returnDate || '').slice(0, 10); if (r) return r;
   const sh = it.shortComment || ''; if (/\b(weeks?|months?|surgery|indefinitely|season|at least|re-?evaluated|no timetable)\b/i.test(sh)) return '';
   if (/\b(out for|ruled out|won't play|will not play|will miss|is out)\b[^.]*\b(game|tonight|matchup|contest)\b/i.test(sh) || /\bruled out\b/i.test(sh)) {
-    const d = new Date(nbaDay() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
+    // K827 (Serhat 6 Ara 03:56, LaMelo "0/1 GP, Sunday out değil mi": "ruled out for Sunday's game" read on Saturday meant back Sunday): the
+    // game the note names by weekday is the one he misses — back the day after it, not the day after today
+    const d = new Date(nbaDay() + 'T12:00:00Z'), wd = /\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)'?s?\b/i.exec(sh);
+    if (wd) { const W = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].indexOf(wd[1].toLowerCase()); d.setUTCDate(d.getUTCDate() + ((W - d.getUTCDay() + 7) % 7)); }
+    d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
   return ''; };
 let injAt = 0;
 async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) return false; injAt = Date.now();
@@ -8780,7 +8784,8 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
       if (inj[n] === 'O') { const r = outUntil(it); if (r) ret[n] = r; } }
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}) || JSON.stringify(ret) !== JSON.stringify(D.injRetL || {});
     D.inj = inj; D.injC = injC; D.out = [...out].sort(); D.injAt = new Date();
-    D.injRet0 = D.injRet0 || {...(D.injRet || {})}; D.injRetL = ret; D.injRet = {...D.injRet0, ...ret}; return ch;
+    // K827: a one-game guess from the live note never brings back an Out player earlier than the pipeline's ESPN return date
+    D.injRet0 = D.injRet0 || {...(D.injRet || {})}; D.injRetL = ret; D.injRet = {...D.injRet0, ...Object.fromEntries(Object.entries(ret).map(([n, r]) => [n, D.injRet0[n] && D.injRet0[n] > r ? D.injRet0[n] : r]))}; return ch;
   } catch (e) { return false; } finally { clearTimeout(t); } }
 // K114: the live repaint waits while the mouse is on the team menu (or the menu is open), so a click there isn't stuck behind a whole-page
 // redraw; it runs once the pointer leaves / the menu closes (checked every 0.4 s, at most ~10 s late)
@@ -9322,7 +9327,7 @@ function ptable(w, team, compact){
   const mv_ = pd || {alindi: [], birakildi: []}, any = mv_.alindi.length || mv_.birakildi.length;
   const join = false ? `<div class="join"><b>Waiver moves</b>${any ? `${mv_.birakildi.length ? `<span><i class="mk out">−</i>${nm2(mv_.birakildi)}</span>` : ''}${mv_.alindi.length ? `<span><i class="mk in">+</i>${nm2(mv_.alindi)}</span>` : ''}` : '<span class="none">None this week</span>'}</div>` : '';
   // F157a (Serhat 21 Kas 03:38, "üst taraf çok dağınık butonlar"): Week total | Per game and Edit lineup on one row
-  const pjb = `${LUTB(w, team)}${PJM && typeof BUILD !== 'undefined' && BUILD.size ? `<button class="mubt" data-mub aria-pressed="${MUB}" title="v with your punted categories at 0">${MUB ? 'v: my build' : 'v: 9-cat'}</button>` : ''}`;   // F157b   // F181 (Serhat 21 Kas 20:06, "weekly total'den per game'i kaldır"): no Week total | Per game switch on Matchups
+  const pjb = `${LUTB(w, team)}`;   /* K829 / S461 (Serhat 6 Ara 03:58, "v 9 cat lüzumsuz kaldır"): the v-build chip is gone; v is always 9-cat here */   // F157b   // F181 (Serhat 21 Kas 20:06, "weekly total'den per game'i kaldır"): no Week total | Per game switch on Matchups
   // F210: one line over the table — the half's dates and state; Total: both weeks decide the matchup. Under the bench of Total: what the lineup change left out
   const t0 = HTODAY(), fmR = R => `${esc(V1D(R[0]))} – ${esc(R[0].slice(5, 7) === R[1].slice(5, 7) ? String(+R[1].slice(8)) : V1D(R[1]))}`;
   const f210b = !H2 ? '' : HK ? (() => { const R = HR, done = w.final || t0 > R[1], live = !done && t0 >= R[0] && isCur, dl = live ? Object.keys(D.nsched || {}).filter(d => d > t0 && d <= R[1]).length : 0;
@@ -9640,7 +9645,7 @@ function projPair(w, a, b){
 // F124: who may play which slot (Yahoo eligibility, else ESPN's position); BN / Util take anyone; IL is not edited
 const ELIG = n => String((D.yelig || {})[n] || (D.ppos || {})[n] || '').split(/[\/,]/).map(x => x.trim()).filter(Boolean);
 const SLOTOK = (pos, n) => pos === 'Util' || pos === 'BN' || ELIG(n).includes(pos);
-const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && (!played(w) || H2PRE(w)) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || (w.upcoming && t === oppIn(w, sel.value)));   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
+const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && (!played(w) || H2PRE(w)) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || ((w.upcoming || H2PRE(w)) && t === oppIn(w, sel.value)));   /* K828 (Serhat 6 Ara 03:57, Emekli 2nd wk: "edit niye yok"): before the second half's lock the opponent's lineup can be edited too */   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
 // K764 (Serhat 1 Ara 10:50, "2nd week'i edit edemiyorum"): a two-week matchup going on — its 2nd half can be edited on the 2nd wk tab until that half starts
 // (Yahoo locks it on its own Monday); the 1st half and Total stay locked once games are played
 const H2PRE = w => { const h = HALF2(w); return !!h && phOf(w) === 2 && HTODAY() < h; };
@@ -9669,7 +9674,7 @@ function luSwapped(w, t, p, q, any){ const base = rosterRaw(w, t).map(x => ({...
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
 // F157b (Serhat 21 Kas 03:52, "burada da punt seçeneği"): Matchups' team screen can count v with my build (the punted categories at weight 0)
-let MUB = (() => { try { return st.get('mub') === '1'; } catch (e) { return false; } })();
+let MUB = false;   // K829: no v-build switch on Matchups any more (always 9-cat)
 function PJZ(l, per, bld){ const N = (D.norms || {})[LASTP().week] || {}, NB = per ? (N.season || {}).pg : (N.week || {}).tot; if (!NB || !NB.lg || !l) return null;
   const CK = D.cats.map(c => c.key).filter(k => !(bld && typeof BUILD !== 'undefined' && BUILD.has(k))); return CK.reduce((n, k) => { const v = k === 'fg' ? (l.fgm || 0) - NB.lg.fg * (l.fga || 0) : k === 'ft' ? (l.ftm || 0) - NB.lg.ft * (l.fta || 0) : k === 'tov' ? -(l.tov || 0) : (l[k] || 0); return n + ZW(k, (v - NB[k][0]) / (NB[k][1] || 1), l); }, 0) / CK.length; }
 const ZTAG = z => z == null ? '' : `<span class="pjz" title="Projected value (v: z-score)">${z >= 0 ? '+' : '−'}${Math.abs(z).toFixed(2)}<small class="pjzv">v</small></span>`;   // Serhat 17 Kas 22:42: "+0.29v" (the same v as the card)
