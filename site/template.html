@@ -8916,12 +8916,15 @@ const roster = (w, t) => { const R = rosterRaw(w, t); if (!w || !w.upcoming || !
   const out = R.filter(s => s.starter).concat(F, R.filter(s => !s.starter && !used.has(s.player)));
   return cache[key] = out; };
 let cache = {};
+// K835 (Serhat 6 Ara 04:42, Underwood 22 GP / 321 on the matchup card, 21 / 314 in the team window): a starter of one half only (Bassey, from
+// Dec 7) counts only his own days — the card summed his whole matchup (his Dec 1 game on the bench) like the team window did not
+const PLW = (w, s) => { if (!s.part) return curLine(s.player, 'week'); const P = PARTR(w, s, [w.start, w.end]); return P ? lineR(w, s.player, P[0], P[1]) : null; };
 function rowsOf(w){
   if (!(w === CUR && LIVEOK)) return w.rows;
   if (cache.rows) return cache.rows;
   const T = {};
   w.rows.forEach(r => { const t = {...zero(), gp: 0};
-    roster(w, r.team).filter(s => s.starter).forEach(s => { const l = curLine(s.player, 'week'); if (l) { t.gp += l.gp; KEYS.forEach(c => t[c] += l[c]); } });
+    roster(w, r.team).filter(s => s.starter).forEach(s => { const l = PLW(w, s); if (l) { t.gp += l.gp; KEYS.forEach(c => t[c] += l[c]); } });
     T[r.team] = t; });
   const pairs = []; const seen = new Set();
   w.rows.forEach(r => { if (r.actual && !seen.has(r.team)) { seen.add(r.team); seen.add(r.actual.opp); pairs.push([r.team, r.actual.opp]); } });
@@ -8930,7 +8933,7 @@ function rowsOf(w){
 // makes / attempts per team for a week (wide-screen columns): live from the box scores, finished weeks from the saved lines
 function madeOf(w, team){
   const m = {fgm: 0, fga: 0, ftm: 0, fta: 0}, sts = roster(w, team).filter(s => s.starter);
-  if (w === CUR && LIVEOK) sts.forEach(s => { const l = curLine(s.player, 'week'); if (l) for (const k in m) m[k] += l[k]; });
+  if (w === CUR && LIVEOK) sts.forEach(s => { const l = PLW(w, s); if (l) for (const k in m) m[k] += l[k]; });
   else { const L = (D.lines || {})[w.week]; if (L && L.total) sts.forEach(s => { const l = L.total[s.player]; if (l) for (const k in m) m[k] += l[k]; }); }
   return m;
 }
