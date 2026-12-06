@@ -112,6 +112,12 @@ def merge_segments(w):
                     continue
                 r = started[p]; x = dict(sl, starter=True, part=[r[0][0], r[-1][1]]); have.add(p)
                 bi = next((i for i, z in enumerate(cur) if not z.get("starter") or z.get("pos") in ("BN", "IL")), len(cur)); cur.insert(bi, x)
+        # K841 (Serhat 6 Ara 19:11, Emekli 1st wk: EMPTY Util, four G): the merged slot is the latest lineup's, but a player can sit in another
+        # slot in an earlier part (Ty Jerome Util → G). "hpos": [[from, to, pos], …] when a part's slot differs, so a half shows its own slots
+        for sl in cur:
+            hp = [[a, b, z["pos"]] for a, b, L in rng for z in L.get(t, []) if z["player"] == sl["player"] and z.get("starter") and z.get("pos") not in ("BN", "IL")]
+            if any(x[2] != sl.get("pos") for x in hp):
+                sl["hpos"] = hp
         merged[t] = cur
     sr = {p: r for p, r in started.items() if not full(r)}
     return dict(w, lineups=merged, lineups0=w["lineups"], seg_ranges=sr)

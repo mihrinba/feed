@@ -9030,7 +9030,12 @@ function leftOf(w, s){
       if (!played && (!g || g.state !== 'post')) n++; } });
   return n;
 }
-const teamLeft = (w, t) => roster(w, t).filter(s => s.starter).reduce((n, s) => n + leftOf(w, s), 0);
+// K842 (Serhat 6 Ara 19:11 "bu işi bir türlü düzeltemedik"): three counts disagreed — rows (gpR, K783), a half's total (Σ gpR) and Total / the
+// matchup card (leftOf: its own injury rules, part branch) → TEKGERÇEK 25 + 22 = 47 rows but "/49", Emekli 44 but "/43". Live, the games
+// left are the rows' own count: Σ gpR(n) − played, over the whole matchup (gpR cuts each player to his part)
+const teamLeft = (w, t) => { const R = roster(w, t).filter(s => s.starter && s.player);
+  if (w === CUR && LIVEOK && D.nsched) return R.reduce((n, s) => { const q = gpR(w, s, [w.start, w.end]); return n + Math.max(0, q.n - q.gp); }, 0);
+  return R.reduce((n, s) => n + leftOf(w, s), 0); };
 // K307 (Serhat 15 Kas, taslak onaylandı 16:27): games a starter misses through absence this week — outside the "/28" total, shown as "+3 missed".
 // Upcoming week: his team's games minus the ones from his return. This week (live): finished team games he did not play + games left he is out for.
 // K783 (Serhat 2 Ara 16:33, "out calculation and representation in players and also totals is weird"): one count for every view of a range
@@ -9254,6 +9259,10 @@ const IJN = c => ({O: 'Out', D: 'Doubtful', Q: 'Questionable', DTD: 'Day-to-day'
 function ptable(w, team, compact){
   let ros = slotFill(roster(w, team).filter(s => s.starter)).map(x => ({...x})), isCur = w === CUR && LIVEOK;
   const H2 = HALF2(w), HK = H2 ? phOf(w) : 0, HR = HK ? HALFR(w, HK) : null;   // F210: the half shown (0 = Total)
+  // K841 (Serhat 6 Ara 19:11, Emekli 1st wk: EMPTY Util and four G): a half shows its own slots — the merged lineup has the latest half's
+  // slot, a player who moved (Ty Jerome Util → G) keeps each half's slot in "hpos" (lib/weeks.merge_segments)
+  const HD = HK ? HR[0] : H2 && pScope === 'today' ? HTODAY() : null;
+  if (HD) ros = ros.map(x => { const h = (x.hpos || []).find(z => z[0] <= HD && HD <= z[1]); return h ? {...x, pos: h[2]} : x; });
   const OFFH = HK ? ros.filter(x => x.player && !PARTR(w, x, HR)) : [];   // F210: a starter of the other half sits on this half's bench
   // K837 (Serhat 6 Ara 12:00, Underwood W7-2: Collins dropped, Edit had no empty F for Hield): a half's empty slots are counted on that
   // half's starters — over the whole matchup Thybulle (1st half only) still filled the third F
