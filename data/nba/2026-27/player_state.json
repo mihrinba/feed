@@ -1,11 +1,9 @@
 {
- "updated": "2026-12-06T04:57:52Z",
+ "updated": "2026-12-06T06:51:40Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
-   "at": "2026-11-22T06:59:09Z",
-   "rv": 13,
-   "rank_now": 12,
+   "rank_now": 15,
    "tag": null,
    "role": "out",
    "tier": "Top 35",
@@ -26,7 +24,7 @@
     }
    ],
    "now_why": "Out after treatment on a small patellar tendon tear; at least 8 to 10 weeks.",
-   "outlook": "Out after a biological treatment on a small patellar tendon tear, with a timeline of at least eight to ten weeks. Healthy, he is OKC's starting center at about 28 minutes and one of the few bigs with blocks, rebounds and threes; Jalen Williams's absence has not changed his role. Expect limited minutes in his first games back and full value after that.",
+   "outlook": "Out after a biological treatment on a small patellar tendon tear, and the timeline has not moved. Healthy, he is OKC's starting center at about 28 minutes and one of few bigs with blocks, rebounds and threes; Jalen Williams's absence has not changed his role. Expect limited minutes in his first games back and full value after that.",
    "deps": [
     {
      "k": "out"
@@ -44,9 +42,41 @@
      27
     ],
     "why": "Out until about January; last season's rates at about 28 minutes, building over his first games back.",
-    "at": "2026-11-22T06:58:34Z"
+    "at": "2026-12-06T06:51:40Z"
    },
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "returns to 28+ minutes in his first month back",
+    "then": "ROSTER"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-22T06:59:09Z",
+     "tier": "Top 35",
+     "role": "out",
+     "window": "out until ~Jan 2",
+     "window_end": "2027-01-02",
+     "ros": "Top 35",
+     "ros_range": [
+      "Top 20",
+      "Top 60"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 100",
+       "if": "if minutes stay near 24",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 12,
+     "rv": 13,
+     "now_why": "Out after treatment on a small patellar tendon tear; at least 8 to 10 weeks."
+    },
     {
      "at": "2026-11-16T06:09:18Z",
      "tier": "Top 35",
@@ -159,14 +189,6 @@
      ],
      "rank_now": 14,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "role": "out",
-     "window": "out until ~Jan 2",
-     "ros": "Top 25",
-     "rank_now": 16,
-     "rv": 10
     }
    ]
   },
@@ -3877,7 +3899,7 @@
    "role": "own",
    "window": "until Lively returns",
    "window_end": "2026-12-14",
-   "rank_now": 131,
+   "rank_now": 111,
    "scenarios": [],
    "ros": "Top 150",
    "ros_range": [
@@ -3885,7 +3907,7 @@
     "150+"
    ],
    "now_why": "About 25 minutes as the starter while Lively is out.",
-   "outlook": "Dallas's starting center, whose minutes have climbed to 27 or more in three straight games, the last with P.J. Washington healthy and coming off the bench. Blocks and field-goal percentage are the value, free throws and fouls the cost. Expect about 22 minutes once Dereck Lively II is back from his foot injury; 24 or more after that would make him Top 100, possible on his recent minutes.",
+   "outlook": "Dallas's starting center, whose minutes have climbed to 27 or more in several of his last games, the latest two at 33 while P.J. Washington comes off the bench. Blocks and field-goal percentage are the value, free throws and fouls the cost. Expect about 22 minutes once Dereck Lively II is back from his foot injury; 24 or more after that would make him Top 100.",
    "deps": [
     {
      "k": "mate_out",
@@ -3908,7 +3930,7 @@
    "proj": {
     "min": 22,
     "why": "About 25 minutes while Lively is out, about 22 once he is back.",
-    "at": "2026-12-05T05:04:21Z",
+    "at": "2026-12-06T06:51:40Z",
     "mate": {
      "p": "Dereck Lively II",
      "min_out": 25,
@@ -3917,16 +3939,41 @@
     }
    },
    "tier": "Top 100",
-   "outlook_at": "2026-11-25T05:54:15Z",
-   "checked_at": "2026-12-05T05:04:21Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
    "now_range": [
     "Top 100",
     "Top 150"
    ],
    "change_why": "25 minutes with Lively out",
-   "at": "2026-12-05T05:04:21Z",
+   "trigger": {
+    "if": "keeps 30+ minutes once Lively is back",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "until Lively returns",
+     "window_end": "2026-12-14",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 131,
+     "rv": 13,
+     "change_why": "25 minutes with Lively out",
+     "now_why": "About 25 minutes as the starter while Lively is out."
+    },
     {
      "at": "2026-11-25T05:54:15Z",
      "tier": "Top 150",
@@ -4025,19 +4072,6 @@
      "rv": 12,
      "change_why": "minutes 18 over the last 5 games",
      "now_why": "Starting center while Lively (foot) is out; blocks and FG% at 18-22 minutes."
-    },
-    {
-     "at": "2026-11-13T06:30:22Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rank_now": 75,
-     "rv": 12,
-     "now_why": "Starting center while Lively is out, now through Nov 18; the starting job is the whole value."
     }
    ]
   },
@@ -9262,23 +9296,27 @@
   },
   "Josh Giddey": {
    "tier": "Top 100",
-   "ros": "Top 100",
+   "ros": "Top 150",
    "ros_range": [
-    "Top 60",
+    "Top 100",
     "Top 150"
    ],
-   "rank_now": 173,
+   "rank_now": 144,
    "now_why": "Starting point guard at about 28 minutes; assists and rebounds, but turnovers and free throws.",
-   "outlook": "Chicago's starting point guard and first passer at about 28 minutes: assists and rebounds help, turnovers and free throws hurt. Powell and Buzelis take the shots Caleb Wilson left, and when Powell sits his minutes climb past 30. Near 34 minutes he is a Top 60 player; under 26, Top 150.",
+   "outlook": "Chicago's starting point guard and first passer: assists and rebounds help, turnovers and free throws hurt. Norman Powell has missed six straight games with his hamstring, so Giddey plays about 33 minutes, a Top 100 line, and about 28 once Powell is back, a Top 150 one. Powell and Buzelis take the shots Caleb Wilson left.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Norman Powell"
+    },
     {
      "k": "starter",
      "v": true
     },
     {
      "k": "min",
-     "lo": 25,
-     "hi": 33
+     "lo": 26,
+     "hi": 34
     },
     {
      "k": "team",
@@ -9287,28 +9325,47 @@
    ],
    "proj": {
     "min": 28,
-    "trust": {
-     "cats": [
-      "vol"
-     ],
-     "since": "2026-10-21",
-     "now": 0.5,
-     "why": "Norman Powell and rookie Caleb Wilson took over the first shots; his share fell from 21 to 17 per 36 minutes"
-    },
-    "fill": {
+    "mate": {
      "p": "Norman Powell",
-     "min": 33
+     "min_out": 33,
+     "min_back": 28,
+     "back_sure": false
     },
-    "why": "Starting at about 28 minutes as the first passer, closer to 33 while Powell's hamstring keeps him out.",
-    "at": "2026-12-02T10:00:10Z"
+    "at": "2026-12-06T06:51:40Z",
+    "why": "About 33 minutes as the starting point guard while Powell is out, about 28 once he is back."
    },
    "role": "own",
    "scenarios": [],
-   "outlook_at": "2026-12-02T10:00:10Z",
-   "at": "2026-12-02T10:00:10Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "now_range": [
+    "Top 60",
+    "Top 100"
+   ],
+   "window": "until Powell returns",
+   "window_end": "2026-12-10",
+   "change_why": "dated window while Powell is out",
+   "trigger": {
+    "if": "Powell's return slips past Dec 14",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
-   "checked_at": "2026-12-02T10:00:10Z",
    "history": [
+    {
+     "at": "2026-12-02T10:00:10Z",
+     "tier": "Top 100",
+     "role": "own",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 173,
+     "rv": 13,
+     "now_why": "Starting point guard at about 28 minutes; assists and rebounds, but turnovers and free throws."
+    },
     {
      "at": "2026-11-29T04:52:02Z",
      "tier": "Top 100",
@@ -9380,27 +9437,6 @@
      "rv": 13,
      "change_why": "shot share between the two seasons",
      "now_why": "First passer at 30 minutes; fewer shots than last season next to Wilson and Powell."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if usage returns to 21",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 183,
-     "rv": 12,
-     "now_why": "First creator at 31 minutes; shot share down behind Wilson and Powell, part of it back with Wilson out."
     }
    ]
   },
@@ -10392,9 +10428,9 @@
     "Top 150"
    ],
    "scenarios": [],
-   "rank_now": 69,
+   "rank_now": 85,
    "now_why": "Sixth man still playing 34 minutes while Lillard is out.",
-   "outlook": "Plays 31 to 34 minutes while Damian Lillard is out. Ja Morant's return moved him back to the bench, yet he still played 34 minutes; with Lillard back he settles near 29 as the sixth man. Threes, steals, assists and free throws keep him near roster level on a much smaller shot share than as a starter last season.",
+   "outlook": "Plays 31 to 34 minutes while Damian Lillard is out. Ja Morant's return moved him to the bench, yet he played 34 minutes; he is out with shoulder soreness now. With Lillard back he settles near 29 as the sixth man. Threes, steals, assists and free throws keep him near roster level on a smaller shot share than as a starter last season.",
    "deps": [
     {
      "k": "mate_out",
@@ -10413,12 +10449,35 @@
      "min_out": 33,
      "min_back": 29
     },
-    "why": "About 33 minutes while Lillard is out, about 29 as sixth man once he is back; threes drift to his career mark."
+    "why": "About 33 minutes while Lillard is out, about 29 as sixth man once he is back; threes drift to his career mark.",
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": null,
-   "at": "2026-12-01T17:57:51Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "window": "until Lillard returns",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "minutes fall under 26 once Lillard is back",
+    "then": "DROP"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T17:57:51Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "until Lillard returns",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 69,
+     "rv": 13,
+     "now_why": "Sixth man still playing 34 minutes while Lillard is out."
+    },
     {
      "at": "2026-11-28T09:34:40Z",
      "tier": "Top 150",
@@ -10488,22 +10547,8 @@
      "rank_now": 72,
      "rv": 12,
      "now_why": "Sixth man at 26 minutes: threes, steals, few turnovers; shooting 50% vs 46.5% career."
-    },
-    {
-     "rv": 11,
-     "at": "2026-11-08T07:02:37Z",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "ros": "Top 100",
-     "tier": "Top 100",
-     "role": "own",
-     "now_why": "Sixth man at 26 minutes: threes, steals, few turnovers; shooting 51% vs 46.5% career.",
-     "rank_now": 70
     }
-   ],
-   "window": "until Lillard returns"
+   ]
   },
   "Ja Morant": {
    "rank_now": 112,
@@ -11282,21 +11327,14 @@
    "ros": "Top 60",
    "ros_range": [
     "Top 35",
-    "Top 60"
+    "Top 100"
    ],
    "role": "own",
    "window": "",
    "window_end": null,
-   "scenarios": [
-    {
-     "dir": "down",
-     "tier": "Top 100",
-     "if": "if minutes fall below 30",
-     "p": "possible"
-    }
-   ],
-   "rank_now": 41,
-   "outlook": "Sacramento's starting center and second creator behind Darius Acuff Jr.: rebounds, assists and field-goal percentage carry him, with turnovers and almost no blocks or threes as the cost. He takes far fewer shots than in his best seasons because Acuff and Zach LaVine take the ball first. Close games keep him in the mid-30s, though a 16-minute night in a close loss shows the floor is lower than that.",
+   "scenarios": [],
+   "rank_now": 60,
+   "outlook": "Sacramento's starting center and second creator behind Darius Acuff Jr.: rebounds, assists and field-goal percentage carry him, with turnovers and almost no blocks or threes as the cost. Over the last 14 days he is #77 because one 16-minute night in a close loss sits in that stretch; his other recent games run 30 to 37 minutes, so the view widens to include a Top 100 floor rather than moving down.",
    "deps": [
     {
      "k": "starter",
@@ -11309,16 +11347,43 @@
     }
    ],
    "now_why": "Starting center at 34 minutes: rebounds and assists, turnovers the cost.",
-   "outlook_at": "2026-12-03T20:25:54Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
    "proj": {
     "min": 34,
     "why": "Starting center at about 34 minutes, taking fewer shots than in his best seasons beside Acuff and LaVine.",
-    "at": "2026-11-28T17:53:32Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "checked_at": "2026-12-03T20:25:54Z",
-   "at": "2026-12-03T20:25:54Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "change_why": "band widened; one 16-minute night",
+   "trigger": {
+    "if": "plays under 30 minutes in two straight games",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T20:25:54Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 100",
+       "if": "if minutes fall below 30",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 41,
+     "rv": 13,
+     "now_why": "Starting center at 34 minutes: rebounds and assists, turnovers the cost."
+    },
     {
      "at": "2026-11-28T17:53:32Z",
      "tier": "Top 60",
@@ -11428,37 +11493,6 @@
      "rank_now": 31,
      "rv": 12,
      "now_why": "36-minute starting center with 14.6 rebounds and 6 assists; the 69% FG will cool."
-    },
-    {
-     "ros_range": [
-      "Top 20",
-      "Top 60"
-     ],
-     "ros": "Top 35",
-     "role": "own",
-     "now_why": "36-minute starting center with 14.6 rebounds and 6 assists; the 69% FG will cool.",
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 100",
-       "if": "if minutes fall under 28"
-      }
-     ],
-     "tier": "Top 35",
-     "rank_now": 31,
-     "proj": {
-      "w": {
-       "season": 0.45,
-       "l14": 0.2,
-       "l7": 0.05,
-       "prev": 0.3
-      },
-      "min": 36,
-      "why": "Role steady; prev pulls the FG% down a little.",
-      "at": "2026-11-06T19:45:00Z"
-     },
-     "at": "2026-11-08T07:02:37Z",
-     "rv": 11
     }
    ]
   },
@@ -11638,7 +11672,7 @@
    "outlook_at": "2026-12-03T18:04:49Z"
   },
   "Darius Acuff Jr.": {
-   "rank_now": 81,
+   "rank_now": 79,
    "role": "own",
    "ros": "Top 100",
    "ros_range": [
@@ -11646,7 +11680,7 @@
     "Top 150"
    ],
    "now_why": "Rookie lead guard at about 37 minutes with the team's heaviest shot load; a cold two weeks.",
-   "outlook": "Rookie lead guard who runs Sacramento's offense: he starts, plays about 37 minutes and takes far more shots than anyone else on the team. Points, threes, assists and free throws carry him; a low field-goal percentage on that volume and about four turnovers a game are the cost. His last two weeks were his coldest with the same shot volume, so his value moves with his shooting and ball security, not his minutes.",
+   "outlook": "Rookie lead guard who runs Sacramento's offense: he starts, plays about 37 minutes and takes far more shots than anyone else on the team. Points, threes, assists and free throws carry him; a low field-goal percentage on that volume and about four turnovers a game are the cost. His value moves with his shooting and ball security, not his minutes.",
    "deps": [
     {
      "k": "starter",
@@ -11665,18 +11699,38 @@
    "proj": {
     "min": 37,
     "why": "Rookie starter at about 37 minutes carrying the offense; his field-goal percentage is the swing.",
-    "at": "2026-11-25T05:03:37Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "window": "",
    "window_end": null,
    "scenarios": [],
    "tier": "Top 100",
-   "outlook_at": "2026-11-25T05:03:37Z",
-   "checked_at": "2026-12-05T05:04:21Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
    "change_why": "37-minute line ranks 83rd",
-   "at": "2026-12-05T05:04:21Z",
+   "trigger": {
+    "if": "field-goal rate stays under 40%",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 81,
+     "rv": 13,
+     "change_why": "37-minute line ranks 83rd",
+     "now_why": "Rookie lead guard at about 37 minutes with the team's heaviest shot load; a cold two weeks."
+    },
     {
      "at": "2026-12-04T09:59:11Z",
      "tier": "Top 60",
@@ -11748,19 +11802,6 @@
      "rank_now": 73,
      "rv": 12,
      "now_why": "Rookie lead guard at 37 minutes with the most shots; the 42% FG is the drag."
-    },
-    {
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "ros": "Top 100",
-     "role": "own",
-     "now_why": "Rookie lead guard at 37 minutes with the most shots; the 40% FG is the drag.",
-     "tier": "Top 100",
-     "rank_now": 103,
-     "at": "2026-11-08T07:02:37Z",
-     "rv": 11
     }
    ]
   },
@@ -13882,19 +13923,19 @@
    ]
   },
   "Franz Wagner": {
-   "role": "own",
-   "tier": "Top 60",
+   "role": "borrowed",
+   "tier": "Top 20",
    "ros": "Top 60",
    "ros_range": [
     "Top 35",
     "Top 100"
    ],
-   "rank_now": 34,
-   "window": "",
-   "window_end": null,
+   "rank_now": 23,
+   "window": "until Banchero returns",
+   "window_end": "2026-12-14",
    "scenarios": [],
    "now_why": "Lead creator at about 37 minutes with Banchero out; about 33 once Banchero returns.",
-   "outlook": "Orlando's lead creator, first on the team in usage and assists. While Paolo Banchero is out he plays about 37 minutes and nearly every possession runs through him, a Top 20 pace. When Banchero returns expect about 33 minutes, with some shots and assists going back to Banchero; in the last two seasons Wagner's value was about two tiers lower in the games Banchero played.",
+   "outlook": "Orlando's lead creator, first on the team in usage and assists. While Paolo Banchero is out he plays about 37 minutes and nearly every possession runs through him, a Top 20 pace. When Banchero returns expect about 33 minutes with some shots and assists going back to him; in the last two seasons Wagner was about two tiers lower in games Banchero played.",
    "deps": [
     {
      "k": "mate_out",
@@ -13928,14 +13969,39 @@
      "why": "Banchero out since Oct 25: Wagner runs Orlando's offense; back to normal when Banchero returns"
     },
     "why": "Lead creator at about 37 minutes until Banchero returns, then about 33 with fewer shots and assists.",
-    "at": "2026-11-25T18:01:17Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "change_why": "Banchero back within a week",
-   "outlook_at": "2026-11-25T18:01:17Z",
-   "checked_at": "2026-12-04T09:59:11Z",
-   "at": "2026-12-04T09:59:11Z",
+   "change_why": "dated window while Banchero is out",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "changes": "Paolo Banchero's return (~Nov 29) cuts him to about 33 minutes.",
+   "now_range": [
+    "Top 20",
+    "Top 35"
+   ],
+   "trigger": {
+    "if": "Banchero returns and Wagner's shots fall",
+    "then": "SELL HIGH"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-04T09:59:11Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 34,
+     "rv": 13,
+     "change_why": "Banchero back within a week",
+     "now_why": "Lead creator at about 37 minutes with Banchero out; about 33 once Banchero returns."
+    },
     {
      "at": "2026-11-21T07:02:48Z",
      "tier": "Top 20",
@@ -14025,58 +14091,23 @@
      "rv": 12,
      "change_why": "Minutes held 38+ over five games",
      "now_why": "Lead creator with Banchero out at 38-plus minutes for five games running; FG and FT should still climb."
-    },
-    {
-     "at": "2026-11-13T07:05:00Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "until Banchero back ~Nov 22",
-     "window_end": "2026-11-22",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "now_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 20",
-       "if": "if 38 minutes hold",
-       "p": "likely"
-      }
-     ],
-     "rank_now": 68,
-     "rv": 12,
-     "now_why": "Orlando's lead creator with Banchero out; FG and FT should climb, turnovers come with the ball."
     }
-   ],
-   "changes": "Paolo Banchero's return (~Nov 29) cuts him to about 33 minutes."
+   ]
   },
   "Jalen Suggs": {
    "role": "borrowed",
-   "tier": "Top 100",
+   "tier": "Top 150",
    "ros": "Top 100",
    "ros_range": [
     "Top 100",
     "Top 150"
    ],
-   "rank_now": 232,
-   "window": "until Banchero, Porter back",
-   "window_end": "2026-12-06",
-   "scenarios": [
-    {
-     "dir": "up",
-     "tier": "Top 60",
-     "if": "if he keeps the start",
-     "p": "possible"
-    }
-   ],
+   "rank_now": 179,
+   "window": "until Banchero returns",
+   "window_end": "2026-12-14",
+   "scenarios": [],
    "now_why": "Starts at guard at about 29 minutes while Banchero is out; 34% shooting keeps his season rank at #163.",
-   "outlook": "Starts at guard next to Anthony Black at about 29 minutes while Paolo Banchero is out. He ranked 50th last season, and his season rank, #163, is low because the shot went cold: 34% against 44% for his career, which should recover. Kevin Porter Jr. has begun to play off the bench, so the guard time is shared again.",
+   "outlook": "Starts at guard next to Anthony Black at about 28 minutes while Paolo Banchero is out. He ranked 50th last season, and his season rank of #179 is low because the shot went cold, 34% against 44% for his career, which should recover. Kevin Porter Jr. now plays off the bench, so the guard time is shared and his line sits at the Top 150 edge for now.",
    "deps": [
     {
      "k": "mate_out",
@@ -14105,13 +14136,45 @@
      "back_sure": false
     },
     "why": "Starting at about 28 minutes while Banchero is out, then about 25 in a guard battle with Black; the shooting moves back toward his career.",
-    "at": "2026-11-27T12:22:48Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": "2026-12-03T20:25:54Z",
-   "checked_at": "2026-12-03T20:25:54Z",
-   "at": "2026-12-03T20:25:54Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "now_range": [
+    "Top 100",
+    "Top 150"
+   ],
+   "change_why": "window runs to Banchero's return",
+   "trigger": {
+    "if": "shooting climbs back over 40% in the starting role",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T20:25:54Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until Banchero, Porter back",
+     "window_end": "2026-12-06",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if he keeps the start",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 232,
+     "rv": 13,
+     "now_why": "Starts at guard at about 29 minutes while Banchero is out; 34% shooting keeps his season rank at #163."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 100",
@@ -14215,21 +14278,6 @@
      "scenarios": [],
      "rank_now": 253,
      "rv": 13,
-     "now_why": "Back from a knee bone bruise, off the bench at 21 minutes behind Black."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "rank_now": 248,
-     "rv": 12,
-     "change_why": "bench behind Black, 21 minutes",
      "now_why": "Back from a knee bone bruise, off the bench at 21 minutes behind Black."
     }
    ]
@@ -15003,8 +15051,7 @@
    ]
   },
   "Pelle Larsson": {
-   "rank_now": 130,
-   "rv": 13,
+   "rank_now": 141,
    "role": "own",
    "ros": "150+",
    "ros_range": [
@@ -15012,7 +15059,7 @@
     "150+"
    ],
    "now_why": "Starting wing at about 28 minutes on 7 shots; hot free throws, threes and steals carry him.",
-   "outlook": "Starting wing at about 28 minutes since he took Andrew Wiggins's spot in the first five, on a low seven shots a game. Free throws, threes and steals have run well above his past levels and should fade toward his career marks, and fouls cap his minutes. Even a steady 32 minutes leaves him just outside the Top 150.",
+   "outlook": "Starting wing at about 28 minutes, on a low seven shots a game, with a right ankle sprain that ended his last game after 17 minutes and keeps him day to day. Free throws, threes and steals have run above his past levels and should fade, and fouls cap his minutes. Even a steady 32 minutes leaves him just outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -15031,15 +15078,37 @@
    "proj": {
     "min": 28,
     "why": "Starting wing at about 28 minutes, the average of his starts once fouls are counted; free throws, threes and steals fall back toward his past.",
-    "at": "2026-11-25T05:03:37Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "window": "",
    "window_end": null,
    "scenarios": [],
    "tier": "150+",
-   "outlook_at": "2026-11-25T05:03:37Z",
-   "at": "2026-12-04T09:54:38Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "misses games with the ankle",
+    "then": "DROP"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-04T09:54:38Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 130,
+     "rv": 13,
+     "now_why": "Starting wing at about 28 minutes on 7 shots; hot free throws, threes and steals carry him."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "150+",
@@ -15110,21 +15179,8 @@
      "rank_now": 117,
      "rv": 12,
      "now_why": "30 minutes off the bench; hot free throws (92%) and steals are the drag against reversion."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 124,
-     "rv": 11
     }
-   ],
-   "checked_at": "2026-12-04T04:57:21Z"
+   ]
   },
   "Bobby Portis": {
    "rank_now": 235,
@@ -16639,7 +16695,7 @@
    "outlook_at": "2026-11-28T17:53:32Z"
   },
   "Christian Braun": {
-   "rank_now": 45,
+   "rank_now": 44,
    "role": "own",
    "tier": "Top 100",
    "ros": "Top 100",
@@ -16651,7 +16707,7 @@
    "window": "",
    "window_end": null,
    "now_why": "Starting wing at about 33 minutes on low usage; steals far above his history.",
-   "outlook": "Denver's starting wing at about 33 minutes, a low-usage scorer beside Nikola Jokic and Jamal Murray. Steals, low turnovers and finishing carry him. His steals run at three times last season's rate, which is why he ranks inside the Top 35 while his line projects as a Top 100 player. As the steals settle he holds that level; about 35 minutes a night would make him a Top 60 player.",
+   "outlook": "Denver's starting wing at about 33 minutes, a low-usage scorer beside Nikola Jokic and Jamal Murray. Steals, low turnovers and finishing carry him. His steals run at three times last season's rate, which is why he ranks inside the Top 60 while his line projects as a Top 100 player; about 35 minutes a night would make him a Top 60 player.",
    "deps": [
     {
      "k": "starter",
@@ -16670,13 +16726,33 @@
    "proj": {
     "min": 33,
     "why": "Same starting role at about 33 minutes; the steals are pulled toward his past seasons.",
-    "at": "2026-11-25T18:01:17Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": "2026-11-25T18:01:17Z",
-   "checked_at": "2026-12-05T05:04:21Z",
-   "at": "2026-12-05T05:04:21Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "steals fall under 1.2 a game",
+    "then": "DROP"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 45,
+     "rv": 13,
+     "now_why": "Starting wing at about 33 minutes on low usage; steals far above his history."
+    },
     {
      "at": "2026-11-25T18:01:28Z",
      "tier": "Top 100",
@@ -16757,26 +16833,6 @@
      "rank_now": 71,
      "rv": 12,
      "now_why": "Starting at 34 minutes; steals, threes and free throws all run far above his history."
-    },
-    {
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "ros": "Top 100",
-     "tier": "Top 100",
-     "role": "own",
-     "now_why": "Starting at 34 minutes; steals, threes and free throws all run far above his history.",
-     "rank_now": 55,
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if minutes fall below 30"
-      }
-     ],
-     "at": "2026-11-08T23:11:14Z",
-     "rv": 11
     }
    ]
   },
@@ -17526,7 +17582,7 @@
    "window_end": null,
    "return": "2026-12-07",
    "now_why": "Out with an oblique tear, progressing toward full practices; the same first-option role when back.",
-   "outlook": "Out with an oblique abdominal tear, a first for him, and progressing: full practices come before games, and the first games should carry a minutes limit. Before the injury he was the first option at about 28 minutes, with points, threes and high-volume free throws. He returns to the same role. Jimmy Butler III's long absence has not changed it; at 38 the risk is missed time.",
+   "outlook": "Out with an oblique abdominal tear and now questionable for the next game, so the return is close. Before the injury he was the first option at about 28 minutes, with points, threes and high-volume free throws; expect a minutes limit in the first games back. Jimmy Butler III's long absence has not changed his role; at 38 the risk is missed time.",
    "deps": [
     {
      "k": "team",
@@ -17540,17 +17596,37 @@
      26
     ],
     "why": "Practicing toward a return, then the same first-option role at about 28 minutes after two limited games.",
-    "at": "2026-12-01T05:03:43Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "checked_at": "2026-12-01T05:03:43Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
    "return_auto": {
     "from": "2026-12-12",
     "on": "2026-11-30"
    },
-   "at": "2026-12-01T05:03:46Z",
+   "trigger": {
+    "if": "plays under 24 minutes in his first week back",
+    "then": "SELL HIGH"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-01T05:03:46Z",
+     "tier": "Top 10",
+     "role": "own",
+     "window": "",
+     "ros": "Top 10",
+     "ros_range": [
+      "Top 10",
+      "Top 20"
+     ],
+     "scenarios": [],
+     "rank_now": 4,
+     "rv": 13,
+     "now_why": "Out with an oblique tear, progressing toward full practices; the same first-option role when back."
+    },
     {
      "at": "2026-11-28T09:50:42Z",
      "role": "out",
@@ -17624,20 +17700,6 @@
      "rv": 12,
      "change_why": "oblique tear, out to ~Dec 12",
      "now_why": "Out with an oblique tear, a new injury type for him; ESPN target ~Dec 12."
-    },
-    {
-     "at": "2026-11-10T07:06:13Z",
-     "tier": "Top 10",
-     "role": "own",
-     "window": "",
-     "ros": "Top 10",
-     "ros_range": [
-      "Top 10",
-      "Top 20"
-     ],
-     "rank_now": 3,
-     "rv": 12,
-     "now_why": "Leading the offense at 28 to 36 minutes; free throws are running hot."
     }
    ]
   },
@@ -19079,7 +19141,7 @@
     }
    ],
    "now_why": "Traded to Phoenix; out with an ankle injury, a 30-minute starting guard when back.",
-   "outlook": "Out with an ankle injury and now a Sun after Phoenix traded Jalen Green for him. When he plays he is a 30-minute starting guard: steals, assists and free throws with few threes, and Green's starting minutes next to Devin Booker are open. Usage and assists have run well below last season, so he is a Top 100 player; a Phoenix role that gives him the ball would lift him.",
+   "outlook": "Out with an ankle injury and now a Sun after Phoenix traded Jalen Green for him. When he plays he is a 30-minute starting guard: steals, assists and free throws with few threes, and Green's starting minutes next to Devin Booker are open. Usage and assists have run below last season, so he is a Top 100 player; a Phoenix role that gives him the ball would lift him.",
    "deps": [
     {
      "k": "team",
@@ -19089,13 +19151,42 @@
    "proj": {
     "min": 30,
     "why": "A 30-minute starting guard beside Fears whenever he plays again; his free throws drift back toward his career rate.",
-    "at": "2026-11-27T12:22:48Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "return": "2026-12-06",
    "change_why": "traded to Phoenix",
-   "at": "2026-12-03T09:54:32Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "starts for Phoenix at 30+ minutes",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T09:54:32Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "Jalen Green swapped",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if his usage returns",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 77,
+     "rv": 13,
+     "change_why": "traded to Phoenix",
+     "now_why": "Traded to Phoenix; out with an ankle injury, a 30-minute starting guard when back."
+    },
     {
      "at": "2026-11-27T12:23:32Z",
      "tier": "Top 100",
@@ -19199,21 +19290,6 @@
      "rv": 12,
      "change_why": "usage 17, down from 23 last season",
      "now_why": "Out with an ankle injury; before it, a 31-minute starter whose usage fell from 23 to 17 beside Fears."
-    },
-    {
-     "at": "2026-11-13T23:50:00Z",
-     "role": "out",
-     "window": "out until ~Nov 20",
-     "window_end": "2026-11-20",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "rank_now": 85,
-     "rv": 12,
-     "change_why": "ankle, out until ~Nov 20",
-     "now_why": "Out since Friday with a right ankle injury; was the clear lead guard at 31 minutes when last healthy."
     }
    ]
   },
@@ -21413,7 +21489,7 @@
     "150+"
    ],
    "tier": "150+",
-   "outlook": "Bench forward at about 24 minutes while Kawhi Leonard's knee keeps forward minutes open; RJ Barrett's absence gave the starts to Allen Graves and Jakob Poeltl, not to him. Steals, blocks and rebounds carry him, and fouls cut some nights short. When Leonard returns he settles near 21 minutes, just below the roster line. A return to the starting five, as earlier this month, is what would lift him.",
+   "outlook": "Bench forward at about 24 minutes while Kawhi Leonard's knee keeps forward minutes open; RJ Barrett's absence gave the starts to Allen Graves and Jakob Poeltl, not to him. Steals, blocks and rebounds carry him, and fouls cut some nights short. When Leonard returns he settles near 21 minutes, just below the roster line.",
    "deps": [
     {
      "k": "mate_out",
@@ -21442,14 +21518,36 @@
      "back_sure": false
     },
     "why": "About 24 minutes off the bench while Leonard is out, then about 21, as in his bench games beside him.",
-    "at": "2026-11-25T05:05:36Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "now_why": "Bench forward at about 24 minutes while Leonard's knee keeps forward minutes open.",
-   "rank_now": 148,
+   "rank_now": 119,
    "change_why": "forward returns near",
-   "at": "2026-12-03T09:56:25Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "returns to the starting five",
+    "then": "WATCH"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T09:56:25Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 148,
+     "rv": 13,
+     "change_why": "forward returns near",
+     "now_why": "Bench forward at about 24 minutes while Leonard's knee keeps forward minutes open."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "Top 150",
@@ -21554,30 +21652,8 @@
      "rv": 13,
      "change_why": "Barrett out to ~Dec 13",
      "now_why": "Starting forward at about 30 minutes; out Friday with a concussion."
-    },
-    {
-     "at": "2026-11-18T07:01:57Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Leonard back ~Nov 27",
-     "window_end": "2026-11-27",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 125,
-     "rv": 13,
-     "change_why": "Leonard out to ~Nov 27",
-     "now_why": "Starting forward next to Barnes at about 31 minutes while Leonard is out; steals and blocks."
     }
-   ],
-   "outlook_at": "2026-11-25T05:09:22Z"
+   ]
   },
   "Jakob Poeltl": {
    "tier": "Top 100",
@@ -22314,7 +22390,7 @@
   },
   "Kris Dunn": {
    "role": "own",
-   "rank_now": 107,
+   "rank_now": 106,
    "tier": "150+",
    "ros": "150+",
    "ros_range": [
@@ -22330,7 +22406,7 @@
     }
    ],
    "now_why": "Off the bench at about 20 minutes since losing the start; steals and FT% run above his norms.",
-   "outlook": "Lost the starting guard spot and now comes off the bench at about 20 minutes behind Darius Garland. His value is steals and assists on very few shots. His season rank still carries a hot October as a 30-minute starter; at this workload his line sits outside the Top 150, and Bradley Beal's return adds one more guard. Only a way back to about 24 minutes would lift him into the Top 150.",
+   "outlook": "Lost the starting guard spot and now comes off the bench at about 20 to 24 minutes behind Darius Garland. His value is steals and assists on very few shots. His season rank still carries a hot October as a 30-minute starter; at this workload his line sits outside the Top 150, and Bradley Beal's return adds one more guard.",
    "deps": [
     {
      "k": "starter",
@@ -22345,14 +22421,40 @@
    "proj": {
     "min": 20,
     "why": "Off the bench at about 20 minutes since losing the start; his steals and free throws lean back toward his past.",
-    "at": "2026-11-25T18:01:17Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": "2026-11-25T18:01:17Z",
-   "checked_at": "2026-12-04T18:02:21Z",
-   "rv": 13,
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
    "changes": "Bradley Beal's return (~Nov 29) adds a guard and squeezes his bench minutes.",
-   "at": "2026-12-04T18:02:21Z",
+   "trigger": {
+    "if": "plays 28+ minutes",
+    "then": "WATCH"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-04T18:02:21Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if minutes reach 28",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 107,
+     "rv": 13,
+     "now_why": "Off the bench at about 20 minutes since losing the start; steals and FT% run above his norms."
+    },
     {
      "at": "2026-11-25T18:01:28Z",
      "tier": "150+",
@@ -22438,27 +22540,6 @@
      "rv": 12,
      "change_why": "minutes falling 35, 24, 19, 20",
      "now_why": "Minutes down sharply over his last four games (35 to 19-20), well under his earlier 30."
-    },
-    {
-     "at": "2026-11-10T18:04:28Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 35",
-       "if": "if steals hold up",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 35,
-     "rv": 12,
-     "now_why": "Starting at 30 minutes with real usage; his 2.6 steals and 88% FT run well above his 75% FT career mark."
     }
    ]
   },
@@ -28046,8 +28127,8 @@
    "scenarios": [],
    "now_why": "Back in the starting five after a 21-minute return game.",
    "rank_now": 87,
-   "outlook": "Detroit's starting wing and second option at about 29 minutes: points and threes with few turnovers. He plays about 24 minutes without Cade Cunningham against 31 with him, so Cunningham's absence costs him time. Jalen Duren's absence, a center's, does not change his role: he has started every game he has played.",
-   "outlook_at": "2026-12-03T21:03:14Z",
+   "outlook": "Detroit's starting wing and second option at about 29 minutes: points and threes with few turnovers. He plays about 24 minutes without Cade Cunningham against 31 with him, so Cunningham's absence costs him time. Paul Reed, a center who returns soon, does not change his role. His season rank leans on early shooting that should settle, so the line sits at the Top 150 edge.",
+   "outlook_at": "2026-12-05T05:04:21Z",
    "deps": [
     {
      "k": "starter",
@@ -28072,10 +28153,44 @@
     "why": "Starting wing at about 29 minutes after two shorter games back from the quadriceps strain; steals and three-point accuracy cool toward his history.",
     "at": "2026-12-01T05:03:43Z"
    },
-   "checked_at": "2026-12-03T20:25:54Z",
-   "at": "2026-12-03T21:03:14Z",
+   "checked_at": "2026-12-06T06:50:52Z",
+   "trigger": {
+    "if": "three-point rate falls under 36%",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 87,
+     "rv": 13,
+     "now_why": "Back in the starting five after a 21-minute return game."
+    },
+    {
+     "at": "2026-12-03T21:03:14Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 87,
+     "rv": 13,
+     "now_why": "Back in the starting five after a 21-minute return game."
+    },
     {
      "at": "2026-12-03T20:25:54Z",
      "tier": "Top 150",
@@ -28136,51 +28251,15 @@
      "rank_now": 45,
      "rv": 13,
      "now_why": "Short absence: left quadriceps strain, day-to-day in rehab; a Top 150 starter."
-    },
-    {
-     "at": "2026-11-28T08:55:00Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 45,
-     "rv": 13,
-     "change_why": "ESPN return now ~Nov 29",
-     "now_why": "Short absence: left quadriceps strain, day-to-day in rehab; a Top 150 starter."
-    },
-    {
-     "at": "2026-11-24T05:59:05Z",
-     "tier": "Top 150",
-     "role": "out",
-     "window": "out until ~Dec 1",
-     "window_end": "2026-12-01",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 45,
-     "rv": 13,
-     "now_why": "Out with a left quadriceps strain; the re-evaluation is due now, a return about a week after."
     }
-   ],
-   "trigger": {
-    "if": "he stays under 27 minutes with Joe and Jenkins healthy",
-    "then": "DROP"
-   }
+   ]
   },
   "Jalen Duren": {
    "tag": null,
    "scenarios": [],
    "window": "out until ~Dec 13",
    "window_end": "2026-12-13",
-   "rank_now": 40,
+   "rank_now": 56,
    "role": "out",
    "tier": "Top 60",
    "ros": "Top 60",
@@ -28189,7 +28268,7 @@
     "Top 100"
    ],
    "now_why": "Hamstring strain since Oct 23, then an ankle sprain in rehab; a 27-minute starting center when back.",
-   "outlook": "Out with a hamstring strain, and an ankle sprain in rehab pushed his return back at least a week. Healthy, he is Detroit's starting center at about 27 minutes: points, double-digit rebounds, an elite field-goal rate and some blocks, on shorter minutes at first. Paul Reed, who covers center meanwhile, is day-to-day himself and returns to the bench when Duren is back.",
+   "outlook": "Out with a hamstring strain, and an ankle sprain in rehab pushed his return back. Healthy, he is Detroit's starting center at about 27 minutes: points, double-digit rebounds, an elite field-goal rate and some blocks, on shorter minutes at first. Cade Cunningham's absence does not change his role as a center, and Paul Reed, who covers center meanwhile, is day to day.",
    "deps": [
     {
      "k": "out"
@@ -28207,7 +28286,7 @@
      25
     ],
     "why": "Last season's starting role sets his rates at about 27 minutes, after a short ramp over his first games back.",
-    "at": "2026-12-02T09:55:35Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "return": "2026-12-13",
    "return_auto": {
@@ -28215,9 +28294,32 @@
     "on": "2026-12-01"
    },
    "change_why": "ankle sprain in rehab",
-   "at": "2026-12-03T18:04:49Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "returns and plays 25+ minutes",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T18:04:49Z",
+     "tier": "Top 60",
+     "role": "out",
+     "window": "out until ~Dec 13",
+     "window_end": "2026-12-13",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 40,
+     "rv": 13,
+     "change_why": "ankle sprain in rehab",
+     "now_why": "Hamstring strain since Oct 23, then an ankle sprain in rehab; a 27-minute starting center when back."
+    },
     {
      "at": "2026-12-02T09:55:40Z",
      "tier": "Top 60",
@@ -28295,29 +28397,13 @@
      "rv": 13,
      "change_why": "re-evaluation moves return to ~Nov 29",
      "now_why": "Out with a hamstring strain; re-evaluation due ~Nov 22, return about a week later."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 60",
-     "role": "out",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "scenarios": [],
-     "rank_now": 36,
-     "rv": 12,
-     "now_why": "Out with a right hamstring strain; on-court work begun, re-evaluation due, a starter when back."
     }
-   ],
-   "outlook_at": "2026-12-06T04:57:52Z",
-   "checked_at": "2026-12-06T04:57:52Z"
+   ]
   },
   "Paul Reed": {
    "tag": null,
    "role": "borrowed",
-   "tier": "Top 150",
+   "tier": "Top 100",
    "ros": "Top 150",
    "ros_range": [
     "Top 100",
@@ -28356,10 +28442,46 @@
    "window_end": "2026-12-13",
    "scenarios": [],
    "outlook_at": "2026-12-03T20:25:54Z",
-   "checked_at": "2026-12-03T20:25:54Z",
-   "at": "2026-12-03T20:25:54Z",
+   "checked_at": "2026-12-06T06:50:52Z",
+   "trigger": {
+    "if": "misses games with the ankle",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "until Duren returns",
+     "window_end": "2026-12-13",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 89,
+     "rv": 13,
+     "now_why": "Backup center at about 25 minutes while Jalen Duren is out; wrist kept him out of the last game."
+    },
+    {
+     "at": "2026-12-03T20:25:54Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "until Duren returns",
+     "window_end": "2026-12-13",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 89,
+     "rv": 13,
+     "now_why": "Backup center at about 25 minutes while Jalen Duren is out; wrist kept him out of the last game."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 150",
@@ -28426,52 +28548,14 @@
      "rank_now": 89,
      "rv": 13,
      "now_why": "Bench center at about 25 minutes behind a small-ball five while Duren is out."
-    },
-    {
-     "at": "2026-11-16T07:17:08Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Duren returns ~Nov 29",
-     "window_end": "2026-11-29",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "now_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 123,
-     "rv": 13,
-     "change_why": "only backup center, Stewart gone",
-     "now_why": "Bench center at about 26 minutes behind Jenkins' small-ball five while Duren is out."
-    },
-    {
-     "at": "2026-11-15T06:05:02Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Duren returns ~Nov 29",
-     "window_end": "2026-11-29",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 118,
-     "rv": 12,
-     "now_why": "Bench center at about 26 minutes behind Jenkins' small-ball five while Duren is out."
     }
+   ],
+   "now_range": [
+    "Top 100",
+    "Top 150"
    ]
   },
   "Ausar Thompson": {
-   "rv": 13,
    "tag": null,
    "role": "own",
    "tier": "Top 100",
@@ -28516,9 +28600,44 @@
    "window_end": null,
    "scenarios": [],
    "outlook_at": "2026-11-25T05:08:54Z",
-   "checked_at": "2026-12-01T09:55:49Z",
-   "at": "2026-12-01T09:55:49Z",
+   "checked_at": "2026-12-06T06:50:52Z",
+   "trigger": {
+    "if": "minutes stay 33+ after Cunningham returns",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 43,
+     "rv": 13,
+     "now_why": "Starting forward at about 29 minutes with Duncan Robinson back."
+    },
+    {
+     "at": "2026-12-01T09:55:49Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 43,
+     "rv": 13,
+     "now_why": "Starting forward at about 29 minutes with Duncan Robinson back."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "Top 100",
@@ -28585,54 +28704,10 @@
      "rank_now": 89,
      "rv": 13,
      "now_why": "Starting forward at 28 minutes and second creator; steals below last season, turnovers up."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 106,
-     "rv": 12,
-     "change_why": "adjusted rank 68, projection 71",
-     "now_why": "Starting forward at 29 minutes; rebounds up, steals below last season, turnovers up."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if steals hold at 2.0",
-       "p": "possible"
-      },
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if rebounds fall to 6",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 106,
-     "rv": 12,
-     "now_why": "Starting forward at 29 minutes, usage up; steals climbing, rebounds up without Duren."
     }
    ]
   },
   "John Collins": {
-   "rv": 13,
-   "at": "2026-12-04T09:59:17Z",
    "tag": null,
    "role": "own",
    "tier": "Top 150",
@@ -28643,7 +28718,7 @@
    ],
    "rank_now": 127,
    "now_why": "Starting big at about 26 minutes; a smaller shot share than last season keeps him near the roster line.",
-   "outlook": "Starts at power forward at about 26 minutes, low in Detroit's shot order behind Cade Cunningham: rebounds, a three, a block and sound percentages make up the value. Duncan Robinson's absence has not changed his role, 24 minutes without him against 26 with him on similar shots. He started beside Jalen Duren before the injury and keeps the job after it.",
+   "outlook": "Starting power forward at about 26 minutes, low in Detroit's shot order: rebounds, a three, a block and sound percentages. Cade Cunningham's absence has not changed his role, and Paul Reed backs up center when he returns. He started beside Jalen Duren before the injury and keeps the job after it.",
    "deps": [
     {
      "k": "starter",
@@ -28672,8 +28747,45 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "outlook_at": "2026-11-25T05:08:54Z",
+   "outlook_at": "2026-12-06T06:50:52Z",
+   "checked_at": "2026-12-06T06:50:52Z",
+   "trigger": {
+    "if": "minutes fall under 22",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 127,
+     "rv": 13,
+     "now_why": "Starting big at about 26 minutes; a smaller shot share than last season keeps him near the roster line."
+    },
+    {
+     "at": "2026-12-04T09:59:17Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 127,
+     "rv": 13,
+     "now_why": "Starting big at about 26 minutes; a smaller shot share than last season keeps him near the roster line."
+    },
     {
      "at": "2026-12-04T09:59:11Z",
      "tier": "Top 150",
@@ -28731,50 +28843,8 @@
      "rv": 12,
      "change_why": "FG back to 56% in November",
      "now_why": "Starting big at 26 minutes with a smaller shot share than last season; shooting is recovering in November."
-    },
-    {
-     "at": "2026-11-10T07:06:13Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if usage returns to 16",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 122,
-     "rv": 12,
-     "now_why": "Starting forward with a smaller shot share than last season; shooting is cold."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if usage returns to 16"
-      }
-     ],
-     "rank_now": 185,
-     "rv": 11
     }
-   ],
-   "checked_at": "2026-12-04T09:59:11Z"
+   ]
   },
   "Daniss Jenkins": {
    "tag": null,
@@ -29005,9 +29075,44 @@
     "why": "A 15-minute bench forward again after the knee bruise; his shooting should drift up toward his career level.",
     "at": "2026-11-23T06:58:24Z"
    },
+   "trigger": {
+    "if": "Reed misses a week and he plays 25+",
+    "then": "WATCH"
+   },
+   "checked_at": "2026-12-06T06:50:52Z",
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
-   "at": "2026-11-23T07:02:18Z",
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 272,
+     "rv": 13,
+     "now_why": "Bench forward at about 15 minutes, back from a bruised knee; 33% from the field."
+    },
+    {
+     "at": "2026-11-23T07:02:18Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 272,
+     "rv": 13,
+     "now_why": "Bench forward at about 15 minutes, back from a bruised knee; 33% from the field."
+    },
     {
      "at": "2026-11-21T07:02:48Z",
      "tier": "150+",
@@ -29067,28 +29172,6 @@
      "rv": 12,
      "change_why": "15 minutes, 34% from the field",
      "now_why": "Bench forward at 15 minutes shooting 34% from the field; no path to more minutes right now."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 211,
-     "rv": 11,
-     "now_why": "Bench forward at about 16 minutes; blocks are running well above last season."
-    },
-    {
-     "at": "2026-11-06T19:42:04Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "",
-     "ros": "160+",
-     "rank_now": 209,
-     "rv": 10
     }
    ]
   },
@@ -29265,12 +29348,48 @@
     "why": "Starting wing at about 25 minutes now that Robinson is back; a calf problem cost a game.",
     "at": "2026-12-01T09:55:49Z"
    },
-   "checked_at": "2026-12-01T09:55:49Z",
+   "checked_at": "2026-12-06T06:50:52Z",
    "window_end": null,
-   "rv": 13,
    "change_why": "window ended; line outside Top 150",
-   "at": "2026-12-01T09:55:49Z",
+   "trigger": {
+    "if": "starts again at 28+ minutes",
+    "then": "WATCH"
+   },
+   "at": "2026-12-06T06:51:40Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 173,
+     "rv": 13,
+     "change_why": "window ended; line outside Top 150",
+     "now_why": "Starting wing at about 25 minutes with Duncan Robinson back; the line sits outside the Top 150."
+    },
+    {
+     "at": "2026-12-01T09:55:49Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 173,
+     "rv": 13,
+     "change_why": "window ended; line outside Top 150",
+     "now_why": "Starting wing at about 25 minutes with Duncan Robinson back; the line sits outside the Top 150."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 150",
@@ -29333,46 +29452,6 @@
      "rv": 13,
      "change_why": "Robinson day-to-day; start ends soon",
      "now_why": "Starting wing for a few more days while Robinson's quad heals; a 21-minute bench shooter after."
-    },
-    {
-     "at": "2026-11-24T07:03:36Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Robinson back ~Dec 1",
-     "window_end": "2026-12-01",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 173,
-     "rv": 13,
-     "now_why": "Starting wing at about 34 minutes while Duncan Robinson's quadriceps heals."
-    },
-    {
-     "at": "2026-11-24T05:59:05Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Robinson back ~Dec 1",
-     "window_end": "2026-12-01",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 173,
-     "rv": 13,
-     "now_why": "Starting wing at about 34 minutes while Duncan Robinson's quadriceps heals."
     }
    ]
   },
@@ -31345,7 +31424,7 @@
    "role": "own",
    "scenarios": [],
    "now_why": "Starting wing at about 34 minutes; steals, threes and few turnovers, shooting below his career.",
-   "outlook": "Starts every game on New York's wing and has played 34 minutes over the last five, up from about 26 before, on far fewer shots than last season. Steals, threes and few turnovers carry him, while his shooting sits below his career rate and should recover part of the way. That workload is a Top 100 line; under 30 minutes he slips back below the roster line.",
+   "outlook": "Starts every game on New York's wing and has played 34 minutes over the last five, up from about 26 before, on far fewer shots than last season. Steals, threes and few turnovers carry him. His season rank of #167 reflects a cold start; over the last 14 days he is #93. That workload is a Top 100 line; under 30 minutes he slips back to Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -31365,14 +31444,35 @@
     "min": 33,
     "b2b": "plays",
     "why": "Starting wing at about 34 minutes over the last five games; shooting leans back toward his career.",
-    "at": "2026-12-03T10:30:00Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "rank_now": 201,
-   "outlook_at": "2026-11-27T12:43:44Z",
+   "rank_now": 167,
+   "outlook_at": "2026-12-06T06:51:40Z",
    "change_why": "34 minutes over five games",
-   "at": "2026-12-03T10:00:36Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "minutes fall under 30",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T10:00:36Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 201,
+     "rv": 13,
+     "change_why": "34 minutes over five games",
+     "now_why": "Starting wing at about 34 minutes; steals, threes and few turnovers, shooting below his career."
+    },
     {
      "at": "2026-11-27T15:43:00Z",
      "tier": "Top 150",
@@ -31482,31 +31582,6 @@
      "rv": 12,
      "change_why": "minutes shrinking, no clear reason",
      "now_why": "Still starting, but minutes (24, dropping) and shot volume keep shrinking with no clear reason in the data."
-    },
-    {
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "ros": "150+",
-     "role": "own",
-     "now_why": "Still starting, but at 26 minutes and 8 shots; the cold FG recovers only partly.",
-     "rank_now": 224,
-     "proj": {
-      "w": {
-       "season": 0.45,
-       "l14": 0.2,
-       "l7": 0.1,
-       "prev": 0.25
-      },
-      "min": 27,
-      "b2b": "plays",
-      "why": "Minutes are down with no clear reason; this season's minutes with last season's rates.",
-      "at": "2026-11-06T19:41:28Z"
-     },
-     "tier": "150+",
-     "at": "2026-11-08T23:11:14Z",
-     "rv": 11
     }
    ]
   },
@@ -33337,9 +33412,9 @@
    "window": "until Turner returns",
    "window_end": "2027-01-12",
    "scenarios": [],
-   "rank_now": 155,
+   "rank_now": 105,
    "now_why": "Starting center at about 29 minutes while Myles Turner is out; rebounds, steals and blocks.",
-   "outlook": "Starts at center while Myles Turner is out with a sprained MCL, at 29 to 31 minutes in each of the last three games against 20 as the backup. Rebounds, blocks and steals carry him, and his shooting should climb toward 50%. Dieng and Nance take the rest of the frontcourt minutes. When Turner returns he goes back to about 21 off the bench, a Top 150 line.",
+   "outlook": "Starts at center while Myles Turner is out, at 29 to 31 minutes in each of the last three games against 20 as the backup. His season rank of #105 still carries the bench games from before the start, while over the last 14 days he is #9, so the Top 35 to Top 60 band for this stretch holds. When Turner returns he goes back to about 21 off the bench, a Top 150 line.",
    "deps": [
     {
      "k": "mate_out",
@@ -33362,7 +33437,7 @@
    "proj": {
     "min": 21,
     "why": "Starts at about 29 minutes while Turner is out, 30 in the latest game; back to about 21 off the bench after.",
-    "at": "2026-12-01T05:03:43Z",
+    "at": "2026-12-06T06:51:40Z",
     "mate": {
      "p": "Myles Turner",
      "min_out": 29,
@@ -33375,10 +33450,36 @@
     "Top 60"
    ],
    "change_why": "29+ minutes as the starter",
-   "outlook_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-03T09:58:05Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "drops under 24 minutes while Turner is out",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T09:58:05Z",
+     "tier": "Top 35",
+     "role": "borrowed",
+     "window": "until Turner returns",
+     "window_end": "2027-01-12",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [],
+     "rank_now": 155,
+     "rv": 13,
+     "change_why": "29+ minutes as the starter",
+     "now_why": "Starting center at about 29 minutes while Myles Turner is out; rebounds, steals and blocks."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 60",
@@ -33494,29 +33595,6 @@
      "rank_now": 188,
      "rv": 13,
      "now_why": "Backup center at 18 minutes behind Turner; fouls cap him and the 40% shooting should climb back."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if he starts",
-       "p": "long shot"
-      }
-     ],
-     "rank_now": 203,
-     "rv": 12,
-     "change_why": "FG recovery, proj rank 129",
-     "now_why": "Backup center at 17 minutes behind Turner; fouls cap the minutes and the 41% shooting should recover."
     }
    ]
   },
@@ -33823,11 +33901,11 @@
    "role": "borrowed",
    "window": "Turner out, Ryan back",
    "window_end": "2027-01-12",
-   "rank_now": 163,
+   "rank_now": 162,
    "scenarios": [],
    "now_why": "Starting point guard at about 32 minutes while Turner is out.",
-   "change_why": "Turner out, 33+ minutes",
-   "outlook": "Starting point guard with 30, 38, 34 and 33 minutes in four of his last five, after 22 and 19 before them. Myles Turner's long absence is what keeps the minutes up: about 32 while he is out, a Top 100 line, and about 26 afterward, on the edge of the Top 150. Cormac Ryan's return is a small threat to guard minutes, and his shooting is 38% this season. ",
+   "change_why": "band matched to 32 minutes",
+   "outlook": "Starting point guard with 30, 38, 34 and 33 minutes in four of his last five. Myles Turner's long absence is what keeps the minutes up: about 32 while he is out, a Top 100 line, and about 26 afterward, on the edge of the Top 150. His season rank of #162 still carries 19 and 22 minute games from before; the last 14 days put him at #90.",
    "deps": [
     {
      "k": "mate_out",
@@ -33850,7 +33928,7 @@
    "proj": {
     "min": 26,
     "why": "About 32 minutes as the starting point guard while Turner is out, about 26 once he is back.",
-    "at": "2026-12-03T18:04:49Z",
+    "at": "2026-12-06T06:51:40Z",
     "mate": {
      "p": "Myles Turner",
      "min_out": 32,
@@ -33858,12 +33936,41 @@
      "back_sure": false
     }
    },
-   "outlook_at": "2026-12-03T18:04:49Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
    "changes": "Herro returns, minutes back to about 23",
-   "checked_at": "2026-12-01T05:03:43Z",
-   "at": "2026-12-03T18:04:49Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "now_range": [
+    "Top 100",
+    "Top 150"
+   ],
+   "trigger": {
+    "if": "minutes fall under 28 while Turner is out",
+    "then": "DROP"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T18:04:49Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "Turner out, Ryan back",
+     "window_end": "2027-01-12",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 163,
+     "rv": 13,
+     "change_why": "Turner out, 33+ minutes",
+     "now_why": "Starting point guard at about 32 minutes while Turner is out."
+    },
     {
      "at": "2026-12-01T05:03:46Z",
      "tier": "Top 150",
@@ -33969,33 +34076,7 @@
      "rv": 13,
      "change_why": "started over Burries on Nov 21",
      "now_why": "Starting point guard again over Burries; about 26 minutes, shot recovering."
-    },
-    {
-     "at": "2026-11-19T06:58:37Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if he regains the start",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 230,
-     "rv": 13,
-     "now_why": "Bench guard at about 25 minutes, pushing Burries for the start; an illness cost him two games."
     }
-   ],
-   "now_range": [
-    "Top 60",
-    "Top 150"
    ]
   },
   "Kyle Kuzma": {
@@ -38943,9 +39024,9 @@
      "p": "possible"
     }
    ],
-   "rank_now": 86,
+   "rank_now": 63,
    "now_why": "Starting point guard at about 30 minutes with Edwards out; ankle has kept him out several games.",
-   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. An ankle sprain has kept him out several games, still day to day. With Anthony Edwards out for weeks he plays about 30 minutes, a Top 35 line, and Donte DiVincenzo's long absence leaves the backcourt thin, so the starting job is safe. When Edwards returns, expect about 27 minutes.",
+   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. An ankle sprain has kept him out several games and he is out again Sunday. With Anthony Edwards out for weeks he plays about 30 minutes, a Top 35 line, and Donte DiVincenzo's long absence leaves the backcourt thin, so the starting job is safe. When Edwards returns, expect about 27 minutes.",
    "deps": [
     {
      "k": "mate_out",
@@ -38974,12 +39055,46 @@
      "why": "turned his left ankle Nov 25 and did not return; no imaging reported"
     },
     "why": "About 30 minutes running the offense while Edwards is out, then about 27 beside him; free throws back toward his career mark.",
-    "at": "2026-12-02T09:55:35Z"
+    "at": "2026-12-06T06:51:40Z"
    },
    "return": "2026-12-06",
-   "at": "2026-12-03T09:54:32Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "misses another week",
+    "then": "DROP"
+   },
+   "change_why": null,
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T09:54:32Z",
+     "tier": "Top 35",
+     "role": "borrowed",
+     "window": "until Edwards back ~Dec 21",
+     "window_end": "2026-12-21",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 100",
+       "if": "if minutes fall to 25",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 86,
+     "rv": 13,
+     "now_why": "Starting point guard at about 30 minutes with Edwards out; ankle has kept him out several games."
+    },
     {
      "at": "2026-12-02T09:55:40Z",
      "tier": "Top 35",
@@ -39116,25 +39231,6 @@
      "rank_now": 90,
      "rv": 13,
      "now_why": "Starting point guard at about 30 minutes while Edwards is out; first on the team in assists."
-    },
-    {
-     "at": "2026-11-17T06:51:50Z",
-     "tier": "Top 35",
-     "role": "borrowed",
-     "window": "until Edwards back ~Dec 21",
-     "window_end": "2026-12-21",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "now_range": [
-      "Top 20",
-      "Top 35"
-     ],
-     "rank_now": 77,
-     "rv": 13,
-     "now_why": "Starting point guard at about 28 minutes and first on the team in assists."
     }
    ]
   },
@@ -39270,19 +39366,19 @@
     "Top 150",
     "150+"
    ],
-   "rank_now": 246,
+   "rank_now": 192,
    "window": "",
    "window_end": null,
    "scenarios": [
     {
      "dir": "up",
-     "tier": "Top 100",
+     "tier": "Top 60",
      "if": "if he starts again",
      "p": "possible"
     }
    ],
    "now_why": "Backup center at about 15 minutes; starts and plays big only when Gobert sits.",
-   "outlook": "Backup center behind Rudy Gobert at about 17 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. Gobert's absence is his opening, with 27 minutes a game over his last three and a 40-minute start in the latest. Gobert is day to day, and the long absences of Anthony Edwards and Donte DiVincenzo have not changed his role.",
+   "outlook": "Backup center behind Rudy Gobert at about 17 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. His last 14 days rank #59 because of a 40-minute start while Gobert sat, and he is back on the bench since. A start at 27 minutes would be a Top 60 line; Gobert is day to day.",
    "deps": [
     {
      "k": "starter",
@@ -39297,12 +39393,40 @@
    "proj": {
     "min": 17,
     "why": "Backup center minutes behind Gobert, with a start and about 27 minutes whenever Gobert sits.",
-    "at": "2026-12-03T18:04:49Z"
+    "at": "2026-12-06T06:51:40Z"
    },
-   "outlook_at": "2026-12-03T18:04:49Z",
-   "at": "2026-12-03T18:04:49Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "trigger": {
+    "if": "starts again at 27+ minutes",
+    "then": "WATCH"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T18:04:49Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if he starts again",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 246,
+     "rv": 13,
+     "change_why": "Gobert out, 27 minutes",
+     "now_why": "Backup center at about 15 minutes; starts and plays big only when Gobert sits."
+    },
     {
      "at": "2026-12-03T09:58:05Z",
      "tier": "150+",
@@ -39398,29 +39522,8 @@
      "rank_now": 204,
      "rv": 12,
      "now_why": "Backup center at 15 minutes behind Gobert; one start at 34 minutes when Gobert sat."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if he starts"
-      }
-     ],
-     "rank_now": 190,
-     "rv": 11,
-     "now_why": "Backup center at 16 minutes; a nasal fracture, but he is expected to play Sunday."
     }
-   ],
-   "change_why": "Gobert out, 27 minutes"
+   ]
   },
   "Rudy Gobert": {
    "ros_range": [
@@ -49213,7 +49316,14 @@
    "role": "borrowed",
    "window": "Powell back",
    "window_end": "2026-12-10",
-   "scenarios": [],
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "if he starts at 29 min",
+     "p": "possible"
+    }
+   ],
    "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after.",
    "outlook": "He has started every game since Norman Powell hurt his hamstring, at about 29 minutes, and his threes make that a Top 100 line. Powell's return has slipped game by game, so the role may run longer than the date says. Once Powell is back he goes to the bench at about 21 minutes while Caleb Wilson is out, then the low teens.",
    "deps": [
@@ -49246,9 +49356,68 @@
     "at": "2026-12-06T03:37:25Z"
    },
    "rank_now": 186,
+   "now_range": [
+    "Top 100",
+    "Top 150"
+   ],
+   "trigger": {
+    "if": "Powell's return slips past Dec 14",
+    "then": "ROSTER"
+   },
+   "outlook_at": "2026-12-06T03:37:25Z",
+   "checked_at": "2026-12-06T06:50:52Z",
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
-   "at": "2026-12-06T03:37:25Z",
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "Powell back",
+     "window_end": "2026-12-10",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if he starts at 29 min",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 186,
+     "rv": 13,
+     "change_why": "Powell out since Nov 20",
+     "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after."
+    },
+    {
+     "at": "2026-12-06T03:37:25Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "Powell back",
+     "window_end": "2026-12-10",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 186,
+     "rv": 13,
+     "change_why": "Powell out since Nov 20",
+     "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after."
+    },
     {
      "at": "2026-12-04T09:58:27Z",
      "tier": "150+",
@@ -49326,63 +49495,8 @@
      "rank_now": 186,
      "rv": 13,
      "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits."
-    },
-    {
-     "at": "2026-11-22T18:02:44Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 239,
-     "rv": 13,
-     "now_why": "Bench shooter at about 21 minutes while Wilson is out; threes only."
-    },
-    {
-     "at": "2026-11-16T07:57:39Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 242,
-     "rv": 13,
-     "now_why": "Bench shooter at about 17 minutes while Wilson is out; threes only."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 256,
-     "rv": 12,
-     "change_why": "13-minute bench role, two DNPs",
-     "now_why": "Bench shooter at 14 minutes; the 25 on Friday came in overtime in the first game without Wilson."
     }
-   ],
-   "now_range": [
-    "Top 100",
-    "Top 150"
-   ],
-   "change_why": "Powell out since Nov 20",
-   "trigger": {
-    "if": "he goes back to the bench once Powell returns",
-    "then": "DROP"
-   },
-   "outlook_at": "2026-12-06T03:37:25Z",
-   "checked_at": "2026-12-06T03:37:25Z"
+   ]
   },
   "Tony Bradley": {
    "role": "own",
@@ -49461,19 +49575,19 @@
    ]
   },
   "Goga Bitadze": {
-   "role": "own",
+   "role": "borrowed",
    "tier": "150+",
    "ros": "150+",
    "ros_range": [
     "150+",
     "150+"
    ],
-   "window": "",
-   "window_end": null,
+   "window": "until Banchero returns",
+   "window_end": "2026-12-14",
    "scenarios": [],
-   "rank_now": 269,
+   "rank_now": 272,
    "now_why": "Starting center while two forwards are out; minutes fell 33, 25, 18 over three starts.",
-   "outlook": "Orlando's center who has started the last three games with the forwards out, though his minutes have fallen from 33 to 25 to 18. He blocks shots and rebounds but scores little, so an 18-minute role ranks about 184th, outside the Top 150. With the forwards healthy he goes back to about 14 off the bench.",
+   "outlook": "Orlando's center who started three games with the forwards out, though his minutes fell from 33 to 25 to 18. He blocks shots and rebounds but scores little, so an 18-minute role ranks about 194th, outside the Top 150. With Paolo Banchero and the forwards healthy he goes back to about 14 off the bench.",
    "deps": [
     {
      "k": "mate_out",
@@ -49487,22 +49601,52 @@
      "k": "min",
      "lo": 12,
      "hi": 20
+    },
+    {
+     "k": "team",
+     "v": "ORL"
     }
    ],
    "proj": {
     "min": 14,
-    "fill": {
+    "mate": {
      "p": "Paolo Banchero",
-     "min": 18
+     "min_out": 18,
+     "min_back": 14,
+     "back_sure": false
     },
-    "why": "About 14 off the bench; about 18 as a starter while Banchero and Isaac are out.",
-    "at": "2026-12-03T21:03:14Z"
+    "at": "2026-12-06T06:51:40Z",
+    "why": "About 18 minutes as a starter while Banchero is out, about 14 off the bench after."
    },
-   "checked_at": "2026-11-29T17:55:56Z",
-   "outlook_at": "2026-12-03T21:03:14Z",
-   "at": "2026-12-03T21:03:14Z",
+   "checked_at": "2026-12-06T06:51:40Z",
+   "outlook_at": "2026-12-06T06:51:40Z",
+   "now_range": [
+    "150+",
+    "150+"
+   ],
+   "change_why": "dated window while Banchero is out",
+   "trigger": {
+    "if": "starts at 25+ minutes",
+    "then": "WATCH"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-03T21:03:14Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 269,
+     "rv": 13,
+     "now_why": "Starting center while two forwards are out; minutes fell 33, 25, 18 over three starts."
+    },
     {
      "at": "2026-11-29T17:55:57Z",
      "tier": "150+",
@@ -51450,7 +51594,7 @@
    ],
    "rank_now": 86,
    "now_why": "31 minutes as a starter while Cunningham is out.",
-   "outlook": "Guard who has played 31 minutes a night over five games with Cade Cunningham out, against 17 when Cunningham plays. Threes, steals and free throws are his value; at 31 minutes his line is a Top 60 one. Jalen Duren's absence has not changed his role, and Paul Reed's day-to-day injury is a center issue. With Cunningham back expect about 20 off the bench, outside the Top 150.",
+   "outlook": "Guard who has played 31 minutes a night over five games with Cade Cunningham out, against 17 when Cunningham plays. Threes, steals and free throws are his value; at 31 minutes his line is a Top 60 one. Javonte Green's return takes some guard time too. With Cunningham back expect about 20 off the bench, outside the Top 150.",
    "deps": [
     {
      "k": "mate_out",
@@ -51482,18 +51626,77 @@
     "at": "2026-12-05T05:04:21Z"
    },
    "window": "until Cunningham returns",
-   "scenarios": [],
-   "outlook_at": "2026-12-06T04:57:52Z",
-   "checked_at": "2026-12-06T04:57:52Z",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 60",
+     "if": "if he keeps starting",
+     "p": "possible"
+    }
+   ],
+   "outlook_at": "2026-12-05T05:04:21Z",
+   "checked_at": "2026-12-06T06:50:52Z",
    "now_range": [
     "Top 35",
     "Top 100"
    ],
    "window_end": "2026-12-13",
-   "change_why": "Cunningham out; 31 minutes over five",
-   "at": "2026-12-05T05:04:21Z",
+   "trigger": {
+    "if": "keeps 30+ minutes after Cunningham returns",
+    "then": "ROSTER"
+   },
+   "at": "2026-12-06T06:51:40Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-06T06:50:52Z",
+     "tier": "Top 60",
+     "role": "borrowed",
+     "window": "until Cunningham returns",
+     "window_end": "2026-12-13",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if he keeps starting",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 86,
+     "rv": 13,
+     "change_why": "Cunningham out; 31 minutes over five",
+     "now_why": "31 minutes as a starter while Cunningham is out."
+    },
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 60",
+     "role": "borrowed",
+     "window": "until Cunningham returns",
+     "window_end": "2026-12-13",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 86,
+     "rv": 13,
+     "change_why": "Cunningham out; 31 minutes over five",
+     "now_why": "31 minutes as a starter while Cunningham is out."
+    },
     {
      "at": "2026-12-03T20:25:54Z",
      "tier": "150+",
@@ -51556,42 +51759,8 @@
      "rank_now": 211,
      "rv": 13,
      "now_why": "Bench shooter at about 22 minutes while Robinson is out; one start with Cunningham out."
-    },
-    {
-     "at": "2026-11-25T05:09:22Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 211,
-     "rv": 13,
-     "now_why": "Bench shooter at about 22 minutes while Robinson is out; one start with Cunningham out."
-    },
-    {
-     "at": "2026-11-19T06:58:37Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 310,
-     "rv": 13,
-     "now_why": "Bench shooter back from a hip injury; 16 minutes in his first game since late October."
     }
-   ],
-   "trigger": {
-    "if": "he keeps 24+ minutes after Cunningham is back",
-    "then": "ROSTER"
-   }
+   ]
   },
   "Chaz Lanier": {
    "rv": 13,
