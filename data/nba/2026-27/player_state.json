@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:12:03Z",
+ "updated": "2026-12-07T09:54:49Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -217,11 +217,15 @@
     }
    ],
    "now_why": "Back in the starting five at 33 minutes; 25 to 31 off the bench the four games before.",
-   "outlook": "Guard who alternates between the bench and the starting five at 28 to 33 minutes while Jalen Williams and Cason Wallace are out, and back in the starting five on the latest night. Williams's long absence keeps those minutes up, and they fall to about 20 when he returns. Threes and points on a shot below his history leave him outside the Top 150 at 28 minutes and at its edge at 33.",
+   "outlook": "Guard who moves between the bench and the starting five at 25 to 36 minutes while Jalen Williams, Cason Wallace and Chet Holmgren are out. He plays about 29 minutes without them and about 20 when all three play, and Williams and Wallace are out for months. Holmgren's absence cannot be separated from theirs. At 29 minutes his line ranks 151st, just outside the Top 150; at 33 it is inside.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Jalen Williams"
+    },
+    {
+     "k": "mate_out",
+     "p": "Chet Holmgren"
     },
     {
      "k": "min",
@@ -364,7 +368,9 @@
      "rv": 13,
      "now_why": "Starting guard at about 31 minutes with Jalen Williams out; threes and points on a cold shot."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-07T09:54:49Z",
+   "checked_at": "2026-12-07T09:54:49Z"
   },
   "Shai Gilgeous-Alexander": {
    "rank_now": 15,
@@ -5046,18 +5052,25 @@
    ]
   },
   "Jabari Smith Jr.": {
-   "rank_now": 64,
+   "rank_now": 63,
    "tag": null,
    "role": "own",
-   "tier": "Top 100",
-   "ros": "Top 100",
+   "tier": "Top 150",
+   "ros": "Top 150",
    "ros_range": [
     "Top 100",
     "Top 150"
    ],
-   "scenarios": [],
-   "now_why": "Starting power forward at about 34 minutes; fouls and blowouts trimmed recent nights.",
-   "outlook": "Starting power forward at about 32 minutes, a low-usage shooter next to Alperen Sengun and Kevin Durant. Threes, rebounds, about a block and very few turnovers carry him; his free-throw and three-point marks run above his career and should cool. Fouls are what cut his minutes, with four or more in several recent games.",
+   "scenarios": [
+    {
+     "dir": "down",
+     "tier": "150+",
+     "if": "if minutes fall to 24",
+     "p": "possible"
+    }
+   ],
+   "now_why": "Starting power forward at about 32 minutes; his shooting is pulled toward his career rates.",
+   "outlook": "Starting power forward at about 32 minutes, a low-usage shooter next to Alperen Sengun and Kevin Durant. Threes, rebounds, about a block and very few turnovers carry him, but his free-throw and three-point marks run above his career, and the line at 32 minutes ranks 112th. He has averaged 31 minutes over his last five, with nights from 24 to 36: near 24 he is a 150+ player, at 35 a Top 100 one.",
    "deps": [
     {
      "k": "starter",
@@ -5074,11 +5087,25 @@
     "why": "Unchanged starting role at about 34 minutes; his free throws and threes drift back toward his career rates.",
     "at": "2026-11-28T09:31:11Z"
    },
-   "checked_at": "2026-12-05T05:04:21Z",
-   "at": "2026-12-05T05:04:21Z",
-   "outlook_at": "2026-11-28T09:31:11Z",
+   "checked_at": "2026-12-07T09:54:49Z",
+   "at": "2026-12-07T09:54:49Z",
+   "outlook_at": "2026-12-07T09:54:49Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-05T05:04:21Z",
+     "tier": "Top 100",
+     "role": "own",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 64,
+     "rv": 13,
+     "now_why": "Starting power forward at about 34 minutes; fouls and blowouts trimmed recent nights."
+    },
     {
      "at": "2026-11-28T09:31:11Z",
      "tier": "Top 100",
@@ -5159,27 +5186,13 @@
      "rank_now": 25,
      "rv": 12,
      "now_why": "Same 35-plus-minute starting job as last season, with shooting running hot."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "Top 60",
-     "role": "own",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 35",
-       "if": "if threes stay at 45%+"
-      }
-     ],
-     "rank_now": 21,
-     "rv": 11
     }
-   ]
+   ],
+   "change_why": "32-minute line ranks 112th",
+   "trigger": {
+    "if": "averages under 28 minutes over five games",
+    "then": "DROP"
+   }
   },
   "Kevin Durant": {
    "rank_now": 43,
@@ -6631,7 +6644,7 @@
     "Top 100"
    ],
    "now_why": "Starting center at about 30 minutes: rebounds, threes and about a block a game.",
-   "outlook": "Atlanta's starting center at about 30 minutes: rebounds, threes from a big man, about a block and a steal, and a weak free-throw rate. He ranks 79th for the season, and at 30 minutes his line is Top 100; only 33 minutes or more reach Top 35. Jock Landale is his only real backup with Henri Veesaar out for the season, so nights without Landale push him past 32 minutes.",
+   "outlook": "Atlanta's starting center at about 30 minutes: rebounds, threes from a big man, about a block and a steal, and a weak free-throw rate. He ranks 79th this season and his line at 30 minutes is 69th; at 33 it is Top 35. Jock Landale is his only real backup with Henri Veesaar out for the season. CJ McCollum's absence has not lifted his minutes: 30.6 a night over his last five against 30.8 for the season.",
    "deps": [
     {
      "k": "starter",
@@ -6751,7 +6764,13 @@
      "rv": 12,
      "now_why": "Starting center at 30 minutes: rebounds, threes and about a block a game."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-07T09:54:49Z",
+   "checked_at": "2026-12-07T09:54:49Z",
+   "trigger": {
+    "if": "averages under 26 minutes over five games",
+    "then": "BUBBLE"
+   }
   },
   "Aaron Wiggins": {
    "rank_now": 136,
@@ -9772,7 +9791,7 @@
    ],
    "scenarios": [],
    "now_why": "Backup point guard at about 20 minutes; the 36-minute start came while Giddey sat.",
-   "outlook": "Chicago's backup point guard and second creator at about 20 minutes, behind Josh Giddey and Norman Powell. His last two weeks rank 91st, but that rests on the 36 minutes in the one game Giddey missed; the other five games ran 12 to 27. At 20 minutes his line is 150+ and at 25 it is Top 150. A lasting Giddey or Powell absence would be needed for 25.",
+   "outlook": "Chicago's backup point guard and second creator at about 20 minutes, behind Josh Giddey and Norman Powell. His last two weeks rank 91st, but that rests on the 36 minutes in the one game Giddey missed; the other five games ran 12 to 27. At 20 minutes his line is 150+ and at 25 it is Top 150. Caleb Wilson's absence has not lifted his minutes, and it would take a lasting Giddey or Powell absence to reach 25.",
    "deps": [
     {
      "k": "starter",
@@ -9800,7 +9819,6 @@
    "tier": "150+",
    "role": "own",
    "at": "2026-12-07T05:12:03Z",
-   "change_why": "up scenario now Top 150 at 25 min",
    "history": [
     {
      "at": "2026-11-30T04:57:27Z",
@@ -9930,7 +9948,13 @@
      "rv": 11,
      "now_why": "18-minute backup guard behind Giddey and Powell; no starts so far."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-07T09:54:49Z",
+   "checked_at": "2026-12-07T09:54:49Z",
+   "trigger": {
+    "if": "averages 25+ minutes over five games",
+    "then": "BUBBLE"
+   }
   },
   "Leonard Miller": {
    "ros": "150+",
@@ -27305,7 +27329,7 @@
     }
    ],
    "outlook_at": "2026-11-28T17:53:32Z",
-   "checked_at": "2026-11-28T17:53:32Z"
+   "checked_at": "2026-12-07T09:54:49Z"
   },
   "Neemias Queta": {
    "role": "own",
@@ -36263,7 +36287,7 @@
     "why": "First option at about 34 minutes all season; free throws drift toward his usual rate and the blocks edge back up.",
     "at": "2026-11-28T09:31:11Z"
    },
-   "checked_at": "2026-12-04T09:56:15Z",
+   "checked_at": "2026-12-07T09:54:49Z",
    "at": "2026-12-04T09:56:15Z",
    "rv": 13,
    "history": [
@@ -36666,22 +36690,15 @@
    "tier": "Top 150",
    "ros": "Top 150",
    "ros_range": [
-    "Top 100",
-    "Top 150"
+    "Top 150",
+    "150+"
    ],
    "window": "",
    "window_end": null,
-   "scenarios": [
-    {
-     "dir": "down",
-     "tier": "150+",
-     "if": "if he stays near 22 min",
-     "p": "possible"
-    }
-   ],
-   "rank_now": 151,
-   "now_why": "Starting center at about 24 minutes over the last eight games; 40% shooting over the last five.",
-   "outlook": "Starting center next to Anthony Davis with a small shot share: Davis, Trae Young, AJ Dybantsa and Kyshawn George take the ball first. Rebounds, blocks and a high field-goal percentage carried him, but he has made 40% over his last five games and averages 24 minutes over the last eight, down from 26.5 for the season. At 24 minutes his line is just outside the Top 150 and at 28 it is inside.",
+   "scenarios": [],
+   "rank_now": 126,
+   "now_why": "Starting center at about 24 minutes over his last five; 40% shooting over the last two weeks.",
+   "outlook": "Starting center next to Anthony Davis with a small shot share: Davis, Trae Young, AJ Dybantsa and Kyshawn George take the ball first. Rebounds and blocks carry him, but he has shot 40% over the last two weeks against 51% for the season, and his minutes have slipped to about 24 over his last five. At 25 minutes his line ranks 141st, at 22 it is 150+ and at 28 it is 116th.",
    "deps": [
     {
      "k": "starter",
@@ -36703,9 +36720,33 @@
     "at": "2026-12-04T04:57:11Z"
    },
    "rv": 13,
-   "at": "2026-12-07T05:12:03Z",
-   "change_why": "24 minutes over eight games, FG 40%",
+   "at": "2026-12-07T09:54:49Z",
+   "change_why": "range set from 25-minute line: #141",
    "history": [
+    {
+     "at": "2026-12-07T05:12:03Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "window_end": null,
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "150+",
+       "if": "if he stays near 22 min",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 151,
+     "rv": 13,
+     "change_why": "24 minutes over eight games, FG 40%",
+     "now_why": "Starting center at about 24 minutes over the last eight games; 40% shooting over the last five."
+    },
     {
      "at": "2026-12-04T04:57:11Z",
      "tier": "Top 150",
@@ -36821,30 +36862,14 @@
      "rv": 12,
      "change_why": "one 44-minute game; usual 23-30",
      "now_why": "Starting center at 27 minutes next to Davis; usage 13.8 and 0.9 blocks, FG 53% running hot."
-    },
-    {
-     "at": "2026-11-14T13:47:43Z",
-     "tier": "Top 60",
-     "role": "own",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if minutes fall below 24",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 77,
-     "rv": 12,
-     "change_why": "minutes 30+ over last 3 games",
-     "now_why": "Starting big with minutes trending up (30.4 over last 5); rebounds and steals carry him."
     }
-   ]
+   ],
+   "trigger": {
+    "if": "averages under 22 minutes over five games",
+    "then": "DROP"
+   },
+   "outlook_at": "2026-12-07T09:54:49Z",
+   "checked_at": "2026-12-07T09:54:49Z"
   },
   "AJ Dybantsa": {
    "tier": "Top 150",
@@ -39667,16 +39692,16 @@
   },
   "Rudy Gobert": {
    "rv": 13,
-   "at": "2026-12-07T05:12:03Z",
+   "at": "2026-12-07T09:54:49Z",
    "role": "own",
-   "tier": "Top 150",
-   "ros": "Top 150",
+   "tier": "150+",
+   "ros": "150+",
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "now_why": "Starting center at about 29 minutes, healthy again; FG 52% against 68% last season.",
-   "outlook": "Starting center at about 29 minutes, the job that ranked him 62nd last season, and healthy again after a foot problem cost him one game. At 34 his finishing is coming back slowly, 52% this season against 68% last season. Rebounds and blocks keep him at the edge of the roster line, and Donte DiVincenzo's absence has not changed his role.",
+   "now_why": "Starting center at about 29 minutes, healthy again; the 29-minute line ranks 188th.",
+   "outlook": "Starting center at about 29 minutes, the job that ranked him 62nd last season, and healthy again after a foot problem. At 34 his finishing is coming back slowly, 52% this season against 68% last season, with free throws at 43%. At 29 minutes his line ranks 188th and at 32 it is 159th, outside the roster line. Donte DiVincenzo's absence has not changed his role.",
    "deps": [
     {
      "k": "starter",
@@ -39702,6 +39727,22 @@
    "scenarios": [],
    "rank_now": 301,
    "history": [
+    {
+     "at": "2026-12-07T05:12:03Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "window_end": null,
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 301,
+     "rv": 13,
+     "now_why": "Starting center at about 29 minutes, healthy again; FG 52% against 68% last season."
+    },
     {
      "at": "2026-12-03T21:03:14Z",
      "tier": "Top 150",
@@ -39785,30 +39826,11 @@
      "rv": 13,
      "change_why": "29-minute line ranks about 130th",
      "now_why": "Starting center at 29 minutes; FG 46% and FT 43% sit far below last season."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if FT% climbs past 55%",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 302,
-     "rv": 12,
-     "change_why": "FT 43% on 4.9 attempts",
-     "now_why": "Starting center at 29 minutes; FG% and blocks recovered in November, free throws at 43% have not."
     }
-   ]
+   ],
+   "change_why": "29-minute line ranks 188th",
+   "outlook_at": "2026-12-07T09:54:49Z",
+   "checked_at": "2026-12-07T09:54:49Z"
   },
   "Bones Hyland": {
    "role": "borrowed",
