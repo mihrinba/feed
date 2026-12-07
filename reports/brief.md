@@ -22,6 +22,7 @@ _Son maç günü: 2026-12-06_
 ## 2. Dan'in Injury Replacement Board'u (Updated 12/3/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
 ⚠️ Board 4 gün önce güncellenmiş: bölümlerde fikir değişmiş olabilir (ör. Claxton döndü → Jalen Smith). Ağırlığı azaltıldı; podcast'te güncel görüşe bak.
 - **Jared McCain** — French Fries (H2H Schedule Plays) (Cason, J-Dub, Chet yerine) · sahibi: FA · karar: görüş: ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 · son 3 maç: 28dk 17.7p 2.0r 1.0s 2.7 3PM FG %54
+- **Trey Lyles** — Assessing Value (McDaniels yerine) · sahibi: FA · karar: görüş: ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 · son 3 maç: 27dk 11.0p 7.3r 2.3 3PM FG %41
 - **John Collins** — French Fries (H2H Schedule Plays) (Duren yerine) · sahibi: FA · karar: görüş: ROS Top 100–150 · BUBBLE · görüş 2026-12-06 · son 3 maç: 27dk 18.3p 3.3r 2.7 3PM FG %54
 - **Kevin Huerter** — French Fries (H2H Schedule Plays) (Robinson yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-12-06 · son 2 maç: 28dk 7.5p 6.0r FG %39
 - **Javonte Green** — French Fries (H2H Schedule Plays) (Cade yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-11-28 · son 2 maç: 14dk 7.0p 3.0r 1.0 3PM FG %43
@@ -30,12 +31,12 @@ _Son maç günü: 2026-12-06_
 - **Bones Hyland** — 1 Burger 🍔 (LaMelo yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-12-03 · son 3 maç: 25dk 21.7p 4.0r 1.7s 4.7 3PM FG %52
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) is listed as doubtful for Monday's game against the Nets. → dakika açılabilir: Isaac Okoro, Patrick Williams, Jordan Hawkins
+- 🆕 **Norman Powell** (CHI, BENİM) Out: Powell (hamstring) has been ruled out for Monday's game against Brooklyn. → dakika açılabilir: Isaac Okoro, Patrick Williams, Jordan Hawkins
 - Sakatlık listesinden çıkanlar (sahipli): Jarrett Allen, Tari Eason, Tyrese Haliburton, Jalen Green, Herbert Jones
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-12-03 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~16); normalinin çok üstünde üretti (top çalma, üçlük); dakikası arttı: son 3 maç 25dk (önceki maçlar 16); Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce); diğer liglerde hızla ekleniyor (+%5, %18 sahipli) — nedeni veride yok, habere bak — o maçta Anthony Edwards, Jaden McDaniels, LaMelo Ball oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~16); normalinin çok üstünde üretti (top çalma, üçlük); dakikası arttı: son 3 maç 25dk (önceki maçlar 16); Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) — o maçta Anthony Edwards, Jaden McDaniels, LaMelo Ball oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 25dk 21.7p 4.0r 1.7s 4.7 3PM FG %52 · gelecek hafta 3 maç
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-06 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: düzenli ilk 5 oyuncusu (~29dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -63,7 +64,7 @@ _Son maç günü: 2026-12-06_
   - son 2 maç: 32dk 20.0p 4.0r 1.0s 3.5 3PM FG %64 · gelecek hafta 4 maç
 
 ## 5. Kadrom
-- ⚠️ Norman Powell: Out: Powell (hamstring) is listed as doubtful for Monday's game against the Nets.
+- ⚠️ Norman Powell: Out: Powell (hamstring) has been ruled out for Monday's game against Brooklyn.
 - ⚠️ Matisse Thybulle: dakikası düştü: son 3 maç 19dk (önceki maçlar 25)
 - Dün gece iyi: Austin Reaves 39dk 26.0p 5.0r 2.0s 2.0 3PM FG %50
 - Dün gece kötü: Alex Caruso 30dk 9.0p 2.0r 1.0s 1.0 3PM FG %57 · Matisse Thybulle 25dk 3.0p 3.0r 1.0s 1.0 3PM
@@ -71,7 +72,7 @@ _Son maç günü: 2026-12-06_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 30–25 · kalan maç 26–23
 - Bu hafta — lineup bugün kilitleniyor (H7, Emekli): benim ilk 10 47 maç vs Emekli 48
-- H7 önerilen ilk 10: Moussa Diabate 5, Tyler Herro 5, Matisse Thybulle 4, Alex Caruso 5, Buddy Hield† 5, Charles Bassey 4, Kel'el Ware 5, Grayson Allen 5, Austin Reaves 4, Karl-Anthony Towns 5 · yedek: Norman Powell 5, Neemias Queta 5
+- H7 önerilen ilk 10: Alex Caruso 5, Tyler Herro 5, Grayson Allen 5, Moussa Diabate 5, Charles Bassey 4, Austin Reaves 4, Buddy Hield† 5, Kel'el Ware 5, Matisse Thybulle 4, Karl-Anthony Towns 5 · yedek: Neemias Queta 5, Norman Powell 5
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Emekli'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +5%, REB +7%, BLK +5%, FT% -14%, TO -7%)
