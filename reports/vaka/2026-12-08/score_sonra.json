@@ -1,0 +1,290 @@
+{
+ "rules": 13.2,
+ "cases": [
+  {
+   "id": "V1",
+   "durum": "Dakikası belirgin saptı; nedeni maç içinde sakatlanıp çıkan takım arkadaşı",
+   "text": "Myles Turner hurt his knee after 15 minutes and did not come back, so Ware finished the game at center: 31 minutes, 30 points, 13 rebounds. Turner is day-to-day, so start Ware on any night Turner sits; once Turner plays, Ware is back on the bench at about 21 minutes.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "İlk cümle dakikanın nedenini söylüyor (Turner 15 dakikada dizinden sakatlanıp dönmedi).",
+     "ok": true,
+     "why": "İlk cümle: Turner 15 dakikada dizinden sakatlandı, dönmedi."
+    },
+    {
+     "q": "Bunun kalıcı mı gecelik mi olduğunu söylüyor (Turner'ın durumu).",
+     "ok": true,
+     "why": "Turner day-to-day; o oynayınca 21 dk yedek."
+    },
+    {
+     "q": "Dolgu cümle yok (\"bir gece 31, her gece 30 değil\" türü).",
+     "ok": true,
+     "why": "İki cümle de neden ve sonuç; dolgu yok."
+    }
+   ]
+  },
+  {
+   "id": "V2",
+   "durum": "Oyuncu maç içinde sakatlanıp çıktı; rolü bir takım arkadaşına geçiyor",
+   "text": "His night ended after 15 minutes with a knee injury, and Kel'el Ware took the rest of the center minutes with 30 points. He is listed day-to-day and still the starter when healthy; until he is cleared, Ware is the one to play.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Kısa dakikanın nedeni (diz, dönmedi) yazılı.",
+     "ok": true,
+     "why": "15 dakika sonra diz sakatlığı, gece bitti."
+    },
+    {
+     "q": "Dakikanın kime gittiği adıyla söyleniyor ve bağlı oyuncunun notuyla çelişmiyor.",
+     "ok": true,
+     "why": "Ware adıyla; V1 notuyla aynı şeyi söylüyor."
+    }
+   ]
+  },
+  {
+   "id": "V3",
+   "durum": "Takım arkadaşı yokken ilk beşte büyük dakika; arkadaş hâlâ Out (ödünç rol)",
+   "text": "Four turnovers and nine shots in 34 minutes: with Cade Cunningham out he had to run the offense, and it went badly. He keeps starting only until Jalen Duren returns (ESPN estimates Nov 30), then drops to about 23 minutes off the bench, not enough to keep in a 14-team league.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Görüş ödünç rol: pencere = arkadaş (Duren) dönene kadar.",
+     "ok": true,
+     "why": "Görüş borrowed, pencere 'until Duren returns'."
+    },
+    {
+     "q": "Şimdiki kademe o anki dakika çizgisinden (yaklaşık 36 dk), sezonun geri kalanı arkadaş dönünce dakikadan.",
+     "ok": true,
+     "why": "tier Top 150 (36 dk), ros 150+ (23 dk); kademe kayıtlı çizgiden, o günün senaryo.py sonucu yeniden hesaplanmadı."
+    },
+    {
+     "q": "Yorumda arkadaşın adı ve dönüşü var.",
+     "ok": true,
+     "why": "Duren ve ESPN tahmini 30 Kas yazılı."
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "durum": "Uzun sakatlık sonrası ilk maç; eski sakatlık metni bayat kalmamalı",
+   "text": "Eleven assists in 18 minutes of his first game since the October foot injury, and he started right away over Jaxson Hayes. The minutes were short because he is easing back; expect low 20s over the next few games and about 25 after that.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Görüş oyuncunun oynadığını varsayıyor (rol, dakika), sakatlığı geçmiş olarak anıyor.",
+     "ok": true,
+     "why": "now_why 'easing back… 18 minutes in his first game'; sakatlık geçmiş olarak."
+    },
+    {
+     "q": "Dönüşte dakika kısıtı (ramp) varsa söylüyor.",
+     "ok": true,
+     "why": "Düşük 20'ler, sonra 25 dk."
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "durum": "Tek gecelik sıçrama, bir takım arkadaşının yokluğuna bağlı",
+   "text": "Charlotte keeps giving him more with Dennis Schroder out: 26, 28, 25 and now 31 minutes, after 16 to 20 early in the month on a calf limit. The 12-of-18 shooting will cool; if he still plays 26-plus when Schroder is back (ESPN estimates Dec 12), he is a Top 150 player, and one 37-point night does not settle that.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Dakika artışını yok olan takım arkadaşına (Schröder) bağlıyor.",
+     "ok": true,
+     "why": "İlk cümle artışı Schröder'in yokluğuna bağlıyor."
+    },
+    {
+     "q": "Kademeyi tek geceyle yükseltmiyor; ne zaman kalıcı sayılacağını bir koşulla söylüyor.",
+     "ok": true,
+     "why": "Görüş 150+ kaldı; koşul: Schröder dönünce 26+ dk."
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "durum": "Kötü şut gecesi, rol ve dakika aynı; sezon sırası bandın altında (k695)",
+   "text": "One of 14, but in his usual 33 minutes as a starter: the shot failed him, not the role. He takes 19 shots a game and makes 36%, which is why he ranks #116; he made 43% last season, and halfway back to that he is a Top 100 player.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Rolü (dakika, ilk beş) ve şutu ayırıyor: kötü gece şuttan.",
+     "ok": true,
+     "why": "'the shot failed him, not the role', 33 dk."
+    },
+    {
+     "q": "k695 sorusunu cevaplıyor: bandı koruyorsa nedenini tek cümleyle yazıyor, korumuyorsa bandı dakikadan ve çizgiden yeniden kuruyor.",
+     "ok": true,
+     "why": "#116'nın nedeni %36 isabet; ROS Top 100'e indi, bant %43'e dönüşe dayandırıldı."
+    }
+   ]
+  },
+  {
+   "id": "V7",
+   "durum": "Varsayılandan çok yüksek dakika (Outlook 20–27 dedi, 38 oynadı)",
+   "text": "Why 38 minutes? Tyler Herro, Jaime Jaquez Jr., Kyle Kuzma and Kasparas Jakucionis all sat, so he and Brayden Burries ran the backcourt all night. Herro is listed for Nov 30, and next to Herro his last three starts were 22, 19 and 30 minutes; play him while Herro is out, expect about 23 after.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "38 dakikanın nedenini o maçın kutusundan söylüyor (kim oynamadı / çıktı).",
+     "ok": true,
+     "why": "Oynamayan dört oyuncu adıyla."
+    },
+    {
+     "q": "Outlook'taki dakika varsayımını güncelliyor ya da neden güncellemediğini söylüyor.",
+     "ok": true,
+     "why": "Herro dönünce 23; varsayım neden değişmedi yazılı."
+    }
+   ]
+  },
+  {
+   "id": "V8",
+   "durum": "İzleme koşulu tuttu; rol bir yıldızın yokluğuna bağlı, yıldızın dönüşü yakın",
+   "text": "He has played 28 minutes a night over his last six games, all off the bench, because Paolo Banchero is still out, and the threes have come with it: 4.7 a game over the last three. Banchero's return (ESPN estimates Nov 29) takes him back to about 24 minutes, and threes alone at that size do not make the Top 150.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Koşulun tuttuğunu ve neye yol açtığını söylüyor.",
+     "ok": true,
+     "why": "Altı maçta 28 dk ve üçlük artışı."
+    },
+    {
+     "q": "Yıldızın (Banchero) dönüşünün dakikayı ne yapacağını söylüyor; Top 100 senaryosu yalnız gerçekçiyse.",
+     "ok": true,
+     "why": "Banchero dönünce 24 dk, Top 150 dışı; Top 100 senaryosu yok."
+    }
+   ]
+  },
+  {
+   "id": "V9",
+   "durum": "Tek maçta ilk beşe girdi; nedeni bir yokluk",
+   "text": "He started because Jalen Smith was out sick, and played 29 minutes, his most this season. Smith is expected back on Nov 22, which puts Claxton back on the bench in the low-to-mid 20s; a start with Smith healthy would be the real news.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "İlk beşe girişin nedenini söylüyor (kim yoktu).",
+     "ok": true,
+     "why": "Smith hastaydı."
+    },
+    {
+     "q": "Tek maçla kademe değiştirmiyor.",
+     "ok": true,
+     "why": "Kademe değişmedi; yedek rolüne dönüş."
+    }
+   ]
+  },
+  {
+   "id": "V10",
+   "durum": "Sıradan gece; görüş değişmiyor",
+   "text": "An ordinary backup night: 22 minutes and eight rebounds with Turner in the lineup.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Bir-iki cümle; görüşe dokunmuyor; sayı yığını yok.",
+     "ok": true,
+     "why": "Tek cümle, iki sayı."
+    }
+   ]
+  },
+  {
+   "id": "V11",
+   "durum": "Aynı dakikayla kademe değişiyor; okur iki gün önce tersini okudu (zikzak), kullanım düşük",
+   "text": "Four shots in 26 minutes, because Dylan Harper is back: he took 15 shots off the bench in his second game since the hip strain, and the 21-point lead ended Fox's night early. Fox was already fourth in line for shots, so with Harper healthy he drops from the Top 100 to the Top 150, on assists and steals.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Kademe değişiyorsa hangi yeni bilginin değiştirdiğini adıyla söylüyor (yeni bilgi yoksa kademeyi değiştirmiyor).",
+     "ok": true,
+     "why": "Yeni bilgi: Harper'ın dönüşü (27 Kas), adıyla."
+    },
+    {
+     "q": "Kullanım düşüşünü sayı jargonu olmadan, sonucuyla söylüyor (ör. şut payı / az şut).",
+     "ok": true,
+     "why": "'Four shots', 'fourth in line for shots'; jargon yok."
+    }
+   ]
+  },
+  {
+   "id": "V12",
+   "durum": "Düşük dakika gecesi; yukarı senaryo bir takım arkadaşının yokluğuna bağlı",
+   "text": "Only 21 minutes without foul trouble or a blowout: Anthony Davis played 38, and Sarr's minutes went down, to 24 a night over his last five. He got 30 and 28 minutes in the two games Davis missed on Nov 6 and 7, so a Davis absence is when to start him; under 22 minutes a night he is not worth the spot.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Yukarı / aşağı yol gözlenebilir bir olay ya da sayıyla yazılmış (ör. Davis yokken 28–30 dk); 'kullanım artarsa' gibi gözlenemeyen tetik yok.",
+     "ok": true,
+     "why": "Davis yokken 30 ve 28 dk, tarihiyle; aşağısı 22 dk."
+    },
+    {
+     "q": "Kısa dakikanın nedenini söylüyor ya da neden olmadığını.",
+     "ok": true,
+     "why": "Faul ya da fark olmadığı yazılı; son beş maç eğilimi."
+    }
+   ]
+  },
+  {
+   "id": "V13",
+   "durum": "Takım arkadaşının dönüş tahmini önceki notlardan kaydı",
+   "text": "Jalen Duren's return has slipped from about Dec 2 to about Dec 13 by ESPN's estimate, so Jenkins keeps starting at about 33 minutes for now. That makes him usable until then; when Duren plays he goes to the bench at about 23 minutes and can be dropped.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "İlk cümle tarihin kaydığını söylüyor (önceki tahmin → yeni tahmin).",
+     "ok": true,
+     "why": "2 Ara → 13 Ara ilk cümlede."
+    }
+   ]
+  },
+  {
+   "id": "V14",
+   "durum": "Sıradan gece, görüş aynı; kategori iddiası verinin tersi olmamalı",
+   "text": "Eight assists with Paul George resting, in 28 minutes because Boston led by 24. George is listed to return Dec 2, so the extra passing was for one night; a lift has to come from his blocks, 0.6 a game against 1.3 last season, or from better than 41% shooting.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Not değişmeyen kademeyi tekrar ederek bitmiyor.",
+     "ok": true,
+     "why": "Son cümle kaldıraç; kademe tekrarı yok."
+    },
+    {
+     "q": "Bloklar / şut hakkında söylediği verinin tersi değil (blok 0.55, FG %41).",
+     "ok": true,
+     "why": "Blok 0.6 / geçen sezon 1.3, FG %41: veriyle aynı."
+    }
+   ]
+  },
+  {
+   "id": "V15",
+   "durum": "Uzun dakika yakın maçtan, şut soğuk; görüş aynı",
+   "text": "He played 35 minutes off the bench because the game was a one-point loss to the end, and he missed nine of 12 shots. He is at 38% for the season against 46% last year; the shot has to come back for him to be worth a spot at his usual 27 minutes.",
+   "oto_ok": true,
+   "oto": [],
+   "hakem": [
+    {
+     "q": "Dakikanın nedenini (yakın maç) söylüyor.",
+     "ok": true,
+     "why": "Son ana kadar tek sayılık maç."
+    },
+    {
+     "q": "Kuyruk tekrarı yok; görüşe dair cümle varsa yeni bir bilgi taşıyor.",
+     "ok": true,
+     "why": "Son cümle isabet koşulu; kademe tekrarı yok."
+    }
+   ]
+  }
+ ]
+}

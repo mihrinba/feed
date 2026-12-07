@@ -1,5 +1,5 @@
 {
-"date": "2026-12-07",
+"date": "2026-12-08",
 "L1": [
 {
 "week": 5,
@@ -191,23 +191,23 @@
 "calls": 633,
 "measured": 557,
 "final": 446,
-"grade_sum": 2396,
-"hit": 392,
-"optimistic": 69,
-"pessimistic": 96,
+"grade_sum": 2383,
+"hit": 388,
+"optimistic": 70,
+"pessimistic": 99,
 "vs_naive": {
-"better": 175,
-"same": 350,
-"worse": 25
+"better": 170,
+"same": 353,
+"worse": 27
 },
 "vs_adjusted": {
-"better": 116,
+"better": 112,
 "same": 405,
-"worse": 29
+"worse": 33
 },
 "first": "2026-11-08T06:58:00Z",
 "last": "2026-11-27T16:33:46Z",
-"grade": 4.3,
+"grade": 4.28,
 "hit_pct": 70
 },
 "12": {
@@ -234,7 +234,7 @@
 "hit_pct": 73
 },
 "13": {
-"calls": 1442,
+"calls": 1490,
 "measured": 860,
 "final": 86,
 "grade_sum": 3690,
@@ -252,7 +252,7 @@
 "worse": 28
 },
 "first": "2026-11-16T06:05:00Z",
-"last": "2026-12-06T17:56:00Z",
+"last": "2026-12-07T09:54:49Z",
 "grade": 4.29,
 "hit_pct": 70
 }
@@ -260,22 +260,47 @@
 "L2_updated": "2026-12-07",
 "L3": {
 "ayar": {
-"err": "2026-11-10: kesit hesaplanamadı\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nModuleNotFoundError: No module named 'freezegun'\n\n"
+"cutoffs": [
+"2026-11-10",
+"2026-11-16",
+"2026-11-22"
+],
+"now": {
+"ok": 216,
+"n": 269,
+"naive_ok": 208,
+"missed": 15,
+"total_ok": 214
+},
+"changed": 0
 },
 "saklı": {
-"err": "2026-11-13: kesit hesaplanamadı\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nModuleNotFoundError: No module named 'freezegun'\n\n"
+"cutoffs": [
+"2026-11-13",
+"2026-11-19",
+"2026-11-25"
+],
+"now": {
+"ok": 229,
+"n": 283,
+"naive_ok": 226,
+"missed": 7,
+"total_ok": 224
+},
+"changed": 0
 }
 },
 "stability": {
-"rewrites": 874,
-"changes": 106,
-"flipflop": 10,
+"rewrites": 827,
+"changes": 108,
+"flipflop": 11,
 "flip_players": [
-"Allen Graves",
 "Anthony Black",
 "Ausar Thompson",
 "Buddy Hield",
+"Daniel Gafford",
 "Franz Wagner",
+"Isaiah Hartenstein",
 "Jordan Poole",
 "Josh Giddey",
 "Julian Champagnie",
@@ -327,6 +352,15 @@
 "in": 9310000,
 "out": 987000,
 "min": 1030
+},
+"2026-H50": {
+"runs": 4,
+"events": 78,
+"comments": 60,
+"views": 34,
+"in": 1240000,
+"out": 169000,
+"min": 113
 }
 }
 }
