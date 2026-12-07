@@ -1,4 +1,4 @@
-# Karne (KR-73) — 2026-12-06
+# Karne (KR-73) — 2026-12-07
 
 Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md`.
 
@@ -21,10 +21,10 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 
 | kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |
 |---|---|---|---|---|
-| v10 | 584 | %50 | 129 / 375 / 73 | 139 / 154 |
-| v11 | 552 | %71 | 172 / 349 / 26 | 66 / 96 |
-| v12 | 523 | %72 | 195 / 302 / 22 | 71 / 74 |
-| v13 | 826 | %72 | 240 / 541 / 37 | 90 / 143 |
+| v10 | 586 | %49 | 132 / 375 / 70 | 143 / 153 |
+| v11 | 557 | %70 | 175 / 350 / 25 | 69 / 96 |
+| v12 | 528 | %73 | 196 / 306 / 22 | 74 / 70 |
+| v13 | 860 | %70 | 255 / 563 / 34 | 99 / 157 |
 
 ## L3 Etiket (B seti; ayar = tek sıradaki kesitler, saklı = çift sıradaki)
 
@@ -39,7 +39,7 @@ Traceback (most recent call last):
 
 ## Kararlılık (F222; son 14 gün, görüş kademesi)
 
-- Yazılan görüş: **1036**; kademe ya da ROS değişen: **115** (%11); değişip geri dönen (flip-flop): **13** — Allen Graves, Anfernee Simons, Anthony Black, Ausar Thompson, Buddy Hield, Daniel Gafford, Franz Wagner, Jordan Poole
+- Yazılan görüş: **874**; kademe ya da ROS değişen: **106** (%12); değişip geri dönen (flip-flop): **10** — Allen Graves, Anthony Black, Ausar Thompson, Buddy Hield, Franz Wagner, Jordan Poole, Josh Giddey, Julian Champagnie
 
 ## Maliyet (F222; yorum çalışmaları, take_runs)
 
