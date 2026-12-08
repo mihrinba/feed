@@ -47,26 +47,26 @@
 - +1.2 Bones Hyland (MIN) · son 3 maç: 25dk 21.7p 4.0r 1.7s 4.7 3PM FG %52 · dakikası arttı: son 3 maç 25dk (önceki maçlar 16) · LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor · gelecek hafta 3 maç
 - +1.2 Dominick Barlow (PHI) · son 2 maç: 28dk 12.0p 7.0r 1.0s 1.5b FG %67 · dakikası arttı: son 3 maç 24dk (önceki maçlar 14) · Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor · Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor · gelecek hafta 2 maç
 - +1.1 Mo Bamba (UTA) · son 1 maç: 3dk 0.0p 0.0r · ilk beşe girdi · gelecek hafta 4 maç
-- +1.1 Jamison Battle (TOR) · son 3 maç: 27dk 10.0p 5.3r 2.0 3PM FG %50 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- +1.1 Jamison Battle (TOR) · son 3 maç: 27dk 10.0p 5.3r 2.0 3PM FG %50 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.8 Terrence Shannon Jr. (MIN) · son 3 maç: 32dk 18.7p 1.7r 1.0s 2.7 3PM FG %52 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · ilk beşe girdi · LaMelo Ball yokken 31dk (normalde 23); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.6 John Collins (DET) · son 2 maç: 26dk 11.0p 3.0r 1.0 3PM FG %40 · hücumda daha fazla top alıyor · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
 - +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
-- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
 - +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
 - +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
 
 ## 2026-12-07 gecesi boştakilerden öne çıkanlar
 - Danny Wolf (BKN) ilk5: 26dk 22.0p 10.0r 6.0 3PM FG %67
