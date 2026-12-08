@@ -6,9 +6,9 @@
 - Buddy Hield (CHI) · ROS 150+ · STREAM · dönem ~10.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he starts at 29 min) · görüş 2026-12-06 · son 3 maç: 21dk 11.3p 3.3r 3.3 3PM FG %58 · dakikası arttı: son 3 maç 26dk (önceki maçlar 21) · ilk beşe girdi · Caleb Wilson yokken 25dk (normalde 14); Caleb Wilson dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · Norman Powell yokken 27dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - Austin Reaves (LAL) · ROS Top 20–35 · CORE · görüş 2026-12-05 · son 2 maç: 38dk 22.5p 4.5r 1.0s 2.0 3PM FG %43 · gelecek hafta 4 maç
 - Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-12-05 · son 2 maç: 31dk 14.5p 10.0r 1.5s 1.0b FG %60 · gelecek hafta 4 maç · dün gece ilk 5: 31dk 19.0p 11.0r 2.0s 1.0b FG %50 (maç değeri +3.2)
-- Charles Bassey (GSW) · ROS Top 150–150+ · STREAM · dönem ~12.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30 · son 2 maç: 20dk 10.5p 8.5r FG %56 · dakikası arttı: son 3 maç 21dk (önceki maçlar 15) · ilk beşe girdi · gelecek hafta 4 maç
+- Charles Bassey (GSW) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08 · son 2 maç: 20dk 10.5p 8.5r FG %56 · dakikası arttı: son 3 maç 21dk (önceki maçlar 15) · ilk beşe girdi · gelecek hafta 4 maç
 - Tyler Herro (MIL) · ROS Top 20–60 · CORE · BUY LOW · görüş 2026-12-01 · son 2 maç: 32dk 19.5p 4.5r 3.5 3PM FG %41 · gelecek hafta 4 maç
-- Grayson Allen (CHA) · ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · son 2 maç: 31dk 11.5p 6.5r 2.0s 2.0 3PM FG %37 · ilk beşe girdi · gelecek hafta 4 maç
+- Grayson Allen (CHA) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if he starts at 30 min) · görüş 2026-12-08 · son 2 maç: 31dk 11.5p 6.5r 2.0s 2.0 3PM FG %37 · ilk beşe girdi · gelecek hafta 4 maç
 - Alex Caruso (OKC) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 · son 2 maç: 28dk 14.0p 3.0r 1.5 3PM FG %69 · hücumda daha fazla top alıyor · gelecek hafta 3 maç
 - Neemias Queta (BOS) · ROS Top 150–150+ · BUBBLE · görüş 2026-12-01 · son 2 maç: 22dk 11.0p 5.5r FG %64 · gelecek hafta 4 maç
 - Matisse Thybulle (LAL) · ROS Top 100–150 · ROSTER · ↑ Top 60 (if minutes reach 27+) · görüş 2026-12-05 · son 2 maç: 18dk 2.5p 2.0r 1.5s · dakikası düştü: son 3 maç 19dk (önceki maçlar 25) · gelecek hafta 4 maç
@@ -25,21 +25,21 @@
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - DeMar DeRozan (DEN) · ROS 150+ · görüş 2026-12-07
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
-- Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-12-06
+- Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-12-08
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat, dönüş ~22.12 (oynayacağı haftadan sonra) · görüş 2026-11-27
-- Draymond Green (GSW) · ROS Top 150–150+ · görüş 2026-12-06
 - Brayden Burries (MIL) · ROS Top 100–150+ · görüş 2026-12-01
+- Draymond Green (GSW) · ROS Top 150–150+ · görüş 2026-12-06
 - Sam Merrill (CLE) · ROS Top 150–150+ · görüş 2026-12-05
 - Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-07 — Neemias Queta'den iyi değil (görüşe göre)
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-12-03
 - Kevin Huerter (DET) · ROS Top 150–150+ · görüş 2026-12-06
 - Jared McCain (OKC) · ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 — Neemias Queta'den iyi değil (görüşe göre)
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-12-02
-- T.J. McConnell (IND) · ROS Top 150–150+ · görüş 2026-12-02
 - Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-04
-- Mo Bamba (UTA) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-29 — Neemias Queta'den iyi değil (görüşe göre)
+- Mo Bamba (UTA) · ROS Top 150–150+ · görüş 2026-12-08
 - Dillon Brooks (PHX) · ROS Top 150–150+ · görüş 2026-12-06
-- Keldon Johnson (SAS) · ROS Top 150–150+ · görüş 2026-12-05
+- Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-06
+- Keldon Johnson (SAS) · ROS Top 150–150+ · görüş 2026-12-08
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.7 Kris Murray (MEM) · son 3 maç: 29dk 6.3p 7.0r 1.7s FG %42 · dakikası arttı: son 3 maç 29dk (önceki maçlar 18) · ilk beşe girdi · Cameron Boozer yokken 28dk (normalde 11) ama o maçlarda Jerami Grant da yoktu ve yakında dönüyor · gelecek hafta 4 maç
@@ -50,23 +50,23 @@
 - +1.1 Jamison Battle (TOR) · son 3 maç: 27dk 10.0p 5.3r 2.0 3PM FG %50 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.8 Terrence Shannon Jr. (MIN) · son 3 maç: 32dk 18.7p 1.7r 1.0s 2.7 3PM FG %52 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · ilk beşe girdi · LaMelo Ball yokken 31dk (normalde 23); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.6 John Collins (DET) · son 2 maç: 26dk 11.0p 3.0r 1.0 3PM FG %40 · hücumda daha fazla top alıyor · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
 - +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
+- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
 
 ## 2026-12-07 gecesi boştakilerden öne çıkanlar
 - Danny Wolf (BKN) ilk5: 26dk 22.0p 10.0r 6.0 3PM FG %67

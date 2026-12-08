@@ -5,7 +5,7 @@ _Son maç günü: 2026-12-07_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Buddy Hield).
-- Bırakma sırası (görüşe göre, en zayıftan): Buddy Hield (ROS 150+ · STREAM · dönem ~10.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he starts at 29 min) · görüş 2026-12-06); Charles Bassey (ROS Top 150–150+ · STREAM · dönem ~12.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı (geçmiş görüşten) · ↑ Top 100 (if minutes reach 26+) · görüş 2026-11-30); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
+- Bırakma sırası (görüşe göre, en zayıftan): Buddy Hield (ROS 150+ · STREAM · dönem ~10.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he starts at 29 min) · görüş 2026-12-06); Charles Bassey (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-01)
 - Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
@@ -14,8 +14,8 @@ _Son maç günü: 2026-12-07_
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-12-03 · H8 3 maç · son 3 maç: 25dk 21.7p 4.0r 1.7s 4.7 3PM FG %52 — Neemias Queta'den iyi değil (görüşe göre)
 - **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-07 · H8 4 maç · son 2 maç: 22dk 15.0p 1.5r 2.5s 3.0 3PM FG %77 — Neemias Queta'den iyi değil (görüşe göre)
 - **Jared McCain (OKC)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 · H8 3 maç · son 2 maç: 30dk 16.5p 1.5r 1.5s 3.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
-- **Mo Bamba (UTA)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 25+) · görüş 2026-11-29 · H8 4 maç · son 1 maç: 3dk 0.0p 0.0r — Neemias Queta'den iyi değil (görüşe göre)
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · dönem ~14.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 · H8 4 maç · son 2 maç: 24dk 6.5p 5.0r 2.5b — Neemias Queta'den iyi değil (görüşe göre)
+- **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H8 4 maç · son 3 maç: 16dk 7.0p 6.3r 1.3s 1.0 3PM FG %36 — Neemias Queta'den iyi değil (görüşe göre)
 - **Dominick Barlow (PHI)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 · H8 2 maç · son 2 maç: 28dk 12.0p 7.0r 1.0s 1.5b FG %67 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
@@ -59,7 +59,7 @@ _Son maç günü: 2026-12-07_
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 12)
   - son 7 maç: 11dk 6.4p 1.4r 1.1s 1.7 3PM · gelecek hafta 4 maç
 - **Svi Mykhailiuk (UTA)** — ROS 150+ · görüş 2026-11-30
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce)
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Lauri Markkanen yokken 22dk (normalde 16) ama o maçlarda Jaren Jackson Jr. da yoktu ve yakında dönüyor
   - son 20 maç: 20dk 7.2p 2.5r 1.6 3PM FG %39 · gelecek hafta 4 maç
 - **Kyle Kuzma (MIL)** — ROS 150+ · görüş 2026-12-02
   - Veride: hücumda daha fazla top alıyor
@@ -82,7 +82,7 @@ _Son maç günü: 2026-12-07_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, TO · oynanan maç 34–28 · kalan maç 22–20
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Tyler Herro 4, Kel'el Ware 4, Charles Bassey 4, Matisse Thybulle 4, Moussa Diabate 4, Karl-Anthony Towns 3, Neemias Queta 4, Austin Reaves 4, Grayson Allen 4, Buddy Hield† 4 · yedek: Alex Caruso 3, Norman Powell 4
+- H8 önerilen ilk 10: Matisse Thybulle 4, Tyler Herro 4, Karl-Anthony Towns 3, Buddy Hield† 4, Grayson Allen 4, Austin Reaves 4, Neemias Queta 4, Charles Bassey 4, Moussa Diabate 4, Kel'el Ware 4 · yedek: Alex Caruso 3, Norman Powell 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM · geride FT%, TO · punt: AST (35%)
 - En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +16%, REB -12%, STL +7%, BLK -12%, 3PM +15%, FG% -18%, FT% +7%)
