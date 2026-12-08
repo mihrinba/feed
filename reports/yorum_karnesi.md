@@ -31,7 +31,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 180 | 115 | 101 | 70 | 26 | 9 / 17 |
+| bbm_box | 192 | 180 | 115 | 100 | 70 | 26 | 9 / 17 |
 | dan_x | 30 | 26 | 20 | 2 | 2 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
