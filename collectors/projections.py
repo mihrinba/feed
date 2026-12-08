@@ -568,6 +568,14 @@ def project(today=None, version=None, asof=False, inputs=None):
         if dtd and dtd.get("call") in DTD_CALLS:
             dp = float(dtd["p"]) if isinstance(dtd.get("p"), (int, float)) else (qr if dtd["call"] == "questionable" else P["dtd"][dtd["call"]])
             dn, dfrom = int(dtd.get("games") or 1), "claude"
+            # K845 (Serhat 8 Ara, Caleb Martin out 10 and 14 Dec while ESPN and the view said back 10 Dec): "games" counts from the day the
+            # call was written, not from today — the team's games played since then are used up; and a dated return (back) already
+            # covers an "out" call, so the call adds no games past it
+            since = str(dtd.get("at") or pj.get("at") or "")[:10]
+            if since:
+                dn = max(0, dn - sum(1 for g in games.get(team, []) if since <= g.isoformat() < today.isoformat()))
+            if dtd["call"] == "out" and back and back > today:
+                dn = 0
         elif icall in ("questionable", "doubtful"):            # F111: the player's own questionable rate (team / league when few)
             dp, dn, dfrom = (qr if icall == "questionable" else P["dtd"]["doubtful"]), 1, "data"
         else:

@@ -1157,8 +1157,13 @@ def take_views():
             if x.get("player") and x.get("id"):
                 by.setdefault(x["player"], []).append(x)
     tv = lambda v: (v or {}).get("tier") or ("Out" if (v or {}).get("role") == "out" else None)
+    # K845 (Serhat 8 Ara, Caleb Martin "Out until ~Dec 14" under a "~Dec 10" header): the automatic return shift (K745) moves the
+    # view's date without a new note — a note whose date is the one the shift replaced shows the view's current date
+    PS = (load_json(os.path.join(NBA_SEASON, "player_state.json"), {}) or {}).get("players") or {}
     out = {}
-    for xs in by.values():
+    for pn, xs in by.items():
+        cv = PS.get(pn) or {}
+        ra, cwe = cv.get("return_auto") or {}, str(cv.get("window_end") or "")[:10]
         xs.sort(key=lambda x: x.get("at") or "")
         prev = pm = None
         for x in xs:
@@ -1168,6 +1173,7 @@ def take_views():
                 m = v.get("ros") or t   # the headline tier: rest of season (what the text says), else the view tier
                 w = {k: v[k] for k in ("ros", "tier", "role") if v.get(k)}
                 if v.get("window_end"): w["we"] = v["window_end"][:10]
+                if x is xs[-1] and w.get("we") and ra.get("from") == w["we"] and cwe and str(x.get("at") or "")[:10] <= str(ra.get("on") or ""): w["we"] = cwe   # the latest note only; older ones stay as written
                 if w.get("ros") and pm: w["pm"] = pm
                 out[x["id"]] = [t, prev, w if w.get("ros") else None]
                 prev, pm = t, m
