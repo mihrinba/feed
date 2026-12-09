@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-08_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08); Buddy Hield (ROS 150+ · STREAM · dönem Top 150 ~16.12'e kadar · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-09); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-09)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H8 3 maç · son 2 maç: 26dk 6.0p 4.5r 1.5b 1.0 3PM FG %42 — Neemias Queta'den iyi değil (görüşe göre)
@@ -35,11 +35,11 @@ _Son maç günü: 2026-12-08_
 - 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Lauri Markkanen** (UTA, SRTKLR) Out: Markkanen (hand) is participating in portions of practice as he continues to progress in his recovery, Ben Anderson of KSL News Salt Lake City reports. → dakika açılabilir: Josh Green, Svi Mykhailiuk, Josh Okogie
 - 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson (knee) is now participating in portions of practice, according to Ben Anderson of KSL News Salt Lake City. → dakika açılabilir: Josh Green, Mo Bamba, Svi Mykhailiuk
-- Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
+- Sakatlık listesinden çıkanlar (sahipli): Norman Powell, Cedric Coward, Dejounte Murray
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Dominick Barlow (PHI)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 14); Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor; Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 14); Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor; Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor
   - son 1 maç: 25dk 8.0p 5.0r 2.0b FG %67 · gelecek hafta 2 maç
 - **Mo Bamba (UTA)** — ROS Top 150–150+ · görüş 2026-12-08
   - Veride: ilk beşe girdi
@@ -67,17 +67,16 @@ _Son maç günü: 2026-12-08_
   - son 3 maç: 25dk 8.7p 4.3r 1.7 3PM FG %38 · gelecek hafta 4 maç
 
 ## 5. Kadrom
-- ⚠️ Norman Powell: Out: Powell (hamstring) has been ruled out for Monday's game against Brooklyn.
 - ⚠️ Matisse Thybulle: dakikası düştü: son 3 maç 19dk (önceki maçlar 25)
 - ⚠️ Austin Reaves: gün gün: Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register.
 
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 22–19
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Neemias Queta 4, Grayson Allen 4, Buddy Hield† 4, Moussa Diabate 4, Tyler Herro 4, Kel'el Ware 4, Karl-Anthony Towns 3, Matisse Thybulle 4, Charles Bassey 4, Austin Reaves 4 · yedek: Norman Powell 4, Alex Caruso 3
+- H8 önerilen ilk 10: Austin Reaves 4, Tyler Herro 4, Buddy Hield† 4, Kel'el Ware 4, Moussa Diabate 4, Grayson Allen 4, Norman Powell 4, Matisse Thybulle 4, Charles Bassey 4, Karl-Anthony Towns 3 · yedek: Alex Caruso 3, Neemias Queta 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, TO · geride PTS, FT% · punt: AST (31%)
-- En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +14%, REB -14%, STL +7%, BLK -12%, 3PM +15%, FG% -17%, FT% +7%)
+- Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB · çekişmeli PTS, STL, BLK, 3PM, FG%, TO · geride FT% · punt: AST (33%)
+- En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +4%, REB +3%, FT% -6%, TO -3%)
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
