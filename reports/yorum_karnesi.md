@@ -8,9 +8,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 257 | 230 | 3.66 | 46% | 68/148/41 | 28/193/36 |
 | v9 | 389 | 364 | 329 | 3.62 | 49% | 79/234/48 | 35/279/45 |
 | v10 | 664 | 590 | 524 | 3.72 | 49% | 131/379/71 | 78/415/88 |
-| v11 | 633 | 562 | 460 | 4.29 | 70% | 169/359/27 | 114/408/33 |
+| v11 | 633 | 562 | 460 | 4.28 | 69% | 169/358/28 | 113/408/34 |
 | v12 | 652 | 530 | 323 | 4.4 | 74% | 203/303/20 | 169/335/22 |
-| v13 | 1512 | 906 | 108 | 4.3 | 72% | 277/591/30 | 215/657/26 |
+| v13 | 1517 | 906 | 108 | 4.3 | 72% | 277/591/30 | 215/657/26 |
 
 ## Öneriler (otomatik)
 
@@ -21,7 +21,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Radar, the luck-adjusted rank alone beat our tier 5 times vs 2. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 3 of 6 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **mid** Lint 'k555_schedule' fired 89 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 76 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 79 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 26 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
