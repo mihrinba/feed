@@ -26,7 +26,7 @@ _Son maç günü: 2026-12-08_
 - **Kingston Flemings** — Assessing Value (CJ, Dort yerine) · sahibi: FA · karar: görüş: ROS Top 100–150+ · görüş 2026-12-05 · son 3 maç: 27dk 6.7p 3.7r FG %35
 - **Terrence Shannon Jr** — French Fries (H2H Schedule Plays) (LaMelo yerine) · sahibi: FA · karar: görüş: ROS 150+ · STREAM · dönem ~10.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 · son 2 maç: 33dk 19.5p 2.0r 1.5s 2.5 3PM FG %55
 - **Bones Hyland** — 1 Burger 🍔 (Ball yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-12-03 · son 2 maç: 26dk 24.5p 3.5r 1.5s 5.5 3PM FG %59
-- **Kris Murray** — French Fries (H2H Schedule Plays) (Grant, Boozer yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-03 · son 2 maç: 28dk 6.0p 7.0r 1.5s FG %36
+- **Kris Murray** — French Fries (H2H Schedule Plays) (Grant, Boozer yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-03 · son 3 maç: 27dk 5.7p 5.0r 1.0s FG %39
 - **Dominick Barlow** — French Fries (H2H Schedule Plays) (J. Brown yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 · son 1 maç: 25dk 8.0p 5.0r 2.0b FG %67
 - **John Collins** — 1 Burger 🍔 (Duren & Reed yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS Top 100–150 · BUBBLE · görüş 2026-12-06 · son 2 maç: 26dk 11.0p 3.0r 1.0 3PM FG %40
 - Board'dan çıkanlar: Saddiq Bey
@@ -42,7 +42,7 @@ _Son maç günü: 2026-12-08_
   - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 16); Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce)
   - son 2 maç: 26dk 24.5p 3.5r 1.5s 5.5 3PM FG %59 · gelecek hafta 3 maç
 - **Dominick Barlow (PHI)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 14); Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor; Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 14); Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor; Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor
   - son 1 maç: 25dk 8.0p 5.0r 2.0b FG %67 · gelecek hafta 2 maç
 - **Mo Bamba (UTA)** — ROS Top 150–150+ · görüş 2026-12-08
   - Veride: ilk beşe girdi
@@ -62,9 +62,9 @@ _Son maç günü: 2026-12-08_
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · görüş 2026-12-06
   - Veride: hücumda daha fazla top alıyor
   - son 2 maç: 26dk 18.5p 3.5r 5.0 3PM FG %57 · gelecek hafta 4 maç
-- **AJ Green (MIL)** — ROS 150+ · görüş 2026-12-03
-  - Veride: dakikası arttı: son 3 maç 22dk (önceki maçlar 14)
-  - son 2 maç: 18dk 12.5p 3.0r 4.0 3PM FG %57 · gelecek hafta 4 maç
+- **Jaylen Wells (MEM)** — ROS 150+ · görüş 2026-12-05
+  - Veride: düzenli ilk 5 oyuncusu (~26dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
+  - son 3 maç: 25dk 8.7p 4.3r 1.7 3PM FG %38 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Norman Powell: Out: Powell (hamstring) has been ruled out for Monday's game against Brooklyn.
@@ -72,12 +72,12 @@ _Son maç günü: 2026-12-08_
 - ⚠️ Austin Reaves: gün gün: Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register.
 
 ## 6. Hafta
-- Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 21–19
+- Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 22–19
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Buddy Hield† 4, Matisse Thybulle 4, Moussa Diabate 4, Austin Reaves 4, Kel'el Ware 4, Tyler Herro 4, Grayson Allen 4, Neemias Queta 4, Charles Bassey 4, Karl-Anthony Towns 3 · yedek: Norman Powell 4, Alex Caruso 3
+- H8 önerilen ilk 10: Matisse Thybulle 4, Austin Reaves 4, Moussa Diabate 4, Charles Bassey 4, Grayson Allen 4, Tyler Herro 4, Karl-Anthony Towns 3, Neemias Queta 4, Buddy Hield† 4, Kel'el Ware 4 · yedek: Norman Powell 4, Alex Caruso 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, TO · geride PTS, FT% · punt: AST (30%)
-- En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +14%, REB -13%, STL +7%, BLK -12%, 3PM +15%, FG% -18%, FT% +7%)
+- Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, TO · geride PTS, FT% · punt: AST (31%)
+- En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +14%, REB -14%, STL +7%, BLK -12%, 3PM +15%, FG% -17%, FT% +7%)
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
