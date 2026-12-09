@@ -19,12 +19,10 @@
 - Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-06
 - Aaron Gordon (DEN) · ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 — Neemias Queta'den iyi değil (görüşe göre)
 - Robert Williams III (POR) · ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-05 — Neemias Queta'den iyi değil (görüşe göre)
-- Bones Hyland (MIN) · ROS Top 150–150+ · STREAM · dönem Top 150 ~21.12'e kadar · görüş 2026-12-03 — Neemias Queta'den iyi değil (görüşe göre)
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Jalen Williams (OKC) · ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - DeMar DeRozan (DEN) · ROS 150+ · görüş 2026-12-07
-- Scotty Pippen Jr. (MEM) · ROS Top 150–150+ · sakat, dönüş tarihi yok · görüş 2026-12-09
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
 - Andrew Wiggins (MIA) · ROS Top 150–150+ · görüş 2026-12-08
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat, dönüş ~22.12 (oynayacağı haftadan sonra) · görüş 2026-11-27
@@ -40,33 +38,35 @@
 - Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-04
 - Dillon Brooks (PHX) · ROS Top 150–150+ · görüş 2026-12-06
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-06
+- T.J. McConnell (IND) · ROS Top 150–150+ · görüş 2026-12-02
+- Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.2 Bryce McGowens (NOP) · son 2 maç: 23dk 16.0p 3.5r 1.0s 2.5 3PM FG %63 · dakikası arttı: son 3 maç 20dk (önceki maçlar 4) · gelecek hafta 4 maç
-- +1.2 Bones Hyland (MIN) · son 2 maç: 26dk 24.5p 3.5r 1.5s 5.5 3PM FG %59 · dakikası arttı: son 3 maç 25dk (önceki maçlar 16) · Anthony Edwards yokken 18dk (normalde 8); Anthony Edwards dönüşü ~21.12 bekleniyor · LaMelo Ball yokken 25dk (normalde 14); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +1.2 Dominick Barlow (PHI) · son 1 maç: 25dk 8.0p 5.0r 2.0b FG %67 · dakikası arttı: son 3 maç 24dk (önceki maçlar 14) · Jaylen Brown yokken 21dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor · Dean Wade yokken 21dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor · gelecek hafta 2 maç
 - +1.1 Mo Bamba (UTA) · son 1 maç: 3dk 0.0p 0.0r · ilk beşe girdi · gelecek hafta 4 maç
 - +1.1 Jamison Battle (TOR) · son 2 maç: 28dk 12.0p 6.0r 2.5 3PM FG %53 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · RJ Barrett yokken 24dk (normalde 18) ama o maçlarda Kawhi Leonard da yoktu ve yakında dönüyor · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~13.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +0.8 Terrence Shannon Jr. (MIN) · son 2 maç: 33dk 19.5p 2.0r 1.5s 2.5 3PM FG %55 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · ilk beşe girdi · LaMelo Ball yokken 31dk (normalde 23); LaMelo Ball dönüşü ~10.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.6 John Collins (DET) · son 2 maç: 26dk 11.0p 3.0r 1.0 3PM FG %40 · hücumda daha fazla top alıyor · gelecek hafta 4 maç
-- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-11), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
-- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 John Ukomadu (WAS) · gelecek hafta 4 maç
-- +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-11), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
 - +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
 - +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
 - +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
 
 ## 2026-12-08 gecesi boştakilerden öne çıkanlar
 - Mitchell Robinson (BOS) yedek: 21dk 7.0p 15.0r 1.0s 1.0b
@@ -110,12 +110,12 @@
 - Anthony Black — 1 Burger 🍔 — sahibi: Roosters
 - Tre Jones — 2 Burgers 🍔🍔 — sahibi: Nevermind
 - Scoot Henderson — French Fries (H2H Schedule Plays) — sahibi: Game Time Decision
-- Bones Hyland — 1 Burger 🍔 — sahibi: FA
+- Bones Hyland — 1 Burger 🍔 — sahibi: Nevermind
 - Kris Murray — French Fries (H2H Schedule Plays) — sahibi: FA
 - Grayson Allen — 1 Burger 🍔 — sahibi: Underwood
 - Dominick Barlow — French Fries (H2H Schedule Plays) — sahibi: FA
 - John Collins — 1 Burger 🍔 — sahibi: FA
-- Allen Graves — French Fries (H2H Schedule Plays) — sahibi: Nevermind
+- Allen Graves — French Fries (H2H Schedule Plays) — sahibi: FA
 - Aaron Wiggins — 1 Burger 🍔 — sahibi: Young Bloods
 - Ajay Mitchell — Graduates — sahibi: SRTKLR
 - Jalen Smith — Graduates — sahibi: skynet
