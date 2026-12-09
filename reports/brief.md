@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-08_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08); Buddy Hield (ROS 150+ · STREAM · dönem Top 150 ~16.12'e kadar · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-09); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-09)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H8 3 maç · son 2 maç: 26dk 6.0p 4.5r 1.5b 1.0 3PM FG %42 — Neemias Queta'den iyi değil (görüşe göre)
@@ -33,8 +33,8 @@ _Son maç günü: 2026-12-08_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Austin Reaves** (LAL, BENİM) Day-To-Day: Reaves (heel) did not practice Tuesday, according to Benjamin Royer of The Orange County Register. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
-- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson (knee) is now participating in portions of practice, according to Ben Anderson of KSL News Salt Lake City. → dakika açılabilir: Josh Green, Mo Bamba, Svi Mykhailiuk
 - 🆕 **Lauri Markkanen** (UTA, SRTKLR) Out: Markkanen (hand) is participating in portions of practice as he continues to progress in his recovery, Ben Anderson of KSL News Salt Lake City reports. → dakika açılabilir: Josh Green, Svi Mykhailiuk, Josh Okogie
+- 🆕 **Jaren Jackson Jr.** (UTA, Young Bloods) Out: Jackson (knee) is now participating in portions of practice, according to Ben Anderson of KSL News Salt Lake City. → dakika açılabilir: Josh Green, Mo Bamba, Svi Mykhailiuk
 - Sakatlık listesinden çıkanlar (sahipli): Cedric Coward
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
@@ -74,7 +74,7 @@ _Son maç günü: 2026-12-08_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 22–19
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Matisse Thybulle 4, Buddy Hield† 4, Moussa Diabate 4, Charles Bassey 4, Austin Reaves 4, Karl-Anthony Towns 3, Tyler Herro 4, Grayson Allen 4, Kel'el Ware 4, Neemias Queta 4 · yedek: Norman Powell 4, Alex Caruso 3
+- H8 önerilen ilk 10: Neemias Queta 4, Karl-Anthony Towns 3, Matisse Thybulle 4, Grayson Allen 4, Charles Bassey 4, Austin Reaves 4, Buddy Hield† 4, Kel'el Ware 4, Moussa Diabate 4, Tyler Herro 4 · yedek: Alex Caruso 3, Norman Powell 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, TO · geride PTS, FT% · punt: AST (31%)
 - En yakın alternatif: Norman Powell ↔ Neemias Queta (PTS +14%, REB -14%, STL +7%, BLK -12%, 3PM +15%, FG% -17%, FT% +7%)
