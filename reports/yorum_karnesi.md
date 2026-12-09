@@ -1,16 +1,16 @@
-# Claude görüş karnesi: 2026-12-07
+# Claude görüş karnesi: 2026-12-08
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 193 | 179 | 3.31 | 34% | 71/83/39 | 28/130/35 |
-| v8 | 288 | 257 | 230 | 3.67 | 47% | 69/148/40 | 28/193/36 |
-| v9 | 389 | 364 | 329 | 3.63 | 49% | 80/234/47 | 35/279/45 |
-| v10 | 664 | 590 | 524 | 3.73 | 50% | 133/379/69 | 78/415/88 |
-| v11 | 633 | 562 | 457 | 4.29 | 69% | 171/358/26 | 116/407/32 |
-| v12 | 652 | 534 | 314 | 4.4 | 74% | 203/307/20 | 167/341/22 |
-| v13 | 1512 | 904 | 104 | 4.3 | 72% | 279/585/32 | 218/651/27 |
+| v7 | 213 | 193 | 179 | 3.29 | 33% | 70/83/40 | 28/130/35 |
+| v8 | 288 | 257 | 230 | 3.66 | 46% | 68/148/41 | 28/193/36 |
+| v9 | 389 | 364 | 329 | 3.62 | 49% | 79/234/48 | 35/279/45 |
+| v10 | 664 | 590 | 524 | 3.72 | 49% | 131/379/71 | 78/415/88 |
+| v11 | 633 | 562 | 460 | 4.29 | 70% | 169/359/27 | 114/408/33 |
+| v12 | 652 | 530 | 323 | 4.4 | 74% | 203/303/20 | 169/335/22 |
+| v13 | 1512 | 906 | 108 | 4.3 | 72% | 277/591/30 | 215/657/26 |
 
 ## Öneriler (otomatik)
 
@@ -31,13 +31,13 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 180 | 115 | 100 | 70 | 26 | 9 / 17 |
+| bbm_box | 192 | 180 | 114 | 100 | 69 | 26 | 9 / 17 |
 | dan_x | 30 | 26 | 20 | 2 | 2 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
-- Daniel Gafford (v7, Lock · Top 75): Called Top 75. Played like #128 (Top 150) over 15 games, since it was written. Same as the no-AI guess.
+- Daniel Gafford (v7, Lock · Top 75): Called Top 75. Played like #127 (Top 150) over 15 games, since it was written. Same as the no-AI guess.
 - Zaccharie Risacher (v7, Fade · Top 150): Called Top 150. Played like #206 (Below 150) over 15 games, since it was written. Closer than the no-AI guess (Top 125).
 - Ausar Thompson (v7, Lock · Top 100): Called Top 100. Played like #18 (Top 25) over 15 games, since it was written. Same as the no-AI guess.
-- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #68 (Top 75) over 15 games, since it was written. Same as the no-AI guess.
-- Jalen Suggs (v7, Stash · Top 75): Called Top 75. Played like #153 (Below 150) over 10 games, since his return. Closer than the no-AI guess (Top 50). Upside Top 50 not reached.
+- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #67 (Top 75) over 15 games, since it was written. Same as the no-AI guess.
+- Jalen Suggs (v7, Stash · Top 75): Called Top 75. Played like #152 (Below 150) over 10 games, since his return. Closer than the no-AI guess (Top 50). Upside Top 50 not reached.
