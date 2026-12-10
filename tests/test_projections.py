@@ -84,6 +84,16 @@ def test_cup_fill_season_82_k751():
     assert set(n.values()) == {82}, collections.Counter(n.values())
 
 
+def test_cup_final_dropped_k846():
+    """K846: the Cup final (both teams past 82) is not a fantasy game; a regular game that day stays."""
+    import datetime as dt
+    from collectors import espn
+    c = {f"2026{i:04d}": [{"id": f"r{i}", "home": "BOS", "away": "SAS"}] for i in range(1, 83)}
+    c["20261211"] = [{"id": "f", "home": "BOS", "away": "SAS"}, {"id": "o", "home": "AAA", "away": "BBB"}]
+    espn.cup_fill(c, dt.date(2026, 12, 10))
+    assert [e["id"] for e in c["20261211"]] == ["o"]
+
+
 def test_team_absences_f129():
     """F129 / K396: the team file's absences — open trade absence never sure, past dates dropped."""
     import datetime as _dt

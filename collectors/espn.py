@@ -16,7 +16,7 @@ def tri(a):
 # K290 (Serhat 14 Kas): NBA Cup week (7–13 Dec). ESPN lists only the 12–13 Dec games plus "TBD v TBD"; every team's two Cup-week games are
 # announced when the group stage ends (late Nov). Until then each team gets placeholder games ("TBD" opponent, tbd=True) up to CUP["n"] games in
 # the 8–11 Dec window, so weekly game counts (Matchups, the card's coming weeks, projections) say 3, not 1. Real games replace them as ESPN lists them.
-CUP = {"from": "20261208", "to": "20261211", "days": ["20261208", "20261210"], "n": 2, "season": 82}
+CUP = {"from": "20261208", "to": "20261211", "days": ["20261208", "20261210"], "n": 2, "season": 82, "final": "20261211"}
 
 
 def cup_fill(cache, today=None):
@@ -24,6 +24,19 @@ def cup_fill(cache, today=None):
     for k in list(cache):
         if CUP["from"] <= k <= CUP["to"]:
             cache[k] = [e for e in cache[k] if not (isinstance(e, dict) and e.get("tbd"))]
+    # K846 (Serhat 10 Ara 21:51 "NBA Cup finali fantezide sayılıyor mu?"): the Cup championship (11 Dec, BOS–SAS) is an extra game outside the
+    # 82 — it counts for no standings or stats, and Yahoo does not score it. ESPN lists it like any game, so its two teams showed 83 games,
+    # Queta 3 games in W7-2 instead of 2 and Underwood 51 GP. The final's day: a game whose two teams would both go past 82 is dropped
+    # (the fetch re-adds it, this drops it again; no box score is pulled for it)
+    if CUP.get("final") in cache:
+        cnt = {}
+        for v in cache.values():
+            for e in v:
+                if isinstance(e, dict) and not e.get("tbd"):
+                    for t in (e.get("home"), e.get("away")):
+                        cnt[t] = cnt.get(t, 0) + 1
+        cache[CUP["final"]] = [e for e in cache[CUP["final"]] if not (isinstance(e, dict) and not e.get("tbd")
+                               and cnt.get(e.get("home"), 0) > CUP["season"] and cnt.get(e.get("away"), 0) > CUP["season"])]
     if today > CUP["to"]:
         return cache
     teams = {t for v in cache.values() for e in v if isinstance(e, dict) for t in (e.get("home"), e.get("away")) if t and t != "TBD"}
