@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:02:25Z",
+ "updated": "2026-12-10T05:07:33Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -7555,11 +7555,11 @@
    ]
   },
   "Lauri Markkanen": {
-   "role": "out",
-   "tier": null,
-   "window": "out until ~Jan 4",
-   "window_end": "2027-01-04",
-   "return": "2027-01-04",
+   "role": "own",
+   "tier": "Top 100",
+   "window": "",
+   "window_end": null,
+   "return": "2026-12-10",
    "ros": "Top 60",
    "ros_range": [
     "Top 60",
@@ -7573,12 +7573,18 @@
      "p": "long shot"
     }
    ],
-   "rank_now": 67,
-   "now_why": "Out with a non-displaced fracture in his right hand; back about Jan 4.",
-   "outlook": "Out with a non-displaced fracture in his right hand. Before it he started at about 31 minutes, but with Keyonte George and Darryn Peterson taking the ball first his usage sat well below last season's. Expect a few eased games on return, then about 31 minutes and a shared shot load. Jaren Jackson Jr.'s knee heals before his hand, so Jackson's absence will not lift his minutes when he is back.",
+   "rank_now": 78,
+   "now_why": "Questionable to return from a broken hand; eased minutes first.",
+   "outlook": "Back from a non-displaced fracture in his right hand: he is questionable for the next game after practicing in part, so the first games may be eased. Before it he started at about 31 minutes, but with Keyonte George and Darryn Peterson taking the ball first his usage sat well below last season's. Expect 24 to 30 minutes at first, then about 31, on a shared shot load.",
    "deps": [
     {
-     "k": "out"
+     "k": "starter",
+     "v": true
+    },
+    {
+     "k": "min",
+     "lo": 24,
+     "hi": 31
     },
     {
      "k": "team",
@@ -7600,10 +7606,33 @@
     "if": "returns at 28+ minutes in his first week back",
     "then": "BUY LOW"
    },
-   "checked_at": "2026-12-08T04:59:23Z",
+   "checked_at": "2026-12-10T05:07:33Z",
    "rv": 13,
-   "at": "2026-12-08T04:59:34Z",
+   "at": "2026-12-10T05:07:33Z",
    "history": [
+    {
+     "at": "2026-12-08T04:59:34Z",
+     "role": "out",
+     "window": "out until ~Jan 4",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "window_end": "2027-01-04",
+     "return": "2027-01-04",
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if usage returns to 24",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 67,
+     "rv": 13,
+     "now_why": "Out with a non-displaced fracture in his right hand; back about Jan 4."
+    },
     {
      "at": "2026-11-22T06:59:09Z",
      "role": "out",
@@ -7704,40 +7733,11 @@
      "rank_now": 66,
      "rv": 12,
      "now_why": "Out Sunday at Minnesota with a wrist sprain (ESPN ~Nov 10); usage below last season's level is the cap."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "rv": 11,
-     "role": "own",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "ros": "Top 60",
-     "tier": "Top 60",
-     "now_why": "Starting forward at 31 minutes with lower usage than last season; wrist sprain makes Sunday uncertain.",
-     "rank_now": 65,
-     "proj": {
-      "w": {
-       "season": 0.35,
-       "l14": 0.2,
-       "l7": 0.1,
-       "prev": 0.35
-      },
-      "min": 33,
-      "why": "Same starting role, more minutes with Jackson out; last season anchors FT% and the 3P rate, not FG%.",
-      "at": "2026-11-06T19:45:00Z",
-      "b2b": "plays"
-     },
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 20",
-       "if": "if usage returns to 25"
-      }
-     ]
     }
-   ]
+   ],
+   "now_range": null,
+   "return_src": "espn",
+   "change_why": "practicing, questionable to return"
   },
   "Jaxson Hayes": {
    "role": "own",
@@ -8663,16 +8663,23 @@
   },
   "Brice Sensabaugh": {
    "role": "borrowed",
-   "tier": "Top 150",
+   "tier": "150+",
    "ros": "150+",
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "scenarios": [],
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "if minutes reach 32+",
+     "p": "possible"
+    }
+   ],
    "rank_now": 178,
-   "now_why": "Starting at about 32 minutes with Markkanen and Jackson out.",
-   "outlook": "Starting forward again: 34 and 28 minutes in his last two starts and 34 off the bench before them, with Lauri Markkanen and Jaren Jackson Jr. both out. At 32 minutes he is a Top 100 player and at 28 a Top 150 one. Jackson's return would cut that, and Markkanen's takes him back to about 15 minutes.",
+   "now_why": "Starting at about 32 minutes while Markkanen and Jackson are out.",
+   "outlook": "Starting forward while Lauri Markkanen and Jaren Jackson Jr. are out: 34 and 28 minutes in his two starts, 34 off the bench before them. Markkanen is questionable to return, which would take Sensabaugh back to about 15 minutes; at 32 minutes he is a Top 100 player and at 28 a Top 150 one.",
    "deps": [
     {
      "k": "mate_out",
@@ -8704,13 +8711,10 @@
     "at": "2026-12-02T10:00:10Z"
    },
    "change_why": "third straight start, 32 minutes",
-   "window": "Markkanen, Jackson back",
-   "window_end": "2027-01-04",
-   "now_range": [
-    "Top 100",
-    "Top 150"
-   ],
-   "at": "2026-12-10T05:02:25Z",
+   "window": "until Markkanen back ~Dec 10",
+   "window_end": "2026-12-10",
+   "now_range": null,
+   "at": "2026-12-10T05:07:33Z",
    "rv": 13,
    "history": [
     {
@@ -8844,10 +8848,10 @@
     }
    ],
    "trigger": {
-    "if": "averages 32+ minutes over five starts",
+    "if": "Markkanen is still out and he plays 32+ minutes",
     "then": "ROSTER"
    },
-   "checked_at": "2026-12-10T05:02:25Z"
+   "checked_at": "2026-12-10T05:07:33Z"
   },
   "Norman Powell": {
    "ros": "Top 100",
@@ -32369,7 +32373,7 @@
    "window": "",
    "window_end": null,
    "now_why": "First option at 36 minutes with career-high usage; turnovers are the cost.",
-   "outlook": "The Lakers' first option and lead ball handler at about 37 minutes, with usage above last season's. Points, threes, assists, rebounds and steals carry him; turnovers are the cost and ran higher while Austin Reaves was out. His free throws and threes sit above anything he has sustained and should cool without changing his standing. A calf problem has him day to day after Tuesday's practice.",
+   "outlook": "The Lakers' first option and lead ball handler at about 37 minutes, with usage above last season's. Points, threes, assists, rebounds and steals carry him; turnovers are the cost. His free throws and threes sit above anything he has sustained and should cool without changing his standing. A calf problem keeps him out for the next game, and a few missed games do not change his role.",
    "deps": [
     {
      "k": "starter",
@@ -32383,11 +32387,11 @@
    "proj": {
     "min": 36,
     "why": "First option at about 36 minutes, as in the last two seasons; his free throws ease from 86% toward 81%.",
-    "at": "2026-12-09T05:04:14Z",
+    "at": "2026-12-10T05:07:33Z",
     "dtd": {
-     "call": "questionable",
-     "games": 1,
-     "why": "calf, did not practice Tuesday; full minutes on return from past leg issues"
+     "call": "out",
+     "games": 2,
+     "why": "calf, did not practice Tuesday, ruled out for Thursday"
     }
    },
    "trigger": {
@@ -32395,8 +32399,8 @@
     "then": "STASH"
    },
    "outlook_at": "2026-12-09T10:01:24Z",
-   "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
+   "at": "2026-12-10T05:07:33Z",
+   "checked_at": "2026-12-10T05:07:33Z",
    "change_why": "calf, day to day",
    "rv": 13,
    "history": [
@@ -32491,13 +32495,13 @@
    ],
    "ros": "Top 20",
    "tier": "Top 20",
-   "rank_now": 31,
+   "rank_now": 29,
    "role": "own",
    "window": "",
    "window_end": null,
    "scenarios": [],
    "now_why": "Starting center at about 31 minutes, healthy again; blocks, rebounds and rim finishing carry him.",
-   "outlook": "Starting center at about 32 minutes, 34 over his last five, and healthy again. Blocks, rebounds and field-goal percentage carry him, and a bigger share of the shots beside Luka Doncic adds points; he makes no threes, and his free throws should slip back toward his career mark. Austin Reaves's heel absence has not changed his role.",
+   "outlook": "Starting center at about 32 minutes, 33 over his last five, and healthy again. Blocks, rebounds and field-goal percentage carry him, and a bigger share of the shots beside Luka Doncic adds points; he makes no threes, and his free throws should slip toward his career mark. Doncic's few missed games leave his role alone: he played 27.5 minutes in the two games without Doncic earlier this season, against 32 with him.",
    "deps": [
     {
      "k": "starter",
@@ -32514,9 +32518,9 @@
     "at": "2026-11-19T06:56:19Z"
    },
    "outlook_at": "2026-12-05T18:02:33Z",
-   "checked_at": "2026-12-05T18:02:33Z",
+   "checked_at": "2026-12-10T05:07:33Z",
    "rv": 13,
-   "at": "2026-12-05T18:04:25Z",
+   "at": "2026-12-10T05:07:33Z",
    "history": [
     {
      "at": "2026-12-04T09:59:11Z",
@@ -32626,8 +32630,8 @@
     "Top 20",
     "Top 35"
    ],
-   "now_why": "Second option beside Doncic at about 35 minutes; back from the left heel injury.",
-   "outlook": "Second option and second ball handler beside Luka Doncic at about 36 minutes, starting every game and playing 38 over his last five. A left heel injury has him day to day after he sat out Tuesday's practice. Points, free throws and threes carry him, and turnovers are the cost. When Doncic sat last season his usage jumped from 20.5 to 28.4 per 36, a Top 10 pace.",
+   "now_why": "Second option at about 36 minutes; leads the offense while Doncic is out.",
+   "outlook": "Second option and second ball handler beside Luka Doncic at about 36 minutes, starting every game and playing 38 over his last five; his heel is no longer on the injury report. With Doncic out for a few games he takes over the lead ball handling: last season his usage jumped from 20.5 to 28.4 per 36 when Doncic sat. Points, free throws and threes carry him, and turnovers are the cost.",
    "deps": [
     {
      "k": "starter",
@@ -32659,8 +32663,8 @@
     "then": "STASH"
    },
    "outlook_at": "2026-12-09T10:01:24Z",
-   "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
+   "at": "2026-12-10T05:07:33Z",
+   "checked_at": "2026-12-10T05:07:33Z",
    "change_why": "heel, day to day",
    "rv": 13,
    "history": [
@@ -32765,9 +32769,9 @@
     "Top 150",
     "150+"
    ],
-   "rank_now": 176,
+   "rank_now": 169,
    "now_why": "Bench wing at about 21 minutes behind LaRavia; 52% shooting will fall.",
-   "outlook": "Bench wing at about 21 minutes behind Jake LaRavia, who holds the fifth starting spot and the larger share of the forward minutes. Steals, threes and very few turnovers are real, but he shoots 52% against 41% for his career, and that will fall. At 28 minutes as a starter his line reaches the Top 150; at 17 it sits well outside. Doncic and Reaves take the shots, so his usage stays low.",
+   "outlook": "Bench wing at about 21 minutes behind Jake LaRavia, who holds the fifth starting spot and the larger share of the forward minutes. Steals, threes and very few turnovers are real, but he shoots 52% against 41% for his career, and that will fall. At 28 minutes as a starter his line reaches the Top 150; at 17 it sits well outside. Luka Doncic's few missed games lift LaRavia and Quentin Grimes, not Williams.",
    "deps": [
     {
      "k": "starter",
@@ -32789,7 +32793,7 @@
     "at": "2026-12-06T21:02:16Z"
    },
    "rv": 13,
-   "at": "2026-12-06T21:02:16Z",
+   "at": "2026-12-10T05:07:33Z",
    "outlook_at": "2026-12-06T21:02:16Z",
    "history": [
     {
@@ -32887,7 +32891,7 @@
     "if": "starts and plays 28+ minutes",
     "then": "ROSTER"
    },
-   "checked_at": "2026-12-06T21:02:16Z"
+   "checked_at": "2026-12-10T05:07:33Z"
   },
   "Jake LaRavia": {
    "role": "own",
@@ -39213,7 +39217,7 @@
   },
   "Jaden McDaniels": {
    "rv": 13,
-   "at": "2026-12-07T05:12:03Z",
+   "at": "2026-12-10T05:07:33Z",
    "role": "borrowed",
    "tier": "Top 35",
    "now_range": [
@@ -39228,7 +39232,7 @@
     "Top 100"
    ],
    "now_why": "Starting forward at about 34 minutes while Edwards is out; day-to-day with an illness.",
-   "outlook": "Starting forward at about 34 minutes while Anthony Edwards is out, taking more shots, which lifts his points, rebounds and assists. LaMelo Ball's ankle has not added to that (31 minutes in the four games without Ball, 34 with him), and an illness kept McDaniels out of Sunday's game. When Edwards returns he stays a starter at about 32 minutes with fewer shots. Donte DiVincenzo's absence has not changed his role.",
+   "outlook": "Starting forward at about 34 minutes while Anthony Edwards is out, taking more shots, which lifts his points, rebounds and assists. LaMelo Ball's ankle has not added to that (31 minutes in the four games without Ball, 34 with him), and Terrence Shannon Jr.'s day-to-day status leaves his minutes alone. When Edwards returns he stays a starter at about 32 minutes with fewer shots.",
    "deps": [
     {
      "k": "mate_out",
@@ -39255,11 +39259,6 @@
      "min_out": 34,
      "min_back": 32,
      "back_sure": false
-    },
-    "dtd": {
-     "call": "questionable",
-     "games": 1,
-     "why": "illness; downgraded from questionable to out on game day"
     },
     "why": "His own starting minutes, about 34 while Edwards is out and 32 after; the extra shots last only while Edwards is out.",
     "at": "2026-12-07T05:11:50Z"
@@ -39380,11 +39379,12 @@
      "rv": 12,
      "now_why": "Starting at 33 minutes with more shots while Edwards is out; FT% and threes near last year's level."
     }
-   ]
+   ],
+   "checked_at": "2026-12-10T05:07:33Z"
   },
   "LaMelo Ball": {
    "rv": 13,
-   "at": "2026-12-10T05:02:25Z",
+   "at": "2026-12-10T05:07:33Z",
    "role": "borrowed",
    "tier": "Top 35",
    "now_range": [
@@ -39398,7 +39398,7 @@
     "Top 35",
     "Top 60"
    ],
-   "return": "2026-12-10",
+   "return": "2026-12-12",
    "return_src": "espn",
    "scenarios": [
     {
@@ -39409,7 +39409,7 @@
     }
    ],
    "now_why": "Out with a left ankle sprain, five games and counting; about 30 minutes when back while Edwards is out.",
-   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. He has missed five straight games with a left ankle sprain and ESPN's return estimate has slipped twice. When back he plays about 30 minutes while Anthony Edwards is out, a Top 35 line, and about 27 after, a Top 60 one. Donte DiVincenzo's long absence leaves the backcourt thin, so the job is safe.",
+   "outlook": "Minnesota's starting point guard and lead playmaker: threes, assists and steals, at a cost in turnovers and field goals. He has missed five straight games with a left ankle sprain and ESPN's estimate has slipped again. When back he plays about 30 minutes while Anthony Edwards is out, a Top 35 line, and about 27 after, a Top 60 one. Donte DiVincenzo's long absence leaves the backcourt thin, so the job is safe.",
    "deps": [
     {
      "k": "mate_out",
@@ -39430,11 +39430,11 @@
     },
     "dtd": {
      "call": "doubtful",
-     "games": 1,
-     "why": "left ankle, five straight games missed; next chance is Thursday at Sacramento"
+     "games": 2,
+     "why": "left ankle, at least five straight games missed, no imaging reported"
     },
     "why": "About 30 minutes running the offense once back while Edwards is out, then about 27 beside him; free throws back toward his career mark.",
-    "at": "2026-12-10T05:02:25Z"
+    "at": "2026-12-10T05:07:33Z"
    },
    "trigger": {
     "if": "still out when Edwards returns",
@@ -39607,7 +39607,7 @@
      "now_why": "Starting point guard at about 30 minutes while Edwards is out; ankle questionable for the next game."
     }
    ],
-   "checked_at": "2026-12-10T05:02:25Z"
+   "checked_at": "2026-12-10T05:07:33Z"
   },
   "Jonathan Kuminga": {
    "rv": 13,
