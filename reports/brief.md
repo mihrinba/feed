@@ -6,12 +6,12 @@ _Son maç günü: 2026-12-08_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Charles Bassey).
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08); Buddy Hield (ROS 150+ · STREAM · dönem Top 150 ~16.12'e kadar · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-09); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-09)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H8 3 maç · son 2 maç: 26dk 6.0p 4.5r 1.5b 1.0 3PM FG %42 — Neemias Queta'den iyi değil (görüşe göre)
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-05 · H8 3 maç · son 1 maç: 17dk 0.0p 10.0r 1.0b FG %0 — Neemias Queta'den iyi değil (görüşe göre)
-- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-07 · H8 4 maç · son 1 maç: 24dk 18.0p 2.0r 3.0s 4.0 3PM FG %78 — Neemias Queta'den iyi değil (görüşe göre)
+- **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-10 · H8 4 maç · son 1 maç: 24dk 18.0p 2.0r 3.0s 4.0 3PM FG %78 — Neemias Queta'den iyi değil (görüşe göre)
 - **Jared McCain (OKC)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 · H8 3 maç · son 2 maç: 30dk 16.5p 1.5r 1.5s 3.0 3PM FG %50 — Neemias Queta'den iyi değil (görüşe göre)
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · dönem ~14.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 · H8 4 maç · son 2 maç: 24dk 6.5p 5.0r 2.5b — Neemias Queta'den iyi değil (görüşe göre)
 - **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H8 4 maç · son 2 maç: 16dk 9.5p 7.0r 1.5 3PM FG %44 — Neemias Queta'den iyi değil (görüşe göre)
@@ -60,7 +60,7 @@ _Son maç günü: 2026-12-08_
   - Veride: hücumda daha fazla top alıyor
   - son 2 maç: 32dk 26.0p 2.5r 2.5 3PM FG %61 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-12-03
-  - Veride: hücumda daha fazla top alıyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor
+  - Veride: hücumda daha fazla top alıyor; Jalen Williams yokken 24dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 24dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 2 maç: 25dk 9.5p 3.5r 1.0s 1.0b 3.0 3PM FG %38 · gelecek hafta 3 maç
 
 ## 5. Kadrom
@@ -69,7 +69,7 @@ _Son maç günü: 2026-12-08_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 22–19
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Moussa Diabate 4, Buddy Hield† 4, Kel'el Ware 4, Matisse Thybulle 4, Austin Reaves 4, Charles Bassey 4, Tyler Herro 4, Norman Powell 4, Grayson Allen 4, Karl-Anthony Towns 3 · yedek: Alex Caruso 3, Neemias Queta 4
+- H8 önerilen ilk 10: Matisse Thybulle 4, Grayson Allen 4, Charles Bassey 4, Tyler Herro 4, Buddy Hield† 4, Moussa Diabate 4, Norman Powell 4, Kel'el Ware 4, Austin Reaves 4, Karl-Anthony Towns 3 · yedek: Neemias Queta 4, Alex Caruso 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Buddy Hield G (espn) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB · çekişmeli PTS, STL, BLK, 3PM, FG% · geride FT%, TO · punt: AST (36%)
 - En yakın alternatif: Neemias Queta ↔ Charles Bassey (PTS +4%, REB +3%, FT% -6%, TO -3%)
