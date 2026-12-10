@@ -31,7 +31,7 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 - Playoff haftaları repoda kayıtlı değil. İlk takasta Serhat'a sor ve buraya yaz: `Playoff: Hafta __–__ (tarihler)`.
 
 ## 4. Kategori uyumu
-- Takım kategori sıralarını **kadronun tamamının maç başı ortalamasından** hesapla (Serhat 10 Ara 13:20: "Pazartesi kadrosu diyince çok yanıltıcı oluyor, 12-13 oyuncunun per game ortalaması"): her takımın 12 kadro oyuncusu (IL hariç), ROS maç başı çizgisi, oyuncu başı ortalama; FG% / FT% isabet ve deneme toplamından. Lineup seçiminden bağımsız, haftadan haftaya oynamaz; takas ve "iyi miyim" sorusu bununla.
+- Takım kategori sıralarını **kadronun tamamının maç başı ortalamasından** hesapla (Serhat 10 Ara 13:20: "Pazartesi kadrosu diyince çok yanıltıcı oluyor, 12-13 oyuncunun per game ortalaması"): her takımın kadrosundaki bütün oyuncular **IL dahil** (Serhat 10 Ara 13:21: "IL de olsun, kaç oyuncu varsa toplam o sayıya bölelim"), ROS maç başı çizgisi, toplam / oyuncu sayısı; FG% / FT% isabet ve deneme toplamından. Lineup seçiminden bağımsız, haftadan haftaya oynamaz; takas ve "iyi miyim" sorusu bununla.
   - Gelecek haftanın eşleşmesi ayrı bir soru: o zaman iki takımın kilitli ilk 10'u ve o haftanın maç sayısı (sitedeki eşleşme tahmini).
   - "Her takımın kâğıt üstündeki en iyi 10'u" ya da Pazartesi kadrosuyla sıralama verme (10 Ara: aynı ribaund için 9., 3. ve 6. çıktı; "iyi miyim kötü mü anlayamıyorum").
   - Cevap önce tek cümle: hangi kategorilerde iyiyiz (ilk 5), hangilerinde kötüyüz (son 5); sonra tablo.
