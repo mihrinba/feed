@@ -31,8 +31,9 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 - Playoff haftaları repoda kayıtlı değil. İlk takasta Serhat'a sor ve buraya yaz: `Playoff: Hafta __–__ (tarihler)`.
 
 ## 4. Kategori uyumu
-- Takım kategori sıralarını **herkesin Pazartesi kadrosundan** hesapla (`data/league/2026-27/sources/yahoo_next.json`, ilk 10; yoksa son hafta dosyasının lineup'ı). Tek yöntem, iki sütun: ROS maç başı (takas için) ve gelecek haftanın toplamı (eşleşme için).
-  - "Her takımın kâğıt üstündeki en iyi 10'u" kullanma (10 Ara: Queta'yı dışarıda bırakıp yedekteki büyükleri sayınca ribaundda 9. çıktı, Pazartesi kadrosuyla 3.; Serhat: "çok karışık oluyor, iyi miyim kötü mü anlayamıyorum").
+- Takım kategori sıralarını **kadronun tamamının maç başı ortalamasından** hesapla (Serhat 10 Ara 13:20: "Pazartesi kadrosu diyince çok yanıltıcı oluyor, 12-13 oyuncunun per game ortalaması"): her takımın 12 kadro oyuncusu (IL hariç), ROS maç başı çizgisi, oyuncu başı ortalama; FG% / FT% isabet ve deneme toplamından. Lineup seçiminden bağımsız, haftadan haftaya oynamaz; takas ve "iyi miyim" sorusu bununla.
+  - Gelecek haftanın eşleşmesi ayrı bir soru: o zaman iki takımın kilitli ilk 10'u ve o haftanın maç sayısı (sitedeki eşleşme tahmini).
+  - "Her takımın kâğıt üstündeki en iyi 10'u" ya da Pazartesi kadrosuyla sıralama verme (10 Ara: aynı ribaund için 9., 3. ve 6. çıktı; "iyi miyim kötü mü anlayamıyorum").
   - Cevap önce tek cümle: hangi kategorilerde iyiyiz (ilk 5), hangilerinde kötüyüz (son 5); sonra tablo.
   - Geçmiş haftaların toplamlarını kullanma; o kadrolar takaslardan önceki kadrolar (4 Ara: "bizim toplamlara bakıyorsun ama bir sürü takas yaptık").
 - Takastan sonra sıralarımızın nasıl değiştiğini göster: hangi kategoride kaç sıra kazanılıyor, kaç sıra kaybediliyor.
