@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:57:13Z",
+ "updated": "2026-12-10T17:59:57Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -9065,19 +9065,22 @@
   "Caleb Wilson": {
    "rank_now": 82,
    "tier": "Top 100",
-   "role": "own",
-   "window": "out until ~Dec 13",
-   "window_end": "2026-12-13",
-   "return": "2026-12-13",
+   "role": "out",
+   "window": "out until ~Dec 21",
+   "window_end": "2026-12-21",
+   "return": "2026-12-21",
    "ros": "Top 100",
    "ros_range": [
     "Top 60",
     "Top 150"
    ],
    "scenarios": [],
-   "now_why": "Out after surgery on a fractured right hand; at least four to six weeks.",
-   "outlook": "Out after surgery on a fractured right hand. Before it he started every game at about 31 minutes with Chicago's top usage, for points, threes, rebounds and steals. Isaac Okoro holds his start meanwhile, and Norman Powell's short hamstring absence ends well before Wilson is back. Short minutes first on return, then about 30, with his shooting deciding which side of the Top 100 line he lands.",
+   "now_why": "Fractured right hand, not yet cleared for contact; ESPN estimates about Dec 21.",
+   "outlook": "Out with a fractured right hand and not yet cleared for contact, so ESPN's return estimate has slipped again. He started every game before it at about 31 minutes with Chicago's top usage, for points, threes, rebounds and steals. Isaac Okoro holds his start meanwhile. Short minutes first on return, then about 30.",
    "deps": [
+    {
+     "k": "out"
+    },
     {
      "k": "team",
      "v": "CHI"
@@ -9093,11 +9096,32 @@
     "why": "Rookie starter at about 30 minutes after a few short games back from the hand surgery; his steals cool toward a normal rate.",
     "at": "2026-12-02T09:55:35Z"
    },
-   "checked_at": "2026-12-10T09:57:13Z",
-   "outlook_at": "2026-12-02T09:55:35Z",
-   "at": "2026-12-10T09:57:13Z",
+   "checked_at": "2026-12-10T17:59:57Z",
+   "outlook_at": "2026-12-10T17:59:57Z",
+   "at": "2026-12-10T17:59:57Z",
    "rv": 13,
+   "trigger": {
+    "if": "returns and starts at 28+ minutes",
+    "then": "ROSTER"
+   },
+   "return_src": "espn",
    "history": [
+    {
+     "at": "2026-12-10T09:57:13Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "out until ~Dec 13",
+     "window_end": "2026-12-13",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 82,
+     "rv": 13,
+     "now_why": "Out after surgery on a fractured right hand; at least four to six weeks."
+    },
     {
      "at": "2026-12-02T09:55:40Z",
      "tier": "Top 100",
@@ -9178,27 +9202,8 @@
      "rank_now": 86,
      "rv": 12,
      "now_why": "Surgery on a fractured right hand (Nov 12); out at least four to six weeks."
-    },
-    {
-     "at": "2026-11-13T07:05:00Z",
-     "role": "out",
-     "window": "out at least 4-6 weeks",
-     "window_end": "2026-12-13",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "rank_now": 86,
-     "rv": 12,
-     "change_why": "fractured hand, surgery",
-     "now_why": "Surgery for a fractured right hand (Nov 12); out at least four to six weeks."
     }
-   ],
-   "trigger": {
-    "if": "returns and starts at 28+ minutes",
-    "then": "ROSTER"
-   }
+   ]
   },
   "Jalen Smith": {
    "rank_now": 37,
@@ -16526,47 +16531,59 @@
   "Keldon Johnson": {
    "tier": "150+",
    "ros": "150+",
-   "role": "own",
-   "window": "Harris back ~Dec 13",
-   "window_end": null,
+   "role": "out",
+   "window": "out until ~Jan 1",
+   "window_end": "2027-01-01",
    "scenarios": [],
-   "rank_now": 243,
+   "rank_now": 244,
    "ros_range": [
     "Top 150",
     "150+"
    ],
-   "now_why": "Bench forward at about 24 minutes, more when guards sit; rebounds only.",
-   "outlook": "Bench forward at about 21 minutes whose value is rebounds: his shots and threes are well down from last season. Short guard absences push him higher, as when De'Aaron Fox and Dylan Harper both sat, but those minutes go back when they return. He would need about 27 minutes a night to reach roster value.",
+   "now_why": "Right hamstring strain; ESPN estimates a return around Jan 1, then a bench forward role at about 21 minutes.",
+   "outlook": "Out for weeks with a right hamstring strain. He was a bench forward at about 21 minutes whose value was rebounds, with shots and threes well down from last season. Other forwards take the minutes meanwhile, so after he comes back he is a 150+ player at 21 to 25 minutes.",
    "deps": [
     {
-     "k": "starter",
-     "v": false
+     "k": "out"
     },
     {
-     "k": "min",
-     "lo": 18,
-     "hi": 26
-    },
-    {
-     "k": "mate_out",
-     "p": "Tobias Harris"
+     "k": "team",
+     "v": "SAS"
     }
    ],
    "proj": {
     "min": 21,
-    "why": "Bench forward at about 21 minutes in his recent games; the missing threes come back only partly.",
+    "why": "Bench forward at about 21 minutes after the hamstring strain; Tobias Harris takes forward minutes first.",
     "at": "now"
    },
-   "checked_at": "2026-12-08T04:59:30Z",
-   "outlook_at": "2026-12-08T04:59:29Z",
+   "checked_at": "2026-12-10T17:59:57Z",
+   "outlook_at": "2026-12-10T17:59:57Z",
    "trigger": {
-    "if": "plays 27+ minutes for three games",
+    "if": "returns and plays 27+ minutes",
     "then": "WATCH"
    },
-   "change_why": "minutes 18 to 21 lately",
    "rv": 13,
-   "at": "2026-12-08T04:59:34Z",
+   "at": "2026-12-10T17:59:57Z",
+   "return": "2027-01-01",
+   "return_src": "espn",
+   "now_range": null,
    "history": [
+    {
+     "at": "2026-12-08T04:59:34Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "Harris back ~Dec 13",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 243,
+     "rv": 13,
+     "change_why": "minutes 18 to 21 lately",
+     "now_why": "Bench forward at about 24 minutes, more when guards sit; rebounds only."
+    },
     {
      "at": "2026-12-05T18:04:25Z",
      "tier": "150+",
@@ -16639,19 +16656,6 @@
      "rank_now": 252,
      "rv": 12,
      "now_why": "Bench forward at 24 minutes with rebounds only; shots and threes are well down from last season."
-    },
-    {
-     "at": "2026-11-10T06:24:38Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "rank_now": 274,
-     "rv": 12,
-     "now_why": "Bench forward at 26-27 minutes lately, no clear driver; Vassell sits tonight, threes still gone."
     }
    ]
   },
@@ -22792,16 +22796,16 @@
   },
   "Derrick Jones Jr.": {
    "role": "own",
-   "tier": "150+",
-   "ros": "150+",
+   "tier": "Top 150",
+   "ros": "Top 150",
    "ros_range": [
-    "Top 150",
+    "Top 100",
     "150+"
    ],
    "scenarios": [],
-   "rank_now": 141,
+   "rank_now": 128,
    "now_why": "Starting forward, but down to about 25 minutes with Ingram back; threes near his usual rate.",
-   "outlook": "Starting forward whose value is threes, blocks and steals on very low usage. Brandon Ingram's return at forward takes minutes, and he is down to about 25 from the 27 he played before. His three-point shooting has cooled back to his usual rate, so the minutes decide everything. At this workload he sits just below roster level; getting back to 27 minutes would return him to it.",
+   "outlook": "Starting forward whose value is threes, blocks and steals on very low usage. His minutes are back up to about 29 over his last five, from 25 earlier, even with Brandon Ingram playing, and he went back into Wednesday's game after an ankle scare. His three-point shooting has cooled to his usual rate, so the minutes decide everything. At 28 minutes he sits at the edge of the Top 150; under 25 he drops out.",
    "deps": [
     {
      "k": "starter",
@@ -22809,19 +22813,40 @@
     },
     {
      "k": "min",
-     "lo": 22,
-     "hi": 28
+     "lo": 24,
+     "hi": 31
     }
    ],
    "proj": {
-    "min": 25,
-    "why": "Starting forward at about 25 minutes now that Ingram plays; his threes sit near his career rate.",
-    "at": "2026-11-24T04:59:33Z"
+    "min": 28,
+    "why": "Starting forward at about 29 minutes over his last five, up from 25; his threes sit near his career rate.",
+    "at": "now"
    },
-   "change_why": "minutes 28, 27, 26, 23; Ingram back",
-   "at": "2026-12-02T09:55:40Z",
+   "change_why": "29 minutes over five games",
+   "at": "2026-12-10T17:59:57Z",
    "rv": 13,
+   "checked_at": "2026-12-10T17:59:57Z",
+   "trigger": {
+    "if": "plays under 25 minutes for three games",
+    "then": "DROP"
+   },
+   "outlook_at": "2026-12-10T17:59:57Z",
    "history": [
+    {
+     "at": "2026-12-02T09:55:40Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 141,
+     "rv": 13,
+     "change_why": "minutes 28, 27, 26, 23; Ingram back",
+     "now_why": "Starting forward, but down to about 25 minutes with Ingram back; threes near his usual rate."
+    },
     {
      "at": "2026-11-22T08:01:16Z",
      "tier": "Top 150",
@@ -22911,20 +22936,8 @@
      ],
      "rank_now": 68,
      "rv": 11
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "Top 160",
-     "role": "own",
-     "window": "",
-     "ros": "Top 160",
-     "upside": "Top 120",
-     "upside_p": "low",
-     "rank_now": 70,
-     "rv": 10
     }
-   ],
-   "checked_at": "2026-12-10T05:02:25Z"
+   ]
   },
   "Brook Lopez": {
    "role": "own",
@@ -30761,7 +30774,7 @@
    "window": "",
    "scenarios": [],
    "now_why": "Bench guard at about 24 minutes behind Brown and Wolf; threes only, cold shooting.",
-   "outlook": "Back on Brooklyn's bench at about 24 minutes after losing the start, first to Danny Wolf and then to rookie Mikel Brown Jr. Nolan Traore's long hamstring absence has not changed that: the open guard start went to Brown. Threes are the one category he carries; a 34% shot and almost no blocks hold the rest down. Even back in the starting five at 28 minutes he would sit just outside the Top 150.",
+   "outlook": "Back on Brooklyn's bench at about 20 minutes over his last five after losing the start, first to Danny Wolf and then to rookie Mikel Brown Jr. Nolan Traore's long hamstring absence has not changed that: the open guard start went to Brown. Threes are the one category he carries; a 34% shot and almost no blocks hold the rest down. Even starting at 28 minutes he would sit just outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -30769,8 +30782,8 @@
     },
     {
      "k": "min",
-     "lo": 20,
-     "hi": 28
+     "lo": 18,
+     "hi": 26
     },
     {
      "k": "team",
@@ -30778,14 +30791,36 @@
     }
    ],
    "proj": {
-    "min": 24,
-    "why": "Guard at about 24 minutes, starting or off the bench; this season's cold shot is pulled partway back toward his rookie level.",
-    "at": "2026-11-24T05:01:48Z"
+    "min": 21,
+    "why": "Bench guard at about 20 minutes lately; this season's cold shot is pulled partway back toward his rookie level.",
+    "at": "now"
    },
    "rank_now": 259,
    "rv": 13,
-   "at": "2026-12-02T09:55:40Z",
+   "at": "2026-12-10T17:59:57Z",
+   "checked_at": "2026-12-10T17:59:57Z",
+   "trigger": {
+    "if": "returns to the starting five",
+    "then": "WATCH"
+   },
+   "outlook_at": "2026-12-10T17:59:57Z",
+   "change_why": "20 minutes over five games",
    "history": [
+    {
+     "at": "2026-12-02T09:55:40Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 259,
+     "rv": 13,
+     "now_why": "Bench guard at about 24 minutes behind Brown and Wolf; threes only, cold shooting."
+    },
     {
      "at": "2026-11-22T18:02:44Z",
      "tier": "150+",
@@ -30856,18 +30891,8 @@
      "rank_now": 253,
      "rv": 11,
      "now_why": "Out with a leg bone bruise, ESPN return ~Nov 11; Traore holds the minutes meanwhile."
-    },
-    {
-     "at": "2026-11-06T19:45:00Z",
-     "tier": "160+",
-     "role": "own",
-     "window": "out until ~Nov 11",
-     "ros": "160+",
-     "rank_now": 251,
-     "rv": 10
     }
-   ],
-   "checked_at": "2026-12-10T05:02:25Z"
+   ]
   },
   "Mikel Brown Jr.": {
    "ros": "150+",
@@ -41807,7 +41832,7 @@
   "Tobias Harris": {
    "tier": "150+",
    "role": "own",
-   "window": "K. Johnson back ~Dec 11",
+   "window": "",
    "scenarios": [],
    "ros": "150+",
    "ros_range": [
@@ -41824,8 +41849,8 @@
     },
     {
      "k": "min",
-     "lo": 16,
-     "hi": 22
+     "lo": 18,
+     "hi": 26
     },
     {
      "k": "mate_out",
@@ -41833,29 +41858,45 @@
     }
    ],
    "proj": {
-    "min": 20,
+    "min": 22,
     "ramp": [
      14,
      17,
      20
     ],
-    "why": "No games this season: past seasons' rates at bench minutes, eased in after a long calf absence.",
+    "why": "No games this season: past seasons' rates at bench minutes, eased in after a long calf absence, with Keldon Johnson's minutes open.",
     "at": "now"
    },
    "return_auto": {
     "from": "2026-12-13",
     "on": "2026-12-09"
    },
-   "change_why": "calf strain nearly healed",
    "trigger": {
     "if": "plays 20+ minutes in his first games back",
     "then": "WATCH"
    },
    "outlook_at": "2026-12-09T10:01:24Z",
-   "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
+   "at": "2026-12-10T17:59:57Z",
+   "checked_at": "2026-12-10T17:59:57Z",
    "rv": 13,
+   "window_end": null,
+   "now_range": null,
    "history": [
+    {
+     "at": "2026-12-09T10:01:24Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "K. Johnson back ~Dec 11",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rv": 13,
+     "change_why": "calf strain nearly healed",
+     "now_why": "Calf strain, close to a return; a bench forward role at about 20 minutes."
+    },
     {
      "at": "2026-11-23T08:02:02Z",
      "role": "out",
@@ -41923,18 +41964,6 @@
      ],
      "rv": 12,
      "now_why": "Out all season with a calf injury; ESPN's return estimate has slipped from ~Nov 9 to ~Nov 19."
-    },
-    {
-     "at": "2026-11-09T06:29:15Z",
-     "tier": "Top 150",
-     "role": "out",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rv": 11,
-     "now_why": "Out with a calf injury; missed the Suns game, next chance Wednesday at Chicago (~Nov 11)."
     }
    ]
   },
@@ -48054,11 +48083,11 @@
     "150+"
    ],
    "window": "until Wilson returns",
-   "window_end": "2026-12-13",
+   "window_end": "2026-12-21",
    "scenarios": [],
    "rank_now": 242,
-   "now_why": "Starting forward at about 31 minutes with Wilson out; few shots, so the minutes add little.",
-   "outlook": "Starts at forward because Caleb Wilson is out with a broken hand, at about 31 minutes against 19 off the bench with Wilson available. He takes about six shots a night, so the value is a three or two, steals and free throws on low volume, and even these minutes rank outside the Top 150. Patrick Williams has not threatened the start. When Wilson returns he goes back to the bench.",
+   "now_why": "Starting forward at about 24 minutes with Wilson out until ~Dec 21; few shots, so the minutes add little.",
+   "outlook": "Starts at forward because Caleb Wilson is out with a broken hand, at about 24 minutes lately against 19 off the bench with Wilson available. He takes about six shots a night, so the value is a three or two, steals and free throws on low volume, and even these minutes rank outside the Top 150. When Wilson returns he goes back to the bench.",
    "deps": [
     {
      "k": "mate_out",
@@ -48070,24 +48099,51 @@
     },
     {
      "k": "min",
-     "lo": 27,
-     "hi": 34
+     "lo": 22,
+     "hi": 30
     }
    ],
    "proj": {
     "min": 19,
     "mate": {
      "p": "Caleb Wilson",
-     "min_out": 31,
+     "min_out": 24,
      "min_back": 19,
      "back_sure": false
     },
-    "why": "Starts at about 31 minutes while Wilson is out, then about 19 off the bench; few shots either way.",
-    "at": "2026-11-24T04:59:48Z"
+    "why": "Starts at about 24 minutes while Wilson is out, then about 19 off the bench; few shots either way.",
+    "at": "now"
    },
-   "at": "2026-11-24T05:04:24Z",
+   "at": "2026-12-10T17:59:57Z",
    "rv": 13,
+   "now_range": [
+    "150+",
+    "150+"
+   ],
+   "trigger": {
+    "if": "plays 30+ minutes for three games",
+    "then": "WATCH"
+   },
+   "outlook_at": "2026-12-10T17:59:57Z",
+   "change_why": "Wilson return pushed back",
+   "checked_at": "2026-12-10T17:59:57Z",
    "history": [
+    {
+     "at": "2026-11-24T05:04:24Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Wilson returns",
+     "window_end": "2026-12-13",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 242,
+     "rv": 13,
+     "now_why": "Starting forward at about 31 minutes with Wilson out; few shots, so the minutes add little."
+    },
     {
      "at": "2026-11-18T07:02:38Z",
      "tier": "150+",
@@ -48186,20 +48242,6 @@
      "rv": 12,
      "change_why": "starting since Wilson hurt",
      "now_why": "Third straight start at 41 minutes even with Powell back; tied to Wilson's spot, not Powell's."
-    },
-    {
-     "at": "2026-11-09T06:29:15Z",
-     "tier": "150+",
-     "role": "borrowed",
-     "window": "until Powell back",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "rank_now": 310,
-     "rv": 11,
-     "now_why": "Starting only because Powell is out; efficient scoring on very low volume otherwise."
     }
    ]
   },
@@ -49918,7 +49960,7 @@
     "150+",
     "150+"
    ],
-   "tier": "Top 150",
+   "tier": "150+",
    "role": "borrowed",
    "window": "Powell, Giddey back",
    "window_end": "2026-12-16",
@@ -49931,7 +49973,7 @@
     }
    ],
    "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after.",
-   "outlook": "Has started every game since Norman Powell hurt his hamstring and played 24 minutes over his last five: 30 one night, 16 the next, so the 29 that made him a Top 100 player has not held. Powell's return has slipped game by game, so the role may run longer than ESPN's date says. Once Powell is back he goes to the bench at about 21 minutes while Caleb Wilson is out, then the low teens.",
+   "outlook": "Has started every game since Norman Powell hurt his hamstring and played 24 minutes over his last five: 30 one night, 16 the next, so the 29 that made him a Top 100 player has not held. Once Powell and Josh Giddey are back he goes to the bench at about 21 minutes while Caleb Wilson is still out, then the low teens.",
    "deps": [
     {
      "k": "mate_out",
@@ -49967,20 +50009,45 @@
     }
    },
    "rank_now": 150,
-   "now_range": [
-    "Top 100",
-    "Top 150"
-   ],
+   "now_range": null,
    "trigger": {
     "if": "starts and plays 29+ minutes for three games",
     "then": "ROSTER"
    },
-   "outlook_at": "2026-12-06T03:37:25Z",
-   "checked_at": "2026-12-06T06:50:52Z",
-   "at": "2026-12-09T05:04:14Z",
-   "change_why": "24 minutes over last five",
+   "outlook_at": "2026-12-10T17:59:57Z",
+   "checked_at": "2026-12-10T17:59:57Z",
+   "at": "2026-12-10T17:59:57Z",
+   "change_why": "short window, 150+",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-09T05:04:14Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "Powell, Giddey back",
+     "window_end": "2026-12-16",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if he plays 29+ min",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 150,
+     "rv": 13,
+     "change_why": "24 minutes over last five",
+     "now_why": "Starting shooting guard at about 29 minutes while Norman Powell is out; bench shooter after."
+    },
     {
      "at": "2026-12-06T06:51:40Z",
      "tier": "Top 100",
@@ -50101,21 +50168,6 @@
        "p": "possible"
       }
      ],
-     "rank_now": 186,
-     "rv": 13,
-     "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits."
-    },
-    {
-     "at": "2026-11-30T04:54:51Z",
-     "tier": "150+",
-     "role": "borrowed",
-     "window": "Wilson out, Giddey back",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
      "rank_now": 186,
      "rv": 13,
      "now_why": "Bench shooter at about 21 minutes while Wilson is out; starts only while Powell sits."
