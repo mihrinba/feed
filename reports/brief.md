@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-08_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Zach LaVine (dönüşü ~16.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Reed Sheppard).
 - Bırakma sırası (görüşe göre, en zayıftan): Reed Sheppard (ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-10); Charles Bassey (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-09)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-06 · H8 4 maç · son 2 maç: 22dk 2.5p 5.5r 1.0s FG %18 — bu haftanın tek ekleme hakkı John Collins için kullanıldı (K349)
@@ -49,7 +49,7 @@ _Son maç günü: 2026-12-08_
   - Veride: dakikası arttı: son 2 maç 17dk (önceki maçlar 12)
   - son 7 maç: 11dk 6.4p 1.4r 1.1s 1.7 3PM · gelecek hafta 4 maç
 - **Svi Mykhailiuk (UTA)** — ROS 150+ · görüş 2026-11-30
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~10.12 bekleniyor (gelecek haftadan önce); Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~23.12 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18); hücumda daha fazla top alıyor; Jaren Jackson Jr. yokken 21dk (normalde 17); Jaren Jackson Jr. dönüşü ~23.12 bekleniyor; Lauri Markkanen yokken 22dk (normalde 16); Lauri Markkanen dönüşü ~10.12 bekleniyor (gelecek haftadan önce)
   - son 20 maç: 20dk 7.2p 2.5r 1.6 3PM FG %39 · gelecek hafta 4 maç
 - **Caleb Martin (DAL)** — ROS 150+ · sakat ama ~10.12 dönüyor · görüş 2026-12-05
   - Veride: hücumda daha fazla top alıyor
@@ -70,7 +70,7 @@ _Son maç günü: 2026-12-08_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG% · geride AST, BLK, 3PM, FT%, TO · oynanan maç 35–28 · kalan maç 22–19
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Charles Bassey 4, Grayson Allen 4, Norman Powell 4, Moussa Diabate 4, Karl-Anthony Towns 3, Austin Reaves 4, Matisse Thybulle 4, Kel'el Ware 4, Tyler Herro 4, Neemias Queta 4 · yedek: Reed Sheppard† 4, Alex Caruso 3
+- H8 önerilen ilk 10: Tyler Herro 4, Norman Powell 4, Karl-Anthony Towns 3, Neemias Queta 4, Moussa Diabate 4, Kel'el Ware 4, Matisse Thybulle 4, Austin Reaves 4, Charles Bassey 4, Grayson Allen 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM · geride FT%, TO · punt: AST (35%)
 - En yakın alternatif: Reed Sheppard ↔ Matisse Thybulle (PTS +8%, STL -11%, BLK -7%, 3PM +6%, FG% -4%)
