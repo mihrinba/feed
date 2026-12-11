@@ -128,26 +128,26 @@
   }
  ],
  "today": {
-  "text": "Fifth game in a row as a starter next to Suggs while Banchero is out (ESPN about Nov 29); 28 minutes on Nov 24, his fewest since early November, with five turnovers. Both watch tests hit (five starts, 34 minutes over five); the open question is the guard spot after Banchero returns. Expected load across the season: 31.",
-  "at": "2026-11-25T05:04:15Z",
-  "min": 31,
+  "text": "Fourth straight game off the bench (19, 32, 30, 25 minutes) with Banchero still out; Suggs kept the guard start. About 27 minutes as the backup guard.",
+  "at": "2026-12-11T05:13:55Z",
+  "min": 27,
   "available": true
  },
  "assumptions": [
   {
    "id": "starter",
-   "what": "keeps a starting spot after Banchero returns",
-   "value": "yes",
+   "what": "starts again next to Bane once Banchero returns",
+   "value": "no",
    "conf": "medium",
-   "basis": "started 9 of 10 this season and kept the job when Suggs returned; Suggs is limited by fouls and played 21 and 25 minutes",
+   "basis": "off the bench in his last four games (19, 32, 30, 25 minutes) with Banchero still out; Suggs kept the start",
    "test": "starts in 4 of his first 5 games after Banchero's return"
   },
   {
    "id": "min",
    "what": "minutes across the rest of the season",
-   "value": 31,
+   "value": 27,
    "conf": "medium",
-   "basis": "32.3 this season, 32.4 as a starter last season; Banchero's return trims a little",
+   "basis": "26.5 over his four games off the bench",
    "test": "10-game average after Banchero returns; below 28 or above 34 moves the view"
   },
   {
@@ -191,27 +191,33 @@
    "what": "range Top 60 - Top 150 to Top 100 - Top 150; Top 60 for the stretch until Banchero returns",
    "why": "with threes, free throws and steals pulled toward his past, 31 minutes ranks about 104th and 34 about 84th; only the 36-37 minutes while Banchero is out reach the Top 60 (about 49th)",
    "event": "review:Anthony Black:2026-11-22:due"
+  },
+  {
+   "at": "2026-12-11T05:13:55Z",
+   "what": "starter assumption flipped to no; view Top 150",
+   "why": "four straight games off the bench with Banchero out",
+   "event": "game:Anthony Black:2026-12-10"
   }
  ],
  "view": {
-  "ros": "Top 100",
+  "ros": "Top 150",
   "range": [
-   "Top 100",
-   "Top 150"
+   "Top 150",
+   "150+"
   ],
   "line": {
-   "min": 31,
-   "pts": 15.5,
-   "reb": 4.75,
-   "ast": 4.96,
-   "stl": 1.6,
-   "blk": 0.76,
-   "tpm": 1.81,
-   "tov": 2.79,
+   "min": 27,
+   "pts": 13.5,
+   "reb": 4.14,
+   "ast": 4.32,
+   "stl": 1.4,
+   "blk": 0.67,
+   "tpm": 1.57,
+   "tov": 2.43,
    "fg": 0.444,
    "ft": 0.755
   },
-  "rank_est": 68
+  "rank_est": 112
  },
- "at": "2026-11-25T05:09:22Z"
+ "at": "2026-12-11T05:22:16Z"
 }
