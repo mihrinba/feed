@@ -894,6 +894,17 @@ def espn_tag(i):
     return ESPN_TAG.get(st, st[:4].upper())
 
 
+_OUTN = None
+
+
+def _out_now():
+    """K848: players ESPN lists as out right now."""
+    global _OUTN
+    if _OUTN is None:
+        _OUTN = {i["name"] for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) or [] if is_out(i)}
+    return _OUTN
+
+
 def is_out(i):
     """K261: really out (remaining games not counted) — ESPN Out and its note doesn't say he may play."""
     return espn_tag(i) == "O"
@@ -1565,6 +1576,10 @@ def view_extra(v, gp=0, name=None, cr=None):
     # KR-83 (form floor on the label) was replaced by KR-84 (4 Ara): the label comes from the view; a view the form disagrees with gets a review (events.py k802)
     if lb and TR.label_parts(lb)[0].lower().startswith(("until ", "while ")):   # K779: a suffix left without its word is no label
         lb = None
+    # K848 (Serhat 11 Ara 17:51, LaVine out five games with knee pain showed SELL HIGH): an injured player sells at his lowest — no SELL HIGH
+    # while ESPN has him Out or the view's return date is still ahead (BUY LOW stays: buying him cheap is the point)
+    if lb and "SELL HIGH" in TR.label_parts(lb) and (name in _out_now() or str(v.get("return") or "")[:10] > dt.date.today().isoformat()):
+        lb = TR.SEP.join(x for x in TR.label_parts(lb) if x != "SELL HIGH") or None
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]

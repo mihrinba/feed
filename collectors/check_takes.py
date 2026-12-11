@@ -1538,16 +1538,29 @@ K823_LAB = {"ROSTER", "BUBBLE", "DROP", "STASH", "STREAM", "WATCH", "SELL HIGH",
 K823_EVT = re.compile(r"\d|\b(start|starts|starting|bench|back|return|returns|traded|trade|sits|out)\b|[A-Z][a-z]+", re.I)
 
 
+K847_GOOD = ("Top 10", "Top 20", "Top 35", "Top 60", "Top 100")
+K847_INJ = re.compile(r"\b(return date|misses?|missed|still out|not back|is not cleared|re-?evaluat|setback|surgery|injur|out (past|beyond|after|by|when|through)|ruled out|back by|returns? (after|past|later))", re.I)
+
+
 def check_k823(pn, v):
     """K823 (Serhat 6 Ara 02:51, Dan "what changes the call"): every view written from 6 Dec carries `trigger` {"if", "then"}: the one
     observable thing (a number or a named event) that changes the call, and the label it changes to (not the current one)."""
     if str(v.get("at") or "") < "2026-12-06":
         return []
     t = v.get("trigger")
+    good = v.get("ros") in K847_GOOD
+    if not t and v.get("ros") in ("Top 10", "Top 20", "Top 35", "Top 60"):
+        return []   # K847: no near event changes a star's call — no trigger needed
     if not t:
         return [("UYARI", "k823_trigger", f"{pn}: görüşte `trigger` yok — kararı neyin değiştireceği: {{\"if\": \"falls under 22 min once Duren is back\", \"then\": \"DROP\"}} (K823)")]
     out = []
     th, cond = str(t.get("then") or "").upper(), str(t.get("if") or "")
+    # K847 (Serhat 11 Ara 17:51–18:11, LaVine "DROP if misses the Dec 16 return date"; "olunca yazmalıyız"): an injury / return date is no
+    # trigger — a real setback brings its own news and the comment then decides; and a Top 100-or-better player is not dropped on a trigger
+    if K847_INJ.search(cond) and not re.match(r"[A-Z][a-z'.]+ (misses|is out|sits|returns|is back)", cond):   # a teammate's absence is a named event, not his own injury
+        out.append(("HATA", "k847_inj_trigger", f"{pn}: trigger \"{cond}\" sakatlık / dönüş tarihine bağlı: bu tetik yazılmaz (olay olunca yorum karar verir); dakika / rol koşulu yaz ya da trigger'ı kaldır"))
+    if good and th == "DROP":
+        out.append(("HATA", "k847_drop_good", f"{pn}: ROS {v.get('ros')} oyuncuya DROP tetiği: rol koşulu (en az 5 maç) → BUBBLE; ROS Top 60 ve üstünde trigger yazmamak da olur"))
     if th not in K823_LAB:
         out.append(("HATA", "k823_trigger", f"{pn}: trigger.then \"{th}\" etiket değil ({', '.join(sorted(K823_LAB))})"))
     if not cond or len(cond) > 70:

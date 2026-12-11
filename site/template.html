@@ -8448,6 +8448,7 @@ function openSettings(){
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
     <label class="set"><span>Colors<small>shade each figure from best (green) to worst (red): Players, League Stats, rosters, player card</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
     <div class="setg">Analysis</div>
+    <label class="set"><span>Whole games<small>matchup projections count each game as played or not (a likely 4-game week is 4 GP, not 3.8); off: expected games</small></span><input type="checkbox" id="setWhole" ${wholeG ? 'checked' : ''}><i></i></label>
     ${tkSet()}
     <div class="setg">Advanced</div>
     
@@ -8455,6 +8456,7 @@ function openSettings(){
     <details class="dbgd setr"><summary>How to read this page</summary><div class="hlp">${HELP[helpKey()] || ''}</div></details>`;
   $('#setDark').onchange = e => { const t = e.target.checked ? 'dark' : 'light'; st.set('theme', t); applyTheme(t); drawIcons(); };
   if ($('#setXp')) $('#setXp').onchange = e => { st.set('xp', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('xp', e.target.checked); cache = {}; paint(); };
+  $('#setWhole').onchange = e => { wholeG = e.target.checked; st.set('wholeg', wholeG ? '1' : '0'); cache = {}; paint(); };
   $('#setHeat').onchange = e => { heatOn = e.target.checked; st.set('heat', heatOn ? '1' : '0'); drawIcons(); paint(); };
   $('#help').querySelectorAll('[data-stk],[data-stp]').forEach(b => b.onclick = e => { e.stopPropagation();
     if (b.dataset.stk) { glTkF = b.dataset.stk; st.set('tkf', glTkF); } else { glTkP = b.dataset.stp; st.set('tkp', glTkP); }
@@ -9606,7 +9608,12 @@ const pjKey0 = w => { const P = D.proj; if (!XP() || !P || !P.weeks || !w) retur
 // Doubtful → .25, Questionable / GTD → his questionable rate (F111: player, else team, else league; q_rates.json). Later days: Out until a live
 // return date → 0; otherwise the pipeline's number.
 const qRate = n => { const Q = D.qr || {}; return (Q.players || {})[n] != null ? Q.players[n]  : Q.league != null ? Q.league : .5; };
-function pjLiveP(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
+// F230 (Serhat 11 Ara 18:11, "4 maçı olanı 4 saysın, 3.8 gibi bir şey olmasın"): Settings › Analysis › Whole games — each game counts as
+// played (chance ≥ 50%) or not (< 50%), so a sure 4-game week is 4 GP; off (default): the expected games (chance × games, 3.8)
+let wholeG = st.get('wholeg') === '1';
+const pjWhole = p => wholeG ? (p >= .5 ? 1 : 0) : p;
+function pjLiveP(n, d, p){ return pjWhole(pjLiveP0(n, d, p)); }
+function pjLiveP0(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
   if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
   if (tg === 'O' && r && d < r) return 0; return p; }
 function pjRest(w, s, R){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
@@ -9627,7 +9634,7 @@ function pjRest(w, s, R){ const k = pjKey(w), x = k && (((D.proj.players || {})[
     if (p <= 0) { if ((x.drop || []).some(z => z[0] === d && z[1] !== 'b2b') || (w === CUR && LIVEOK && d === today)) out.outd++; return; }   /* K565 (Serhat 22 Kas 18:42, Powell Out today, 22/27 over 0/4 GP): a game today he is out for by the live report drops too */ out.g += p; out.min += p * m; KEYS.forEach(c => out.tot[c] += p * base[c] * (bm ? m / bm : 1)); });
   out.drop = (x.drop || []).filter(d => (!(w === CUR && LIVEOK) || d[0] >= today) && (!R || (d[0] >= R[0] && d[0] <= R[1])));
   // Serhat 28 Kas 17:41 (S407): weeks past W+4 carry only the week's totals (no game-by-game list, to keep the page light) — use them as they are
-  if (!x.days && x.tot && x.g) { out.g = x.g; out.sched = Math.round(x.g_sched || x.g); out.tot = {...zero(), ...x.tot}; out.min = ((x.pg || {}).min || bm) * x.g; }
+  if (!x.days && x.tot && x.g) { const f = wholeG ? Math.round(x.g) / x.g : 1; out.g = x.g * f; out.sched = Math.round(x.g_sched || x.g); out.tot = Object.fromEntries(Object.entries({...zero(), ...x.tot}).map(([k, v]) => [k, v * f])); out.min = ((x.pg || {}).min || bm) * out.g; }
   return out; }
 // tonight's projected line for one player (Projected on, Today's stats): today's game only, with the live chance he plays (K301)
 function pjDayLine(w, s){ const x = ((D.proj.players || {})[s.player] || {}).cur; if (!x || !x.days) return null; const today = nbaDay(), dd = x.days.find(r => r[0] === today); if (!dd) return null;
@@ -13450,7 +13457,7 @@ favLoad();   // F101
 // header's team, localStorage 'me') and their settings (theme, League colours, Analysis on games / placement, Experimental, Projected) — the same
 // on every device. A new device opens on their team with their settings; a change anywhere is sent back (one call per change, after 0.8 s).
 // No login API (GitHub copy, local file): nothing changes. Screen test / local checks: localStorage 'memock' (JSON) stands in for the API.
-const MEPREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon', 'build', 'prank'];   // F136: My build follows the login too
+const MEPREFS = ['theme', 'heat', 'tkf', 'tkp', 'xp', 'pjon', 'build', 'prank', 'wholeg'];   // F136: My build follows the login too
 let MEON = false, meT = null, meQ = {};
 async function meCall(body){ const m = st.get('memock');
   if (m != null) { let o = {}; try { o = JSON.parse(m) || {}; } catch (e) {} if (body) { if (body.team != null) o.team = body.team; if (body.prefs) o.prefs = {...(o.prefs || {}), ...body.prefs}; localStorage.setItem('memock', JSON.stringify(o)); } return {team: o.team || null, prefs: o.prefs || {}}; }
