@@ -4,8 +4,8 @@
 - Kel'el Ware (MIL) · ROS Top 100–150+ · STREAM · dönem Top 35 ~12.1'e kadar · ↑ Top 20 (if he keeps starting) · görüş 2026-12-10 · son 2 maç: 30dk 8.5p 9.5r 1.0s 1.0b 1.5 3PM FG %32 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · ilk beşe girdi · Myles Turner yokken 28dk (normalde 19); Myles Turner dönüşü ~12.1 bekleniyor · gelecek hafta 4 maç
 - Karl-Anthony Towns (NYK) · ROS Top 10–20 · CORE · görüş 2026-12-07 · son 2 maç: 36dk 26.5p 11.5r 1.5s 1.0b 2.0 3PM FG %55 · gelecek hafta 3 maç · dün gece ilk 5: 38dk 33.0p 10.0r 3.0s 2.0b 3.0 3PM FG %50 (maç değeri +15.7)
 - Austin Reaves (LAL) · ROS Top 20–35 · CORE · görüş 2026-12-10 · son 2 maç: 37dk 30.0p 4.0r 3.0s 1.0 3PM FG %52 · gelecek hafta 4 maç · dün gece ilk 5: 35dk 34.0p 3.0r 4.0s FG %54 (maç değeri +4.4)
-- Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-12-05 · son 2 maç: 34dk 17.0p 10.0r 1.5s FG %69 · gelecek hafta 4 maç
 - Charles Bassey (GSW) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-08 · son 2 maç: 20dk 14.0p 10.0r FG %59 · dakikası arttı: son 3 maç 21dk (önceki maçlar 15) · ilk beşe girdi · gelecek hafta 4 maç
+- Moussa Diabate (CHA) · ROS Top 100–150 · ROSTER · SELL HIGH · görüş 2026-12-05 · son 2 maç: 34dk 17.0p 10.0r 1.5s FG %69 · gelecek hafta 4 maç
 - Tyler Herro (MIL) · ROS Top 20–60 · CORE · görüş 2026-12-09 · son 2 maç: 34dk 22.5p 4.5r 4.5 3PM FG %46 · gelecek hafta 4 maç
 - Matisse Thybulle (LAL) · ROS Top 100–150 · ROSTER · ↑ Top 60 (if minutes reach 27+) · görüş 2026-12-05 · son 2 maç: 26dk 6.5p 4.0r 2.5s 1.0 3PM FG %40 · gelecek hafta 4 maç · dün gece ilk 5: 26dk 10.0p 5.0r 4.0s 1.0 3PM FG %43 (maç değeri +3.2)
 - Grayson Allen (CHA) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if he starts at 30 min) · görüş 2026-12-08 · son 2 maç: 34dk 14.0p 3.0r 2.5s 2.0 3PM FG %44 · ilk beşe girdi · gelecek hafta 4 maç
@@ -49,27 +49,26 @@
 - +1.2 Bryce McGowens (NOP) · son 1 maç: 15dk 10.0p 1.0r 2.0 3PM FG %60 · dakikası arttı: son 3 maç 20dk (önceki maçlar 4) · gelecek hafta 4 maç
 - +1.2 John Collins (DET) · son 2 maç: 26dk 16.0p 3.5r 1.5s 3.0 3PM FG %52 · hücumda daha fazla top alıyor · gelecek hafta 4 maç · dün gece ilk 5: 24dk 18.0p 4.0r 3.0s 4.0 3PM FG %75 (maç değeri +8.0)
 - +0.7 Jamison Battle (TOR) · son 2 maç: 24dk 18.5p 3.5r 5.0 3PM FG %65 · dakikası arttı: son 3 maç 26dk (önceki maçlar 20) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~22.12 bekleniyor · gelecek hafta 4 maç · dün gece yedekten: 22dk 23.0p 2.0r 7.0 3PM FG %62 (maç değeri +5.9)
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
+- +0.6 John Ukomadu (WAS) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
 - +0.6 Cormac Ryan (MIL) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
-- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-13), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
 - +0.6 Orlando Robinson (CHI) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.6 Jalen Wilson (ATL) · gelecek hafta 4 maç
+- +0.6 Amari Williams (BOS) · gelecek hafta 4 maç
 - +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Rafael Castro (ATL) · gelecek hafta 4 maç
 - +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Drew Timme (PHX) · gelecek hafta 4 maç
+- +0.6 Tobias Harris (SAS) · henüz maç yok; projeksiyon 27dk 12.0p 5.2r 1.1 3PM FG %47 · gelecek hafta 4 maç · sakatlıktan dönüyor (~12-13), sezonun ilk maçı; projeksiyon 27 dk (ilk maçlarda dakika sınırı olabilir)
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Kam Jones (MIL) · gelecek hafta 4 maç
 
 ## 2026-12-10 gecesi boştakilerden öne çıkanlar
-- Danny Wolf (BKN) ilk5: 33dk 21.0p 12.0r 1.0s 1.0b 6.0 3PM FG %55
 - John Collins (DET) ilk5: 24dk 18.0p 4.0r 3.0s 4.0 3PM FG %75
 - Dillon Brooks (PHX) ilk5: 36dk 33.0p 3.0r 5.0 3PM FG %65
 - Jamison Battle (TOR) yedek: 22dk 23.0p 2.0r 7.0 3PM FG %62
@@ -79,6 +78,7 @@
 - Sidy Cissoko (POR) ilk5: 27dk 14.0p 2.0r 2.0s 1.0b 4.0 3PM FG %45
 - Gui Santos (GSW) ilk5: 24dk 16.0p 1.0r 1.0s 4.0 3PM FG %71
 - Andrew Wiggins (MIA) yedek: 22dk 12.0p 3.0r 1.0s 1.0b 2.0 3PM FG %60
+- Trey Lyles (MIN) yedek: 23dk 10.0p 7.0r 1.0s 2.0b 2.0 3PM FG %50
 
 ## Gelecek hafta (H8) takım maç sayıları
 - 4 maç: ATL, BKN, BOS, CHA, CHI, CLE, DAL, DET, GSW, HOU, LAL, MEM, MIA, MIL, NOP, ORL, PHX, SAS, TOR, UTA, WAS
