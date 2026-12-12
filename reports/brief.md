@@ -51,12 +51,12 @@ _Son maç günü: 2026-12-10_
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · görüş 2026-12-10
   - Veride: hücumda daha fazla top alıyor
   - son 2 maç: 24dk 11.0p 2.5r 1.0b 3.0 3PM FG %53 · gelecek hafta 4 maç
-- **Brayden Burries (MIL)** — ROS Top 100–150+ · görüş 2026-12-09
-  - Veride: Kyle Kuzma yokken 32dk (normalde 23); Kyle Kuzma dönüşü ~14.12 bekleniyor (gelecek haftadan önce)
-  - son 2 maç: 24dk 10.0p 5.5r 1.0 3PM FG %35 · gelecek hafta 4 maç
 - **Clint Capela (HOU)** — ROS 150+ · görüş 2026-11-29
   - Veride: dakikası arttı: son 3 maç 14dk (önceki maçlar 8)
   - son 1 maç: 1dk 0.0p 0.0r · gelecek hafta 4 maç
+- **Brayden Burries (MIL)** — ROS Top 100–150+ · görüş 2026-12-12
+  - Veride: Kyle Kuzma yokken 32dk (normalde 23); Kyle Kuzma dönüşü ~14.12 bekleniyor (gelecek haftadan önce)
+  - son 2 maç: 24dk 10.0p 5.5r 1.0 3PM FG %35 · gelecek hafta 4 maç
 - **Jaylin Sellers (CHI)** — ROS Top 100–150+ · görüş 2026-11-24
   - Veride: Caleb Wilson yokken 24dk (normalde 9); Caleb Wilson dönüşü ~21.12 bekleniyor
   - son 1 maç: 26dk 13.0p 0.0r 3.0s 3.0 3PM FG %36 · gelecek hafta 4 maç
@@ -75,7 +75,7 @@ _Son maç günü: 2026-12-10_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG%, FT% · geride AST, BLK, TO · oynanan maç 46–37 · kalan maç 10–9
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Neemias Queta 4, Karl-Anthony Towns 3, Charles Bassey 4, Austin Reaves 4, Norman Powell 4, Matisse Thybulle 4, Tyler Herro 4, Kel'el Ware 4, Grayson Allen 4, Moussa Diabate 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
+- H8 önerilen ilk 10: Neemias Queta 4, Karl-Anthony Towns 3, Austin Reaves 4, Norman Powell 4, Charles Bassey 4, Kel'el Ware 4, Tyler Herro 4, Grayson Allen 4, Moussa Diabate 4, Matisse Thybulle 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM · geride FT%, TO · punt: AST (36%)
 - En yakın alternatif: Reed Sheppard ↔ Charles Bassey (PTS +6%, REB -10%, STL +9%, BLK -6%, 3PM +20%, FG% -21%)
