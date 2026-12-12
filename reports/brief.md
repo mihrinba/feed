@@ -74,7 +74,7 @@ _Son maç günü: 2026-12-10_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, FG%, FT% · geride AST, BLK, TO · oynanan maç 46–37 · kalan maç 10–9
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 39 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Karl-Anthony Towns 3, Tyler Herro 4, Grayson Allen 4, Moussa Diabate 4, Norman Powell 4, Austin Reaves 4, Charles Bassey 4, Neemias Queta 4, Kel'el Ware 4, Matisse Thybulle 4 · yedek: Reed Sheppard† 4, Alex Caruso 3
+- H8 önerilen ilk 10: Neemias Queta 4, Moussa Diabate 4, Grayson Allen 4, Karl-Anthony Towns 3, Norman Powell 4, Charles Bassey 4, Tyler Herro 4, Matisse Thybulle 4, Kel'el Ware 4, Austin Reaves 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM · geride FT%, TO · punt: AST (36%)
 - En yakın alternatif: Reed Sheppard ↔ Charles Bassey (PTS +6%, REB -10%, STL +9%, BLK -6%, 3PM +20%, FG% -21%)
