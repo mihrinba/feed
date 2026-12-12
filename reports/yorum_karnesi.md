@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 587 | 533 | 3.74 | 50% | 130/376/72 | 77/413/88 |
 | v11 | 633 | 567 | 482 | 4.26 | 70% | 158/371/31 | 110/416/34 |
 | v12 | 652 | 538 | 392 | 4.4 | 75% | 211/301/22 | 176/332/26 |
-| v13 | 1627 | 963 | 198 | 4.32 | 72% | 298/623/34 | 225/701/29 |
+| v13 | 1635 | 963 | 198 | 4.32 | 72% | 298/623/34 | 225/701/29 |
 
 ## Öneriler (otomatik)
 
@@ -21,7 +21,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Radar, the luck-adjusted rank alone beat our tier 5 times vs 2. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 6 of 6 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **high** On Stash, the luck-adjusted rank alone beat our tier 5 times vs 1. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **mid** Lint 'k555_schedule' fired 74 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 75 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 47 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 13 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
@@ -32,7 +32,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 121 | 97 | 65 | 25 | 13 / 12 |
+| bbm_box | 192 | 182 | 121 | 95 | 63 | 24 | 13 / 11 |
 | dan_x | 30 | 26 | 20 | 1 | 1 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
