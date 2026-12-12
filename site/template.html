@@ -8690,13 +8690,15 @@ const LIVEOK = !!(CUR && CL && Object.keys(CUR.lineups || {}).length);
 const LV = {today: null, extra: {}, at: null, err: '', timer: null};
 // K16: the last live state is kept in this browser, so a refresh doesn't show the pipeline's older score for a moment.
 // Today's games are always fetched again; an earlier day is reused only when all its games were final.
-const LVKEY = 'mnba_lv', lvDone = x => !!(x && (x.games || []).length && x.games.every(g => g.state === 'post'));
+const LVKEY = 'mnba_lv2',  // K849: v2 drops the old cache that held the Cup final's box
+     NOCNT = new Set(D.nocount || []), lvDone = x => !!(x && (x.games || []).length && x.games.every(g => g.state === 'post'));
 (function(){ if (!LIVEOK || D.demoLive) return; try { const c = JSON.parse(st.get(LVKEY) || 'null'), t = nbaDay(), inW = d => d >= CUR.start && d <= CUR.end;
   if (!c || c.v !== 1) return;
   Object.entries(c.extra || {}).forEach(([d, x]) => { if (inW(d) && d < t && lvDone(x)) LV.extra[d] = x; });
   if (c.today && inW(c.today.date)) { if (c.today.date === t) LV.today = c.today; else if (c.today.date < t && lvDone(c.today)) LV.extra[c.today.date] = c.today; }
   LV.cached = !!(LV.today || Object.keys(LV.extra).length); } catch (e) {} })();
 const lvSave = () => { if (D.demoLive || LV.err) return; try { st.set(LVKEY, JSON.stringify({v: 1, today: LV.today, extra: Object.fromEntries(Object.entries(LV.extra).filter(([, x]) => lvDone(x)))})); } catch (e) {} };
+try { localStorage.removeItem('mnba_lv'); } catch (e) {}   // K849
 if (LIVEOK && !LV.cached && !D.demoLive) document.body.classList.add('lvwait');   // no saved live state: scores dimmed until ESPN answers
 const sumCache = {};                                       // bitmiş maçın box score'u bir kez çekilir
 async function fetchDay(iso){
@@ -8726,6 +8728,7 @@ async function fetchDay(iso){
       score: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, +x.score || 0])),
       names: Object.fromEntries(c.competitors.map(x => [ABR[x.team.abbreviation] || x.team.abbreviation, x.team.shortDisplayName || x.team.name || '']))});
     if (stt.state === 'pre') continue;
+    if (NOCNT.has(iso)) { games[games.length - 1].nc = true; continue; }   // K849: the Cup final — score shown, no stats or games counted
     const sm = sumCache[e.id] || PRE[e.id]; if (!sm) continue;   // one game failing doesn't block the day
     if (stt.state === 'post') sumCache[e.id] = sm;
     const IT = {Out: 'O', 'Day-To-Day': 'DTD', Questionable: 'Q', Doubtful: 'D', Probable: 'P'};
@@ -10035,7 +10038,7 @@ function dayView(me){
       .sort((a, b) => (!!b.l.st - !!a.l.st) || (a.l.st ? (PR[sPos(a.k, a.l)] ?? 9) - (PR[sPos(b.k, b.l)] ?? 9) || (a.l.ix ?? 0) - (b.l.ix ?? 0) : (b.l.min || 0) - (a.l.min || 0) || b.l.pts - a.l.pts));
     const sc = (g.score || {})[tm], nS = ps.filter(x => x.l.st).length;
     const th = `<div class="dvth">${tdot(tm)}<b>${esc(NBAN[tm] || tm)}</b>${REC_(tm)}${g.state !== 'pre' && sc != null ? `<span class="dvsc">${sc}</span>` : ''}${won ? '<i class="dvw">W</i>' : ''}</div>`;
-    if (!ps.length) return `<div class="dvtm${won ? ' win' : ''}">${th}<div class="dvno">${g.state === 'pre' ? 'Box score at tip-off' : 'No box score yet.'}</div>${dnpLine(T, tm, me, opp)}</div>`;
+    if (!ps.length) return `<div class="dvtm${won ? ' win' : ''}">${th}<div class="dvno">${g.nc ? 'NBA Cup final · not counted in fantasy' : g.state === 'pre' ? 'Box score at tip-off' : 'No box score yet.'}</div>${dnpLine(T, tm, me, opp)}</div>`;
     const rows = ps.map(({k, l, n}, i) => { const o = own[nm(n)] || '', z = gz(l), ij = (T.inj || {})[k] || (D.inj || {})[n], ps_ = l.st ? sPos(k, l) : elig(n);
       return `<tr class="${l.st ? '' : 'dvbn'}${nS && i === nS ? ' dvbs' : ''}" data-pc="${esc(n)}"><td class="dvr">${RK[k] || RK[nm(n)] || '–'}</td><td class="dvn"><b>${NMS(n)}</b><small>${esc(ps_ || '')}${l.st ? ' · S' : ''}${ij ? ` <i class="itag">${esc(ij)}</i>` : ''}${l.ej ? ' <i class="itag">EJ</i>' : ''}</small></td>`
         + `<td class="dvo">${o ? `<span class="dow${o === me ? ' me' : o === opp ? ' op' : ''}">${esc((D.abbr || {})[o] || SN(o))}</span>` : '<span class="dfa">–</span>'}</td>`
@@ -10136,7 +10139,7 @@ function gamesView(me){
       const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';
       const grp = (k, lab, nt) => { const xs = pre.filter(x => x.k === k && (!nt || x.o.nba === nt)); return xs.length ? `<div class="gpg"><span class="gpl${k ? ' op' : ''}">${lab}</span><span class="gpn">${xs.map(({n, o}) => `<span class="gpi"><b data-pc="${esc(n)}">${esc(pshort(n))}</b><small>${esc(o.nba)}${elig(n) ? ' · ' + esc(elig(n)) : ''}</small>${(D.inj || {})[n] ? `<i class="itag">${esc(D.inj[n])}</i>` : ''}</span>`).join('')}</span></div>` : ''; };
             return `<div class="gprel">${grp(0, 'You')}${grp(1, 'Opp')}<div class="gpren">Box score at tip-off</div></div>`; }
-    if (!ps.length) return '<div class="gmempty">No box score yet.</div>';
+    if (!ps.length) return `<div class="gmempty">${g.nc ? 'NBA Cup final · not counted in fantasy' : 'No box score yet.'}</div>`;
     const nS = ps.filter(x => x.l.st).length;
     const tn = (g.names || {})[tm];
     const elig = n => (D.yelig || {})[n] || (D.ppos || {})[n] || '';

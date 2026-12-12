@@ -1833,6 +1833,15 @@ def main():
     if os.environ.get("DEMO_LIVE"):                     # sadece ekran görüntüsü için: dünkü box score'lardan sahte "canlı" veri
         data["demoLive"] = demo_live()
     data["days"] = day_files(os.path.join(HERE, "out"))        # finished NBA days served by the site itself (Games tab)
+    # K849 (Serhat 12 Ara 19:05, "Cup finali işlenmiş"): NBA days whose games don't count in fantasy (the NBA Cup final). The browser's
+    # live ESPN fetch shows the score but adds no player lines for these days.
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "collectors"))
+        from espn import CUP as _CUP  # noqa: E402
+        _f = _CUP.get("final") or ""
+        data["nocount"] = [f"{_f[:4]}-{_f[4:6]}-{_f[6:]}"] if len(_f) == 8 else []
+    except Exception:
+        data["nocount"] = []
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = tpl.replace("__DATA__", blob).replace("__LEAGUE__", data["league"])
