@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T07:06:50Z",
+ "updated": "2026-12-13T10:00:09Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -6306,7 +6306,7 @@
     "Top 35"
    ],
    "now_why": "Out with an ankle sprain after 9 minutes; about 35 minutes once healthy.",
-   "outlook": "Atlanta's point forward and first option, but an ankle sprain ended his night after nine minutes and he is out for now. Healthy, he plays about 35 minutes and leads the team in usage and assists, a Top 20 line. In the three games he missed earlier, Dyson Daniels averaged 8.0 assists and 11.3 rebounds. The same ankle was tweaked twice before, so short absences are possible.",
+   "outlook": "Atlanta's point forward and first option, out for now with an ankle sprain. Healthy, he plays about 35 minutes and leads the team in usage and assists, a Top 20 line. CJ McCollum has been out since mid-November, so his absence is already in those numbers. The same ankle was tweaked twice before, so short absences are possible.",
    "deps": [
     {
      "k": "out"
@@ -6327,9 +6327,30 @@
    },
    "return": "2026-12-14",
    "return_src": "estimate: an earlier sprain cost three games",
-   "at": "2026-12-13T07:06:50Z",
    "rv": 13,
+   "return_auto": {
+    "from": "2026-12-19",
+    "on": "2026-12-13"
+   },
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-13T07:06:50Z",
+     "tier": "Top 20",
+     "role": "out",
+     "window": "",
+     "ros": "Top 20",
+     "ros_range": [
+      "Top 20",
+      "Top 35"
+     ],
+     "scenarios": [],
+     "rank_now": 60,
+     "rv": 13,
+     "now_why": "Out with an ankle sprain after 9 minutes; about 35 minutes once healthy."
+    },
     {
      "at": "2026-12-13T07:06:38Z",
      "tier": "Top 20",
@@ -6404,27 +6425,8 @@
      "rank_now": 60,
      "rv": 13,
      "now_why": "Out with an ankle sprain after 9 minutes; about 35 minutes once healthy."
-    },
-    {
-     "at": "2026-12-13T07:05:32Z",
-     "tier": "Top 20",
-     "role": "out",
-     "window": "",
-     "ros": "Top 20",
-     "ros_range": [
-      "Top 20",
-      "Top 35"
-     ],
-     "scenarios": [],
-     "rank_now": 60,
-     "rv": 13,
-     "now_why": "Out with an ankle sprain after 9 minutes; about 35 minutes once healthy."
     }
-   ],
-   "return_auto": {
-    "from": "2026-12-19",
-    "on": "2026-12-13"
-   }
+   ]
   },
   "Nickeil Alexander-Walker": {
    "rv": 13,
@@ -8128,9 +8130,9 @@
    "role": "own",
    "rank_now": 93,
    "scenarios": [],
-   "now_why": "Starting forward at about 33 minutes while Jackson is out.",
-   "outlook": "Starting forward at about 34 minutes over his last six games with Jaren Jackson Jr. out, against 27 minutes beside Jackson; Lauri Markkanen's return did not cut them. Rebounds and blocks carry his value while the threes run cold, and Svi Mykhailiuk and Josh Green return to share wing minutes. Jackson's return takes him back to about 28 minutes, a Top 150 line; under 26 he falls outside it.",
-   "outlook_at": "2026-12-11T10:03:15Z",
+   "now_why": "Starting forward at about 33 minutes; blocks have faded to 0.4 a game.",
+   "outlook": "Starting forward at about 33 minutes while Jaren Jackson Jr. is out, 28 once he returns, a Top 150 line. Blocks have slipped to 0.4 a game over his last eight from 1.3 before, so points, rebounds and minutes carry the value. Under 26 minutes once Jackson is back he falls outside the Top 150.",
+   "outlook_at": "2026-12-13T10:00:08Z",
    "deps": [
     {
      "k": "mate_out",
@@ -8154,20 +8156,44 @@
      "min_back": 28,
      "back_sure": false
     },
-    "why": "Starting forward at about 33 minutes while Jackson is out, 28 after he returns.",
-    "at": "2026-12-11T10:03:15Z"
+    "why": "Starting forward at about 33 minutes while Jackson is out, 28 after he returns; blocks near 1.0 for the season but 0.4 lately.",
+    "at": "2026-12-13T10:00:08Z"
    },
    "rv": 13,
-   "checked_at": "2026-12-11T10:03:15Z",
+   "checked_at": "2026-12-13T10:00:08Z",
    "now_range": [
     "Top 100",
     "Top 150"
    ],
    "window": "until Jackson back ~Dec 23",
    "window_end": "2026-12-23",
-   "change_why": "33 minutes over his last six",
-   "at": "2026-12-11T10:03:15Z",
+   "trigger": {
+    "if": "falls under 26 minutes once Jackson is back",
+    "then": "DROP"
+   },
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-11T10:03:15Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "until Jackson back ~Dec 23",
+     "window_end": "2026-12-23",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 93,
+     "rv": 13,
+     "change_why": "33 minutes over his last six",
+     "now_why": "Starting forward at about 33 minutes while Jackson is out."
+    },
     {
      "at": "2026-12-04T18:02:21Z",
      "tier": "Top 100",
@@ -8266,19 +8292,6 @@
      "rv": 12,
      "change_why": "Jackson and Markkanen both out",
      "now_why": "Starting forward at 33 minutes with Jackson and Markkanen out; 27 with Jackson."
-    },
-    {
-     "at": "2026-11-08T23:11:14Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "rank_now": 116,
-     "rv": 11,
-     "now_why": "Starting forward at 30 minutes; rebounds hold, blocks fall back, three-point shooting should rise."
     }
    ]
   },
@@ -8428,7 +8441,7 @@
    ],
    "scenarios": [],
    "now_why": "Starting guard at about 31 minutes; the backcourt is full again and the extra shots are gone.",
-   "outlook": "Rookie starter next to Keyonte George at about 31 minutes, taking about 12 shots a night with Lauri Markkanen back against 15 without him. Josh Green, due back this week per ESPN, and the rest of the backcourt are healthy, so the extra shots are over. At 31 minutes the line ranks around the Top 150. His finishing at this season's level is what it rests on.",
+   "outlook": "Rookie starter next to Keyonte George at about 31 minutes, taking about 12 shots a night with Lauri Markkanen back. Jaren Jackson Jr. is out, and without him he has played 34 minutes a night with Jackson out, so the line is built on 31 once Jackson and Josh Green are healthy. At that load he ranks around the Top 150, and his finishing at this season's level is what it rests on.",
    "deps": [
     {
      "k": "mate_out",
@@ -8458,9 +8471,27 @@
     "then": "ROSTER"
    },
    "window_end": "2026-12-16",
-   "at": "2026-12-13T07:06:50Z",
    "rv": 13,
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-13T07:06:50Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "until Green back",
+     "window_end": "2026-12-16",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 98,
+     "rv": 13,
+     "now_why": "Starting guard at about 31 minutes; the backcourt is full again and the extra shots are gone."
+    },
     {
      "at": "2026-12-13T07:06:38Z",
      "tier": "Top 150",
@@ -8527,22 +8558,6 @@
     },
     {
      "at": "2026-12-13T07:05:45Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "until Green back",
-     "window_end": "2026-12-16",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 98,
-     "rv": 13,
-     "now_why": "Starting guard at about 31 minutes; the backcourt is full again and the extra shots are gone."
-    },
-    {
-     "at": "2026-12-13T07:05:32Z",
      "tier": "Top 150",
      "role": "own",
      "window": "until Green back",
@@ -10950,12 +10965,16 @@
    ],
    "scenarios": [],
    "rank_now": 135,
-   "now_why": "Starting forward at about 34 minutes while Lillard is out.",
-   "outlook": "Starting forward whose value is threes and some steals on low usage. He plays about 35 minutes in the games Damian Lillard has missed, against 30 with him, but the extra minutes have added rebounds and fouls more than value. Shaedon Sharpe's season-long absence keeps the wing rotation thin without changing his role.",
+   "now_why": "Starting forward at about 35 minutes while Lillard and Holiday are out.",
+   "outlook": "Starting forward whose value is threes and some steals on low usage. He plays about 35 minutes while Damian Lillard and Jrue Holiday are out, against 30 with Lillard, and the extra minutes have added rebounds and fouls more than value. Once both are back he returns to about 30 minutes, a Top 150 line.",
    "deps": [
     {
      "k": "mate_out",
      "p": "Damian Lillard"
+    },
+    {
+     "k": "mate_out",
+     "p": "Jrue Holiday"
     },
     {
      "k": "starter",
@@ -10965,10 +10984,6 @@
      "k": "min",
      "lo": 27,
      "hi": 35
-    },
-    {
-     "k": "team",
-     "v": "POR"
     }
    ],
    "proj": {
@@ -10979,16 +10994,36 @@
      "min_back": 30,
      "back_sure": false
     },
-    "why": "Starter at about 29 minutes, about 34 while Lillard is out; past seasons pull his steals and rebounds back toward normal.",
-    "at": "2026-12-06T09:56:16Z"
+    "why": "Starter at about 29 minutes, about 34 while Lillard and Holiday are out; past seasons pull his steals and rebounds back toward normal.",
+    "at": "2026-12-13T10:00:08Z"
    },
-   "outlook_at": "2026-12-06T09:56:16Z",
-   "checked_at": "2026-12-06T09:56:16Z",
-   "window": "until Lillard returns",
-   "at": "2026-12-06T09:56:16Z",
-   "window_end": "2026-12-12",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "window": "until Lillard back ~Dec 15",
+   "window_end": "2026-12-15",
    "rv": 13,
+   "trigger": {
+    "if": "plays under 28 minutes once Lillard is back",
+    "then": "DROP"
+   },
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-06T09:56:16Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "until Lillard returns",
+     "window_end": "2026-12-12",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 135,
+     "rv": 13,
+     "now_why": "Starting forward at about 34 minutes while Lillard is out."
+    },
     {
      "at": "2026-12-04T09:56:01Z",
      "tier": "Top 150",
@@ -11059,21 +11094,6 @@
      "scenarios": [],
      "rank_now": 106,
      "rv": 13,
-     "now_why": "Starting forward at 31 minutes with Morant out; November FG 47% and 0.4 steals."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 104,
-     "rv": 12,
-     "change_why": "ranked 103rd and 85th as a starter",
      "now_why": "Starting forward at 31 minutes with Morant out; November FG 47% and 0.4 steals."
     }
    ]
@@ -18130,8 +18150,8 @@
    "scenarios": [],
    "window": "",
    "window_end": null,
-   "now_why": "Starting guard at about 33 minutes; 37 in Curry's return game.",
-   "outlook": "Starting guard at about 33 minutes this season, four more than last, with points, threes, rebounds and steals spread across the line. He played 37 minutes in Stephen Curry's return because Jimmy Butler III and Moses Moody are out for weeks. At 31 minutes the line ranks 101st, the border of the Top 100.",
+   "now_why": "Starting guard at about 33 minutes; the last three games ran hot on rebounds.",
+   "outlook": "Starting guard at about 33 minutes this season, four more than last, with Jimmy Butler III and Moses Moody out for weeks. His last three games ran hot, with 7.3 rebounds a night against 4.8 for the season and those should drift back. At 31 minutes the line ranks 96th, inside the Top 100 by a few places.",
    "deps": [
     {
      "k": "mate_out",
@@ -18157,15 +18177,30 @@
     "why": "Starting at about 33 minutes while the wings are out and about 30 once Butler is back; 31 across the rest of the season.",
     "at": "2026-12-08T09:56:21Z"
    },
-   "outlook_at": "2026-12-08T09:56:21Z",
-   "checked_at": "2026-12-08T09:56:21Z",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
    "trigger": {
     "if": "plays under 28 minutes for three games",
     "then": "BUBBLE"
    },
    "rv": 13,
-   "at": "2026-12-08T09:56:21Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-08T09:56:21Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 87,
+     "rv": 13,
+     "now_why": "Starting guard at about 33 minutes; 37 in Curry's return game."
+    },
     {
      "at": "2026-12-08T04:59:34Z",
      "tier": "Top 100",
@@ -18248,33 +18283,6 @@
      "rv": 12,
      "change_why": "ranks 47th as a 33-minute starter",
      "now_why": "Starts at 33 minutes on a thin wing; takes more shots while Curry is out."
-    },
-    {
-     "at": "2026-11-10T18:04:28Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Moody returns ~Dec 1",
-     "window_end": "2026-12-01",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "now_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if he keeps 34 minutes",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 61,
-     "rv": 12,
-     "now_why": "Starts at 34 minutes, five more than last season; Moody and Butler are out."
     }
    ]
   },
@@ -25504,8 +25512,8 @@
    "window": "",
    "scenarios": [],
    "rank_now": 128,
-   "now_why": "Rookie bench scorer at about 19 minutes; out Thursday with an illness.",
-   "outlook": "Rookie bench scorer at about 20 minutes, sharing guard time with Sam Merrill, Jaylon Tyson and Tyrese Proctor, out Thursday with an illness that should cost him a game. Points, threes and steals are the value, and his three-point shooting should cool from its hot start. Only a stretch where those guards sit brings back 25 minutes.",
+   "now_why": "Rookie guard at about 19 minutes; a spot start does not change the role.",
+   "outlook": "Rookie guard at about 19 minutes, sharing guard time with Sam Merrill, Jaylon Tyson and Tyrese Proctor. Points, threes and steals are the value, and his three-point shooting should cool from its hot start. Only a stretch where those guards sit brings back 25 minutes.",
    "deps": [
     {
      "k": "starter",
@@ -25527,10 +25535,26 @@
     "then": "WATCH"
    },
    "rv": 13,
-   "at": "2026-12-11T05:22:16Z",
-   "change_why": "rookie band widened",
-   "outlook_at": "2026-12-11T05:22:00Z",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-11T05:22:16Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 128,
+     "rv": 13,
+     "change_why": "rookie band widened",
+     "now_why": "Rookie bench scorer at about 19 minutes; out Thursday with an illness."
+    },
     {
      "at": "2026-12-08T04:59:34Z",
      "tier": "150+",
@@ -25613,22 +25637,6 @@
      "rv": 13,
      "change_why": "Mobley out about two weeks",
      "now_why": "Bench scorer at about 25 minutes while Mobley is out."
-    },
-    {
-     "at": "2026-11-16T06:09:18Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 118,
-     "rv": 13,
-     "change_why": "line at 22 minutes ranks ~160th",
-     "now_why": "Rookie bench scorer at 22 minutes; 45% from three on volume will cool."
     }
    ]
   },
@@ -25643,8 +25651,8 @@
     "Top 60",
     "Top 100"
    ],
-   "now_why": "Starting big back from a toe sprain; 25 minutes in his first game.",
-   "outlook": "Cleveland's starting big and third option behind Donovan Mitchell and James Harden, back from a sprained big toe on a minutes restriction. At about 32 minutes his line ranks 70th, below last season's 28th because his shot share fell from 19 to 16 per 36 minutes next to Harden. Rebounds and blocks carry him; his threes, 1.8 a game, run above his usual rate and should come down.",
+   "now_why": "Starting big at about 32 minutes; 36 in his latest game, off the injury report.",
+   "outlook": "Cleveland's starting big and third option behind Donovan Mitchell and James Harden, back from a sprained big toe and off the injury report: 36 minutes in the last game after 25 in his first. At about 32 minutes his line ranks 69th, below last season's 28th because his shot share fell next to Harden. Rebounds and blocks carry him; his threes, 1.8 a game, run above his usual rate and should come down.",
    "deps": [
     {
      "k": "starter",
@@ -25662,22 +25670,34 @@
    ],
    "proj": {
     "min": 32,
-    "ramp": [
-     27,
-     30
-    ],
-    "why": "Starting big at about 32 minutes after a few shorter games back from the toe sprain; his threes lean back toward his career rate.",
-    "at": "2026-12-11T05:22:00Z"
+    "why": "Starting big at about 32 minutes now that the toe sprain is behind him; his threes lean back toward his career rate.",
+    "at": "2026-12-13T10:00:08Z"
    },
-   "at": "2026-12-11T05:22:16Z",
    "rv": 13,
-   "change_why": "ranks 70th at 32 minutes",
    "trigger": {
     "if": "averages under 28 minutes over his next five",
     "then": "BUBBLE"
    },
-   "outlook_at": "2026-12-11T05:22:00Z",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-11T05:22:16Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 87,
+     "rv": 13,
+     "change_why": "ranks 70th at 32 minutes",
+     "now_why": "Starting big back from a toe sprain; 25 minutes in his first game."
+    },
     {
      "at": "2026-12-09T05:04:14Z",
      "tier": "Top 60",
@@ -25758,22 +25778,6 @@
      "rv": 13,
      "change_why": "line at 30 minutes ranks ~79th",
      "now_why": "Starting big at 32 minutes, third option; out briefly with a toe injury."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "scenarios": [],
-     "rank_now": 45,
-     "rv": 12,
-     "change_why": "usage down to 16.3 from 19.2",
-     "now_why": "Starting big at 32 minutes, third option; day-to-day with a toe injury."
     }
    ]
   },
@@ -26228,12 +26232,12 @@
    "ros": "Top 150",
    "tier": "Top 150",
    "role": "own",
-   "now_why": "Starting wing at about 28 minutes; healthy again after a sore back, shot still cold.",
-   "outlook": "Cleveland's starting wing at about 28 minutes next to Donovan Mitchell and James Harden, a role Evan Mobley's absence has not changed. Blocks and rebounds come with the minutes. His shot, 41% this season against 49% last season, is why he ranks 153rd, though his last two weeks rank 94th; it should recover partway.",
+   "now_why": "Wing at about 28 minutes; shot still cold.",
+   "outlook": "Cleveland's wing at about 28 minutes next to Donovan Mitchell and James Harden, a role Evan Mobley's return has not changed. Blocks and rebounds come with the minutes. His shot, 41% this season against 49% last season, is why his last three games rank 208th; it should recover partway, which keeps him around the Top 150 line.",
    "deps": [
     {
      "k": "starter",
-     "v": true
+     "v": false
     },
     {
      "k": "min",
@@ -26243,18 +26247,37 @@
    ],
    "proj": {
     "min": 28,
-    "why": "Starting wing at about 28 minutes; his shooting climbs back toward his career level.",
-    "at": "2026-11-25T18:01:17Z"
+    "why": "About 28 minutes whether he starts or not; his shooting climbs back toward his career level.",
+    "at": "2026-12-13T10:00:08Z"
    },
    "scenarios": [],
    "window": "",
    "window_end": null,
    "rank_now": 153,
-   "outlook_at": "2026-12-05T18:02:33Z",
-   "checked_at": "2026-12-05T18:02:33Z",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
    "rv": 13,
-   "at": "2026-12-05T18:04:25Z",
+   "trigger": {
+    "if": "averages under 24 minutes over his next five",
+    "then": "DROP"
+   },
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-05T18:04:25Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 153,
+     "rv": 13,
+     "now_why": "Starting wing at about 28 minutes; healthy again after a sore back, shot still cold."
+    },
     {
      "at": "2026-11-25T18:01:28Z",
      "tier": "Top 150",
@@ -26327,21 +26350,6 @@
      "rank_now": 189,
      "rv": 13,
      "now_why": "Starting wing at 28 minutes; cold shot and two minor injuries this month."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 188,
-     "rv": 12,
-     "now_why": "Starting wing at 28 minutes; cold shot (36% FG, 21% from three) is the only drag."
     }
    ]
   },
@@ -38474,7 +38482,7 @@
     }
    ],
    "now_why": "Starting center held to about 21 minutes by ankle management and fouls.",
-   "outlook": "Starting center at about 21 minutes, held there by left ankle management and foul trouble. Ty Jerome's long hamstring absence leaves his minutes where they were. At that load he ranks just outside the Top 150.",
+   "outlook": "Starting center at about 21 minutes, held there by left ankle management and foul trouble, with 22 or 23 in three of his last four games. He ranks below last season's 30th because of that, and 29 minutes would be a Top 60 line against the 21 expected. Boozer and Ty Jerome have been out for weeks, so their absences are already in those minutes. At that load he ranks just outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -38496,10 +38504,34 @@
     "if": "plays 25+ minutes over five games",
     "then": "ROSTER"
    },
-   "change_why": "Jerome out, minutes unchanged",
-   "at": "2026-12-13T07:06:50Z",
    "rv": 13,
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-13T07:06:50Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 29+",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 154,
+     "rv": 13,
+     "change_why": "Jerome out, minutes unchanged",
+     "now_why": "Starting center held to about 21 minutes by ankle management and fouls."
+    },
     {
      "at": "2026-12-13T07:06:38Z",
      "tier": "Top 150",
@@ -38594,29 +38626,6 @@
     },
     {
      "at": "2026-12-13T07:05:45Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if minutes reach 29+",
-       "p": "long shot"
-      }
-     ],
-     "rank_now": 154,
-     "rv": 13,
-     "change_why": "Jerome out, minutes unchanged",
-     "now_why": "Starting center held to about 21 minutes by ankle management and fouls."
-    },
-    {
-     "at": "2026-12-13T07:05:32Z",
      "tier": "Top 150",
      "role": "own",
      "window": "",
@@ -39410,7 +39419,6 @@
   },
   "Jaden McDaniels": {
    "rv": 13,
-   "at": "2026-12-13T07:06:50Z",
    "role": "borrowed",
    "tier": "Top 35",
    "now_range": [
@@ -39424,8 +39432,8 @@
     "Top 60",
     "Top 100"
    ],
-   "now_why": "Starting forward at about 34 minutes while Edwards is out; back from the illness.",
-   "outlook": "Starting forward at about 34 minutes while Anthony Edwards is out, taking more shots, which lifts his points, rebounds and assists. He is back from the illness that cost him a game. Donte DiVincenzo has been out all season, so his absence is already in those minutes. When Edwards returns he stays a starter at about 32 minutes with fewer shots.",
+   "now_why": "Starting forward at about 34 minutes while Edwards is out; back from illness.",
+   "outlook": "Starting forward at about 34 minutes while Anthony Edwards is out, taking more shots, which lifts his points, rebounds and assists. LaMelo Ball is also out, but he played 30 minutes in a 12-point win over Phoenix with both missing, so Ball's absence has not added to his minutes. When Edwards returns he stays a starter at about 32 minutes with fewer shots.",
    "deps": [
     {
      "k": "mate_out",
@@ -39458,8 +39466,30 @@
    },
    "scenarios": [],
    "rank_now": 22,
-   "outlook_at": "2026-12-13T07:06:50Z",
+   "outlook_at": "2026-12-13T10:00:08Z",
+   "checked_at": "2026-12-13T10:00:08Z",
+   "at": "2026-12-13T10:00:09Z",
    "history": [
+    {
+     "at": "2026-12-13T07:06:50Z",
+     "tier": "Top 35",
+     "role": "borrowed",
+     "window": "until Edwards back ~Dec 21",
+     "window_end": "2026-12-21",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [],
+     "rank_now": 22,
+     "rv": 13,
+     "now_why": "Starting forward at about 34 minutes while Edwards is out; back from the illness."
+    },
     {
      "at": "2026-12-13T07:06:38Z",
      "tier": "Top 35",
@@ -39542,26 +39572,6 @@
     },
     {
      "at": "2026-12-13T07:05:45Z",
-     "tier": "Top 35",
-     "role": "borrowed",
-     "window": "until Edwards back ~Dec 21",
-     "window_end": "2026-12-21",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "now_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "scenarios": [],
-     "rank_now": 22,
-     "rv": 13,
-     "now_why": "Starting forward at about 34 minutes while Edwards is out; back from the illness."
-    },
-    {
-     "at": "2026-12-13T07:05:32Z",
      "tier": "Top 35",
      "role": "borrowed",
      "window": "until Edwards back ~Dec 21",
