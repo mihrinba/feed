@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-12_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Neemias Queta artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Charles Bassey). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · görüş 2026-12-13); Reed Sheppard (ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-13); Alex Caruso (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if he keeps starting) · görüş 2026-12-11)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H8 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H8 3 maç · son 3 maç: 25dk 5.3p 4.7r 1.3b FG %50 — bu haftanın tek ekleme hakkı Jordan Goodwin için kullanıldı (K349)
@@ -48,7 +48,7 @@ _Son maç günü: 2026-12-12_
   - Veride: ilk beşe girdi; Norman Powell yokken 27dk (normalde 17); Norman Powell dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 24dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor
   - son 2 maç: 19dk 10.5p 3.0r 1.5s 2.0 3PM FG %50 · gelecek hafta 4 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (plays 30+ minutes) · görüş 2026-12-13 — yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~20); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 19); Jaren Jackson Jr. yokken 22dk (normalde 14); Jaren Jackson Jr. dönüşü ~23.12 bekleniyor — o maçta Josh Green, Jaren Jackson Jr. oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~20); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 19); Jaren Jackson Jr. yokken 22dk (normalde 14); Jaren Jackson Jr. dönüşü ~23.12 bekleniyor — o maçta Jaren Jackson Jr., Josh Green oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 29dk 22.3p 5.3r 4.0 3PM FG %54 · gelecek hafta 4 maç
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · dönem ~14.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 — yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)
   - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~17); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 28dk (önceki maçlar 14); ilk beşe girdi — o maçta Paolo Banchero oynamadı → büyük ihtimalle onların dakikası
@@ -60,7 +60,7 @@ _Son maç günü: 2026-12-12_
   - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 20); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~22.12 bekleniyor
   - son 2 maç: 24dk 18.5p 3.5r 5.0 3PM FG %65 · gelecek hafta 4 maç
 - **Trey Lyles (MIN)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 — Reed Sheppard'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~20); dakikası arttı: son 3 maç 29dk (önceki maçlar 21); LaMelo Ball yokken 25dk (normalde 19); LaMelo Ball dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor — o maçta Terrence Shannon Jr., LaMelo Ball, Joan Beringer oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~20); dakikası arttı: son 3 maç 29dk (önceki maçlar 21); Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor; LaMelo Ball yokken 25dk (normalde 19); LaMelo Ball dönüşü ~14.12 bekleniyor (gelecek haftadan önce) — o maçta Joan Beringer, Anthony Edwards, Terrence Shannon Jr. oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 29dk 9.7p 7.7r 1.0s 1.7 3PM FG %41 · gelecek hafta 3 maç
 - **Brayden Burries (MIL)** — ROS Top 100–150+ · görüş 2026-12-12
   - Veride: normalinin çok üstünde üretti (top çalma); Kyle Kuzma yokken 30dk (normalde 23); Kyle Kuzma dönüşü ~14.12 bekleniyor (gelecek haftadan önce) — dakikası normal; isabet/şans kaynaklı olabilir
@@ -76,7 +76,7 @@ _Son maç günü: 2026-12-12_
 ## 6. Hafta
 - Bu hafta vs Emekli (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, BLK, FG%, FT% · geride AST, 3PM, TO · oynanan maç 52–43 · kalan maç 4–1
 - Gelecek hafta (H8, Wonderkid): benim ilk 10 38 maç vs Wonderkid 36
-- H8 önerilen ilk 10: Kel'el Ware 4, Karl-Anthony Towns 3, Norman Powell 4, Austin Reaves 4, Charles Bassey 4, Moussa Diabate 4, Matisse Thybulle 4, Zach LaVine 3, Tyler Herro 4, Grayson Allen 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
+- H8 önerilen ilk 10: Zach LaVine 3, Norman Powell 4, Charles Bassey 4, Tyler Herro 4, Moussa Diabate 4, Grayson Allen 4, Kel'el Ware 4, Matisse Thybulle 4, Karl-Anthony Towns 3, Austin Reaves 4 · yedek: Alex Caruso 3, Reed Sheppard† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde REB · çekişmeli PTS, STL, BLK, 3PM, FG% · geride FT%, TO · punt: AST (36%)
 - En yakın alternatif: Reed Sheppard ↔ Norman Powell (PTS -19%, 3PM +3%, FT% +7%, TO +3%)
