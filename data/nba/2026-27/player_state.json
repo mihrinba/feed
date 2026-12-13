@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:54:17Z",
+ "updated": "2026-12-13T05:06:34Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -34160,18 +34160,25 @@
   },
   "Ryan Rollins": {
    "ros_range": [
-    "Top 100",
+    "Top 150",
     "150+"
    ],
    "ros": "Top 150",
-   "tier": "Top 100",
+   "tier": "Top 150",
    "role": "borrowed",
-   "window": "Turner out, Ryan back",
+   "window": "until Turner is back",
    "window_end": "2027-01-12",
-   "rank_now": 165,
-   "scenarios": [],
-   "now_why": "Starting point guard at about 30 minutes; 17 on Dec 10 with no reason reported.",
-   "outlook": "Starting point guard at about 30 minutes in the starts before a 17-minute night with no reason reported. Myles Turner's long absence keeps the minutes up, about 30 while it lasts and 26 after, and Kyle Kuzma's short absence (adductor) may add some: he played 29.5 minutes in the two games Kuzma missed earlier, against 24.9 with him. The last 14 days rank him 59th.",
+   "rank_now": 169,
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 100",
+     "if": "if minutes return to 30+",
+     "p": "possible"
+    }
+   ],
+   "now_why": "Starting guard whose minutes slid from 38 to 20 in six games.",
+   "outlook": "Starting point guard on a 5-21 team whose minutes slid from 38 to 20 across six games, the last three in lopsided losses. Myles Turner's long absence keeps the starting job, and Cormac Ryan's five minutes last night did not take it. At 25 minutes he is a Top 150 line, and shooting 38% where about 43% is expected leaves room to improve. Back at 30 minutes he is Top 100.",
    "deps": [
     {
      "k": "mate_out",
@@ -34183,20 +34190,20 @@
     },
     {
      "k": "min",
-     "lo": 26,
-     "hi": 34
+     "lo": 22,
+     "hi": 30
     }
    ],
    "proj": {
-    "min": 26,
-    "why": "About 30 minutes as the starting point guard while Turner is out, about 26 once he is back.",
-    "at": "2026-12-11T05:22:00Z",
+    "min": 25,
     "mate": {
      "p": "Myles Turner",
-     "min_out": 30,
-     "min_back": 26,
+     "min_out": 26,
+     "min_back": 24,
      "back_sure": false
-    }
+    },
+    "why": "About 26 minutes as the starter while Turner is out, down from 30 as the last three games ran 29, 17 and 20 in blowouts; about 24 after.",
+    "at": "now"
    },
    "changes": "Herro returns, minutes back to about 23",
    "now_range": [
@@ -34204,14 +34211,34 @@
     "Top 150"
    ],
    "trigger": {
-    "if": "minutes fall under 28 while Turner is out",
+    "if": "averages under 22 minutes over five games",
     "then": "DROP"
    },
    "rv": 13,
-   "outlook_at": "2026-12-12T05:03:00Z",
-   "at": "2026-12-12T05:03:00Z",
-   "checked_at": "2026-12-12T05:03:00Z",
+   "outlook_at": "2026-12-13T05:06:34Z",
+   "change_why": "minutes down from 38 to 20",
+   "at": "2026-12-13T05:06:34Z",
    "history": [
+    {
+     "at": "2026-12-12T05:03:00Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "Turner out, Ryan back",
+     "window_end": "2027-01-12",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 165,
+     "rv": 13,
+     "now_why": "Starting point guard at about 30 minutes; 17 on Dec 10 with no reason reported."
+    },
     {
      "at": "2026-12-11T05:22:16Z",
      "tier": "Top 100",
@@ -34305,22 +34332,6 @@
      "rank_now": 241,
      "rv": 13,
      "change_why": "38 min with Herro out",
-     "now_why": "Starting guard, but down to 22 minutes a night with Herro at 37 to 40 and Burries off the bench."
-    },
-    {
-     "at": "2026-11-27T18:20:38Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 241,
-     "rv": 13,
-     "change_why": "22.5 minutes over four games",
      "now_why": "Starting guard, but down to 22 minutes a night with Herro at 37 to 40 and Burries off the bench."
     }
    ]
@@ -37749,12 +37760,16 @@
     "Top 100"
    ],
    "role": "own",
-   "window": "until Boozer returns 2026-12-28",
-   "window_end": "2026-12-28",
+   "window": "until Jerome back ~Jan 3",
+   "window_end": "2027-01-03",
    "scenarios": [],
-   "now_why": "Starting wing at about 30 minutes and the second option while Boozer is out.",
-   "outlook": "Memphis's starting wing at about 29 minutes, and the second option behind Ty Jerome while Cameron Boozer's ankle heals: 15 and 16 shots in the two games without Boozer, against about 11 with him. Rebounds and threes come from the bigger role and should hold, while his steals run far above last season's rate and will fade. The shot share shrinks when Boozer returns.",
+   "now_why": "Starting wing and first option while Jerome and Boozer are out.",
+   "outlook": "Memphis's starting wing at about 30 minutes and the first option while Ty Jerome and Cameron Boozer are out: 17 shots against Milwaukee, from 12 a game this season. Rebounds and threes come with the bigger role; his steals run above his usual rate and will fade. With both back he is a Top 100 player at 29 minutes.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Ty Jerome"
+    },
     {
      "k": "mate_out",
      "p": "Cameron Boozer"
@@ -37772,24 +37787,43 @@
    "proj": {
     "min": 29,
     "mate": {
-     "p": "Cameron Boozer",
+     "p": "Ty Jerome",
      "min_out": 30,
      "min_back": 29,
      "back_sure": false,
      "usg": 1.12
     },
-    "why": "Starter at about 29 minutes; a bigger share of the shots while Cameron Boozer is out, and the steals drift back toward last season.",
-    "at": "2026-11-24T05:03:57Z"
+    "why": "Starter at about 29 minutes; a bigger share of the shots while Jerome and Boozer are out, and the steals drift back toward last season.",
+    "at": "now"
    },
    "now_range": [
     "Top 35",
     "Top 60"
    ],
-   "outlook_at": "2026-12-05T18:02:33Z",
-   "checked_at": "2026-12-05T18:02:33Z",
    "rv": 13,
-   "at": "2026-12-05T18:04:25Z",
+   "outlook_at": "2026-12-13T05:06:34Z",
+   "at": "2026-12-13T05:06:34Z",
    "history": [
+    {
+     "at": "2026-12-05T18:04:25Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "until Boozer returns 2026-12-28",
+     "window_end": "2026-12-28",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "now_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [],
+     "rank_now": 33,
+     "rv": 13,
+     "now_why": "Starting wing at about 30 minutes and the second option while Boozer is out."
+    },
     {
      "at": "2026-12-05T05:04:21Z",
      "tier": "Top 60",
@@ -37875,27 +37909,6 @@
      "rank_now": 42,
      "rv": 12,
      "now_why": "Starter at 29 minutes with rebounds up to 8.5; steals at 1.5 are far above last season's 0.6 and will fade."
-    },
-    {
-     "at": "2026-11-13T06:30:22Z",
-     "tier": "Top 100",
-     "role": "own",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 150",
-       "if": "if minutes fall below 25",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 44,
-     "rv": 12,
-     "now_why": "Starter at 28 minutes with rebounds up; the steals and 50% threes are the fading parts."
     }
    ]
   },
@@ -38024,65 +38037,96 @@
    ]
   },
   "Cam Spencer": {
-   "rank_now": 69,
-   "tier": "Top 100",
+   "rank_now": 70,
+   "tier": "Top 60",
    "ros": "Top 150",
    "ros_range": [
     "Top 100",
     "150+"
    ],
    "role": "borrowed",
-   "window": "until Boozer back ~Dec 28",
-   "window_end": "2026-12-28",
+   "window": "until Jerome back ~Jan 3",
+   "window_end": "2027-01-03",
    "scenarios": [
     {
      "dir": "up",
-     "tier": "Top 60",
-     "if": "if he starts",
+     "tier": "Top 35",
+     "if": "if minutes reach 32+",
      "p": "possible"
     }
    ],
-   "now_why": "Backup guard at about 27 minutes while Boozer is out; starts when Jerome sits.",
-   "outlook": "Memphis's bench point guard behind Ty Jerome, and the starter whenever Jerome sits, as on Tuesday. He has played 30 minutes a game over his last five with Cameron Boozer and Jerami Grant out; Cameron Boozer's ankle keeps that going into late December, after which expect about 23. Assists and free throws are steady, but 52% shooting against 47% last season props up his rank and should cool.",
+   "now_why": "Starting guard while Jerome is out: 30 minutes a game without him.",
+   "outlook": "Memphis's starting point guard while Ty Jerome is out, about 30 minutes a game in the games Jerome has missed against 23 when he plays. Cameron Boozer's ankle adds to the load, but Jerome's absence is the longer one. At 32 minutes he is a Top 35 player, as in his 37-minute start against San Antonio. Back on the bench once Jerome returns, about 25 minutes is a Top 150 line.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Ty Jerome"
+    },
     {
      "k": "mate_out",
      "p": "Cameron Boozer"
     },
     {
      "k": "starter",
-     "v": false
+     "v": true
     },
     {
      "k": "min",
-     "lo": 22,
-     "hi": 29
+     "lo": 25,
+     "hi": 32
     }
    ],
    "proj": {
-    "min": 23,
+    "min": 25,
     "mate": {
-     "p": "Cameron Boozer",
-     "min_out": 27,
-     "min_back": 23,
+     "p": "Ty Jerome",
+     "min_out": 29,
+     "min_back": 25,
      "back_sure": false
     },
-    "why": "About 27 minutes while Boozer is out, in line with his 30 over the last five; about 23 after, and his hot shooting cools toward last season.",
+    "why": "About 29 minutes while Jerome is out, in line with his 30 over the last five; about 25 after, and his hot shooting cools toward last season.",
     "at": "now"
    },
    "now_range": [
-    "Top 100",
-    "Top 150"
+    "Top 35",
+    "Top 100"
    ],
    "trigger": {
-    "if": "averages under 23 minutes once Boozer is back",
+    "if": "averages under 23 minutes once Jerome is back",
     "then": "DROP"
    },
-   "outlook_at": "2026-12-09T10:01:24Z",
-   "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
    "rv": 13,
+   "outlook_at": "2026-12-13T05:06:34Z",
+   "change_why": "Jerome out to about Jan 3",
+   "at": "2026-12-13T05:06:34Z",
    "history": [
+    {
+     "at": "2026-12-09T10:01:24Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until Boozer back ~Dec 28",
+     "window_end": "2026-12-28",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if he starts",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 69,
+     "rv": 13,
+     "now_why": "Backup guard at about 27 minutes while Boozer is out; starts when Jerome sits."
+    },
     {
      "at": "2026-12-08T04:59:34Z",
      "tier": "Top 100",
@@ -38204,28 +38248,6 @@
      "rank_now": 63,
      "rv": 13,
      "now_why": "Backup point guard at about 21 minutes; starts only when Jerome sits."
-    },
-    {
-     "at": "2026-11-23T07:02:18Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if he starts",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 76,
-     "rv": 13,
-     "now_why": "Backup point guard at about 21 minutes, a few more while Grant is out; about 30 when Jerome sits."
     }
    ]
   },
@@ -50523,11 +50545,11 @@
     "150+"
    ],
    "role": "borrowed",
-   "window": "until Boozer back ~Dec 28",
-   "window_end": "2026-12-28",
+   "window": "until Boozer back ~Dec 21",
+   "window_end": "2026-12-21",
    "scenarios": [],
-   "now_why": "Starting forward at about 26 minutes while Boozer is out; steals and rebounds, almost no scoring.",
-   "outlook": "Defensive forward who took Cameron Boozer's place in the starting five and has played 23 to 33 minutes since, with the trend down over his last five games. Those minutes bring steals, rebounds and the odd block but few shots, so even at 26 minutes he ranks near 190th. With Boozer back, about 10 minutes on the deep bench.",
+   "now_why": "Starting forward while Boozer is out; 28 to 33 minutes but few shots.",
+   "outlook": "Defensive forward who took Cameron Boozer's place in the starting five, 28 minutes against Milwaukee. Ty Jerome's absence has not added to it: 15 minutes in the games Jerome missed against 19 with him. The minutes bring rebounds and steals but few shots, so at 28 minutes he still ranks 184th. With Boozer back, about 10 minutes on the deep bench.",
    "deps": [
     {
      "k": "mate_out",
@@ -50559,15 +50581,32 @@
     "Top 150",
     "150+"
    ],
-   "trigger": {
-    "if": "plays 28+ minutes for five games",
-    "then": "WATCH"
-   },
-   "outlook_at": "2026-12-09T10:01:24Z",
-   "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
+   "trigger": null,
    "rv": 13,
+   "outlook_at": "2026-12-13T05:06:34Z",
+   "at": "2026-12-13T05:06:34Z",
    "history": [
+    {
+     "at": "2026-12-09T10:01:24Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until Boozer back ~Dec 28",
+     "window_end": "2026-12-28",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "now_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 277,
+     "rv": 13,
+     "change_why": "minutes down to 23",
+     "now_why": "Starting forward at about 26 minutes while Boozer is out; steals and rebounds, almost no scoring."
+    },
     {
      "at": "2026-12-03T20:25:54Z",
      "tier": "150+",
