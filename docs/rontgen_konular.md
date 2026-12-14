@@ -51,8 +51,8 @@ Durum: **hazır** = çizici var · **kısmi** = veri var, çizici / hesap eksik 
 | T31 | Maç başına eşitlenseydi (hacim mi verim mi) | Aynı kadrolarla toplam yerine maç başı sayılarla 9 kategori yeniden: hangi eşleşmeyi maç sayısı belirledi, hangisini oyuncuların kalitesi. H6: 7 eşleşmenin hiçbiri dönmedi (THNC 36 – Y. Bloods 27 maç dahil; Underwood–Monk 2–7 → 3–6) | maç başına çevrilince 1+ eşleşmenin galibi değişiyorsa | varsa (kulis, T29 yerine) | fikir (H6'da scratch: kazanan / kaybeden toplamları o takımın ilk-10 maç sayısına bölünür, FG% / FT% aynen; çizici yok) | Claude (30 Kas) | — |
 | T32 | Menajer karnesi | 14 takıma harf notu (herkesle oranı) + draft / waiver sırası + takas sonucu, tek sert cümle | sezon ortası, ayda bir değil | 6 haftada bir | hazır (`render_sezon.py karne`) | Serhat (30 Kas) | 6H özel |
 | T33 | Devre arası (iki haftalık eşleşmenin ilk yarısı) | NBA Cup'ta (W7, 30 Kas–13 Ara) 7. gün sonunda eşleşmeler kaç kategoride kim önde, hangisi dönebilir (maç sayısı, kaçan maç); yalnız ESPN hesabı, Yahoo yarı skoru yok → "geçici" yazılır. H7 (7 Ara): ESPN ilk yarı 7 eşleşmenin 1'i berabere (Nevermind–Young Bloods 4–4), en geniş fark 3 kategori; The Monk 28 / 28 maç oynayıp 3–6 geride | bir eşleşme ilk yarıda 1 kategoriyle öndeyse / berabereyse ya da en çok maç oynayan geride kalıyorsa | iki haftalık eşleşmede 1 kez (ilk yarı bitince; bu hafta uygun) | fikir (`box_weeks.week_stats` yarı aralığıyla; çizici yok) | Claude (7 Ara) | — |
-
 | T34 | (altyapı) İki yarılı hafta | `box_weeks.week_stats / week_missed` ve `facts_v2` bench / revir `seg_ranges`'i (iki yarının kadrosu) kullanmıyor; H7'de elle hesaplandı | iki haftalık eşleşme | bir sonraki iki haftalık eşleşmeden önce | fikir | Claude (14 Ara) | — |
+
 ## Yayın kaydı
 Üretilen resimler (gruba atılanı Serhat söylerse "atıldı" diye işaretle; bilinmiyorsa "üretildi").
 
