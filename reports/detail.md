@@ -22,8 +22,8 @@
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Jalen Williams (OKC) · ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
-- Scotty Pippen Jr. (MEM) · ROS Top 150–150+ · görüş 2026-12-13
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
+- Scotty Pippen Jr. (MEM) · ROS Top 150–150+ · görüş 2026-12-13
 - Brayden Burries (MIL) · ROS Top 100–150+ · görüş 2026-12-12
 - Kevin Huerter (DET) · ROS Top 150–150+ · görüş 2026-12-13
 - Draymond Green (GSW) · ROS Top 150–150+ · sakat ama ~14.12 dönüyor · görüş 2026-12-13
@@ -35,11 +35,11 @@
 - Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-10
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-13
 - Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
+- Gui Santos (GSW) · ROS 150+ · görüş 2026-12-13
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2026-12-08
 - Isaiah Stewart (MEM) · ROS 150+ · görüş 2026-12-11
-- Dennis Schroder (CHA) · ROS 150+ · görüş 2026-12-11
 - Jordan Poole (BKN) · ROS Top 150–150+ · görüş 2026-12-08
-- Meleek Thomas (CLE) · ROS Top 150–150+ · görüş 2026-12-13
+- Dennis Schroder (CHA) · ROS 150+ · görüş 2026-12-11
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.7 Goga Bitadze (ORL) · son 2 maç: 27dk 6.0p 10.0r 1.0s 1.5b FG %40 · dakikası arttı: son 3 maç 28dk (önceki maçlar 14) · ilk beşe girdi · gelecek hafta 4 maç
@@ -48,25 +48,25 @@
 - +1.0 Trey Lyles (MIN) · son 2 maç: 26dk 6.0p 6.5r 1.5s 1.0b 1.0 3PM FG %33 · dakikası arttı: son 3 maç 29dk (önceki maçlar 21) · Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · LaMelo Ball yokken 25dk (normalde 19) ama o maçlarda Anthony Edwards da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.9 Buddy Hield (CHI) · son 3 maç: 19dk 11.7p 3.0r 1.0s 2.7 3PM FG %52 · ilk beşe girdi · Caleb Wilson yokken 24dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · Norman Powell yokken 26dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor · gelecek hafta 3 maç
 - +0.8 Jordan Hawkins (CHI) · son 2 maç: 20dk 11.0p 1.0r 1.5s 1.5 3PM FG %53 · dakikası arttı: son 3 maç 27dk (önceki maçlar 15) · Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor · Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~14.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç · dün gece yedekten: 28dk 19.0p 1.0r 3.0s 3.0 3PM FG %53 (maç değeri +5.0)
-- +0.7 Dominick Barlow (PHI) · son 2 maç: 18dk 9.0p 3.5r 1.0b FG %69 · ilk beşe girdi · Dean Wade yokken 20dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor · Jaylen Brown yokken 20dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor · gün gün: Barlow (knee) is listed as probable for Monday's game against the Magic. · gelecek hafta 4 maç
+- +0.7 Dominick Barlow (PHI) · son 2 maç: 18dk 9.0p 3.5r 1.0b FG %69 · ilk beşe girdi · Jaylen Brown yokken 20dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor · Dean Wade yokken 20dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor · gün gün: Barlow (knee) is listed as probable for Monday's game against the Magic. · gelecek hafta 4 maç
 - +0.7 Bryce McGowens (NOP) · son 2 maç: 19dk 11.5p 1.5r 1.5s 2.0 3PM FG %64 · dakikası arttı: son 3 maç 24dk (önceki maçlar 6) · gelecek hafta 3 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 John Ukomadu (WAS) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
 - +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Johnny Furphy (IND) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 John Ukomadu (WAS) · gelecek hafta 4 maç (2 back-to-back)
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Johnny Furphy (IND) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
-- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.3 Terrence Shannon Jr. (MIN) · son 1 maç: 24dk 13.0p 0.0r 3.0 3PM FG %33 · dakikası arttı: son 3 maç 30dk (önceki maçlar 25) · ilk beşe girdi · LaMelo Ball yokken 30dk (normalde 23) ama o maçlarda Anthony Edwards da yoktu ve yakında dönüyor · gün gün: Shannon (wrist) is listed as questionable for Monday's game against the Jazz. · gelecek hafta 4 maç
 - -0.1 Ja'Kobi Gillespie (SAS) · son 1 maç: 24dk 17.0p 1.0r 5.0s 1.0b 5.0 3PM FG %75 · gelecek hafta 4 maç · dün gece yedekten: 24dk 17.0p 1.0r 5.0s 1.0b 5.0 3PM FG %75 (maç değeri +13.1)
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
-- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
+- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
 - -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
-- -0.2 Jalen Wilson (ATL) · gelecek hafta 3 maç
-- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
+- -0.2 Drew Timme (PHX) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
 - -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
+- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
 
 ## 2026-12-13 gecesi boştakilerden öne çıkanlar
 - Ja'Kobi Gillespie (SAS) yedek: 24dk 17.0p 1.0r 5.0s 1.0b 5.0 3PM FG %75
