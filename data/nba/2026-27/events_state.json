@@ -3703,7 +3703,8 @@
   "watch:Jordan Walsh:w3:hit",
   "watch:Josh Minott:w1:miss",
   "watch:Kobe Sanders:w3:miss",
-  "watch:Keaton Wagler:w4:miss"
+  "watch:Keaton Wagler:w4:miss",
+  "watch:Jaylen Brown:w4:expired"
  ],
  "picked": {
   "2026-12-13": [
@@ -8303,6 +8304,26 @@
     "status": "miss",
     "value": 0.312,
     "games": 8
+   }
+  },
+  {
+   "id": "watch:Jaylen Brown:w4:expired",
+   "player": "Jaylen Brown",
+   "date": "2026-12-14",
+   "watch": {
+    "id": "w4",
+    "text": "plays at least 3 of the next 4 games",
+    "metric": "gp",
+    "op": ">=",
+    "value": 3,
+    "games": 4,
+    "since": "2026-11-18",
+    "expires": "2026-11-28"
+   },
+   "result": {
+    "status": "expired",
+    "value": null,
+    "games": 2
    }
   }
  ]
