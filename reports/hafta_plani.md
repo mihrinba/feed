@@ -1,5 +1,5 @@
-# H7 Emekli'ye karşı ~%97; 13 Ara önerisi: −Sheppard +LaVine (IL aktif), −Bassey +Goodwin $2 (H8'den oynar)
-**Bu hafta:** Emekli (H7, 30 Kas–13 Ara). PTS, REB, STL, BLK, FG%, FT% önde; AST, 3PM, TO geride. Kalan ekleme hakkı 1, FAAB $11. H8 rakip Wonderkid (39 vs 36 maç; Holmgren 8–10 hafta yok).
-**Verilen kararlar:** 6 Ara +Hield −Collins; 10 Ara +Sheppard −Hield; 13 Ara öneri: Sheppard bırak / LaVine aktif, Bassey bırak / Goodwin al ($2).
-**Pazartesi kilidine kadar:** LaVine'i aktif et (Pazar bitmeden), Goodwin teklifi, H8 dizilişi (LaVine G); Queta bugün şüpheli (dinlenme).
-**İzlenecekler:** Powell Pzt dönüş; Caruso rolü (Jaylin Williams dönünce bırak); Sensabaugh 29+ dk sürerse; Kuzma ~14 Ara (Burries); Cade ~27 Ara.
+# H8 Wonderkid: Sheppard bırak + Queta aktif et (ekleme yok); lineup kilidi bugün
+**Bu hafta:** Wonderkid (H8, 14–20 Ara). Benim ilk 10 38 maç vs 35; Holmgren (rakip) yok. Kalan ekleme hakkı 3, FAAB $11.
+**Verilen kararlar:** 10 Ara +Sheppard −Hield; 14 Ara öneri: Sheppard bırak, Queta (IL) aktif — Queta sakat değil, Yahoo kadroyu dondurur. Goodwin kovalanmadı (Bassey / Queta'dan bir kademe iyi değil).
+**Pazartesi kilidine kadar:** işlemi ilk maçtan önce yap; Powell son haberi (Pzt oynama ~%60).
+**İzlenecekler:** Green dönüşü (Bassey rolü), Allen penceresi ~18 Ara, Mark Williams (~3 Şub), Cade ~27 Ara. H9 rakip Game Time Decision (J. Johnson Pzt yok).
