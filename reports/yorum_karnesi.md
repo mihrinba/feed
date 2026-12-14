@@ -8,9 +8,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v8 | 288 | 254 | 240 | 3.64 | 47% | 70/146/38 | 26/190/38 |
 | v9 | 389 | 360 | 343 | 3.59 | 48% | 77/231/49 | 31/276/48 |
 | v10 | 664 | 588 | 544 | 3.75 | 51% | 133/377/69 | 75/414/90 |
-| v11 | 633 | 567 | 493 | 4.25 | 69% | 156/366/34 | 109/413/34 |
+| v11 | 633 | 567 | 493 | 4.25 | 69% | 156/365/35 | 108/414/34 |
 | v12 | 652 | 541 | 430 | 4.41 | 75% | 205/311/18 | 174/340/20 |
-| v13 | 1679 | 1036 | 305 | 4.37 | 74% | 329/661/34 | 253/746/25 |
+| v13 | 1710 | 1036 | 305 | 4.37 | 74% | 329/661/34 | 253/746/25 |
 
 ## Öneriler (otomatik)
 
@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 16 times vs 6. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 6 of 6 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **high** On Stash, the luck-adjusted rank alone beat our tier 5 times vs 1. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **mid** Lint 'k555_schedule' fired 71 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 69 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 45 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 18 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
@@ -30,7 +30,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 124 | 79 | 54 | 22 | 12 / 10 |
+| bbm_box | 192 | 182 | 124 | 76 | 51 | 22 | 12 / 10 |
 | dan_x | 30 | 26 | 20 | 1 | 1 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
