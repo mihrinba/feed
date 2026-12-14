@@ -1,35 +1,9 @@
 {
  "source": "views",
- "play_week": 8,
- "play_start": "2026-12-14",
+ "play_week": 9,
+ "play_start": "2026-12-21",
  "moves": [],
  "pool": [
-  {
-   "name": "Aaron Gordon",
-   "team": "DEN",
-   "owner": "FA",
-   "pos": [
-    "C",
-    "F"
-   ],
-   "pos_verified": true,
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-12-09",
-    "window": null
-   },
-   "note": "bu haftanın tek ekleme hakkı Jordan Goodwin için kullanıldı (K349)"
-  },
   {
    "name": "Robert Williams III",
    "team": "POR",
@@ -53,7 +27,7 @@
     "at": "2026-12-05",
     "window": null
    },
-   "note": "bu haftanın tek ekleme hakkı Jordan Goodwin için kullanıldı (K349)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Jared McCain",
@@ -82,7 +56,7 @@
      "source": "görüş"
     }
    },
-   "note": "Reed Sheppard'den iyi değil (görüşe göre)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Goga Bitadze",
@@ -111,7 +85,7 @@
      "source": "görüş"
     }
    },
-   "note": "yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Bobby Portis",
@@ -137,7 +111,7 @@
     "at": "2026-12-08",
     "window": null
    },
-   "note": "Reed Sheppard'den iyi değil (görüşe göre)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Quentin Grimes",
@@ -163,7 +137,7 @@
     "at": "2026-12-11",
     "window": null
    },
-   "note": "yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Dominick Barlow",
@@ -189,7 +163,7 @@
     "at": "2026-12-05",
     "window": null
    },
-   "note": "Reed Sheppard'den iyi değil (görüşe göre)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   },
   {
    "name": "Brice Sensabaugh",
@@ -218,7 +192,36 @@
      "source": "görüş"
     }
    },
-   "note": "yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)"
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
+  },
+  {
+   "name": "Buddy Hield",
+   "team": "CHI",
+   "owner": "FA",
+   "pos": [
+    "G"
+   ],
+   "pos_verified": false,
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "150+",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if he plays 29+ min",
+    "why": "",
+    "label": "WATCH",
+    "role": "borrowed",
+    "at": "2026-12-11",
+    "window": {
+     "tier": "150+",
+     "end": "2026-12-21",
+     "source": "görüş"
+    }
+   },
+   "note": "Alex Caruso'den iyi değil (görüşe göre)"
   }
  ],
  "stash": [
@@ -346,11 +349,7 @@
     "label": "BUBBLE",
     "role": "borrowed",
     "at": "2026-12-11",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-12-13",
-     "source": "görüş"
-    }
+    "window": null
    }
   },
   {
@@ -363,7 +362,7 @@
    ],
    "pos_verified": true,
    "view": {
-    "week": "Top 100",
+    "week": "Top 150",
     "ros": "Top 150",
     "range": [
      "Top 100",
@@ -371,7 +370,7 @@
     ],
     "up": "Top 60",
     "up_if": "if minutes reach 33+",
-    "why": "dönem Top 100 ~18.12'e kadar",
+    "why": "dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı",
     "label": "STREAM",
     "role": "borrowed",
     "at": "2026-12-13",
@@ -512,9 +511,9 @@
   }
  ],
  "protected": [
-  "Tyler Herro",
   "Karl-Anthony Towns",
-  "Austin Reaves"
+  "Austin Reaves",
+  "Tyler Herro"
  ],
  "alerts": [
   {
@@ -540,21 +539,21 @@
    "REB",
    "STL",
    "BLK",
+   "3PM",
    "FG%",
    "FT%"
   ],
   "trail": [
    "AST",
-   "3PM",
    "TO"
   ],
   "gp": [
-   52,
+   55,
    43
   ],
   "left": [
-   4,
-   1
+   0,
+   0
   ]
  },
  "next": {
@@ -593,7 +592,9 @@
   {
    "code": "lineup_haftasi",
    "text": "Pazartesi sabahı önerilen lineup o haftanın",
-   "bad": []
+   "bad": [
+    "Pazartesi ama lineup H8 için"
+   ]
   },
   {
    "code": "onemli_sakatlik",
@@ -632,28 +633,28 @@
   }
  ],
  "adds": {
-  "week": 7,
-  "start": "2026-11-30",
-  "end": "2026-12-13",
-  "used": 2,
+  "week": 8,
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "used": 0,
   "limit": 3,
-  "left": 1,
+  "left": 3,
   "faab_left": 11,
   "faab_unknown": 0,
   "moves_through": "2026-12-12"
  },
  "lineup": {
   "start": [
-   "Zach LaVine",
-   "Norman Powell",
-   "Charles Bassey",
-   "Tyler Herro",
-   "Moussa Diabate",
-   "Grayson Allen",
-   "Kel'el Ware",
    "Matisse Thybulle",
    "Karl-Anthony Towns",
-   "Austin Reaves"
+   "Austin Reaves",
+   "Moussa Diabate",
+   "Tyler Herro",
+   "Zach LaVine",
+   "Charles Bassey",
+   "Norman Powell",
+   "Grayson Allen",
+   "Kel'el Ware"
   ],
   "bench": [
    "Alex Caruso",
@@ -776,7 +777,7 @@
   {
    "name": "Grayson Allen",
    "view": {
-    "week": "Top 100",
+    "week": "Top 150",
     "ros": "Top 150",
     "range": [
      "Top 100",
@@ -784,7 +785,7 @@
     ],
     "up": "Top 60",
     "up_if": "if minutes reach 33+",
-    "why": "dönem Top 100 ~18.12'e kadar",
+    "why": "dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı",
     "label": "STREAM",
     "role": "borrowed",
     "at": "2026-12-13",
@@ -850,28 +851,6 @@
     "label": "BUBBLE",
     "role": "borrowed",
     "at": "2026-12-11",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-12-13",
-     "source": "görüş"
-    }
-   }
-  },
-  {
-   "name": "Reed Sheppard",
-   "view": {
-    "week": "150+",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if he starts",
-    "why": "",
-    "label": "WATCH",
-    "role": "own",
-    "at": "2026-12-13",
     "window": null
    }
   },
@@ -888,6 +867,24 @@
     "up_if": null,
     "why": "",
     "label": "ROSTER · BUY LOW",
+    "role": "own",
+    "at": "2026-12-13",
+    "window": null
+   }
+  },
+  {
+   "name": "Reed Sheppard",
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if he starts",
+    "why": "",
+    "label": "WATCH",
     "role": "own",
     "at": "2026-12-13",
     "window": null
@@ -1090,7 +1087,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-13T18:01:58+00:00",
- "last_game_date": "2026-12-12",
+ "generated_utc": "2026-12-14T02:08:52+00:00",
+ "last_game_date": "2026-12-13",
  "notes": []
 }
