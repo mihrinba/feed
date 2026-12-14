@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-13_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Neemias Queta artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Charles Bassey). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Charles Bassey (ROS Top 150–150+ · görüş 2026-12-13); Reed Sheppard (ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-13); Grayson Allen (ROS Top 100–150+ · STREAM · dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 60 (if minutes reach 33+) · görüş 2026-12-13)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H9 4 maç · son 2 maç: 22dk 3.5p 3.5r 1.0s — Grayson Allen'den iyi değil (görüşe göre)
@@ -35,17 +35,17 @@ _Son maç günü: 2026-12-13_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Neemias Queta** (BOS, BENİM) Out: Queta (rest) is listed as out for Sunday's game versus the Nets.
 - 🆕 **Franz Wagner** (ORL, UC) Out: Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports. → dakika açılabilir: Jase Richardson, Jamal Cain, Jevon Carter
+- 🆕 **Isaiah Hartenstein** (OKC, The Monk) Out: Hartenstein (back) has been ruled out for Sunday's game against the Raptors. → dakika açılabilir: Jalen Williams, Kenrich Williams, Cason Wallace
 - 🆕 **Jalen Johnson** (ATL, Game Time Decision) Out: Johnson (ankle) won't play in Monday's game against the Suns. → dakika açılabilir: Kingston Flemings, Zuby Ejiofor, Corey Kispert
 - 🆕 **Payton Pritchard** (BOS, Young Bloods) Out: Pritchard (personal) is listed as out for Sunday's game versus Brooklyn. → dakika açılabilir: Sam Hauser, Baylor Scheierman, Jordan Walsh
-- 🆕 **Isaiah Hartenstein** (OKC, The Monk) Out: Hartenstein (back) has been ruled out for Sunday's game against the Raptors. → dakika açılabilir: Jalen Williams, Kenrich Williams, Cason Wallace
 - Sakatlık listesinden çıkanlar (sahipli): Trey Murphy III, Victor Wembanyama, Tobias Harris, Kawhi Leonard
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-14 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: ilk 5'te başladı (normalde yedek); ilk beşe girdi; Norman Powell yokken 26dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor; Caleb Wilson yokken 24dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce) — o maçta Norman Powell, Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); ilk beşe girdi; Caleb Wilson yokken 24dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce); Norman Powell yokken 26dk (normalde 17) ama o maçlarda Caleb Wilson da yoktu ve yakında dönüyor — o maçta Caleb Wilson, Norman Powell oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 19dk 11.7p 3.0r 1.0s 2.7 3PM FG %52 · gelecek hafta 3 maç
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-12-04
-  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~16); normalinin çok üstünde üretti (top çalma, üçlük); dakikası arttı: son 3 maç 27dk (önceki maçlar 15); Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~14.12 bekleniyor (gelecek haftadan önce); Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor — o maçta Norman Powell, Caleb Wilson oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~16); normalinin çok üstünde üretti (top çalma, üçlük); dakikası arttı: son 3 maç 27dk (önceki maçlar 15); Caleb Wilson yokken 20dk (normalde 11) ama o maçlarda Norman Powell da yoktu ve yakında dönüyor; Norman Powell yokken 20dk (normalde 5); Norman Powell dönüşü ~14.12 bekleniyor (gelecek haftadan önce) — o maçta Caleb Wilson, Norman Powell oynamadı → büyük ihtimalle onların dakikası
   - son 2 maç: 20dk 11.0p 1.0r 1.5s 1.5 3PM FG %53 · gelecek hafta 3 maç
 - **Dominick Barlow (PHI)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: ilk beşe girdi; Dean Wade yokken 20dk (normalde 16) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor; Jaylen Brown yokken 20dk (normalde 16) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor
@@ -57,7 +57,7 @@ _Son maç günü: 2026-12-13_
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 25); ilk beşe girdi; LaMelo Ball yokken 30dk (normalde 23) ama o maçlarda Anthony Edwards da yoktu ve yakında dönüyor
   - son 1 maç: 24dk 13.0p 0.0r 3.0 3PM FG %33 · gelecek hafta 4 maç
 - **Ja'Kobi Gillespie (SAS)** — ROS Top 100–150+ · görüş 2026-11-24
-  - Veride: beklenenden çok dakika aldı: 24dk (beklenen ~11); normalinin çok üstünde üretti (top çalma, üçlük, FG%) — o maçta Dylan Harper, Keldon Johnson, De'Aaron Fox oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 24dk (beklenen ~11); normalinin çok üstünde üretti (top çalma, üçlük, FG%) — o maçta De'Aaron Fox, Keldon Johnson, Dylan Harper oynamadı → büyük ihtimalle onların dakikası
   - son 1 maç: 24dk 17.0p 1.0r 5.0s 1.0b 5.0 3PM FG %75 · gelecek hafta 4 maç
 - **Jake LaRavia (LAL)** — ROS Top 150–150+ · görüş 2026-12-11
   - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Luka Doncic yokken 29dk (normalde 25); Luka Doncic dönüşü ~16.12 bekleniyor (gelecek haftadan önce)
@@ -76,7 +76,7 @@ _Son maç günü: 2026-12-13_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H8, Wonderkid): benim ilk 10 38 maç vs Wonderkid 35
-- H8 önerilen ilk 10: Tyler Herro 4, Norman Powell 4, Matisse Thybulle 4, Moussa Diabate 4, Kel'el Ware 4, Grayson Allen 4, Charles Bassey 4, Zach LaVine 3, Austin Reaves 4, Karl-Anthony Towns 3 · yedek: Alex Caruso 3, Reed Sheppard† 4
+- H8 önerilen ilk 10: Charles Bassey 4, Norman Powell 4, Austin Reaves 4, Matisse Thybulle 4, Moussa Diabate 4, Tyler Herro 4, Zach LaVine 3, Grayson Allen 4, Kel'el Ware 4, Karl-Anthony Towns 3 · yedek: Reed Sheppard† 4, Alex Caruso 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Wonderkid'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, FT% · geride TO · punt: AST (69%)
 - En yakın alternatif: Reed Sheppard ↔ Norman Powell (PTS -21%, FT% +7%, TO +3%)
