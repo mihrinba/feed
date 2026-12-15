@@ -101,15 +101,11 @@
     ],
     "up": "Top 100",
     "up_if": "if he keeps starting",
-    "why": "dönem ~14.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı",
+    "why": "",
     "label": "STREAM",
     "role": "borrowed",
     "at": "2026-12-07",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-12-14",
-     "source": "görüş"
-    }
+    "window": null
    },
    "note": "Grayson Allen'den iyi değil (görüşe göre)"
   },
@@ -289,11 +285,7 @@
     "label": null,
     "role": "borrowed",
     "at": "2026-12-13",
-    "window": {
-     "tier": "150+",
-     "end": "2026-12-14",
-     "source": "görüş"
-    }
+    "window": null
    }
   },
   {
@@ -509,17 +501,40 @@
  ],
  "protected": [
   "Karl-Anthony Towns",
-  "Austin Reaves",
-  "Tyler Herro"
+  "Tyler Herro",
+  "Austin Reaves"
  ],
  "alerts": [],
- "matchup": null,
- "next": {
-  "week": 8,
+ "matchup": {
   "opp": "Wonderkid",
-  "mine": 38,
+  "lead": [
+   "REB",
+   "FG%"
+  ],
+  "trail": [
+   "PTS",
+   "AST",
+   "STL",
+   "BLK",
+   "3PM",
+   "FT%",
+   "TO"
+  ],
+  "gp": [
+   7,
+   8
+  ],
+  "left": [
+   29,
+   28
+  ]
+ },
+ "next": {
+  "week": 9,
+  "opp": "Game Time Decision",
+  "mine": 37,
   "theirs": 35,
-  "this_week": true
+  "this_week": false
  },
  "checks": [
   {
@@ -601,20 +616,20 @@
  },
  "lineup": {
   "start": [
-   "Matisse Thybulle",
-   "Karl-Anthony Towns",
-   "Kel'el Ware",
    "Grayson Allen",
-   "Moussa Diabate",
-   "Norman Powell",
-   "Charles Bassey",
-   "Austin Reaves",
+   "Karl-Anthony Towns",
    "Zach LaVine",
-   "Tyler Herro"
+   "Charles Bassey",
+   "Tyler Herro",
+   "Kel'el Ware",
+   "Matisse Thybulle",
+   "Austin Reaves",
+   "Alex Caruso",
+   "Moussa Diabate"
   ],
   "bench": [
    "Reed Sheppard",
-   "Alex Caruso"
+   "Norman Powell"
   ]
  },
  "my_roster": [
@@ -677,6 +692,24 @@
    }
   },
   {
+   "name": "Moussa Diabate",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 60",
+     "Top 100"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "ROSTER · SELL HIGH",
+    "role": "own",
+    "at": "2026-12-14",
+    "window": null
+   }
+  },
+  {
    "name": "Zach LaVine",
    "view": {
     "week": "Top 100",
@@ -695,7 +728,25 @@
    }
   },
   {
-   "name": "Moussa Diabate",
+   "name": "Matisse Thybulle",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": "Top 60",
+    "up_if": "if minutes reach 27+",
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-12-05",
+    "window": null
+   }
+  },
+  {
+   "name": "Norman Powell",
    "view": {
     "week": "Top 100",
     "ros": "Top 100",
@@ -706,9 +757,9 @@
     "up": null,
     "up_if": null,
     "why": "",
-    "label": "ROSTER · SELL HIGH",
+    "label": "ROSTER · BUY LOW",
     "role": "own",
-    "at": "2026-12-14",
+    "at": "2026-12-13",
     "window": null
    }
   },
@@ -753,64 +804,6 @@
    }
   },
   {
-   "name": "Matisse Thybulle",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 27+",
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-12-05",
-    "window": null
-   }
-  },
-  {
-   "name": "Charles Bassey",
-   "view": {
-    "week": "150+",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": null,
-    "role": "borrowed",
-    "at": "2026-12-13",
-    "window": {
-     "tier": "150+",
-     "end": "2026-12-14",
-     "source": "görüş"
-    }
-   }
-  },
-  {
-   "name": "Norman Powell",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 60",
-     "Top 100"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "ROSTER · BUY LOW",
-    "role": "own",
-    "at": "2026-12-13",
-    "window": null
-   }
-  },
-  {
    "name": "Alex Caruso",
    "view": {
     "week": "Top 100",
@@ -830,6 +823,24 @@
      "end": "2027-03-02",
      "source": "görüş"
     }
+   }
+  },
+  {
+   "name": "Charles Bassey",
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": null,
+    "role": "borrowed",
+    "at": "2026-12-13",
+    "window": null
    }
   },
   {
@@ -1047,7 +1058,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-14T21:02:51+00:00",
- "last_game_date": "2026-12-13",
+ "generated_utc": "2026-12-15T05:00:18+00:00",
+ "last_game_date": "2026-12-14",
  "notes": []
 }

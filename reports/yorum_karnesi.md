@@ -1,27 +1,27 @@
-# Claude görüş karnesi: 2026-12-13
+# Claude görüş karnesi: 2026-12-14
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 192 | 186 | 3.28 | 33% | 72/83/37 | 27/129/36 |
-| v8 | 288 | 254 | 240 | 3.64 | 47% | 70/146/38 | 26/190/38 |
-| v9 | 389 | 360 | 343 | 3.59 | 48% | 77/231/49 | 31/276/48 |
-| v10 | 664 | 588 | 544 | 3.75 | 51% | 133/377/69 | 75/414/90 |
-| v11 | 633 | 567 | 493 | 4.25 | 69% | 156/365/35 | 108/414/34 |
-| v12 | 652 | 541 | 430 | 4.41 | 75% | 205/311/18 | 174/340/20 |
-| v13 | 1721 | 1036 | 305 | 4.37 | 74% | 329/661/34 | 253/746/25 |
+| v7 | 213 | 195 | 186 | 3.29 | 37% | 75/83/37 | 29/132/34 |
+| v8 | 288 | 257 | 243 | 3.65 | 49% | 72/146/39 | 27/193/37 |
+| v9 | 389 | 364 | 346 | 3.6 | 49% | 79/233/49 | 34/280/45 |
+| v10 | 664 | 584 | 550 | 3.73 | 49% | 129/373/73 | 79/410/86 |
+| v11 | 633 | 569 | 504 | 4.25 | 69% | 154/366/38 | 111/414/33 |
+| v12 | 652 | 546 | 443 | 4.41 | 75% | 212/308/19 | 174/344/21 |
+| v13 | 1721 | 1098 | 387 | 4.36 | 73% | 347/701/38 | 275/785/26 |
 
 ## Öneriler (otomatik)
 
-- **high** On Lock, the luck-adjusted rank alone beat our tier 79 times vs 68. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **high** On -, the luck-adjusted rank alone beat our tier 105 times vs 74. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **high** On Fade, the luck-adjusted rank alone beat our tier 16 times vs 6. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
+- **high** On Lock, the luck-adjusted rank alone beat our tier 77 times vs 70. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
+- **high** On -, the luck-adjusted rank alone beat our tier 99 times vs 80. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
+- **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 6 of 6 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **high** On Stash, the luck-adjusted rank alone beat our tier 5 times vs 1. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **mid** Lint 'k555_schedule' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 57 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_min_range' fired 18 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 67 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 52 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'num_not_in_data' fired 15 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
@@ -30,13 +30,13 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 124 | 75 | 50 | 21 | 12 / 9 |
+| bbm_box | 192 | 182 | 124 | 75 | 52 | 21 | 11 / 10 |
 | dan_x | 30 | 26 | 20 | 1 | 1 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
-- Ausar Thompson (v7, Lock · Top 100): Called Top 100. Played like #19 (Top 25) over 17 games, since it was written. Same as the no-AI guess.
-- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #63 (Top 75) over 17 games, since it was written. Same as the no-AI guess.
-- Duncan Robinson (v7, Fade · Top 100): Called Top 100. Played like #158 (Below 150) over 10 games, since it was written. Same as the no-AI guess.
-- Jalen Suggs (v7, Stash · Top 75): Called Top 75. Played like #152 (Below 150) over 12 games, since his return. Closer than the no-AI guess (Top 50). Upside Top 50 not reached.
-- Domantas Sabonis (v7, Lock · Top 50): Called Top 50. Played like #121 (Top 125) over 16 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
+- Aaron Gordon (v7, Lock · Top 150): Called Top 150. Played like #201 (Below 150) over 16 games, since it was written. Same as the no-AI guess.
+- Ausar Thompson (v7, Lock · Top 100): Called Top 100. Played like #16 (Top 25) over 18 games, since it was written. Same as the no-AI guess.
+- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #62 (Top 75) over 18 games, since it was written. Same as the no-AI guess.
+- Duncan Robinson (v7, Fade · Top 100): Called Top 100. Played like #160 (Below 150) over 11 games, since it was written. Same as the no-AI guess.
+- Domantas Sabonis (v7, Lock · Top 50): Called Top 50. Played like #127 (Top 150) over 16 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
