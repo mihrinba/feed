@@ -15,7 +15,7 @@ _Son maç günü: 2026-12-14_
 - **Reed Sheppard (HOU)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-13 · H9 2 maç · son 3 maç: 17dk 4.7p 1.0r 1.3 3PM FG %26 — Neemias Queta'den iyi değil (görüşe göre)
 - **Gui Santos (GSW)** — ROS 150+ · ↑ Top 150 (if minutes reach 30) · görüş 2026-12-15 · H9 4 maç · son 3 maç: 24dk 9.3p 1.3r 1.3 3PM FG %44 — Neemias Queta'den iyi değil (görüşe göre)
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 · H9 4 maç · son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 — Neemias Queta'den iyi değil (görüşe göre)
-- **Quentin Grimes (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-11 · H9 4 maç · son 2 maç: 40dk 21.5p 5.0r 1.5s 3.5 3PM FG %45 — Neemias Queta'den iyi değil (görüşe göre)
+- **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H9 4 maç · son 3 maç: 17dk 8.3p 5.3r 2.3 3PM FG %39 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 12/14/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
@@ -43,7 +43,7 @@ _Son maç günü: 2026-12-14_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Trey Murphy III, Moritz Wagner, Nolan Traore oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Nolan Traore, Trey Murphy III, Moritz Wagner oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · gelecek hafta 4 maç
 - **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
   - Veride: ilk beşe girdi
@@ -66,7 +66,7 @@ _Son maç günü: 2026-12-14_
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-14 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 18dk 10.0p 3.3r 2.3 3PM FG %50 · gelecek hafta 3 maç
-- **Quentin Grimes (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-11 — Neemias Queta'den iyi değil (görüşe göre)
+- **Quentin Grimes (LAL)** — ROS Top 150–150+ · görüş 2026-12-15
   - Veride: beklenenden çok dakika aldı: 40dk (beklenen ~29); normalinin çok üstünde üretti (üçlük, top çalma); hücumda daha fazla top alıyor — o maçta Luka Doncic oynamadı → büyük ihtimalle onların dakikası
   - son 2 maç: 40dk 21.5p 5.0r 1.5s 3.5 3PM FG %45 · gelecek hafta 4 maç
 
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-14_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, FG% · geride STL, BLK, 3PM, FT%, TO · oynanan maç 9–8 · kalan maç 29–28
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Kel'el Ware 3, Matisse Thybulle 4, Grayson Allen 4, Tyler Herro 3, Zach LaVine 3, Austin Reaves 4, Goga Bitadze† 4, Alex Caruso 4, Karl-Anthony Towns 4, Moussa Diabate 4 · yedek: Norman Powell 3, Neemias Queta 2
+- H9 önerilen ilk 10: Matisse Thybulle 4, Moussa Diabate 4, Alex Caruso 4, Tyler Herro 3, Goga Bitadze† 4, Grayson Allen 4, Kel'el Ware 3, Zach LaVine 3, Austin Reaves 4, Karl-Anthony Towns 4 · yedek: Norman Powell 3, Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (7%)
 - En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +20%, REB -13%, STL +5%, BLK -13%, 3PM +17%, FG% -4%, TO -5%)
