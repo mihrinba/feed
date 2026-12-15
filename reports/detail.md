@@ -45,14 +45,14 @@
 - +0.8 Noah Clowney (BKN) · son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · dakikası arttı: son 3 maç 32dk (önceki maçlar 23) · gelecek hafta 4 maç · dün gece ilk 5: 38dk 21.0p 4.0r 1.0s 1.0b 2.0 3PM FG %46 (maç değeri +4.7)
 - +0.7 Scoot Henderson (POR) · son 2 maç: 23dk 14.0p 3.0r 1.0s 3.0 3PM FG %45 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~15.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%6, %17 sahipli)
 - +0.6 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 3 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 Johnny Furphy (IND) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
 - +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.5 Derrick Jones Jr. (LAC) · son 2 maç: 28dk 11.0p 4.5r 1.0s 2.0 3PM FG %53 · gelecek hafta 4 maç
 - +0.4 Julian Champagnie (SAS) · son 2 maç: 31dk 4.0p 5.5r 1.0 3PM FG %17 · gelecek hafta 4 maç
 - +0.4 Ja'Kobi Gillespie (SAS) · son 1 maç: 24dk 17.0p 1.0r 5.0s 1.0b 5.0 3PM FG %75 · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %4 sahipli)
@@ -60,13 +60,13 @@
 - +0.1 Jordan Hawkins (CHI) · son 1 maç: 28dk 19.0p 1.0r 3.0s 3.0 3PM FG %53 · dakikası arttı: son 3 maç 27dk (önceki maçlar 15) · Caleb Wilson yokken 20dk (normalde 11); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.0 Terrence Shannon Jr. (MIN) · son 1 maç: 24dk 13.0p 0.0r 3.0 3PM FG %33 · dakikası arttı: son 3 maç 30dk (önceki maçlar 25) · ilk beşe girdi · gün gün: Shannon (wrist) has been ruled out for Monday's game against Utah. · gelecek hafta 4 maç
 - -0.2 Tolu Smith (DET) · son 3 maç: 23dk 7.0p 9.0r 1.7b FG %67 · dakikası arttı: son 3 maç 23dk (önceki maçlar 5) · Jalen Duren yokken 10dk (normalde 2); Jalen Duren dönüşü ~16.12 bekleniyor (gelecek haftadan önce) · Cade Cunningham yokken 15dk (normalde 4) ama o maçlarda Jalen Duren da yoktu ve yakında dönüyor · gelecek hafta 4 maç (2 back-to-back)
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
 - -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
-- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
-- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
-- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
-- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
+- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
 - -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
+- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
+- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
 
 ## 2026-12-14 gecesi boştakilerden öne çıkanlar
 - Baylor Scheierman (BOS) yedek: 26dk 25.0p 14.0r 2.0s 5.0 3PM FG %75

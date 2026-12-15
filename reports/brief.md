@@ -36,8 +36,8 @@ _Son maç günü: 2026-12-14_
 - Board'dan çıkanlar: Trey Lyles, Peyton Watson, Buddy Hield, Precious Achiuwa, Mikel Brown Jr, Collin Gillespie, Brice Sensabaugh, Tre Jones, Allen Graves
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
+- 🆕 **Darryn Peterson** (UTA, TheHouseNegroCollective) Out: Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports. → dakika açılabilir: Brice Sensabaugh, Josh Green, Svi Mykhailiuk
 - 🆕 **De'Aaron Fox** (SAS, Nevermind) Out: Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports. → dakika açılabilir: Julian Champagnie, Keldon Johnson, Ja'Kobi Gillespie
-- 🆕 **Darryn Peterson** (UTA, TheHouseNegroCollective) Out: Peterson has been ruled out for the remainder of Monday's game against Minnesota due to a right adductor injury. He'll end with one point (0-1 FG, 0-1 3Pt, 1-2  → dakika açılabilir: Brice Sensabaugh, Josh Green, Svi Mykhailiuk
 - 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Out: Leonard (knee) was recalled from the G League's Raptors 905 on Monday. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
 - Sakatlık listesinden çıkanlar (sahipli): Luguentz Dort, Neemias Queta, Paul George, Norman Powell, LaMelo Ball, Khaman Maluach, Jaren Jackson Jr., Kyshawn George
 
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-14_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, FG% · geride STL, BLK, 3PM, FT%, TO · oynanan maç 9–8 · kalan maç 29–28
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Matisse Thybulle 4, Zach LaVine 3, Grayson Allen 4, Tyler Herro 3, Kel'el Ware 3, Alex Caruso 4, Goga Bitadze† 4, Austin Reaves 4, Moussa Diabate 4, Karl-Anthony Towns 4 · yedek: Neemias Queta 2, Norman Powell 3
+- H9 önerilen ilk 10: Kel'el Ware 3, Goga Bitadze† 4, Tyler Herro 3, Grayson Allen 4, Moussa Diabate 4, Austin Reaves 4, Alex Caruso 4, Zach LaVine 3, Matisse Thybulle 4, Karl-Anthony Towns 4 · yedek: Norman Powell 3, Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (7%)
 - En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +20%, REB -13%, STL +5%, BLK -13%, 3PM +17%, FG% -4%, TO -5%)
