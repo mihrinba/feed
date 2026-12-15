@@ -11,8 +11,8 @@ _Son maç günü: 2026-12-14_
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H9 4 maç · son 2 maç: 22dk 3.5p 3.5r 1.0s — Grayson Allen'den iyi değil (görüşe göre)
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-14 · H9 4 maç · son 2 maç: 16dk 1.5p 6.0r 1.5b — Grayson Allen'den iyi değil (görüşe göre)
-- **Scoot Henderson (POR)** — ROS 150+ · WATCH · ↑ Top 100 (if 34 min at 46% FG) · görüş 2026-12-12 · H9 4 maç · son 2 maç: 23dk 14.0p 3.0r 1.0s 3.0 3PM FG %45 — Grayson Allen'den iyi değil (görüşe göre)
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 · H9 4 maç · son 3 maç: 27dk 9.3p 9.0r 1.3b FG %57 — Grayson Allen'den iyi değil (görüşe göre)
+- **Scoot Henderson (POR)** — ROS 150+ · WATCH · ↑ Top 100 (if 34 min at 46% FG) · görüş 2026-12-12 · H9 4 maç · son 2 maç: 23dk 14.0p 3.0r 1.0s 3.0 3PM FG %45 — Grayson Allen'den iyi değil (görüşe göre)
 - **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H9 4 maç · son 3 maç: 17dk 8.3p 5.3r 2.3 3PM FG %39 — Grayson Allen'den iyi değil (görüşe göre)
 - **Quentin Grimes (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-11 · H9 4 maç · son 1 maç: 39dk 24.0p 2.0r 1.0s 2.0 3PM FG %41 — Grayson Allen'den iyi değil (görüşe göre)
 - **Dominick Barlow (PHI)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-05 · H9 4 maç · son 3 maç: 17dk 8.0p 3.0r FG %65 — Grayson Allen'den iyi değil (görüşe göre)
@@ -44,10 +44,10 @@ _Son maç günü: 2026-12-14_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: 28dk (beklenen ~18) ama maç 32 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FG%); dakikası arttı: son 3 maç 28dk (önceki maçlar 14); ilk beşe girdi — o maçta Franz Wagner, Paolo Banchero oynamadı → büyük ihtimalle onların dakikası
+  - Veride: 28dk (beklenen ~18) ama maç 32 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FG%); dakikası arttı: son 3 maç 28dk (önceki maçlar 14); ilk beşe girdi — o maçta Paolo Banchero, Franz Wagner oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 27dk 9.3p 9.0r 1.3b FG %57 · gelecek hafta 4 maç
 - **Noah Clowney (BKN)** — ROS 150+ · görüş 2026-12-05
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Moritz Wagner, Trey Murphy III, Nolan Traore oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Nolan Traore, Moritz Wagner, Trey Murphy III oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · gelecek hafta 4 maç
 - **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
   - Veride: ilk beşe girdi
@@ -78,7 +78,7 @@ _Son maç günü: 2026-12-14_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde REB, FG% · geride PTS, AST, STL, BLK, 3PM, FT%, TO · oynanan maç 7–8 · kalan maç 29–28
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Grayson Allen 4, Karl-Anthony Towns 4, Zach LaVine 3, Charles Bassey 4, Tyler Herro 3, Kel'el Ware 3, Matisse Thybulle 4, Austin Reaves 4, Alex Caruso 4, Moussa Diabate 4 · yedek: Reed Sheppard† 2, Norman Powell 3
+- H9 önerilen ilk 10: Grayson Allen 4, Karl-Anthony Towns 4, Matisse Thybulle 4, Alex Caruso 4, Kel'el Ware 3, Tyler Herro 3, Zach LaVine 3, Austin Reaves 4, Moussa Diabate 4, Charles Bassey 4 · yedek: Reed Sheppard† 2, Norman Powell 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Reed Sheppard G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Norman Powell ↔ Charles Bassey (PTS +14%, REB -15%, STL +5%, BLK -11%, 3PM +17%, FG% -5%)
