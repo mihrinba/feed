@@ -1,5 +1,5 @@
-# H8 Wonderkid: Sheppard bırak + Queta aktif et (ekleme yok); lineup kilidi bugün
-**Bu hafta:** Wonderkid (H8, 14–20 Ara). Benim ilk 10 38 maç vs 35; Holmgren (rakip) yok. Kalan ekleme hakkı 3, FAAB $11.
-**Verilen kararlar:** 10 Ara +Sheppard −Hield; 14 Ara öneri: Sheppard bırak, Queta (IL) aktif — Queta sakat değil, Yahoo kadroyu dondurur. Goodwin kovalanmadı (Bassey / Queta'dan bir kademe iyi değil).
-**Pazartesi kilidine kadar:** işlemi ilk maçtan önce yap; Powell son haberi (Pzt oynama ~%60).
-**İzlenecekler:** Green dönüşü (Bassey rolü), Allen penceresi ~18 Ara, Mark Williams (~3 Şub), Cade ~27 Ara. H9 rakip Game Time Decision (J. Johnson Pzt yok).
+# H8 Wonderkid: lineup kilitli; bugün Bassey→Champagnie teklifi (H9'dan oynar)
+**Bu hafta:** Wonderkid (14–20 Ara), kilitli. FG% önde, REB çekişmeli, PTS/3PM/AST geride. Ekleme hakkı 3, FAAB $11. H9 rakip: Game Time Decision (Johnson Out).
+**Verilen kararlar:** 14 Ara Sheppard bırakıldı, Queta aktif. 15 Ara öneri: Bassey bırak, Champagnie al $3 (bir kademe iyi, 3PM/FT%/STL uyumu, 4 maç).
+**Pazartesi kilidine kadar:** Pazar (20 Ara) H9 dizilişi; Allen'in dakikası Knueppel dönünce düşebilir; waiver sonucuna bak.
+**İzlenecekler:** Fox ~6 Oca, Horford durumu, Harper dönüşü, R. Williams III dakikası (24+).
