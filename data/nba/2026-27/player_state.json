@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:57:41Z",
+ "updated": "2026-12-15T05:05:17Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -5500,7 +5500,7 @@
    ],
    "scenarios": [],
    "now_why": "Starting point guard at 30 managed minutes; sits one night of each back-to-back.",
-   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sits one night of each back-to-back and plays fewer minutes than two seasons ago. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. At 34 minutes he ranks about 72nd; at 28 he falls to about 123rd, in the Top 150.",
+   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sits one night of each back-to-back, and was ruled out against New York after playing the night before. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. At 34 minutes he is a Top 100 player, at 28 a Top 150 player.",
    "deps": [
     {
      "k": "starter",
@@ -5520,7 +5520,12 @@
     "min": 30,
     "b2b": "rests",
     "why": "Starting at about 30 managed minutes and sitting one night of each back-to-back for the knee.",
-    "at": "2026-11-28T17:53:32Z"
+    "at": "2026-11-28T17:53:32Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "knee; second night of a back-to-back"
+    }
    },
    "history": [
     {
@@ -5624,8 +5629,10 @@
      "rv": 10
     }
    ],
-   "outlook_at": "2026-12-06T12:58:18Z",
-   "checked_at": "2026-12-06T12:57:07Z"
+   "outlook_at": "2026-12-15T05:05:17Z",
+   "checked_at": "2026-12-15T05:05:17Z",
+   "return": "2026-12-16",
+   "return_src": "espn"
   },
   "Tari Eason": {
    "rank_now": 118,
@@ -20201,11 +20208,16 @@
    "window": "",
    "scenarios": [],
    "now_why": "Traded to Brooklyn; the New Orleans role of about 34 minutes is untested there.",
-   "outlook": "Starting wing who shoots threes and steals at about 34 minutes, 5 threes on his last night in New Orleans. He was traded to Brooklyn with Jordan Poole for Michael Porter Jr. and Terance Mann, so his minutes and shots depend on the new rotation, which is not known yet. At 34 minutes his line is Top 35.",
+   "outlook": "Starting wing at about 33 minutes who scores through threes and free throws and adds steals. Sore knees kept him out of his second game for Brooklyn, the same problem that cost him several games in New Orleans, so availability is the main risk. His line holds if the shots settle near his usual 17 per 36; at 30 minutes it weakens a full tier.",
    "deps": [
     {
      "k": "starter",
      "v": true
+    },
+    {
+     "k": "min",
+     "lo": 30,
+     "hi": 36
     },
     {
      "k": "team",
@@ -20215,10 +20227,15 @@
    "proj": {
     "min": 33,
     "why": "A 33-minute starting wing again now that the knee limit is over; his shooting holds at his usual rates.",
-    "at": "2026-11-24T04:58:44Z"
+    "at": "2026-11-24T04:58:44Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "knees; out his second game for Brooklyn"
+    }
    },
-   "outlook_at": "2026-12-11T10:03:15Z",
-   "checked_at": "2026-12-11T10:03:15Z",
+   "outlook_at": "2026-12-15T05:05:17Z",
+   "checked_at": "2026-12-15T05:05:17Z",
    "rv": 13,
    "change_why": "traded to Brooklyn",
    "at": "2026-12-11T10:03:15Z",
@@ -20343,7 +20360,9 @@
      "rv": 13,
      "now_why": "Starting wing at 33 minutes with fewer shots than last season; sore knees are costing games."
     }
-   ]
+   ],
+   "return": "2026-12-16",
+   "return_src": "espn"
   },
   "Karlo Matkovic": {
    "rank_now": 264,
@@ -28577,8 +28596,8 @@
   "Jalen Duren": {
    "tag": null,
    "scenarios": [],
-   "window": "out until ~Dec 16",
-   "window_end": "2026-12-16",
+   "window": "out until ~Dec 18",
+   "window_end": "2026-12-18",
    "rank_now": 52,
    "role": "own",
    "tier": "Top 60",
@@ -28587,12 +28606,15 @@
     "Top 35",
     "Top 100"
    ],
-   "now_why": "Cleared for on-court work, day to day; first games back on a short ramp.",
-   "outlook": "Out with a right hamstring strain, then a left ankle sprain during rehab; he is now cleared for on-court work and listed day to day, with ESPN estimating a return within days. Healthy, he is Detroit's starting center at about 27 minutes: points, double-digit rebounds, an elite field-goal rate and some blocks, on shorter minutes at first. Cade Cunningham's absence does not change his role.",
+   "now_why": "Cleared for on-court work, then doubtful again; return slips to about Dec 18.",
+   "outlook": "Detroit's starting center when healthy at about 27 minutes: points, double-digit rebounds, a very high field-goal rate and some blocks, with a short ramp over his first games back. A right hamstring strain was followed by a left ankle sprain in rehab, and the hamstring is named again in the latest report, so soft-tissue setbacks are the risk. Cade Cunningham's absence does not change his role.",
    "deps": [
     {
      "k": "starter",
      "v": true
+    },
+    {
+     "k": "out"
     },
     {
      "k": "team",
@@ -28609,17 +28631,17 @@
     "why": "Last season's starting role sets his rates at about 27 minutes, after a short ramp over his first games back.",
     "at": "2026-12-06T06:51:40Z"
    },
-   "return": "2026-12-16",
+   "return": "2026-12-18",
    "trigger": {
     "if": "returns and plays 25+ minutes",
     "then": "ROSTER"
    },
    "return_src": "espn",
    "rv": 13,
-   "outlook_at": "2026-12-12T05:03:00Z",
-   "changes": "Cleared for on-court work; ESPN says Dec 13, we keep Dec 16",
+   "outlook_at": "2026-12-15T05:05:17Z",
+   "changes": "Doubtful again on Dec 14 with hamstring and ankle named; date moved from Dec 16 to Dec 18",
    "at": "2026-12-12T05:03:00Z",
-   "checked_at": "2026-12-12T05:03:00Z",
+   "checked_at": "2026-12-15T05:05:17Z",
    "history": [
     {
      "at": "2026-12-11T05:22:16Z",
@@ -28719,7 +28741,8 @@
      "rv": 13,
      "now_why": "Hamstring strain since Oct 23, listed week to week; a 27-minute starting center when back."
     }
-   ]
+   ],
+   "change_why": "hamstring setback, date moved"
   },
   "Paul Reed": {
    "role": "out",
@@ -33088,7 +33111,7 @@
    "window": "",
    "window_end": null,
    "now_why": "Starting wing at about 25 minutes; steals carry the value, Reaves is back.",
-   "outlook": "Starting wing for the Lakers at about 22 minutes, a defensive specialist who barely shoots. Steals carry his value, with blocks and threes behind them, while points, rebounds and assists stay thin. He has started beside Austin Reaves all season and gains minutes only when Reaves or Walker Kessler sits. A sore back and two seasons lost to injuries make health the main risk.",
+   "outlook": "Starting wing for the Lakers at about 22 minutes, a defensive specialist who barely shoots. Steals carry his value, with blocks and threes behind them, while points, rebounds and assists stay thin. He gains minutes when Luka Doncic, Austin Reaves or Walker Kessler sits: 27 in the three games Doncic missed, against 24 with him. Health is the main risk after two seasons lost to injuries.",
    "deps": [
     {
      "k": "starter",
@@ -33117,9 +33140,9 @@
     "why": "Starting wing at about 22 minutes, down from 24 after four games of 21 to 23 and one short night with a sore back; steals near this season's starter rate.",
     "at": "2026-12-05T05:04:21Z"
    },
-   "checked_at": "2026-12-14T20:57:53Z",
+   "checked_at": "2026-12-15T05:05:17Z",
    "at": "2026-12-05T05:04:21Z",
-   "outlook_at": "2026-12-05T05:04:21Z",
+   "outlook_at": "2026-12-15T05:05:17Z",
    "change_why": "22 minutes after a short night",
    "rv": 13,
    "history": [
@@ -34215,7 +34238,7 @@
    "window_end": null,
    "scenarios": [],
    "rank_now": 170,
-   "outlook": "Milwaukee's second scorer behind Tyler Herro at about 28 minutes, a starting role that held after a stretch in the low to mid 20s. Myles Turner's long absence has not changed his role: the extra center minutes went to Kel'el Ware, and Jaquez has played 30 over the last five. His threes have fallen from two to one a night.",
+   "outlook": "Milwaukee's second scorer behind Tyler Herro at about 28 minutes, a starting role that held after a stretch in the low to mid 20s. Myles Turner's long absence has not raised his role, and he has played about 29 over the last five. A right ankle impingement has now cost him games twice, so availability is a small risk.",
    "deps": [
     {
      "k": "starter",
@@ -34235,15 +34258,20 @@
    "proj": {
     "min": 28,
     "why": "Second scorer at about 28 minutes, 29.6 over his last five; threes cool from 44% toward 32%.",
-    "at": "2026-12-11T05:22:00Z"
+    "at": "2026-12-11T05:22:00Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "ankle; out against Dallas"
+    }
    },
    "rv": 13,
    "trigger": {
     "if": "averages 31+ minutes over his next five",
     "then": "WATCH"
    },
-   "outlook_at": "2026-12-11T10:03:15Z",
-   "checked_at": "2026-12-12T05:03:00Z",
+   "outlook_at": "2026-12-15T05:05:17Z",
+   "checked_at": "2026-12-15T05:05:17Z",
    "at": "2026-12-12T05:03:00Z",
    "history": [
     {
@@ -34337,7 +34365,9 @@
      "change_why": "minutes down to 22 to 25",
      "now_why": "Second scorer, but down to 22 to 25 minutes in a crowded Milwaukee rotation."
     }
-   ]
+   ],
+   "return": "2026-12-16",
+   "return_src": "espn"
   },
   "Ryan Rollins": {
    "ros_range": [
@@ -34529,7 +34559,7 @@
    "window_end": null,
    "scenarios": [],
    "rank_now": 217,
-   "outlook": "Milwaukee's starting forward and a low-usage option behind Tyler Herro and Jaime Jaquez Jr. An adductor problem has him out Saturday, a short absence. Myles Turner's long absence has not raised his role (25 minutes without him, 28 with him). He gives a little of everything and not enough of anything; even 30 minutes leaves him outside the Top 150.",
+   "outlook": "Milwaukee's starting forward and a low-usage option behind Tyler Herro and Jaime Jaquez Jr. A sore adductor has kept him out two straight games. Myles Turner's long absence has not raised his role: 24 minutes in the five games Turner missed, 28 with him. He gives a little of everything and not enough of anything; even 30 minutes leaves him outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -34541,20 +34571,20 @@
     }
    ],
    "now_why": "Low-usage starting forward at 28 minutes; out Saturday with an adductor problem.",
-   "outlook_at": "2026-12-12T05:03:00Z",
+   "outlook_at": "2026-12-15T05:05:17Z",
    "proj": {
     "min": 28,
     "why": "Same starting role at about 28 minutes; free throws recover and steals cool toward last season.",
     "dtd": {
      "call": "out",
-     "games": 1,
-     "why": "adductor; out Saturday at Memphis"
+     "games": 2,
+     "why": "adductor; out at Memphis and at Dallas"
     },
     "at": "2026-12-12T05:03:00Z"
    },
-   "checked_at": "2026-12-12T05:03:00Z",
+   "checked_at": "2026-12-15T05:05:17Z",
    "rv": 13,
-   "return": "2026-12-14",
+   "return": "2026-12-16",
    "at": "2026-12-12T05:03:00Z",
    "trigger": {
     "if": "plays 30+ minutes over five games",
@@ -34659,7 +34689,8 @@
       "at": "2026-11-06T19:45:00Z"
      }
     }
-   ]
+   ],
+   "return_src": "espn"
   },
   "AJ Green": {
    "role": "borrowed",
