@@ -15,7 +15,7 @@ _Son maç günü: 2026-12-14_
 - **Gui Santos (GSW)** — ROS 150+ · ↑ Top 150 (if minutes reach 30) · görüş 2026-12-15 · H9 4 maç · son 3 maç: 24dk 9.3p 1.3r 1.3 3PM FG %44 — Neemias Queta'den iyi değil (görüşe göre)
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 · H9 4 maç · son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 — Neemias Queta'den iyi değil (görüşe göre)
 - **Goga Bitadze (ORL)** — ROS 150+ · STREAM · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07 · H9 4 maç · son 3 maç: 27dk 9.3p 9.0r 1.3b FG %57 — Neemias Queta'den iyi değil (görüşe göre)
-- **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H9 4 maç · son 3 maç: 17dk 8.3p 5.3r 2.3 3PM FG %39 — Neemias Queta'den iyi değil (görüşe göre)
+- **Quentin Grimes (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-11 · H9 4 maç · son 2 maç: 40dk 21.5p 5.0r 1.5s 3.5 3PM FG %45 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 12/14/26 @ 11am PT) (sadece kontrol: karar puanına girmez)
@@ -46,7 +46,7 @@ _Son maç günü: 2026-12-14_
   - Veride: 28dk (beklenen ~18) ama maç 32 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FG%); dakikası arttı: son 3 maç 28dk (önceki maçlar 14); ilk beşe girdi — o maçta Franz Wagner, Paolo Banchero oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 27dk 9.3p 9.0r 1.3b FG %57 · gelecek hafta 4 maç
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Trey Murphy III, Moritz Wagner, Nolan Traore oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Nolan Traore, Trey Murphy III, Moritz Wagner oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · gelecek hafta 4 maç
 - **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
   - Veride: ilk beşe girdi
@@ -64,7 +64,7 @@ _Son maç günü: 2026-12-14_
   - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 20)
   - son 3 maç: 25dk 18.0p 6.0r 3.3 3PM FG %50 · gelecek hafta 3 maç
 - **Kentavious Caldwell-Pope (PHI)** — ROS 150+ · görüş 2026-12-15
-  - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Jaylen Brown yokken 27dk (normalde 23); Jaylen Brown dönüşü ~17.12 bekleniyor (gelecek haftadan önce); Dean Wade yokken 27dk (normalde 22); Dean Wade dönüşü ~17.12 bekleniyor (gelecek haftadan önce)
+  - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Dean Wade yokken 27dk (normalde 22); Dean Wade dönüşü ~17.12 bekleniyor (gelecek haftadan önce); Jaylen Brown yokken 27dk (normalde 23); Jaylen Brown dönüşü ~17.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 27dk 6.7p 1.7r 1.0s 1.3 3PM FG %39 · gelecek hafta 4 maç
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-14 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-14_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, FG% · geride STL, BLK, 3PM, FT%, TO · oynanan maç 9–8 · kalan maç 29–28
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Karl-Anthony Towns 4, Kel'el Ware 3, Grayson Allen 4, Alex Caruso 4, Tyler Herro 3, Zach LaVine 3, Charles Bassey 4, Moussa Diabate 4, Matisse Thybulle 4, Austin Reaves 4 · yedek: Neemias Queta 2, Norman Powell 3
+- H9 önerilen ilk 10: Karl-Anthony Towns 4, Zach LaVine 3, Tyler Herro 3, Kel'el Ware 3, Alex Caruso 4, Grayson Allen 4, Austin Reaves 4, Charles Bassey 4, Matisse Thybulle 4, Moussa Diabate 4 · yedek: Norman Powell 3, Neemias Queta 2
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (7%)
 - En yakın alternatif: Norman Powell ↔ Charles Bassey (PTS +15%, REB -15%, STL +5%, BLK -11%, 3PM +17%, FG% -5%)
 
