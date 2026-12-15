@@ -4,13 +4,13 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 195 | 186 | 3.29 | 37% | 75/83/37 | 29/132/34 |
-| v8 | 288 | 257 | 243 | 3.65 | 49% | 72/146/39 | 27/193/37 |
-| v9 | 389 | 364 | 346 | 3.6 | 49% | 79/233/49 | 34/280/45 |
-| v10 | 664 | 584 | 550 | 3.73 | 49% | 129/373/73 | 79/410/86 |
-| v11 | 633 | 569 | 504 | 4.25 | 69% | 154/366/38 | 111/414/33 |
-| v12 | 652 | 546 | 443 | 4.41 | 75% | 212/308/19 | 174/344/21 |
-| v13 | 1762 | 1098 | 387 | 4.36 | 73% | 347/701/38 | 275/785/26 |
+| v7 | 213 | 195 | 186 | 3.3 | 38% | 76/83/36 | 29/132/34 |
+| v8 | 288 | 257 | 243 | 3.65 | 50% | 73/146/38 | 27/193/37 |
+| v9 | 389 | 364 | 347 | 3.59 | 49% | 80/233/48 | 34/280/45 |
+| v10 | 664 | 584 | 554 | 3.72 | 48% | 129/373/73 | 79/410/86 |
+| v11 | 633 | 569 | 504 | 4.25 | 69% | 155/366/37 | 110/415/33 |
+| v12 | 652 | 546 | 443 | 4.41 | 75% | 213/308/18 | 177/342/20 |
+| v13 | 1762 | 1102 | 395 | 4.35 | 73% | 348/704/38 | 277/787/26 |
 
 ## Öneriler (otomatik)
 
@@ -35,8 +35,8 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 ## En uzak 5 çağrı
 
-- Aaron Gordon (v7, Lock · Top 150): Called Top 150. Played like #201 (Below 150) over 16 games, since it was written. Same as the no-AI guess.
+- Aaron Gordon (v7, Lock · Top 150): Called Top 150. Played like #202 (Below 150) over 16 games, since it was written. Same as the no-AI guess.
 - Ausar Thompson (v7, Lock · Top 100): Called Top 100. Played like #16 (Top 25) over 18 games, since it was written. Same as the no-AI guess.
-- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #62 (Top 75) over 18 games, since it was written. Same as the no-AI guess.
+- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #61 (Top 75) over 18 games, since it was written. Same as the no-AI guess.
 - Duncan Robinson (v7, Fade · Top 100): Called Top 100. Played like #160 (Below 150) over 11 games, since it was written. Same as the no-AI guess.
-- Domantas Sabonis (v7, Lock · Top 50): Called Top 50. Played like #127 (Top 150) over 16 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
+- Domantas Sabonis (v7, Lock · Top 50): Called Top 50. Played like #128 (Top 150) over 16 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
