@@ -5,7 +5,7 @@ _Son maç günü: 2026-12-14_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - Bırakma sırası (görüşe göre, en zayıftan): Goga Bitadze (ROS 150+ · STREAM · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-14); Grayson Allen (ROS Top 100–150+ · STREAM · dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 60 (if minutes reach 33+) · görüş 2026-12-13)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-06 · H9 3 maç · son 3 maç: 21dk 8.0p 4.3r 1.0s 1.0b 1.3 3PM FG %40 — Neemias Queta'den iyi değil (görüşe göre)
@@ -43,7 +43,7 @@ _Son maç günü: 2026-12-14_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Nolan Traore, Trey Murphy III, Moritz Wagner oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 38dk (beklenen ~23); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (FT%, sayı); dakikası arttı: son 3 maç 32dk (önceki maçlar 23) — o maçta Moritz Wagner, Trey Murphy III, Nolan Traore oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · gelecek hafta 4 maç
 - **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
   - Veride: ilk beşe girdi
@@ -77,7 +77,7 @@ _Son maç günü: 2026-12-14_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, FG% · geride STL, BLK, 3PM, FT%, TO · oynanan maç 9–8 · kalan maç 29–28
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Matisse Thybulle 4, Moussa Diabate 4, Alex Caruso 4, Tyler Herro 3, Goga Bitadze† 4, Grayson Allen 4, Kel'el Ware 3, Zach LaVine 3, Austin Reaves 4, Karl-Anthony Towns 4 · yedek: Norman Powell 3, Neemias Queta 2
+- H9 önerilen ilk 10: Kel'el Ware 3, Goga Bitadze† 4, Alex Caruso 4, Karl-Anthony Towns 4, Matisse Thybulle 4, Zach LaVine 3, Moussa Diabate 4, Austin Reaves 4, Tyler Herro 3, Grayson Allen 4 · yedek: Norman Powell 3, Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (7%)
 - En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +20%, REB -13%, STL +5%, BLK -13%, 3PM +17%, FG% -4%, TO -5%)
