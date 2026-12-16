@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:57:53Z",
+ "updated": "2026-12-16T18:03:12Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -3331,7 +3331,7 @@
     "if": "averages 29+ minutes over five games",
     "then": "WATCH"
    },
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "outlook_at": "2026-12-08T09:56:21Z",
    "at": "2026-12-08T09:56:21Z",
    "history": [
@@ -5631,7 +5631,7 @@
     }
    ],
    "outlook_at": "2026-12-15T05:05:17Z",
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "return": "2026-12-16",
    "return_src": "espn"
   },
@@ -6931,7 +6931,7 @@
     }
    ],
    "outlook_at": "2026-12-07T09:54:49Z",
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "trigger": {
     "if": "averages under 26 minutes over five games",
     "then": "BUBBLE"
@@ -8373,7 +8373,7 @@
     "why": "Lead guard at about 36 minutes, 38 over his last five; his free throws and threes lean back toward his career rates.",
     "at": "now"
    },
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "change_why": "36 minutes over last five games",
    "trigger": {
     "if": "plays under 32 minutes for three games",
@@ -11168,7 +11168,7 @@
    },
    "tag": null,
    "outlook_at": "2026-12-12T09:57:10Z",
-   "checked_at": "2026-12-12T09:57:10Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "rv": 13,
    "trigger": {
     "if": "minutes fall under 30 over five games",
@@ -16373,21 +16373,25 @@
     "Top 150"
    ],
    "role": "own",
-   "window": "",
-   "window_end": null,
+   "window": "while Fox is out",
+   "window_end": "2027-01-06",
    "scenarios": [],
-   "rank_now": 66,
-   "now_why": "Starting wing at about 29 minutes, more while Fox sits; hot steals and free throws should cool.",
-   "outlook": "Starting wing and fifth option at about 31 minutes, more when the guards sit. Steals and free throws carry his line and should cool, so the Top 100 holds only at that load. His last two games ranked 163rd despite heavy minutes, a production dip rather than a role change.",
+   "rank_now": 71,
+   "now_why": "Starting wing at about 35 minutes while De'Aaron Fox is out; about 31 once he is back.",
+   "outlook": "Starting wing and fifth option. With De'Aaron Fox out about three more weeks he has played 36 and 38 minutes in the last two games, against 31 on the season and 31 with Fox, so the Top 100 line is secure for now. Steals and free throws should cool, and when Fox returns his minutes drop back to about 31.",
    "deps": [
     {
      "k": "starter",
      "v": true
     },
     {
+     "k": "mate_out",
+     "p": "De'Aaron Fox"
+    },
+    {
      "k": "min",
-     "lo": 26,
-     "hi": 33
+     "lo": 30,
+     "hi": 37
     },
     {
      "k": "team",
@@ -16396,19 +16400,40 @@
    ],
    "proj": {
     "min": 31,
-    "why": "Starting wing at about 31 minutes, his season average and below the 33 of the last five; steals and free throws cool toward his past seasons.",
-    "at": "2026-12-05T05:04:21Z"
+    "mate": {
+     "p": "De'Aaron Fox",
+     "min_out": 35,
+     "min_back": 31,
+     "back_sure": false
+    },
+    "why": "About 31 minutes on the season, about 35 while Fox is out (35.6 in the five games he missed); steals and free throws cool toward his past seasons.",
+    "at": "2026-12-16T18:03:12Z"
    },
-   "outlook_at": "2026-12-16T12:57:48Z",
-   "checked_at": "2026-12-16T12:57:48Z",
-   "changes": "Fox out with a hamstring",
+   "outlook_at": "2026-12-16T18:03:12Z",
+   "checked_at": "2026-12-16T18:03:12Z",
+   "changes": "Fox out to about Jan 6; dated period added",
    "trigger": {
     "if": "falls under 27 minutes over five games",
     "then": "BUBBLE"
    },
-   "at": "2026-12-16T12:57:53Z",
+   "at": "2026-12-16T18:03:12Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-16T12:57:53Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 66,
+     "rv": 13,
+     "now_why": "Starting wing at about 29 minutes, more while Fox sits; hot steals and free throws should cool."
+    },
     {
      "at": "2026-12-12T05:03:00Z",
      "tier": "Top 100",
@@ -16484,22 +16509,13 @@
      "rank_now": 96,
      "rv": 13,
      "now_why": "Starting wing and fifth option at about 29 minutes; hot free throws and steals should cool."
-    },
-    {
-     "at": "2026-11-16T06:09:18Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 97,
-     "rv": 13,
-     "now_why": "Starting wing and fifth option; hot free throws and steals prop up a rank that should slide."
     }
-   ]
+   ],
+   "now_range": [
+    "Top 60",
+    "Top 100"
+   ],
+   "change_why": "Fox out about three weeks"
   },
   "Stephon Castle": {
    "tier": "Top 100",
@@ -18107,7 +18123,7 @@
     }
    },
    "outlook_at": "2026-12-08T09:56:21Z",
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "trigger": {
     "if": "plays under 28 minutes for three games",
     "then": "SELL HIGH"
@@ -20696,7 +20712,7 @@
     "why": "About 20 bench minutes now that Jalen Green is back; the hot free-throw shooting cools.",
     "at": "2026-12-08T09:56:21Z"
    },
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "rv": 13,
    "trigger": {
     "if": "plays 26+ minutes for three games",
@@ -23036,7 +23052,7 @@
     "why": "Starting center at about 25 minutes, 26 to 29 in his recent games; his shooting and blocks lean back toward his past.",
     "at": "now"
    },
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "outlook_at": "2026-12-08T04:59:23Z",
    "trigger": {
     "if": "plays under 20 minutes for two games",
@@ -24593,7 +24609,7 @@
    ]
   },
   "Jordan Goodwin": {
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "rv": 13,
    "rank_now": 111,
    "window": "",
@@ -29151,7 +29167,7 @@
    "window_end": null,
    "scenarios": [],
    "outlook_at": "2026-12-06T06:50:52Z",
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "trigger": {
     "if": "minutes fall under 22",
     "then": "DROP"
@@ -31802,7 +31818,7 @@
      "now_why": "Lead guard at 34 minutes; free throws and rim finishing are the dip, assists lag last year."
     }
    ],
-   "checked_at": "2026-12-16T12:57:53Z"
+   "checked_at": "2026-12-16T18:03:12Z"
   },
   "Mikal Bridges": {
    "tier": "Top 100",
@@ -35705,7 +35721,7 @@
    "rank_now": 146,
    "outlook_at": "2026-12-08T09:56:21Z",
    "now_range": null,
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "change_why": "line at 32 minutes is Top 100",
    "trigger": {
     "if": "minutes fall under 28 for three games",
@@ -37380,7 +37396,7 @@
     "then": "DROP"
    },
    "outlook_at": "2026-12-07T09:54:49Z",
-   "checked_at": "2026-12-16T12:57:53Z"
+   "checked_at": "2026-12-16T18:03:12Z"
   },
   "AJ Dybantsa": {
    "tier": "Top 150",
@@ -37411,7 +37427,7 @@
     "at": "2026-12-01T09:55:49Z"
    },
    "outlook_at": "2026-12-08T04:59:29Z",
-   "checked_at": "2026-12-16T12:57:53Z",
+   "checked_at": "2026-12-16T18:03:12Z",
    "trigger": {
     "if": "shoots 46% or better over ten games",
     "then": "ROSTER"
@@ -39523,7 +39539,7 @@
      "now_why": "Starting in Edwards's place at 33 minutes; 26 off the bench in the four games with him."
     }
    ],
-   "checked_at": "2026-12-16T12:57:53Z"
+   "checked_at": "2026-12-16T18:03:12Z"
   },
   "Jaden McDaniels": {
    "rv": 13,
