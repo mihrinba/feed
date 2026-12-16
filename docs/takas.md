@@ -37,6 +37,7 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
   - Cevap önce tek cümle: hangi kategorilerde iyiyiz (ilk 5), hangilerinde kötüyüz (son 5); sonra tablo.
   - Geçmiş haftaların toplamlarını kullanma; o kadrolar takaslardan önceki kadrolar (4 Ara: "bizim toplamlara bakıyorsun ama bir sürü takas yaptık").
 - Takastan sonra sıralarımızın nasıl değiştiğini göster: hangi kategoride kaç sıra kazanılıyor, kaç sıra kaybediliyor.
+- **Tüm kadro ortalaması ilk 10'un yükünü gizleyebilir (16 Ara, Herro / Reaves ↔ az TO'lu guard).** Ortalamayla TO'da 4.'yüz, ama haftalık eşleşmelerde TO 3–4; çünkü TO'yu çok oynayan starter'lar yapıyor (Reaves 3,2, Towns 2,8, Herro 2,7), az dakikalı yedekler ortalamayı düşürüyor. Kategori sıralarının yanında gerçek haftalık sonucu da göster (hafta dosyalarındaki toplamlar, rakibe karşı G–M). TO çoğunlukla kullanım hacmidir: az TO'lu oyuncu genelde az sayı da demek; TO'yu değer kaybederek satın alma.
 - **FG% ve FT% için hacim önemli.** Yüksek yüzdeyi çok atışla tutan bir oyuncu, düşük yüzdeli diğer oyuncuları dengeler (Serhat 4 Ara: Herro'nun FT'si, Austin'le birlikte). Takımın yüzdesini takastan önce ve sonra hesapla.
 - **Tek kategoriye dayanan oyuncu risklidir.** Değerinin çoğu tek bir kategoriden geliyorsa, özellikle hafta hafta çok oynayan top çalmadan (Thybulle: +3.1 top çalma, diğer kategorilerde eksi), kötü bir haftada hiçbir şey vermez.
 
