@@ -44,41 +44,41 @@
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.3 Julian Champagnie (SAS) · son 2 maç: 31dk 4.0p 4.0r FG %14 · Dylan Harper yokken 31dk (normalde 27); Dylan Harper dönüşü ~16.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 32dk 6.0p 4.0r 1.0 3PM FG %17 (maç değeri -5.4)
 - +0.6 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 3 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
 - +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.5 Noah Clowney (BKN) · son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · dakikası arttı: son 3 maç 32dk (önceki maçlar 23) · gelecek hafta 4 maç
 - +0.5 Derrick Jones Jr. (LAC) · son 2 maç: 28dk 11.0p 4.5r 1.0s 2.0 3PM FG %53 · gelecek hafta 4 maç
-- +0.5 Scoot Henderson (POR) · son 2 maç: 23dk 14.0p 3.0r 1.0s 3.0 3PM FG %45 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%7, %20 sahipli)
+- +0.5 Noah Clowney (BKN) · son 3 maç: 32dk 13.0p 3.3r 1.3b 2.0 3PM FG %48 · dakikası arttı: son 3 maç 32dk (önceki maçlar 23) · gelecek hafta 4 maç
+- +0.2 Scoot Henderson (POR) · son 3 maç: 25dk 13.0p 3.3r 1.3s 2.7 3PM FG %39 · dakikası arttı: son 3 maç 32dk (önceki maçlar 25) · Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%6, %20 sahipli)
 - +0.2 Dominick Barlow (PHI) · son 3 maç: 17dk 8.0p 3.0r FG %65 · ilk beşe girdi · gelecek hafta 4 maç
 - +0.1 Jordan Hawkins (CHI) · son 1 maç: 28dk 19.0p 1.0r 3.0s 3.0 3PM FG %53 · dakikası arttı: son 3 maç 27dk (önceki maçlar 15) · Caleb Wilson yokken 20dk (normalde 11); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.0 Terrence Shannon Jr. (MIN) · son 1 maç: 24dk 13.0p 0.0r 3.0 3PM FG %33 · dakikası arttı: son 3 maç 30dk (önceki maçlar 25) · ilk beşe girdi · gün gün: Shannon (wrist) is questionable for Wednesday's meeting with the Lakers. · gelecek hafta 4 maç
-- -0.2 Tolu Smith (DET) · son 3 maç: 23dk 7.0p 9.0r 1.7b FG %67 · dakikası arttı: son 3 maç 23dk (önceki maçlar 5) · Cade Cunningham yokken 15dk (normalde 4) ama o maçlarda Jalen Duren da yoktu ve yakında dönüyor · Jalen Duren yokken 10dk (normalde 2); Jalen Duren dönüşü ~16.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç (2 back-to-back)
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
-- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
+- -0.2 Tolu Smith (DET) · son 3 maç: 23dk 7.0p 9.0r 1.7b FG %67 · dakikası arttı: son 3 maç 23dk (önceki maçlar 5) · Jalen Duren yokken 10dk (normalde 2); Jalen Duren dönüşü ~16.12 bekleniyor (gelecek haftadan önce) · Cade Cunningham yokken 15dk (normalde 4) ama o maçlarda Jalen Duren da yoktu ve yakında dönüyor · gelecek hafta 4 maç (2 back-to-back)
 - -0.2 Drew Peterson (CHI) · gelecek hafta 3 maç
-- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
-- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
-- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
 - -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
+- -0.2 Kevin McCullar Jr. (TOR) · gelecek hafta 3 maç
+- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
 - -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
 - -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
+- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
+- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
 
 ## 2026-12-15 gecesi boştakilerden öne çıkanlar
+- Marvin Bagley III (DEN) yedek: 14dk 10.0p 1.0r 1.0s 1.0b 2.0 3PM FG %100
+- DeMar DeRozan (DEN) yedek: 22dk 17.0p 4.0r 1.0s 1.0 3PM FG %62
 - Tarris Reed Jr. (SAS) yedek: 18dk 8.0p 4.0r 1.0s 1.0b FG %75
+- Sidy Cissoko (POR) yedek: 24dk 9.0p 5.0r 2.0s 1.0 3PM FG %25
+- Aaron Gordon (DEN) ilk5: 27dk 8.0p 8.0r 2.0s FG %33
 - Jordan McLaughlin (SAS) yedek: 15dk 5.0p 1.0r 3.0s 1.0 3PM
 - Sam Merrill (CLE) ilk5: 30dk 12.0p 2.0r 4.0 3PM FG %57
+- Jayson Kent (POR) ilk5: 26dk 10.0p 5.0r 1.0s 2.0 3PM FG %44
 - Meleek Thomas (CLE) yedek: 17dk 13.0p 2.0r 2.0 3PM FG %56
-- Julian Champagnie (SAS) ilk5: 32dk 6.0p 4.0r 1.0 3PM FG %17
-- Norchad Omier (CLE) yedek: 15dk 4.0p 5.0r
-- Carter Bryant (SAS) ilk5: 26dk 5.0p 3.0r 1.0 3PM FG %33
-- Tyrese Proctor (CLE) yedek: 5dk 0.0p 1.0r 1.0b
-- Harrison Barnes (SAS) yedek: 13dk 4.0p 2.0r 1.0 3PM FG %25
-- Ja'Kobi Gillespie (SAS) yedek: 11dk 0.0p 1.0r
+- Julian Strawther (DEN) yedek: 16dk 10.0p 1.0r 2.0s FG %62
 
 ## Gelecek hafta (H9) takım maç sayıları
 - 4 maç: BKN, CHA, DEN, DET, GSW, IND, LAC, LAL, MEM, MIA, MIN, NYK, OKC, ORL, PHI, POR, SAS, WAS
