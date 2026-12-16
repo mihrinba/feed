@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 584 | 554 | 3.72 | 47% | 130/373/72 | 78/410/87 |
 | v11 | 633 | 569 | 504 | 4.26 | 69% | 154/366/38 | 112/413/33 |
 | v12 | 652 | 546 | 444 | 4.41 | 75% | 212/310/17 | 179/341/19 |
-| v13 | 1773 | 1119 | 411 | 4.35 | 73% | 356/713/38 | 284/796/27 |
+| v13 | 1785 | 1119 | 411 | 4.35 | 73% | 356/713/38 | 284/796/27 |
 
 ## Öneriler (otomatik)
 
@@ -18,7 +18,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On -, the luck-adjusted rank alone beat our tier 100 times vs 79. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 3 of 6 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 74 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 73 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 57 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 16 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
@@ -30,7 +30,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
 | bbm_box | 192 | 182 | 125 | 72 | 51 | 21 | 11 / 10 |
-| dan_x | 30 | 26 | 20 | 1 | 1 | 0 | 0 / 0 |
+| dan_x | 30 | 26 | 20 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
 
