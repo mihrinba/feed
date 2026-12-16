@@ -5,7 +5,7 @@ _Son maç günü: 2026-12-15_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - Bırakma sırası (görüşe göre, en zayıftan): Goga Bitadze (ROS 150+ · STREAM · ↑ Top 100 (if he keeps starting) · görüş 2026-12-07); Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-14); Grayson Allen (ROS Top 100–150+ · STREAM · dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 60 (if minutes reach 33+) · görüş 2026-12-13)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-14 · H9 4 maç · son 2 maç: 31dk 4.0p 4.0r FG %14 — Neemias Queta'den iyi değil (görüşe göre)
@@ -29,8 +29,8 @@ _Son maç günü: 2026-12-15_
 - Board'dan çıkanlar: Paul Reed, Kris Murray, Jrue Holiday, Dominick Barlow, Charles Bassey
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Darryn Peterson** (UTA, TheHouseNegroCollective) Out: Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports. → dakika açılabilir: Brice Sensabaugh, Josh Green, Svi Mykhailiuk
 - 🆕 **Damian Lillard** (POR, Adi) Out: Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaitin → dakika açılabilir: Sidy Cissoko, Scoot Henderson, Jayson Kent
+- 🆕 **Darryn Peterson** (UTA, TheHouseNegroCollective) Out: Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports. → dakika açılabilir: Brice Sensabaugh, Josh Green, Svi Mykhailiuk
 - 🆕 **Kawhi Leonard** (TOR, TheHouseNegroCollective) Out: Leonard (knee) was recalled from the G League's Raptors 905 on Monday. → dakika açılabilir: Jamal Shead, Jamison Battle, Allen Graves
 - Sakatlık listesinden çıkanlar (sahipli): Jayson Tatum, Trey Murphy III, Fred VanVleet, Toumani Camara, RJ Barrett
 
@@ -42,7 +42,7 @@ _Son maç günü: 2026-12-15_
   - Veride: düzenli ilk 5 oyuncusu (~28dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 3 maç: 24dk 5.0p 5.0r 1.3s FG %42 · gelecek hafta 4 maç
 - **Scoot Henderson (POR)** — ROS Top 150–150+ · görüş 2026-12-15
-  - Veride: dakikası arttı: son 3 maç 32dk (önceki maçlar 25); Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~2.1 bekleniyor; diğer liglerde hızla ekleniyor (+%6, %20 sahipli) — nedeni veride yok, habere bak
+  - Veride: dakikası arttı: son 3 maç 32dk (önceki maçlar 25); Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~2.1 bekleniyor; diğer liglerde hızla ekleniyor (+%5, %20 sahipli) — nedeni veride yok, habere bak
   - son 3 maç: 25dk 13.0p 3.3r 1.3s 2.7 3PM FG %39 · gelecek hafta 4 maç
 - **Jordan Hawkins (CHI)** — ROS 150+ · görüş 2026-12-15
   - Veride: dakikası arttı: son 3 maç 27dk (önceki maçlar 15); Caleb Wilson yokken 20dk (normalde 11); Caleb Wilson dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
@@ -69,7 +69,7 @@ _Son maç günü: 2026-12-15_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde AST, FG% · geride PTS, STL, BLK, 3PM, FT%, TO · oynanan maç 9–9 · kalan maç 29–27
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Austin Reaves 4, Goga Bitadze† 4, Karl-Anthony Towns 4, Tyler Herro 3, Kel'el Ware 3, Matisse Thybulle 4, Alex Caruso 4, Grayson Allen 4, Zach LaVine 3, Moussa Diabate 4 · yedek: Neemias Queta 2, Norman Powell 3
+- H9 önerilen ilk 10: Goga Bitadze† 4, Tyler Herro 3, Matisse Thybulle 4, Karl-Anthony Towns 4, Zach LaVine 3, Moussa Diabate 4, Austin Reaves 4, Grayson Allen 4, Kel'el Ware 3, Alex Caruso 4 · yedek: Norman Powell 3, Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +18%, REB -13%, STL +5%, BLK -13%, 3PM +16%, FG% -4%, TO -5%)
