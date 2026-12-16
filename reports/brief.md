@@ -8,7 +8,7 @@ _Son maç günü: 2026-12-15_
 - Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
-- **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 26+) · görüş 2026-12-06 · H9 3 maç · son 3 maç: 21dk 8.0p 4.3r 1.0s 1.0b 1.3 3PM FG %40 — Neemias Queta'den iyi değil (görüşe göre)
+- **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-14 · H9 4 maç · son 2 maç: 31dk 4.0p 4.0r FG %14 — Neemias Queta'den iyi değil (görüşe göre)
 - **Derrick Jones Jr. (LAC)** — ROS Top 100–150+ · BUBBLE · görüş 2026-12-10 · H9 4 maç · son 2 maç: 28dk 11.0p 4.5r 1.0s 2.0 3PM FG %53 — Neemias Queta'den iyi değil (görüşe göre)
 - **Aaron Gordon (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-09 · H9 4 maç · son 2 maç: 22dk 3.5p 3.5r 1.0s — Neemias Queta'den iyi değil (görüşe göre)
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-14 · H9 4 maç · son 2 maç: 16dk 1.5p 6.0r 1.5b — Neemias Queta'den iyi değil (görüşe göre)
@@ -35,6 +35,9 @@ _Son maç günü: 2026-12-15_
 - Sakatlık listesinden çıkanlar (sahipli): Jayson Tatum, Trey Murphy III, Fred VanVleet, Toumani Camara, RJ Barrett
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
+- **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-14 — Neemias Queta'den iyi değil (görüşe göre)
+  - Veride: düzenli ilk 5 oyuncusu (~28dk rol); Dylan Harper yokken 31dk (normalde 27); Dylan Harper dönüşü ~16.12 bekleniyor (gelecek haftadan önce) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
+  - son 2 maç: 31dk 4.0p 4.0r FG %14 · gelecek hafta 4 maç
 - **Scoot Henderson (POR)** — ROS Top 150–150+ · görüş 2026-12-15
   - Veride: dakikası arttı: son 3 maç 32dk (önceki maçlar 25); Damian Lillard yokken 29dk (normalde 23); Damian Lillard dönüşü ~2.1 bekleniyor; diğer liglerde hızla ekleniyor (+%7, %20 sahipli) — nedeni veride yok, habere bak
   - son 2 maç: 23dk 14.0p 3.0r 1.0s 3.0 3PM FG %45 · gelecek hafta 4 maç
@@ -51,7 +54,7 @@ _Son maç günü: 2026-12-15_
   - Veride: dakikası arttı: son 3 maç 27dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf); Cameron Boozer yokken 27dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
   - son 2 maç: 27dk 6.0p 7.0r 1.0s 1.0b FG %62 · gelecek hafta 4 maç
 - **Justin Edwards (PHI)** — ROS 150+ · görüş 2026-11-25
-  - Veride: dakikası arttı: son 3 maç 15dk (önceki maçlar 6); Dean Wade yokken 13dk (normalde 4) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor; Jaylen Brown yokken 13dk (normalde 4) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 15dk (önceki maçlar 6); Jaylen Brown yokken 13dk (normalde 4) ama o maçlarda Dean Wade da yoktu ve yakında dönüyor; Dean Wade yokken 13dk (normalde 4) ama o maçlarda Jaylen Brown da yoktu ve yakında dönüyor
   - son 3 maç: 9dk 2.7p 0.3r · gelecek hafta 4 maç
 - **Trey Lyles (MIN)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: hücumda daha fazla top alıyor; Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
@@ -59,9 +62,6 @@ _Son maç günü: 2026-12-15_
 - **Jamison Battle (TOR)** — ROS 150+ · ↑ Top 150 (if he starts at 30+) · görüş 2026-12-15 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: hücumda daha fazla top alıyor; Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~22.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 23dk 15.0p 5.7r 3.3 3PM FG %52 · gelecek hafta 3 maç
-- **Jake LaRavia (LAL)** — ROS Top 150–150+ · görüş 2026-12-11
-  - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf)
-  - son 2 maç: 26dk 8.5p 6.0r 3.0s 1.0 3PM FG %50 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - Dikkat gerektiren bir şey yok.
@@ -69,7 +69,7 @@ _Son maç günü: 2026-12-15_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde AST, FG% · geride PTS, STL, BLK, 3PM, FT%, TO · oynanan maç 9–9 · kalan maç 29–27
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 35
-- H9 önerilen ilk 10: Matisse Thybulle 4, Alex Caruso 4, Goga Bitadze† 4, Karl-Anthony Towns 4, Zach LaVine 3, Austin Reaves 4, Moussa Diabate 4, Kel'el Ware 3, Grayson Allen 4, Tyler Herro 3 · yedek: Norman Powell 3, Neemias Queta 2
+- H9 önerilen ilk 10: Karl-Anthony Towns 4, Alex Caruso 4, Zach LaVine 3, Grayson Allen 4, Austin Reaves 4, Goga Bitadze† 4, Kel'el Ware 3, Moussa Diabate 4, Tyler Herro 3, Matisse Thybulle 4 · yedek: Neemias Queta 2, Norman Powell 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (6%)
 - En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +18%, REB -13%, STL +5%, BLK -13%, 3PM +16%, FG% -4%, TO -5%)
