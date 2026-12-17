@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-16_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Neemias Queta). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-14); Grayson Allen (ROS Top 100–150+ · STREAM · dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 60 (if minutes reach 33+) · görüş 2026-12-13); Goga Bitadze (ROS Top 150–150+ · STREAM · dönem Top 100 ~24.12'e kadar · ↑ Top 100 (if he keeps starting) · görüş 2026-12-17)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 34+) · görüş 2026-12-17 · H9 4 maç · son 3 maç: 31dk 4.7p 5.0r 1.0 3PM FG %17 — Neemias Queta'den iyi değil (görüşe göre)
@@ -29,13 +29,7 @@ _Son maç günü: 2026-12-16_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Alex Caruso** (OKC, BENİM) Day-To-Day: Caruso did not return to Wednesday's 113-102 win over the Kings after exiting in the third quarter due to a sprained left ankle, Justin Martinez of The Oklahoma
 - 🆕 **Caleb Wilson** (CHI, TheHouseNegroCollective) Out: Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Isaac Okoro, Tre Jones, Buddy Hield
-- 🆕 **Stephen Curry** (GSW, Wonderkid — bu haftaki rakip) Out: Curry (elbow) won't play in Wednesday's game against the Pacers, Brett Siegel of ClutchPoints.com reports. → dakika açılabilir: Draymond Green, Gui Santos, Will Richard
-- 🆕 **De'Anthony Melton** (GSW, Wonderkid — bu haftaki rakip) Out: Melton (knee) has been ruled out for Wednesday's game at Indiana.
-- 🆕 **Isaiah Joe** (DET, skynet) Out: Joe (illness) has been ruled out for Wednesday's game against the Suns. → dakika açılabilir: Kevin Huerter, Javonte Green, Ronald Holland II
-- 🆕 **Paul George** (BOS, Game Time Decision — lineup haftasının rakibi) Out: George (knee) has been ruled out for Wednesday's game against the Wizards, Bobby Manning of CLNS Media Network reports. → dakika açılabilir: Sam Hauser, Baylor Scheierman, Jordan Walsh
-- 🆕 **Tobias Harris** (SAS, UC) Out: Harris (calf) won't play Wednesday in Toronto, per Jared Weiss of The Athletic.
-- 🆕 **Bones Hyland** (MIN, Nevermind) Out: Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports.
-- Sakatlık listesinden çıkanlar (sahipli): Day'Ron Sharpe, Kyrie Irving, Jalen Duren, Alperen Sengun, Luka Doncic, Keegan Murray, Dylan Harper, Alex Sarr
+- Sakatlık listesinden çıkanlar (sahipli): Day'Ron Sharpe, Jalen Duren, Alperen Sengun, Luka Doncic, Keegan Murray, Dylan Harper, Alex Sarr
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 34+) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
@@ -53,18 +47,18 @@ _Son maç günü: 2026-12-16_
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-12-07
   - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 17); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 3 maç: 24dk 12.3p 3.0r 2.7 3PM FG %56 · gelecek hafta 4 maç
-- **Derrick Jones Jr. (DEN)** — ROS Top 150–150+ · görüş 2026-12-17
-  - Veride: düzenli ilk 5 oyuncusu (~28dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
-  - son 3 maç: 26dk 10.0p 4.0r 1.3 3PM FG %55 · gelecek hafta 4 maç
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor
   - son 4 maç: 17dk 11.5p 3.8r 2.8 3PM FG %56 · gelecek hafta 3 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · görüş 2026-12-15
   - Veride: dakikası arttı: son 3 maç 25dk (önceki maçlar 20); Darryn Peterson yokken 25dk (normalde 21); Darryn Peterson dönüşü ~23.12 bekleniyor
   - son 4 maç: 25dk 16.8p 7.8r 2.8 3PM FG %47 · gelecek hafta 3 maç
-- **Baylor Scheierman (BOS)** — ROS Top 150–150+ · görüş 2026-12-17
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~19); dakikası arttı: son 3 maç 26dk (önceki maçlar 19); Derrick White yokken 24dk (normalde 19); Derrick White dönüşü ~18.12 bekleniyor (gelecek haftadan önce); Paul George yokken 25dk (normalde 18); Paul George dönüşü ~18.12 bekleniyor (gelecek haftadan önce); Payton Pritchard yokken 29dk (normalde 18); Payton Pritchard dönüşü ~18.12 bekleniyor (gelecek haftadan önce) — o maçta Derrick White, Paul George, Payton Pritchard oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 29dk 17.0p 8.7r 1.3s 3.7 3PM FG %55 · gelecek hafta 2 maç
+- **Kris Murray (MEM)** — ROS 150+ · görüş 2026-12-13
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~19); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 27dk (önceki maçlar 20); Cameron Boozer yokken 28dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor (gelecek haftadan önce) — o maçta Cameron Boozer, Ty Jerome oynamadı → büyük ihtimalle onların dakikası
+  - son 3 maç: 28dk 6.3p 6.7r 1.0s FG %67 · gelecek hafta 4 maç
+- **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
+  - Veride: ilk beşe girdi
+  - son 1 maç: 6dk 0.0p 0.0r · gelecek hafta 3 maç
 
 ## 5. Kadrom
 - Dün gece iyi: Austin Reaves 39dk 35.0p 10.0r 5.0 3PM FG %50 · Zach LaVine 29dk 14.0p 3.0r 2.0s 4.0 3PM FG %50 · Neemias Queta 28dk 18.0p 11.0r 2.0s 4.0b FG %50
@@ -73,10 +67,10 @@ _Son maç günü: 2026-12-16_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL · geride BLK, FG%, FT%, TO · oynanan maç 19–15 · kalan maç 19–19
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 36 maç vs Game Time Decision 36
-- H9 önerilen ilk 10: Tyler Herro 3, Austin Reaves 4, Zach LaVine 3, Karl-Anthony Towns 4, Kel'el Ware 3, Goga Bitadze† 4, Norman Powell 3, Moussa Diabate 4, Grayson Allen 4, Matisse Thybulle 4 · yedek: Neemias Queta 2
+- H9 önerilen ilk 10: Austin Reaves 4, Grayson Allen 4, Tyler Herro 3, Goga Bitadze† 4, Kel'el Ware 3, Matisse Thybulle 4, Norman Powell 3, Zach LaVine 3, Moussa Diabate 4, Karl-Anthony Towns 4 · yedek: Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli REB, STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (3%)
-- En yakın alternatif: Neemias Queta ↔ Norman Powell (PTS -9%, REB +7%, STL -7%, BLK +6%, 3PM -16%, FG% +5%, FT% -3%, TO +4%)
+- Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (3%)
+- En yakın alternatif: Neemias Queta ↔ Goga Bitadze (REB -8%, BLK -8%)
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
