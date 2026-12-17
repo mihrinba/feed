@@ -42,14 +42,14 @@
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.2 Quentin Grimes (LAL) · son 3 maç: 37dk 19.0p 4.7r 1.7s 3.3 3PM FG %46 · dakikası arttı: son 3 maç 37dk (önceki maçlar 28) · gelecek hafta 4 maç · dün gece yedekten: 32dk 14.0p 4.0r 2.0s 3.0 3PM FG %50 (maç değeri +3.2)
-- +0.7 Bennett Stirtz (OKC) · son 3 maç: 24dk 12.3p 3.0r 2.7 3PM FG %56 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.7 Bennett Stirtz (OKC) · son 3 maç: 24dk 12.3p 3.0r 2.7 3PM FG %56 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
 - +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 4 maç: 17dk 11.5p 3.8r 2.8 3PM FG %56 · Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.4 Brice Sensabaugh (UTA) · son 4 maç: 25dk 16.8p 7.8r 2.8 3PM FG %47 · dakikası arttı: son 3 maç 25dk (önceki maçlar 20) · Darryn Peterson yokken 25dk (normalde 21); Darryn Peterson dönüşü ~23.12 bekleniyor · gelecek hafta 3 maç
 - +0.3 Kris Murray (MEM) · son 3 maç: 28dk 6.3p 6.7r 1.0s FG %67 · dakikası arttı: son 3 maç 27dk (önceki maçlar 20) · Cameron Boozer yokken 28dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
@@ -58,13 +58,13 @@
 - +0.2 Dominick Barlow (PHI) · son 3 maç: 17dk 8.0p 3.0r FG %65 · ilk beşe girdi · gelecek hafta 4 maç
 - +0.1 Derrick Jones Jr. (DEN) · son 3 maç: 26dk 10.0p 4.0r 1.3 3PM FG %55 · gün gün: Jones was traded to the Nuggets on Wednesday as part of a multi-player deal, Shams Charania of ESPN reports. · gelecek hafta 4 maç
 - -0.2 Ja'Kobe Walter (TOR) · son 4 maç: 33dk 10.0p 3.5r 1.0s 1.8 3PM FG %30 · Kawhi Leonard yokken 32dk (normalde 24); Kawhi Leonard dönüşü ~22.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç · dün gece yedekten: 32dk 12.0p 2.0r 1.0s 1.0b 3.0 3PM FG %30 (maç değeri -0.5)
-- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
-- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
-- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
-- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
-- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
 - -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
+- -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
+- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
+- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
+- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
 - -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
 
 ## 2026-12-16 gecesi boştakilerden öne çıkanlar

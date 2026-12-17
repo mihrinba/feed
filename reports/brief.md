@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-16_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Neemias Queta). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Neemias Queta (ROS Top 150–150+ · BUBBLE · görüş 2026-12-14); Grayson Allen (ROS Top 100–150+ · STREAM · dönem ~18.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · ↑ Top 60 (if minutes reach 33+) · görüş 2026-12-13); Goga Bitadze (ROS Top 150–150+ · STREAM · dönem Top 100 ~24.12'e kadar · ↑ Top 100 (if he keeps starting) · görüş 2026-12-17)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Austin Reaves, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Julian Champagnie (SAS)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 34+) · görüş 2026-12-17 · H9 4 maç · son 3 maç: 31dk 4.7p 5.0r 1.0 3PM FG %17 — Neemias Queta'den iyi değil (görüşe göre)
@@ -39,13 +39,13 @@ _Son maç günü: 2026-12-16_
   - Veride: P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
   - son 3 maç: 23dk 11.3p 2.0r 1.3s 1.3 3PM FG %67 · gelecek hafta 3 maç
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~21) — o maçta Collin Gillespie, Mark Williams oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~21) — o maçta Mark Williams, Collin Gillespie oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 23dk 7.5p 5.2r 1.0s 1.5 3PM FG %43 · gelecek hafta 3 maç
 - **Quentin Grimes (LAL)** — ROS Top 150–150+ · görüş 2026-12-15
   - Veride: normalinin çok üstünde üretti (top çalma, FT%, üçlük); dakikası arttı: son 3 maç 37dk (önceki maçlar 28) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 3 maç: 37dk 19.0p 4.7r 1.7s 3.3 3PM FG %46 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · görüş 2026-12-07
-  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 17); Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 17); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor
   - son 3 maç: 24dk 12.3p 3.0r 2.7 3PM FG %56 · gelecek hafta 4 maç
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
   - Veride: Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor
@@ -67,7 +67,7 @@ _Son maç günü: 2026-12-16_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL · geride BLK, FG%, FT%, TO · oynanan maç 19–15 · kalan maç 19–19
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 36 maç vs Game Time Decision 36
-- H9 önerilen ilk 10: Grayson Allen 4, Goga Bitadze† 4, Matisse Thybulle 4, Moussa Diabate 4, Tyler Herro 3, Norman Powell 3, Austin Reaves 4, Kel'el Ware 3, Zach LaVine 3, Karl-Anthony Towns 4 · yedek: Neemias Queta 2
+- H9 önerilen ilk 10: Norman Powell 3, Moussa Diabate 4, Goga Bitadze† 4, Tyler Herro 3, Karl-Anthony Towns 4, Kel'el Ware 3, Zach LaVine 3, Grayson Allen 4, Austin Reaves 4, Matisse Thybulle 4 · yedek: Neemias Queta 2
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (3%)
 - En yakın alternatif: Neemias Queta ↔ Goga Bitadze (REB -8%, BLK -8%)
