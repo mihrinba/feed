@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:10:13Z",
+ "updated": "2026-12-18T09:57:33Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -4052,7 +4052,7 @@
     }
    },
    "at": "2026-12-18T05:10:13Z",
-   "checked_at": "2026-12-18T05:09:56Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "history": [
     {
      "at": "2026-12-17T07:10:48Z",
@@ -5347,7 +5347,7 @@
    ]
   },
   "Kevin Durant": {
-   "rank_now": 40,
+   "rank_now": 32,
    "role": "own",
    "tier": "Top 35",
    "ros": "Top 35",
@@ -5355,16 +5355,9 @@
     "Top 20",
     "Top 35"
    ],
-   "scenarios": [
-    {
-     "dir": "down",
-     "tier": "Top 100",
-     "if": "if minutes stay near 30",
-     "p": "possible"
-    }
-   ],
+   "scenarios": [],
    "now_why": "Second option at about 33 minutes; one blowout night drags the last two weeks.",
-   "outlook": "Second option behind Alperen Sengun at about 33 minutes: 32, 39 and 30 in his last three games. The last two weeks rank 81st because of a 25-minute night in a 38-point win and one 30-minute night in an 11-point win, not a new role. At 33 minutes his line is Top 35 and at 30 Top 100. Fewer shots than last season but plenty of free throws.",
+   "outlook": "Second option behind Alperen Sengun at about 33 minutes: 38, 37 and 30 in his last three games. The last two weeks rank 50th on one 30-minute night, not a new role. At 33 minutes his line is Top 35; at 27 it would fall to Top 100. A smaller shot share than last season, but plenty of free throws.",
    "deps": [
     {
      "k": "starter",
@@ -5385,10 +5378,37 @@
     "why": "Same starting role at about 33 minutes with fewer shots than last season; his shooting climbs back toward his career rates.",
     "at": "2026-12-10T05:02:25Z"
    },
-   "at": "2026-12-10T05:02:25Z",
    "rv": 13,
-   "change_why": "30 minutes; last 14 days 46th",
+   "trigger": {
+    "if": "averages under 30 minutes over five games",
+    "then": "SELL HIGH"
+   },
+   "checked_at": "2026-12-18T09:57:33Z",
+   "outlook_at": "2026-12-18T09:57:33Z",
+   "at": "2026-12-18T09:57:33Z",
    "history": [
+    {
+     "at": "2026-12-10T05:02:25Z",
+     "tier": "Top 35",
+     "role": "own",
+     "ros": "Top 35",
+     "ros_range": [
+      "Top 20",
+      "Top 35"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "Top 100",
+       "if": "if minutes stay near 30",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 40,
+     "rv": 13,
+     "change_why": "30 minutes; last 14 days 46th",
+     "now_why": "Second option at about 33 minutes; one blowout night drags the last two weeks."
+    },
     {
      "at": "2026-12-04T09:57:35Z",
      "tier": "Top 35",
@@ -5493,40 +5513,13 @@
      "rank_now": 38,
      "rv": 13,
      "now_why": "Second option behind Sengun at about 34 minutes; fewer shots than last season, shooting below career."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 35",
-     "role": "own",
-     "ros": "Top 35",
-     "ros_range": [
-      "Top 20",
-      "Top 35"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "Top 60",
-       "if": "if shots stay near 13",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 41,
-     "rv": 12,
-     "change_why": "usage 20.8, down from 23.2",
-     "now_why": "Second option behind Sengun at 34 minutes; four fewer shots a game than last season, shooting below career."
     }
-   ],
-   "trigger": {
-    "if": "averages under 30 minutes over five games",
-    "then": "SELL HIGH"
-   },
-   "checked_at": "2026-12-10T05:02:25Z"
+   ]
   },
   "Fred VanVleet": {
    "at": "2026-12-06T12:57:07Z",
    "rv": 13,
-   "rank_now": 65,
+   "rank_now": 74,
    "tag": null,
    "role": "own",
    "tier": "Top 100",
@@ -5537,7 +5530,7 @@
    ],
    "scenarios": [],
    "now_why": "Starting point guard at 30 managed minutes; sits one night of each back-to-back.",
-   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sits one night of each back-to-back, and was ruled out against New York after playing the night before. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. At 34 minutes he is a Top 100 player, at 28 a Top 150 player.",
+   "outlook": "Houston's starting point guard at about 30 minutes, second to Sengun in creating. The right knee is managed: he sat Dec 14 after playing the night before, and the next back-to-back is Dec 29-30. Threes, assists, steals and few turnovers carry him; his two-point shooting should cool. At 34 minutes he is a Top 60 player, at 28 a Top 150 player.",
    "deps": [
     {
      "k": "starter",
@@ -5557,12 +5550,7 @@
     "min": 30,
     "b2b": "rests",
     "why": "Starting at about 30 managed minutes and sitting one night of each back-to-back for the knee.",
-    "at": "2026-11-28T17:53:32Z",
-    "dtd": {
-     "call": "out",
-     "games": 1,
-     "why": "knee; second night of a back-to-back"
-    }
+    "at": "2026-11-28T17:53:32Z"
    },
    "history": [
     {
@@ -5666,10 +5654,8 @@
      "rv": 10
     }
    ],
-   "outlook_at": "2026-12-15T05:05:17Z",
-   "checked_at": "2026-12-17T05:00:16Z",
-   "return": "2026-12-16",
-   "return_src": "espn"
+   "outlook_at": "2026-12-18T09:57:33Z",
+   "checked_at": "2026-12-18T09:57:33Z"
   },
   "Tari Eason": {
    "rank_now": 111,
@@ -6995,7 +6981,7 @@
    ],
    "scenarios": [],
    "now_why": "Left Thursday's game hurt after 11 minutes; sixth man at about 30 minutes when healthy.",
-   "outlook": "Atlanta's sixth man and fourth in usage: points and threes, little else, almost no free throws. An Achilles problem ended his night after 11 minutes and no diagnosis has been reported, so the length of the absence is open. Healthy, with Jalen Johnson out, he plays about 30 minutes, a Top 150 line; Corey Kispert and Luguentz Dort take the minutes meanwhile.",
+   "outlook": "Atlanta's sixth man and fourth in usage: points and threes, little else, almost no free throws. An Achilles problem ended his night after 11 minutes and no diagnosis has been reported. CJ McCollum (calf) has been out for weeks, so his return changes little; healthy, with Jalen Johnson out, Wiggins plays about 30 minutes, a Top 150 line.",
    "deps": [
     {
      "k": "out"
@@ -7032,8 +7018,8 @@
    "return_src": "espn: left Thursday's game with an Achilles problem; no diagnosis reported",
    "return": "2026-12-19",
    "at": "2026-12-18T05:10:13Z",
-   "outlook_at": "2026-12-18T05:09:56Z",
-   "checked_at": "2026-12-18T05:09:56Z",
+   "outlook_at": "2026-12-18T09:57:33Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "history": [
     {
      "at": "2026-12-17T07:10:48Z",
@@ -8423,7 +8409,7 @@
    "tier": "Top 60",
    "role": "own",
    "window": "",
-   "rank_now": 61,
+   "rank_now": 62,
    "scenarios": [],
    "now_why": "Lead guard at about 38 minutes lately; turnovers stay high.",
    "outlook": "Utah's lead guard at about 36 minutes with the top usage: points, assists and free throws carry him, turnovers cost him. His threes and free throws sit below last season and should recover most of the way. Darryn Peterson's injury does not change his role: Peterson's shot share per minute (17.6 per 36) is smaller than his 19.4, and the minutes are already about 36.",
@@ -8444,7 +8430,7 @@
     "why": "Lead guard at about 36 minutes, 38 over his last five; his free throws and threes lean back toward his career rates.",
     "at": "now"
    },
-   "checked_at": "2026-12-17T05:00:16Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "change_why": "36 minutes over last five games",
    "trigger": {
     "if": "plays under 32 minutes for three games",
@@ -23401,7 +23387,7 @@
     "Top 100"
    ],
    "scenarios": [],
-   "rank_now": 100,
+   "rank_now": 97,
    "now_why": "Lead guard at about 33 minutes; groin soreness cleared, Beal out into late December.",
    "outlook": "Runs the Clippers' offense at about 33 minutes, first on the team in usage and assists, and played 32 on Sunday after the groin soreness that ended a game last week. Turnovers far above his past rate and steals below it keep his line in the Top 100; as the turnovers ease he plays at a Top 60 pace, which is the upside. Bradley Beal is out into late December.",
    "deps": [
@@ -23426,7 +23412,7 @@
    },
    "outlook_at": "2026-12-09T10:01:24Z",
    "at": "2026-12-09T10:01:24Z",
-   "checked_at": "2026-12-09T10:01:24Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "change_why": "Beal out into late December",
    "rv": 13,
    "history": [
@@ -25999,9 +25985,9 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "rank_now": 27,
-   "now_why": "First option at 33 minutes next to Harden; more shots, fewer assists while Mobley is out.",
-   "outlook": "Cleveland's first option at about 34 minutes, sharing the ball with James Harden, so his usage and points sit below the season that ranked him 8th. Threes, assists and steals hold, and his free throws, below his career level, should recover. With Evan Mobley out he takes more of the shots and hands out fewer assists at about the same value, so Mobley's return changes the mix, not his worth.",
+   "rank_now": 18,
+   "now_why": "First option at 33 minutes next to Harden; threes and steals carry the line.",
+   "outlook": "Cleveland's first option at about 34 minutes, sharing the ball with James Harden, so his usage and points sit below last season, which ranked him 8th. Threes, assists and steals hold, and his free throws (80% against 87% last season) should recover.",
    "deps": [
     {
      "k": "starter",
@@ -26017,8 +26003,8 @@
     "why": "First option at about 33 minutes next to Harden; his free throws drift back toward his career level.",
     "at": "2026-11-27T15:43:53Z"
    },
-   "outlook_at": "2026-12-08T04:59:23Z",
-   "checked_at": "2026-12-16T04:57:04Z",
+   "outlook_at": "2026-12-18T09:57:33Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "trigger": {
     "if": "plays under 30 minutes for three games",
     "then": "SELL HIGH"
@@ -35284,7 +35270,7 @@
     "150+"
    ],
    "now_why": "Starting wing at about 28 minutes for seven straight games; Knueppel is still out.",
-   "outlook": "Charlotte's starting wing for seven straight games while Kon Knueppel is out with a hamstring injury and no timetable, at about 28 minutes. Threes, steals and free throws carry the line, and his 89% free-throw mark sits above last season. At 29 minutes it plays like a Top 100 guard, and once Knueppel is back he drops to about 25 minutes and the Top 150 edge.",
+   "outlook": "Charlotte's starting wing for seven straight games at about 28 minutes, with Kon Knueppel (hamstring) and Coby White out; both are due back soon by ESPN's estimate. Threes, steals and free throws carry the line, and his 89% from the line should settle near last season's 86%. At 29 minutes he plays like a Top 100 guard; with Knueppel back he drops to about 25 minutes and the Top 150 edge.",
    "deps": [
     {
      "k": "mate_out",
@@ -35323,9 +35309,9 @@
     "Top 150",
     "Top 150"
    ],
-   "outlook_at": "2026-12-18T05:09:56Z",
+   "outlook_at": "2026-12-18T09:57:33Z",
    "at": "2026-12-18T05:10:13Z",
-   "checked_at": "2026-12-18T05:09:56Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "history": [
     {
      "at": "2026-12-13T07:06:50Z",
@@ -35489,7 +35475,8 @@
      "rv": 13,
      "now_why": "Starting wing at about 31 minutes while Knueppel is out; about 25 after."
     }
-   ]
+   ],
+   "change_why": "Knueppel due back soon"
   },
   "Moussa Diabate": {
    "ros_range": [
@@ -35803,15 +35790,15 @@
   },
   "Naz Reid": {
    "ros_range": [
-    "Top 100",
-    "Top 150"
+    "Top 60",
+    "Top 100"
    ],
-   "ros": "Top 100",
-   "tier": "Top 100",
+   "ros": "Top 60",
+   "tier": "Top 60",
    "window": "",
    "role": "own",
    "now_why": "Starting big at 32 to 40 minutes; shooting 38% for the season.",
-   "outlook": "Charlotte's starting big and second option in usage, at 32 to 40 minutes in each of his last six games. At 33 minutes the line ranks Top 100 despite 38% shooting, and a 35-minute stretch reaches the Top 60. Without Coby White or Kon Knueppel he carries more of the shots, so his shooting is the thing to bet on.",
+   "outlook": "Charlotte's starting big and second in usage, at 32 to 40 minutes in each of his last six games. At 32 minutes the line ranks Top 60 even with 38% shooting this season, since his shooting should drift back toward last season's 46%; at 28 minutes he is Top 100, and at 36 Top 20.",
    "deps": [
     {
      "k": "starter",
@@ -35823,33 +35810,57 @@
      "hi": 38
     },
     {
-     "k": "mate_out",
-     "p": "Kon Knueppel"
+     "k": "team",
+     "v": "CHA"
     }
    ],
    "proj": {
     "min": 32,
-    "why": "Starting big at about 32 minutes now that Schroder is back, up to 35 when a guard sits; his shooting drifts back toward last season.",
-    "at": "now"
+    "why": "Starting big at about 32 minutes, up to 36 or more when a guard sits; his shooting drifts back toward last season.",
+    "at": "2026-12-18T09:57:33Z",
+    "gap": "Projection engine assumes 27 minutes; he has played 32 to 40 in each of the last six as the starter, so the line uses 32."
    },
    "scenarios": [
     {
      "dir": "up",
-     "tier": "Top 60",
-     "if": "if minutes reach 35+",
+     "tier": "Top 20",
+     "if": "if minutes reach 36+",
      "p": "possible"
     }
    ],
    "rank_now": 160,
-   "outlook_at": "2026-12-18T05:09:56Z",
-   "checked_at": "2026-12-18T05:09:56Z",
+   "outlook_at": "2026-12-18T09:57:33Z",
+   "checked_at": "2026-12-18T09:57:33Z",
    "trigger": {
     "if": "minutes fall under 28 for three games",
     "then": "BUBBLE"
    },
    "rv": 13,
-   "at": "2026-12-18T05:10:13Z",
+   "change_why": "line at 32 min ranks Top 60",
+   "at": "2026-12-18T09:57:33Z",
    "history": [
+    {
+     "at": "2026-12-18T05:10:13Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 35+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 160,
+     "rv": 13,
+     "now_why": "Starting big at 32 to 40 minutes; shooting 38% for the season."
+    },
     {
      "at": "2026-12-08T09:56:21Z",
      "tier": "Top 100",
@@ -35944,21 +35955,6 @@
      "rank_now": 174,
      "rv": 13,
      "now_why": "Starting big at about 35 minutes while Schroder is out, about 31 after."
-    },
-    {
-     "at": "2026-11-27T16:17:12Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 174,
-     "rv": 13,
-     "now_why": "Starting big at about 36 minutes with guards out; 38% shooting holds his rank down."
     }
    ]
   },
