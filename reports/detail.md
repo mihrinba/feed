@@ -15,13 +15,14 @@
 
 ## Görüş arşivi: boştaki ilk 25 (oynayacağı hafta değeri → ROS)
 - Julian Champagnie (SAS) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 34+) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
-- Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-18 — Neemias Queta'den iyi değil (görüşe göre)
 - Tre Jones (CHI) · ROS Top 150–150+ · STASH · ↑ Top 35 (if he plays 30+ minutes) · görüş 2026-12-11 — Neemias Queta'den iyi değil (görüşe göre)
+- Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-18 — Neemias Queta'den iyi değil (görüşe göre)
 - Robert Williams III (POR) · ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-14 — Neemias Queta'den iyi değil (görüşe göre)
 - Ja'Kobe Walter (TOR) · ROS Top 150–150+ · STREAM · dönem Top 150 ~26.2'e kadar · görüş 2026-12-18 — Neemias Queta'den iyi değil (görüşe göre)
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Jalen Williams (OKC) · ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28
 - Cason Wallace (OKC) · ROS Top 100–150+ · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-22
+- Jalen Slawson (IND) · ROS Top 150–150+ · WATCH · ↑ Top 60 (if minutes stay at 27+) · görüş 2026-12-18 — Neemias Queta'den iyi değil (görüşe göre)
 - Scotty Pippen Jr. (MEM) · ROS Top 150–150+ · görüş 2026-12-13
 - Donte DiVincenzo (MIN) · ROS Top 150–150+ · WATCH · sakat, dönüş ~3.1 (oynayacağı haftadan sonra) · ↑ Top 100 (if he starts) · görüş 2026-11-24
 - Derrick Jones Jr. (DEN) · ROS Top 150–150+ · görüş 2026-12-17
@@ -34,23 +35,22 @@
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-16
 - Brice Sensabaugh (UTA) · ROS Top 150–150+ · görüş 2026-12-15
 - Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
-- Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-18
 - Gui Santos (GSW) · ROS 150+ · ↑ Top 150 (if minutes reach 30) · görüş 2026-12-15 — Neemias Queta'den iyi değil (görüşe göre)
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2026-12-08
+- Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-18
 - Kevin Huerter (DET) · ROS Top 150–150+ · görüş 2026-12-17
-- Isaiah Stewart (MEM) · ROS 150+ · görüş 2026-12-11
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +1.8 Jayson Kent (POR) · son 3 maç: 29dk 12.7p 4.3r 3.3 3PM FG %41 · dakikası arttı: son 3 maç 29dk (önceki maçlar 11) · ilk beşe girdi · hücumda daha fazla top alıyor · Damian Lillard yokken 17dk (normalde 12); Damian Lillard dönüşü ~2.1 bekleniyor · Jrue Holiday yokken 20dk (normalde 12); Jrue Holiday dönüşü ~19.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 34dk 14.0p 4.0r 4.0 3PM FG %40 (maç değeri -1.2)
+- +1.8 Jayson Kent (POR) · son 3 maç: 29dk 12.7p 4.3r 3.3 3PM FG %41 · dakikası arttı: son 3 maç 29dk (önceki maçlar 11) · ilk beşe girdi · hücumda daha fazla top alıyor · Jrue Holiday yokken 20dk (normalde 12); Jrue Holiday dönüşü ~19.12 bekleniyor (gelecek haftadan önce) · Damian Lillard yokken 17dk (normalde 12); Damian Lillard dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 34dk 14.0p 4.0r 4.0 3PM FG %40 (maç değeri -1.2)
 - +0.9 Quentin Grimes (LAL) · son 2 maç: 36dk 16.5p 6.0r 2.0s 4.0 3PM FG %50 · dakikası arttı: son 3 maç 37dk (önceki maçlar 28) · gelecek hafta 4 maç
 - +0.7 Bennett Stirtz (OKC) · son 2 maç: 24dk 8.5p 3.0r 2.5 3PM FG %46 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 3 maç: 16dk 12.0p 3.3r 3.3 3PM FG %57 · Caleb Wilson yokken 23dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.4 Brice Sensabaugh (UTA) · son 3 maç: 26dk 18.0p 9.3r 2.7 3PM FG %51 · dakikası arttı: son 3 maç 25dk (önceki maçlar 20) · Darryn Peterson yokken 25dk (normalde 21); Darryn Peterson dönüşü ~23.12 bekleniyor · gelecek hafta 3 maç
 - +0.4 Trevon Brazile (DEN) · son 3 maç: 24dk 7.3p 6.0r 1.3b 1.0 3PM FG %57 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · gelecek hafta 4 maç · dün gece ilk 5: 30dk 11.0p 9.0r 2.0b 1.0 3PM FG %71 (maç değeri +3.7)
@@ -59,13 +59,13 @@
 - +0.3 Julian Champagnie (SAS) · son 3 maç: 31dk 4.7p 5.0r 1.0 3PM FG %17 · gelecek hafta 4 maç
 - +0.1 Derrick Jones Jr. (DEN) · son 2 maç: 26dk 12.0p 3.0r 2.0 3PM FG %69 · gün gün: Jones (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post. · gelecek hafta 4 maç
 - -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
-- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
+- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
+- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
 - -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
 - -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
 - -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
-- -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
-- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
-- -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
+- -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
 
 ## 2026-12-17 gecesi boştakilerden öne çıkanlar
 - Santi Aldama (DAL) yedek: 39dk 23.0p 9.0r 3.0 3PM FG %67
