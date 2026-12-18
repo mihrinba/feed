@@ -423,14 +423,20 @@ def claim_check(n, v, by, hist, today):
             return f"{fg * 100:.0f}% from the field this season{f', {fg14 * 100:.0f}% over the last two weeks' if fg14 is not None else ''} (the outlook calls it efficient)"
     m = re.search(r"((?:free throws|free-throw|threes|three-point)(?:[^.]{0,30}?(?:free throws|free-throw|threes|three-point))?)[^.]{0,30}\babove (?:his|last) (?:past seasons|last season|season|career)", t, re.I)
     if m and last:
+        # K858 (Serhat 18 Ara 12:14, Grayson Allen: "his 89% free-throw mark sits above last season" — the season, true — was judged on the last
+        # 14 days (78%) and flagged at birth): judge the window the sentence speaks of — the last two weeks only when it says so, else the season
+        s0, s1 = max(0, m.start() - 80), min(len(t), m.end() + 40)
+        recent = re.search(r"\b(lately|recently|of late|last (?:two|2|three|3) weeks|last \d+ games|past (?:two|2) weeks|this month)\b", t[s0:s1], re.I)
         d14 = (today - dt.timedelta(days=14)).isoformat()
-        r14 = [r for r in rs if r["date"] >= d14]
+        win = [r for r in rs if r["date"] >= d14] if recent else rs
         for w in sorted({("ft" if x.lower().startswith("free") else "tp") for x in re.findall(r"free throws|free-throw|threes|three-point", m.group(1), re.I)}):
-            now = pct("ftm", "fta", r14) if w == "ft" else pct("tpm", "tpa", r14)
+            now = pct("ftm", "fta", win) if w == "ft" else pct("tpm", "tpa", win)
             was = last.get(w)
-            att = sum(r.get("fta" if w == "ft" else "tpa") or 0 for r in r14)
-            if now is not None and was and att >= (10 if w == "ft" else 15) and now < was - .02:
-                return f"{'free throws' if w == 'ft' else 'threes'} {now * 100:.0f}% over the last two weeks against {was * 100:.0f}% last season (the outlook says above)"
+            att = sum(r.get("fta" if w == "ft" else "tpa") or 0 for r in win)
+            need = (10 if w == "ft" else 15) if recent else (20 if w == "ft" else 30)
+            if now is not None and was and att >= need and now < was - .02:
+                return (f"{'free throws' if w == 'ft' else 'threes'} {now * 100:.0f}% {'over the last two weeks' if recent else 'this season'} "
+                        f"against {was * 100:.0f}% last season (the outlook says above)")
     return None
 
 
@@ -1396,6 +1402,10 @@ def main():
         prev = old_st.get(n) or {}
         # KR-43: a broken fact hides / fades the text (hide); an old text keeps showing with an "outdated" mark (hide False)
         OST[n] = {"why": oc[0], "hide": bool(oc[1]), "since": prev["since"] if prev.get("why") == oc[0] and prev.get("since") else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        # K858: no game since the outlook was written → the data was already there; the site must not say "written before that"
+        oat = str(v.get("outlook_at") or v.get("at") or "")[:10]
+        if oat and not any(r["date"] > oat for r in by.get(n) or [] if r.get("played", True) and (r.get("min") or 0) > 0):
+            OST[n]["pre"] = True
     # 14 Kas (rapor hataları: Tobias Harris return=11 Kas geçti, ESPN 19 Kas; Ware "day-to-day" yazıyor ama oynadı ve listede yok):
     # a view whose injury facts went stale → must review
     # K745: a small move of ESPN's estimate is applied to the view here (no review, no Claude); saved to player_state.json at the end

@@ -194,7 +194,7 @@ def _ol_stale(n, v):
     if any((t.get("at") or "") > (x.get("since") or "9") for t in _ADV808.get(n) or [] if t.get("kind") in ("game", "review", "news", "status", "injury")):
         return {"ol_old": x.get("why", "")}
     if x.get("hide", True):
-        return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", "")}}
+        return {"ol_stale": {"why": x.get("why", ""), "since": x.get("since", ""), **({"pre": True} if x.get("pre") else {})}}
     return {"ol_old": x.get("why", "")}   # KR-43: only old — the card marks it "outdated", the text stays
 
 

@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -517,6 +517,35 @@ def check_view_quality(pn, v, cx, last_text):
     if v.get("now_range") and list(v.get("now_range")) == list(v.get("ros_range") or []) and v.get("tier") == ros:
         add("UYARI", "q_window_same", f"now_range {v['now_range']} = ros_range: dönem bir şey değiştirmiyor, now_range / window yazma (OD18)")
     return out
+
+
+_K858 = {}
+
+
+def check_claim_k858(pn, v):
+    """K858 (Serhat 18 Ara 12:14, Grayson Allen: an outlook passed here at 06:10 and the 06:22 hat flagged it with the same data → "outdated" at
+    birth): the hat's category-claim check (events.claim_check) runs on the outlook at write time too; what it would flag is a HATA here."""
+    if not str(v.get("outlook") or "").strip():
+        return []
+    if not _K858:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import events as _EV
+        by = {}
+        p = os.path.join(NBA_SEASON, "box.jsonl")
+        if os.path.exists(p):
+            for l in open(p):
+                try:
+                    r = json.loads(l)
+                except ValueError:
+                    continue
+                by.setdefault(r.get("name"), []).append(r)
+        hj = load(os.path.join(os.path.dirname(NBA_SEASON), "player_history.json"), {}) or {}
+        _K858.update(ev=_EV, by=by, hist=hj.get("players") or {})
+    try:
+        why = _K858["ev"].claim_check(pn, v, _K858["by"], _K858["hist"], dt.date.today())
+    except Exception:
+        return []
+    return [("HATA", "k858_claim", f"hattın iddia kontrolü bu Outlook'u bayat sayar: {why}; cümleyi verinin söylediği pencereyle yaz (K858)")] if why else []
 
 
 def capacity(views, slack=10):
@@ -1799,6 +1828,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
         out.extend(check_v11(pn, v, cx, last_text))
         out.extend(check_scenario_logic(pn, v, cx))
         out.extend(check_view_quality(pn, v, cx, view_text or last_text))
+        out.extend(check_claim_k858(pn, v))
         out.extend(check_scenario_text(pn, v, view_text or last_text))   # v11.1 eki: OD26 / OD28 / OD30
     return out
 
