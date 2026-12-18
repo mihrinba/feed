@@ -505,6 +505,19 @@ def state_stale(n, v, by, I, today):
 RETURN_SHIFT_DAYS = 7
 WATCH_SILENT_RANK = 200
 MATE_HURT_MPG = 24
+
+
+
+def star_view(v):
+    """K860 (Serhat 18 Ara 23:14/23:32, "düzelt ama genel"): a Top 20 player's role does not hang on a teammate's absence — no forced
+    "teammate is out, say how his role changes" review for him (unless his own deps / proj.mate name that teammate)."""
+    v = v or {}
+    return v.get("tier") in ("Top 10", "Top 20") or (isinstance(v.get("rank_now"), (int, float)) and v["rank_now"] <= 20)
+
+
+def self_hurt(n, v, I):
+    """K860: the player himself is out or on the report — his own injury is the story, not a teammate's."""
+    return (v or {}).get("role") == "out" or ((I.get(n) or {}).get("status") or "") in ("Out", "Doubtful", "Questionable", "Day-To-Day", "Suspension")
 K748_PER_RUN = 8
 K730_PER_RUN = 6                              # K730 / K732 (KR-72): reviews opened per run each, rostered first
 
@@ -1624,6 +1637,8 @@ def main():
         rs = [x for x in by.get(n) or [] if (x.get("min") or 0) > 0][-5:]
         if not rs or sum(x["min"] for x in rs) / len(rs) < 18:
             continue
+        if star_view(v) or self_hurt(n, v, I):     # K860
+            continue
         mm = mate_missing(n, v, rs[-1]["team"], LO)
         if mm:
             DUE.setdefault(n, "outlook: teammate " + ", ".join(f"{p} is out" + (f" to about {dt.date.fromisoformat(r):%b} {int(r[8:10])}" if r else "") for p, r in mm)
@@ -1640,6 +1655,12 @@ def main():
         blurb = (i_ or {}).get("short", "").strip() != PREV_INJT.get(t_, (i_ or {}).get("short", "").strip())       # a new ESPN blurb on him since last run
         if not by.get(t_) or not worse.get(s_) or not (newer or blurb):
             continue
+        # K860 (Serhat 18 Ara: Green questionable for one game → a forced note on Curry): a one-game Day-To-Day / Questionable tag is no
+        # teammate story; only Doubtful / Out / Suspension, or 2+ team games missed in a row
+        lastp = max((x["date"] for x in by[t_] if (x.get("min") or 0) > 0), default="")
+        miss = sum(1 for d in team_dates.get(by[t_][-1]["team"], ()) if d > lastp)
+        if worse.get(s_, 0) < 2 and miss < 2:
+            continue
         rs_ = [x for x in by[t_] if (x.get("min") or 0) > 0][-10:]
         if not rs_ or sum(x["min"] for x in rs_) / len(rs_) < MATE_HURT_MPG:
             continue
@@ -1651,7 +1672,12 @@ def main():
             if n == t_ or n in DUE or not by.get(n) or by[n][-1]["team"] != team_:
                 continue
             ln = [w for w in n.split() if w.rstrip(".") not in ("Jr", "Sr", "II", "III", "IV")][-1]
-            mine = " ".join(str(v.get(k) or "") for k in ("outlook", "now_why", "window")) + " " + json.dumps(v.get("deps") or []) + " " + json.dumps((v.get("proj") or {}).get("mate") or {})
+            # K860: the link is the player's role (deps / proj.mate / a window naming him), not a passing mention in the outlook — an outlook
+            # line "X's absence has not changed his minutes" made every new tag on X force another note (Curry / Green loop)
+            dep_txt = json.dumps(v.get("deps") or []) + " " + json.dumps((v.get("proj") or {}).get("mate") or {}) + " " + str(v.get("window") or "")
+            if self_hurt(n, v, I) or (star_view(v) and lt not in dep_txt):
+                continue
+            mine = dep_txt
             if (newer and (lt in mine or ln in txt_t)) or (blurb and ln in " ".join(str((i_ or {}).get(k) or "") for k in ("short", "long"))):
                 DUE[n] = (f"teammate {t_} hurt ({s_}{when}): say how {n}'s minutes and role change while he is out and name him; "
                           f"{t_}'s own note this run says the same")

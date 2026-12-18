@@ -197,7 +197,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic", "k860_nowwhy": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -546,6 +546,19 @@ def check_claim_k858(pn, v):
     except Exception:
         return []
     return [("HATA", "k858_claim", f"hattın iddia kontrolü bu Outlook'u bayat sayar: {why}; cümleyi verinin söylediği pencereyle yaz (K858)")] if why else []
+
+
+def check_k860(pn, v):
+    """K860 (Serhat 18 Ara 23:14, "ridiculous comments", Curry: role out, now_why still "Back from the abdominal tear … off the injury
+    report"): a view whose role is out must not say in now_why that he is back / off the report."""
+    nw = str(v.get("now_why") or "")
+    if v.get("role") != "out" or not nw:
+        return []
+    rest = re.sub(r"off the injury report|back from (the |an? |his )?[\w\s-]{0,30}?(tear|injury|sprain|strain|surgery)", " ", nw, flags=re.I)
+    if re.search(r"\b(off the injury report|back from|is back|returned|cleared to play)\b", nw, re.I) and not re.search(
+            r"\b(out|miss(es|ed)?|sidelined|questionable|doubtful|sore|injur\w*|ruled)\b", rest, re.I):
+        return [("HATA", "k860_nowwhy", "rol out ama now_why 'döndü / raporda değil' diyor; now_why bugünkü durumu (sakatlık) söylesin (K860)")]
+    return []
 
 
 def capacity(views, slack=10):
@@ -1829,6 +1842,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
         out.extend(check_scenario_logic(pn, v, cx))
         out.extend(check_view_quality(pn, v, cx, view_text or last_text))
         out.extend(check_claim_k858(pn, v))
+        out.extend(check_k860(pn, v))
         out.extend(check_scenario_text(pn, v, view_text or last_text))   # v11.1 eki: OD26 / OD28 / OD30
     return out
 

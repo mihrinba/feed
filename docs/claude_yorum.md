@@ -174,6 +174,7 @@ sözleşme (görüş verisi, site F84 bunu okur), K232, K233, K238, K240. Deneti
      ctx'te varsa), o dönünce ne olur. Etki yoksa o da yazılır ("Wilson's absence has not changed his role: same 29 minutes and shots").
      Rol ona bağlıysa `mate_out` dep'i + `proj.mate`. Yazmazsan hat zorunlu `:due` olayı açar (`why`: "outlook: teammate … is out …").
      check_takes: `f100_mate_missing` UYARI.
+     **Kapsam (K860, Serhat 18 Ara 23:32, "genel düzelt"):** Top 10 / Top 20 bir oyuncuda ya da oyuncunun kendisi sakat / out iken bu zorunlu değil ve hat istemez; yıldızın notu kendi hikâyesiyle başlar, takım arkadaşının yokluğu ancak rolünü gerçekten değiştiriyorsa (deps / `proj.mate`) yazılır. "X'in yokluğu dakikasını değiştirmedi" gibi etki-yok cümleleri yıldızda yazılmaz. Takım arkadaşının tek maçlık Day-To-Day / Questionable etiketi (K742 zorunlu notu) not açmaz: yalnız Doubtful / Out / ceza ya da üst üste 2+ maç; bağ Outlook'taki bir anış değil rol (deps / proj.mate / window). Rol out iken `now_why` "döndü / raporda değil" diyemez (check_takes `k860_nowwhy` HATA).
    - **Yeniden değerlendirme ≠ dönüş (K299, Serhat 15 Kas: "Hayes'i yanlış yazmışız"):** haber "re-evaluated in N weeks" diyorsa o tarih
      dönüş değildir; `return` en erken değerlendirme + 7 gün, ilk maçlar kısıtlı dakikayla (`proj.ramp`). ESPN'in dönüş tarihi değerlendirme
      tarihine denk geliyorsa aynı kural. Ona bağlı oyuncuların `window_end`'i de buna göre. check_takes: `reeval_as_return` UYARI.
