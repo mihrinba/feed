@@ -5,7 +5,7 @@ Genişletme noktaları:
   - yeni veri kaynağı  : collectors/<kaynak>.py, burada çağır, Context'e ekle (model.build)
   - yeni sinyal        : advisor/signals/<sinyal>.py (compute(ctx) -> {key: [Evidence]}), signals/__init__.py REGISTRY
   - strateji/eşikler   : advisor/strategy.json (sadece Underwood) · lig ayarları: data/league/<sezon>/settings.json
-  - Yahoo (onay gelince): collectors/yahoo_feed.py → kadrolar/FA listesi rosters.json yerine buradan
+  - Yahoo: herkese açık sayfalar (collectors/yahoo_pages.py → rosters.json); Yahoo API 18 Ara'da silindi
 """
 import datetime as dt, os, sys
 

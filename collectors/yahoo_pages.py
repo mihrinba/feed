@@ -1,7 +1,7 @@
 """Yahoo'nun herkese açık lig sayfalarından kadro, hareket ve hafta lineup'ları (K285, Serhat 13 Kas 2026).
 
 API başvurusu reddedildi (yalnız ABD / Kanada); lig herkese açık, sayfalar girişsiz okunuyor. GitHub Actions'ta çalışır
-(`.github/workflows/yahoo_pages.yml`); Yahoo API dosyalarından (yahoo_feed.py, feed.yml, auth.yml) bağımsızdır.
+(`.github/workflows/yahoo_pages.yml`); Yahoo API entegrasyonu 18 Ara 2026'da silindi.
 
     python3 collectors/yahoo_pages.py            # sayfaları okur, dosyaları günceller, özet yazar
     python3 collectors/yahoo_pages.py --dir D    # sayfaları D'deki kayıtlı HTML'den okur (test / hata ayıklama)

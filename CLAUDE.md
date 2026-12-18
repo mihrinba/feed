@@ -41,7 +41,7 @@ Serhat (takım: Underwood) ile Türkçe konuş; sitenin arayüzü İngilizce kal
 
 ## Sabit kurallar
 - Gizli bilgiler sohbete yazılmaz; repo görünürlüğü / ayarları değiştirilmez.
-- Yahoo entegrasyonuna dokunma (`collectors/yahoo_feed.py`, `feed.yml`, `auth.yml`).
+- Yahoo API entegrasyonu 18 Ara'da silindi (başvuru reddedilmişti; `yahoo_feed.py`, `feed.yml`, `auth.yml`, `auth/token.enc` geçmişten de temizlendi). Yahoo verisi yalnız herkese açık sayfalardan (`collectors/yahoo_pages.py`).
 - Site `advisor/` ve `strategy.json`'u okumaz (G12).
 - Kadro verisi olmadan oyuncu önerisi yapılmaz.
 - Geçmiş yeniden yazma (force push) sadece Serhat'ın onayı ve yedekle.

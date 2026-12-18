@@ -55,8 +55,8 @@ def cmd_fetch():
     """Yahoo draftresults. Bağlı değilsek hata verir ve mevcut dosyaya dokunmaz (yedek devam eder)."""
     if os.path.exists(CUR) and "--force" not in sys.argv:
         sys.exit("draft.json zaten var; sezonda bir kez çekilir. Yenilemek için --force.")
-    sys.path.insert(0, HERE)
-    import yahoo_feed as yf                       # sadece okur; ortam değişkenleri/token yoksa burada düşer
+    sys.exit("Yahoo API 18 Ara 2026'da kaldırıldı (yahoo_feed.py silindi); draft verisi elle girilir.")
+    import yahoo_feed as yf  # noqa: F401 (ulaşılmaz)
     y = yf.Y(yf.access_token())
     game = yf.flat(y.get("game/nba")["game"])
     lk = f"{game['game_key']}.l.{yf.LEAGUE_ID}"
