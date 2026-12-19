@@ -1323,6 +1323,19 @@ def main():
     st["news_seen"] = seen_new
 
     # 4 Kas (Serhat: "watch / monitor diye yazdıklarımızda beklediğimiz olmuş mu"): decided watch items are must events
+    # K861 (Serhat 19 Ara 22:43/22:55, Queta: a game note at 06:10 and two "our take" notes at 10:56 from two watch items): a player's watch
+    # results of one run are ONE event / one note (id "watch:<n>:<wid>=<stt>+…:all"; done ids are expanded back to the single items), and a
+    # player who already got a note today gets none from a watch result — it waits for the next run (at most one watch note a day)
+    for d in list(done):
+        if str(d).startswith("watch:") and str(d).endswith(":all"):
+            n_, toks = str(d)[6:-4].rsplit(":", 1)
+            for tk in toks.split("+"):
+                if "=" in tk:
+                    wid_, stt_ = tk.rsplit("=", 1)
+                    done.add(f"watch:{n_}:{wid_}:{stt_}")
+    tday = today.isoformat()
+    noted_today = {n for n, v in adv.items() for x in v if str(x.get("at") or "")[:10] == tday}
+    WH = {}
     for n, nt in NOTES.items():
         for w in (nt.get("watch_rules") or []):
             stt, x, gp_ = watch_status(w, by.get(n, []), today)
@@ -1336,7 +1349,7 @@ def main():
             # K785 (Serhat 2 Ara 16:44, LaVine "bu our take neyin nesi … herhangi bir faydası yok"): a condition that ran out of time
             # before enough games ("expired") and a games-played condition ("plays 6 of the next 6": the injury report already answers it)
             # close silently — kept for the report card (watch_silent), no note
-            if stt == "expired" or w.get("metric") == "gp" or \
+            if stt == "expired" or w.get("metric") in ("gp", "starts") or \
                     (n not in owner and ((RK.get(n) or {}).get("rank") or 999) > WATCH_SILENT_RANK):
                 st.setdefault("watch_silent", []).append({"id": eid, "player": n, "date": today.isoformat(), "watch": w,
                                                           "result": {"status": stt, "value": x, "games": gp_}})
@@ -1344,9 +1357,22 @@ def main():
                 st.setdefault("done", []).append(eid)
                 done.add(eid)
                 continue
-            cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": today.isoformat(), "player": n, "team": by[n][-1]["team"],
+            WH.setdefault(n, []).append((eid, w, stt, x, gp_))
+    for n, items in WH.items():
+        if n in noted_today:          # K861: one note a day; the result waits (not done) for the next run
+            continue
+        if len(items) == 1:
+            eid, w, stt, x, gp_ = items[0]
+            cand.append((90, {"id": eid, "kind": "watch", "must": True, "date": tday, "player": n, "team": by[n][-1]["team"],
                               "why": [watch_fact(w, stt, x, gp_, by.get(n, []))],
                               "watch": w, "result": {"status": stt, "value": x, "games": gp_}, "ctx": ctx(n)}))
+        else:
+            mid = f"watch:{n}:" + "+".join(f"{w.get('id', w.get('text', '')[:20])}={stt}" for eid, w, stt, x, gp_ in items) + ":all"
+            cand.append((90, {"id": mid, "kind": "watch", "must": True, "date": tday, "player": n, "team": by[n][-1]["team"],
+                              "why": [watch_fact(w, stt, x, gp_, by.get(n, [])) for eid, w, stt, x, gp_ in items]
+                                     + ["these results come together: ONE note that tells them in one or two sentences, not one note each (K861)"],
+                              "watch": [w for eid, w, stt, x, gp_ in items],
+                              "result": [{"status": stt, "value": x, "games": gp_} for eid, w, stt, x, gp_ in items], "ctx": ctx(n)}))
 
     # Claude's pick: game events are chosen once per night (so the evening run does not pick the next batch)
     picked = st.get("picked") or {}

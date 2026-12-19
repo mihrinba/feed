@@ -682,6 +682,8 @@ yorum beklediğimiz şeyin olup olmadığını söyler ("We said his minutes wou
 görüşü gerekiyorsa değiştirir, maddeyi `answered`'a taşır (`{"at", "q": text, "a": sonuç}`) ve yeni bir `watch_rules` yazar.
 
 **K785 (Serhat 2 Ara 16:44, LaVine: "bu our take neyin nesi … herhangi bir faydası yok"):** kural yalnız **etiketi değiştirecek** bir şeyi
+
+**K861 (Serhat 19 Ara 22:43, Queta: bir günde 3 not):** bir oyuncunun aynı turda sonuçlanan izleme maddeleri **tek olay**dır (`why` her maddeyi sayar): tek not, bir iki cümlede hepsi; madde başına ayrı not yazılmaz. O gün zaten not almış oyuncuya izleme sonucu not açmaz (ertesi tura kalır). "İlk 5'te başlar" (`starts`) maddesi de `gp` gibi sessiz kapanır.
 ölçer (dakika, ilk 5, kullanım, isabet, kategori). `gp` ("plays 6 of the next 6") yazma: oynayıp oynamadığını sakatlık raporu zaten söyler,
 sağlık sorusu sakatlık olayıyla cevaplanır. Maç yetmeden süresi dolan (`expired`) ve `gp` kuralları hat **sessizce** kapatır (not gelmez,
 karneye `watch_silent` ile girer). Aynı çalışmada oyuncunun maç notu yoksa izleme / haber olayları onun sakatlık / status / review olayına

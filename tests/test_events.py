@@ -200,7 +200,7 @@ def test_k785_fold_into_review_without_game():
 def test_k785_expired_and_gp_watch_are_silent():
     import inspect
     src = inspect.getsource(events)
-    assert 'stt == "expired" or w.get("metric") == "gp"' in src
+    assert 'stt == "expired" or w.get("metric") in ("gp", "starts")' in src   # K861: starts too
 
 
 def test_k786_claim_check():
@@ -257,3 +257,11 @@ def test_k802_k804_view_checks():
     o = {"outlook": "One start does not make a role; only a repeat with 25-plus minutes would change that.", "scenarios": [], "at": "2026-12-04"}
     assert C.check_k804("X", o)[0][1] == "k804_lever_scenario"
     assert C.check_k804("X", dict(o, scenarios=[{"dir": "up", "tier": "Top 100", "if": "if he keeps starting"}])) == []
+
+
+def test_k861_watch_results_merge_and_daily_cap():
+    """K861 (Serhat 19 Ara, Queta: two "our take" notes at 10:56 from two watch items): one event per player per run, none on a day he
+    already got a note; merged done ids expand back to the single items."""
+    import inspect
+    src = inspect.getsource(events)
+    assert 'n in noted_today' in src and '":all"' in src and 'done.add(f"watch:{n_}:{wid_}:{stt_}")' in src
