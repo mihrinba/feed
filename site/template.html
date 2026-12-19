@@ -9621,7 +9621,13 @@ function pjLiveP(n, d, p){ const q = pjLiveP0(n, d, p), tg = (D.inj || {})[n];
   return pjWhole(q); }
 function pjLiveP0(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
   if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
-  if (tg === 'O' && r && d < r) return 0; return p; }
+  if (tg === 'O' && r && d < r) return 0;
+  // K863 (Serhat 20 Ara 00:12, Herro: "artık Q değil, niye 2.5"): the projection's injury discount (dtd) covers his next game(s); before 13:00
+  // that game is "tomorrow", so the live report must reach it too — off the report (or P) → full game; Out with no date → out; Doubtful → .25
+  if (d > today) { const x = (D.proj.players || {})[n] || {}, dd = x.dtd;
+    if (dd && dd.p != null) { const ds = ((x.cur || {}).days || []).map(z => z[0]).filter(z => z > today), i = ds.indexOf(d);
+      if (i >= 0 && i < (dd.games || 1)) { if (!tg || tg === 'P') return 1; if (tg === 'O' && !r && i === 0) return 0; if (tg === 'D' && i === 0) return Math.min(p, .25); } } }
+  return p; }
 function pjRest(w, s, R){ const k = pjKey(w), x = k && (((D.proj.players || {})[s.player] || {})[k]), out = {g: 0, sched: 0, min: 0, tot: zero(), drop: [], has: !!x};
   if (!x) { out.sched = leftOf(w, s); return out; }
   out.outd = 0; const team = (D.nbaTeam || {})[s.player] || s.nba, today = D.demoLive ? D.demoLive.date : nbaDay(), base = x.g ? Object.fromEntries(KEYS.map(c => [c, (x.tot[c] || 0) / x.g])) : zero(), bm = (x.pg || {}).min || 1;
