@@ -9615,7 +9615,10 @@ const qRate = n => { const Q = D.qr || {}; return (Q.players || {})[n] != null ?
 // played (chance ≥ 50%) or not (< 50%), so a sure 4-game week is 4 GP; off (default): the expected games (chance × games, 3.8)
 let wholeG = st.get('wholeg') === '1';
 const pjWhole = p => wholeG ? (p >= .5 ? 1 : 0) : p;
-function pjLiveP(n, d, p){ return pjWhole(pjLiveP0(n, d, p)); }
+function pjLiveP(n, d, p){ const q = pjLiveP0(n, d, p), tg = (D.inj || {})[n];
+  // K862 (Serhat 19 Ara 23:11, Powell Q at 46% → 0 GP with Whole games): with Whole games on, a questionable / day-to-day player (Q, GTD, DTD) counts as playing
+  if (wholeG && q > 0 && (tg === 'Q' || tg === 'GTD' || tg === 'DTD')) return 1;
+  return pjWhole(q); }
 function pjLiveP0(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
   if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
   if (tg === 'O' && r && d < r) return 0; return p; }
