@@ -477,10 +477,10 @@
   }
  ],
  "protected": [
-  "Austin Reaves",
-  "Tyler Herro",
   "Moussa Diabate",
-  "Karl-Anthony Towns"
+  "Karl-Anthony Towns",
+  "Tyler Herro",
+  "Austin Reaves"
  ],
  "alerts": [
   {
@@ -500,21 +500,6 @@
   },
   {
    "player": {
-    "name": "Norman Powell",
-    "team": "CHI",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "gün gün: Powell (illness) is listed as questionable ahead of Saturday's game against the Mavericks."
-   ]
-  },
-  {
-   "player": {
     "name": "Matisse Thybulle",
     "team": "LAL",
     "owner": "Underwood",
@@ -525,22 +510,21 @@
     "pos_verified": true
    },
    "texts": [
-    "gün gün: Thybulle (knee) is questionable for Saturday's game against Denver, Dave McMenamin of ESPN.com reports."
+    "Out: Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports."
    ]
   },
   {
    "player": {
-    "name": "Moussa Diabate",
-    "team": "CHA",
+    "name": "Goga Bitadze",
+    "team": "ORL",
     "owner": "Underwood",
     "pos": [
-     "C",
-     "F"
+     "C"
     ],
-    "pos_verified": true
+    "pos_verified": false
    },
    "texts": [
-    "dün gece — 5 faul yaptı; düşük dakika rol değil faul kaynaklı"
+    "Out: Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing wi"
    ]
   }
  ],
@@ -551,6 +535,7 @@
    "REB",
    "AST",
    "STL",
+   "3PM",
    "FG%",
    "FT%"
   ],
@@ -559,19 +544,19 @@
    "TO"
   ],
   "gp": [
-   28,
-   24
+   32,
+   25
   ],
   "left": [
-   9,
-   9
+   4,
+   8
   ]
  },
  "next": {
   "week": 9,
   "opp": "Game Time Decision",
-  "mine": 37,
-  "theirs": 36,
+  "mine": 36,
+  "theirs": 34,
   "this_week": false
  },
  "checks": [
@@ -654,20 +639,20 @@
  },
  "lineup": {
   "start": [
+   "Zach LaVine",
+   "Sam Merrill",
+   "Matisse Thybulle",
    "Grayson Allen",
    "Alex Caruso",
-   "Matisse Thybulle",
-   "Austin Reaves",
-   "Zach LaVine",
-   "Goga Bitadze",
-   "Tyler Herro",
    "Moussa Diabate",
+   "Karl-Anthony Towns",
+   "Tyler Herro",
    "Kel'el Ware",
-   "Karl-Anthony Towns"
+   "Austin Reaves"
   ],
   "bench": [
-   "Norman Powell",
-   "Sam Merrill"
+   "Goga Bitadze",
+   "Norman Powell"
   ]
  },
  "my_roster": [
@@ -748,23 +733,23 @@
    }
   },
   {
-   "name": "Goga Bitadze",
+   "name": "Grayson Allen",
    "view": {
-    "week": "Top 100",
-    "ros": "150+",
+    "week": "Top 150",
+    "ros": "Top 150",
     "range": [
-     "Top 150",
+     "Top 100",
      "150+"
     ],
-    "up": "Top 100",
+    "up": "Top 60",
     "up_if": "if he keeps starting",
-    "why": "dönem Top 100 ~26.12'e kadar",
-    "label": "STREAM",
+    "why": "",
+    "label": "BUBBLE",
     "role": "borrowed",
     "at": "2026-12-19",
     "window": {
-     "tier": "Top 100",
-     "end": "2026-12-26",
+     "tier": "Top 150",
+     "end": "2026-12-21",
      "source": "görüş"
     }
    }
@@ -824,41 +809,23 @@
    }
   },
   {
-   "name": "Matisse Thybulle",
+   "name": "Goga Bitadze",
    "view": {
     "week": "Top 100",
-    "ros": "Top 100",
+    "ros": "150+",
     "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": "Top 35",
-    "up_if": "if minutes reach 27+",
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-12-19",
-    "window": null
-   }
-  },
-  {
-   "name": "Grayson Allen",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 100",
+     "Top 150",
      "150+"
     ],
-    "up": "Top 60",
+    "up": "Top 100",
     "up_if": "if he keeps starting",
-    "why": "",
-    "label": "BUBBLE",
+    "why": "dönem Top 100 ~26.12'e kadar",
+    "label": "STREAM",
     "role": "borrowed",
     "at": "2026-12-19",
     "window": {
-     "tier": "Top 150",
-     "end": "2026-12-21",
+     "tier": "Top 100",
+     "end": "2026-12-26",
      "source": "görüş"
     }
    }
@@ -878,6 +845,24 @@
     "label": "ROSTER",
     "role": "own",
     "at": "2026-12-16",
+    "window": null
+   }
+  },
+  {
+   "name": "Matisse Thybulle",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": "Top 35",
+    "up_if": "if minutes reach 27+",
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-12-19",
     "window": null
    }
   },
@@ -1108,7 +1093,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-19T23:23:12+00:00",
- "last_game_date": "2026-12-18",
+ "generated_utc": "2026-12-20T04:47:46+00:00",
+ "last_game_date": "2026-12-19",
  "notes": []
 }
