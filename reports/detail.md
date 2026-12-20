@@ -42,29 +42,29 @@
 - Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-18
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +2.4 Corey Kispert (ATL) · son 3 maç: 25dk 12.7p 3.0r 1.7 3PM FG %39 · dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf) · Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor · CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor · gelecek hafta 3 maç
+- +2.4 Corey Kispert (ATL) · son 3 maç: 25dk 12.7p 3.0r 1.7 3PM FG %39 · dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf) · CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor · Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor · gelecek hafta 3 maç
 - +0.6 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 3 maç
-- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
 - +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç (2 back-to-back)
 - +0.3 Buddy Hield (CHI) · son 5 maç: 17dk 9.2p 3.6r 2.4 3PM FG %47 · Caleb Wilson yokken 22dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor · gelecek hafta 3 maç
 - +0.3 Jayson Kent (POR) · son 3 maç: 26dk 10.0p 4.3r 2.7 3PM FG %40 · dakikası arttı: son 3 maç 26dk (önceki maçlar 13) · ilk beşe girdi · Damian Lillard yokken 18dk (normalde 12); Damian Lillard dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
 - +0.1 Kris Murray (MEM) · son 3 maç: 27dk 3.7p 4.3r · dakikası arttı: son 3 maç 27dk (önceki maçlar 20) · Cameron Boozer yokken 27dk (normalde 11); Cameron Boozer dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -0.2 Trevon Brazile (DEN) · son 2 maç: 26dk 6.5p 7.0r 1.0b FG %56 · dakikası arttı: son 3 maç 24dk (önceki maçlar 17) · gün gün: Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain. · gelecek hafta 4 maç
 - -0.2 Adam Flagler (SAC) · gelecek hafta 3 maç
-- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
 - -0.2 Orlando Robinson (CHI) · gelecek hafta 3 maç
-- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
+- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
+- -0.2 Kam Jones (MIL) · gelecek hafta 3 maç
 - -0.2 Rafael Castro (ATL) · gelecek hafta 3 maç
 - -0.2 Koby Brea (PHX) · gelecek hafta 3 maç
-- -0.2 Blake Hinson (UTA) · gelecek hafta 3 maç
-- -0.2 Sean Pedulla (SAC) · gelecek hafta 3 maç
+- -0.2 CJ Huntley (PHX) · gelecek hafta 3 maç
 - -0.3 Jake LaRavia (LAL) · son 4 maç: 32dk 11.2p 4.0r 1.2s 1.5 3PM FG %53 · hücumda daha fazla top alıyor · gelecek hafta 4 maç · dün gece ilk 5: 37dk 13.0p 2.0r 3.0s 2.0 3PM FG %44 (maç değeri +1.4)
-- -0.3 Kenrich Williams (OKC) · son 3 maç: 28dk 8.0p 4.3r FG %36 · dakikası arttı: son 3 maç 28dk (önceki maçlar 23) (ama bu dakikada üretimi zayıf) · Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Ajay Mitchell yokken 30dk (normalde 22); Ajay Mitchell sezonu kapattı · gelecek hafta 4 maç
+- -0.3 Kenrich Williams (OKC) · son 3 maç: 28dk 8.0p 4.3r FG %36 · dakikası arttı: son 3 maç 28dk (önceki maçlar 23) (ama bu dakikada üretimi zayıf) · Ajay Mitchell yokken 30dk (normalde 22); Ajay Mitchell sezonu kapattı · Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 - -0.4 Bennett Stirtz (OKC) · son 3 maç: 25dk 8.0p 3.0r 2.0 3PM FG %38 · dakikası arttı: son 3 maç 25dk (önceki maçlar 18) (ama bu dakikada üretimi zayıf) · Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor · Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · gelecek hafta 4 maç
 - -0.5 Precious Achiuwa (SAC) · son 3 maç: 26dk 13.7p 8.3r 1.3b FG %58 · hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf) · Keegan Murray yokken 27dk (normalde 22); Keegan Murray dönüşü ~21.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 
