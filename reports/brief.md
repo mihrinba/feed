@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-19_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Neemias Queta artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Goga Bitadze). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Goga Bitadze (ROS Top 150–150+ · WATCH · sakat ama ~21.12 dönüyor · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20); Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-19); Grayson Allen (ROS Top 100–150+ · BUBBLE · ↑ Top 60 (if minutes reach 35+) · görüş 2026-12-20)
-- Bırakılmaz (CORE / STASH): Austin Reaves, Moussa Diabate, Tyler Herro, Karl-Anthony Towns
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro, Moussa Diabate
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-14 · H9 4 maç · son 3 maç: 17dk 6.7p 8.0r 1.0b FG %63 — bu haftanın tek ekleme hakkı Jordan Goodwin için kullanıldı (K349)
@@ -41,7 +41,7 @@ _Son maç günü: 2026-12-19_
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-20
-  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor; Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor — o maçta CJ McCollum, Jalen Johnson, Asa Newell oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor; Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor — o maçta Asa Newell, Jalen Johnson, CJ McCollum oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 25dk 12.7p 3.0r 1.7 3PM FG %39 · gelecek hafta 3 maç
 - **Jake LaRavia (LAL)** — ROS Top 150–150+ · görüş 2026-12-19
   - Veride: beklenenden çok dakika aldı: 37dk (beklenen ~26); hücumda daha fazla top alıyor; Luka Doncic yokken 31dk (normalde 26); Luka Doncic dönüşü ~21.12 bekleniyor (gelecek haftadan önce) — o maçta Matisse Thybulle, Luka Doncic oynamadı → büyük ihtimalle onların dakikası
@@ -76,7 +76,7 @@ _Son maç günü: 2026-12-19_
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG%, FT% · geride BLK, TO · oynanan maç 32–25 · kalan maç 4–8
 - Gelecek hafta (H9, Game Time Decision): benim ilk 10 36 maç vs Game Time Decision 34
-- H9 önerilen ilk 10: Sam Merrill† 3, Matisse Thybulle 4, Kel'el Ware 3, Grayson Allen 4, Austin Reaves 4, Moussa Diabate 4, Tyler Herro 3, Alex Caruso 4, Karl-Anthony Towns 4, Zach LaVine 3 · yedek: Goga Bitadze† 4, Norman Powell 3
+- H9 önerilen ilk 10: Karl-Anthony Towns 4, Austin Reaves 4, Sam Merrill† 3, Grayson Allen 4, Tyler Herro 3, Alex Caruso 4, Matisse Thybulle 4, Zach LaVine 3, Kel'el Ware 3, Moussa Diabate 4 · yedek: Norman Powell 3, Goga Bitadze† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm), Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde FG%, FT% · çekişmeli REB, STL, BLK, 3PM, TO · geride PTS · punt: AST (4%)
 - En yakın alternatif: Norman Powell ↔ Sam Merrill (PTS +12%, 3PM +4%, FT% -6%, TO -8%)
