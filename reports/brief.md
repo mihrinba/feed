@@ -5,8 +5,8 @@ _Son maç günü: 2026-12-19_
 
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Neemias Queta artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Goga Bitadze). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
-- Bırakma sırası (görüşe göre, en zayıftan): Goga Bitadze (ROS Top 150–150+ · WATCH · sakat ama ~21.12 dönüyor · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20); Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-19); Grayson Allen (ROS Top 100–150+ · BUBBLE · ↑ Top 60 (if minutes reach 35+) · görüş 2026-12-20)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Tyler Herro, Austin Reaves, Moussa Diabate
+- Bırakma sırası (görüşe göre, en zayıftan): Goga Bitadze (ROS Top 150–150+ · WATCH · sakat, dönüş ~1.10 (oynayacağı haftadan sonra) · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20); Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-19); Grayson Allen (ROS Top 100–150+ · BUBBLE · ↑ Top 60 (if minutes reach 35+) · görüş 2026-12-20)
+- Bırakılmaz (CORE / STASH): Austin Reaves, Karl-Anthony Towns, Tyler Herro, Moussa Diabate
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H9 değeri → ROS); hamle olmayanın nedeni
 - **Robert Williams III (POR)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-14 · H9 4 maç · son 3 maç: 17dk 6.7p 8.0r 1.0b FG %63 — bu haftanın tek ekleme hakkı Jordan Goodwin için kullanıldı (K349)
@@ -29,17 +29,17 @@ _Son maç günü: 2026-12-19_
 - **Quentin Grimes** — 2 Burgers 🍔🍔 (Luka yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20 · son 4 maç: 35dk 16.8p 4.2r 1.0s 3.2 3PM FG %51
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Goga Bitadze** (ORL, BENİM) Day-To-Day: Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing with four points (2-2 FG), 12 rebounds, one assist a
+- 🆕 **Alex Caruso** (OKC, BENİM) Out: Caruso (ankle) is out for Sunday's game in Atlanta.
+- 🆕 **Goga Bitadze** (ORL, BENİM) Out: Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando Sentinel reports.
 - 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Neemias Queta** (BOS, BENİM) Day-To-Day: Queta (knee) is questionable for Sunday's game against the Pistons.
-- 🆕 **Alex Caruso** (OKC, BENİM) Out: Caruso (ankle) is out for Sunday's game in Atlanta.
 - 🆕 **Ajay Mitchell** (OKC, SRTKLR) Out: The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports. → dakika açılabilir: Jalen Williams, Kenrich Williams, Cason Wallace
 - 🆕 **Aaron Wiggins** (ATL, FA) Out: Wiggins has been diagnosed with left Achilles tendinitis and will be re-evaluated in 10-14 days, Brad Rowland of the Locked On Podcast Network reports. → dakika açılabilir: Corey Kispert, Zuby Ejiofor, Asa Newell
 - Sakatlık listesinden çıkanlar (sahipli): Brandon Miller, Coby White, Derrick Jones Jr., Rui Hachimura, Kris Dunn, Davion Mitchell, Tyler Herro, Wendell Carter Jr.
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-20
-  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor; Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor — o maçta Jalen Johnson, CJ McCollum, Asa Newell oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 31dk (beklenen ~16); dakikası arttı: son 3 maç 25dk (önceki maçlar 16) (ama bu dakikada üretimi zayıf); Aaron Wiggins yokken 31dk (normalde 16); Aaron Wiggins dönüşü ~10.1 bekleniyor; CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor — o maçta Aaron Wiggins, Jalen Johnson, CJ McCollum oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 25dk 12.7p 3.0r 1.7 3PM FG %39 · gelecek hafta 3 maç
 - **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-17 — yalnız yukarı senaryo var; Cuma–Pazar spekülatif ekleme yok (kilitten önce görülemez)
   - Veride: Caleb Wilson yokken 22dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor
@@ -47,6 +47,9 @@ _Son maç günü: 2026-12-19_
 - **Jayson Kent (POR)** — ROS 150+ · görüş 2026-12-20
   - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 13); ilk beşe girdi; Damian Lillard yokken 18dk (normalde 12); Damian Lillard dönüşü ~2.1 bekleniyor — o maçta Damian Lillard oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 26dk 10.0p 4.3r 2.7 3PM FG %40 · gelecek hafta 4 maç
+- **Charles Bassey (GSW)** — ROS Top 150–150+ · görüş 2026-12-19
+  - Veride: Draymond Green yokken 21dk (normalde 17); Draymond Green dönüşü ~22.12 bekleniyor (gelecek haftadan önce)
+  - son 3 maç: 19dk 5.7p 4.0r FG %57 · gelecek hafta 4 maç
 - **Trevon Brazile (DEN)** — ROS Top 100–150+ · görüş 2026-12-20
   - Veride: dakikası arttı: son 3 maç 24dk (önceki maçlar 17)
   - son 2 maç: 26dk 6.5p 7.0r 1.0b FG %56 · gelecek hafta 4 maç
@@ -57,27 +60,24 @@ _Son maç günü: 2026-12-19_
   - Veride: hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Keegan Murray yokken 27dk (normalde 22); Keegan Murray dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 26dk 13.7p 8.3r 1.3b FG %58 · gelecek hafta 3 maç
 - **Zaccharie Risacher (DAL)** — ROS Top 150–150+ · görüş 2026-12-18
-  - Veride: 33dk (beklenen ~24) ama maç 21 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta P.J. Washington, Kyrie Irving, Dereck Lively II oynamadı → büyük ihtimalle onların dakikası
+  - Veride: 33dk (beklenen ~24) ama maç 21 farkla bitti: çöp dakika olabilir; ilk 5'te başladı (normalde yedek); P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta Kyrie Irving, P.J. Washington, Dereck Lively II oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 27dk 14.5p 3.2r 1.5 3PM FG %67 · gelecek hafta 3 maç
 - **Bryce McGowens (NOP)** — ROS 150+ · görüş 2026-12-03
   - Veride: dakikası arttı: son 3 maç 18dk (önceki maçlar 11)
   - son 2 maç: 20dk 7.5p 1.5r 1.5s 1.0 3PM · gelecek hafta 3 maç
-- **Trey Lyles (MIN)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 — Sam Merrill'den iyi değil (görüşe göre)
-  - Veride: hücumda daha fazla top alıyor; Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~21.12 bekleniyor (gelecek haftadan önce)
-  - son 3 maç: 20dk 11.3p 5.0r 1.0b 2.0 3PM FG %55 · gelecek hafta 4 maç
 
 ## 5. Kadrom
+- ⚠️ Goga Bitadze: uzun süre yok: Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign
 - ⚠️ Alex Caruso: Out: Caruso (ankle) is out for Sunday's game in Atlanta.
 - ⚠️ Matisse Thybulle: gün gün: Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports.
-- ⚠️ Goga Bitadze: gün gün: Bitadze exited Saturday's 99-91 loss to the Hawks with a left shoulder strain and did not return, finishing wi
 
 ## 6. Hafta
 - Bu hafta vs Wonderkid (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, 3PM, FG%, FT% · geride BLK, TO · oynanan maç 32–25 · kalan maç 4–8
-- Gelecek hafta (H9, Game Time Decision): benim ilk 10 37 maç vs Game Time Decision 34
-- H9 önerilen ilk 10: Alex Caruso 4, Goga Bitadze† 4, Grayson Allen 4, Kel'el Ware 3, Matisse Thybulle 4, Karl-Anthony Towns 4, Zach LaVine 3, Tyler Herro 3, Austin Reaves 4, Moussa Diabate 4 · yedek: Norman Powell 3, Sam Merrill† 3
-- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Goga Bitadze C (bbm), Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (4%)
-- En yakın alternatif: Norman Powell ↔ Goga Bitadze (PTS +18%, REB -12%, STL +6%, BLK -11%, 3PM +17%, FG% -6%, TO -6%)
+- Gelecek hafta (H9, Game Time Decision): benim ilk 10 36 maç vs Game Time Decision 34
+- H9 önerilen ilk 10: Austin Reaves 4, Kel'el Ware 3, Grayson Allen 4, Zach LaVine 3, Karl-Anthony Towns 4, Sam Merrill† 3, Matisse Thybulle 4, Tyler Herro 3, Moussa Diabate 4, Alex Caruso 4 · yedek: Norman Powell 3, Goga Bitadze† 4
+- † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm), Goga Bitadze C (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
+- Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde FG%, FT% · çekişmeli REB, STL, BLK, 3PM, TO · geride PTS · punt: AST (5%)
+- En yakın alternatif: Norman Powell ↔ Sam Merrill (PTS +16%, 3PM +4%, FT% -5%, TO -9%)
 
 ## Kontrol (docs/tavsiye.md)
 - ❌ Bırakma sırasının başı kısa süreli sakatlık yüzünden orada değil: Goga Bitadze (maç içi sakatlık)
