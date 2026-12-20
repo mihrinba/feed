@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 594 | 574 | 3.73 | 49% | 138/380/67 | 73/419/93 |
 | v11 | 633 | 569 | 535 | 4.22 | 67% | 148/369/41 | 116/407/35 |
 | v12 | 652 | 557 | 490 | 4.41 | 76% | 210/318/22 | 186/343/21 |
-| v13 | 1967 | 1369 | 664 | 4.38 | 73% | 462/835/60 | 418/917/22 |
+| v13 | 1981 | 1369 | 664 | 4.38 | 73% | 462/835/60 | 418/917/22 |
 
 ## Öneriler (otomatik)
 
@@ -18,9 +18,9 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On -, the luck-adjusted rank alone beat our tier 108 times vs 72. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 4 of 7 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 90 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 72 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_min_range' fired 24 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 92 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 74 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_min_range' fired 25 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
@@ -29,7 +29,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 125 | 56 | 41 | 13 | 6 / 7 |
+| bbm_box | 192 | 182 | 125 | 55 | 41 | 13 | 6 / 7 |
 | dan_x | 30 | 26 | 20 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
