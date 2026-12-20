@@ -36,16 +36,13 @@ def test_yorumlar_parti_kalan_olay_varsa_devam_eder(monkeypatch):      # KR-61
     assert ("yorumlar", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": {**done, "yorumlar": {**y, "kalan": 0}}}, t)
 
 
-def test_sabah_raporu_gunde_bir_kez(monkeypatch):
+def test_sabah_raporu_iptal_kr89(monkeypatch):
+    """KR-89 (Serhat 20 Ara 09:02): sabah raporu iptal — trigger boşken şef hiçbir koşulda başlatmaz."""
     t = dt.datetime(2026, 11, 14, 6, 40, tzinfo=UTC)
     H = {"son_bitis": "2026-11-14T06:31:00Z", "veri_saati": "2026-11-14T06:31:00Z", "olaylar": {"sayi": 0}}
-    assert ("sabah_raporu", "baslat") in run(monkeypatch, {"hat": H, "adimlar": {"sabah_raporu": {"son_bitis": "2026-11-13T07:15:00Z"}}}, t)
+    assert ("sabah_raporu", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": {"sabah_raporu": {"son_bitis": "2026-11-13T07:15:00Z"}}}, t)
     bugun = {"sabah_raporu": {"son_bitis": "2026-11-14T06:36:00Z", "kadro_hash": "k1"}}
-    assert ("sabah_raporu", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": bugun}, t)
-    assert ("sabah_raporu", "baslat") in run(monkeypatch, {"hat": H, "adimlar": bugun}, t, kadro={"hash": "k2", "yahoo_ok": True})   # waiver'dan önce kadro değişti
-    aksam = dt.datetime(2026, 11, 14, 17, 40, tzinfo=UTC)
-    assert ("sabah_raporu", "baslat") not in run(monkeypatch, {"hat": {**H, "son_bitis": "2026-11-14T17:30:00Z"}, "adimlar": {}}, aksam)
-
+    assert ("sabah_raporu", "baslat") not in run(monkeypatch, {"hat": H, "adimlar": bugun}, t, kadro={"hash": "k2", "yahoo_ok": True})
 
 def test_hafta_bitince_ve_bayat_hat(monkeypatch):
     pzt = dt.datetime(2026, 11, 16, 12, 30, tzinfo=UTC)       # Pazartesi 13:30 Amsterdam

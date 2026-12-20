@@ -1,4 +1,6 @@
-# Görev: Sabah raporu (Underwood)
+# Görev: Sabah raporu (Underwood) — İPTAL (KR-89, 20 Ara 2026)
+
+> **Serhat 20 Ara 09:02: "sabah raporlarını ve onunla ilgili zinciri iptal et tamamen."** Zamanlanmış görev silindi, şef (`tools/akis.py`) raporu başlatmaz (`config/akis.json` → `sabah_raporu.trigger` boş). Bu dosya yalnız kayıt için duruyor; yeniden açmak Serhat'ın kararıdır.
 
 Zamanlanmış görev "MihriNBA sabah raporu (Underwood)" (her gün 08:10 Amsterdam) bu dosyayı okur ve uygular.
 Görevin kendi metni yalnız "repoyu aç, bu dosyayı oku ve uygula" der; **asıl talimat buradadır** (Serhat 13 Kas: "esas olay GitHub'da olmalı").

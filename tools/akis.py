@@ -263,7 +263,8 @@ def karar():
     s = A.get("sabah_raporu") or {}
     sb = ts(s.get("son_bitis", ""))
     bugun = ams.date()
-    if not calisiyor("sabah_raporu") and 7 <= ams.hour < 12 and hat_t.astimezone(AMS).date() == bugun:
+    # KR-89 (Serhat 20 Ara 09:02: "sabah raporlarını ve zinciri iptal et tamamen"): trigger boşsa şef raporu hiç başlatmaz
+    if (((C.get("adimlar") or {}).get("sabah_raporu") or {}).get("trigger")) and not calisiyor("sabah_raporu") and 7 <= ams.hour < 12 and hat_t.astimezone(AMS).date() == bugun:
         if not sb or sb.astimezone(AMS).date() < bugun:
             ekle("sabah_raporu", "baslat", "bugünün raporu yok; sabah hattı bitti")
         elif s.get("kadro_hash") and s["kadro_hash"] != K["hash"] and ams.hour < 9:
@@ -329,7 +330,8 @@ def plan():
     bug = lambda t: t and t.astimezone(AMS).date() == bugun
     ht, yt, st = ts(H.get("son_bitis", "")), ts((A.get("yorumlar") or {}).get("son_bitis", "")), ts((A.get("sabah_raporu") or {}).get("son_bitis", ""))
     yap = []
-    if bug(st): yap.append(f"sabah raporu {hm(st)}")
+    rapor_var = bool((((load(CFG, {}) or {}).get("adimlar") or {}).get("sabah_raporu") or {}).get("trigger"))   # KR-89
+    if bug(st) and rapor_var: yap.append(f"sabah raporu {hm(st)}")
     if bug(yt): yap.append(f"yorumlar {hm(yt)}" + (f" ({(A.get('yorumlar') or {}).get('not')})" if (A.get("yorumlar") or {}).get("not") else ""))
     if bug(ht): yap.append(f"veri {hm(ht)}")
     nx = None
@@ -339,8 +341,7 @@ def plan():
             if c > n and (nx is None or c < nx): nx = c
     W = hafta(); fin = W.get("son_biten")
     sira = [f"veri {'yarın ' if nx and nx.astimezone(AMS).date() != bugun else ''}{hm(nx)}",
-            "yorumlar yeni maç / haber gelince",
-            "sabah raporu " + ("yarın 08:10 civarı" if bug(st) or ams.hour >= 12 else "bu sabah, veri gelince")]
+            "yorumlar yeni maç / haber gelince"] + (["sabah raporu " + ("yarın 08:10 civarı" if bug(st) or ams.hour >= 12 else "bu sabah, veri gelince")] if rapor_var else [])
     if ams.weekday() in (0, 1, 2) and fin and (A.get("iyilestirme") or {}).get("hafta", 0) != fin:
         sira.append(f"Hafta {fin} değerlendirmesi bugün öğleden sonra" if ams.hour < 12 else f"Hafta {fin} değerlendirmesi")
     elif W.get("no"):
