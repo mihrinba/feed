@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 588 | 579 | 3.74 | 51% | 140/376/63 | 77/413/89 |
 | v11 | 633 | 572 | 540 | 4.21 | 67% | 150/368/43 | 109/414/38 |
 | v12 | 652 | 563 | 498 | 4.41 | 75% | 209/323/24 | 189/345/22 |
-| v13 | 1993 | 1405 | 726 | 4.38 | 73% | 476/855/62 | 433/937/23 |
+| v13 | 1996 | 1405 | 726 | 4.38 | 73% | 476/855/62 | 433/937/23 |
 
 ## Öneriler (otomatik)
 
@@ -21,7 +21,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** Stash calls are too optimistic: 6 of 9 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **mid** Lint 'k555_schedule' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 64 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'k419_repeat' fired 21 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_trigger_window' fired 21 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
