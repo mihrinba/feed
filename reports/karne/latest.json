@@ -1,5 +1,5 @@
 {
-"date": "2026-12-21",
+"date": "2026-12-22",
 "L1": [
 {
 "week": 5,
@@ -25,6 +25,15 @@
 "pts_mae": 15.56,
 "cat_hit": [
 40,
+63
+]
+},
+{
+"week": 8,
+"g_mae": 0.55,
+"pts_mae": 14.66,
+"cat_hit": [
+48,
 63
 ]
 }
@@ -113,6 +122,34 @@
 "win_brier": 0.3194,
 "exp_mae": 1.62,
 "matchups": 7
+},
+{
+"week": 8,
+"brier": 0.1617,
+"n": 61,
+"bands": [
+{
+"band": "50–62%",
+"n": 14,
+"said": 0.574,
+"won": 0.786
+},
+{
+"band": "62–85%",
+"n": 34,
+"said": 0.715,
+"won": 0.706
+},
+{
+"band": "85–100%",
+"n": 13,
+"said": 0.908,
+"won": 1
+}
+],
+"win_brier": 0.1433,
+"exp_mae": 1.21,
+"matchups": 7
 }
 ],
 "F223": {
@@ -136,6 +173,13 @@
 "rol": 0.177,
 "isabet": 0.149,
 "savunma": 0.224
+},
+"W8": {
+"maç": 0.295,
+"dakika": 0.148,
+"rol": 0.195,
+"isabet": 0.155,
+"savunma": 0.206
 }
 },
 "L2": {
@@ -143,10 +187,10 @@
 "calls": 213,
 "measured": 197,
 "final": 193,
-"grade_sum": 637,
-"hit": 74,
-"optimistic": 56,
-"pessimistic": 67,
+"grade_sum": 638,
+"hit": 72,
+"optimistic": 57,
+"pessimistic": 68,
 "vs_naive": {
 "better": 76,
 "same": 85,
@@ -159,21 +203,21 @@
 },
 "first": "2026-11-03T21:00:00Z",
 "last": "2026-11-04T06:42:35Z",
-"grade": 3.23,
-"hit_pct": 38
+"grade": 3.24,
+"hit_pct": 37
 },
 "8": {
 "calls": 288,
 "measured": 257,
 "final": 250,
-"grade_sum": 925,
-"hit": 129,
-"optimistic": 53,
+"grade_sum": 928,
+"hit": 128,
+"optimistic": 54,
 "pessimistic": 75,
 "vs_naive": {
 "better": 73,
-"same": 147,
-"worse": 37
+"same": 146,
+"worse": 38
 },
 "vs_adjusted": {
 "better": 31,
@@ -182,21 +226,21 @@
 },
 "first": "2026-11-04T09:02:26Z",
 "last": "2026-11-04T19:10:00Z",
-"grade": 3.6,
+"grade": 3.61,
 "hit_pct": 50
 },
 "9": {
 "calls": 389,
 "measured": 363,
 "final": 359,
-"grade_sum": 1299,
-"hit": 176,
-"optimistic": 91,
-"pessimistic": 96,
+"grade_sum": 1298,
+"hit": 174,
+"optimistic": 92,
+"pessimistic": 97,
 "vs_naive": {
-"better": 78,
+"better": 77,
 "same": 233,
-"worse": 49
+"worse": 50
 },
 "vs_adjusted": {
 "better": 33,
@@ -212,19 +256,19 @@
 "calls": 664,
 "measured": 588,
 "final": 579,
-"grade_sum": 2197,
-"hit": 298,
+"grade_sum": 2202,
+"hit": 297,
 "optimistic": 145,
-"pessimistic": 145,
+"pessimistic": 146,
 "vs_naive": {
 "better": 140,
 "same": 376,
 "worse": 63
 },
 "vs_adjusted": {
-"better": 77,
+"better": 76,
 "same": 413,
-"worse": 89
+"worse": 90
 },
 "first": "2026-11-05T19:38:19Z",
 "last": "2026-11-07T14:00:00Z",
@@ -235,37 +279,37 @@
 "calls": 633,
 "measured": 572,
 "final": 540,
-"grade_sum": 2407,
-"hit": 384,
-"optimistic": 79,
-"pessimistic": 109,
+"grade_sum": 2414,
+"hit": 386,
+"optimistic": 78,
+"pessimistic": 108,
 "vs_naive": {
-"better": 150,
-"same": 368,
+"better": 151,
+"same": 367,
 "worse": 43
 },
 "vs_adjusted": {
-"better": 109,
-"same": 414,
+"better": 110,
+"same": 413,
 "worse": 38
 },
 "first": "2026-11-08T06:58:00Z",
 "last": "2026-11-27T16:33:46Z",
-"grade": 4.21,
+"grade": 4.22,
 "hit_pct": 67
 },
 "12": {
 "calls": 652,
 "measured": 563,
 "final": 498,
-"grade_sum": 2483,
-"hit": 422,
+"grade_sum": 2480,
+"hit": 423,
 "optimistic": 75,
-"pessimistic": 66,
+"pessimistic": 65,
 "vs_naive": {
-"better": 209,
+"better": 210,
 "same": 323,
-"worse": 24
+"worse": 23
 },
 "vs_adjusted": {
 "better": 189,
@@ -274,46 +318,75 @@
 },
 "first": "2026-11-09T18:40:00Z",
 "last": "2026-11-15T17:45:51Z",
-"grade": 4.41,
+"grade": 4.4,
 "hit_pct": 75
 },
 "13": {
-"calls": 1993,
-"measured": 1405,
-"final": 726,
-"grade_sum": 6150,
-"hit": 1025,
+"calls": 2039,
+"measured": 1412,
+"final": 732,
+"grade_sum": 6177,
+"hit": 1028,
 "optimistic": 143,
-"pessimistic": 237,
+"pessimistic": 241,
 "vs_naive": {
-"better": 476,
-"same": 855,
-"worse": 62
+"better": 479,
+"same": 860,
+"worse": 61
 },
 "vs_adjusted": {
 "better": 433,
-"same": 937,
-"worse": 23
+"same": 945,
+"worse": 22
 },
 "first": "2026-11-16T06:05:00Z",
-"last": "2026-12-20T09:57:03Z",
-"grade": 4.38,
+"last": "2026-12-21T17:56:34Z",
+"grade": 4.37,
 "hit_pct": 73
 }
 },
 "L2_updated": "2026-12-21",
 "L3": {
 "ayar": {
-"err": "2026-11-10: kesit hesaplanamadı\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nModuleNotFoundError: No module named 'freezegun'\n\n"
+"cutoffs": [
+"2026-11-10",
+"2026-11-16",
+"2026-11-22",
+"2026-11-28",
+"2026-12-04",
+"2026-12-10"
+],
+"now": {
+"ok": 289,
+"n": 344,
+"naive_ok": 278,
+"missed": 20,
+"total_ok": 285
+},
+"changed": 0
 },
 "saklı": {
-"err": "2026-11-13: kesit hesaplanamadı\nTraceback (most recent call last):\n  File \"<string>\", line 3, in <module>\nModuleNotFoundError: No module named 'freezegun'\n\n"
+"cutoffs": [
+"2026-11-13",
+"2026-11-19",
+"2026-11-25",
+"2026-12-01",
+"2026-12-07"
+],
+"now": {
+"ok": 239,
+"n": 276,
+"naive_ok": 227,
+"missed": 12,
+"total_ok": 232
+},
+"changed": 0
 }
 },
 "stability": {
-"rewrites": 1031,
-"changes": 100,
-"flipflop": 15,
+"rewrites": 1058,
+"changes": 105,
+"flipflop": 17,
 "flip_players": [
 "Aday Mara",
 "Daniel Gafford",
@@ -323,8 +396,8 @@
 "Khaman Maluach",
 "LeBron James",
 "Naz Reid",
-"Onyeka Okongwu",
-"P.J. Washington"
+"Nikola Vucevic",
+"Onyeka Okongwu"
 ]
 },
 "cost": {
@@ -390,6 +463,15 @@
 "in": 7810000,
 "out": 884000,
 "min": 893
+},
+"2026-H52": {
+"runs": 3,
+"events": 140,
+"comments": 98,
+"views": 84,
+"in": 1230000,
+"out": 230000,
+"min": 125
 }
 }
 }

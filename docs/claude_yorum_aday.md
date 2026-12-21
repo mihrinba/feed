@@ -17,6 +17,7 @@ Yeni not bunlarla çelişmez, aynı cümleyi tekrar etmez; önceki notta yazıla
 sınanamadı. Önce events.py kodu (kapıdan geçerek), sonra bir tekrar / çelişki vakası (ör. K750 Ware / Turner) ile koşulur.
 **Durum (8 Ara turu):** bekliyor, neden aynı: `ctx.recent_notes` hâlâ `collectors/events.py`'de yok.
 **Durum (15 Ara turu):** bekliyor, neden aynı (`collectors/events.py`'de `recent_notes` yok; vaka setinde sınanamaz).
+**Durum (22 Ara turu):** bekliyor, neden aynı (`recent_notes` hâlâ `collectors/events.py`'de yok).
 
 ## 29 Kas · Serhat · maç notu önce "neden bu kadar dakika" — TERFİ ETTİ 1 Ara (K770): `docs/claude_yorum.md` v13.1-8, içerik şartı (konum serbest, KR-18 bozulmaz); vaka kapısı 1 Ara turunda açıktı.
 
@@ -40,3 +41,4 @@ Sınır: ölçümlerin çoğu geçici (4–9 maç).
 KR-84 / KR-85 incelemelerini etkiler, `tools/eval_rules.py` ile bakılır.
 **Durum (8 Ara turu):** bekliyor. Vaka setinde Top 20 / Top 35 bandı yazılan bir durum yok, hedef vaka olmadan kapı sınanamaz; önce böyle bir vaka eklenmeli. **İlgili:** OD23, KR-32, KR-84.
 **Durum (15 Ara turu):** bekliyor, neden aynı (vaka setinde hâlâ Top 20 / Top 35 bandı yazılan durum yok, 15 vaka). Karne kanıtı güçlendi: v13'te Top 20 – Top 35 bandıyla ölçülen 38 görüşün 24'ü bandın altında, 6'sı üstünde; Top 35 – Top 60'ta 18'in 11'i altında, 1'i üstünde (K855). Hedef vaka eklenince kapı koşulur.
+**Durum (22 Ara turu):** bekliyor, neden aynı (vaka setinde 15 vaka, Top 20 / Top 35 bandı yazılan durum yok); kapı koşulamadı.
