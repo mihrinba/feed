@@ -54,7 +54,7 @@ EXTRA = """
 .br .g i{background:#1f9d55}.br .g .bv{color:#1f9d55}.br .r i{background:#d6452f}.br .r .bv{color:#d6452f}
 .br .o i{background:#ff6b2c}.br .o .bv{color:#ff6b2c}.br .b i{background:#3b6fd8}.br .b .bv{color:#3b6fd8}
 .sq{background:#fff;border-radius:22px;padding:14px 28px 18px;margin-bottom:22px}
-.sq .sr{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:56px}
+.sq .sr{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:52px}
 .sq .sr+.sr{border-top:1px solid #eef0f4}
 .sq .sn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
 .sq .sn small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#7a808c;margin-top:4px;line-height:1.25}
@@ -76,9 +76,9 @@ EXTRA = """
 .ek1 .a.cm .tm{font-size:34px}.ek1 .a.cm .sub{font-size:19px}
 .ek1 .a.cm .ln{font-size:18px;margin-top:6px;line-height:1.3}
 .ek1 .a.cm .sw{margin:0;gap:10px}.ek1 .a.cm .sw .bx{min-width:118px;padding:8px 12px 6px}
-.ek1 .a.cm .sw .bx b{font-size:44px}.ek1 .a.cm .sw .bx span{font-size:12px}.ek1 .a.cm .rv.dz .rr{padding:7px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
+.ek1 .a.cm .sw .bx b{font-size:44px}.ek1 .a.cm .sw .bx span{font-size:12px}.ek1 .a.cm .rv.dz .rr{padding:4px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
 .sw .ar{font-size:30px}
-.rv.dz .rr{padding:7px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
+.rv.dz .rr{padding:4px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
 .sw .ar{font-size:44px;color:#9aa1ad;font-weight:700}
 """
 
@@ -106,7 +106,7 @@ def page(c, key):
         for x in e.get("cards", []))
     tb = ""
     for t in (e.get("tables") or ([e["table"]] if e.get("table") else [])):   # "tables": birden çok tablo alt alta
-        tb += (f'<h3 style="margin-top:30px">{E(t["title"])}</h3><div class="rv{" dz" if t.get("dense") else ""}">'
+        tb += (f'<h3 style="margin-top:22px">{E(t["title"])}</h3><div class="rv{" dz" if t.get("dense") else ""}">'
                + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
                          for n, s, v in t["rows"]) + '</div>')
     sq = ""
