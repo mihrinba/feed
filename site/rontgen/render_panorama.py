@@ -6,7 +6,7 @@ content.json içinde c["panorama"] = {
   "title": "PANORAMA", "lead": "HTML",
   "spots": 8,                                                   # playoff çizgisi bu satırdan sonra
   "rows": [{"team": "Roosters", "lig": 1, "pts": "47,5", "pts_n": 47.5, "po": 100, "prev": 100,
-            "form": [85, 54, …], "trend": "up|dn|eq", "note": "HTML: ne bekliyoruz — yalnız takım için önemli olan (pahalı / yıldız oyuncunun uzun yokluğu ya da dönüşü, belirgin form); 3–5 maçlık kısa sakatlık yazılmaz"}],   # puan tablosu sırasıyla
+            "form": [85, 54, …], "trend": "up|dn|eq", "note": "HTML (en çok ~70 harf, iki satır; satırlar sabit 92 px): ne bekliyoruz — yalnız takım için önemli olan (pahalı / yıldız oyuncunun uzun yokluğu ya da dönüşü, belirgin form); 3–5 maçlık kısa sakatlık yazılmaz"}],   # puan tablosu sırasıyla
   "foot": "HTML"
 }
 Sütunlar (21 Ara 18:30, Serhat): tablo sırası · takım + altında tek satır "ne bekliyoruz" (ör. "Fox ve Banchero dönünce çıkışa geçer") ·
@@ -27,11 +27,11 @@ EXTRA = """
 .pn .ch,.pn .pr{display:grid;grid-template-columns:44px minmax(0,1fr) 96px 150px 262px;align-items:center;gap:14px}
 .pn .ch{height:48px;font-size:15px;font-weight:800;letter-spacing:.12em;color:#8a909c;border-bottom:2px solid #e6e9ef}
 .pn .ch span{text-align:center}.pn .ch span:nth-child(2),.pn .ch span:nth-child(5){text-align:left}
-.pn .pr{min-height:82px;padding:8px 0}
+.pn .pr{height:92px}
 .pn .pr+.pr{border-top:1px solid #f0f2f6}
 .pn .rk{font-family:Oswald;font-size:34px;font-weight:700;color:#16213a;text-align:center}
 .pn .tm{font-family:Oswald;font-size:31px;font-weight:700;color:#15171d;line-height:1}
-.pn .tm small{display:block;font-family:Inter;font-size:16px;font-weight:500;color:#5d6370;margin-top:6px;white-space:normal;line-height:1.3}
+.pn .tm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:Inter;font-size:16px;font-weight:500;color:#5d6370;margin-top:6px;white-space:normal;line-height:1.3;max-height:42px}
 .pn .tm small b{color:#15171d;font-weight:700;white-space:normal}
 .pn .pt{font-family:Oswald;font-size:32px;font-weight:700;color:#8a909c;text-align:center}
 .pn .pt.ld{color:#16213a}.pn .pt.ld small{display:block;font-family:Inter;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ff6a2b;margin-top:2px}

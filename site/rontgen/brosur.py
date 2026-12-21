@@ -18,7 +18,15 @@ def shot(page_html, out, w=1080):
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': w, 'height': 1350})
         pg.goto('file://' + os.path.abspath(page)); pg.wait_for_timeout(800)
-        h = pg.evaluate('document.body.scrollHeight'); pg.set_viewport_size({'width': w, 'height': h})
+        h = pg.evaluate('document.body.scrollHeight')
+        # 21 Ara 2026 (Serhat: "bazılarının boyu uzun, bazılarının kısa, sabit format"): RONTGEN_H=1920 → her sayfa 1080×1920;
+        # kısa sayfa alttan zemin rengiyle uzar, uzun sayfa için UYARI (içerik kısaltılmalı, kesilmez)
+        H = int(os.environ.get('RONTGEN_H') or 0)
+        if H and h <= H:
+            pg.evaluate(f"document.documentElement.style.height='{H}px';document.body.style.minHeight='{H}px'"); h = H
+        elif H:
+            print(f'UYARI: {out} {h} px > {H} px, kısalt')
+        pg.set_viewport_size({'width': w, 'height': h})
         pg.screenshot(path=out, clip={'x': 0, 'y': 0, 'width': w, 'height': h}); b.close()
     print(out, h)
 def doc(css, body): return f'<!doctype html><html><head><meta charset="utf-8"><style>{faces()}{CSS}{css}</style></head><body>{body}</body></html>'
