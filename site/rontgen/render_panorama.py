@@ -6,11 +6,11 @@ content.json içinde c["panorama"] = {
   "title": "PANORAMA", "lead": "HTML",
   "spots": 8,                                                   # playoff çizgisi bu satırdan sonra
   "rows": [{"team": "Roosters", "lig": 1, "pts": "47,5", "pts_n": 47.5, "po": 100, "prev": 100,
-            "form": [85, 54, …], "trend": "up|dn|eq", "note": "HTML: ne bekliyoruz (dönen / eksik oyuncu, form)"}],   # puan tablosu sırasıyla
+            "form": [85, 54, …], "trend": "up|dn|eq", "note": "HTML: ne bekliyoruz — yalnız takım için önemli olan (pahalı / yıldız oyuncunun uzun yokluğu ya da dönüşü, belirgin form); 3–5 maçlık kısa sakatlık yazılmaz"}],   # puan tablosu sırasıyla
   "foot": "HTML"
 }
 Sütunlar (21 Ara 18:30, Serhat): tablo sırası · takım + altında tek satır "ne bekliyoruz" (ör. "Fox ve Banchero dönünce çıkışa geçer") ·
-lidere fark (lider puanı ve LİDER, diğerleri +fark) · form: haftalık "herkesle" oranının 3 haftalık kayan ortalaması, 8 hafta mini çizgi,
+lidere fark (liderde yalnız çizgi, diğerleri +fark) · form: haftalık "herkesle" oranının 3 haftalık kayan ortalaması, 8 hafta mini çizgi,
 çizgi rengi son 3 haftanın düzeyi (≥%60 yeşil, ≤%35 kırmızı, arası gri), ok yönü (▲ / ▼ / →: son 3 hafta sezon ortalamasının 8 puan üstü / altı) · playoff ihtimali çubuğu + geçen haftaya göre değişim.
 8. satırdan sonra kesik çizgi: playoff çizgisi. Eşleşme rekoru ve güç sırası rozeti yok (güç sırası "sıra değişimi" gibi okunuyordu).
 """
@@ -32,7 +32,7 @@ EXTRA = """
 .pn .rk{font-family:Oswald;font-size:34px;font-weight:700;color:#16213a;text-align:center}
 .pn .tm{font-family:Oswald;font-size:31px;font-weight:700;color:#15171d;line-height:1}
 .pn .tm small{display:block;font-family:Inter;font-size:16px;font-weight:500;color:#5d6370;margin-top:6px;white-space:normal;line-height:1.3}
-.pn .tm small b{color:#15171d;font-weight:700}
+.pn .tm small b{color:#15171d;font-weight:700;white-space:normal}
 .pn .pt{font-family:Oswald;font-size:32px;font-weight:700;color:#8a909c;text-align:center}
 .pn .pt.ld{color:#16213a}.pn .pt.ld small{display:block;font-family:Inter;font-size:13px;font-weight:800;letter-spacing:.1em;color:#ff6a2b;margin-top:2px}
 .pn .fm{display:flex;align-items:center;gap:6px;justify-content:center}
@@ -73,7 +73,7 @@ def page(c):
         if i == cut:
             out.append(f'<div class="cut">{E(p.get("cut_label", "PLAYOFF ÇİZGİSİ"))}</div>')
         gap = lead_pts - r["pts_n"]
-        pt = (f'<div class="pt ld">{E(r["pts"])}<small>LİDER</small></div>' if gap < .05
+        pt = ('<div class="pt ld">—</div>' if gap < .05
               else f'<div class="pt">+{gap:.1f}</div>'.replace(".", ","))
         tr = r.get("trend", "eq")
         s3 = sum(r["form"][-3:]) / 3; lv = "lg" if s3 >= 60 else "lr" if s3 <= 35 else "lm"
