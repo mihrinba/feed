@@ -8,6 +8,10 @@ content.json içinde c["ek"][<anahtar>] = {
              "sub": "büyük satırın yanında gri not (isteğe bağlı)",
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
   "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…"},   # isteğe bağlı
+  "squares": {"title": "…", "cols": ["1", …] | null, "head": [["etiket", "kod"], …] | null,
+              "rows": [["AD", "alt not", "wwwl…", "8–0", "g|r|o|b"]]},   # isteğe bağlı, kartlardan önce: her olay bir kare
+      # kodlar: w yeşil (kazandı / oynadı), l kırmızı (kaybetti), t gri (berabere), s açık yeşil (beklenen kadar),
+      # x turuncu (beklenenden fazla), m boş gri (kaçırdı). head: ilk satırın üstünde parçaları adlandırır; cols: sütun başlıkları
   "bars": {"title": "…", "rows": [["FG%", "alt not", 100, "8–0", "g|r|o|b", 64]],   # isteğe bağlı, kartlardan önce: yüzde çubukları
            "legend": "HTML"},   # 6. alan isteğe bağlı: beklenen değer çizgisi (%); legend: çubukların üstünde nasıl okunur (<u></u> çizgi, <i class=gr></i> yeşil çubuk)
   "foot": "HTML"
@@ -49,6 +53,23 @@ EXTRA = """
 .br .bv{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-align:right}
 .br .g i{background:#1f9d55}.br .g .bv{color:#1f9d55}.br .r i{background:#d6452f}.br .r .bv{color:#d6452f}
 .br .o i{background:#ff6b2c}.br .o .bv{color:#ff6b2c}.br .b i{background:#3b6fd8}.br .b .bv{color:#3b6fd8}
+.sq{background:#fff;border-radius:22px;padding:14px 28px 18px;margin-bottom:22px}
+.sq .sr{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:62px}
+.sq .sr+.sr{border-top:1px solid #eef0f4}
+.sq .sn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
+.sq .sn small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#7a808c;margin-top:4px;line-height:1.25}
+.sq .cells{display:flex;gap:4px}
+.sq .cells i{flex:1;height:30px;border-radius:5px;display:block;max-width:56px}
+.sq .w{background:#1f9d55}.sq .l{background:#d6452f}.sq .t{background:#b8bec8}
+.sq .s{background:#a8dcbd}.sq .x{background:#ff6b2c}.sq .m{background:#fff;box-shadow:inset 0 0 0 2px #d6dae1}
+.sq .sv{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-align:right}
+.sq .g .sv{color:#1f9d55}.sq .r .sv{color:#d6452f}.sq .o .sv{color:#ff6b2c}.sq .b .sv{color:#3b6fd8}
+.sq .sqh{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;gap:18px;padding-bottom:6px}
+.sq .sqh .seg{display:flex;gap:4px}
+.sq .sqh .seg span{font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  border-bottom:3px solid currentColor;padding-bottom:4px;text-align:center}
+.sq .sqh .seg .cs{flex:1;max-width:56px;border:0;color:#8a909c;font-weight:700;letter-spacing:0}
+.sq .hs{color:#5fb985}.sq .hx{color:#ff6b2c}.sq .hm{color:#a2a8b3}.sq .hw{color:#1f9d55}
 .sw .ar{font-size:44px;color:#9aa1ad;font-weight:700}
 """
 
@@ -71,6 +92,20 @@ def page(c, key):
         tb = (f'<h3 style="margin-top:34px">{E(t["title"])}</h3><div class="rv">'
               + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
                         for n, s, v in t["rows"]) + '</div>')
+    sq = ""
+    if e.get("squares"):
+        q = e["squares"]; first = q["rows"][0][2]
+        hd = ""
+        if q.get("head"):
+            segs = "".join(f'<span class="h{E(k)}" style="flex:{first.count(k)} 0 0">{E(lbl)}</span>' for lbl, k in q["head"] if first.count(k))
+            hd = f'<div class="sqh"><div></div><div class="seg">{segs}</div><div></div></div>'
+        elif q.get("cols"):
+            hd = ('<div class="sqh"><div></div><div class="seg">' + "".join(f'<span class="cs">{E(x)}</span>' for x in q["cols"])
+                  + '</div><div></div></div>')
+        sq = (f'<h3>{E(q["title"])}</h3><div class="sq">{hd}'
+              + "".join(f'<div class="sr {E(r[4])}"><div class="sn">{E(r[0])}<small>{E(r[1])}</small></div>'
+                        f'<div class="cells">' + "".join(f'<i class="{E(ch)}"></i>' for ch in r[2]) + f'</div><div class="sv">{E(r[3])}</div></div>'
+                        for r in q["rows"]) + '</div>')
     br = ""
     if e.get("bars"):
         b = e["bars"]
@@ -82,7 +117,7 @@ def page(c, key):
                         + f'</div><div class="bv">{E(r[3])}</div></div>'
                         for r in b["rows"])
               + '</div>')
-    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{br}<div class="ek1">{cards}</div>{tb}'
+    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{sq}{br}<div class="ek1">{cards}</div>{tb}'
             + (f'<div class="foot">{e["foot"]}</div>' if e.get("foot") else "") + '</div>')
     html_ = doc(head(c, f'<div class="ttl">{E(e["title"])}</div>') + body).replace("</style>", EXTRA + "</style>", 1)
     return html_
