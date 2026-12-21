@@ -9,7 +9,7 @@ content.json içinde c["ek"][<anahtar>] = {
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
   "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…"},   # isteğe bağlı
   "squares": {"title": "…", "cols": ["1", …] | null, "head": [["etiket", "kod"], …] | null,
-              "rows": [["AD", "alt not", "wwwl…", "8–0", "g|r|o|b"]]},   # isteğe bağlı, kartlardan önce: her olay bir kare
+              "rows": [["AD", "alt not", "wwwl…", "8–0", "g|r|o|b", ["", "SKY", …]]]},   # 6. alan isteğe bağlı: karelerin içine kısa yazı (ör. kaybedilen haftanın rakibi)   # isteğe bağlı, kartlardan önce: her olay bir kare
       # kodlar: w yeşil (kazandı / oynadı), l kırmızı (kaybetti), t gri (berabere), s açık yeşil (beklenen kadar),
       # x turuncu (beklenenden fazla), m boş gri (kaçırdı). head: ilk satırın üstünde parçaları adlandırır; cols: sütun başlıkları
   "bars": {"title": "…", "rows": [["FG%", "alt not", 100, "8–0", "g|r|o|b", 64]],   # isteğe bağlı, kartlardan önce: yüzde çubukları
@@ -59,7 +59,8 @@ EXTRA = """
 .sq .sn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
 .sq .sn small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#7a808c;margin-top:4px;line-height:1.25}
 .sq .cells{display:flex;gap:4px}
-.sq .cells i{flex:1;height:30px;border-radius:5px;display:block;max-width:56px}
+.sq .cells i{flex:1;height:30px;border-radius:5px;display:block;max-width:56px;font-style:normal;font-size:13px;font-weight:800;
+  color:#fff;text-align:center;line-height:30px;letter-spacing:.02em;overflow:hidden}
 .sq .w{background:#1f9d55}.sq .l{background:#d6452f}.sq .t{background:#b8bec8}
 .sq .s{background:#a8dcbd}.sq .x{background:#ff6b2c}.sq .m{background:#fff;box-shadow:inset 0 0 0 2px #d6dae1}
 .sq .sv{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-align:right}
@@ -70,13 +71,28 @@ EXTRA = """
   border-bottom:3px solid currentColor;padding-bottom:4px;text-align:center}
 .sq .sqh .seg .cs{flex:1;max-width:56px;border:0;color:#8a909c;font-weight:700;letter-spacing:0}
 .sq .hs{color:#5fb985}.sq .hx{color:#ff6b2c}.sq .hm{color:#a2a8b3}.sq .hw{color:#1f9d55}
+.ek1.cmp{gap:12px}
+.ek1 .a.cm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 24px 16px 30px}
+.ek1 .a.cm .tm{font-size:34px}.ek1 .a.cm .sub{font-size:19px}
+.ek1 .a.cm .ln{font-size:18px;margin-top:6px;line-height:1.3}
+.ek1 .a.cm .sw{margin:0;gap:10px}.ek1 .a.cm .sw .bx{min-width:118px;padding:8px 12px 6px}
+.ek1 .a.cm .sw .bx b{font-size:44px}.ek1 .a.cm .sw .bx span{font-size:12px}.ek1 .a.cm .sw .ar{font-size:30px}
 .sw .ar{font-size:44px;color:#9aa1ad;font-weight:700}
 """
 
 
 def page(c, key):
     e = c["ek"][key]
-    cards = "".join(
+    if e.get("compact"):   # 21 Ara: her eşleşme bir satır (maçın adamı 7 maç): solda başlık + ad + cümle, sağda skor kutuları
+        cards = "".join(
+            f'<div class="a cm {E(x.get("tone", "o"))}"><div class="cl"><div class="k">{E(x.get("k", ""))}</div>'
+            f'<div class="row"><div class="tm">{E(x["team"])}</div>' + (f'<div class="sub">{E(x["sub"])}</div>' if x.get("sub") else "") + '</div>'
+            f'<div class="ln">{x["line"]}</div></div>'
+            + ('<div class="sw">' + '<div class="ar">→</div>'.join(
+                f'<div class="bx {E(t)}"><b>{E(v)}</b><span>{E(l)}</span></div>' for v, l, t in x["swing"]) + '</div>' if x.get("swing") else "")
+            + '</div>' for x in e.get("cards", []))
+    else:
+      cards = "".join(
         f'<div class="a {E(x.get("tone", "o"))}"><div class="k">{E(x.get("k", ""))}</div>'
         f'<div class="row"><div class="tm">{E(x["team"])}</div>'
         + (f'<div class="sub">{E(x["sub"])}</div>' if x.get("sub") else "") + '</div>'
@@ -104,7 +120,7 @@ def page(c, key):
                   + '</div><div></div></div>')
         sq = (f'<h3>{E(q["title"])}</h3><div class="sq">{hd}'
               + "".join(f'<div class="sr {E(r[4])}"><div class="sn">{E(r[0])}<small>{E(r[1])}</small></div>'
-                        f'<div class="cells">' + "".join(f'<i class="{E(ch)}"></i>' for ch in r[2]) + f'</div><div class="sv">{E(r[3])}</div></div>'
+                        f'<div class="cells">' + "".join(f'<i class="{E(ch)}">{E((r[5] if len(r) > 5 else [""] * len(r[2]))[j] or "")}</i>' for j, ch in enumerate(r[2])) + f'</div><div class="sv">{E(r[3])}</div></div>'
                         for r in q["rows"]) + '</div>')
     br = ""
     if e.get("bars"):
@@ -117,7 +133,7 @@ def page(c, key):
                         + f'</div><div class="bv">{E(r[3])}</div></div>'
                         for r in b["rows"])
               + '</div>')
-    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{sq}{br}<div class="ek1">{cards}</div>{tb}'
+    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{sq}{br}<div class="ek1{' cmp' if e.get('compact') else ''}">{cards}</div>{tb}'
             + (f'<div class="foot">{e["foot"]}</div>' if e.get("foot") else "") + '</div>')
     html_ = doc(head(c, f'<div class="ttl">{E(e["title"])}</div>') + body).replace("</style>", EXTRA + "</style>", 1)
     return html_
