@@ -54,7 +54,7 @@ EXTRA = """
 .br .g i{background:#1f9d55}.br .g .bv{color:#1f9d55}.br .r i{background:#d6452f}.br .r .bv{color:#d6452f}
 .br .o i{background:#ff6b2c}.br .o .bv{color:#ff6b2c}.br .b i{background:#3b6fd8}.br .b .bv{color:#3b6fd8}
 .sq{background:#fff;border-radius:22px;padding:14px 28px 18px;margin-bottom:22px}
-.sq .sr{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:62px}
+.sq .sr{display:grid;grid-template-columns:250px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:56px}
 .sq .sr+.sr{border-top:1px solid #eef0f4}
 .sq .sn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
 .sq .sn small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#7a808c;margin-top:4px;line-height:1.25}
