@@ -8,6 +8,7 @@ content.json içinde c["ek"][<anahtar>] = {
              "sub": "büyük satırın yanında gri not (isteğe bağlı)",
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
   "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…"},   # isteğe bağlı
+  "bars": {"title": "…", "rows": [["FG%", "alt not", 100, "8–0", "g|r|o|b"]]},   # isteğe bağlı, kartlardan önce: yüzde çubukları
   "foot": "HTML"
 }
 week / range üst seviyede (render_v2 ile aynı). Tasarım render_v2 ile aynı (dikey 1080 px).
@@ -32,6 +33,16 @@ EXTRA = """
 .sw .bx b{display:block;font-family:Oswald,sans-serif;font-size:58px;line-height:1;font-weight:700}
 .sw .bx span{display:block;font-size:15px;font-weight:800;letter-spacing:.12em;margin-top:6px}
 .sw .w{background:#e3f4ea;color:#1f9d55}.sw .l{background:#fbe5e2;color:#d6452f}
+.br{background:#fff;border-radius:22px;padding:18px 28px;margin-bottom:22px}
+.br .bl{display:grid;grid-template-columns:240px minmax(0,1fr) 110px;align-items:center;gap:18px;height:62px}
+.br .bl+.bl{border-top:1px solid #eef0f4}
+.br .bn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
+.br .bn small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#8a909c;margin-top:3px;white-space:nowrap}
+.br .bt{height:22px;border-radius:11px;background:#eef0f4;overflow:hidden}
+.br .bt i{display:block;height:100%;border-radius:11px}
+.br .bv{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-align:right}
+.br .g i{background:#1f9d55}.br .g .bv{color:#1f9d55}.br .r i{background:#d6452f}.br .r .bv{color:#d6452f}
+.br .o i{background:#ff6b2c}.br .o .bv{color:#ff6b2c}.br .b i{background:#3b6fd8}.br .b .bv{color:#3b6fd8}
 .sw .ar{font-size:44px;color:#9aa1ad;font-weight:700}
 """
 
@@ -54,7 +65,14 @@ def page(c, key):
         tb = (f'<h3 style="margin-top:34px">{E(t["title"])}</h3><div class="rv">'
               + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
                         for n, s, v in t["rows"]) + '</div>')
-    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div><div class="ek1">{cards}</div>{tb}'
+    br = ""
+    if e.get("bars"):
+        b = e["bars"]
+        br = (f'<h3>{E(b["title"])}</h3><div class="br">'
+              + "".join(f'<div class="bl {E(t)}"><div class="bn">{E(n)}<small>{E(sub)}</small></div>'
+                        f'<div class="bt"><i style="width:{max(2, min(100, pct))}%"></i></div><div class="bv">{E(v)}</div></div>'
+                        for n, sub, pct, v, t in b["rows"]) + '</div>')
+    body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{br}<div class="ek1">{cards}</div>{tb}'
             + (f'<div class="foot">{e["foot"]}</div>' if e.get("foot") else "") + '</div>')
     html_ = doc(head(c, f'<div class="ttl">{E(e["title"])}</div>') + body).replace("</style>", EXTRA + "</style>", 1)
     return html_
