@@ -7,7 +7,7 @@ content.json içinde c["ek"][<anahtar>] = {
   "cards": [{"tone": "o|g|r|b", "k": "küçük başlık", "team": "büyük satır", "big": "1", "unit": "sayı", "line": "HTML",
              "sub": "büyük satırın yanında gri not (isteğe bağlı)",
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
-  "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…", "dense": true},   # isteğe bağlı; dense: sıkı satırlar
+  "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…", "dense": true},   # isteğe bağlı; dense: sıkı satırlar; "tables": [..] birden çok tablo
   "squares": {"title": "…", "cols": ["1", …] | null, "head": [["etiket", "kod"], …] | null,
               "rows": [["AD", "alt not", "wwwl…", "8–0", "g|r|o|b", ["", "SKY", …]]]},   # 6. alan isteğe bağlı: karelerin içine kısa yazı (ör. kaybedilen haftanın rakibi)   # isteğe bağlı, kartlardan önce: her olay bir kare
       # kodlar: w yeşil (kazandı / oynadı), l kırmızı (kaybetti), t gri (berabere), s açık yeşil (beklenen kadar),
@@ -105,11 +105,10 @@ def page(c, key):
         + f'<div class="ln">{x["line"]}</div></div>'
         for x in e.get("cards", []))
     tb = ""
-    if e.get("table"):
-        t = e["table"]
-        tb = (f'<h3 style="margin-top:34px">{E(t["title"])}</h3><div class="rv{" dz" if t.get("dense") else ""}">'
-              + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
-                        for n, s, v in t["rows"]) + '</div>')
+    for t in (e.get("tables") or ([e["table"]] if e.get("table") else [])):   # "tables": birden çok tablo alt alta
+        tb += (f'<h3 style="margin-top:30px">{E(t["title"])}</h3><div class="rv{" dz" if t.get("dense") else ""}">'
+               + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
+                         for n, s, v in t["rows"]) + '</div>')
     sq = ""
     if e.get("squares"):
         q = e["squares"]; first = q["rows"][0][2]
