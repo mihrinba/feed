@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-20_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - **IL: Tyler Herro'i IL'e koy** (Out, IL yeri boş) → kimseyi bırakmadan bir ekleme yapabilirsin; bırakma kararı o dönene kadar ertelenir (dönüşü ~23.12).
 - Bırakma sırası (görüşe göre, en zayıftan): Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-19); Neemias Queta (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-21); Grayson Allen (ROS Top 100–150+ · BUBBLE · ↑ Top 60 (if minutes reach 35+) · görüş 2026-12-20)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Moussa Diabate
+- Bırakılmaz (CORE / STASH): Moussa Diabate, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H10 değeri → ROS); hamle olmayanın nedeni
 - **Ja'Kobe Walter (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~26.2'e kadar · görüş 2026-12-18 · H10 4 maç · son 4 maç: 32dk 11.8p 4.0r 1.5s 2.2 3PM FG %36 — Neemias Queta'den iyi değil (görüşe göre)
@@ -16,7 +16,7 @@ _Son maç günü: 2026-12-20_
 - **Ziaire Williams (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20 · H10 4 maç · son 4 maç: 20dk 6.0p 3.2r 1.0s 1.2 3PM FG %56 — Neemias Queta'den iyi değil (görüşe göre)
 - **Noah Clowney (BKN)** — ROS 150+ · ↑ Top 150 (if minutes stay 32+) · görüş 2026-12-15 · H10 3 maç · son 4 maç: 23dk 7.5p 3.8r 1.0 3PM FG %30 — Neemias Queta'den iyi değil (görüşe göre)
 - **Quentin Grimes (LAL)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20 · H10 4 maç · son 4 maç: 35dk 16.8p 4.2r 1.0s 3.2 3PM FG %51 — Neemias Queta'den iyi değil (görüşe göre)
-- **Bobby Portis (MIA)** — ROS 150+ · ↑ Top 150 (if he plays 28+ minutes) · görüş 2026-12-08 · H10 3 maç · son 4 maç: 16dk 4.2p 4.8r 1.0 3PM FG %24 — Neemias Queta'den iyi değil (görüşe göre)
+- **Caris LeVert (MIL)** — ROS 150+ · ↑ Top 150 (if minutes reach 30+) · görüş 2026-12-17 · H10 4 maç · son 2 maç: 23dk 4.0p 3.0r 1.5s FG %11 — Neemias Queta'den iyi değil (görüşe göre)
 - Sakat ama tutmaya değer (IL yeri gerekir): Kristaps Porzingis (ROS Top 35–100 · STASH · sakat, dönüş ~2.1 (oynayacağı haftadan sonra) · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10); Jalen Williams (ROS Top 60–150 · sakat, dönüş ~2.3 (oynayacağı haftadan sonra) · görüş 2026-11-28)
 
 ## 2. Dan'in Injury Replacement Board'u (Updated 12/15/26 @ 9am PT) (sadece kontrol: karar puanına girmez)
@@ -30,46 +30,46 @@ _Son maç günü: 2026-12-20_
 - **Quentin Grimes** — 2 Burgers 🍔🍔 (Luka yerine; dönüşten sonra da değerli olabilir) · sahibi: FA · karar: görüş: ROS Top 150–150+ · WATCH · ↑ Top 100 (if he keeps starting) · görüş 2026-12-20 · son 4 maç: 35dk 16.8p 4.2r 1.0s 3.2 3PM FG %51
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
-- 🆕 **Alex Caruso** (OKC, BENİM) Day-To-Day: Caruso (ankle) is out for Sunday's game in Atlanta.
 - 🆕 **Neemias Queta** (BOS, BENİM) Day-To-Day: Queta (knee) is out for Sunday's game against the Pistons, Jack Simone of BostonSportsJournal.com reports.
+- 🆕 **Alex Caruso** (OKC, BENİM) Day-To-Day: Caruso (ankle) is out for Sunday's game in Atlanta.
 - 🆕 **Tyler Herro** (MIL, BENİM) Out: Herro (back) has been ruled out for Monday's game against the Spurs. → dakika açılabilir: Kyle Kuzma, Pete Nance, Ousmane Dieng
-- 🆕 **Matisse Thybulle** (LAL, BENİM) Day-To-Day: Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- 🆕 **Victor Wembanyama** (SAS, Wonderkid) Out: Wembanyama (rest) has been ruled out for Monday's game against the Bucks, Don Harris of News 4 San Antonio reports. → dakika açılabilir: Keldon Johnson, Tobias Harris, Carter Bryant
+- 🆕 **Mikel Brown Jr.** (BKN, SRTKLR — lineup haftasının rakibi) Out: Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers. → dakika açılabilir: Danny Wolf, Egor Demin, Noah Clowney
+- 🆕 **Darius Garland** (LAC, SRTKLR — lineup haftasının rakibi) Out: Garland (rest) has been ruled out for Monday's game against the Nuggets. → dakika açılabilir: Max Strus, Kobe Sanders, Gradey Dick
+- 🆕 **Devin Vassell** (SAS, Nevermind) Out: Vassell (hip) will not play in Monday's game against Milwaukee due to right hip tightness, Don Harris of News 4 San Antonio reports. → dakika açılabilir: Keldon Johnson, Tobias Harris, Carter Bryant
+- 🆕 **Trey Murphy III** (BKN, SRTKLR — lineup haftasının rakibi) Out: Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers. → dakika açılabilir: Danny Wolf, Egor Demin, Noah Clowney
 - 🆕 **Day'Ron Sharpe** (BKN, TEKGERÇEK) Out: Sharpe (hip) has been ruled out for Monday's game against the Trail Blazers. → dakika açılabilir: Danny Wolf, Noah Clowney, Keon Ellis
-- 🆕 **Bones Hyland** (MIN, Nevermind) Out: Hyland (ankle) has been ruled out for Monday's game against the Suns.
-- 🆕 **Joel Embiid** (PHI, Game Time Decision — lineup haftasının rakibi) Out: Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports. → dakika açılabilir: Dean Wade, Dominick Barlow, Jabari Walker
-- 🆕 **Mikel Brown Jr.** (BKN, SRTKLR) Out: Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers. → dakika açılabilir: Danny Wolf, Egor Demin, Noah Clowney
-- 🆕 **Trey Murphy III** (BKN, SRTKLR) Out: Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers. → dakika açılabilir: Danny Wolf, Egor Demin, Noah Clowney
-- 🆕 **Jalen Brunson** (NYK, Young Bloods) Out: Brunson (wrist) won't play in Monday's game against Cleveland, Stefan Bondy of The New York Post reports. → dakika açılabilir: Landry Shamet, Miles McBride, Tyler Kolek
-- Sakatlık listesinden çıkanlar (sahipli): Norman Powell, Tre Jones, Josh Giddey, Paul Reed, Stephen Curry, Aaron Gordon, Brandon Ingram, Luka Doncic
+- 🆕 **Kyle Kuzma** (MIL, FA) Out: Kuzma (adductor injury management) has been ruled out for Monday's game at San Antonio. → dakika açılabilir: Pete Nance, Ousmane Dieng, Nate Ament
+- Sakatlık listesinden çıkanlar (sahipli): Nic Claxton, Aaron Gordon, Jrue Holiday
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
-- **Ja'Kobe Walter (TOR)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~26.2'e kadar · görüş 2026-12-18 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: normalinin çok üstünde üretti (top çalma, üçlük); Kawhi Leonard yokken 32dk (normalde 24); Kawhi Leonard dönüşü ~26.2 bekleniyor — dakikası normal; isabet/şans kaynaklı olabilir
-  - son 4 maç: 32dk 11.8p 4.0r 1.5s 2.2 3PM FG %36 · gelecek hafta 4 maç
-- **Bryce McGowens (NOP)** — ROS 150+ · görüş 2026-12-03
-  - Veride: beklenenden çok dakika aldı: 23dk (beklenen ~17); dakikası arttı: son 3 maç 21dk (önceki maçlar 12) — takımda eksik yoktu → gerçek rol değişikliği olabilir
-  - son 2 maç: 20dk 7.5p 2.0r · gelecek hafta 4 maç
-- **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-20
-  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 16); CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor (gelecek haftadan önce); Aaron Wiggins yokken 26dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor
-  - son 4 maç: 24dk 11.8p 2.8r 1.5 3PM FG %40 · gelecek hafta 3 maç
-- **Mo Bamba (UTA)** — ROS 150+ · görüş 2026-12-14
-  - Veride: ilk beşe girdi
-  - son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · gelecek hafta 3 maç
-- **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-12-21
-  - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 29dk (önceki maçlar 23) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Ajay Mitchell yokken 30dk (normalde 22); Ajay Mitchell sezonu kapattı; Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor — o maçta Cason Wallace, Ajay Mitchell, Alex Caruso oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 29dk 10.7p 3.0r 1.0 3PM FG %48 · gelecek hafta 4 maç
-- **Precious Achiuwa (SAC)** — ROS Top 150–150+ · görüş 2026-12-19
-  - Veride: beklenenden çok dakika aldı: 34dk (beklenen ~24); hücumda daha fazla top alıyor (ama bu dakikada üretimi zayıf); Keegan Murray yokken 28dk (normalde 22); Keegan Murray dönüşü ~23.12 bekleniyor (gelecek haftadan önce) — o maçta Keegan Murray, Jonathan Mogbo, Ben Simmons oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 29dk 13.7p 8.0r 1.3b FG %61 · gelecek hafta 4 maç
-- **Gary Trent Jr. (MIL)** — ROS 150+ · görüş 2026-11-29
-  - Veride: beklenenden çok dakika aldı: 28dk (beklenen ~15); normalinin çok üstünde üretti (üçlük, sayı, FT%); hücumda daha fazla top alıyor; Jaime Jaquez Jr. yokken 21dk (normalde 13); Jaime Jaquez Jr. dönüşü ~23.12 bekleniyor (gelecek haftadan önce); Tyler Herro yokken 20dk (normalde 14); Tyler Herro dönüşü ~23.12 bekleniyor (gelecek haftadan önce) — o maçta Jaime Jaquez Jr., Nate Ament, Myles Turner oynamadı → büyük ihtimalle onların dakikası
-  - son 3 maç: 22dk 18.0p 0.7r 4.0 3PM FG %50 · gelecek hafta 4 maç
-- **Baylor Scheierman (BOS)** — ROS Top 150–150+ · görüş 2026-12-17
-  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 19); hücumda daha fazla top alıyor
-  - son 3 maç: 25dk 13.7p 10.0r 1.0s 2.3 3PM FG %64 · gelecek hafta 4 maç
-- **Charles Bassey (GSW)** — ROS Top 150–150+ · STASH · ↑ Top 35 (if he keeps starting) · görüş 2026-12-21 — Neemias Queta'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~18); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 23dk (önceki maçlar 17) — o maçta Jimmy Butler III, Draymond Green, De'Anthony Melton oynamadı → büyük ihtimalle onların dakikası
-  - son 4 maç: 22dk 7.5p 6.2r FG %58 · gelecek hafta 3 maç
+- **Bennett Stirtz (OKC)** — ROS Top 150–150+ · görüş 2026-12-21
+  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~20); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 25dk (önceki maçlar 18) (ama bu dakikada üretimi zayıf); Jalen Williams yokken 22dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 22dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor — o maçta Jalen Williams, Ajay Mitchell, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - son 3 maç: 26dk 8.7p 2.7r 1.0s 2.0 3PM FG %38 · gelecek hafta 4 maç
+- **Allen Graves (TOR)** — ROS Top 100–150+ · STREAM · dönem ~28.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-12-21
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~20); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 30dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Scottie Barnes yokken 23dk (normalde 19); Scottie Barnes dönüşü ~28.12 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor — o maçta Scottie Barnes, Jakob Poeltl, Kawhi Leonard oynamadı → büyük ihtimalle onların dakikası
+  - son 4 maç: 26dk 6.8p 6.0r FG %38 · gelecek hafta 4 maç
+- **Jaxson Hayes (UTA)** — ROS Top 150–150+ · görüş 2026-11-28
+  - Veride: hücumda daha fazla top alıyor
+  - son 4 maç: 21dk 9.5p 4.2r 1.0b FG %68 · gelecek hafta 3 maç
+- **Jamison Battle (TOR)** — ROS 150+ · ↑ Top 150 (if he starts at 30+) · görüş 2026-12-21 — Neemias Queta'den iyi değil (görüşe göre)
+  - Veride: Scottie Barnes yokken 27dk (normalde 18); Scottie Barnes dönüşü ~28.12 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor
+  - son 2 maç: 26dk 12.5p 8.5r 1.0s 2.0 3PM FG %44 · gelecek hafta 4 maç
+- **Buddy Hield (CHI)** — ROS 150+ · WATCH · ↑ Top 100 (if he plays 29+ min) · görüş 2026-12-17 — Neemias Queta'den iyi değil (görüşe göre)
+  - Veride: Caleb Wilson yokken 22dk (normalde 14); Caleb Wilson dönüşü ~2.1 bekleniyor
+  - son 4 maç: 17dk 8.0p 3.8r 2.0 3PM FG %44 · gelecek hafta 3 maç
+- **Jake LaRavia (LAL)** — ROS Top 150–150+ · görüş 2026-12-19
+  - Veride: hücumda daha fazla top alıyor
+  - son 4 maç: 32dk 11.2p 4.0r 1.2s 1.5 3PM FG %53 · gelecek hafta 4 maç
+- **Zaccharie Risacher (DAL)** — ROS Top 150–150+ · görüş 2026-12-21
+  - Veride: P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; Kyrie Irving yokken 27dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
+  - son 4 maç: 27dk 14.5p 3.2r 1.5 3PM FG %67 · gelecek hafta 3 maç
+- **Baba Miller (LAC)** — ROS Top 100–150+ · görüş 2026-12-21
+  - Veride: beklenenden çok dakika aldı: 26dk (beklenen ~10); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 24dk (önceki maçlar 9) — o maçta Aaron Gordon oynamadı → büyük ihtimalle onların dakikası
+  - son 3 maç: 24dk 8.7p 5.3r 1.3b FG %55 · gelecek hafta 4 maç
+- **Trey Lyles (MIN)** — ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-07 — Neemias Queta'den iyi değil (görüşe göre)
+  - Veride: hücumda daha fazla top alıyor; Anthony Edwards yokken 22dk (normalde 14); Anthony Edwards dönüşü ~28.12 bekleniyor (gelecek haftadan önce)
+  - son 3 maç: 20dk 11.3p 5.0r 1.0b 2.0 3PM FG %55 · gelecek hafta 4 maç
 
 ## 5. Kadrom
 - ⚠️ Tyler Herro: Out: Herro (back) has been ruled out for Monday's game against the Spurs.
@@ -79,11 +79,11 @@ _Son maç günü: 2026-12-20_
 - Dün gece iyi: Zach LaVine 34dk 19.0p 4.0r 2.0s 2.0b 3.0 3PM FG %44
 
 ## 6. Hafta
-- Bu hafta — lineup bugün kilitleniyor (H9, Game Time Decision): benim ilk 10 36 maç vs Game Time Decision 34
-- H9 önerilen ilk 10: Karl-Anthony Towns 4, Austin Reaves 4, Grayson Allen 4, Zach LaVine 3, Norman Powell 3, Matisse Thybulle 4, Moussa Diabate 4, Sam Merrill† 3, Kel'el Ware 3, Alex Caruso 4 · yedek: Neemias Queta 2, Tyler Herro 3
+- Gelecek hafta (H10, SRTKLR): benim ilk 10 39 maç vs SRTKLR 36
+- H10 önerilen ilk 10: Sam Merrill† 4, Neemias Queta 4, Kel'el Ware 4, Zach LaVine 4, Moussa Diabate 4, Grayson Allen 4, Tyler Herro 4, Matisse Thybulle 4, Austin Reaves 4, Karl-Anthony Towns 3 · yedek: Norman Powell 3, Alex Caruso 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
-- Game Time Decision'a karşı tahmin (bu lineup'la): rahat önde REB, FG%, FT% · çekişmeli PTS, STL, BLK, 3PM, TO · geride — · punt: AST (6%)
-- En yakın alternatif: Tyler Herro ↔ Alex Caruso (PTS +12%, STL -4%, BLK -3%, 3PM +3%, TO -3%)
+- SRTKLR'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli STL, BLK, 3PM, FT%, TO · geride PTS · punt: AST (60%)
+- En yakın alternatif: Norman Powell ↔ Sam Merrill (PTS +16%, FT% -5%, TO -7%)
 
 ## Kontrol (docs/tavsiye.md)
 - ✅ 13/13 kural geçti
