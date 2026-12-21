@@ -969,7 +969,11 @@ def main():
             if g["starter"] and s_prev < .5:
                 why.append("moved into the starting five")
                 if ((view or {}).get("ros") or "150+") in ("150+", "Top 150") and not any((x or {}).get("dir") == "up" for x in (view or {}).get("scenarios") or []):
-                    why.append(f"K804: the view has no up scenario — add one for the start (\"if he keeps starting\") with the tier of his line at {int(g['min'])} minutes (tools/senaryo.py)")
+                    # KR-91 (21 Ara, Bassey: a one-off start while Green and Melton sat became "Top 35 if he keeps starting"): not a mandate —
+                    # Claude judges whether the start lasts and, only then, the tier; tools/senaryo.py is a reference that scales bench rates linearly
+                    why.append(f"K804/KR-91: first start — judge whether it lasts (who sat, when they are back, the coach); if it can last beyond a week, add an up "
+                               f"scenario with the tier YOU expect at the minutes you expect (tools/senaryo.py at {int(g['min'])} minutes is only a linear "
+                               f"reference); if the starters he replaced are back within days, no scenario")
             elif not g["starter"] and s_prev >= .5:
                 why.append("came off the bench")
         rest = g["team"] in rested
@@ -1405,7 +1409,7 @@ def main():
     for e in ev:
         if e.get("kind") == "game" and PST.get(e["player"]) and (PST[e["player"]].get("rv") or 0) < RV:
             e["must"] = True
-            e["why"] = list(e.get("why") or []) + [f"rules v{RV}: rewrite the whole view with this note (yorum.md §3b: minutes, structural rates, tier from tools/senaryo.py, outlook)"]
+            e["why"] = list(e.get("why") or []) + [f"rules v{RV}: rewrite the whole view with this note (yorum.md §3b: minutes, structural rates, your tier with tools/senaryo.py as a reference, outlook)"]
     # 3 Kas: every view written under older rules is rewritten (pilot first, then rostered, then FA); 72% of the views were still v1
     stale = lambda n: not PST.get(n) or (PST[n].get("at", "")[:10] < (today - dt.timedelta(days=REVIEW_DAYS)).isoformat())
     fa_top = [n for n in fa_rank][:int(load(os.path.join(NBA_SEASON, "budget.json"), {}).get("fa_pool", FA_REVIEW))]
@@ -1459,29 +1463,8 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
-    # KR-32 / K344 (Serhat 15 Kas 22:18): views written before "the tier comes from the line" whose tier is not the computed one (tools/senaryo.py,
-    # 10 places of slack at the edge) → a review, a few a run (rostered players first) — the old views are refreshed in turn, not in one batch
-    try:
-        sys.path.insert(0, os.path.join(ROOT, "tools"))
-        import senaryo as SEN
-        T_ = SEN.defter.TIERS
-        lim = dict(zip(T_, (10, 20, 35, 60, 100, 150, 10 ** 6)))
-        cand = []
-        for n, v in PST.items():
-            pr = v.get("proj") or {}
-            if n in DUE or v.get("role") == "out" or v.get("ros") not in T_ or not pr.get("min"):
-                continue
-            r = SEN.scenario(n, float(pr["min"]))
-            if not r:
-                continue
-            lo, hi = ([0] + [lim[t] for t in T_])[T_.index(v["ros"])], lim[v["ros"]]
-            if not (lo - 10 < r[0] <= hi + 10):
-                cand.append((r[0], n, f"kr32: view {v['ros']}, but the line at {pr['min']:g} minutes ranks #{r[0]} ({r[1]}); write the tier from the line"))
-        for _, n, why_ in sorted(cand)[:KR32_PER_RUN]:
-            DUE[n] = why_
-            pool.add(n)
-    except Exception as e:                    # the check must never stop the event run
-        print("kr32 check skipped:", e)
+    # KR-32 / K344 kr32 review (tier forced from the formula) KALKTI — KR-91 (21 Ara 2026): the tier is Claude's judgment; a view that drifts
+    # from his own games is caught by K730 (band and, since K866, ros against season and last-14 rank)
     # K695 (Serhat 25 Kas): a band his rank has left for a week → review (rostered and pool players; the reason goes into the event)
     for n, v in PST.items():
         why_ = band_due(n, v, RK.get(n), RK7.get(n), today)
@@ -1507,6 +1490,16 @@ def main():
         i0, i1 = T2.index(rg[0]), T2.index(rg[1])
         ta, tb = tier_of(a["rank"]), tier_of(b["rank"])
         gap = min(ta - i1, tb - i1) if ta > i1 and tb > i1 else min(i0 - ta, i0 - tb) if ta < i0 and tb < i0 else 0
+        # K866 (Serhat 21 Ara, Diabaté: season #57, ros Top 150 → BUBBLE): the most likely tier (ros) itself 2+ tiers from both ranks → review,
+        # even when the band's best end still reaches him
+        ro = v.get("ros")
+        if gap < 2 and ro in BAND_LIM and not win:
+            ir = T2.index(ro)
+            gr = min(ir - ta, ir - tb) if ta < ir and tb < ir else min(ta - ir, tb - ir) if ta > ir and tb > ir else 0
+            if gr >= 2:
+                c730.append((n not in owner, -gr, n, f"k866: season #{a['rank']} and last 14 days #{b['rank']} are {gr} tiers {'above' if ta < ir else 'below'} "
+                                                     f"the view's most likely tier {ro}; rebuild ros from his games in this role, or name the reason in the outlook"))
+                continue
         if gap >= 2:
             side = "below" if ta > i1 else "above"
             c730.append((n not in owner, -gap, n, f"k730: season #{a['rank']} and last 14 days #{b['rank']} are {gap} tiers {side} the view's band "

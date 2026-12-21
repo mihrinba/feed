@@ -41,6 +41,7 @@ Kontroller (HATA = düzeltmeden push yok, UYARI = bak, gerekiyorsa düzelt):
   v11.1 eki (8 Kas gece): v11_scen_len ≤ 24 karakter / 4 kelime (F74) · v11_scen_mech (OD26: kişiye bağlı senaryoda mekanizma yok) ·
          v11_scen_unlikely metinde de (OD28) · q_scen_expect (OD30: dakika eşiği var, beklenen dakika yok) · q_compare (OD31: çıplak
          "against 25") · q_verdict_first / q_games_twice / q_reasons (OD34) — hepsi UYARI.
+  KR-91 (21 Ara): k865_jump HATA — ROS'tan 4+ kademe yukarı senaryo p "long shot" değilse.
   v12.1 (9 Kas akşam; claude_yorum.md "v12.1"; görüşte V121_AT sonrası): v12_scen_p (OD35: senaryo p likely / possible / long shot;
          yok UYARI, geçersiz HATA) · q_scen_p_text (olasılık yorumda yok) · q_usage_who (kullanım senaryosunda team_ctx.usage'dan ad yok) ·
          q_one_game_flip (önceki senaryo tek maçla gerçekleşmiş sayılmış) · q_trigger_window (maç notu eşiği son 5 ortalamasıyla söylemiyor) ·
@@ -198,7 +199,7 @@ AXIS = {
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
     "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic", "k860_nowwhy": "logic",
-    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
+    "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k865_jump": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
     # ifade: how it reads
@@ -2028,6 +2029,13 @@ def check_v121(pn, v, cx, text):
             add("HATA", "v12_scen_p", f"senaryo p \"{p}\": yalnız likely / possible / long shot")
         elif p == "long shot" and s.get("dir") == "up" and s.get("tier") in O and O.index(s["tier"]) > O.index(STASH_CEIL):
             add("UYARI", "v11_scen_unlikely", f"\"{s.get('if')}\" long shot ve hedef {s['tier']}: düşük ihtimalli senaryo ancak hedef {STASH_CEIL} ya da üstüyse yazılır (OD28)")
+    # K865 / KR-91 (Serhat 21 Ara, Bassey: 150+ yedek pivot, tek ilk-5 maçı → "Top 35 if he keeps starting", possible): ROS'tan 4+ kademe
+    # yukarı senaryo ancak "long shot" olabilir; daha olası diyorsan sıçramayı taşıyan kalıcı rol yazılı olmalı (ROS'u yükselt)
+    ro_ = v.get("ros")
+    for s in sc:
+        if s.get("dir") == "up" and ro_ in O and s.get("tier") in O and O.index(ro_) - O.index(s["tier"]) >= 4 and s.get("p") != "long shot":
+            add("HATA", "k865_jump", f"senaryo {ro_} → {s['tier']} ({O.index(ro_) - O.index(s['tier'])} kademe) \"{s.get('if')}\" p {s.get('p')}: "
+                "bu sıçrama ancak long shot; rol kalıcıysa ROS'u yükselt, geçiciyse senaryoyu sil (KR-91)")
     if sc and t and not P_TXT.search(t):
         add("UYARI", "q_scen_p_text", "senaryonun olasılığı yorumda gerekçesiyle yok (\"possible: his usage was 15.8 last season\") (OD35)")
     # OD35 #2: kullanım sebepse kim alıyor

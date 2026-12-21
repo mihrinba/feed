@@ -1,4 +1,8 @@
-"""Senaryo sırası (KR-31): "X eksik kalırsa bu oyuncu kaçıncı olur?" sorusunu yorum yazan Claude'un tahminine bırakmadan hesaplar.
+"""Senaryo sırası: "bu dakikada / X eksik kalırsa bu oyuncu kaçıncı olur?" için **referans** hesap.
+
+KR-91 (21 Ara 2026, KR-32'nin "kademe hesaptan" kısmının yerine; Serhat: "tahmini Claude değil statik bir şeyler yapıyor"): kademe Claude'un
+yargısıdır; bu araç dakika başı oranları doğrusal ölçekleyen bir referans verir (yedek oyuncunun oranları dakika artınca çoğu zaman düşer,
+Bassey 18 dk → 29 dk "Top 35" çıkmıştı). `--check` artık HATA vermez: kademe hesaptan 2+ kademe farklı ve görüşte `tier_why` yoksa UYARI.
 
   python3 tools/senaryo.py "Kevin Huerter" --min 32
   python3 tools/senaryo.py "Kevin Huerter" --min 32 --rate pts=15
@@ -65,7 +69,8 @@ def scenario(name, mins, rates=None, period="ros"):
 
 
 def check(since):
-    """KR-32 / K344: `since`ten sonra yazılmış görüşlerde `ros`, `proj.min` ile hesaplanan sıranın kademesi değilse (sınıra 10 sıradan yakın olmak serbest) HATA."""
+    """KR-91 (eski KR-32 / K344): `since`ten sonra yazılmış görüşlerde `ros`, `proj.min` ile hesaplanan sıranın kademesinden 2+ kademe farklı ve
+    görüşte `tier_why` (farkın tek cümlelik nedeni) yoksa UYARI. Kademe Claude'un yargısı; hesap referans. Her zaman 0 döner."""
     S = json.load(open(os.path.join(ROOT, "data", "nba", "2026-27", "player_state.json"), encoding="utf-8"))["players"]
     T, bad, n = defter.TIERS, 0, 0
     for name, v in S.items():
@@ -79,20 +84,20 @@ def check(since):
         lim = dict(zip(T, (10, 20, 35, 60, 100, 150, 10 ** 6)))
         lo = ([0] + [lim[t] for t in T])[T.index(v["ros"])]      # the tier's rank band: (lo, hi]
         hi = lim[v["ros"]]
-        if not (lo - 10 < r[0] <= hi + 10):                        # K344: the same tier, or within 10 places of its edge
+        if abs(T.index(v["ros"]) - T.index(r[1])) >= 2 and not v.get("tier_why"):   # KR-91: 2+ kademe fark ve gerekçe yok
             bad += 1
-            print(f"HATA {name} [kr32_tier] ros {v['ros']} ama {pr['min']} dakikalık satır #{r[0]} ({r[1]}): kademeyi hesaptan yaz (tools/senaryo.py)")
+            print(f"UYARI {name} [kr91_tier] ros {v['ros']}, {pr['min']} dakikalık doğrusal hesap #{r[0]} ({r[1]}): kademe senin yargın; farkın nedenini görüşe tier_why olarak yaz")
         # K407 (Serhat 17 Kas, Okoro "Top 150 while Wilson out", projection #179): the dated tier against the projection's line for that period
         m = pr.get("mate") if isinstance(pr.get("mate"), dict) else None
         if m and m.get("min_out") and v.get("tier") in T and v.get("tier") != v.get("ros"):
             r2 = scenario(name, float(m["min_out"]), period="now")
             if r2:
                 lo2, hi2 = ([0] + [lim[t] for t in T])[T.index(v["tier"])], lim[v["tier"]]
-                if not (lo2 - 10 < r2[0] <= hi2 + 10):
+                if abs(T.index(v["tier"]) - T.index(r2[1])) >= 2 and not v.get("tier_why"):
                     bad += 1
-                    print(f"HATA {name} [k407_tier] tier {v['tier']} ({m.get('p')} yokken) ama {m['min_out']} dakikalık satır #{r2[0]} ({r2[1]}): tarihli kademeyi hesaptan yaz (tools/senaryo.py --now)")
-    print(f"{n} görüş · {bad} hata")
-    return 1 if bad else 0
+                    print(f"UYARI {name} [k407_tier] tier {v['tier']} ({m.get('p')} yokken), {m['min_out']} dakikalık doğrusal hesap #{r2[0]} ({r2[1]}): farkın nedenini tier_why olarak yaz")
+    print(f"{n} görüş · {bad} uyarı (KR-91: referans; HATA yok)")
+    return 0
 
 
 def main():
@@ -108,7 +113,11 @@ def main():
     r = scenario(o.name, o.min, rates, "now" if o.now else "ros")
     if not r:
         print(f"{o.name}: projeksiyonda yok"); return 1
-    print(f"{o.name} · {o.min:g} dk{' · ' + ', '.join(o.rate) if o.rate else ''}{' · yokken (now)' if o.now else ''} → #{r[0]} ({r[1]})")
+    print(f"{o.name} · {o.min:g} dk{' · ' + ', '.join(o.rate) if o.rate else ''}{' · yokken (now)' if o.now else ''} → #{r[0]} ({r[1]}) · referans (KR-91)")
+    base = ((_proj().get(o.name) or {}).get("ros") or {}).get("min")
+    if base and o.min / float(base) >= 1.25:
+        print(f"  not: {float(base):g} → {o.min:g} dk doğrusal ölçek (x{o.min / float(base):.2f}); yedek oyuncunun dakika başı oranları dakika artınca "
+              "çoğu zaman düşer, rakibin en iyi oyuncularına karşı oynar — kademeyi bununla tart")
     return 0
 
 
