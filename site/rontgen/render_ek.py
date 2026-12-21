@@ -7,7 +7,7 @@ content.json içinde c["ek"][<anahtar>] = {
   "cards": [{"tone": "o|g|r|b", "k": "küçük başlık", "team": "büyük satır", "big": "1", "unit": "sayı", "line": "HTML",
              "sub": "büyük satırın yanında gri not (isteğe bağlı)",
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
-  "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…"},   # isteğe bağlı
+  "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…", "dense": true},   # isteğe bağlı; dense: sıkı satırlar
   "squares": {"title": "…", "cols": ["1", …] | null, "head": [["etiket", "kod"], …] | null,
               "rows": [["AD", "alt not", "wwwl…", "8–0", "g|r|o|b", ["", "SKY", …]]]},   # 6. alan isteğe bağlı: karelerin içine kısa yazı (ör. kaybedilen haftanın rakibi)   # isteğe bağlı, kartlardan önce: her olay bir kare
       # kodlar: w yeşil (kazandı / oynadı), l kırmızı (kaybetti), t gri (berabere), s açık yeşil (beklenen kadar),
@@ -76,7 +76,9 @@ EXTRA = """
 .ek1 .a.cm .tm{font-size:34px}.ek1 .a.cm .sub{font-size:19px}
 .ek1 .a.cm .ln{font-size:18px;margin-top:6px;line-height:1.3}
 .ek1 .a.cm .sw{margin:0;gap:10px}.ek1 .a.cm .sw .bx{min-width:118px;padding:8px 12px 6px}
-.ek1 .a.cm .sw .bx b{font-size:44px}.ek1 .a.cm .sw .bx span{font-size:12px}.ek1 .a.cm .sw .ar{font-size:30px}
+.ek1 .a.cm .sw .bx b{font-size:44px}.ek1 .a.cm .sw .bx span{font-size:12px}.ek1 .a.cm .rv.dz .rr{padding:7px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
+.sw .ar{font-size:30px}
+.rv.dz .rr{padding:7px 0}.rv.dz .rr .pn{font-size:23px}.rv.dz .rr .pn small{font-size:16px;margin-top:1px}.rv.dz .rr b{font-size:32px}
 .sw .ar{font-size:44px;color:#9aa1ad;font-weight:700}
 """
 
@@ -105,7 +107,7 @@ def page(c, key):
     tb = ""
     if e.get("table"):
         t = e["table"]
-        tb = (f'<h3 style="margin-top:34px">{E(t["title"])}</h3><div class="rv">'
+        tb = (f'<h3 style="margin-top:34px">{E(t["title"])}</h3><div class="rv{" dz" if t.get("dense") else ""}">'
               + "".join(f'<div class="rr"><span class="pn">{E(n)}<small>{E(s)}</small></span><b class="n">{E(str(v))}<small>{E(t.get("unit", ""))}</small></b></div>'
                         for n, s, v in t["rows"]) + '</div>')
     sq = ""
