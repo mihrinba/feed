@@ -9,7 +9,7 @@ content.json içinde c["ek"][<anahtar>] = {
              "swing": [["5–4", "GERÇEK SKOR", "w"], ["2–7", "MURRAY'SİZ", "l"]]}],   # isteğe bağlı: önce → sonra skor kutuları (w yeşil, l kırmızı)
   "table": {"title": "SEZON · …", "rows": [["ad", "alt satır", "değer"]], "unit": "…"},   # isteğe bağlı
   "bars": {"title": "…", "rows": [["FG%", "alt not", 100, "8–0", "g|r|o|b", 64]],   # isteğe bağlı, kartlardan önce: yüzde çubukları
-           "legend": "HTML"},   # 6. alan isteğe bağlı: beklenen değer çizgisi (%); legend çubukların altında
+           "legend": "HTML"},   # 6. alan isteğe bağlı: beklenen değer çizgisi (%); legend: çubukların üstünde nasıl okunur (<u></u> çizgi, <i class=gr></i> yeşil çubuk)
   "foot": "HTML"
 }
 week / range üst seviyede (render_v2 ile aynı). Tasarım render_v2 ile aynı (dikey 1080 px).
@@ -35,15 +35,16 @@ EXTRA = """
 .sw .bx span{display:block;font-size:15px;font-weight:800;letter-spacing:.12em;margin-top:6px}
 .sw .w{background:#e3f4ea;color:#1f9d55}.sw .l{background:#fbe5e2;color:#d6452f}
 .br{background:#fff;border-radius:22px;padding:18px 28px;margin-bottom:22px}
-.br .bl{display:grid;grid-template-columns:240px minmax(0,1fr) 110px;align-items:center;gap:18px;height:62px}
+.br .bl{display:grid;grid-template-columns:340px minmax(0,1fr) 110px;align-items:center;gap:18px;min-height:64px;padding:4px 0}
 .br .bl+.bl{border-top:1px solid #eef0f4}
 .br .bn{font-family:Oswald,sans-serif;font-size:28px;font-weight:700;color:#15171d;line-height:1}
-.br .bn small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#8a909c;margin-top:3px;white-space:nowrap}
+.br .bn small{display:block;font-family:Inter,sans-serif;font-size:15px;font-weight:600;color:#7a808c;margin-top:4px;white-space:normal;line-height:1.25}
 .br .bt{height:22px;border-radius:11px;background:#eef0f4;overflow:hidden;position:relative}
 .br .bt u{position:absolute;top:-4px;bottom:-4px;width:5px;margin-left:-2px;background:#15171d;border-radius:2px}
 .br .bt.m{overflow:visible}
-.br .blg{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;line-height:1.4;font-size:15px;color:#8a909c;font-weight:600;padding:10px 0 4px;border-top:1px solid #eef0f4}
-.br .blg u{display:inline-block;width:5px;height:16px;background:#15171d;border-radius:2px;vertical-align:-3px;margin:0 6px 0 0}
+.br .blg{font-family:Inter,sans-serif;letter-spacing:0;text-transform:none;white-space:normal;line-height:1.45;font-size:19px;color:#3d4350;font-weight:500;padding:8px 0 14px;border-bottom:1px solid #eef0f4}
+.br .blg b{color:#15171d}.br .blg .gr{display:inline-block;width:34px;height:14px;border-radius:7px;background:#1f9d55;vertical-align:-1px;margin-right:6px}
+.br .blg u{display:inline-block;width:5px;height:20px;background:#15171d;border-radius:2px;vertical-align:-3px;margin:0 6px 0 0}
 .br .bt i{display:block;height:100%;border-radius:11px}
 .br .bv{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;text-align:right}
 .br .g i{background:#1f9d55}.br .g .bv{color:#1f9d55}.br .r i{background:#d6452f}.br .r .bv{color:#d6452f}
@@ -74,12 +75,13 @@ def page(c, key):
     if e.get("bars"):
         b = e["bars"]
         br = (f'<h3>{E(b["title"])}</h3><div class="br">'
+              + (f'<div class="blg">{b["legend"]}</div>' if b.get("legend") else "")
               + "".join(f'<div class="bl {E(r[4])}"><div class="bn">{E(r[0])}<small>{E(r[1])}</small></div>'
                         f'<div class="bt{" m" if len(r) > 5 else ""}"><i style="width:{max(2, min(100, r[2]))}%"></i>'
                         + (f'<u style="left:{r[5]}%"></u>' if len(r) > 5 else "")
                         + f'</div><div class="bv">{E(r[3])}</div></div>'
                         for r in b["rows"])
-              + (f'<div class="blg">{b["legend"]}</div>' if b.get("legend") else "") + '</div>')
+              + '</div>')
     body = (f'<div class="wrap"><div class="lead">{e["lead"]}</div>{br}<div class="ek1">{cards}</div>{tb}'
             + (f'<div class="foot">{e["foot"]}</div>' if e.get("foot") else "") + '</div>')
     html_ = doc(head(c, f'<div class="ttl">{E(e["title"])}</div>') + body).replace("</style>", EXTRA + "</style>", 1)
