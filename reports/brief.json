@@ -5,35 +5,6 @@
  "moves": [],
  "pool": [
   {
-   "name": "Ja'Kobe Walter",
-   "team": "TOR",
-   "owner": "FA",
-   "pos": [
-    "G"
-   ],
-   "pos_verified": true,
-   "view": {
-    "week": "Top 150",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "dönem Top 150 ~26.2'e kadar",
-    "label": "STREAM",
-    "role": "borrowed",
-    "at": "2026-12-18",
-    "window": {
-     "tier": "Top 150",
-     "end": "2027-02-26",
-     "source": "görüş"
-    }
-   },
-   "note": "Neemias Queta'den iyi değil (görüşe göre)"
-  },
-  {
    "name": "Jalen Slawson",
    "team": "IND",
    "owner": "FA",
@@ -210,6 +181,32 @@
     "window": null
    },
    "note": "Neemias Queta'den iyi değil (görüşe göre)"
+  },
+  {
+   "name": "Bobby Portis",
+   "team": "MIA",
+   "owner": "FA",
+   "pos": [
+    "C",
+    "F"
+   ],
+   "pos_verified": true,
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "150+",
+     "150+"
+    ],
+    "up": "Top 150",
+    "up_if": "if he plays 28+ minutes",
+    "why": "",
+    "label": null,
+    "role": "own",
+    "at": "2026-12-08",
+    "window": null
+   },
+   "note": "Neemias Queta'den iyi değil (görüşe göre)"
   }
  ],
  "stash": [
@@ -284,7 +281,32 @@
     "why": "",
     "label": "WATCH",
     "role": "own",
-    "at": "2026-12-19",
+    "at": "2026-12-22",
+    "window": null
+   }
+  },
+  {
+   "name": "Matisse Thybulle",
+   "team": "LAL",
+   "owner": "Underwood",
+   "pos": [
+    "F",
+    "G"
+   ],
+   "pos_verified": true,
+   "view": {
+    "week": "150+",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": "Top 35",
+    "up_if": "if minutes reach 27+",
+    "why": "sakat, dönüş tarihi yok",
+    "label": "ROSTER",
+    "role": "out",
+    "at": "2026-12-20",
     "window": null
    }
   },
@@ -363,31 +385,6 @@
    }
   },
   {
-   "name": "Matisse Thybulle",
-   "team": "LAL",
-   "owner": "Underwood",
-   "pos": [
-    "F",
-    "G"
-   ],
-   "pos_verified": true,
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": "Top 35",
-    "up_if": "if minutes reach 27+",
-    "why": "sakat ama ~21.12 dönüyor",
-    "label": "ROSTER",
-    "role": "out",
-    "at": "2026-12-20",
-    "window": null
-   }
-  },
-  {
    "name": "Zach LaVine",
    "team": "SAC",
    "owner": "Underwood",
@@ -442,10 +439,10 @@
   }
  ],
  "protected": [
-  "Austin Reaves",
+  "Moussa Diabate",
   "Karl-Anthony Towns",
-  "Tyler Herro",
-  "Moussa Diabate"
+  "Austin Reaves",
+  "Tyler Herro"
  ],
  "alerts": [
   {
@@ -490,24 +487,32 @@
    "texts": [
     "gün gün: Queta (knee) is out for Sunday's game against the Pistons, Jack Simone of BostonSportsJournal.com reports."
    ]
-  },
-  {
-   "player": {
-    "name": "Matisse Thybulle",
-    "team": "LAL",
-    "owner": "Underwood",
-    "pos": [
-     "F",
-     "G"
-    ],
-    "pos_verified": true
-   },
-   "texts": [
-    "gün gün: Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times"
-   ]
   }
  ],
- "matchup": null,
+ "matchup": {
+  "opp": "Game Time Decision",
+  "lead": [
+   "PTS",
+   "REB",
+   "AST",
+   "STL",
+   "BLK",
+   "3PM",
+   "FG%"
+  ],
+  "trail": [
+   "FT%",
+   "TO"
+  ],
+  "gp": [
+   7,
+   3
+  ],
+  "left": [
+   27,
+   29
+  ]
+ },
  "next": {
   "week": 10,
   "opp": "SRTKLR",
@@ -595,16 +600,16 @@
  },
  "lineup": {
   "start": [
-   "Austin Reaves",
-   "Matisse Thybulle",
-   "Karl-Anthony Towns",
-   "Alex Caruso",
-   "Tyler Herro",
-   "Sam Merrill",
-   "Moussa Diabate",
-   "Grayson Allen",
    "Kel'el Ware",
-   "Zach LaVine"
+   "Alex Caruso",
+   "Moussa Diabate",
+   "Sam Merrill",
+   "Karl-Anthony Towns",
+   "Austin Reaves",
+   "Tyler Herro",
+   "Zach LaVine",
+   "Grayson Allen",
+   "Matisse Thybulle"
   ],
   "bench": [
    "Norman Powell",
@@ -648,7 +653,25 @@
     "why": "",
     "label": "CORE",
     "role": "own",
-    "at": "2026-12-14",
+    "at": "2026-12-22",
+    "window": null
+   }
+  },
+  {
+   "name": "Grayson Allen",
+   "view": {
+    "week": "Top 150",
+    "ros": "Top 150",
+    "range": [
+     "Top 100",
+     "150+"
+    ],
+    "up": "Top 60",
+    "up_if": "if minutes reach 35+",
+    "why": "",
+    "label": "BUBBLE",
+    "role": "own",
+    "at": "2026-12-20",
     "window": null
    }
   },
@@ -671,6 +694,24 @@
    }
   },
   {
+   "name": "Sam Merrill",
+   "view": {
+    "week": "150+",
+    "ros": "150+",
+    "range": [
+     "Top 150",
+     "150+"
+    ],
+    "up": "Top 100",
+    "up_if": "if minutes reach 32+",
+    "why": "",
+    "label": "WATCH",
+    "role": "own",
+    "at": "2026-12-22",
+    "window": null
+   }
+  },
+  {
    "name": "Zach LaVine",
    "view": {
     "week": "Top 100",
@@ -689,18 +730,18 @@
    }
   },
   {
-   "name": "Grayson Allen",
+   "name": "Norman Powell",
    "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
+    "week": "Top 100",
+    "ros": "Top 100",
     "range": [
      "Top 100",
-     "150+"
+     "Top 150"
     ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 35+",
+    "up": null,
+    "up_if": null,
     "why": "",
-    "label": "BUBBLE",
+    "label": "ROSTER",
     "role": "own",
     "at": "2026-12-20",
     "window": null
@@ -725,27 +766,9 @@
    }
   },
   {
-   "name": "Sam Merrill",
-   "view": {
-    "week": "150+",
-    "ros": "150+",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes reach 32+",
-    "why": "",
-    "label": "WATCH",
-    "role": "own",
-    "at": "2026-12-19",
-    "window": null
-   }
-  },
-  {
    "name": "Matisse Thybulle",
    "view": {
-    "week": "Top 100",
+    "week": "150+",
     "ros": "Top 100",
     "range": [
      "Top 100",
@@ -753,27 +776,9 @@
     ],
     "up": "Top 35",
     "up_if": "if minutes reach 27+",
-    "why": "sakat ama ~21.12 dönüyor",
+    "why": "sakat, dönüş tarihi yok",
     "label": "ROSTER",
     "role": "out",
-    "at": "2026-12-20",
-    "window": null
-   }
-  },
-  {
-   "name": "Norman Powell",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
     "at": "2026-12-20",
     "window": null
    }
@@ -810,7 +815,7 @@
     "why": "dönem Top 100 ~2.3'e kadar",
     "label": "STREAM",
     "role": "borrowed",
-    "at": "2026-12-20",
+    "at": "2026-12-22",
     "window": {
      "tier": "Top 100",
      "end": "2027-03-02",
@@ -853,7 +858,7 @@
     "why": "",
     "label": "BUBBLE",
     "role": "own",
-    "at": "2026-12-21",
+    "at": "2026-12-22",
     "window": null
    }
   },
@@ -1037,7 +1042,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-22T00:41:45+00:00",
- "last_game_date": "2026-12-20",
+ "generated_utc": "2026-12-22T05:04:40+00:00",
+ "last_game_date": "2026-12-21",
  "notes": []
 }
