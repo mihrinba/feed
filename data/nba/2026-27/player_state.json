@@ -5357,7 +5357,7 @@
   },
   "Jabari Smith Jr.": {
    "rank_now": 78,
-   "role": "own",
+   "role": "out",
    "tier": "Top 150",
    "ros": "Top 150",
    "ros_range": [
@@ -5372,34 +5372,32 @@
      "p": "possible"
     }
    ],
-   "outlook": "Starting power forward at about 31 minutes, a low-shot-share shooter whose threes, rebounds and low turnovers carry him. He left Sunday's game after 12 minutes with an ankle injury and ESPN lists him day-to-day; his minutes were 24 and 29 before that. At 32 minutes he is a Top 150 line and at 22 he is 150+, so a few missed games would cost him the role.",
+   "outlook": "Houston's starting power forward at about 31 minutes, a low-shot-share shooter whose threes, rebounds and low turnovers carry his value. The ankle that ended his last game early keeps him out for now. Near 31 minutes he holds a roster-worthy line; at 22 he is 150+, so the role matters more than one miss.",
    "deps": [
     {
-     "k": "starter",
-     "v": true
+     "k": "out"
     },
     {
-     "k": "min",
-     "lo": 24,
-     "hi": 32
+     "k": "team",
+     "v": "HOU"
     }
    ],
    "proj": {
     "min": 31,
     "why": "Starting forward at about 31 minutes; his field goal and free throws drift back toward his career rates.",
     "dtd": {
-     "call": "questionable",
+     "call": "out",
      "games": 1,
-     "why": "ankle injury, left Sunday after 12 minutes"
+     "why": "ankle injury, ruled out for Wednesday"
     },
-    "at": "2026-12-21T10:06:09Z"
+    "at": "2026-12-22T17:51:45Z"
    },
    "rv": 13,
    "trigger": {
     "if": "averages under 28 minutes over five games",
     "then": "DROP"
    },
-   "now_why": "Starting forward at about 31 minutes; left Sunday after 12 minutes with an ankle injury.",
+   "now_why": "Starting forward at about 31 minutes; ankle injury, out for the next game.",
    "at": "2026-12-21T10:11:04Z",
    "history": [
     {
@@ -5503,7 +5501,9 @@
      "rv": 13,
      "now_why": "Same 34-minute starting job as last season; hot free throws and threes lift the rank."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-22T17:51:45Z",
+   "checked_at": "2026-12-22T17:51:45Z"
   },
   "Kevin Durant": {
    "rank_now": 32,
@@ -5835,7 +5835,7 @@
      "p": "possible"
     }
    ],
-   "outlook": "Houston's first forward off the bench at about 22 minutes, with rebounds, steals and blocks carrying a line that is Top 150 at 24. Jabari Smith Jr.'s ankle injury gave him 28 minutes on Sunday, and one 37-minute start with Alperen Sengun out is why his last 14 days rank 23rd. At 28 minutes he would be a Top 100 line, but that needs a starter out.",
+   "outlook": "Houston's first forward off the bench at about 22 minutes, with rebounds, steals and blocks carrying a line that is Top 150 at 24. SI.com has him staying on the bench while Jabari Smith Jr. is out, and the 28 minutes he played when Smith left early is the best guide. A 37-minute start with Alperen Sengun out is why his last 14 days rank 22nd; 28 minutes is a Top 100 line.",
    "deps": [
     {
      "k": "starter",
@@ -5843,8 +5843,12 @@
     },
     {
      "k": "min",
-     "lo": 18,
-     "hi": 26
+     "lo": 20,
+     "hi": 28
+    },
+    {
+     "k": "mate_out",
+     "p": "Jabari Smith Jr."
     }
    ],
    "proj": {
@@ -5857,7 +5861,7 @@
     "then": "WATCH"
    },
    "rv": 13,
-   "now_why": "Bench forward at about 22 minutes; 28 after Smith's ankle exit.",
+   "now_why": "Bench forward at about 22 minutes; about 28 while Smith is out.",
    "at": "2026-12-21T10:11:04Z",
    "history": [
     {
@@ -5973,7 +5977,9 @@
      "change_why": "minutes slid to 22 over five games",
      "now_why": "Bench forward whose minutes fell six games running, to 15; 22.4 over the last five."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-22T17:51:45Z",
+   "checked_at": "2026-12-22T17:51:45Z"
   },
   "Amen Thompson": {
    "rank_now": 77,
@@ -17369,8 +17375,8 @@
     "Top 10",
     "Top 20"
    ],
-   "now_why": "Second option beside Jokic at about 36 minutes; the threes have cooled to last season's level.",
-   "outlook": "Starting guard and Denver's second option beside Nikola Jokic at about 36 minutes. His threes have cooled to 2.9 a game over his last eight, close to last season's 3.2, while points, free throws and steals hold. Neither Spencer Jones's thumb nor the Aaron Gordon trade changes his role. Health is the main risk.",
+   "now_why": "Second option beside Jokic at about 35 minutes; one short night in a lopsided win.",
+   "outlook": "Starting guard and Denver's second option beside Nikola Jokic at about 35 minutes. One 26-minute night in a lopsided win is why his last two games rank 38th; he is 6th over the season and 9th over 14 days. At 32 minutes he would be a Top 20 line, so only a lasting cut in minutes moves him down. Turnovers are the steady cost.",
    "deps": [
     {
      "k": "starter",
@@ -17481,7 +17487,9 @@
      "rv": 12,
      "now_why": "Second scoring option next to Jokic at 36 minutes; threes running hot."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-22T17:51:45Z",
+   "checked_at": "2026-12-22T17:51:45Z"
   },
   "Christian Braun": {
    "role": "own",
@@ -17491,8 +17499,8 @@
     "Top 100",
     "Top 150"
    ],
-   "now_why": "Starting wing at about 33 minutes; the steals have cooled to 0.8 a game.",
-   "outlook": "Denver's starting wing at about 33 minutes, a low-usage scorer beside Nikola Jokic and Jamal Murray. Finishing and low turnovers carry him now that his steals have fallen to 0.8 a game over his last eight, from 2.1 before. At 33 minutes that line is Top 100, and at 30 it slips to the Top 150. Spencer Jones's thumb and the Aaron Gordon trade have not changed his minutes.",
+   "now_why": "Starting wing at about 32 minutes; one short night in a lopsided win and fewer shots.",
+   "outlook": "Denver's starting wing at about 32 minutes, a low-usage scorer beside Nikola Jokic and Jamal Murray. A 19-minute night in a lopsided win and five shots a game over his last three pulled his last two games down to 193rd; steals have fallen to 0.8 a game from 2.1 earlier. At 33 minutes the line is Top 100, at 30 it slips to the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -17509,9 +17517,9 @@
     }
    ],
    "proj": {
-    "min": 33,
-    "why": "Same starting role at about 33 minutes; the steals settle toward his past seasons.",
-    "at": "2026-12-18T05:04:15Z"
+    "min": 32,
+    "why": "Same starting role at about 32 minutes; the steals settle toward his past seasons.",
+    "at": "2026-12-22T17:51:45Z"
    },
    "trigger": {
     "if": "plays under 30 minutes over five games",
@@ -17616,7 +17624,9 @@
      "rv": 13,
      "now_why": "Starting wing at about 33 minutes on low usage; steals far above his history."
     }
-   ]
+   ],
+   "outlook_at": "2026-12-22T17:51:45Z",
+   "checked_at": "2026-12-22T17:51:45Z"
   },
   "Aaron Gordon": {
    "rank_now": 191,
@@ -31055,8 +31065,8 @@
    "ros": "150+",
    "tier": "150+",
    "role": "own",
-   "now_why": "Starting forward at about 27 minutes in the last five; rebounds and threes, no defensive stats.",
-   "outlook": "Second-year forward who has started since Nolan Traore's hamstring injury and plays about 27 minutes over his last five, up from 23 as the frontcourt thinned with Moritz Wagner out. He adds rebounds and threes but almost no steals or blocks, and his hot three-point shooting should cool. Even with the start he stays outside the Top 150; when Traore returns the start is open again.",
+   "now_why": "Starting forward at about 23 minutes; rebounds and threes, no defensive stats.",
+   "outlook": "Starting forward at about 23 minutes while Nolan Traore is out for weeks; rebounds and threes carry a line that stays outside the Top 150 even at 25 minutes. He has played about 27 minutes with Trey Murphy III and 21 without him, so Murphy's return helps. He makes 42% of his shots and adds almost no steals or blocks.",
    "deps": [
     {
      "k": "mate_out",
@@ -31068,20 +31078,20 @@
     },
     {
      "k": "min",
-     "lo": 20,
-     "hi": 28
+     "lo": 19,
+     "hi": 27
     }
    ],
    "proj": {
-    "min": 22,
+    "min": 23,
     "mate": {
      "p": "Nolan Traore",
-     "min_out": 25,
+     "min_out": 24,
      "min_back": 22,
      "back_sure": false
     },
-    "why": "About 25 minutes as a starter while Traore is out and 22 once the start is open again; his threes cool toward last season's.",
-    "at": "2026-12-11T05:22:00Z"
+    "why": "About 24 minutes as a starter while Traore is out and 22 once the start is open again; his threes cool toward last season's.",
+    "at": "2026-12-22T17:51:45Z"
    },
    "scenarios": [],
    "window": "",
@@ -31094,7 +31104,7 @@
     "if": "averages under 22 minutes over his next five",
     "then": "DROP"
    },
-   "outlook_at": "2026-12-11T05:22:00Z",
+   "outlook_at": "2026-12-22T17:51:45Z",
    "history": [
     {
      "at": "2026-11-27T15:44:52Z",
@@ -31183,7 +31193,8 @@
      "rv": 11,
      "now_why": "First start of the year at 31 minutes after five DNPs; threes at 47% will not last."
     }
-   ]
+   ],
+   "checked_at": "2026-12-22T17:51:45Z"
   },
   "Moritz Wagner": {
    "ros": "150+",
@@ -37086,8 +37097,8 @@
    "window": "",
    "window_end": null,
    "role": "own",
-   "now_why": "Backup center at 21 to 26 minutes in three of the last four games; about 20 expected.",
-   "outlook": "Backup center behind Moussa Diabate who has played 21 to 26 minutes in three of his last four games, up from 18 for the season, with blocks and finishing near the rim his only categories. Diabate played 21 minutes in the latest game with two fouls, so foul trouble does not explain the extra minutes and no new role is clear yet. At 22 minutes his line is a Top 150 edge, at 16 it is outside.",
+   "now_why": "Backup center at about 20 minutes; 21 to 26 in most recent games, Knueppel's absence is not a clear cause.",
+   "outlook": "Backup center behind Moussa Diabate at about 20 minutes, with 21 to 26 in most recent games against 18 for the season. Blocks and finishing near the rim are his only categories: 22 minutes is a Top 150 line and 19 is outside it. Guard Kon Knueppel's absence has not shown up as a clear role change for him, so the extra minutes remain unexplained.",
    "deps": [
     {
      "k": "starter",
@@ -37112,12 +37123,12 @@
    "rank_now": 199,
    "return": null,
    "rv": 13,
-   "checked_at": "2026-12-22T13:03:17Z",
+   "checked_at": "2026-12-22T17:51:45Z",
    "trigger": {
     "if": "averages 22+ minutes over five games",
     "then": "BUBBLE"
    },
-   "outlook_at": "2026-12-22T13:03:17Z",
+   "outlook_at": "2026-12-22T17:51:45Z",
    "at": "2026-12-22T13:03:26Z",
    "history": [
     {
@@ -37870,7 +37881,7 @@
     "at": "2026-11-28T09:31:11Z"
    },
    "rv": 13,
-   "checked_at": "2026-12-22T13:03:17Z",
+   "checked_at": "2026-12-22T17:51:45Z",
    "at": "2026-12-14T05:11:06Z",
    "history": [
     {
