@@ -27,7 +27,9 @@
 - Scotty Pippen Jr. (MEM) · ROS Top 150–150+ · görüş 2026-12-13
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-12-19
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat ama ~26.12 dönüyor · görüş 2026-12-15
+- Keon Ellis (BKN) · ROS 150+ · görüş 2026-12-22
 - Draymond Green (GSW) · ROS Top 150–150+ · sakat ama ~22.12 dönüyor · görüş 2026-12-21
+- T.J. McConnell (IND) · ROS Top 150–150+ · sakat ama ~23.12 dönüyor · görüş 2026-12-22
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-12-19
 - Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2026-12-21 — bu haftanın kalan ekleme hakkı Ajay Mitchell, Julian Champagnie için kullanıldı (K349)
 - Brice Sensabaugh (UTA) · ROS Top 150–150+ · görüş 2026-12-15
@@ -38,30 +40,28 @@
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-19
 - Precious Achiuwa (SAC) · ROS Top 150–150+ · görüş 2026-12-19
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2026-12-08
-- Zaccharie Risacher (DAL) · ROS Top 150–150+ · görüş 2026-12-21
-- Isaiah Collier (UTA) · ROS 150+ · görüş 2026-12-19
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
-- +3.4 Julian Champagnie (SAS) · son 5 maç: 32dk 11.6p 6.4r 2.6 3PM FG %34 · hücumda daha fazla top alıyor · De'Aaron Fox yokken 31dk (normalde 27); De'Aaron Fox dönüşü ~6.1 bekleniyor · Devin Vassell yokken 32dk (normalde 28); Devin Vassell dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · Victor Wembanyama yokken 33dk (normalde 28); Victor Wembanyama dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 35dk 8.0p 7.0r 2.0 3PM FG %25 (maç değeri -5.4)
+- +3.4 Julian Champagnie (SAS) · son 5 maç: 32dk 11.6p 6.4r 2.6 3PM FG %34 · hücumda daha fazla top alıyor · Devin Vassell yokken 32dk (normalde 28); Devin Vassell dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · Victor Wembanyama yokken 33dk (normalde 28); Victor Wembanyama dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · De'Aaron Fox yokken 31dk (normalde 27); De'Aaron Fox dönüşü ~6.1 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 35dk 8.0p 7.0r 2.0 3PM FG %25 (maç değeri -5.4)
 - +2.5 Tobias Harris (SAS) · son 3 maç: 24dk 12.3p 7.0r 2.0s 1.3 3PM FG %52 · dakikası arttı: son 3 maç 24dk (önceki maçlar 15) · Devin Vassell yokken 26dk (normalde 20) ama o maçlarda Victor Wembanyama da yoktu ve yakında dönüyor · Victor Wembanyama yokken 26dk (normalde 20) ama o maçlarda Devin Vassell da yoktu ve yakında dönüyor · gelecek hafta 4 maç · dün gece yedekten: 26dk 16.0p 3.0r 2.0s 3.0 3PM FG %60 (maç değeri +3.1)
 - +1.8 Gary Trent Jr. (MIL) · son 4 maç: 21dk 15.8p 0.8r 3.2 3PM FG %44 · dakikası arttı: son 3 maç 24dk (önceki maçlar 16) · hücumda daha fazla top alıyor · Jaime Jaquez Jr. yokken 21dk (normalde 13); Jaime Jaquez Jr. dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · Tyler Herro yokken 20dk (normalde 14); Tyler Herro dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
-- +0.7 Carter Bryant (SAS) · son 5 maç: 26dk 8.4p 4.0r 2.2s 1.8 3PM FG %44 · dakikası arttı: son 3 maç 26dk (önceki maçlar 13) · De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor · Victor Wembanyama yokken 21dk (normalde 16); Victor Wembanyama dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç · dün gece ilk 5: 27dk 19.0p 8.0r 5.0s 4.0 3PM FG %78 (maç değeri +13.9)
+- +0.7 Carter Bryant (SAS) · son 5 maç: 26dk 8.4p 4.0r 2.2s 1.8 3PM FG %44 · dakikası arttı: son 3 maç 26dk (önceki maçlar 13) · Victor Wembanyama yokken 21dk (normalde 16); Victor Wembanyama dönüşü ~23.12 bekleniyor (gelecek haftadan önce) · De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 27dk 19.0p 8.0r 5.0s 4.0 3PM FG %78 (maç değeri +13.9)
 - +0.7 Corey Kispert (ATL) · son 3 maç: 26dk 13.3p 3.0r 1.7 3PM FG %43 · dakikası arttı: son 3 maç 26dk (önceki maçlar 16) · Aaron Wiggins yokken 26dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor · CJ McCollum yokken 19dk (normalde 12); CJ McCollum dönüşü ~26.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.6 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 3 maç
 - +0.6 Kenrich Williams (OKC) · son 3 maç: 29dk 10.7p 3.0r 1.0 3PM FG %48 · dakikası arttı: son 3 maç 29dk (önceki maçlar 23) (ama bu dakikada üretimi zayıf) · ilk beşe girdi (ama bu dakikada üretimi zayıf) · Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor · Ajay Mitchell yokken 30dk (normalde 22); Ajay Mitchell sezonu kapattı · Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor · gelecek hafta 4 maç
 - +0.6 Tyler Bilodeau (BKN) · son 1 maç: 32dk 19.0p 6.0r 1.0s 2.0b 4.0 3PM FG %83 · dakikası arttı: son 3 maç 13dk (önceki maçlar 5) · Trey Murphy III yokken 32dk (normalde 4) ama o maçlarda Day'Ron Sharpe, Mikel Brown Jr. da yoktu ve yakında dönüyor · Mikel Brown Jr. yokken 32dk (normalde 4) ama o maçlarda Day'Ron Sharpe, Trey Murphy III da yoktu ve yakında dönüyor · gelecek hafta 3 maç · dün gece yedekten: 32dk 19.0p 6.0r 1.0s 2.0b 4.0 3PM FG %83 (maç değeri +10.9)
-- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
-- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
-- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Tyreke Key (TOR) · gelecek hafta 4 maç
-- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
-- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
-- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 AK Okereke (LAL) · gelecek hafta 4 maç
+- +0.6 Arthur Kaluma (LAL) · gelecek hafta 4 maç
+- +0.6 Julian Phillips (HOU) · gelecek hafta 4 maç
+- +0.6 Tyreke Key (TOR) · gelecek hafta 4 maç
 - +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Quadir Copeland (HOU) · gelecek hafta 4 maç
+- +0.6 Otega Oweh (OKC) · gelecek hafta 4 maç
+- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.2 Terrence Shannon Jr. (MIN) · son 1 maç: 24dk 16.0p 1.0r 1.0 3PM FG %62 · dakikası arttı: son 3 maç 30dk (önceki maçlar 25) · ilk beşe girdi · gelecek hafta 4 maç
 - +0.2 Baylor Scheierman (BOS) · son 2 maç: 24dk 8.0p 8.0r 1.0 3PM FG %50 · dakikası arttı: son 3 maç 26dk (önceki maçlar 19) · hücumda daha fazla top alıyor · gelecek hafta 4 maç
