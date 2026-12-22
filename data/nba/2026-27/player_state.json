@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:03:26Z",
+ "updated": "2026-12-22T21:02:45Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -9615,8 +9615,8 @@
    "tier": "Top 100",
    "window": "until Wilson returns",
    "window_end": "2027-01-02",
-   "now_why": "Starting big at about 26 minutes; a calf strain has him out for now.",
-   "outlook": "Starting big for Chicago with rebounds, threes and about a block a night, at about 26 minutes while Caleb Wilson is out with a broken hand and about 28 once he is back. A calf strain kept him out Saturday and ESPN estimates a return within days, so Nic Claxton starts in his place at about 29 minutes. Healthy, he is a Top 100 line at about 27 minutes.",
+   "now_why": "Starting big at about 26 minutes; a calf strain has him out until about Dec 26.",
+   "outlook": "Starting big for Chicago with rebounds, threes and about a block a night, at about 26 minutes while Caleb Wilson is out with a broken hand and about 28 once he is back. The calf strain has him out of Wednesday's game too, so Nic Claxton starts at center at about 29 minutes. Healthy, he is a Top 100 line at about 27 minutes.",
    "deps": [
     {
      "k": "mate_out",
@@ -9645,23 +9645,44 @@
      "back_sure": false
     },
     "dtd": {
-     "call": "questionable",
+     "call": "out",
      "games": 1,
-     "why": "calf; ruled out Saturday, ESPN estimates a return around Dec 21"
+     "why": "calf; out Wednesday, ESPN estimates a return around Dec 26"
     },
     "why": "Starter at about 26 minutes while Wilson is out and about 28 once he is back; a short calf absence.",
-    "at": "2026-12-20T05:04:48Z"
+    "at": "2026-12-22T21:02:45Z"
    },
    "scenarios": [],
-   "at": "2026-12-20T05:05:31Z",
-   "rv": 13,
    "trigger": {
     "if": "under 22 minutes once Wilson is back",
     "then": "BUBBLE"
    },
-   "outlook_at": "2026-12-20T05:04:48Z",
-   "change_why": "Calf strain, out Saturday",
+   "outlook_at": "2026-12-22T21:02:45Z",
+   "checked_at": "2026-12-22T21:02:45Z",
+   "at": "2026-12-22T21:02:45Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-20T05:05:31Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "until Wilson returns",
+     "window_end": "2027-01-02",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 75,
+     "rv": 13,
+     "change_why": "Calf strain, out Saturday",
+     "now_why": "Starting big at about 26 minutes; a calf strain has him out for now."
+    },
     {
      "at": "2026-12-13T07:06:50Z",
      "tier": "Top 100",
@@ -9724,21 +9745,6 @@
     },
     {
      "at": "2026-12-13T07:06:08Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 37,
-     "rv": 13,
-     "now_why": "Starting big at about 26 minutes; Claxton comes off the bench."
-    },
-    {
-     "at": "2026-12-13T07:05:45Z",
      "tier": "Top 100",
      "role": "own",
      "window": "",
@@ -10103,7 +10109,7 @@
     }
    ],
    "now_why": "Backup center at about 20 minutes; starts when Smith sits, 22 in the latest start.",
-   "outlook": "Backup center at about 20 minutes behind Jalen Smith, and the starter whenever Smith sits: 29 minutes in two earlier starts, 22 in the latest. Caleb Wilson's absence into January gives him about 22 minutes a game against 17 in the two games with Wilson. Rebounds, blocks and field goals carry him; free throws cost. A start that lasts at 29 minutes makes him a Top 150 player.",
+   "outlook": "Backup center at about 20 minutes behind Jalen Smith, and the starter while Smith's calf strain keeps him out, which ESPN estimates at several more days: 22 and 32 minutes in the two starts so far. Caleb Wilson's absence into January gives him about 22 minutes a game against 17 with Wilson. Rebounds and blocks carry him; free throws cost. A start that lasts at 29 minutes makes him a Top 150 player.",
    "deps": [
     {
      "k": "mate_out",
@@ -10132,15 +10138,38 @@
     "why": "Backup center at about 19 minutes behind Smith and 29 when Smith sits, about 20 a night counting the spot starts.",
     "at": "2026-12-20T05:04:48Z"
    },
-   "rv": 13,
-   "at": "2026-12-20T05:05:31Z",
    "trigger": {
     "if": "keeps the start at 26+ minutes",
     "then": "BUBBLE"
    },
-   "outlook_at": "2026-12-20T05:04:48Z",
-   "change_why": "Started in place of Smith",
+   "outlook_at": "2026-12-22T21:02:45Z",
+   "checked_at": "2026-12-22T21:02:45Z",
+   "at": "2026-12-22T21:02:45Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-20T05:05:31Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 150",
+       "if": "if he keeps starting",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 209,
+     "rv": 13,
+     "change_why": "Started in place of Smith",
+     "now_why": "Backup center at about 20 minutes; starts when Smith sits, 22 in the latest start."
+    },
     {
      "at": "2026-12-13T07:06:50Z",
      "tier": "150+",
@@ -10215,24 +10244,8 @@
      "rank_now": 209,
      "rv": 13,
      "now_why": "Backup center at about 19 minutes behind Smith; 29 in his latest start."
-    },
-    {
-     "at": "2026-12-13T07:05:45Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 209,
-     "rv": 13,
-     "now_why": "Backup center at about 19 minutes behind Smith; 29 in his latest start."
     }
-   ],
-   "checked_at": "2026-12-20T09:57:03Z"
+   ]
   },
   "Tre Jones": {
    "rank_now": 137,
@@ -18399,8 +18412,8 @@
    "scenarios": [],
    "window": "",
    "window_end": null,
-   "now_why": "First option at about 31 minutes; back from the one-game elbow rest.",
-   "outlook": "Golden State's first option at about 30 minutes: points, threes and high-volume free throws. A sore elbow cost him one game and he came back for 34 minutes, off the injury report. Draymond Green's short absence and Jimmy Butler III's long one have not changed his minutes or shots; the risk is missed games, not role.",
+   "now_why": "First option at about 31 minutes; out Tuesday with the elbow again.",
+   "outlook": "Golden State's first option at about 30 minutes: points, threes and high-volume free throws. The sore elbow has cost him a second game, Tuesday against Dallas, after he played 34 and 31 minutes when he was back. Draymond Green's short absence and Jimmy Butler III's long one have not changed his minutes or shots; the risk is missed games, not role.",
    "deps": [
     {
      "k": "starter",
@@ -18414,7 +18427,12 @@
    "proj": {
     "min": 30,
     "why": "First option at about 30 minutes; the elbow cost one game, not minutes.",
-    "at": "2026-12-19T05:05:49Z"
+    "at": "2026-12-22T21:02:45Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "elbow; out Tuesday against Dallas"
+    }
    },
    "return_auto": {
     "from": "2026-12-12",
@@ -18424,11 +18442,26 @@
     "if": "plays under 24 minutes in a close game",
     "then": "SELL HIGH"
    },
-   "outlook_at": "2026-12-19T05:05:49Z",
+   "outlook_at": "2026-12-22T21:02:45Z",
+   "checked_at": "2026-12-22T21:02:45Z",
+   "at": "2026-12-22T21:02:45Z",
    "rv": 13,
-   "at": "2026-12-19T05:10:33Z",
-   "checked_at": "2026-12-17T05:00:16Z",
    "history": [
+    {
+     "at": "2026-12-19T05:10:33Z",
+     "tier": "Top 10",
+     "role": "own",
+     "window": "",
+     "ros": "Top 10",
+     "ros_range": [
+      "Top 10",
+      "Top 20"
+     ],
+     "scenarios": [],
+     "rank_now": 4,
+     "rv": 13,
+     "now_why": "First option at about 31 minutes; back from the one-game elbow rest."
+    },
     {
      "at": "2026-12-19T05:10:15Z",
      "tier": "Top 10",
@@ -18503,23 +18536,9 @@
      "rank_now": 4,
      "rv": 13,
      "now_why": "Back from the abdominal tear: 31 minutes and 47 points on his return, off the injury report."
-    },
-    {
-     "at": "2026-12-06T06:51:40Z",
-     "tier": "Top 10",
-     "role": "own",
-     "window": "",
-     "ros": "Top 10",
-     "ros_range": [
-      "Top 10",
-      "Top 20"
-     ],
-     "scenarios": [],
-     "rank_now": 4,
-     "rv": 13,
-     "now_why": "Out with an oblique tear, progressing toward full practices; the same first-option role when back."
     }
-   ]
+   ],
+   "change_why": "elbow out again Tuesday"
   },
   "Yaxel Lendeborg": {
    "rank_now": 73,
