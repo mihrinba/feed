@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 588 | 579 | 3.74 | 51% | 140/376/63 | 76/413/90 |
 | v11 | 633 | 572 | 540 | 4.22 | 67% | 151/367/43 | 110/413/38 |
 | v12 | 652 | 563 | 498 | 4.4 | 75% | 210/323/23 | 189/345/22 |
-| v13 | 2039 | 1412 | 732 | 4.37 | 73% | 479/860/61 | 433/945/22 |
+| v13 | 2045 | 1414 | 732 | 4.38 | 73% | 480/861/61 | 435/945/22 |
 
 ## Öneriler (otomatik)
 
@@ -30,7 +30,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 125 | 54 | 40 | 13 | 6 / 7 |
+| bbm_box | 192 | 182 | 125 | 52 | 39 | 12 | 5 / 7 |
 | dan_x | 30 | 26 | 20 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
