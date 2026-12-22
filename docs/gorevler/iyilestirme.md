@@ -6,7 +6,7 @@ Her Salı 00:47 (Pazartesi gecesi) (Amsterdam). Amaç: haftanın karnesini çık
 biriken yorum kuralı adaylarını (KR-74) vaka setinden geçirip etkin talimata almak. Ucuz kalır: karne düz Python; Claude yalnız okur ve yazar.
 
 ## 1. Karne
-`python3 tools/karne.py` (hat yazdıysa `reports/karne/latest.md` bugünün tarihini taşır; yine de yeniden koşmak saniyeler sürer).
+Önce L3 için (K844): `pip install --break-system-packages freezegun` ve `git fetch -q --unshallow` (klon sığsa; hat karnesi L3'ü artık "ölçülmedi" diye geçer, sayı turda çıkar). Sonra `python3 tools/karne.py` (hat yazdıysa `reports/karne/latest.md` bugünün tarihini taşır; yine de yeniden koşmak saniyeler sürer).
 Ayın ilk turunda ayrıca `python3 tools/sezon_testi.py` (geçen sezonların o ayı).
 
 ## 2. Teşhis: en zayıf 3 ölçü

@@ -77,8 +77,9 @@ def build_mirror(code_root, day):
     put(os.path.join(NBA_SEASON, "proj_week.json"), {})
     rp = os.path.relpath(os.path.join(LEAGUE, "rosters.json"), ROOT)
     sha = subprocess.run(["git", "-C", ROOT, "rev-list", "-1", f"--before={day}T12:00:00Z", "HEAD", "--", rp], capture_output=True, text=True).stdout.strip()
-    if sha:
-        put(os.path.join(LEAGUE, "rosters.json"), text=subprocess.run(["git", "-C", ROOT, "show", f"{sha}:{rp}"], capture_output=True, text=True).stdout)
+    if not sha:   # K844: sığ klonda o günün kadrosu yok; bugünkü kadroyla sessizce ölçmek sonucu bozar (sığ klon 3 puan düşük gösteriyordu)
+        sys.exit(f"eval_rules: {day} için kadro commit'i git geçmişinde yok (sığ klon?): git fetch --unshallow")
+    put(os.path.join(LEAGUE, "rosters.json"), text=subprocess.run(["git", "-C", ROOT, "show", f"{sha}:{rp}"], capture_output=True, text=True).stdout)
     return T
 
 

@@ -751,6 +751,18 @@ def main():
     from team_context import player_view  # noqa: E402
     TC = load(os.path.join(NBA_SEASON, "team_context.json"), {}).get("teams") or {}
     TNOTES = load(os.path.join(NBA_SEASON, "team_notes.json"), {}).get("teams") or {}
+    # 28 Kas aday kuralı "son notlar olay bilgisinde" (KR-74; iyileştirme turu 22 Ara'ya kadar bekledi çünkü alan yoktu): oyuncunun son 3 notu
+    # (tarih, tür, metin ilk 600 harf, soru) — yeni not bunlarla çelişmesin, aynı cümleyi tekrar etmesin, önceki koşul tuttu mu söylesin
+    RECENT = {}
+    try:
+        import takestore
+        for t in sorted(takestore.load_takes().values(), key=lambda t: str(t.get("at") or "")):
+            if t.get("player") and t.get("text"):
+                RECENT.setdefault(t["player"], []).append({"date": t.get("date") or str(t.get("at") or "")[:10], "kind": t.get("kind"),
+                                                          "text": str(t["text"])[:600], **({"question": t["question"]} if t.get("question") else {})})
+        RECENT = {n: xs[-3:][::-1] for n, xs in RECENT.items()}
+    except Exception:
+        RECENT = {}
     MPG = {}
     for n_, h_ in HIST.items():                     # dönen oyuncunun rolü: bu sezon (3+ maç) yoksa geçen sezon dakikası
         ss_ = h_.get("seasons") or {}
@@ -901,7 +913,7 @@ def main():
                 "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
-                "seasons": seasons_of(name), "notes": NOTES.get(name),
+                "seasons": seasons_of(name), "notes": NOTES.get(name), "recent_notes": RECENT.get(name) or [],
                 "facts": {k: v for k, v in (FACTS.get(name) or {}).items() if k in ("teams", "months", "opportunity", "blowouts", "dnp", "shots", "zones", "fouls")},
                 "history": hist_ctx(name), "expected": EXP.expected(HIST.get(name), SEASON_),   # OD15: üç sezon + yaş eğrisi
                 "team_ctx": player_view(TC, team, name, MPG), "team_notes": TNOTES.get(team)}

@@ -359,6 +359,7 @@ def main():
                             db = dist(q["rank"], rng(bt, c["rv"]))
                             e[k] = {"tier": bt, "dist": db, "grade": grade(db), "vs": "better" if dc < db else "worse" if dc > db else "same"}
                     e["miss_dir"] = 0 if dc == 0 else (1 if q["rank"] > rr[1] else -1)   # 1 = played worse than called (too optimistic)
+                    e["one_sided"] = rr[1] > 300   # K855: alt ucu 150+ olan bantta iyimser hata olamaz; iyimser / kötümser sayımı iki uçlu bantlarda
                     if c.get("tag") == "Fade" and c.get("rank_now"):
                         e["fade_fell"] = q["rank"] > c["rank_now"]
                 e["verdict"] = verdict(c, e)
@@ -446,7 +447,7 @@ def summarize(calls, keyf):
     out = {}
     for c in calls.values():
         k = keyf(c)
-        o = out.setdefault(k, {"calls": 0, "measured": 0, "final": 0, "grade_sum": 0, "hit": 0, "optimistic": 0, "pessimistic": 0,
+        o = out.setdefault(k, {"calls": 0, "measured": 0, "final": 0, "grade_sum": 0, "hit": 0, "optimistic": 0, "pessimistic": 0, "pessimistic_one_sided": 0,
                                "vs_naive": {"better": 0, "same": 0, "worse": 0}, "vs_adjusted": {"better": 0, "same": 0, "worse": 0},
                                "first": c["at"], "last": c["at"]})
         o["calls"] += 1
@@ -457,8 +458,11 @@ def summarize(calls, keyf):
             o["final"] += e["status"] == "final"
             o["grade_sum"] += e["grade"]
             o["hit"] += e["dist"] == 0
-            o["optimistic"] += e.get("miss_dir") == 1
-            o["pessimistic"] += e.get("miss_dir") == -1
+            if e.get("one_sided"):           # K855: tek uçlu bant (alt ucu 150+) ayrı sayılır
+                o["pessimistic_one_sided"] += e.get("miss_dir") == -1
+            else:
+                o["optimistic"] += e.get("miss_dir") == 1
+                o["pessimistic"] += e.get("miss_dir") == -1
             for b in ("naive", "adjusted"):
                 if e.get(b):
                     o["vs_" + b][e[b]["vs"]] += 1

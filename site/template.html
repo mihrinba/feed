@@ -9696,7 +9696,10 @@ function projPair(w, a, b){
   if (!remain) return cache[key] = null;
   const S = weekSpread(); let exp = 0;
   const cats = D.cats.map(c => { const k = c.key, pa = val(A.pr, k), pb = val(B.pr, k), sdw = S.sd[k] || (k === 'fg' || k === 'ft' ? .03 : 10);
-    const sig = sdw * Math.sqrt(remain / (2 * S.gavg)), diff = c.dir * (pa - pb);
+    /* K761 (c) / S473 (iyileştirme turu 15 Ara, 22 Ara "hallet"): a percentage's spread shrinks as its sample grows — FG% / FT%: the per-game noise
+       (week sd × √gavg) times √(remaining) / total games, both teams; counts keep the √(remaining) growth */
+    const pct = k === 'fg' || k === 'ft', NA = Math.max(1, A.pr.gp), NB = Math.max(1, B.pr.gp);
+    const sig = pct ? sdw * Math.sqrt(S.gavg / 2 * (A.left / (NA * NA) + B.left / (NB * NB))) : sdw * Math.sqrt(remain / (2 * S.gavg)), diff = c.dir * (pa - pb);
     const p = Math.min(.95, Math.max(.05, sig > 0 ? PHI(diff / sig) : diff > 0 ? 1 : diff < 0 ? 0 : .5)); exp += p;
     return {k, pa, pb, p, win: diff > 1e-9 ? 'A' : diff < -1e-9 ? 'B' : ''}; });
   // K735 / S413 (Serhat 28 Kas 22:40, design A + D): the score is the expected one (the sum of the nine chances), and team A's chance to win the

@@ -18,6 +18,7 @@ sınanamadı. Önce events.py kodu (kapıdan geçerek), sonra bir tekrar / çeli
 **Durum (8 Ara turu):** bekliyor, neden aynı: `ctx.recent_notes` hâlâ `collectors/events.py`'de yok.
 **Durum (15 Ara turu):** bekliyor, neden aynı (`collectors/events.py`'de `recent_notes` yok; vaka setinde sınanamaz).
 **Durum (22 Ara turu):** bekliyor, neden aynı (`recent_notes` hâlâ `collectors/events.py`'de yok).
+**Kod (22 Ara, Serhat "iyileştirme turu sonuçlarını hallet"):** `ctx.recent_notes` eklendi (son 3 not: tarih, tür, metnin ilk 600 harfi, soru; en yenisi önce). Sıradaki turda vaka setinde sınanabilir; kapıdan geçerse etkin talimata taşınır.
 
 ## 29 Kas · Serhat · maç notu önce "neden bu kadar dakika" — TERFİ ETTİ 1 Ara (K770): `docs/claude_yorum.md` v13.1-8, içerik şartı (konum serbest, KR-18 bozulmaz); vaka kapısı 1 Ara turunda açıktı.
 

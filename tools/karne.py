@@ -35,6 +35,15 @@ def l3(before=None):
     """eval_rules on the default cutoffs, split: odd positions = tuning set, even = held out"""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import eval_rules as ER
+    # K844 (iyileştirme turu 8 Ara): hat sığ klonla (fetch-depth 1) ve freezegun'suz koşuyor; o zaman eval_rules kesit kadrosunu git geçmişinde
+    # bulamıyor ya da hiç çalışmıyor. Sessizce yanlış sayı yerine: L3 yalnız tam geçmişli klonda (haftalık iyileştirme turu) ölçülür.
+    shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"], capture_output=True, text=True).stdout.strip() == "true"
+    try:
+        import freezegun  # noqa: F401
+    except ImportError:
+        return {"tümü": {"skip": "freezegun yok; L3 haftalık iyileştirme turunda ölçülür"}}
+    if shallow:
+        return {"tümü": {"skip": "sığ klon (git geçmişi eksik, kesit kadroları bulunamaz); L3 haftalık iyileştirme turunda tam geçmişle ölçülür"}}
     cuts = ER.cutoffs_default(14)
     sets = {"ayar": cuts[0::2], "saklı": cuts[1::2]}
     out = {}
@@ -96,10 +105,10 @@ def main():
     up = (ts.get("updated") or "")[:10]
     K["L2_updated"] = up
     bayat = up and (dt.date.today() - dt.date.fromisoformat(up)).days >= 2
-    L += ["## L2 Görüş (kural sürümüne göre; take_eval)", ""] + ([f"**UYARI: ölçü {up} tarihli, bayat** (take_eval hatta düşüyor olabilir: `python3 collectors/take_export.py`; K759).", ""] if bayat or not up else []) + ["", "| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |", "|---|---|---|---|---|"]
+    L += ["## L2 Görüş (kural sürümüne göre; take_eval)", ""] + ([f"**UYARI: ölçü {up} tarihli, bayat** (take_eval hatta düşüyor olabilir: `python3 collectors/take_export.py`; K759).", ""] if bayat or not up else []) + ["", "| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser (iki uçlu bant) | kötümser (alt ucu 150+) |", "|---|---|---|---|---|---|"]
     for rv, x in sorted(br.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)[-4:]:
         vn = x.get("vs_naive") or {}
-        L.append(f"| v{rv} | {x.get('measured')} | %{x.get('hit_pct', '–')} | {vn.get('better', 0)} / {vn.get('same', 0)} / {vn.get('worse', 0)} | {x.get('optimistic')} / {x.get('pessimistic')} |")
+        L.append(f"| v{rv} | {x.get('measured')} | %{x.get('hit_pct', '–')} | {vn.get('better', 0)} / {vn.get('same', 0)} / {vn.get('worse', 0)} | {x.get('optimistic')} / {x.get('pessimistic')} | {x.get('pessimistic_one_sided', '–')} |")
     L.append("")
 
     # L3
@@ -111,6 +120,9 @@ def main():
     for k, x in l3r.items():
         if "err" in x:
             L.append(f"| {k} | hata: {x['err'][:80]} | | | |")
+            continue
+        if "skip" in x:
+            L.append(f"| {k} | ölçülmedi: {x['skip']} | | | |")
             continue
         t = x["now"]
         row = f"| {k} | {', '.join(c[5:] for c in x['cutoffs'])} | **{pct(t['ok'], t['n'])}** | {pct(t.get('total_ok', 0), t['n'])} | {pct(t['naive_ok'], t['n'])} | {t['missed']} |"

@@ -92,7 +92,10 @@ def phi(z):
 
 def chance(pa, pb, ga, gb, c, sd, gavg):
     """the site's category chance (template projPair): normal approximation, capped 5–95%"""
-    sig = sd[c] * math.sqrt((ga + gb) / (2 * gavg)) if gavg else 0
+    if c in ("fg", "ft") and gavg and ga and gb:   # K761 (c) / S473: a percentage's spread shrinks with games (pre-week: remaining = total)
+        sig = sd[c] * math.sqrt(gavg / 2 * (1 / ga + 1 / gb))
+    else:
+        sig = sd[c] * math.sqrt((ga + gb) / (2 * gavg)) if gavg else 0
     diff = (-1 if c in LOWER else 1) * (pa[c] - pb[c])
     p = phi(diff / sig) if sig > 0 else (1 if diff > 0 else 0 if diff < 0 else .5)
     return min(.95, max(.05, p))
