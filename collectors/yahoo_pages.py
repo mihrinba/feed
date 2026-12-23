@@ -387,7 +387,9 @@ def main():
         new_week = have_w is None
         sch = load(os.path.join(LEAGUE, "schedule.json"))["weeks"][str(cur_w)]["matchups"]
         prev = load(os.path.join(WEEKS, f"W{cur_w - 1}.json"), {}) or {}
-        ina = [p for p in (have_w or prev).get("inactive", []) if p in allp]
+        # K870 (Serhat 23 Ara, Kevin Porter Jr.): NA is not carried forward from last week's file (it stuck since early Nov); only this week's
+        # own file keeps what was written for it (by hand from a Yahoo screenshot)
+        ina = [p for p in (have_w or {}).get("inactive", []) if p in allp]
         L = [f"# Yahoo Starting Rosters (?date={mon.isoformat()}), GitHub toplayıcı, {stamp} (Amsterdam). Hafta {cur_w} kilitli lineup'ları; toplamlar 0: hat ESPN box score'dan hesaplar."]
         for t in N.teams:
             L.append(f"[{t}] 0 0 0 0 0 0 0 0 0 0 | gp 0")

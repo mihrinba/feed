@@ -910,20 +910,45 @@ def is_out(i):
     return espn_tag(i) == "O"
 
 
+def _nba_today():
+    """The NBA day (US Eastern date) — a game is listed under it."""
+    return (dt.datetime.utcnow() - dt.timedelta(hours=5)).date().isoformat()
+
+
+def out_now(i):
+    """K871 (Serhat 23 Ara, Caruso "bugün out mu, 0 maç görünüyor"): ESPN keeps "Out" after the game it was given for ("ruled out for
+    Tuesday's game") until the next report; once its return date is today or past, he is day-to-day for today, not out."""
+    r = str(i.get("return") or "")[:10]
+    return is_out(i) and not (r and r <= _nba_today())
+
+
+def na_list(weeks):
+    """Yahoo NA (manual week file `inactive`) of unfinished weeks — K870 (Serhat 23 Ara, Kevin Porter Jr. 0 GP): a player with a box-score game
+    in the week (or in the last 7 days) is not NA, whatever an old list carried forward says."""
+    played = {r["name"] for r in _box() if r.get("played") and r["date"] >= (dt.date.today() - dt.timedelta(days=7)).isoformat()}
+    out = set()
+    for w in weeks:
+        if w.get("final"):
+            continue
+        a, e = w.get("start") or "", w.get("end") or ""
+        inweek = {r["name"] for r in _box() if r.get("played") and a <= r["date"] <= e}
+        out |= {n for n in (w.get("inactive") or []) if n not in played and n not in inweek}
+    return sorted(out)
+
+
 def injured_out(weeks):
     """Lineup players ESPN lists as Out: like Yahoo, their remaining games are not counted (K261: questionable / day-to-day are not out)."""
     p = os.path.join(RAW, "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
     names = {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl}
-    extra = {n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}     # Yahoo NA (manual week file)
-    return sorted({i["name"] for i in inj if is_out(i) and i["name"] in names} | extra)
+    return sorted({i["name"] for i in inj if out_now(i) and i["name"] in names} | set(na_list(weeks)))
 
 
 def injury_status(weeks):
     """Every player on ESPN's injury report → short tag like Yahoo (O = out, DTD = day-to-day, Q = questionable; K261: espn_tag)."""
     p = os.path.join(RAW, "espn_injuries.json")
     inj = json.load(open(p)) if os.path.exists(p) else []
-    return {i["name"]: espn_tag(i) for i in inj if i.get("name")}   # everyone on ESPN's report (K20: Players shows free agents too)
+    return {i["name"]: ("DTD" if espn_tag(i) == "O" and not out_now(i) else espn_tag(i)) for i in inj if i.get("name")}   # everyone on ESPN's report (K20); K871: an Out past its return date is DTD
 
 
 def load_json(p, d):
@@ -1785,7 +1810,7 @@ def main():
         "nsched": nba_sched(weeks),
         "out": injured_out(weeks),
         "inj": injury_status(weeks),
-        "na": sorted({n for w in weeks if not w.get("final") for n in (w.get("inactive") or [])}),   # Yahoo NA (manual week file): stays out when the browser refreshes ESPN injuries (K13)
+        "na": na_list(weeks),   # K870: NA players who played this week (or the last 7 days) dropped   # Yahoo NA (manual week file): stays out when the browser refreshes ESPN injuries (K13)
         "pnames": player_names(weeks),
         "draft": draft_prices(),
         "tx": (roster_check(), transactions())[1],

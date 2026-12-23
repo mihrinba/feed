@@ -8797,7 +8797,10 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
     const j = await r.json(); if (!(j.injuries || []).length) return false;
     const inj = {}, ret = {}, out = new Set(D.na || []), injC = {};
     for (const tm of j.injuries) for (const it of tm.injuries || []) { const n = it.athlete && it.athlete.displayName, x = it.status || ''; if (!n) continue;
-      inj[n] = espTag(x, it.shortComment, it.longComment); if (inj[n] === 'O' && LNAMES.has(n)) out.add(n); injC[n] = {c: it.shortComment || '', at: it.date || ''};   // tags for everyone (Players, K20); 'out' only counts lineup players
+      inj[n] = espTag(x, it.shortComment, it.longComment);
+      // K871 / S474 (Serhat 23 Ara, Caruso): an Out whose return date is today or past was given for an earlier game — day-to-day today
+      if (inj[n] === 'O') { const r0 = outUntil(it); if (r0 && r0 <= nbaDay()) inj[n] = 'DTD'; }
+      if (inj[n] === 'O' && LNAMES.has(n)) out.add(n); injC[n] = {c: it.shortComment || '', at: it.date || ''};   // tags for everyone (Players, K20); 'out' only counts lineup players
       if (inj[n] === 'O') { const r = outUntil(it); if (r) ret[n] = r; } }
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}) || JSON.stringify(ret) !== JSON.stringify(D.injRetL || {});
     D.inj = inj; D.injC = injC; D.out = [...out].sort(); D.injAt = new Date();
@@ -10471,7 +10474,10 @@ function pcard(name){
   const nextG = nextD ? (() => { const g = plays(nextD), home = g[0] === nba; return {d: nextD, opp: g[home ? 1 : 0]}; })() : null;
   // K14: team games he missed (on his current NBA team, from his first game of the season on) show as dashed rows
   const g0 = G.length ? G[0].date : (W[0] || {}).start || '';
-  const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && d < today && plays(d) && !G.some(g => g.date === d)).map(d => { const x = plays(d); return {date: d, opp: x[x[0] === nba ? 1 : 0], dnp: 1}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
+  // K869 / S475 (Serhat 23 Ara 12:11, Caruso "salı maçı niye yok"): before 13:00 "today" is still last night's NBA day — a game of that day he
+  // missed shows once ESPN gave the reason or the day's box scores are in (not while it is live)
+  const DNPD = d => d < today || (d === today && (!!(((D.dnpr || {})[name] || {})[d]) || (D.days || []).includes(d)));
+  const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && DNPD(d) && plays(d) && !G.some(g => g.date === d)).map(d => { const x = plays(d); return {date: d, opp: x[x[0] === nba ? 1 : 0], dnp: 1}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
   const P3 = (m, a) => !a ? '–' : m >= a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '');
   const ha = (d, tm) => { const x = (NS[d] || []).find(g => g.includes(tm)); return x && x[1] === tm ? '@' : 'vs'; };
   const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], blk = d => { const x = new Date(d + 'T12:00:00Z'); return `<b>${x.getUTCDate()}</b><small>${MON[x.getUTCMonth()]}</small>`; };
