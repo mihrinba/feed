@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T10:00:55Z",
+ "updated": "2026-12-23T17:55:51Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -13223,7 +13223,7 @@
    "window_end": null,
    "scenarios": [],
    "rank_now": 34,
-   "outlook": "Philadelphia's point forward and first creator at about 33 minutes, fourth in line for shots behind Tyrese Maxey, Jaylen Brown and Joel Embiid. A back problem rules him out of Wednesday's game against Houston, with no longer absence reported. At 41, free throws near 75% and occasional rest nights for the back keep his line below his old level.",
+   "outlook": "Philadelphia's point forward and first creator at about 33 minutes, fourth in line for shots behind Tyrese Maxey, Jaylen Brown and Joel Embiid. A sore back rules him out tonight, with no longer absence reported. While Embiid is out his shots rise but his minutes do not. At 41, free throws near 75% and occasional rest nights for the back keep his line below his old level.",
    "deps": [
     {
      "k": "mate_out",
@@ -13247,7 +13247,7 @@
    "proj": {
     "min": 32,
     "why": "Point forward at about 32 minutes; Embiid's absence adds shots, not time.",
-    "at": "2026-12-21T10:10:46Z",
+    "at": "2026-12-23T17:55:51Z",
     "mate": {
      "p": "Joel Embiid",
      "min_out": 33,
@@ -13260,15 +13260,31 @@
      "why": "back; out Wednesday against Houston"
     }
    },
-   "outlook_at": "2026-12-21T10:10:46Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
    "trigger": {
     "if": "plays under 29 minutes over five games",
     "then": "ROSTER"
    },
    "rv": 13,
-   "checked_at": "2026-12-21T10:10:46Z",
-   "at": "2026-12-23T10:00:55Z",
+   "checked_at": "2026-12-23T17:55:51Z",
+   "at": "2026-12-23T17:55:51Z",
+   "change_why": "Out tonight with a sore back",
    "history": [
+    {
+     "at": "2026-12-23T10:00:55Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 34,
+     "rv": 13,
+     "now_why": "Point forward at about 33 minutes; Embiid's ankle injury adds shots, not minutes."
+    },
     {
      "at": "2026-12-21T10:11:04Z",
      "tier": "Top 60",
@@ -13333,21 +13349,6 @@
     },
     {
      "at": "2026-11-28T09:50:42Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 62,
-     "rv": 13,
-     "now_why": "Point forward at 32 minutes; free throws back, field goals climbing."
-    },
-    {
-     "at": "2026-11-22T08:01:16Z",
      "tier": "Top 60",
      "role": "own",
      "window": "",
@@ -14550,7 +14551,7 @@
    ]
   },
   "Franz Wagner": {
-   "role": "out",
+   "role": "own",
    "tier": "Top 60",
    "ros": "Top 60",
    "ros_range": [
@@ -14558,8 +14559,7 @@
     "Top 100"
    ],
    "rank_now": 22,
-   "window": "out until ~Dec 29",
-   "window_end": "2026-12-29",
+   "window": "",
    "scenarios": [
     {
      "dir": "up",
@@ -14568,12 +14568,9 @@
      "p": "possible"
     }
    ],
-   "now_why": "Out with a left ankle sprain; week-to-week.",
-   "outlook": "Orlando's lead creator, out with a sprained left ankle since his 18-minute game against Philadelphia. The team calls him week-to-week and ESPN has moved its estimate back about six days, so the return is open. Healthy he plays 33 to 37 minutes and leads the team in usage and assists, a Top 60 line. He has averaged 36 minutes in games Paolo Banchero missed against 31 in the two he played.",
+   "now_why": "Short absence: left ankle sprain, expected back next week.",
+   "outlook": "Orlando's lead creator, out with a sprained left ankle since his 18-minute game against Philadelphia. The team's reporter expects him back next week, in line with ESPN's estimate. Healthy he plays 33 to 37 minutes and leads the team in usage and assists, a Top 60 line. He has averaged 36 minutes in games Paolo Banchero missed against 31 in the two he played.",
    "deps": [
-    {
-     "k": "out"
-    },
     {
      "k": "mate_out",
      "p": "Paolo Banchero"
@@ -14611,15 +14608,38 @@
    },
    "return": "2026-12-29",
    "return_src": "ESPN: re-evaluated in 7 to 10 days after a clean MRI; return about a week after",
-   "outlook_at": "2026-12-21T17:56:33Z",
-   "checked_at": "2026-12-21T17:56:33Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
+   "checked_at": "2026-12-23T17:55:51Z",
    "return_auto": {
     "from": "2026-12-23",
     "on": "2026-12-21"
    },
-   "at": "2026-12-21T17:56:34Z",
+   "at": "2026-12-23T17:55:51Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-21T17:56:34Z",
+     "tier": "Top 60",
+     "role": "out",
+     "window": "out until ~Dec 29",
+     "window_end": "2026-12-29",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 20",
+       "if": "if Banchero stays out",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 22,
+     "rv": 13,
+     "now_why": "Out with a left ankle sprain; week-to-week."
+    },
     {
      "at": "2026-12-14T05:11:06Z",
      "tier": "Top 60",
@@ -14717,30 +14737,6 @@
     },
     {
      "at": "2026-12-13T07:06:20Z",
-     "tier": "Top 60",
-     "role": "out",
-     "window": "out until ~Dec 20",
-     "window_end": "2026-12-20",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 20",
-       "if": "Banchero stays out",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 22,
-     "rv": 13,
-     "change_why": "left game with ankle sprain",
-     "now_why": "Out with a left ankle sprain after 18 minutes; about 33 to 37 minutes once healthy."
-    },
-    {
-     "at": "2026-12-13T07:06:08Z",
      "tier": "Top 60",
      "role": "out",
      "window": "out until ~Dec 20",
@@ -16971,8 +16967,8 @@
    ],
    "scenarios": [],
    "rank_now": 44,
-   "now_why": "Starting guard at about 32 minutes; 34 over his last five games.",
-   "outlook": "San Antonio's starting guard and second option behind Victor Wembanyama, at about 32 minutes this season and 33 over his last five, with De'Aaron Fox and Keldon Johnson out for weeks. He ranks 44th for the season and 61st after adjusting for luck; at 33 minutes his line ranks about 74th, so the Top 100 call holds with room above.",
+   "now_why": "Starting guard at about 33 minutes with Fox out for weeks.",
+   "outlook": "San Antonio's starting guard and second option behind Victor Wembanyama, at 32 minutes this season and 33 over his last five while De'Aaron Fox and Keldon Johnson are out. Fox is the one that matters: when he returns the guard minutes split between Castle, Fox and Dylan Harper and Castle settles near 30. At 33 minutes his line is about 74th, so Top 100 holds with room above; near 30 it is the lower half.",
    "deps": [
     {
      "k": "mate_out",
@@ -16995,18 +16991,34 @@
    "proj": {
     "min": 32,
     "why": "Starting guard at about 32 minutes beside Harper, 34 over his last five; Fox's hamstring adds a game or two at 34.",
-    "at": "2026-12-12T05:03:00Z"
+    "at": "2026-12-23T17:55:51Z"
    },
    "rv": 13,
-   "outlook_at": "2026-12-12T05:03:00Z",
-   "checked_at": "2026-12-21T05:05:30Z",
-   "at": "2026-12-23T10:00:55Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
+   "checked_at": "2026-12-23T17:55:51Z",
+   "at": "2026-12-23T17:55:51Z",
    "changes": "Fox out with a hamstring",
    "trigger": {
     "if": "falls under 28 minutes over five games",
     "then": "BUBBLE"
    },
+   "change_why": "Fox out until early January",
    "history": [
+    {
+     "at": "2026-12-23T10:00:55Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 44,
+     "rv": 13,
+     "now_why": "Starting guard at about 32 minutes; 34 over his last five games."
+    },
     {
      "at": "2026-12-12T05:03:00Z",
      "tier": "Top 100",
@@ -17088,21 +17100,6 @@
      "rank_now": 95,
      "rv": 13,
      "now_why": "Second in usage but a shooter beside Harper and Fox; 43% from the field drags the rank."
-    },
-    {
-     "at": "2026-11-14T19:28:40Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 116,
-     "rv": 12,
-     "change_why": "range widened: 22, finishing can rise",
-     "now_why": "Second in usage but a shooter beside Harper: 42% from the field on 14 shots drags the rank."
     }
    ]
   },
@@ -20226,7 +20223,7 @@
    "scenarios": [],
    "rank_now": 26,
    "now_why": "Starting forward at about 35 minutes; 36 a game over his last five.",
-   "outlook": "Starting forward at about 35 minutes and New Orleans' first scoring option, finishing at the rim with a heavy free-throw load. His steals, 1.7 a game against 1.0 last season, should come down toward his usual level, which is why the line at 35 minutes is a Top 35 one and at 33 Top 60. He has used more of the offense since Dejounte Murray left, with minutes of 34 to 39 in each of his last six games.",
+   "outlook": "Starting forward at about 35 minutes and New Orleans' first scoring option, finishing at the rim with a heavy free-throw load. He is listed out tonight with no reason reported, a single game so far. His steals, 1.7 a game against 1.0 last season, should come down toward his usual level, which is why the line at 35 minutes is a Top 35 one and at 33 Top 60.",
    "deps": [
     {
      "k": "starter",
@@ -20241,13 +20238,34 @@
    "proj": {
     "min": 35,
     "why": "Starting forward at about 35 minutes after 34 to 39 in each of his last six; steals and free throws drift back toward his history.",
-    "at": "2026-12-19T05:08:45Z"
+    "at": "2026-12-23T17:55:51Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "listed out tonight; no reason reported"
+    }
    },
-   "at": "2026-12-19T05:10:33Z",
+   "at": "2026-12-23T17:55:51Z",
    "rv": 13,
-   "outlook_at": "2026-12-19T05:08:45Z",
-   "checked_at": "2026-12-19T05:08:45Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
+   "checked_at": "2026-12-23T17:55:51Z",
+   "change_why": "Listed out tonight, no reason",
    "history": [
+    {
+     "at": "2026-12-19T05:10:33Z",
+     "tier": "Top 35",
+     "role": "own",
+     "window": "",
+     "ros": "Top 35",
+     "ros_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [],
+     "rank_now": 26,
+     "rv": 13,
+     "now_why": "Starting forward at about 35 minutes; 36 a game over his last five."
+    },
     {
      "at": "2026-12-19T05:10:15Z",
      "tier": "Top 35",
@@ -20312,21 +20330,6 @@
     },
     {
      "at": "2026-11-30T04:57:27Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 35,
-     "rv": 13,
-     "now_why": "Starting forward at about 33 minutes; first scoring option at the rim, steals back to his usual level."
-    },
-    {
-     "at": "2026-11-24T05:04:24Z",
      "tier": "Top 60",
      "role": "own",
      "window": "",
@@ -36254,8 +36257,8 @@
    "tier": "Top 150",
    "window": "",
    "role": "own",
-   "now_why": "Starting center at about 27 minutes; down from 31 two weeks ago, Knueppel out since Nov 4.",
-   "outlook": "Starting center whose minutes fell four games running (30, 26, 25, 16, the last with five fouls) while Grant Williams takes spare frontcourt time. Kon Knueppel has missed 17 straight games with no set timetable, so these minutes already come without him; Brandon Miller is day-to-day. Rebounds, steals and a high field-goal mark carry him. At 27 minutes a Top 150 line, near 30 Top 100.",
+   "now_why": "Starting center at about 27 minutes; out tonight with concussion-like symptoms.",
+   "outlook": "Starting center whose minutes had slipped to 27 a game while Grant Williams takes spare frontcourt time. Concussion-like symptoms rule him out tonight, and the league's protocol makes the next games a question with no return date. Kon Knueppel's return is a guard's return, so the center job should be his again once cleared. At 27 minutes his rebounds, steals and field-goal mark make a Top 150 line.",
    "deps": [
     {
      "k": "mate_out",
@@ -36278,7 +36281,12 @@
    "proj": {
     "min": 27,
     "why": "Same starting center role, with minutes trending down to about 27; steals and free throws drift back toward his history.",
-    "at": "2026-12-19T05:05:49Z"
+    "at": "2026-12-23T17:55:51Z",
+    "dtd": {
+     "call": "out",
+     "games": 1,
+     "why": "concussion-like symptoms; out against Orlando"
+    }
    },
    "scenarios": [
     {
@@ -36293,12 +36301,35 @@
     "if": "minutes fall under 24 for three games",
     "then": "DROP"
    },
-   "change_why": "tier set from the 27-minute line",
-   "outlook_at": "2026-12-19T09:56:19Z",
-   "at": "2026-12-19T09:56:19Z",
-   "checked_at": "2026-12-19T09:56:19Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
+   "at": "2026-12-23T17:55:51Z",
+   "checked_at": "2026-12-23T17:55:51Z",
    "rv": 13,
+   "change_why": "Out tonight, concussion symptoms",
    "history": [
+    {
+     "at": "2026-12-19T09:56:19Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes return to 33+",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 47,
+     "rv": 13,
+     "change_why": "tier set from the 27-minute line",
+     "now_why": "Starting center at about 27 minutes; down from 31 two weeks ago, Knueppel out since Nov 4."
+    },
     {
      "at": "2026-12-19T05:10:33Z",
      "tier": "Top 100",
@@ -36396,21 +36427,6 @@
      ],
      "scenarios": [],
      "rank_now": 55,
-     "rv": 13,
-     "now_why": "Starting center at about 30 minutes; rebounds, blocks and efficient finishing."
-    },
-    {
-     "at": "2026-12-02T09:55:40Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 53,
      "rv": 13,
      "now_why": "Starting center at about 30 minutes; rebounds, blocks and efficient finishing."
     }
@@ -39521,7 +39537,7 @@
    ],
    "rank_now": 163,
    "now_why": "Starting center at about 22 minutes, held back by fouls and ankle management.",
-   "outlook": "Starting center at about 22 minutes, held there by foul trouble and left-ankle management, with 26 in each of the last two games. Cameron Boozer's long absence has not changed his role: about 20 minutes and five shots a game in the ten games since Boozer last played. Ty Jerome's long absence has not added to his shots either. Expect about 22 minutes; 28 a night would lift him a full tier.",
+   "outlook": "Starting center at about 22 minutes, held there by foul trouble and left-ankle management. His rank over the last 14 days is 96th, but it comes from two blocks a game over the last three, not from more time: minutes are still 22 a night over the last five. Ty Jerome's long absence has not added to his shots. Expect about 22 minutes; 28 a night would lift him a full tier.",
    "deps": [
     {
      "k": "starter",
@@ -39543,11 +39559,34 @@
     "if": "plays 28+ minutes over five games",
     "then": "ROSTER"
    },
-   "at": "2026-12-17T10:01:35Z",
-   "outlook_at": "2026-12-17T10:01:35Z",
-   "checked_at": "2026-12-17T10:01:35Z",
+   "at": "2026-12-23T17:55:51Z",
+   "outlook_at": "2026-12-23T17:55:51Z",
+   "checked_at": "2026-12-23T17:55:51Z",
    "rv": 13,
+   "change_why": "Last-14-day rank 96 on blocks",
    "history": [
+    {
+     "at": "2026-12-17T10:01:35Z",
+     "tier": "Top 150",
+     "role": "own",
+     "window": "",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if minutes reach 28+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 163,
+     "rv": 13,
+     "now_why": "Starting center at about 22 minutes, held back by fouls and ankle management."
+    },
     {
      "at": "2026-12-17T07:10:48Z",
      "tier": "Top 150",
@@ -39641,29 +39680,6 @@
     },
     {
      "at": "2026-12-13T07:06:31Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if minutes reach 29+",
-       "p": "long shot"
-      }
-     ],
-     "rank_now": 154,
-     "rv": 13,
-     "change_why": "Jerome out, minutes unchanged",
-     "now_why": "Starting center held to about 21 minutes by ankle management and fouls."
-    },
-    {
-     "at": "2026-12-13T07:06:20Z",
      "tier": "Top 150",
      "role": "own",
      "window": "",
