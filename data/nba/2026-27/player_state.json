@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T07:11:51Z",
+ "updated": "2026-12-24T10:02:30Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -4357,17 +4357,17 @@
    ]
   },
   "Zaccharie Risacher": {
-   "role": "own",
-   "tier": "150+",
+   "role": "borrowed",
+   "tier": "Top 150",
    "ros": "150+",
    "ros_range": [
     "Top 150",
     "150+"
    ],
    "scenarios": [],
-   "rank_now": 172,
-   "now_why": "Started tonight but played 22 minutes; 24 on the season.",
-   "outlook": "Dallas wing who started the last two games with P.J. Washington and Kyrie Irving out, playing 22 and 33 minutes against 15 to 28 off the bench before. Irving's absence is worth about four minutes (27 without him, 23 with him), and Washington's return would cut it again. His steals, blocks and free throws keep the line thin: he needs about 28 minutes to reach the Top 150.",
+   "rank_now": 157,
+   "now_why": "Starting with Washington and Irving out: 29 minutes over the last five, 35 tonight.",
+   "outlook": "Dallas wing who is starting while P.J. Washington, Kyrie Irving and Naji Marshall are out: 29 minutes over the last five and 35 in the latest. Steals, blocks and free throws keep the line thin, so he needs about 29 minutes to reach the Top 150. When Washington is back the start and most of those minutes go, and about 24 off the bench is a 150+ line.",
    "deps": [
     {
      "k": "mate_out",
@@ -4378,13 +4378,13 @@
      "p": "Kyrie Irving"
     },
     {
-     "k": "min",
-     "lo": 22,
-     "hi": 29
+     "k": "starter",
+     "v": true
     },
     {
-     "k": "team",
-     "v": "DAL"
+     "k": "min",
+     "lo": 26,
+     "hi": 32
     }
    ],
    "outlook_at": "2026-12-21T17:56:33Z",
@@ -4396,11 +4396,11 @@
     "min": 24,
     "mate": {
      "p": "P.J. Washington",
-     "min_out": 27,
+     "min_out": 30,
      "min_back": 24,
      "back_sure": false
     },
-    "why": "Wing at about 24 minutes; about 27 with Washington and Irving out, 22 and 33 in the two games without both.",
+    "why": "Wing at about 24 minutes; about 30 while Washington and Irving are out, 29 over the last five.",
     "at": "2026-12-18T05:09:56Z",
     "mate2": {
      "p": "Kyrie Irving",
@@ -4410,9 +4410,25 @@
    },
    "checked_at": "2026-12-21T17:56:33Z",
    "window": "until Washington is back",
-   "at": "2026-12-21T17:56:34Z",
+   "at": "2026-12-24T10:02:30Z",
+   "change_why": "35 minutes, fourth straight start",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-21T17:56:34Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "until Washington is back",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 172,
+     "rv": 13,
+     "now_why": "Started tonight but played 22 minutes; 24 on the season."
+    },
     {
      "at": "2026-12-18T05:10:13Z",
      "tier": "150+",
@@ -4494,21 +4510,6 @@
      "rv": 13,
      "change_why": "starting with Washington on the bench",
      "now_why": "Starting wing at about 24 minutes since Washington moved to the bench."
-    },
-    {
-     "at": "2026-11-22T08:01:16Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 148,
-     "rv": 13,
-     "now_why": "Bench wing at about 20 minutes; started once with Washington out, back to the bench when he returns."
     }
    ]
   },
@@ -14824,12 +14825,16 @@
     "Top 100",
     "Top 150"
    ],
-   "rank_now": 122,
+   "rank_now": 107,
    "window": "",
    "scenarios": [],
    "now_why": "Starting guard at about 30 minutes; the forwards' absence does not drive his minutes.",
-   "outlook": "Orlando's starting guard next to Desmond Bane at about 29 minutes, 31 over his last five. Paolo Banchero's and Franz Wagner's absences are not what drives his minutes: he plays 28 without Banchero and 33 with him. He ranked 50th last season; at 29 minutes with a better shot he is a Top 100 guard, and this season's 41% shooting keeps him from more.",
+   "outlook": "Orlando's starting guard next to Desmond Bane at about 29 minutes, 31 over his last five, while Paolo Banchero and Franz Wagner are out. Backup center Goga Bitadze's absence for the season has not changed his minutes or role. He ranked 50th last season; at 29 minutes with a better shot he is a Top 100 guard, and this season's 41% shooting keeps him from more.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Goga Bitadze"
+    },
     {
      "k": "starter",
      "v": true
@@ -14854,11 +14859,26 @@
     "then": "ROSTER"
    },
    "outlook_at": "2026-12-21T05:05:08Z",
-   "at": "2026-12-24T07:11:51Z",
    "checked_at": "2026-12-21T05:05:08Z",
+   "at": "2026-12-24T10:02:30Z",
    "rv": 13,
-   "change_why": "Minutes do not follow Banchero",
    "history": [
+    {
+     "at": "2026-12-24T07:11:51Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 122,
+     "rv": 13,
+     "change_why": "Minutes do not follow Banchero",
+     "now_why": "Starting guard at about 30 minutes; the forwards' absence does not drive his minutes."
+    },
     {
      "at": "2026-12-21T05:05:08Z",
      "tier": "Top 100",
@@ -14960,29 +14980,6 @@
      "rank_now": 179,
      "rv": 13,
      "change_why": "window runs to Banchero's return",
-     "now_why": "Starts at guard at about 29 minutes while Banchero is out; 34% shooting keeps his season rank at #163."
-    },
-    {
-     "at": "2026-12-03T20:25:54Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Banchero, Porter back",
-     "window_end": "2026-12-06",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 60",
-       "if": "if he keeps the start",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 232,
-     "rv": 13,
      "now_why": "Starts at guard at about 29 minutes while Banchero is out; 34% shooting keeps his season rank at #163."
     }
    ]
@@ -19127,7 +19124,7 @@
    ]
   },
   "Draymond Green": {
-   "role": "out",
+   "role": "own",
    "ros": "150+",
    "ros_range": [
     "Top 150",
@@ -19136,20 +19133,17 @@
    "tier": "150+",
    "window": "",
    "window_end": null,
-   "now_why": "Out with an abdominal injury; ESPN estimates a short absence.",
-   "outlook": "Golden State's starting forward and lead passer at about 26 minutes: assists, steals and a few blocks on four shots a game, with turnovers and free throws the cost. Those shots are half of last season's, so the assists cannot carry him into the Top 150. He was ruled out of the latest game for left abdominal injury management. Charles Bassey takes the center minutes without him.",
+   "now_why": "Starting forward at about 28 minutes; back from the abdominal injury.",
+   "outlook": "Golden State's starting forward and lead passer: eight assists on six shots in his return, with fouls and turnovers the cost. He plays about 26 minutes on four shots a game, half of last season's, so the assists cannot carry him into the Top 150. Jimmy Butler III's long absence has not changed his minutes or role.",
    "deps": [
-    {
-     "k": "out"
-    },
     {
      "k": "starter",
      "v": true
     },
     {
      "k": "min",
-     "lo": 22,
-     "hi": 30
+     "lo": 24,
+     "hi": 32
     },
     {
      "k": "team",
@@ -19158,7 +19152,7 @@
    ],
    "proj": {
     "min": 26,
-    "why": "Starter at about 26 minutes when healthy.",
+    "why": "Starter at about 26 minutes when healthy; 31 in his return.",
     "dtd": {
      "call": "questionable",
      "games": 1,
@@ -19166,19 +19160,38 @@
     },
     "at": "2026-12-21T10:10:46Z"
    },
-   "rank_now": 195,
+   "rank_now": 205,
    "scenarios": [],
-   "return": "2026-12-23",
+   "return": null,
    "return_src": "espn",
    "trigger": {
     "if": "averages 30+ minutes over five games",
     "then": "WATCH"
    },
    "outlook_at": "2026-12-21T10:10:46Z",
-   "at": "2026-12-21T10:11:04Z",
    "checked_at": "2026-12-21T10:10:46Z",
+   "return_auto": {
+    "from": "2026-12-22",
+    "on": "2026-12-22"
+   },
+   "at": "2026-12-24T10:02:30Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-21T10:11:04Z",
+     "tier": "150+",
+     "role": "out",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 195,
+     "rv": 13,
+     "now_why": "Out with an abdominal injury; ESPN estimates a short absence."
+    },
     {
      "at": "2026-12-21T05:05:08Z",
      "tier": "150+",
@@ -19254,27 +19267,8 @@
      "rv": 13,
      "change_why": "back from the shoulder",
      "now_why": "Back from the shoulder; starting at about 26 minutes."
-    },
-    {
-     "at": "2026-12-13T07:06:50Z",
-     "tier": "150+",
-     "role": "out",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 189,
-     "rv": 13,
-     "now_why": "Out with a shoulder problem after a neck injury; about 26 minutes when back."
     }
-   ],
-   "return_auto": {
-    "from": "2026-12-22",
-    "on": "2026-12-22"
-   }
+   ]
   },
   "Brandon Williams": {
    "role": "own",
@@ -23584,13 +23578,13 @@
     "150+"
    ],
    "scenarios": [],
-   "rank_now": 132,
-   "now_why": "Starting center at about 24 minutes; five fouls held him to 18 with Niederhauser back.",
-   "outlook": "Starting center at about 24 minutes, with Yanic Konan Niederhauser now back as the backup. He gives threes and blocks with few turnovers, and his value follows his minutes closely. At 24 minutes he sits in the lower half of the Top 150; near 22 or without the start he is outside it.",
+   "rank_now": 117,
+   "now_why": "Off the bench behind Niederhauser at 22 minutes; five threes tonight.",
+   "outlook": "Center who came off the bench behind Yanic Konan Niederhauser, playing 22 minutes with five threes, after a long run as the starter. He gives threes and blocks with few turnovers, and his value follows his minutes closely. At 24 minutes he is inside the Top 150; at 22 he is just outside it.",
    "deps": [
     {
      "k": "starter",
-     "v": true
+     "v": false
     },
     {
      "k": "min",
@@ -23599,8 +23593,8 @@
     }
    ],
    "proj": {
-    "min": 24,
-    "why": "Starting center at about 24 minutes; Niederhauser's return trims the 25 he had before.",
+    "min": 23,
+    "why": "Backup center at about 23 minutes now that Niederhauser starts; 22 over the last five.",
     "at": "2026-12-19T05:08:45Z",
     "gap": null
    },
@@ -23610,9 +23604,23 @@
     "if": "plays under 20 minutes for two games",
     "then": "DROP"
    },
+   "at": "2026-12-24T10:02:30Z",
    "rv": 13,
-   "at": "2026-12-19T05:10:33Z",
    "history": [
+    {
+     "at": "2026-12-19T05:10:33Z",
+     "tier": "Top 150",
+     "role": "own",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 132,
+     "rv": 13,
+     "now_why": "Starting center at about 24 minutes; five fouls held him to 18 with Niederhauser back."
+    },
     {
      "at": "2026-12-19T05:10:15Z",
      "tier": "Top 150",
@@ -23683,27 +23691,6 @@
      "rv": 13,
      "change_why": "minutes 21 and 18 since Ingram's debut",
      "now_why": "Starting center, but at 21 and 18 minutes since Ingram's debut, down from about 26 before it."
-    },
-    {
-     "at": "2026-11-22T08:01:16Z",
-     "tier": "Top 150",
-     "role": "own",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if he loses the start",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 92,
-     "rv": 13,
-     "now_why": "Starting center at about 26 minutes; threes and blocks, with a shot share that Ingram's debut trims."
     }
    ]
   },
@@ -32095,8 +32082,6 @@
    ]
   },
   "Josh Hart": {
-   "rv": 13,
-   "at": "2026-12-24T07:11:51Z",
    "role": "own",
    "tier": "Top 100",
    "ros": "Top 100",
@@ -32112,8 +32097,8 @@
      "p": "possible"
     }
    ],
-   "now_why": "Starting wing at 32 to 41 minutes with Shamet and McBride out; about 31 once they are back.",
-   "outlook": "Starting wing whose value is rebounds, assists and steals on very few shots, about 11 per 36 minutes. He has played 32 to 41 minutes with Landry Shamet and Miles McBride out, against about 31 with them, and ESPN estimates both back within days. Cold shooting (39%, 64% at the line) holds his rank near 130th and should lift toward his 44% and 71% career marks. Near 22 minutes he falls outside the Top 150.",
+   "now_why": "Starting wing at 32 to 41 minutes with Shamet and McBride out; about 31 once back.",
+   "outlook": "Starting wing who gives rebounds, assists and steals on very few shots, about 11 per 36 minutes. He has played 32 to 41 minutes in the games without Landry Shamet and Miles McBride, against about 31 with them, and ESPN estimates both back within days. Cold shooting (39%, 64% at the line) holds his rank near 130th and should lift toward his 44% and 71% career marks. Near 22 minutes he falls outside the Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -32136,14 +32121,39 @@
    },
    "window": "",
    "window_end": null,
-   "rank_now": 126,
+   "rank_now": 131,
    "trigger": {
     "if": "minutes fall under 26 for five games",
     "then": "BUBBLE"
    },
    "outlook_at": "2026-12-13T07:06:50Z",
    "checked_at": "2026-12-21T10:10:46Z",
+   "at": "2026-12-24T10:02:30Z",
+   "changes": "Shamet and McBride return, about Dec 25",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-24T07:11:51Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "down",
+       "tier": "150+",
+       "if": "if minutes fall to 22",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 126,
+     "rv": 13,
+     "now_why": "Starting wing at 32 to 41 minutes with Shamet and McBride out; about 31 once they are back."
+    },
     {
      "at": "2026-12-21T10:11:04Z",
      "tier": "Top 100",
@@ -32234,28 +32244,6 @@
     },
     {
      "at": "2026-12-13T07:06:20Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [
-      {
-       "dir": "down",
-       "tier": "150+",
-       "if": "if minutes fall to 22",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 135,
-     "rv": 13,
-     "now_why": "Starting wing at about 30 minutes on few shots; rebounds, assists and steals carry him."
-    },
-    {
-     "at": "2026-12-13T07:06:08Z",
      "tier": "Top 100",
      "role": "own",
      "window": "",
@@ -37191,7 +37179,7 @@
    "window_end": null,
    "role": "own",
    "now_why": "Backup center at about 20 minutes; started with Diabate out and played 31.",
-   "outlook": "Backup center behind Moussa Diabate, at 17 to 31 minutes in his last six games and about 28 in the four games Diabate missed, the latest a 31-minute start. Blocks and finishing near the rim are his only categories: 22 minutes is a Top 150 line and 19 is outside it. ESPN estimates Diabate back within days, which ends the start.",
+   "outlook": "Backup center behind Moussa Diabate who started the latest game and played 31 minutes, after about 28 in the games Diabate missed. Blocks and finishing near the rim are his only categories: 22 minutes is a Top 150 line and 19 is outside it. ESPN estimates Diabate back within days, which ends the start.",
    "deps": [
     {
      "k": "mate_out",
@@ -37217,17 +37205,32 @@
     "at": "2026-12-24T09:30:00Z"
    },
    "scenarios": [],
-   "rank_now": 199,
+   "rank_now": 195,
    "return": null,
-   "rv": 13,
    "checked_at": "2026-12-22T17:51:45Z",
    "trigger": {
     "if": "averages 22+ minutes over five games",
     "then": "BUBBLE"
    },
    "outlook_at": "2026-12-22T17:51:45Z",
-   "at": "2026-12-24T07:11:51Z",
+   "at": "2026-12-24T10:02:30Z",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-24T07:11:51Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 199,
+     "rv": 13,
+     "now_why": "Backup center at about 20 minutes; started with Diabate out and played 31."
+    },
     {
      "at": "2026-12-22T13:03:26Z",
      "tier": "150+",
@@ -37303,21 +37306,6 @@
      "rank_now": 194,
      "rv": 13,
      "now_why": "Backup center at about 16 minutes behind Diabate; day-to-day with a sore left hip."
-    },
-    {
-     "at": "2026-11-18T09:58:05Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 167,
-     "rv": 13,
-     "now_why": "Backup center at about 18 minutes behind Diabate; starts only when Diabate sits."
     }
    ]
   },
@@ -41030,9 +41018,9 @@
     "Top 150",
     "150+"
    ],
-   "rank_now": 192,
-   "window": "out; return ~Jan 3 (est.)",
-   "window_end": "2027-01-03",
+   "rank_now": 203,
+   "window": "out; back ~Dec 31 (est.)",
+   "window_end": "2026-12-31",
    "scenarios": [
     {
      "dir": "up",
@@ -41041,8 +41029,8 @@
      "p": "possible"
     }
    ],
-   "now_why": "Out with a left knee sprain; re-evaluated 7 to 10 days after the diagnosis.",
-   "outlook": "Backup center behind Rudy Gobert at about 17 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. A left knee posterior capsule sprain has him out; the first re-evaluation comes a week to ten days after the diagnosis, and a return needs a week after that. He plays big only when Gobert sits, and a start at 27 minutes would be a Top 60 line.",
+   "now_why": "Out with a left knee sprain; the exam comes first, then about a week.",
+   "outlook": "Backup center behind Rudy Gobert at about 17 minutes: rebounds, blocks and efficient finishing, with no scoring volume and weak free throws. A left knee posterior capsule sprain has him out; the 7 to 10 day re-evaluation ends about now and a return needs about a week after that. He plays big only when Gobert sits, and a start at 27 minutes would be a Top 60 line.",
    "deps": [
     {
      "k": "out"
@@ -41063,12 +41051,36 @@
     "if": "starts again at 27+ minutes",
     "then": "WATCH"
    },
-   "rv": 13,
-   "at": "2026-12-24T07:11:51Z",
-   "return": "2027-01-03",
+   "return": "2026-12-31",
    "return_src": "team report: re-evaluated in 7-10 days",
-   "change_why": "out with a knee sprain",
+   "at": "2026-12-24T10:02:30Z",
+   "change_why": "ESPN date is the exam, not return",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-24T07:11:51Z",
+     "tier": "150+",
+     "role": "out",
+     "window": "out; return ~Jan 3 (est.)",
+     "window_end": "2027-01-03",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if he starts again",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 192,
+     "rv": 13,
+     "change_why": "out with a knee sprain",
+     "now_why": "Out with a left knee sprain; re-evaluated 7 to 10 days after the diagnosis."
+    },
     {
      "at": "2026-12-11T10:03:15Z",
      "tier": "150+",
@@ -41181,21 +41193,6 @@
      "rank_now": 246,
      "rv": 13,
      "now_why": "Backup center at about 15 minutes; starts and plays big only when Gobert sits."
-    },
-    {
-     "at": "2026-11-28T10:22:12Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 246,
-     "rv": 13,
-     "now_why": "Backup center at about 16 minutes behind Gobert; blocks and rebounds per minute, no volume."
     }
    ]
   },
@@ -43232,12 +43229,12 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "rank_now": 225,
+   "rank_now": 217,
    "ros_range": [
-    "150+",
+    "Top 150",
     "150+"
    ],
-   "outlook": "Bench wing at about 24 minutes since Brandon Ingram returned to the starting five, with seven threes on Sunday. Threes are his only real category and his shooting is below his norm . Even 28 minutes ranks 161st, outside the Top 150, so only a much bigger role would change this.",
+   "outlook": "Bench wing at about 26 minutes, 28 over the last five, with threes and steals as his only real categories. He played 36 and 37 minutes in two of his last three games, but 20 in the other, adds another guard. At 30 minutes his line ranks about 147th, just inside the Top 150; at 24 it is outside.",
    "deps": [
     {
      "k": "starter",
@@ -43245,19 +43242,39 @@
     },
     {
      "k": "min",
-     "lo": 20,
-     "hi": 28
+     "lo": 22,
+     "hi": 30
     }
    ],
    "proj": {
-    "min": 24,
-    "why": "Bench wing at about 24 minutes, 20 to 26 in five of his last six games.",
+    "min": 26,
+    "why": "Bench wing at about 26 minutes, 28 over the last five.",
     "at": "2026-12-21T10:06:09Z"
    },
+   "now_why": "Bench wing at about 26 minutes; 37 tonight with Garland out early and Wagler out.",
+   "at": "2026-12-24T10:02:30Z",
+   "trigger": {
+    "if": "plays 30+ minutes for five games",
+    "then": "BUBBLE"
+   },
+   "change_why": "37 minutes off the bench",
    "rv": 13,
-   "now_why": "Bench wing at about 24 minutes; 36 on Sunday with the reason unclear.",
-   "at": "2026-12-21T10:11:04Z",
    "history": [
+    {
+     "at": "2026-12-21T10:11:04Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 225,
+     "rv": 13,
+     "now_why": "Bench wing at about 24 minutes; 36 on Sunday with the reason unclear."
+    },
     {
      "at": "2026-12-03T21:03:14Z",
      "tier": "150+",
@@ -43330,21 +43347,6 @@
      "rank_now": 165,
      "rv": 12,
      "now_why": "Bench guard at 22 minutes since returning Nov 2; FG 33% and 28% on threes, both due to rise."
-    },
-    {
-     "at": "2026-11-09T06:58:00Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 185,
-     "rv": 11,
-     "now_why": "Bench guard behind Garland and Dunn; 19 to 23 minutes, FG at 33% through three games back from a foot injury."
     }
    ]
   },
@@ -45197,26 +45199,19 @@
    ]
   },
   "Morez Johnson Jr.": {
-   "role": "own",
-   "tier": "150+",
+   "role": "borrowed",
+   "tier": "Top 150",
    "ros": "150+",
    "ros_range": [
-    "Top 150",
+    "Top 100",
     "150+"
    ],
-   "window": "",
+   "window": "until Washington is back",
    "window_end": null,
-   "scenarios": [
-    {
-     "dir": "up",
-     "tier": "Top 100",
-     "if": "if he keeps starting",
-     "p": "possible"
-    }
-   ],
-   "rank_now": 265,
-   "now_why": "Rookie big who started three straight games at 30, 8 and 35 minutes in Washington's place.",
-   "outlook": "Rookie big who has started three straight games in P.J. Washington's place at 30, 8 and 35 minutes, so the job is not settled even though tonight's 35 came in a 21-point win with Daniel Gafford at 20. At 20 minutes he is outside the Top 150, and at 35 a Top 100 line on rebounds and blocks. When Washington is back he returns to about 20 minutes off the bench.",
+   "scenarios": [],
+   "rank_now": 250,
+   "now_why": "Starting in Washington's place: 27 minutes over the last five, 33 tonight.",
+   "outlook": "Rookie big who is starting in P.J. Washington's place, at 27 minutes over the last five and 33 in the latest, with rebounds, steals and blocks carrying a Top 150 line at about 30. The job has swung between 8 and 35 minutes with the matchup, so it is not secure. Once Washington is back he returns to about 20 minutes off the bench, outside the Top 150.",
    "deps": [
     {
      "k": "mate_out",
@@ -45228,11 +45223,10 @@
     },
     {
      "k": "min",
-     "lo": 18,
-     "hi": 26
+     "lo": 24,
+     "hi": 32
     }
    ],
-   "rv": 13,
    "now_range": null,
    "trigger": {
     "if": "starts and plays 28+ minutes for five games",
@@ -45242,16 +45236,40 @@
     "min": 20,
     "mate": {
      "p": "P.J. Washington",
-     "min_out": 24,
+     "min_out": 28,
      "min_back": 20,
      "back_sure": false
     },
-    "why": "Backup big at about 20 minutes; about 24 while Washington is out, though the starts brought 30, 8 and 35.",
+    "why": "Backup big at about 20 minutes; about 28 while Washington is out, 27 over the last five.",
     "at": "2026-12-20T05:05:17Z"
    },
-   "change_why": "35 minutes as a starter",
-   "at": "2026-12-20T05:05:31Z",
+   "at": "2026-12-24T10:02:30Z",
+   "change_why": "33 minutes, fifth straight start",
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-20T05:05:31Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 100",
+       "if": "if he keeps starting",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 265,
+     "rv": 13,
+     "change_why": "35 minutes as a starter",
+     "now_why": "Rookie big who started three straight games at 30, 8 and 35 minutes in Washington's place."
+    },
     {
      "at": "2026-12-18T05:10:13Z",
      "tier": "150+",
@@ -45338,19 +45356,6 @@
      "rv": 12,
      "change_why": "rookie range set to three tiers",
      "now_why": "Rookie bench big at about 17 minutes behind Gafford; rebounds and finishing, no threes."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "rank_now": 248,
-     "rv": 11,
-     "now_why": "Rookie bench big at 17 minutes; one 24-minute night looks matchup-driven."
     }
    ]
   },
@@ -49595,47 +49600,84 @@
    ]
   },
   "Baba Miller": {
-   "rv": 13,
-   "rank_now": 306,
-   "window": "until two forwards are back",
-   "window_end": "2026-12-28",
+   "rank_now": 291,
+   "window": "until Wagler, Jackson back",
+   "window_end": "2026-12-26",
    "ros": "150+",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "outlook": "Rookie forward who started Sunday with Aaron Gordon and Yanic Konan Niederhauser out, after 31 minutes on Friday. Rebounds, steals and blocks per minute are real, but even 26 minutes ranks 174th, outside the Top 150. Otherwise he plays a few minutes at the end of the bench.",
+   "outlook": "Rookie forward who has played 23 to 31 minutes lately and started twice, with Keaton Wagler and Isaiah Jackson out and Brook Lopez now coming off the bench. Rebounds, steals and blocks per minute are real, but even 22 minutes ranks 220th, outside the Top 150. With Wagler playing he has still averaged about 21 minutes over the last five such games, so the role shrinks to 16 to 20 minutes rather than disappearing.",
    "deps": [
     {
      "k": "mate_out",
-     "p": "Aaron Gordon"
+     "p": "Keaton Wagler"
     },
     {
      "k": "mate_out",
-     "p": "Yanic Konan Niederhauser"
+     "p": "Isaiah Jackson"
+    },
+    {
+     "k": "starter",
+     "v": true
     },
     {
      "k": "min",
-     "lo": 14,
-     "hi": 22
+     "lo": 16,
+     "hi": 24
     }
    ],
    "proj": {
-    "min": 14,
-    "why": "About 14 minutes: 26 and 31 in the last two games, a few minutes in the games before.",
-    "at": "2026-12-21T10:06:09Z"
+    "min": 17,
+    "why": "About 17 minutes: 23 to 31 lately with Wagler and Jackson out, about 21 in the last five games with Wagler.",
+    "at": "2026-12-21T10:06:09Z",
+    "mate": {
+     "p": "Keaton Wagler",
+     "min_out": 24,
+     "min_back": 18,
+     "back_sure": false
+    },
+    "mate2": {
+     "p": "Isaiah Jackson",
+     "min_back": 18,
+     "back_sure": false
+    }
    },
    "tier": "150+",
    "role": "borrowed",
    "scenarios": [],
-   "now_range": [
-    "Top 100",
-    "150+"
-   ],
-   "now_why": "Started with Gordon and a center out; 31 and 26 minutes in the last two games.",
-   "change_why": "26 and 31 minutes, two starts",
-   "at": "2026-12-21T10:11:04Z",
+   "now_range": null,
+   "now_why": "Started with Wagler and Jackson out; 23 to 31 minutes lately.",
+   "at": "2026-12-24T10:02:30Z",
+   "change_why": "started with Wagler, Jackson out",
+   "trigger": {
+    "if": "keeps starting once Wagler is back",
+    "then": "WATCH"
+   },
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-12-21T10:11:04Z",
+     "tier": "150+",
+     "role": "borrowed",
+     "window": "until two forwards are back",
+     "window_end": "2026-12-28",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 306,
+     "rv": 13,
+     "change_why": "26 and 31 minutes, two starts",
+     "now_why": "Started with Gordon and a center out; 31 and 26 minutes in the last two games."
+    },
     {
      "at": "2026-11-22T09:59:43Z",
      "tier": "150+",
@@ -54899,32 +54941,51 @@
    "window": "",
    "window_end": null,
    "scenarios": [],
-   "rank_now": 280,
-   "rv": 13,
+   "rank_now": 320,
    "ros_range": [
     "150+",
     "150+"
    ],
-   "now_why": "Backup center at about 13 minutes; a right toe injury ended his last game early.",
-   "outlook": "Backup center behind Brook Lopez at about 13 minutes over his last five, ahead of Isaiah Jackson since the foot injury that cost him the first month. A right toe injury ended his last game early and keeps him out for now, with a return expected within days. Rebounds, blocks and finishing are his categories, but even 18 a night would leave him short of roster value; only a starting role would change that.",
+   "now_why": "Started at center tonight but played 15 minutes; 20 in each game before.",
+   "outlook": "Center who started ahead of Brook Lopez, at 15 minutes after 20 in each of the two games before. Rebounds, blocks and finishing are his categories, and even 22 minutes ranks 166th, a 150+ line.",
    "deps": [
     {
      "k": "starter",
-     "v": false
+     "v": true
     },
     {
      "k": "min",
-     "lo": 10,
-     "hi": 18
+     "lo": 14,
+     "hi": 22
     }
    ],
    "proj": {
-    "min": 14,
-    "why": "Backup center at about 14 minutes now that he has passed Jackson; fouls are what cut his minutes.",
+    "min": 16,
+    "why": "Center at about 16 minutes: 15 as a starter tonight, 20 in each of the two games before.",
     "at": "2026-11-30T04:57:17Z"
    },
-   "at": "2026-11-30T04:57:27Z",
+   "at": "2026-12-24T10:02:30Z",
+   "trigger": {
+    "if": "starts and plays 22+ minutes for five games",
+    "then": "WATCH"
+   },
+   "rv": 13,
    "history": [
+    {
+     "at": "2026-11-30T04:57:27Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 280,
+     "rv": 13,
+     "now_why": "Backup center at about 13 minutes; a right toe injury ended his last game early."
+    },
     {
      "at": "2026-11-28T09:50:42Z",
      "tier": "150+",
