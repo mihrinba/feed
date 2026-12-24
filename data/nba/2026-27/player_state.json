@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:55:51Z",
+ "updated": "2026-12-24T04:58:14Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -709,8 +709,8 @@
     }
    ],
    "rank_now": 117,
-   "now_why": "Starting guard at 27 to 30 minutes while the guards are out; an ankle sprain has him out now.",
-   "outlook": "Starting guard at 27 to 30 minutes while Jalen Williams, Cason Wallace and Ajay Mitchell are out, but the sprained left ankle that ended his last game after eight minutes has kept him out since, and he is out again Tuesday. Steals and free throws carry him while a hot three-point mark cools. With the guards out for months, a 27-minute start is a Top 100 line and about 22 off the bench a Top 150 line.",
+   "now_why": "Starting guard at 27 to 30 minutes while the guards are out; the ankle sprain keeps him out Wednesday too.",
+   "outlook": "Starting guard at 27 to 30 minutes while Jalen Williams, Cason Wallace and Ajay Mitchell are out, but the sprained left ankle that ended his last game after eight minutes has kept him out since, and he is ruled out again Wednesday. Steals and free throws carry him while a hot three-point mark cools. With the guards out for months, a 27-minute start is a Top 100 line and about 22 off the bench a Top 150 line.",
    "deps": [
     {
      "k": "mate_out",
@@ -746,16 +746,43 @@
     "dtd": {
      "call": "out",
      "games": 1,
-     "why": "left ankle sprain; ruled out Tuesday, no firm return date"
+     "why": "left ankle sprain; ruled out Wednesday against New Orleans, no firm return date"
     },
     "at": "2026-12-20T05:04:48Z"
    },
    "outlook_at": "2026-12-22T04:56:12Z",
-   "at": "2026-12-22T04:56:12Z",
-   "change_why": "out again Tuesday, ankle",
-   "checked_at": "2026-12-22T04:56:12Z",
+   "at": "2026-12-24T04:58:14Z",
+   "checked_at": "2026-12-24T04:57:38Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-22T04:56:12Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until guards return ~Mar 2",
+     "window_end": "2027-03-02",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 30+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 117,
+     "rv": 13,
+     "change_why": "out again Tuesday, ankle",
+     "now_why": "Starting guard at 27 to 30 minutes while the guards are out; an ankle sprain has him out now."
+    },
     {
      "at": "2026-12-20T05:05:31Z",
      "tier": "Top 100",
@@ -891,29 +918,6 @@
      "rv": 13,
      "change_why": "started 3 straight, Williams back",
      "now_why": "Starting guard at 28 to 30 minutes for three straight games."
-    },
-    {
-     "at": "2026-12-11T18:01:07Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until Jaylin Williams back",
-     "window_end": "2026-12-13",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if he keeps starting",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 107,
-     "rv": 13,
-     "now_why": "Started at 30 and 28 minutes with Jaylin Williams out; about 22 once Williams is back."
     }
    ]
   },
@@ -11056,8 +11060,8 @@
     "Top 150"
    ],
    "scenarios": [],
-   "now_why": "Starting guard at 32 to 39 minutes without Lillard; left Monday after 17 with a nose contusion.",
-   "outlook": "Portland's starting guard and main ball-handler while Damian Lillard is out: about 36 minutes a night before Monday, against 26 when Lillard plays. He left Monday's game after 17 minutes with a nose contusion and no report yet; the injury is the open question, the role is not. With Lillard back he is a 28-minute Top 100 guard, and Lillard's return is not firm.",
+   "now_why": "Starting guard at 32 to 39 minutes without Lillard; out Wednesday with a nose contusion.",
+   "outlook": "Portland's starting guard and main ball-handler while Damian Lillard is out: about 36 minutes a night before the nose contusion that ended his last game after 17 minutes, against 26 when Lillard plays. He is ruled out Wednesday and ESPN estimates a return within days, a short gap, not a role change. Shaedon Sharpe's long absence is already in those minutes. With Lillard back he is a 28-minute Top 100 guard.",
    "deps": [
     {
      "k": "mate_out",
@@ -11086,9 +11090,9 @@
      "back_sure": false
     },
     "dtd": {
-     "call": "questionable",
+     "call": "out",
      "games": 1,
-     "why": "nose contusion, left the game, no report yet"
+     "why": "nose contusion; ruled out Wednesday, ESPN estimates a return around Dec 26"
     },
     "why": "About 34 minutes while Lillard is out, about 28 once he is back; turnovers and shooting are the risks.",
     "at": "2026-12-22T10:14:48Z"
@@ -11097,8 +11101,31 @@
     "if": "plays under 26 minutes once Lillard is back",
     "then": "BUBBLE"
    },
-   "at": "2026-12-22T10:18:54Z",
+   "at": "2026-12-24T04:58:14Z",
+   "return": "2026-12-26",
+   "return_src": "espn",
+   "checked_at": "2026-12-24T04:57:38Z",
    "history": [
+    {
+     "at": "2026-12-22T10:18:54Z",
+     "tier": "Top 60",
+     "role": "borrowed",
+     "window": "until Lillard is back",
+     "window_end": "2027-01-02",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 85,
+     "rv": 13,
+     "now_why": "Starting guard at 32 to 39 minutes without Lillard; left Monday after 17 with a nose contusion."
+    },
     {
      "at": "2026-12-20T05:05:31Z",
      "tier": "Top 60",
@@ -11195,21 +11222,6 @@
      "rank_now": 109,
      "rv": 13,
      "now_why": "Starting guard at about 29 minutes while Lillard and Holiday are out."
-    },
-    {
-     "at": "2026-12-05T18:04:25Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 112,
-     "rv": 13,
-     "now_why": "Starting guard at about 26 minutes; off the injury report after the hamstring strain."
     }
    ]
   },
@@ -11512,8 +11524,12 @@
    "window_end": null,
    "scenarios": [],
    "now_why": "First option at 33 to 40 minutes in recent games; 32 on Monday in a 17-point loss.",
-   "outlook": "Portland's first option: he starts, leads the team in usage and assists, and played 33 to 40 minutes in the games before Monday, all without Damian Lillard. Ja Morant's nose injury does not change his minutes, which barely differ with Morant out; it adds ball handling, since assists ran 6.7 without Morant in November against 5.6 in October. Free throws are the swing: 68% against 80% last season.",
+   "outlook": "Portland's first option: he starts, leads the team in usage, and played 33 to 40 minutes in the games before Monday, all without Damian Lillard. Ja Morant is out Wednesday and ESPN estimates him back within days; Shaedon Sharpe's long absence is already in those minutes, which were near their ceiling. Free throws are the swing: 68% this season against 80% last season.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Damian Lillard"
+    },
     {
      "k": "starter",
      "v": true
@@ -11537,8 +11553,24 @@
     "if": "minutes fall under 30 over five games",
     "then": "SELL HIGH"
    },
-   "at": "2026-12-22T10:18:54Z",
+   "at": "2026-12-24T04:58:14Z",
+   "checked_at": "2026-12-24T04:57:38Z",
    "history": [
+    {
+     "at": "2026-12-22T10:18:54Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 86,
+     "rv": 13,
+     "now_why": "First option at 33 to 40 minutes in recent games; 32 on Monday in a 17-point loss."
+    },
     {
      "at": "2026-12-20T05:05:31Z",
      "tier": "Top 60",
@@ -11613,21 +11645,6 @@
      "rank_now": 79,
      "rv": 13,
      "now_why": "First option at about 33 minutes, back from a short foot absence."
-    },
-    {
-     "at": "2026-11-18T07:01:57Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 75,
-     "rv": 13,
-     "now_why": "Lead ball-handler at 33 minutes; missed one game with a foot injury, expected back within days."
     }
    ]
   },
@@ -22286,14 +22303,13 @@
      "p": "possible"
     }
    ],
-   "window": "until Barnes returns ~Dec 28",
    "ros": "Top 150",
    "ros_range": [
     "Top 100",
     "150+"
    ],
-   "tier": "Top 100",
-   "outlook": "Moved into the starting five with Scottie Barnes and Jakob Poeltl out and played 31 minutes: 20 points, five blocks and three steals. At 27 minutes he is a Top 100 line while Barnes is out, and at 23 off the bench he is Top 150. Kawhi Leonard's long absence is already in his 24-minute baseline, with 24.6 minutes without Leonard and 19.0 with him.",
+   "tier": "Top 150",
+   "outlook": "Moved into the starting five with Scottie Barnes out and Jakob Poeltl missing time, and played 31 and then 35 minutes in his two starts; Jamison Battle is day-to-day. At 27 minutes he is a Top 100 line while Barnes is out, and at 23 off the bench he is Top 150. Kawhi Leonard's long absence is already in his 24-minute baseline.",
    "deps": [
     {
      "k": "mate_out",
@@ -22307,6 +22323,10 @@
      "k": "min",
      "lo": 23,
      "hi": 31
+    },
+    {
+     "k": "mate_out",
+     "p": "Jamison Battle"
     }
    ],
    "proj": {
@@ -22326,15 +22346,38 @@
     "then": "ROSTER"
    },
    "rv": 13,
-   "now_range": [
-    "Top 60",
-    "Top 150"
-   ],
-   "window_end": "2026-12-28",
-   "now_why": "Starting big at about 27 minutes while Barnes is out; 31 on Sunday.",
-   "change_why": "started with Barnes and Poeltl out",
-   "at": "2026-12-21T10:11:04Z",
+   "now_why": "Starting big at about 31 to 35 minutes while Barnes is out.",
+   "at": "2026-12-24T04:58:14Z",
+   "checked_at": "2026-12-24T04:57:38Z",
    "history": [
+    {
+     "at": "2026-12-21T10:11:04Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "until Barnes returns ~Dec 28",
+     "window_end": "2026-12-28",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "now_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 35",
+       "if": "if he keeps starting",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 63,
+     "rv": 13,
+     "change_why": "started with Barnes and Poeltl out",
+     "now_why": "Starting big at about 27 minutes while Barnes is out; 31 on Sunday."
+    },
     {
      "at": "2026-12-21T05:05:08Z",
      "tier": "Top 150",
@@ -22411,23 +22454,9 @@
      "rank_now": 117,
      "rv": 13,
      "now_why": "Bench forward at about 23 minutes; a leg injury cost two games."
-    },
-    {
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 119,
-     "rv": 13,
-     "now_why": "Bench forward at about 23 minutes; a shin contusion cost him Sunday.",
-     "at": "2026-12-14T05:11:06Z"
     }
-   ]
+   ],
+   "window": "until Barnes, Battle back"
   },
   "Jakob Poeltl": {
    "tier": "Top 100",
@@ -29331,8 +29360,8 @@
    "window_end": null,
    "scenarios": [],
    "rank_now": 95,
-   "now_why": "Out again with a hamstring after one game back; a Top 60 line when healthy.",
-   "outlook": "Detroit's starting center at about 27 minutes when healthy: he ranked 42nd last season on points, rebounds, a 65% field goal and some blocks. A hamstring problem has him out again after only 17 minutes in his first game back, and he has played three games this season, so availability is the risk. Cade Cunningham's absence leaves more shots for him: eight in those 17 minutes.",
+   "now_why": "Out again Wednesday with a hamstring after one game back; a Top 60 line when healthy.",
+   "outlook": "Detroit's starting center at about 27 minutes when healthy: he ranked 42nd last season on points, rebounds, a 65% field goal and some blocks. Right hamstring injury management has him out again, and he has played only three games this season, so availability is the risk. Cade Cunningham's absence leaves more shots for him: eight in his last 17 minutes.",
    "deps": [
     {
      "k": "mate_out",
@@ -29367,16 +29396,31 @@
     "gp_rate": 0.8,
     "why": "Last season's starting role sets his rates at about 27 minutes, after a short ramp and with the hamstring relapse costing games.",
     "dtd": {
-     "call": "doubtful",
+     "call": "out",
      "games": 1,
-     "why": "hamstring; ruled out Sunday after 17 minutes on Dec 16, ESPN estimates a return Tuesday"
+     "why": "right hamstring injury management; ruled out Wednesday against Atlanta"
     },
     "at": "2026-12-21T05:05:08Z"
    },
-   "at": "2026-12-21T05:05:08Z",
-   "checked_at": "2026-12-21T05:05:08Z",
+   "at": "2026-12-24T04:58:14Z",
+   "checked_at": "2026-12-24T04:57:38Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-21T05:05:08Z",
+     "tier": "Top 60",
+     "role": "own",
+     "window": "",
+     "ros": "Top 60",
+     "ros_range": [
+      "Top 35",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 95,
+     "rv": 13,
+     "now_why": "Out again with a hamstring after one game back; a Top 60 line when healthy."
+    },
     {
      "at": "2026-12-17T07:10:48Z",
      "tier": "Top 60",
@@ -29443,23 +29487,6 @@
     },
     {
      "at": "2026-12-10T09:57:13Z",
-     "tier": "Top 60",
-     "role": "own",
-     "window": "out until ~Dec 16",
-     "window_end": "2026-12-16",
-     "ros": "Top 60",
-     "ros_range": [
-      "Top 35",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 52,
-     "rv": 13,
-     "change_why": "ankle sprain in rehab",
-     "now_why": "Out with an ankle sprain in rehab from a hamstring strain."
-    },
-    {
-     "at": "2026-12-10T05:02:25Z",
      "tier": "Top 60",
      "role": "own",
      "window": "out until ~Dec 16",
@@ -35860,7 +35887,7 @@
     "Top 100",
     "150+"
    ],
-   "window": "",
+   "window": "until Herro returns ~Dec 27",
    "window_end": null,
    "scenarios": [
     {
@@ -35871,7 +35898,7 @@
     }
    ],
    "now_why": "Rookie guard on a three-game start run with Herro and Jaquez out; about 24 off the bench otherwise.",
-   "outlook": "Rookie guard who has started three straight at 33 minutes or more. Myles Turner's long absence has not moved his minutes, since Turner is a center; the start comes from Tyler Herro and Jaime Jaquez being out. With them back he is a 24-minute bench guard behind Ryan Rollins and Herro, and at 31 minutes a much better one.",
+   "outlook": "Rookie guard who has started three straight at 33 minutes or more because Tyler Herro and Jaime Jaquez are out, with ESPN estimating both back within days. Myles Turner's long absence has not moved his minutes, since Turner is a center. With Herro back he is a 24-minute bench guard behind Ryan Rollins and Herro's return, and at 31 minutes a much better one.",
    "deps": [
     {
      "k": "mate_out",
@@ -35904,8 +35931,31 @@
     "if": "starts once Herro is back",
     "then": "WATCH"
    },
-   "at": "2026-12-22T10:18:54Z",
+   "at": "2026-12-24T04:58:14Z",
+   "checked_at": "2026-12-24T04:57:38Z",
    "history": [
+    {
+     "at": "2026-12-22T10:18:54Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if he keeps starting",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 154,
+     "rv": 13,
+     "now_why": "Rookie guard on a three-game start run with Herro and Jaquez out; about 24 off the bench otherwise."
+    },
     {
      "at": "2026-12-22T04:56:12Z",
      "tier": "150+",
@@ -36016,21 +36066,6 @@
      "rank_now": 159,
      "rv": 13,
      "now_why": "Rookie guard who started with Herro, Jaquez and Ament out; about 24 off the bench otherwise."
-    },
-    {
-     "at": "2026-12-18T05:10:13Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 159,
-     "rv": 13,
-     "now_why": "Rookie guard off the bench at about 24 minutes; about 31 when Herro sits."
     }
    ]
   },
