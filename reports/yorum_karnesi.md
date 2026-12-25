@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 592 | 590 | 3.73 | 50% | 136/378/69 | 77/417/89 |
 | v11 | 633 | 578 | 557 | 4.24 | 69% | 157/371/36 | 112/414/38 |
 | v12 | 652 | 566 | 520 | 4.43 | 76% | 214/323/20 | 187/349/21 |
-| v13 | 2191 | 1549 | 891 | 4.37 | 74% | 560/923/51 | 491/1019/24 |
+| v13 | 2192 | 1552 | 892 | 4.37 | 74% | 561/925/51 | 493/1020/24 |
 
 ## Öneriler (otomatik)
 
@@ -18,8 +18,8 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On -, the luck-adjusted rank alone beat our tier 102 times vs 78. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** Stash calls are too optimistic: 6 of 9 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 85 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 77 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 89 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 37 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
@@ -29,7 +29,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 125 | 44 | 35 | 10 | 4 / 6 |
+| bbm_box | 192 | 182 | 125 | 43 | 34 | 9 | 4 / 5 |
 | dan_x | 30 | 26 | 20 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
