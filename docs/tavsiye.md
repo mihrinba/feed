@@ -12,6 +12,7 @@ de güncelle (tarih + vaka + neden). Kodun nasıl çalıştığı için `docs/ha
 - **Haftalık kilitli lineup:** 10 kişi hafta boyu sabit, Pazartesi kilitlenir. Bu hafta alınan oyuncu ancak
   gelecek hafta oynar. Bu yüzden kısa süreli sakatlık dolguları neredeyse hiç işe yaramaz.
 - **Kısa ve tekrarsız rapor:** gereksiz cümle yok, aynı sakatlık her gün tekrar sayılmaz, sadece boştakiler ayrıntılı.
+- **Boştakilere bakarken önce rol değişimi, sıra değil (Serhat 25 Ara 14:42):** aday listesi kısa pencere sırasına (son 14 gün #) göre değil, rolü değişen oyuncuya göre kurulur: dakika artışı (önce → şimdi), ilk beşe giriş, rolü açan sakatlık ve onun süresi (kim, ne zaman dönüyor; oynayacağı haftayı kapsıyor mu), kalıcılık (geçici dolgu mu, rotasyon değişikliği mi). Kısa pencere sırası sürdürülemez istatistikle şişer (Carter Bryant: birkaç maçlık yüksek top çalma, FT %62 → 14 gün #132); sıra en sonda, rolün üretimi doğrulayan olgu olarak kullanılır. Sohbette waiver tavsiyesi de bu sırayla: rol değişimi → süresi → oynayacağı haftanın maç sayısı → kategori uyumu.
 - **Kadro kaynağı elle güncelleniyor** (Yahoo API onayı bekleniyor): `rosters.json` sadece Transactions ekranı
   işlenince `updated` alır. Yahoo'da add/drop gelecek haftadan geçerli; takım ekranları bu haftayı gösterir.
 
@@ -176,6 +177,8 @@ Her rapor üretildiğinde iki kontrol yapılır:
   Doubtful değil) ya da fırsatı olan 0 maçlık oyuncu, projeksiyonu 16+ dk ise aday.
 - **Tre Jones (6 Kas).** Dakikası artan saf asist oyuncusu rol / piyasa bonusuyla öne çıktı; AST punt'ta bize bir şey katmaz. **Ders (K20):**
   rol / piyasa / fırsat sinyallerinin pozitif puanı, oyuncunun pozitif z'sinin punt kategoriden gelen payı kadar küçülür (`decide.punt_damp`).
+
+- **Carter Bryant (25 Ara sohbet önerisi).** Boştakiler son 14 gün sırasıyla dizildi; Bryant'ın #132'si birkaç yüksek top çalma maçından (sürdürülemez). Serhat: "sıraya değil rol değişimi olabilecek adamlara odaklan". **Ders:** aday = rolü değişen (dakika, ilk beş, açılan rol ve süresi); sıra yalnız doğrulama.
 
 ## Bilinen sınırlar / açık konular
 - Rakibin gerçek lineup'ı bilinmiyor; skora göre en iyi 10 varsayılıyor.
