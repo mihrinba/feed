@@ -1,16 +1,16 @@
-# Claude görüş karnesi: 2026-12-23
+# Claude görüş karnesi: 2026-12-25
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 197 | 195 | 3.22 | 37% | 77/85/35 | 31/134/32 |
-| v8 | 288 | 258 | 257 | 3.59 | 49% | 75/147/36 | 32/194/32 |
-| v9 | 389 | 364 | 364 | 3.55 | 47% | 76/233/52 | 32/280/47 |
-| v10 | 664 | 592 | 590 | 3.73 | 50% | 136/378/69 | 77/417/89 |
-| v11 | 633 | 578 | 557 | 4.24 | 69% | 157/371/36 | 112/414/38 |
-| v12 | 652 | 566 | 520 | 4.43 | 76% | 214/323/20 | 187/349/21 |
-| v13 | 2193 | 1552 | 892 | 4.37 | 74% | 561/925/51 | 493/1020/24 |
+| v7 | 213 | 197 | 195 | 3.24 | 37% | 77/85/35 | 31/134/32 |
+| v8 | 288 | 258 | 257 | 3.6 | 49% | 75/147/36 | 32/194/32 |
+| v9 | 389 | 364 | 364 | 3.55 | 47% | 75/233/53 | 32/280/47 |
+| v10 | 664 | 590 | 590 | 3.72 | 49% | 137/376/68 | 77/415/89 |
+| v11 | 633 | 578 | 557 | 4.23 | 68% | 158/370/36 | 112/414/38 |
+| v12 | 652 | 566 | 520 | 4.42 | 75% | 214/323/20 | 188/348/21 |
+| v13 | 2193 | 1550 | 899 | 4.34 | 73% | 565/919/51 | 500/1012/23 |
 
 ## Öneriler (otomatik)
 
@@ -35,7 +35,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 ## En uzak 5 çağrı
 
 - Ausar Thompson (v7, Lock · Top 100): Called Top 100. Played like #19 (Top 25) over 23 games, since it was written. Same as the no-AI guess.
-- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #62 (Top 75) over 23 games, since it was written. Same as the no-AI guess.
-- Duncan Robinson (v7, Fade · Top 100): Called Top 100. Played like #151 (Below 150) over 16 games, since it was written. Same as the no-AI guess.
+- Daniss Jenkins (v7, None · Below 150): Called Below 150. Played like #61 (Top 75) over 23 games, since it was written. Same as the no-AI guess.
 - Robert Williams III (v7, Lock · Top 125): Called Top 125. Played like #177 (Below 150) over 19 games, since it was written. The no-AI guess (Top 150) was closer.
 - Domantas Sabonis (v7, Lock · Top 50): Called Top 50. Played like #109 (Top 125) over 21 games, since it was written. Closer than the no-AI guess (Top 25). Upside Top 25 not reached.
+- Keegan Murray (v7, Stash · Top 100): Called Top 100. Played like #167 (Below 150) over 15 games, since his return. The no-AI guess (Below 150) was closer.
