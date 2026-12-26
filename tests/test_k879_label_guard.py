@@ -44,3 +44,18 @@ def test_k880_k883_wired():
     assert "data-pc=\"${esc(pcN(n))}\"" in t                                      # K882
     assert "v150(pv) && v150(vt)" in t                                            # K883
     assert "ret_ = missed >= 5" in e and "len(by[m]) == 1" in p                   # K878 / DiVincenzo note
+
+
+def test_k884_market_needs_projection():
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import tiers as TR
+    v = {"rv": 13, "tier": "Top 100", "ros": "Top 100", "ros_range": ["Top 60", "Top 100"]}
+    a = TR.label(v, rank_now=45, gp=20, rank_l14=50)
+    b = TR.label(v, rank_now=45, gp=20, rank_l14=50, proj_rank=53)
+    c = TR.label(v, rank_now=45, gp=20, rank_l14=50, proj_rank=90)
+    assert "SELL HIGH" in TR.label_parts(a) and "SELL HIGH" not in TR.label_parts(b) and "SELL HIGH" in TR.label_parts(c)
+
+
+def test_k878_mate_cap():
+    p = open(os.path.join(ROOT, "collectors/projections.py"), encoding="utf-8").read()
+    assert p.count('if mb > mo and not mate.get("min_back")') == 2

@@ -769,9 +769,15 @@ def project(today=None, version=None, asof=False, inputs=None):
                 pr = {x: PT[x] / PT["min"] for x in CNT + VOL}
                 pp = {"p2": PT["fgm2"] / PT["fga2"] if PT["fga2"] else pct["p2"], "p3": PT["tpm"] / PT["tpa"] if PT["tpa"] else pct["p3"], "ft": PT["ftm"] / PT["fta"] if PT["fta"] else pct["ft"]}
                 mb = float(mb2 if mb2 is not None else mate.get("min_back") or PT["min"] / PT["gp"])
+                # K878 (Serhat 26 Ara 04:17, DiVincenzo 20 → 29 minutes "once Shannon is back"): a teammate's return never adds minutes — the
+                # 20 was his own ramp, the 29 last season's; with no written min_back the role after the return is at most today's
+                if mb > mo and not mate.get("min_back"):
+                    mb = mo
                 Lb = line(pr, pp, mb)
             else:
                 mb = float(mb2 if mb2 is not None else mate.get("min_back") or base)
+                if mb > mo and not mate.get("min_back"):
+                    mb = mo                                   # K878
                 Lb = line(rate, pct, mb)
             L = {k: sh * La[k] + (1 - sh) * Lb[k] for k in La}
             rmin = sh * mo + (1 - sh) * mb

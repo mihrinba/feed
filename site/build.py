@@ -899,6 +899,18 @@ def espn_tag(i):
 _OUTN = None
 
 
+_PRR = None
+
+
+def _proj_ros_rank():
+    """K884: each player's rest-of-season projection rank (proj_week.json)."""
+    global _PRR
+    if _PRR is None:
+        P = (load_json(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}).get("players") or {}
+        _PRR = {n: (x.get("ros") or {}).get("rank") for n, x in P.items() if (x.get("ros") or {}).get("rank")}
+    return _PRR
+
+
 _LGC = None
 
 
@@ -1575,7 +1587,7 @@ def view_extra(v, gp=0, name=None, cr=None):
         if l14: out["l14"] = l14
         if (cr.get("mt") or {}).get(name) is not None: out["mt"] = cr["mt"][name]
     try:
-        lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name))   # OD27: young (≤ 24) STASH rule
+        lb = TR.label(v, rank_now=cur, gp=gp, rank_l14=l14, age=_ages().get(name), proj_rank=_proj_ros_rank().get(name))   # OD27: young (≤ 24) STASH rule; K884
     except TypeError:   # lib/tiers.label before OD21 (no last-14-days rank)
         lb = TR.label(v, cur, gp)
     if (lb or v.get("deps")) and hasattr(TR, "final_label"):   # K499: the shown label is made here (no translation on the site); K779: no label + a borrowed role → may stream

@@ -130,7 +130,7 @@ def season_value(v, today=None):
     return (ORDER.index(v["tier"]) * dp + idx(v["ros"], v.get("rv")) * dr) / (dp + dr)
 
 
-def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
+def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None, proj_rank=None):
     """v11 action label (Serhat 8 Kas, P8; kurallar OD21, OD27, OD32, OD33). Herkese aynı: oyuncuyu anlatır, okuyan takımına uygular.
 
     rank_now = bugünkü sezon sırası (maç başı), gp = sezon maç sayısı, rank_l14 = son 14 günün sırası, age = yaş (player_history
@@ -208,9 +208,12 @@ def label(v, rank_now=None, gp=0, rank_l14=None, age=None, today=None):
         if sv is None:
             ref = ros_i
         sellable = rank_now <= BOUNDS["Top 60"][1] or (rank_l14 is not None and rank_l14 <= 40 and rank_now <= BOUNDS["Top 100"][1])
-        if ri < ref and sellable and (r14 is None or r14 < ref):
+        # K884 (Serhat 26 Ara 19:06 / 19:53, LaVine #45 against our own ROS projection #53): the market label also needs the projection's
+        # rest-of-season rank on the same side — a view band more cautious than the projection is a review matter, not a sale
+        pi = O(band(proj_rank)) if proj_rank else None
+        if ri < ref and sellable and (r14 is None or r14 < ref) and (pi is None or ri < pi):
             mk = "SELL HIGH"
-        elif ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi):
+        elif ri > hi and ros_i <= O("Top 100") and (r14 is None or r14 > hi) and (pi is None or ri > pi):
             mk = "BUY LOW"
     base = _base(v, lo, hi, ros_i, ti, watch, age)
     return SEP.join(x for x in (base, mk) if x) or None
