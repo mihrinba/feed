@@ -33,3 +33,14 @@ def test_wired():
     e = open(os.path.join(ROOT, "collectors/events.py"), encoding="utf-8").read()
     t = open(os.path.join(ROOT, "site/template.html"), encoding="utf-8").read()
     assert "lb = _label_guard(name, v, lb)" in b and "LG.role_ended(n, v, by)" in e and "b.dm - a.dm" in t
+
+
+def test_k880_k883_wired():
+    t = open(os.path.join(ROOT, "site/template.html"), encoding="utf-8").read()
+    e = open(os.path.join(ROOT, "collectors/events.py"), encoding="utf-8").read()
+    p = open(os.path.join(ROOT, "collectors/projections.py"), encoding="utf-8").read()
+    assert "&& !outT(n)).length" in t and "ml && !tOut(s) &&" in t                 # K880
+    assert "(LNC[l] || 0) > 1" in t                                               # K881
+    assert "data-pc=\"${esc(pcN(n))}\"" in t                                      # K882
+    assert "v150(pv) && v150(vt)" in t                                            # K883
+    assert "ret_ = missed >= 5" in e and "len(by[m]) == 1" in p                   # K878 / DiVincenzo note

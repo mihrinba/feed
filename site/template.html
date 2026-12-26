@@ -9956,7 +9956,11 @@ const nbSw = () => `<div class="nbsw"><button data-nbv="g" aria-pressed="${nbV =
 // F224 / S415 (Serhat 29 Kas 00:01, "her takımın depth chart'ı"): the tapped team's depth chart from its last 10 games (build.py depth_charts):
 // five columns PG SG SF PF C, starters first (3+ starts in the last 5), then by minutes; minutes and the MihriNBA owner under each name; out players
 // faded with the expected return. Owned players the chart leaves out (not played lately) follow as before.
-function nbDepth(t, ps, me){ const P = (D.depth || {})[t], lnm = n => { const w = String(n).split(' '), l = w[w.length - 1]; return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(l) && w.length > 2 ? w[w.length - 2] : l; }; const ow = Object.fromEntries(ps.map(([n, tm]) => [n, tm]));
+// K881 (Serhat 26 Ara 18:09, "Brown, James … kim olduğunu anlamak için tıklamam gerekiyor"): a surname two players in the league share gets the initial ("J. Brown")
+let LNC = null;
+const lnBare = n => { const w = String(n).split(' '), l = w[w.length - 1]; return /^(Jr\.?|Sr\.?|II|III|IV)$/.test(l) && w.length > 2 ? w[w.length - 2] : l; };
+function nbDepth(t, ps, me){ if (!LNC) { LNC = {}; Object.keys(D.nbaTeam || {}).forEach(x => { const k = lnBare(x); LNC[k] = (LNC[k] || 0) + 1; }); }
+  const P = (D.depth || {})[t], lnm = n => { const l = lnBare(n); return (LNC[l] || 0) > 1 ? String(n)[0] + '. ' + l : l; }; const ow = Object.fromEntries(ps.map(([n, tm]) => [n, tm]));
   if (!P) return ps.length ? ps.map(([n, tm]) => `<span data-pc="${esc(n)}"${tm === me ? ' class="me"' : ''}>${esc(pshort(n))} <i>${esc(SN(tm))}</i></span>`).join('') : '<em>No one in MihriNBA</em>';
   const md = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}) : '';
   const shown = new Set(), cell = z => { if (!z) return '<span class="dpn dpx"></span>'; const [n, mn, s5, gp, out, ret] = z; shown.add(n); const tm = ow[n];
@@ -10107,7 +10111,9 @@ const DNPW = r => { const x = String(r || '').trim(); if (!x || /^dnp$/i.test(x)
 function dnpLine(T, tm, me, opp){ const xs = ((T && T.dnp) || {})[tm] || []; if (!xs.length) return '';
   const own = {}; Object.entries(D.rosters || {}).forEach(([t, pl]) => pl.forEach(p => own[p.name] = t));
   const ownOf = n => own[n] || own[Object.keys(own).find(k => nm(k) === nm(n))] || '';
-  const who = n => { const o = ownOf(n); return `<b data-pc="${esc(n)}" class="${o === me ? 'me' : o === opp ? 'op' : o ? 'ow' : 'fa'}"${o ? ` title="${SN(o)}"` : ''}>${esc(pshort(n))}</b>`; };
+  // K882 (Serhat 26 Ara 18:10, "L. Dončić" did not open): the injury report spells names its own way — the card opens under our name for him
+  const pcN = n => (D.nbaTeam || {})[n] ? n : Object.keys(D.nbaTeam || {}).find(x => nm(x) === nm(n)) || n;
+  const who = n => { const o = ownOf(n); return `<b data-pc="${esc(pcN(n))}" class="${o === me ? 'me' : o === opp ? 'op' : o ? 'ow' : 'fa'}"${o ? ` title="${SN(o)}"` : ''}>${esc(pshort(n))}</b>`; };
   const seen = new Set(), L = xs.filter(([n]) => !seen.has(nm(n)) && seen.add(nm(n))).map(([n, r]) => [n, ...DNPW(r)]);
   const rk = n => { const o = ownOf(n); return o === me ? 0 : o === opp ? 1 : o ? 2 : 3; };
   const out = L.filter(x => x[1] === 'o').sort((a, b) => rk(a[0]) - rk(b[0])), cd = L.filter(x => x[1] === 'c').sort((a, b) => rk(a[0]) - rk(b[0]));
@@ -10233,13 +10239,15 @@ function gamesView(me){
   // a take's view "then" and the one before can be on the old scale (Top 25 / 50 / 80 / 120 / 160): both go to the P8 tiers first, so "Top 160 → 150" is no move
   const P8N = t => { if (!t) return ''; if (/^(160\+|below 150|150\+)$/i.test(t)) return '150+'; if (/^out$/i.test(t)) return 'Out'; const m = /Top (\d+)/.exec(t); if (!m) return t;
     const r = +m[1], E = [10, 20, 35, 60, 100, 150]; let bi = 0; E.forEach((e, i) => { if (Math.abs(e - r) <= Math.abs(E[bi] - r)) bi = i; }); return P8T[bi]; };
-  const vwChip = (n, x) => { const pv = P8N(x && x.pv), vt = P8N(x && x.vt); if (pv && vt && pv !== vt) { const up = TNr(vt) < TNr(pv); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Our view moved: ${esc(x.pv)} → ${esc(x.vt)}">${up ? '▲' : '▼'} ${esc(pv)} → ${esc(vt.replace(/^Top /, ''))}</i>`; }
+  // K883 (Serhat 26 Ara 18:11, J. Clark "▲ Out → 150+"): a move that stays outside the Top 150 (out / 150+ at both ends) tells nothing — no chip
+  const v150 = z => !z || /^(out|150\+|below 150)$/i.test(String(z).trim());
+  const vwChip = (n, x) => { const pv = P8N(x && x.pv), vt = P8N(x && x.vt); if (pv && vt && pv !== vt && v150(pv) && v150(vt)) return ''; if (pv && vt && pv !== vt) { const up = TNr(vt) < TNr(pv); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Our view moved: ${esc(x.pv)} → ${esc(x.vt)}">${up ? '▲' : '▼'} ${esc(pv)} → ${esc(vt.replace(/^Top /, ''))}</i>`; }
     const t = (D.tags || {})[n]; if (!t || !t.prev || (t.prev.rv || 0) < 11 || !t.at) return ''; const d = t.at.slice(0, 10); if (d < gDay || d > addDay(gDay, 1)) return '';   // the view written that night
     // K276 (Serhat 10 Kas, Meleek Thomas "▲ Top 150–150+ → 100–150+" beside a game note that kept the view): the chip belongs to the note —
     // only a view written with this note (same run, within 10 minutes), and only when the most likely tier moved (the card's headline uses
     // the same measure); a range that only widened is not a move
     if (!x || !x.at || Math.abs(Date.parse(t.at) - Date.parse(x.at)) > 6e5) return '';
-    const a = P8N(t.prev.ros || t.prev.tier), b = P8N(t.ros); if (!a || !b || a === b) return '';
+    const a = P8N(t.prev.ros || t.prev.tier), b = P8N(t.ros); if (!a || !b || a === b || (v150(a) && v150(b))) return '';
     const up = TNr(b) < TNr(a); return `<i class="gl-ch ${up ? 'up' : 'dn'}" title="Our view moved">${up ? '▲' : '▼'} ${esc(a)} → ${esc(b.replace(/^Top /, ''))}</i>`; };
   const dayNotes = n => ((D.advice || {})[n] || []).filter(x => x.date === gDay && x.src !== 'a' && !/^review:/.test(x.id || '')).sort((a, b) => (b.at || '').localeCompare(a.at || ''));   // K17: only what this night triggered
   const tkOf = (n, k, l) => { const x = dayNotes(n)[0], tu = l ? turnOf(k || nm(n), l) : [], vw = vwChip(n, x);
@@ -11869,13 +11877,13 @@ function teamPage(team, inline){
   const row = s => { const nba = s.nba, ms = tMiss(s), ml = !ms && !(TDY && TDD < TD0) && !s.gone && s.pos !== 'NX' ? MISSL(s.player) : null,   // K263: also with an O / Q tag (Markkanen)
       inj = ms ? 'OUT' : ((D.inj || {})[s.player] || ''), g = gms(s), r = rk(s.player);
     const tgs = tGame(s) && !s.gone && s.pos !== 'NX' && s.pos !== 'IL' ? ' tg-' + tGame(s).state : '';   // S139: a thin bar for a game that day (orange later, green on, grey over)
-    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog nx' : ''}${s.gone ? ' gone' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}${tgs}">${RLU && s.pos !== 'NX' ? RLUPS(wkD, team, s) : `<td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td>`}<td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? `${tState(s)} · <span class="tpgone">dropped</span>` : s.pos === 'NX' ? ` · <span class="tpgone">${TRDL(team, s.player, 'in') ? `traded from ${esc(TRDL(team, s.player, 'in'))} · ` : ''}W${s.from}</span>` : TRDL(team, s.player, 'out') ? `${tState(s)} · <span class="tpgone">traded to ${esc(TRDL(team, s.player, 'out'))}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml && !(tGame(s) && tGame(s).state !== 'pre') ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi">${tpStat === 'form' ? (WIDE.matches ? `<div class="tpag tpfg">${FRM(s.player)}</div>` : '') : `<div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div>`}</td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
+    return `<tr data-pc="${esc(s.player)}" class="${s.pos === 'BN' || s.pos === 'NX' ? 'bn' : s.pos === 'IL' ? 'il' : ''}${s.pos === 'NX' ? ' tnog nx' : ''}${s.gone ? ' gone' : ''}${TDY && !tLine(s.player) && (tOut(s) || !(tGame(s) && tGame(s).state === 'pre')) ? ' tnog' : ''}${tgs}">${RLU && s.pos !== 'NX' ? RLUPS(wkD, team, s) : `<td class="sl">${esc(s.pos === 'NX' ? 'NEW' : s.pos)}</td>`}<td class="pl"><div class="plw">${head(s)}<span class="nm"><b>${NMS(s.player)}<em class="tprk">${r ? '#' + r : '–'}</em>${inj ? `<i class="itag">${esc(inj)}</i>` : ''}</b><small>${esc(yel[s.player] || (D.ppos || {})[s.player] || '')}${nba ? ' · ' + esc(nba) : ''}${TDY ? (s.gone ? `${tState(s)} · <span class="tpgone">dropped</span>` : s.pos === 'NX' ? ` · <span class="tpgone">${TRDL(team, s.player, 'in') ? `traded from ${esc(TRDL(team, s.player, 'in'))} · ` : ''}W${s.from}</span>` : TRDL(team, s.player, 'out') ? `${tState(s)} · <span class="tpgone">traded to ${esc(TRDL(team, s.player, 'out'))}</span>` : ms ? ` · <span class="tpdnp" title="Did not play${MISSWHY(s.player, TDD) ? ' (' + esc(MISSWHY(s.player, TDD)) + ')' : ''}">DNP${MISSWHY(s.player, TDD) ? ' · ' + esc(MISSWHY(s.player, TDD)) : ''}</span>` : tState(s) + (ml && !tOut(s) && !(tGame(s) && tGame(s).state !== 'pre') ? `<span class="tpml tpmo" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : '')) : ` · ${(PR[s.player] && PR[s.player].t.gp) || 0} GP${ml ? `<span class="tpml" data-w="${MISSW(ml)}"> · <span class="tpdnp">missed ${MISSW(ml)}</span></span>` : ''}`}</small></span></div></td><td class="tpi">${tpStat === 'form' ? (WIDE.matches ? `<div class="tpag tpfg">${FRM(s.player)}</div>` : '') : `<div class="tpag">${VALS(s.player).map(v => `<span>${v}</span>`).join('')}</div>`}</td></tr>${avgRow(s)}`; };   // rank (per game) next to the name, season games played in the small line (S6)
   const starters = slots.filter(s => !['BN', 'IL', 'NX'].includes(s.pos)), bench = slots.filter(s => s.pos === 'BN'), il = slots.filter(s => s.pos === 'IL'), nxg = slots.filter(s => s.pos === 'NX');
   // F131 (Serhat 17 Kas 20:55; B 21:04 → C 22:37: "siyah olmayan"): a summary card under the Day | Season avg switch — the starters' season averages summed
   // (FG / FT from makes / attempts), or the chosen day's lines summed; same columns as the rows
   const TOTF = () => { const ss = starters.filter(s => !s.gone), z = {fgm: 0, fga: 0, ftm: 0, fta: 0, tpm: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0}; let n = 0, ng = 0;
     ss.forEach(s => { if (tpStat === 'avg') { const t = (PR[s.player] || {}).t; if (!t || !t.gp) return; n++; Object.keys(z).forEach(k => z[k] += (t[k] || 0) / t.gp); }
-      else { if (tGame(s)) ng++; const l = tLine(s.player); if (!l) return; n++; Object.keys(z).forEach(k => z[k] += +l[k] || 0); } });
+      else { if (tGame(s) && !(tOut(s) && !tLine(s.player))) ng++; const l = tLine(s.player);   /* K880: Out tonight is not "of N played" */ if (!l) return; n++; Object.keys(z).forEach(k => z[k] += +l[k] || 0); } });
     // Serhat 18 Kas 07:59: as the rows — .64 / 1.0, and no decimal on three-digit sums (147, not 147.0)
     const pc = (m, a) => !a ? '–' : m >= a ? '1.0' : (m / a).toFixed(2).replace(/^0/, ''), f = v => tpStat !== 'day' && v < 100 ? v.toFixed(1) : String(Math.round(v));
     const V = n ? [pc(z.fgm, z.fga), pc(z.ftm, z.fta), f(z.tpm), f(z.pts), f(z.reb), f(z.ast), f(z.stl), f(z.blk), f(z.tov)] : D.cats.map(() => '–');
@@ -11978,7 +11986,9 @@ function teamPage(team, inline){
   // F73 (Serhat chose C, 8 Kas): the roster's day picker is a row of chips like NBA → Games (S9): Season · Today · Tmrw · next days (each "N play" = starters with a game that day), calendar at the end
   const playN = d => { const wk = W.find(x => x.start <= d && d <= x.end) || (UP || []).find(x => x.start <= d && d <= x.end), ns = (D.nsched || {})[d] || [], on = new Set(ns.flat());
     const ln = wk ? roster(wk, team).filter(s => s.starter && s.player && s.pos !== 'IL').map(s => s.player) : [], ps = ln.length ? ln : [...rosterOn(team, d)].filter(n => !(RO[n] || {}).il);
-    return ps.filter(n => on.has((D.nbaTeam || {})[n] || (RO[n] || {}).nba || '')).length; };
+    // K880 (Serhat 26 Ara 18:08, Diabate out: "3 play"): today, a starter ESPN has Out tonight does not play
+    const outT = n => d === TD0 && ((D.out || []).includes(n) || (D.inj || {})[n] === 'O');
+    return ps.filter(n => on.has((D.nbaTeam || {})[n] || (RO[n] || {}).nba || '') && !outT(n)).length; };
   // F83 (Serhat 9 Kas): the rest of this week (today … Sunday; earlier days stay off the strip), a thin "Week N+1" divider, then next week Monday … Sunday —
   // a pick-up counts from next Monday, so next week's days show next week's lineup (UP preview: today's roster in the last lineup's slots, K212) and its "N play"
   const AW = [...W, ...(UP || [])], RWK = AW.find(x => x.start <= TD0 && TD0 <= x.end), RNX = RWK ? AW.find(x => x.start === addDay(RWK.end, 1)) : null;

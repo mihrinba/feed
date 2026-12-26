@@ -513,7 +513,8 @@ def project(today=None, version=None, asof=False, inputs=None):
             rost = set()
         TN = (load(os.path.join(NBA_SEASON, "team_notes.json"), {}) or {}).get("teams") or {}
         nbat = {x["name"]: x.get("nba") for x in (load(os.path.join(NBA, "players.json"), {}) or {}).get("players") or []}
-        for n in rost | set(INJ):
+        # K878 (Serhat 26 Ara 04:17, DiVincenzo dropped out the morning after his debut: one game, off the report): one game this season counts too
+        for n in rost | set(INJ) | {m for m in by if len(by[m]) == 1}:
             if len(by.get(n, [])) >= 2 or not PRI.get(n) or PRI[n]["t"].get("gp", 0) < 20:
                 continue
             tm = (allrows[n][-1]["team"] if allrows.get(n) else None) or nbat.get(n) or next((t for t, x in TN.items() if n in json.dumps(x.get("rotation") or "")), None)

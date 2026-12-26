@@ -1046,7 +1046,10 @@ def main():
             fa_change = jump or streak or role_drop or "moved into the starting five" in why
             if streak and not jump:
                 why.append(f"third straight game at 20+ minutes ({', '.join(str(int(r['min'])) for r in prev[-2:] + [g])}) against {sum(r['min'] for r in older) / len(older):.1f} before: a new role, say whose absence opened it and how long it lasts")
-        fa_change = fa_change or pool_in or pool_out
+        # K878 / K879 (Serhat 26 Ara 18:13, DiVincenzo's Achilles return, 24 minutes, got no note — K754 dropped it): a return after 5+ missed
+        # team games (or a season debut after them) is a role change for everyone, as K801's comment always said
+        ret_ = missed >= 5 and any(w in why for w in ("back after missing games", "season debut after missing games"))
+        fa_change = fa_change or pool_in or pool_out or ret_
         if watched and g["min"] < GAME_MIN:
             tier = 1
         elif why and (g["min"] >= GAME_MIN or view):   # KR-82
