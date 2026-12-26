@@ -4,23 +4,24 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 197 | 195 | 3.24 | 37% | 77/85/35 | 31/134/32 |
-| v8 | 288 | 258 | 257 | 3.6 | 49% | 75/147/36 | 32/194/32 |
-| v9 | 389 | 364 | 364 | 3.55 | 47% | 75/233/53 | 32/280/47 |
-| v10 | 664 | 590 | 590 | 3.72 | 49% | 137/376/68 | 77/415/89 |
-| v11 | 633 | 578 | 557 | 4.23 | 68% | 158/370/36 | 112/414/38 |
-| v12 | 652 | 566 | 520 | 4.42 | 75% | 214/323/20 | 188/348/21 |
-| v13 | 2193 | 1550 | 899 | 4.34 | 73% | 565/919/51 | 500/1012/23 |
+| v7 | 213 | 196 | 195 | 3.22 | 37% | 77/84/35 | 31/133/32 |
+| v8 | 288 | 258 | 257 | 3.59 | 49% | 75/147/36 | 32/194/32 |
+| v9 | 389 | 365 | 365 | 3.55 | 47% | 77/234/51 | 33/281/46 |
+| v10 | 664 | 591 | 591 | 3.71 | 49% | 139/377/66 | 75/417/90 |
+| v11 | 633 | 577 | 558 | 4.24 | 69% | 160/369/34 | 112/415/36 |
+| v12 | 652 | 566 | 520 | 4.42 | 75% | 214/323/20 | 184/352/21 |
+| v13 | 2193 | 1565 | 908 | 4.33 | 72% | 565/931/54 | 500/1026/24 |
 
 ## Öneriler (otomatik)
 
 - **high** On Lock, the luck-adjusted rank alone beat our tier 77 times vs 68. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **high** On -, the luck-adjusted rank alone beat our tier 102 times vs 78. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
+- **high** On -, the luck-adjusted rank alone beat our tier 102 times vs 77. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 14 times vs 8. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **high** Stash calls are too optimistic: 6 of 9 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 89 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 78 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_min_range' fired 37 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Radar calls are too cautious: 9 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
+- **high** Stash calls are too optimistic: 5 of 8 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
+- **mid** Lint 'k555_schedule' fired 84 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 72 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_min_range' fired 32 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
 
