@@ -10520,7 +10520,11 @@ function pcard(name){
   const g0 = G.length ? G[0].date : (W[0] || {}).start || '';
   // K869 / S475 (Serhat 23 Ara 12:11, Caruso "salı maçı niye yok"): before 13:00 "today" is still last night's NBA day — a game of that day he
   // missed shows once ESPN gave the reason or the day's box scores are in (not while it is live)
-  const DNPD = d => d < today || (d === today && (!!(((D.dnpr || {})[name] || {})[d]) || (D.days || []).includes(d)));
+  // Serhat 26 Ara 22:51 (Allen, Out tonight: the game had left Upcoming once it tipped and was not in the played list): a game that has
+  // tipped while the live report has him Out shows as a missed game at once
+  // ... and its reason, until ESPN's box gives one: the live report's injury ("Out · knee")
+  const DNPW = d => ((D.dnpr || {})[name] || {})[d] || (d === today && tipped(d) && ((D.out || []).includes(name) || (D.inj || {})[name] === 'O') ? 'Out' + ((m => m ? ' · ' + m[1].toLowerCase() : '')(String(((D.injC || {})[name] || {}).c || '').match(/\(([^)]{2,40})\)/))) : '');
+  const DNPD = d => d < today || (d === today && (!!(((D.dnpr || {})[name] || {})[d]) || (D.days || []).includes(d) || (tipped(d) && ((D.out || []).includes(name) || (D.inj || {})[name] === 'O'))));
   const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && DNPD(d) && plays(d) && !G.some(g => g.date === d)).map(d => { const x = plays(d); return {date: d, opp: x[x[0] === nba ? 1 : 0], dnp: 1}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
   const P3 = (m, a) => !a ? '–' : m >= a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '');
   const ha = (d, tm) => { const x = (NS[d] || []).find(g => g.includes(tm)); return x && x[1] === tm ? '@' : 'vs'; };
@@ -10703,7 +10707,7 @@ function pcard(name){
   const upH = nextG ? UPG() : '', upHC = nextG ? UPG(true) : '';
   const games = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : upH + RV.map((g, i) => {
     const x = i >= GL3 ? ' glx' : '', tm = g.team || nba, op = `${ha(g.date, tm)} ${esc(g.opp)}`, WL = wkL(g.date, x);
-    if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date];   // K70: the score stays, with ESPN's reason when there is one
+    if (g.dnp) { const why = DNPW(g.date);   // K70: the score stays, with ESPN's reason when there is one
       return WL + gc2(g.date, nba, ' dnp' + x, op, `${res(g.date, nba).replace(/ · $/, '')}`, `${why ? `<b class="n1why" title="${esc(why)}">DNP · ${esc(why)}</b>` : 'did not play'}`, null); }
     const live = g.live || (LIVEG && g.date === LV.today.date), sc = live && LIVEG && LIVEG.score ? `${LIVEG.score[tm] || 0}–${LIVEG.score[g.opp] || 0} · ` : '';
     const st = live ? `<i class="n1lv"></i><em>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em> · ${sc.replace(/ · $/, '')}` : res(g.date, tm).replace(/ · $/, ''), u = USG(g);
@@ -10728,7 +10732,7 @@ function pcard(name){
     return z >= 1 ? 'gup' + (z >= 2 ? ' g4' : z >= 1.5 ? ' g3' : ' g2') : z <= -1 ? 'gdn' + (z <= -2 ? ' r4' : z <= -1.5 ? ' r3' : ' r2') : ''; };   // S384: Players' steps (1, 1.5, 2)
   const GLM = 5, gm1 = !RV.length ? '' : `<div class="gm1c"><span></span><span class="gm1k">${D.cats.map(c => `<i>${c.short}</i>`).join('')}</span><span class="qvh">v</span></div>${RV.map((g, i) => {
       const x = i >= GLM ? ' glx' : '', tm = g.team || nba, /* K585 (Serhat 22 Kas 22:13): no green dot on a live game row, the green edge says it */ live = g.live || (LIVEG && g.date === LV.today.date), d0 = `<span class="gm1d"><b>${gMD(g.date)}</b><small>${ha(g.date, tm)} ${esc(g.opp)}</small></span>`, ub = USG(g), gbar = g.dnp ? '' : `<div class="avmu"><i style="width:${Math.min(100, (g.min || 0) / 40 * 100).toFixed(0)}%"></i><b>${Math.round(g.min || 0)} min</b>${ub != null && ub > 0 ? `<em>usage ${ub}%</em>` : ''}</div>`;
-      if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
+      if (g.dnp) { const why = DNPW(g.date); return `<div class="gm1r dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<span class="gm1n gm1x">did not play${why ? ' · ' + esc(why) : ''}</span><span></span></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
       return `<div class="gm1r${live ? ' lv' : ''}${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<span class="gm1n">${V.map(([k, v]) => `<i class="${mc(g, k)}">${v}</i>`).join('')}</span><span class="gm1v ${z == null ? '' : z >= 0 ? 'p' : 'n'}">${z == null ? '' : VF(z).replace(/^([+−-])0\./, '$1.')}</span>${gbar}</div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
   // K650 (Serhat 23 Kas 21:18–21:47, design games_card4): the card's Games in the Averages panel's language — the next games one white line each
@@ -10743,7 +10747,7 @@ function pcard(name){
       const lsc = live && LIVEG && LIVEG.score ? (() => { const o = LIVEG.teams.find(t => t !== tm) || '', a = LIVEG.score[tm], b = LIVEG.score[o]; return a != null && b != null ? `${a > b ? 'up' : a < b ? 'down' : 'tied'} ${a}–${b}` : ''; })() : '';
       const r = lsc || (res(g.date, tm) || '').replace(/<\/i>/, ' ').replace(/<[^>]+>/g, '').replace(/ · $/, '');
       const hd = (rt) => `<div class="g2h"><b>${esc(gMD(g.date))}</b><span>${ha(g.date, tm)} ${esc(g.opp)}${r ? ' · ' + esc(r) : ''}</span><i>${rt}</i></div>`;
-      if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<div class="g2r g2d${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${hd('')}<p class="g2dnp">did not play${why ? ' · ' + esc(why) : ''}</p></div>`; }
+      if (g.dnp) { const why = DNPW(g.date); return `<div class="g2r g2d${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${hd('')}<p class="g2dnp">did not play${why ? ' · ' + esc(why) : ''}</p></div>`; }
       const z = gz(g), V = [['fg', pct(g.fgm, g.fga)], ['ft', pct(g.ftm, g.fta)], ['tpm', g.tpm], ['pts', g.pts], ['reb', g.reb], ['ast', g.ast], ['stl', g.stl], ['blk', g.blk], ['tov', g.tov]];
       const rt = live ? `<i class="n1lv"></i>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}${g.min > 0 ? ` · ${Math.round(g.min)} MIN` : ''}` : `<i class="g2mt">${Math.round(g.min || 0)} MIN${u != null && u > 0 ? ` · USG ${u}%` : ''}</i>`;
       return `<div class="g2r${live ? ' lv' : ''}${x}${g.date === LNISO() || live ? ' g2ln' : ''}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${hd(rt)}<div class="g2s"><div class="n1c avc"><div class="g2mn"><b>${Math.round(g.min || 0)}</b></div><div class="g2mn"><b>${u != null && u > 0 ? u + '%' : '–'}</b></div>${V.map(([k, v]) => `<div class="${mc(g, k).replace('gup', 'g').replace('gdn', 'r')}"><b>${v}</b></div>`).join('')}</div><div class="g2z ${z == null ? '' : z >= 0 ? 'p' : 'n'}"><b>${g2V(z)}</b></div></div></div>`; }).join('')}${RV.length > GLM ? `<button class="n1more gm1m g2m" data-glm>All ${RV.length} games ▾</button>` : ''}`;
@@ -10766,7 +10770,7 @@ function pcard(name){
     const av = rows ? `<div class="wtb"><div class="wth"><b>Averages</b><em>per game · USG = his share of the team's plays while he is on the court</em></div><table class="wtt">${H}<tbody>${rows}</tbody></table></div>` : '';
     const GN = 15, gl = RV.length ? `<div class="wtb"><div class="wth"><b>Game log</b><em>${RV.length} games · newest first</em></div><table class="wtt wtg"><thead><tr><th class="l">Game</th><th class="l">Result</th><th>MIN</th><th>USG</th><th>FGM-A</th><th>FG%</th><th>FTM-A</th><th>FT%</th><th>3PM</th><th>PTS</th><th>REB</th><th>AST</th><th>ST</th><th>BLK</th><th>TO</th><th>v</th></tr></thead><tbody>${RV.map((g, i) => {
         const x = i >= GN ? ' glx' : '', tm = g.team || nba, d0 = `<td class="l"><b>${gMD(g.date)}</b><small>${ha(g.date, tm)} ${esc(g.opp)}</small></td><td class="l rs">${res(g.date, tm).replace(/ · $/, '')}</td>`;
-        if (g.dnp) { const why = ((D.dnpr || {})[name] || {})[g.date]; return `<tr class="dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<td colspan="14" class="l dn">did not play${why ? ' · ' + esc(why) : ''}</td></tr>`; }
+        if (g.dnp) { const why = DNPW(g.date); return `<tr class="dnp${x}" data-gogame="${g.date}||${esc(nba)}|${esc(name)}">${d0}<td colspan="14" class="l dn">did not play${why ? ' · ' + esc(why) : ''}</td></tr>`; }
         const u = USG(g), z = gz(g);
         return `<tr class="${x}" data-gogame="${g.date}||${esc(tm)}|${esc(name)}">${d0}<td class="s">${Math.round(g.min || 0)}</td><td class="s">${u != null ? u + '%' : '–'}</td><td class="s">${g.fgm}-${g.fga}</td><td class="${mc(g, 'fg')}">${pc(g.fgm, g.fga)}</td><td class="s">${g.ftm}-${g.fta}</td><td class="${mc(g, 'ft')}">${pc(g.ftm, g.fta)}</td>${['tpm', 'pts', 'reb', 'ast', 'stl', 'blk', 'tov'].map(k => `<td class="${mc(g, k)}">${g[k]}</td>`).join('')}<td class="v">${vv(z)}</td></tr>`; }).join('')}</tbody></table>${RV.length > GN ? `<button class="n1more wtm" data-wtm>All ${RV.length} games ▾</button>` : ''}</div>` : '';
     return av + gl; })();
