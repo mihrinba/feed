@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-25_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - IL'de Moussa Diabate (dönüşü ~27.12): ek hamleleri o tarihten önce yap; döndüğü gün kadro donar, aktif etmek için birini bırakmak gerekir (aday: Egor Demin).
 - Bırakma sırası (görüşe göre, en zayıftan): Egor Demin (ROS 150+ · görüş 2026-12-22); Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-24); Neemias Queta (ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-24)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Austin Reaves
+- Bırakılmaz (CORE / STASH): Austin Reaves, Tyler Herro, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H10 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · ↑ Top 100 (if minutes reach 28+) · görüş 2026-12-26 · H10 4 maç · son 3 maç: 23dk 9.0p 3.7r 1.0s 2.7 3PM FG %42 — Neemias Queta'den iyi değil (görüşe göre)
@@ -48,7 +48,7 @@ _Son maç günü: 2026-12-25_
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol); Rui Hachimura yokken 31dk (normalde 27); Rui Hachimura dönüşü ~27.12 bekleniyor (gelecek haftadan önce) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
   - son 4 maç: 24dk 10.8p 6.5r 1.5s 1.5b 1.2 3PM FG %50 · gelecek hafta 4 maç
 - **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-20
-  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 16); CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Aaron Wiggins yokken 27dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor
+  - Veride: dakikası arttı: son 3 maç 26dk (önceki maçlar 16); Aaron Wiggins yokken 27dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor; CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~29.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 27dk 13.3p 3.3r 2.3 3PM FG %48 · gelecek hafta 3 maç
 - **Max Strus (LAC)** — ROS Top 150–150+ · görüş 2026-12-24
   - Veride: dakikası arttı: son 3 maç 33dk (önceki maçlar 24); hücumda daha fazla top alıyor
@@ -57,13 +57,13 @@ _Son maç günü: 2026-12-25_
   - Veride: dakikası arttı: son 3 maç 29dk (önceki maçlar 22); hücumda daha fazla top alıyor; P.J. Washington yokken 27dk (normalde 22) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
   - son 3 maç: 27dk 16.3p 3.3r 1.0s 1.3b 3.0 3PM FG %46 · gelecek hafta 3 maç
 - **Zaccharie Risacher (DAL)** — ROS Top 150–150+ · görüş 2026-12-24
-  - Veride: hücumda daha fazla top alıyor; P.J. Washington yokken 29dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
+  - Veride: hücumda daha fazla top alıyor; Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; P.J. Washington yokken 29dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
   - son 3 maç: 32dk 16.3p 4.7r 1.7b 1.0 3PM FG %56 · gelecek hafta 3 maç
 - **Terrence Shannon Jr. (MIN)** — ROS 150+ · görüş 2026-12-15
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 25); ilk beşe girdi
   - son 1 maç: 24dk 16.0p 1.0r 1.0 3PM FG %62 · gelecek hafta 4 maç
 - **Kenrich Williams (OKC)** — ROS 150+ · görüş 2026-12-21
-  - Veride: ilk 5'te başladı (normalde yedek); Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Ajay Mitchell yokken 29dk (normalde 22); Ajay Mitchell sezonu kapattı — o maçta Jalen Williams, Chet Holmgren, Josh Dix oynamadı → büyük ihtimalle onların dakikası
+  - Veride: ilk 5'te başladı (normalde yedek); Jalen Williams yokken 25dk (normalde 7); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 25dk (normalde 7); Chet Holmgren dönüşü ~2.1 bekleniyor; Ajay Mitchell yokken 29dk (normalde 22); Ajay Mitchell sezonu kapattı — o maçta Cason Wallace, Jalen Williams, Chet Holmgren oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 28dk 10.0p 4.5r 1.5 3PM FG %55 · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -75,7 +75,7 @@ _Son maç günü: 2026-12-25_
 ## 6. Hafta
 - Bu hafta vs Game Time Decision (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, STL, 3PM, FG%, FT%, TO · geride AST, BLK · oynanan maç 21–20 · kalan maç 12–14
 - Gelecek hafta (H10, SRTKLR): benim ilk 10 39 maç vs SRTKLR 35
-- H10 önerilen ilk 10: Kel'el Ware 4, Sam Merrill† 4, Zach LaVine 4, Alex Caruso 4, Tyler Herro 4, Karl-Anthony Towns 3, Grayson Allen 4, Neemias Queta 4, Matisse Thybulle 4, Austin Reaves 4 · yedek: Egor Demin† 3, Norman Powell 3
+- H10 önerilen ilk 10: Kel'el Ware 4, Neemias Queta 4, Sam Merrill† 4, Matisse Thybulle 4, Grayson Allen 4, Zach LaVine 4, Austin Reaves 4, Alex Caruso 4, Tyler Herro 4, Karl-Anthony Towns 3 · yedek: Egor Demin† 3, Norman Powell 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm), Egor Demin G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - SRTKLR'a karşı tahmin (bu lineup'la): rahat önde — · çekişmeli PTS, REB, STL, BLK, 3PM, FG%, FT%, TO · geride — · punt: AST (72%)
 - En yakın alternatif: Norman Powell ↔ Sam Merrill (PTS +19%, REB -3%, FG% -3%, FT% -4%, TO -7%)
