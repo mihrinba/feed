@@ -12235,16 +12235,17 @@ function closeCmp(){ const el = $('#cmp'); if (el) el.classList.remove('on'); do
 // ---- F99 Compare teams (Serhat 12 Kas: "compare teams istiyorum — season total, avg, 14 days, 7 days"): two fantasy teams head to head in the
 // nine categories, same sheet as the player Compare. Season total = everything the lineups produced (Team stats → Season); Per week = that
 // divided by the weeks played; Last 14 / 7 days = what each week's locked starters did on the days inside the window (game logs).
-let TCMP = null, tcPer = (() => { try { const v = st.get('tcp'); return ['l7', 'l14', 'l30', 'proj'].includes(v) ? v : 'season'; } catch (e) { return 'season'; } })(),
+// K877 / S112 (Serhat 26 Ara 03:57): no 7 / 14 / 30-day windows — Week = the fantasy week being played now (W9), its locked starters' games
+let TCMP = null, tcPer = (() => { try { const v = st.get('tcp'); return v === 'proj' ? v : ['wk', 'l7', 'l14', 'l30'].includes(v) ? 'wk' : 'season'; } catch (e) { return 'season'; } })(),
   tcMode = (() => { try { const v = st.get('tcm'); return ['pg', 'p30'].includes(v) ? v : 'tot'; } catch (e) { return 'tot'; } })();
-const TCDAYS = {l7: 7, l14: 14, l30: 30};
+const tcWk = () => CUR || LASTP();
 // F102 (E5): "Next week (projected)" — each team's projected totals for the first week still to start, with the lineup set on Yahoo now
 const tcPW = () => XP() && typeof UP !== 'undefined' ? UP.find(x => pjKey(x)) || null : null;
 function tcData(per = tcPer){
   if (per === 'proj') { const U = tcPW(), acc = {}; if (U) Object.keys(U.lineups || {}).forEach(t => { acc[t] = projectWeek(U, t).pr; }); return {raw: acc, proj: U}; }
   if (per === 'season') return {raw: tcAcc()};
-  const td = D.demoLive ? D.demoLive.date : nbaDay(), lo = addDay(td, -TCDAYS[per]), acc = {};
-  W.forEach(x => { if (!x.start || x.end <= lo || x.start > td) return;
+  const td = D.demoLive ? D.demoLive.date : nbaDay(), wk = tcWk(), lo = wk ? addDay(wk.start, -1) : td, acc = {};
+  W.forEach(x => { if (!x.start || x !== wk) return;
     Object.keys(x.lineups || {}).forEach(t => { const a = acc[t] = acc[t] || {...zero(), gp: 0};
       roster(x, t).filter(s_ => s_.starter).forEach(s_ => ((D.glog || {})[s_.player] || []).forEach(r => { if (r[0] > lo && r[0] <= td && r[0] >= x.start && r[0] <= x.end && (r[2] || 0) > 0) { a.gp++; KEYS.forEach((k, i) => a[k] += r[i + 2] || 0); } })); }); });
   return {raw: acc}; }
@@ -12259,7 +12260,7 @@ function tcAcc(){ const LP = LASTP(), acc = {}; if (!played(LP)) return acc;
       const g = c.gp || 0, lft = x.final ? 0 : teamLeft(x, r.team); a.wk += g + lft ? g / (g + lft) : 0; }); });
   return acc; }
 const TCK = {fg: a => a.fga ? a.fgm / a.fga : null, ft: a => a.fta ? a.ftm / a.fta : null, tpm: a => a.tpm, pts: a => a.pts, reb: a => a.reb, ast: a => a.ast, stl: a => a.stl, blk: a => a.blk, tov: a => a.tov};
-function tcHTML(){ if (tcPer === 'proj' && !tcPW()) tcPer = 'season'; const PJW = tcPer === 'proj' ? tcPW() : null; const [A, B] = TCMP, R = tcData().raw, a = R[A], b = R[B], k_ = x => tcMode === 'pg' ? 1 / (x.gp || 1) : tcMode === 'p30' ? 30 / (x.gp || 1) : 1;
+function tcHTML(){ if (tcPer === 'proj' && !tcPW()) tcPer = 'season'; if (tcPer === 'wk' && !tcWk()) tcPer = 'season'; const PJW = tcPer === 'proj' ? tcPW() : null; const [A, B] = TCMP, R = tcData().raw, a = R[A], b = R[B], k_ = x => tcMode === 'pg' ? 1 / (x.gp || 1) : tcMode === 'p30' ? 30 / (x.gp || 1) : 1;
   const val = (x, k) => { if (!x || !x.gp) return null; const v = TCK[k](x); return v == null ? null : (k === 'fg' || k === 'ft') ? v : v * k_(x); };
   const fmt = (v, k) => v == null ? '–' : (k === 'fg' || k === 'ft') ? v.toFixed(3).replace(/^0/, '') : tcMode === 'pg' ? v.toFixed(1) : String(Math.round(v));
   let wa = 0, wb = 0;
@@ -12270,9 +12271,9 @@ function tcHTML(){ if (tcPer === 'proj' && !tcPW()) tcPer = 'season'; const PJW 
   const teams = Object.keys(D.rosters || {}).sort((p, q) => SN(p).localeCompare(SN(q)));
   const side = (t, x, i) => `<label class="tcs${i ? ' r' : ''}" style="--tc:${TCOL(t)}"><i class="tcav">${esc(((D.abbr || {})[t] || SN(t)).slice(0, 3).toUpperCase())}</i><span><b>${SN(t)} <u>▾</u></b><small>${x && x.gp ? (PJW ? `<i class="pjv pjg">${x.gp.toFixed(1)}</i>${x.gs ? '/' + x.gs : ''} GP` : Math.round(x.gp) + ' GP') : 'no games'}</small></span>
     <select data-tcs="${i}" aria-label="Team ${i + 1}">${teams.map(o => `<option value="${esc(o)}"${o === t ? ' selected' : ''}${o === TCMP[1 - i] ? ' disabled' : ''}>${SN(o)}</option>`).join('')}</select></label>`;
-  const PER = [['season', 'Season'], ['l7', 'Week'], ['l14', '2 wks'], ['l30', 'Month']].concat(tcPW() ? [['proj', 'Next wk']] : []), MODE = [['tot', 'Total'], ['pg', 'Per game'], ['p30', 'Per 30 GP']];
+  const PER = [['season', 'Season']].concat(tcWk() ? [['wk', 'W' + tcWk().week]] : []).concat(tcPW() ? [['proj', 'Next wk']] : []), MODE = [['tot', 'Total'], ['pg', 'Per game'], ['p30', 'Per 30 GP']];
   const ctl = `<div class="tcctl"><div class="tcmode tcperb" role="group" aria-label="Period">${PER.map(([k, l]) => `<button data-tcpb="${k}" aria-pressed="${tcPer === k}"${k === 'proj' ? ' class="pjv"' : ''}>${l}</button>`).join('')}</div><div class="tcmode tcsc3" role="group" aria-label="Scale">${MODE.map(([k, l]) => `<button data-tcm="${k}" aria-pressed="${tcMode === k}">${l}</button>`).join('')}</div></div>`;
-  const note = PJW ? `Projected totals of Week ${PJW.week} for the lineups set on Yahoo now${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games' : ''}.` : `${tcPer === 'season' ? 'Everything the weekly lineups produced this season' : `What each week’s starters did in the last ${TCDAYS[tcPer]} days`}${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games (about one week)' : ''}.`;
+  const note = PJW ? `Projected totals of Week ${PJW.week} for the lineups set on Yahoo now${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games' : ''}.` : `${tcPer === 'season' ? 'Everything the weekly lineups produced this season' : `What each team’s locked starters did in Week ${(tcWk() || {}).week} so far`}${tcMode === 'pg' ? ', per player game' : tcMode === 'p30' ? ', scaled to 30 player games (about one week)' : ''}.`;
   return `<div class="cpg tcg"><div class="cptop"><button class="cpbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back</button><b>Compare teams</b><button class="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="cp2"><div class="tchd tchd2">${side(A, a, 0)}<div class="tcsc2"><div><b class="${wa > wb ? 'w' : ''}">${wa}</b><i>–</i><b class="${wb > wa ? 'w' : ''}">${wb}</b></div><small>categories</small></div>${side(B, b, 1)}</div>${ctl}<div class="cprs">${rows}</div><p class="tcnote">${note}</p></div></div>`; }
 function tcBind(el){ el.querySelector('.cpbk').onclick = el.querySelector('.cpx').onclick = () => history.back(); el.onclick = e => { if (e.target === el) history.back(); };

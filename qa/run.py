@@ -757,12 +757,12 @@ PROBE = r"""
   // R147 (Serhat 13 Kas: Games'te maçın altında yalnız "Back" / "Bench → starter" çipli, yazısız satırlar): Analysis listesindeki her girdinin yazısı var
   document.querySelectorAll('.gl-tb .gl-ti, tr.gl-nt').forEach(e => { if (!e.querySelector('.gl-tx') || !e.querySelector('.gl-tx').textContent.trim()) add('R147', `yazısız analiz girdisi: ${(e.querySelector('[data-pc]') || e).textContent.trim().slice(0, 20)}`); });
   // R146 (F99, Serhat 12 Kas; ikinci tur: telefonda dönem satırı karttan taşmış, "vs" skora binmişti ve bu kural yakalamamıştı — kutu sığıyordu,
-  // içi kayıyordu): Compare teams — dönem seçici (4 seçenek), Total / Per game / Per 30 GP, 9 satır; hiçbir kutunun içi kaymaz (scrollWidth),
+  // içi kayıyordu): Compare teams — dönem seçici (Season, şu anki hafta; K877), Total / Per game / Per 30 GP, 9 satır; hiçbir kutunun içi kaymaz (scrollWidth),
   // hiçbir parça kartın dışına çıkmaz, başlık parçaları birbirine binmez
   if (view === 'tcmp') { const c = document.querySelector('#cmp.on .tcg');
     if (!c) add('R146', 'Compare teams açılmadı');
     else { const card = c.querySelector('.cp2').getBoundingClientRect(), no = c.querySelectorAll('[data-tcpb]:not([data-tcpb=proj])').length, nm_ = c.querySelectorAll('[data-tcm]').length, nr = c.querySelectorAll('.tcr').length, ns = c.querySelectorAll('select[data-tcs]').length;
-      if (no !== 4) add('R146', `${no} dönem seçeneği (4 olmalı)`); if (nm_ !== 3) add('R146', `${nm_} ölçek düğmesi (3 olmalı)`); if (nr !== 9) add('R146', `${nr} kategori satırı (9 olmalı)`); if (ns !== 2) add('R146', `${ns} takım seçici (2 olmalı)`);
+      if (no !== 2) add('R146', `${no} dönem seçeneği (2 olmalı: Season, W<n> — K877)`); if (nm_ !== 3) add('R146', `${nm_} ölçek düğmesi (3 olmalı)`); if (nr !== 9) add('R146', `${nr} kategori satırı (9 olmalı)`); if (ns !== 2) add('R146', `${ns} takım seçici (2 olmalı)`);
       [...c.querySelectorAll('.cp2 *')].forEach(e => { const r = e.getBoundingClientRect(); if (!r.width || e.matches('select[data-tcs], option')) return;
         if (r.right > card.right + 1 || r.left < card.left - 1) add('R146', `kartın dışında: ${e.tagName.toLowerCase()}.${String(e.className).split(' ')[0]} "${(e.textContent || '').trim().slice(0, 14)}" (${Math.round(r.left)}–${Math.round(r.right)} / ${Math.round(card.left)}–${Math.round(card.right)})`);
         if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible' && !e.matches('.tcs b')) add('R146', `içi kayıyor / kesik: .${String(e.className).split(' ')[0]} (${e.scrollWidth} > ${e.clientWidth})`); });
