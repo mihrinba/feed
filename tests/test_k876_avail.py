@@ -1,0 +1,51 @@
+"""K873 / K875 / K876 (Serhat 25–26 Ara, Diabate): injury type, course, named out games and the stale re-dated comment."""
+import datetime as dt, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from collectors import avail as AV  # noqa: E402
+
+D = dt.date
+
+
+def test_kind():
+    assert AV.kind_of({"short": "Diabate (concussion) is out for Saturday's game."}) == "concussion"
+    assert AV.kind_of({"short": "Lue said that Wagler is day-to-day due to groin soreness", "long": "Head coach ..."}) == "soft"
+    assert AV.kind_of({"short": "X (personal) won't play Friday."}) == "illness"
+    assert AV.kind_of({"short": "X (right ankle sprain) is out."}) == "joint"
+
+
+def test_state_course():
+    out = {"status": "Out", "short": "Diabate (concussion) has been ruled out for Saturday's game.", "date": "2026-12-25", "return": "2026-12-26"}
+    assert AV.state_of(out, None, D(2026, 12, 25)) == "out_next"
+    assert AV.state_of(out, {"status": "Day-To-Day", "short": "questionable"}, D(2026, 12, 25)) == "out_down"
+    assert AV.state_of({**out, "short": "X will miss both games of the back-to-back."}, None, D(2026, 12, 25)) == "out_multi"
+    assert AV.state_of({**out, "return": "2027-01-18"}, None, D(2026, 12, 25)) == "out_far"
+    # ESPN still says Out, the comment already says questionable → day-to-day; probable → no discount
+    assert AV.state_of({**out, "short": "DiVincenzo (Achilles) is listed as questionable for Friday's game."}, None, D(2026, 12, 25)) == "dtd"
+    assert AV.state_of({"status": "Day-To-Day", "short": "X (knee) is probable for Friday."}) is None
+
+
+def test_named_out_and_stale():
+    games = [D(2026, 12, 23), D(2026, 12, 26), D(2026, 12, 27), D(2026, 12, 29), D(2026, 12, 30)]
+    sat = {"status": "Out", "short": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks.", "date": "2026-12-25"}
+    assert AV.out_days(sat, games, D(2026, 12, 25)) == [D(2026, 12, 26)]
+    # K873: Wednesday's comment re-dated to Friday names the game already played (23rd), not the 30th
+    wed = {"status": "Day-To-Day", "short": "Diabate (concussion) is out for Wednesday's game against the Magic.", "date": "2026-12-25"}
+    assert AV.out_days(wed, games, D(2026, 12, 25)) == []
+
+
+def test_table_built():
+    T = json.load(open(os.path.join(ROOT, "config/avail.json")))
+    for st in AV.STATES:
+        assert len(T["all"][st]) == 3 and all(0 < x < 1 for x in T["all"][st])
+    for kd in AV.KINDS:
+        for st in AV.STATES:
+            f = T["kinds"][kd][st]
+            assert f == sorted(f)          # a later game is never less likely
+
+
+def test_site_uses_it():
+    t = open(os.path.join(ROOT, "site/template.html"), encoding="utf-8").read()
+    assert "function avNamed(" in t and "!avNamed(name).stale" in t and "avFactor(n, d)" in t
+    assert re.search(r'"avail":\s*\{k:', open(os.path.join(ROOT, "site/build.py"), encoding="utf-8").read())

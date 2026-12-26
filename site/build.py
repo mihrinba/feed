@@ -1786,10 +1786,12 @@ def main():
         "nres": game_results(),   # F24
         # F111 / K301: questionable rates (player / team / league) for the live projection
         "qr": (lambda Q: {"league": Q.get("league"), "teams": Q.get("teams") or {}, "players": {n: v[0] for n, v in (Q.get("players") or {}).items()}})(load_json(os.path.join(os.path.dirname(RAW), "q_rates.json"), {}) or {}),
-        "proj": (lambda P: {"weeks": P.get("weeks"), "today": P.get("today"), "pv": P.get("pv"), "players": {n: {"src": v.get("src"), "why": v.get("why", ""), "min": v.get("min"), "w": v.get("w"), "b2b": v.get("b2b"),
+        "proj": (lambda P: {"weeks": P.get("weeks"), "today": P.get("today"), "pv": P.get("pv"),
+                            # K876: the short-window table (type × course → next 3 games) for the live injury report on the site
+                            "avail": {k: (load_json(os.path.join(ROOT, "config", "avail.json"), {}) or {}).get(k) for k in ("kinds", "all")}, "players": {n: {"src": v.get("src"), "why": v.get("why", ""), "min": v.get("min"), "w": v.get("w"), "b2b": v.get("b2b"),
                  # F102 (v2): week totals + game-by-game chances and minutes (the site adds "done so far + still expected"), what was pulled toward his
                  # career, the shot mix, the day-to-day call, how often he plays, the rest-of-season rank
-                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg", "mate")}} if v.get("ros") else {}),
+                 **{k: v[k] for k in ("adj", "shot", "dtd", "gp_rate", "avail") if v.get(k)}, **({"ros": {kk: v["ros"].get(kk) for kk in ("rank", "rank_tot", "g", "min", "pg", "mate")}} if v.get("ros") else {}),
                  **{k: {kk: v[k][kk] for kk in ("week", "g", "g_sched", "drop", "pg", "tot", "days") if kk in v[k]} for k in ("cur", "next") if v.get(k)},
                  # F117 (Serhat 16 Kas 08:42): the week after next for the Matchups tab; Serhat 19 Kas 21:29: up to W+4; 28 Kas 17:41: every week to the playoffs
                  **{k: {kk: v[k][kk] for kk in (("week", "g", "g_sched", "drop", "pg", "tot", "days") if int(k[4:]) <= 4 else ("week", "g", "tot")) if kk in v[k]} for k in v if k.startswith("next") and k[4:].isdigit() and v.get(k)}} for n, v in (P.get("players") or {}).items()}})(

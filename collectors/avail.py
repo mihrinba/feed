@@ -1,0 +1,119 @@
+"""K876 (Serhat 26 Ara 03:23 / 03:26): sakatlık raporundaki oyuncunun kısa vadeli oynama olasılığı — tür ve seyir.
+
+Uzun sakatlıkta ESPN'in dönüş tarihi esas (ondan çok sapılmaz). Bu modül yalnız ESPN'in olasılık vermediği kısa pencereyi
+ayarlar: day-to-day / questionable, gün gün Out, Q'dan Out'a düşen, önceden çoklu maç açıklanan; sayım ESPN'in dönüş tarihindeki
+ilk maçtan (tarih yoksa sıradaki maçtan) başlar. Tablo `config/avail.json` (`tools/avail_calib.py` geçmiş rapor + box'tan kurar).
+
+- `kind_of(entry)`  → concussion / illness / rest / soft / joint / other (ESPN metnindeki parantezden, yoksa metinden)
+- `state_of(entry, prev)` → dtd / doubtful / out_next / out_down / out_multi / out_far (None = raporda değil)
+- `out_days(entry, games)` → yorumun adını verdiği maç günleri ("out for Saturday's game", "both ends of the back-to-back")
+- `factors(entry, prev)` → [p1, p2, p3]: ESPN dönüş tarihindeki (yoksa sıradaki) ilk 3 maçın oynama olasılığı
+"""
+import datetime as dt, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KINDS = ["concussion", "illness", "rest", "soft", "joint", "other"]
+STATES = ["dtd", "doubtful", "out_next", "out_down", "out_multi", "out_far"]
+
+_KIND_RE = [
+    ("concussion", r"concuss|head injury|head \(|\(head\)|protocol"),
+    ("illness", r"illness|sick|flu|personal|family|bereave|birth|virus|gastro|migraine|non-covid"),
+    ("rest", r"\brest\b|management|load|maintenance|back-to-back"),
+    ("soft", r"hamstring|calf|groin|quad|adductor|thigh|abdominal|oblique|achilles|hip flexor|strain|pull"),
+    ("joint", r"ankle|knee|foot|toe|heel|wrist|hand|finger|thumb|shoulder|back|hip|elbow|neck|rib|plantar|sprain|bone|fracture|tendin"),
+]
+MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|back-to-back|at least (?:the )?(?:next |two|three|a few|several|first half)|"
+                      r"re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests)|"
+                      r"weeks?\b|remainder|indefinitely|extended)", re.I)
+DAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5, "sunday": 6}
+OUT_DAY_RE = re.compile(r"\b(?:out|miss|sit(?:ting)? out|ruled out|won'?t play|will not play|not play)\b[^.]*?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)'?s?\b", re.I)
+
+
+def kind_of(e):
+    t = ((e or {}).get("short") or "") + " " + ((e or {}).get("long") or "")
+    m = re.search(r"\(([^)]{2,60})\)", (e or {}).get("short") or "")
+    for src in ([m.group(1)] if m else []) + [t]:
+        for k, rx in _KIND_RE:
+            if re.search(rx, src, re.I):
+                return k
+    return "other"
+
+
+def _call(e):
+    m = re.search(r"\b(questionable|doubtful|probable|available|game-time decision|out)\b", (e or {}).get("short") or "", re.I)
+    return (m.group(1).lower() if m else "")
+
+
+def state_of(e, prev=None, today=None):
+    """prev = the same player's entry in the previous day's report (None = not on it)."""
+    if not e:
+        return None
+    c0 = _call(e)
+    if c0 in ("probable", "available"):
+        return None                   # expected to play: no short-window discount
+    if e.get("status") == "Out" and c0 in ("questionable", "game-time decision"):
+        return "dtd"                  # ESPN still says Out, its comment already says questionable (DiVincenzo 25 Ara)
+    if e.get("status") == "Out":
+        ret, d0 = e.get("return"), today or (dt.date.fromisoformat(e["date"][:10]) if e.get("date") else None)
+        if ret and d0 and (dt.date.fromisoformat(ret[:10]) - d0).days > 7:
+            return "out_far"
+        if MULTI_RE.search((e.get("short") or "") + " " + (e.get("long") or "")):
+            return "out_multi"
+        if prev and prev.get("status") != "Out":
+            return "out_down"
+        return "out_next"
+    c = _call(e)
+    if c == "doubtful":
+        return "doubtful"
+    if c == "out":            # Day-To-Day with an "out for X's game" comment → a day-by-day Out
+        return "out_down" if prev and prev.get("status") != "Out" and _call(prev) != "out" else "out_next"
+    return "dtd"
+
+
+def out_days(e, games, today):
+    """K875: the game days the comment names as missed — "out for Saturday's game" → the next Saturday game on / after today;
+    "both ends of the back-to-back" → the next two games if they are on consecutive days. Only for an entry written in the last 2 days."""
+    if not e:
+        return []
+    try:
+        wrote = dt.date.fromisoformat((e.get("date") or "")[:10])
+    except ValueError:
+        return []
+    if (today - wrote).days > 2:
+        return []
+    t = (e.get("short") or "") + " " + (e.get("long") or "")
+    up = sorted(g for g in games if g >= today)
+    out = set()
+    allg = sorted(games)
+    for m in OUT_DAY_RE.finditer(t):
+        wd = DAYS[m.group(1).lower()]
+        # K873: ESPN re-dates an unchanged comment — the named game is the team's game on that weekday nearest the comment's date;
+        # if that one is already played, the comment is stale and names nothing to come
+        c = sorted((g for g in allg if g.weekday() == wd and abs((g - wrote).days) <= 7), key=lambda g: (abs((g - wrote).days), -g.toordinal()))
+        if c and c[0] >= today:
+            out.add(c[0])
+    if re.search(r"\b(both ends of|both games of|entire) (?:the |this |a )?back-to-back", t, re.I) and len(up) >= 2 and (up[1] - up[0]).days == 1:
+        out.update(up[:2])
+    elif re.search(r"first half of (?:the |this |a |charlotte's |its |their |\w+'s )?(?:upcoming )?back-to-back", t, re.I) and up:
+        out.add(up[0])
+    return sorted(out)
+
+
+_TABLE = None
+
+
+def table():
+    global _TABLE
+    if _TABLE is None:
+        p = os.path.join(ROOT, "config/avail.json")
+        _TABLE = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return _TABLE
+
+
+def factors(e, prev=None, today=None):
+    st = state_of(e, prev, today)
+    if not st:
+        return None, None, []
+    T = table()
+    f = ((T.get("kinds") or {}).get(kind_of(e)) or {}).get(st) or (T.get("all") or {}).get(st) or []
+    return st, kind_of(e), list(f)

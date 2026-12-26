@@ -9622,7 +9622,40 @@ function pjLiveP(n, d, p){ const q = pjLiveP0(n, d, p), tg = (D.inj || {})[n];
   // K862 (Serhat 19 Ara 23:11, Powell Q at 46% → 0 GP with Whole games): with Whole games on, a questionable / day-to-day player (Q, GTD, DTD) counts as playing
   if (wholeG && q > 0 && (tg === 'Q' || tg === 'GTD' || tg === 'DTD')) return 1;
   return pjWhole(q); }
-function pjLiveP0(n, d, p){ if (!D.injAt || D.demoLive) return p; const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
+// K875 / K876 / K873 (Serhat 25–26 Ara, Diabate): the live injury comment's named game ("out for Saturday's game") is out; a comment whose
+// named weekday is nearer a game already played than one to come is stale (ESPN re-dates an unchanged comment) — no out game, no live line;
+// then the short window: type (concussion / illness / rest / soft tissue / joint) × course → his next 3 games (config/avail.json)
+const AVK = [['concussion', /concuss|head\b|protocol/i], ['illness', /illness|sick|flu|personal|family|bereave|birth|virus|gastro|migraine|non-covid/i],
+  ['rest', /\brest\b|management|load|maintenance/i], ['soft', /hamstring|calf|groin|quad|adductor|thigh|abdominal|oblique|achilles|hip flexor|strain|pull/i],
+  ['joint', /ankle|knee|foot|toe|heel|wrist|hand|finger|thumb|shoulder|back|hip|elbow|neck|rib|plantar|sprain|bone|fracture|tendin/i]];
+const avKind = t => { const m = String(t || '').match(/\(([^)]{2,60})\)/); for (const x of (m ? [m[1]] : []).concat([String(t || '')])) for (const [k, rx] of AVK) if (rx.test(x)) return k; return 'other'; };
+const AVWD = {sunday: 0, monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6};
+const avDD = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+const avTeamDays = n => { const tm = (D.nbaTeam || {})[n]; return tm ? Object.keys(D.nsched || {}).filter(d => (D.nsched[d] || []).some(g => g[0] === tm || g[1] === tm)).sort() : []; };
+const AVC = {};
+function avNamed(n){ const IC = (D.injC || {})[n], key = IC ? IC.c + '|' + IC.at : ''; if (!IC || !IC.c) return {out: [], stale: false};
+  if (AVC[n] && AVC[n].k === key) return AVC[n].v;
+  const wrote = String(IC.at || '').slice(0, 10) || nbaDay(), today = nbaDay(), all = avTeamDays(n), out = new Set(); let stale = false, named = 0;
+  const rx = /\b(?:out|miss(?:es|ing)?|ruled out|won'?t play|will not play|not play|sit(?:s|ting)? out)\b[^.]*?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/ig; let m;
+  while ((m = rx.exec(IC.c))) { named++; const wd = AVWD[m[1].toLowerCase()], c = all.filter(d => new Date(d + 'T12:00:00Z').getUTCDay() === wd && Math.abs(avDD(wrote, d)) <= 7);
+    const hit = c.sort((a, b) => Math.abs(avDD(wrote, a)) - Math.abs(avDD(wrote, b)) || (a < b ? 1 : -1))[0];
+    if (!hit) continue; if (hit < today) stale = true; else out.add(hit); }
+  if (/\b(both ends of|both games of|entire) (?:the |this |a )?back-to-back/i.test(IC.c)) { const up = all.filter(d => d >= today); if (up.length > 1 && avDD(up[0], up[1]) === 1) { out.add(up[0]); out.add(up[1]); } }
+  const v = {out: [...out].sort(), stale: stale && !out.size}; AVC[n] = {k: key, v}; return v; }
+function avState(n){ const tg = (D.inj || {})[n], IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, ms = (x.avail || {}).state, r = (D.injRetL || {})[n];
+  if (!tg || tg === 'P') return null;
+  if (tg === 'O') { if (r && avDD(nbaDay(), r) > 7) return null;
+    if (/\b(both (?:games|ends)|back-to-back|at least (?:the )?(?:next |two|three|a few|several)|re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests))/i.test(IC.c || '')) return 'out_multi';
+    return ms === 'dtd' || ms === 'doubtful' ? 'out_down' : 'out_next'; }
+  return tg === 'D' ? 'doubtful' : 'dtd'; }
+function avFactor(n, d){ const st = avState(n), A = (D.proj || {}).avail || {}; if (!st || !A.kinds) return null;
+  const IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, kd = (x.avail || {}).kind || avKind(IC.c), f = ((A.kinds || {})[kd] || {})[st] || (A.all || {})[st];
+  if (!f) return null; const today = nbaDay(), r = (D.injRetL || {})[n], outs = avNamed(n).out, tg = (D.inj || {})[n];
+  const win = avTeamDays(n).filter(z => z >= today && !outs.includes(z) && !(tg === 'O' && r && z < r)), j = win.indexOf(d);
+  return j >= 0 && j < f.length ? f[j] : null; }
+function pjLiveP0(n, d, p){ if (!D.injAt || D.demoLive) return p; const q = pjLiveP1(n, d, p); if (avNamed(n).out.includes(d)) return 0;
+  const f = avFactor(n, d); return f == null ? q : Math.min(q, f); }
+function pjLiveP1(n, d, p){ const tg = (D.inj || {})[n], today = nbaDay(), r = (D.injRetL || {})[n];
   if (d === today) return tg === 'O' ? 0 : tg === 'D' ? .25 : (tg === 'Q' || tg === 'GTD' || tg === 'DTD') ? Math.min(p || 1, qRate(n)) /* K569: a live DTD / Q replaces the morning's 0 (D. White) */ : (!tg || tg === 'P') ? 1 : p;
   if (tg === 'O' && r && d < r) return 0;
   // K863 (Serhat 20 Ara 00:12, Herro: "artık Q değil, niye 2.5"): the projection's injury discount (dtd) covers his next game(s); before 13:00
@@ -11306,7 +11339,7 @@ function feedBlock(name){ const OL = outlookBlock(name); const T = (D.tags || {}
   if (injNew && !(name in (D.inj || {})) && /\b(questionable|doubtful|out|game-time|day-to-day|probable)\b/i.test(injNew.t) && Date.now() - Date.parse(injNew.at) < 4 * 864e5 && !(clrNew && clrNew.at >= injNew.at))
     { const ca = D.injAt ? new Date(D.injAt).toISOString() : new Date().toISOString();
     items.push({at: ca, h: `<div class="v1n clr v2n" data-at="${esc(ca)}"><div class="v1hd"><span class="v1tg v1tg-c">Cleared</span></div><p>No longer on the injury report.</p><div class="v1m">ESPN injury report${D.injAt ? ' (live) · ' + day(ca) : ''}</div></div>`}); }
-  if (IC && IC.c && !dupIC) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span></div><p class="v1icl">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
+  if (IC && IC.c && !dupIC && !avNamed(name).stale) items.push({at: IC.at || new Date().toISOString(), h: `<div class="v1n i live v2n" data-at="${esc(IC.at || '')}"><div class="v1hd"><span class="v1tg v1tg-i">Injury</span></div><p class="v1icl">${esc(IC.c)}</p><div class="v1m">ESPN injury report (live)${IC.at ? ' · ' + day(IC.at) : ''}</div></div>`});
   const USED = new Set(Object.values(UND));
   // K641 (Serhat 23 Kas 19:10, Bassey): a box-score recap ("recorded 13 points … during Sunday's win") of a game we wrote a game note on says nothing new — not shown; without our note it stays
   const RECAP = /\b(recorded|ended with|finished with|posted|totaled|tallied|produced|logged|supplied|contributed|had)\b[^.]*\b(points?|rebounds?|assists?)\b/i, GN = adv.filter(x => x.kind === 'game' && x.date).map(x => x.date);

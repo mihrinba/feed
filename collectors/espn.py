@@ -236,8 +236,30 @@ def injuries():
                         "return": ((it.get("details") or {}).get("returnDate") or "")[:10]})
     if out:
         cleared(out)
+        course(out)
     save_json(os.path.join(RAW, "espn_injuries.json"), out)
     return out
+
+
+def course(out):
+    """K876 (Serhat 26 Ara 03:23: "out'tan sonra q olup out olan farklı"): each entry carries `prev` — the player's previous state on the
+    report ({status, short, at}) when it changed in the last 2 days (Q → Out is a downgrade; Out → Q nearly back) — and `since`, the first
+    day of this stay on the report. collectors/avail.py reads both."""
+    try:
+        old = {i["name"]: i for i in json.load(open(os.path.join(RAW, "espn_injuries.json"), encoding="utf-8")) or [] if i.get("name")}
+    except Exception:
+        old = {}
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for i in out:
+        o = old.get(i["name"])
+        if not o:
+            i["since"] = today.isoformat()
+            continue
+        i["since"] = o.get("since") or today.isoformat()
+        if (o.get("status"), o.get("short")) != (i.get("status"), i.get("short")):
+            i["prev"] = {"status": o.get("status", ""), "short": o.get("short", ""), "at": today.isoformat()}
+        elif o.get("prev") and (today - dt.date.fromisoformat(o["prev"].get("at", "2000-01-01"))).days <= 2:
+            i["prev"] = o["prev"]
 
 
 def cleared(out):

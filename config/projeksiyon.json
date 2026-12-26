@@ -1,6 +1,6 @@
 {
  "_": "F102 projeksiyon sürümleri (docs/projeksiyon.md F2-F5). 'active' = sitede ve yorumlarda kullanılan sürüm; eskiye dönmek = bu satırı değiştirmek. Sürüm silinmez. Yeni sürüm: buraya ekle, tools/proj_eval.py --backtest ile ölç, geçerse 'active' yap ve aşağıdaki 'log'a yaz.",
- "active": "v14e",
+ "active": "v14f",
  "log": [
   "v1 (4 Kas 2026, F32): pencere karışımı (sezon / 14 gün / 7 gün / geçen sezon), tek dakika, B2B dinlenmesi; uzun döneme çekme yok.",
   "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası.",
@@ -14,7 +14,8 @@
   "v4 eki KR-67 (28 Kas 2026, Serhat; J. Collins 17 / 17 maçla 0.84): oynama oranında bu sezonun maçları geçmiş sezonlarınkinin 3 katı sayılır (gp_rate_cur_w = 3). Collins 0.84 → 0.86 (bir maç kaçırsa 0.85), Goodwin bu sezon 4 kaçırdı 0.89 → 0.87, Bassey 0.82 → 0.86; uçurum yok, her maç oranı biraz oynatır.",
   "v7–v13 (2 Ara 2026, K784, ETKİN DEĞİL): tam yeniden oynatma W3–W6 (tools/proj_replay.py: o haftanın başındaki görüş, ESPN raporu, takım notları git geçmişinden) → reports/proj_eval/replay.md. v7 k_att p2 250→150; v8 + ret_slip [0.6, 7] (ESPN'in kendi dönüş tarihinden sonraki 7 günün maçları ×0.6); v9 + FT 150; v10 p2 100; v11 yalnız ret_slip 0.6; v12 ret_slip 0.8; v13 0.7 / 4 gün. Sonuç: p2 / FT çekmesini zayıflatmak FG% / FT% hatasını değiştirmiyor (kalan FG% 4.10 → 4.11, yön +0.30 → +0.24; FT 6.72 → 6.68). ret_slip ESPN tarihli 15+ dk oyuncuların maç sayısını düzeltiyor (W3–W6 toplam 140 beklenen / 90 oynadı → 0.6 ile 84, 0.8 ile 112) ama eşleşme kadrolarında bu oyuncular tarihte dönüyor: kategori kazananı 183 → 180–181 / 252. Hiçbiri v4'ü geçmedi; v4 kalır. K784'ün '%30 fazla maç' bulgusu çoğunlukla 15 dk altı, sakat olmayan rotasyon dışı oyunculardan (W5 +63, W6 +86 maç): eşleşmeyi etkilemiyor.",
   "v14a–v14d (4 Ara 2026, K749/K787/K760/K798; Serhat 4 Ara \"yap\"): tam yeniden oynatma W3–W6 → reports/proj_eval/replay_v14_switches.md (dört anahtar) ve replay.md (v4 ↔ v14d). v14a team_min (takım dakikası 240'a, 0.85–1.10): PTS yönü +0.41 → +0.31 ama PTS hatası 3.31 → 3.35, kategori 182/252 (v4 183) → alınmadı. v14b dtd_tail (veriyle gelen day-to-day sonraki 2 maça da indirim): şüpheli grubun beklenen / oynadığı W3 11.1/14 → 19.9/20, W6 20.2/24 → 26.6/29; maç hatası 0.42 → 0.41. v14c rookie (kolej önseli p2 / FT −0.03, TOV ×1.25, 15 NBA maçından sonra çekme ¼): FG% kalan yön +0.50 → +0.42, FT% kalan +0.61 → +0.45, kategori 185/252. v14d = v14b + v14c: maç 0.41, kategori 185/252, FG%/FT% hataları v4'ten küçük (FT% hafta yönü −0.27 → −0.42, hatası 9.02 → 8.99). ETKİN: v14d.",
-  "v14e (22 Ara 2026, K867): sağlam oyuncunun maç oranı kötümserdi (%50–85 bandı dediğimizden 5–19 puan fazla oynadı) — gp_rate önseli [0.95, 40] → [0.95, 80], kısa yokluk eşiği 10 → 5 maç. Geriye dönük W5–W8: maç hatası 0.517 → 0.505, maç yönü −0.047 → −0.008, PTS 13.84 → 13.75, kategori kazananı 174 → 176 / 252. L3 etkisi (KR-66 %80 eşiği gp_rate'i okuyor) sonraki iyileştirme turunda eval_rules ile ölçülür."
+  "v14e (22 Ara 2026, K867): sağlam oyuncunun maç oranı kötümserdi (%50–85 bandı dediğimizden 5–19 puan fazla oynadı) — gp_rate önseli [0.95, 40] → [0.95, 80], kısa yokluk eşiği 10 → 5 maç. Geriye dönük W5–W8: maç hatası 0.517 → 0.505, maç yönü −0.047 → −0.008, PTS 13.84 → 13.75, kategori kazananı 174 → 176 / 252. L3 etkisi (KR-66 %80 eşiği gp_rate'i okuyor) sonraki iyileştirme turunda eval_rules ile ölçülür.",
+  "v14f (26 Ara 2026, K873–K876): v14e + avail. Tablo bu sezonun 2026-10-30 → 12-25 sabah raporları + box score'dan (rotasyon oyuncusu: 5+ maç, 15+ dk; her sakatlık dönemi tek ağırlık). Örn. tüm türler, ESPN tarihindeki ilk maç: day-to-day %53, gün gün Out %47, Q→Out %36, beyin sarsıntısı Q→Out %27. Geriye dönük ölçüm sonraki iyileştirme turunda (proj_eval)."
  ],
  "versions": {
   "v1": {
@@ -966,6 +967,69 @@
     ]
    },
    "_": "K867 (iyileştirme turu 22 Ara, Serhat 22 Ara 'hallet'): sağlam oyuncuda maç oranı kötümserdi — gp_rate önseli 40 → 80 maç, kısa yokluk eşiği 10 → 5 maç. Geriye dönük W5–W8 (yalnız formül): maç hatası 0.517 → 0.505, maç yönü −0.047 → −0.008, PTS 13.84 → 13.75, kategori 174 → 176 / 252"
+  },
+  "v14f": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    80
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 5,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "dtd_tail": [
+    0.85,
+    0.93
+   ],
+   "rookie": {
+    "p2": -0.03,
+    "ft": -0.03,
+    "tov": 1.25,
+    "k_after": [
+     15,
+     0.25
+    ]
+   },
+   "_": "K876 (Serhat 26 Ara 'düzelt hepsini'): v14e + sakatlık sonrası kısa pencere tablosu (config/avail.json, tools/avail_calib.py): tür × seyir → ESPN tarihindeki ilk 3 maçın oynama olasılığı; yorumda adı geçen 'out' maçı 0 (K875). Uzun sakatlık (ESPN tarihi 8+ gün) ESPN tarihiyle kalır.",
+   "avail": true
   }
  }
 }

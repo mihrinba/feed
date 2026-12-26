@@ -24,6 +24,8 @@ import argparse, collections, datetime as dt, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
+sys.path.insert(0, ROOT)
+from collectors import avail as AV  # noqa: E402
 from seasons import BOX, LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, prev_season, PREV  # noqa: E402
 
 OUT = os.path.join(NBA_SEASON, "proj_week.json")
@@ -580,6 +582,20 @@ def project(today=None, version=None, asof=False, inputs=None):
             dp, dn, dfrom = (qr if icall == "questionable" else P["dtd"]["doubtful"]), 1, "data"
         else:
             dp, dn, dfrom = 1.0, 0, ""
+        # K876 (Serhat 26 Ara 03:23 / 03:26): the short window after an injury listing — the type (concussion / illness / rest / soft
+        # tissue / joint) and the course (day-to-day, day-by-day Out, Q → Out, several games announced) set the chance of his next 3 games,
+        # from this season's reports and box scores (config/avail.json). Long injuries (ESPN date 8+ days away) keep ESPN's date; a call
+        # Claude wrote (proj.dtd) still decides. K875: the games the comment names ("out for Saturday's game") are out.
+        av_st, av_kind, av_f, av_out = None, None, [], []
+        if P.get("avail") and not asof and not (dfrom == "claude" and dn > 0) and INJ.get(n):   # a call Claude wrote decides its own games only
+            av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today)
+            if av_st == "out_far":
+                av_st, av_f = None, []
+            av_out = AV.out_days(INJ[n], games.get(team, []), today)
+            if av_st:
+                dn = 0                     # the table replaces the questionable / doubtful discount and its tail
+                if av_st == "dtd" and icall == "questionable" and QR and QR["players"].get(n):
+                    av_f = [round(qr, 3)] + av_f[1:]     # F111: his own questionable rate for the next game, the table after it
         mate = pj.get("mate") if isinstance(pj.get("mate"), dict) and pj["mate"].get("p") else None
         if not mate:                      # K296 (14 Kas, McDaniels): the outlook's `mate_out` fact counts even when proj.mate was not written
             dm = next((d for d in (st.get("deps") or []) if isinstance(d, dict) and d.get("k") == "mate_out" and d.get("p")), None)
@@ -667,8 +683,9 @@ def project(today=None, version=None, asof=False, inputs=None):
         espn_back = back if (slip and back and not st.get("return") and n not in ABS and (INJ.get(n) or {}).get("return")) else None
         plan, keep, i = {}, [], 0                 # date → (p, min, drop reason)
         tg = set(games.get(team, []))
+        aj = 0                                    # K876: index in the window (first game on / after ESPN's date, past the named out games)
         for d in upcoming:
-            if back and d < back:
+            if (back and d < back) or d in av_out:
                 plan[d] = (0.0, 0.0, "out"); continue
             if b2b == "rests" and keep and (d - keep[-1]).days == 1:
                 plan[d] = (0.0, 0.0, "b2b"); continue
@@ -684,6 +701,9 @@ def project(today=None, version=None, asof=False, inputs=None):
                 # K760 (iyileştirme turu 1 Ara: day-to-day players played ~0.3 games a week fewer than expected): ESPN's day-to-day often lasts
                 # past the next game — the games after it get a falling discount ("dtd_tail": [p for the 2nd game, 3rd, …])
                 p, why = p * P["dtd_tail"][i - dn], "dtd"
+            if av_f and aj < len(av_f):
+                p, why = round(min(p, av_f[aj]), 3), "avail"
+                aj += 1
             if espn_back and (d - espn_back).days < slip[1]:
                 p, why = p * slip[0], "slip"
             plan[d] = (round(p, 3), minutes(d, i), why)
@@ -697,6 +717,7 @@ def project(today=None, version=None, asof=False, inputs=None):
                "b2b": {"pairs": pairs, "rested": rested, "rate": None if brate is None else round(brate, 2), "rule": b2b, "p_rest": round(b2r, 2),
                        "prev": [round(pp, 1), round(prr, 1)], "from": "claude" if pj.get("b2b") else "data"},
                **({"dtd": {"call": dtd["call"] if dfrom == "claude" else "day-to-day", "p": dp, "games": dn, "from": dfrom}} if dn else {}),
+               **({"avail": {"state": av_st, "kind": av_kind, "f": av_f, **({"out": [x.isoformat() for x in av_out]} if av_out else {})}} if av_st or av_out else {}),
                **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {}),
                **({"mate2": {**mate2, "back": m2back.isoformat() if m2back else None, **({} if m2sure else {"back_sure": False})}} if mate2 else {})}
         for key, wno in [("cur", cur), ("next", cur + 1)] + [(f"next{k}", cur + k) for k in range(2, HZ + 1)]:   # F117: W+2; Serhat 19 Kas 21:29: up to W+4 for Matchups
