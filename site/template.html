@@ -9649,7 +9649,7 @@ function avState(n){ const tg = (D.inj || {})[n], IC = (D.injC || {})[n] || {}, 
   if (!tg || tg === 'P') return null;
   if (tg === 'O') { if (r && avDD(nbaDay(), r) > 7) return null;
     if (/\b(both (?:games|ends)|back-to-back|at least (?:the )?(?:next |two|three|a few|several)|re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests))/i.test(IC.c || '')) return 'out_multi';
-    return ms === 'dtd' || ms === 'doubtful' ? 'out_down' : 'out_next'; }
+    return ms === 'dtd' || ms === 'doubtful' ? 'out_down' : ms === 'out_down' || ms === 'out_multi' ? ms : 'out_next'; }   // the morning's course (Q → Out, several games) carries
   return tg === 'D' ? 'doubtful' : 'dtd'; }
 function avFactor(n, d){ const st = avState(n), A = (D.proj || {}).avail || {}; if (!st || !A.kinds) return null;
   const IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, kd = (x.avail || {}).kind || avKind(IC.c), f = ((A.kinds || {})[kd] || {})[st] || (A.all || {})[st];
@@ -10681,6 +10681,9 @@ function pcard(name){
   const tipT = g => { const t = g && g[2]; if (!t) return ''; const x = new Date(t); return isNaN(x) ? '' : ' · ' + x.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); };
   const UPG = (cmp) => { const ds = Object.keys(NS).filter(d => d >= nextG.d && plays(d)).sort().slice(0, 4), all = Object.keys(NS).filter(d => plays(d)).sort();
     const PJu = XP() ? ((D.proj || {}).players || {})[name] : null, pd = {}; if (PJu) ['cur', 'next'].forEach(k => ((PJu[k] || {}).days || []).forEach(x => { pd[x[0]] = x; }));
+    // Serhat 26 Ara 23:15 (Diabaté 60% here, 0.3 games in the matchup): the chance shown is the live one the matchup counts (pjLiveP: today's report,
+    // the named out game, the short window after an injury), not the morning projection's
+    const PJX = x => { if (!x) return ''; const p = pjLiveP(name, x[0], x[1]); return p <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${p < .995 ? Math.round(p * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`; };
     const wd = d => d === today ? 'Today' : d === TMRW ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'});
     // K449 (Serhat 19 Kas, Caruso "Tomorrow 02:00"): the day is the tip-off's own day in the viewer's time zone, like its clock time
     // (an NBA Friday-night game is "Sat 21 02:00" in Amsterdam); without a tip time, the NBA day
@@ -10689,19 +10692,19 @@ function pcard(name){
     const LDAY = (g, d) => wd(d) === 'Today' || wd(d) === 'Tomorrow' ? wd(d) : wd(d) + ' ' + new Date(d + 'T12:00:00Z').getUTCDate();
     let wp = wkOf(today);
     const rows = ds.map((d, i) => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], j = all.indexOf(d), b2 = (j > 0 && addDay(all[j - 1], 1) === d) || (all[j + 1] && addDay(d, 1) === all[j + 1]), x = pd[d];
-      const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
+      const pj = PJX(x);
       return `<div class="n1ur${i ? '' : ' n1u0'}${b2 ? ' b2' : ''}" data-gogame="${d}||${esc(nba)}|${esc(name)}" title="${b2 ? 'Back-to-back' : ''}"><small>${LDAY(g, d)}</small>${tipT(g) ? `<small class="n1ut">${tipT(g).slice(3)}</small>` : ''}<b>${home ? 'vs' : '@'} ${esc(opp)}</b>${pj}</div>`; }).join('');   // 14 Kas (Serhat): no B2B badge, the dates side by side already show it
     wkP = wkOf(ds[0]);
     // F162 (Serhat 21 Kas 11:09, "kompakta upcoming de kompakt olsun"): in Compact the next games are rows too — day, tip-off, opponent, chance · minutes
     // F200 (Serhat 22 Kas 00:07, "upcoming çok kalabalık; oynananlar gibi aynı listede"): the next games as rows of the played list — day · opponent, tip-off, chance · minutes
     if (cmp === 'g2') return ds.slice().reverse().map(d => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], x = pd[d];   // K650
-      const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
+      const pj = PJX(x);
       return `<div class="g2u" data-gogame="${d}||${esc(nba)}|${esc(name)}"><b>${esc(new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}))}</b><span>${home ? 'vs' : '@'} ${esc(opp)} · ${esc(wd(d))} ${tipT(g).slice(3)}</span>${pj}</div>`; }).join('');
     if (cmp === 'rows') return `${ds.slice().reverse().map(d => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], x = pd[d], j = all.indexOf(d), b2 = (j > 0 && addDay(all[j - 1], 1) === d) || (all[j + 1] && addDay(d, 1) === all[j + 1]);
-      const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
+      const pj = PJX(x);
       return `<div class="gm1r gup" data-gogame="${d}||${esc(nba)}|${esc(name)}"><span class="gm1d">${LDAY(g, d)}<small>${home ? 'vs' : '@'} ${esc(opp)}</small></span><span class="gm1n gm1x"><b>${tipT(g).slice(3)}</b>${b2 ? '<i class="gb2">B2B</i>' : ''}</span><span class="gm1p">${pj}</span></div>`; }).join('')}`;
     if (cmp) return `<div class="n1uh n1uh2">Upcoming</div><table class="n1gc n1uc"><tbody>${ds.map(d => { const g = plays(d), home = g[0] === nba, opp = g[home ? 1 : 0], x = pd[d];
-      const pj = !x ? '' : x[1] <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${x[1] < .995 ? Math.round(x[1] * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`;
+      const pj = PJX(x);
       return `<tr data-gogame="${d}||${esc(nba)}|${esc(name)}"><td class="d">${LDAY(g, d)}</td><td class="ut">${tipT(g).slice(3)}</td><td class="uo">${home ? 'vs' : '@'} ${esc(opp)}</td><td class="up">${pj}</td></tr>`; }).join('')}</tbody></table><div class="n1uh n1uh2">Played</div>`;
     return `<div class="n1uh n1uh2">Upcoming</div><div class="n1up">${rows}</div><div class="n1uh n1uh2">Played</div>`; };
   const upH = nextG ? UPG() : '', upHC = nextG ? UPG(true) : '';

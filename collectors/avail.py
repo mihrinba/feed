@@ -22,7 +22,7 @@ _KIND_RE = [
     ("soft", r"hamstring|calf|groin|quad|adductor|thigh|abdominal|oblique|achilles|hip flexor|strain|pull"),
     ("joint", r"ankle|knee|foot|toe|heel|wrist|hand|finger|thumb|shoulder|back|hip|elbow|neck|rib|plantar|sprain|bone|fracture|tendin"),
 ]
-MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|back-to-back|at least (?:the )?(?:next |two|three|a few|several|first half)|"
+MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|back-to-back|at least (?:the )?(?:next |two|three|a few|several) |"
                       r"re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests)|"
                       r"weeks?\b|remainder|indefinitely|extended)", re.I)
 DAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5, "sunday": 6}
