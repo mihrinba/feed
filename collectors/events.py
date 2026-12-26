@@ -920,9 +920,10 @@ def main():
 
     # F41 pilot: my team (+ IL) + the best free agents by season per-game rank (neutral list, G12) + extra names; only they go to Claude
     pc = load(PILOT_F, {})
-    me = lg.get("my_team", "")
     fa_rank = [n for n in sorted(RK, key=lambda n: RK[n]["rank"]) if n not in owner and RK[n]["gp"] >= 3]
-    PILOT = set((lg.get("teams") or {}).get(me, [])) | set((lg.get("il") or {}).get(me, [])) | set(fa_rank[:pc.get("fa", PILOT_FA)]) | set(pc.get("extra") or [])
+    # Serhat 26 Ara 19:04 ("bana özel bir şey olmasın"): my team no longer joins the pilot set (it set the review order: Underwood's players
+    # first); the pilot is the best free agents by season rank (neutral) + extra names; every rostered player is in `owner` alike (KR-82)
+    PILOT = set(fa_rank[:pc.get("fa", PILOT_FA)]) | set(pc.get("extra") or [])
     RV = rules_version()
 
     cand = []   # (score, event) for Claude
