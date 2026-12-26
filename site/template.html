@@ -11481,8 +11481,12 @@ function waiverPanel(me){
   const myRows = mine.map(p => p.name).filter(n => first(n) !== 'STASH').map(n => ({n, l: first(n), v: (L14.get(n) || {}).zt}));
   const dropL = myRows.sort((a, b) => (b.l === 'DROP') - (a.l === 'DROP') || (a.v == null ? -9 : a.v) - (b.v == null ? -9 : b.v)).slice(0, 3);
   const weak = dropL[0];
-  const fa = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && ORD[first(n)] != null).map(n => ({n, l: first(n), r7: (L7.get(n) || {}).rk, v: (L14.get(n) || {}).zt}))
-    .sort((a, b) => ORD[a.l] - ORD[b.l] || (a.r7 || 999) - (b.r7 || 999)).slice(0, 8);
+  // K879 (Serhat 25 Ara 14:42 / 26 Ara 18:08): within a label, the role that grew comes first (last 7 days' minutes a game over the
+  // season's), not the last 7 days' rank — one big night inflates the rank (tavsiye.md); the rank stays on the card as the check
+  const SZ = cpData('season'), mpg = (M, n) => { const r = M.get(n); return r && r.t.gp && r.t.min ? r.t.min / r.t.gp : null; };
+  const dmin = n => { const a = mpg(L7, n), b = mpg(SZ, n); return a == null || b == null ? -99 : a - b; };
+  const fa = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && ORD[first(n)] != null).map(n => ({n, l: first(n), r7: (L7.get(n) || {}).rk, v: (L14.get(n) || {}).zt, dm: dmin(n)}))
+    .sort((a, b) => ORD[a.l] - ORD[b.l] || b.dm - a.dm || (a.r7 || 999) - (b.r7 || 999)).slice(0, 8);
   const stash = Object.keys(D.tags || {}).filter(n => !ownerOf(n) && first(n) === 'STASH' && TOPN((D.tags[n] || {}).ros) <= 100).slice(0, 3);
   const H24 = new Date(Date.now() - 864e5).toISOString(), ny = [];
   Object.entries(D.advice || {}).forEach(([n, xs]) => (xs || []).forEach(x => { if (!x.at || x.at < H24 || x.src === 'a') return;

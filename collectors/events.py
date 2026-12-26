@@ -1475,6 +1475,29 @@ def main():
         if why_:
             DUE.setdefault(n, why_)
             pool.add(n)
+    # K879 (Serhat 26 Ara 18:08): facts that end a free agent's ROSTER / BUBBLE / STREAM / WATCH / STASH call after the view was written
+    # (out for the season / stepping away / Out 8+ days on a report newer than the view; the teammate whose absence made the role has
+    # played since) → review, so the new view drops or rewrites the label (site/build.py withholds it meanwhile)
+    from collectors import label_guard as LG
+    _sch = load(os.path.join(RAW, "espn_schedule_cache.json"), {}) or {}
+    _end = max((dt.datetime.strptime(re.sub(r"\D", "", k)[:8], "%Y%m%d").date() for k, g in _sch.items() if g), default=None)
+    for n, v in PST.items():
+        if not v or not v.get("at") or owner.get(n):
+            continue
+        i, at = I.get(n) or {}, v["at"][:10]
+        newer = str(i.get("date") or "")[:16] > v["at"][:16]   # the report entry is newer than the view (same-day news counts)
+        why_ = None
+        if newer and LG.gone(i, _end):
+            why_ = "out for the season or stepping away since the view (ESPN) — a free agent's call has to change"
+        elif newer and LG.long_out(i, today) and v.get("role") != "out":
+            why_ = f"ESPN has him Out until {i.get('return', '')[:10]} since the view — a now call (ROSTER / WATCH) does not hold"
+        else:
+            m = LG.role_ended(n, v, by)
+            if m:
+                why_ = f"{m} has played since the view; the role that rested on his absence is over or smaller"
+        if why_:
+            DUE.setdefault(n, "k879: " + why_)
+            pool.add(n)
     # KR-32 / K344 kr32 review (tier forced from the formula) KALKTI — KR-91 (21 Ara 2026): the tier is Claude's judgment; a view that drifts
     # from his own games is caught by K730 (band and, since K866, ros against season and last-14 rank)
     # K695 (Serhat 25 Kas): a band his rank has left for a week → review (rostered and pool players; the reason goes into the event)
@@ -1776,7 +1799,7 @@ def main():
         # K754 (Serhat 30 Kas 12:30, şef analizi: 30 review'ın 14'ü sırası 250–370 boştaki oyunculara — Dieng, Sims, Nance, Kent, Maluach…):
         # a review is written only for a rostered player, one inside the projection's Top 200 or one Serhat watches; a
         # no-outlook first view (F100) is still written so the card is never empty
-        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over"))):   # KR-82: not ownership; K802: the form is the reason
+        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over", "k879"))):   # KR-82: not ownership; K802: the form is the reason
             continue
         # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
         # without a note — the game note already told the game; the review rewrites only the view and the Outlook

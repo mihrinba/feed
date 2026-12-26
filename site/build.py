@@ -11,6 +11,8 @@ _sys.path.insert(0, os.path.join(ROOT, "lib"))
 from seasons import LEAGUE, PREV_LEAGUE, NBA, NBA_SEASON, PREV_NBA, RAW, BOX, SEASON  # noqa: E402  sezon klasörleri
 sys.path.insert(0, HERE)
 import haram  # noqa: E402
+sys.path.insert(0, os.path.dirname(HERE))
+from collectors import label_guard as LG  # noqa: E402  K879
 from weeks import Calendar as _Cal  # noqa: E402  K575
 CAL = _Cal.from_settings(json.load(open(os.path.join(LEAGUE, "settings.json"), encoding="utf-8")))
 
@@ -897,6 +899,43 @@ def espn_tag(i):
 _OUTN = None
 
 
+_LGC = None
+
+
+def _lg_ctx():
+    """K879: ESPN entries, box rows by player and the season's last scheduled day for collectors/label_guard."""
+    global _LGC
+    if _LGC is None:
+        I = {i["name"]: i for i in load_json(os.path.join(RAW, "espn_injuries.json"), []) or [] if i.get("name")}
+        by = {}
+        try:
+            for ln in open(BOX, encoding="utf-8"):
+                r = json.loads(ln)
+                by.setdefault(r["name"], []).append(r)
+        except OSError:
+            pass
+        days = sorted(re.sub(r"\D", "", d) for d, g in (load_json(os.path.join(RAW, "espn_schedule_cache.json"), {}) or {}).items() if g)
+        _LGC = (I, by, dt.datetime.strptime(days[-1][:8], "%Y%m%d").date() if days else None)
+    return _LGC
+
+
+def _label_guard(name, v, lb):
+    """K879 (Serhat 26 Ara 18:08): a ROSTER / BUBBLE / STREAM / WATCH / STASH label the facts have overtaken is withheld until Claude's
+    review (events.py opens it): out for the season / stepping away (all five), Out 8+ more days (the four 'now' labels), or the teammate
+    whose absence made the role has played since the view (the four 'now' labels)."""
+    if not lb:
+        return lb
+    import tiers as TR
+    head = TR.label_parts(lb)[0]
+    if head not in LG.NOW_LABELS + ("STASH",):
+        return lb
+    I, by, end = _lg_ctx()
+    i, today = I.get(name), dt.date.today()
+    if LG.gone(i, end) or (head != "STASH" and (LG.long_out(i, today) or LG.role_ended(name, v, by))):
+        return TR.SEP.join(TR.label_parts(lb)[1:]) or None
+    return lb
+
+
 def _out_now():
     """K848: players ESPN lists as out right now."""
     global _OUTN
@@ -1605,6 +1644,7 @@ def view_extra(v, gp=0, name=None, cr=None):
     # while ESPN has him Out or the view's return date is still ahead (BUY LOW stays: buying him cheap is the point)
     if lb and "SELL HIGH" in TR.label_parts(lb) and (name in _out_now() or str(v.get("return") or "")[:10] > dt.date.today().isoformat()):
         lb = TR.SEP.join(x for x in TR.label_parts(lb) if x != "SELL HIGH") or None
+    lb = _label_guard(name, v, lb)                    # K879
     if lb:
         out["label"] = lb
     h = (v.get("history") or [None])[0]
