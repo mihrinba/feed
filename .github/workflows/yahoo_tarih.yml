@@ -1,0 +1,26 @@
+# Geçmiş sezonların herkese açık Yahoo lig sayfaları (Serhat 27 Ara: Underwood – GTD geçmişi). Yalnız elle; girişsiz, 15 sn aralık.
+name: Yahoo geçmiş sezonlar
+on:
+  workflow_dispatch:
+    inputs:
+      seasons: { description: "kaç geçmiş sezon", default: "1" }
+      weeks: { description: "haftalar", default: "1-24" }
+permissions:
+  contents: write
+concurrency: yahoo-pages
+jobs:
+  tarih:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 tools/yahoo_history.py --seasons "${{ inputs.seasons }}" --weeks "${{ inputs.weeks }}"
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/league/history || true
+          git diff --cached --quiet || git commit -qm "Yahoo geçmiş sezon sayfaları (elle)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
