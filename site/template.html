@@ -8261,6 +8261,10 @@ html body tr.lubn{outline:1.5px dashed var(--pj, #6d4fd8);outline-offset:-2px;bo
 /* F229 / S467: Stats · Avg · ROS · Form — four tabs on one line (the grid takes as many columns as there are buttons) */
 html body .rx-sg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
 html body .rx-sg button{font-size:12px;padding:0 2px;white-space:nowrap}
+/* S480 (Serhat 27 Ara 18:17, "eline bayağı yer var o tabloda"): Matchups players table on wide screens — made / attempted under FG% and FT%, players and the total alike */
+#out table.wt td .wma{display:block;font:600 10.5px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:3px;letter-spacing:-.02em;white-space:nowrap}
+#out .wt col.c-p{width:8.5% !important}   /* room for "113/256" under the total's percentage */
+#out table.wt tr.tot .wma, #out table.wt tr:last-child .wma{font-size:9.5px;letter-spacing:-.04em}   /* the total's 3-digit attempts fit the side-by-side panes */
 </style>
 </head>
 <body>
@@ -12554,7 +12558,9 @@ function wtable(w, team){
   const onCourt = s => { const g = gameOf(s); return g && g.state === 'in' && !(((D.inj || {})[s.player] === 'O' || (D.out || []).includes(s.player)) && !(LV.today && LV.today.players && LV.today.players[nm(s.player)])); };   // K345: an Out player who is not in the box score is not on court
   const p3 = (m, a) => !a ? '–' : m === a ? '1.0' : pct(m, a, 2);
   const px = (x, m, a) => x != null ? (x >= .995 ? '1.0' : x.toFixed(2).replace(/^0/, '')) : p3(m, a);
-  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${px(l.xfg, l.fgm, l.fga)}</td><td>${px(l.xft, l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
+  // S480 (Serhat 27 Ara 18:17): made / attempted small under FG% and FT%, players and the total (rounded for projections)
+  const MAW = (m, a) => a ? `<span class="wma">${Math.round(m)}/${Math.round(a)}</span>` : '';
+  const cells = l => `<td class="mn">${Math.round(l.min || 0)}</td><td>${px(l.xfg, l.fgm, l.fga)}${MAW(l.fgm, l.fga)}</td><td>${px(l.xft, l.ftm, l.fta)}${MAW(l.ftm, l.fta)}</td>${['tpm','pts','reb','ast','stl','blk','tov'].map(k => `<td>${l[k]}</td>`).join('')}`;
   const dash = '<td class="mn">–</td>' + '<td>–</td>'.repeat(9);
   const tot = {...zero(), gp: 0};
   const rowOf = (s, bn) => { if (s.empty) return `<tr class="dnp emp${LUSEL === SID(s) && LUED === team ? ' lusel' : ''}">${LUPS(w, team, s, 'ps')}<td class="pn"><b>EMPTY</b><small>no player in this slot</small></td>${dash}</tr>`;
