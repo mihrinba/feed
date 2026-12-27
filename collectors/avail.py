@@ -26,7 +26,9 @@ MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|back-to-back|at least (?:t
                       r"re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests)|"
                       r"weeks?\b|remainder|indefinitely|extended)", re.I)
 DAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5, "sunday": 6}
-OUT_DAY_RE = re.compile(r"\b(?:out|miss|sit(?:ting)? out|ruled out|won'?t play|will not play|not play)\b[^.]*?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)'?s?\b", re.I)
+# Serhat 27 Ara 21:43 (SGA "will miss … his next chance to suit up will arrive Tuesday" → Tuesday read as out): the weekday must follow the
+# verb closely (≤ 40 characters, no comma) with no return words between ("next chance", "return", "back", "suit up", "available")
+OUT_DAY_RE = re.compile(r"\b(?:out|miss(?:es|ing)?|sit(?:ting)? out|ruled out|won'?t play|will not play|not play)\b(?:(?!next chance|suit up|return|back|available|cleared)[^.,]){0,40}?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)'?s?\b", re.I)
 
 
 def kind_of(e):

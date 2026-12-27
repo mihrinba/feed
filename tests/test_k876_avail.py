@@ -61,3 +61,10 @@ def test_stale_named_day_kills_b2b_words():
 def test_zero_week_keeps_line_and_spent_call():
     p = open(os.path.join(ROOT, "collectors/projections.py"), encoding="utf-8").read()
     assert "pg = {**line(rate, pct, mm), \"min\": mm}" in p and "g.weekday() in wds" in p
+
+
+def test_next_chance_weekday_is_not_out():
+    e = {"status": "Out", "short": "Gilgeous-Alexander (ankle) has been ruled out for Sunday's game against the Rockets.",
+         "long": "Gilgeous-Alexander will miss just his second game of the season due to a sprained right ankle, and his next chance to suit up will arrive Tuesday against the Bucks.",
+         "date": "2026-12-26"}
+    assert AV.out_days(e, [D(2026, 12, 27), D(2026, 12, 29), D(2026, 12, 31)], D(2026, 12, 27)) == [D(2026, 12, 27)]

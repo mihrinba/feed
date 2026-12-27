@@ -9643,7 +9643,7 @@ const AVC = {};
 function avNamed(n){ const IC = (D.injC || {})[n], key = IC ? IC.c + '|' + IC.at : ''; if (!IC || !IC.c) return {out: [], stale: false};
   if (AVC[n] && AVC[n].k === key) return AVC[n].v;
   const wrote = String(IC.at || '').slice(0, 10) || nbaDay(), today = nbaDay(), all = avTeamDays(n), out = new Set(); let stale = false, named = 0;
-  const rx = /\b(?:out|miss(?:es|ing)?|ruled out|won'?t play|will not play|not play|sit(?:s|ting)? out)\b[^.]*?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/ig; let m;
+  const rx = /\b(?:out|miss(?:es|ing)?|ruled out|won'?t play|will not play|not play|sit(?:s|ting)? out)\b(?:(?!next chance|suit up|return|back|available|cleared)[^.,]){0,40}?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/ig; let m;   // SGA 27 Ara: "next chance … Tuesday" is not out
   while ((m = rx.exec(IC.c))) { named++; const wd = AVWD[m[1].toLowerCase()], c = all.filter(d => new Date(d + 'T12:00:00Z').getUTCDay() === wd && Math.abs(avDD(wrote, d)) <= 7);
     const hit = c.sort((a, b) => Math.abs(avDD(wrote, a)) - Math.abs(avDD(wrote, b)) || (a < b ? 1 : -1))[0];
     if (!hit) continue; if (hit < today) stale = true; else out.add(hit); }
