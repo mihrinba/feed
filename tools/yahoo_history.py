@@ -51,8 +51,15 @@ def main():
     ap.add_argument("--seasons", type=int, default=1, help="kaç geçmiş sezon (en yeniden)")
     ap.add_argument("--weeks", default="1-24")
     a = ap.parse_args()
-    hist = get(f"{HOST}/nba/{a.league}/history")
-    save("history", hist)
+    hist = get(f"{HOST}/nba/{a.league}")
+    save("home", hist)
+    for alt in ("/2025/nba/12155", "/2024/nba/12155"):                  # project docs mention league 12155 (an older season's id?)
+        try:
+            b = get(HOST + alt)
+            save(alt.strip("/").replace("/", "_"), b)
+            hist += b
+        except Exception as e:
+            print("yok", alt, e)
     past = []
     for y, lid in re.findall(r"/(\d{4})/nba/(\d+)", hist):
         if (y, lid) not in past:
