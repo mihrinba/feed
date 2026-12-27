@@ -49,3 +49,15 @@ def test_site_uses_it():
     t = open(os.path.join(ROOT, "site/template.html"), encoding="utf-8").read()
     assert "function avNamed(" in t and "!avNamed(name).stale" in t and "avFactor(n, d)" in t
     assert re.search(r'"avail":\s*\{k:', open(os.path.join(ROOT, "site/build.py"), encoding="utf-8").read())
+
+
+def test_stale_named_day_kills_b2b_words():
+    games = [D(2026, 12, 26), D(2026, 12, 27), D(2026, 12, 29)]
+    e = {"status": "Day-To-Day", "short": "Diabate (concussion) has been ruled out for Saturday's game against the Hawks.",
+         "long": "Diabate will miss at least the first half of Charlotte's upcoming back-to-back set.", "date": "2026-12-27"}
+    assert AV.out_days(e, games, D(2026, 12, 27)) == []
+
+
+def test_zero_week_keeps_line_and_spent_call():
+    p = open(os.path.join(ROOT, "collectors/projections.py"), encoding="utf-8").read()
+    assert "pg = {**line(rate, pct, mm), \"min\": mm}" in p and "g.weekday() in wds" in p

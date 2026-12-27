@@ -92,6 +92,8 @@ def out_days(e, games, today):
         c = sorted((g for g in allg if g.weekday() == wd and abs((g - wrote).days) <= 7), key=lambda g: (abs((g - wrote).days), -g.toordinal()))
         if c and c[0] >= today:
             out.add(c[0])
+        elif c:
+            return []      # Serhat 27 Ara 18:44: the comment names a game already played — stale, its back-to-back words too
     if re.search(r"\b(both ends of|both games of|entire) (?:the |this |a )?back-to-back", t, re.I) and len(up) >= 2 and (up[1] - up[0]).days == 1:
         out.update(up[:2])
     elif re.search(r"first half of (?:the |this |a |charlotte's |its |their |\w+'s )?(?:upcoming )?back-to-back", t, re.I) and up:

@@ -579,6 +579,13 @@ def project(today=None, version=None, asof=False, inputs=None):
                 dn = max(0, dn - sum(1 for g in games.get(team, []) if since <= g.isoformat() < today.isoformat()))
             if dtd["call"] == "out" and back and back > today:
                 dn = 0
+            # Serhat 27 Ara 18:44 (Allen: the view written Sunday 05:01 said "out Saturday at Atlanta, games 1" and Sunday was zeroed): an out
+            # call whose reason names only weekdays already played is spent
+            wds = [AV.DAYS[x.lower()] for x in re.findall(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", str(dtd.get("why") or ""), re.I)]
+            if dn and dtd["call"] == "out" and wds:
+                # the named games played before the view was written were already over when the call's "games" was counted
+                sd = dt.date.fromisoformat(since) if since else today
+                dn = max(0, dn - sum(1 for g in games.get(team, []) if g < sd and (sd - g).days <= 3 and g.weekday() in wds))
         elif icall in ("questionable", "doubtful"):            # F111: the player's own questionable rate (team / league when few)
             dp, dn, dfrom = (qr if icall == "questionable" else P["dtd"]["doubtful"]), 1, "data"
         else:
@@ -735,6 +742,12 @@ def project(today=None, version=None, asof=False, inputs=None):
                 tot["min"] += p * m
                 g += p
             pg = {x: (tot[x] / g if g else 0) for x in K + ["min"]}
+            if not g:
+                # Serhat 27 Ara 18:44 (Allen / Diabaté 0.5 and 0.3 GP on the site, every stat 0.0): the morning's 0 can be lifted by the live
+                # report, so the per-game line is his line at the planned minutes even when the morning expects no game
+                mm = next((plan[d][1] for d in ds if plan[d][1] > 0), 0) or base
+                if mm:
+                    pg = {**line(rate, pct, mm), "min": mm}
             res[key] = {"week": wno, "from": a.isoformat(), "g": round(g, 2), "g_sched": len(ds),
                         "drop": [[d.isoformat(), plan[d][2]] for d in ds if plan[d][2] in ("out", "b2b")],
                         "days": [[d.isoformat(), plan[d][0], round(plan[d][1], 1)] for d in ds],
