@@ -109,6 +109,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 ### 29–30 Kas (main)
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K896 | P3 | **Team · Today: yeni alınan oyuncunun (NEW) maçı görünmüyor (Serhat 28 Ara 00:26, Champagnie)** — **Yapıldı 28 Ara (S482):** NEW satırı bugünkü maç durumunu ve canlı çizgiyi gösterir; toplamlara girmez. | Bitti | main |
 | K895 | P3 | **Oyuncu kartı Averages: '29 GP' yerine '29/31 GP' (Serhat 27 Ara 23:30)** — **Yapıldı 27 Ara (S481):** oynadığı / takımının bugüne kadarki maçı; hepsini oynadıysa yalnız sayı. | Bitti | main |
 | K893 | P1 | **Whole games: herkes oynar, yalnız resmi out 0; oyuncu kartında yüzde kayboldu (Serhat 27 Ara 23:04 / 23:09)** — **Yapıldı 27 Ara:** S468 değişti: Whole games açıkken eşik yok, şans > 0 olan her maç 1 (resmi out = ESPN dönüş tarihinden önce, yorumda adı geçen out maçı, bu gece Out, Claude out kararı → 0); K862 istisnası gereksiz. Oyuncu kartının maç listesi Whole games'in 0 / 1'ini gösteriyordu (Diabaté %23 → 'out', %100 → yüzde yok) → artık her zaman canlı oynama şansı. | Bitti | main |
 | K892 | P2 | **SGA'nın dönüş olasılıkları düşük (Serhat 27 Ara 22:39)** — **Düzeltildi 27 Ara:** veri, çok dakika alan oyuncunun daha çabuk döndüğünü gösteriyor (tek maçlık yokluk: 32+ dk 74 / 82 / 76 %, 25 dk altı 45 / 60 / 64 %); tablo satırına dakika kovası odds oranı eklendi (calib `mpg_or`), site sabahki satırı kullanır. SGA 65 / 70 / 70 / 93 % → 2.9 / 4. ESPN'in 'next chance to suit up' cümlesi ise ayırt edici değil (43 %, sözsüz 47 %). | Bitti | main |
