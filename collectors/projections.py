@@ -605,7 +605,9 @@ def project(today=None, version=None, asof=False, inputs=None):
                 _ms += 1
             _ws = next((g for g in upcoming if g not in av_out and not (back and g < back)), None)
             _ms += sum(1 for g in upcoming if _ws and g < _ws)
-            av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today, _ms)
+            _rows = by.get(n, [])
+            _mpg = sum(r["min"] for r in _rows) / len(_rows) if len(_rows) >= 5 else None
+            av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today, _ms, _mpg)
             if av_st == "out_far":
                 av_st, av_f = None, []
             if av_st:

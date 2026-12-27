@@ -9659,7 +9659,8 @@ function avState(n){ const tg = (D.inj || {})[n], IC = (D.injC || {})[n] || {}, 
   if (tg === 'D') return 'doubtful';
   return ms && /^dtd_/.test(ms) ? ms : 'dtd_0'; }
 function avFactor(n, d){ const st = avState(n), A = (D.proj || {}).avail || {}; if (!st || !A.kinds) return null;
-  const IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, kd = (x.avail || {}).kind || avKind(IC.c), f = ((A.kinds || {})[kd] || {})[st] || (A.all || {})[st];
+  const IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, kd = (x.avail || {}).kind || avKind(IC.c),
+    f = (x.avail || {}).state === st && (x.avail || {}).f ? x.avail.f : ((A.kinds || {})[kd] || {})[st] || (A.all || {})[st];   // the morning's row carries his minutes adjustment
   if (!f) return null; const today = nbaDay(), r = (D.injRetL || {})[n], outs = avNamed(n).out, tg = (D.inj || {})[n];
   const win = avTeamDays(n).filter(z => z >= today && !outs.includes(z) && !(tg === 'O' && r && z < r)), j = win.indexOf(d);
   return j >= 0 && j < f.length ? f[j] : null; }

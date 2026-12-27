@@ -126,11 +126,16 @@ def keyed(st, missed):
     return st + ("_1" if missed <= 1 else "_2")
 
 
-def factors(e, prev=None, today=None, missed=None):
+def factors(e, prev=None, today=None, missed=None, mpg=None):
     st = state_of(e, prev, today)
     if not st:
         return None, None, []
     T, kd, ks = table(), kind_of(e), keyed(st, missed)
     K, A = T.get("kinds") or {}, T.get("all") or {}
-    f = (K.get(kd) or {}).get(ks) or A.get(ks) or (K.get(kd) or {}).get(st) or A.get(st) or []
-    return ks, kd, list(f)
+    f = list((K.get(kd) or {}).get(ks) or A.get(ks) or (K.get(kd) or {}).get(st) or A.get(st) or [])
+    orr = (T.get("mpg_or") or {}).get("32+" if (mpg or 0) >= 32 else "25-32" if (mpg or 0) >= 25 else "<25") if mpg else None
+    if orr:                                   # minutes: heavy-minute starters come back sooner (odds ratio, calib)
+        f = [round(min(.97, (p / (1 - p) * o) / (1 + p / (1 - p) * o)), 3) if 0 < p < 1 else p for p, o in zip(f, orr + [1] * len(f))]
+        for i in range(1, len(f)):
+            f[i] = max(f[i], f[i - 1])        # a later game is never less likely
+    return ks, kd, f

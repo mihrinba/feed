@@ -60,6 +60,10 @@ def rotation(mins, n, d):
     return len(xs) >= 5 and sum(xs) / len(xs) >= 15
 
 
+def mpg_bucket(m):
+    return "32+" if m >= 32 else "25-32" if m >= 25 else "<25"
+
+
 def team_of(name, played_team):
     return played_team.get(name)
 
@@ -113,14 +117,20 @@ def main():
                     break
                 m += 1
             st = keyed(st, m + sum(1 for g in up if g < w[0]))
-            ep.setdefault((n, w[0]), []).append((kd, st, [(n, g) in played for g in w]))
+            xs = [mm for g, mm in mins.get(n, []) if g < d]
+            mb = mpg_bucket(sum(xs) / len(xs))
+            ep.setdefault((n, w[0]), []).append((kd, st, [(n, g) in played for g in w], mb))
         prev = cur
+    mbc = collections.defaultdict(lambda: [[0, 0] for _ in range(K)])   # minutes bucket → played / n (pooled over states)
     for obs in ep.values():           # every morning's report is an observation; one episode weighs 1 in all
-        for kd, st, pl in obs:
+        for kd, st, pl, mb in obs:
             for i, x in enumerate(pl):
                 c = cnt[(kd, st)][i]
                 c[1] += 1 / len(obs)
                 c[0] += x / len(obs)
+                c2 = mbc[mb][i]
+                c2[1] += 1 / len(obs)
+                c2[0] += x / len(obs)
     # tablo: durum ortalaması (tüm türler) → tür satırı ona çekilir
     tot = {}
     for st in STATES:
@@ -137,10 +147,16 @@ def main():
                 p[i] = max(p[i], p[i - 1])
             table.setdefault(kd, {})[st] = p
             ns.setdefault(kd, {})[st] = n
-    out = {"_": __doc__.split("\n")[0], "built": dt.date.today().isoformat(), "games": K, "kinds": table, "n": ns,
+    # Serhat 27 Ara 22:39 (SGA): heavy-minute starters come back sooner (one-game absence: 32+ min 74 / 82 / 76 %, under 25 min 45 / 60 / 64 %)
+    # — an odds ratio per minutes bucket against everyone, by game, applied on top of the type × course row
+    po = [sum(v[i][0] for v in mbc.values()) / max(1e-9, sum(v[i][1] for v in mbc.values())) for i in range(K)]
+    odds = lambda p: p / (1 - p)
+    mor = {b: [round(odds((v[i][0] + 2 * po[i]) / (v[i][1] + 2)) / odds(po[i]), 3) for i in range(K)] for b, v in mbc.items()}
+    out = {"_": __doc__.split("\n")[0], "built": dt.date.today().isoformat(), "games": K, "kinds": table, "n": ns, "mpg_or": mor,
            "all": {st: [round(x, 3) for x in tot[st]] for st in STATES}}
     json.dump(out, open(os.path.join(ROOT, "config/avail.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("durum (tüm türler):", {st: out["all"][st] for st in STATES})
+    print("dakika odds oranı:", mor)
     for kd in KINDS:
         print(f"{kd:10}", "  ".join(f"{st}:{table[kd][st]}({ns[kd][st][0]})" for st in STATES))
 
