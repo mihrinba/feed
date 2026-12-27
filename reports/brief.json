@@ -495,23 +495,24 @@
   }
  ],
  "protected": [
-  "Tyler Herro",
   "Karl-Anthony Towns",
+  "Tyler Herro",
   "Austin Reaves"
  ],
  "alerts": [
   {
    "player": {
-    "name": "Tyler Herro",
-    "team": "MIL",
+    "name": "Alex Caruso",
+    "team": "OKC",
     "owner": "Underwood",
     "pos": [
+     "F",
      "G"
     ],
     "pos_verified": true
    },
    "texts": [
-    "Out: Herro (lumbar spine spasm) is out for Wednesday's game against the Timberwolves."
+    "Out: Caruso is out for Sunday's game against the Rockets due to left ankle soreness."
    ]
   },
   {
@@ -526,26 +527,40 @@
     "pos_verified": true
    },
    "texts": [
-    "Out: Allen (knee) has been ruled out for Saturday's game at Atlanta."
+    "gün gün: Allen (knee) has been ruled out for Saturday's game at Atlanta."
+   ]
+  },
+  {
+   "player": {
+    "name": "Kel'el Ware",
+    "team": "MIL",
+    "owner": "Underwood",
+    "pos": [
+     "C"
+    ],
+    "pos_verified": true
+   },
+   "texts": [
+    "gün gün: Ware (hamstring) is listed as questionable for Sunday's game against the Magic."
    ]
   }
  ],
  "matchup": {
   "opp": "Game Time Decision",
   "lead": [
-   "PTS",
-   "STL",
-   "3PM",
    "FG%",
    "TO"
   ],
   "trail": [
+   "PTS",
+   "REB",
    "AST",
-   "BLK"
+   "BLK",
+   "FT%"
   ],
   "gp": [
-   21,
-   21
+   22,
+   25
   ],
   "left": [
    9,
@@ -555,7 +570,7 @@
  "next": {
   "week": 10,
   "opp": "SRTKLR",
-  "mine": 39,
+  "mine": 38,
   "theirs": 35,
   "this_week": false
  },
@@ -643,23 +658,41 @@
  },
  "lineup": {
   "start": [
-   "Grayson Allen",
-   "Alex Caruso",
-   "Zach LaVine",
-   "Neemias Queta",
-   "Tyler Herro",
-   "Kel'el Ware",
-   "Karl-Anthony Towns",
+   "Sam Merrill",
    "Matisse Thybulle",
+   "Zach LaVine",
+   "Karl-Anthony Towns",
+   "Grayson Allen",
+   "Kel'el Ware",
+   "Tyler Herro",
    "Austin Reaves",
-   "Sam Merrill"
+   "Neemias Queta",
+   "Norman Powell"
   ],
   "bench": [
    "Egor Demin",
-   "Norman Powell"
+   "Alex Caruso"
   ]
  },
  "my_roster": [
+  {
+   "name": "Karl-Anthony Towns",
+   "view": {
+    "week": "Top 10",
+    "ros": "Top 10",
+    "range": [
+     "Top 10",
+     "Top 20"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "CORE",
+    "role": "own",
+    "at": "2026-12-22",
+    "window": null
+   }
+  },
   {
    "name": "Kel'el Ware",
    "view": {
@@ -683,20 +716,20 @@
    }
   },
   {
-   "name": "Karl-Anthony Towns",
+   "name": "Grayson Allen",
    "view": {
-    "week": "Top 10",
-    "ros": "Top 10",
+    "week": "Top 150",
+    "ros": "Top 150",
     "range": [
-     "Top 10",
-     "Top 20"
+     "Top 100",
+     "150+"
     ],
-    "up": null,
-    "up_if": null,
+    "up": "Top 60",
+    "up_if": "if minutes reach 35+",
     "why": "",
-    "label": "CORE",
+    "label": "BUBBLE",
     "role": "own",
-    "at": "2026-12-22",
+    "at": "2026-12-20",
     "window": null
    }
   },
@@ -755,20 +788,74 @@
    }
   },
   {
-   "name": "Grayson Allen",
+   "name": "Matisse Thybulle",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": "Top 35",
+    "up_if": "if minutes reach 27+",
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-12-22",
+    "window": null
+   }
+  },
+  {
+   "name": "Tyler Herro",
+   "view": {
+    "week": "Top 60",
+    "ros": "Top 60",
+    "range": [
+     "Top 35",
+     "Top 60"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "CORE · BUY LOW",
+    "role": "own",
+    "at": "2026-12-23",
+    "window": null
+   }
+  },
+  {
+   "name": "Norman Powell",
+   "view": {
+    "week": "Top 100",
+    "ros": "Top 100",
+    "range": [
+     "Top 100",
+     "Top 150"
+    ],
+    "up": null,
+    "up_if": null,
+    "why": "",
+    "label": "ROSTER",
+    "role": "own",
+    "at": "2026-12-20",
+    "window": null
+   }
+  },
+  {
+   "name": "Neemias Queta",
    "view": {
     "week": "Top 150",
     "ros": "Top 150",
     "range": [
-     "Top 100",
+     "Top 150",
      "150+"
     ],
-    "up": "Top 60",
-    "up_if": "if minutes reach 35+",
+    "up": "Top 100",
+    "up_if": "if minutes reach 28+",
     "why": "",
     "label": "BUBBLE",
     "role": "own",
-    "at": "2026-12-20",
+    "at": "2026-12-24",
     "window": null
    }
   },
@@ -792,78 +879,6 @@
      "end": "2027-03-02",
      "source": "görüş"
     }
-   }
-  },
-  {
-   "name": "Norman Powell",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-12-20",
-    "window": null
-   }
-  },
-  {
-   "name": "Matisse Thybulle",
-   "view": {
-    "week": "Top 100",
-    "ros": "Top 100",
-    "range": [
-     "Top 100",
-     "Top 150"
-    ],
-    "up": "Top 35",
-    "up_if": "if minutes reach 27+",
-    "why": "",
-    "label": "ROSTER",
-    "role": "own",
-    "at": "2026-12-22",
-    "window": null
-   }
-  },
-  {
-   "name": "Neemias Queta",
-   "view": {
-    "week": "Top 150",
-    "ros": "Top 150",
-    "range": [
-     "Top 150",
-     "150+"
-    ],
-    "up": "Top 100",
-    "up_if": "if minutes reach 28+",
-    "why": "",
-    "label": "BUBBLE",
-    "role": "own",
-    "at": "2026-12-24",
-    "window": null
-   }
-  },
-  {
-   "name": "Tyler Herro",
-   "view": {
-    "week": "Top 60",
-    "ros": "Top 60",
-    "range": [
-     "Top 35",
-     "Top 60"
-    ],
-    "up": null,
-    "up_if": null,
-    "why": "",
-    "label": "CORE · BUY LOW",
-    "role": "own",
-    "at": "2026-12-23",
-    "window": null
    }
   },
   {
@@ -1047,11 +1062,7 @@
     "label": "STASH",
     "role": "out",
     "at": "2026-12-20",
-    "window": {
-     "tier": "Top 150",
-     "end": "2026-12-26",
-     "source": "geçmiş görüş"
-    }
+    "window": null
    }
   },
   {
@@ -1093,7 +1104,7 @@
    }
   }
  ],
- "generated_utc": "2026-12-26T21:58:35+00:00",
+ "generated_utc": "2026-12-27T04:54:51+00:00",
  "last_game_date": "2026-12-26",
  "notes": []
 }
