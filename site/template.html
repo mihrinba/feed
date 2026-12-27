@@ -8452,7 +8452,7 @@ function openSettings(){
     <label class="set"><span>Dark mode</span><input type="checkbox" id="setDark" ${dark ? 'checked' : ''}><i></i></label>
     <label class="set"><span>Colors<small>shade each figure from best (green) to worst (red): Players, League Stats, rosters, player card</small></span><input type="checkbox" id="setHeat" ${heatOn ? 'checked' : ''}><i></i></label>
     <div class="setg">Analysis</div>
-    <label class="set"><span>Whole games<small>matchup projections count each game as played or not (a likely 4-game week is 4 GP, not 3.8); off: expected games</small></span><input type="checkbox" id="setWhole" ${wholeG ? 'checked' : ''}><i></i></label>
+    <label class="set"><span>Whole games<small>matchup projections count every game as played unless he is officially out of it (4 GP, not 3.8); off: expected games</small></span><input type="checkbox" id="setWhole" ${wholeG ? 'checked' : ''}><i></i></label>
     ${tkSet()}
     <div class="setg">Advanced</div>
     
@@ -9624,11 +9624,10 @@ const qRate = n => { const Q = D.qr || {}; return (Q.players || {})[n] != null ?
 // F230 (Serhat 11 Ara 18:11, "4 maçı olanı 4 saysın, 3.8 gibi bir şey olmasın"): Settings › Analysis › Whole games — each game counts as
 // played (chance ≥ 50%) or not (< 50%), so a sure 4-game week is 4 GP; off (default): the expected games (chance × games, 3.8)
 let wholeG = st.get('wholeg') === '1';
-const pjWhole = p => wholeG ? (p >= .5 ? 1 : 0) : p;
-function pjLiveP(n, d, p){ const q = pjLiveP0(n, d, p), tg = (D.inj || {})[n];
-  // K862 (Serhat 19 Ara 23:11, Powell Q at 46% → 0 GP with Whole games): with Whole games on, a questionable / day-to-day player (Q, GTD, DTD) counts as playing
-  if (wholeG && q > 0 && (tg === 'Q' || tg === 'GTD' || tg === 'DTD')) return 1;
-  return pjWhole(q); }
+// Serhat 27 Ara 23:04 (S468 changed): with Whole games on, every game counts as played unless he is officially out of it — 0 only where the
+// chance is 0 (before ESPN's return date, the game a comment names as out, out tonight, a call of out); no threshold any more
+const pjWhole = p => wholeG ? (p > 0 ? 1 : 0) : p;
+function pjLiveP(n, d, p){ return pjWhole(pjLiveP0(n, d, p)); }
 // K875 / K876 / K873 (Serhat 25–26 Ara, Diabate): the live injury comment's named game ("out for Saturday's game") is out; a comment whose
 // named weekday is nearer a game already played than one to come is stale (ESPN re-dates an unchanged comment) — no out game, no live line;
 // then the short window: type (concussion / illness / rest / soft tissue / joint) × course → his next 3 games (config/avail.json)
@@ -10691,7 +10690,7 @@ function pcard(name){
     const PJu = XP() ? ((D.proj || {}).players || {})[name] : null, pd = {}; if (PJu) ['cur', 'next'].forEach(k => ((PJu[k] || {}).days || []).forEach(x => { pd[x[0]] = x; }));
     // Serhat 26 Ara 23:15 (Diabaté 60% here, 0.3 games in the matchup): the chance shown is the live one the matchup counts (pjLiveP: today's report,
     // the named out game, the short window after an injury), not the morning projection's
-    const PJX = x => { if (!x) return ''; const p = pjLiveP(name, x[0], x[1]); return p <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${p < .995 ? Math.round(p * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`; };
+    const PJX = x => { if (!x) return ''; const p = pjLiveP0(name, x[0], x[1]);   /* the chance itself, not Whole games' 0 / 1 (Serhat 27 Ara 23:09) */ return p <= 0 ? '<em class="n1uo">out</em>' : `<em class="pjv">${p < .995 ? Math.round(p * 100) + '% · ' : ''}${Math.round(x[2])}m</em>`; };
     const wd = d => d === today ? 'Today' : d === TMRW ? 'Tomorrow' : new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {weekday: 'short', timeZone: 'UTC'});
     // K449 (Serhat 19 Kas, Caruso "Tomorrow 02:00"): the day is the tip-off's own day in the viewer's time zone, like its clock time
     // (an NBA Friday-night game is "Sat 21 02:00" in Amsterdam); without a tip time, the NBA day
