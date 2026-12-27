@@ -596,10 +596,18 @@ def project(today=None, version=None, asof=False, inputs=None):
         # Claude wrote (proj.dtd) still decides. K875: the games the comment names ("out for Saturday's game") are out.
         av_st, av_kind, av_f, av_out = None, None, [], []
         if P.get("avail") and not asof and not (dfrom == "claude" and dn > 0) and INJ.get(n):   # a call Claude wrote decides its own games only
-            av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today)
+            av_out = AV.out_days(INJ[n], games.get(team, []), today)
+            _pl = {r["date"] for r in by.get(n, [])}
+            _ms = 0                                  # team games missed in a row so far, + those before the window starts
+            for g in sorted((x for x in team_days.get(team, ()) if x < today.isoformat()), reverse=True):
+                if g in _pl:
+                    break
+                _ms += 1
+            _ws = next((g for g in upcoming if g not in av_out and not (back and g < back)), None)
+            _ms += sum(1 for g in upcoming if _ws and g < _ws)
+            av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today, _ms)
             if av_st == "out_far":
                 av_st, av_f = None, []
-            av_out = AV.out_days(INJ[n], games.get(team, []), today)
             if av_st:
                 dn = 0                     # the table replaces the questionable / doubtful discount and its tail
                 if av_st == "dtd" and icall == "questionable" and QR and QR["players"].get(n):

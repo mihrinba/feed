@@ -14,6 +14,7 @@ import datetime as dt, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ["concussion", "illness", "rest", "soft", "joint", "other"]
 STATES = ["dtd", "doubtful", "out_next", "out_down", "out_multi", "out_far"]
+STATES_K = ["dtd_0", "dtd_1", "doubtful", "out_next_1", "out_next_2", "out_down_1", "out_down_2", "out_multi_1", "out_multi_2", "out_far"]
 
 _KIND_RE = [
     ("concussion", r"concuss|head injury|head \(|\(head\)|protocol"),
@@ -22,7 +23,7 @@ _KIND_RE = [
     ("soft", r"hamstring|calf|groin|quad|adductor|thigh|abdominal|oblique|achilles|hip flexor|strain|pull"),
     ("joint", r"ankle|knee|foot|toe|heel|wrist|hand|finger|thumb|shoulder|back|hip|elbow|neck|rib|plantar|sprain|bone|fracture|tendin"),
 ]
-MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|back-to-back|at least (?:the )?(?:next |two|three|a few|several) |"
+MULTI_RE = re.compile(r"\b(both (?:games|ends|halves)|at least (?:the )?(?:next |two|three|a few|several) |"
                       r"re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests)|"
                       r"weeks?\b|remainder|indefinitely|extended)", re.I)
 DAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3, "friday": 4, "saturday": 5, "sunday": 6}
@@ -114,10 +115,22 @@ def table():
     return _TABLE
 
 
-def factors(e, prev=None, today=None):
+def keyed(st, missed):
+    """Serhat 27 Ara 22:19 (SGA 2.4 / 4 next week for one sprained-ankle game): the games already missed by the window's start split each
+    state — a one-game absence comes back far more often than a stint (out_next: 58 / 66 / 68 % vs 24 / 41 / 49 %); a day-to-day who has
+    already missed games is close to back (72 %), one not yet missing is a coin flip (41 %)."""
+    if missed is None or st in (None, "doubtful", "out_far"):
+        return st
+    if st == "dtd":
+        return st + ("_0" if missed == 0 else "_1")
+    return st + ("_1" if missed <= 1 else "_2")
+
+
+def factors(e, prev=None, today=None, missed=None):
     st = state_of(e, prev, today)
     if not st:
         return None, None, []
-    T = table()
-    f = ((T.get("kinds") or {}).get(kind_of(e)) or {}).get(st) or (T.get("all") or {}).get(st) or []
-    return st, kind_of(e), list(f)
+    T, kd, ks = table(), kind_of(e), keyed(st, missed)
+    K, A = T.get("kinds") or {}, T.get("all") or {}
+    f = (K.get(kd) or {}).get(ks) or A.get(ks) or (K.get(kd) or {}).get(st) or A.get(st) or []
+    return ks, kd, list(f)

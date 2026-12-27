@@ -37,10 +37,10 @@ def test_named_out_and_stale():
 
 def test_table_built():
     T = json.load(open(os.path.join(ROOT, "config/avail.json")))
-    for st in AV.STATES:
+    for st in AV.STATES_K:
         assert len(T["all"][st]) == 3 and all(0 < x < 1 for x in T["all"][st])
     for kd in AV.KINDS:
-        for st in AV.STATES:
+        for st in AV.STATES_K:
             f = T["kinds"][kd][st]
             assert f == sorted(f)          # a later game is never less likely
 
@@ -68,3 +68,9 @@ def test_next_chance_weekday_is_not_out():
          "long": "Gilgeous-Alexander will miss just his second game of the season due to a sprained right ankle, and his next chance to suit up will arrive Tuesday against the Bucks.",
          "date": "2026-12-26"}
     assert AV.out_days(e, [D(2026, 12, 27), D(2026, 12, 29), D(2026, 12, 31)], D(2026, 12, 27)) == [D(2026, 12, 27)]
+
+
+def test_one_game_absence_vs_stint():
+    T = json.load(open(os.path.join(ROOT, "config/avail.json")))
+    assert T["all"]["out_next_1"][0] > T["all"]["out_next_2"][0] + 0.2       # SGA 27 Ara: a one-game absence comes back far more often
+    assert AV.keyed("out_next", 1) == "out_next_1" and AV.keyed("out_next", 3) == "out_next_2" and AV.keyed("dtd", 0) == "dtd_0"

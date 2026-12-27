@@ -9652,9 +9652,12 @@ function avNamed(n){ const IC = (D.injC || {})[n], key = IC ? IC.c + '|' + IC.at
 function avState(n){ const tg = (D.inj || {})[n], IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, ms = (x.avail || {}).state, r = (D.injRetL || {})[n];
   if (!tg || tg === 'P') return null;
   if (tg === 'O') { if (r && avDD(nbaDay(), r) > 7) return null;
-    if (/\b(both (?:games|ends)|back-to-back|at least (?:the )?(?:next |two|three|a few|several)|re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests))/i.test(IC.c || '')) return 'out_multi';
-    return ms === 'dtd' || ms === 'doubtful' ? 'out_down' : ms === 'out_down' || ms === 'out_multi' ? ms : 'out_next'; }   // the morning's course (Q → Out, several games) carries
-  return tg === 'D' ? 'doubtful' : 'dtd'; }
+    if (/\b(both (?:games|ends)|at least (?:the )?(?:next |two|three|a few|several) |re-?evaluat|next (?:two|three|four|few|several) (?:games|contests)|(?:two|three|four|several|multiple) (?:more )?(?:games|contests))/i.test(IC.c || '')) return ms && /^out_multi_/.test(ms) ? ms : 'out_multi_1';
+    // the morning's course (Q → Out, several games) and games already missed (_1 one-game absence, _2 a stint; SGA 27 Ara) carry
+    if (ms && /^out_(next|down|multi)_/.test(ms)) return ms;
+    return ms && /^(dtd|doubtful)/.test(ms) ? 'out_down_1' : 'out_next_1'; }
+  if (tg === 'D') return 'doubtful';
+  return ms && /^dtd_/.test(ms) ? ms : 'dtd_0'; }
 function avFactor(n, d){ const st = avState(n), A = (D.proj || {}).avail || {}; if (!st || !A.kinds) return null;
   const IC = (D.injC || {})[n] || {}, x = ((D.proj || {}).players || {})[n] || {}, kd = (x.avail || {}).kind || avKind(IC.c), f = ((A.kinds || {})[kd] || {})[st] || (A.all || {})[st];
   if (!f) return null; const today = nbaDay(), r = (D.injRetL || {})[n], outs = avNamed(n).out, tg = (D.inj || {})[n];

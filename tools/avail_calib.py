@@ -11,7 +11,7 @@ import collections, datetime as dt, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from collectors.avail import kind_of, state_of, KINDS, STATES   # noqa: E402
+from collectors.avail import kind_of, state_of, keyed, KINDS, STATES_K as STATES   # noqa: E402
 
 SEASON = json.load(open(os.path.join(ROOT, "data/season.json")))["current"]
 INJ = f"data/nba/{SEASON}/raw/espn_injuries.json"
@@ -107,6 +107,12 @@ def main():
             w = start[:K]
             if len(w) < K or w[-1] > last_day:
                 continue
+            m = 0                                   # team games missed in a row before the report, + the games before the window
+            for g in reversed([g for g in games.get(tm, []) if g < d]):
+                if (n, g) in played:
+                    break
+                m += 1
+            st = keyed(st, m + sum(1 for g in up if g < w[0]))
             ep.setdefault((n, w[0]), []).append((kd, st, [(n, g) in played for g in w]))
         prev = cur
     for obs in ep.values():           # every morning's report is an observation; one episode weighs 1 in all
