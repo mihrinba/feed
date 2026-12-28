@@ -327,6 +327,28 @@ def mate_usg(box, mate, team):
     return round(min(1.2, 1 + .5 * M / max(1, T - M)), 3) if T > M else 1.0
 
 
+def mate_present(rows, mrows, team, w):
+    """K902: the weighted share (the rate windows' weights: season / l14 / l7; last season counts as with him) of the player's games
+    in which the teammate also played for the same team."""
+    if not rows:
+        return 1.0
+    with_ = {r["date"] for r in mrows if r.get("team") == team}
+    last = ymd(rows[-1]["date"])
+    win = {"season": rows, "l14": [r for r in rows if (last - ymd(r["date"])).days < 14], "l7": [r for r in rows if (last - ymd(r["date"])).days < 7]}
+    num = den = 0.0
+    for k, wt in (w or {}).items():
+        if wt <= 0:
+            continue
+        if k == "prev":
+            num += wt; den += wt
+            continue
+        L = win.get(k) or []
+        if not L:
+            continue
+        num += wt * sum(1 for r in L if r["date"] in with_) / len(L); den += wt
+    return num / den if den else 1.0
+
+
 def line(rate, pct, mins):
     """Bir maçın beklenen satırı (dakika × oran); FG şut dağılımından."""
     fga2, tpa, fta = rate["fga2"] * mins, rate["tpa"] * mins, rate["fta"] * mins
@@ -494,6 +516,11 @@ def project(today=None, version=None, asof=False, inputs=None):
             return a["back"]
         out_now = (INJ.get(n) or {}).get("status") == "Out"
         b = st.get("return") or ((INJ.get(n) or {}).get("return") if out_now else None)
+        # K901 (Serhat 29 Ara, Murray-Boyles: Barnes back Dec 30 in the projection, ESPN Jan 5): ESPN's later date while he is still Out wins
+        # over an older date in the view (the view is rewritten only on review; ESPN moves every report)
+        ie = str((INJ.get(n) or {}).get("return") or "")[:10]
+        if out_now and b and ie and ie > str(b)[:10]:
+            b = ie
         if b:
             b = dt.date.fromisoformat(b[:10])
             # K439 (Serhat 19 Kas, Grimes / Reaves): a return date that has passed while ESPN still lists him Out is not a return —
@@ -649,6 +676,11 @@ def project(today=None, version=None, asof=False, inputs=None):
                     m2back = None
         ramp = [float(x) for x in (pj.get("ramp") or []) if isinstance(x, (int, float))][:6]
         mu = mate_usg(box, mate, team) if mate and (mback is None or mback > today) else 1.0
+        # K902 (Serhat 29 Ara, BBM: SGA 33.9 against 30.7 / 28.3, Markkanen 22.5 against 18.5 / 19.6): the shot-volume boost is only for the
+        # part of his rate built from games WITH the teammate — games without him already carry the extra shots (J. Williams out since
+        # November: the last 14 days are all without him). Boost × the weighted share of his window games in which the teammate played.
+        if mate and mu != 1.0 and rows:
+            mu = round(1 + (mu - 1) * mate_present(rows, by.get(mate["p"], []), team, w), 3)
         if mate and mu != 1.0:
             mate = {**mate, "usg": mu}
 

@@ -256,7 +256,10 @@ def course(out):
             i["since"] = today.isoformat()
             continue
         i["since"] = o.get("since") or today.isoformat()
-        if (o.get("status"), o.get("short")) != (i.get("status"), i.get("short")):
+        # K343: collectors/inj_news.py may have put a newer headline over ESPN's entry; ESPN's own values (`espn`) are what changed or not.
+        # ESPN unchanged → the headline keeps standing (inj_news reapplies it); ESPN moved → ESPN's new entry wins.
+        oe = o.get("espn") or o
+        if (oe.get("status"), oe.get("short")) != (i.get("status"), i.get("short")):
             i["prev"] = {"status": o.get("status", ""), "short": o.get("short", ""), "at": today.isoformat()}
         elif o.get("prev") and (today - dt.date.fromisoformat(o["prev"].get("at", "2000-01-01"))).days <= 2:
             i["prev"] = o["prev"]

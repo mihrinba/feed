@@ -56,6 +56,10 @@ jobs:
         env:
           NEWS_MIN_AGE_MIN: ${{ github.event_name == 'workflow_dispatch' && '0' || '60' }}   # Actions dakikası: son 60 dk'da çekildiyse atla (elle çalıştırma her zaman çeker)
         run: python collectors/news.py
+      - name: "Sakatlık listesinden yeni haber (K343: probable / available ESPN listesinden önce)"
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python collectors/inj_news.py
       - name: Geçen sezon ortalamaları (eksik oyuncular, bir kez)
         continue-on-error: true
         run: python collectors/prev_avgs.py
