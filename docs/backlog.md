@@ -103,6 +103,9 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapılınca bu bölümün hepsi "Bitti"ye taşınır (CLAUDE.md).
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
+| K901 | P2 | **Takım arkadaşının dönüş tarihi eski kalınca dakika erken düşüyor (BBM karşılaştırması 29 Ara, Murray-Boyles)** — projeksiyondaki `mate.back` Barnes için 30 Ara; ESPN artık Out ~5 Oca ("bir hafta sonra yeniden değerlendirilecek"). Murray-Boyles'un W10 dakikası 27 → 24,5 düşüyor; son 14 gün 29 dk, BBM 30. Yeni ESPN tarihi `mate.back`'e geçmeli; "re-evaluated" tarihi (K380) dönüş sayılmıyorsa yokluk sürüyor kabul edilmeli. Rapor: `reports/karsilastirma/2026-12-29.md`. | açık | main |
+| K902 | P2 | **Uzun süredir yok olan takım arkadaşı için kullanım artışı iki kez sayılıyor (BBM karşılaştırması 29 Ara: SGA, Markkanen)** — SGA maç başı 33,9 sayı (sezon 30,7, son 14 gün 28,3; J. Williams haftalardır yok, `usg` 1.084), Markkanen 22,5 (sezon 18,5, son 14 gün 19,6; Peterson yok, `usg` 1.091). Yokluk son 14 günün içinde zaten varsa artış eklenmemeli ya da yalnız yokluk öncesi veriye uygulanmalı. 23 oyuncunun 5'inde maç başı sayı hem sezonun hem son 14 günün üstünde. | açık | main |
+| K903 | P3 | **"Yeniden değerlendirilecek" denen DTD oyuncu iyimser (BBM 29 Ara, Coby White)** — kasık, 2 maç kaçırdı, ESPN notu "will be re-evaluated"; bizde W10 3,1 maç (dtd_1), BBM 0 (INJ 4g). "re-evaluated" ifadesi dtd tablosunda ayrı bir durum (ör. doubtful ya da out_next) olmalı. | açık | main |
 |---|---|---|---|---|---|
 
 ## Bitti
