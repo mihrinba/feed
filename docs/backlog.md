@@ -110,6 +110,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 ### 29–30 Kas (main)
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K898 | P2 | **Matchups geniş ekran: Now / Projected ve Underwood / GTD hapları çirkin (Serhat 28 Ara 01:42 / 01:52)** — **Yapıldı 28 Ara (S483, seçenek A):** alt çizgili sekmeler; koyu temada bej hap zemini (`--chip` koyu temada tanımsız → #f3f1ec) da gitti. Üst toplamlar satırındaki elipsler için seçenekler gönderildi, seçim bekleniyor. | Bitti | main |
 | K896 | P3 | **Team · Today: yeni alınan oyuncunun (NEW) maçı görünmüyor (Serhat 28 Ara 00:26, Champagnie)** — **Yapıldı 28 Ara (S482):** NEW satırı bugünkü maç durumunu ve canlı çizgiyi gösterir; toplamlara girmez. | Bitti | main |
 | K895 | P3 | **Oyuncu kartı Averages: '29 GP' yerine '29/31 GP' (Serhat 27 Ara 23:30)** — **Yapıldı 27 Ara (S481):** oynadığı / takımının bugüne kadarki maçı; hepsini oynadıysa yalnız sayı. | Bitti | main |
 | K893 | P1 | **Whole games: herkes oynar, yalnız resmi out 0; oyuncu kartında yüzde kayboldu (Serhat 27 Ara 23:04 / 23:09)** — **Yapıldı 27 Ara:** S468 değişti: Whole games açıkken eşik yok, şans > 0 olan her maç 1 (resmi out = ESPN dönüş tarihinden önce, yorumda adı geçen out maçı, bu gece Out, Claude out kararı → 0); K862 istisnası gereksiz. Oyuncu kartının maç listesi Whole games'in 0 / 1'ini gösteriyordu (Diabaté %23 → 'out', %100 → yüzde yok) → artık her zaman canlı oynama şansı. | Bitti | main |

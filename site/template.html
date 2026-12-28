@@ -8265,6 +8265,15 @@ html body .rx-sg button{font-size:12px;padding:0 2px;white-space:nowrap}
 #out table.wt td .wma{display:block;font:600 10.5px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);margin-top:3px;letter-spacing:-.02em;white-space:nowrap}
 #out .wt col.c-p{width:8.5% !important}   /* room for "113/256" under the total's percentage */
 #out table.wt tr.tot .wma, #out table.wt tr:last-child .wma{font-size:9.5px;letter-spacing:-.04em}   /* the total's 3-digit attempts fit the side-by-side panes */
+/* S483 (Serhat 28 Ara 01:52, option A): wide Matchups — Now / Projected and the team switch as underline tabs, like WEEK TOTAL / TODAY; no filled pills */
+html body #out .mwp .mnpw{background:transparent !important;border-radius:0 !important;padding:0 !important;gap:18px;border-bottom:1px solid var(--line)}
+html body #out .mwp .mnpw button{background:transparent !important;color:var(--muted) !important;border-radius:0 !important;padding:6px 0 7px !important;min-height:0;font:600 13px Inter,sans-serif !important;letter-spacing:.01em;border-bottom:2px solid transparent !important;margin-bottom:-1px}
+html body #out .mwp .mnpw button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--accent,#f2662b) !important}
+html body #out .mwp .mnpw button[data-pjset="1"][aria-pressed="true"]{color:var(--pj) !important;border-bottom-color:var(--pj) !important}
+html body #out .mw .mtabs.mwsw{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;overflow:visible;gap:28px !important;justify-content:center;background:transparent !important}
+html body #out .mw .mtabs.mwsw button{flex:0 0 auto !important;background:transparent !important;color:var(--muted) !important;padding:8px 2px 9px !important;border-radius:0 !important;border-bottom:2px solid transparent !important;margin-bottom:-1px;font:600 14px Inter,sans-serif !important}
+html body #out .mw .mtabs.mwsw button i{width:9px !important;height:9px !important;box-shadow:none !important}
+html body #out .mw .mtabs.mwsw button[aria-pressed="true"]{color:var(--ink) !important;border-bottom-color:var(--accent,#f2662b) !important}   /* team colors can be near-black on dark: the line is the tabs' orange, the dot keeps the team color */
 </style>
 </head>
 <body>
