@@ -1,5 +1,5 @@
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "L1": [
 {
 "week": 5,
@@ -34,6 +34,15 @@
 "pts_mae": 14.66,
 "cat_hit": [
 48,
+63
+]
+},
+{
+"week": 9,
+"g_mae": 0.55,
+"pts_mae": 14.53,
+"cat_hit": [
+45,
 63
 ]
 }
@@ -150,6 +159,34 @@
 "win_brier": 0.1433,
 "exp_mae": 1.21,
 "matchups": 7
+},
+{
+"week": 9,
+"brier": 0.201,
+"n": 63,
+"bands": [
+{
+"band": "50–62%",
+"n": 14,
+"said": 0.563,
+"won": 0.643
+},
+{
+"band": "62–85%",
+"n": 34,
+"said": 0.724,
+"won": 0.676
+},
+{
+"band": "85–100%",
+"n": 15,
+"said": 0.898,
+"won": 0.867
+}
+],
+"win_brier": 0.2088,
+"exp_mae": 1.28,
+"matchups": 7
 }
 ],
 "F223": {
@@ -180,6 +217,13 @@
 "rol": 0.195,
 "isabet": 0.155,
 "savunma": 0.206
+},
+"W9": {
+"maç": 0.292,
+"dakika": 0.161,
+"rol": 0.192,
+"isabet": 0.147,
+"savunma": 0.207
 }
 },
 "L2": {
@@ -328,41 +372,76 @@
 "hit_pct": 76
 },
 "13": {
-"calls": 2290,
-"measured": 1676,
-"final": 1039,
-"grade_sum": 7302,
-"hit": 1206,
+"calls": 2352,
+"measured": 1681,
+"final": 1038,
+"grade_sum": 7323,
+"hit": 1210,
 "optimistic": 177,
-"pessimistic": 126,
+"pessimistic": 127,
 "pessimistic_one_sided": 167,
 "vs_naive": {
-"better": 607,
+"better": 611,
 "same": 992,
-"worse": 62
+"worse": 63
 },
 "vs_adjusted": {
-"better": 521,
-"same": 1113,
+"better": 525,
+"same": 1114,
 "worse": 27
 },
 "first": "2026-11-16T06:05:00Z",
-"last": "2026-12-27T10:08:58Z",
+"last": "2026-12-28T06:51:38Z",
 "grade": 4.36,
 "hit_pct": 72
 }
 },
 "L2_updated": "2026-12-28",
 "L3": {
-"tümü": {
-"skip": "freezegun yok; L3 haftalık iyileştirme turunda ölçülür"
+"ayar": {
+"cutoffs": [
+"2026-11-10",
+"2026-11-16",
+"2026-11-22",
+"2026-11-28",
+"2026-12-04",
+"2026-12-10",
+"2026-12-16"
+],
+"now": {
+"ok": 265,
+"n": 313,
+"naive_ok": 254,
+"missed": 16,
+"total_ok": 262
+},
+"changed": 0
+},
+"saklı": {
+"cutoffs": [
+"2026-11-13",
+"2026-11-19",
+"2026-11-25",
+"2026-12-01",
+"2026-12-07",
+"2026-12-13"
+],
+"now": {
+"ok": 224,
+"n": 260,
+"naive_ok": 213,
+"missed": 11,
+"total_ok": 220
+},
+"changed": 0
 }
 },
 "stability": {
-"rewrites": 1051,
+"rewrites": 1076,
 "changes": 92,
-"flipflop": 10,
+"flipflop": 12,
 "flip_players": [
+"Allen Graves",
 "Brayden Burries",
 "Collin Murray-Boyles",
 "Daniel Gafford",
@@ -370,9 +449,8 @@
 "Derrick White",
 "Josh Giddey",
 "Khaman Maluach",
-"Onyeka Okongwu",
-"Paul Reed",
-"Ryan Rollins"
+"LaMelo Ball",
+"Onyeka Okongwu"
 ]
 },
 "cost": {
@@ -447,6 +525,15 @@
 "in": 7410000,
 "out": 923000,
 "min": 872
+},
+"2026-H53": {
+"runs": 2,
+"events": 136,
+"comments": 107,
+"views": 82,
+"in": 1020000,
+"out": 162000,
+"min": 83
 }
 }
 }
