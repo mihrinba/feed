@@ -1,4 +1,4 @@
-# Karne (KR-73) — 2026-12-22
+# Karne (KR-73) — 2026-12-28
 
 Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md`.
 
@@ -23,23 +23,22 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 ## L2 Görüş (kural sürümüne göre; take_eval)
 
 
-| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser |
-|---|---|---|---|---|
-| v10 | 588 | %51 | 140 / 376 / 63 | 145 / 146 |
-| v11 | 572 | %67 | 151 / 367 / 43 | 78 / 108 |
-| v12 | 563 | %75 | 210 / 323 / 23 | 75 / 65 |
-| v13 | 1412 | %73 | 479 / 860 / 61 | 143 / 241 |
+| kural sürümü | ölçülen | isabet | naive'den iyi / aynı / kötü | iyimser / kötümser (iki uçlu bant) | kötümser (alt ucu 150+) |
+|---|---|---|---|---|---|
+| v10 | 597 | %52 | 145 / 381 / 62 | 146 / 96 | 42 |
+| v11 | 575 | %70 | 160 / 367 / 34 | 69 / 58 | 43 |
+| v12 | 561 | %76 | 211 / 319 / 22 | 71 / 32 | 30 |
+| v13 | 1676 | %72 | 607 / 992 / 62 | 177 / 126 | 167 |
 
 ## L3 Etiket (B seti; ayar = tek sıradaki kesitler, saklı = çift sıradaki)
 
 | set | kesitler | etiket isabeti | toplam değerle (F222) | sezon sırası (referans) | kaçan (etiketsiz → ≤ 100) |
 |---|---|---|---|---|---|
-| ayar | 11-10, 11-16, 11-22, 11-28, 12-04, 12-10 | **289/344 (%84)** | 285/344 (%83) | 278/344 (%81) | 20 |
-| saklı | 11-13, 11-19, 11-25, 12-01, 12-07 | **239/276 (%87)** | 232/276 (%84) | 227/276 (%82) | 12 |
+| tümü | ölçülmedi: freezegun yok; L3 haftalık iyileştirme turunda ölçülür | | | |
 
 ## Kararlılık (F222; son 14 gün, görüş kademesi)
 
-- Yazılan görüş: **1058**; kademe ya da ROS değişen: **105** (%10); değişip geri dönen (flip-flop): **17** — Aday Mara, Daniel Gafford, Derrick Jones Jr., Derrick White, Josh Giddey, Khaman Maluach, LeBron James, Naz Reid
+- Yazılan görüş: **1051**; kademe ya da ROS değişen: **92** (%9); değişip geri dönen (flip-flop): **10** — Brayden Burries, Collin Murray-Boyles, Daniel Gafford, Derrick Jones Jr., Derrick White, Josh Giddey, Khaman Maluach, Onyeka Okongwu
 
 ## Maliyet (F222; yorum çalışmaları, take_runs)
 
@@ -48,7 +47,7 @@ Her katman: ölçü, referans ve eğilim. Tasarım: `docs/iyilestirme_sistemi.md
 | 2026-H49 | 24 | 933 | 434 | 454 | 9.31 M | 987 k | 1030 | 12 k |
 | 2026-H50 | 25 | 652 | 364 | 324 | 5.35 M | 694 k | 640 | 9 k |
 | 2026-H51 | 27 | 920 | 606 | 502 | 7.81 M | 884 k | 893 | 8 k |
-| 2026-H52 | 3 | 140 | 98 | 84 | 1.23 M | 230 k | 125 | 8 k |
+| 2026-H52 | 27 | 786 | 580 | 451 | 7.41 M | 923 k | 872 | 8 k |
 
 ## A · Geçen sezonlarda bu ay (Ara) — yönlendirme
 
