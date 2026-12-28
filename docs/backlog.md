@@ -103,6 +103,7 @@ Serhat 8 Kas 17:23, dev sitesi iPad yatayda. Tasarım isteyenlerin çizimleri "8
 Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapılınca bu bölümün hepsi "Bitti"ye taşınır (CLAUDE.md).
 
 | # | Öncelik | Özellik | Durum | Bağımlılık | Dal |
+| K900 | P2 | **Sakat oyuncuya arka arkaya haftalık görüş notu (Serhat 28 Ara 23:44, Holmgren: 26 ve 27 Ara iki "weekly review", aynı içerik)** — 26 Ara 05:03 review grubunda 16 oyuncunun notu advice.json'a yazıldı ama görüşü player_state.json'a yazılmadı (`at` 17–18 Ara'da kaldı: Holmgren, P.J. Washington, Durant, Clingan, Lillard, Tatum, Reaves …). Ertesi sabah görüş yine "view from 17 Dec" sayıldı → ikinci review notu. 27 Ara'da da yalnız `at` güncellendi, `outlook_at` 17 Ara'da kaldı → 28 Ara'da üçüncü review (`outlook: outlook from Dec 17`, notsuz). Düzeltme: review sonucu görüşü yazmadıysa (değişmedi dese bile) `at` / `outlook_at` damgalanmalı; aynı oyuncuya 3 gün içinde değişmeyen ikinci review notu yazılmamalı; sakat ve görüşü değişmeyen oyuncu (dönüş tarihi aynı) review'dan muaf (K538 eşiği 28 gün → dönüşe kadar). | açık | main |
 |---|---|---|---|---|---|
 
 ## Bitti
