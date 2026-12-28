@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 597 | 597 | 3.76 | 52% | 145/381/62 | 81/423/84 |
 | v11 | 633 | 575 | 570 | 4.26 | 70% | 160/367/34 | 113/411/37 |
 | v12 | 652 | 561 | 535 | 4.47 | 76% | 211/319/22 | 174/357/21 |
-| v13 | 2290 | 1676 | 1039 | 4.36 | 72% | 607/992/62 | 521/1113/27 |
+| v13 | 2349 | 1680 | 1038 | 4.36 | 72% | 610/993/62 | 524/1114/27 |
 
 ## Öneriler (otomatik)
 
@@ -18,7 +18,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 16 times vs 6. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Radar calls are too cautious: 9 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **high** Stash calls are too optimistic: 5 of 8 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 83 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 85 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 67 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 24 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
@@ -29,7 +29,7 @@ Ayrışma = bizim aynı günkü görüşümüz tersini diyordu.
 
 | Kaynak | Eylem | Ölçülen | Kaynak haklı | Bizim görüş var | Biz haklı | Ayrışma | Ayrışmada kaynak / biz |
 |---|---|---|---|---|---|---|---|
-| bbm_box | 192 | 182 | 125 | 39 | 33 | 8 | 3 / 5 |
+| bbm_box | 192 | 182 | 125 | 36 | 31 | 6 | 2 / 4 |
 | dan_x | 30 | 26 | 20 | 0 | 0 | 0 | 0 / 0 |
 
 ## En uzak 5 çağrı
