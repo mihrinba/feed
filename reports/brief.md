@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-27_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Sam Merrill). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-27); Grayson Allen (ROS Top 100–150+ · BUBBLE · görüş 2026-12-28); Julian Champagnie (ROS Top 150–150+ · STREAM · dönem Top 100 ~6.1'e kadar · ↑ Top 60 (if minutes reach 36+) · görüş 2026-12-26)
-- Bırakılmaz (CORE / STASH): Moussa Diabate, Karl-Anthony Towns, Austin Reaves, Tyler Herro
+- Bırakılmaz (CORE / STASH): Moussa Diabate, Tyler Herro, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H11 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-27 · H11 4 maç · son 3 maç: 25dk 10.3p 4.0r 2.3 3PM FG %45 — Julian Champagnie'den iyi değil (görüşe göre)
@@ -32,7 +32,7 @@ _Son maç günü: 2026-12-27_
 - 🆕 **Alex Caruso** (OKC, BENİM) Day-To-Day: Caruso is out for Sunday's game against the Rockets due to left ankle soreness. → dakika açılabilir: Jalen Williams, Ajay Mitchell, Kenrich Williams
 - 🆕 **Moussa Diabate** (CHA, BENİM) Out: Diabate (concussion-like symptoms) has been ruled out for Sunday's game against Miami. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
 - 🆕 **Draymond Green** (GSW, FA) Out: Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports. → dakika açılabilir: Gui Santos, Charles Bassey, Will Richard
-- Sakatlık listesinden çıkanlar (sahipli): Grayson Allen, Jabari Smith Jr., Kel'el Ware, Kevin Porter Jr., Joel Embiid, Anthony Davis
+- Sakatlık listesinden çıkanlar (sahipli): Grayson Allen, Jabari Smith Jr., Kel'el Ware, Donte DiVincenzo, Kevin Porter Jr., Joel Embiid, Anthony Davis
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **Bones Hyland (MIN)** — ROS Top 150–150+ · STREAM · dönem Top 150 ~18.1'e kadar · görüş 2026-12-28 — Julian Champagnie'den iyi değil (görüşe göre)
@@ -54,7 +54,7 @@ _Son maç günü: 2026-12-27_
   - Veride: dakikası arttı: son 3 maç 30dk (önceki maçlar 21)
   - son 3 maç: 25dk 5.7p 3.7r 1.0s 1.0 3PM FG %54 · gelecek hafta 4 maç
 - **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-20
-  - Veride: dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf); CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor; Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~29.12 bekleniyor (gelecek haftadan önce)
+  - Veride: dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf); CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~29.12 bekleniyor (gelecek haftadan önce); Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum, Jalen Johnson da yoktu ve yakında dönüyor
   - son 2 maç: 24dk 8.0p 3.5r 2.0 3PM FG %31 · gelecek hafta 4 maç
 - **Derrick Jones Jr. (DEN)** — ROS Top 150–150+ · görüş 2026-12-28
   - Veride: düzenli ilk 5 oyuncusu (~27dk rol) — rolü zaten büyük; tek gecelik şans değil, oyuncunun kendi seviyesi önemli
@@ -70,7 +70,7 @@ _Son maç günü: 2026-12-27_
 
 ## 6. Hafta
 - Bu hafta — lineup bugün kilitleniyor (H10, SRTKLR): benim ilk 10 39 maç vs SRTKLR 35
-- H10 önerilen ilk 10: Moussa Diabate 4, Karl-Anthony Towns 3, Austin Reaves 4, Neemias Queta 4, Kel'el Ware 4, Julian Champagnie 4, Tyler Herro 4, Grayson Allen 4, Matisse Thybulle 4, Zach LaVine 4 · yedek: Norman Powell 3, Sam Merrill† 4
+- H10 önerilen ilk 10: Matisse Thybulle 4, Zach LaVine 4, Moussa Diabate 4, Neemias Queta 4, Julian Champagnie 4, Tyler Herro 4, Austin Reaves 4, Karl-Anthony Towns 3, Grayson Allen 4, Kel'el Ware 4 · yedek: Norman Powell 3, Sam Merrill† 4
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - SRTKLR'a karşı tahmin (bu lineup'la): rahat önde REB · çekişmeli PTS, STL, BLK, 3PM, FG%, FT%, TO · geride — · punt: AST (79%)
 - En yakın alternatif: Sam Merrill ↔ Julian Champagnie (PTS -4%, REB -4%, STL +3%, BLK -4%, 3PM -3%, FG% +5%)
