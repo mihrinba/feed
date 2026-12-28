@@ -110,6 +110,7 @@ Dev dalında yapıldı, canlıya (main) henüz çıkmadı. "Proda aktar" yapıl�
 ### 29–30 Kas (main)
 
 | # | Öncelik | Sorun | Durum | Bağımlılık | Dal |
+| K899 | P2 | **Matchups geniş ekran: üst toplamlardaki renkli elipsler çirkin (Serhat 28 Ara 01:52 / 10:58)** — **Yapıldı 28 Ara (S484, seçenek A):** elips ve zemin yok; kategoriyi kazananın rakamı kalın (benimse yeşil, değilse koyu), kaybeden soluk. | Bitti | main |
 | K898 | P2 | **Matchups geniş ekran: Now / Projected ve Underwood / GTD hapları çirkin (Serhat 28 Ara 01:42 / 01:52)** — **Yapıldı 28 Ara (S483, seçenek A):** alt çizgili sekmeler; koyu temada bej hap zemini (`--chip` koyu temada tanımsız → #f3f1ec) da gitti. Üst toplamlar satırındaki elipsler için seçenekler gönderildi, seçim bekleniyor. | Bitti | main |
 | K896 | P3 | **Team · Today: yeni alınan oyuncunun (NEW) maçı görünmüyor (Serhat 28 Ara 00:26, Champagnie)** — **Yapıldı 28 Ara (S482):** NEW satırı bugünkü maç durumunu ve canlı çizgiyi gösterir; toplamlara girmez. | Bitti | main |
 | K895 | P3 | **Oyuncu kartı Averages: '29 GP' yerine '29/31 GP' (Serhat 27 Ara 23:30)** — **Yapıldı 27 Ara (S481):** oynadığı / takımının bugüne kadarki maçı; hepsini oynadıysa yalnız sayı. | Bitti | main |
