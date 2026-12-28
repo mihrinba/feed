@@ -28,7 +28,7 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 
 ## 3. Playoff fikstürü
 - Takasla gelen oyuncunun NBA takımının bizim playoff haftalarımızdaki maç sayısına bak (`data/nba/2026-27/raw/espn_schedule_cache.json`). Aynı değerdeki iki oyuncudan playoff haftalarında daha çok maçı olan önde.
-- Playoff haftaları repoda kayıtlı değil. İlk takasta Serhat'a sor ve buraya yaz: `Playoff: Hafta __–__ (tarihler)`.
+- Playoff: Hafta 19–21 (W19 QF 8–14 Mar, W20 SF 15–21 Mar, W21 Final 22–28 Mar; `data/league/2026-27/settings.json → playoff_weeks`).
 
 ## 4. Kategori uyumu
 - Takım kategori sıralarını **kadronun tamamının maç başı ortalamasından** hesapla (Serhat 10 Ara 13:20: "Pazartesi kadrosu diyince çok yanıltıcı oluyor, 12-13 oyuncunun per game ortalaması"): her takımın kadrosundaki bütün oyuncular **IL dahil** (Serhat 10 Ara 13:21: "IL de olsun, kaç oyuncu varsa toplam o sayıya bölelim"), ROS maç başı çizgisi, toplam / oyuncu sayısı; FG% / FT% isabet ve deneme toplamından. Lineup seçiminden bağımsız, haftadan haftaya oynamaz; takas ve "iyi miyim" sorusu bununla.
@@ -63,6 +63,11 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 - Sonra kısa bir karar: yap / yapma / şu karşı teklifi ver. Gerekirse karşı tarafa gönderilecek tek satırlık mesaj.
 - Hangi veriyle hesaplandığını tek satırda yaz: ROS projeksiyonu, kimler dahil, kimler sakat sayıldı.
 - Dış kaynak (Dan) yalnız kontrol içindir, görüşü değiştirmez (KR-28).
+
+## 9. Önümüzdeki haftaların en iyi lineup skoru (28 Ara, Towns ↔ Harper + Anunoby + Carter teklifi)
+- 3'e 1 / 2'ye 1 takasta asıl ölçü: önümüzdeki 3 hafta için her takımın **en iyi kilitli 10'u** (pozisyon uygunluğu, `proj_week.json` haftalık `tot` = maç sayısı ve sakatlık dahil), rakibe karşı beklenen kategori ve kazanma ihtimali; takastan önce ve sonra. Kilitli haftayı (süren hafta) sayma.
+- Gelen üçüncü oyuncu çoğu zaman yedekte kalır (Harper üç haftada da en iyi 10'a giremedi). Haftalık kilitli ligde derinlik az değer, yıldız çok değer.
+- Kadro ortalamasıyla kategori sırası, kadrosu küçülen tarafta (boş yerler) yanıltıcı yükselir; o tarafın sırasını boş yer doldurulmuş gibi okuma.
 
 ## Henüz eklenmeyenler
 Serhat "başka bir sürü şey var" dedi. Yeni madde geldikçe buraya, tarihiyle yaz.
