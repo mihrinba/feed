@@ -1794,8 +1794,13 @@ def main():
         # with no ESPN news since his view gets no weekly review — the view stands until news, a date change or his return
         li = I.get(n) or {}
         if (PST.get(n) and not old_rules(n) and n not in OLD_SCALE and not no_ol and li.get("status") == "Out"
-                and (li.get("return") or "")[:10] >= (today + dt.timedelta(days=28)).isoformat()
+                and (li.get("return") or "")[:10] > today.isoformat()   # K900 (Serhat 28 Ara, Holmgren): every future return, not only 4+ weeks out
                 and (li.get("date") or "")[:10] <= (PST[n].get("at") or "")[:10] and (li.get("return") or "")[:10] == ((PST[n].get("return") or "")[:10] or (li.get("return") or "")[:10])):
+            continue
+        # K900 (Serhat 28 Ara 23:44, Holmgren: weekly reviews on Dec 26, 27 and 28 with the same text): age alone (view / outlook date)
+        # never queues a review for a player who got one in the last 3 days
+        if (str(reason).startswith(("view from", "outlook: outlook from"))
+                and any(x.get("kind") == "review" and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))):
             continue
         recent = any((x.get("rv") or 0) >= RV and (x.get("at") or "") >= (dt.datetime.utcnow() - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M") for x in adv.get(n, []))
         if n not in DUE and not no_ol and recent:

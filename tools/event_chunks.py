@@ -92,6 +92,13 @@ def merge(out):
                 hist = ([{k: old.get(k) for k in ("at", "tier", "tag", "role", "window", "window_end", "ros", "ros_range", "now_range", "scenarios", "upside", "upside_p", "rank_now", "rv", "change_why", "now_why") if old.get(k) is not None}]
                         if old.get("at") else []) + (old.get("history") or [])
                 st["players"][n] = {**p["view"], "at": at, "rv": rv, "history": hist[:6]}
+            # K900 (Serhat 28 Ara, Holmgren): a review that leaves the view unchanged still dates it (and its outlook); otherwise the
+            # next run sees "view from Dec 17" again and writes the same review note day after day
+            rev_ = any(t.get("kind") == "review" or str(t.get("id") or "").startswith("review:") for t in ([p["take"]] if p.get("take") else []) + list(p.get("takes") or []))
+            if rev_ and st["players"].get(n):
+                st["players"][n]["at"] = at
+                if st["players"][n].get("outlook"):
+                    st["players"][n]["outlook_at"] = at
             if p.get("note"):
                 nt["players"][n] = {**p["note"], "at": at, "rv": rv}
             if p.get("defter"):   # KR-30: the player's notebook (whole file); docs/defter.md
