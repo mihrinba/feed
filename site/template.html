@@ -8278,6 +8278,8 @@ html body #out .mw .mtabs.mwsw button[aria-pressed="true"]{color:var(--ink) !imp
 html body #out .mwct td.cv span,html body #out .mwct td.cv.g span,html body #out .mwct td.cv.r span,html body #out .mwct td.cv.w span{background:none !important;padding:4px 2px !important;min-width:0 !important}
 html body #out .mwct td.cv.g span{color:var(--g) !important;font-weight:700 !important}
 html body #out .mwct td.cv.r span,html body #out .mwct td.cv.w span{color:var(--ink) !important;font-weight:700 !important}
+/* S485: a slot Yahoo would not allow (what-if) — the position in red */
+html body #out .slbad,html body #out td.slbad,html body #out .lus .slbad{color:#e5484d !important;font-weight:800}
 </style>
 </head>
 <body>
@@ -9770,13 +9772,16 @@ function projPair(w, a, b){
 // F124: who may play which slot (Yahoo eligibility, else ESPN's position); BN / Util take anyone; IL is not edited
 const ELIG = n => String((D.yelig || {})[n] || (D.ppos || {})[n] || '').split(/[\/,]/).map(x => x.trim()).filter(Boolean);
 const SLOTOK = (pos, n) => pos === 'Util' || pos === 'BN' || ELIG(n).includes(pos);
+/* K517 / K850: Yahoo takes O / IL / DTD / Q on IL in our league */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'Q', 'D', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n);
+// S485 (Serhat 29 Ara 00:38, "sırf deneyebilmek için istediğim adamı istediğim pozisyona atabilmek istiyorum"; replaces S418): any player into any slot, IL too; a slot Yahoo would not allow shows its position in red
+const SLOTBAD = s => !!(s && s.player && s.pos && s.pos !== 'BN' && !(s.pos === 'IL' ? ILOK(s.player) : SLOTOK(s.pos, s.player)));
 const EDOK = (w, t) => !!w && !!pjKey(w) && !w.final && (!played(w) || H2PRE(w)) && (w.upcoming || (pjOn && pScope !== 'today')) && !!sel && (t === sel.value || ((w.upcoming || H2PRE(w)) && t === oppIn(w, sel.value)));   /* K828 (Serhat 6 Ara 03:57, Emekli 2nd wk: "edit niye yok"): before the second half's lock the opponent's lineup can be edited too */   // Serhat 20 Kas 13:57: a week not started — the opponent's lineup can be edited too (for the projection)
 // K764 (Serhat 1 Ara 10:50, "2nd week'i edit edemiyorum"): a two-week matchup going on — its 2nd half can be edited on the 2nd wk tab until that half starts
 // (Yahoo locks it on its own Monday); the 1st half and Total stay locked once games are played
 const H2PRE = w => { const h = HALF2(w); return !!h && phOf(w) === 2 && HTODAY() < h; };
 function luSwapped(w, t, p, q, any){ const base = roster(w, t).map(x => { const y = {...x}; delete y.af; return y; }),   /* K832 (Serhat 6 Ara 04:10, Wonderkid W8 Curry ↔ Dieng "basıyorum bir şey olmuyor"): edits start from the auto-filled lineup (K734), not the raw one where Curry is still on the bench */ a = base.find(x => x.player === p), b = base.find(x => x.player === q);
   // K480 (Serhat 21 Kas 03:48, "edit lineup'ta IL'i değiştiremiyorum"): an IL slot swaps too — the player going into IL must be out (O / IL / on the out list)
-  /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league); K850 (Serhat 13 Ara 10:17, LaVine ↔ Queta: Yahoo takes Q too) */ const ILOK = n => ['O', 'IL', 'INJ', 'DTD', 'GTD', 'Q', 'D', 'SUSP'].includes((D.inj || {})[n]) || (D.out || []).includes(n), fit = (slot, n) => slot === 'IL' ? ILOK(n) : any || SLOTOK(slot, n);   // K740: any = a what-if that ignores Yahoo eligibility
+  /* K517 (Serhat 22 Kas 00:40: Yahoo takes a DTD player on IL in our league); K850 (Serhat 13 Ara 10:17, LaVine ↔ Queta: Yahoo takes Q too) */ fit = (slot, n) => any || (slot === 'IL' ? ILOK(n) : SLOTOK(slot, n));   // K740: any = a what-if that ignores Yahoo eligibility
   // K718 / S397 (Serhat 27 Kas): an EMPTY starter slot is a target too ("∅Util"): the picked player moves into that slot (his old slot becomes the empty one)
   const em = x => String(x).startsWith('∅'), ep = em(p) ? p : em(q) ? q : '', op = em(p) ? q : p;
   // K737 (Serhat 29 Kas 00:08 / 00:25 "düzelt"): a two-week matchup edited on its 1st wk / 2nd wk tab changes only that half — Yahoo locks the
@@ -9794,14 +9799,14 @@ function luSwapped(w, t, p, q, any){ const base = roster(w, t).map(x => { const 
     const pos = S.pos; if (HK) setDays(S, days(S).filter(d => d !== HK), pos); else setDays(S, []);
     base.hold.push(HK ? {pos, part: [HR[0], HR[1]]} : {pos}); return base; }
   const unhold = P => { const i = base.hold.findIndex(h => (h.pos || '').toLowerCase() === (P || '').toLowerCase() && (!HK || !h.part || PARTR(w, h, HR))); if (i >= 0) base.hold.splice(i, 1); };
-  if (HK && ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op)) || inR(o)) return null; setDays(o, [...new Set([...days(o), HK])], P); unhold(P); return base; }
+  if (HK && ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || (!any && (P === 'IL' || !SLOTOK(P, op))) || inR(o)) return null; setDays(o, [...new Set([...days(o), HK])], P); unhold(P); return base; }
   // Serhat 29 Kas 10:14 (Collins ↔ Bassey on 2nd wk): two players who both start this half (or both sit) only trade slots — nobody's days change
   if (HK && a && b && inR(a) === inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { if (!any && (!SLOTOK(a.pos, q) || !SLOTOK(b.pos, p))) return null;
     if (inR(a)) { const t0 = a.pos; a.pos = b.pos; b.pos = t0; } delete a.auto; delete b.auto; return base; }
   if (HK && a && b && inR(a) !== inR(b) && a.pos !== 'IL' && b.pos !== 'IL') { const S = inR(a) ? a : b, B = S === a ? b : a, pos = S.pos;
     if (!any && !SLOTOK(pos, B.player)) return null;
     setDays(S, days(S).filter(d => d !== HK), pos); setDays(B, [...new Set([...days(B), HK])], pos); return base; }
-  if (ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || P === 'IL' || (!any && !SLOTOK(P, op))) return null; o.pos = P; o.starter = true; delete o.auto; unhold(P); return base; }
+  if (ep) { const o = base.find(x => x.player === op), P = ep.slice(1); if (!o || (!any && (P === 'IL' || !SLOTOK(P, op)))) return null; o.pos = P; o.starter = true; delete o.auto; unhold(P); return base; }
   if (!a || !b || !fit(a.pos, q) || !fit(b.pos, p)) return null;
   [a.player, b.player] = [b.player, a.player]; [a.nba, b.nba] = [b.nba, a.nba]; delete a.auto; delete b.auto; return base; }
 // a player's projected z (Players' Value: the nine categories' z, mean, TO at its weight): week total vs a normal week's player totals, per game vs per game
@@ -9822,9 +9827,9 @@ const LUTB = (w, t) => { if (!EDOK(w, t)) return ''; const on = LUED === t, ed =
     : `${ed ? `<span class="luwf">What-if lineup</span><button data-lud="reset" ${d}>Reset</button>` : '<span></span>'}<button data-lud="edit" class="lup" ${d}>Edit lineup</button>`}</div>`; };
 // the slot cell while editing: a button; with a slot picked, the others say what the swap would do
 const SID = s => s.player || (s.empty ? '∅' + s.pos : '');   // K718: a slot's id — the player, or "∅<slot>" for an empty one
-function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !SID(s)) return `<td class="${cls}">${esc(s.pos)}</td>`;
-  const me = LUSEL === SID(s), tr = LUSEL && !me ? luTry(w, t, LUSEL, SID(s)) : null, no = LUSEL && !me && (!tr || tr.inel);
-  return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}${tr && tr.inel ? ' inel' : ''}"${tr && tr.inel ? ' title="Not eligible for this slot on Yahoo: the score is a what-if"' : ''} data-lus="${esc(SID(s))}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
+function LUPS(w, t, s, cls){ if (LUED !== t || !EDOK(w, t) || !SID(s)) return `<td class="${cls}${SLOTBAD(s) ? ' slbad' : ''}"${SLOTBAD(s) ? ' title="Not allowed in this slot on Yahoo: what-if"' : ''}>${esc(s.pos)}</td>`;
+  const me = LUSEL === SID(s), tr = LUSEL && !me ? luTry(w, t, LUSEL, SID(s)) : null, no = LUSEL && !me && !tr;
+  return `<td class="${cls}"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}${tr && tr.inel ? ' inel' : ''}"${tr && tr.inel ? ' title="Not eligible for this slot on Yahoo: the score is a what-if"' : ''} data-lus="${esc(SID(s))}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}><span class="${SLOTBAD(s) ? 'slbad' : ''}">${esc(s.pos)}</span></button></td>`; }
 function LUD(w, t, s){ if (LUED !== t || !LUSEL || LUSEL === s.player) return ''; const r = luTry(w, t, LUSEL, s.player); if (!r) return '';
   return `<span class="lud${r.inel ? ' inel' : ''}"${r.inel ? ' title="Not eligible for this slot on Yahoo: what-if only"' : ''}>${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span>`; }   // F189 (design E2): the score and the change, no arrow, no pill
 // F227 / S465 (Serhat 6 Ara 20:27): with a starter picked in Edit, the bench gets a target — "Bench": he sits, his slot stays EMPTY (held,
@@ -9833,9 +9838,9 @@ function LUBN(w, t, sc, nc, dash){ if (LUED !== t || !EDOK(w, t) || !LUSEL || LU
   return `<tr class="dnp bn lubn"><td class="${sc}"><button class="lus lubnb" data-lus="⤓BN" data-luw="${w.week}" data-lut="${esc(t)}">BN</button></td><td class="${nc}"><b><span>To the bench</span></b><small>${esc(pshort(LUSEL))} sits · his slot stays empty</small><span class="lud">${r.sc ? `<b>${r.sc[0]}–${r.sc[1]}</b>` : ''}${Math.abs(r.dz) > .005 ? `<em class="${r.dz > 0 ? 'p' : 'n'}">${r.dz > 0 ? '+' : '−'}${Math.abs(r.dz).toFixed(2)}</em>` : ''}</span></td>${dash}</tr>`; }
 // S244: the roster's bar for next week — "Edit lineup"; once changed, just "Different from Yahoo" (Serhat: "uzun uzun yazma sadece farklı de")
 const LUDIF = (w, t) => { const e = LUE[LUK(w, t)]; if (!e) return false; const y = ((w.lineups || {})[t] || []), m = x => x.map(s => s.pos + ':' + s.player).sort().join('|'); return m(e) !== m(y); };
-function RLUPS(w, t, s){ if (LUED !== t || !s.player) return `<td class="sl">${esc(s.pos)}</td>`;
-  const me = LUSEL === s.player, no = LUSEL && !me && !luSwapped(w, t, LUSEL, s.player);
-  return `<td class="sl"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(s.player)}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}>${esc(s.pos)}</button></td>`; }
+function RLUPS(w, t, s){ if (LUED !== t || !s.player) return `<td class="sl${SLOTBAD(s) ? ' slbad' : ''}">${esc(s.pos)}</td>`;
+  const me = LUSEL === s.player, no = LUSEL && !me && !luSwapped(w, t, LUSEL, s.player, true);
+  return `<td class="sl"><button class="lus${me ? ' on' : ''}${no ? ' no' : ''}" data-lus="${esc(s.player)}" data-luw="${w.week}" data-lut="${esc(t)}"${no ? ' disabled' : ''}><span class="${SLOTBAD(s) ? 'slbad' : ''}">${esc(s.pos)}</span></button></td>`; }
 const RLUB = (w, t, est) => { const on = LUED === t, dif = LUDIF(w, t), d = `data-luw="${w.week}" data-lut="${esc(t)}"`;
   return `<div class="lutb rlub${on ? ' on' : ''}">${on ? `<span>${LUSEL ? `Swap <b>${esc(LUSEL.startsWith('∅') ? 'empty ' + LUSEL.slice(1) : pshort(LUSEL))}</b> with…` : 'Tap a slot, then the player to swap with'}</span>`
     : dif ? `<span class="rludf">${w.lineups_at ? 'Different from Yahoo' : 'Changed'}</span>` : `<span>${est ? est.replace(/^<div class="([^"]*)"/, '<span class="$1"').replace(/<\/div>$/, '</span>') : ''}</span>`}${dif || LUE[LUK(w, t)] ? `<button data-lud="reset" ${d}>Reset</button>` : ''}<button data-lud="${on ? 'done' : 'edit'}" class="lup" ${d}>${on ? 'Done' : 'Edit lineup'}</button></div>`; };
@@ -13343,7 +13348,7 @@ function bind(){ document.querySelectorAll('#out .gbxw[data-gbh]').forEach(x => 
   document.querySelectorAll('[data-lud]').forEach(b => b.onclick = e => { e.stopPropagation(); const v = b.dataset.lud, t = b.dataset.lut, w = luW(b);
     keep(() => { if (v === 'edit') { LUED = t; LUSEL = ''; } else if (v === 'done') { LUED = ''; LUSEL = ''; } else if (v === 'reset' && w) { delete LUE[LUK(w, t)]; LUEV++; LUSEL = ''; } paint(); }); });
   document.querySelectorAll('[data-lus]').forEach(b => b.onclick = e => { e.stopPropagation(); const p = b.dataset.lus, t = b.dataset.lut, w = luW(b); if (!w) return;
-    keep(() => { if (!LUSEL || LUSEL === p) LUSEL = LUSEL === p ? '' : p; else { const nb = luSwapped(w, t, LUSEL, p); if (nb) { LUE[LUK(w, t)] = nb; LUEV++; } LUSEL = ''; } paint(); }); });
+    keep(() => { if (!LUSEL || LUSEL === p) LUSEL = LUSEL === p ? '' : p; else { const nb = luSwapped(w, t, LUSEL, p, true); if (nb) { LUE[LUK(w, t)] = nb; LUEV++; } LUSEL = ''; } paint(); }); });
   document.querySelectorAll('[data-pjpg]').forEach(b => b.onclick = e => { e.stopPropagation(); keep(() => { pjPG = b.dataset.pjpg === '1'; st.set('pjpg', pjPG ? '1' : '0'); paint(); }); });   // 14 Kas: Projected › Week total / Per game
   document.querySelectorAll('[data-hs]').forEach(b => b.onclick = e => { e.stopPropagation(); hSort = b.dataset.hs; st.set('hsort2', hSort); paint(); });
   document.querySelectorAll('[data-pv2]').forEach(b => b.onclick = e => { e.stopPropagation(); pShow = b.dataset.pv2; st.set('pview', pShow); paint(); });
