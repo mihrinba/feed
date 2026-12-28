@@ -30,8 +30,10 @@
   "John Collins": "Out",
   "Jalen Duren": "Out",
   "Cade Cunningham": "Out",
-  "Stephen Curry": "Out",
+  "Draymond Green": "Out",
   "De'Anthony Melton": "Out",
+  "Al Horford": "Out",
+  "Stephen Curry": "Out",
   "Moses Moody": "Out",
   "Jimmy Butler III": "Out",
   "Kristaps Porzingis": "Out",
@@ -3800,7 +3802,9 @@
   "watch:Cameron Carr:w1:miss",
   "watch:Will Riley:w2:miss",
   "watch:Ryan Rollins:w2:hit",
-  "watch:Kon Knueppel:w2:expired"
+  "watch:Kon Knueppel:w2:expired",
+  "watch:Jared McCain:w6:miss",
+  "watch:Aaron Nesmith:w4:hit"
  ],
  "picked": {
   "2026-12-27": [
@@ -3976,8 +3980,10 @@
   "John Collins": "Collins (ankle) has been ruled out for Sunday's game against the Trail Blazers.",
   "Jalen Duren": "Duren (hamstring) has been ruled out for Sunday's game against Portland.",
   "Cade Cunningham": "Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",
+  "Draymond Green": "Green will not play in Monday's game against the Suns, Danny Emerman of SFStandard.com reports.",
+  "De'Anthony Melton": "Head coach Steve Kerr stated postgame Sunday that Melton (knee) is out for Monday's game against the Suns, Nick Friedell of The Athletic reports.",
+  "Al Horford": "Horford will not play in Monday's game against the Suns for rest purposes, Nick Friedell of The Athletic reports.",
   "Stephen Curry": "Curry hyperextended his right knee during Sunday's game against the Timberwolves and is out for Monday's game against the Suns, Anthony Slater of ESPN.com reports.",
-  "De'Anthony Melton": "Melton (knee) has been ruled out for Sunday's game against the Timberwolves.",
   "Moses Moody": "Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.",
   "Jimmy Butler III": "Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.",
   "Kristaps Porzingis": "Porzingis announced on his social media that he's stepping away from basketball.",
@@ -9709,6 +9715,46 @@
     "status": "expired",
     "value": null,
     "games": 0
+   }
+  },
+  {
+   "id": "watch:Jared McCain:w6:miss",
+   "player": "Jared McCain",
+   "date": "2026-12-28",
+   "watch": {
+    "id": "w6",
+    "text": "starts 5+ of the next 6 games",
+    "metric": "starts",
+    "op": ">=",
+    "value": 5,
+    "games": 6,
+    "since": "2026-11-25",
+    "expires": "2026-12-15"
+   },
+   "result": {
+    "status": "miss",
+    "value": 2,
+    "games": 6
+   }
+  },
+  {
+   "id": "watch:Aaron Nesmith:w4:hit",
+   "player": "Aaron Nesmith",
+   "date": "2026-12-28",
+   "watch": {
+    "id": "w4",
+    "text": "starts 4+ of the next 6 games",
+    "metric": "starts",
+    "op": ">=",
+    "value": 4,
+    "games": 6,
+    "since": "2026-11-15",
+    "expires": "2026-12-01"
+   },
+   "result": {
+    "status": "hit",
+    "value": 6,
+    "games": 6
    }
   }
  ]
