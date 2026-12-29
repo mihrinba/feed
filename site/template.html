@@ -9706,8 +9706,12 @@ function pjRest(w, s, R){ const k = pjKey(w), x = k && (((D.proj.players || {})[
     if (w === CUR && LIVEOK) { if (d < today) return;      // a day already played is in his real line, never twice
         if (d === today) { const g = LV.today && LV.today.games.find(g => g.teams.includes(team)), lv = LV.today && LV.today.players[nm(s.player)];
           // K309 (Serhat 15 Kas 02:20, Powell: Projected = Weekly total while his game was on): a game in progress adds what is left of it —
-          // the minutes left = min(expected − played, expected × share of the game left), at the projected per-minute rate; he is on the floor, so p = 1
-          if (lv && g && g.state === 'in') { const left = g.per > 4 ? (g.clk || 0) / 2880 : Math.max(0, ((4 - (g.per || 1)) * 720 + (g.clk || 0)) / 2880), rm = Math.max(0, Math.min(m - (lv.min || 0), m * left));
+          // K916 / K908 (Serhat 30 Ara, 481 maçtan türetildi, S487): Q1 boyunca kalan = plan × kalan oran (ilk beşin ilk dakikaları şişirmesin);
+          // sonra + 0,4 × (oynanan − plan × geçen oran); plan ≥ 30 dk oyuncuda Q4 / uzatmada skor farkı 15–19 ×0,8, 20–24 ×0,65, 25+ ×0,2; toplam ≤ 48
+          if (lv && g && g.state === 'in') { const left = g.per > 4 ? (g.clk || 0) / 2880 : Math.max(0, ((4 - (g.per || 1)) * 720 + (g.clk || 0)) / 2880), pl = lv.min || 0,
+              dm = Math.abs(((g.score || {})[g.teams[0]] || 0) - ((g.score || {})[g.teams[1]] || 0)),
+              bf = m >= 30 && (g.per || 0) >= 4 ? (dm >= 25 ? .2 : dm >= 20 ? .65 : dm >= 15 ? .8 : 1) : 1,
+              rm = Math.min(Math.max(0, 48 - pl), bf * Math.max(0, m * left + ((g.per || 1) > 1 ? .4 * (pl - m * (1 - Math.min(1, left))) : 0)));
             out.min += rm; out.live = rm; out.liveTot = zero(); KEYS.forEach(c => { const v = base[c] * (bm ? rm / bm : 1); out.tot[c] += v; out.liveTot[c] = v; }); return; }
           if (lv || (g && g.state === 'post')) return; } }
     { const SR = (w.seg_ranges || {})[s.player]; if (SR && !SR.some(([x, y]) => x <= d && d <= y)) return; }   // K577: a day outside his starts in a two-week matchup
