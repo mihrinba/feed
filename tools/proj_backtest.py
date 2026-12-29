@@ -86,3 +86,28 @@ for lo,hi,lab in ((28,99,'28+ dk'),(20,28,'20-28 dk'),(0,20,'<20 dk')):
             if not (lo<=m<hi): continue
             P+=x['g'];A+=g;E+=abs(x['g']-g);N+=1
     print(f"  {lab}: {N} · beklenen {P:.0f} maç, oynanan {A} · oran {P/A:.3f} · oyuncu başı hata {E/N:.2f}")
+
+# --- Dakika (Serhat 29 Ara 03:19): maç başı planlanan dakika ↔ oynanan dakika (oynanan maçlar); taban: sezon ortalaması ve son 14 gün
+print('--- dakika (oynanan maçlar, maç başı)')
+for w in (5,6,7,8,9):
+    H=json.load(open(f'data/nba/2026-27/proj_hist/W{w}.json'))['players']
+    a,b=[d.isoformat() for d in rng(w)]
+    from datetime import date, timedelta
+    a14=(date.fromisoformat(a)-timedelta(days=14)).isoformat()
+    G=collections.defaultdict(list); S=collections.defaultdict(list); R=collections.defaultdict(list)
+    for r in box:
+        if not (r.get('played',True) and (r.get('min') or 0)>0): continue
+        if a<=r['date']<=b: G[r['name']].append(r)
+        elif r['date']<a:
+            S[r['name']].append(r['min'])
+            if r['date']>=a14: R[r['name']].append(r['min'])
+    for lo,hi,lab in ((28,99,'28+'),(20,28,'20-28'),(0,20,'<20')):
+        e=es=er=bias=n=0; big=0
+        for nm,x in H.items():
+            if not isinstance(x,dict) or nm not in G or len(S[nm])<5 or not (lo<=x.get('min',0)<hi): continue
+            day={d[0]:d[2] for d in x.get('days',[]) if len(d)>2}
+            sa=sum(S[nm])/len(S[nm]); ra=sum(R[nm])/len(R[nm]) if R[nm] else sa
+            for r in G[nm]:
+                pm=day.get(r['date'],x['min']); m=r['min']
+                e+=abs(pm-m); es+=abs(sa-m); er+=abs(ra-m); bias+=pm-m; n+=1; big+=abs(pm-m)>=8
+        if n: print(f"  W{w} {lab:>5} dk: {n} maç · hata biz {e/n:.1f} · sezon ort {es/n:.1f} · son 14 gün {er/n:.1f} · sapma {bias/n:+.1f} · 8+ dk ıskalanan %{100*big/n:.0f}")
