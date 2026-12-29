@@ -19,6 +19,8 @@ olabilir ama hipotez **genel kural** olur (KR-72 f). Gürültü bandının için
   ölçülecek (`tools/eval_rules.py --before`, `tools/proj_eval.py --backtest`, `tools/sezon_testi.py`), beklenen etki. Numara: en büyük K'nin bir
   fazlası; `python3 tools/backlog_check.py`. Kodu bu turda **değiştirme**: değişiklik Serhat'la, kapıdan geçerek yapılır.
 - Yorum kuralı (L2, L6) → `docs/claude_yorum_aday.md`'ye aday (o dosyanın biçimiyle).
+- **Denetim (Serhat 29 Ara 03:32):** durum hücresinde `denetim: Serhat bekliyor` yazan maddeye **dokunma** (metin, durum, numara); Serhat kontrol edene kadar
+  öyle kalır. Denetimin notu (`**Denetim …**`) yeni hipotez yazarken okunur: itiraz edilen hesap yöntemi tekrarlanmaz. Denetim: `docs/gorevler/denetim.md` (Salı 09:17).
 
 ## 4. Adaylar → vaka seti → sürüm (KR-74)
 `docs/claude_yorum_aday.md`'de aday yoksa bu adımı atla.

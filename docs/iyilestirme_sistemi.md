@@ -87,6 +87,7 @@ Okuma: bir değişiklik çizgide nereye dokunuyorsa **oradan aşağı akan büt�
 | Ay başı | A setinde o ayın geçen sezon dinamiği: eşikler bu aya uyuyor mu | zamanlanmış görev |
 | Hafta içinde | dış kaynak (Dan, BM), şikâyet, karne → yorum kuralı önerisi `docs/claude_yorum_aday.md`'ye; etkin talimat değişmez (KR-74) | sohbet |
 | **Salı 00:47 (Pazartesi gecesi)** (haftalık iyileştirme turu, `docs/gorevler/iyilestirme.md`) | karne → biriken aday kurallar → **D seti bir parti** → kapı → geçerse talimatın yeni sürümü (KR-74) | zamanlanmış görev |
+| **Salı 09:17** (denetim, `docs/gorevler/denetim.md`; Serhat 29 Ara) | turun backlog maddelerini bağımsız yeniden hesaplar (doğrulandı / kısmen / itiraz, not ekler); turun bulgularının tipinden en çok 3 yeni iyileştirme alanı önerir (ayar / test ayrımı, aşırı uyum kontrolü; zayıf ve red de yazılır). İtiraz edilen maddeye Serhat bakana kadar kimse dokunmaz | zamanlanmış görev |
 | Dış kaynak geldiğinde | KR-72 yöntemi; kazanan muhakeme → aday kural (Pazartesi sürüme girer) | sohbet |
 
 ## 7. Plan (sıra)
