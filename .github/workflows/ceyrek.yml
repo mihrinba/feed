@@ -1,0 +1,25 @@
+name: Çeyrek dakikaları (K916, elle)
+# Serhat 30 Ara: maç içi projeksiyon kuralını türetmek için ESPN maç akışından oyuncu başına çeyrek dakikaları. Elle; çekilmiş maçları atlar.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: ceyrek
+jobs:
+  ceyrek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python tools/ceyrek.py
+      - name: Kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/nba/*/qmin.jsonl
+          git diff --cached --quiet || git commit -m "çeyrek dakikaları $(date -u +%F' '%H:%M) UTC"
+          git pull --rebase -q origin main && git push
