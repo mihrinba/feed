@@ -984,8 +984,8 @@ def open_view(p, url, view, phone):
         p.evaluate("""() => { const w = document.querySelector('#sheet .pnwrap'); if (!w) return; const d = w.querySelector('details.f84wk'); if (d) d.open = true;
           const q = [...w.querySelectorAll('.f84q:not(.fu):not(.na)')].pop(); if (q) q.click(); const t = w.querySelector('.f84v') || w; t.scrollIntoView({block: 'start'}); }""")
     if view in ("cmp_pick", "cmp2"):   # Compare (S22): the way a person gets there — the card's ⇄ Compare → the picker → a player
-        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap('#sheet .n1cmp2, #sheet .n1cmp, #sheet .pcmp'); p.wait_for_timeout(400)
-        if view == "cmp2": tap('#cpk .cpkr'); p.wait_for_timeout(400)
+        tap('#out .lgt tbody tr[data-pc]:nth-child(2)'); p.wait_for_timeout(400); tap(':is(#sheet, #help) :is(.n1cmp2, .n1cmp, .pcmp) >> visible=true'); p.wait_for_timeout(400)   # K758: on wide screens the card opens in #help (a hidden copy comes first)
+        if view == "cmp2": tap('#cpk .cpkr >> visible=true'); p.wait_for_timeout(400)   # K758
     if view == "pl_card_q":   # K289: a rostered player who is questionable / day-to-day (the long status tag), the Next week list open
         p.evaluate("() => { const D = JSON.parse(document.getElementById('data').textContent), all = Object.values(D.rosters || {}).flat().map(x => x.name), n = all.find(x => ['Q', 'DTD', 'D'].includes((D.inj || {})[x])) || all[0]; window.__card(n); }"); p.wait_for_timeout(500)
         p.evaluate("() => { const b = document.querySelector('#sheet [data-nxw]'); if (b) b.click(); }"); p.wait_for_timeout(200)

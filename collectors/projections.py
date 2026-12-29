@@ -909,15 +909,16 @@ def rank_ros(out, pool_n=168):
         if not M:
             continue
         pg = {n: ((out[n]["ros"].get("mate") or {}).get(side) or out[n]["ros"]["pg"]) if side == "now" else out[n]["ros"]["pg"] for n in names}
-        for n in M:
-            pg2 = dict(pg); pg2[n] = out[n]["ros"]["mate"][side]       # only this player's line changes; the rest of the league as in ROS
-            vs = _score(names, pg2, sorted(names, key=lambda m: -v[m])[:pool_n])
-            out[n]["ros"]["mate"]["rank_" + side] = 1 + sum(1 for m in names if m != n and vs[m] > vs[n])
-            out[n]["ros"]["mate"]["v_" + side] = round(vs[n], 2)
+        pool_s = sorted(names, key=lambda m: -v[m])[:pool_n]; st_s = _stats(pg, pool_s); base_s = {m: _one(pg[m], st_s) for m in names}
+        for n in M:                     # only this player's line changes; the rest of the league as in ROS
+            r_, v_ = _rank_with(names, pg, pool_s, n, out[n]["ros"]["mate"][side], base_s, st_s)
+            out[n]["ros"]["mate"]["rank_" + side] = r_
+            out[n]["ros"]["mate"]["v_" + side] = round(v_, 2)
     # K410 (Serhat 17 Kas 22:26, Klay: Next wk said only "projected"): each week's line ranked the same way — this player's per-game line
     # for that week (totals ÷ expected games) against the league's season-to-go lines
     pg0 = {n: out[n]["ros"]["pg"] for n in names}
     pool0 = sorted(names, key=lambda m: -v[m])[:pool_n]
+    pset = set(pool0); st0 = _stats(pg0, pool0); base0 = {m: _one(pg0[m], st0) for m in names}
     for n in names:
         for wk in ["cur", "next"] + [f"next{k}" for k in range(2, HZ + 1)]:
             x = out[n].get(wk)
@@ -925,28 +926,51 @@ def rank_ros(out, pool_n=168):
                 continue
             g = x["g"]
             line = {c: (x["tot"].get(c) or 0) / g for c in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")}
-            pg2 = dict(pg0); pg2[n] = line
-            vs = _score(names, pg2, pool0)
-            x["rank"] = 1 + sum(1 for m in names if m != n and vs[m] > vs[n])
+            x["rank"] = _rank_with(names, pg0, pset, n, line, base0, st0)[0]
+
+
+def _stats(pg, pool):
+    """K818 (hat süresi): the pool's numbers once — shooting rates, per category mean and spread, usage per minute. Plain float sums
+    (statistics.mean / pstdev worked in exact fractions: 56 of the step's 60 s)."""
+    fgp = sum(pg[n]["fgm"] for n in pool) / max(1e-9, sum(pg[n]["fga"] for n in pool))
+    ftp = sum(pg[n]["ftm"] for n in pool) / max(1e-9, sum(pg[n]["fta"] for n in pool))
+    def val(q, c):
+        return q["fgm"] - fgp * q["fga"] if c == "fg" else q["ftm"] - ftp * q["fta"] if c == "ft" else q[c]
+    ms = {}
+    for c in CATS:
+        xs = [val(pg[n], c) for n in pool]; m = sum(xs) / len(xs)
+        sd = (sum((x - m) ** 2 for x in xs) / len(xs)) ** .5
+        ms[c] = (m, sd or 1.0)
+    us = [u for u in (_use(pg[n]) for n in pool) if u]
+    return val, ms, (sum(us) / len(us) if us else None)
+
+
+def _use(q):
+    return (q.get("fga", 0) + .44 * q.get("fta", 0) + q.get("tov", 0)) / q["min"] if q.get("min") else None
+
+
+def _one(q, st):
+    val, ms, ul = st
+    z = {c: (val(q, c) - ms[c][0]) / ms[c][1] * (-1 if c == "tov" else 1) for c in CATS}
+    # K485 (Serhat 22 Kas 13:55, Sam Hauser): a turnover bonus counts only as far as he handles the ball — × min(1, usage per minute ÷ the pool's)
+    u = _use(q); tf = 1.0 if not ul or not u else min(1.0, u / ul)
+    return sum(z[c] * ((0.5 * (tf if z[c] > 0 else 1)) if c == "tov" else 1) for c in z)   # KR-23: turnovers count half
 
 
 def _score(names, pg, pool):
-    import statistics as S
-    fgp = sum(pg[n]["fgm"] for n in pool) / max(1e-9, sum(pg[n]["fga"] for n in pool))
-    ftp = sum(pg[n]["ftm"] for n in pool) / max(1e-9, sum(pg[n]["fta"] for n in pool))
-    imp = {n: {"fg": pg[n]["fgm"] - fgp * pg[n]["fga"], "ft": pg[n]["ftm"] - ftp * pg[n]["fta"]} for n in names}
-    val = lambda n, c: imp[n][c] if c in ("fg", "ft") else pg[n][c]
-    z = {}
-    for c in CATS:
-        xs = [val(n, c) for n in pool]
-        m, sd = S.mean(xs), (S.pstdev(xs) or 1.0)
-        for n in names:
-            z.setdefault(n, {})[c] = (val(n, c) - m) / sd * (-1 if c == "tov" else 1)
-    # K485 (Serhat 22 Kas 13:55, Sam Hauser): a turnover bonus counts only as far as he handles the ball — × min(1, usage per minute ÷ the pool's)
-    use = lambda q: (q.get("fga", 0) + .44 * q.get("fta", 0) + q.get("tov", 0)) / q["min"] if q.get("min") else None
-    us = [u for u in (use(pg[n]) for n in pool) if u]; ul = sum(us) / len(us) if us else None
-    tf = lambda n: 1.0 if not ul or not use(pg[n]) else min(1.0, use(pg[n]) / ul)
-    return {n: sum(z[n][c] * ((0.5 * (tf(n) if z[n][c] > 0 else 1)) if c == "tov" else 1) for c in z[n]) for n in names}   # KR-23: turnovers count half
+    st = _stats(pg, pool)
+    return {n: _one(pg[n], st) for n in names}
+
+
+def _rank_with(names, pg, pool, n, line, base, st):
+    """K818: rank of player n with `line` against everyone else's lines in pg. If n is not in the pool the pool's numbers do not move:
+    only his score is new (the others' are `base`); in the pool, everything is worked out again."""
+    if n not in pool:
+        vn = _one(line, st)
+        return 1 + sum(1 for m in names if m != n and base[m] > vn), vn
+    pg2 = dict(pg); pg2[n] = line
+    vs = _score(names, pg2, pool)
+    return 1 + sum(1 for m in names if m != n and vs[m] > vs[n]), vs[n]
 
 
 def _rank(out, names, pg, pool_n):

@@ -12412,7 +12412,7 @@ function cardWire(name){
   requestAnimationFrame(() => $('#help').querySelectorAll('p.k400').forEach(q => { q.style.fontSize = ''; let f = parseFloat(getComputedStyle(q).fontSize);   // K400: shrink to one line
     while (q.scrollWidth > q.clientWidth + 1 && f > 8.5) { f -= .5; q.style.fontSize = f + 'px'; } }));
   $('#help').querySelectorAll('.pln[data-pc]').forEach(el => el.onclick = e => { e.stopPropagation(); if (el.dataset.pc !== name) openCard(el.dataset.pc); });   // K399 (Serhat 17 Kas 19:49): names in the Outlook / notes open that player's card in the same sheet
-  const cb = $('#help [data-cmp]'); if (cb) cb.onclick = e => { e.stopPropagation(); openPick(cb.dataset.cmp); };   // ⇄ Compare → the picker (S22)
+  document.querySelectorAll('#help [data-cmp]').forEach(cb => { cb.onclick = e => { e.stopPropagation(); openPick(cb.dataset.cmp); }; });   // ⇄ Compare → the picker (S22); K758: every copy (wide screens show the second, the first is hidden)
   $('#help').querySelectorAll('[data-gmode]').forEach(b => b.onclick = e => { e.stopPropagation(); if ((st.get('gmode') || 'det') === b.dataset.gmode) return; st.set('gmode', b.dataset.gmode);
     // K488 (Serhat 21 Kas 11:07, "kompakt / detailed geçişinde üst bar yanıp sönüyor"): swap only the Games block, like the period tabs (15 Kas)
     const old = $('#help .n1gw'), tmp = document.createElement('div'); tmp.innerHTML = pcard(CNAME); const nw = tmp.querySelector('.n1gw');
