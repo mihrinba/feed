@@ -17,6 +17,7 @@
 ## Görüş arşivi: boştaki ilk 25 (oynayacağı hafta değeri → ROS)
 - Kristaps Porzingis (GSW) · ROS Top 35–100 · STASH · sakat ama ~6.1 dönüyor · ↑ Top 20 (if he returns healthy) · görüş 2026-11-10
 - Ajay Mitchell (OKC) · ROS Top 100–150 · ROSTER · dönem Top 60 ~2.3'e kadar · görüş 2026-12-19
+- Rui Hachimura (DEN) · ROS Top 150–150+ · BUBBLE · görüş 2026-12-28 — Julian Champagnie'den iyi değil (görüşe göre)
 - Jordan Goodwin (PHX) · ROS Top 150–150+ · BUBBLE · görüş 2026-12-27 — Julian Champagnie'den iyi değil (görüşe göre)
 - Ja'Kobe Walter (TOR) · ROS Top 150–150+ · STREAM · dönem Top 150 ~26.2'e kadar · görüş 2026-12-27 — Julian Champagnie'den iyi değil (görüşe göre)
 - Bones Hyland (MIN) · ROS Top 150–150+ · STREAM · dönem Top 150 ~18.1'e kadar · görüş 2026-12-28 — Julian Champagnie'den iyi değil (görüşe göre)
@@ -38,47 +39,46 @@
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-27
 - Brice Sensabaugh (UTA) · ROS Top 150–150+ · görüş 2026-12-28
 - Zaccharie Risacher (DAL) · ROS Top 150–150+ · dönem ~29.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-12-27
-- Tobias Harris (SAS) · ROS Top 150–150+ · görüş 2026-12-21
 - Moses Moody (GSW) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2026-12-08
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +1.5 Ryan Dunn (PHX) · son 3 maç: 24dk 9.0p 5.7r 1.7s FG %55 · dakikası arttı: son 3 maç 23dk (önceki maçlar 16) · ilk beşe girdi · hücumda daha fazla top alıyor · Dillon Brooks yokken 22dk (normalde 16); Dillon Brooks dönüşü ~30.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +1.4 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 4 maç
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç (2 back-to-back)
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
+- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 2 maç: 18dk 16.5p 2.5r 1.5s 4.5 3PM FG %48 · gelecek hafta 5 maç (2 back-to-back)
 - +0.4 Max Strus (LAC) · son 3 maç: 30dk 11.3p 8.0r 2.3s 1.7 3PM FG %43 · dakikası arttı: son 3 maç 35dk (önceki maçlar 25) · hücumda daha fazla top alıyor · gelecek hafta 3 maç
-- +0.3 Zaccharie Risacher (DAL) · son 3 maç: 28dk 12.3p 3.7r 1.7b 1.0 3PM FG %47 · P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç
+- +0.3 Zaccharie Risacher (DAL) · son 3 maç: 28dk 12.3p 3.7r 1.7b 1.0 3PM FG %47 · Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.2 Jaxson Hayes (UTA) · son 3 maç: 24dk 11.0p 5.3r 1.3b FG %72 · gelecek hafta 4 maç
 - -0.0 Carter Bryant (SAS) · son 3 maç: 19dk 11.3p 2.7r 2.0 3PM FG %57 · dakikası arttı: son 3 maç 24dk (önceki maçlar 14) · hücumda daha fazla top alıyor · De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor · gelecek hafta 3 maç
 - -0.1 Aaron Wiggins (ATL) · son 25 maç: 26dk 14.2p 3.4r 2.8 3PM FG %44 · dakikası arttı: son 3 maç 32dk (önceki maçlar 26) · Out: Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximat · gelecek hafta 4 maç
+- -0.2 Corey Kispert (ATL) · son 2 maç: 24dk 8.0p 3.5r 2.0 3PM FG %31 · dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf) · Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum da yoktu ve yakında dönüyor · Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor · CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce) · gün gün: Kispert (personal) is listed as questionable for Tuesday's game against Chicago. · gelecek hafta 4 maç
 - -0.2 Kris Murray (MEM) · son 2 maç: 23dk 5.0p 2.0r 1.0s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gün gün: Murray (back) is questionable for Tuesday's game versus the Spurs. · gelecek hafta 4 maç
-- -0.2 Corey Kispert (ATL) · son 2 maç: 24dk 8.0p 3.5r 2.0 3PM FG %31 · dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf) · Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor · Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum da yoktu ve yakında dönüyor · CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce) · gün gün: Kispert (personal) is listed as questionable for Tuesday's game against Chicago. · gelecek hafta 4 maç
-- -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
 - -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
 - -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
+- -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
 
 ## 2026-12-28 gecesi boştakilerden öne çıkanlar
 - Herbert Jones (NOP) yedek: 21dk 4.0p 5.0r 5.0s 3.0b FG %33
 - Brandon Williams (GSW) yedek: 22dk 34.0p 5.0r 3.0 3PM FG %60
 - Georges Niang (GSW) yedek: 24dk 17.0p 5.0r 3.0 3PM FG %78
+- Marvin Bagley III (DEN) yedek: 18dk 8.0p 6.0r 3.0b FG %50
 - Charles Bassey (GSW) ilk5: 30dk 6.0p 12.0r 2.0b FG %50
 - Ryan Dunn (PHX) ilk5: 29dk 14.0p 7.0r 2.0s 1.0 3PM FG %50
 - Jordan Goodwin (PHX) yedek: 23dk 1.0p 5.0r 3.0s 2.0b FG %0
 - Allen Graves (TOR) yedek: 18dk 2.0p 5.0r 2.0s 1.0b FG %25
+- Cody Williams (MIN) ilk5: 24dk 7.0p 5.0r 1.0s 1.0b FG %40
 - Jordan Walsh (BOS) ilk5: 18dk 8.0p 3.0r 1.0b 2.0 3PM FG %50
-- Alijah Martin (TOR) yedek: 17dk 6.0p 2.0r 2.0s 2.0 3PM FG %25
-- Gary Payton II (GSW) yedek: 16dk 6.0p 2.0r 1.0s
 
 ## Gelecek hafta (H11) takım maç sayıları
 - 5 maç: CHI
