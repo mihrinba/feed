@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:53:40Z",
+ "updated": "2026-12-29T18:01:06Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -7489,8 +7489,12 @@
     "150+"
    ],
    "now_why": "Rookie starter at about 33 minutes with McCollum, Johnson and Wiggins out.",
-   "outlook": "Rookie guard who has started 17 straight games and plays about 35 minutes with CJ McCollum, Jalen Johnson and Aaron Wiggins out. At 34 minutes his line ranks about 131st, a Top 150 line on assists, and at the 28 he gets once McCollum is back it falls to 186th. His season rank of 205th includes weeks at 25 minutes, and his last 14 days rank 44th. He makes 0.7 threes a game.",
+   "outlook": "Rookie guard who starts at about 33 minutes with CJ McCollum, Jalen Johnson and Aaron Wiggins out, a Top 150 line on assists. McCollum's return, which ESPN estimates for this week, would cut him to about 28 minutes, where the line falls to 179th. Johnson and Wiggins stay out into January, which keeps most of the minutes.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "CJ McCollum"
+    },
     {
      "k": "mate_out",
      "p": "Jalen Johnson"
@@ -7521,9 +7525,35 @@
     "if": "keeps 30+ minutes after McCollum returns",
     "then": "BUBBLE"
    },
-   "at": "2026-12-29T04:58:59Z",
+   "at": "2026-12-29T18:01:06Z",
    "window_end": "2027-01-07",
+   "checked_at": "2026-12-29T18:00:58Z",
+   "now_range": [
+    "Top 150",
+    "150+"
+   ],
+   "outlook_at": "2026-12-29T18:01:06Z",
    "history": [
+    {
+     "at": "2026-12-29T04:58:59Z",
+     "tier": "Top 150",
+     "role": "borrowed",
+     "window": "until Johnson is back ~Jan 7",
+     "window_end": "2027-01-07",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 205,
+     "rv": 13,
+     "now_why": "Rookie starter at about 33 minutes with McCollum, Johnson and Wiggins out."
+    },
     {
      "at": "2026-12-23T10:00:55Z",
      "tier": "Top 150",
@@ -7605,27 +7635,7 @@
      "rank_now": 253,
      "rv": 13,
      "now_why": "Rookie starting point guard at about 24 minutes; passes well, little else."
-    },
-    {
-     "at": "2026-11-21T07:02:48Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 100",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 249,
-     "rv": 13,
-     "now_why": "Rookie starting point guard at about 24 minutes; a back strain has him out for a few days."
     }
-   ],
-   "checked_at": "2026-12-29T04:58:59Z",
-   "now_range": [
-    "Top 150",
-    "150+"
    ]
   },
   "Luguentz Dort": {
@@ -42915,29 +42925,64 @@
   },
   "Bryce Hopkins": {
    "ros_range": [
-    "Top 100",
+    "150+",
     "150+"
    ],
    "ros": "150+",
    "tier": "150+",
    "role": "own",
-   "now_why": "Buried on the bench with Jones, DeRozan, Brazile all healthy; 3 minutes each of the last 2.",
-   "change_why": "Minutes fell to 3, frontcourt healthy",
-   "rank_now": 335,
+   "now_why": "Bench big at about 12 minutes; 15 against Minnesota.",
+   "change_why": "12 min a night ranks 271st",
+   "rank_now": 386,
    "proj": {
-    "w": {
-     "season": 0.15,
-     "l14": 0.55,
-     "l7": 0.3,
-     "prev": 0.0
-    },
-    "min": 5,
-    "why": "Minutes collapsed to 3 once the frontcourt is fully healthy; recent games are the only guide.",
-    "b2b": "plays"
+    "min": 10,
+    "why": "Bench big at about 12 minutes; the line is far outside the Top 150.",
+    "at": "2026-12-29T18:00:58Z"
    },
-   "at": "2026-11-10T06:24:38Z",
-   "rv": 12,
+   "at": "2026-12-29T18:01:06Z",
+   "rv": 13,
+   "window": "until Hachimura back ~Dec 31",
+   "window_end": null,
+   "scenarios": [],
+   "deps": [
+    {
+     "k": "mate_out",
+     "p": "Rui Hachimura"
+    },
+    {
+     "k": "starter",
+     "v": false
+    },
+    {
+     "k": "min",
+     "lo": 8,
+     "hi": 15
+    },
+    {
+     "k": "team",
+     "v": "DEN"
+    }
+   ],
+   "trigger": {
+    "if": "plays 20+ minutes for five games",
+    "then": "WATCH"
+   },
+   "checked_at": "2026-12-29T18:00:58Z",
    "history": [
+    {
+     "at": "2026-11-10T06:24:38Z",
+     "tier": "150+",
+     "role": "own",
+     "ros": "150+",
+     "ros_range": [
+      "Top 100",
+      "150+"
+     ],
+     "rank_now": 335,
+     "rv": 12,
+     "change_why": "Minutes fell to 3, frontcourt healthy",
+     "now_why": "Buried on the bench with Jones, DeRozan, Brazile all healthy; 3 minutes each of the last 2."
+    },
     {
      "at": "2026-11-06T19:41:19Z",
      "tier": "160+",
@@ -42949,7 +42994,9 @@
      "rv": 10,
      "now_why": "Reserve forward at 19 minutes with two starts while Johnson was out; rim finishing will cool."
     }
-   ]
+   ],
+   "outlook": "Denver's backup big at about 12 minutes a night, up from 3 and 4 in two November games. Derrick Jones Jr. and Rui Hachimura are due back at the end of the week and Trevon Brazile next week, which squeezes those minutes again. At 12 minutes he ranks 271st over the last two weeks, well outside the Top 150.",
+   "outlook_at": "2026-12-29T18:01:06Z"
   },
   "Spencer Jones": {
    "rv": 13,
