@@ -732,6 +732,7 @@ def main():
     RK = ranks(rows, "0000", last_d) if last_d else {}
     RK14 = ranks(rows, lo14, last_d) if last_d else {}
     RK7 = ranks(rows, "0000", (dt.date.fromisoformat(last_d) - dt.timedelta(days=BAND_DAYS)).isoformat()) if last_d else {}   # K695
+    RKL7 = ranks(rows, (dt.date.fromisoformat(last_d) - dt.timedelta(days=6)).isoformat(), last_d) if last_d else {}   # K894: the last 7 days
     pts_g = {}
     for r in rows:
         pts_g.setdefault(r["gid"], {}).setdefault(r["team"], 0)
@@ -1483,6 +1484,7 @@ def main():
     # (out for the season / stepping away / Out 8+ days on a report newer than the view; the teammate whose absence made the role has
     # played since) → review, so the new view drops or rewrites the label (site/build.py withholds it meanwhile)
     from collectors import label_guard as LG
+    _PJ_ALL = (load(os.path.join(NBA_SEASON, "proj_week.json"), {}) or {}).get("players") or {}   # K914
     _sch = load(os.path.join(RAW, "espn_schedule_cache.json"), {}) or {}
     _end = max((dt.datetime.strptime(re.sub(r"\D", "", k)[:8], "%Y%m%d").date() for k, g in _sch.items() if g), default=None)
     for n, v in PST.items():
@@ -1499,6 +1501,10 @@ def main():
             m = LG.role_ended(n, v, by)
             if m:
                 why_ = f"{m} has played since the view; the role that rested on his absence is over or smaller"
+            elif v.get("role") == "borrowed" and LG.short_hurt(n, v, i, _PJ_ALL.get(n), by, today):
+                # K914 (Serhat 29 Ara, Hyland): hurt himself with a short borrowed window — the ROSTER call is rewritten as WATCH + trigger
+                why_ = (f"hurt himself and the borrowed role ends {((_PJ_ALL.get(n) or {}).get('ros') or {}).get('mate', {}).get('back', '')}: "
+                        f"under {LG.SHORT_MIN_GAMES} usable games from the next lock — a ROSTER call becomes WATCH with a return trigger")
         if why_:
             DUE.setdefault(n, "k879: " + why_)
             pool.add(n)
@@ -1545,6 +1551,25 @@ def main():
                                                    f"{rg[0]}–{rg[1]}; rebuild the band from his games in this role, or name the reason (usage, role, structural) in the outlook"))
     for _, _, n, why_ in sorted(c730)[:K730_PER_RUN]:
         DUE[n] = why_
+    # K894 (Serhat 27 Ara 23:21 / 29 Ara 12:43, Allen Graves "WATCH · Top 150 next weeks" while #324 last 7 days and #321 last 14): a free
+    # agent's NOW call (Top 150 or better for the coming weeks) whose last 7 AND last 14 days, 4+ games after the view, are both 2+ tiers
+    # below it → review at once; exempt from the Top 200 projection filter (his ROS rank is what keeps him out of every other review)
+    for n, v in PST.items():
+        if n in DUE or owner.get(n) or v.get("role") in ("out",) or not v.get("at"):
+            continue
+        nr = v.get("now_range") if v.get("window_end") and str(v["window_end"])[:10] >= today.isoformat() else None
+        best = (nr or v.get("ros_range") or [v.get("ros") or v.get("tier")])[0]
+        if best not in BAND_LIM or BAND_LIM[best] > 150:
+            continue
+        gp_since = sum(1 for r in by.get(n, []) if r["date"] > v["at"][:10] and r.get("played", True) and (r.get("min") or 0) > 0)
+        a, b = (RKL7.get(n) or {}).get("rank"), (RK14.get(n) or {}).get("rank")
+        if gp_since < 4 or not a or not b:
+            continue
+        ib = T2.index(best)
+        if min(tier_of(a), tier_of(b)) - ib >= 2:
+            DUE[n] = (f"k894: the view says {best} for now, but the last 7 days are #{a} and the last 14 #{b} over {gp_since} games since it — "
+                      f"rebuild the call from these games (a WATCH / ROSTER that no longer holds becomes 150+ or DROP)")
+            pool.add(n)
         pool.add(n)
     # K733 (KR-72 e, 28 Kas; Serhat 3 Ara 21:56 "yap"): a scenario the view wrote ("↑ Top 60 if he starts") has come true when his last-14-day
     # rank has reached its tier (up) or fallen into it (down) → review: the scenario is now the view, or the outlook says why not
@@ -1808,7 +1833,7 @@ def main():
         # K754 (Serhat 30 Kas 12:30, şef analizi: 30 review'ın 14'ü sırası 250–370 boştaki oyunculara — Dieng, Sims, Nance, Kent, Maluach…):
         # a review is written only for a rostered player, one inside the projection's Top 200 or one Serhat watches; a
         # no-outlook first view (F100) is still written so the card is never empty
-        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over", "k879"))):   # KR-82: not ownership; K802: the form is the reason
+        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over", "k879", "k894"))):   # KR-82: not ownership; K802: the form is the reason
             continue
         # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
         # without a note — the game note already told the game; the review rewrites only the view and the Outlook

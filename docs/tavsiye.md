@@ -126,6 +126,7 @@ olgu olarak (radar "Veride" satırı) yaşıyor.
 | Günlük karşılaştırma kaydı (snapshots/<gün>.json) günün **ilk** çalışmasında yazılır; aynı gün sonraki çalışmalar ezmez. | 28 Eki: Jackson Jr. MCL ve Edwards ameliyat haberleri 27 Eki öğlen çıktı, öğlen çalışması kaydı ezdi; ertesi sabah "değişiklik yok" göründü. |
 | Durum aynı kalıp haber metni değişirse (teşhis, süre) de "güncellenen" sayılır. | Kawhi Out'tu, "birkaç hafta yok" haberi durum değişmeden geldi. |
 | **Önemli haber** (26+ dk oynayan oyuncu, dönüşü 2+ hafta sonra ya da torn/surgery/weeks…) kimin oyuncusu olursa olsun gösterilir; rakip takımsa yanına yazılır; dakika açılan boştakiler (yakın pozisyon) listelenir. | 28 Eki: haftanın rakibi TEKGERÇEK'in Edwards'ı 2 ay yok ve rapor bunu göstermedi. |
+- **Kendisi sakat, ödünç rol, kısa pencere (K914, Serhat 29 Ara, Bones Hyland):** arkadaşının yokluğuyla gelen rolü olan serbest oyuncu kendisi de sakatsa (Out, ya da day-to-day ve son maçını kaçırmış) ve bir sonraki kilitten arkadaşın dönüşüne kadar beklenen maç < 6 ise ROSTER / BUBBLE değil WATCH + tetik ("döner ve iki maçta 20+ dk oynarsa al"). Site etiketi kendisi indirir (`label_guard.short_hurt`), events.py görüşü yeniden yazdırır.
 
 ## Rapor kontrol listesi
 

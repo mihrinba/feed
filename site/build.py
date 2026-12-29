@@ -945,6 +945,9 @@ def _label_guard(name, v, lb):
     i, today = I.get(name), dt.date.today()
     if LG.gone(i, end) or (head != "STASH" and (LG.long_out(i, today) or LG.role_ended(name, v, by))):
         return TR.SEP.join(TR.label_parts(lb)[1:]) or None
+    # K914 (Serhat 29 Ara 12:36, Hyland): hurt himself, borrowed role, under 6 usable games before the teammate returns → WATCH, not ROSTER
+    if head in ("ROSTER", "BUBBLE") and LG.short_hurt(name, v, i, (_PJW().get("players") or {}).get(name), by, today):
+        return TR.SEP.join(["WATCH"] + TR.label_parts(lb)[1:])
     return lb
 
 

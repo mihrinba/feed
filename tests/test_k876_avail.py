@@ -74,3 +74,11 @@ def test_one_game_absence_vs_stint():
     T = json.load(open(os.path.join(ROOT, "config/avail.json")))
     assert T["all"]["out_next_1"][0] > T["all"]["out_next_2"][0] + 0.2       # SGA 27 Ara: a one-game absence comes back far more often
     assert AV.keyed("out_next", 1) == "out_next_1" and AV.keyed("out_next", 3) == "out_next_2" and AV.keyed("dtd", 0) == "dtd_0"
+
+
+def test_k913_multi_week_slip():
+    """K913: out_multi_2 (several weeks, 2+ missed) → 0.22 for the week after ESPN's date, not the table's return-day rate."""
+    from collectors import avail as AV
+    e = {"status": "Out", "short": "Banchero is expected to be sidelined for the next four-to-six weeks.", "return": "2026-11-22"}
+    ks, kd, f = AV.factors(e, None, __import__("datetime").date(2026, 11, 17), 5, 34)
+    assert ks == "out_multi_2" and f == [0.22] * 7

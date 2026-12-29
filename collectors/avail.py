@@ -126,6 +126,13 @@ def keyed(st, missed):
     return st + ("_1" if missed <= 1 else "_2")
 
 
+# K913 (Serhat 29 Ara 12:11 / 12:43): several weeks out, 2+ games already missed (out_multi_2): ESPN's date is a guess that keeps sliding
+# (Banchero five weeks in a row, Knueppel, Cunningham, F. Wagner, J. Johnson …). The calibrated table starts its window at ESPN's date and
+# counted every slid date as a fresh "return day" (0.37 a game); fitted on W5–W8 the games after the date were played 5 of 23 (0.22), and on
+# W9 (9 cases, untouched) the squared games error fell 17.3 → 2.4. The whole week after the date counts with this chance.
+MULTI_SLIP = {"state": "out_multi_2", "p": 0.22, "games": 7}
+
+
 def factors(e, prev=None, today=None, missed=None, mpg=None):
     st = state_of(e, prev, today)
     if not st:
@@ -138,4 +145,6 @@ def factors(e, prev=None, today=None, missed=None, mpg=None):
         f = [round(min(.97, (p / (1 - p) * o) / (1 + p / (1 - p) * o)), 3) if 0 < p < 1 else p for p, o in zip(f, orr + [1] * len(f))]
         for i in range(1, len(f)):
             f[i] = max(f[i], f[i - 1])        # a later game is never less likely
+    if ks == MULTI_SLIP["state"]:             # K913: ESPN's date slides — the week after it, not the table's return-day rate
+        f = [MULTI_SLIP["p"]] * MULTI_SLIP["games"]
     return ks, kd, f

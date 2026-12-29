@@ -9,7 +9,7 @@ ve en sonda   MATCHUPS: A-B ; C-D ; ...
 Kısaltılmış isimler (A. Reaves) ESPN kadrolarından ve rosters.json'dan tam ada çevrilir; çevrilemeyen olursa hata verir.
 Çıktı: data/league/<sezon>/sources/manual/weeks/W<n>.json  (site ve araçlar bunu okur)
 """
-import argparse, json, os, re, sys, unicodedata
+import argparse, glob, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys as _sys
@@ -32,6 +32,21 @@ def candidates():
     for pl in json.load(open(os.path.join(LEAGUE, "rosters.json")))["teams"].values():
         for n in pl:
             names.setdefault(n, "")
+    # K905 (iyileştirme turu / denetim 29 Ara): a past week's raw text names a player today's ESPN rosters may lack (D. DeRozan on a day his
+    # trade was in transit) — everyone in this season's box scores and the saved week lineups is a candidate too (their last team)
+    try:
+        bx = BOX
+        for ln in open(bx, encoding="utf-8"):
+            r = json.loads(ln)
+            if r.get("name") and r["name"] not in names:
+                names[r["name"]] = r.get("team", "")
+    except OSError:
+        pass
+    for p in glob.glob(os.path.join(LEAGUE, "sources", "manual", "weeks", "W*.json")):
+        for sl in (json.load(open(p, encoding="utf-8")).get("lineups") or {}).values():
+            for x in sl:
+                names.setdefault(x.get("player") or "", x.get("team") or "")
+    names.pop("", None)
     return names
 
 
