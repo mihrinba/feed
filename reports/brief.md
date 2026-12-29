@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-27_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Sam Merrill). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-27); Grayson Allen (ROS Top 100–150+ · BUBBLE · görüş 2026-12-28); Julian Champagnie (ROS Top 150–150+ · STREAM · dönem Top 100 ~6.1'e kadar · ↑ Top 60 (if minutes reach 36+) · görüş 2026-12-26)
-- Bırakılmaz (CORE / STASH): Moussa Diabate, Karl-Anthony Towns, Tyler Herro, Austin Reaves
+- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Tyler Herro, Moussa Diabate
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H11 değeri → ROS); hamle olmayanın nedeni
 - **Jordan Goodwin (PHX)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-27 · H11 4 maç · son 3 maç: 25dk 10.3p 4.0r 2.3 3PM FG %45 — Julian Champagnie'den iyi değil (görüşe göre)
@@ -61,22 +61,22 @@ _Son maç günü: 2026-12-27_
   - Veride: ilk beşe girdi
   - son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · gelecek hafta 4 maç
 - **Zaccharie Risacher (DAL)** — ROS Top 150–150+ · dönem ~29.12'de bitiyor, oynayacağı haftaya yetmiyor → ROS sayıldı · görüş 2026-12-27
-  - Veride: P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
+  - Veride: Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor
   - son 3 maç: 28dk 12.3p 3.7r 1.7b 1.0 3PM FG %47 · gelecek hafta 4 maç
 - **Gui Santos (GSW)** — ROS 150+ · ↑ Top 150 (if minutes reach 30) · görüş 2026-12-28 — Julian Champagnie'den iyi değil (görüşe göre)
-  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~22); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (blok, üçlük, ribaund); dakikası arttı: son 3 maç 28dk (önceki maçlar 21); diğer liglerde hızla ekleniyor (+%5, %7 sahipli) — nedeni veride yok, habere bak — o maçta Kristaps Porzingis, Jimmy Butler III, De'Anthony Melton oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 30dk (beklenen ~22); ilk 5'te başladı (normalde yedek); normalinin çok üstünde üretti (blok, üçlük, ribaund); dakikası arttı: son 3 maç 28dk (önceki maçlar 21); diğer liglerde hızla ekleniyor (+%5, %7 sahipli) — nedeni veride yok, habere bak — o maçta Jimmy Butler III, De'Anthony Melton, Kristaps Porzingis oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 28dk 12.8p 5.0r 1.0b 2.2 3PM FG %50 · gelecek hafta 3 maç
 - **Jamison Battle (TOR)** — ROS 150+ · görüş 2026-12-28
-  - Veride: Scottie Barnes yokken 26dk (normalde 18); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor
+  - Veride: Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor; Scottie Barnes yokken 26dk (normalde 18); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce)
   - son 1 maç: 24dk 11.0p 3.0r 1.0s 3.0 3PM FG %44 · gelecek hafta 4 maç
 - **Allen Graves (TOR)** — ROS Top 150–150+ · WATCH · ↑ Top 100 (if 28+ minutes hold) · görüş 2026-12-28 — Julian Champagnie'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 18) (ama bu dakikada üretimi zayıf); ilk beşe girdi (ama bu dakikada üretimi zayıf); Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor; Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 27dk 4.7p 6.3r FG %23 · gelecek hafta 4 maç
 - **Isaiah Stewart (MEM)** — ROS 150+ · görüş 2026-12-21
   - Veride: normalinin çok üstünde üretti (top çalma, ribaund) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 4 maç: 17dk 9.2p 5.0r 1.5b FG %52 · gelecek hafta 4 maç
 - **Bennett Stirtz (OKC)** — ROS Top 150–150+ · görüş 2026-12-28
-  - Veride: beklenenden çok dakika aldı: 36dk (beklenen ~21); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf) (değerinin %23'i punt kategoriden); ilk beşe girdi (ama bu dakikada üretimi zayıf) (değerinin %23'i punt kategoriden); Ajay Mitchell yokken 24dk (normalde 20) ama o maçlarda Chet Holmgren da yoktu ve yakında dönüyor (değerinin %23'i punt kategoriden); Jalen Williams yokken 23dk (normalde 5) ama o maçlarda Chet Holmgren da yoktu ve yakında dönüyor (değerinin %23'i punt kategoriden); Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor (gelecek haftadan önce) (değerinin %23'i punt kategoriden) — o maçta Ajay Mitchell, Jalen Williams, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 36dk (beklenen ~21); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 26dk (önceki maçlar 19) (ama bu dakikada üretimi zayıf) (değerinin %23'i punt kategoriden); ilk beşe girdi (ama bu dakikada üretimi zayıf) (değerinin %23'i punt kategoriden); Jalen Williams yokken 23dk (normalde 5) ama o maçlarda Chet Holmgren da yoktu ve yakında dönüyor (değerinin %23'i punt kategoriden); Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~2.1 bekleniyor (gelecek haftadan önce) (değerinin %23'i punt kategoriden); Ajay Mitchell yokken 24dk (normalde 20) ama o maçlarda Chet Holmgren da yoktu ve yakında dönüyor (değerinin %23'i punt kategoriden) — o maçta Jalen Williams, Isaiah Hartenstein, Cason Wallace oynamadı → büyük ihtimalle onların dakikası
   - son 4 maç: 26dk 9.0p 3.2r 1.5 3PM FG %38 · gelecek hafta 3 maç
 - **Brice Sensabaugh (UTA)** — ROS Top 150–150+ · görüş 2026-12-28
   - Veride: ilk beşe girdi (ama bu dakikada üretimi zayıf)
@@ -89,7 +89,7 @@ _Son maç günü: 2026-12-27_
 
 ## 6. Hafta
 - Gelecek hafta (H11, skynet): benim ilk 10 35 maç vs skynet 38
-- H11 önerilen ilk 10: Moussa Diabate 4, Grayson Allen 4, Neemias Queta 3, Julian Champagnie 3, Karl-Anthony Towns 3, Kel'el Ware 3, Norman Powell 5, Tyler Herro 3, Zach LaVine 4, Austin Reaves 3 · yedek: Sam Merrill† 3, Matisse Thybulle 3
+- H11 önerilen ilk 10: Karl-Anthony Towns 3, Austin Reaves 3, Tyler Herro 3, Grayson Allen 4, Zach LaVine 4, Moussa Diabate 4, Norman Powell 5, Neemias Queta 3, Kel'el Ware 3, Julian Champagnie 3 · yedek: Matisse Thybulle 3, Sam Merrill† 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - skynet'a karşı tahmin (bu lineup'la): rahat önde FG% · çekişmeli PTS, REB, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (24%)
 - En yakın alternatif: Matisse Thybulle ↔ Neemias Queta (PTS -9%, REB -18%, STL +16%, BLK -5%, 3PM +7%, FG% -14%, FT% +12%, TO +5%)
