@@ -45,28 +45,28 @@
 - +1.5 Ryan Dunn (PHX) · son 3 maç: 24dk 9.0p 5.7r 1.7s FG %55 · dakikası arttı: son 3 maç 23dk (önceki maçlar 16) · ilk beşe girdi · hücumda daha fazla top alıyor · Dillon Brooks yokken 22dk (normalde 16); Dillon Brooks dönüşü ~30.12 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - +1.4 Mo Bamba (UTA) · son 15 maç: 22dk 8.5p 6.9r 1.7b FG %68 · ilk beşe girdi · gelecek hafta 4 maç
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç (2 back-to-back)
-- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
-- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Ugonna Onyenso (DET) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
+- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 2 maç: 18dk 16.5p 2.5r 1.5s 4.5 3PM FG %48 · gelecek hafta 5 maç (2 back-to-back)
 - +0.4 Max Strus (LAC) · son 3 maç: 30dk 11.3p 8.0r 2.3s 1.7 3PM FG %43 · dakikası arttı: son 3 maç 35dk (önceki maçlar 25) · hücumda daha fazla top alıyor · gelecek hafta 3 maç
 - +0.3 Zaccharie Risacher (DAL) · son 3 maç: 28dk 12.3p 3.7r 1.7b 1.0 3PM FG %47 · Kyrie Irving yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · P.J. Washington yokken 28dk (normalde 23) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç
 - +0.2 Jaxson Hayes (UTA) · son 3 maç: 24dk 11.0p 5.3r 1.3b FG %72 · gelecek hafta 4 maç
 - -0.0 Carter Bryant (SAS) · son 3 maç: 19dk 11.3p 2.7r 2.0 3PM FG %57 · dakikası arttı: son 3 maç 24dk (önceki maçlar 14) · hücumda daha fazla top alıyor · De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor · gelecek hafta 3 maç
 - -0.1 Aaron Wiggins (ATL) · son 25 maç: 26dk 14.2p 3.4r 2.8 3PM FG %44 · dakikası arttı: son 3 maç 32dk (önceki maçlar 26) · Out: Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximat · gelecek hafta 4 maç
+- -0.2 Corey Kispert (ATL) · son 2 maç: 24dk 8.0p 3.5r 2.0 3PM FG %31 · dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf) · CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce) · Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum da yoktu ve yakında dönüyor · Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor · gün gün: Kispert (personal) is listed as questionable for Tuesday's game against Chicago. · gelecek hafta 4 maç
 - -0.2 Kris Murray (MEM) · son 2 maç: 23dk 5.0p 2.0r 1.0s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gün gün: Murray (back) is questionable for Tuesday's game versus the Spurs. · gelecek hafta 4 maç
-- -0.2 Corey Kispert (ATL) · son 2 maç: 24dk 8.0p 3.5r 2.0 3PM FG %31 · dakikası arttı: son 3 maç 23dk (önceki maçlar 17) (ama bu dakikada üretimi zayıf) · CJ McCollum yokken 20dk (normalde 12); CJ McCollum dönüşü ~29.12 bekleniyor (gelecek haftadan önce) · Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor · Aaron Wiggins yokken 25dk (normalde 16) ama o maçlarda CJ McCollum da yoktu ve yakında dönüyor · gün gün: Kispert (personal) is listed as questionable for Tuesday's game against Chicago. · gelecek hafta 4 maç
+- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
 - -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
 - -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
-- -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
 
 ## 2026-12-28 gecesi boştakilerden öne çıkanlar
 - Herbert Jones (NOP) yedek: 21dk 4.0p 5.0r 5.0s 3.0b FG %33
