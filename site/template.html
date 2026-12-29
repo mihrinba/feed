@@ -8683,11 +8683,12 @@ function weekTable(T, pairs){
 }
 
 // ---- Süren hafta: ESPN box score'ları (hat) + tarayıcıda bugünkü maçlar (canlı) ----
-const etISO = (d = new Date()) => new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const ETDF = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}), AMSDF = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'});   // K668: one formatter each (making one per call was 80 ms of a Matchups tab switch)
+const etISO = (d = new Date()) => ETDF.format(d);
 // K663 (Serhat 24 Kas 09:02–09:09): "last night" = the game whose NBA day (US Eastern) was yesterday; green from the final until ~06:00 Amsterdam the next morning
 const LNISO = () => nbaDay();   // K702 (Serhat 25 Kas 23:58): 'last night' follows the site's one day switch (G20, 13:00 Amsterdam) — before it, last night's games; after it, tonight's once played (was: the US day before, so yesterday's game kept the chip all evening)
 // "Today" = the NBA game day, which flips at 10:00 New York (16:00 Amsterdam): last night's games stay "today" through the European morning
-const nbaDay = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(Date.now() - 13 * 3600e3));   // K26: one switch for the whole site — at 13:00 Amsterdam 'today' moves from last night's games to tonight's (Players Today, Games, team page)
+let NBADC = [0, '']; const nbaDay = () => { const m = Math.floor(Date.now() / 60000); if (NBADC[0] !== m) NBADC = [m, AMSDF.format(new Date(Date.now() - 13 * 3600e3))]; return NBADC[1]; };   // K26: one switch for the whole site — at 13:00 Amsterdam 'today' moves from last night's games to tonight's (Players Today, Games, team page)
 const addDay = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
 const ABR = {GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS',PHO:'PHX'};
 const NBAC = {ATL:['#E03A3E','#C1D32F'],BOS:['#007A33','#BA9653'],BKN:['#000000','#FFFFFF'],CHA:['#1D1160','#00788C'],CHI:['#CE1141','#000000'],CLE:['#860038','#FDBB30'],DAL:['#00538C','#B8C4CA'],DEN:['#0E2240','#FEC524'],DET:['#C8102E','#1D42BA'],GSW:['#1D428A','#FFC72C'],HOU:['#CE1141','#C4CED4'],IND:['#002D62','#FDBB30'],LAC:['#C8102E','#1D428A'],LAL:['#552583','#FDB927'],MEM:['#5D76A9','#12173F'],MIA:['#98002E','#F9A01B'],MIL:['#00471B','#EEE1C6'],MIN:['#0C2340','#78BE20'],NOP:['#0C2340','#C8102E'],NYK:['#006BB6','#F58426'],OKC:['#007AC1','#EF3B24'],ORL:['#0077C0','#C4CED4'],PHI:['#006BB6','#ED174C'],PHX:['#1D1160','#E56020'],POR:['#E03A3E','#000000'],SAC:['#5A2D81','#63727A'],SAS:['#C4CED4','#000000'],TOR:['#CE1141','#000000'],UTA:['#002B5C','#F9A01B'],WAS:['#002B5C','#E31837']};
@@ -11118,7 +11119,7 @@ function P8SVG(name, T){
 const F84CH = (pv, vt) => { const a = V11N(pv), b = V11N(vt); if (!b || !a) return ''; if (a === b) return '<i class="fmk eq">unchanged</i>';
   return `<i class="fmk ${P8N(b) < P8N(a) ? 'up' : 'dn'}">${P8N(b) < P8N(a) ? '▲' : '▼'} ${esc(a)} → ${esc(b)}</i>`; };
 const F84HM = at => at && !/T00:00:00(\.0+)?Z$/.test(at) ? new Date(at).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : '';
-const F84SD = at => at ? new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(Date.parse(at) - 13 * 3600e3)) : '';   // the site's day (G20)
+const F84SD = at => at ? AMSDF.format(new Date(Date.parse(at) - 13 * 3600e3)) : '';   // the site's day (G20)
 const F84LD = at => new Date(at).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
 const F84WK = d => ((D.lwk || []).find(w => w[1] <= d && d <= w[2]) || [0])[0];
 const F84FS = s => { s = String(s || '').trim(); const m = s.match(/^(.{20,}?[.!?])\s+(?=[A-Z0-9"(])/); return m ? [m[1], s.slice(m[0].length)] : [s, '']; };
@@ -13268,7 +13269,17 @@ function fitMiss(){ document.querySelectorAll('.tpml').forEach(x => { const sm =
 function fitAll(){ fitBoard(); fitTeamName(); fitMiss();
   // K65 / K66 / K72 (3 Nov): batched — first reset every name (writes), then measure all (one layout), then try the short forms only where
   // a name overflows. Before, each of the hundreds of names reset + measured in turn: a forced layout per name (the page froze on taps / resizes)
-  const els = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
+  const all = [...document.querySelectorAll('[data-fit]')].filter(el => !el.classList.contains('tn'));
+  // K668 (Serhat 18 Ara: Chrome on Windows slow on tab switches): the Players table has ~500 names; measuring all of them on every render was
+  // 50–80 ms of a tab switch. The first FITN in page order (what is on screen) are fitted now, the rest when they scroll near the screen.
+  if (window.FITIO) FITIO.disconnect();
+  const FITN = 80, els = all.slice(0, FITN), later = all.slice(FITN);
+  if (later.length && 'IntersectionObserver' in window) {
+    window.FITIO = new IntersectionObserver(es => { const vis = es.filter(e => e.isIntersecting).map(e => e.target); if (!vis.length) return; vis.forEach(el => FITIO.unobserve(el)); fitSome(vis); }, {rootMargin: '400px 0px'});
+    later.forEach(el => FITIO.observe(el));
+  } else els.push(...later);
+  fitSome(els); }
+function fitSome(els){
   els.forEach(el => { if (el.dataset.orig == null) el.dataset.orig = el.textContent; else if (el.textContent !== el.dataset.orig) el.textContent = el.dataset.orig; if (el.style.fontSize) el.style.removeProperty('font-size'); });
   const boxOf = el => el.tagName === 'B' ? el : el.parentElement;
   const avail = box => { const cs = getComputedStyle(box); return box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); };   // (tags beside the name show up as box overflow)
