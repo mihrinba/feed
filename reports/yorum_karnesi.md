@@ -10,7 +10,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 | v10 | 664 | 597 | 597 | 3.77 | 53% | 146/381/61 | 81/422/85 |
 | v11 | 633 | 577 | 572 | 4.27 | 71% | 161/369/33 | 111/415/37 |
 | v12 | 652 | 565 | 539 | 4.48 | 77% | 213/321/22 | 176/359/21 |
-| v13 | 2352 | 1691 | 1070 | 4.37 | 73% | 614/1007/55 | 522/1130/24 |
+| v13 | 2371 | 1696 | 1071 | 4.37 | 73% | 618/1008/55 | 526/1131/24 |
 
 ## Öneriler (otomatik)
 
@@ -19,7 +19,7 @@ Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 - **mid** Radar calls are too cautious: 9 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **high** Stash calls are too optimistic: 5 of 8 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
 - **mid** Lint 'k555_schedule' fired 87 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
-- **mid** Lint 'q_rotation_link' fired 69 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'q_rotation_link' fired 72 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 24 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
 ## Dış kaynak eylemleri (OD20; sonraki 21 gün)
