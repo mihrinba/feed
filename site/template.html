@@ -8280,6 +8280,8 @@ html body #out .mwct td.cv.g span{color:var(--g) !important;font-weight:700 !imp
 html body #out .mwct td.cv.r span,html body #out .mwct td.cv.w span{color:var(--ink) !important;font-weight:700 !important}
 /* S485: a slot Yahoo would not allow (what-if) — the position in red */
 html body #out .slbad,html body #out td.slbad,html body #out .lus .slbad{color:#e5484d !important;font-weight:800}
+/* K915: projections dimmed until the live injury list arrives (no saved list under 30 min) */
+body.pjwait #out .pjv,body.pjwait #out .sc.pj,body.pjwait #out .mwh .sc{opacity:.4;transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -8709,6 +8711,10 @@ const CL = CUR && (D.lines || {})[CUR.week];                // {days:{tarih:{oyu
 const LIVEOK = !!(CUR && CL && Object.keys(CUR.lineups || {}).length);
 const LV = {today: null, extra: {}, at: null, err: '', timer: null};
 // K16: the last live state is kept in this browser, so a refresh doesn't show the pipeline's older score for a moment.
+// K915: the live injury list onto D (from ESPN now, or the saved one at start)
+function injApply(q){ D.inj = q.inj; D.injC = q.injC; D.out = q.out; D.injAt = new Date(q.at);
+  // K827: a one-game guess from the live note never brings back an Out player earlier than the pipeline's ESPN return date
+  D.injRet0 = D.injRet0 || {...(D.injRet || {})}; D.injRetL = q.ret; D.injRet = {...D.injRet0, ...Object.fromEntries(Object.entries(q.ret || {}).map(([n, r]) => [n, D.injRet0[n] && D.injRet0[n] > r ? D.injRet0[n] : r]))}; }
 // Today's games are always fetched again; an earlier day is reused only when all its games were final.
 const LVKEY = 'mnba_lv2',  // K849: v2 drops the old cache that held the Cup final's box
      NOCNT = new Set(D.nocount || []), lvDone = x => !!(x && (x.games || []).length && x.games.every(g => g.state === 'post'));
@@ -8716,10 +8722,14 @@ const LVKEY = 'mnba_lv2',  // K849: v2 drops the old cache that held the Cup fin
   if (!c || c.v !== 1) return;
   Object.entries(c.extra || {}).forEach(([d, x]) => { if (inW(d) && d < t && lvDone(x)) LV.extra[d] = x; });
   if (c.today && inW(c.today.date)) { if (c.today.date === t) LV.today = c.today; else if (c.today.date < t && lvDone(c.today)) LV.extra[c.today.date] = c.today; }
-  LV.cached = !!(LV.today || Object.keys(LV.extra).length); } catch (e) {} })();
-const lvSave = () => { if (D.demoLive || LV.err) return; try { st.set(LVKEY, JSON.stringify({v: 1, today: LV.today, extra: Object.fromEntries(Object.entries(LV.extra).filter(([, x]) => lvDone(x)))})); } catch (e) {} };
+  LV.cached = !!(LV.today || Object.keys(LV.extra).length);
+  // K915 (Serhat 30 Ara 00:03, SRTKLR 601 → 579 half a second after a refresh): the live injury list was not kept, so the first paint used the
+  // pipeline's morning list and the repaint moved the projection. A list under 30 minutes old (and newer than the pipeline's) paints first.
+  const q = c.inj; if (q && q.at && Date.now() - q.at < 30 * 60e3 && q.at > Date.parse(D.generated || 0)) { LV.inj = q; LV.injFresh = true; injApply(q); } } catch (e) {} })();
+const lvSave = () => { if (D.demoLive || LV.err) return; try { st.set(LVKEY, JSON.stringify({v: 1, today: LV.today, extra: Object.fromEntries(Object.entries(LV.extra).filter(([, x]) => lvDone(x))), inj: LV.inj || null})); } catch (e) {} };
 try { localStorage.removeItem('mnba_lv'); } catch (e) {}   // K849
 if (LIVEOK && !LV.cached && !D.demoLive) document.body.classList.add('lvwait');   // no saved live state: scores dimmed until ESPN answers
+if (LIVEOK && !LV.injFresh && !D.demoLive) document.body.classList.add('pjwait');   // K915: no fresh live injury list: projections dimmed until ESPN answers
 const sumCache = {};                                       // bitmiş maçın box score'u bir kez çekilir
 async function fetchDay(iso){
   if (D.demoLive) { const x = D.demoLive, ps = {};                     // ekran testi için sahte canlı veri
@@ -8823,9 +8833,7 @@ async function refreshInj(){ if (D.demoLive || Date.now() - injAt < 120000) retu
       if (inj[n] === 'O' && LNAMES.has(n)) out.add(n); injC[n] = {c: it.shortComment || '', at: it.date || ''};   // tags for everyone (Players, K20); 'out' only counts lineup players
       if (inj[n] === 'O') { const r = outUntil(it); if (r) ret[n] = r; } }
     const ch = JSON.stringify(inj) !== JSON.stringify(D.inj || {}) || JSON.stringify(ret) !== JSON.stringify(D.injRetL || {});
-    D.inj = inj; D.injC = injC; D.out = [...out].sort(); D.injAt = new Date();
-    // K827: a one-game guess from the live note never brings back an Out player earlier than the pipeline's ESPN return date
-    D.injRet0 = D.injRet0 || {...(D.injRet || {})}; D.injRetL = ret; D.injRet = {...D.injRet0, ...Object.fromEntries(Object.entries(ret).map(([n, r]) => [n, D.injRet0[n] && D.injRet0[n] > r ? D.injRet0[n] : r]))}; return ch;
+    LV.inj = {at: Date.now(), inj, injC, ret, out: [...out].sort()}; injApply(LV.inj); return ch;
   } catch (e) { return false; } finally { clearTimeout(t); } }
 // K114: the live repaint waits while the mouse is on the team menu (or the menu is open), so a click there isn't stuck behind a whole-page
 // redraw; it runs once the pointer leaves / the menu closes (checked every 0.4 s, at most ~10 s late)
@@ -8851,7 +8859,7 @@ async function refreshLive(){
     await refreshInj();
     LV.err = ''; LV.at = new Date(); lvSave();
   } catch (e) { LV.err = e.message || String(e); }
-  document.body.classList.remove('lvwait');
+  document.body.classList.remove('lvwait', 'pjwait');
   cache = {};
   lvRepaint();
   // süren maç varsa dakikada bir; sadece başlamamış maç varsa 5 dakikada bir; hepsi bittiyse dur. Sekme arka plandaysa çekme.
