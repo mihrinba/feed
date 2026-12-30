@@ -10478,7 +10478,8 @@ function pcard(name){
   const nba = (D.nbaTeam || {})[name] || (D.fa || {})[name] || (slot && slot.nba) || ((D.rosters[owner] || []).find(p => p.name === name) || {}).nba || ((D.inj0 || []).find(x => x.n === name) || {}).t || '';
   const pos = (D.ppos || {})[name] || '', inj = (D.inj || {})[name];
   // games: the pipeline's box scores + today's live line from ESPN (if not in yet)
-  const G = ((D.glog || {})[name] || []).map(r => ({date: r[0], opp: r[1], ...Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2]]))}));
+  const GT_ = (D.gteam || {})[name];   // K918: the NBA team of each game for a player traded this season
+  const G = ((D.glog || {})[name] || []).map(r => ({date: r[0], opp: r[1], ...(GT_ ? {team: GT_.filter(x => x[0] <= r[0]).pop()[1]} : {}), ...Object.fromEntries(KEYS.map((k, i) => [k, r[i + 2]]))}));
   if (LIVEOK && LV.today && !G.some(g => g.date === LV.today.date)) { const l = LV.today.players[nm(name)];
     if (l) { const g = LV.today.games.find(x => x.teams.includes(l.team)); G.push({date: LV.today.date, opp: g ? g.teams.find(x => x !== l.team) : '', live: g && g.state === 'in', ...l}); } }
   // rank and value: the Players page's numbers (season, per game, z over the pool)
@@ -10563,7 +10564,11 @@ function pcard(name){
   // ... and its reason, until ESPN's box gives one: the live report's injury ("Out · knee")
   const DNPW = d => ((D.dnpr || {})[name] || {})[d] || (d === today && tipped(d) && ((D.out || []).includes(name) || (D.inj || {})[name] === 'O') ? 'Out' + ((m => m ? ' · ' + m[1].toLowerCase() : '')(String(((D.injC || {})[name] || {}).c || '').match(/\(([^)]{2,40})\)/))) : '');
   const DNPD = d => d < today || (d === today && (!!(((D.dnpr || {})[name] || {})[d]) || (D.days || []).includes(d) || (tipped(d) && ((D.out || []).includes(name) || (D.inj || {})[name] === 'O'))));
-  const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && DNPD(d) && plays(d) && !G.some(g => g.date === d)).map(d => { const x = plays(d); return {date: d, opp: x[x[0] === nba ? 1 : 0], dnp: 1}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
+  // K918 (Serhat 30 Ara 00:56, Hachimura LAC → DEN: DEN's October games showed as "did not play"): a missed game is one of the team he was on that day —
+  // the team of his last game before it; between his last game for one team and his first for the next (the trade gap) none is counted
+  const tAt = d => { let a = null, b = null; for (const g of G) { if (g.date <= d) a = g; else { b = g; break; } } const ta = a && (a.team || nba), tb = b && (b.team || nba); return !a ? (G.length ? null : nba) : (!b || ta === tb) ? ta : null; };
+  const playsT = (d, t) => t && (NS[d] || []).find(g => g.includes(t));
+  const ROWS = [...G, ...(nba ? Object.keys(NS).filter(d => d >= g0 && DNPD(d) && playsT(d, tAt(d)) && !G.some(g => g.date === d)).map(d => { const t = tAt(d), x = playsT(d, t); return {date: d, opp: x[x[0] === t ? 1 : 0], dnp: 1, team: t}; }) : [])].sort((a, b) => a.date.localeCompare(b.date));
   const P3 = (m, a) => !a ? '–' : m >= a ? '1.000' : (m / a).toFixed(3).replace(/^0/, '');
   const ha = (d, tm) => { const x = (NS[d] || []).find(g => g.includes(tm)); return x && x[1] === tm ? '@' : 'vs'; };
   const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], blk = d => { const x = new Date(d + 'T12:00:00Z'); return `<b>${x.getUTCDate()}</b><small>${MON[x.getUTCMonth()]}</small>`; };
@@ -10749,7 +10754,7 @@ function pcard(name){
   const games = !RV.length && !nextG ? '<div class="n1e">No games yet.</div>' : upH + RV.map((g, i) => {
     const x = i >= GL3 ? ' glx' : '', tm = g.team || nba, op = `${ha(g.date, tm)} ${esc(g.opp)}`, WL = wkL(g.date, x);
     if (g.dnp) { const why = DNPW(g.date);   // K70: the score stays, with ESPN's reason when there is one
-      return WL + gc2(g.date, nba, ' dnp' + x, op, `${res(g.date, nba).replace(/ · $/, '')}`, `${why ? `<b class="n1why" title="${esc(why)}">DNP · ${esc(why)}</b>` : 'did not play'}`, null); }
+      return WL + gc2(g.date, tm, ' dnp' + x, op, `${res(g.date, tm).replace(/ · $/, '')}`, `${why ? `<b class="n1why" title="${esc(why)}">DNP · ${esc(why)}</b>` : 'did not play'}`, null); }
     const live = g.live || (LIVEG && g.date === LV.today.date), sc = live && LIVEG && LIVEG.score ? `${LIVEG.score[tm] || 0}–${LIVEG.score[g.opp] || 0} · ` : '';
     const st = live ? `<i class="n1lv"></i><em>${esc(LIVEG ? LIVEG.detail.replace(/ 0(\d)/, ' $1') : 'Live')}</em> · ${sc.replace(/ · $/, '')}` : res(g.date, tm).replace(/ · $/, ''), u = USG(g);
     return WL + gc2(g.date, tm, (live ? ' lv' : '') + x, op, st, `<span><b>${Math.round(g.min || 0)}</b> min</span>${u != null ? `<span>USG <b>${u}%</b></span>` : ''}`, gz(g), nums(g)); }).join('') + (RV.length > GL3 ? `<button class="n1more" data-glm>All ${RV.length} games ›</button>` : '');
@@ -11311,7 +11316,10 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
       return `${m >= 8 ? y0 : y0 + 1}-${String(m).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; })() : '', unPast = !!unISO && unISO <= TD;
     const sub0 = (un && !unPast ? (end && unD ? 'until ' + V1D(end) : un) : '') || (end && w0 !== 'STASH' ? 'until ' + V1D(end) : ['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : w0 === 'STASH' && end ? 'until ' + V1D(end) : '');
     // K817 / S454 (Serhat 5 Ara, Banchero "ROSTER until Dec 6"): an out player's date is his return, not the end of the keep — "back Dec 6"
-    const sub = T.role === 'out' && w0 !== 'STASH' && /^until /.test(sub0) ? sub0.replace(/^until /, 'back ') : sub0;
+    const sub1 = T.role === 'out' && w0 !== 'STASH' && /^until /.test(sub0) ? sub0.replace(/^until /, 'back ') : sub0;
+    // S489 (Serhat 30 Ara 01:02, Baba Miller "WATCH until Mar 2", 150+ now and rest of season): the same tier now and for the rest of the season is no
+    // change — no "until" date in the title and no timeline, even when the view has a date (S445 extended)
+    const flat = T.role !== 'out' && !!T.ros && V11N(T.tier || T.ros || '') === V11N(T.ros || ''), sub = flat && /^until /.test(sub1) ? (['ROSTER', 'DROP'].includes(w0) ? 'rest of season' : '') : sub1;
     const nowT = T.role === 'out' ? 'Out' : V11N(T.tier || T.ros || ''), nowS = 'next weeks' + (T.role === 'out' ? '' : mn ? `\n${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : '');
     const ros = V11N(T.ros || ''), s0 = T.role === 'out' ? 'o' : good(T.tier || T.ros) ? 'g' : 'o', s1 = good(T.ros) ? 'g' : 'o';
     const SE = '2027-04-11', dd = x => (Date.parse(x + 'T12:00:00Z') - Date.now()) / 864e5, mid = end ? Math.max(45, Math.min(70, Math.round(dd(end) / Math.max(1, dd(SE)) * 100))) : 0;
@@ -11324,12 +11332,15 @@ function outlookBlock(name){ const T = (D.tags || {})[name]; if (!T || !T.outloo
       return {d: a === z ? '~' + f(a) : a.slice(0, 7) === z.slice(0, 7) ? `~${f(a)}–${+z.slice(8)}` : `~${f(a)}–${f(z)}`, who: ms.map(d => ln(d.p)).join(', ') + ' back'}; })() : null;
     // K654 / S445 (Serhat 23 Kas 22:11, Herro: "Top 60 now → Top 60 rest of season", a flat line): with no dated call and the same tier now
     // and for the rest of the season the line says nothing — one small line instead
-    const same = ros && !end && nowT === ros;
+    const same = ros && (flat || (!end && nowT === ros));
+    // K919 (Serhat 30 Ara 00:58, Baba Miller "Mar 2 · Jackson back": the date was Jordan Miller's return): the point names the teammate whose return IS
+    // the date — the first named one only when his own return is that date; otherwise "call ends"
+    const moE = end ? (T.deps || []).find(d => d && d.k === 'mate_out' && d.p && String((D.injRet || {})[d.p] || '').slice(0, 10) === String(end).slice(0, 10)) : null;
     // F214 / KR-62 (Serhat 24 Kas 22:37 / 27 Kas 19:13, G. Allen: "Out · Nov 25 back · Top 150", Knueppel back Dec 12): an out player whose role
     // also hangs on a teammate gets that teammate's return as a small mark on the line, its label above (one mark at most)
     const depD = mo && T.role === 'out' && end ? mDate(mo.p) : '', depL = depD && depD > String(end).slice(0, 10) && depD < SE ? Math.max(mid + 10, Math.min(90, Math.round(mid + (100 - mid) * dd(depD) / Math.max(1, dd(SE))))) : 0;
     const depM = depL ? `<div class="o1dep" style="left:${depL}%"><small>${esc(V1D(depD))} · ${esc(ln(mo.p))} back</small><i></i></div>` : '';
-    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl${depM ? ' o1ab o1dp' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : mo && T.role !== 'out' ? ln(mo.p) + ' back' + (ESTS(mo.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}${depM}</div>` : '';
+    const rail = same ? `<div class="o1same"><b>${esc(ros)}</b> · next weeks and rest of season${T.role !== 'out' && mn ? ` · ${Math.round(mn.lo)}–${Math.round(mn.hi)} min` : ''}</div>` : ros ? `<div class="o1tl${depM ? ' o1ab o1dp' : ''}"><div class="o1ln" style="background:linear-gradient(90deg,var(--o1-${s0}) 0 ${end ? mid : 100}%,var(--o1-${s1}) ${end ? mid : 100}%)"></div>${ab}${nd('l', 0, nowT, nowS, s0)}${end ? nd('m', mid, mR ? mR.d : V1D(end), mR ? mR.who : moE && T.role !== 'out' ? ln(moE.p) + ' back' + (ESTS(moE.p, end) ? ' · ESPN est.' : '') : T.role === 'out' ? 'back' + (ESTS(name, end) ? ' · ESPN est.' : '') : 'call ends', 'w') : ''}${nd('r', 100, ros, 'rest of season', s1)}${depM}</div>` : '';
     const od = T.ol_old || (ST ? ST.why : '') || (wAt && Date.now() - Date.parse(wAt) > 10 * 864e5 ? `written ${sd(wAt)}, more than 10 days ago` : '');
     // K823 / S455 (Serhat 6 Ara 02:51, Dan's "what changes the call"): the view's trigger — the one observable thing that changes this label — under the rail
     const TG = T.trigger && T.trigger.if && T.trigger.then ? T.trigger : null, TGC = TG ? ({ROSTER: 'keep', BUBBLE: 'watch', DROP: 'drop', STASH: 'hold', STREAM: 'stream', WATCH: 'watch', 'SELL HIGH': 'sell', 'BUY LOW': 'buy'}[String(TG.then).toUpperCase()] || 'none') : '';

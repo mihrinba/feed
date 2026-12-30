@@ -164,10 +164,19 @@ def game_logs(weeks):
     names |= set(((draft_prices() or {}).get("prices") or {}))
     names |= {s["player"] for w in weeks for sl in (w.get("lineups") or {}).values() for s in sl} | fa_names()
     out = {}
+    global GTEAM
+    GTEAM = {}
     for r in sorted(_box(), key=lambda r: r["date"]):
         if r["name"] in names and r.get("played"):
             out.setdefault(r["name"], []).append([r["date"], r.get("opp", "")] + [round(r[c], 1) if c == "min" else int(r[c]) for c in GLOG])
+            t = GTEAM.setdefault(r["name"], [])
+            if not t or t[-1][1] != r.get("team"):
+                t.append([r["date"], r.get("team")])
+    GTEAM = {n: t for n, t in GTEAM.items() if len(t) > 1}   # K918: only players who changed NBA team this season: [[first date, team], ...]
     return out
+
+
+GTEAM = {}
 
 
 _INACT = None
@@ -1810,7 +1819,7 @@ def main():
         "records": haram.records(weeks),
         "rosters": rosters(),
         "lines": player_lines(weeks),
-        "glog": (_gl := game_logs(weeks)), "dnpr": dnp_reasons(set(_gl)), "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
+        "glog": (_gl := game_logs(weeks)), "dnpr": dnp_reasons(set(_gl)), "gteam": GTEAM, "_er": (_er := load_json(os.path.join(RAW, "espn_rosters.json"), {})) and None,
         "checks": [x for x in (json.load(open(os.path.join(LEAGUE, "checks.json"), encoding="utf-8")).get("items", []) if os.path.exists(os.path.join(LEAGUE, "checks.json")) else []) if x.get("status") == "open"],   # Yahoo vs ESPN differences still open
         "spos": starter_pos(),
         "gturn": game_turns(),   # F70: role changes / returns per game (Games → Claude's takes "Interesting")
