@@ -851,7 +851,32 @@ def project(today=None, version=None, asof=False, inputs=None):
             mb2 = float(mate2["min_back"]) if mate2 and m2back is not None else None
             La = usg_boost(line(rate, pct, mo), mu)
             PT = pri["t"] if pri else None
-            if PT and PT["min"] > 0 and PT["gp"] >= 10:
+            # K923 (Serhat 30 Ara 21:47; reports/eval/k923_donus.py, 421 returns): the role after the return from this season's games WITH him —
+            # minutes from those games (error 4.0 → 3.3 a game against past seasons), rates w × those games + (1 − w) × past seasons
+            # (those games alone are too few: worse than past seasons; the mix is best, points 2.20 → 1.99 in December's returns)
+            AS = P.get("after_season")
+            WT = None
+            if AS:
+                _md = {r["date"] for r in by.get(mate["p"], []) if r["team"] == team}
+                _wr = [r for r in rows if r["team"] == team and r["date"] in _md]
+                if len(_wr) >= AS.get("n", 6):
+                    WT = agg(_wr)
+            if WT:
+                w = AS.get("w", .35)
+                prw = {x: WT[x] / WT["min"] for x in CNT + VOL}
+                ppw = {"p2": WT["fgm2"] / WT["fga2"] if WT["fga2"] else pct["p2"], "p3": WT["tpm"] / WT["tpa"] if WT["tpa"] else pct["p3"], "ft": WT["ftm"] / WT["fta"] if WT["fta"] else pct["ft"]}
+                if PT and PT["min"] > 0 and PT["gp"] >= 10:
+                    prp = {x: PT[x] / PT["min"] for x in CNT + VOL}
+                    ppp = {"p2": PT["fgm2"] / PT["fga2"] if PT["fga2"] else pct["p2"], "p3": PT["tpm"] / PT["tpa"] if PT["tpa"] else pct["p3"], "ft": PT["ftm"] / PT["fta"] if PT["fta"] else pct["ft"]}
+                else:
+                    prp, ppp = rate, pct
+                pr = {x: w * prw[x] + (1 - w) * prp[x] for x in CNT + VOL}
+                pp = {x: w * ppw[x] + (1 - w) * ppp[x] for x in ppw}
+                mb = float(mb2 if mb2 is not None else mate.get("min_back") or WT["min"] / WT["gp"])
+                if mb > mo and not mate.get("min_back"):
+                    mb = mo                                   # K878
+                Lb = line(pr, pp, mb)
+            elif PT and PT["min"] > 0 and PT["gp"] >= 10:
                 pr = {x: PT[x] / PT["min"] for x in CNT + VOL}
                 pp = {"p2": PT["fgm2"] / PT["fga2"] if PT["fga2"] else pct["p2"], "p3": PT["tpm"] / PT["tpa"] if PT["tpa"] else pct["p3"], "ft": PT["ftm"] / PT["fta"] if PT["fta"] else pct["ft"]}
                 mb = float(mb2 if mb2 is not None else mate.get("min_back") or PT["min"] / PT["gp"])

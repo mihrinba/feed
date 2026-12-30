@@ -1,6 +1,6 @@
 {
  "_": "F102 projeksiyon sürümleri (docs/projeksiyon.md F2-F5). 'active' = sitede ve yorumlarda kullanılan sürüm; eskiye dönmek = bu satırı değiştirmek. Sürüm silinmez. Yeni sürüm: buraya ekle, tools/proj_eval.py --backtest ile ölç, geçerse 'active' yap ve aşağıdaki 'log'a yaz.",
- "active": "v14g",
+ "active": "v14h",
  "log": [
   "v1 (4 Kas 2026, F32): pencere karışımı (sezon / 14 gün / 7 gün / geçen sezon), tek dakika, B2B dinlenmesi; uzun döneme çekme yok.",
   "v2 (13 Kas 2026, F102): yüzdeler kariyere çekilir (2P / 3P / FT ayrı; FG şut dağılımından), sayma oranları geçmiş sezonlara çekilir, beklenen maç kesirli (day-to-day kararı, sık kısa yokluk), maç maç dakika (kademeli dönüş, takım arkadaşına bağlı dakika), sezon sonu projeksiyonu ve sırası.",
@@ -1104,6 +1104,86 @@
      "ast"
     ],
     "_": "K921 (Serhat 30 Ara 01:33): maç başı değer [sezon, son 14 gün, son 5 maç] aralığının dışına taşarsa taşan kısmın k'sı kalır; dakikası sezon medyanının %60'ından az maçlar (sakatlık / kısıt) aralığa girmez; pts ile birlikte şut hacmi (fgm, fga, ftm, fta, tpm) aynı oranla. Test W8–W10: sayı hatası %2,0, ribaund %1,4, asist %1,4 daha az (reports/eval/k921_aralik.py)."
+   }
+  },
+  "v14h": {
+   "shrink": true,
+   "prev_window": false,
+   "prior_seasons": [
+    1.0,
+    0.5
+   ],
+   "k_att": {
+    "ft": 250,
+    "p3": 300,
+    "p2": 250
+   },
+   "k_min": {
+    "reb": 400,
+    "ast": 400,
+    "stl": 700,
+    "blk": 700,
+    "tov": 400,
+    "fga2": 300,
+    "tpa": 300,
+    "fta": 400
+   },
+   "prev_nominal": 0.25,
+   "gp_rate": true,
+   "gp_rate_prior": [
+    0.95,
+    80
+   ],
+   "gp_rate_clip": [
+    0.55,
+    0.99
+   ],
+   "short_absence": 5,
+   "dtd": {
+    "default": 0.75,
+    "probable": 0.9,
+    "questionable": 0.55,
+    "doubtful": 0.15,
+    "out": 0.0
+   },
+   "simple": true,
+   "young": {
+    "0": 0.5,
+    "1": 0.6,
+    "2": 0.8
+   },
+   "gp_rate_cur_w": 3,
+   "dtd_tail": [
+    0.85,
+    0.93
+   ],
+   "rookie": {
+    "p2": -0.03,
+    "ft": -0.03,
+    "tov": 1.25,
+    "k_after": [
+     15,
+     0.25
+    ]
+   },
+   "_": "K876 (Serhat 26 Ara 'düzelt hepsini'): v14e + sakatlık sonrası kısa pencere tablosu (config/avail.json, tools/avail_calib.py): tür × seyir → ESPN tarihindeki ilk 3 maçın oynama olasılığı; yorumda adı geçen 'out' maçı 0 (K875). Uzun sakatlık (ESPN tarihi 8+ gün) ESPN tarihiyle kalır.",
+   "avail": true,
+   "range_clamp": {
+    "k": 0.5,
+    "short": 0.6,
+    "days": 14,
+    "last": 5,
+    "cats": [
+     "pts",
+     "reb",
+     "ast"
+    ],
+    "_": "K921 (Serhat 30 Ara 01:33): maç başı değer [sezon, son 14 gün, son 5 maç] aralığının dışına taşarsa taşan kısmın k'sı kalır; dakikası sezon medyanının %60'ından az maçlar (sakatlık / kısıt) aralığa girmez; pts ile birlikte şut hacmi (fgm, fga, ftm, fta, tpm) aynı oranla. Test W8–W10: sayı hatası %2,0, ribaund %1,4, asist %1,4 daha az (reports/eval/k921_aralik.py)."
+   },
+   "after_season": {
+    "n": 6,
+    "w": 0.35,
+    "_": "K923 (Serhat 30 Ara 21:47): arkadaş dönünce rol = bu sezon birlikte oynanan maçlar (≥ 6): dakika o maçlardan, oranlar 0,35 × o maçlar + 0,65 × geçmiş sezonlar. reports/eval/k923_donus.py (421 dönüş): dakika hatası 4,0 → 3,3; sayı (Aralık testi) 2,20 → 1,99."
    }
   }
  }

@@ -58,4 +58,4 @@ def test_k884_market_needs_projection():
 
 def test_k878_mate_cap():
     p = open(os.path.join(ROOT, "collectors/projections.py"), encoding="utf-8").read()
-    assert p.count('if mb > mo and not mate.get("min_back")') == 2
+    assert p.count('if mb > mo and not mate.get("min_back")') == 3   # K923: the this-season branch caps too
