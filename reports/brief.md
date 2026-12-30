@@ -1,4 +1,4 @@
-# Sabah raporu — 30 Ara Çarşamba
+# Sabah raporu — 31 Ara Perşembe
 _Son maç günü: 2026-12-29_
 
 **Ekleme hakkı:** H10 (2026-12-28 – 2027-01-03): 0/3 kullanıldı, **3 kaldı** · FAAB kalan $11 · hamle kaydı 2026-12-30 tarihine kadar (sonrası dosyada yoksa sayılmadı)
@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-29_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Sam Merrill). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-30); Grayson Allen (ROS Top 100–150+ · BUBBLE · görüş 2026-12-29); Julian Champagnie (ROS Top 150–150+ · STREAM · dönem Top 100 ~6.1'e kadar · ↑ Top 60 (if minutes reach 36+) · görüş 2026-12-26)
-- Bırakılmaz (CORE / STASH): Karl-Anthony Towns, Austin Reaves, Moussa Diabate, Tyler Herro
+- Bırakılmaz (CORE / STASH): Tyler Herro, Karl-Anthony Towns, Moussa Diabate, Austin Reaves
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H11 değeri → ROS); hamle olmayanın nedeni
 - **Rui Hachimura (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-29 · H11 3 maç · son 1 maç: 30dk 12.0p 6.0r 2.0s 2.0 3PM FG %38 — Grayson Allen'den iyi değil (görüşe göre)
@@ -30,11 +30,12 @@ _Son maç günü: 2026-12-29_
 
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Coby White** (CHA, SRTKLR — bu haftaki rakip) Out: White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte. → dakika açılabilir: Dennis Schroder, Sion James, Grant Williams
-- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports. → dakika açılabilir: Dean Wade, Dominick Barlow, Jabari Walker
 - 🆕 **Anthony Davis** (GSW, Roosters) Out: Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports. → dakika açılabilir: De'Anthony Melton, Gui Santos, Charles Bassey
-- 🆕 **Saddiq Bey** (NOP, Emekli) Out: Bey (illness) has been ruled out for Wednesday's game against Detroit. → dakika açılabilir: Herbert Jones, Trendon Watford, Bryce McGowens
+- 🆕 **Joel Embiid** (PHI, Game Time Decision) Out: Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports. → dakika açılabilir: Dean Wade, Dominick Barlow, Jabari Walker
 - 🆕 **Kevin Durant** (HOU, SRTKLR — bu haftaki rakip) Out: Durant (rest) is out for Wednesday's game against the Warriors. → dakika açılabilir: Marcus Smart, Reed Sheppard
-- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet accumulated 22 points (8-20 FG, 6-15 3Pt), three rebounds, three assists and two steals over 34 minutes during Sunday's 108-106 loss to the Raptors. → dakika açılabilir: Marcus Smart, Reed Sheppard
+- 🆕 **Ryan Rollins** (MIL, TEKGERÇEK) Out: Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks. → dakika açılabilir: Kyle Kuzma, Pete Nance, Ousmane Dieng
+- 🆕 **Saddiq Bey** (NOP, Emekli) Out: Bey (illness) has been ruled out for Wednesday's game against Detroit. → dakika açılabilir: Herbert Jones, Trendon Watford, Bryce McGowens
+- 🆕 **Fred VanVleet** (HOU, Game Time Decision) Out: VanVleet (right knee injury management) is out for Wednesday's game against the Warriors. → dakika açılabilir: Marcus Smart, Reed Sheppard
 - 🆕 **Derrick Jones Jr.** (DEN, FA) Out: Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com. → dakika açılabilir: Rui Hachimura, DeMar DeRozan, Trevon Brazile
 - Sakatlık listesinden çıkanlar (sahipli): CJ McCollum, Moussa Diabate, Naz Reid, Pascal Siakam, Isaiah Jackson, Luka Doncic, Donovan Clingan, Damian Lillard
 
@@ -46,7 +47,7 @@ _Son maç günü: 2026-12-29_
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 21); Keegan Murray yokken 29dk (normalde 22); Keegan Murray dönüşü ~31.12 bekleniyor (gelecek haftadan önce)
   - son 3 maç: 32dk 10.3p 5.7r 1.7s FG %46 · gelecek hafta 4 maç
 - **Santi Aldama (DAL)** — ROS 150+ · görüş 2026-12-30
-  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 17); Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta Dereck Lively II, Kyrie Irving, P.J. Washington oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 17); Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta Kyrie Irving, P.J. Washington, Dereck Lively II oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 27dk 14.7p 4.3r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - **Baba Miller (LAC)** — ROS Top 100–150+ · STASH · ↑ Top 60 (if he starts) · görüş 2026-12-27 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: normalinin çok üstünde üretti (FG%); dakikası arttı: son 3 maç 24dk (önceki maçlar 11); ilk beşe girdi; Darius Garland yokken 24dk (normalde 12); Darius Garland dönüşü ~31.12 bekleniyor (gelecek haftadan önce) — dakikası normal; isabet/şans kaynaklı olabilir
@@ -74,7 +75,7 @@ _Son maç günü: 2026-12-29_
 ## 6. Hafta
 - Bu hafta vs SRTKLR (şimdiye kadar, kilitli ilk 10'larla): önde REB, 3PM, FG%, FT%, TO · geride PTS, AST, STL, BLK · oynanan maç 9–8 · kalan maç 30–28
 - Gelecek hafta (H11, skynet): benim ilk 10 35 maç vs skynet 37
-- H11 önerilen ilk 10: Karl-Anthony Towns 3, Austin Reaves 3, Moussa Diabate 4, Norman Powell 5, Tyler Herro 3, Julian Champagnie 3, Grayson Allen 4, Kel'el Ware 3, Zach LaVine 4, Neemias Queta 3 · yedek: Sam Merrill† 3, Matisse Thybulle 3
+- H11 önerilen ilk 10: Grayson Allen 4, Julian Champagnie 3, Tyler Herro 3, Kel'el Ware 3, Norman Powell 5, Neemias Queta 3, Karl-Anthony Towns 3, Moussa Diabate 4, Austin Reaves 3, Zach LaVine 4 · yedek: Sam Merrill† 3, Matisse Thybulle 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - skynet'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (28%)
 - En yakın alternatif: Matisse Thybulle ↔ Neemias Queta (PTS -11%, REB -10%, STL +17%, BLK -5%, 3PM +6%, FG% -13%, FT% +11%, TO +5%)
