@@ -770,6 +770,36 @@ def project(today=None, version=None, asof=False, inputs=None):
                **({"avail": {"state": av_st, "kind": av_kind, "f": av_f, **({"out": [x.isoformat() for x in av_out]} if av_out else {})}} if av_st or av_out else {}),
                **({"ramp": ramp} if ramp else {}), **({"mate": {**mate, "back": mback.isoformat() if mback else None, **({} if msure else {"back_sure": False})}} if mate else {}),
                **({"mate2": {**mate2, "back": m2back.isoformat() if m2back else None, **({} if m2sure else {"back_sure": False})}} if mate2 else {})}
+        # K921 (Serhat 30 Ara 01:33): a per-game value outside the range of his own recent lines (season, last 14 days, last 5 games; games cut short
+        # by injury / a limit — under 60% of his median minutes — left out) keeps only a share k of the overshoot; pts moves with the shot volume
+        RC = P.get("range_clamp")
+        rc_rg = None
+        if RC:
+            _pl = [r for r in rows if r.get("played", True) and (r.get("min") or 0) > 0]
+            if len(_pl) >= 8:
+                _md = sorted(r["min"] for r in _pl)[len(_pl) // 2]
+                _sf = [r for r in _pl if r["min"] >= RC.get("short", .6) * _md]
+                _a14 = (today - dt.timedelta(days=RC.get("days", 14))).isoformat()
+                _l = [r for r in _sf if str(r["date"]) >= _a14]
+                if len(_l) >= 3:
+                    _mean = lambda X, c: sum(r[c] for r in X) / len(X)
+                    rc_rg = {c: [_mean(X, c) for X in (_sf, _l, _sf[-RC.get("last", 5):])] for c in RC.get("cats", ["pts", "reb", "ast"])}
+
+        def rc_fix(pg, tot):
+            if not rc_rg:
+                return {}
+            fx = {}
+            for c, rg in rc_rg.items():
+                v, hi, lo = pg.get(c) or 0, max(rg), min(rg)
+                t = hi + RC["k"] * (v - hi) if v > hi else lo + RC["k"] * (v - lo) if v < lo else v
+                if v > 0 and abs(t - v) > 1e-9:
+                    f = t / v; fx[c] = round(f, 3)
+                    for x in (["pts", "fgm", "fga", "ftm", "fta", "tpm"] if c == "pts" else [c]):
+                        pg[x] = pg.get(x, 0) * f
+                        if x in tot:
+                            tot[x] *= f
+            return fx
+
         for key, wno in [("cur", cur), ("next", cur + 1)] + [(f"next{k}", cur + k) for k in range(2, HZ + 1)]:   # F117: W+2; Serhat 19 Kas 21:29: up to W+4 for Matchups
             a, e = rng(wno)
             a = max(a, today) if key == "cur" else a
@@ -790,7 +820,8 @@ def project(today=None, version=None, asof=False, inputs=None):
                 mm = next((plan[d][1] for d in ds if plan[d][1] > 0), 0) or base
                 if mm:
                     pg = {**line(rate, pct, mm), "min": mm}
-            res[key] = {"week": wno, "from": a.isoformat(), "g": round(g, 2), "g_sched": len(ds),
+            rcx = rc_fix(pg, tot)
+            res[key] = {"week": wno, **({"rc": rcx} if rcx else {}), "from": a.isoformat(), "g": round(g, 2), "g_sched": len(ds),
                         "drop": [[d.isoformat(), plan[d][2]] for d in ds if plan[d][2] in ("out", "b2b")],
                         "days": [[d.isoformat(), plan[d][0], round(plan[d][1], 1)] for d in ds],
                         "pg": {**{x: round(pg[x], 2) for x in ("pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fgm", "fga", "ftm", "fta")}, "min": round(pg["min"], 1),   # K679: attempts too
