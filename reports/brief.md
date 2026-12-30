@@ -6,7 +6,7 @@ _Son maç günü: 2026-12-29_
 ## 1. Veri: IL, ekleme hakkı, bırakma sırası (karar sabah raporu görevinde; burada hamle önerisi yok)
 - ⚠️ **IL'deki Alex Caruso artık Out değil → kadro donuk**: Yahoo onu aktif edene kadar hiçbir işlem yaptırmaz; aktif etmek için birini bırak (aday: Sam Merrill). Pazar'a kadar aktif etmezsen gelecek hafta oynamaz.
 - Bırakma sırası (görüşe göre, en zayıftan): Sam Merrill (ROS Top 150–150+ · WATCH · ↑ Top 100 (if minutes reach 32+) · görüş 2026-12-27); Grayson Allen (ROS Top 100–150+ · BUBBLE · görüş 2026-12-29); Julian Champagnie (ROS Top 150–150+ · STREAM · dönem Top 100 ~6.1'e kadar · ↑ Top 60 (if minutes reach 36+) · görüş 2026-12-26)
-- Bırakılmaz (CORE / STASH): Tyler Herro, Moussa Diabate, Karl-Anthony Towns, Austin Reaves
+- Bırakılmaz (CORE / STASH): Tyler Herro, Moussa Diabate, Austin Reaves, Karl-Anthony Towns
 
 ## 1b. Aday havuzu — boştakiler, görüşe göre (H11 değeri → ROS); hamle olmayanın nedeni
 - **Rui Hachimura (DEN)** — ROS Top 150–150+ · BUBBLE · görüş 2026-12-29 · H11 3 maç · son 1 maç: 30dk 12.0p 6.0r 2.0s 2.0 3PM FG %38 — Grayson Allen'den iyi değil (görüşe göre)
@@ -22,7 +22,7 @@ _Son maç günü: 2026-12-29_
 ## 2. Dan'in Injury Replacement Board'u (Updated 12/27/26 @ 9pm PT) (sadece kontrol: karar puanına girmez)
 - **Robert Williams III** — Assessing Value (Clingan yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · STASH · ↑ Top 35 (if minutes reach 24+) · görüş 2026-12-28 · son 2 maç: 18dk 4.5p 9.0r 1.5b
 - **Trey Lyles** — Assessing Value (Kuminga yerine) · sahibi: FA · karar: görüş: ROS 150+ · ↑ Top 150 (if he keeps starting) · görüş 2026-12-29 · son 4 maç: 24dk 7.5p 6.0r 1.5 3PM FG %46
-- **Dennis Schroder** — French Fries (H2H Schedule Plays) (Coby yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-27 · son 4 maç: 30dk 17.2p 2.8r 2.0 3PM FG %58
+- **Dennis Schroder** — French Fries (H2H Schedule Plays) (Coby yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-30 · son 4 maç: 30dk 17.2p 2.8r 2.0 3PM FG %58
 - **Luke Kornet** — French Fries (H2H Schedule Plays) (Wemby yerine) · sahibi: FA · karar: görüş: ROS 150+ · görüş 2026-12-28 · son 4 maç: 15dk 3.5p 4.0r
 - **Aaron Wiggins** — 1 Burger 🍔 (CJ, JJ yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · STASH · sakat, dönüş ~7.1 (oynayacağı haftadan sonra) · görüş 2026-12-28 · son 25 maç: 26dk 14.2p 3.4r 2.8 3PM FG %44
 - **Quentin Grimes** — 2 Burgers 🍔🍔 (Luka yerine) · sahibi: FA · karar: görüş: ROS Top 150–150+ · görüş 2026-12-28 · son 3 maç: 30dk 15.0p 3.0r 2.0 3PM FG %37
@@ -41,7 +41,7 @@ _Son maç günü: 2026-12-29_
   - Veride: Anthony Edwards yokken 20dk (normalde 8); Anthony Edwards dönüşü ~18.1 bekleniyor
   - son 1 maç: 19dk 16.0p 3.0r 2.0s 4.0 3PM FG %36 · gelecek hafta 3 maç
 - **Santi Aldama (DAL)** — ROS 150+ · görüş 2026-12-27
-  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 17); P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta Dereck Lively II, P.J. Washington, Kyrie Irving oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 32dk (beklenen ~17); normalinin çok üstünde üretti (üçlük, FG%, sayı); dakikası arttı: son 3 maç 27dk (önceki maçlar 17); P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor; Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor — o maçta P.J. Washington, Dereck Lively II, Kyrie Irving oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 27dk 14.7p 4.3r 2.3 3PM FG %57 · gelecek hafta 4 maç
 - **Baba Miller (LAC)** — ROS Top 100–150+ · STASH · ↑ Top 60 (if he starts) · görüş 2026-12-27 — Grayson Allen'den iyi değil (görüşe göre)
   - Veride: normalinin çok üstünde üretti (FG%); dakikası arttı: son 3 maç 24dk (önceki maçlar 11); ilk beşe girdi; Darius Garland yokken 24dk (normalde 12); Darius Garland dönüşü ~31.12 bekleniyor (gelecek haftadan önce) — dakikası normal; isabet/şans kaynaklı olabilir
@@ -55,14 +55,14 @@ _Son maç günü: 2026-12-29_
 - **Isaiah Stewart (MEM)** — ROS 150+ · görüş 2026-12-29
   - Veride: normalinin çok üstünde üretti (blok, üçlük) — dakikası normal; isabet/şans kaynaklı olabilir
   - son 4 maç: 16dk 10.2p 5.0r 1.2b 1.2 3PM FG %48 · gelecek hafta 4 maç
-- **Max Strus (LAC)** — ROS Top 150–150+ · görüş 2026-12-28
+- **Max Strus (LAC)** — ROS Top 150–150+ · görüş 2026-12-30
   - Veride: dakikası arttı: son 3 maç 34dk (önceki maçlar 25)
   - son 4 maç: 30dk 12.0p 7.2r 1.8s 2.2 3PM FG %44 · gelecek hafta 3 maç
 - **Carter Bryant (SAS)** — ROS 150+ · görüş 2026-12-22
   - Veride: dakikası arttı: son 3 maç 21dk (önceki maçlar 14); hücumda daha fazla top alıyor; De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor
   - son 4 maç: 20dk 13.0p 2.8r 2.2 3PM FG %58 · gelecek hafta 3 maç
 - **Corey Kispert (ATL)** — ROS Top 150–150+ · görüş 2026-12-29
-  - Veride: Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor; Aaron Wiggins yokken 24dk (normalde 16); Aaron Wiggins dönüşü ~7.1 bekleniyor
+  - Veride: Aaron Wiggins yokken 24dk (normalde 16); Aaron Wiggins dönüşü ~7.1 bekleniyor; Jalen Johnson yokken 21dk (normalde 16); Jalen Johnson dönüşü ~7.1 bekleniyor
   - son 3 maç: 23dk 9.0p 4.3r 2.3 3PM FG %38 · gelecek hafta 4 maç
 
 ## 5. Kadrom
@@ -71,7 +71,7 @@ _Son maç günü: 2026-12-29_
 ## 6. Hafta
 - Bu hafta vs SRTKLR (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, 3PM, FT%, TO · geride AST, STL, FG% · oynanan maç 6–5 · kalan maç 30–28
 - Gelecek hafta (H11, skynet): benim ilk 10 35 maç vs skynet 37
-- H11 önerilen ilk 10: Julian Champagnie 3, Tyler Herro 3, Matisse Thybulle 3, Moussa Diabate 4, Kel'el Ware 3, Karl-Anthony Towns 3, Grayson Allen 4, Zach LaVine 4, Austin Reaves 3, Norman Powell 5 · yedek: Neemias Queta 3, Sam Merrill† 3
+- H11 önerilen ilk 10: Tyler Herro 3, Grayson Allen 4, Kel'el Ware 3, Matisse Thybulle 3, Zach LaVine 4, Julian Champagnie 3, Moussa Diabate 4, Norman Powell 5, Austin Reaves 3, Karl-Anthony Towns 3 · yedek: Neemias Queta 3, Sam Merrill† 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - skynet'a karşı tahmin (bu lineup'la): rahat önde REB · çekişmeli PTS, STL, BLK, 3PM, FG%, FT%, TO · geride — · punt: AST (25%)
 - En yakın alternatif: Neemias Queta ↔ Julian Champagnie (REB +6%, STL -3%, BLK +8%, 3PM -14%, FG% +14%, FT% -10%, TO -6%)
