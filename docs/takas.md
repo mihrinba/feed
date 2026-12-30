@@ -69,5 +69,10 @@ Yeni bir ders çıkarsa buraya ekle, tarihini ve hangi takasta çıktığını y
 - Gelen üçüncü oyuncu çoğu zaman yedekte kalır (Harper üç haftada da en iyi 10'a giremedi). Haftalık kilitli ligde derinlik az değer, yıldız çok değer.
 - Kadro ortalamasıyla kategori sırası, kadrosu küçülen tarafta (boş yerler) yanıltıcı yükselir; o tarafın sırasını boş yer doldurulmuş gibi okuma.
 
+## 10. Geçmiş haftalarda yerine koyma (30 Ara, Powell / LaVine / Allen / Diabate için takas adayı)
+- Aday, oyuncunun ilk 10'da olduğu geçmiş haftalarda onun yerine konup gerçek box score'larla maç skoru yeniden hesaplanır (yapısal uyumun geçmişteki kanıtı). Yalnız yardımcı ölçü: hafta sayısı azsa (LaVine 3, Diabate 2) gürültü; asıl ölçü yine ROS değeri ve kategori sırası.
+- Denge: ROS sırası ±20 ve standart değer farkı küçük; karşı taraf standart değerde belirgin kaybediyorsa (−0,3'ten kötü) ya da kategori sıraları çok bozuluyorsa listelenmez (Clingan: Emekli ribaund ve blokta 8'er sıra kaybeder).
+- Ödünç rol (görüşte `role: borrowed`) adayda işaretlenir: değer o dönemle sınırlı (McDaniels, Camara, Spencer).
+
 ## Henüz eklenmeyenler
 Serhat "başka bir sürü şey var" dedi. Yeni madde geldikçe buraya, tarihiyle yaz.
