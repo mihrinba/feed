@@ -1,25 +1,25 @@
-# Claude görüş karnesi: 2026-12-30
+# Claude görüş karnesi: 2026-12-31
 
 Otomatik (collectors/take_eval.py). Panel: Take Tracker → Overview / Takes.
 
 | Kural | Çağrı | Ölçülen | Kesin | Ort. not | Kademede | Naive'e göre (iyi/aynı/kötü) | Adjusted'a göre |
 |---|---|---|---|---|---|---|---|
-| v7 | 213 | 197 | 196 | 3.23 | 36% | 79/84/34 | 31/133/33 |
-| v8 | 288 | 259 | 258 | 3.59 | 49% | 77/147/35 | 32/194/33 |
-| v9 | 389 | 367 | 367 | 3.62 | 49% | 81/235/48 | 34/283/45 |
-| v10 | 664 | 595 | 595 | 3.79 | 52% | 146/379/61 | 79/420/87 |
-| v11 | 633 | 581 | 576 | 4.29 | 71% | 161/373/33 | 108/424/35 |
-| v12 | 652 | 570 | 546 | 4.5 | 79% | 209/329/23 | 178/362/21 |
-| v13 | 2473 | 1761 | 1199 | 4.39 | 73% | 633/1047/66 | 551/1165/30 |
+| v7 | 213 | 197 | 196 | 3.22 | 36% | 79/84/34 | 31/133/33 |
+| v8 | 288 | 257 | 256 | 3.58 | 48% | 77/145/35 | 32/192/33 |
+| v9 | 389 | 365 | 365 | 3.61 | 49% | 82/233/47 | 35/281/44 |
+| v10 | 664 | 594 | 594 | 3.78 | 52% | 146/378/61 | 79/419/87 |
+| v11 | 633 | 582 | 577 | 4.29 | 71% | 161/374/33 | 108/425/35 |
+| v12 | 652 | 571 | 546 | 4.5 | 78% | 210/329/23 | 179/362/21 |
+| v13 | 2473 | 1750 | 1207 | 4.39 | 73% | 629/1041/65 | 544/1161/30 |
 
 ## Öneriler (otomatik)
 
 - **high** On Lock, the luck-adjusted rank alone beat our tier 75 times vs 72. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
-- **high** On -, the luck-adjusted rank alone beat our tier 100 times vs 80. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
+- **high** On -, the luck-adjusted rank alone beat our tier 99 times vs 81. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **high** On Fade, the luck-adjusted rank alone beat our tier 16 times vs 6. → Stay on the adjusted rank's tier unless there is a named role change; say it in the take.
 - **mid** Radar calls are too cautious: 9 of 13 played above the tier. → Check whether Radar tiers lean on old seasons too much.
 - **high** Stash calls are too optimistic: 5 of 8 measured played below the tier. → Lower the default tier for Stash by one unless the take names the reason.
-- **mid** Lint 'k555_schedule' fired 87 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
+- **mid** Lint 'k555_schedule' fired 84 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_rotation_link' fired 68 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 - **mid** Lint 'q_min_range' fired 20 times in the last 7 days. → Add a worked example of the right sentence to the rules, or make the check an error.
 
