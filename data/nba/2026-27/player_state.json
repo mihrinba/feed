@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:00:40Z",
+ "updated": "2026-12-31T09:55:50Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -6274,7 +6274,7 @@
    "changes": "Fred VanVleet out for a night, ESPN back about Jan 1"
   },
   "Marcus Smart": {
-   "rank_now": 241,
+   "rank_now": 245,
    "rv": 13,
    "role": "own",
    "ros": "150+",
@@ -6282,16 +6282,16 @@
     "150+",
     "150+"
    ],
-   "now_why": "Started for the absent Smith and played 29; about 21 off the bench.",
-   "outlook": "Backup guard behind Fred VanVleet at about 21 minutes, sharing the guard bench with Reed Sheppard. He started his last game for the absent Jabari Smith Jr. and played 29 minutes, but the start ends when Smith is back. Steals and a couple of threes come on low usage, and a career 41% from the field drags, so even at 29 minutes his line is 150+.",
+   "now_why": "Started for the absent Fred VanVleet and played 33; about 21 off the bench.",
+   "outlook": "Backup guard at about 21 minutes behind Fred VanVleet, sharing the guard bench with Reed Sheppard. He started Wednesday with VanVleet, Kevin Durant and Tari Eason out and played 33 minutes, and the start ends when they are back. Steals and a few threes carry him on low shot volume, and shooting around 36% this season keeps his line at 150+ even in a starter's minutes.",
    "deps": [
+    {
+     "k": "mate_out",
+     "p": "Fred VanVleet"
+    },
     {
      "k": "starter",
      "v": false
-    },
-    {
-     "k": "mate_out",
-     "p": "Jabari Smith Jr."
     },
     {
      "k": "min",
@@ -6305,17 +6305,32 @@
    ],
    "proj": {
     "min": 21,
-    "why": "About 21 minutes off the bench; the start for Smith lasts only while he is out.",
-    "at": "2026-12-24T07:11:24Z"
+    "why": "About 21 minutes off the bench; the start lasts only while VanVleet, Durant and Eason are out.",
+    "at": "2026-12-31T09:55:45Z"
    },
    "window": "",
    "window_end": null,
    "scenarios": [],
    "tier": "150+",
    "outlook_at": "2026-12-24T07:11:24Z",
-   "at": "2026-12-24T07:11:51Z",
-   "checked_at": "2026-12-24T07:11:24Z",
+   "at": "2026-12-31T09:55:50Z",
+   "checked_at": "2026-12-31T09:55:45Z",
    "history": [
+    {
+     "at": "2026-12-24T07:11:51Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "150+",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 241,
+     "rv": 13,
+     "now_why": "Started for the absent Smith and played 29; about 21 off the bench."
+    },
     {
      "at": "2026-11-25T05:09:22Z",
      "tier": "150+",
@@ -6388,25 +6403,6 @@
      "rank_now": 193,
      "rv": 11,
      "now_why": "Bench guard at about 20 minutes; started once, with VanVleet resting."
-    },
-    {
-     "at": "2026-11-08T07:02:37Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "150+",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 150",
-       "if": "if VanVleet sits and he starts"
-      }
-     ],
-     "rank_now": 193,
-     "rv": 11
     }
    ]
   },
@@ -18785,7 +18781,7 @@
    ]
   },
   "Charles Bassey": {
-   "rank_now": 176,
+   "rank_now": 179,
    "role": "own",
    "tier": "150+",
    "ros": "150+",
@@ -18795,17 +18791,20 @@
    ],
    "window": "",
    "window_end": null,
-   "scenarios": [],
-   "now_why": "Started at center with Green and Horford out; about 15 off the bench when they play.",
-   "outlook": "Golden State's center who starts when Draymond Green or Al Horford sits and plays about 15 minutes off the bench otherwise. He started Monday with Stephen Curry, Green, De'Anthony Melton and Horford all out and played 30 minutes, with 12 rebounds and two blocks. The start disappears once those starters are back, and Kristaps Porzingis, due back in about a week, adds another center ahead of him.",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 60",
+     "if": "if he keeps starting",
+     "p": "long shot"
+    }
+   ],
+   "now_why": "Starting at center while Anthony Davis has not played; about 15 off the bench.",
+   "outlook": "Golden State's center who starts while newly acquired Anthony Davis has yet to play, then drops to about 15 minutes off the bench. He played 30 and 29 minutes in his last two starts with Stephen Curry out and Draymond Green traded to Washington. Rebounds and blocks carry him on few shots, and Al Horford takes the other center minutes. Jimmy Butler III's weeks out have not changed his role.",
    "deps": [
     {
      "k": "mate_out",
-     "p": "Draymond Green"
-    },
-    {
-     "k": "mate_out",
-     "p": "Al Horford"
+     "p": "Anthony Davis"
     },
     {
      "k": "min",
@@ -18819,10 +18818,10 @@
    ],
    "proj": {
     "min": 15,
-    "why": "Backup center at about 15 minutes, 26 as the starter while Green sits.",
-    "at": "2026-12-21T10:10:46Z",
+    "why": "Backup center at about 15 minutes, 26 as the starter while Davis has not played.",
+    "at": "2026-12-31T09:55:45Z",
     "fill": {
-     "p": "Draymond Green",
+     "p": "Anthony Davis",
      "min": 26
     }
    },
@@ -18832,10 +18831,25 @@
    },
    "rv": 13,
    "outlook_at": "2026-12-21T10:10:46Z",
-   "checked_at": "2026-12-29T10:00:58Z",
+   "checked_at": "2026-12-31T09:55:45Z",
    "changes": "Kristaps Porzingis returning adds a center",
-   "at": "2026-12-29T10:00:58Z",
+   "at": "2026-12-31T09:55:50Z",
    "history": [
+    {
+     "at": "2026-12-29T10:00:58Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 176,
+     "rv": 13,
+     "now_why": "Started at center with Green and Horford out; about 15 off the bench when they play."
+    },
     {
      "at": "2026-12-21T10:11:04Z",
      "tier": "150+",
@@ -18917,28 +18931,6 @@
      "rank_now": 187,
      "rv": 13,
      "now_why": "Starting center in Curry's absence at about 19 minutes; about 15 off the bench when he is back."
-    },
-    {
-     "at": "2026-12-15T05:21:24Z",
-     "tier": "150+",
-     "role": "own",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 100",
-       "if": "if minutes reach 24",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 163,
-     "rv": 13,
-     "change_why": "Green back, bench again",
-     "now_why": "Back on the bench at about 15 minutes with Green and Horford healthy."
     }
    ]
   },
@@ -50161,19 +50153,26 @@
   },
   "Malevy Leons": {
    "ros_range": [
-    "Top 150",
+    "150+",
     "150+"
    ],
    "ros": "150+",
    "tier": "150+",
    "role": "own",
-   "now_why": "Deep reserve at six minutes; the 14 came with four starters out.",
-   "rank_now": 416,
-   "at": "2026-12-23T10:00:55Z",
+   "now_why": "Reserve at about eight minutes; 26 in a start with Curry, Melton and Davis out.",
+   "rank_now": 417,
+   "at": "2026-12-31T09:55:50Z",
    "rv": 13,
    "window": "",
-   "scenarios": [],
-   "outlook": "Golden State reserve who averages six minutes and played 14 in his first start in the last six games, with four rotation players out. Those four are expected back soon, which sends him back to a few minutes a night. Jimmy Butler III and Moses Moody are out for weeks but have not moved him up the rotation.",
+   "scenarios": [
+    {
+     "dir": "up",
+     "tier": "Top 150",
+     "if": "if he plays 26+ minutes",
+     "p": "long shot"
+    }
+   ],
+   "outlook": "Golden State's deep reserve at about eight minutes a night who started and played 26 on Wednesday with Stephen Curry and Anthony Davis out. Draymond Green's trade to Washington opened frontcourt minutes, which is why 21 and 26 minutes came recently, but he scores little. When the injured players are available he goes back to a few minutes, and Jimmy Butler III's weeks out have not added to them.",
    "deps": [
     {
      "k": "min",
@@ -50186,15 +50185,32 @@
     }
    ],
    "proj": {
-    "min": 6,
-    "why": "Deep reserve at about six minutes; 14 in his one start with four rotation players out.",
-    "at": "2026-12-23T09:55:02Z"
+    "min": 8,
+    "why": "Deep reserve at about eight minutes; 21 and 26 recently with Green traded and three players out.",
+    "at": "2026-12-31T09:55:45Z"
    },
    "trigger": {
     "if": "starts again and plays 20+ minutes",
     "then": "WATCH"
    },
+   "change_why": "Green traded, minutes opened",
+   "checked_at": "2026-12-31T09:55:45Z",
    "history": [
+    {
+     "at": "2026-12-23T10:00:55Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 416,
+     "rv": 13,
+     "now_why": "Deep reserve at six minutes; the 14 came with four starters out."
+    },
     {
      "at": "2026-11-10T06:24:38Z",
      "tier": "150+",
