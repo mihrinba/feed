@@ -32,12 +32,12 @@
 - Isaiah Stewart (MEM) · ROS 150+ · görüş 2026-12-29
 - T.J. McConnell (IND) · ROS Top 150–150+ · görüş 2026-12-28
 - Draymond Green (WAS) · ROS Top 150–150+ · görüş 2026-12-30
+- Max Strus (LAC) · ROS Top 150–150+ · görüş 2026-12-30
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-12-30
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-12-30
 - Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-30
 - Kevin Huerter (DET) · ROS Top 150–150+ · görüş 2026-12-27
-- Max Strus (LAC) · ROS Top 150–150+ · görüş 2026-12-30
 - Moses Moody (WAS) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2026-12-08
 - Derrick Jones Jr. (DEN) · ROS Top 150–150+ · görüş 2026-12-31
 
@@ -46,23 +46,23 @@
 - +1.6 Ryan Dunn (PHX) · son 3 maç: 24dk 8.0p 5.7r 1.3s 1.0 3PM FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 16) · ilk beşe girdi · hücumda daha fazla top alıyor · Dillon Brooks yokken 22dk (normalde 16); Dillon Brooks dönüşü ~8.1 bekleniyor · gelecek hafta 4 maç
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç (2 back-to-back)
 - +0.7 Santi Aldama (DAL) · son 2 maç: 29dk 21.0p 4.0r 3.5 3PM FG %62 · dakikası arttı: son 3 maç 27dk (önceki maçlar 17) · P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç
-- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
-- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Chucky Hepburn (UTA) · gelecek hafta 4 maç
+- +0.6 Sean Pedulla (SAC) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
 - +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
+- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
 - +0.5 Mo Bamba (UTA) · son 1 maç: 28dk 6.0p 12.0r 2.0b FG %60 · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 3 maç: 21dk 10.0p 2.7r 2.3 3PM FG %33 · gelecek hafta 5 maç (2 back-to-back)
 - +0.4 Adem Bona (PHI) · son 4 maç: 17dk 3.2p 6.5r 1.2s 1.5b · dakikası arttı: son 3 maç 19dk (önceki maçlar 12) · ilk beşe girdi · gelecek hafta 4 maç
 - +0.3 Ugonna Onyenso (DET) · gün gün: Onyenso agreed to a two-way contract with the Pistons on Thursday. · gelecek hafta 4 maç
+- +0.3 Chucky Hepburn (UTA) · gün gün: The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun. · gelecek hafta 4 maç
 - +0.0 Svi Mykhailiuk (UTA) · son 3 maç: 25dk 13.0p 3.0r 3.7 3PM FG %62 · dakikası arttı: son 3 maç 25dk (önceki maçlar 20) · ilk beşe girdi · gelecek hafta 4 maç · dün gece ilk 5: 27dk 23.0p 6.0r 1.0s 7.0 3PM FG %70 (maç değeri +9.7)
-- -0.0 Allen Graves (TOR) · son 3 maç: 24dk 5.3p 4.7r 1.3s 1.0b FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor · Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
+- -0.0 Allen Graves (TOR) · son 3 maç: 24dk 5.3p 4.7r 1.3s 1.0b FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor · gelecek hafta 4 maç
 - -0.1 Aaron Wiggins (ATL) · son 25 maç: 26dk 14.2p 3.4r 2.8 3PM FG %44 · dakikası arttı: son 3 maç 32dk (önceki maçlar 26) · Out: Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximat · gelecek hafta 4 maç
 - -0.2 Kris Murray (MEM) · son 1 maç: 24dk 4.0p 3.0r 1.0s FG %40 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gün gün: Murray (back) has been ruled out for Tuesday's game against the Spurs. · gelecek hafta 4 maç
 - -0.2 Caleb Martin (DAL) · son 2 maç: 28dk 8.0p 4.5r 1.0b 1.5 3PM FG %45 · hücumda daha fazla top alıyor · P.J. Washington yokken 28dk (normalde 22) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç
