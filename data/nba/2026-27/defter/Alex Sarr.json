@@ -71,8 +71,8 @@
    ]
   },
   "health": {
-   "text": "Missed Nov 2 with a knee issue and played through an illness on Nov 15. Last season he missed 28 games in several pieces (6 games in December, 10 in February-March, a toe at the end); after the longest absence he came back at 18-23 minutes and did not get his full role back.",
-   "at": "2026-11-18T08:00:00Z"
+   "text": "Missed Nov 2 with a knee issue and played through an illness on Nov 15. Last season he missed 28 games in several pieces (6 games in December, 10 in February-March, a toe at the end); after the longest absence he came back at 18-23 minutes and did not get his full role back. Thumb problem, questionable for Friday.",
+   "at": "2027-01-01T05:12:11Z"
   },
   "schedule": {
    "text": "Washington has no back-to-back in the next two weeks; he played second nights before. Six games in the next 14 days.",
@@ -104,23 +104,23 @@
    "from": "2026-10-21",
    "to": null,
    "closed": false,
-   "text": "14 starts at 27.6 minutes: 11.8 points on 8.7 shots, 7.3 rebounds, 1.1 blocks, FG 52.5%. Missed Nov 2 (knee). Nov 12: 44 minutes and 30 points in a long game; Nov 15: 25 points in 27 minutes. Nov 18: only 22 minutes in a close win, three blocks. Nov 20: 20 minutes in a close win. Nov 22: 26 minutes in a 20-point win. Nov 24: 24 minutes with four fouls in a 15-point loss to Boston.",
+   "text": "14 starts at 27.6 minutes: 11.8 points on 8.7 shots, 7.3 rebounds, 1.1 blocks, FG 52.5%. Missed Nov 2 (knee). Nov 12: 44 minutes and 30 points in a long game; Nov 15: 25 points in 27 minutes. Nov 18: only 22 minutes in a close win, three blocks. Nov 20: 20 minutes in a close win. Nov 22: 26 minutes in a 20-point win. Nov 24: 24 minutes with four fouls in a 15-point loss to Boston. Dec 31: blocks at 1.6 a game over his last eight, with Davis traded.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Starting center; four fouls held him to 24 minutes against Boston on Nov 24. Six games averaging 25 minutes without injury moved the estimate to 26 and the view to Top 150.",
-  "at": "2026-11-25T05:02:32Z",
-  "min": 26,
+  "text": "Washington's only full-time center at about 30 minutes now that Anthony Davis is gone; 1.6 blocks a game over his last eight, thumb questionable Friday, and foul trouble (four fouls in five of his last eight) is what cuts his nights.",
+  "at": "2027-01-01T05:12:11Z",
+  "min": 30,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game",
-   "value": 26,
+   "value": 30,
    "conf": "medium",
-   "basis": "26.6 this season; 27, 31, 22, 20, 26 and 24 in the last six (25.0), no injury and foul trouble only on Nov 24; 27.2 and 27.1 the last two seasons",
+   "basis": "26.6 this season; 27, 31, 22, 20, 26 and 24 in the last six (25.0), no injury and foul trouble only on Nov 24; 27.2 and 27.1 the last two seasons; updated Jan 1 to about 30 minutes from the last five games",
    "test": "6-game average; 28 or more lifts him back to the Top 100, below 22 drops him out of the Top 150"
   },
   {
@@ -141,24 +141,24 @@
   }
  ],
  "view": {
-  "ros": "Top 150",
+  "ros": "Top 100",
   "range": [
-   "Top 100",
-   "Top 150"
+   "Top 60",
+   "Top 100"
   ],
   "line": {
-   "min": 26,
-   "pts": 11.53,
-   "reb": 6.85,
-   "ast": 1.6,
-   "stl": 0.8,
-   "blk": 1.39,
-   "tpm": 1.04,
-   "tov": 1.39,
+   "min": 30,
+   "pts": 13.3,
+   "reb": 7.9,
+   "ast": 1.85,
+   "stl": 0.92,
+   "blk": 1.6,
+   "tpm": 1.2,
+   "tov": 1.6,
    "fg": 0.47,
    "ft": 0.68
   },
-  "rank_est": 117
+  "rank_est": 73
  },
  "scenarios": [
   {
@@ -216,8 +216,14 @@
    "what": "minutes 27 -> 26; Top 100 -> Top 150, range Top 100 to Top 150",
    "why": "the 28+ minutes test missed at 25.0 over six games without injury; at 26 minutes, his season level, the line ranks about 115th",
    "event": "watch:Alex Sarr:w4:miss"
+  },
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "Top 150 -> Top 100, range Top 60 - Top 100",
+   "why": "Davis traded to Golden State; 30 to 32 minutes as the only full-time center",
+   "event": "watch:Alex Sarr:w3:hit"
   }
  ],
  "player": "Alex Sarr",
- "at": "2026-11-25T05:09:22Z"
+ "at": "2027-01-01T05:12:28Z"
 }

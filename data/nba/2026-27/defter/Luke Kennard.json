@@ -1,0 +1,167 @@
+{
+ "team": "PHX",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A pure shooter whose value is threes at a high percentage and free throws at about 90%; steals, blocks and rebounds are near zero. Fits a threes-and-free-throw build in a deep league; a bench role at 15 minutes does not carry it.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "role": {
+   "text": "Fourth guard behind Devin Booker, Jalen Green and Collin Gillespie, 17 minutes a game in 28 games (18 on Dec 31, 21 on Dec 30, 15 on Dec 28 and 26). His four previous seasons were at 22 to 26 minutes (ranked 166th to 224th); his line nears the Top 150 only at 24-plus. Best guess: 16 minutes. Phoenix guard injuries are the one route up.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "categories": {
+   "text": "Rates lean on last season: threes per minute are steady (1.5 a game at 21.6 minutes last season, 1.4 at 17 this season), free throws have been .89 to .91 for two seasons and .727 on 11 attempts this year, field goals are .454 against .533.",
+   "at": "2027-01-01T05:12:11Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 11.6,
+     "conf": "high",
+     "basis": "11.7 per 30 this season in 28 games, 11.7 last season"
+    },
+    {
+     "cat": "reb",
+     "per30": 3.1,
+     "conf": "high",
+     "basis": "3.0 per 30 this season, 3.2 last season"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.7,
+     "conf": "medium",
+     "basis": "2.4 per 30 this season, 3.1 last season"
+    },
+    {
+     "cat": "stl",
+     "per30": 0.7,
+     "conf": "medium",
+     "basis": "0.6 per 30 this season, 1.0 last season"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.1,
+     "conf": "high",
+     "basis": "0 this season, 0.1 per 30 last season"
+    },
+    {
+     "cat": "tpm",
+     "per30": 2.3,
+     "conf": "high",
+     "basis": "2.5 per 30 this season, 2.1 last season, 2.3 in 2024-25"
+    },
+    {
+     "cat": "tov",
+     "per30": 0.9,
+     "conf": "high",
+     "basis": "0.8 per 30 this season, 1.1 last season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.49,
+     "conf": "medium",
+     "basis": ".454 this season on 152 shots, .533 last season, .478 in 2024-25"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.88,
+     "conf": "medium",
+     "basis": "8 of 11 this season; .913 last season and .895 in 2024-25 on about one attempt a game"
+    }
+   ]
+  },
+  "health": {
+   "text": "Left knee soreness in preseason cost him the opener; he has played every game since Oct 24. He played 78 games last season and 65 the season before.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "schedule": {
+   "text": "Phoenix's backcourt is Booker, Green, Gillespie and Goodwin; he only reaches 22-plus minutes when one of them is out (Green missed games in early December, when he played 23 and 24).",
+   "at": "2027-01-01T05:12:11Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Bench shooter, two teams",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "78 games, 21.6 minutes, 224th with Atlanta and the Lakers. 8.4 points, 1.5 threes, 91% from the line.",
+   "lesson": "Only when a starter sat did his value approach the Top 100."
+  },
+  {
+   "id": "2026-10",
+   "title": "Fourth guard in Phoenix",
+   "from": "2026-10-24",
+   "to": null,
+   "closed": false,
+   "text": "28 games, 17.0 minutes, 308th. Dec 1 and Dec 2: 24 and 23 minutes with Green out. Dec 21: 18 minutes, 12 points. Dec 30: 21 minutes, 9 points and 3 threes. Dec 31: 18 minutes in New York.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "18 minutes off the bench in New York on Dec 31 (5 points, 2 rebounds, one three), 21 on Dec 30 with three threes; back to his 15 to 18 minute role after the 24 of early December.",
+  "min": 16,
+  "available": true,
+  "at": "2027-01-01T05:12:11Z"
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes a night",
+   "value": 16,
+   "conf": "medium",
+   "basis": "14 to 24 in 28 games; 15, 15, 21, 18 in the last four",
+   "test": "5-game average; above 22 moves the view"
+  },
+  {
+   "id": "tpm",
+   "what": "threes per 30 minutes",
+   "value": 2.3,
+   "conf": "high",
+   "basis": "2.5 this season, 2.1 last season",
+   "test": "10-game average per 30 minutes"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 16,
+   "pts": 6.19,
+   "reb": 1.65,
+   "ast": 1.44,
+   "stl": 0.37,
+   "blk": 0.05,
+   "tpm": 1.23,
+   "tov": 0.48,
+   "fg": 0.49,
+   "ft": 0.88
+  },
+  "rank_est": 304
+ },
+ "scenarios": [
+  {
+   "id": "guard_out",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "plays 24+ minutes with a Phoenix guard out",
+   "p": "possible",
+   "status": "waiting",
+   "why": "at 24 minutes the line is just outside the Top 150; Dec 1 and Dec 2 were the last such games"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "notebook set up at 150+",
+   "why": "threes are the only category; 16 minutes is 150+",
+   "event": "setup:Luke Kennard"
+  }
+ ],
+ "player": "Luke Kennard",
+ "at": "2027-01-01T05:12:28Z"
+}

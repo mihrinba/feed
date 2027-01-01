@@ -1,0 +1,150 @@
+{
+ "team": "WAS",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A young forward who rebounds, steals and blocks in short minutes and shoots poorly (7 of 17 this season). His value is defensive activity; he has no scoring or shooting to build on.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "role": {
+   "text": "End-of-bench forward who played only when Washington's forwards were hurt: 17 and 14 minutes on Dec 26 and 27, then 26 off the bench on Dec 30 against Toronto, with coach's decisions on five of his six earlier dates this month. Draymond Green is due back about Jan 5 (ESPN). Best guess: 10 minutes, with 20-plus only while the forwards are out.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "categories": {
+   "text": "Only 60 minutes this season, so the per-30 rates are mostly a prior for a young reserve big, pulled part of the way toward what he has shown: rebounds and steals high for his time, shooting low.",
+   "at": "2027-01-01T05:12:11Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 9.0,
+     "conf": "low",
+     "basis": "11.0 per 30 in 60 minutes (4 games); pulled toward a reserve big's prior"
+    },
+    {
+     "cat": "reb",
+     "per30": 7.5,
+     "conf": "low",
+     "basis": "9.0 per 30 in 60 minutes; rebounds settle slowly, so part prior"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.0,
+     "conf": "low",
+     "basis": "2.0 per 30 in 60 minutes"
+    },
+    {
+     "cat": "stl",
+     "per30": 2.0,
+     "conf": "low",
+     "basis": "3.0 per 30 in 60 minutes; steals need many games, so mostly the prior"
+    },
+    {
+     "cat": "blk",
+     "per30": 1.0,
+     "conf": "low",
+     "basis": "1.5 per 30 in 60 minutes"
+    },
+    {
+     "cat": "tpm",
+     "per30": 1.0,
+     "conf": "low",
+     "basis": "1.5 per 30 in 60 minutes (3 threes)"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.5,
+     "conf": "low",
+     "basis": "1.5 per 30 in 60 minutes"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.45,
+     "conf": "low",
+     "basis": "7 of 17 this season (.412); pulled toward a normal big's mark"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.68,
+     "conf": "low",
+     "basis": "5 of 8 this season"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injury on record this season; the missed dates are coach's decisions.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "schedule": {
+   "text": "Washington got Draymond Green (due back about Jan 5, ESPN) and Kristaps Porzingis (about Jan 15) in the Anthony Davis deal, so the forward and big minutes get crowded again once they play.",
+   "at": "2027-01-01T05:12:11Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2026-10",
+   "title": "Fringe reserve",
+   "from": "2026-10-21",
+   "to": null,
+   "closed": false,
+   "text": "9 games on the box score, 4 played, 15 minutes a game in those. Dec 26: 17 minutes, 7 points, 6 rebounds, 2 blocks. Dec 27: 14 minutes, 8 points, 9 rebounds, 3 steals. Dec 30: 26 minutes against Toronto off the bench with George out, 6 points and 2 steals.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "26 minutes off the bench on Dec 30 against Toronto (6 points, 2 rebounds, 2 steals) with George and other forwards out; 17 and 14 in the two games before. Washington's forward minutes shrink again as Green returns.",
+  "min": 10,
+  "available": true,
+  "at": "2027-01-01T05:12:11Z"
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes a night",
+   "value": 10,
+   "conf": "low",
+   "basis": "17, 14 and 26 in the last three played games, but five coach's decisions in the nine before that",
+   "test": "5-game average; above 18 moves the view"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 10,
+   "pts": 3.0,
+   "reb": 2.5,
+   "ast": 0.67,
+   "stl": 0.67,
+   "blk": 0.33,
+   "tpm": 0.33,
+   "tov": 0.5,
+   "fg": 0.45,
+   "ft": 0.68
+  },
+  "rank_est": 328
+ },
+ "scenarios": [
+  {
+   "id": "stay",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "keeps 24+ minutes with the forwards out",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "his line is thin at any minutes; 24 would only reach the edge of the Top 150"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "notebook set up at 150+",
+   "why": "no scoring or shooting; 10 minutes of rebounds and steals is 150+",
+   "event": "setup:John Ukomadu"
+  }
+ ],
+ "player": "John Ukomadu",
+ "at": "2027-01-01T05:12:28Z"
+}

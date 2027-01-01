@@ -1,0 +1,159 @@
+{
+ "team": "IND",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A young wing who rebounds and takes few shots, with free throws a real weakness (.486 last season). He has no category he leads; his minutes come from Indiana's injuries, not from his production.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "role": {
+   "text": "Deep bench wing at about 10 to 12 minutes: 15 on Dec 31, 12 on Dec 26 and 7 to 10 in the other four games. Last season he started 21 games at 18.3 minutes when Indiana's rotation was depleted and ranked 336th. Best guess: 12 minutes; 18 only with the guards out for long, and Tyrese Haliburton (ESPN estimates about Jan 9) and Ben Sheppard (about Jan 4) are due back.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "categories": {
+   "text": "Rates lean on last season (35 games at 18 minutes) more than on six games this season: rebounds per minute are similar, threes have dried up (none this season after 0.7 a game last season), free throws are .455 on 11 attempts.",
+   "at": "2027-01-01T05:12:11Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 8.6,
+     "conf": "low",
+     "basis": "10.0 per 30 this season in 63 minutes, 8.4 last season"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.6,
+     "conf": "medium",
+     "basis": "5.7 per 30 this season, 7.2 last season"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.8,
+     "conf": "medium",
+     "basis": "1.4 per 30 this season, 2.0 last season"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1.9 per 30 this season, 1.0 last season; steals need many games"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.3,
+     "conf": "medium",
+     "basis": "0 this season, 0.3 last season"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.9,
+     "conf": "low",
+     "basis": "0 threes this season, 1.2 per 30 last season"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.4,
+     "conf": "medium",
+     "basis": "1.9 per 30 this season, 1.3 last season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.45,
+     "conf": "medium",
+     "basis": "8 of 19 this season, .470 last season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.55,
+     "conf": "medium",
+     "basis": ".455 this season on 11 attempts, .486 last season, .818 on 11 attempts in 2024-25"
+    }
+   ]
+  },
+  "health": {
+   "text": "Left knee injury earlier this season, with assignments to the G League around it; back in the rotation since Dec 20 and no game missed since.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "schedule": {
+   "text": "Indiana is short at guard and wing with Tyrese Haliburton (ESPN estimates about Jan 9), Quenton Jackson (about Mar 22) and Braden Smith out and Ben Sheppard due back about Jan 4. Those returns take the minutes his one route depends on.",
+   "at": "2027-01-01T05:12:11Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Spot starter",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "35 games, 21 starts, 18.3 minutes, 336th. 5.1 points and 4.4 rebounds with free throws at .486.",
+   "lesson": "When minutes came he was still a 336th-ranked player."
+  },
+  {
+   "id": "2026-12",
+   "title": "Back from the knee",
+   "from": "2026-12-20",
+   "to": null,
+   "closed": false,
+   "text": "Six games, 10.5 minutes. Dec 26: 12 minutes, 9 points, 5 rebounds, 2 steals. Dec 31: 15 minutes in a 25-point loss to Orlando, 2 points and 0 of 3 from the field.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "15 minutes on Dec 31 in a 25-point loss to Orlando with Haliburton and Jackson out (2 points, 0 of 3 from the field), his most in six games since the knee.",
+  "min": 12,
+  "available": true,
+  "at": "2027-01-01T05:12:11Z"
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes a night",
+   "value": 12,
+   "conf": "low",
+   "basis": "7, 10, 10, 12, 9 and 15 minutes in the six games since Dec 20",
+   "test": "5-game average; above 18 or below 8 moves the view"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "Top 150",
+   "150+"
+  ],
+  "line": {
+   "min": 12,
+   "pts": 3.44,
+   "reb": 2.64,
+   "ast": 0.72,
+   "stl": 0.48,
+   "blk": 0.12,
+   "tpm": 0.36,
+   "tov": 0.56,
+   "fg": 0.45,
+   "ft": 0.55
+  },
+  "rank_est": 386
+ },
+ "scenarios": [
+  {
+   "id": "guards",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "plays 22+ minutes while the guards are out",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "even 14 a night left him outside the Top 150 before; it takes 22 minutes and the rebounds holding"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "notebook set up at 150+",
+   "why": "no category he leads; 12 minutes of rebounds is 150+",
+   "event": "setup:Johnny Furphy"
+  }
+ ],
+ "player": "Johnny Furphy",
+ "at": "2027-01-01T05:12:28Z"
+}

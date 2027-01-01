@@ -113,23 +113,23 @@
    "from": "2026-10-21",
    "to": null,
    "closed": false,
-   "text": "Started all 12 games at 29.6 minutes: 10 rebounds, 61% from the field, 1.2 steals, 72% at the line. Blowouts cut him to 21, 22 and 24 minutes; a quadriceps problem cost two games (Nov 6 and 9). With Schroder out his minutes rose to 32 over three games in the same role, 38 on Nov 17 with Allen also out (16 rebounds). Nov 20 against Atlanta: 30 minutes, 21 points on 12 shots and 15 rebounds, his 13th straight start. Nov 23 vs Memphis: 35 minutes, 10 rebounds, 2 steals, 2 blocks on 4 shots.",
+   "text": "Started all 12 games at 29.6 minutes: 10 rebounds, 61% from the field, 1.2 steals, 72% at the line. Blowouts cut him to 21, 22 and 24 minutes; a quadriceps problem cost two games (Nov 6 and 9). With Schroder out his minutes rose to 32 over three games in the same role, 38 on Nov 17 with Allen also out (16 rebounds). Nov 20 against Atlanta: 30 minutes, 21 points on 12 shots and 15 rebounds, his 13th straight start. Nov 23 vs Memphis: 35 minutes, 10 rebounds, 2 steals, 2 blocks on 4 shots. Dec 31: 23 minutes in a 22-point loss, three fouls and two blocks.",
    "lesson": ""
   }
  ],
  "today": {
-  "text": "Diabate is probable for Tuesday against Orlando after concussion-like symptoms; he has not played since Dec 21. If the league protocol clears him he is back at center, and Grant Williams goes back to about 21 minutes off the bench, with Diabate a Top 150 line at 27.",
-  "at": "2026-12-30T05:08:42Z",
-  "min": 30,
+  "text": "Center at about 27 minutes with a swing between 16 and 36 across his last six; 23 minutes on Dec 31 in a 22-point loss with White out (ESPN estimates about Jan 7) and Williams sitting was the game script.",
+  "at": "2027-01-01T05:12:11Z",
+  "min": 27,
   "available": true
  },
  "assumptions": [
   {
    "id": "min",
    "what": "minutes per game",
-   "value": 29,
+   "value": 27,
    "conf": "medium",
-   "basis": "28.7 as a starter last season, 29.6 this season; 32 over three games with Schroder out, but Schroder is back in late November and blowouts cut him to 21 to 24",
+   "basis": "28.7 as a starter last season, 29.6 this season; 32 over three games with Schroder out, but Schroder is back in late November and blowouts cut him to 21 to 24; updated Jan 1 to about 27 minutes from the last five games",
    "test": "8-game average; 32+ moves him toward the Top 60, 27 or less to the Top 150"
   },
   {
@@ -150,24 +150,24 @@
   }
  ],
  "view": {
-  "ros": "Top 100",
+  "ros": "Top 150",
   "range": [
-   "Top 60",
-   "Top 100"
+   "Top 100",
+   "150+"
   ],
   "line": {
-   "min": 30,
-   "pts": 8.85,
-   "reb": 10.35,
-   "ast": 2.1,
-   "stl": 1.05,
-   "blk": 1.1,
+   "min": 27,
+   "pts": 7.96,
+   "reb": 9.31,
+   "ast": 1.89,
+   "stl": 0.95,
+   "blk": 0.99,
    "tpm": 0.0,
-   "tov": 1.8,
+   "tov": 1.62,
    "fg": 0.62,
    "ft": 0.67
   },
-  "rank_est": 98
+  "rank_est": 114
  },
  "scenarios": [
   {
@@ -210,8 +210,14 @@
    "what": "Top 100 -> Top 100, range Top 60 - Top 100",
    "why": "rank 47 above band; band widened",
    "event": "review:Moussa Diabate:2026-12-14:due"
+  },
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "Top 100 -> Top 150, range Top 100 - 150+",
+   "why": "16 to 36 minutes across his last six games makes a Top 150 line the fair base",
+   "event": "game:Moussa Diabate:2026-12-31"
   }
  ],
  "player": "Moussa Diabate",
- "at": "2026-12-21T10:11:04Z"
+ "at": "2027-01-01T05:12:28Z"
 }

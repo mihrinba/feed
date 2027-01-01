@@ -1,0 +1,159 @@
+{
+ "team": "GSW",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A reserve forward with no scoring or shooting to speak of (.286 from the field this season); some rebounds, steals and blocks per minute. Not usable in a standard build.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "role": {
+   "text": "Deep reserve at about eight minutes, frequently a coach's decision (nine of his last 14 dates), with starts on Dec 22 (14 minutes) and Dec 30 (26 minutes at Houston, with Curry, Melton and Davis out). Golden State's frontcourt changed with Draymond Green's trade to Washington and Anthony Davis's arrival (Dec 29), which crowds the big minutes again. Best guess: 7 minutes.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "categories": {
+   "text": "Rates are a blend of this season's 16 games with last season's 25: rebounds and blocks per minute are steady, scoring is low and poor (8 of 28), free throws .83 on six attempts.",
+   "at": "2027-01-01T05:12:11Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 6.5,
+     "conf": "low",
+     "basis": "5.0 per 30 this season in 138 minutes, 9.0 last season in 25 games"
+    },
+    {
+     "cat": "reb",
+     "per30": 6.0,
+     "conf": "medium",
+     "basis": "6.6 per 30 this season, 5.7 last season"
+    },
+    {
+     "cat": "ast",
+     "per30": 1.6,
+     "conf": "low",
+     "basis": "1.3 per 30 this season, 2.5 last season"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.4,
+     "conf": "low",
+     "basis": "1.3 per 30 this season, 1.6 last season"
+    },
+    {
+     "cat": "blk",
+     "per30": 1.2,
+     "conf": "low",
+     "basis": "1.3 per 30 this season, 1.1 last season"
+    },
+    {
+     "cat": "tpm",
+     "per30": 0.4,
+     "conf": "low",
+     "basis": "0.4 per 30 this season, 0.5 last season"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.1,
+     "conf": "low",
+     "basis": "0.9 per 30 this season, 1.4 last season"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.38,
+     "conf": "low",
+     "basis": "8 of 28 this season, .444 last season"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.8,
+     "conf": "low",
+     "basis": "5 of 6 this season, .789 last season"
+    }
+   ]
+  },
+  "health": {
+   "text": "No injury this season; the missed games are coach's decisions.",
+   "at": "2027-01-01T05:12:11Z"
+  },
+  "schedule": {
+   "text": "Golden State added Anthony Davis on Dec 29 and lost Draymond Green to Washington; Jimmy Butler III's weeks out and the guards' absences created the recent starts, and Davis's arrival takes the big minutes back.",
+   "at": "2027-01-01T05:12:11Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Deep reserve",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "25 games, 2 starts, 11.0 minutes, 382nd. 3.3 points and 2.1 rebounds.",
+   "lesson": "Even at 11 minutes he ranked 382nd."
+  },
+  {
+   "id": "2026-10",
+   "title": "Reserve with two starts",
+   "from": "2026-10-21",
+   "to": null,
+   "closed": false,
+   "text": "16 games played of 34, 8.6 minutes, 396th. Dec 22: started, 14 minutes. Dec 28: 21 minutes at Phoenix. Dec 30: started, 26 minutes at Houston, 8 rebounds, 2 of 7.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Started and played 26 minutes at Houston on Dec 30 with Curry and Melton out (4 points, 8 rebounds, 2 of 7), after 21 at Phoenix on Dec 28. With Davis in Golden State's lineup he goes back to a few minutes.",
+  "min": 7,
+  "available": true,
+  "at": "2027-01-01T05:12:11Z"
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes a night",
+   "value": 7,
+   "conf": "low",
+   "basis": "26, 21, 14 in the last three played games, but nine coach's decisions in the last 14 dates and 3 to 12 before that",
+   "test": "5-game average; above 14 moves the view"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "150+",
+   "150+"
+  ],
+  "line": {
+   "min": 7,
+   "pts": 1.52,
+   "reb": 1.4,
+   "ast": 0.37,
+   "stl": 0.33,
+   "blk": 0.28,
+   "tpm": 0.09,
+   "tov": 0.26,
+   "fg": 0.38,
+   "ft": 0.8
+  },
+  "rank_est": 420
+ },
+ "scenarios": [
+  {
+   "id": "starts",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "keeps starting at 25+ minutes",
+   "p": "long shot",
+   "status": "waiting",
+   "why": "even at 26 minutes the scoring and shooting leave him outside the Top 150"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2027-01-01T05:12:11Z",
+   "what": "notebook set up at 150+",
+   "why": "deep reserve with no scoring; 150+ at any role he has had",
+   "event": "setup:Malevy Leons"
+  }
+ ],
+ "player": "Malevy Leons",
+ "at": "2027-01-01T05:12:28Z"
+}

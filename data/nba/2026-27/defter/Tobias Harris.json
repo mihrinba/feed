@@ -1,0 +1,167 @@
+{
+ "team": "SAS",
+ "rv": 13,
+ "sections": {
+  "who": {
+   "text": "A veteran forward with steady rebounds, steals and free throws and moderate threes; scoring and blocks are modest.",
+   "at": "2027-01-01T05:07:43Z"
+  },
+  "role": {
+   "text": "Bench forward at about 22 minutes behind Julian Champagnie and Harrison Barnes since returning from a calf strain, with 21 to 28 minutes in the last six games. Best guess: 22 minutes.",
+   "at": "2027-01-01T05:07:43Z"
+  },
+  "categories": {
+   "text": "Rebounds run above last season per minute in nine games; the rest follows his last two seasons.",
+   "at": "2027-01-01T05:07:43Z",
+   "rows": [
+    {
+     "cat": "pts",
+     "per30": 13.5,
+     "conf": "medium",
+     "basis": "13.4 per 30 this season, 14.4 last season"
+    },
+    {
+     "cat": "reb",
+     "per30": 7.0,
+     "conf": "low",
+     "basis": "8.7 this season in nine games, 5.5 last season; weighted toward the past"
+    },
+    {
+     "cat": "ast",
+     "per30": 2.4,
+     "conf": "medium",
+     "basis": "2.2 this season, 2.7 last season"
+    },
+    {
+     "cat": "stl",
+     "per30": 1.1,
+     "conf": "low",
+     "basis": "1.3 this season, 1.0 last"
+    },
+    {
+     "cat": "blk",
+     "per30": 0.5,
+     "conf": "medium",
+     "basis": "0.5 this season, 0.4 last"
+    },
+    {
+     "cat": "tpm",
+     "per30": 1.4,
+     "conf": "medium",
+     "basis": "1.6 this season, 1.4 last"
+    },
+    {
+     "cat": "tov",
+     "per30": 1.2,
+     "conf": "medium",
+     "basis": "1.5 this season, 1.1 last"
+    },
+    {
+     "cat": "fg",
+     "per30": 0.475,
+     "conf": "medium",
+     "basis": ".493 this season, .469 last"
+    },
+    {
+     "cat": "ft",
+     "per30": 0.86,
+     "conf": "medium",
+     "basis": ".846 this season, .866 last"
+    }
+   ]
+  },
+  "health": {
+   "text": "A calf strain kept him out of the first 13 games; he missed 19 games last season.",
+   "at": "2027-01-01T05:07:43Z"
+  },
+  "schedule": {
+   "text": "San Antonio's five starters are set, and Victor Wembanyama's and De'Aaron Fox's absences are the only way to extra minutes.",
+   "at": "2027-01-01T05:07:43Z"
+  }
+ },
+ "chapters": [
+  {
+   "id": "2025-26",
+   "title": "Starter at Detroit",
+   "from": "2025-10-22",
+   "to": "2026-04-12",
+   "closed": true,
+   "text": "63 games, 63 starts, 27.8 minutes, 118th.",
+   "lesson": "A starter's minutes gave a fringe Top 150 line."
+  },
+  {
+   "id": "2026-12",
+   "title": "Bench forward",
+   "from": "2026-12-13",
+   "to": null,
+   "closed": false,
+   "text": "Nine bench games at 15 to 28 minutes since the calf strain.",
+   "lesson": ""
+  }
+ ],
+ "today": {
+  "text": "Bench forward, 21 minutes on Dec 31.",
+  "at": "2027-01-01T05:07:43Z",
+  "min": 22,
+  "available": true
+ },
+ "assumptions": [
+  {
+   "id": "min",
+   "what": "minutes off the bench",
+   "value": 22,
+   "conf": "medium",
+   "basis": "21 to 28 in the last six games",
+   "test": "5-game average above 26 lifts him"
+  },
+  {
+   "id": "starter",
+   "what": "stays on the bench",
+   "value": "yes",
+   "conf": "high",
+   "basis": "no starts since returning",
+   "test": "starts 2 of the next 5"
+  }
+ ],
+ "view": {
+  "ros": "150+",
+  "range": [
+   "Top 150",
+   "150+"
+  ],
+  "line": {
+   "min": 22,
+   "pts": 9.9,
+   "reb": 5.13,
+   "ast": 1.76,
+   "stl": 0.81,
+   "blk": 0.37,
+   "tpm": 1.03,
+   "tov": 0.88,
+   "fg": 0.475,
+   "ft": 0.86
+  },
+  "rank_est": 162
+ },
+ "scenarios": [
+  {
+   "id": "up",
+   "dir": "up",
+   "tier": "Top 150",
+   "if": "if he plays 25+ minutes for five games",
+   "p": "possible",
+   "status": "waiting",
+   "why": ""
+  }
+ ],
+ "changes": [
+  {
+   "at": "2027-01-01T05:07:43Z",
+   "what": "notebook set up at 150+",
+   "why": "bench role at 22 minutes; his line ranks just outside the Top 150",
+   "event": "defter kurulumu"
+  }
+ ],
+ "player": "Tobias Harris",
+ "at": "2027-01-01T05:12:28Z"
+}
