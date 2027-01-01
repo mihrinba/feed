@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:58:41Z",
+ "updated": "2027-01-01T17:53:13Z",
  "note": "5 Kas temizlik: v9 kayıtları arsiv/oncesi_5kas_v9/ içinde; v10 ile yeniden yazılır",
  "players": {
   "Chet Holmgren": {
@@ -14176,7 +14176,7 @@
     }
    ],
    "now_why": "Starting wing at about 33 minutes; blowouts cut four of the last six games to 25 to 29.",
-   "outlook": "Orlando's starting wing and second scoring option: 4.0 threes a game and about 33 minutes make a Top 35 line. Blowouts cut him to 25 to 29 minutes in four of his last six games, all decided by 21 or more, but he played 38 and 39 in the two close ones. Franz Wagner's absence keeps the shots available; backup center Goga Bitadze's season-ending injury has not changed his minutes or shots.",
+   "outlook": "Orlando's starting wing: 4.0 threes a game and about 33 minutes make a Top 35 line. Paolo Banchero has missed almost the whole season, so the line is already built without him, and Franz Wagner's absence has not added shots (13.7 a game without him, 14.3 with). Blowouts cut him to 25 to 29 minutes in four of his last six games. Banchero's return would cost little: 30 minutes in their two games together.",
    "deps": [
     {
      "k": "starter",
@@ -14190,10 +14190,6 @@
     {
      "k": "team",
      "v": "ORL"
-    },
-    {
-     "k": "mate_out",
-     "p": "Franz Wagner"
     }
    ],
    "proj": {
@@ -14201,9 +14197,33 @@
     "why": "Starting wing at about 33 minutes with a three-heavy shot mix; blowouts trim some nights, Wagner's absence adds shots.",
     "at": "2027-01-01T05:07:43Z"
    },
-   "at": "2027-01-01T09:58:41Z",
+   "at": "2027-01-01T17:53:13Z",
    "rv": 13,
+   "outlook_at": "2027-01-01T17:53:13Z",
+   "checked_at": "2027-01-01T17:53:13Z",
    "history": [
+    {
+     "at": "2027-01-01T09:58:41Z",
+     "tier": "Top 35",
+     "role": "own",
+     "window": "",
+     "ros": "Top 35",
+     "ros_range": [
+      "Top 35",
+      "Top 60"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 20",
+       "if": "if minutes reach 37+",
+       "p": "possible"
+      }
+     ],
+     "rank_now": 33,
+     "rv": 13,
+     "now_why": "Starting wing at about 33 minutes; blowouts cut four of the last six games to 25 to 29."
+    },
     {
      "at": "2027-01-01T05:12:28Z",
      "tier": "Top 35",
@@ -14312,29 +14332,6 @@
      ],
      "rank_now": 42,
      "rv": 13,
-     "now_why": "Starting wing at about 34 minutes; Wagner's absence adds shots."
-    },
-    {
-     "at": "2026-12-14T13:04:12Z",
-     "tier": "Top 35",
-     "role": "own",
-     "window": "",
-     "ros": "Top 35",
-     "ros_range": [
-      "Top 35",
-      "Top 60"
-     ],
-     "scenarios": [
-      {
-       "dir": "up",
-       "tier": "Top 20",
-       "if": "if minutes reach 37+",
-       "p": "possible"
-      }
-     ],
-     "rank_now": 45,
-     "rv": 13,
-     "change_why": "34-minute line ranks Top 35",
      "now_why": "Starting wing at about 34 minutes; Wagner's absence adds shots."
     }
    ]
@@ -14556,11 +14553,11 @@
    "window": "",
    "scenarios": [],
    "now_why": "Starting guard at about 30 minutes; the forwards' absence does not drive his minutes.",
-   "outlook": "Orlando's starting guard next to Desmond Bane, 31 minutes over his last five games; he ranked 50th last season. Paolo Banchero's return has not cost him minutes: 33.0 in his games with Banchero, 28.8 without. Backup center Goga Bitadze's season-ending injury has not changed his role. At 29 minutes with shooting back toward 41% (39% this season) he is a Top 100 guard; steals and assists carry the line.",
+   "outlook": "Orlando's starting guard next to Desmond Bane, at 31 minutes over his last five games; he ranked 50th last season. Without Franz Wagner he takes 13.7 shots in 31 minutes, against 9.4 in 28 with him, and that volume is most of his Top 100 case. Paolo Banchero's absence has not moved his minutes.",
    "deps": [
     {
      "k": "mate_out",
-     "p": "Goga Bitadze"
+     "p": "Franz Wagner"
     },
     {
      "k": "starter",
@@ -14579,16 +14576,38 @@
    "proj": {
     "min": 29,
     "why": "Starting guard at about 29 minutes: 31 over the last five, 33 in games with Banchero; his shot recovers toward last season's level.",
-    "at": "2026-12-24T09:30:00Z"
+    "at": "2027-01-01T17:53:13Z",
+    "mate": {
+     "p": "Franz Wagner",
+     "min_out": 31,
+     "min_back": 28,
+     "back_sure": false
+    }
    },
    "trigger": {
     "if": "shooting climbs back over 40% in the starting role",
     "then": "ROSTER"
    },
-   "checked_at": "2026-12-21T05:05:08Z",
-   "at": "2027-01-01T09:58:41Z",
+   "checked_at": "2027-01-01T17:53:13Z",
+   "at": "2027-01-01T17:53:13Z",
    "rv": 13,
+   "outlook_at": "2027-01-01T17:53:13Z",
    "history": [
+    {
+     "at": "2027-01-01T09:58:41Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 107,
+     "rv": 13,
+     "now_why": "Starting guard at about 30 minutes; the forwards' absence does not drive his minutes."
+    },
     {
      "at": "2026-12-24T10:02:30Z",
      "tier": "Top 100",
@@ -14681,26 +14700,6 @@
      "rv": 13,
      "change_why": "cold shot keeps rank below band",
      "now_why": "Starts at guard at about 26 minutes while Banchero is out; a 35% shot keeps his rank near #173."
-    },
-    {
-     "at": "2026-12-09T05:04:14Z",
-     "tier": "Top 150",
-     "role": "borrowed",
-     "window": "until Banchero returns",
-     "window_end": "2026-12-14",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 166,
-     "rv": 13,
-     "now_why": "Starts at guard at about 29 minutes while Banchero is out; 34% shooting keeps his season rank at #163."
     }
    ]
   },
@@ -16106,7 +16105,7 @@
    ],
    "role": "own",
    "now_why": "Starting guard at about 32 minutes; 25 points in his latest game after a hand scare.",
-   "outlook": "Starting guard at about 32 minutes and San Antonio's third option behind Victor Wembanyama and Stephon Castle, at 28 to 35 minutes in each of his last six games. Points, assists and a good field-goal mark carry him; free throws are above last season's 76% and should cool. All three guards started together before De'Aaron Fox's hamstring, so his return should not cost Harper the start.",
+   "outlook": "Starting guard at about 32 minutes and San Antonio's third option behind Victor Wembanyama and Stephon Castle, at 28 to 35 minutes in each of his last six games. De'Aaron Fox is still out, so he runs the offense with Castle and Wembanyama. Points and assists carry him; free throws run above last season's 76% and should cool.",
    "deps": [
     {
      "k": "starter",
@@ -16134,9 +16133,26 @@
     "if": "minutes fall under 28 beside Castle",
     "then": "BUBBLE"
    },
-   "at": "2026-12-30T17:55:22Z",
+   "at": "2027-01-01T17:53:13Z",
    "rv": 13,
+   "outlook_at": "2027-01-01T17:53:13Z",
+   "checked_at": "2027-01-01T17:53:13Z",
    "history": [
+    {
+     "at": "2026-12-30T17:55:22Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 100"
+     ],
+     "scenarios": [],
+     "rank_now": 71,
+     "rv": 13,
+     "now_why": "Starting guard at about 32 minutes; 25 points in his latest game after a hand scare."
+    },
     {
      "at": "2026-12-27T10:10:17Z",
      "tier": "Top 100",
@@ -16211,25 +16227,8 @@
      "rank_now": 63,
      "rv": 13,
      "now_why": "Starting guard at about 32 minutes; 25 points in his latest game after a hand scare."
-    },
-    {
-     "at": "2026-12-19T05:09:03Z",
-     "tier": "Top 100",
-     "role": "own",
-     "window": "",
-     "ros": "Top 100",
-     "ros_range": [
-      "Top 60",
-      "Top 100"
-     ],
-     "scenarios": [],
-     "rank_now": 63,
-     "rv": 13,
-     "now_why": "Starting guard at about 32 minutes; 25 points in his latest game after a hand scare."
     }
-   ],
-   "outlook_at": "2026-12-30T17:55:22Z",
-   "checked_at": "2026-12-30T17:55:22Z"
+   ]
   },
   "De'Aaron Fox": {
    "scenarios": [],
@@ -16382,8 +16381,8 @@
     }
    ],
    "rank_now": 147,
-   "now_why": "Starting wing at 31 to 35 minutes with Fox and Johnson out.",
-   "outlook": "Three-point wing who has started every game lately at 31 to 35 minutes with two starters out. Threes (2.6 a game) and few turnovers carry a low field-goal rate. When both are back he drops to about 27 minutes and off most rosters.",
+   "now_why": "Starting wing at 23 to 36 minutes with Fox out; rests tonight.",
+   "outlook": "Three-point wing who has started 11 straight games at 23 to 36 minutes while De'Aaron Fox and Keldon Johnson are out. Threes (2.6 a game) and few turnovers carry a low field-goal rate. He rests tonight, the second night of a back-to-back after 36 minutes. With Fox and Johnson back he drops to about 27 minutes and off most rosters.",
    "deps": [
     {
      "k": "mate_out",
@@ -16403,7 +16402,7 @@
      "v": "SAS"
     }
    ],
-   "outlook_at": "2026-12-26T04:57:31Z",
+   "outlook_at": "2027-01-01T17:53:13Z",
    "now_range": [
     "Top 100",
     "Top 150"
@@ -16412,7 +16411,6 @@
     "if": "falls under 24 minutes over five games",
     "then": "DROP"
    },
-   "change_why": "33 min in 6 starts",
    "proj": {
     "min": 27,
     "why": "About 31 minutes as a starter while Fox is out, about 27 once he is back.",
@@ -16424,10 +16422,38 @@
      "back_sure": false
     }
    },
-   "checked_at": "2026-12-26T04:57:31Z",
-   "at": "2026-12-26T05:03:54Z",
+   "checked_at": "2027-01-01T17:53:13Z",
+   "at": "2027-01-01T17:53:13Z",
    "rv": 13,
    "history": [
+    {
+     "at": "2026-12-26T05:03:54Z",
+     "tier": "Top 100",
+     "role": "borrowed",
+     "window": "Fox back ~Jan 6",
+     "window_end": "2027-01-06",
+     "ros": "Top 150",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "now_range": [
+      "Top 100",
+      "Top 150"
+     ],
+     "scenarios": [
+      {
+       "dir": "up",
+       "tier": "Top 60",
+       "if": "if minutes reach 36+",
+       "p": "long shot"
+      }
+     ],
+     "rank_now": 147,
+     "rv": 13,
+     "change_why": "33 min in 6 starts",
+     "now_why": "Starting wing at 31 to 35 minutes with Fox and Johnson out."
+    },
     {
      "at": "2026-12-17T07:10:48Z",
      "tier": "Top 150",
@@ -16515,22 +16541,6 @@
      "scenarios": [],
      "rank_now": 122,
      "rv": 13,
-     "now_why": "Starting in Harper's spot at about 30 minutes; about 24 off the bench once Harper is back."
-    },
-    {
-     "at": "2026-11-28T09:34:40Z",
-     "tier": "Top 150",
-     "role": "own",
-     "window": "",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rank_now": 123,
-     "rv": 13,
-     "change_why": "starting at 28+ minutes, Harper back",
      "now_why": "Starting in Harper's spot at about 30 minutes; about 24 off the bench once Harper is back."
     }
    ]
@@ -16702,8 +16712,8 @@
    ],
    "scenarios": [],
    "rank_now": 44,
-   "now_why": "Starting guard at about 33 minutes with Fox out for weeks.",
-   "outlook": "San Antonio's starting guard and second option behind Victor Wembanyama, at 32 minutes this season and 33 over his last five while De'Aaron Fox and Keldon Johnson are out. Fox is the one that matters: when he returns the guard minutes split between Castle, Fox and Dylan Harper and Castle settles near 30. At 33 minutes his line is about 74th, so Top 100 holds with room above; near 30 it is the lower half.",
+   "now_why": "Starting guard at about 32 minutes; rests tonight.",
+   "outlook": "San Antonio's starting guard and second option behind Victor Wembanyama, at about 32 minutes this season and over his last five. He rests tonight on the second night of a back-to-back. De'Aaron Fox's return is the one that matters: with him back the guard minutes split three ways and Castle settles near 30, the lower half of Top 100.",
    "deps": [
     {
      "k": "mate_out",
@@ -16728,16 +16738,32 @@
     "why": "Starting guard at about 32 minutes beside Harper, 34 over his last five; Fox's hamstring adds a game or two at 34.",
     "at": "2026-12-23T17:55:51Z"
    },
-   "outlook_at": "2026-12-23T17:55:51Z",
+   "outlook_at": "2027-01-01T17:53:13Z",
    "changes": "Fox out with a hamstring",
    "trigger": {
     "if": "falls under 28 minutes over five games",
     "then": "BUBBLE"
    },
-   "change_why": "Fox out until early January",
-   "at": "2026-12-31T07:00:40Z",
+   "at": "2027-01-01T17:53:13Z",
    "rv": 13,
+   "checked_at": "2027-01-01T17:53:13Z",
    "history": [
+    {
+     "at": "2026-12-31T07:00:40Z",
+     "tier": "Top 100",
+     "role": "own",
+     "window": "",
+     "ros": "Top 100",
+     "ros_range": [
+      "Top 60",
+      "Top 150"
+     ],
+     "scenarios": [],
+     "rank_now": 44,
+     "rv": 13,
+     "change_why": "Fox out until early January",
+     "now_why": "Starting guard at about 33 minutes with Fox out for weeks."
+    },
     {
      "at": "2026-12-23T17:55:51Z",
      "tier": "Top 100",
@@ -16815,27 +16841,6 @@
      "rank_now": 81,
      "rv": 13,
      "now_why": "Starting guard and second option; runs the offense only while Harper sits."
-    },
-    {
-     "at": "2026-11-20T07:02:05Z",
-     "tier": "Top 100",
-     "role": "borrowed",
-     "window": "until Harper returns ~Dec 13",
-     "window_end": "2026-12-13",
-     "ros": "Top 150",
-     "ros_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "now_range": [
-      "Top 100",
-      "Top 150"
-     ],
-     "scenarios": [],
-     "rank_now": 103,
-     "rv": 13,
-     "change_why": "Harper out: he runs the offense",
-     "now_why": "Lead ball-handler at about 32 minutes while Harper is out; a 29-minute shooter beside him after."
     }
    ]
   },
@@ -42798,8 +42803,8 @@
    "window_end": null,
    "scenarios": [],
    "rank_now": 125,
-   "now_why": "Bench forward at about 20 minutes; the calf kept him out of the latest game.",
-   "outlook": "Bench forward at about 22 minutes behind Julian Champagnie and Harrison Barnes, back from a calf strain with 28 minutes in his latest game, his most in six. He has played 27 minutes in two games without Victor Wembanyama against 21 with him, a small sample, and Keldon Johnson's and De'Aaron Fox's returns limit the ceiling. At 22 minutes he is outside the Top 150; at 24 or more, Top 150.",
+   "now_why": "Bench forward at about 22 minutes; 21 to 28 in each of his last six games.",
+   "outlook": "Bench forward at about 22 minutes behind Julian Champagnie and Harrison Barnes, at 21 to 28 minutes in each of his last six games since the calf strain. Champagnie rests tonight and Keldon Johnson is out, so one night may run longer. At 22 minutes he is outside the Top 150; at 24 or more, Top 150.",
    "deps": [
     {
      "k": "starter",
@@ -42816,25 +42821,35 @@
     }
    ],
    "rv": 13,
-   "outlook_at": "2026-12-29T10:00:58Z",
+   "outlook_at": "2027-01-01T17:53:13Z",
    "trigger": {
     "if": "plays 24+ minutes for five games",
     "then": "BUBBLE"
    },
    "proj": {
-    "min": 20,
-    "why": "Bench forward at about 20 minutes; Fox's absence does not change his role.",
-    "dtd": {
-     "call": "questionable",
-     "games": 1,
-     "why": "calf; ruled out Sunday, ESPN estimates a return around Dec 21"
-    },
-    "at": "2026-12-21T10:10:46Z"
+    "min": 22,
+    "why": "Bench forward at about 22 minutes; 24 over his last five games.",
+    "at": "2027-01-01T17:53:13Z"
    },
-   "checked_at": "2026-12-29T10:00:58Z",
-   "changes": "Victor Wembanyama day-to-day; Keldon Johnson returning",
-   "at": "2026-12-29T10:00:58Z",
+   "checked_at": "2027-01-01T17:53:13Z",
+   "changes": "Julian Champagnie rests tonight",
+   "at": "2027-01-01T17:53:13Z",
    "history": [
+    {
+     "at": "2026-12-29T10:00:58Z",
+     "tier": "150+",
+     "role": "own",
+     "window": "",
+     "ros": "150+",
+     "ros_range": [
+      "Top 150",
+      "150+"
+     ],
+     "scenarios": [],
+     "rank_now": 125,
+     "rv": 13,
+     "now_why": "Bench forward at about 20 minutes; the calf kept him out of the latest game."
+    },
     {
      "at": "2026-12-21T10:11:04Z",
      "tier": "150+",
@@ -42908,20 +42923,6 @@
      "scenarios": [],
      "rv": 13,
      "now_why": "Bench forward at 15 and 22 minutes in his first two games back."
-    },
-    {
-     "at": "2026-12-13T07:06:50Z",
-     "tier": "150+",
-     "role": "own",
-     "window": "",
-     "ros": "150+",
-     "ros_range": [
-      "Top 150",
-      "150+"
-     ],
-     "scenarios": [],
-     "rv": 13,
-     "now_why": "Expected to make his season debut Sunday; bench forward at about 20 minutes."
     }
    ]
   },
