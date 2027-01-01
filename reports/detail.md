@@ -46,25 +46,25 @@
 - +1.5 Santi Aldama (DAL) · son 2 maç: 29dk 21.0p 4.0r 3.5 3PM FG %62 · dakikası arttı: son 3 maç 27dk (önceki maçlar 17) · P.J. Washington yokken 23dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · Kyrie Irving yokken 24dk (normalde 15) ama o maçlarda Dereck Lively II da yoktu ve yakında dönüyor · gelecek hafta 4 maç · diğer liglerde hızla ekleniyor (+%4, %9 sahipli)
 - +1.5 Precious Achiuwa (SAC) · son 3 maç: 25dk 5.0p 5.0r 1.0s FG %28 · dakikası arttı: son 3 maç 31dk (önceki maçlar 21) · gelecek hafta 4 maç
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç (2 back-to-back)
-- +1.1 AJ Green (MIL) · son 3 maç: 30dk 7.0p 1.7r 1.0s 2.3 3PM FG %32 · dakikası arttı: son 3 maç 31dk (önceki maçlar 16) · ilk beşe girdi · Jaime Jaquez Jr. yokken 25dk (normalde 15); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · Kyle Kuzma yokken 25dk (normalde 17); Kyle Kuzma dönüşü ~1.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
-- +1.1 Bennett Stirtz (OKC) · son 4 maç: 26dk 11.5p 2.8r 2.0 3PM FG %41 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · Ajay Mitchell yokken 24dk (normalde 20); Ajay Mitchell sezonu kapattı · Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~7.1 bekleniyor · gelecek hafta 3 maç
+- +1.1 AJ Green (MIL) · son 3 maç: 30dk 7.0p 1.7r 1.0s 2.3 3PM FG %32 · dakikası arttı: son 3 maç 31dk (önceki maçlar 16) · ilk beşe girdi · Kyle Kuzma yokken 25dk (normalde 17); Kyle Kuzma dönüşü ~1.1 bekleniyor (gelecek haftadan önce) · Jaime Jaquez Jr. yokken 25dk (normalde 15); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
+- +1.1 Bennett Stirtz (OKC) · son 4 maç: 26dk 11.5p 2.8r 2.0 3PM FG %41 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~7.1 bekleniyor · Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Ajay Mitchell yokken 24dk (normalde 20); Ajay Mitchell sezonu kapattı · gelecek hafta 3 maç
 - +1.1 Ryan Dunn (PHX) · son 4 maç: 22dk 8.2p 5.8r 1.0s 1.0 3PM FG %54 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · ilk beşe girdi · hücumda daha fazla top alıyor · Dillon Brooks yokken 21dk (normalde 16); Dillon Brooks dönüşü ~8.1 bekleniyor · gelecek hafta 4 maç
-- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
-- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
-- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
+- +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
+- +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Tarik Biberovic (DAL) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
 - +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
 - +0.5 Mo Bamba (UTA) · son 1 maç: 28dk 6.0p 12.0r 2.0b FG %60 · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 3 maç: 21dk 10.0p 2.7r 2.3 3PM FG %33 · gelecek hafta 5 maç (2 back-to-back)
 - +0.4 Adem Bona (PHI) · son 4 maç: 17dk 3.2p 6.5r 1.2s 1.5b · dakikası arttı: son 3 maç 19dk (önceki maçlar 12) · ilk beşe girdi · gelecek hafta 4 maç
 - +0.3 Ugonna Onyenso (DET) · gün gün: Onyenso agreed to a two-way contract with the Pistons on Thursday. · gelecek hafta 4 maç
 - +0.3 Chucky Hepburn (UTA) · gün gün: The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun. · gelecek hafta 4 maç
 - +0.1 Carter Bryant (SAS) · son 4 maç: 22dk 11.0p 3.8r 1.0s 2.0 3PM FG %52 · dakikası arttı: son 3 maç 21dk (önceki maçlar 14) · hücumda daha fazla top alıyor · Stephon Castle yokken 26dk (normalde 17); Stephon Castle dönüşü ~3.1 bekleniyor (gelecek haftadan önce) · De'Aaron Fox yokken 21dk (normalde 14); De'Aaron Fox dönüşü ~6.1 bekleniyor · gelecek hafta 3 maç
-- -0.0 Allen Graves (TOR) · son 3 maç: 24dk 5.3p 4.7r 1.3s 1.0b FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor · gelecek hafta 4 maç
+- -0.0 Allen Graves (TOR) · son 3 maç: 24dk 5.3p 4.7r 1.3s 1.0b FG %38 · dakikası arttı: son 3 maç 24dk (önceki maçlar 19) · Kawhi Leonard yokken 21dk (normalde 12); Kawhi Leonard dönüşü ~26.2 bekleniyor · Scottie Barnes yokken 24dk (normalde 19); Scottie Barnes dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 4 maç
 - -0.1 Aaron Wiggins (ATL) · son 25 maç: 26dk 14.2p 3.4r 2.8 3PM FG %44 · dakikası arttı: son 3 maç 32dk (önceki maçlar 26) · Out: Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximat · gelecek hafta 4 maç
 - -0.2 Jamaree Bouyea (PHX) · son 1 maç: 20dk 16.0p 4.0r 4.0 3PM FG %100 · dakikası arttı: son 3 maç 17dk (önceki maçlar 9) · Dillon Brooks yokken 20dk (normalde 8); Dillon Brooks dönüşü ~8.1 bekleniyor · gelecek hafta 4 maç · dün gece yedekten: 20dk 16.0p 4.0r 4.0 3PM FG %100 (maç değeri +3.9)
 

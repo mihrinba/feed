@@ -33,10 +33,10 @@ _Son maç günü: 2026-12-31_
 ## 3. Sakatlık haberleri (sadece yeni ve bizi ilgilendiren: kadrom ya da boştakilere dakika açan)
 - 🆕 **Julian Champagnie** (SAS, BENİM) Out: Champagnie is out for Friday's game against the Wizards due to rest. → dakika açılabilir: Keldon Johnson, Carter Bryant, Harrison Barnes
 - 🆕 **Brandin Podziemski** (GSW, TEKGERÇEK) Out: Podziemski is expected to miss at least two weeks after being diagnosed with an oblique strain, per Shams Charania of ESPN. → dakika açılabilir: De'Anthony Melton, Gui Santos, Georges Niang
-- 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
 - 🆕 **Ace Bailey** (UTA, skynet — lineup haftasının rakibi) Out: Bailey (hip) won't play in Friday's game against the Celtics. → dakika açılabilir: Svi Mykhailiuk, Josh Green, Brice Sensabaugh
 - 🆕 **Stephon Castle** (SAS, Roosters) Out: Castle is out for Friday's game against the Wizards due to rest. → dakika açılabilir: Keldon Johnson, Carter Bryant, Harrison Barnes
-- Sakatlık listesinden çıkanlar (sahipli): Anthony Davis, Fred VanVleet, Kevin Durant, Keaton Wagler, Darius Garland, Saddiq Bey, LeBron James, Joel Embiid
+- 🆕 **Walker Kessler** (LAL, TEKGERÇEK) Out: Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports. → dakika açılabilir: Quentin Grimes, Jake LaRavia, Ziaire Williams
+- Sakatlık listesinden çıkanlar (sahipli): Anthony Davis, Fred VanVleet, Kevin Durant, Keaton Wagler, Saddiq Bey, LeBron James, Joel Embiid, Keegan Murray
 
 ## 4. Radar — boştakilerde veri hareketi (olgu; karar değil, görüşü yoksa Claude bakar)
 - **John Collins (DET)** — ROS Top 100–150 · STASH · sakat ama ~5.1 dönüyor · görüş 2026-12-30 — Grayson Allen'den iyi değil (görüşe göre)
@@ -52,10 +52,10 @@ _Son maç günü: 2026-12-31_
   - Veride: dakikası arttı: son 3 maç 31dk (önceki maçlar 21)
   - son 3 maç: 25dk 5.0p 5.0r 1.0s FG %28 · gelecek hafta 4 maç
 - **AJ Green (MIL)** — ROS 150+ · görüş 2027-01-01
-  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~18); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 31dk (önceki maçlar 16); ilk beşe girdi; Jaime Jaquez Jr. yokken 25dk (normalde 15); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce); Kyle Kuzma yokken 25dk (normalde 17); Kyle Kuzma dönüşü ~1.1 bekleniyor (gelecek haftadan önce) — o maçta Jaime Jaquez Jr., Ryan Rollins, Myles Turner oynamadı → büyük ihtimalle onların dakikası
+  - Veride: beklenenden çok dakika aldı: 29dk (beklenen ~18); ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 31dk (önceki maçlar 16); ilk beşe girdi; Kyle Kuzma yokken 25dk (normalde 17); Kyle Kuzma dönüşü ~1.1 bekleniyor (gelecek haftadan önce); Jaime Jaquez Jr. yokken 25dk (normalde 15); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce) — o maçta Myles Turner, Ryan Rollins, Kyle Kuzma oynamadı → büyük ihtimalle onların dakikası
   - son 3 maç: 30dk 7.0p 1.7r 1.0s 2.3 3PM FG %32 · gelecek hafta 3 maç
 - **Bennett Stirtz (OKC)** — ROS Top 100–150+ · STASH · ↑ Top 60 (if he plays 30+ minutes) · görüş 2026-12-30 — Grayson Allen'den iyi değil (görüşe göre)
-  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 19); Ajay Mitchell yokken 24dk (normalde 20); Ajay Mitchell sezonu kapattı; Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~7.1 bekleniyor
+  - Veride: dakikası arttı: son 3 maç 28dk (önceki maçlar 19); Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~7.1 bekleniyor; Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor; Ajay Mitchell yokken 24dk (normalde 20); Ajay Mitchell sezonu kapattı
   - son 4 maç: 26dk 11.5p 2.8r 2.0 3PM FG %41 · gelecek hafta 3 maç
 - **Ryan Dunn (PHX)** — ROS 150+ · görüş 2026-12-31
   - Veride: ilk 5'te başladı (normalde yedek); dakikası arttı: son 3 maç 22dk (önceki maçlar 16); ilk beşe girdi; hücumda daha fazla top alıyor; Dillon Brooks yokken 21dk (normalde 16); Dillon Brooks dönüşü ~8.1 bekleniyor — o maçta Dillon Brooks, Dejounte Murray, Mark Williams oynamadı → büyük ihtimalle onların dakikası
@@ -75,7 +75,7 @@ _Son maç günü: 2026-12-31_
 ## 6. Hafta
 - Bu hafta vs SRTKLR (şimdiye kadar, kilitli ilk 10'larla): önde PTS, REB, AST, STL, BLK, 3PM, FG%, FT% · geride — · oynanan maç 20–18 · kalan maç 19–17
 - Gelecek hafta (H11, skynet): benim ilk 10 35 maç vs skynet 38
-- H11 önerilen ilk 10: Neemias Queta 3, Norman Powell 5, Karl-Anthony Towns 3, Kel'el Ware 3, Grayson Allen 4, Matisse Thybulle 3, Austin Reaves 3, Zach LaVine 4, Tyler Herro 3, Moussa Diabate 4 · yedek: Julian Champagnie 3, Sam Merrill† 3
+- H11 önerilen ilk 10: Karl-Anthony Towns 3, Austin Reaves 3, Neemias Queta 3, Zach LaVine 4, Matisse Thybulle 3, Grayson Allen 4, Kel'el Ware 3, Tyler Herro 3, Moussa Diabate 4, Norman Powell 5 · yedek: Julian Champagnie 3, Sam Merrill† 3
 - † pozisyon Yahoo'dan doğrulanmadı (K226), tahmin: Sam Merrill F/G (bbm) — Yahoo ekranında bir kez bak, rosters.json → positions'a yazılsın.
 - skynet'a karşı tahmin (bu lineup'la): rahat önde REB, FG% · çekişmeli PTS, STL, BLK, 3PM, FT%, TO · geride — · punt: AST (16%)
 - En yakın alternatif: Sam Merrill ↔ Matisse Thybulle (PTS +7%, STL -12%, BLK -6%, 3PM +6%)
