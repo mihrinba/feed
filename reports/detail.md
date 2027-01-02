@@ -28,18 +28,18 @@
 - De'Anthony Melton (GSW) · ROS Top 150–150+ · sakat ama ~6.1 dönüyor · görüş 2026-12-29
 - Dereck Lively II (DAL) · ROS Top 150–150+ · sakat ama ~4.1 dönüyor · görüş 2026-12-15
 - Moses Moody (WAS) · ROS Top 150–150+ · sakat, dönüş ~15.1 (oynayacağı haftadan sonra) · görüş 2027-01-01
-- Dillon Brooks (PHX) · ROS Top 150–150+ · sakat, dönüş ~8.1 (oynayacağı haftadan sonra) · görüş 2027-01-01
 - Isaiah Stewart (MEM) · ROS 150+ · görüş 2026-12-29
-- Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2027-01-02 — Neemias Queta'den iyi değil (görüşe göre)
+- Dillon Brooks (PHX) · ROS Top 150–150+ · sakat, dönüş ~8.1 (oynayacağı haftadan sonra) · görüş 2027-01-01
 - T.J. McConnell (IND) · ROS Top 150–150+ · görüş 2026-12-28
 - Draymond Green (WAS) · ROS Top 150–150+ · sakat ama ~5.1 dönüyor · görüş 2027-01-01
+- Reed Sheppard (HOU) · ROS Top 150–150+ · WATCH · ↑ Top 100 (if he starts) · görüş 2027-01-02 — Neemias Queta'den iyi değil (görüşe göre)
 - Obi Toppin (IND) · ROS Top 150–150+ · görüş 2026-12-30
 - Max Strus (LAC) · ROS Top 150–150+ · görüş 2027-01-01
 - Jake LaRavia (LAL) · ROS Top 150–150+ · görüş 2026-12-30
 - Jonathan Kuminga (MIN) · ROS Top 150–150+ · sakat, dönüş ~27.1 (oynayacağı haftadan sonra) · görüş 2026-12-29
+- Brice Sensabaugh (UTA) · ROS Top 150–150+ · görüş 2027-01-01
 - Justin Champagnie (WAS) · ROS Top 150–150+ · sakat, dönüş ~25.2 (oynayacağı haftadan sonra) · görüş 2026-11-22
 - Kevin Huerter (DET) · ROS Top 150–150+ · görüş 2026-12-27
-- Pelle Larsson (MIA) · ROS Top 150–150+ · görüş 2026-12-30
 
 ## Eski sinyal tablosu (olgu; karar puanı değil): boştaki ilk 25
 - +2.0 Mo Bamba (UTA) · son 2 maç: 26dk 8.0p 10.5r 1.5b FG %58 · dakikası arttı: son 3 maç 27dk (önceki maçlar 21) · gelecek hafta 4 maç
@@ -47,16 +47,16 @@
 - +1.4 Orlando Robinson (CHI) · gelecek hafta 5 maç (2 back-to-back)
 - +1.1 Bennett Stirtz (OKC) · son 3 maç: 28dk 14.7p 3.3r 2.7 3PM FG %47 · dakikası arttı: son 3 maç 28dk (önceki maçlar 19) · Jalen Williams yokken 23dk (normalde 5); Jalen Williams dönüşü ~2.3 bekleniyor · Ajay Mitchell yokken 24dk (normalde 20); Ajay Mitchell sezonu kapattı · Chet Holmgren yokken 23dk (normalde 5); Chet Holmgren dönüşü ~7.1 bekleniyor · gelecek hafta 3 maç
 - +1.1 Ryan Dunn (PHX) · son 4 maç: 22dk 8.2p 5.8r 1.0s 1.0 3PM FG %54 · dakikası arttı: son 3 maç 22dk (önceki maçlar 16) · ilk beşe girdi · hücumda daha fazla top alıyor · Dillon Brooks yokken 21dk (normalde 16); Dillon Brooks dönüşü ~8.1 bekleniyor · gelecek hafta 4 maç
-- +0.6 Nate Ament (MIL) · son 4 maç: 25dk 12.0p 3.5r 1.2 3PM FG %47 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · ilk beşe girdi · Kyle Kuzma yokken 25dk (normalde 18); Kyle Kuzma dönüşü ~3.1 bekleniyor (gelecek haftadan önce) · Jaime Jaquez Jr. yokken 23dk (normalde 19); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · Myles Turner yokken 23dk (normalde 18); Myles Turner dönüşü ~12.1 bekleniyor · gelecek hafta 3 maç
-- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
-- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
-- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 Nate Ament (MIL) · son 4 maç: 25dk 12.0p 3.5r 1.2 3PM FG %47 · dakikası arttı: son 3 maç 27dk (önceki maçlar 19) · ilk beşe girdi · Kyle Kuzma yokken 25dk (normalde 18); Kyle Kuzma dönüşü ~3.1 bekleniyor (gelecek haftadan önce) · Myles Turner yokken 23dk (normalde 18); Myles Turner dönüşü ~12.1 bekleniyor · Jaime Jaquez Jr. yokken 23dk (normalde 19); Jaime Jaquez Jr. dönüşü ~5.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - +0.6 Michael Ajayi (CHA) · gelecek hafta 4 maç
+- +0.6 Blake Hinson (UTA) · gelecek hafta 4 maç
+- +0.6 CJ Huntley (PHX) · gelecek hafta 4 maç
 - +0.6 Adam Flagler (SAC) · gelecek hafta 4 maç
+- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
+- +0.6 Koby Brea (PHX) · gelecek hafta 4 maç
 - +0.6 Kylan Boswell (CHA) · gelecek hafta 4 maç
 - +0.6 Kevin McCullar Jr. (TOR) · gelecek hafta 4 maç
-- +0.6 Vladislav Goldin (MIA) · gelecek hafta 4 maç
-- +0.5 Ryan Kalkbrenner (CHA) · son 4 maç: 20dk 2.8p 3.5r · dakikası arttı: son 3 maç 28dk (önceki maçlar 18) · ilk beşe girdi · Out: Kalkbrenner will come off the bench for Tuesday's game against the Magic. · gelecek hafta 4 maç
+- +0.5 Ryan Kalkbrenner (CHA) · son 4 maç: 20dk 2.8p 3.5r · dakikası arttı: son 3 maç 28dk (önceki maçlar 18) · ilk beşe girdi · Out: Kalkbrenner (thigh) has been ruled out for Saturday's game against the Cavaliers. · gelecek hafta 4 maç
 - +0.4 Svi Mykhailiuk (UTA) · son 4 maç: 26dk 13.2p 3.2r 3.8 3PM FG %52 · dakikası arttı: son 3 maç 28dk (önceki maçlar 20) · ilk beşe girdi · gelecek hafta 4 maç
 - +0.4 Buddy Hield (CHI) · son 3 maç: 21dk 10.0p 2.7r 2.3 3PM FG %33 · gelecek hafta 5 maç (2 back-to-back)
 - +0.3 Ugonna Onyenso (DET) · gün gün: Onyenso agreed to a two-way contract with the Pistons on Thursday. · gelecek hafta 4 maç
@@ -65,15 +65,15 @@
 - -0.1 Ja'Kobe Walter (TOR) · son 4 maç: 32dk 10.2p 2.5r 1.2s 2.5 3PM FG %34 · Kawhi Leonard yokken 32dk (normalde 24); Kawhi Leonard dönüşü ~26.2 bekleniyor · gelecek hafta 4 maç · dün gece ilk 5: 32dk 18.0p 4.0r 5.0 3PM FG %67 (maç değeri +2.3)
 - -0.2 Bub Carrington (WAS) · son 4 maç: 24dk 8.8p 2.5r 1.0s 2.2 3PM FG %50 · dakikası arttı: son 3 maç 24dk (önceki maçlar 15) · ilk beşe girdi · Kyshawn George yokken 24dk (normalde 15); Kyshawn George dönüşü ~3.1 bekleniyor (gelecek haftadan önce) · gelecek hafta 3 maç
 - -0.2 Kris Murray (MEM) · son 1 maç: 24dk 4.0p 3.0r 1.0s FG %40 · dakikası arttı: son 3 maç 30dk (önceki maçlar 21) · gün gün: Murray (back) has been ruled out for Tuesday's game against the Spurs. · gelecek hafta 4 maç
+- -0.2 Arthur Kaluma (LAL) · gelecek hafta 3 maç
 - -0.2 Otega Oweh (OKC) · gelecek hafta 3 maç
-- -0.2 AK Okereke (LAL) · gelecek hafta 3 maç
 
 ## 2027-01-01 gecesi boştakilerden öne çıkanlar
 - Marcus Sasser (DAL) yedek: 28dk 20.0p 1.0r 5.0s 1.0 3PM FG %54
 - Moussa Cisse (DAL) ilk5: 27dk 8.0p 12.0r 3.0s 1.0b FG %50
 - Bilal Coulibaly (WAS) ilk5: 29dk 16.0p 5.0r 2.0s 2.0b 2.0 3PM FG %40
-- Nate Bittle (TOR) yedek: 19dk 5.0p 5.0r 5.0b 1.0 3PM FG %20
 - Chris Cenac Jr. (BOS) yedek: 15dk 7.0p 4.0r 2.0s 1.0b 1.0 3PM
+- Nate Bittle (TOR) yedek: 19dk 5.0p 5.0r 5.0b 1.0 3PM FG %20
 - Cam Thomas (UTA) yedek: 23dk 17.0p 5.0r 1.0s 1.0b 1.0 3PM FG %54
 - Ja'Kobe Walter (TOR) ilk5: 32dk 18.0p 4.0r 5.0 3PM FG %67
 - Tre Johnson (WAS) yedek: 29dk 21.0p 2.0r 4.0 3PM FG %62
