@@ -198,7 +198,7 @@ AXIS = {
     "v11_scen_mech": "logic", "q_scen_expect": "logic", "q_compare": "style", "q_template_open": "style", "q_games_twice": "style", "q_reasons": "style",
     "f100_missing": "logic", "f100_mate_missing": "logic", "reeval_as_return": "logic", "v12_mate_window": "logic", "f100_text": "style", "f100_len": "style", "f100_date": "logic", "f100_open": "style", "f100_deps": "logic", "f100_out": "logic", "f100_mate": "logic",
     "q_start_count": "logic", "q_trigger_window": "logic", "v12_scen_p": "logic", "q_scen_p_text": "style", "q_usage_who": "logic",
-    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic", "k860_nowwhy": "logic",
+    "v12_change_why": "style", "q_one_game_flip": "logic", "q_recover_view": "logic", "v11_rookie_range": "logic", "q_dense": "style", "v12_mate_out_long": "logic", "k791_window_mate": "logic", "q_future_claim": "logic", "q_internal": "style", "q_tail_repeat": "style", "k799_exit_cause": "logic", "k809_espn_date": "logic", "k925_stale_out": "logic", "k927_mate_unlinked": "logic", "k802_window_tier": "logic", "k804_lever_scenario": "logic", "k796_absence_name": "logic", "q_jargon": "style", "q_vague_lever": "logic", "q_min_cause": "logic", "q_long_absence_role": "logic", "q_rotation_link": "logic", "k858_claim": "logic", "k860_nowwhy": "logic",
     "f113_verdict": "logic", "k412_add": "logic", "k419_repeat": "style", "k420_watch": "logic", "k600_watch": "logic", "kr58_watch": "logic", "f113_bottom": "style", "f113_missing": "style", "f113_owned": "logic", "k350_watch": "logic", "k368_watch": "logic", "rule_note": "style", "k533_review_note": "style", "k536_review_after_game": "style", "k537_return_repeat": "style", "k537_bottom_date": "style", "k539_far_mate": "logic", "k545_short_trigger": "logic", "k549_no_news": "style", "k660_range_up": "logic", "k865_jump": "logic", "k554_result": "logic", "k555_schedule": "style", "k553_blowout": "logic", "k553_fouls": "logic", "k500_min_back": "logic", "k500_no_mate": "logic", "k500_last_season": "logic", "k500_min_low": "logic", "f161_dates": "style", "repeats_outlook": "style",
     "proj_w": "logic", "proj_trust": "logic", "ros_vs_proj": "logic", "proj_b2b": "logic", "proj_min": "logic", "proj_why": "style",
     "proj_dtd": "logic", "proj_ramp": "logic", "proj_mate": "logic", "proj_mate_dep": "logic", "proj_gp_rate": "logic", "proj_prior_off": "logic", "proj_tier_gap": "logic",
@@ -343,6 +343,10 @@ def check_quality(player, x, cx, view, ev=None):
         c = check_k799(player, t, ev.get("date"))
         if c:
             add("UYARI", "k799_exit_cause", c)
+    # K925 (Serhat 31 Ara 12:01): a week-old "ruled out" written as current — HATA for texts from 2 Jan 2027 on, UYARI before
+    c = check_k925(player, t, str(x.get("at") or "")[:10] or ev.get("date"))
+    if c:
+        add("HATA" if str(x.get("at") or "") >= "2027-01-02" else "UYARI", "k925_stale_out", c)
     # v13.2 (2 Ara, Dan karşılaştırması "nasıl söylüyoruz"; claude_yorum.md kural 11–15): okur için yazım — UYARI, 3 Ara'dan sonraki metinler
     if str(x.get("at") or "") >= "2026-12-03":
         last = [z for z in re.split(r"(?<=[.!?])\s+", t.strip()) if z][-1:] or [""]
@@ -1316,6 +1320,33 @@ def check_dates(pn, v):
     return out
 
 
+K927_BACK = re.compile(r"\b([A-Z][\w'’.-]+(?:\s+[A-Z][\w'’.-]+){0,2})\s+(?:is\s+due\s+back|is\s+close\s+to\s+returning|returns\b|comes\s+back|will\s+return|is\s+back)|\b(?:once|when|after)\s+([A-Z][\w'’.-]+(?:\s+[A-Z][\w'’.-]+){0,2})\s+(?:is\s+back|returns|comes\s+back)")
+
+
+def check_k927(pn, v):
+    """K927 (Serhat 2 Oca 10:31, Murray-Boyles: "Scottie Barnes is due back soon" with no mate_out dependency, so the projection never modelled
+    the return): the Outlook names a teammate's return but deps (and proj.mate) carry no link to him → UYARI."""
+    ol = v.get("outlook") or ""
+    if not ol or (v.get("at") or "") < "2027-01-02":
+        return []
+    linked = {str(d.get("p") or "") for d in (v.get("deps") or []) if isinstance(d, dict) and d.get("k") in ("mate_out", "mate")}
+    pj = v.get("proj") or {}
+    linked |= {str((pj.get(k) or {}).get("p") or "") for k in ("mate", "mate2", "fill") if isinstance(pj.get(k), dict)}
+    last = {[t for t in x.split() if t not in ("Jr.", "Jr", "Sr.", "II", "III", "IV")][-1] for x in linked if x}
+    me = set(pn.split())
+    out = []
+    for m in K927_BACK.finditer(ol):
+        nm = (m.group(1) or m.group(2) or "").strip()
+        toks = [t for t in nm.split() if t not in ("He", "She", "The", "His")]
+        if not toks or set(toks) & me or toks[-1] in DAYS:
+            continue
+        if toks[-1] not in last:
+            out.append(("UYARI", "k927_mate_unlinked", f"\"{m.group(0)[:60]}\": metin {nm}'ın dönüşünü anıyor ama deps'te mate_out yok; rol ödünçse role: borrowed + mate_out yaz ki projeksiyon dönüşü hesaplasın (K927)"))
+    if not linked and re.search(r"\b(co-starter|starter ahead of him|teammate|the (?:star|starting) \w+)\b[^.]{0,25}\b(is due back|returns|is back|comes back)\b", ol, re.I):
+        out.append(("UYARI", "k927_mate_unlinked", "metin bir takım arkadaşının dönüşünü anıyor ama deps'te mate_out yok; rol ödünçse role: borrowed + mate_out yaz (K927)"))
+    return out
+
+
 def check_outlook(pn, v):
     """F100 (Serhat 13 Kas; claude_yorum.md "v12-P"): görüşün durum metni (`outlook`) ve dayandığı olgular (`deps`).
     Metin kartın üstünde tek başına durur ve olguları bozulunca gizlenir; bu yüzden olgular alan olarak yazılır, tarih / maç sayısı metne girmez."""
@@ -1437,6 +1468,32 @@ def check_k799(pn, text, date, news=None, inj=None):
         return (f"oyundan çıkışın nedeni \"{bad[0]}\" yazılmış, çıkış haberi bunu söylemiyor (\"{ex[0][:80]}\"): maç öncesi durum çıkışın nedeni değil; "
                 "haber neden vermiyorsa \"left after N minutes, cause not reported\" yaz (K799)")
     return ""
+
+
+K925_OUT = re.compile(r"\b(ruled (?:him )?out|rules? him out|(?:is|was|remains) out (?:for|of|with)|will miss|(?:keeps?|kept) him out|out of (?:\w+'s |the )?(?:\w+ )?game|no return (?:date|timeline))\b", re.I)
+_K925_INJ = None
+
+
+def check_k925(pn, text, date):
+    """K925 (Serhat 31 Ara 12:01, Herro: a week-old "ruled him out of Wednesday's game" written as today's news): a note that says the player
+    is / was ruled out, while he has played within the 5 days before the note and the injury report no longer lists him. Returns a message or ''."""
+    global _K925_INJ
+    if not date or not K925_OUT.search(text or ""):
+        return ""
+    g = [d for d, m, b in (_k500_box()["by"].get(pn) or []) if d < date]
+    if not g:
+        return ""
+    last = g[-1]
+    if (dt.date.fromisoformat(date) - dt.date.fromisoformat(last)).days > 5:
+        return ""
+    if _K925_INJ is None:
+        _K925_INJ = {i.get("name"): i for i in load(os.path.join(RAW, "espn_injuries.json"), []) if isinstance(i, dict)}
+    i = _K925_INJ.get(pn) or {}
+    if i and str(i.get("date") or "")[:10] >= last:
+        return ""          # a new injury after his last game: the sentence can be current
+    m = K925_OUT.search(text).group(0)
+    return (f"\"{m}\": oyuncu {last} tarihinde oynadı ve sakatlık raporunda yeni bir kayıt yok; bu sakatlık haberi eski (K925). "
+            "Güncel durumu yaz ya da cümleyi çıkar")
 
 
 K809_FIRM = re.compile(r"\b(another (?:week|two weeks|few days)|keeps? him out (?:until|through|for)|out until|(?:will|should) be back (?:on|by)|returns? on)\b", re.I)
@@ -1653,6 +1710,7 @@ def check_view(pn, v, cx, last_text, team_inj=None, view_text=None):
     add = lambda lv, code, msg: out.append((lv, code, msg))
     w, tg, tr = v.get("window") or "", v.get("tag"), v.get("tier")
     out += check_outlook(pn, v)
+    out += check_k927(pn, v)
     out += check_dates(pn, v)
     out += check_proj_gap(pn, v)
     out += check_k500(pn, v)

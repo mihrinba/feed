@@ -200,7 +200,7 @@ def test_k785_fold_into_review_without_game():
 def test_k785_expired_and_gp_watch_are_silent():
     import inspect
     src = inspect.getsource(events)
-    assert 'stt == "expired" or w.get("metric") in ("gp", "starts")' in src   # K861: starts too
+    assert 'stt == "expired" or _old or _fresh or w.get("metric") in ("gp", "starts")' in src   # K861: starts too; K926: stale / same-day results silent
 
 
 def test_k786_claim_check():

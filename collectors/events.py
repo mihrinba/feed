@@ -911,7 +911,10 @@ def main():
                 "start_streak": start_streak(rs),
                 # OD35 #3 (9 Kas, Collins): senaryo tetiği tek maçla değil son 5 maçın ortalamasıyla ölçülür
                 "last5": last5(rs),
-                "with_without": wo, "news": [x["t"][:160] for x in (news.get(name) or [])[:2]],
+                "with_without": wo,
+                # K925 (Serhat 31 Ara 12:01, Herro): a news line from before his last game is history, not today's status — dated and marked
+                "news": [(("[OLD, before his last game " + rs[-1]["date"][5:] + "] ") if rs and str(x.get("at") or "")[:10] and str(x.get("at") or "")[:10] < rs[-1]["date"] else "")
+                         + str(x.get("at") or "")[:10] + " " + x["t"][:160] for x in (news.get(name) or [])[:2]],
                 "news_log": (NEWSLOG.get(name) or [])[-12:],
                 "espn_rostered_pct": (own.get(name) or {}).get("pct"), "view": PST.get(name),
                 "seasons": seasons_of(name), "notes": NOTES.get(name), "recent_notes": RECENT.get(name) or [],
@@ -1370,7 +1373,14 @@ def main():
             # K785 (Serhat 2 Ara 16:44, LaVine "bu our take neyin nesi … herhangi bir faydası yok"): a condition that ran out of time
             # before enough games ("expired") and a games-played condition ("plays 6 of the next 6": the injury report already answers it)
             # close silently — kept for the report card (watch_silent), no note
-            if stt == "expired" or w.get("metric") in ("gp", "starts") or \
+            # K926 (Serhat 31 Ara 12:03, Herro: a result decided on 10 Dec written on 31 Dec as "his last six games", beside an Outlook
+            # rewritten two hours before): a result decided more than 3 days ago, or one for a player whose view was rewritten today, closes
+            # silently (kept for the report card) — the Outlook already carries the current call
+            _g = [r for r in by.get(n, []) if r["date"] >= (w.get("since") or "")][: int(w.get("games") or 3)]
+            _dd = _g[-1]["date"] if _g else tday
+            _old = (today - dt.date.fromisoformat(_dd)).days > 3
+            _fresh = str((PST.get(n) or {}).get("at") or "")[:10] == tday
+            if stt == "expired" or _old or _fresh or w.get("metric") in ("gp", "starts") or \
                     (n not in owner and ((RK.get(n) or {}).get("rank") or 999) > WATCH_SILENT_RANK):
                 st.setdefault("watch_silent", []).append({"id": eid, "player": n, "date": today.isoformat(), "watch": w,
                                                           "result": {"status": stt, "value": x, "games": gp_}})
@@ -1488,11 +1498,20 @@ def main():
     _sch = load(os.path.join(RAW, "espn_schedule_cache.json"), {}) or {}
     _end = max((dt.datetime.strptime(re.sub(r"\D", "", k)[:8], "%Y%m%d").date() for k, g in _sch.items() if g), default=None)
     for n, v in PST.items():
-        if not v or not v.get("at") or owner.get(n):
+        if not v or not v.get("at"):
             continue
         i, at = I.get(n) or {}, v["at"][:10]
-        newer = str(i.get("date") or "")[:16] > v["at"][:16]   # the report entry is newer than the view (same-day news counts)
+        _id = str(i.get("date") or "")
+        # the report entry is newer than the view (same-day news counts). K924 (Serhat 30 Ara 21:47, Ajay Mitchell: ESPN "2026-12-19" against
+        # a view at 2026-12-19T05:10 compared as older, so a season-ending tear never reopened the view): a date-only entry counts on its day
+        newer = (_id[:10] >= at) if len(_id) <= 10 else (_id[:16] > v["at"][:16])
         why_ = None
+        if owner.get(n):
+            # K924: a rostered player's season ending also rewrites his view (only this case; the rest of K879 is about free agents' labels)
+            if newer and LG.gone(i, _end) and v.get("role") != "out":
+                DUE.setdefault(n, "k924: out for the season since the view (ESPN) — the view still describes his role")
+                pool.add(n)
+            continue
         if newer and LG.gone(i, _end):
             why_ = "out for the season or stepping away since the view (ESPN) — a free agent's call has to change"
         elif newer and LG.long_out(i, today) and v.get("role") != "out":
@@ -1508,6 +1527,19 @@ def main():
         if why_:
             DUE.setdefault(n, "k879: " + why_)
             pool.add(n)
+    # K927 (Serhat 2 Oca 10:31, Murray-Boyles): a view whose Outlook names a teammate's return with no mate_out link → review (rostered or
+    # projection Top 150), so the rewrite records the link and the projection can model the return (K923)
+    try:
+        from collectors import check_takes as _CT
+        _prk = {k: ((x.get("ros") or {}).get("rank_tot") or 999) for k, x in _PJ_ALL.items()}
+        for n, v in PST.items():
+            if not v or n in DUE or not (owner.get(n) or _prk.get(n, 999) <= 150):
+                continue
+            if _CT.check_k927(n, {**v, "at": max(str(v.get("at") or ""), "2027-01-02")}):
+                DUE.setdefault(n, "k927: the Outlook names a teammate's return but the view has no mate_out link — record it (role borrowed + mate_out)")
+                pool.add(n)
+    except Exception as e:   # the checker must never stop the event run
+        print("K927 atlandı:", e)
     # KR-32 / K344 kr32 review (tier forced from the formula) KALKTI — KR-91 (21 Ara 2026): the tier is Claude's judgment; a view that drifts
     # from his own games is caught by K730 (band and, since K866, ros against season and last-14 rank)
     # K695 (Serhat 25 Kas): a band his rank has left for a week → review (rostered and pool players; the reason goes into the event)
@@ -1833,7 +1865,7 @@ def main():
         # K754 (Serhat 30 Kas 12:30, şef analizi: 30 review'ın 14'ü sırası 250–370 boştaki oyunculara — Dieng, Sims, Nance, Kent, Maluach…):
         # a review is written only for a rostered player, one inside the projection's Top 200 or one Serhat watches; a
         # no-outlook first view (F100) is still written so the card is never empty
-        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over", "k879", "k894"))):   # KR-82: not ownership; K802: the form is the reason
+        if not no_ol and not (PRK.get(n, 999) <= 200 or n in WATCHED or str(DUE.get(n) or "").startswith(("k802", "k733", "window over", "k879", "k894", "k924", "k927"))):   # KR-82: not ownership; K802: the form is the reason
             continue
         # K536 (Serhat 22 Kas 12:35, Queta / Herro): a due view whose player got a game note in the last 24 hours is refreshed
         # without a note — the game note already told the game; the review rewrites only the view and the Outlook

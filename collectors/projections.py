@@ -567,6 +567,14 @@ def project(today=None, version=None, asof=False, inputs=None):
         if not wmin and pri and pri["t"].get("gp"):
             wmin = pri["t"]["min"] / pri["t"]["gp"]        # K502: no games this season — his past minutes per game
         base = float(pj.get("min") or wmin)
+        # K928 (Serhat 2 Oca 11:58, Queta 27 ↔ Outlook 19–26): a minutes note older than the player's view and outside the view's minutes
+        # range (deps.min), with no teammate scenario to explain it, is clipped into the range — the view is the newer call
+        _dm = next((d for d in (st.get("deps") or []) if isinstance(d, dict) and d.get("k") == "min"), None)
+        if P.get("min_in_view_range") and _dm and pj.get("min") and not any(isinstance(pj.get(k), dict) for k in ("mate", "mate2", "fill")) \
+                and str(pj.get("at") or "") < str(st.get("at") or "") and pj.get("at"):
+            _lo, _hi = float(_dm.get("lo") or 0), float(_dm.get("hi") or 48)
+            if base > _hi + 1 or base < _lo - 1:
+                base = min(max(base, _lo), _hi)
         pairs, rested = facts_b2b(rows, team_days[team])
         brate = rested / pairs if pairs else None
         # K383 (Serhat 16 Kas, R. Williams 77% on the second night): not plays / rests any more but a chance — this season's back-to-backs
@@ -630,8 +638,11 @@ def project(today=None, version=None, asof=False, inputs=None):
                 if g in _pl:
                     break
                 _ms += 1
-            _ws = next((g for g in upcoming if g not in av_out and not (back and g < back)), None)
-            _ms += sum(1 for g in upcoming if _ws and g < _ws)
+            # 2 Oca 2027: `upcoming` was read here before this player's own line set it (line below) — the previous player's schedule, and a
+            # crash when the first player in the loop was listed (projections silently stopped on 1 Jan 18:25); his own team's games now
+            _up = sorted(d for d in games.get(team, []) if d >= today)
+            _ws = next((g for g in _up if g not in av_out and not (back and g < back)), None)
+            _ms += sum(1 for g in _up if _ws and g < _ws)
             _rows = by.get(n, [])
             _mpg = sum(r["min"] for r in _rows) / len(_rows) if len(_rows) >= 5 else None
             av_st, av_kind, av_f = AV.factors(INJ[n], (INJ[n].get("prev") or None), today, _ms, _mpg)
